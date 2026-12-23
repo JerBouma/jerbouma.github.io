@@ -87,7 +87,7 @@ Shares remain the riskier of the two. Since 1872 the US stock market lost more t
 
 The economist Frederick Macaulay wanted to compare the length of bonds with different coupons. The date of the last payment, the maturity, wasn't enough for that, as a high coupon returns a lot of the money early. "'Duration' is a reality of which 'maturity' is only one factor", he wrote [in 1938](https://www.nber.org/chapters/c6342.pdf){:target="_blank"}, and he proposed the average time until the payments arrive. Each payment counts in proportion to its present value, which is what it is worth today.
 
-A small correction to that average gives the measure I use in the rest of this article, called modified duration. It says by about how many percent the price falls when the yield rises by one percentage point. In 2022 that rule was put to the test on seven US government bonds, or Treasuries, from short to long:
+A small correction to that average gives the measure I use in the rest of this article, called modified duration. It says roughly how many percent the price falls when the yield rises by one percentage point. In 2022 that rule was put to the test on seven US government bonds, or Treasuries, from short to long:
 
 {% capture code_bonds %}
 ```python

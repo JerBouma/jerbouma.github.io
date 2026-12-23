@@ -60,7 +60,7 @@ A gilt's yield is the return a buyer locks in, and it rises when the price of th
 
 ## Pension Funds Had Borrowed Against Their Gilts
 
-The bonds that moved most were the ones British pension funds own. A pension scheme that has promised its members an income for decades ahead protects itself against changes in interest rates and inflation, known as hedging. It does that with long-dated gilts, which are repaid many years from now, and with index-linked gilts, which pay a return on top of inflation. Many schemes did this through liability-driven investment funds, or LDI funds, which use the gilts they buy as collateral, a pledge to the lender, to borrow cash and buy more gilts. That way a scheme could hedge more than the money it put in, and the Bank of England put the amount invested in this way at over a trillion pounds.[^fsr]
+The bonds that moved most were the ones British pension funds own. A pension scheme that has promised its members an income for decades ahead protects itself against changes in interest rates and inflation, which is known as hedging. It does that with long-dated gilts, which are repaid many years from now, and with index-linked gilts, which pay a return on top of inflation. Many schemes did this through liability-driven investment funds, or LDI funds, which use the gilts they buy as collateral, a pledge to the lender, to borrow cash and buy more gilts. That way a scheme could hedge more than the money it put in, and the Bank of England put the amount invested in this way at over a trillion pounds.[^fsr]
 
 The borrowing is what turned a fall in prices into a scramble for cash. When yields rise the gilts are worth less, the lender asks for more collateral, and a fund that can't get money from its pension schemes in time has to sell gilts, which pushes yields up further and starts the next round. The selling showed most clearly in the gilts that pension funds own more of than anyone else:
 
@@ -191,7 +191,7 @@ rates = pd.DataFrame({"Two-year swap rate": swap, "Bank Rate": bank_rate}).dropn
 {% endcapture %}
 {% include ft-chart.html id="gilt-bank-rate" src="/assets/data/article-charts.json" label="Bank Rate and the two-year overnight index swap rate from August to December 2022" code=code_bank_rate mcp="What was the 2-year spot rate on the Bank of England overnight index swap curve on each day from 1 August 2022 to 30 December 2022, and what was the Bank of England policy rate according to the BIS on the same days?" %}
 
-**In the days after the budget the market priced in a Bank Rate far above anything the Bank went on to set.**
+**In the days after the budget the market priced in a higher Bank Rate than the Bank ever went on to set.**
 
 Next to the forced selling, that expectation was the other half of the rise in gilt yields. Bank Rate did go up, to a peak of 5.25% in the summer of 2023, but the rates priced in during that week never came.
 

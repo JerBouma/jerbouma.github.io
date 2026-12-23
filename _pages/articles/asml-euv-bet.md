@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On Monday 9 July 2012 ASML, a maker of chip machines from Veldhoven in the south of the Netherlands, announced that Intel would buy up to 15% of its shares and pay for part of its research. TSMC and Samsung followed within weeks. Together the three largest chip makers in the world paid €3.85 billion for 23% of the company and promised another €1.38 billion for its research over five years.[^ccip] What they wanted in return was a machine that did not work yet: a scanner that printed chips with extreme ultraviolet light, or EUV.
+On Monday 9 July 2012 ASML, a maker of chip machines from Veldhoven in the south of the Netherlands, announced that Intel would buy up to 15% of its shares and pay for part of its research. TSMC and Samsung followed within weeks. Together the three largest chip makers in the world paid €3.85 billion for 23% of the company and promised more money for its research over five years.[^ccip] What they wanted in return was a machine that did not work yet: a scanner that printed chips with extreme ultraviolet light, or EUV.
 
 Why would customers pay for their supplier's research? Without EUV, the chips they planned for the next decade could not be made at a cost that paid off, and ASML could not carry the bill alone. It took another five years before the bet produced a machine that a factory could use, and by then ASML was the only company in the world that could sell one. The figures here are ASML's accounts from 2005, its share price in Amsterdam from 2010 and the AEX index.
 
@@ -59,7 +59,7 @@ research = research.loc["2005":"2025"]
 
 The deal of 2012 was built so that ASML's other shareholders would not lose out. Intel paid €39.91 a share, and ASML handed the €3.85 billion it raised straight back to its existing shareholders in December 2012, in cash, while it combined every 100 shares into 77.[^ccip] So the customers paid for their stake and for the research, while the other shareholders got cash in return for giving up part of the company. The total number of shares stayed about the same. For the chip makers the stake was also a hedge: if EUV worked, part of the value would come back to them through the shares.
 
-Next to that, ASML bought the suppliers it depended on. In October 2012 it agreed to buy Cymer, the San Diego company that made the light sources for its scanners, for about €1.95 billion, saying it wanted to speed up the work on EUV.[^cymer] In November 2016 it paid €1 billion for a quarter of Carl Zeiss SMT, the part of Zeiss that made its optics, to pay for the mirrors of the next generation of machines. Investors grew more convinced along the way:
+Next to that, ASML bought one of the suppliers it depended on and a stake in another. In October 2012 it agreed to buy Cymer, the San Diego company that made the light sources for its scanners, for about €1.95 billion, saying it wanted to speed up the work on EUV.[^cymer] In November 2016 it paid €1 billion for a quarter of Carl Zeiss SMT, the part of Zeiss that made its optics, to pay for the mirrors of the next generation of machines. Investors grew more convinced along the way:
 
 {% capture code_price %}
 ```python
@@ -110,7 +110,7 @@ revenue = revenue.loc["2005":"2025"]
 
 **Revenue rose almost six times between 2012 and 2023, to €27.6 billion.** Until 2016 it grew at the pace of the chip industry. From 2017 it rose much faster, because every chip maker that wanted to make the most advanced chips needed EUV machines and could buy them from only one place. The older scanners kept selling too, since a chip is printed in dozens of layers and only the finest ones need EUV.
 
-In 2025 ASML's revenue was €32.7 billion, with a profit of €9.6 billion. At the end of December 2025 its shares closed at €921, about 17 times their level before the Intel deal, while the AEX had about tripled.
+In 2025 ASML's revenue was €32.7 billion. At the end of December 2025 its shares were worth about 17 times their level before the Intel deal, while the AEX had about tripled.
 
 ## Being the Only Supplier Showed in the Margins
 
@@ -159,7 +159,7 @@ price = price / price.loc["2019-10-18"] * 100
 {% endcapture %}
 {% include ft-chart.html id="asml-then-now" src="/assets/data/article-charts.json" label="Daily closing price of Vertex Pharmaceuticals and the S&P 500 with 18 October 2019 set to 100, January 2018 to December 2025" code=code_then_now mcp="What were the closing prices of Vertex Pharmaceuticals (VRTX) and the S&P 500 (^GSPC) on 18 October 2019, 21 October 2019, 30 December 2022 and 31 December 2025, and what was its revenue in each year from 2014 to 2025?" %}
 
-**Vertex's revenue almost tripled between 2019 and 2025, to $12 billion, but its shares beat the S&P 500 by far less.** Investors had seen Trikafta coming from the trial results, and much of the value was in the price before the approval. The shares rose 4% on the day and about three quarters by the summer of 2020, then fell back as the market waited for Vertex's next drugs. At the end of 2025 they were about 2.6 times their level before the approval, against 2.3 times for the S&P 500.
+**Vertex's revenue almost tripled between 2019 and 2025, to $12 billion, but its shares beat the S&P 500 by far less.** Investors had seen Trikafta coming from the trial results, and much of the value was in the price before the approval. The shares rose on the day, were up about three quarters by the summer of 2020, then fell back as the market waited for Vertex's next drugs. At the end of 2025 they were about 2.6 times their level before the approval, against 2.3 times for the S&P 500.
 
 In both cases the people who needed the product most, or a charity acting for them, paid for part of the research and took part of the risk. ASML's shareholders were rewarded long after the deal, because EUV turned out to be the only way forward for the chip industry. Vertex's shareholders had priced in much of the success by the time it came. What I would watch in such a case is who else is paying for the research, and how much of the result the share price already assumes.
 
