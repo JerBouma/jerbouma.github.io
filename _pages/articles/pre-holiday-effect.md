@@ -89,7 +89,7 @@ summary = with_and_without("1950", "1989"), with_and_without("1990", "2025")
 
 From 1990 to 2025 the day before a holiday still did a little better, at 0.09% against 0.04%. With only about nine such days a year, that difference could simply be chance.
 
-## The Gap Shrank Decade by Decade
+## The Gap Narrowed After the 1980s
 
 The S&P 500 series starts in 1950, because only from then on does its volume data show which dates in the file are holidays. Kenneth French's daily returns of the whole US market go back to 1926, which shows how old the pattern is and when it faded:
 

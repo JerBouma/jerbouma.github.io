@@ -220,7 +220,7 @@ unemployment = unemployment.loc["1925":"1941"]
 
 In 1936 the country produced as much as it had in 1929, and millions were still looking for work. A year later the economy went into recession again. The central bank had doubled the reserves that banks had to hold, the government had raised taxes, and economists still argue about which of these did the most damage.[^recession] Full employment only returned during the Second World War.
 
-There were also fewer banks after the holiday, as some 4,000 never reopened. The trust that Roosevelt had asked for on the radio got a law behind it that June, when Congress set up the Federal Deposit Insurance Corporation. From the start of 1934 it guaranteed savings up to $2,500.[^fdic]
+There were also fewer banks after the holiday, as some 4,000 never reopened.[^holiday] The trust that Roosevelt had asked for on the radio got a law behind it that June, when Congress set up the Federal Deposit Insurance Corporation. From the start of 1934 it guaranteed savings up to $2,500.[^fdic]
 
 ## Then and Now: In 2008 the Run Was Somewhere Else
 
