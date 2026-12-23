@@ -66,7 +66,7 @@ after_the_peg = after_the_peg.loc["1992":"2025"]
 
 **From 1975 to 1991 prices more than doubled in every year but one.**
 
-Governments kept replacing the currency with a new one with fewer zeros. The peso argentino of 1983 replaced the old peso, the austral of 1985 replaced the peso argentino, and the peso of 1992 replaced the austral. By 1991 thirteen zeros had been taken off the currency since 1969.[^bn] Taken together, that means something that cost one peso in 1974 cost billions of them by 1991, counted as if the zeros had never been removed.
+Governments kept replacing the currency with a new one with fewer zeros. The peso argentino of 1983 replaced the old peso, the austral of 1985 replaced the peso argentino, and the peso of 1992 replaced the austral. Counting an earlier change in 1970, these reforms had taken thirteen zeros off the currency by 1992.[^bn][^bcra] Taken together, that means something that cost one peso in 1974 cost billions of them by 1991, counted as if the zeros had never been removed.
 
 Once the hyperinflation was over, prices hardly moved in the late 1990s. Inflation returned after the peg ended in 2002 and climbed through the 2010s, and in 2023 and 2024 it was above 100% again, for the first time since 1991. Even then no month came close to the rates of 1989. In 2025 prices rose about 43%.
 
@@ -271,6 +271,7 @@ The two plans differed in how they treated the exchange rate. Argentina's peso h
 For anyone who looks at a country that has just fixed its exchange rate to stop inflation, the monthly price index tells you the least, because every plan in this article brought monthly inflation down within three months. It is better to watch how fast base money grows compared with the central bank's reserves. That shows whether the bank has stopped paying for the budget. Real base money is worth watching too, because it rises when people trust the currency again. A slower measure comes after that: how much prices at home have risen since the rate was fixed, which is the price exporters pay for the peg.
 
 [^bn]: [Francisco Buera and Juan Pablo Nicolini, The Monetary and Fiscal History of Argentina, 1960-2017, Federal Reserve Bank of Minneapolis Staff Report 580](https://www.minneapolisfed.org/research/staff-reports/the-monetary-and-fiscal-history-of-argentina-1960-2017){:target="_blank"}
+[^bcra]: [Banco Central de la República Argentina, Billetes y monedas, emisiones anteriores](https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/){:target="_blank"}
 [^riots]: [Human Rights Watch, World Report 1989: Argentina](https://www.hrw.org/legacy/reports/1989/WR89/Argentin.htm){:target="_blank"}
 [^bonex]: [Chequeado, ¿Qué fue el Plan Bonex?](https://chequeado.com/el-explicador/que-fue-el-plan-bonex/){:target="_blank"}
 [^law]: [Ley 23.928 de Convertibilidad del Austral, 27 March 1991](http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/328/norma.htm){:target="_blank"}
