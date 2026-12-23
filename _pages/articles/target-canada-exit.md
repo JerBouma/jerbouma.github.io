@@ -26,7 +26,7 @@ cover:
 
 On 15 January 2015 Target said it would close every one of its 133 stores in Canada, less than two years after the first three had opened in Ontario. About 17,600 people would lose their jobs. Brian Cornell, chief executive for barely five months, explained the decision in one sentence: "we were unable to find a realistic scenario that would get Target Canada to profitability until at least 2021."[^exit]
 
-How much can a failed expansion cost a company that earns most of its money at home? For Target it was about $5 billion after tax over three years, and it turned the year of the exit into a net loss, the only yearly loss in its accounts since 1985. The figures are Target's yearly accounts from 2008 to the year to January 2026 and its share price from 2011 to 2025.
+How much can a failed expansion cost a company that earns most of its money at home? For Target the bill was about $5 billion after tax over three years. It turned the year of the exit into a net loss, the only yearly loss in its accounts since 1985. The figures are Target's yearly accounts from 2008 to the year to January 2026 and its share price from 2011 to 2025.
 
 ## A Whole Country Through One Deal
 
@@ -36,7 +36,7 @@ Canada looked like a safe first step abroad. Many Canadians already knew Target 
 
 ## Empty Shelves on Opening Day
 
-The first three stores opened on 5 March 2013, and dozens more followed within months.[^pilot] Shoppers found shelves in some stores empty, because goods were stuck in the supply chain, and prices that were higher than in the American stores they knew.[^pbs] By the end of the year Target was selling off the stock that had piled up in its Canadian warehouses at almost no margin.
+The first three stores opened on 5 March 2013, and dozens more followed within months.[^pilot] Shoppers found shelves in some stores empty, because goods were stuck in the supply chain, and prices that were higher than in the American stores they knew.[^pbs] By the end of the year Target was selling off the stock that had piled up in its Canadian warehouses, for hardly more than it had paid for it.
 
 **In its first year Target's Canadian business sold $1.3 billion of goods and lost $941 million before interest and tax, about 70 cents for every dollar it sold.**[^q4] Part of that was the cost of opening so many stores at once. Next to that, stores that sold this little could not carry their rent. Investors drew their own conclusions:
 
@@ -81,7 +81,7 @@ net_income = income.loc["Net Income", "2008":"2016"] / 1e9
 
 **In the year to January 2015 Canada cost Target about $4.1 billion after tax, enough to turn $2.4 billion of profit in the rest of the company into a net loss of $1.6 billion.** Over three years, from the costs before opening to the write-off, Canada lost Target about $5.1 billion after tax. That is close to two years of the profit its American stores made at the time.
 
-On the day of the announcement Target's shares closed 1.8% higher, while the S&P 500 fell. By the end of 2014 they had already won back the whole fall since the opening, as investors expected the new chief executive to stop the losses one way or another. The write-off was large, even for a company of Target's size, but the money had already been spent. For shareholders the exit meant that the yearly losses in Canada would stop.
+By the end of 2014, before the announcement, Target's shares had already won back their whole fall since the first stores opened, as investors expected the new chief executive to stop the losses one way or another. On the day of the announcement they closed 1.8% higher, while the S&P 500 fell. The write-off was large, even for a company of Target's size, but the money had already been spent. For shareholders the exit meant that the yearly losses in Canada would stop.
 
 ## What Was Left Was the American Business
 
@@ -106,11 +106,13 @@ revenue_billions = revenue / 1e9
 
 **Target's operating margin was about 6% in the year of the exit and, after two slightly better years, fell to about 5.5% in 2018.** In those years Target cut prices, paid its staff more and spent billions on its stores and its website, while sales hardly grew. The pandemic changed that, as shoppers who stayed close to home bought far more at Target, and in the year to January 2022 its sales passed $100 billion and its margin reached about 8.4%. That did not last: in 2022 Target had to sell off the stock it had built up for that demand at lower prices.
 
-In the year to January 2026 Target sold about $105 billion of goods, at an operating margin of about 4.9% and a net profit of $3.7 billion. At the end of December 2025 its shares were about three quarters above their level of the day before the Zellers deal, against more than five times for the S&P 500, and well under half of their peak of November 2021. Canada explains little of that later path. What it did show early on is how much Target's value depends on running its own stores well.
+In the year to January 2026 Target sold about $105 billion of goods, with an operating margin of about 4.9% and a net profit of $3.7 billion.
+
+At the end of December 2025 its shares were less than twice as high as on the day before the Zellers deal, while the S&P 500 was more than five times as high. They were also well under half of their peak of November 2021. Canada explains little of that later path. What it did show early on is how much Target's value depends on running its own stores well.
 
 ## Then and Now: Walmart Leaves Brazil
 
-Three years later Walmart made a similar decision about Brazil, where it had been since 1995. On 4 June 2018 it agreed to sell 80% of Walmart Brazil to the private equity firm Advent International and to keep the rest. Walmart warned that the sale would cost it about $4.5 billion, much of it exchange losses on the Brazilian real that had built up in its accounts over the years and would now be booked as a loss.[^brazil] The loss showed up in the next quarter:
+Three years after Target's exit, Walmart made a similar decision about Brazil, where it had been since 1995. On 4 June 2018 it agreed to sell 80% of Walmart Brazil to the private equity firm Advent International and to keep the rest. Walmart warned that the sale would cost it about $4.5 billion. Much of that came from the fall of the Brazilian real, an exchange loss that had built up in its accounts over the years and would now be booked.[^brazil] The loss showed up in the next quarter:
 
 {% capture code_then_now %}
 ```python
@@ -130,9 +132,9 @@ rebased = close.loc["2018-05-31":] / close.loc["2018-05-31"] * 100
 {% endcapture %}
 {% include ft-chart.html id="tgc-then-now" src="/assets/data/article-charts.json" label="Walmart's net income per quarter, 2017 to 2019, and its share price against the S&P 500 in 2018, 31 May 2018 set to 100" code=code_then_now mcp="What was the quarterly net income of Walmart (WMT) from the first quarter of fiscal 2017 to the fourth quarter of fiscal 2019, and the daily closing prices of Walmart and the S&P 500 (^GSPC) from 31 May to 31 December 2018, rebased to 100 on 31 May 2018?" %}
 
-**In the quarter to July 2018 Walmart booked a $4.8 billion loss on the Brazil sale before tax and reported a net loss of $861 million, and on the day it did so its shares rose 9%.**[^wmtq2] That rise came from the American stores, where sales in stores open at least a year grew faster than in any quarter for more than ten years. As with Target, investors looked through a large write-off of money that was already gone, and Walmart made a profit of $1.7 billion or more in each of the next six quarters. At the end of 2018 its shares were 13% above their level before the sale was announced, while the S&P 500 was 7% lower.
+**In the quarter to July 2018 Walmart booked a $4.8 billion loss on the Brazil sale before tax and reported a net loss of $861 million, and on the day it did so its shares rose 9%.**[^wmtq2] That rise came from the American stores, where sales in stores open at least a year grew faster than in any quarter for more than ten years. As with Target, investors looked through a large write-off of money that was already gone, and Walmart made a profit in each of the next six quarters. At the end of 2018 its shares were above their level before the sale was announced, while the S&P 500 had fallen over the same months.
 
-There is one important difference. Target's loss came from stores it had just built and could not run, while much of Walmart's was an old currency loss that had already shown up in its equity and only moved to the income statement. In both cases the write-off on leaving the country was the bill for years of losses, paid once. For a retailer that expands abroad I would watch the foreign segment's operating result from the first year, as Target's own segment reporting showed the size of the problem a year before the exit.
+There is one important difference. Target's loss came from stores it had just built and could not run, while much of Walmart's was an old currency loss. It had already been taken off the company's equity, the shareholders' part of the balance sheet, and now only moved to the income statement. In both cases the write-off on leaving the country was the bill for years of losses, paid once. With a retailer that expands abroad, I would watch the operating profit or loss of the foreign business from the first year. Target reported Canada separately, and those figures showed the size of the problem a year before the exit.
 
 [^zellers]: [Target, "Target Corporation to Acquire Interest in Canadian Real Estate from Zellers Inc., a Subsidiary of Hudson's Bay Company", 13 January 2011](https://corporate.target.com/press/release/2011/01/target-corporation-to-acquire-interest-in-canadian-real-estate-from-zellers-inc-,-a-subsidiary-of-hu){:target="_blank"}
 [^pilot]: [Target, "Target Announces Opening of Three Pilot Stores in Ontario", 4 March 2013](https://corporate.target.com/press/release/2013/03/target-announces-opening-of-three-pilot-stores-in-ontario){:target="_blank"}

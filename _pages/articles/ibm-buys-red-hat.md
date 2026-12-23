@@ -26,11 +26,11 @@ cover:
 
 On Sunday 28 October 2018 IBM said it would buy Red Hat, the largest seller of open-source software to companies, for $190 a share in cash, about $34 billion in total. It was by far the largest deal in IBM's history. Ginni Rometty, IBM's chief executive, did not play it down: "The acquisition of Red Hat is a game-changer. It changes everything about the cloud market."[^announce]
 
-What does a company get for $34 billion, much of it borrowed? IBM got a software business that kept growing, and about half again as much debt as it had before, and its shareholders had to wait four years before the shares stayed above where they were on the Friday before the deal. A deal paid for with debt leaves the buyer less room for years, which is why the balance sheet matters as much here as the strategy. The figures are IBM's yearly accounts from 2008 to 2025 and its share price from October 2018 to the end of 2025.
+What does a company get for $34 billion, much of it borrowed? IBM got a software business that kept growing, and about half again as much debt as it had before. Its shareholders had to wait four years before the shares stayed above where they were on the Friday before the deal. A deal paid for with debt leaves the buyer less room for years, which is why the balance sheet matters as much here as the strategy. The figures are IBM's yearly accounts from 2008 to 2025 and its share price from October 2018 to the end of 2025.
 
 ## Seven Years of Shrinking Sales
 
-IBM had been the largest computer company in the world for most of the twentieth century, and by the 2010s most of its money came from running data centres for other companies, from software and from mainframes. Those businesses were losing ground. Companies moved their computing to Amazon, Microsoft and Google, which rented out servers by the hour, and they needed IBM to run their machines less and less. IBM's sales fell year after year:
+IBM had been the largest computer company in the world for most of the twentieth century, and by the 2010s most of its money came from running data centres for other companies, from software and from mainframes, its large business computers. Those businesses were losing ground. Companies moved their computing to Amazon, Microsoft and Google, which rented out servers by the hour. As they did, they had less and less need for IBM to run their machines. IBM's sales shrank for most of that decade:
 
 {% capture code_revenue %}
 ```python
@@ -71,13 +71,13 @@ total_debt = balance.loc["Total Debt", "2014":"2025"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="rht-debt" src="/assets/data/article-charts.json" label="IBM's goodwill and total debt at the end of each year, 2014 to 2025" code=code_debt mcp="What were the goodwill and total debt of IBM (IBM) at the end of each year from 2014 to 2025?" %}
 
-**IBM's total debt rose by about half in 2019, from $46 billion to $68 billion.** Goodwill rose almost as much. Goodwill is the part of a purchase price that is paid above the value of the assets on the target's balance sheet: what a buyer pays for customers, people and the expectation of growth. Most of the $34 billion was goodwill and other intangible assets, and at the end of 2019 IBM's goodwill alone was close to three times the equity of its shareholders.
+**IBM's total debt rose by about half in 2019, from $46 billion to $68 billion.** Goodwill rose almost as much. Goodwill is the part of a purchase price that is paid above the value of the assets on the target's balance sheet: it is what a buyer pays for customers, people and the expectation of growth. Most of the $34 billion was goodwill and other intangible assets, and at the end of 2019 IBM's goodwill alone was close to three times the shareholders' equity, which is what the company owns minus what it owes.
 
-That is not a problem as long as the business bought keeps earning what was paid for it. If it doesn't, the goodwill has to be written down and the loss goes through the income statement. For IBM it meant that the next years had to bring in the cash to pay down the debt. Next to that, there was little room left for a second large deal.
+That is not a problem as long as the business bought keeps earning what was paid for it. If it doesn't, the goodwill has to be written down and the loss goes through the income statement. For IBM the debt meant that the next years had to bring in the cash to pay it down. Next to that, there was little room left for a second large deal.
 
 ## Kyndryl Left, Software Stayed
 
-Rometty handed over to Arvind Krishna in April 2020, in the first weeks of the pandemic. Krishna had run IBM's cloud and software business and was one of the main architects of the Red Hat deal.[^chair] Six months later he announced that IBM would split off the business that ran other companies' data centres and IT systems, with almost $19 billion of yearly sales, into a separate company.[^newco] It was listed in New York as Kyndryl in November 2021, and IBM's shareholders got one Kyndryl share for every five IBM shares they held.[^kyndryl]
+Rometty handed over to Arvind Krishna in April 2020, in the first weeks of the pandemic. Krishna had run IBM's cloud and software business and was one of the main architects of the Red Hat deal.[^chair] Six months later he announced that IBM would move the business that ran other companies' data centres and IT systems into a separate company. That business had almost $19 billion of yearly sales.[^newco] It was listed in New York as Kyndryl in November 2021, and IBM's shareholders got one Kyndryl share for every five IBM shares they held.[^kyndryl]
 
 The IBM that was left was smaller and made far more of its money on software. Gross margin, the share of revenue left after the direct cost of what was sold, shows the difference, because software costs little to deliver once it is written:
 
@@ -96,9 +96,9 @@ gross_margin = income.loc["Gross Profit", "2008":"2025"] / income.loc["Revenue",
 {% endcapture %}
 {% include ft-chart.html id="rht-margin" src="/assets/data/article-charts.json" label="IBM's gross margin, 2008 to 2025" code=code_margin mcp="What was the gross profit margin of IBM (IBM) in each year from 2008 to 2025?" %}
 
-**Leaving Kyndryl out of the accounts lifted IBM's gross margin from about 46% in 2018 to 55% in 2019.** Most of that jump is the low-margin data centre work dropping out, and only a small part is Red Hat. From there the margin kept rising slowly, as software, with Red Hat as its fastest-growing part, became a larger share of sales.
+**Leaving Kyndryl out of the accounts lifted IBM's gross margin from about 46% in 2018 to 55% in 2019.** Most of that jump is the low-margin data centre work dropping out, and only a small part is Red Hat. From there the margin rose slowly, apart from a dip in 2021 and 2022, as software, with Red Hat as its fastest-growing part, became a larger share of sales.
 
-In 2025 IBM sold about $68 billion of goods and services, at a gross margin of 58%. Software made up about 44% of its revenue, more than consulting and more than the infrastructure business with the mainframes. That is still less than IBM sold in 2018, when Kyndryl was part of it, but the sales came at much higher margins.
+In 2025 IBM sold about $68 billion of goods and services, at a gross margin of 58%. That is still less than IBM sold in 2018, when Kyndryl was part of it, but the sales came at much higher margins. Software made up about 44% of revenue, more than consulting and more than the infrastructure business with the mainframes.
 
 ## Investors Took Four Years to Come Round
 
@@ -120,13 +120,13 @@ to_2021 = rebased.loc[:"2021-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="rht-price" src="/assets/data/article-charts.json" label="Share price of IBM against the S&P 500, 26 October 2018 set to 100, 2018 to 2021 and 2018 to 2025" code=code_price mcp="What were the daily closing prices of IBM (IBM) and the S&P 500 (^GSPC) from 26 October 2018 to 31 December 2025, rebased to 100 on 26 October 2018?" %}
 
-IBM's shares fell 4% on the Monday after the announcement and another 3.5% on the Tuesday. They recovered by the time the deal closed, but then went sideways for three years, while the S&P 500 rose by about three quarters. In the first weeks of the pandemic they were a quarter below their level before the deal. **IBM's shares closed below their level of the Friday before the deal for the last time in October 2022, four years after it.**
+IBM's shares fell 4% on the Monday after the announcement and another 3.5% on the Tuesday. They recovered by the time the deal closed, but then went sideways. Three years after the announcement, in late 2021, they were about where they had started, while the S&P 500 had risen by about three quarters. In the first weeks of the pandemic they were a quarter below their level before the deal. **IBM's shares closed below their level of the Friday before the deal for the last time in October 2022, four years after it.**
 
-From there they rose much faster. At the end of December 2025 IBM's shares were about two and a half times their level before the deal, close to the S&P 500 over the same seven years. These prices leave out the dividend, which mattered for IBM: it paid out close to $6 billion a year and never cut it. The share price shows the timing, not the cause, but the rise came once the smaller IBM was growing again and its software sales were rising, and it is hard to separate Red Hat from that.
+From there they rose much faster. At the end of December 2025 IBM's shares were about two and a half times their level before the deal, close to the S&P 500 over the same seven years. These prices leave out the dividend, which mattered for IBM: it paid out close to $6 billion a year and never cut it. The share price shows the timing, not the cause, but the rise came once the smaller IBM was growing again and its software sales were rising, and it is hard to say how much of that was Red Hat.
 
 ## Then and Now: Broadcom Buys VMware
 
-Four years later another large technology company paid for software with borrowed money. On 26 May 2022 Broadcom, which made most of its money on chips, agreed to buy VMware, whose software lets companies run many virtual computers on one physical server. It valued VMware at about $61 billion in cash and Broadcom shares, and Broadcom took over $8 billion of VMware's net debt.[^avgo] The deal closed on 22 November 2023, after a year and a half of reviews by regulators around the world.[^avgoclose] Broadcom's balance sheet showed the same jump as IBM's:
+Four years later another large technology company paid for software with borrowed money. On 26 May 2022 Broadcom, which made most of its money on chips, agreed to buy VMware, whose software lets companies run many virtual computers on one physical server. The offer, in cash and Broadcom shares, valued VMware at about $61 billion, and on top of that Broadcom took over $8 billion of VMware's net debt (its debt minus its cash).[^avgo] The deal closed on 22 November 2023, after a year and a half of reviews by regulators around the world.[^avgoclose] Broadcom's balance sheet showed the same jump as IBM's:
 
 {% capture code_then_now %}
 ```python
@@ -149,7 +149,9 @@ operating_income = income.loc["Operating Income", "2019":"2025"] / 1e9
 
 **In the first year with VMware, Broadcom's goodwill more than doubled, to about $98 billion, and its debt rose by about $28 billion.** Broadcom moved faster than IBM had. It cut VMware's costs hard and moved its customers to subscriptions, and in the year to November 2025 its operating profit was about $25 billion, half as much again as in the year before the deal, helped also by the chips it sold for AI data centres. Its net debt fell by about $9 billion in that second year.
 
-The two deals had the same shape: a hardware company that bought a software company to change what it was, paid for much of it with debt, and booked most of the price as goodwill. For such a deal I would watch net debt against the yearly profit before interest, tax, depreciation and amortisation (EBITDA) in the years after. Broadcom's went from about 2.4 times in its first year with VMware to 1.4 times a year later. IBM paid down part of its debt by 2022, and Kyndryl took some with it, but by the end of 2025 its debt was back at the level of 2019, after new purchases such as HashiCorp.
+The two deals had the same shape. In each, a company known for its hardware bought a software company to change what it was, paid for much of it with debt and booked most of the price as goodwill.
+
+After such a deal I would watch net debt against EBITDA, the yearly profit before interest, tax, depreciation and amortisation. It shows roughly how many years of that profit it would take to pay off the debt. For Broadcom it went from about 2.4 in the first year with VMware to 1.4 a year later. IBM paid down part of its debt by 2022, and Kyndryl took some with it, but by the end of 2025 its debt was back at the level of 2019, after new purchases such as HashiCorp.
 
 [^announce]: [IBM and Red Hat, "IBM to Acquire Red Hat, Completely Changing the Cloud Landscape and Becoming World's #1 Hybrid Cloud Provider", 28 October 2018](https://www.redhat.com/en/about/press-releases/ibm-acquire-red-hat-completely-changing-cloud-landscape-and-becoming-worlds-1-hybrid-cloud-provider){:target="_blank"}
 [^close]: [IBM and Red Hat, "IBM Closes Landmark Acquisition of Red Hat for $34 Billion; Defines Open, Hybrid Cloud Future", 9 July 2019](https://www.redhat.com/en/about/press-releases/ibm-closes-landmark-acquisition-red-hat-34-billion-defines-open-hybrid-cloud-future){:target="_blank"}
