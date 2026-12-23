@@ -4619,6 +4619,29 @@ body.article-document {
   font-weight: 600;
 }
 
+.article-start {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 8px 10px;
+}
+
+.sidebar .article-start__btn {
+  flex: 1;
+  padding: 7px 0;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+  color: var(--text-primary) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background 0.2s ease;
+
+  i { margin-right: 4px; color: var(--accent-color); }
+  &:hover { border-color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 22%, transparent); }
+}
+
 // the sidebar sections are <details>: always open on desktop, collapsed
 // by default on phones and tablets where the sidebar sits above the article
 .article-side + .article-side {
