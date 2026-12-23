@@ -64,7 +64,7 @@ up_to_2025 = (recent["Switzerland"] / recent["Euro Area"]).dropna().loc["2011-01
 {% endcapture %}
 {% include ft-chart.html id="chf-floor" src="/assets/data/article-charts.json" label="Swiss francs per euro from 2011 to 2016, in January 2015 and from 2011 to 2025" code=code_floor mcp="What was the daily exchange rate of the Swiss franc and of the euro against the US dollar in the BIS data from 3 January 2011 to 31 December 2025, and how many Swiss francs did one euro cost on each day when the first is divided by the second?" %}
 
-**On Thursday 15 January 2015 the bank gave up the minimum, and by the daily fixing the franc had gained about a sixth against the euro.**
+**On Thursday 15 January 2015 the bank gave up the minimum, and going by the one rate recorded for that day, the franc had gained about a sixth against the euro.**
 
 Until that morning the promise had looked safe because of what the bank was defending. A central bank that keeps its currency strong, as Mexico did in the [peso crisis of 1994](/articles/tequila-crisis-1994), pays with dollars it can run out of. Switzerland was keeping its currency weak, and it paid for the euros it bought with francs, which it creates itself.
 
@@ -74,7 +74,7 @@ By December 2025 the franc had gone further still. At the end of that month a eu
 
 ## Nobody Was Ready for That Morning
 
-A month before the exit there was no hint of it. In December 2014 the bank introduced a negative interest rate on the money banks kept with it, and in the same statement promised to enforce the minimum rate "with the utmost determination".[^snb2014] Investors took it at its word. Researchers who later studied the prices of options on the exchange rate concluded that "the markets did not anticipate the discontinuation of the policy".[^options] On the day itself the franc made a move it had never come close to before:
+A month before the exit there was no hint of it. In December 2014 the bank introduced a negative interest rate on the money banks kept with it, so that banks would have to pay to leave part of it there, and in the same statement promised to enforce the minimum rate "with the utmost determination".[^snb2014] Investors took it at its word. Researchers who later studied the prices of options, contracts that investors use to bet on or insure against a move in the exchange rate, concluded that "the markets did not anticipate the discontinuation of the policy".[^options] On the day itself the franc made a move it had never come close to before:
 
 {% capture code_move %}
 ```python
@@ -123,9 +123,9 @@ against_the_dollar = against_the_dollar.loc["2015-01-15"]
 
 **Measured against the calm year before it, the move was so large that a risk model would have called it all but impossible.**
 
-Volatility, the usual size of a day's move, is how banks and funds judge how much a position can lose. Under the floor the franc barely moved, so a model that looked back one year saw an almost riskless currency. The rise of that Thursday was about five times the largest daily rise of the franc since the euro began in 1999.
+Banks and funds use volatility, the usual size of a day's move, to judge how much a position can lose. Under the floor the franc barely moved, so a model that looked back one year saw an almost riskless currency. The rise of that Thursday was about five times the largest daily rise of the franc since the euro began in 1999.
 
-Before the floor the franc had been an ordinary, fairly lively currency, and against that history the move looks far less extreme, although it was still far outside the franc's normal range.
+Before the floor the franc had been an ordinary, fairly lively currency, and measured against those livelier years the move looks far less extreme, although it was still far outside the franc's normal range.
 
 ## The Euro Was Dragging the Franc Down
 
@@ -163,13 +163,13 @@ indexed = in_dollars / in_dollars.loc["2014-05-08"] * 100
 
 **Under the floor Switzerland's reserves grew by about two thirds, to more than half a trillion dollars.**
 
-In 2013 and much of 2014 the line defended itself and the reserves hardly changed. Then the euro started to fall against the dollar, by about 15% between the spring of 2014 and January 2015, while the European Central Bank prepared to buy government bonds. It announced that programme a week after the Swiss exit. A franc tied to the euro fell with it, and the bank said so on the day it let go: "The euro has depreciated considerably against the US dollar and this, in turn, has caused the Swiss franc to weaken against the US dollar."[^snb2015]
+In 2013 and much of 2014 the line defended itself and the reserves hardly changed. Then the euro started to fall against the dollar, by about 15% between the spring of 2014 and January 2015, while the European Central Bank prepared to buy government bonds, a programme it announced a week after the Swiss exit. Because the franc was tied to the euro, it fell too, and the Swiss bank said so on the day it let go: "The euro has depreciated considerably against the US dollar and this, in turn, has caused the Swiss franc to weaken against the US dollar."[^snb2015]
 
-Its chairman, Thomas Jordan, gave the other half of the reason three months later. The minimum rate "could only be enforced through permanent currency interventions of rapidly increasing magnitude".[^jordan] Next to that, a promise to hold a currency down has no natural end, and announcing a date for the end in advance would only have invited more buying. My reading is that the bank weighed a loss on the reserves it had against a larger loss after another year of buying. The data can only show the size of the first.
+Its chairman, Thomas Jordan, gave the other half of the reason three months later. The minimum rate "could only be enforced through permanent currency interventions of rapidly increasing magnitude".[^jordan] Next to that, a promise to hold a currency down has no natural end, and announcing a date for the end in advance would only have invited more buying. My reading is that the bank weighed a loss on the reserves it had against a larger loss after another year of buying. The data can only show the size of the first of those losses.
 
 ## Holding Francs Started to Cost Money
 
-With the floor gone, the bank used the one tool it had left to make francs less attractive. On the morning of the exit it pushed its negative rate deeper, to -0.75%, before the first cut had been charged for a single day:
+With the floor gone, the bank turned to its other tool to make francs less attractive. On the morning of the exit it pushed its negative rate deeper, to -0.75%, before the first cut had been charged for a single day:
 
 {% capture code_rate %}
 ```python
@@ -231,13 +231,13 @@ shares = shares.loc["2014-01":"2016-12"] / shares.loc["2014-12"] * 100
 
 **Prices in the shops fell for more than a year and a half, the very thing the floor had been meant to prevent.**
 
-It was a mild version of it, though. The economy shrank for one quarter, early in 2015, and grew again after that, so there was no recession. Share prices fell with the news but were back above their level of December 2014 within two months.
+The fall in prices was mild, though. The economy shrank for one quarter, early in 2015, and was growing again the quarter after, so there was no recession. Share prices fell with the news but were back above their level of December 2014 within two months.
 
-The clearest loss was the central bank's own. Its reserves are in euros, dollars and other currencies and its accounts are in francs, so a stronger franc lowered their value at once, and the bank reported a loss of about 23 billion francs for 2015.[^snbloss] Its accounts also show that the buying did not stop with the floor. The bank held more foreign currency at the end of 2015 than a year before, and on the day of the exit it had said it would "remain active in the foreign exchange market".[^snb2015] It dropped the promise of a fixed rate and kept the interventions.
+The clearest loss was the central bank's own. Its reserves are in euros, dollars and other currencies and its accounts are in francs, so a stronger franc lowered their value at once, and the bank reported a loss of about 23 billion francs for 2015.[^snbloss] Its accounts also show that the buying did not stop with the floor. The bank held more foreign currency at the end of 2015 than a year before, and on the day of the exit it had said it would "remain active in the foreign exchange market".[^snb2015] It dropped the promise of a minimum rate and kept intervening.
 
 ## Then and Now: Prague Gave Its Exit a Date
 
-Two years later another central bank ended the same kind of floor. In November 2013 the Czech National Bank promised to keep the koruna weaker than 27 per euro. The floor needed no support until the summer of 2015 and a great deal after it: "By March 2017, the interventions had totalled EUR 75 billion."[^cnb] Its exit went very differently:
+Two years later another central bank ended the same kind of floor. In November 2013 the Czech National Bank promised to keep the koruna weaker than 27 per euro, so that a euro would cost at least 27 koruna. The floor needed no support until the summer of 2015 and a great deal of it after that: "By March 2017, the interventions had totalled EUR 75 billion."[^cnb] Its exit went very differently:
 
 {% capture code_then_now %}
 ```python
@@ -272,7 +272,7 @@ reserves = reserves.loc["2012":"2018"]
 
 The Czech bank had told the market what to expect. It used what it calls a "hard commitment", a date before which the floor would not end, and moved that date several times. When the last one had passed, an exit was the expected next step, and the koruna rose slowly over the rest of the year. The Swiss bank had no such date, and I don't see how it could have had one, since the Czech interventions also "grew in size as the exit neared".[^cnb] The koruna was a smaller target as well, while the franc is bought in every crisis whatever the Swiss economy does. That is my reading of two cases, and two cases can't settle it.
 
-For a currency that a central bank holds down I would therefore watch three things. The first is the reserves in months of imports, which show what the promise has cost. The second is the anchor currency against the dollar, because a floor against a falling currency weakens the pegged one against everything else. The last is the volatility of the exchange rate from before the peg, which is a better guide to the size of the move on the day it ends than anything measured while it holds.
+For a currency that a central bank holds down I would therefore watch three things. The first is the reserves in months of imports, which show what the promise has cost. The second is how the currency it is tied to moves against the dollar, because a floor against a falling currency drags the tied one down against other currencies too. The last is the volatility of the exchange rate from before the peg, which is a better guide to the size of the move on the day it ends than anything measured while it holds.
 
 [^snb2011]: [Swiss National Bank, press release of 6 September 2011](https://www.snb.ch/en/publications/communication/press-releases/2011/pre_20110906){:target="_blank"}
 [^snb2014]: [Swiss National Bank, press release of 18 December 2014](https://www.snb.ch/en/publications/communication/press-releases/2014/pre_20141218){:target="_blank"}

@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In January 1871 the United States was six years past the end of its Civil War, and most of the shares traded in New York were those of railroads. Over the century and a half that followed, that market in New York grew into the largest stock market in the world.
+In January 1871 the United States was six years past the end of its Civil War, and most of the shares traded in New York were those of railroads. Over the century and a half that followed, that market grew into the largest stock market in the world.
 
-What did someone get who put a dollar into American shares at the start and never took it out, and what was it like to hold on along the way? Robert Shiller of Yale keeps a monthly record of the US stock market back to 1871, with prices, dividends, profits and consumer prices, and I follow it here to December 2024.
+What happened to someone who put a dollar into American shares at the start and never took it out, and what was it like to hold on along the way? Robert Shiller of Yale keeps a monthly record of the US stock market back to 1871, with prices, dividends, profits and consumer prices, and I follow it here to December 2024.
 
 ## A Dollar Put Away in 1871
 
-The price of the index leaves out two things that matter for an investor. Prices in the shops rose a great deal over these years, so what counts is buying power, and companies paid out part of their profits as dividends, which could be put back into shares. What one dollar of January 1871 became after consumer prices, with dividends reinvested and without:
+The price of the index leaves out two things that matter to an investor. Prices in the shops rose a great deal over these years, so what counts is buying power. Companies also paid out part of their profits as dividends, which could be put back into shares. What one dollar of January 1871 became after inflation, with dividends reinvested and without:
 
 {% capture code_dollar %}
 ```python
@@ -115,11 +115,11 @@ after_1950 = {column: per_year(column, "1949-12", "2024-12") for column in ["Rea
 
 For most of the first eighty years a share paid out about a twentieth of its price every year. Profits per share grew more slowly than many would guess, about 2% a year after inflation. Next to that, what investors paid for those profits rose over the whole period, but slowly enough to be the smallest of the three parts. Over a stretch of twenty years, though, it was often the part that decided the outcome.
 
-From the 1950s the dividend yield fell, and between 1990 and 2024 it was less than half of what it had been before 1950. Companies kept handing cash back to their shareholders. From the 1980s they did more of it by buying back their own shares, which lifts the price instead of paying a dividend. The data shows the shift from dividend to price, and that buybacks explain it is my reading.
+From the 1950s the dividend yield, the dividend as a share of the price, fell. Between 1990 and 2024 it was less than half of what it had been before 1950. Companies kept handing cash back to their shareholders. From the 1980s they did more of it by buying back their own shares, which lifts the price instead of paying a dividend. The data shows the shift from dividends to price. That buybacks explain it is my reading.
 
 ## Years Under Water
 
-At about 7% a year, buying power doubles roughly every ten years, but investors did not get it in a straight line. A drawdown, how far shares stand below their highest earlier level, shows how deep the falls went and how long it took to get back, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices). Shares after inflation against their highest earlier level, with dividends reinvested and on price alone:
+At about 7% a year, buying power doubles roughly every ten years, but investors did not get it in a straight line. A drawdown is how far shares stand below their highest earlier level. It shows how deep the falls went and how long it took to get back, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices). Shares after inflation against their highest earlier level, with dividends reinvested and on price alone:
 
 {% capture code_below %}
 ```python
@@ -173,7 +173,7 @@ The wait that started in 1973 had a different cause. That autumn Arab oil produc
 
 ## What Twenty Years of Saving Gave
 
-For someone saving for a pension the question is what a stretch of twenty years delivered, and the data has one ending in every month from 1891. The return per year after inflation over the 20 years to each month, and over 10 and 30 years:
+For someone saving for a pension the question is what a stretch of twenty years delivered, and the data has one such stretch ending in every month from 1891. The return per year after inflation over the 20 years to each month, and over 10 and 30 years:
 
 {% capture code_rolling %}
 ```python
@@ -204,7 +204,7 @@ dollar_after_20_years = [(1 + rate) ** 20 for rate in (rolling[20].min(), rollin
 
 **Twenty years in shares usually came close to the long-run average, and the worst stretches gave almost nothing.**
 
-The worst 20 years ended in 1921. They took in the First World War, during and just after which consumer prices roughly doubled, and a dollar put in at the start was worth a little less at the end. The best 20 years ended in the spring of 2000, at the top of the internet bubble, and turned a dollar into almost thirteen. Something close to the worst happened again in the 20 years to 1982, which ran through the inflation of the 1970s and gave next to nothing.
+The worst 20 years ended in 1921. They included the First World War. Consumer prices roughly doubled during the war and just after it, and a dollar put in at the start was worth a little less at the end. The best 20 years ended in the spring of 2000, at the top of the internet bubble, and turned a dollar into almost thirteen. Something close to the worst happened again in the 20 years to 1982, which ran through the inflation of the 1970s and gave next to nothing.
 
 Only one of all these stretches ended with a loss, which sounds more reassuring than it is. Stretches that end a month apart share almost all of their months, so the data holds only seven or eight truly separate ones.
 
@@ -246,15 +246,15 @@ correlation = pairs["CAPE"].corr(pairs["Next 20 years"])
 
 **Investors who started when shares were cheap earned more than twice as much a year over the next 20 years as those who started when they were dear.**
 
-The two tabs are close to mirror images. Shares were cheapest at the end of 1920, after the slump that followed the war, and the twenty years after that were good ones. They were dearest at the end of 1999. Three years before that, the chairman of the Federal Reserve, Alan Greenspan, had asked in a speech how anyone could know when "irrational exuberance has unduly escalated asset values".[^greenspan] Shares kept rising for three more years.
+The two tabs are close to mirror images: where the ratio was low, the return that followed was usually high. Shares were cheapest at the end of 1920, after the slump that followed the war, and the twenty years after that were good ones. They were dearest at the end of 1999. Three years before that, the chairman of the Federal Reserve, Alan Greenspan, had asked in a speech how anyone could know when "irrational exuberance has unduly escalated asset values".[^greenspan] Shares kept rising for three more years.
 
-CAPE is a poor tool for timing all the same. Even from the dearest starting points most 20-year stretches still made money, and CAPE was above its long-run average almost without a break from 1990 to 2024, without a long loss following each time.
+CAPE is a poor tool for timing all the same. Even from the dearest starting points most 20-year stretches still made money, and CAPE was above its long-run average almost without a break from 1990 to 2024. A long loss did not follow every time.
 
-The whole record deserves some care as well. The United States came out of the twentieth century as the largest stock market in the world, and markets that were closed or wiped out by war and revolution have no series like this one.[^dimson] A long-run return taken from the US is a figure from a market that did well, and it may be too high as an expectation for another country or another century.
+The whole record deserves some care as well. The United States came out of the twentieth century with the largest stock market in the world, and markets that were closed or wiped out by war and revolution have no series like this one.[^dimson] A long-run return taken from the US is a figure from a market that did well, and it may be too high as an expectation for another country or another century.
 
 ## Then and Now: The Record of 1999 Gave Half the Average
 
-The dearest start in the data, the end of 1999, has its twenty years behind it. Shares after inflation with dividends reinvested in the 20 years after their highs of 1929, 1973 and 2000:
+The dearest start in the data, the end of 1999, has a full twenty years behind it. Shares after inflation with dividends reinvested in the 20 years after their highs of 1929, 1973 and 2000:
 
 {% capture code_then_now %}
 ```python
