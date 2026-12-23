@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 2025 all American companies together were worth about three times the country's GDP. In December 2001 Warren Buffett wrote in [Fortune](https://fortune.com/2001/12/10/warren-buffett-stock-market/){:target="_blank"} that investors are 'playing with fire' when that ratio approaches 200%.
+At the end of 2025 all American companies together were worth about three times the country's GDP. In December 2001 Warren Buffett wrote in [Fortune](https://fortune.com/2001/12/10/warren-buffett-stock-market/){:target="_blank"} that investors are 'playing with fire' when that ratio approaches 200%, or twice GDP.
 
 Does the Buffett indicator work? It does tell expensive markets from cheap ones, and a high ratio has on average been followed by lower returns. The fixed levels that Buffett gave with it did not hold up. From 1990 to 2015, anyone who used the ratio to forecast the next ten years would have been too pessimistic in every quarter.
 
-This matters because the ratio is mostly quoted as a level, and a level only says something when you know what is normal. I use American data from the end of 1951 to the end of 2025 and share returns of sixteen countries up to 2020. The test is about returns over ten years, so it says very little about the next year.
+This matters because the ratio is mostly quoted as a level, and a level only says something when you know what is normal. I use American data from the end of 1951 to the end of 2025 and returns on shares in sixteen countries up to 2020. The test is about returns over ten years, so it says very little about the next year.
 
 ## The Ratio Rose Far Above Both of Buffett's Levels
 
-Buffett called the market value of all listed securities as a percentage of national output 'probably the best single measure of where valuations stand at any given moment'. His reasoning is that shares can't grow faster than the economy forever. If they do, the line has to 'go straight off the top of the chart'.
+Buffett called this ratio, the market value of all listed securities as a percentage of national output, 'probably the best single measure of where valuations stand at any given moment'. His reasoning is that shares can't grow faster than the economy forever. If they do, the line has to 'go straight off the top of the chart'.
 
-He also gave two levels. Buying shares 'is likely to work very well for you' when the ratio falls to 70% or 80%, and near 200% it gets dangerous. From its low point in 1982 the ratio rose far above both:
+He also gave two levels. When the ratio falls to 70% or 80%, he wrote, buying shares 'is likely to work very well for you', while near 200% it gets dangerous. From its low point in 1982 the ratio rose far above both:
 
 {% capture code_ratio %}
 ```python
@@ -60,13 +60,13 @@ last_below_80 = ratio[ratio < 0.8].index[-1]
 {% endcapture %}
 {% include ft-chart.html id="bi-ratio" src="/assets/data/article-charts.json" label="Market value of US corporations as a share of GDP, 1951 to 2025" code=code_ratio mcp="What was the stock market capitalization to GDP ratio of the United States per quarter in the second quarter of 1982, the first quarter of 2000, the first quarter of 2009 and the fourth quarter of 2025, for all corporations and for listed companies only?" %}
 
-**The ratio went from about a third of GDP in 1982 to about three times GDP at the end of 2025.** This series includes companies that aren't listed, because the Federal Reserve only shows the listed ones separately from 1996. Listed companies alone were also well above Buffett's 200%.
+**The ratio went from about a third of GDP in 1982 to about three times GDP at the end of 2025.** This series includes companies that aren't listed, because the Federal Reserve only shows the listed ones separately from 1996. At the end of 2025 listed companies alone were also well above Buffett's 200%.
 
-The ratio has not been below 80% since the end of 1994. Even in early 2009, after one of the largest falls in share prices since the Great Depression, it only came close.
+The ratio has not been below 80% since the end of 1994. Even in early 2009, after one of the largest falls in share prices since the Great Depression, it only came close to that level.
 
 ## Low Readings Came Before Good Decades Until 2001
 
-So what happened to people who bought at these levels? For every quarter I take what American shares returned over the next ten years, with dividends and after inflation. Up to 2001 the difference between cheap and expensive starts was large:
+So what happened to people who bought when the ratio was low or high? For every quarter I take what American shares returned over the next ten years, with dividends and after inflation. Up to 2001 the difference between cheap and expensive starts was large:
 
 {% capture code_returns %}
 ```python
@@ -95,13 +95,13 @@ from_2002 = next_ten_years.loc["2002Q1":].groupby(start < 0.8).mean()
 {% endcapture %}
 {% include ft-chart.html id="bi-returns" src="/assets/data/article-charts.json" label="Return on US shares in the ten years after each level of market value to GDP" code=code_returns mcp="Using the quarterly stock market capitalization to GDP ratio of the United States and the real total return price in Robert Shiller's US stock market data, what were the ratio and the index in June 1982, March 2000, March 2009 and December 2015, and what was the index ten years after each?" %}
 
-**For starts up to 2001, shares returned about 9% a year after the ratio was below 80% and close to nothing after a higher one.** Most of those decades had already ended when Buffett wrote his article, so his advice was a fair summary of the fifty years before it.
+**For purchases up to 2001, shares returned about 9% a year over the next ten years when the ratio started below 80%, and close to nothing when it started higher.** Most of those decades had already ended when Buffett wrote his article, so his advice was a fair summary of the fifty years before it.
 
-After 2001 the ratio never came below 80%, and still the starts from 2002 to 2015 returned about 8% a year, almost as much as the cheap starts before. Someone who waited for Buffett's buy level after his article would have waited in vain, unless they counted listed companies only, which were briefly below 80% around the turn of 2009. Those who simply stayed in earned about 7% a year after inflation up to the end of 2025.
+After 2001 the ratio never came below 80%. Yet shares bought from 2002 to 2015 returned about 8% a year over the next ten years, almost as much as the cheap purchases before. Someone who waited for Buffett's buy level after his article would have waited in vain. The only exception is listed companies taken on their own, which were briefly below 80% around the turn of 2009. Those who simply stayed in earned about 7% a year after inflation up to the end of 2025.
 
 ## From 1990 Every Forecast Was Too Low
 
-Sorting past returns is easy when you know how they ended. A fairer test is what the ratio would have told you at the time. For each quarter I take the link between the ratio and the next ten years, using only the decades that had already ended by then, and turn it into a forecast:
+Sorting past returns is easy when you know how they ended. A fairer test is what the ratio would have told you at the time. For each quarter I take only the ten-year periods that had already ended by then, see how the ratio and the return that followed were linked, and turn that link into a forecast:
 
 {% capture code_forecast %}
 ```python
@@ -141,9 +141,9 @@ average_miss = misses.loc["1990Q1":].mean()
 {% endcapture %}
 {% include ft-chart.html id="bi-forecast" src="/assets/data/article-charts.json" label="Forecast of the ten-year return on US shares with market value to GDP and the return that followed, 1971 to 2015" code=code_forecast mcp="What were the quarterly stock market capitalization to GDP ratio of the United States and CAPE in Robert Shiller's US stock market data in December 1989, December 1999, December 2010 and December 2015, and how did the real total return price change in the ten years after each?" %}
 
-**From 1990 to 2015 the forecast was too low in every quarter, on average by about 8 percentage points a year.** At the end of 2010, for example, it said shares would lose a little each year, and they returned about 12% a year. Simply assuming the average return of all earlier decades would have been a better guess.
+**From 1990 to 2015 the forecast was too low in every quarter, on average by about 8 percentage points a year.** At the end of 2010, for example, it said shares would lose a little each year, and they went on to return about 12% a year over the next ten years. Simply assuming the average return of all earlier decades would have been a better guess.
 
-CAPE, the share price divided by ten years of average earnings, had the same problem, but to a lesser extent. [The test of CAPE as a forecast](/articles/cape-ratio-predictive-power) goes further into that. A high reading still wasn't harmless: the forecast made at the end of 1999 was a heavy loss, and shares did lose money in the decade after it. So the ratio saw the danger, but it overstated it.
+CAPE, the share price divided by the average earnings of the past ten years, had the same problem, but to a lesser extent. [The test of CAPE as a forecast](/articles/cape-ratio-predictive-power) goes further into that. A high reading still wasn't harmless: the forecast made at the end of 1999 pointed to a heavy loss, and shares did lose money over the decade that followed. So the ratio saw the danger, but it overstated it.
 
 ## Profits Took a Larger Share of the Economy
 
@@ -178,9 +178,9 @@ from_profits = np.log(profit_share["2025Q4"] / profit_share["1982Q2"]) / np.log(
 
 **Profits after tax took about 6% of the economy on average up to 2001 and about 11% at the end of 2025.** In the same article Buffett wrote that this share normally stays between 4% and 6.5% and rarely goes above it. Since 2009 it has been above that in every quarter.
 
-The price of profits still did more of the work. At the end of 2025 investors paid about 27 times profits, more than twice the average up to 2001, and that explains about two thirds of the rise in the ratio. The higher profit share explains the other third.
+Still, the price of profits did more of the work. At the end of 2025 investors paid about 27 times profits, more than twice the average up to 2001, and that explains about two thirds of the rise in the ratio since 1982. The higher profit share explains the other third.
 
-Part of those profits isn't earned in the American economy. What Apple earns in Europe counts in its market value and in the profits of the national accounts, but not in American GDP. Dmitry Kuvshinov and Kaspar Zimmermann found a similar shift in [seventeen countries](https://ideas.repec.org/a/eee/jfinec/v145y2022i2p527-552.html){:target="_blank"}, with market values that grew in line with GDP until the 1980s and much faster after. They see the growing share of profits that goes to listed companies as the main driver.
+Some of those profits are earned outside the American economy. What Apple earns in Europe counts in its market value and in the profits of the national accounts, but not in American GDP. Dmitry Kuvshinov and Kaspar Zimmermann found a similar shift in [seventeen countries](https://ideas.repec.org/a/eee/jfinec/v145y2022i2p527-552.html){:target="_blank"}, where market values grew in line with GDP until the 1980s and much faster after. They see the growing share of profits that goes to listed companies as the main driver.
 
 ## Only a Country's Own Past Tells Cheap From Expensive
 
@@ -222,13 +222,13 @@ per_country = data.groupby([country, data["Relative"] < 1])["Return"].mean().uns
 {% endcapture %}
 {% include ft-chart.html id="bi-countries" src="/assets/data/article-charts.json" label="Stock market value as a share of GDP in eleven countries, and ten-year returns below and above each country's own average" code=code_countries mcp="What was the yearly stock market capitalization to GDP ratio of Switzerland, the United States, Japan, Germany and Brazil at the end of 2025, and using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real equity return of those that are in it in 2010 and 2020?" %}
 
-Switzerland's companies were worth more than twice its GDP and Germany's a bit more than half, but Swiss shares weren't four times as expensive. Switzerland has companies such as Nestlé and Roche, which sell nearly everything abroad, while a large part of German business is in family companies without a listing.
+At the end of 2025 Switzerland's listed companies were worth more than twice its GDP and Germany's a bit more than half, but that doesn't make Swiss shares four times as expensive. Switzerland has companies such as Nestlé and Roche, which sell nearly everything abroad, while a large part of German business is in family companies without a listing.
 
-**Between countries the level says next to nothing, but within a country it does.** In all sixteen countries shares returned more in the ten years after the ratio was below that country's own average than after it was above it. That gap is partly built in, because the average was only known afterwards. It does support the basic idea that paying less for the same economy goes together with a higher return.
+**Comparing the level between countries says next to nothing, but comparing it with a country's own past does say something.** In all sixteen countries shares returned more in the ten years after the ratio was below that country's own average than after it was above it. That gap is partly built in, because the average was only known afterwards. Even so, it supports the basic idea that paying less for the same economy goes together with a higher return.
 
 ## Against Its Own Past, the Ratio Told Better Decades From Worse
 
-That gives a simple repair for the United States as well. Instead of a fixed level, I compare the ratio with its own average of the past twenty years, which anyone could calculate at the time:
+The same idea gives a simple repair for the United States. Instead of a fixed level, I compare the ratio with its own average of the past twenty years, which anyone could calculate at the time:
 
 {% capture code_own %}
 ```python
@@ -260,19 +260,19 @@ returns_15 = next_ten_years.loc[relative_15.index[0]:].groupby(relative_15 < 1).
 {% endcapture %}
 {% include ft-chart.html id="bi-own" src="/assets/data/article-charts.json" label="US market value to GDP against its average of the past twenty years, and ten-year returns below and above it" code=code_own mcp="What was the average quarterly stock market capitalization to GDP ratio of the United States over 1989 to 2008 and over 2006 to 2025, and what was the ratio at the end of 2008 and of 2025?" %}
 
-**Below its own 20-year average the ratio was followed by about 10% a year, and above it by about 6%.** That order held both before and after 2001, which the fixed level of 80% couldn't show. With a shorter window of fifteen years the gap gets smaller, so the choice of window matters.
+**When the ratio was below its own 20-year average, shares returned about 10% a year over the next ten years, and when it was above, about 6%.** Below did better than above both before and after 2001. The fixed level of 80% couldn't show that, since the ratio never fell below it after 2001. With a shorter window of fifteen years the gap gets smaller, so the choice of window matters.
 
-A note of caution is due here. All of this comes from one country and only about seven separate ten-year periods, and the few quarters below the average after 2001 all fall in the crisis years from 2008 to 2011, so they are really one event.
+A note of caution is due here. The whole test rests on one country and only about seven separate ten-year periods. Next to that, the few quarters below the average after 2001 all fall in the crisis years from 2008 to 2011, so they are really one event.
 
-A high ratio is also no forecast of a crash. Above its own past it was still followed by a positive return on average, only a lower one.
+A high ratio is also no forecast of a crash. When the ratio was above its own past average, the return that followed was still positive on average, only lower.
 
 ## What This Means for a Return Assumption
 
 For a long-term return assumption I would use the ratio to ask questions and take the number from elsewhere. At the end of 2025 it was about two thirds above its average of the past twenty years, so history says a lower return than usual is more likely. How much lower is exactly what the ratio got wrong for twenty-five years.
 
-The most useful question is which part is high, and at the end of 2025 both were. If profits went back to their old share of the economy at the same price per dollar of profit, the ratio would fall by almost half. Anyone who thinks today's level can last should be able to say why profits stay this high, and anyone who calls it a bubble should say why they would fall.
+The most useful question is which of its two parts is high, and at the end of 2025 both were. If profits went back to their old share of the economy at the same price per dollar of profit, the ratio would fall by almost half. Anyone who thinks today's level can last should be able to say why profits stay this high, and anyone who calls it a bubble should say why they would fall.
 
-I would therefore watch profits as a share of the economy next to the ratio itself. Buffett was right that a market can't grow faster than its economy forever. But it did for more than forty years after 1982, and a limit without a date is hard to use in a plan. How much of the return came from higher valuations is in [the equity risk premium since 1871](/articles/equity-risk-premium-history).
+I would therefore watch profits as a share of the economy next to the ratio itself. Buffett was right that a market can't grow faster than its economy forever. But the market did outgrow the economy for more than forty years after 1982, and a limit without a date is hard to use in a plan. How much of the return came from higher valuations is covered in [the equity risk premium since 1871](/articles/equity-risk-premium-history).
 
 ### Data and method
 
