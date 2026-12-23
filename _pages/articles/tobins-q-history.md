@@ -132,13 +132,13 @@ gap = (rates["Net Investment"] - implied).loc["2002Q1":]
 
 **Up to 2001 companies added about 3.5% to their capital each year, and from 2002 only about 2.3%, even though Q was far higher.** Investment still rises and falls with Q, but since 2002 it has always stayed below what the old link with Q would have given.
 
-Germán Gutiérrez and Thomas Philippon found the same break in the early 2000s in their study ['Investmentless Growth'](https://www.brookings.edu/articles/investment-less-growth-an-empirical-investigation/){:target="_blank"}. They put about a third of it down to intangible assets, such as software and research, and the rest to less competition and to shareholders who would rather see the cash paid out. A company without rivals can stay worth more than its assets cost for a long time, because nobody builds the second factory.
+Germán Gutiérrez and Thomas Philippon found the same break in the early 2000s in their study ['Investmentless Growth'](https://www.brookings.edu/articles/investment-less-growth-an-empirical-investigation/){:target="_blank"}. They put about a third of it down to intangible assets, and the rest to less competition and to shareholders who would rather see the cash paid out. A company without rivals can stay worth more than its assets cost for a long time, because nobody builds the second factory.
 
 A note of caution is due here. Total spending, before wear and tear, hardly changed. What went up is the amount that wears out each year, because software ages much faster than a building, so companies have to spend more just to stay where they are.
 
 ## Up to 2001 a Low Q Meant a Good Decade
 
-The textbook claim for investors is that paying a higher price for the same assets means a lower return later, and over long periods most measures of valuation show that. For Q, this is the return on American shares, after inflation and with dividends, in the ten years after a low and a high reading:
+The textbook claim for investors is that paying a higher price for the same assets means a lower return later, and over long periods most measures of valuation show that. The return on American shares, after inflation and with dividends, in the ten years after a low and a high Q:
 
 {% capture code_returns %}
 ```python

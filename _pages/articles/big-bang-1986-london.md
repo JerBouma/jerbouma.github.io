@@ -104,7 +104,7 @@ autumn = autumn / autumn.loc["1987-10-16"] * 100
 
 It was the first real test of the new way of dealing. The Bank of England later found that the exchange stayed open throughout and that the market makers bought what their customers were selling, but also that the market makers' prices were missing for long stretches and that some were "tardy in answering telephones".[^boe1988] Market makers dealt with their own money, and within days the amounts they were willing to trade at their quoted prices had halved compared with the week before. London also fell further than New York in those weeks, and at the end of the year it was about twice as far below its mid-October level as New York was.
 
-The index got back to its record only at the start of 1990, more than two years after setting it. That is how long a [drawdown can last](/articles/risk-exposure-major-indices), meaning the time from a peak until prices are back there, even in a decade that ends well.
+The index got back to its record only at the start of 1990, more than two years after setting it. That is how long a [drawdown can last](/articles/risk-exposure-major-indices), a fall from a peak that lasts until prices are back there, even in a decade that ends well.
 
 ## New York Did Better Without a Big Bang
 
@@ -247,7 +247,7 @@ lowest = nikkei.loc["1996-11-08":"2006-11-08"].agg(["min", "idxmin"])
 
 At its low, in the spring of 2003, it was down nearly two thirds. The two reforms were much alike, but what share prices did after them was very different. London's reform came in the middle of a long rise in profits and a fall in inflation. Tokyo's came seven years after the bursting of Japan's bubble in shares and property, with banks full of bad loans and the index at about half its peak of 1989. The fall in Tokyo is no more a verdict on Japan's reform than the rise in London is on Britain's.
 
-That is my reading of two episodes, and two is a small sample. What I take from them is to judge a market reform where it works: the cost of a trade, the turnover and who owns the dealing firms, all of which had changed in London by the end of 1986. For the level of share prices I would keep watching what moved them before and after: profits, inflation and the yield on long-term bonds. I would have to change my mind if a market that deregulated pulled clearly ahead of a similar one that changed nothing.
+That is my reading of two episodes, and two is a small sample. What I take from them is to judge a market reform where it works: the cost of a trade, the turnover and who owns the dealing firms. In London all three had changed by the end of 1986. For the level of share prices I would keep watching what moved them before and after: profits, inflation and the yield on long-term bonds. I would have to change my mind if a market that deregulated pulled clearly ahead of a similar one that changed nothing.
 
 [^hansard]: [House of Commons, statement on the Stock Exchange by Cecil Parkinson, 27 July 1983](https://api.parliament.uk/historic-hansard/commons/1983/jul/27/stock-exchange){:target="_blank"}
 [^boe1987]: [Bank of England, Change in the Stock Exchange and regulation of the City, February 1987](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1987/change-in-the-stock-exchange-and-regulation-of-the-city.pdf){:target="_blank"}

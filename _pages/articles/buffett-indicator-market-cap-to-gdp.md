@@ -262,7 +262,7 @@ returns_15 = next_ten_years.loc[relative_15.index[0]:].groupby(relative_15 < 1).
 
 **When the ratio was below its own 20-year average, shares returned about 10% a year over the next ten years, and when it was above, about 6%.** Below did better than above both before and after 2001. The fixed level of 80% couldn't show that, since the ratio never fell below it after 2001. With a shorter window of fifteen years the gap gets smaller, so the choice of window matters.
 
-A note of caution is due here. The whole test rests on one country and only about seven separate ten-year periods. Next to that, the few quarters below the average after 2001 all fall in the crisis years from 2008 to 2011, so they are really one event.
+A note of caution is due here. This test rests on one country and only a handful of separate ten-year periods. Next to that, the few quarters below the average after 2001 all fall in the crisis years from 2008 to 2011, so they are really one event.
 
 A high ratio is also no forecast of a crash. When the ratio was above its own past average, the return that followed was still positive on average, only lower.
 
