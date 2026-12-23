@@ -26,7 +26,7 @@ cover:
 
 On 24 January 2006 Disney agreed to buy Pixar, the studio in Emeryville, California, that had made Toy Story, Finding Nemo and The Incredibles, for about $7.4 billion in Disney shares.[^pixar] For more than a decade Disney had released Pixar's films and shared in their profits, while its own animation studio, the one Walt Disney had founded, made films that fewer and fewer people went to see. Steve Jobs, who ran Apple and owned half of Pixar, was paid in Disney shares and joined Disney's board.
 
-Can a company buy the creativity it has lost? Over the next 13 years Disney tried it four times: Pixar, then Marvel, then Lucasfilm, and finally most of 21st Century Fox. The first three were small next to Disney and turned characters into films, theme park rides and toys for years. The fourth cost more than the other three together, and it changed the balance sheet in a way the earlier ones never did. The figures are Disney's share prices and its annual and quarterly accounts from fiscal 2000 to 2025, against the S&P 500.
+Can a company buy the creativity it has lost? Over the next 13 years Disney tried it four times: Pixar, then Marvel, then Lucasfilm, and finally most of 21st Century Fox. The first three were small next to Disney and gave it characters that it turned into films, theme park rides and toys for years. The fourth cost more than the other three together, and it changed the balance sheet in a way the earlier ones never did. To follow the deals I use Disney's share price, set against the S&P 500 index of large US companies, and its annual and quarterly accounts for the financial years 2000 to 2025.
 
 ## Disney Bought the Studio It Could Not Match
 
@@ -34,7 +34,7 @@ Disney and Pixar had worked together since 1991. Pixar made the films, and Disne
 
 Instead of a new distribution deal, Iger offered to buy the whole company. Pixar's leaders, Ed Catmull and John Lasseter, were put in charge of Disney's own animation studio as well, so the people who had made Pixar's films would also run the studio that had been losing to them. The market took it calmly: on the day after the announcement Disney's shares barely moved.
 
-Disney's share price against the S&P 500 from Iger's first day, with the four purchases marked:
+Here is how Disney's shares did against the market from Iger's first day:
 
 {% capture code_price %}
 ```python
@@ -62,9 +62,9 @@ price = price / price.iloc[0] * 100
 
 ## The Characters Were Worth More Than the Films
 
-In August 2009, with the economy only just out of the financial crisis, Disney agreed to pay about $4 billion for Marvel.[^marvel] Marvel owned thousands of comic book characters, but it had sold the film rights to the best known of them years before, Spider-Man to Sony and the X-Men to Fox. What it had left, Iron Man, Thor and Captain America among them, it had only just begun to make films with itself. Three years later Disney paid about the same again for Lucasfilm, George Lucas' company and the owner of Star Wars, and announced a new Star Wars film for 2015.[^lucas] Lucas took half his price in Disney shares.
+In August 2009, with the economy only just out of the financial crisis, Disney agreed to pay about $4 billion for Marvel.[^marvel] Marvel owned thousands of comic book characters, but it had sold the film rights to the best known of them years before, Spider-Man to Sony and the X-Men to Fox. With the characters it had left, among them Iron Man, Thor and Captain America, it had only just begun to make films of its own. Three years later Disney paid about the same again for Lucasfilm, George Lucas' company and the owner of Star Wars, and announced a new Star Wars film for 2015.[^lucas] Lucas took half his price in Disney shares.
 
-On both days Disney's shares fell a little, by 3% after Marvel and 2% after Lucasfilm. Investors were not convinced at first. These were small purchases for a company of Disney's size, though, and that shows on its balance sheet. Goodwill, the part of a price paid above the value of the assets that can be counted one by one, quarter by quarter, with Disney's total equity for scale:
+After each announcement Disney's shares fell a little, by 3% for Marvel and 2% for Lucasfilm. Investors were not convinced at first. These were small purchases for a company of Disney's size, though, and that shows on its balance sheet. The place to look is goodwill, the part of a price paid above the value of the assets that can be counted one by one. Here it is next to Disney's total equity, the part of the company that on paper belongs to its shareholders:
 
 {% capture code_goodwill %}
 ```python
@@ -88,13 +88,13 @@ goodwill = balance.loc["2006Q1":"2025Q4", ["Goodwill", "Total Equity"]] / 1e9
 
 In December 2017 Rupert Murdoch agreed to sell Disney most of 21st Century Fox: the film studio, the television studios, channels such as FX and National Geographic, a large Indian television business and Fox's stake in the streaming service Hulu. Comcast then made a higher offer in cash, and in June 2018 Disney raised its own to about $71 billion, half in cash and half in shares.[^fox] The purchase was completed in March 2019, and eight months later Disney launched its own streaming service, Disney+, with Fox's films and series in its library.[^plus]
 
-This time the size was different. By the end of fiscal 2019 goodwill had gone from $31 billion to $80 billion, almost five times as much as the three earlier deals together had added. Disney borrowed to pay the cash half, so its debt more than doubled, and the shares it issued raised the number of Disney shares by about a fifth. The deal also brought the film rights to the X-Men back to Marvel. Whether Disney paid too much for all of it does not show on the balance sheet, only in the income statements of the years after.
+This time the size was different. By the end of fiscal 2019 goodwill had gone from $31 billion to $80 billion, an increase almost five times as large as what the three earlier deals had added together. Disney borrowed to pay the cash half, so its debt more than doubled, and the shares it issued raised the number of Disney shares by about a fifth. The deal also brought the film rights to the X-Men back to Marvel. The balance sheet can't show whether Disney paid too much for all of it. That only shows in the profits of the years after.
 
 ## Revenue Rose, the Margin Did Not
 
-Between fiscal 2006 and fiscal 2018 Disney's revenue rose by three quarters, and its operating income almost tripled. Fox added revenue at once, but it also added large costs, and Disney spent heavily on Disney+ while the new service was losing money. Then, a year after Fox joined, the pandemic closed Disney's theme parks and the cinemas its films played in.
+Between fiscal 2006 and fiscal 2018 Disney's revenue rose by three quarters, and its operating income, the profit before interest and tax, almost tripled. Fox added revenue at once, but it also added large costs, and Disney spent heavily on Disney+ while the new service was losing money. Then, a year after Fox joined, the pandemic closed Disney's theme parks and the cinemas its films played in.
 
-Revenue and operating income per fiscal year, which ends around 30 September, with the purchases marked:
+Disney counts in fiscal years that end around 30 September, and over those years its revenue and operating income moved like this:
 
 {% capture code_revenue %}
 ```python
@@ -113,13 +113,13 @@ margin = income["Operating Income"] / income["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="dpm-revenue" src="/assets/data/article-charts.json" label="Revenue and operating income of Disney in billions of dollars per fiscal year, 2000 to 2025" code=code_revenue mcp="What were the revenue, operating income and operating margin of Disney (DIS) in each fiscal year from 2000 to 2025?" %}
 
-**In fiscal 2018 Disney kept a quarter of its revenue as operating income, and in fiscal 2025 it kept less than 15%.** The pandemic explains the worst years but not the years after it, when the parks were full again. The data can't separate Fox from the cost of building Disney+, because the two came at the same time and for the same reason: Disney bought Fox to fill the service. My reading is that Fox was as much a bet on streaming as the purchase of a studio, and that the lower margin is part of what it cost.
+**In fiscal 2018 Disney kept a quarter of its revenue as operating income, and in fiscal 2025 it kept less than 15%.** That share is called the operating margin. The pandemic explains the worst years but not the years after it, when the parks were full again. The data can't separate Fox from the cost of building Disney+, because the two came at the same time and for the same reason: Disney bought Fox to fill the service. My reading is that Fox was as much a bet on streaming as the purchase of a studio, and that the lower margin is part of what it cost.
 
-The shares tell the same story in the second tab of the share price chart. They reached a record in March 2021 and lost about 60% in the two and a half years after it. In fiscal 2025 Disney's revenue was $94 billion, and on 31 December 2025 its shares closed at $113.77, below where they had ended 2019 and behind the S&P 500 since Iger's first day.
+The shares tell the same story. They reached a record in March 2021 and lost about 60% in the two and a half years after it. At the end of 2025 they were below where they had ended 2019, and they had fallen behind the S&P 500 since Iger's first day.
 
 ## Then and Now: AT&T Bought Time Warner and Gave It Away
 
-Disney was not the only company that bought a studio to compete in streaming. In October 2016 AT&T, the American telephone company, agreed to buy Time Warner, the owner of Warner Bros., HBO and CNN, for about $85 billion.[^att] The government tried to block it, and the purchase was only completed in June 2018. Less than three years later AT&T agreed to give the business to its own shareholders and merge it with Discovery, and that was completed in April 2022.[^wbd]
+Disney was not the only company that bought a studio to compete in streaming. In October 2016 AT&T, the American telephone company, agreed to buy Time Warner, the owner of Warner Bros., HBO and CNN, for about $85 billion.[^att] The US government tried to block it, and the purchase was only completed in June 2018. Less than three years later AT&T agreed to split the business off, hand it to its own shareholders and merge it with Discovery. That was completed in April 2022.[^wbd]
 
 AT&T's share price against the S&P 500 from the last close before the deal was announced to the last before WarnerMedia was spun off, and its goodwill and debt:
 
@@ -152,7 +152,7 @@ goodwill_and_debt = balance.loc["2014":"2022", ["Goodwill", "Total Debt"]] / 1e9
 
 **By the time it gave Time Warner away, AT&T's shares had lost about a third of their value, while the S&P 500 had doubled.** AT&T had no theme parks or toy business to put Warner's stories into, and it was already carrying the debt of its earlier purchase of DirecTV. With Time Warner its goodwill rose by more than $40 billion, and by the end of 2021 its debt was close to $200 billion.
 
-Pixar, Marvel and Lucasfilm were each small next to Disney, and Disney had more uses for them than their sellers did. Fox and Time Warner each cost more than $70 billion and were bought to win a race in streaming. When I look at a purchase like these, I would start with two figures: the goodwill it adds against the buyer's equity, and the operating margin in the years after it. The first says how much is riding on it, the second whether it is paying off.
+Pixar, Marvel and Lucasfilm were each small next to Disney, and Disney had more uses for them than their sellers did. Fox and Time Warner each cost more than $70 billion and were bought to win a race in streaming. When I look at a purchase like this, I would start with two figures: the goodwill it adds against the buyer's equity, and the operating margin in the years after it. The first says how much is riding on the deal, the second whether it is paying off.
 
 [^pixar]: [The Walt Disney Company and Pixar, "Disney to Acquire Pixar", 24 January 2006 (SEC filing)](https://www.sec.gov/Archives/edgar/data/1001039/000119312506010897/dex991.htm){:target="_blank"}
 [^marvel]: [The Walt Disney Company, press release on the agreement to acquire Marvel Entertainment, 31 August 2009 (SEC filing)](https://www.sec.gov/Archives/edgar/data/1001039/000119312509184500/dex991.htm){:target="_blank"}
