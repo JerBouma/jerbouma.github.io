@@ -204,7 +204,7 @@ The stores had their own wave of building during the pandemic, larger than that 
 
 ## Then and Now: Google Cloud Started With a Loss
 
-On 2 February 2021 Jeff Bezos told Amazon's staff that Andy Jassy, who had run AWS since 2006, would take over as chief executive later that year.[^jassy] After the close of the same day Alphabet, the parent of Google, showed for the first time what its own cloud business earned: it had lost more than $5 billion in 2020.[^alphabet] The operating income of Google Cloud from 2018 to 2024, with Alphabet's share price in the second tab:
+On 2 February 2021 Jeff Bezos told Amazon's staff that Andy Jassy, who had run AWS since 2006, would take over as chief executive later that year.[^jassy] After the close of the same day Alphabet, the parent of Google, showed for the first time what its own cloud business earned, and for 2020 that was a loss of more than $5 billion.[^alphabet] The operating income of Google Cloud from 2018 to 2024, with Alphabet's share price in the second tab:
 
 {% capture code_then_now %}
 ```python
