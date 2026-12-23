@@ -261,7 +261,7 @@ From 1950 to 1973, the year of the first oil crisis, output per hour grew about 
 
 Productivity might have grown even less without computers, and the years up to 1973 benefited from rebuilding after the war, so the comparison is a rough one and does not prove that the same thing was at work. Still, the pattern looks like that of 1760 to 1830: a technology that everyone can see, next to an ordinary growth rate for decades, because the parts of the economy that use it well start small.
 
-For anyone who has to put a number on what a new technology does to growth, in a forecast or a valuation, the series to follow are output per hour and total factor productivity, measured over decades. In both episodes the hours worked and the capital invested moved first, and productivity came later.
+For anyone who has to put a number on what a new technology does to growth, in a forecast or a valuation, the series to follow are output per hour and total factor productivity, measured over decades. In the Industrial Revolution the hours worked and the capital invested grew first, and productivity came later.
 
 [^rostow]: [W. W. Rostow, "The Take-Off Into Self-Sustained Growth", The Economic Journal, 1956](https://doi.org/10.2307/2227401){:target="_blank"}
 [^craftsharley]: [Nick Crafts and Knick Harley, "Output growth and the British industrial revolution", Economic History Review, 1992](https://ideas.repec.org/a/bla/ehsrev/v45y1992i4p703-730.html){:target="_blank"}
