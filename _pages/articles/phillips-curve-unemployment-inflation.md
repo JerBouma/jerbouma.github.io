@@ -30,7 +30,7 @@ cover:
 
 In 1963 unemployment in the United States was 5.6% and consumer prices rose 1.2%. In 1974 unemployment was 5.6% again, and prices rose 11%.
 
-Does low unemployment lead to higher inflation? For a while it does, which is also what the textbook says: there is a trade-off in the short run and none in the long run. Until the early 1980s inflation kept rising when unemployment was low and fell when it was high. Since then it has hardly reacted, because people came to count on low inflation, until the very tight labour market of 2022.
+Does low unemployment lead to higher inflation? For a while it does, which is also what the textbook says: there is a trade-off in the short run, with less unemployment at the price of more inflation, and none in the long run. Until the early 1980s inflation kept rising when unemployment was low and fell when it was high. Since then it has hardly reacted, because people came to count on low inflation. The exception was the very tight labour market of 2022.
 
 This trade-off is the reason why a central bank expects higher interest rates to slow prices down, so a wrong idea of its strength leads to a wrong forecast. I look at British wages from 1861, American prices from 1960 and twenty countries. These are national figures, and they can't show what would have happened with a different policy.
 
@@ -73,7 +73,7 @@ Phillips concluded that British prices would be stable with unemployment at "a l
 
 ## The 1960s Fitted and the 1970s Did Not
 
-Paul Samuelson and Robert Solow brought the curve to the United States in 1960, with prices instead of wages. They called it a ["menu of choice between different degrees of unemployment and price stability"](https://journals.openedition.org/oeconomia/138?lang=en){:target="_blank"}, and warned that they were talking about the next few years and that policy itself could shift the curve. The menu was remembered better than the warning. The decade that followed looked just like it:
+Paul Samuelson and Robert Solow brought the curve to the United States in 1960, with prices instead of wages. They called it a ["menu of choice between different degrees of unemployment and price stability"](https://journals.openedition.org/oeconomia/138?lang=en){:target="_blank"}, and warned that they were talking about the next few years and that policy itself could shift the curve. The menu was remembered better than the warning. The decade that followed looked just like that menu:
 
 {% capture code_us %}
 ```python
@@ -114,7 +114,7 @@ In the 1970s both went up together, and the unemployment rate of a year said not
 
 Milton Friedman had described the problem before it happened. "There is always a temporary trade-off between inflation and unemployment; there is no permanent trade-off", he wrote in [1968](https://www.aeaweb.org/aer/top20/58.1.1-17.pdf){:target="_blank"}. People get used to inflation. When they expect 4%, they ask for 4% more pay just to keep up, and it takes even higher inflation to keep unemployment low.
 
-So the thing to compare with unemployment is whether inflation goes up or down. Unemployment is then measured against its natural rate, the level at which inflation neither rises nor falls, as estimated by the Congressional Budget Office. Inflation is core inflation, which leaves out the jumpy prices of food and energy. Until the early 1980s, Friedman's version of the curve held up:
+So unemployment has to be compared with the change in inflation, up or down. Unemployment itself is measured against its natural rate, the level at which inflation neither rises nor falls, as estimated by the Congressional Budget Office. Inflation is core inflation, which leaves out the jumpy prices of food and energy. Until the early 1980s, Friedman's version of the curve held up:
 
 {% capture code_change %}
 ```python
@@ -158,7 +158,7 @@ actual = core.loc[2014] - core.loc[2008]
 
 **From 1961 to 1983, inflation rose when unemployment was below its natural rate and fell when it was above it.** For every point of unemployment below that rate, core inflation went up by about 0.4 points in a year. That is too large to be chance, and it holds without 1974 and 1975, the years of [the oil crisis](/articles/oil-crisis-1973).
 
-It also shows what it costs to bring inflation down. After [the Volcker shock](/articles/volcker-shock-1979), unemployment stayed far above its natural rate in 1982 and 1983, and core inflation fell from almost 9% in 1981 to about 5%.
+It also shows what it costs to bring inflation down. After [the Volcker shock](/articles/volcker-shock-1979), the sharp rise in interest rates under Paul Volcker, unemployment stayed far above its natural rate in 1982 and 1983, and core inflation fell from almost 9% in 1981 to about 5%.
 
 ## Inflation Barely Moved After 2008
 
@@ -196,7 +196,7 @@ compared = pd.DataFrame({"Core inflation": core, "Expected over ten years": expe
 
 In 1982 people expected inflation of almost 6% a year for the next ten years. From 1998 the expectation stayed at about 3% or lower, whatever inflation did in a single year. When people count on 2%, a bad year for jobs doesn't turn into lower and lower inflation.
 
-A study of American states came to a similar reading. Jonathon Hazell and his co-authors found that the slope ["is small and was small even during the early 1980s"](https://ideas.repec.org/p/nbr/nberwo/28005.html){:target="_blank"}, and that the fall in inflation in those years came mostly from changing expectations. If so, part of the strong link I find until 1983 is expectations moving at the same time.
+A study of American states came to a similar conclusion. Jonathon Hazell and his co-authors found that the slope ["is small and was small even during the early 1980s"](https://ideas.repec.org/p/nbr/nberwo/28005.html){:target="_blank"}, and that the fall in inflation in those years came mostly from changing expectations. If so, part of the strong link I find until 1983 comes from expectations moving at the same time.
 
 ## The Same Unemployment, Three Times the Inflation
 
@@ -232,13 +232,13 @@ compared = data.loc[[2019, 2022]]
 
 **In 2022 there were almost two open jobs for every unemployed person, against little more than one in 2019.** Pierpaolo Benigno and Gauti Eggertsson argue that the curve is [not a straight line](https://ideas.repec.org/p/nbr/nberwo/31197.html){:target="_blank"}: inflation reacts weakly until workers are scarce, and strongly after that. Phillips drew his with a bend as well.
 
-I would be careful with this, as it rests on two or three years. In 2021 there were hardly more open jobs per unemployed person than in 2019, and core inflation was already 3.5%. Supply problems and energy prices pushed prices up at the same time, and the data can't separate them from the labour market.
+I would be careful with this, as it rests on two or three years. In 2021 there were hardly more open jobs per unemployed person than in 2019, and core inflation was already 3.5%. Supply problems and dearer energy pushed prices up at the same time, and the data can't separate them from the labour market.
 
 ## A Good Central Bank Hides the Curve
 
 The first trap is to read a flat line as proof that unemployment no longer matters for inflation. A central bank that sees inflation coming raises its rate, unemployment goes up, and the inflation never shows. If it does this well, the figures show no link at all, even though the link is the reason why the policy works. Michael McLeay and Silvana Tenreyro made [this point](https://ideas.repec.org/h/nbr/nberch/14245.html){:target="_blank"} and found a clear Phillips curve in American data once they allowed for it.
 
-The second trap is to trust one country or one period. A correlation measures how closely two series move together, from -1 when they always move in opposite directions to 1 when they always move in step, and across twenty rich countries it tells much the same story as in the United States:
+The second trap is to trust one country or one period. A correlation measures how closely two series move together, from -1 when they always move in opposite directions to 1 when they always move in step. Across twenty rich countries, the correlations tell much the same story as in the United States:
 
 {% capture code_countries %}
 ```python
@@ -276,15 +276,15 @@ below_zero = {"1960s": (sixties < 0).sum(), "1970 to 1982": (seventies < 0).sum(
 
 **In most countries, years of low unemployment were years of higher inflation in the 1960s and again from 1990 to 2019, but not in the 1970s.** With the change in inflation instead, as Friedman suggested, all twenty show the expected link from 1961 to 1983. For a single country most of these links are weak, so the agreement between the twenty says more than any one of them.
 
-The third is the natural rate, which nobody can observe. Using plain unemployment instead hardly changes the result until 1983, but a forecast that counts on a gap of half a point does depend on it.
+The third trap is the natural rate, which nobody can observe. Using plain unemployment instead hardly changes the result for the years up to 1983, but a forecast that counts on unemployment being half a point from the natural rate does depend on it.
 
 ## What This Means for an Inflation Forecast
 
-For a scenario I would keep the direction and be modest about the size. Higher unemployment does lower inflation, but a model fitted to the 1970s would have predicted falling prices after 2008, and one fitted to 1990 to 2019 would have missed 2022. I would run both, because the gap between them is the uncertainty.
+For a scenario I would keep the direction and be modest about the size. Higher unemployment does lower inflation, but a model fitted to the years up to 1983 would have predicted falling prices after 2008, and one fitted to 1990 to 2019 would have missed 2022. I would run both, because the gap between them is the uncertainty.
 
-It also matters that expected inflation and unemployment are set together. A scenario with 3% more inflation and unchanged expectations assumes that people trust the central bank. If they don't, inflation stays high after unemployment is back to normal, and getting it down costs jobs. How the central bank reacts is then the next input, for which [the Taylor rule](/articles/taylor-rule-fed) is a useful check.
+It also matters that a scenario sets expected inflation and unemployment together. One with inflation 3 points higher and unchanged expectations assumes that people trust the central bank. If they don't, inflation stays high after unemployment is back to normal, and getting it down costs jobs. How the central bank reacts is then the next input, for which [the Taylor rule](/articles/taylor-rule-fed) is a useful check.
 
-At the end of the data the pieces were close to balance. In 2025 American unemployment was about at its natural rate, there was one open job per unemployed person, and people expected inflation of a little over 2% a year for the next ten years. Core inflation was just under 3%. What I would watch is that ten-year expectation: a lasting rise there would mean that inflation costs more to bring down, as it did before 1984.
+In 2025, the last year of the data, the pieces were close to balance. American unemployment was about at its natural rate, there was one open job per unemployed person, and people expected inflation of a little over 2% a year for the next ten years. Core inflation was just under 3%. What I would watch is that ten-year expectation: a lasting rise there would mean that inflation costs more to bring down, as it did before 1984.
 
 ### Data and method
 
