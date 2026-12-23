@@ -4,7 +4,7 @@ seo_title: "Sortino Ratio vs Sharpe Ratio: Tested on US Returns Since 1927"
 date: 2034-04-18 15:00:00 +0200
 last_modified_at: 2034-04-18
 permalink: /articles/sortino-ratio-vs-sharpe
-excerpt: "From 1927 to 2025 the Sortino ratio ranked 40 US industries almost exactly as the Sharpe ratio did. It put momentum behind the market, but two months of 1932 made most of that gap, and the Calmar ratio flattered bonds until inflation was counted."
+excerpt: "Counting only the losses hardly changed which US industry, or which of shares, bonds and gold, looked best. It set back momentum, mostly because of two months in 1932, and the Calmar ratio flattered bonds until inflation was counted."
 description: "Sortino ratio vs Sharpe ratio, and the Calmar ratio, tested on 40 US industries and the market, value and momentum since 1927, and on shares, bonds and gold."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "The Sharpe ratio counts a month of large gains as risk, just like a month of large losses. Frank Sortino's ratio and Terry Young's Calmar ratio count only the losses, and a century of US returns shows how often that changes the verdict."
+standfirst: "The Sharpe ratio counts a month of large gains as risk, just like a month of large losses. Frank Sortino's ratio and Terry Young's Calmar ratio look only at the losses. I checked how often that changes the verdict over a century of US returns."
 key_points:
-  - "From 1927 to 2025 the Sortino ratio ranked 40 US industries almost exactly as the Sharpe ratio did: nine of the ten best were the same, and no industry moved more than six places."
-  - "Momentum had the same Sharpe ratio as the US market, 0.45, and a lower Sortino ratio, 0.59 against 0.68, because of its crashes. Most of that gap came from two months in the summer of 1932."
-  - "The Calmar ratio put ten-year Treasuries ahead of shares from 1972 to 2025 before inflation and far behind them after it. On all three ratios, about three of the ten best industries in a three-year stretch were among the ten best in the next, little more than chance."
+  - "The Sortino ratio, which counts only losing months, ranked 40 US industries almost exactly as the Sharpe ratio did: nine of the ten best were the same."
+  - "It put momentum, a strategy with rare but deep crashes, about a seventh behind the US market, but two months in the summer of 1932 made most of that gap."
+  - "The Calmar ratio, the return divided by the deepest fall, put Treasuries ahead of shares until inflation was counted. None of the three ratios told much about which industries would lead next."
 cover:
   image: /assets/images/articles/sortino-ratio-vs-sharpe/cover.jpg
   alt: "Painting of six blind men in grey and brown cloaks walking in a line across a field, holding on to each other's sticks and shoulders, the two in front falling into a ditch, with a village church behind them."
@@ -28,23 +28,23 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-The Sharpe ratio is the usual yardstick for a fund: the return above a safe rate divided by how much the returns swing. From 1927 to 2025 a portfolio that bought the US shares with the highest returns over the past year and sold those with the lowest, the momentum strategy, had a Sharpe ratio of 0.45, the same as the US stock market. Measured with Frank Sortino's ratio, which only counts the losing months, momentum came out about a seventh behind the market, at 0.59 against 0.68.
+The Sharpe ratio is the usual yardstick for a fund: the return above a safe rate, divided by how much the returns swing. It counts a month 10% up as risk, just like a month 10% down. Frank Sortino's ratio only counts the months that lose, which sounds closer to what an investor worries about.
 
-Does measuring only the risk that hurts change which investment looks best? For most investments it did not. The Sortino ratio ranked 40 US industries almost exactly as the Sharpe ratio did, and it kept the order of shares, bonds, gold and a 60/40 mix. It did set back strategies with lopsided returns such as momentum, and there two months carried most of the difference. The Calmar ratio, which divides the return by the deepest fall, put bonds ahead of shares until inflation was counted.
+Does measuring only the risk that hurts change the verdict? For almost every US industry and for shares, bonds and gold it did not, and the Sortino ratio put them in nearly the same order as the Sharpe ratio. It did set back momentum, a strategy that gains a little most of the time and now and then loses a lot, and two months of 1932 made most of that difference. Terry Young's Calmar ratio, which divides the return by the deepest fall, put bonds ahead of shares until inflation was counted.
 
-That matters because funds are often presented with a high Sortino ratio, and at the Sharpe ratios of shares that number comes out at about one and a half times the Sharpe ratio, lopsided returns or not. Losses are what investors fear, and a measure of risk should reflect that. The test here only asks whether these ratios rank investments differently from the Sharpe ratio. I use Kenneth French's US industry and factor returns from 1927 to 2025, his factors for other regions from 1991, and Robert Shiller's data and the World Bank's gold price from 1972. The test doesn't cover option-selling or hedge fund strategies, whose returns can be far more lopsided than those of shares.
+That matters because funds are often presented with a high Sortino ratio, while for returns like those of shares it simply comes out at about one and a half times the Sharpe ratio. The test only asks whether these ratios rank investments differently. I use Kenneth French's US industry and factor returns from 1927 to 2025, his factors for other regions from 1991, and Robert Shiller's data and the World Bank's gold price from 1972. It doesn't cover option-selling or hedge fund strategies, whose returns can be far more lopsided than those of shares.
 
 ## Sortino and Young Counted Only the Losses
 
-Harry Markowitz made the variance of returns the measure of risk in 1952.[^markowitz] William Sharpe's ratio, from 1966, divides the return above a safe rate by its volatility, the usual size of the swings around the average.[^sharpe] A month 10% up adds to volatility as much as a month 10% down.
+Harry Markowitz made the swings of returns the measure of risk in 1952,[^markowitz] and William Sharpe's ratio of 1966 divides the return above a safe rate by its volatility, the usual size of those swings.[^sharpe]
 
-The ratio named after Frank Sortino, of the Pension Research Institute, keeps the same return and changes the measure of risk. It was made, in the words of a CFA Institute review, because "large positive performance deviations should not be penalized in the same way as large negative performance deviations".[^kidd] It divides the extra return by the downside deviation, which only counts the months that fell short of a target, here the Treasury bill rate. Terry Young proposed another measure in 1991, in the trade magazine Futures. His Calmar ratio, named after his newsletter California Managed Accounts Reports, divides the average yearly return of the last 36 months by the deepest fall from a high in those months.
+The ratio named after Frank Sortino, of the Pension Research Institute, keeps the same return and changes the measure of risk. It was made, in the words of a CFA Institute review, because "large positive performance deviations should not be penalized in the same way as large negative performance deviations".[^kidd] It divides the return above the Treasury bill rate by the size of the shortfalls only, the months that earned less than the bill. Terry Young's Calmar ratio, proposed in 1991 in the trade magazine Futures and named after his newsletter California Managed Accounts Reports, divides the yearly return of the last three years by the deepest fall from a high in those years.
 
-If returns are spread evenly around their average, as in a normal distribution, the downside deviation follows from the average and the volatility, so the Sortino ratio follows from the Sharpe ratio. It is about 1.4 times the Sharpe ratio when that is close to zero, and a little more as the Sharpe ratio rises, about 1.6 times at the levels of shares. The two can then only rank investments differently when some of them have lopsided returns, with large losses and small gains or the other way around.
+When returns are about as large on the way up as on the way down, the size of the losses follows from the size of the swings, so the Sortino ratio follows from the Sharpe ratio. For investments like shares it comes out at about one and a half times the Sharpe ratio. **The two can only rank investments differently when some of them have lopsided returns, with large losses and small gains or the other way around.**
 
 ## Forty Industries Ranked Almost the Same Way
 
-Kenneth French's 49 US industry portfolios hold 40 with returns for every month since 1927, from tobacco and pharmaceuticals to coal and real estate.[^french] Ranked on both ratios, they lined up almost on a straight line:
+Kenneth French's US industry portfolios hold 40 industries with returns for every month since 1927, from tobacco and pharmaceuticals to coal and real estate.[^french] Ranked on both ratios, they lined up almost on a straight line:
 
 {% capture code_rank %}
 ```python
@@ -118,13 +118,13 @@ print(pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="sct-rank" src="/assets/data/article-charts.json" label="Sharpe ratio against the Sortino and Calmar ratios of 40 US industry portfolios, 1927 to 2025, and of four asset classes, 1972 to 2025" code=code_rank mcp="What were the monthly returns of the tobacco, pharmaceuticals and real estate portfolios among Kenneth French's 49 value-weighted US industry portfolios from 1927 to 2025, and the one-month Treasury bill rate in the same months?" %}
 
-**Nine of the ten industries with the best Sharpe ratio were also among the ten best on the Sortino ratio, and no industry moved more than six places out of 40.** Tobacco came first on both. For every industry the Sortino ratio was within about a tenth of what evenly spread returns with the same Sharpe ratio would give, which is why the points sit so close to a line. The Calmar ratio kept nine of the ten best too.
+**Nine of the ten industries with the best Sharpe ratio were also among the ten best on the Sortino ratio, and no industry moved more than six places.** Tobacco came first on both, and the Calmar ratio kept nine of the ten best too. The returns of every industry were close to even on the way up and down, so counting only the losses had little to change.
 
-The same held for whole asset classes. From 1972 to 2025 a 60/40 mix of shares and Treasuries had the best Sharpe ratio, followed by US shares, gold and ten-year Treasuries, and the Sortino ratio kept that order. It only widened the lead of gold over bonds, because the large months of gold were mostly gains. Over three-year stretches the two ratios agreed just as closely as over the full century.
+The same held for whole asset classes from 1972 to 2025. A 60/40 mix of shares and Treasuries came first on the Sharpe ratio, followed by US shares, gold and ten-year Treasuries, and the Sortino ratio kept that order. It only widened the lead of gold over bonds, because the big months of gold were mostly gains.
 
 ## Momentum Fell Behind Once Only Losses Counted
 
-Momentum is the textbook case of lopsided returns. It gains a little in most months and loses a lot in a few, when the shares that had fallen the most rebound all at once. Value, which buys shares that are cheap against their book value and sells the expensive ones, often gains in exactly those months. Over the whole century the Sortino ratio moved the two in opposite directions:
+Momentum buys the shares that rose the most over the past year and sells those that fell the most. It gains a little in most months and loses a lot in a few, when the beaten-down shares rebound all at once. Over the century it had the same Sharpe ratio as the US stock market, and counting only the losses moved it behind:
 
 {% capture code_mom %}
 ```python
@@ -158,13 +158,13 @@ print((1 + factors.loc["1932-07":"1932-08"]).prod() - 1)
 {% endcapture %}
 {% include ft-chart.html id="sct-mom" src="/assets/data/article-charts.json" label="Sharpe and Sortino ratios of the US market, value and momentum factors, 1927 to 2025, with and without July and August 1932" code=code_mom mcp="What were Kenneth French's monthly US market, HML and momentum factor returns from 1927 to 2025, and what were they in July and August 1932?" %}
 
-**Momentum and the market both had a Sharpe ratio of 0.45, and on the Sortino ratio momentum fell to 0.59 against 0.68 for the market.** Value went the other way. Its Sharpe ratio was a quarter below that of momentum, and its Sortino ratio was level with it. Here counting only the losses did what Sortino meant it to do, and marked the strategy with the crashes as the riskier one.
+**On the Sortino ratio momentum came out about a seventh behind the market, and value, which buys cheap shares and sells expensive ones, caught up with momentum.** That is what Sortino meant the ratio to do: mark the strategy with the crashes as the riskier one.
 
-The crashes that made the difference came in the summer of 1932, when the Great Depression reached its low and shares then jumped. The shares that had fallen the most rose the most, so the momentum portfolio, which had sold them, lost about three quarters of its value in two months, and value gained about as much.
+The worst of those crashes came in the summer of 1932, when the Great Depression reached its low and shares jumped. The shares that had fallen the most rose the most, so momentum, which had sold them, lost about three quarters of its value in two months, and value gained about as much.
 
 ## The Same Pattern Held in Other Markets
 
-The US could be an exception, so I compared the same three factors in Europe, Japan and Asia Pacific outside Japan from 1991 to 2025. Because the factors had different Sharpe ratios, I set each Sortino ratio against the one that evenly spread returns with the same Sharpe ratio would have, from the US since 1927 to Asia Pacific since 1991:
+The US could be an exception, so I looked at the same strategies in Europe, Japan and Asia Pacific outside Japan from 1991 to 2025, each set against the Sortino ratio that evenly spread returns with the same Sharpe ratio would give. Below that level, the large months were mostly losses:
 
 {% capture code_reg %}
 ```python
@@ -196,11 +196,11 @@ print(pd.DataFrame(multiples).T)
 {% endcapture %}
 {% include ft-chart.html id="sct-reg" src="/assets/data/article-charts.json" label="Sortino ratio as a multiple of the Sharpe ratio for the market, value and momentum factors in four regions, 1991 to 2025" code=code_reg mcp="What were Kenneth French's monthly market, HML and momentum factor returns for Europe, Japan and Asia Pacific ex Japan from January 1991 to December 2025?" %}
 
-**In every region the Sortino ratio of momentum came out 5% to 20% below what evenly spread returns would give, and that of value at or above it.** The market was a little below in most of them. The gaps were modest, though, and they only changed a ranking where two strategies were close on the Sharpe ratio to begin with. In Asia Pacific outside Japan, momentum and value had about the same Sharpe ratio, and value came out well ahead on the Sortino ratio, 1.21 against 0.93.
+**In every region momentum came out below that level and value at or above it.** The gaps were modest, though, and only changed a ranking where two strategies were already close, as in Asia Pacific outside Japan, where value came out well ahead of momentum.
 
 ## The Calmar Ratio Rests on One Fall
 
-The Calmar ratio adds the depth of the worst fall, which matters to anyone who has to sit through it. Its weakness is that a single fall decides it. Measured the way Young did, over 36 months, the US stock market's ratio swung widely:
+The Calmar ratio looks at the depth of the worst fall, which matters to anyone who has to sit through it. Its weakness is that a single fall decides it. Measured the way Young did, over three years, the US stock market's ratio swung widely:
 
 {% capture code_cal %}
 ```python
@@ -234,31 +234,31 @@ print("1927 to 2025", calmar(market))
 {% endcapture %}
 {% include ft-chart.html id="sct-cal" src="/assets/data/article-charts.json" label="Calmar ratio of the US stock market over rolling 36-month windows, 1929 to 2025" code=code_cal mcp="What were Kenneth French's monthly US market excess returns and one-month Treasury bill rates from 1927 to 2025?" %}
 
-**Over 36 months the Calmar ratio of the US market ran from below zero to more than 6, around a middle value of 0.74.** It was below zero in about one window in six, whenever the three years as a whole lost money. The highest value, in the three years to April 1956, came from a stretch in which the market never fell more than about 4% from a high, so a small number at the bottom of the ratio made it jump.
+**Over three years the Calmar ratio of the US market ran from below zero to more than 6, around a middle value of about 0.7.** It was below zero in about one window in six, whenever the three years lost money, and it peaked in the three years to April 1956, when the market hardly fell at all, so the ratio was divided by a tiny number.
 
-The ratio describes one episode. At the end of 2002, three years into the fall that followed the dot-com bubble, the market's ratio was below zero. Five years later, just before the financial crisis of 2008, it was close to 1.8. Neither number said much about the three years that came next.
+At the end of 2002, three years into the fall that followed the dot-com bubble, it was below zero. Five years later, just before the financial crisis of 2008, it was close to 1.8. Neither number said much about the three years that came next.
 
 ## Where It Misleads
 
 ### Two Months of 1932 Made Most of the Momentum Gap
 
-Without July and August 1932, the Sharpe ratio of momentum rose from 0.45 to 0.57, and its Sortino ratio stayed about as far ahead of the market's as its Sharpe ratio was. From 1940 onward momentum and the market had the same Sortino ratio, even with the momentum crash of the spring of 2009 in the data, when shares rebounded from the low of the financial crisis. The direction held in every region, but in the US the size of the penalty rests on one summer.
+**Without July and August 1932, momentum beat the market on both ratios, by about as much on one as on the other.** From 1940 onward the two had the same Sortino ratio, even with the momentum crash of 2009 in the data, when shares rebounded from the low of the financial crisis. The direction held in every region, but in the US the size of the penalty rests on one summer.
 
 ### A Longer Record Gives a Lower Calmar Ratio
 
-The deepest fall grows with the length of the record and the yearly return does not, so the Calmar ratio shrinks as the record gets longer. For the US market the median over three years was 0.74, over ten years 0.37 and over the full 99 years 0.12. The Calmar ratio of a fund with three years of history can't be set against that of a fund with ten. It only compares funds over windows of the same length. The [maximum drawdown article](/articles/maximum-drawdown) shows how much of the worst fall a short record misses.
+**The deepest fall grows with the length of the record and the yearly return does not, so the Calmar ratio shrinks as the record gets longer.** For the US market it was about 0.7 over a typical three years and about 0.1 over the full century, so a fund with three years of history can't be set against one with ten. The [maximum drawdown article](/articles/maximum-drawdown) shows how much of the worst fall a short record misses.
 
 ### Before Inflation, Bonds Beat Shares on the Calmar Ratio
 
-From 1972 to 2025 the Calmar ratio put ten-year Treasuries slightly ahead of US shares, while the Sharpe ratio of shares was almost twice that of bonds. The bond's worst fall before inflation was a quarter, from 2020 to 2023, when the Federal Reserve raised rates faster than in four decades. After inflation the bond lost 44% between 1972 and 1981, when prices rose by double digits in several years, and its Calmar ratio fell to 0.05 against 0.13 for shares. Measured before inflation, the Calmar ratio of a bond misses the loss that mattered most.
+From 1972 to 2025 the Calmar ratio put ten-year Treasuries slightly ahead of US shares, while the Sharpe ratio of shares was almost twice that of bonds. Before inflation the bond's worst fall was a quarter, from 2020 to 2023, when the Federal Reserve raised rates faster than in four decades. **After inflation the bond lost almost half its value between 1972 and 1981, when prices rose by double digits in several years, and its Calmar ratio fell to less than half that of shares.** Measured before inflation, the Calmar ratio of a bond misses the loss that mattered most.
 
 ## What This Means for Fund Selection
 
-The textbook point holds. Investors fear losses more than they value gains of the same size, and a measure of risk should reflect that. For investments whose returns are about as large on the way up as on the way down, which was almost every industry and asset class here, the Sharpe ratio already captures that, and the Sortino ratio adds little except a larger number.
+Investors fear losses more than they value gains of the same size, and that still holds. But for investments whose returns are about as large on the way up as on the way down, which was almost every industry and asset class here, the Sortino ratio adds little to the Sharpe ratio except a larger number.
 
-**At the Sharpe ratios of shares, a Sortino ratio comes out at about one and a half times the Sharpe ratio, so a high Sortino ratio says little by itself. What says more is whether it is higher or lower than evenly spread returns with the same Sharpe ratio would give.** Well below points to a strategy whose large months are losses, as with momentum, and well above to a strategy whose large months are gains. Next to that, I would read the Calmar ratio of every fund over the same window, and for bonds after inflation.
+**A high Sortino ratio says little by itself, because it comes out at about one and a half times the Sharpe ratio anyway. What says more is whether it is higher or lower than evenly spread returns with the same Sharpe ratio would give.** Well below points to a strategy whose large months are losses, as with momentum, and well above to one whose large months are gains. Next to that, I would read the Calmar ratio of every fund over the same window, and for bonds after inflation.
 
-None of the three ratios is a forecast. Of the ten industries with the best ratio in one three-year stretch, about three were still among the best ten in the next one on each of the measures, hardly more than chance would give. The ratios describe the risk an investment had, and the ranking they give is only as stable as the returns behind it.
+None of the three ratios is a forecast. Of the ten industries with the best ratio in one three-year stretch, about three were still among the best ten in the next, hardly more than chance would give. The ratios describe the risk an investment had in the past, and their rankings change about as quickly as the returns behind them.
 
 [^markowitz]: [Harry Markowitz, Portfolio Selection, Journal of Finance (1952)](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"}
 [^sharpe]: [William F. Sharpe, Mutual Fund Performance, Journal of Business (1966)](https://doi.org/10.1086/294846){:target="_blank"}
