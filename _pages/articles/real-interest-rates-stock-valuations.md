@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In December 2021 the 10-year inflation-linked US Treasury yielded -1.0%, and American shares cost 38 times their average earnings of the past ten years. Four years later the yield was 1.9% and shares cost 40 times those earnings.
+In December 2021 a 10-year US government bond protected against inflation yielded -1.0%, and American shares cost 38 times their average earnings of the past ten years. Four years later the yield was 1.9% and shares cost 40 times those earnings.
 
-Does a low real interest rate, the yield on a bond after inflation, make shares more expensive? If nothing else changes, yes. Future profits are worth more when the rate used to discount them is lower, and the data shows this within a year, in America in 2022 and in most of the sixteen countries I looked at. Over ten years the link is gone, because the real rate rarely moves on its own.
+Does a low real interest rate, the yield on a bond after inflation, make shares more expensive? If nothing else changes, yes. A lower rate makes profits that arrive years from now worth more today, and the data shows this within a year, in America in 2022, when real rates rose sharply and shares fell, and in most of the sixteen countries I looked at. Over ten years the link is gone, because the real rate rarely moves on its own.
 
 This matters for anyone who defends a high valuation with a low interest rate, or expects shares to become cheap once rates go up. I use American data from 1881 to 2025 and share returns of sixteen countries up to 2020.
 
 ## From 1982 the Real Yield Fell and CAPE Rose
 
-Myron Gordon and Eli Shapiro wrote the formula down for companies in [1956](https://doi.org/10.1287/mnsc.3.1.102){:target="_blank"}: the dividend yield plus the growth of the dividend gives the return investors ask for, and that return is a real interest rate plus a premium for risk. Keep growth and the premium the same, and a lower real rate has to mean a lower dividend yield, which is a higher price.
+Myron Gordon and Eli Shapiro wrote the formula down for companies in [1956](https://doi.org/10.1287/mnsc.3.1.102){:target="_blank"}: the dividend yield (the yearly dividend as a share of the price) plus the growth of the dividend gives the return investors ask for, and that return is a real interest rate plus an extra reward for taking risk, the risk premium. Keep growth and the premium the same, and a lower real rate has to mean a lower dividend yield, which is a higher price.
 
-Here the real yield is what a 10-year US government bond pays after the inflation people expect, and CAPE is the price of American shares divided by their average earnings over the past ten years. The years after 1982 look like a textbook example:
+Here the real yield, my measure of the real interest rate, is what a 10-year US government bond pays after the inflation people expect, and CAPE is the price of American shares divided by their average earnings over the past ten years. The years after 1982 look like a textbook example:
 
 {% capture code_yields %}
 ```python
@@ -71,7 +71,7 @@ from_1992 = both.loc["1992-01":].corr().iloc[0, 1]
 
 **From 1982 to 2020 the real yield fell from 8% to below zero, and shares became about four times as expensive.** Over the whole period the two moved strongly in opposite directions, as the formula says they should.
 
-Nearly all of that comes from the 1980s, though, and from 1992 onwards the two hardly moved together at all. In the late 1990s shares reached their highest valuation on record with a real yield of around 3%, and in 2012, with a yield close to zero, they cost only half as much.
+Nearly all of that link comes from the 1980s, though, and from 1992 onwards the two hardly moved together at all. In the late 1990s shares reached their highest valuation on record with a real yield of around 3%, and in 2012, with a yield close to zero, they cost only half as much.
 
 ## Before 1960 Low Real Yields Came With Cheap Shares
 
@@ -111,11 +111,11 @@ by_inflation = months.groupby(pd.cut(months["Inflation"], [-1, 0, 0.02, 0.03, 0.
 
 **With a real yield below zero, shares typically cost 27 times earnings after 1960 and only 11 times before it.** Before 1960 a low real yield came with cheap shares, and after 1960 with expensive ones.
 
-What was different is the inflation behind it. Before 1960 the real yield was below zero mostly during and after the two world wars, when prices went up quickly and bond yields hardly moved, so investors got a low real rate and a lot of uncertainty with it. In the 2010s the real yield was low with inflation near 2%. Over the whole history shares were most expensive with inflation of 2% to 3% and cost about half as much when it was above 8%, the 'mountain' that [Robert Arnott, Denis Chaves and Tzee-man Chow](https://doi.org/10.3905/jpm.2017.44.1.055){:target="_blank"} described in 2017. [Shares during inflation](/articles/stocks-during-inflation) goes further into why.
+The difference lies in the inflation behind the low yield. Before 1960 the real yield was below zero mostly during and after the two world wars, when prices went up quickly and bond yields hardly moved, so investors got a low real rate and a lot of uncertainty with it. In the 2010s, by contrast, the real yield was low while inflation stayed near 2%. Over the whole history shares were most expensive with inflation of 2% to 3% and cost about half as much when it was above 8%. That pattern, high in the middle and lower on both sides, is the 'mountain' that [Robert Arnott, Denis Chaves and Tzee-man Chow](https://doi.org/10.3905/jpm.2017.44.1.055){:target="_blank"} described in 2017. [Shares during inflation](/articles/stocks-during-inflation) goes further into why.
 
 ## The Formula Says Shares Should Have Become Far Cheaper
 
-How much should shares have fallen when the real yield went up after 2021? In the formula, with growth and the risk premium unchanged, every point the real yield rises is added to the dividend yield, which was 1.3% in December 2021. Shares followed that path for less than a year:
+How much should shares have fallen when the real yield went up after 2021? In the formula, if growth and the risk premium stay the same, each point that the real yield rises is added to the dividend yield, which was 1.3% in December 2021. A higher dividend yield means a lower price for the same dividend. Shares followed that path for less than a year:
 
 {% capture code_formula %}
 ```python
@@ -152,11 +152,11 @@ averages = {f"{a} to {b}": parts.loc[f"{a}-01":f"{b}-12"].mean() for a, b in [(1
 {% endcapture %}
 {% include ft-chart.html id="rrs-formula" src="/assets/data/article-charts.json" label="CAPE of US shares and what the discount formula gives, December 2021 to December 2025" code=code_formula mcp="What were the 10-year real yields of US Treasuries in December 2021, October 2022 and December 2025, and what were CAPE, the dividend and the price in Robert Shiller's US stock market data in those months?" %}
 
-**Had only the real yield changed, shares would have cost about 12 times earnings by December 2025, where they actually cost 40 times.** In 2022 the formula got the direction right, as the real yield rose and CAPE fell from 38 to 27 in ten months. After that the yield stayed high and shares climbed back.
+**Had only the real yield changed, shares would have cost about 12 times earnings by December 2025, when they actually cost 40 times.** In 2022 the formula got the direction right, as the real yield rose and CAPE fell from 38 to 27 in ten months. After that the yield stayed high and shares climbed back.
 
-So growth or the risk premium must have moved as well, and over longer periods they did. From the 1980s to the 2010s the average real yield fell by about 5 points and the dividend yield by only 2, so the rest went into a higher risk premium, lower expected growth or both.
+So growth or the risk premium must have moved as well, and over longer periods they did. From the 1980s to the 2010s the average real yield fell by about 5 points and the dividend yield by only 2, so the rest was offset by a higher risk premium, lower expected growth or both.
 
-The formula can't split the two, so what follows is my reading. Real rates tend to be low when people expect an economy to grow slowly or want safety above all, and neither is good news for shares. When expectations for growth pick up, the real rate goes up and profits are expected to grow faster as well, so the two effects partly cancel out.
+The formula can't tell those two apart, so what follows is my reading. Real rates tend to be low when people expect an economy to grow slowly or want safety above all, and neither is good news for shares. When expectations for growth pick up, the real rate goes up and profits are expected to grow faster as well, so the two effects partly cancel out.
 
 ## Sixteen Markets Agree on a Year and Not on a Decade
 
@@ -202,11 +202,11 @@ for years in [1, 5, 10]:
 
 **In years when the real yield fell, shares in sixteen countries returned about 11% after inflation, against about 3% in years when it rose.** That difference is too large to be chance, and every country but Japan shows it.
 
-Over ten years the difference is gone: shares returned about 5% a year when the real yield fell and 6% when it rose, which could simply be chance. My explanation is that a fall in the rate lifts prices once, while over ten years the return mostly depends on what companies earn.
+Over ten years the difference is gone: shares returned about 5% a year when the real yield fell and 6% when it rose, a gap that could simply be chance. My explanation is that a fall in the rate lifts prices once, while over ten years the return mostly depends on what companies earn.
 
 ## One Long Fall in Rates Is Close to One Observation
 
-The first trap is the strong link since 1982 itself. It rests on 44 years of monthly data, which sounds like a lot, but they contain one large fall in the real yield and one large rise in CAPE. Over shorter periods the link keeps changing direction:
+The first trap is the strong link since 1982. It rests on 44 years of monthly data, which sounds like a lot, but those years contain only one large fall in the real yield and one large rise in CAPE. Over shorter periods the link keeps changing direction:
 
 {% capture code_windows %}
 ```python
@@ -245,19 +245,19 @@ explained = {name: sm.OLS(data["CAPE"], sm.add_constant(data[[name]])).fit().rsq
 {% endcapture %}
 {% include ft-chart.html id="rrs-windows" src="/assets/data/article-charts.json" label="Ten-year correlation of the US real yield and CAPE, 1890 to 2025, and three measures of the real yield" code=code_windows mcp="Using Robert Shiller's US stock market data, what were the 10-year bond yield, the consumer price index and CAPE in December 2011, December 2020 and December 2021, and what was the US 10-year real yield in December 2021?" %}
 
-**In about two of every three ten-year periods since 1890, a higher real yield came with more expensive shares, the opposite of what the formula says.** Since 1982 the calendar date alone explains CAPE nearly as well as the real yield does, so almost anything that went down steadily from 1982 would have looked like a good explanation.
+**In about two of every three ten-year periods since 1890, a higher real yield came with more expensive shares, the opposite of what the formula says.** Since 1982 simply knowing the date tells you nearly as much about CAPE as knowing the real yield does, so almost anything that went down steadily from 1982 would have looked like a good explanation.
 
-The second trap is which real yield you take. In December 2021 the inflation-linked bond paid -1%, but taking off the inflation of the past twelve months, 7%, gave close to -6%. That only makes sense for a 10-year bond if inflation stays at 7% for ten years, which the bond market didn't expect.
+The second trap is which real yield you take. In December 2021 the inflation-linked bond paid -1%, but the normal bond yield minus the inflation of the past twelve months, 7%, gave close to -6%. That second figure only makes sense for a 10-year bond if inflation stays at 7% for ten years, which the bond market didn't expect.
 
-The third is that American shares have become more expensive over the past century for several reasons, and rates are only one of them. That is why I split the history at 1960. [The test of CAPE as a forecast](/articles/cape-ratio-predictive-power) ran into the same problem.
+The third trap is that American shares have become more expensive over the past century for several reasons, and rates are only one of them. That is why I split the history at 1960. [The test of CAPE as a forecast](/articles/cape-ratio-predictive-power) ran into the same problem.
 
 ## What This Means for a Valuation Model
 
-In a discounted cash flow model the real rate, the growth rate and the risk premium are three separate inputs, and it is easy to change one of them. Based on this data I wouldn't. A model that only lowered the rate since the 1980s would have expected the dividend yield to fall more than twice as far as it did. If the rate in a model goes down, I would want to know which growth rate belongs to that lower rate.
+A discounted cash flow model values a share by what its future cash is worth today. The real rate, the growth rate and the risk premium are three separate inputs in it, and it is easy to change only one of them. Based on this data I wouldn't. A model that had only lowered the rate since the 1980s would have expected the dividend yield to fall more than twice as far as it did. If the rate in a model goes down, I would want to know which growth rate belongs to that lower rate.
 
 For a scenario it depends on the horizon. A shock to the real rate within a year should hit share prices, as it did in 2022. For a scenario over ten years I would let rates and growth move together, and I wouldn't assume that a lower real rate gives a better return.
 
-What I would watch is the inflation-linked yield next to the dividend yield. In December 2025 shares paid 1.1% in dividends while the inflation-linked bond paid 1.9%. In the formula that only works when dividends are expected to grow faster than the premium investors ask for, which was also the case in January 2000. So today's price depends on expected profits, and a fall in the real rate would only support it if those expectations stay where they are. How the same question looks with the normal bond yield is in [the test of the Fed model](/articles/fed-model-valuation).
+What I would watch is the inflation-linked yield next to the dividend yield. In December 2025 shares paid 1.1% in dividends while the inflation-linked bond paid 1.9%. In the formula that only works when dividends are expected to grow faster than the premium investors ask for, which was also the case in January 2000, at the height of the internet boom. So the price at the end of 2025 rested on expected profits, and a fall in the real rate would only support it if those expectations stayed where they were. How the same question looks with the normal bond yield is in [the test of the Fed model](/articles/fed-model-valuation).
 
 ### Data and method
 
