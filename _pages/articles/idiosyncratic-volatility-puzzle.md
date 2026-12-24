@@ -4,8 +4,8 @@ seo_title: "Idiosyncratic Volatility Puzzle: US Shares Tested Since 1963"
 date: 2035-01-09 15:00:00 +0100
 last_modified_at: 2035-01-09
 permalink: /articles/idiosyncratic-volatility-puzzle
-excerpt: "From 1963 to 2025 the tenth of US shares with the most volatility of their own earned 0.7% a year above Treasury bills, where their market risk called for about 11%. The shortfall sat in small companies; among the largest there was none."
-description: "The idiosyncratic volatility puzzle tested on US shares from 1963 to 2025: the most volatile tenth earned 0.7% a year above bills, the gap sat in small companies and outlived the 2006 paper."
+excerpt: "From 1963 to 2025 the most volatile tenth of US shares earned almost nothing above Treasury bills, far less than their market risk called for. The shortfall sat in small companies, and most of it comes from weak companies whose shares were already falling."
+description: "The idiosyncratic volatility puzzle tested on US shares from 1963 to 2025: the most volatile tenth earned almost nothing above bills, the shortfall sat in small companies and it outlived the 2006 paper."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,10 +13,10 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Theory says a share's own risk can be spread away, so it should earn nothing extra. Andrew Ang and his co-authors found that it earned less than nothing, and I tested that on six decades of US shares."
+standfirst: "Theory says a share's own risk can be spread away, so it should earn nothing extra. Andrew Ang and his co-authors found that the most volatile shares earned far less than their risk called for, and I tested that on six decades of US shares."
 key_points:
-  - "From 1963 to 2025 the tenth of US shares with the most volatility of their own earned 0.7% a year above Treasury bills. For the market risk they carried, the CAPM asks about 11%."
-  - "The shortfall sat in small companies: the most volatile small shares lost money against bills, while among the largest companies the calm and the volatile shares earned about the same."
+  - "From 1963 to 2025 the tenth of US shares that swung most on their own earned almost nothing above Treasury bills, although they carried more market risk than any other group."
+  - "The shortfall sat in small companies. Among the largest companies the calm and the volatile shares earned about the same."
   - "It lasted after the paper was published in 2006, but most of it comes from weak, unprofitable companies whose shares had been falling. Once that is counted, what is left could simply be chance."
 cover:
   image: /assets/images/articles/idiosyncratic-volatility-puzzle/cover.jpg
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From mid-1963 to the end of 2025, one dollar in the fifth of US shares with the most volatility of their own grew to about $27. In the calmest fifth it grew to about $890, more than the $610 of the US market as a whole.
+From mid-1963 to the end of 2025, one dollar in the fifth of US shares with the most volatility of their own grew to about $27. In the calmest fifth it grew to about $890, more than in the US market as a whole.
 
-Should shares with a lot of their own risk earn more? The textbook answer is no: most of what makes a single share swing disappears in a portfolio of many shares, so investors are only paid for the risk that remains, the risk of the market. The data went further than that. The most volatile shares earned less than the calm ones, and far less than their market risk called for, as Andrew Ang, Robert Hodrick, Yuhang Xing and Xiaoyan Zhang found in 2006. Shares as a whole were still paid for risk: the market returned about 7% a year above Treasury bills. The puzzle is in a small corner of it. The shortfall sat in small companies, and most of it comes from the kind of company behind the volatile shares. I use Kenneth French's US shares sorted on their own volatility, July 1963 to December 2025.
+Should shares with a lot of their own risk earn more? The textbook answer is no: most of what makes a single share swing disappears in a portfolio of many shares, so investors are only paid for the risk that is left, the risk of the market. That part held, as the market as a whole paid about 7% a year above Treasury bills. The puzzle, found by Andrew Ang, Robert Hodrick, Yuhang Xing and Xiaoyan Zhang in 2006, is that the most volatile shares earned far less than their market risk called for. It sits in small companies, and most of it comes from the kind of company behind those shares. I use Kenneth French's US shares sorted on their own volatility, July 1963 to December 2025.
 
 ## A Share's Own Risk Should Earn Nothing
 
-A share's own volatility, or idiosyncratic volatility, is the part of its ups and downs that the market and other broad forces don't explain: a drug trial that fails, a contract that is won, a chief executive who leaves. The CAPM says it should earn nothing extra, because an investor who holds many shares barely notices it. Robert Merton argued in [A Simple Model of Capital Market Equilibrium with Incomplete Information](https://doi.org/10.1111/j.1540-6261.1987.tb04565.x){:target="_blank"} (Journal of Finance, 1987) that investors who hold only a few shares should ask for a reward for it. So theory expects a premium of zero or a positive one.
+A share's own volatility, or idiosyncratic volatility, is the part of its ups and downs that has nothing to do with the market or other broad forces: a drug trial that fails, a contract that is won, a chief executive who leaves. The CAPM, the textbook model of risk and return, says it should earn nothing extra, because an investor who holds many shares barely notices it. Robert Merton argued in [A Simple Model of Capital Market Equilibrium with Incomplete Information](https://doi.org/10.1111/j.1540-6261.1987.tb04565.x){:target="_blank"} (Journal of Finance, 1987) that investors who hold only a few shares should ask for a reward for it. So theory expects either no premium or a positive one.
 
-Ang and his co-authors found the opposite in [The Cross-Section of Volatility and Expected Returns](https://doi.org/10.1111/j.1540-6261.2006.00836.x){:target="_blank"} (Journal of Finance, 2006): shares with high idiosyncratic volatility "have abysmally low average returns". Every month French sorts all US shares into ten groups by how much they swung on their own over the 60 trading days before, and holds each group for the next month. Nine of the ten groups earned about what their market risk called for, and the last one earned almost nothing:
+Ang and his co-authors found the opposite in [The Cross-Section of Volatility and Expected Returns](https://doi.org/10.1111/j.1540-6261.2006.00836.x){:target="_blank"} (Journal of Finance, 2006): shares with high idiosyncratic volatility "have abysmally low average returns". Every month French puts all US shares into ten groups by how much they swung on their own over the 60 trading days before, and holds each group for the next month. Nine of the ten groups earned about what their market risk called for, and the last one earned almost nothing:
 
 {% capture code_tenths %}
 ```python
@@ -69,13 +69,13 @@ actual_equal = tenths_equal.sub(bills, axis=0).mean() * 12
 {% endcapture %}
 {% include ft-chart.html id="ivol-tenths" src="/assets/data/article-charts.json" label="Average return above Treasury bills per year of ten groups of US shares sorted on their own volatility, against the CAPM prediction, July 1963 to December 2025" code=code_tenths mcp="Using Kenneth French's ten US portfolios formed on residual variance (value-weighted, monthly), what were the beta against the market and the average return above one-month Treasury bills per year of each tenth between July 1963 and December 2025, and what does the CAPM predict for each?" %}
 
-**The most volatile tenth earned 0.7% a year above Treasury bills, while its beta of about 1.6 called for about 11%.** Beta measures how much a share moves with the market, so these shares carried more market risk than any other group, and they were paid almost nothing for it. The other nine tenths earned between about 7% and 10% a year, close to or a little above what the CAPM predicts.
+**The most volatile tenth earned less than 1% a year above Treasury bills, where its market risk called for about 11%.** Market risk is measured by beta, how strongly a share moves with the market, and these shares moved with it more than any other group. The other nine groups earned between about 7% and 10% a year, close to what the CAPM predicts.
 
 Earning nothing for own risk would fit the textbook. These shares also earned nothing for their market risk, and that is why it is called a puzzle.
 
 ## The Shortfall Sits in Small Companies
 
-The most volatile shares are mostly small. On average the most volatile fifth held almost half of all US companies, but only about 7% of the market's value. The calmest fifth was the opposite: an eighth of the companies and more than two-fifths of the value. French also sorts shares on size and own volatility at the same time, so the two can be pulled apart:
+The most volatile shares are mostly small: the most volatile fifth held almost half of all US companies, but only about 7% of the market's value. French also sorts shares on size and own volatility at the same time, so the two can be pulled apart:
 
 {% capture code_size %}
 ```python
@@ -108,13 +108,13 @@ share_of_companies = companies.div(companies.sum(axis=1), axis=0).mean()
 {% endcapture %}
 {% include ft-chart.html id="ivol-size" src="/assets/data/article-charts.json" label="Average return above Treasury bills per year of the calmest and most volatile US shares within five size groups, and each volatility fifth's share of companies and market value, July 1963 to December 2025" code=code_size mcp="Using Kenneth French's 25 US portfolios formed on size and residual variance (value-weighted, monthly), what was the average return above one-month Treasury bills per year of the lowest and the highest residual variance group within each size fifth between July 1963 and December 2025?" %}
 
-**Among the smallest companies, the most volatile shares lost about 1.4% a year against Treasury bills, while the calm ones earned almost 12% above them.** The gap shrinks with every step up in size. Among the largest fifth of companies, the calm and the volatile shares earned about the same, close to 7% a year above bills.
+**Among the smallest companies, the most volatile shares lost money against Treasury bills, while the calm ones earned almost 12% a year above them.** The gap shrinks with every step up in size, and among the largest companies the calm and the volatile shares earned about the same, close to 7% a year above bills.
 
-For anyone who works with large companies, that changes the reading. The puzzle is real, but it sits in the part of the market that holds little of its value. Turan Bali and Nusret Cakici showed in [Idiosyncratic Volatility and the Cross Section of Expected Returns](https://doi.org/10.1017/S002210900000274X){:target="_blank"} (Journal of Financial and Quantitative Analysis, 2008) that the result depends on how shares are weighted, on where the groups are cut and on screens for size, price and liquidity, and that "no robustly significant relation" is left across those choices.
+For anyone who works with large companies, that changes the reading. The puzzle is real, but it sits in the part of the market that holds little of its value. Turan Bali and Nusret Cakici showed in [Idiosyncratic Volatility and the Cross Section of Expected Returns](https://doi.org/10.1017/S002210900000274X){:target="_blank"} (Journal of Financial and Quantitative Analysis, 2008) that the result depends on choices such as how shares are weighted and which small shares are screened out, and that "no robustly significant relation" is left across those choices.
 
 ## It Lasted After the Paper Was Published
 
-Many patterns in share returns shrink once they are published, as investors trade them away. This one is cheap to find and hard to trade, because it means selling short small, volatile shares that are costly to borrow. The calmest fifth ended ahead of the most volatile one in five of the seven decades, before and after the paper appeared in January 2006:
+Many patterns in share returns shrink once they are published, as investors trade them away. This one is hard to trade, because it means selling short small, volatile shares that are costly to borrow. The calmest shares pulled far ahead over the six decades, before and after the paper appeared in 2006:
 
 {% capture code_growth %}
 ```python
@@ -146,13 +146,13 @@ for start, end in [("1963-07", "2005-12"), ("2006-01", "2025-12")]:
 {% endcapture %}
 {% include ft-chart.html id="ivol-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the calmest and the most volatile fifth of US shares by their own volatility and in the US market, 1963 to 2025" code=code_growth mcp="Using Kenneth French's five US portfolios formed on residual variance (value-weighted, monthly), what did one dollar invested at the end of June 1963 grow to in the lowest and the highest fifth by December 2025, and what was the CAPM alpha per year of the highest fifth from July 1963 to December 2005 and from January 2006 to December 2025?" %}
 
-**After 2006 the most volatile fifth fell short of what its market risk called for by about 6.6 points a year, about as much as the 6.2 points before.** The size of the shortfall didn't change. Twenty years of data are not much for shares this volatile, though, and on that span alone the shortfall sits at the edge of what chance could produce.
+**After 2006 the most volatile fifth fell short of what its market risk called for by about as much as before, more than 6 points a year.** Twenty years of data are not much for shares this volatile, though, and on that span alone the shortfall is hard to tell from chance.
 
-The years after 2006 weren't one-way. The most volatile shares did well in rebounds, such as 2009 after the financial crisis and in 2020 after the first wave of the pandemic, and investors who bet against them lost money in those years. Over the whole period those gains didn't make up for the long stretches in between.
+The years after 2006 were not one-way. The most volatile shares rose most in rebounds, such as 2009 after the financial crisis and 2020 after the first wave of the pandemic, and betting against them lost money in those years. Over the whole period those gains did not make up for the long stretches in between.
 
 ## Weak, Falling Companies Explain Most of the Gap
 
-The most volatile shares aren't a random draw. They tend to belong to companies with low profits that invest heavily, and whose shares have been falling. Eugene Fama and Kenneth French count profitability and investment as two traits that explain returns, and momentum, the tendency of falling shares to keep falling, is a third. Alpha is the part of a return that such traits don't explain, and it shrinks as each one is added:
+The most volatile shares are not a random draw. They tend to belong to companies with low profits that invest heavily, and whose shares have been falling. Eugene Fama and Kenneth French count profitability and investment among the traits that explain returns, and momentum, the tendency of falling shares to keep falling, is another. Alpha is the part of a return that is left once such traits are taken into account, and it shrinks as each one is added:
 
 {% capture code_alpha %}
 ```python
@@ -184,19 +184,19 @@ for weighting in ["value", "equal"]:
 {% endcapture %}
 {% include ft-chart.html id="ivol-alpha" src="/assets/data/article-charts.json" label="Alpha per year of the most volatile fifth of US shares against five factor models, value- and equal-weighted, 1963 to 2025" code=code_alpha mcp="Using Kenneth French's five US portfolios formed on residual variance (monthly), what was the alpha per year of the highest fifth, value-weighted and equal-weighted, against the CAPM, the Fama-French three-factor model, three factors plus momentum, the five-factor model and five factors plus momentum, between July 1963 and December 2025?" %}
 
-**Against the market alone the most volatile fifth fell short by about 6.3 points a year, and once profitability, investment and momentum are counted only about 1 point is left, which could simply be chance.** This is the main trap of the puzzle. A screen that drops the most volatile shares mostly drops weak companies in a downtrend, and a factor model with those traits already captures it. After 2006 the five factors explain most of the shortfall even without momentum.
+**Against the market alone the most volatile fifth fell short by about 6 points a year, and once profitability, investment and momentum are counted only about 1 point is left, which could simply be chance.** This is the main trap of the puzzle. A screen that drops the most volatile shares mostly drops weak companies in a downtrend, and a factor model with those traits already captures it.
 
-The weighting is the second trap. With every share weighted equally, so that the many tiny companies count most, the most volatile tenth earned 5.8% a year above bills instead of 0.7%, and the shortfall of the most volatile fifth against its market risk shrinks to an amount that could be chance. That is close to what Bali and Cakici found. The smallest shares trade at wide spreads between the buying and the selling price, which can flatter their measured returns, but that is my reading and the data doesn't show it.
+How the shares are weighted matters as well. So far each share counts by its market value. With every share weighted equally, so that the many tiny companies count most, the shortfall of the most volatile fifth against its market risk becomes small enough to be chance. That is close to what Bali and Cakici found. The smallest shares trade at wide gaps between the buying and the selling price, which can flatter their measured returns, but that is my reading and the data doesn't show it.
 
-The third trap is in the opening numbers. The $27 against $890 is a gap in compounded money, and a large part of it is the [volatility drag](/articles/volatility-drag-leveraged-etf): large swings eat into a compounded return even when the average month is the same. On the simple average of monthly returns the calmest fifth was ahead of the most volatile one by about 2.7 points a year, a gap that could simply be chance. The firm result is that the volatile shares earned no more than the calm ones while carrying far more market risk.
+The opening numbers need care too. Part of the gap between $27 and $890 is [volatility drag](/articles/volatility-drag-leveraged-etf): large swings eat into a compounded return even when the average month is the same. The firm result is that the volatile shares earned no more than the calm ones while carrying far more market risk.
 
 ## What This Means for Stock Selection
 
-The textbook holds where it matters most. A share's own risk wasn't paid, and investors who held the market were paid about 7% a year above bills for the risk they couldn't spread away. The puzzle is that the most volatile tenth of US shares from 1963 to 2025 was paid almost nothing for a large dose of market risk. That shortfall sat in small companies, outlived its publication and comes mostly from weak, unprofitable companies whose shares were already falling.
+The textbook holds where it matters most. A share's own risk was not paid, and investors who held the market were paid about 7% a year above bills for the risk they could not spread away. The puzzle is that the most volatile tenth of US shares was paid almost nothing for a large dose of market risk. That shortfall sat in small companies, outlived its publication and comes mostly from weak, unprofitable companies whose shares were already falling.
 
-For a professional this matters in a few places. In a screen, leaving out the most volatile small shares removed a group that lost money against bills over six decades, which is worth knowing for anyone who runs or judges a small-cap portfolio. Next to that, a fund that holds few of those shares will look skilled against the CAPM, so it should be measured against a model that counts profitability, investment and momentum. Trading the gap is another matter: the shortfall sits in shares that are small and costly to sell short, and in rebounds such as 2009 they rose the most. The same pattern seen through total volatility is in [the low-volatility anomaly](/articles/low-volatility-anomaly), and seen through the largest one-day jumps in [the test of lottery stocks](/articles/lottery-stocks-skewness).
+For a professional this matters in a few places. In a small-cap screen, leaving out the most volatile shares removed a group that lost money against bills over six decades. Next to that, a fund that holds few of those shares will look skilled against the CAPM, so it is better measured against a model that counts profitability, investment and momentum. Trading the gap is another matter: the shortfall sits in shares that are small and costly to sell short, and they rose the most in rebounds such as 2009. The same pattern seen through total volatility is in [the low-volatility anomaly](/articles/low-volatility-anomaly), and seen through the largest one-day jumps in [the test of lottery stocks](/articles/lottery-stocks-skewness).
 
-The series to watch is the return of the most volatile fifth against what its beta calls for, next to the same gap within the largest companies, where the puzzle has not shown up.
+The series to watch is how the most volatile shares do against what their market risk calls for, and whether a gap ever shows up among the largest companies.
 
 ### Data and method
 
