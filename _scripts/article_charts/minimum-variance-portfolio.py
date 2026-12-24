@@ -66,15 +66,15 @@ def load():
     return industries, factors, funds
 
 
-def backtest(industries, maximum_weight=1.0):
+def backtest(industries, maximum_weight=1.0, window=WINDOW):
     from financetoolkit.portfolio import get_minimum_variance_weights
 
     rows, kept, drifted = [], {}, None
     first = list(industries.index).index(pd.Period(START, "M"))
     for t in range(first, len(industries)):
-        window = industries.iloc[t - WINDOW : t]
-        columns = window.columns[window.notna().all() & industries.iloc[t].notna()]
-        covariance = window[columns].cov()
+        sample = industries.iloc[t - window : t]
+        columns = sample.columns[sample.notna().all() & industries.iloc[t].notna()]
+        covariance = sample[columns].cov()
         weights = get_minimum_variance_weights(covariance, maximum_weight=maximum_weight)
         returns = industries.iloc[t][columns]
         if drifted is None:
@@ -125,6 +125,7 @@ def main():
     market = factors["Mkt-RF"] + rf
     result, weights = backtest(industries)
     capped, capped_weights = backtest(industries, maximum_weight=0.1)
+    five_years, _ = backtest(industries, window=60)
     charts = {}
 
     periods = {"1936 to 2025": (None, None), "1968 to 2005": ("1968-01", "2005-12"), "2006 to 2025": ("2006-01", None)}
@@ -132,6 +133,9 @@ def main():
     for k, v in table.items():
         print(k, {a: r(b, 3) for a, b in v.items()})
     print("Turnover a month:", r(result["turnover"].iloc[1:].mean(), 3), "costs a year:", r(result["turnover"].iloc[1:].mean() * COST * 12, 4))
+    worst = lambda x: ((1 + x).cumprod() / (1 + x).cumprod().cummax() - 1).min()
+    print("Worst fall after costs:", r(worst(result["net"]), 3), "market:", r(worst(market.loc[result.index]), 3))
+    print("Five-year window: return", r(cagr(five_years["net"]), 3), "volatility", r(five_years["net"].std() * np.sqrt(12), 3), "turnover a month", r(five_years["turnover"].iloc[1:].mean(), 3))
     print("Expected volatility (average) and delivered:", r(result["expected"].mean(), 3), r(result["gross"].std() * np.sqrt(12), 3))
     full = table["1936 to 2025"]
 
@@ -166,7 +170,7 @@ def main():
         "title": "Return and volatility of the minimum variance portfolio of 49 US industries and of the US market",
         "source": f"{FRENCH}; {END}",
         "note": [
-            "Returns are compounded a year, after trading costs of 0.5% of the amount traded. 1968 to 2005 is the period of Clarke, de Silva and Thorley's test on US shares, published in 2006.",
+            "Returns are compounded a year, after trading costs of 0.5% of the amount traded. Clarke, de Silva and Thorley's test on US shares starts in 1968 and was published in 2006, so 1968 to 2005 is the stretch up to their paper and 2006 to 2025 the years after it.",
             f"The return for each unit of risk (the Sharpe ratio) was {full['sharpe']:.2f} against {full['market sharpe']:.2f} for the market over the whole period, a difference that could simply be chance (Jobson-Korkie test with Memmel's correction, p-value {full['sharpe p']:.2f}). The CAPM alpha after costs was {full['alpha']:.1%} a year at a beta of {full['beta']:.2f}, with a t-value of {full['alpha t']:.1f} (Newey-West, six lags); from 2006 it was {table['2006 to 2025']['alpha']:.1%} with a t-value of {table['2006 to 2025']['alpha t']:.1f}.",
         ],
         "tabs": [
