@@ -210,6 +210,7 @@ function adapt(cfg) {
           const step = Math.ceil((a.data.length - 1) / 6);
           a.axisLabel.interval = (i) => i % step === 0;
           a.axisLabel.hideOverlap = false;
+          delete a.axisLabel.alignMaxLabel;
         }
         else if (a.data && a.data.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v)) && new Date(a.data[a.data.length - 1]) - new Date(a.data[0]) < 150 * 864e5) {
           a.axisLabel.formatter = (v) => +v.slice(8) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][v.slice(5, 7) - 1] + "\n" + v.slice(0, 4);
@@ -227,6 +228,7 @@ function adapt(cfg) {
           a.axisLabel.hideOverlap = true;
           a.axisLabel.interval = (i) => i === 0 || (a.data[i].slice(0, 4) !== a.data[i - 1].slice(0, 4) && (a.data[i].slice(0, 4) - years[0]) % step === 0);
         }
+        if (/years/i.test(a.name || "") && (a.data || []).every((v) => /^\d+ years?$/.test(v))) a.axisLabel.formatter = (v) => String(v).split(" ")[0];
         if (cfg.stagger) { a.axisLabel.interval = 0; a.axisLabel.hideOverlap = false; a.axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v; }
         if (cfg.every) { a.axisLabel.interval = cfg.every - 1; a.axisLabel.hideOverlap = false; }
       }
@@ -270,7 +272,7 @@ function adapt(cfg) {
         if (typeof f === "function") a.axisLabel.formatter = (v) => String(f(v)).replace(/,000,000,000$/, "B").replace(/,000,000$/, "M");
       }
       const amounts = ys[0] && ys[0].type === "category" ? xs[0] : ys[0];
-      if (cfg.max[k] != null && amounts) { amounts.max = cfg.max[k]; amounts.interval = cfg.max[k] / 4; }
+      if (cfg.max[k] != null && amounts) { amounts.max = cfg.max[k]; if (amounts.type !== "log") amounts.interval = cfg.max[k] / 4; }
       for (const s of o.series) {
         if (s.type === "scatter") s.labelLayout = { moveOverlap: "shiftY" };
         if (s.lineStyle && s.lineStyle.width) s.lineStyle.width = Math.max(1.6, s.lineStyle.width);
@@ -296,7 +298,7 @@ function adapt(cfg) {
         delete ys[0].axisLabel.overflow;
         delete xs[0].axisLabel.width;
         delete xs[0].axisLabel.overflow;
-        if (xs[0].data.length > 5 || xs[0].data.some((v) => String(v).length * 6.4 > 170 / xs[0].data.length)) xs[0].axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v;
+        if (xs[0].data.length > 5 || xs[0].data.some((v) => String(v).length * 6.4 > 140 / xs[0].data.length)) xs[0].axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v;
         const long = xs[0].data.some((v) => String(v).length * 6.4 > 420 / xs[0].data.length);
         if (long && String(xs[0].data) === String(ys[0].data)) {
           ys[0].axisLabel.formatter = (v, i) => `${i + 1}. ${v}`;
@@ -355,6 +357,7 @@ function adapt(cfg) {
       // a title above a category axis starts at the axis, so a long one stays in the image
       for (const a of [].concat(o.yAxis || [])) if (a.type === "category" && a.name) {
         Object.assign(a, { nameLocation: "start", nameRotate: 0, nameGap: 8, nameTextStyle: { align: "left", color: "#64748b" } });
+        a.axisLine = Object.assign({}, a.axisLine, { onZero: false });
         o.grid.top = Math.max(o.grid.top || 0, 24);
       }
       for (const [axes, side] of [[o.xAxis, "bottom"], [o.yAxis, "top"]]) for (const a of [].concat(axes || [])) if (a.name && a.name.length > 40) {
