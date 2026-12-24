@@ -270,7 +270,8 @@ function adapt(cfg) {
       for (const a of ys) {
         const f = a.type !== "category" && a.axisLabel.formatter;
         // a log axis that starts far below one has no honest "0"
-        if (typeof f === "function") a.axisLabel.formatter = (v) => (a.type === "log" && v > 0 && String(f(v)) === "0" ? "" : String(f(v)).replace(/,000,000,000$/, "B").replace(/,000,000$/, "M"));
+        if (a.type === "log") a.axisLabel.formatter = (v) => (!(v >= 1e-12) ? "" : typeof f === "function" ? String(f(v)) : String(v));
+        else if (typeof f === "function") a.axisLabel.formatter = (v) => String(f(v)).replace(/,000,000,000$/, "B").replace(/,000,000$/, "M");
       }
       const amounts = ys[0] && ys[0].type === "category" ? xs[0] : ys[0];
       if (cfg.max[k] != null && amounts) { amounts.max = cfg.max[k]; if (amounts.type !== "log") amounts.interval = cfg.max[k] / 4; }
