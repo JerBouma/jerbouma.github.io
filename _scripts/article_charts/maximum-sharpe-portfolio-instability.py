@@ -40,6 +40,14 @@ FUNDS = {
     "VWESX": "Long corporate bonds",
     "VWEHX": "High yield bonds",
 }
+SHORT = {
+    "VFINX": "Large caps",
+    "NAESX": "Small caps",
+    "VWIGX": "International",
+    "VUSTX": "Treasuries",
+    "VWESX": "Corporates",
+    "VWEHX": "High yield",
+}
 SOURCE = "Vanguard fund prices with dividends via Yahoo Finance, Treasury bill rate from the Kenneth French Data Library; " + END
 FRENCH_NAMES = {
     "SMALL LoBM": "Small growth",
@@ -94,14 +102,15 @@ def shift_test(excess, names, step=0.01):
     return out
 
 
-def shift_chart(test, names, title, subtitle, source, note):
+def shift_chart(test, names, title, subtitle, source, note, legend=None):
+    legend = legend or names
     tabs = []
     for sign, label in ((1, "One point higher"), (-1, "One point lower")):
         rows = ["As estimated"] + [f"{names[a]} {'+' if sign > 0 else '-'}1 point" for a in names]
         weights = [test["base"]] + [test["shifts"][(sign, a)]["weights"] for a in names]
         tabs.append({
             "label": label, "type": "hbar", "stack": True, "format": "percent", "x": rows,
-            "series": [{"name": names[a], "data": [r(w[a], 3) for w in weights]} for a in names],
+            "series": [{"name": legend[a], "data": [r(w[a], 3) for w in weights]} for a in names],
         })
     return {"type": "tabs", "title": title, "subtitle": subtitle, "source": source, "note": note, "tabs": tabs}
 
@@ -133,6 +142,7 @@ def main():
             "Expected returns are the average monthly returns above the one-month Treasury bill rate from June 1986 to December 2025, times 12; the covariance is the sample covariance of the same months. Each row moves the expected return of one fund by one percentage point a year and keeps everything else as estimated.",
             f"After almost 40 years of data the standard error of the expected returns was {test['se'].min():.1%} to {test['se'].max():.1%} a year, so a one point change is smaller than the uncertainty in every one of them. One point more for long corporate bonds moved {up_corp['moved']:.0%} of the portfolio.",
         ],
+        legend=SHORT,
     )
 
     # 2. The bootstrap: other histories that could have been drawn
@@ -157,7 +167,7 @@ def main():
         "xname": "Share of the portfolio moved", "yname": "Sharpe ratio on the estimates", "xformat": "percent", "yformat": "ratio",
         "source": SOURCE,
         "note": [
-            "Each draw takes 475 months with replacement from the funds' monthly returns, estimates the expected returns and covariance from them and finds the long-only maximum Sharpe portfolio (Michaud's resampling with the bootstrap). The Sharpe ratio of every draw's portfolio is then measured with the estimates of the real history, so the estimate itself has the highest one.",
+            "Each draw takes 475 months with replacement from the funds' monthly returns, estimates the expected returns and covariance from them and finds the long-only maximum Sharpe portfolio. Michaud simulates his histories from a normal distribution; drawing actual months instead (the bootstrap) keeps their fat tails. The Sharpe ratio of every draw's portfolio is then measured with the estimates of the real history, so the estimate itself has the highest one.",
             "The share moved is half the sum of the absolute differences in weight with the estimated portfolio: the part of the money that would change hands. The two orange points are the estimated portfolio and equal weights.",
         ],
     }
@@ -183,8 +193,8 @@ def main():
     print("One standard error in the volatility, share moved:", dict(zip(FUNDS, np.round(by_vol, 3))), "average", round(np.mean(by_vol), 3))
     charts["msi-errors"] = {
         "type": "bar", "format": "percent",
-        "title": "Share of the maximum Sharpe portfolio of six Vanguard funds moved by an error of one standard error in one fund's input",
-        "subtitle": "Average of an error up and down, estimates of June 1986 to December 2025",
+        "title": "Share of the maximum Sharpe portfolio of six Vanguard funds moved by a typical estimation error in one fund's input",
+        "subtitle": "Error of one standard error, average of up and down, estimates of June 1986 to December 2025",
         "x": list(FUNDS.values()),
         "series": [
             {"name": "Expected return", "data": [r(v, 3) for v in by_mean]},
@@ -227,7 +237,7 @@ def main():
         "tabs": [
             {"label": label, "type": "bar", "stack": True, "format": "percent", "max": 1,
              "subtitle": f"{label} weights from the five years before, December 1991 to December 2025",
-             "x": years, "series": [{"name": FUNDS[a], "data": [r(v, 3) for v in w[a]]} for a in FUNDS]}
+             "x": years, "series": [{"name": SHORT[a], "data": [r(v, 3) for v in w[a]]} for a in FUNDS]}
             for label, w in (("Maximum Sharpe", ms_w), ("Minimum variance", mv_w))
         ],
     }
