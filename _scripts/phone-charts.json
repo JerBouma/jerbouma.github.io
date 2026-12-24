@@ -26,7 +26,7 @@
   },
   "je-days": {
     "title": "Small minus large shares at the turn of the year",
-    "subtitle": "Smallest minus largest tenth of US shares, daily returns added up. Days are trading days: Dec -1 is the last of the year, Jan 1 the first"
+    "subtitle": "Smallest minus largest US shares, daily returns added up. Dec -1 is the last trading day of the year"
   },
   "dv-risk": {
     "title": "Risk of six stock markets",

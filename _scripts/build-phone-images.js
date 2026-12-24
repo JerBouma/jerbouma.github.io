@@ -40,6 +40,11 @@ function isShare(p) {
   return all.every((v) => v >= 0 && v <= 1) && Math.max(...all) > 0.9;
 }
 
+// long subtitles have a two-line version for the phone, keyed by the text it replaces
+const shortFile = path.join(__dirname, "phone-subtitles.json");
+const shorter = JSON.parse(fs.readFileSync(shortFile, "utf8"));
+const short = (text) => shorter[text] || text || "";
+
 // the cells of the dashboards, from the manifest
 const manifestFile = path.join(site, "assets/images/medium/manifest.json");
 const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : [];
@@ -114,8 +119,8 @@ function pageFor(id) {
   const unique = (list) => [...new Set(list.filter(Boolean))];
   // tabs with their own subtitles keep them under their panel title
   const subs = unique(panels.map((p) => p.spec.subtitle));
-  const subtitle = w.subtitle || spec.subtitle || (subs.length === 1 ? subs[0] : "");
-  const own = (p) => !w.subtitle && p.spec.subtitle && p.spec.subtitle !== subtitle ? `<p class="ph-note">${esc(p.spec.subtitle)}</p>` : "";
+  const subtitle = w.subtitle || short(spec.subtitle || (subs.length === 1 ? subs[0] : ""));
+  const own = (p) => !w.subtitle && p.spec.subtitle && short(p.spec.subtitle) !== subtitle ? `<p class="ph-note">${esc(short(p.spec.subtitle))}</p>` : "";
   const source = w.source || spec.source || unique(panels.map((p) => p.spec.source)).join("; ");
   const events = panels.map((p) => eventsOf(p.spec));
   const sameEvents = events.every((e) => e === events[0]);
@@ -529,8 +534,9 @@ const server = http.createServer((req, res) => {
     browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
     context = await browser.newContext({ viewport: { width: WIDTH, height: 2400 }, deviceScaleFactor: 6, colorScheme: "light" });
   };
+  const wordy = new Set();
   const report = [], cache = caching ? new Cache("medium-phone") : null;
-  const version = hash(fileText(path.join(site, "assets/js/ft-charts.js")), fs.readFileSync(__filename));
+  const version = hash(fileText(path.join(site, "assets/js/ft-charts.js")), fs.readFileSync(__filename), fs.readFileSync(shortFile));
   for (const id of ids) {
     let page, key;
     const file = path.join(out, `${id}.png`);
@@ -543,6 +549,7 @@ const server = http.createServer((req, res) => {
       await start();
       const panels = panelsOf(id);
       if (panels.some((p) => !p.drawn)) throw new Error("has cards or a table: " + panels.map((p) => p.spec.type).join(", "));
+      if (panels.some((p) => !(words[id] || {}).subtitle && short(p.spec.subtitle).length > 110) || (!(words[id] || {}).subtitle && short((specOf(id) || {}).subtitle).length > 110)) wordy.add(id);
       page = await context.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -628,6 +635,7 @@ const server = http.createServer((req, res) => {
   if (browser) await browser.close();
   server.close();
   fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 1));
+  if (wordy.size) console.log(`Phone images: ${wordy.size} charts with subtitles longer than two lines, without a short version in phone-subtitles.json: ${[...wordy].slice(0, 8).join(", ")}`);
   const bad = report.filter((r) => r.problems.length);
   for (const r of bad) console.error(`Phone images: ${r.id}: ${r.problems.slice(0, 6).join("; ")}${r.problems.length > 6 ? ` (+${r.problems.length - 6})` : ""}`);
   console.log(`Phone images: ${report.length - bad.length} fine, ${bad.length} with problems`);
