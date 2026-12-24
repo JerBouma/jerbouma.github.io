@@ -1,0 +1,565 @@
+{
+ "charts": {
+  "ivol-tenths": {
+   "type": "tabs",
+   "title": "Return above Treasury bills of US shares in ten groups by their own volatility",
+   "subtitle": "Average return above one-month Treasury bills per year of ten groups of US shares sorted on residual volatility, next to what the CAPM predicts from each group's beta, July 1963 to December 2025",
+   "source": "Kenneth French Data Library, portfolios formed on residual variance and Fama/French factors (monthly), data to 31 December 2025",
+   "note": [
+    "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on their residual variance: the variance of the part of their daily returns over the 60 trading days before (at least 20) that the Fama/French three factors (market, size and value) do not explain. Breakpoints come from NYSE shares, so the most volatile groups hold many more, and smaller, companies. Each group is held for the next month.",
+    "The CAPM prediction is the group's beta, from a regression of its monthly return above bills on the market's over the whole period, times the market's average return above bills of 7.1% a year. Averages are the average month times twelve. The most volatile tenth, value-weighted, had a beta of 1.59 and a CAPM alpha of -10.7% a year (t-value -4.8).",
+    "Value-weighted groups weigh each share by its market value, equal-weighted groups give every share the same weight, so the many small companies count most."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Value-weighted",
+     "title": "Average return above Treasury bills per year, value-weighted",
+     "x": [
+      "1 (calmest)",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10 (most volatile)"
+     ],
+     "series": [
+      {
+       "name": "Actual",
+       "data": [
+        0.0756,
+        0.0759,
+        0.0742,
+        0.0803,
+        0.0906,
+        0.0933,
+        0.0931,
+        0.1024,
+        0.0829,
+        0.0069
+       ]
+      },
+      {
+       "name": "CAPM prediction",
+       "data": [
+        0.0523,
+        0.062,
+        0.0675,
+        0.072,
+        0.0766,
+        0.0848,
+        0.0896,
+        0.0988,
+        0.1075,
+        0.1138
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "Equal-weighted",
+     "title": "Average return above Treasury bills per year, equal-weighted",
+     "x": [
+      "1 (calmest)",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10 (most volatile)"
+     ],
+     "series": [
+      {
+       "name": "Actual",
+       "data": [
+        0.0843,
+        0.0966,
+        0.1021,
+        0.1063,
+        0.1112,
+        0.1211,
+        0.1177,
+        0.1179,
+        0.1112,
+        0.0581
+       ]
+      },
+      {
+       "name": "CAPM prediction",
+       "data": [
+        0.0425,
+        0.0558,
+        0.0607,
+        0.066,
+        0.0701,
+        0.0741,
+        0.0787,
+        0.0857,
+        0.0928,
+        0.1011
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  },
+  "ivol-size": {
+   "type": "tabs",
+   "title": "Return above Treasury bills of the calmest and most volatile US shares by company size",
+   "subtitle": "Average return above one-month Treasury bills per year of the calmest and the most volatile fifth by residual volatility within five size groups, value-weighted, and each volatility fifth's average share of companies and of market value, July 1963 to December 2025",
+   "source": "Kenneth French Data Library, portfolios formed on residual variance and on size and residual variance (5x5), monthly, data to 31 December 2025",
+   "note": [
+    "The size groups are French's 25 portfolios formed every month on market value (NYSE fifths) and residual variance (NYSE fifths). t-values of the gap between the calmest and the most volatile group, from the smallest to the largest companies: 4.6, 2.8, 1.6, 1.3, -0.1.",
+    "The shares of companies and of market value are averages over all month-ends of the number of companies and the number times their average market value in each fifth."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "By company size",
+     "title": "Average return above Treasury bills per year by company size",
+     "x": [
+      "Smallest",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Largest"
+     ],
+     "series": [
+      {
+       "name": "Calmest fifth",
+       "data": [
+        0.1181,
+        0.1071,
+        0.0872,
+        0.0882,
+        0.0672
+       ]
+      },
+      {
+       "name": "Most volatile fifth",
+       "data": [
+        -0.0141,
+        0.0337,
+        0.0475,
+        0.058,
+        0.0694
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "Companies and market value",
+     "title": "Share of companies and of market value",
+     "x": [
+      "Calmest",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Most volatile"
+     ],
+     "series": [
+      {
+       "name": "Share of companies",
+       "data": [
+        0.1237,
+        0.1159,
+        0.1341,
+        0.1778,
+        0.4485
+       ]
+      },
+      {
+       "name": "Share of market value",
+       "data": [
+        0.4434,
+        0.2361,
+        0.1499,
+        0.099,
+        0.0716
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  },
+  "ivol-growth": {
+   "type": "line",
+   "title": "Value of one dollar in the calmest and the most volatile US shares and in the market",
+   "subtitle": "Value of one dollar invested at the end of June 1963, with dividends reinvested, in the calmest and the most volatile fifth of US shares by residual volatility (value-weighted) and in the US market, year-end values to 2025 (log scale)",
+   "source": "Kenneth French Data Library, portfolios formed on residual variance and Fama/French factors (monthly), data to 31 December 2025",
+   "log": true,
+   "x": [
+    "Jun 1963",
+    "1963",
+    "1964",
+    "1965",
+    "1966",
+    "1967",
+    "1968",
+    "1969",
+    "1970",
+    "1971",
+    "1972",
+    "1973",
+    "1974",
+    "1975",
+    "1976",
+    "1977",
+    "1978",
+    "1979",
+    "1980",
+    "1981",
+    "1982",
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Calmest fifth",
+     "data": [
+      1.0,
+      1.105,
+      1.29,
+      1.377,
+      1.208,
+      1.474,
+      1.636,
+      1.578,
+      1.658,
+      1.93,
+      2.343,
+      1.992,
+      1.459,
+      1.923,
+      2.389,
+      2.238,
+      2.371,
+      2.654,
+      3.398,
+      3.517,
+      4.471,
+      5.476,
+      6.038,
+      8.13,
+      9.797,
+      10.129,
+      11.922,
+      15.958,
+      16.302,
+      21.253,
+      22.651,
+      24.458,
+      24.409,
+      34.902,
+      42.817,
+      60.066,
+      72.833,
+      82.71,
+      88.033,
+      83.233,
+      68.977,
+      84.892,
+      93.786,
+      96.26,
+      114.583,
+      119.721,
+      89.525,
+      107.229,
+      118.682,
+      127.73,
+      143.347,
+      188.167,
+      211.205,
+      214.89,
+      240.865,
+      300.24,
+      295.348,
+      388.171,
+      466.239,
+      605.038,
+      539.065,
+      650.762,
+      769.816,
+      889.53
+     ]
+    },
+    {
+     "name": "Most volatile fifth",
+     "data": [
+      1.0,
+      1.05,
+      1.088,
+      1.561,
+      1.462,
+      2.615,
+      3.2,
+      2.189,
+      1.552,
+      1.73,
+      1.674,
+      0.899,
+      0.558,
+      0.865,
+      1.245,
+      1.363,
+      1.514,
+      2.123,
+      2.874,
+      2.387,
+      2.452,
+      2.808,
+      2.383,
+      2.679,
+      2.613,
+      2.258,
+      2.576,
+      2.734,
+      1.975,
+      3.09,
+      3.48,
+      4.074,
+      3.92,
+      5.135,
+      5.552,
+      6.204,
+      6.964,
+      13.653,
+      8.423,
+      5.691,
+      3.098,
+      5.648,
+      6.271,
+      6.71,
+      7.503,
+      7.388,
+      2.861,
+      5.098,
+      6.643,
+      5.232,
+      5.845,
+      8.546,
+      8.664,
+      7.745,
+      8.94,
+      10.531,
+      9.148,
+      11.407,
+      18.998,
+      16.524,
+      10.274,
+      16.851,
+      22.837,
+      26.758
+     ]
+    },
+    {
+     "name": "US market",
+     "data": [
+      1.0,
+      1.084,
+      1.258,
+      1.44,
+      1.313,
+      1.69,
+      1.929,
+      1.717,
+      1.719,
+      1.997,
+      2.335,
+      1.884,
+      1.36,
+      1.881,
+      2.388,
+      2.314,
+      2.505,
+      3.092,
+      4.12,
+      3.985,
+      4.84,
+      5.932,
+      6.16,
+      8.17,
+      9.512,
+      9.668,
+      11.407,
+      14.699,
+      13.814,
+      18.623,
+      20.445,
+      22.726,
+      22.693,
+      31.055,
+      37.641,
+      49.403,
+      61.388,
+      76.884,
+      67.971,
+      60.358,
+      47.599,
+      62.684,
+      70.163,
+      74.444,
+      85.907,
+      90.836,
+      57.539,
+      74.012,
+      86.898,
+      87.334,
+      101.611,
+      137.33,
+      153.471,
+      153.796,
+      174.67,
+      213.653,
+      202.939,
+      265.019,
+      328.77,
+      407.459,
+      326.498,
+      413.771,
+      517.597,
+      608.634
+     ]
+    }
+   ],
+   "format": "multiple",
+   "markers": [
+    {
+     "x": "2006",
+     "label": "Paper published"
+    }
+   ],
+   "note": [
+    "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on their residual variance: the variance of the part of their daily returns over the 60 trading days before (at least 20) that the Fama/French three factors (market, size and value) do not explain. Breakpoints come from NYSE shares, so the most volatile groups hold many more, and smaller, companies. Each group is held for the next month.",
+    "From July 1963 to December 2005 the most volatile fifth had a CAPM alpha of -6.2% a year (t-value -3.0); from January 2006 to December 2025 it was -6.6% (t-value -2.0). Its compound return was 4.6% a year before 2006 and 7.2% after, against 11.3% and 11.8% for the calmest fifth."
+   ]
+  },
+  "ivol-alpha": {
+   "type": "tabs",
+   "title": "Alpha of the most volatile US shares against factor models",
+   "subtitle": "Alpha per year of the most volatile fifth of US shares by residual volatility as more Fama/French factors are taken into account, value- and equal-weighted, July 1963 to December 2025, and before and after the paper of January 2006 (value-weighted)",
+   "source": "Kenneth French Data Library, portfolios formed on residual variance and Fama/French factors (monthly), data to 31 December 2025",
+   "note": [
+    "Alpha is the intercept of a regression of the group's monthly return above one-month Treasury bills on the factors, times twelve: the part of its return the factors do not explain. Size is SMB, value HML, momentum MOM, profitability RMW and investment CMA.",
+    "t-values of the alphas from left to right. Value-weighted: -3.6, -4.3, -3.0, -2.0, -0.9; Equal-weighted: -1.1, -2.2, -0.4, -0.6, 1.0. Before 2006 (value-weighted): -3.0 against the market and -2.3 against the five factors; from 2006: -2.0 and -0.7. A t-value between -2 and 2 means the alpha could simply be chance."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "1963 to 2025",
+     "title": "Alpha per year, July 1963 to December 2025",
+     "x": [
+      "Market",
+      "Plus size and value",
+      "Plus momentum",
+      "Plus profitability and investment",
+      "All six"
+     ],
+     "series": [
+      {
+       "name": "Value-weighted",
+       "data": [
+        -0.0631,
+        -0.0543,
+        -0.0366,
+        -0.0225,
+        -0.0097
+       ]
+      },
+      {
+       "name": "Equal-weighted",
+       "data": [
+        -0.0255,
+        -0.0323,
+        -0.0051,
+        -0.0088,
+        0.0133
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "Before and after 2006",
+     "title": "Alpha per year before and after January 2006, value-weighted",
+     "x": [
+      "Market",
+      "Five factors"
+     ],
+     "series": [
+      {
+       "name": "July 1963 to December 2005",
+       "data": [
+        -0.0623,
+        -0.0256
+       ]
+      },
+      {
+       "name": "January 2006 to December 2025",
+       "data": [
+        -0.0655,
+        -0.0175
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  }
+ }
+}
