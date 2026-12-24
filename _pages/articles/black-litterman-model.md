@@ -164,6 +164,7 @@ values = toolkit.performance.get_fama_and_french_portfolio_market_values("indust
 rf = toolkit.performance.get_factor_returns(["RF"], period="monthly")["RF"]
 excess = returns.sub(rf.loc[returns.index].values, axis=0)
 
+
 def portfolios(year):
     sample = excess.loc[f"{year - 9}-01":f"{year}-12"].dropna(axis=1)
     value = values.loc[f"{year}-12", sample.columns].dropna()
@@ -175,6 +176,7 @@ def portfolios(year):
         "Mean-variance": get_mean_variance_weights(averages, covariance, risk_aversion=2.5),
         "Black-Litterman": get_mean_variance_weights(blended["Black-Litterman Return"], covariance, risk_aversion=2.5),
     }
+
 
 growth = {}
 for first, last in ((1989, 2024), (1940, 1988)):
