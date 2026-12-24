@@ -4,8 +4,8 @@ seo_title: "Downside Beta Tested: Beta in Falling and Rising Markets"
 date: 2035-01-23 15:00:00 +0100
 last_modified_at: 2035-01-23
 permalink: /articles/downside-beta
-excerpt: "A share's beta on the days the market falls can differ from its beta on the days it rises, but the gap measured in one year was almost gone the next. Ordinary beta forecast the next year's downside beta better than downside beta itself, in 107 S&P 500 shares and 49 US industries."
-description: "Downside beta tested on 107 S&P 500 shares since 1991 and 49 US industries since 1926: the gap with upside beta faded within a year and ordinary beta forecast it better."
+excerpt: "Some shares fall harder with the market than they rise with it. Measured over one year, that gap had almost disappeared by the next, and a share's ordinary beta was a slightly better guide to how it would fall."
+description: "Downside beta tested on 107 S&P 500 shares and 49 US industries: the gap between falling and rising days faded within a year, and ordinary beta was the better guide."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Investors mind losses more than they enjoy gains, so a share that falls harder with the market than it rises should be riskier than its beta says. I checked whether that difference can be measured ahead of time."
 key_points:
-  - "For the average share the beta on falling days and the beta on rising days were the same, about 0.87 from 1991 to 2025. A few shares, such as the oil services companies, fell clearly harder than they rose."
-  - "The gap between the two hardly lasted. Shares with the largest gap in one year had almost none the next, and a year's ordinary beta forecast the next year's downside beta better than that year's downside beta did."
-  - "Industries with a high downside beta earned about 7 percentage points a year more than those with a low one in the same year, but only about 2 points more when it was measured the year before, a difference that could simply be chance."
+  - "Most shares moved about as much with the market on the days it fell as on the days it rose. A few, such as the oil services companies, clearly fell harder."
+  - "Measured over one year, the gap between falling and rising days was mostly noise. Shares with the largest gap had almost none the next year, and their ordinary beta was a slightly better guide to how they would fall."
+  - "Industries that fell hard with the market earned more in the same year. Measured a year ahead, as an investor would have to, their extra return was small and could simply be chance."
 cover:
   image: /assets/images/articles/downside-beta/cover.jpg
   alt: "Black-and-white photograph of a wooden roller coaster at Coney Island around 1910, with a full train of passengers in hats and coats riding along the top of the timber frame."
@@ -28,15 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1991 to 2025 Schlumberger's shares moved about 1.24% for every 1% the S&P 500 fell on a day, but only about 0.98% for every 1% it rose. The oilfield services company went down with the market a quarter more than it went up with it. Oracle did the opposite: it rose more with the market than it fell.
+From 1991 to 2025 Schlumberger's shares moved about 1.24% for every 1% the S&P 500 fell on a day, but only about 0.98% for every 1% it rose. The oilfield services company went down with the market a quarter more than it went up with it. Oracle did the opposite.
 
-Does a share's beta in falling markets tell you something that its ordinary beta doesn't? Over long periods it can, for a handful of shares. Measured over a year, though, the gap between falling and rising days was mostly noise. It had almost disappeared by the next year, and the ordinary beta was the better guide to how a share would fall. That matters because downside beta is offered as a better risk measure for anyone who cares more about losses than about gains, which is nearly every investor. I use the daily returns of 107 companies that were in the S&P 500 from 1990 to 2025, and Kenneth French's 49 US industry portfolios from 1926 to 2025. This tests beta, how far a share moves with the market, and not correlation, which [rises in a crash](/articles/diversification-in-a-crash) for almost every share at once. Shares as a whole did earn more than Treasury bills in this data, so the question is whether falling harder than rising earns something extra.
+How far a share moves for each 1% move in the market is its beta, the usual measure of market risk. Downside beta is the same measure taken only on the days the market fell. Does it tell you something the ordinary beta doesn't? Over long periods it can, for a handful of shares. Measured over a single year, though, the gap between falling and rising days was mostly noise. It had almost disappeared by the next year, and the ordinary beta was a slightly better guide to how a share would fall.
+
+That matters because downside beta is offered as a better risk measure for anyone who minds losses more than gains. I use the daily returns of 107 companies that were in the S&P 500 from 1990 to 2025, and Kenneth French's 49 US industry portfolios from 1926 to 2025. Shares as a whole did earn more than Treasury bills in this data, which is the reward for bearing market risk, so the question is whether shares that fall hard with the market earn something on top of that. Correlation, how closely shares move in step, is a separate question: it [rises in a crash](/articles/diversification-in-a-crash) for almost every share at once.
 
 ## Most Shares Fell About as Much as They Rose
 
-The idea goes back a long way. Harry Markowitz already suggested in 1959 to measure risk by losses only, and in 1977 Vijay Bawa and Eric Lindenberg wrote a version of the capital asset pricing model in which only returns below a target count as risk.[^bawa] In 2006 Andrew Ang, Joseph Chen and Yuhang Xing found that shares which move strongly with the market when it declines earned higher average returns, a premium of about 6% a year that ordinary beta, size, value and momentum did not explain.[^acx]
+The idea goes back a long way. In 1977 Vijay Bawa and Eric Lindenberg wrote a version of the capital asset pricing model in which only returns below a target count as risk.[^bawa] In 2006 Andrew Ang, Joseph Chen and Yuhang Xing found that shares which move strongly with the market when it falls earned about 6% a year more, which ordinary beta and the other usual explanations did not account for.[^acx]
 
-Downside beta is the ordinary beta measured only on the days the market fell: how much a share moves for each 1% the market drops. Upside beta is the same for the days it rose. If a share moves with the market by as much in both directions, the two are equal. For most shares they were close:
+Upside beta is the same measure on the days the market rose. If a share moves with the market by as much in both directions, the two are equal. For most shares they were close:
 
 {% capture code_scatter %}
 ```python
@@ -82,13 +84,11 @@ print(industry_betas.round(2))
 {% endcapture %}
 {% include ft-chart.html id="dnb-scatter" src="/assets/data/article-charts.json" label="Beta on falling days against beta on rising days of 107 S&P 500 shares (1991 to 2025) and 49 US industries (1926 to 2025)" code=code_scatter mcp="What were the bull and bear market betas of Schlumberger, Halliburton, Occidental Petroleum, Oracle, Walmart and Paccar against the S&P 500 index (^GSPC), from daily returns over the whole period from 1991-01-02 to 2025-12-31?" %}
 
-**For the average share the beta on falling days and on rising days were the same, about 0.87.** Fewer than half of the shares fell harder than they rose. Those that did so by the widest margin were oil companies and their suppliers, such as Schlumberger, Halliburton and Occidental, whose prices also depend on the price of oil. Oracle, Paccar and Walmart went the other way and rose more with the market than they fell.
-
-The industries sit a little above the line on average, so they fell slightly harder than they rose over the century. The differences between them were small, though: for most industries the two betas were within a tenth of each other.
+**For the average share the beta on falling days and on rising days were the same, about 0.87.** Fewer than half of the shares fell harder than they rose. The ones that did so by the widest margin were oil companies and their suppliers, such as Schlumberger, Halliburton and Occidental, whose prices also depend on the price of oil. The industries tell the same story over a century: for most of them the two betas were within a tenth of each other.
 
 ## The Gap Was Gone a Year Later
 
-A gap that is real should still be there in the next year. To check, I sorted the shares every year into five groups on their downside beta minus their upside beta, and measured the same gap again a year later:
+A gap that is real should still be there a year later. So every year I sorted the shares into five groups on how much harder they fell than they rose, and measured the same gap again in the next year:
 
 {% capture code_carry %}
 ```python
@@ -127,13 +127,13 @@ print(pd.concat(rows).groupby("group").mean().round(2))
 {% endcapture %}
 {% include ft-chart.html id="dnb-carry" src="/assets/data/article-charts.json" label="Gap between beta on falling and on rising days of five groups of S&P 500 shares and US industries, in the year they were sorted on and the next year" code=code_carry mcp="What were the bull and bear market betas of Schlumberger, Oracle and Walmart against the S&P 500 index (^GSPC) in each calendar year from 1991 to 2025, from daily returns?" %}
 
-**The shares with the largest gap in one year, about 0.46, had almost none in the next.** The group at the other end lost its gap just as fast. A year has about 125 falling days and 125 rising days, and a beta measured on half a year of returns is mostly luck in its extremes. The industries kept a little more: their highest group came down from about 0.43 to about 0.14, a third of what it was.
+**The shares with the largest gap in one year had almost none in the next.** In the year they were picked, they moved almost half a percentage point more for each 1% the market fell than for each 1% it rose. A year later that difference was close to zero, and the group at the other end lost its gap just as fast. A beta measured on one year of daily returns has a lot of luck in it. The industries kept a little more of their gap, about a third.
 
 Schlumberger is a good example. Over the whole 35 years it fell harder than it rose, but in about one year in three it did the reverse.
 
 ## Ordinary Beta Forecast the Fall Better
 
-If the gap is mostly noise, the ordinary beta, measured on all days, should be a better guide to how a share will fall than the downside beta itself. Schlumberger's own record shows why. Its beta on falling days jumped around from year to year, while the beta over all days moved more smoothly:
+If the gap is mostly noise, the ordinary beta, measured over all days, should be a better guide to how a share will fall than the downside beta itself. Schlumberger's beta on falling days jumped around from year to year, while its beta over all days moved more smoothly:
 
 {% capture code_slb %}
 ```python
@@ -152,11 +152,11 @@ print(beta.loc["1991":"2025"].round(2))
 {% endcapture %}
 {% include ft-chart.html id="dnb-slb" src="/assets/data/article-charts.json" label="Schlumberger's beta on falling days, on rising days and over all days against the S&P 500, each year from 1991 to 2025" code=code_slb mcp="What were Schlumberger's (SLB) bull and bear market betas and its ordinary beta against the S&P 500 index (^GSPC) in each calendar year from 1991 to 2025, from daily returns?" %}
 
-Across all 107 shares, the ordinary beta of one year came closer to the next year's downside beta than the downside beta of that year did: off by about 0.27 on average, against 0.30. The industries showed the same, 0.21 against 0.23. **The best forecast of how far a share would fall with the market was its ordinary beta.** Yaron Levi and Ivo Welch came to the same conclusion for US shares, even for crashes.[^lw]
+**Across the 107 shares, a year's ordinary beta was a slightly better guide to the next year's downside beta than that year's downside beta was.** Its forecasts missed by about a tenth less on average, and the industries showed the same by a smaller margin. Yaron Levi and Ivo Welch came to the same conclusion for US shares, even for crashes.[^lw]
 
 ## Downside Beta Paid Only in Hindsight
 
-For an investor the claim that matters most is the premium, that shares with a high downside beta earn more. For that test I use the industries only, because the 107 companies are survivors of 35 years and leave out every company that failed. Every year I sorted the industries into five groups on their downside beta, once from that same year's daily returns and once from the year before:
+For an investor the claim that matters most is the premium: shares that fall hard with the market should earn more. For that test I use the industries only, because the 107 companies are survivors of 35 years and leave out every company that failed. Every year I sorted the industries into five groups on their downside beta, once from that same year's daily returns and once from the year before:
 
 {% capture code_sort %}
 ```python
@@ -202,29 +202,29 @@ for lag in (1, 0):
 {% endcapture %}
 {% include ft-chart.html id="dnb-sort" src="/assets/data/article-charts.json" label="Average yearly return above the Treasury bill of five groups of US industries sorted on their beta on falling days, from the same year or the year before, 1927 to 2025" code=code_sort mcp="What were the daily returns of the oil (Oil), utilities (Util) and personal services (PerSv) portfolios among Kenneth French's 49 US industry portfolios, and the daily US market factor and Treasury bill rate, from 2021 to 2025?" %}
 
-Measured in the same year, the industries with the highest downside beta earned about 14% a year above the Treasury bill and those with the lowest about 7%, a gap far too large to be chance. That is in line with the premium Ang, Chen and Xing report. **Measured a year ahead, as an investor would have to, the gap shrank to about 2 percentage points, a difference that could simply be chance.**
+Sorted on the same year, the industries that fell hardest with the market earned about 14% a year above the Treasury bill and those that fell least about 7%. That gap is far too large to be chance, and in line with the premium Ang, Chen and Xing report. **Sorted a year ahead, as an investor would have to, the gap shrank to about 2 percentage points, a difference that could simply be chance.**
 
-Over the long run shares as a whole did earn far more than Treasury bills, which is the reward for bearing market risk. But the data shows no extra reward for falling harder than rising that you could have seen coming.
+Shares as a whole still earned far more than Treasury bills. The data shows no reliable extra reward on top of that for falling hard with the market, at least none you could have seen coming.
 
 ## Where It Misleads
 
 ### A Same-Year Sort Knows the Answer
 
-The 7-point gap uses the same year's returns twice: to measure the downside beta and to measure the return. An industry that moved strongly with the market in a year of rising prices will show both a high beta and a high return, without anyone having been able to buy it for that reason. Sorting on ordinary beta from the same year gives a gap of about 5 points too. A same-year result tells you how risk and return lined up afterwards, and the [CAPM test](/articles/capm-beta-test) shows how much weaker that line is when beta is measured in advance.
+The gap of about 7 points uses the same year twice: to measure the downside beta and to measure the return. In a year of rising prices, an industry that moved strongly with the market shows both a high beta and a high return, without anyone having been able to buy it for that reason. The [CAPM test](/articles/capm-beta-test) shows how much weaker the link between risk and return becomes when beta is measured in advance.
 
-### The Split and the Period Changed Little
+### Other Splits Agreed, the Later Years Differed
 
-I split falling from rising days at zero. Splitting at the market's average day instead, or counting only the worst fifth of days as falling, left the same picture: a gap of 7 to 8 points measured in the same year, and 2 to 3 points measured the year before, still within what chance can produce. Before 2006, the year of the Ang, Chen and Xing paper, the gap measured a year ahead was close to zero. After it, it was larger at about 6 points, but 20 years of industry returns are too few to tell that from luck.
+I split falling from rising days at zero. Splitting at the market's average day, or counting only the worst fifth of days as falling, gave the same picture. The period mattered more: measured a year ahead, the gap was close to zero before 2006, the year the Ang, Chen and Xing paper came out, and larger after it. Twenty years of industry returns are too few to tell that from luck, though.
 
 ### Only Companies That Lasted
 
-The 107 shares are the S&P 500 members of 1990 that stayed in the index until 2025. Companies that were taken over, failed or dropped out are missing, and those are often the ones that fell hardest. That is why the shares are used here to measure the betas and the industries, which leave nobody out, to test the returns.
+The 107 shares are the S&P 500 members of 1990 that stayed in the index until 2025. Companies that were taken over, failed or dropped out are missing, and those are often the ones that fell hardest. That is why I use the shares only to measure the betas, and the industries, which leave nobody out, to test the returns.
 
 ## What This Means for a Risk Model
 
-Investors do care more about losses than about gains, and a share that moves strongly with the market is riskier than one that doesn't. In this data the ordinary beta already captured most of that. Over a year, a share's beta in falling markets was mostly its ordinary beta plus noise, and the noise was gone by the next year.
+Investors do mind losses more than gains, and a share that moves strongly with the market is riskier than one that doesn't. The ordinary beta already captured most of that. Over a year, a share's beta in falling markets was mostly its ordinary beta plus noise, and the noise was gone by the next year.
 
-**For a risk model or a hedge ratio, I would use the ordinary beta and treat a gap between downside and upside beta measured over a year or five as noise until it shows up over decades.** A lasting gap, like that of the oil services companies, usually has a business reason, and that reason, such as the price of oil, is the thing to model directly. Stress tests that need the fall in a crash are better served by the ordinary beta and a higher correlation than by a downside beta from one year of data.
+**For a risk model or a hedge ratio, I would use the ordinary beta and treat a gap between downside and upside beta measured over a year as noise, unless it holds up over decades.** A lasting gap, like that of the oil services companies, usually has a business reason, such as the price of oil, and that reason is the thing to model directly.
 
 [^bawa]: [Vijay S. Bawa and Eric B. Lindenberg, Capital Market Equilibrium in a Mean-Lower Partial Moment Framework, Journal of Financial Economics (1977)](https://doi.org/10.1016/0304-405X(77)90017-4){:target="_blank"}
 [^acx]: [Andrew Ang, Joseph Chen and Yuhang Xing, Downside Risk, Review of Financial Studies (2006)](https://doi.org/10.1093/rfs/hhj035){:target="_blank"}
