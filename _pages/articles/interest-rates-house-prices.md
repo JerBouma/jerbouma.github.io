@@ -4,8 +4,8 @@ seo_title: "Interest Rates and House Prices: 17 Countries, 1971 to 2025"
 date: 2034-10-03 15:00:00 +0200
 last_modified_at: 2034-10-03
 permalink: /articles/interest-rates-house-prices
-excerpt: "In 17 rich countries from 1971 to 2025, real house prices rose almost 4% in the year after long-term interest rates fell, and were flat in the year after they rose."
-description: "Do higher interest rates lower house prices? In 17 countries from 1971 to 2025, real prices rose almost 4% in the year after rates fell and were flat after rates rose."
+excerpt: "In 17 rich countries from 1971 to 2025, house prices after inflation rose almost 4% in the year after long-term interest rates fell, and were flat in the year after they rose."
+description: "Do higher interest rates lower house prices? In 17 countries from 1971 to 2025, prices after inflation rose almost 4% in the year after rates fell and were flat after rates rose."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "Theory says a house is worth more when money is cheap. Half a century of data from 17 countries shows that rising rates slowed house prices about a year later, although prices before inflation mostly kept rising."
+standfirst: "Theory says a house is worth more when money is cheap. Half a century of data from 17 countries shows that after rates rose, house prices stopped gaining on inflation about a year later, although in money they mostly kept rising."
 key_points:
-  - "In 17 rich countries from 1971 to 2025, real house prices rose almost 4% in the year after long-term rates fell, and were flat in the year after they rose."
-  - "The effect came about a year late, and it showed in 16 of the 17 countries. Japan was the exception."
-  - "How far rates fell from 1995 to 2021 did not explain why real prices rose by about 30% in Germany and roughly quadrupled in New Zealand."
+  - "In 17 rich countries, house prices after inflation rose almost 4% in the year after long-term rates fell, and were flat in the year after they rose."
+  - "The slowdown came about a year late, and it showed in almost every country. Japan was the exception."
+  - "How far rates fell from 1995 to 2021 did not decide how big a country's boom was: prices after inflation rose by about 30% in Germany and roughly quadrupled in New Zealand."
 cover:
   image: /assets/images/articles/interest-rates-house-prices/cover.jpg
   alt: "Painting of a yellow corner house with green shutters on a sunny town square, a pink café next to it, a train crossing a bridge behind and a deep blue sky above."
@@ -28,16 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1981 the rate on a new 30-year fixed mortgage in the United States averaged 16.6%. Forty years later, in 2021, it was 3.0%, and the monthly payment on the same loan had fallen to less than a third. Over those forty years American house prices more than doubled after inflation.
+In 1981 the rate on a new 30-year fixed mortgage in the United States averaged 16.6%. Forty years later, in 2021, it was 3.0%, and the monthly payment on the same loan had fallen to less than a third.
 
-Do higher interest rates lower house prices? On average they stopped house prices from rising faster than inflation, with a delay of about a year. In 17 rich countries from 1971 to 2025, real house prices rose almost 4% in the year after long-term interest rates fell, and were flat in the year after they rose. That matters for anyone who values property or lends against it, because the rate is the one input that moves for every buyer at the same time. I use the OECD's house prices and long-term interest rates for 17 countries, and Freddie Mac's mortgage rate for the United States, from 1971 to 2025. How housing did as an investment over the very long run is in [did housing earn as much as stocks](/articles/housing-vs-stocks).
+Do higher interest rates lower house prices? They do, but mildly and with a delay. In 17 rich countries from 1971 to 2025, house prices after inflation rose almost 4% in the year after long-term interest rates fell, and were flat in the year after they rose. That matters for anyone who values property or lends against it, because the rate is the one thing that changes for every buyer at the same time. I use the OECD's house prices and long-term interest rates for 17 countries, and Freddie Mac's mortgage rate for the United States, from 1971 to 2025. How housing did as an investment over the very long run is in [did housing earn as much as stocks](/articles/housing-vs-stocks).
 
-## The Theory: A House Is Worth Its Rent Over the Cost of Money
+## The Theory: Cheaper Money Makes a House Worth More
 
-James Poterba set out the model most economists use in 1984. Owning a home has a yearly cost, the user cost: the interest paid or given up on the money tied up in it, plus taxes and upkeep, minus the price gain the owner expects. In a market where buyers can choose between renting and owning, the price of a house settles where that yearly cost equals the rent.[^poterba] When interest rates fall, the user cost falls and the price a buyer can pay for the same rent goes up. Poterba used it to show how the inflation of the 1970s, which lowered the cost of owning after tax, could have raised US house prices.
+James Poterba set out the model most economists use in 1984.[^poterba] Owning a home has a yearly cost: the interest paid on the mortgage, or given up on the money tied up in the house, plus taxes and upkeep. A buyer who could also rent will pay up to the price at which that yearly cost matches the rent. When interest rates fall, owning gets cheaper, so a buyer can pay more for the same house.
 
-So the prediction is plain: higher rates, lower house prices. Over the whole period the United States fits that broadly, with one large exception:
-
+So the theory predicts that higher rates mean lower house prices. Over the whole period the United States broadly fits that, with one large exception:
 {% capture code_us %}
 ```python
 # pip install financetoolkit
@@ -54,14 +53,13 @@ print(mortgage_rate.tail(), real_house_prices.tail())
 {% endcapture %}
 {% include ft-chart.html id="irh-us" src="/assets/data/article-charts.json" label="US 30-year mortgage rate and real house prices, 1971 to 2025" code=code_us mcp="What were the US 30-year fixed mortgage rate, averaged per quarter, and the OECD's real house price index for the United States from 1971 to the end of 2025?" %}
 
-**Over four decades of falling mortgage rates, real house prices more than doubled.** The rate peaked in 1981, when the Federal Reserve under Paul Volcker kept rates very high to bring down inflation. Real prices fell for a few years around that peak and then climbed as the rate came down.
+**Over four decades of falling mortgage rates, US house prices more than doubled after inflation.** The rate peaked in 1981, when the Federal Reserve under Paul Volcker kept rates very high to bring down inflation. Prices fell for a few years around that peak and then climbed as the rate came down.
 
-The exception is the 2008 financial crisis. Real prices peaked early in 2006 and lost more than a quarter by 2011, while mortgage rates were falling. That fall came from the bad loans made on the way up ([what caused the 2008 housing bubble](/articles/us-housing-bubble-2008)). One long trend and one crash don't make a test, though. For that I need many rate rises and falls, in many countries.
+The exception is the 2008 financial crisis. Prices peaked early in 2006 and lost more than a quarter in the years after, while mortgage rates were falling. That fall came from the bad loans made on the way up ([what caused the 2008 housing bubble](/articles/us-housing-bubble-2008)). One long trend and one crash don't make a test, though. For that I need many rises and falls in rates, in many countries.
 
-## Rising Rates Stopped House Prices a Year Later
+## After Rates Rose, House Prices Stalled a Year Later
 
-The OECD has long-term interest rates, mostly the yield on 10-year government bonds, and house prices for 17 rich countries, most of them from 1971. Each country and year counts once, split by whether the long-term rate rose or fell over the year, and the year that followed looked very different:
-
+The OECD has house prices for 17 rich countries, most of them from 1971, and their long-term interest rate: what the government pays to borrow for about ten years, which mortgage rates tend to follow. I split every country and every year by whether that rate rose or fell over the year, and the year that followed looked very different:
 {% capture code_panel %}
 ```python
 # pip install financetoolkit
@@ -91,14 +89,13 @@ print(panel.groupby("rose")[["same_year", "following_year"]].mean().round(4))
 {% endcapture %}
 {% include ft-chart.html id="irh-panel" src="/assets/data/article-charts.json" label="Real and nominal house price growth in the year long-term rates fell or rose and the year after, 17 countries, 1971 to 2025" code=code_panel mcp="For the United States, United Kingdom, Germany, France, Netherlands, Canada, Australia, Japan, Sweden, Spain, Italy, Denmark, Norway, Switzerland, New Zealand, Belgium and Ireland, what were the OECD long-term interest rates and real house prices (quarterly) from 1970 to 2025, so that I can compare house price growth in years when the fourth-quarter rate rose with years when it fell?" %}
 
-**In the year after long-term rates fell, real house prices rose by 3.7% on average, and in the year after they rose, prices were flat.** In the year of the change itself there was hardly a difference. My reading is that housing reacts slowly. A sale takes months to agree and complete, and most owners don't have to sell at all, so a higher rate shows up in prices about a year later.
+**In the year after long-term rates fell, house prices after inflation rose by almost 4% on average, and in the year after they rose, prices were flat.** In the year of the change itself there was hardly a difference. My reading is that housing reacts slowly. A sale takes months to agree and complete, and most owners don't have to sell at all, so a higher rate shows up in prices about a year later.
 
-Over 820 country-years, a gap of almost 4 percentage points is too large to be chance, even though rates often rose in many countries in the same year. What it shows is the timing, though. Rates tend to rise when an economy runs hot and inflation goes up, and part of what followed may come from that and not from the rate itself.
+With half a century of data from 17 countries, a gap that size is too large to be chance. It shows what followed a rise in rates, though, not what the rate alone caused. Rates tend to rise when an economy runs hot and inflation goes up, and part of what followed may come from that.
 
-## Sixteen of Seventeen Countries Show It
+## Nearly Every Country Shows It
 
-An average over 17 countries can hide a few large ones that carry it. Here every country had its own gap between the year after a rate rise and the year after a fall:
-
+An average over 17 countries can hide a few large ones that carry it. So I made the same comparison for each country on its own:
 {% capture code_countries %}
 ```python
 # pip install financetoolkit
@@ -129,14 +126,11 @@ print(pd.Series(gap).sort_values().round(3))
 {% endcapture %}
 {% include ft-chart.html id="irh-countries" src="/assets/data/article-charts.json" label="Gap in real house price growth in the year after long-term rates rose and the year after they fell, by country, 1971 to 2025" code=code_countries mcp="For each of the United States, United Kingdom, Germany, France, Netherlands, Canada, Australia, Japan, Sweden, Spain, Italy, Denmark, Norway, Switzerland, New Zealand, Belgium and Ireland, how much lower was real house price growth (OECD, quarterly) in the year after the OECD long-term interest rate rose than in the year after it fell, from 1971 to 2025?" %}
 
-**In 16 of the 17 countries real house prices grew less in the year after rates rose.** The gap was largest in New Zealand, Ireland and Australia, at about 7 percentage points, and smallest in Canada and the United States, at less than 2. Japan was the exception. Its data starts in 1989, at the top of its asset bubble, and its house prices then fell for most of two decades whatever rates did.
-
-The small US gap may come from how Americans borrow. Most US mortgages run at a fixed rate for 30 years, so a rate rise only reaches the buyers who take a new loan. That is my reading, and Canada's gap was just as small.
+**In 16 of the 17 countries, house prices after inflation grew less in the year after rates rose.** The difference was largest in New Zealand, Ireland and Australia, where prices grew about 7 percentage points less in the year after a rise than in the year after a fall, and smallest in Canada and the United States. Japan was the exception. Its data starts in 1989, at the top of its asset bubble, and its house prices then fell for most of two decades whatever rates did.
 
 ## How Far Rates Fell Did Not Decide How Far Prices Rose
 
-From the mid-1990s to 2021 long-term rates fell in all 17 countries, by between 3 and 11 percentage points. If the rate decided the price, the countries where it fell most should have had the largest booms:
-
+From the mid-1990s to 2021 long-term rates fell in all 17 countries, in some far more than in others. If the rate decided the price, the countries where it fell most should have had the largest booms:
 {% capture code_cross %}
 ```python
 # pip install financetoolkit
@@ -160,16 +154,15 @@ print(change.round(3), change.corr().iloc[0, 1].round(2))
 {% endcapture %}
 {% include ft-chart.html id="irh-cross" src="/assets/data/article-charts.json" label="Change in long-term interest rates and in real house prices, 17 countries, 1995 to 2021" code=code_cross mcp="For the United States, United Kingdom, Germany, France, Netherlands, Canada, Australia, Japan, Sweden, Spain, Italy, Denmark, Norway, Switzerland, New Zealand, Belgium and Ireland, how much did the OECD long-term interest rate and the OECD real house price index change from the fourth quarter of 1995 to the fourth quarter of 2021?" %}
 
-**The size of the fall in rates said nothing about the size of the boom.** Italy's rate fell the most, and its real house prices ended where they started. In Germany they rose by about 30%, in New Zealand and Sweden they roughly quadrupled. Across the 17 countries the correlation between the two was zero, which means that knowing how far a country's rate fell tells you nothing about how far its prices rose.
+**The size of the fall in rates said nothing about the size of the boom.** Italy's rate fell the most, and its house prices after inflation ended about where they started. In Germany they rose by about 30%, and in New Zealand and Sweden they roughly quadrupled.
 
-Cheap money did matter. Real prices rose in every country but Japan while rates fell everywhere, which is the direction the theory predicts. The falling rate pushed in the same direction everywhere, and how far prices went came from each country itself: how much it built, how easily its households could borrow, and how fast its population and incomes grew. Edward Glaeser, Joshua Gottlieb and Joseph Gyourko came to a similar answer for the US boom. Their estimate is that lower real rates "can explain only one-fifth of the rise in prices from 1996 to 2006", and once they generalise the simple user cost model, it predicts a much smaller effect of rates, in line with what earlier studies measured.[^ggg]
+Rates still mattered. Within each country a rise in rates was followed by weaker prices, and prices rose in almost every country while rates fell everywhere, which is what the theory predicts. The rate just says little about which country gets the biggest boom, and that came from each country itself: how much it built, how easily its households could borrow, and how fast its population and incomes grew. Edward Glaeser, Joshua Gottlieb and Joseph Gyourko came to a similar answer for the US boom. Their estimate is that lower interest rates after inflation "can explain only one-fifth of the rise in prices from 1996 to 2006".[^ggg]
 
 ## Where It Misleads: Inflation and the 2022 Rate Rise
 
-The first trap is inflation. Everything above is after inflation. Before inflation, house prices still rose by almost 5% in the year after a rate rise, against about 6% after a fall. Rates rose most often in years of high inflation, and then a flat real price is still a rising price in money. So a rate rise usually stopped house prices from gaining on everything else, and only in about a quarter of the cases did the price itself go down the following year.
+The first trap is inflation. Everything above is after inflation, and rates rose most often in years of high inflation, so in money house prices usually kept rising after a rate rise too. A rise in rates mostly stopped house prices from gaining on everything else. Only in about a quarter of the years after a rate rise did the price itself go down.
 
-The second trap is to expect every rate rise to work the same way. In 2022, when central banks raised rates to bring down the inflation after the pandemic, long-term rates rose by about 2 to 3 percentage points in most of the 17 countries within two years, and real house prices went very different ways:
-
+The second trap is to expect every rate rise to work the same way. From 2022 central banks raised rates to bring down the inflation that followed the pandemic, long-term rates rose in most of the 17 countries, and house prices went very different ways:
 {% capture code_2022 %}
 ```python
 # pip install financetoolkit
@@ -189,15 +182,15 @@ print(change.sort_values().round(3), outstanding[["Average Rate", "Market Rate"]
 {% endcapture %}
 {% include ft-chart.html id="irh-2022" src="/assets/data/article-charts.json" label="Change in real house prices by country from 2021 to 2025, and the rate on new and outstanding US mortgages from 2013 to 2025" code=code_2022 mcp="How much did the OECD real house price index change from the fourth quarter of 2021 to the fourth quarter of 2025 in the United States, United Kingdom, Germany, France, Netherlands, Canada, Australia, Japan, Sweden, Spain, Italy, Denmark, Norway, Switzerland, New Zealand, Belgium and Ireland, and how did the US 30-year mortgage rate compare with the average rate on outstanding US mortgages from 2013 to 2025?" %}
 
-**From the end of 2021 to the end of 2025 real house prices fell in 11 of the 17 countries, and by about a quarter in New Zealand, but rose by about 6% in the United States.** Part of the US answer is in the second tab. The average American with a mortgage kept paying about 4% while a new loan cost more than 7% at the end of 2023. An owner who moved would have given up that cheap rate, so fewer homes came up for sale, and with fewer homes on offer prices held up. That is my reading; the data shows the gap between the two rates, not how many owners stayed put because of it.
+**From the end of 2021 to the end of 2025 house prices after inflation fell in most of the 17 countries, by about a quarter in New Zealand, but rose in the United States.** Part of the US answer is in how Americans borrow. Most US mortgages have a fixed rate for 30 years, and at the end of 2023 the average owner with a mortgage still paid about 4% while a new loan cost more than 7%. An owner who moved would have given up that cheap rate, so fewer homes came up for sale, and prices held up. That is my reading. The data shows the gap between the two rates, not how many owners stayed put because of it.
 
-The sensitivity check runs the main result again on parts of the data. Before 2000 the gap between the year after a fall and the year after a rise was about 2.4 percentage points, and from 2000 on about 5.1. Without the 1970s it was 3.5, and without 2022 and 2023 it was 3.7. So the result doesn't hang on one decade or one episode.
+The main result also held when I left out parts of the data, such as the 1970s or the years 2022 and 2023, and it showed both before and after 2000.
 
 ## What This Means for a House Price Assumption
 
-The textbook claim holds in this data: higher interest rates were followed by weaker house prices, in nearly every country and in every part of the period I tested. The effect was milder than the theory makes it sound. A rise in rates mostly stopped real gains for a year or so, prices in money usually kept rising, and the data shows the timing, not the cause. How far rates moved over a long stretch also didn't explain how far prices went.
+The textbook claim holds in this data: higher interest rates were followed by weaker house prices, in nearly every country and in every part of the period I tested. The slowdown was milder than the theory makes it sound. A rise in rates mostly stopped gains after inflation for a year or so, prices in money usually kept rising, and the data shows the timing, not the cause.
 
-For a valuation or a credit model I would treat a rate rise as a reason to expect flat real prices about a year later, and look elsewhere for the size of a boom or a fall: building, credit and incomes. The series to watch are the long-term rate itself and, in the United States, the gap between the rate on a new mortgage and the rate owners already pay. After 2022 that gap was wide, and US real prices rose while they fell in most of the 17 countries.
+For a valuation or a credit model I would treat a rate rise as a reason to expect flat prices after inflation about a year later, and look elsewhere for the size of a boom or a fall: building, credit and incomes.
 
 [^poterba]: [James M. Poterba, Tax Subsidies to Owner-Occupied Housing: An Asset-Market Approach, Quarterly Journal of Economics (1984)](https://doi.org/10.2307/1883123){:target="_blank"}
 [^ggg]: [Edward L. Glaeser, Joshua D. Gottlieb and Joseph Gyourko, Can Cheap Credit Explain the Housing Boom?, NBER Working Paper 16230 (2010)](https://ideas.repec.org/p/nbr/nberwo/16230.html){:target="_blank"}
