@@ -16,21 +16,21 @@ series: history
 standfirst: "In 1999 Ecuador lost its banks, its credit abroad and most of the value of its money within a few months. The president's answer was to stop having a currency of its own, and it cost him his job within two weeks."
 cover:
   image: /assets/images/articles/ecuador-dollarisation-2000/cover.jpg
-  alt: "A worn and creased 100-sucre banknote of the Banco Central del Ecuador, grey and pale green, with a portrait in military uniform in the middle."
-  credit: "Ecuadorian 100-sucre banknote of 1991, David Holt, CC BY-SA 2.0 (Wikimedia Commons)"
-  link: "https://commons.wikimedia.org/wiki/File:Money.Ecuador_(Photo_by_DAVID_HOLT,_2011).jpg"
-  position: "50% 50%"
-  creator: "David Holt"
-  license: "https://creativecommons.org/licenses/by-sa/2.0/"
+  alt: "A cobbled street of the food market in Otavalo, Ecuador, with stalls of oranges, grapes and vegetables under white awnings along arched colonial arcades, a woman in a black shawl walking in front."
+  credit: "Food market in Otavalo, Ecuador, October 2012, Bbb-Commons, CC BY-SA 3.0 (cropped, Wikimedia Commons)"
+  link: "https://commons.wikimedia.org/wiki/File:EC-Bbb_MarketFood01_2012.jpg"
+  position: "50% 55%"
+  creator: "Bbb-Commons"
+  license: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-On the evening of 9 January 2000 President Jamil Mahuad went on national television and announced that Ecuador would give up the sucre and use the US dollar instead. The rate was set at 25,000 sucres to the dollar. Twelve days later he was out of office, removed by the army after indigenous protesters and a group of officers had taken over Congress in Quito. His vice-president, Gustavo Noboa, took over and kept the dollar.[^fischer]
+On the evening of 9 January 2000 President Jamil Mahuad went on national television and announced that Ecuador would give up the sucre and use the US dollar instead. The rate was set at 25,000 sucres to the dollar. Twelve days later he was out of office, after indigenous groups, with the support of part of the army, had occupied Congress in Quito. His vice-president, Gustavo Noboa, took over and kept the dollar.[^fischer]
 
-Why would a country give up its own money? In Ecuador's case because almost everything else had already failed: the banks had collapsed, the government had stopped paying its foreign debts, and the sucre had lost most of its value in a year. The dollar did bring inflation down, but not straight away. Prices kept rising fast for almost three years, because the sucre had fallen so far that Ecuador had become very cheap in dollars. I follow the episode in the Global Macro Database and Ecuador's monthly consumer prices, 1990 to 2008, and compare it with Ecuador and Colombia after the oil crash of 2014.
+Why would a country give up its own money? In Ecuador's case because almost everything else had already failed: the banks had collapsed, the government had stopped paying its foreign debts, and the sucre had lost most of its value in a year. The dollar did bring inflation down, but not straight away: prices kept rising fast for almost three years after the switch. I follow the episode in the Global Macro Database and Ecuador's monthly consumer prices, 1990 to 2008, and compare it with Ecuador and Colombia after the oil crash of 2014.
 
 ## Oil, Floods and the Banks Went Down Together
 
-At the end of the 1990s Ecuador lived off oil, bananas and shrimp, and oil alone brought in about half of its exports.[^fischer] In late 1997 the El Niño rains flooded the coast, wrecked roads and harvests and, by the IMF's estimate, did damage of about 13% of a year's GDP.[^fischer] Then the price of oil fell, as the Asian crisis cut demand:
+Ecuador sold oil, bananas and shrimp to the world, and in the mid-1990s oil alone brought in about half of its exports.[^fischer] In late 1997 the El Niño rains flooded the coast, wrecked roads and harvests and, by the IMF's estimate, did damage of about 13% of a year's GDP.[^fischer] Then the price of oil fell, as the Asian crisis cut demand:
 
 {% capture code_oil %}
 ```python
@@ -50,9 +50,9 @@ With less oil money the government had less to spend and the banks had more bad 
 
 In September 1999 Ecuador missed an interest payment on its Brady bonds, the bonds that had replaced its bank loans after the [Latin American debt crisis](/articles/latin-american-debt-crisis-1982). It was the first country ever to default on them.[^crs]
 
-## The Sucre Fell Faster Every Year
+## The Sucre Had Slid for Years Before It Collapsed
 
-The sucre had been losing value against the dollar for years. Prices in Ecuador rose by between a fifth and a half a year through the 1990s, so the currency slid along with them. In February 1999 the central bank gave up its band and let the sucre float, and it then fell faster than ever:
+The sucre had been losing value against the dollar for years. Prices in Ecuador rose by between a fifth and a half a year through the 1990s, so the currency slid along with them. In February 1999 the central bank gave up its band and let the sucre float, and it then fell faster than in any year since 1985:
 
 {% capture code_sucre %}
 ```python
@@ -69,7 +69,7 @@ sucre = economics.get_exchange_rates(countries=["Ecuador"], period="yearly")
 
 **In 1998 a dollar cost about 5,400 sucres on average. The rate Mahuad fixed in January 2000 was 25,000.**
 
-That is a loss of almost four-fifths of the sucre's value in little more than a year. People who could swapped their sucres for dollars, which pushed the rate down further. Dollarisation was decided in a hurry. Stanley Fischer, then the second in command at the IMF, said a few months later that "the decision to dollarize was taken in desperation".[^fischer] In March 2000 Congress passed the law behind it, and in September the dollar replaced the sucre as the country's money. Sucre notes could be swapped at the central bank for a while longer.[^abc]
+That is a loss of almost four-fifths of the sucre's value in about a year and a half. People who could swapped their sucres for dollars, which pushed the rate down further. Dollarisation was decided in a hurry. Stanley Fischer, then the second in command at the IMF, said a few months later that "the decision to dollarize was taken in desperation".[^fischer] In March 2000 Congress passed the law behind it, and in September the dollar replaced the sucre as the country's money. Sucre notes could be swapped at the central bank for a while longer.[^abc]
 
 ## Inflation Peaked After the Dollar Arrived
 
@@ -92,7 +92,7 @@ crisis = inflation.loc["1997-01":"2004-12"]
 
 **Inflation peaked at 108% in September 2000, eight months after the switch.**
 
-To many Ecuadorians that looked like proof that the dollar had failed. It took until November 2002 before inflation fell below 10%, and until 2004 before it was down to the low single digits that the United States had. After that it stayed low, and it rose only briefly when food and fuel prices jumped around the world in 2008. In December 2025 prices in Ecuador were 1.9% higher than a year before.
+It took until November 2002 before inflation fell below 10%, and until 2004 before it was down to the low single digits that the United States had. After that it stayed low, and it rose only briefly when food and fuel prices jumped around the world in 2008. In December 2025 prices in Ecuador were 1.9% higher than a year before.
 
 ## Prices Kept Rising Until They Caught Up With the Dollar
 
@@ -142,13 +142,17 @@ per_person = economics.get_real_gross_domestic_product_per_capita(countries=["Ec
 
 # real GDP per person, 2014 = 100
 per_person = per_person / per_person.loc["2014"] * 100
+
+# the share of its dollar value the Colombian peso lost from 2014 to 2016 (yearly averages)
+peso = economics.get_exchange_rates(countries=["Colombia"], period="yearly")["Colombia"]
+value_lost = 1 - peso.loc["2014"] / peso.loc["2016"]
 ```
 {% endcapture %}
 {% include ft-chart.html id="ecu-then-now" src="/assets/data/article-charts.json" label="Real GDP per person of Ecuador and Colombia, yearly, 2012 to 2019 and 2012 to 2025, 2014 = 100" code=code_then_now mcp="Using the Global Macro Database, what was the real GDP per capita of Ecuador and Colombia in each year from 2012 to 2025, and how much did each change from 2014 to 2019?" %}
 
 **By 2019 Colombia's output per person was 5% above its 2014 level, and Ecuador's about 1% below it.**
 
-Not all of that gap comes from the currency. Ecuador was hit by an earthquake on its coast in April 2016 and had to cut government spending hard, partly because it could not print dollars to pay its bills. The gap was still there in 2025, when output per person in Ecuador was only about 2% above its 2014 level and in Colombia 13% above it. What Ecuador did keep was low inflation.
+Not all of that gap comes from the currency. Ecuador was hit by an earthquake on its coast in April 2016 and its government cut spending as the oil money dried up. The gap was still there in 2025, when output per person in Ecuador was only about 2% above its 2014 level and in Colombia 13% above it. What Ecuador did keep was low inflation.
 
 For a country that thinks about doing the same, I would watch two things next to the inflation it wants to end. The first is how far the currency has already fallen when the rate is fixed, because prices will catch up with it. The second is how much room the government has in its budget when its main export falls, since there is no central bank left to help.
 
@@ -163,12 +167,12 @@ For a country that thinks about doing the same, I would watch two things next to
 
 **How the series is built:** the exchange rate is the average number of sucres per US dollar over each year. Inflation is the rise in the consumer price index on the same month a year before. Oil is the World Bank's average of Brent, Dubai and West Texas Intermediate in dollars per barrel, not adjusted for inflation. Real GDP and real GDP per person are adjusted for inflation and counted in each country's own currency.
 
-**What I did to it:** from 2000 the Global Macro Database counts Ecuador in dollars and shows an exchange rate of 1, so I ended the sucre chart in 1999 and used the conversion rate of 25,000 sucres to the dollar from 2000 on. Consumer prices in dollars are the yearly price index divided by the price of a dollar in sucres, with 1998 set to 100. I set real GDP to 100 in 1998 and real GDP per person to 100 in 2014.
+**What I did to it:** from 2000 the Global Macro Database counts Ecuador in dollars and shows an exchange rate of 1, so I ended the sucre chart in 1999 and used the conversion rate of 25,000 sucres to the dollar from 2000 on. Consumer prices in dollars are the yearly price index divided by the price of a dollar in sucres, with 1998 set to 100. I set real GDP to 100 in 1998 and real GDP per person to 100 in 2014. The fall of the Colombian peso is one minus its average rate of 2014 divided by that of 2016, both from the Global Macro Database.
 
 **Limits:** the exchange rate and prices in dollars are yearly averages, so the months in which the sucre fell fastest are spread out over the year. The first estimates of 1999 showed output falling by 7% to 8%, and the revised national accounts in the database show a smaller fall. The events and the reasons for the high inflation after 2000 come from the sources cited, and the weight I give to each is my reading, not something the data proves.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Luis Ignacio Jácome, "[The Late 1990s Financial Crisis in Ecuador: Institutional Weaknesses, Fiscal Rigidities, and Financial Dollarization at Work](https://econpapers.repec.org/RePEc:imf:imfwpa:04/12){:target="_blank"}" (IMF Working Paper 04/12, 2004), the crisis told by the chairman of Ecuador's central bank during it. Stanley Fischer, "[Ecuador and the IMF](https://www.imf.org/external/np/speeches/2000/051900.htm){:target="_blank"}" (2000), the IMF's view of the switch four months after it.
+**Further reading:** Luis Jácome, "[The Late 1990's Financial Crisis in Ecuador: Institutional Weaknesses, Fiscal Rigidities, and Financial Dollarization At Work](https://econpapers.repec.org/RePEc:imf:imfwpa:04/12){:target="_blank"}" (IMF Working Paper 04/12, 2004), on how weak institutions, rigid public finances and loans in dollars made the crisis worse. Stanley Fischer, "[Ecuador and the IMF](https://www.imf.org/external/np/speeches/2000/051900.htm){:target="_blank"}" (2000), the IMF's view of the switch four months after it.
 
 {% include ft-charts-script.html %}

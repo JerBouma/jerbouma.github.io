@@ -155,7 +155,7 @@ def charts() -> dict:
         "source": f"{GMD}",
         "tabs": [
             tab("Prices in dollars", line("Consumer prices of Ecuador in US dollars", yearly, {"Prices": "Prices in dollars"}, "number", 1, markers=markers(("1999", "Sucre falls"), ("2000", "Dollar")), min=50)),
-            tab("Real GDP", line("Real GDP of Ecuador", yearly, {"GDP": "Real GDP"}, "number", 1, kind="bar", markers=markers(("1999", "Sucre falls"), ("2000", "Dollar")), min=70)),
+            tab("Real GDP", line("Real GDP of Ecuador", yearly, {"GDP": "Real GDP"}, "number", 1, markers=markers(("1999", "Sucre falls"), ("2000", "Dollar")), min=70)),
         ],
     }
 
@@ -167,7 +167,7 @@ def charts() -> dict:
         "title": "Real GDP per person of Ecuador and Colombia",
         "subtitle": "Yearly, 2012 to 2019 and 2012 to 2025, 2014 = 100",
         "note": [
-            "GDP per person is adjusted for inflation and counted in each country's own currency, so the comparison is between growth rates, not levels. The figures of the last years may still be revised.",
+            "GDP per person is adjusted for inflation and counted in each country's own currency, so the comparison is between growth rates, not levels.",
             "Ecuador was also hit by an earthquake on its coast in April 2016 and cut government spending in those years, so not all of the gap comes from having no currency of its own.",
         ],
         "source": GMD,
@@ -186,6 +186,8 @@ def charts() -> dict:
     print("inflation dec 2025", inflation.loc["2025-12"], "2025 range", inflation.loc["2025-01":"2025-12"].min(), inflation.loc["2025-01":"2025-12"].max())
     print("prices in dollars", in_dollars.loc["1997":"2004"].round(1).to_dict())
     print("real gdp", real_gdp.loc["1997":"2004"].round(1).to_dict())
+    peso = as_str(economics.get_exchange_rates(countries=["Colombia"], period="yearly"))["Colombia"]
+    print("Colombian peso lost 2014-2016", 1 - peso.loc["2014"] / peso.loc["2016"])
     print("per person", rebased.loc["2014":"2025"].round(1).to_dict())
     return out
 

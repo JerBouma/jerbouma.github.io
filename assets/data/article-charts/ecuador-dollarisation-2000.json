@@ -1263,7 +1263,7 @@
      "label": "Prices in dollars"
     },
     {
-     "type": "bar",
+     "type": "line",
      "title": "Real GDP of Ecuador",
      "x": [
       "1990",
@@ -1333,7 +1333,7 @@
    "title": "Real GDP per person of Ecuador and Colombia",
    "subtitle": "Yearly, 2012 to 2019 and 2012 to 2025, 2014 = 100",
    "note": [
-    "GDP per person is adjusted for inflation and counted in each country's own currency, so the comparison is between growth rates, not levels. The figures of the last years may still be revised.",
+    "GDP per person is adjusted for inflation and counted in each country's own currency, so the comparison is between growth rates, not levels.",
     "Ecuador was also hit by an earthquake on its coast in April 2016 and cut government spending in those years, so not all of the gap comes from having no currency of its own."
    ],
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
