@@ -13,8 +13,9 @@ the Finance Toolkit:
 
 Every month each strategy sets its weights from the 120 months before it (the estimation window) and holds them
 for the next month, so no weight is set with a return it is then measured on. Mean-variance is the tangency
-portfolio of the sample means and covariance of the excess returns, w = inverse(S) mu, scaled so that the absolute
-sum of the weights is one, with short sales allowed and the rest in Treasury bills. Maximum Sharpe and minimum
+portfolio of the sample means and covariance of the excess returns, w = inverse(S) mu, with short sales allowed,
+scaled to the estimated volatility of equal weights in the same window, the rest in (or borrowed at) the Treasury
+bill rate. Maximum Sharpe and minimum
 variance are long only and fully invested. Turnover is the sum of the absolute changes from the weights the last
 month's returns drifted to, and trading costs 0.5% of the amount traded. The Sharpe ratio is the average monthly
 excess return over its standard deviation, times the square root of 12. The test of a difference in Sharpe ratios
@@ -76,7 +77,7 @@ def load():
         # every one of the 49 industries has returns from July 1969
         "industries": months(toolkit.performance.get_fama_and_french_portfolios("industries_49", period="monthly")).loc["1969-07":],
     }
-    sectors = Toolkit(SECTORS, api_key=key, start_date="1999-01-04", end_date="2025-12-31", benchmark_ticker="SPY")
+    sectors = Toolkit(SECTORS, api_key=key, start_date="1999-01-04", end_date="2025-12-31", benchmark_ticker="SPY", risk_free_rate="13w")
     options = dict(methods=["minimum_variance", "maximum_sharpe"], lookback=504, rebalancing="monthly", transaction_cost=COST)
     etf_summary = sectors.portfolio.get_optimization_backtest(**options)
     etf_shorts = sectors.portfolio.get_optimization_backtest(methods=["maximum_sharpe"], lookback=504, transaction_cost=COST, minimum_weight=-1.0, maximum_weight=2.0)
@@ -98,9 +99,11 @@ def set_weights(mu, sigma):
     tangency = np.linalg.solve(sigma, mu)
     max_sharpe, ok1 = long_only(lambda w: -(w @ mu_s) / np.sqrt(w @ sigma_s @ w), n)
     min_var, ok2 = long_only(lambda w: w @ sigma_s @ w, n)
+    equal = np.ones(n) / n
     weights = {
-        "Equal weights": np.ones(n) / n,
-        "Mean-variance": tangency / abs(tangency.sum()),
+        "Equal weights": equal,
+        # the tangency portfolio held at the estimated risk of equal weights
+        "Mean-variance": tangency * np.sqrt(equal @ sigma @ equal) / np.sqrt(tangency @ sigma @ tangency),
         "Maximum Sharpe": max_sharpe,
         "Minimum variance": min_var,
     }
@@ -175,6 +178,7 @@ def main():
         })
         print(table.round(3))
         for k in STRATEGIES[1:]:
+            print("   gross against equal weights:", k, [r(v, 3) for v in jobson_korkie(res["gross"][k].values, res["gross"]["Equal weights"].values)])
             print("   net against equal weights:", k, [r(v, 3) for v in jobson_korkie(res["net"][k].values, res["net"]["Equal weights"].values)])
         for start, end in [(None, "2008-12"), ("2009-01", None)]:
             part = res["net"].loc[start:end]
@@ -187,6 +191,8 @@ def main():
     sv = data["size_value"].loc["1936-07":]
     sv_excess = sv.sub(rf, axis=0)
     hindsight, _ = long_only(lambda w: -(w @ sv_excess.mean().values) / np.sqrt(w @ sv_excess.cov().values @ w), sv.shape[1])
+    tangency_all = np.linalg.solve(sv_excess.cov().values, sv_excess.mean().values)
+    print("Hindsight tangency with short sales, Sharpe:", r(sharpe(sv_excess @ tangency_all), 3))
     print("Hindsight weights:", dict(zip(sv.columns, np.round(hindsight, 3))), "Sharpe:", r(sharpe(sv_excess @ hindsight), 3))
 
     print("Window sensitivity, six size and value portfolios, net Sharpe:")
@@ -206,6 +212,8 @@ def main():
     print(etf_shorts.round(4).to_string())
 
     # 1. promised against delivered
+    pv = {name: jobson_korkie(results[name]["gross"]["Mean-variance"].values, results[name]["gross"]["Equal weights"].values)[1] for name in ["size_value", "industries"]}
+    print("Gross p-values, mean-variance against equal weights:", {k: r(v, 4) for k, v in pv.items()})
     tabs = []
     for name, label, period in [("size_value", "Six size and value portfolios", "July 1936 to December 2025"),
                                 ("industries", "49 industries", "July 1979 to December 2025")]:
@@ -225,7 +233,8 @@ def main():
         "source": f"{FRENCH}, 6 portfolios formed on size and book-to-market; 49 industry portfolios; {END}",
         "note": [
             "Every month each strategy sets its weights from the 120 months before it. Promised is the Sharpe ratio those weights had in those 120 months, averaged over all months; delivered is the Sharpe ratio of the returns in the months after, when the weights were held.",
-            "Mean-variance is the textbook tangency portfolio with short sales allowed. Maximum Sharpe and minimum variance are long only. The difference between mean-variance and equal weights is too large to be chance in both sets (Jobson-Korkie test with Memmel's correction, p-value below 0.001).",
+            "Mean-variance is the textbook tangency portfolio with short sales allowed, held at the estimated volatility of equal weights. Maximum Sharpe and minimum variance are long only.",
+            f"Before costs, neither difference between mean-variance and equal weights is large enough to rule out chance: the p-values are {pv['size_value']:.2f} in the six size and value portfolios and {pv['industries']:.2f} in the 49 industries (Jobson-Korkie test with Memmel's correction). The average of the estimation windows is not the Sharpe ratio of the whole period, so equal weights, which estimates nothing, can show a small gap either way.",
         ],
         "tabs": tabs,
     }
@@ -252,27 +261,38 @@ def main():
         "tabs": tabs,
     }
 
-    # 3. the weights the long-only maximum Sharpe portfolio set
-    w = results["size_value"]["weights"]
-    names = {"SMALL LoBM": "Small growth", "ME1 BM2": "Small neutral", "SMALL HiBM": "Small value",
-             "BIG LoBM": "Large growth", "ME2 BM2": "Large neutral", "BIG HiBM": "Large value"}
-    charts["onn-weights"] = {
-        "type": "line", "stack": True, "format": "percent", "max": 1, "min": 0,
-        "title": "Weights of the long-only maximum Sharpe portfolio in the six size and value portfolios",
-        "subtitle": "Weights set each month from the 120 months before, July 1936 to December 2025",
-        "source": f"{FRENCH}, 6 portfolios formed on size and book-to-market; {END}",
+    # 3. before and after trading costs
+    tabs = []
+    for name, label, period in [("size_value", "Six size and value portfolios", "July 1936 to December 2025"),
+                                ("industries", "49 industries", "July 1979 to December 2025")]:
+        res = results[name]
+        tabs.append({
+            "label": label, "type": "bar", "format": "ratio",
+            "subtitle": f"Sharpe ratio a year, before and after trading costs of 0.5%, {period}",
+            "x": [LABELS[k] for k in STRATEGIES],
+            "series": [
+                {"name": "Before costs", "data": [r(sharpe(res["gross"][k]), 3) for k in STRATEGIES]},
+                {"name": "After costs", "data": [r(sharpe(res["net"][k]), 3) for k in STRATEGIES]},
+            ],
+        })
+    sv_turn = results["size_value"]["turnover"].iloc[1:].mean()
+    charts["onn-costs"] = {
+        "type": "tabs",
+        "title": "Sharpe ratio of equal weights and three optimisers before and after trading costs",
+        "source": f"{FRENCH}, 6 portfolios formed on size and book-to-market; 49 industry portfolios; {END}",
         "note": [
-            "The weights on the first day of each month, before that month's returns. Equal weights would put a sixth, about 17%, in each.",
-            "Small and large are split at the median market value of NYSE shares, growth, neutral and value at the 30th and 70th percentiles of book-to-market.",
+            f"Turnover is the share of the portfolio bought and sold each month to move from the weights the returns drifted to back to the new ones. In the six size and value portfolios it averaged {sv_turn['Equal weights']:.1%} a month for equal weights, {sv_turn['Minimum variance']:.1%} for minimum variance, {sv_turn['Maximum Sharpe']:.0%} for maximum Sharpe and {sv_turn['Mean-variance']:.0%} for mean-variance.",
+            "Every trade costs 0.5% of the amount bought or sold, taken from the return of the month.",
         ],
-        "x": [str(p) for p in w.index],
-        "series": [{"name": names[c], "area": True, "data": [r(v, 3) for v in w[c]]} for c in w.columns],
+        "tabs": tabs,
     }
-    print("Turnover a month:", {k: r(results["size_value"]["turnover"][k].iloc[1:].mean(), 3) for k in STRATEGIES})
-    print("Months with no weight in small value:", int((w["SMALL HiBM"] < 0.01).sum()), "of", len(w))
+    w = results["size_value"]["weights"]
+    print("Turnover a month:", {k: r(sv_turn[k], 3) for k in STRATEGIES})
+    print("Maximum Sharpe, average weights in the six size and value portfolios:", w.mean().round(3).to_dict())
 
     # 4. Sharpe after costs across the four sets, and before and after 2009
     full = {name: results[name]["net"].apply(sharpe) for name in ["size_value", "size_momentum", "industries"]}
+    mv_net = {name: full[name]["Mean-variance"] for name in full}
     full["sectors"] = pd.Series(etf_net)
     split_x, split = [], {k: [] for k in LONG_ONLY}
     for name in ["size_value", "size_momentum", "industries"]:
@@ -287,8 +307,8 @@ def main():
         "source": f"{FRENCH}, 6 portfolios on size and book-to-market, 6 on size and prior return, 49 industries; Select Sector SPDR ETFs via FinancialModelingPrep; {END}",
         "note": [
             "The French portfolios from July 1936 (size and value), November 1936 (size and momentum) and July 1979 (49 industries), each with weights set every month from the 120 months before. The sector ETFs are the nine Select Sector SPDR funds that trade from December 1998, with weights set every month from the 504 trading days (two years) before, from January 2001.",
-            "Over the whole period only one difference with equal weights is too large to be chance: maximum Sharpe in the size and momentum portfolios (Jobson-Korkie test with Memmel's correction, p-value below 0.001). From 2009 minimum variance in the size and value portfolios is one too (p-value 0.007). In the sector ETFs, tested on daily returns, neither optimiser differs from equal weights by more than chance (p-values 0.95 and 0.09).",
-            f"Mean-variance with short sales is left out: after costs its Sharpe ratio was below zero in every French set, and {etf_shorts.loc['Maximum Sharpe', 'Sharpe Ratio']:.2f} in the sector ETFs (weights between -100% and 200%).",
+            "Of the two long-only optimisers, over the whole period only one differs from equal weights by more than chance: maximum Sharpe in the size and momentum portfolios (Jobson-Korkie test with Memmel's correction, p-value below 0.001). From 2009 minimum variance in the size and value portfolios is one too (p-value 0.007). The Sharpe ratios of the sector ETFs use the 13-week Treasury bill rate.",
+            f"Mean-variance with short sales is left out because the ETF backtest has no portfolio held at the risk of equal weights. After costs its Sharpe ratio was {mv_net['size_value']:.2f} in the six size and value portfolios, {mv_net['size_momentum']:.2f} in the size and momentum portfolios and {mv_net['industries']:.2f} in the 49 industries; a maximum Sharpe portfolio of the ETFs with weights between -100% and 200% had {etf_shorts.loc['Maximum Sharpe', 'Sharpe Ratio']:.2f}.",
         ],
         "tabs": [
             {"label": "Four sets", "type": "bar", "format": "ratio",
@@ -308,6 +328,9 @@ def main():
     winners = wm[["SMALL HiPRIOR", "BIG HiPRIOR"]].sum(axis=1)
     print("Size and momentum: average weight in the two winner portfolios:", r(winners.mean(), 3))
     excess_m = data["size_momentum"].sub(rf, axis=0).loc[res["net"].index]
+    later = data["size_momentum"].loc["2009-01":]
+    print("From 2009, average yearly return of each size-momentum portfolio:", (later.mean() * 12).round(3).to_dict())
+    print("Weight in winners to 2008 and from 2009:", r(winners.loc[:"2008-12"].mean(), 3), r(winners.loc["2009-01":].mean(), 3))
     print("Sharpe of each size-momentum portfolio:", excess_m.apply(sharpe).round(3).to_dict())
     charts["onn-momentum"] = {
         "type": "tabs",
