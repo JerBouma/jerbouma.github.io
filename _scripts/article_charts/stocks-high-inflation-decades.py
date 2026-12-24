@@ -155,6 +155,7 @@ def main():
         "series": paths,
         "note": [
             f"The dashed line grows at {pace:.1%} a year, the average return after inflation of the other 11 full decades from the 1880s to the 2010s.",
+            "A ten-year Treasury, bought at par and rolled every month, lost between 1.5% and 3% a year after inflation in each of the three decades.",
             "Shiller's prices are monthly averages of daily closes, so the lowest points within a month were lower than shown.",
         ],
     }
@@ -191,6 +192,7 @@ def main():
         "bands": [{"from": "1909", "to": "1919", "label": "1910s"}, {"from": "1939", "to": "1949", "label": "1940s"}, {"from": "1969", "to": "1979", "label": "1970s"}],
         "note": [
             f"The ratio fell from {shiller['CAPE']['1909-12']:.0f} to {shiller['CAPE']['1919-12']:.0f} over the 1910s, from {shiller['CAPE']['1939-12']:.0f} to {shiller['CAPE']['1949-12']:.0f} over the 1940s and from {shiller['CAPE']['1969-12']:.0f} to {shiller['CAPE']['1979-12']:.0f} over the 1970s, and was back at {shiller['CAPE']['1929-12']:.0f}, {shiller['CAPE']['1959-12']:.0f} and {shiller['CAPE']['1989-12']:.0f} ten years later.",
+            "The S&P 500 first averaged more than 200 in a month in December 1985, when consumer prices were about three quarters higher than at the end of 1977. In the prices of 1977, it reached 200 only in early 1994.",
             "Modigliani and Cohn's paper appeared in the Financial Analysts Journal of March-April 1979, at the end of the third shaded decade.",
         ],
     }
