@@ -4,8 +4,8 @@ seo_title: "Small Caps After Recessions: US Data Since 1926"
 date: 2034-08-01 15:00:00 +0200
 last_modified_at: 2034-08-01
 permalink: /articles/small-caps-after-recessions
-excerpt: "In the year after 14 of the 16 US recessions since 1926, small shares beat large ones, typically by about 8 percentage points. Those years hold almost the whole size premium of the century, but the end of a recession is only announced long after it."
-description: "Do small caps lead after recessions? US data since 1926: small shares beat large ones in the year after 14 of 16 recessions, by about 8 points, but the lead came before the NBER announced the end."
+excerpt: "In the year after 14 of the 16 US recessions since 1926, small shares beat large ones, typically by about 8 percentage points. Since 1981 they are the only years in which small shares earned more, but the end of a recession is announced long after it."
+description: "Do small caps lead after recessions? Since 1926, US small shares beat large ones in the year after 14 of 16 recessions, mostly before the NBER announced the end."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,14 +13,14 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "Small companies borrow on worse terms and feel a downturn sooner, so they should have the most to gain when it ends. I tested that on every US recession since 1926."
+standfirst: "Small companies borrow on worse terms and are hit harder by tight credit in a downturn, so they should have the most to gain when it ends. I tested that on every US recession since 1926."
 key_points:
   - "In the 12 months after 14 of the 16 US recessions since 1926, small shares beat large ones, typically by about 8 percentage points, while in an ordinary year they are ahead about half the time."
-  - "Those 16 years, about a sixth of all months, hold almost the whole size premium of the century: outside them small shares earned about the same as large ones."
+  - "Before 1981 small shares also earned more in ordinary years. Since then the whole size premium came in the year after a recession, and in the other months small shares trailed."
   - "The end of a recession is dated 8 to 21 months later, and in the year after the announcement small shares trailed in four of six cases since 1980."
 cover:
   image: /assets/images/articles/small-caps-after-recessions/cover.jpg
-  alt: "Black-and-white photo of a large ocean liner with three funnels sailing along a wide river, a small tugboat ahead of it on the right, and a crowd in hats watching from a pier in the foreground."
+  alt: "Black-and-white photo of a large ocean liner with three funnels sailing along a wide river, a small tugboat near its stern on the right, and the heads of a crowd on a pier at the bottom edge."
   credit: "Normandie, North River, Manhattan, from Pier 88, Berenice Abbott, 1938, public domain (New York Public Library via Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Normandie,_North_River,_Manhattan,_from_Pier_88,_French_Line,_Manhattan_(NYPL_b13668355-482604).jpg"
   position: "50% 20%"
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the 12 months after the US recession of 2020 ended in April, small US shares returned about 90% and large ones about 56%. The recession lasted two months, the shortest on record, and the recovery from it was led by the smallest companies.
+In the 12 months after the US recession of 2020 ended in April, small US shares returned about 90% and large ones about 56%. The recession lasted two months, the shortest on record, and the recovery from it was led by small companies.
 
-Is that the rule after a recession? In the United States since 1926 it mostly is. In the year after 14 of the 16 recessions small shares beat large ones, typically by about 8 percentage points, while in an ordinary year they are ahead only about half the time. Those years after a recession hold almost the whole extra return of small shares over the century. That matters for anyone who holds small companies for their long-run premium, because the premium turns out to be a bet on the recovery. I use Kenneth French's US portfolios of small and large shares from July 1926 to December 2025 and the recession dates of the National Bureau of Economic Research (NBER). Whether small shares earned more at all is in [the small-cap effect](/articles/small-cap-effect).
+Is that the rule after a recession? In the United States since 1926 it mostly is. In the year after 14 of the 16 recessions small shares beat large ones, typically by about 8 percentage points, while in an ordinary year they are ahead only about half the time. Before 1981 small shares also earned more in ordinary years, but since then the year after a recession is the only time they did. That matters for anyone who holds small companies for their long-run premium, because the premium turns out to be a bet on the recovery. I use Kenneth French's US portfolios of small and large shares from July 1926 to December 2025 and the recession dates of the National Bureau of Economic Research (NBER). Whether small shares earned more at all is in [the small-cap effect](/articles/small-cap-effect).
 
 ## Small Firms Should Feel the Cycle More
 
@@ -117,6 +117,7 @@ lead = pd.DataFrame({
 every = ((1 + small).rolling(12).apply(pd.Series.prod) - (1 + large).rolling(12).apply(pd.Series.prod)).dropna()
 print(lead.round(3))
 print("Ahead after a trough:", (lead["First year"] > 0).sum(), "of", len(lead), "Any 12 months:", round((every > 0).mean(), 2))
+print("Typical lead:", round(lead["First year"].median(), 3), "Average:", round(lead["First year"].mean(), 3), "Without 1933:", round(lead["First year"].drop("Mar 1933").mean(), 3))
 ```
 {% endcapture %}
 {% include ft-chart.html id="sar-each" src="/assets/data/article-charts.json" label="Return of small minus large US shares in the first and second year after each NBER recession trough since 1927" code=code_each mcp="Using Kenneth French's six US portfolios on size and book-to-market (value-weighted, monthly) and the NBER recession indicator, what was the return of the three small portfolios minus the three big ones in the 12 months after each recession trough from 1927 to 2020, and in months 13 to 24 after it?" %}
@@ -178,7 +179,7 @@ print("Other strong years:", len(other), "ahead", round((other > 0).mean(), 2), 
 
 So the end of a recession added something of its own. That fits the credit story of Perez-Quiros and Timmermann, although the data shows the timing and not the cause.
 
-## The Century's Size Premium Came in Those Years
+## Since 1981 the Size Premium Came Only After Recessions
 
 Those 16 years are about a sixth of all months since 1926. Split the size premium, the return of small shares minus that of large ones, between those months and the rest:
 
@@ -208,24 +209,26 @@ for trough in troughs:
 
 growth = pd.DataFrame({
     "Every month": (1 + premium).cumprod(),
-    "Only the year after a recession": (1 + premium.where(after, 0)).cumprod(),
-    "All other months": (1 + premium.where(~after, 0)).cumprod(),
+    "After recessions": (1 + premium.where(after, 0)).cumprod(),
+    "Other months": (1 + premium.where(~after, 0)).cumprod(),
 })
 print(growth.iloc[-1].round(2))
 print("A year, after a recession:", round(premium[after].mean() * 12, 3), "other months:", round(premium[~after].mean() * 12, 3))
 since_banz = premium.index >= pd.Period("1981-03", "M")
 print("Since March 1981:", round(premium[after & since_banz].mean() * 12, 3), round(premium[~after & since_banz].mean() * 12, 3))
+for name, months in [("Before March 1981", ~since_banz), ("From March 1981", since_banz)]:
+    print(name, "after recessions:", round((1 + premium[after & months]).prod(), 2), "other months:", round((1 + premium[~after & months]).prod(), 2))
 ```
 {% endcapture %}
 {% include ft-chart.html id="sar-split" src="/assets/data/article-charts.json" label="Value of one dollar in the US size premium in every month, only in the 12 months after recessions and in all other months, July 1926 to December 2025" code=code_split mcp="Using Kenneth French's six US portfolios on size and book-to-market (value-weighted, monthly) and the NBER recession indicator, compound the return of the three small minus the three big portfolios from July 1926 to December 2025 separately over the 12 months after each recession trough and over all other months. What is one dollar worth in each, and what was the average premium a year in each?" %}
 
-**One dollar held in the size premium only in the years after a recession grew to about $4.50, and one held in all other months ended a little below $1.** In the months after a recession the premium came to about 10% a year and in the rest close to zero, so the extra return of small shares over the century came from the recoveries.
+**From 1981 one dollar held in the size premium only in the years after a recession almost doubled, and one held in all other months lost more than half its value.** Before 1981 both had at least doubled, so in those decades small shares earned more in ordinary years as well, only faster after a recession.
 
-The split also explains why the size premium seemed to vanish after Banz published in 1981. In ordinary months it did go away, and small shares even trailed slightly. In the years after the five recessions since then, from 1982 to 2020, it was even a little larger than before, at about 12% a year.
+That split explains why the size premium seemed to vanish after Banz published in 1981. In ordinary months it did go away, and small shares even trailed. In the years after the five recessions since then, from 1982 to 2020, it came to about 12% a year, a little more than before. Over the whole century about four fifths of the premium came in the year after a recession.
 
 ## The End of a Recession Is Dated a Year Later
 
-The first trap is the calendar. The NBER names the month a recession ended only when the data has settled, and since it began announcing them in 1980 that has taken 8 to 21 months. By then the lead was over:
+The first trap is the calendar. The NBER names the month a recession ended only when the data has settled, and since it began announcing them in 1980 that has taken 8 to 21 months. By then most of the lead had usually been earned:
 
 {% capture code_late %}
 ```python
@@ -265,19 +268,17 @@ print(pd.DataFrame(rows).T.round(3))
 
 **In the year after the NBER announced the end of a recession, small shares trailed large ones in four of the six cases since 1980.** An investor who waited for the official date bought the lead after it had been earned. The pattern is only useful to someone who calls the end of a recession in real time, and that is a forecast with its own record of mistakes.
 
-The second trap is 1933. Without it the average lead in the first year falls from about 15 points to about 9, and the typical case stays at about 8. The count of 14 out of 16 doesn't depend on it.
-
-The third is how small shares are measured. These portfolios weigh each company by its market value, so the largest of the small companies count most. With every company weighed equally, small shares were ahead after all 16 recessions, by about 17 points in the typical case. The smallest companies follow the pattern even more strongly, but they are also the most expensive to trade, and none of these returns are after costs.
+The second trap is 1933. Without it the average lead in the first year falls from about 15 points to between 8 and 9, the same as the typical case. The count of 14 out of 16 doesn't depend on it.
 
 ## What This Means for a Size Allocation
 
-The textbook claim on risk and return holds here. Small companies carry more business risk, and in the US data since 1926 they were paid for it, by a thin margin. What the recessions add is when they were paid: almost entirely in the year after a recession ended, in 14 of 16 cases, and hardly at all in ordinary years. Sixteen recessions are still a small sample, and the result is about the United States only.
+The textbook claim on risk and return holds here. Small companies carry more business risk, and in the US data since 1926 they were paid for it, by a thin margin. What the recessions add is when they were paid: most of all in the year after a recession ended, in 14 of 16 cases, and since 1981 only then. Sixteen recessions are still a small sample, and the result is about the United States only.
 
-For a size allocation I would treat the premium as a payment for staying in small companies through a recession, more than as a steady extra return. Someone who holds them for the long run should expect long stretches of nothing and accept that the reward comes at a moment that is only clear afterwards. The series to watch are the ones that move before the NBER does, such as the leading indicators, although in [the leading indicators article](/articles/leading-economic-indicators-stocks) they mostly turned after the stock market had and gave false alarms as well.
+For a size allocation I would treat the premium as a payment for staying in small companies through a recession, more than as a steady extra return. Someone who holds them for the long run should expect long stretches of nothing and accept that the reward comes at a moment that is only clear afterwards. The series to watch are the ones that move before the NBER does, such as the [leading economic indicators](/articles/leading-economic-indicators-stocks), although those mostly turned after the stock market had and gave false alarms as well.
 
 ### Data and method
 
-**Source:** the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}: the daily returns of the [6 portfolios formed on size and book-to-market](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html){:target="_blank"}, value- and equal-weighted, and the market return and one-month Treasury bill rate of the Fama/French factors, July 1926 to December 2025. The NBER's [US business cycle dates](https://www.nber.org/research/business-cycle-dating){:target="_blank"} as a monthly recession indicator, and the [announcement dates](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements){:target="_blank"} of its Business Cycle Dating Committee.
+**Source:** the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}: the daily returns of the [6 portfolios formed on size and book-to-market](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html){:target="_blank"}, value-weighted, and the market return and one-month Treasury bill rate of the Fama/French factors, July 1926 to December 2025. The NBER's [US business cycle dates](https://www.nber.org/research/business-cycle-dating){:target="_blank"} as a monthly recession indicator, and the [announcement dates](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements){:target="_blank"} of its Business Cycle Dating Committee.
 
 **How the series is built:** every June, US shares listed on the NYSE, AMEX and Nasdaq are split into small and big at the median market value of NYSE shares, and into three groups by book-to-market. Small shares are the average of the three small portfolios and large shares that of the three big ones, so their difference is Fama and French's SMB. Returns include dividends. A recession runs from the month after the NBER peak to the trough month.
 
@@ -287,6 +288,6 @@ For a size allocation I would treat the premium as a payment for staying in smal
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads Kenneth French's portfolios and the NBER recession indicator ([Performance docs](/projects/financetoolkit/docs/performance), [Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
-**Further reading:** Rolf Banz, [The Relationship Between Return and Market Value of Common Stocks](https://doi.org/10.1016/0304-405X(81)90018-0){:target="_blank"} (Journal of Financial Economics, 1981). Gabriel Perez-Quiros and Allan Timmermann, [Firm Size and Cyclical Variations in Stock Returns](https://doi.org/10.1111/0022-1082.00246){:target="_blank"} (Journal of Finance, 2000). K. C. Chan, Nai-fu Chen and David Hsieh, [An Exploratory Investigation of the Firm Size Effect](https://doi.org/10.1016/0304-405X(85)90008-X){:target="_blank"} (Journal of Financial Economics, 1985).
+**Further reading:** Rolf Banz, [The Relationship Between Return and Market Value of Common Stocks](https://doi.org/10.1016/0304-405X(81)90018-0){:target="_blank"} (Journal of Financial Economics, 1981). Gabriel Perez-Quiros and Allan Timmermann, [Firm Size and Cyclical Variations in Stock Returns](https://doi.org/10.1111/0022-1082.00246){:target="_blank"} (Journal of Finance, 2000). Eugene Fama and Kenneth French, [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (Journal of Financial Economics, 1993).
 
 {% include ft-charts-script.html %}

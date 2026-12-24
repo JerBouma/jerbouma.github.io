@@ -202,11 +202,11 @@ def main():
         ],
         "note": [
             f"The first year is the 12 months after the trough month: for the trough of April 2020, May 2020 to April 2021. Small shares were ahead after {sum(x > 0 for x in first)} of the {len(first)} troughs, against {base:.0%} of all 12-month spans from July 1926; a run that regular comes up by chance about {stats.binomtest(sum(x > 0 for x in first), len(first), base, alternative='greater').pvalue:.1%} of the time (binomial test).",
-            f"The median lead was {np.median(first):.1%}, the average {np.mean(first):.1%}, and {np.mean(without):.1%} without the year after March 1933, when small shares rose {small_first[1]:.0%} and large ones {big_first[1]:.0%}. Of random draws of 15 other 12-month spans, {(draws15 >= np.mean(without)).mean():.0%} averaged as much.",
-            f"With equal-weighted portfolios small shares were ahead after {sum(x > 0 for x in first_eq)} of the {len(first)} troughs, by {np.median(first_eq):.1%} in the median.",
+            f"The median lead was {np.median(first) * 100:.1f} percentage points, the average {np.mean(first) * 100:.1f}, and {np.mean(without) * 100:.1f} without the year after March 1933, when small shares rose {small_first[1]:.0%} and large ones {big_first[1]:.0%}. Of random draws of 15 other 12-month spans, {(draws15 >= np.mean(without)).mean():.0%} averaged as much.",
         ],
     }
-    points = [{"name": t.strftime("%Y"), "x": r(m), "y": r(l)} for t, m, l in zip(troughs, market_first, first)]
+    POS = {"1970": "left", "1991": "left", "2009": "top", "1949": "bottom", "1938": "bottom", "1945": "top"}
+    points = [{"name": t.strftime("%Y"), "x": r(m), "y": r(l), **({"pos": POS[t.strftime("%Y")]} if t.strftime("%Y") in POS else {})} for t, m, l in zip(troughs, market_first, first)]
     charts["sar-market"] = {
         "type": "scatter",
         "title": "The market and the lead of small shares after each recession",
@@ -219,8 +219,8 @@ def main():
         "highlight": troughs.index(pd.Period("2001-11", "M")),
         "points": points,
         "note": [
-            f"The market is the value-weighted return of all US shares in the Fama/French factors, with dividends. Over the whole sample the size premium moved {beta:.2f} times the market's excess return in a month, so a 30% market year on its own would add about {beta * 0.3:.0%} to small shares' lead.",
-            f"In the {len(other)} other 12-month spans in which the market rose 20% or more, away from a trough (from 6 months before it to 12 after), small shares were ahead {(other > 0).mean():.0%} of the time, by {other.median():.1%} in the median.",
+            f"The market is the value-weighted return of all US shares in the Fama/French factors, with dividends. Over the whole sample the size premium moved {beta:.2f} times the market's excess return in a month, so a 30% market year on its own would add about {beta * 30:.0f} percentage points to small shares' lead.",
+            f"In the {len(other)} other 12-month spans in which the market rose 20% or more, away from a trough (from 6 months before it to 12 after), small shares were ahead {(other > 0).mean():.0%} of the time, by {other.median() * 100:.1f} percentage points in the median.",
         ],
     }
     months = [str(m) for m in premium.index]
@@ -234,13 +234,13 @@ def main():
         "x": months,
         "series": [
             {"name": "Every month", "data": [r(v, 3) for v in growth_all]},
-            {"name": "Only the year after a recession", "data": [r(v, 3) for v in growth_in]},
-            {"name": "All other months", "data": [r(v, 3) for v in growth_out]},
+            {"name": "After recessions", "data": [r(v, 3) for v in growth_in]},
+            {"name": "Other months", "data": [r(v, 3) for v in growth_out]},
         ],
         "markers": [{"x": "1981-03", "label": "Banz's paper"}],
         "note": [
             f"The year after a recession is the 12 months after each of the 16 NBER troughs, {int(inwin.sum())} of the {len(premium)} months. In those months the premium averaged {premium[inwin].mean() * 12:.1%} a year, in the other months {premium[~inwin].mean() * 12:.1%}; after March 1981 {premium[inwin & (premium.index >= pd.Period(BANZ, 'M'))].mean() * 12:.1%} against {premium[~inwin & (premium.index >= pd.Period(BANZ, 'M'))].mean() * 12:.1%}.",
-            "Averages a year are monthly averages times 12. Each line holds the premium in its own months and stands still in the others.",
+            "Averages a year are monthly averages times 12. Each line holds the premium in its own months and stands still in the others. Before March 1981 one dollar grew to {:.2f} in the years after a recession and to {:.2f} in the other months; from March 1981 to {:.2f} and {:.2f}.".format(*[(1 + premium[w & m]).prod() for m in (premium.index < pd.Period(BANZ, "M"), premium.index >= pd.Period(BANZ, "M")) for w in (inwin, ~inwin)]),
         ],
     }
     charts["sar-late"] = {

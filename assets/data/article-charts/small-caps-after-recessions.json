@@ -245,8 +245,7 @@
    ],
    "note": [
     "The first year is the 12 months after the trough month: for the trough of April 2020, May 2020 to April 2021. Small shares were ahead after 14 of the 16 troughs, against 52% of all 12-month spans from July 1926; a run that regular comes up by chance about 0.3% of the time (binomial test).",
-    "The median lead was 8.5%, the average 15.0%, and 8.6% without the year after March 1933, when small shares rose 236% and large ones 125%. Of random draws of 15 other 12-month spans, 6% averaged as much.",
-    "With equal-weighted portfolios small shares were ahead after 16 of the 16 troughs, by 16.5% in the median."
+    "The median lead was 8.5 percentage points, the average 15.0, and 8.6 without the year after March 1933, when small shares rose 236% and large ones 125%. Of random draws of 15 other 12-month spans, 6% averaged as much."
    ]
   },
   "sar-market": {
@@ -273,17 +272,20 @@
     {
      "name": "1938",
      "x": 0.0039,
-     "y": -0.0205
+     "y": -0.0205,
+     "pos": "bottom"
     },
     {
      "name": "1945",
      "x": -0.0488,
-     "y": 0.0235
+     "y": 0.0235,
+     "pos": "top"
     },
     {
      "name": "1949",
      "x": 0.283,
-     "y": 0.0169
+     "y": 0.0169,
+     "pos": "bottom"
     },
     {
      "name": "1954",
@@ -303,7 +305,8 @@
     {
      "name": "1970",
      "x": 0.1305,
-     "y": 0.0531
+     "y": 0.0531,
+     "pos": "left"
     },
     {
      "name": "1975",
@@ -323,7 +326,8 @@
     {
      "name": "1991",
      "x": 0.1402,
-     "y": 0.1038
+     "y": 0.1038,
+     "pos": "left"
     },
     {
      "name": "2001",
@@ -333,7 +337,8 @@
     {
      "name": "2009",
      "x": 0.1565,
-     "y": 0.0893
+     "y": 0.0893,
+     "pos": "top"
     },
     {
      "name": "2020",
@@ -342,8 +347,8 @@
     }
    ],
    "note": [
-    "The market is the value-weighted return of all US shares in the Fama/French factors, with dividends. Over the whole sample the size premium moved 0.19 times the market's excess return in a month, so a 30% market year on its own would add about 6% to small shares' lead.",
-    "In the 254 other 12-month spans in which the market rose 20% or more, away from a trough (from 6 months before it to 12 after), small shares were ahead 56% of the time, by 3.1% in the median."
+    "The market is the value-weighted return of all US shares in the Fama/French factors, with dividends. Over the whole sample the size premium moved 0.19 times the market's excess return in a month, so a 30% market year on its own would add about 6 percentage points to small shares' lead.",
+    "In the 254 other 12-month spans in which the market rose 20% or more, away from a trough (from 6 months before it to 12 after), small shares were ahead 56% of the time, by 3.1 percentage points in the median."
    ]
   },
   "sar-split": {
@@ -2750,7 +2755,7 @@
      ]
     },
     {
-     "name": "Only the year after a recession",
+     "name": "After recessions",
      "data": [
       1.0,
       1.0,
@@ -3949,7 +3954,7 @@
      ]
     },
     {
-     "name": "All other months",
+     "name": "Other months",
      "data": [
       0.976,
       0.962,
@@ -5156,7 +5161,7 @@
    ],
    "note": [
     "The year after a recession is the 12 months after each of the 16 NBER troughs, 192 of the 1194 months. In those months the premium averaged 10.2% a year, in the other months 0.4%; after March 1981 12.4% against -1.4%.",
-    "Averages a year are monthly averages times 12. Each line holds the premium in its own months and stands still in the others."
+    "Averages a year are monthly averages times 12. Each line holds the premium in its own months and stands still in the others. Before March 1981 one dollar grew to 2.36 in the years after a recession and to 2.01 in the other months; from March 1981 to 1.89 and 0.46."
    ]
   },
   "sar-late": {
