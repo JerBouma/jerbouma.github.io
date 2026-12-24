@@ -4,8 +4,8 @@ seo_title: "Fama-French Five-Factor Model Tested on US Data Since 1963"
 date: 2034-08-22 15:00:00 +0200
 last_modified_at: 2034-08-22
 permalink: /articles/fama-french-five-factor-model
-excerpt: "Five factors explain a little over 60% of the monthly moves of a typical US industry, against about 55% for the market alone. They made value redundant in the US, but left momentum unexplained and did not price industries better."
-description: "How much does the Fama-French five-factor model explain? Since 1963 it explains about 63% of a US industry's monthly moves, misses momentum and made value redundant."
+excerpt: "The market alone explains about half of the monthly ups and downs of a typical US industry, and four more factors add little. The five-factor model made value redundant in the US, but it leaves momentum unexplained."
+description: "How much does the Fama-French five-factor model explain? Tested on US data since 1963: the market does most of the work, momentum is missed and value was redundant."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "The five-factor model is the yardstick for telling a fund's skill from its exposures. I tested what it explains, and what it leaves out, on six decades of US data."
+standfirst: "The five-factor model is the yardstick for telling a fund manager's skill apart from the kind of shares the fund holds. I tested what it explains, and what it leaves out, on six decades of US data."
 key_points:
-  - "For the typical US industry the market alone explains about 55% of the monthly ups and downs, and the five factors about 63%. The market does most of the work."
-  - "In US data value added nothing once profitability and investment were in the model: until 2013 it earned about 4.6% a year, and almost none of that was left over. Outside the US value kept about 4.5% a year of its own."
-  - "Momentum earned about 6.7% a year since 1963 and the five factors explain none of it, so a fund that buys recent winners shows an alpha against the model without any skill."
+  - "The market alone explains a little over half of the monthly ups and downs of a typical US industry. All five factors together explain less than two thirds."
+  - "In US data value earned nothing that the other four factors did not already earn, so Fama and French called it redundant. Outside the US value kept a return of its own."
+  - "Momentum earned about 6.7% a year since 1963 and the five factors explain none of it, so a fund that buys recent winners looks skilled against the model."
 cover:
   image: /assets/images/articles/fama-french-five-factor-model/cover.jpg
   alt: "A glass prism on a dark surface with a beam of white light entering it and a band of rainbow colours fanning out from it towards the bottom right."
@@ -28,13 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-One dollar held in the US value factor from July 1963, the return of cheap shares over expensive ones, had grown to about eight dollars by the end of 2013. In 2015 Eugene Fama and Kenneth French showed that almost nothing of that was left once two new factors, for profitability and investment, were in their model, and they called value redundant.
+One dollar held in the US value factor from July 1963, the return of cheap shares minus expensive ones, had grown to about eight dollars by the end of 2013. In 2015 Eugene Fama and Kenneth French showed that almost nothing of that was left once two new factors, for profitability and investment, were in their model, and they called value redundant.
 
-So how much do five factors explain? Of the ups and downs of a diversified portfolio, most of it, but mainly through the market: for the typical US industry the market alone explains a little over half of the monthly moves, and all five factors together less than two thirds. Of the differences in average return they explain less than the name suggests. They leave momentum out entirely, they did no better than the market alone on US industries, and value was redundant only in the United States. That matters because the model is the standard yardstick for whether a fund's return comes from skill or from its exposures. The factors describe returns in the same month and don't forecast them. I use Kenneth French's US factors and 49 industry portfolios from July 1963 to December 2025, his factors for developed markets outside the US from 1990, and daily returns of the 30 Dow Jones stocks from 2016.
+So how much do five factors explain? Of the ups and downs of a portfolio, the market does most of the work: for a typical US industry it explains a little over half of the monthly moves, and all five factors less than two thirds. Of the average return the model explains less than its name suggests. It leaves momentum out, it priced US industries no better than the market alone, and value was redundant only in the United States.
+
+That matters because the model is the standard yardstick for whether a fund's return comes from skill or from the kind of shares it holds. I use Kenneth French's US factors and 49 industry portfolios from July 1963 to December 2025, his factors for developed markets outside the US from 1990, and daily returns of the 30 Dow Jones stocks from 2016.
 
 ## The Market Explains Most of the Moves
 
-The model grew in steps. The CAPM explains a share's return with the market alone. In [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (1993) Fama and French added size and value, and in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015) profitability and investment: the return of profitable companies over weak ones, and of companies that invest little over those that expand fast. How much a model explains is measured by the R squared, the share of a portfolio's monthly ups and downs that the factors account for, from 0% to 100%.
+The CAPM explains a share's return with the market alone. In [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (1993) Fama and French added size and value, and in [A Five-Factor Asset Pricing Model](https://doi.org/10.1016/j.jfineco.2014.10.010){:target="_blank"} (2015) profitability and investment. Each factor is the return of one group of shares minus another: small companies minus large ones, cheap minus expensive, profitable minus weak, and companies that invest little minus those that expand fast. How much a model explains is measured by the R squared: the share of a portfolio's monthly ups and downs that the factors follow.
 
 In every ten years since the 1960s, the market did most of the work for the typical industry:
 
@@ -81,11 +83,9 @@ print(rolling.iloc[[0, -1]].round(3))
 {% endcapture %}
 {% include ft-chart.html id="ff5-r2" src="/assets/data/article-charts.json" label="Median share of the monthly moves of 49 US industries explained by the market alone, three factors and five factors" code=code_r2 mcp="Using Kenneth French's 49 US industry portfolios (value-weighted, monthly) and the Fama-French five factors from July 1963 to December 2025, what share of each industry's monthly excess return (R squared) do the market factor alone, the three-factor model and the five-factor model explain?" %}
 
-**For the typical US industry the market alone explained about 55% of the monthly moves, and five factors about 63%.** In most decades the four extra factors added 5 to 10 percentage points. Only in the ten-year spans that took in the dot-com bubble and its bust around 2000, when cheap and expensive shares went very different ways, did they add about 20. Industries do differ: business services moved almost entirely with the factors, while precious metals, whose shares follow the price of gold, hardly moved with them at all.
+**For the typical US industry the market alone explained about 55% of the monthly moves, and five factors about 63%.** The extra factors mattered most around 2000, in the dot-com bubble and its bust, when cheap and expensive shares went very different ways. This is in line with the textbook, in which the market is the one risk all shares have in common. The rest of an industry's moves comes from news about that industry alone.
 
-This is in line with the textbook, in which the market is the one risk all shares have in common. The rest of an industry's moves, a third or more, comes from news about that industry alone.
-
-## Value Earned Nothing the Other Four Did Not
+## Value Earned Nothing of Its Own in the US
 
 The most quoted line of the 2015 paper is about value. With profitability and investment in the model, Fama and French wrote, "the value factor of the FF three-factor model becomes redundant for describing average returns in the sample we examine", which was US data up to 2013. Cheap shares are often those of companies that invest little, so the investment factor holds many of the same shares, as [the investment factor](/articles/investment-factor-cma) shows.
 
@@ -115,15 +115,15 @@ print("From 2014, a year:", round(factors["HML"].loc["2014-01":].mean() * 12, 4)
 {% endcapture %}
 {% include ft-chart.html id="ff5-value" src="/assets/data/article-charts.json" label="Value of one dollar in the US value factor and in the part of it the other four Fama-French factors leave unexplained, July 1963 to December 2025" code=code_value mcp="Using the monthly Fama-French five factors for the United States, regress HML on Mkt-RF, SMB, RMW and CMA over July 1963 to December 2013. What were the average yearly returns of HML and of HML minus its fitted exposure to the other four factors to December 2013, and from January 2014 to December 2025 with the same exposures?" %}
 
-**Until 2013 value earned about 4.6% a year, and the part the other four factors did not account for was close to zero.** The years after the paper are a fair test, since the exposures were fixed on the earlier data. From 2014 value lost about 1.3% a year, and again the other four factors accounted for almost all of it.
+**Until 2013 value earned about 4.6% a year, and the part the other four factors did not account for was close to zero.** The years after the paper are a fair test, because the link with the other factors was measured on the earlier data only. From 2014 value lost money, and again the other four factors accounted for almost all of it.
 
-Redundant says something about the model. Cheap US shares did earn more than expensive ones over the whole period, as [the value premium](/articles/value-premium-drawdown) shows, and the point of the word is that a portfolio of the market, small shares, profitable companies and cautious investors already earned the same thing.
+Cheap US shares did earn more than expensive ones over the whole period, as [the value premium](/articles/value-premium-drawdown) shows. Redundant means that the other four factors together already earned the same thing. It is also a result for the United States only. In Kenneth French's factors for developed markets outside the US, value earned about 4.8% a year from 1990 to 2025, and most of that was left after the other four factors, too much to be chance.
 
 ## Momentum Is Left Out Entirely
 
 Momentum is the pattern that Narasimhan Jegadeesh and Sheridan Titman described in [Returns to Buying Winners and Selling Losers](https://doi.org/10.1111/j.1540-6261.1993.tb04702.x){:target="_blank"} (1993): shares that rose most over the past year kept rising for a while, and those that fell most kept falling. Mark Carhart added it as a fourth factor in 1997, and Fama and French left it out of their five.
 
-Momentum's return is not explained at all, and with its exposures taken out it looks even better:
+The five factors explain none of momentum's return, and once they are taken out it looks even better:
 
 {% capture code_momentum %}
 ```python
@@ -150,13 +150,13 @@ print("One dollar:", round((1 + momentum).prod(), 1), "left unexplained:", round
 {% endcapture %}
 {% include ft-chart.html id="ff5-momentum" src="/assets/data/article-charts.json" label="Value of one dollar in the US momentum factor and in the part of it the five Fama-French factors leave unexplained, July 1963 to December 2025" code=code_momentum mcp="Using Kenneth French's six US portfolios formed on size and prior return (monthly, with the long-short WML) and the Fama-French five factors, what was the average yearly return of WML from July 1963 to December 2025, its alpha against the five factors and the share of its monthly moves (R squared) they explain?" %}
 
-**Momentum earned about 6.7% a year since 1963, and the five factors explain about a tenth of its monthly moves and none of its return.** Winners lean towards expensive shares and move a little less than the market, so the model expects them to do worse than average, which makes the unexplained part grow even faster than momentum itself.
+**Momentum earned about 6.7% a year since 1963, and the five factors explain none of it.** Recent winners are often expensive shares, which the model expects to do worse than average, so the part it leaves unexplained grew even faster than momentum itself.
 
-The ride was far from smooth. When beaten-down shares rebounded in the spring and summer of 2009, after the financial crisis, momentum lost more than half its value in seven months, as [the momentum crash of 2009](/articles/momentum-crash-2009) shows. From 2014 it earned only about 2.3% a year, little enough to be chance. For anyone who judges a fund it is the gap that matters: a fund that buys recent winners shows an alpha against the five factors without any skill.
+The ride was far from smooth. When beaten-down shares rebounded in 2009, after the financial crisis, momentum lost more than half its value in seven months, as [the momentum crash of 2009](/articles/momentum-crash-2009) shows, and from 2014 its return was small enough to be chance. That gap is what someone judging a fund has to watch. The return a model leaves unexplained is called the alpha and is usually read as skill, so a fund that buys recent winners shows an alpha against the five factors without any skill.
 
 ## For Industries, More Factors Did Not Help
 
-A model's real test is the average return it leaves unexplained, called the alpha. If the model is right, the alphas are close to zero. Industries are a fair test, because the factors are not built from them.
+A model's real test is the alpha it leaves, the average return it can't account for. If the model is right, every alpha is close to zero. Industries are a fair test, because the factors are not built from them.
 
 Industry by industry, the five factors left larger gaps than the market alone:
 
@@ -190,15 +190,15 @@ for start in ["1963-07", "2014-01"]:
 {% endcapture %}
 {% include ft-chart.html id="ff5-industries" src="/assets/data/article-charts.json" label="Alpha of 49 US industries against the five Fama-French factors and against the market alone, July 1963 to December 2025" code=code_industries mcp="Using Kenneth French's 49 US industry portfolios (value-weighted, monthly) and the Fama-French five factors, what was the yearly alpha of each industry against the market factor alone and against all five factors from July 1963 to December 2025, and from January 2014 to December 2025?" %}
 
-**Since 1963 the five factors missed the average return of a typical industry by about 2.7 percentage points a year, against 1.7 for the market alone.** That is a lot, because industries earned much the same on average: the typical one was only about 1.4 points a year away from the average of all of them. With five factors about a third of the industries had a gap too large to be chance, with the market alone hardly any.
+**Since 1963 the five factors missed the average return of a typical industry by about 2.7 percentage points a year, and the market alone by about 1.7.** The five factors still follow more of an industry's ups and downs, as the first section showed. They are worse at its average return.
 
-My reading is that industries change their character over six decades. Software, banks and oil companies moved between cheap and expensive, cautious and fast-growing, so one fixed set of exposures predicts returns they did not earn. The data shows the gaps, not their cause. From 2014 the order turned around, with the market alone missing by more, and in those years neither model left gaps that could not be chance.
+My reading is that industries change their character over six decades. Software, banks and oil companies moved between cheap and expensive, cautious and fast-growing, so a model that gives each industry one fixed tilt over all those years expects returns it did not earn. The data shows the gaps but can't say what caused them. From 2014 the order turned around, and in those years neither model left gaps that could not be chance.
 
 ## A Close Fit Can Come From How It Is Built
 
-The first trap is a fit that is close by construction. The five factors explain about 98% of the daily moves of the Russell 2000 ETF and of the Russell growth ETF, because the size and value factors are built from the same kind of slices of the market. For Fama and French's own portfolios sorted on size and value it is the same, about 97% of monthly moves. A fit like that only says the fund holds the same slices of the market. It says nothing about why those slices earn what they earn.
+A close fit does not always mean the model understands a fund. The five factors explain about 98% of the daily moves of the Russell 2000 ETF and of the Russell growth ETF, because the size and value factors are built from the same kind of slices of the market. A fit like that only says the fund holds those slices, and nothing about why they earn what they earn.
 
-The second trap is to carry that fit over to a single share. On daily returns the factors explained much less of the stocks of the Dow Jones Industrial Average:
+For a single share the fit is much weaker. On daily returns the factors explained far less of the stocks of the Dow Jones Industrial Average:
 
 {% capture code_shares %}
 ```python
@@ -226,15 +226,11 @@ print(fit.loc[dow].median().round(3))
 {% endcapture %}
 {% include ft-chart.html id="ff5-shares" src="/assets/data/article-charts.json" label="Share of the daily moves of the 30 Dow Jones stocks and three Russell style ETFs explained by the five Fama-French factors, 2016 to 2025" code=code_shares mcp="For the 30 Dow Jones Industrial Average stocks and the ETFs IWM, IWD and IWF, what share of the daily excess return (R squared) did the Fama-French five-factor model explain from January 2016 to December 2025, and the market factor alone?" %}
 
-**For the typical Dow Jones stock the five factors explained less than half of the daily moves, about 44%, from about a fifth for Verizon to three quarters for JPMorgan.** The rest is news about the company itself, which is why holding many shares lowers risk.
-
-The third trap is to take the US result abroad, and this is the sensitivity check. In Kenneth French's factors for developed markets outside the US, value earned about 4.8% a year from 1990 to 2025, and about 4.5% of that was left after the other four factors, too much to be chance. It held after 2014 as well. So the redundancy of value is a result for US data.
+**For the typical Dow Jones stock the five factors explained less than half of the daily moves.** The rest is news about the company itself, which is why holding many shares lowers risk.
 
 ## What This Means for Reading a Fund's Return
 
-The textbook view holds up. The market is the main driver of a diversified portfolio, and the extra factors describe its tilts towards small, cheap, profitable or cautious companies, which is useful when you want to know what a fund really holds. What the five factors do less well is explain average returns: they leave momentum out, they did not price US industries better than the market alone did, and value was redundant only in the US.
-
-For a performance review I would therefore treat an alpha against five factors as a first step that needs checking. Add momentum before calling anything skill, treat a near-perfect fit of a style fund as built in, and don't expect five factors to give a better cost of equity for an industry than [the CAPM](/articles/capm-beta-test) does, even though the CAPM has well-known gaps of its own. The test to watch for any factor is the part of its return the others leave unexplained, after the data its paper was written on.
+The textbook view holds up. The market is the main driver of a diversified portfolio, and the extra factors describe its tilts towards small, cheap, profitable or cautious companies, which is useful when you want to know what a fund really holds. They are less good at explaining average returns, so for a performance review I would treat an alpha against five factors as a first step that needs checking. Add momentum before calling anything skill, treat a near-perfect fit of a style fund as built in, and don't expect five factors to give a better cost of equity for an industry than [the CAPM](/articles/capm-beta-test) does. The test to watch for any factor is the part of its return the others leave unexplained, after the data its paper was written on.
 
 ### Data and method
 
