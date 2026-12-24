@@ -4,8 +4,8 @@ seo_title: "Gold and Stock Correlation: US Data From 1971 to 2025"
 date: 2034-09-12 15:00:00 +0200
 last_modified_at: 2034-09-12
 permalink: /articles/gold-stock-correlation
-excerpt: "Since 1971 the correlation of monthly gold and S&P 500 returns was zero, but over five-year spans it swung from -0.5 to +0.4, more than chance explains."
-description: "What is the correlation between gold and stocks? From 1971 to 2025 it averaged zero for the S&P 500, swung from -0.5 to +0.4 over five years and differed by currency."
+excerpt: "Since 1971 a month's move in gold said nothing on average about a month's move in US shares. Over a few years at a time it did, sometimes together and sometimes in opposite directions."
+description: "What is the correlation between gold and stocks? From 1971 to 2025 it was zero on average for the S&P 500, but over five years at a time it swung both ways, and it depends on the currency."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Gold is held because it moves on its own when shares move. Over half a century that held on average, but the figure a risk model puts in for it kept changing."
+standfirst: "Gold is held because it moves on its own when shares move. Over half a century that was true on average, but over a few years at a time the link between the two kept changing."
 key_points:
-  - "From September 1971 to December 2025 the correlation of monthly gold and S&P 500 returns was zero, which is what makes gold a hedge in the sense of Baur and Lucey."
-  - "Over five-year spans the correlation ran from about -0.5 in the early 1990s to about +0.4 in the early 1980s, wider than chance alone would give."
-  - "A tenth in gold lowered the risk of a share portfolio about as much as a tenth in cash. For a Japanese investor, with gold in yen, it moved somewhat with shares."
+  - "From 1971 to 2025 a month's move in gold said nothing on average about a month's move in US shares: their correlation was zero."
+  - "Over five years at a time the two sometimes moved together and sometimes in opposite directions, by more than chance would give."
+  - "A tenth in gold made a share portfolio calmer, about as much as a tenth in cash. For a Japanese investor, with gold in yen, it moved slightly with shares."
 cover:
   image: /assets/images/articles/gold-stock-correlation/cover.jpg
   alt: "Wood engraving of a packed trading room in 1869, men in top hats shouting and raising their fists, more traders leaning over a balcony above and a chandelier hanging in the middle."
@@ -28,15 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In August 1990, the month Iraq invaded Kuwait, the S&P 500 lost about 8% and the price of gold rose by about 9%. In February 1991, when the Gulf War ended, it went the other way round: shares gained about 12% and gold lost about 5%.
+In August 1990, the month Iraq invaded Kuwait, the S&P 500 lost about 8% and the price of gold rose by about 9%. When the Gulf War ended in February 1991 it went the other way round, with shares up and gold down.
 
-How closely do gold and shares move together over longer stretches? On average they don't. From September 1971 to December 2025 the correlation of their monthly returns was zero. That is the main reason to hold gold next to shares, since an asset that moves on its own lowers the risk of a portfolio even when it doesn't rise in every fall. The average hides a lot of movement, though. Over five-year spans the correlation went from about -0.5 to about +0.4, and those swings were too large to be chance. I use the World Bank's monthly gold price and Robert Shiller's S&P 500 data with dividends from 1971 to 2025, and stock indices of the United Kingdom, Germany and Japan from 1996. What gold did in the bear markets themselves is in [what gold did in every stock market crash since 1971](/articles/gold-stock-market-crashes).
+Over the long run gold was no mirror image of shares, though. How closely two assets move together is measured by their correlation, on a scale from -1 (always opposite) to +1 (always together), with zero meaning that the direction of one says nothing about the other. From 1971 to 2025 the correlation of monthly gold and S&P 500 returns was zero. That is the main reason to hold gold next to shares, since an asset that moves on its own lowers the risk of a portfolio. The average hides a lot of movement, though. Over a few years at a time the two sometimes moved together and sometimes against each other. I use the World Bank's monthly gold price and Robert Shiller's S&P 500 data with dividends from 1971 to 2025, and stock indices of the United Kingdom, Germany and Japan from 1996. What gold did in the bear markets themselves is in [what gold did in every stock market crash since 1971](/articles/gold-stock-market-crashes).
 
 ## Over Five Decades the Correlation Was Zero
 
-Harry Markowitz showed in 1952 that the risk of a portfolio depends on how its assets move together, not only on how much each one moves.[^markowitz] Dirk Baur and Brian Lucey applied that to gold in 2010. They call gold a hedge for shares when it is "uncorrelated with stocks or bonds on average", and found it was one in the United States, the United Kingdom and Germany.[^bl]
-
-Correlation measures how closely the returns of two assets move together, on a scale from -1 (always opposite) to +1 (always together), with zero meaning the direction of one says nothing about the other. Measured on monthly returns, the decades did not agree with each other:
+Harry Markowitz showed in 1952 that the risk of a portfolio depends on how its assets move together, not only on how much each one moves.[^markowitz] Dirk Baur and Brian Lucey applied that to gold in 2010. They call gold a hedge for shares when it is "uncorrelated with stocks or bonds on average", and found it was one in the United States, the United Kingdom and Germany.[^bl] So the first question is whether gold passed that test over half a century of US data, and in each decade on its own:
 
 {% capture code_decades %}
 ```python
@@ -64,9 +62,9 @@ print(correlation.round(2))
 {% endcapture %}
 {% include ft-chart.html id="gsk-decades" src="/assets/data/article-charts.json" label="Correlation of monthly gold and S&P 500 returns by decade, September 1971 to December 2025" code=code_decades mcp="Using the World Bank monthly gold price and Robert Shiller's S&P 500 data (price plus dividends), what was the correlation of monthly gold and S&P 500 total returns in each decade from September 1971 to December 2025, and over the whole period?" %}
 
-**Over the whole period the correlation was 0.00.** Gold passed Baur and Lucey's test on the full history, and it kept passing it after their paper came out: from 2010 to 2025 the correlation was zero as well. Within that, the 1980s and the years from 2020 leaned towards shares moving with gold, and the 1990s and 2010s towards the opposite.
+**Over the whole period the correlation was zero.** Gold passed Baur and Lucey's test, and it kept passing it in the years after their paper came out. Single decades leaned a little either way, none of them by much.
 
-## Five-Year Correlations Swung More Than Chance Explains
+## Over Five Years the Link Swung More Than Chance Explains
 
 A risk model usually takes its correlations from the last few years of data, and over a few years at a time gold was far less steady:
 
@@ -94,15 +92,13 @@ print(rolling.idxmin(), rolling.idxmax())
 {% endcapture %}
 {% include ft-chart.html id="gsk-rolling" src="/assets/data/article-charts.json" label="Five-year rolling correlation of monthly gold and S&P 500 returns, August 1976 to December 2025" code=code_rolling mcp="Using the World Bank monthly gold price and Robert Shiller's S&P 500 data (price plus dividends), what was the rolling 60-month correlation of monthly gold and S&P 500 total returns from 1971 to December 2025, and when was it highest and lowest?" %}
 
-**Over five years the correlation ran from -0.52 to +0.41.** Two assets with nothing to do with each other would still show some swings over five years, roughly between -0.27 and +0.26. Gold and shares went past that range a fifth of the time, and that is too often to be chance.
+**Over five years the correlation ran from about -0.5 to about +0.4.** At the low end gold tended to rise in the months shares fell, and at the high end the two tended to fall and rise together. Two assets with nothing to do with each other would also swing a little over five years, but not this far, so these swings were too large to be chance.
 
-The high point came in the five years to early 1985. In October 1979 the Federal Reserve under Paul Volcker stopped steering the federal funds rate from day to day to bring inflation down, and interest rates swung far more after that.[^volcker] My reading is that shares and gold were then both reacting to the same news about rates, although the data shows the timing and not the cause. The low point, in the five years to August 1993, held the Gulf War months from the opening of this article, when gold and shares moved hard in opposite directions. Without August and September 1990 that window still has a correlation of -0.47, so it was not those two months alone.
-
-This doesn't match the pattern of bonds. The correlation of shares and Treasuries was positive through the 1980s and 1990s and negative for most of the years after 2000 ([stock-bond correlation](/articles/stock-bond-correlation)), while gold's swings came at other times.
+The two moved together most in the five years to early 1985. In October 1979 the Federal Reserve under Paul Volcker changed how it fought inflation, and interest rates swung far more after that.[^volcker] My reading is that shares and gold were then both reacting to the same news about rates, although the data shows the timing and not the cause. They moved apart most in the five years to the summer of 1993, which held the Gulf War months from the opening of this article.
 
 ## Over Ten Years Gold and Shares Took Turns
 
-Month by month the two had no link, but over a decade they did. When one had a good ten years, the other usually had a poor one:
+Month by month the two had no link. Over whole decades they had one, because when one had a good ten years the other usually had a poor one:
 
 {% capture code_turns %}
 ```python
@@ -128,13 +124,13 @@ print(ten_year.iloc[::12].round(3))
 {% endcapture %}
 {% include ft-chart.html id="gsk-turns" src="/assets/data/article-charts.json" label="Ten-year annualised return of gold and the S&P 500, August 1981 to December 2025" code=code_turns mcp="Using the World Bank monthly gold price and Robert Shiller's S&P 500 data (price plus dividends), what was the annualised return of gold and of the S&P 500 over every rolling ten-year window ending between August 1981 and December 2025?" %}
 
-**Gold earned more over the ten years to the early 1980s and over those ending between 2007 and 2016; shares earned more in all the other windows.** Gold's good decades were the inflation of the 1970s and the years around the 2008 financial crisis, and those of shares were the boom of the 1980s and 1990s and the decade after the crisis. By December 2025 the two were level, both at close to 15% a year over the previous ten years.
+**Gold had the better ten years twice, around 1980 and around the 2008 financial crisis, and shares nearly all the other times.** Gold's good spells followed the inflation of the 1970s and the lost decade for shares after 2000. By the end of 2025 the two were level, at close to 15% a year over the previous ten years.
 
-This only holds over long spans, and 54 years hold no more than about five separate ten-year periods, so I would read it as a pattern of a few decades and nothing firmer.
+This plays out over decades, which a correlation of monthly returns doesn't see. Since 54 years hold only about five separate ten-year periods, I would read it as a pattern of a few decades and nothing firmer.
 
-## Gold Swung More Than Shares but Added Almost No Risk
+## A Little Gold Made a Share Portfolio Calmer
 
-Gold's price moved more than the S&P 500: its monthly returns were about a third more volatile. Volatility here is how far returns spread around their average. Even so, a portfolio that held a tenth in gold and nine tenths in the S&P 500 was less risky than shares alone, about as much as one with a tenth in cash would have been:
+Volatility is how far returns spread around their average, and gold's monthly returns were about a third more volatile than those of the S&P 500. Even so, a portfolio with a tenth in gold and nine tenths in shares was calmer than shares alone, about as much as one with a tenth in cash would have been:
 
 {% capture code_risk %}
 ```python
@@ -163,13 +159,13 @@ print(change_with_gold.describe().round(3))
 {% endcapture %}
 {% include ft-chart.html id="gsk-risk" src="/assets/data/article-charts.json" label="Change in five-year volatility of a share portfolio with a tenth in gold or in cash, August 1976 to December 2025" code=code_risk mcp="Using the World Bank monthly gold price and Robert Shiller's S&P 500 data (price plus dividends), compare the rolling 60-month volatility of monthly returns of a portfolio of 90% S&P 500 and 10% gold, rebalanced monthly, with that of the S&P 500 alone, from 1971 to December 2025." %}
 
-**A tenth in gold lowered risk in nine of every ten five-year spans, by about a tenth over the whole period.** That is what portfolio theory predicts. When two assets don't move together, the risk of the mix is lower than the average of their risks, and gold's own swings count for very little because they don't add to the swings of the shares. Over the whole period they made up about 2% of the mixed portfolio's risk, measured as variance.
+**A tenth in gold lowered risk in every five-year span except those ending between 1981 and 1984.** That is what portfolio theory predicts. When two assets don't move together, gold's own swings count for very little in the mix, because they don't add to those of the shares.
 
-That is also the limit of what gold did here. Cash lowered risk by about the same amount, so the case for gold rests on what it earned over the long run, which is a different question from its correlation and depended a lot on the 1970s ([gold as an inflation hedge](/articles/gold-inflation-hedge)).
+That is also the limit of what gold did here. Cash lowered risk by about the same amount, so the case for gold rests on what it earned over the long run, which is a different question and depended a lot on the 1970s ([gold as an inflation hedge](/articles/gold-inflation-hedge)).
 
 ## Where It Misleads: The Currency and the Early 1980s
 
-The zero is a figure for an investor in dollars. In other markets, with gold priced in the local currency, the result over the same 30 years was not the same everywhere:
+The zero holds for an investor in dollars. Elsewhere, with gold priced in the local currency, it was not the same everywhere:
 
 {% capture code_markets %}
 ```python
@@ -204,17 +200,17 @@ print(pd.Series(correlation).round(2))
 {% endcapture %}
 {% include ft-chart.html id="gsk-markets" src="/assets/data/article-charts.json" label="Correlation of monthly gold and stock market returns in the United States, United Kingdom, Germany and Japan, May 1996 to December 2025" code=code_markets mcp="What was the correlation of monthly returns from May 1996 to December 2025 between the S&P 500 (Shiller, with dividends) and gold in dollars, the FTSE 100 and gold in pounds, the DAX and gold in euros, and the Nikkei 225 and gold in yen and in dollars, using monthly averages of daily index closes and the World Bank monthly gold price?" %}
 
-**For a Japanese investor, gold in yen had a correlation of 0.14 with Japanese shares.** In dollars the same gold had a correlation of -0.08 with the Nikkei. The difference comes from the yen, which tended to rise against the dollar in the months Japanese shares fell, and that pulled down the price of gold in yen in exactly those months. So a gold position in a Japanese portfolio hedged less than the same position in a US one. Next to that, it shows that a correlation belongs to a currency as well as to two assets.
+**For a Japanese investor, gold in yen moved slightly with Japanese shares.** In Britain and Germany gold stayed close to zero, as it did in the United States. In Japan the difference came from the yen, which tended to rise against the dollar in the months Japanese shares fell, and that pulled down the price of gold in yen in exactly those months. So gold hedged a Japanese share portfolio less well than a US one, and a correlation belongs to a currency as well as to two assets.
 
-The second trap is time. In the five years to July 1981 a tenth in gold made a share portfolio more risky, by about 3%, and the same happened in every five-year window ending between 1981 and 1984. Gold's volatility was then about three times that of shares and the correlation was about +0.3. With the same volatility and no correlation, the tenth in gold would still have lowered risk by about 5%. So the cause was the correlation: gold's large swings after its 1980 peak came in the same direction as those of shares.
+The second trap is time. In every five-year span ending between 1981 and 1984, a tenth in gold made a share portfolio slightly riskier, by up to about 3%. Swings that large would still have lowered risk without a correlation. After its record in early 1980, at the height of US inflation, gold swung in the same direction as shares, and that pushed the risk up.
 
-The headline figure itself is steady. Leaving out the 1970s, the correlation from 1980 was 0.02. Measured on month-end prices from 2006 instead of monthly averages it was 0.08, and on daily returns 0.04.
+The long-run zero itself hardly changes when the 1970s are left out or when month-end prices are used instead of monthly averages.
 
 ## What This Means for a Correlation Assumption
 
-The textbook claim holds in this data: an asset with a low correlation lowers the risk of a portfolio, and gold did that for a US share portfolio in nine of ten five-year spans since 1976. Zero is a fair central figure for gold against US shares over long periods, and it stayed zero in the years after Baur and Lucey's paper. What the test does not show is that gold rises when shares fall. Zero means its direction gave no information either way.
+The textbook claim holds in this data. An asset that doesn't move with shares lowers the risk of a portfolio, and gold did that for a US share portfolio in almost every five-year span since 1976. What the test does not show is that gold rises when shares fall. Zero means its direction gave no information either way.
 
-For a risk model I would use zero as the central input and test the portfolio at -0.5 and +0.4 as well, the extremes of the five-year windows since 1976. The positive case matters most, because that is when gold stops lowering risk. Next to that, the correlation should be measured in the investor's own currency. The series to watch is the five-year correlation itself: when it stays above the chance range of about +0.26 for long, gold is behaving like part of the share portfolio, as it did in the early 1980s.
+For a risk model I would use zero as the central figure and test the portfolio at -0.5 and +0.4 as well, the extremes of the five-year spans. The positive case matters most, because that is when gold stops lowering risk. Next to that, the correlation should be measured in the investor's own currency. The series to watch is the five-year correlation itself: when it stays well above zero for years, gold is behaving like part of the share portfolio, as it did in the early 1980s.
 
 [^markowitz]: [Harry Markowitz, Portfolio Selection, Journal of Finance (1952)](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"}
 [^bl]: [Dirk G. Baur and Brian M. Lucey, Is Gold a Hedge or a Safe Haven? An Analysis of Stocks, Bonds and Gold, The Financial Review (2010)](https://doi.org/10.1111/j.1540-6288.2010.00244.x){:target="_blank"}
