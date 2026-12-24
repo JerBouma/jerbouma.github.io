@@ -567,7 +567,7 @@
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
    "note": [
     "The real rate here is the yearly short-term interest rate minus the change in consumer prices in the same year: what a borrower paid after the change in what money could buy.",
-    "The Riksbank raised its discount rate to 8% when Sweden left gold, lowered it step by step and kept it at 2.5% from 1934 to the Second World War."
+    "The Riksbank raised its discount rate to 8% in the days around leaving gold, lowered it step by step and kept it at 2.5% from 1934 to the Second World War."
    ],
    "markers": [
     {
@@ -586,92 +586,139 @@
   },
   "swk-then-now": {
    "type": "tabs",
-   "title": "Inflation in Sweden",
-   "subtitle": "Yearly change in consumer prices, 1985 to 2000 and 1985 to 2025, with the 2% target",
+   "title": "Consumer prices and inflation in Sweden",
+   "subtitle": "Consumer prices against a path of 2% a year, 1994 = 100, 1994 to 2025, and yearly inflation, 1985 to 2025",
    "note": [
-    "The Riksbank announced its target of 2% in January 1993, with a margin of one percentage point either way, to apply from 1995. The dashed line marks it.",
-    "The series is the yearly change in the consumer price index of the Global Macro Database. The Riksbank's target has referred to more than one Swedish index over the years, which differ mainly in how they treat mortgage rates."
+    "The Riksbank announced its target of 2% in January 1993, with a margin of one percentage point either way, to apply from 1995. The path starts at the level of 1994 and rises by 2% a year.",
+    "The series is the consumer price index of the Global Macro Database, which includes mortgage interest costs. The Riksbank's target has referred to more than one Swedish index over the years, and on an index without mortgage costs the gap to the path may differ."
    ],
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
    "tabs": [
     {
      "type": "line",
-     "title": "Inflation in Sweden",
+     "title": "Consumer prices in Sweden and a path of 2% a year",
      "x": [
-      "1985",
-      "1986",
-      "1987",
-      "1988",
-      "1989",
-      "1990",
-      "1991",
-      "1992",
-      "1993",
       "1994",
       "1995",
       "1996",
       "1997",
       "1998",
       "1999",
-      "2000"
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
      ],
      "series": [
       {
-       "name": "Sweden",
+       "name": "Consumer prices",
        "data": [
-        0.0737,
-        0.0424,
-        0.0418,
-        0.0582,
-        0.0645,
-        0.1036,
-        0.0945,
-        0.0237,
-        0.0472,
-        0.0216,
-        0.0246,
-        0.0053,
-        0.0066,
-        -0.0027,
-        0.0046,
-        0.009
+        100.0,
+        102.5,
+        103.0,
+        103.7,
+        103.4,
+        103.9,
+        104.8,
+        107.3,
+        109.7,
+        111.8,
+        112.2,
+        112.7,
+        114.2,
+        116.7,
+        120.8,
+        120.2,
+        121.6,
+        125.1,
+        126.3,
+        126.2,
+        126.0,
+        125.9,
+        127.2,
+        129.4,
+        132.0,
+        134.3,
+        135.0,
+        137.9,
+        149.5,
+        162.2,
+        166.8,
+        168.0
        ]
       },
       {
-       "name": "Target",
+       "name": "2% a year from 1994",
        "data": [
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02,
-        0.02
-       ],
-       "reference": true
+        100.0,
+        102.0,
+        104.0,
+        106.1,
+        108.2,
+        110.4,
+        112.6,
+        114.9,
+        117.2,
+        119.5,
+        121.9,
+        124.3,
+        126.8,
+        129.4,
+        131.9,
+        134.6,
+        137.3,
+        140.0,
+        142.8,
+        145.7,
+        148.6,
+        151.6,
+        154.6,
+        157.7,
+        160.8,
+        164.1,
+        167.3,
+        170.7,
+        174.1,
+        177.6,
+        181.1,
+        184.8
+       ]
       }
      ],
-     "format": "percent",
+     "format": "number",
      "markers": [
-      {
-       "x": "1992",
-       "label": "Krona floats"
-      },
       {
        "x": "1995",
        "label": "Target applies"
+      },
+      {
+       "x": "2022",
+       "label": "Energy shock"
       }
      ],
-     "label": "1985 to 2000"
+     "label": "Prices against 2% a year"
     },
     {
      "type": "line",
@@ -825,7 +872,7 @@
        "label": "Target applies"
       }
      ],
-     "label": "1985 to 2025"
+     "label": "Inflation, 1985 to 2025"
     }
    ]
   }

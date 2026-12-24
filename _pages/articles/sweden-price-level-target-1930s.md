@@ -5,7 +5,7 @@ date: 2034-11-07 15:00:00 +0100
 last_modified_at: 2034-11-07
 permalink: /articles/sweden-price-level-target-1930s
 excerpt: "When Sweden left gold in September 1931, its government promised to keep the purchasing power of the krona at home. Consumer prices stayed within about 4% of their 1931 level for five years."
-description: "Sweden's price-level target of 1931 in data: the first central bank aiming at stable prices, the krona off gold, prices within 4% of 1931 while France's fell almost a quarter."
+description: "Sweden's price-level target of 1931 in data: the krona left gold, prices stayed within 4% of 1931 for five years and French prices fell by almost a quarter."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -53,7 +53,7 @@ krona = (krona / krona.loc["1930"] * 100).loc["1927":"1939"]
 
 **By 1935 a French franc cost almost 80% more kronor than in 1930, while a pound cost only about 7% more.**
 
-Norway and Denmark left gold in the same weeks, and much of the world that traded with Britain followed sterling. What was new in Sweden was what it put in place of gold. The last time the krona had been cut loose from gold was during the First World War, when Swedish prices almost tripled, and many people expected the same to happen again. Hamrin's sentence was meant to reassure them that the krona would keep its value at home, whatever happened to it abroad.
+Norway and Denmark left gold in the same weeks, and much of the world that traded with Britain followed sterling. What was new in Sweden was what it put in place of gold. The last time the krona had been cut loose from gold was during the First World War, when Swedish prices more than doubled, and many people expected the same to happen again. Hamrin's sentence was meant to reassure them that the krona would keep its value at home, whatever happened to it abroad.
 
 ## A Weekly Price Index and a Promise
 
@@ -75,19 +75,25 @@ prices = (cpi / cpi.loc["1931"] * 100).loc["1925":"1940"]
 
 # Sweden alone from 1925 to 2025, also with 1931 = 100
 sweden = (cpi["Sweden"] / cpi.loc["1931", "Sweden"] * 100).loc["1925":"2025"]
+
+# Swedish prices during the First World War, against 1913
+war = Economics(start_date="1910-01-01", end_date="1925-12-31")
+war_cpi = war.get_consumer_price_index(countries="Sweden", period="yearly")
+war_cpi.index = war_cpi.index.astype(str)
+war_rise = war_cpi.loc["1918", "Sweden"] / war_cpi.loc["1913", "Sweden"]
 ```
 {% endcapture %}
 {% include ft-chart.html id="swk-prices" src="/assets/data/article-charts.json" label="Consumer prices in Sweden, the United Kingdom and France, 1931 = 100, 1925 to 1940, and Sweden from 1925 to 2025" code=code_prices mcp="Using the Global Macro Database, what was the yearly consumer price index of Sweden, the United Kingdom and France from 1925 to 1940 with 1931 set to 100, and the index of Sweden from 1925 to 2025 with 1931 set to 100?" %}
 
 **Swedish consumer prices stayed within about 4% of their 1931 level until 1936, while French prices fell by almost a quarter by 1935.**
 
-The low point was 1933, when Swedish prices were about 4% below 1931, and by 1936 they were back where they had started. That is close to what the Riksbank promised. However, the British line runs almost on top of the Swedish one, and Britain had no price target. Leaving gold stopped the fall in prices in both countries, and the data can't tell how much the promise added on top of that. The economists Claes Berg and Lars Jonung, who went through the Riksbank's records, credit it mostly with anchoring what people expected. The krona lost a lot of its value against gold, yet prices in the shops did not jump.
+The low point was 1933, when Swedish prices were about 4% below 1931, and by 1936 they were back where they had started. That is close to what the Riksbank promised. However, the British line runs almost on top of the Swedish one, and Britain had no price target. Leaving gold stopped the fall in prices in both countries, and the data can't tell how much the promise added on top of that. The economists Claes Berg and Lars Jonung, who went through the Riksbank's records, credit the target with keeping consumer prices steady during the recovery and with giving people a fixed point for what to expect. The krona lost a lot of its value against gold, yet prices in the shops did not jump.
 
 The level Sweden set out to hold in 1931 did not survive the war. By 2025 Swedish consumer prices were almost 40 times as high as in 1931, which the second tab shows on a scale where each step up is the same multiple.
 
 ## Output Fell Less Than in France
 
-Sweden still had its own crisis. In March 1932 the financier Ivar Kreuger shot himself in Paris, and his group of match and industrial companies, one of the largest in the world, turned out to be built on debt and forged accounts. Sweden's largest banks had lent heavily to it, and the state had to lend to one of them to keep it open.[^riksbank] What happened to the economy as a whole:
+Sweden still had its own crisis. In March 1932 the financier Ivar Kreuger shot himself in Paris, and his group of match and industrial companies, one of the largest in the world, turned out to be built on debt and forged accounts. Sweden's largest banks had lent heavily to it, and the state had to lend to one of them to keep it open.[^riksbank] The economy as a whole held up better than that suggests:
 
 {% capture code_output %}
 ```python
@@ -112,7 +118,7 @@ Even in its worst year, 1932, Sweden produced only about 2% less than in 1929. B
 
 ## The Krona Was Tied to the Pound in 1933
 
-The board of the Riksbank watched the price index, but its minutes show it worried most about the exchange rate against the pound.[^bj] In July 1933 it stopped letting the krona float and fixed it at 19.40 kronor to the pound, about 7% weaker than the old gold parity.[^riksbank] Britain was keeping its own prices steady by then, so tying the krona to sterling and keeping Swedish prices steady were for a few years the same thing. The cost of borrowing explains a good part of why France did so much worse:
+The board of the Riksbank watched the price index, but its minutes show it worried most about the exchange rate against the pound.[^bj] In July 1933 it stopped letting the krona float and fixed it at 19.40 kronor to the pound, about 7% weaker than the old gold parity.[^riksbank] Britain was keeping its own prices steady by then, so tying the krona to sterling and keeping Swedish prices steady were for a few years the same thing. Borrowing also became far more expensive in France:
 
 {% capture code_rates %}
 ```python
@@ -141,7 +147,7 @@ The programme was tested once more. In 1937 prices rose faster in both Sweden an
 
 ## Then and Now: Sweden Chose an Inflation Target in 1993
 
-Sixty years later Sweden lost a fixed exchange rate again. After a defence that took the Riksbank's overnight rate to 500%, the krona was set free on 19 November 1992, in the middle of [a banking crisis](/articles/nordic-banking-crisis-1990s). Two months later, in January 1993, the Riksbank announced that it would aim for inflation of 2% a year, with a margin of one percentage point either way, from 1995.[^target] Inflation came down fast and stayed down:
+Sixty years later Sweden lost a fixed exchange rate again. After a defence that took the Riksbank's overnight rate to 500%, the krona was set free on 19 November 1992, in the middle of [a banking crisis](/articles/nordic-banking-crisis-1990s). Two months later, in January 1993, the Riksbank announced that it would aim for inflation of 2% a year, with a margin of one percentage point either way, from 1995.[^target] For most of the years after that, prices rose more slowly than the target:
 
 {% capture code_then_now %}
 ```python
@@ -150,22 +156,29 @@ from financetoolkit import Economics
 
 economics = Economics(start_date="1985-01-01", end_date="2025-12-31")
 
+# the yearly consumer price index of Sweden from 1994 = 100, against a path of 2% a year
+cpi = economics.get_consumer_price_index(countries="Sweden", period="yearly")
+cpi.index = cpi.index.astype(str)
+level = cpi.loc["1994":"2025", ["Sweden"]] / cpi.loc["1994", "Sweden"] * 100
+level["Path"] = [100 * 1.02 ** step for step in range(len(level))]
+gap = level["Sweden"] / level["Path"] - 1
+
 # yearly inflation of Sweden from the Global Macro Database
 inflation = economics.get_inflation_rate(countries="Sweden", period="yearly")
 inflation.index = inflation.index.astype(str)
 inflation = inflation.loc["1985":"2025"]
 
 average_before = inflation.loc["1985":"1992", "Sweden"].mean()
-average_target = inflation.loc["1995":"2025", "Sweden"].mean()
+average_target = inflation.loc["1995":"2021", "Sweden"].mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="swk-then-now" src="/assets/data/article-charts.json" label="Yearly inflation in Sweden, 1985 to 2000 and 1985 to 2025, with the 2% target" code=code_then_now mcp="What was the yearly inflation rate of Sweden in each year from 1985 to 2025 according to the Global Macro Database, and what was its average from 1985 to 1992 and from 1995 to 2025?" %}
+{% include ft-chart.html id="swk-then-now" src="/assets/data/article-charts.json" label="Consumer prices in Sweden against a path of 2% a year from 1994, 1994 to 2025, and yearly inflation, 1985 to 2025" code=code_then_now mcp="Using the Global Macro Database, what was the yearly consumer price index of Sweden from 1994 to 2025 with 1994 set to 100, and the yearly inflation rate of Sweden from 1985 to 2025?" %}
 
-**Inflation averaged about 6% a year from 1985 to 1992, and less than 2% from 1995, when the target started, to 2025.**
+**By 2021 Swedish prices were about a fifth below a path of 2% a year from 1994, and in 2025 still about 9% below it.**
 
-The two targets differ in one way that matters. A price-level target, like that of 1931, promises to bring prices back to a level: after a year of high inflation, prices must later rise less than normal or even fall. An inflation target lets a miss go and starts again from wherever prices are. That difference showed after Russia's invasion of Ukraine in 2022, when energy prices soared and Swedish prices rose by more than 8% in both 2022 and 2023. Inflation came back down, but prices never returned to their old path, which a price-level target would have demanded. In 2025 Swedish consumer prices rose by less than 1%.
+Inflation averaged about 6% a year from 1985 to 1992 and about 1.2% from 1995 to 2021, below the target in most years. An inflation target lets such misses go, and each year starts again from wherever prices are. A price-level target, like that of 1931, would have made up for them, and from the 2010s it would have asked the Riksbank for more inflation, much as the programme of 1932 asked for prices to recover a little. When energy prices soared after Russia's invasion of Ukraine in 2022, Swedish prices rose by more than 8% in both 2022 and 2023, which closed about half of the gap. In 2025 they rose by less than 1%.
 
-For anyone following a central bank with an inflation target, the yearly rate shows only part of the record. The series to watch next to it is the price level against a path of 2% a year from the start of the target, because a gap between the two is never made up. Sweden in the 1930s was the first trial of the other choice, and a steady pound made it easier to keep.
+For anyone following a central bank with an inflation target, the yearly rate shows only part of the record. The series to watch next to it is the price level against the path the target implies, because it keeps the misses that the yearly rate forgets, in either direction. Sweden in the 1930s was the first trial of a target that keeps them, and a steady pound made it easier to hold.
 
 [^bj]: [Claes Berg and Lars Jonung, "Pioneering Price Level Targeting: The Swedish Experience 1931-1937", Institute for International Economic Studies, Stockholm University, Seminar Paper 642, 1998](https://ideas.repec.org/p/hhs/iiessp/0642.html){:target="_blank"}
 [^riksbank]: [Sveriges Riksbank, Money and Power: The History of Sveriges Riksbank, "From the first to the second world war"](https://www.riksbank.se/globalassets/media/riksbanken-350-ar/tidslinjen/fran-varldskrig-till-varldskrig/255-321-from-the-first-war-to-the-second_eng.pdf){:target="_blank"}
@@ -177,9 +190,9 @@ For anyone following a central bank with an inflation target, the yearly rate sh
 
 **How the series is built:** the database joins national statistics and historical studies into one yearly series per country, chained across changes of currency, so French figures are in euros throughout. The consumer price index is the yearly cost-of-living index of each country, not the weekly index the Riksbank built in 1931. The short-term interest rate is a money market or discount rate, depending on the country and year.
 
-**What I did to it:** I divided kronor per dollar by pounds or francs per dollar to get the price of a pound and a franc in kronor, and set them to 100 in 1930, the last full year on gold. Consumer prices are set to 100 in 1931, the year Sweden left gold, and real GDP to 100 in 1929, the last year before the depression. The rate after inflation is the yearly short-term rate minus the change in consumer prices in the same year. The averages of inflation cover 1985 to 1992, before the krona floated, and 1995 to 2025, when the target applied.
+**What I did to it:** I divided kronor per dollar by pounds or francs per dollar to get the price of a pound and a franc in kronor, and set them to 100 in 1930, the last full year on gold. Consumer prices are set to 100 in 1931, the year Sweden left gold, and real GDP to 100 in 1929, the last year before the depression. The rate after inflation is the yearly short-term rate minus the change in consumer prices in the same year. For the last chart I set Swedish consumer prices to 100 in 1994, the year before the target applied, and drew a path that rises by 2% a year from there. The averages of inflation cover 1985 to 1992, before the krona floated, and 1995 to 2021, before the energy shock.
 
-**Limits:** yearly averages smooth over the weeks around September 1931 and the Kreuger crash, when the krona moved most. Consumer prices of the 1930s were collected from fewer shops and goods than modern indices, and the database's index for Sweden is not the one the Riksbank followed, which Berg and Jonung found kept within 3 points of its September 1931 level until 1936. The rate after inflation uses inflation in the same year, not what borrowers expected. The data shows that Sweden's prices held and its economy recovered, not how much of that came from the target and how much from leaving gold.
+**Limits:** yearly averages smooth over the weeks around September 1931 and the Kreuger crash, when the krona moved most. Consumer prices of the 1930s were collected from fewer shops and goods than modern indices, and the database's index for Sweden is not the one the Riksbank followed, which Berg and Jonung found kept within 3 points of its September 1931 level until 1936. The rate after inflation uses inflation in the same year, not what borrowers expected. The consumer price index of the last chart includes mortgage interest costs, so on the Riksbank's own target measures the gap to the 2% path may differ. The data shows that Sweden's prices held and its economy recovered, not how much of that came from the target and how much from leaving gold.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

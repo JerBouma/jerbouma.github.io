@@ -95,6 +95,8 @@ def charts() -> dict:
     long_run = Economics(start_date="1925-01-01", end_date="2025-12-31")
     swedish = years(long_run.get_consumer_price_index(countries="Sweden", period="yearly"))[["Sweden"]].loc["1925":"2025"]
     swedish = swedish / swedish.loc["1931"] * 100
+    war = years(Economics(start_date="1910-01-01", end_date="1925-12-31").get_consumer_price_index(countries="Sweden", period="yearly"))["Sweden"]
+    print("Swedish prices against 1913:", (war.loc[["1918", "1920"]] / war.loc["1913"]).round(2).to_dict())
     print("Sweden 1931 = 100, selected:", swedish["Sweden"].loc[["1936", "1945", "1970", "1992", "2025"]].round(0).to_dict())
     out["swk-prices"] = {
         "type": "tabs",
@@ -154,33 +156,37 @@ def charts() -> dict:
         source=GMD,
         note=[
             "The real rate here is the yearly short-term interest rate minus the change in consumer prices in the same year: what a borrower paid after the change in what money could buy.",
-            "The Riksbank raised its discount rate to 8% when Sweden left gold, lowered it step by step and kept it at 2.5% from 1934 to the Second World War.",
+            "The Riksbank raised its discount rate to 8% in the days around leaving gold, lowered it step by step and kept it at 2.5% from 1934 to the Second World War.",
         ],
         markers=markers(("1931", "Sweden leaves gold"), ("1933", "Tied to the pound"), ("1936", "France leaves gold")),
     )
 
-    # 5. Then and now: Swedish inflation after the float of 1992 and the target of 1993
+    # 5. Then and now: Swedish prices against a 2% path from 1994, and yearly inflation, 1985 to 2025
     later = Economics(start_date="1985-01-01", end_date="2025-12-31")
     yearly = years(later.get_inflation_rate(countries="Sweden", period="yearly"))[["Sweden"]].loc["1985":"2025"]
-    print("Swedish inflation yearly:\n", yearly.round(4).T.to_string())
+    cpi_later = years(later.get_consumer_price_index(countries="Sweden", period="yearly"))[["Sweden"]].loc["1994":"2025"]
+    level = cpi_later / cpi_later.loc["1994"] * 100
+    level["Path"] = [100 * 1.02 ** step for step in range(len(level))]
+    gap = level["Sweden"] / level["Path"] - 1
     print("average 1985-1992:", round(yearly["Sweden"].loc["1985":"1992"].mean(), 4),
+          "average 1995-2021:", round(yearly["Sweden"].loc["1995":"2021"].mean(), 4),
           "average 1995-2025:", round(yearly["Sweden"].loc["1995":"2025"].mean(), 4))
-    target_markers = markers(("1992", "Krona floats"), ("1995", "Target applies"))
-    tabs = []
-    for label, frame in [("1985 to 2000", yearly.loc["1985":"2000"]), ("1985 to 2025", yearly)]:
-        spec = line("Inflation in Sweden", frame, {"Sweden": "Sweden"}, "percent", 4, markers=target_markers)
-        spec["series"].append({"name": "Target", "data": [0.02] * len(spec["x"]), "reference": True})
-        tabs.append(tab(label, spec))
+    print("gap to the 2% path:", gap.loc[["2000", "2010", "2021", "2023", "2025"]].round(3).to_dict())
+    path_chart = line("Consumer prices in Sweden and a path of 2% a year", level, {"Sweden": "Consumer prices", "Path": "2% a year from 1994"}, "number", 1,
+                      markers=markers(("1995", "Target applies"), ("2022", "Energy shock")))
+    inflation_chart = line("Inflation in Sweden", yearly, {"Sweden": "Sweden"}, "percent", 4,
+                           markers=markers(("1992", "Krona floats"), ("1995", "Target applies")))
+    inflation_chart["series"].append({"name": "Target", "data": [0.02] * len(inflation_chart["x"]), "reference": True})
     out["swk-then-now"] = {
         "type": "tabs",
-        "title": "Inflation in Sweden",
-        "subtitle": "Yearly change in consumer prices, 1985 to 2000 and 1985 to 2025, with the 2% target",
+        "title": "Consumer prices and inflation in Sweden",
+        "subtitle": "Consumer prices against a path of 2% a year, 1994 = 100, 1994 to 2025, and yearly inflation, 1985 to 2025",
         "note": [
-            "The Riksbank announced its target of 2% in January 1993, with a margin of one percentage point either way, to apply from 1995. The dashed line marks it.",
-            "The series is the yearly change in the consumer price index of the Global Macro Database. The Riksbank's target has referred to more than one Swedish index over the years, which differ mainly in how they treat mortgage rates.",
+            "The Riksbank announced its target of 2% in January 1993, with a margin of one percentage point either way, to apply from 1995. The path starts at the level of 1994 and rises by 2% a year.",
+            "The series is the consumer price index of the Global Macro Database, which includes mortgage interest costs. The Riksbank's target has referred to more than one Swedish index over the years, and on an index without mortgage costs the gap to the path may differ.",
         ],
         "source": GMD,
-        "tabs": tabs,
+        "tabs": [tab("Prices against 2% a year", path_chart), tab("Inflation, 1985 to 2025", inflation_chart)],
     }
     return out
 
