@@ -206,7 +206,7 @@ function adapt(cfg) {
         a.axisLabel.rotate = 0;
         a.axisLabel.lineHeight = 13;
         if (names) a.axisLabel.formatter = (v, i) => names[i];
-        else if (a.data && a.data.length > 8 && a.data.every((v) => /^\d{4}$/.test(v))) {
+        else if (a.data && a.data.length > 8 && a.data.every((v) => /^(FY)?\d{4}$/.test(v))) {
           const step = Math.ceil((a.data.length - 1) / 6);
           a.axisLabel.interval = (i) => i % step === 0;
           a.axisLabel.hideOverlap = false;
@@ -296,7 +296,7 @@ function adapt(cfg) {
         delete ys[0].axisLabel.overflow;
         delete xs[0].axisLabel.width;
         delete xs[0].axisLabel.overflow;
-        if (xs[0].data.length > 5) xs[0].axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v;
+        if (xs[0].data.length > 5 || xs[0].data.some((v) => String(v).length * 6.4 > 170 / xs[0].data.length)) xs[0].axisLabel.formatter = (v, i) => (i % 2 ? "\n" : "") + v;
         const long = xs[0].data.some((v) => String(v).length * 6.4 > 420 / xs[0].data.length);
         if (long && String(xs[0].data) === String(ys[0].data)) {
           ys[0].axisLabel.formatter = (v, i) => `${i + 1}. ${v}`;
@@ -346,12 +346,22 @@ function adapt(cfg) {
         });
         o.grid.top = 22 + 16 * highest;
       }
-      for (const a of [].concat(o.xAxis || [])) if (a.type === "category" && a.name && !(cfg.flip || el.ftFlip)) { a.nameGap = 30; o.grid.bottom = (o.grid.bottom || 0) + 4; }
+      for (const a of [].concat(o.xAxis || [])) if (a.type === "category" && a.name && !(cfg.flip || el.ftFlip)) {
+        const f = a.axisLabel.formatter;
+        const lines = Math.max(...(a.data || []).map((v, i) => String(typeof f === "function" ? f(v, i) : v).split("\n").length), 1);
+        a.nameGap = 17 + 13 * lines;
+        o.grid.bottom = (o.grid.bottom || 0) + 4;
+      }
+      // a title above a category axis starts at the axis, so a long one stays in the image
       for (const a of [].concat(o.yAxis || [])) if (a.type === "category" && a.name) {
-        Object.assign(a, { nameLocation: "start", nameRotate: 0, nameGap: 8, nameTextStyle: { align: "right", color: "#64748b" } });
+        Object.assign(a, { nameLocation: "start", nameRotate: 0, nameGap: 8, nameTextStyle: { align: "left", color: "#64748b" } });
         o.grid.top = Math.max(o.grid.top || 0, 24);
       }
-      for (const a of [].concat(o.xAxis || [], o.yAxis || [])) if (a.name && a.name.length > 40) { a.name = a.name.replace(/^(.{20,44}) /, "$1\n"); a.nameTextStyle = Object.assign({ lineHeight: 13 }, a.nameTextStyle); o.grid.bottom = (o.grid.bottom || 0) + 13; }
+      for (const [axes, side] of [[o.xAxis, "bottom"], [o.yAxis, "top"]]) for (const a of [].concat(axes || [])) if (a.name && a.name.length > 40) {
+        a.name = a.name.replace(/^(.{20,44}) /, "$1\n");
+        a.nameTextStyle = Object.assign({ lineHeight: 13 }, a.nameTextStyle);
+        if (o.grid && !Array.isArray(o.grid)) o.grid[side] = (parseFloat(o.grid[side]) || 30) + 13;
+      }
       bigger(o);
       return set.apply(null, arguments);
     };
@@ -389,15 +399,16 @@ function placeNames() {
       const [x, y] = inst.convertToPixel({ seriesIndex: si }, d.value), w = measure.measureText(d.name).width + 2, h = 13, r = (s.symbolSize || 10) / 2 + 3;
       for (const far of [0, 12, 24, 36, 48]) {
         const spots = [["right", x + r + far, y - h / 2], ["left", x - r - far - w, y - h / 2], ["top", x - w / 2, y - r - far - h], ["bottom", x - w / 2, y + r + far]];
-        for (const [position, left, top] of spots) {
+        if (far) spots.push(["right", x + r, y - h / 2 - far, [0, -far]], ["right", x + r, y - h / 2 + far, [0, far]], ["left", x - r - w, y - h / 2 - far, [0, -far]], ["left", x - r - w, y - h / 2 + far, [0, far]]);
+        for (const [position, left, top, shift] of spots) {
           const box = { x: left, y: top, w, h };
           if (!free(box)) continue;
           taken.push(box);
-          const offset = !far ? [0, 0] : position === "right" ? [far, 0] : position === "left" ? [-far, 0] : position === "top" ? [0, -far] : [0, far];
+          const offset = shift || (!far ? [0, 0] : position === "right" ? [far, 0] : position === "left" ? [-far, 0] : position === "top" ? [0, -far] : [0, far]);
           return { ...d, label: { ...d.label, show: true, position, offset, align: null, verticalAlign: null } };
         }
       }
-      return d;
+      return { ...d, label: { ...d.label, show: false } };
     }) }));
     inst.setOption({ series: update });
   }
@@ -452,7 +463,7 @@ function inspect(limits) {
         } else if (axis.get("type") === "category") {
           const all = option[dim][0].data.length, shown = axis.axis.getViewLabels().length;
           // a run of years or dates may label only some; names may not
-          const ordered = option[dim][0].data.every((v) => /\d{4}|^\d|^'?\d{2}|^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(String(v)));
+          const ordered = option[dim][0].data.every((v) => /\d{4}|^[-+]?\d|^'?\d{2}|^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(String(v)));
           if (!ordered && all <= 16 && shown < all) problems.push(`panel ${k + 1}: ${all - shown} of ${all} labels hidden`);
         }
       });
