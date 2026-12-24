@@ -72,7 +72,7 @@ def charts() -> tuple[dict, dict]:
     m_rebased = monthly / base * 100
     daily = long.copy()
     daily.index = daily.index.strftime("%Y-%m-%d")
-    facts["long close"] = {d: daily.loc[d, l_names].round(2).to_dict() for d in ["2019-09-30", "2020-03-12", "2020-10-06", "2022-02-09", "2023-03-08", "2023-03-13", "2025-12-31"]}
+    facts["long close"] = {d: daily.loc[d, l_names].round(2).to_dict() for d in ["2019-09-30", "2019-11-18", "2019-11-20", "2019-11-21", "2020-03-12", "2020-10-06", "2022-02-09", "2023-03-08", "2023-03-13", "2025-12-31"]}
     facts["SVB move 8-13 Mar 2023"] = round(float(daily.loc["2023-03-13", "Charles Schwab"] / daily.loc["2023-03-08", "Charles Schwab"] - 1), 4)
     facts["max close"] = [daily["Charles Schwab"].idxmax(), round(float(daily["Charles Schwab"].max()), 2)]
     facts["end 2025 rebased"] = (daily.loc["2025-12-31", l_names] / base * 100).round(1).to_dict()
@@ -156,7 +156,7 @@ def charts() -> tuple[dict, dict]:
     facts["other change 2019Q3 to 2020Q3"] = round(float(q_other["2020Q3"] - q_other["2019Q3"]), 3)
     labels = [c[:4] + " " + c[4:] for c in quarters]
     out["szc-quarters"] = {
-        "type": "bar",
+        "type": "line",
         "title": "Quarterly net revenues of Charles Schwab",
         "subtitle": "Billions of US dollars, first quarter of 2018 to third quarter of 2020",
         "note": [
@@ -193,10 +193,10 @@ def charts() -> tuple[dict, dict]:
             {"type": "bar", "label": "Interest", "x": years, "series": [
                 {"name": "Interest income", "data": values(ii, 2)},
                 {"name": "Interest expense", "data": values(ie, 2)},
-            ], "format": "number", "markers": [{"x": "2023", "label": "Cash moves out"}]},
+            ], "format": "number"},
             {"type": "bar", "label": "Net income", "x": years, "series": [
                 {"name": "Net income", "data": values(inc.loc["Net Income", years] / 1e9, 2)},
-            ], "format": "number", "markers": [{"x": "2023", "label": "Cash moves out"}]},
+            ], "format": "number"},
         ],
     }
 
