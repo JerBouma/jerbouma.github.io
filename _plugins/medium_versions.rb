@@ -182,6 +182,24 @@ module MediumVersions
     out.join("\n")
   end
 
+  # On the site a chart has tabs; in these copies its tabs are the panels of one image.
+  # Tabs of an app ("the Connectors tab"), a battery's metal tab and code keep their name.
+  def tabs_to_panels(text)
+    in_fence = false
+    text.each_line.map do |line|
+      in_fence = !in_fence if line.lstrip.start_with?("```")
+      next line if in_fence
+
+      # odd pieces are inline code
+      line.split(/(`[^`]*`)/).each_with_index.map do |part, i|
+        next part if i.odd?
+
+        part.gsub(/\bSwitch between the tabs\b/, "Compare the panels")
+            .gsub(/(?<!Connectors )(?<!Connectors\*\* )(?<!metal )\btab(s?)\b/, 'panel\1')
+      end.join
+    end.join
+  end
+
   def escape(text)
     text.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
   end
@@ -263,7 +281,7 @@ module MediumVersions
     notes << "Liquid output ({{ }}) is left in the text: check those spots." if text.include?("{{")
     text.gsub!(/\{:[^}]*\}/, "")
     text.gsub!(%r{^\s*</?div\b[^>]*>\s*$}, "")
-    text = tables_to_code(absolute(text, url))
+    text = tables_to_code(absolute(tabs_to_panels(text), url))
 
     head = []
     if (cover = page.data["cover"]).is_a?(Hash) && cover["image"]
