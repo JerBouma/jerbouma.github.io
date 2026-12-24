@@ -5006,7 +5006,7 @@
    ],
    "note": [
     "The value factor (HML) is the return of cheap shares minus expensive ones, by book-to-market. The part left unexplained is its return minus its exposure to the market, size, profitability and investment factors, estimated on July 1963 to December 2013 and kept fixed after that, so the years from 2014 are a test on data the estimate did not see.",
-    "To December 2013 value earned 4.6% a year and the part left unexplained -0.1% (t-value -0.1); from 2014 -1.3% and -0.4%. Averages a year are monthly averages times 12."
+    "To December 2013 value earned 4.6% a year and the part left unexplained -0.1% (t-value -0.1); from 2014 -1.3% and -0.4%. Averages a year are monthly averages times 12. In Kenneth French's factors for developed markets outside the US, value earned 4.8% a year from July 1990 to December 2025, and 4.5% of that was left after the other four factors, too much to be chance; it held after 2014 as well."
    ]
   },
   "ff5-momentum": {
@@ -7288,7 +7288,7 @@
    ],
    "note": [
     "The momentum factor (WML) is the return of the shares that rose most over the past year, leaving out the last month, minus that of the shares that fell most, the average of the small and the big portfolios as Fama and French build it. The part left unexplained is its return minus its exposure to the five factors, estimated on July 1963 to December 2013 and kept fixed after that.",
-    "Momentum earned 6.7% a year; against the five factors its alpha was 8.4% (t-value 4.6), and the five factors explain 11% of its monthly moves. From 2014 the alpha was 5.2% a year (t-value 1.5)."
+    "Momentum earned 6.7% a year; against the five factors its alpha was 8.4% (t-value 4.6), and the five factors explain 11% of its monthly moves. From 2014 momentum earned 2.3% a year and its alpha was 5.2% a year (t-value 1.5)."
    ]
   },
   "ff5-industries": {
@@ -7524,7 +7524,7 @@
     }
    ],
    "note": [
-    "An alpha is the intercept of the regression of an industry's monthly excess return on the factors, times 12. From July 1963 the average industry missed by 1.7% a year with the market alone and 2.7% with five factors, while the average returns of the industries were on average 1.4% a year away from their mean. From 2014 the misses were 4.3% and 3.4%.",
+    "An alpha is the intercept of the regression of an industry's monthly excess return on the factors, times 12. From July 1963 the average industry missed by 1.7% a year with the market alone and 2.7% with five factors, while the average returns of the industries were on average 1.4% a year away from their mean. From 2014 the misses were 4.3% and 3.4%. With five factors about a third of the industries had an alpha too large to be chance, with the market alone hardly any.",
     "The Gibbons, Ross and Shanken test on the 47 industries with data from July 1969 rejects that all alphas are zero for five factors (GRS 2.19, p-value below 0.001) but not for the market alone (GRS 1.30, p-value 0.085). On 2014 to 2025 it rejects neither (p-values 0.10 and 0.15). The test needs every industry in every month, so healthcare and software are left out of it."
    ]
   },
