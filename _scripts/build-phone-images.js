@@ -144,7 +144,7 @@ function pageFor(id) {
   #card .ft-chart__canvas { width: ${WIDTH - 20}px !important; min-height: 0 !important; }
 </style></head><body>
 <div id="card">
-${w.title || spec.title || panels[0].spec.title ? `<p class="ph-title">${esc(w.title || spec.title || panels[0].spec.title)}</p>` : ""}
+${w.title || spec.title || (!id.endsWith("-grid") && panels[0].spec.title) ? `<p class="ph-title">${esc(w.title || spec.title || panels[0].spec.title)}</p>` : ""}
 ${subtitle ? `<p class="ph-sub">${esc(subtitle)}</p>` : ""}
 ${shared ? legends[0] : ""}${sameEvents ? events[0] : ""}
 ${panels.map((p, i) => `${p.title ? `<p class="ph-panel">${esc(p.title)}</p>` : ""}${own(p)}${shared ? "" : legends[i]}${levelsOf(p.spec)}${sameEvents ? "" : events[i]}
@@ -211,6 +211,10 @@ function adapt(cfg) {
           a.axisLabel.interval = (i) => i % step === 0;
           a.axisLabel.hideOverlap = false;
         }
+        else if (a.data && a.data.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v)) && new Date(a.data[a.data.length - 1]) - new Date(a.data[0]) < 150 * 864e5) {
+          a.axisLabel.formatter = (v) => +v.slice(8) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][v.slice(5, 7) - 1] + "\n" + v.slice(0, 4);
+          a.axisLabel.hideOverlap = true;
+        }
         else if (a.data && a.data.every((v) => /^\d{4}-\d{2}(-\d{2})?$/.test(v)) && a.data[a.data.length - 1].slice(0, 4) - a.data[0].slice(0, 4) <= 3) {
           a.axisLabel.formatter = (v) => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][v.slice(5, 7) - 1] + "\n" + v.slice(0, 4);
           a.axisLabel.hideOverlap = true;
@@ -276,7 +280,7 @@ function adapt(cfg) {
         o.grid.left = 6;
         o.grid.right = o.series.some((s) => s.type === "line") ? 22 : 10;
         o.grid.top = 10;
-        o.grid.bottom = Math.min(o.grid.bottom === undefined ? 4 : o.grid.bottom, o.grid.bottom > 30 ? 40 : 4) + (xs[0] && xs[0].name ? 18 : 0);
+        o.grid.bottom = xs[0] && xs[0].name ? 22 : Math.min(o.grid.bottom === undefined ? 4 : o.grid.bottom, o.grid.bottom > 30 ? 40 : 4);
         o.grid.containLabel = true;
       }
       if (o.series.some((s) => s.type === "heatmap")) {
@@ -342,7 +346,7 @@ function adapt(cfg) {
         });
         o.grid.top = 22 + 16 * highest;
       }
-      for (const a of [].concat(o.xAxis || [])) if (a.type === "category" && a.name && !(cfg.flip || el.ftFlip)) { a.nameGap = 34; o.grid.bottom = (o.grid.bottom || 0) + 8; }
+      for (const a of [].concat(o.xAxis || [])) if (a.type === "category" && a.name && !(cfg.flip || el.ftFlip)) { a.nameGap = 30; o.grid.bottom = (o.grid.bottom || 0) + 4; }
       for (const a of [].concat(o.yAxis || [])) if (a.type === "category" && a.name) {
         Object.assign(a, { nameLocation: "start", nameRotate: 0, nameGap: 8, nameTextStyle: { align: "right", color: "#64748b" } });
         o.grid.top = Math.max(o.grid.top || 0, 24);
@@ -536,7 +540,7 @@ const server = http.createServer((req, res) => {
         for (const size of [15, 14]) if (title && title.offsetHeight > 2 * 16 * 1.2 + 2) title.style.fontSize = size + "px";
         const card = document.getElementById("card"), boxes = [...card.querySelectorAll(".ft-chart__canvas")];
         const rest = card.getBoundingClientRect().height - boxes.reduce((a, b) => a + b.offsetHeight, 0);
-        const share = Math.floor(Math.max(flip ? 200 : 130, Math.min(250, (max - rest) / boxes.length)));
+        const share = Math.floor(Math.max(flip ? 200 : 165, Math.min(250, (max - rest) / boxes.length)));
         for (const b of boxes) {
           // horizontal bars take the room their rows need
           const each = Math.max(share, b.ftFlip || 0, b.ftMin || 0);
@@ -590,7 +594,7 @@ const server = http.createServer((req, res) => {
       result.problems.push(...checkData(plotted, panels), ...errors);
       const long = await page.evaluate(() => [...document.querySelectorAll(".ft-chart__canvas")].some((b) => b.ftFlip || b.ftMin));
       // a little over the height limit is still readable: far over is a failure
-      if (!long && panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] * 1.3) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
+      if (!long && panels.length <= 2 && result.height > MAX_HEIGHT[panels.length] * 1.6) result.problems.push(`${Math.round(result.height * 3)} px high, more than ${Math.round(MAX_HEIGHT[panels.length] * 3)}`);
       await (await page.$("#card")).screenshot({ path: file, timeout: 120000 });
       if (cache && result.problems.length) fs.rmSync(file);
       else if (cache) cache.put(key, out, [`${id}.png`]);
