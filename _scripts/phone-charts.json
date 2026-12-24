@@ -1,0 +1,73 @@
+{
+  "je-sp500": {
+    "title": "Is January special for the S&P 500?",
+    "subtitle": "Average price return, 1928 to 2025",
+    "panels": [
+      { "title": "Average return in each month" },
+      { "title": "January minus the other months, by decade", "x": ["’28\n–29", "’30s", "’40s", "’50s", "’60s", "’70s", "’80s", "’90s", "’00s", "’10s", "’20\n–25"] }
+    ]
+  },
+  "je-size": {
+    "title": "Small and large US shares by month",
+    "subtitle": "Average monthly return of the smallest and largest tenth by market value, July 1926 to 2025"
+  },
+  "je-periods": {
+    "title": "The January gap between small and large shares",
+    "subtitle": "Return of the smallest tenth of US shares minus the largest tenth, 1927 to 2025",
+    "panels": [
+      { "title": "January gap, by decade", "x": ["’27\n–29", "’30s", "’40s", "’50s", "’60s", "’70s", "’80s", "’90s", "’00s", "’10s", "’20\n–25"] },
+      { "title": "Gap before and after 1976, per month", "x": ["1927\n–1976", "1977\n–2025", "2000\n–2025", "2010\n–2025"] }
+    ]
+  },
+  "je-markets": {
+    "title": "January in eight stock indices",
+    "subtitle": "Average monthly price return from the year in brackets to 2025",
+    "flip": true
+  },
+  "je-days": {
+    "title": "Small minus large shares at the turn of the year",
+    "subtitle": "Smallest minus largest US shares, daily returns added up. Dec -1 is the last trading day of the year"
+  },
+  "dv-risk": {
+    "title": "Risk of six stock markets",
+    "subtitle": "Monthly returns, 1991 to 2025",
+    "panels": [
+      { "title": "Volatility per year", "x": ["United\nStates", "United\nKingdom", "Germany", "France", "Japan", "Hong\nKong"] },
+      { "title": "Deepest fall from an earlier high", "x": ["United\nStates", "United\nKingdom", "Germany", "France", "Japan", "Hong\nKong"] }
+    ]
+  },
+  "dv-correlation": {
+    "title": "How closely six stock markets move together",
+    "subtitle": "Average correlation of the 15 pairs over the past five years (1 = in step)"
+  },
+  "dv-months": {
+    "title": "Other markets when the S&P 500 fell or rose",
+    "subtitle": "420 months, 1991 to 2025, in five equal groups by the S&P 500’s return",
+    "panels": [
+      { "title": "Average return in the month", "x": ["Worst\nfifth", "Second", "Middle", "Fourth", "Best\nfifth"] },
+      { "title": "Share of the other five markets that fell", "x": ["Worst\nfifth", "Second", "Middle", "Fourth", "Best\nfifth"] }
+    ]
+  },
+  "dv-bonds": {
+    "title": "Shares and bonds in bad years for shares",
+    "subtitle": "Return after inflation in the 24 years since 1872 in which US shares lost over 10%",
+    "rows": 2
+  },
+  "dv-classes": {
+    "title": "When shares fell, what made money?",
+    "subtitle": "16 countries, 1870 to 2020, years with a loss over 10% after inflation",
+    "panels": [
+      { "title": "Share of those years with a gain", "x": ["1870\n–1913", "1914\n–1949", "1950\n–1989", "1990\n–2020", "All\nyears"] },
+      { "title": "Correlation with shares, all years (1 = in step)", "x": ["1870\n–1913", "1914\n–1949", "1950\n–1989", "1990\n–2020", "All\nyears"] }
+    ]
+  },
+  "dv-long": {
+    "title": "How often other markets lost money",
+    "subtitle": "Share of 15 other markets with a loss after inflation in a year, 1870 to 2020 (US falls in brackets)",
+    "panels": [
+      { "x": ["1870–1913\n(6 years)", "1914–1949\n(8 years)", "1950–1989\n(8 years)", "1990–2020\n(3 years)"] }
+    ]
+  },
+  "cvx-barbell": { "title": "A 2 and 30 year barbell against a 10 year bond" },
+  "nby-end": { "title": "Inflation and a German bond bought at its lowest yield" }
+}
