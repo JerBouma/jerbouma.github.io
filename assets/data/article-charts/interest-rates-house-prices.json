@@ -957,24 +957,24 @@
      "label": "After inflation",
      "type": "bar",
      "title": "Real house price growth when long-term rates fell or rose",
-     "subtitle": "Average of 17 countries, 1971 to 2025, same year and following year",
+     "subtitle": "Average of 17 countries, 1971 to 2025, in the year of the rate change and the year after",
      "format": "percent",
      "x": [
-      "Year rates fell",
-      "Year rates rose"
+      "Same year",
+      "Following year"
      ],
      "series": [
       {
-       "name": "Same year",
+       "name": "Rates fell",
        "data": [
         0.0237,
-        0.0215
+        0.0375
        ]
       },
       {
-       "name": "Following year",
+       "name": "Rates rose",
        "data": [
-        0.0375,
+        0.0215,
         0.0001
        ]
       }
@@ -984,24 +984,24 @@
      "label": "Before inflation",
      "type": "bar",
      "title": "Nominal house price growth when long-term rates fell or rose",
-     "subtitle": "Average of 17 countries, 1971 to 2025, same year and following year",
+     "subtitle": "Average of 17 countries, 1971 to 2025, in the year of the rate change and the year after",
      "format": "percent",
      "x": [
-      "Year rates fell",
-      "Year rates rose"
+      "Same year",
+      "Following year"
      ],
      "series": [
       {
-       "name": "Same year",
+       "name": "Rates fell",
        "data": [
         0.051,
-        0.0697
+        0.0638
        ]
       },
       {
-       "name": "Following year",
+       "name": "Rates rose",
        "data": [
-        0.0638,
+        0.0697,
         0.0474
        ]
       }

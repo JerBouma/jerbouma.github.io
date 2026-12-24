@@ -157,7 +157,16 @@ def main():
     import statsmodels.api as sm
     slope = sm.OLS(data["next"], sm.add_constant(data["change"])).fit(cov_type="cluster", cov_kwds={"groups": data["year"]})
     print("slope per point", round(slope.params.iloc[1] / 100, 4), "t", round(slope.tvalues.iloc[1], 2))
-    x = ["Year rates fell", "Year rates rose"]
+    nominal_falls = groups["next_nominal"].apply(lambda s: (s < 0).mean())
+    print("share of nominal falls next year", nominal_falls.round(3).to_dict())
+    x = ["Same year", "Following year"]
+
+    def bars(same, following):
+        return [
+            {"name": "Rates fell", "data": [r(mean.loc[False, same]), r(mean.loc[False, following])]},
+            {"name": "Rates rose", "data": [r(mean.loc[True, same]), r(mean.loc[True, following])]},
+        ]
+
     charts["irh-panel"] = {
         "type": "tabs",
         "title": "House price growth when long-term rates fell or rose, 17 countries",
@@ -167,25 +176,19 @@ def main():
                 "label": "After inflation",
                 "type": "bar",
                 "title": "Real house price growth when long-term rates fell or rose",
-                "subtitle": "Average of 17 countries, 1971 to 2025, same year and following year",
+                "subtitle": "Average of 17 countries, 1971 to 2025, in the year of the rate change and the year after",
                 "format": "percent",
                 "x": x,
-                "series": [
-                    {"name": "Same year", "data": [r(mean.loc[False, "same"]), r(mean.loc[True, "same"])]},
-                    {"name": "Following year", "data": [r(mean.loc[False, "next"]), r(mean.loc[True, "next"])]},
-                ],
+                "series": bars("same", "next"),
             },
             {
                 "label": "Before inflation",
                 "type": "bar",
                 "title": "Nominal house price growth when long-term rates fell or rose",
-                "subtitle": "Average of 17 countries, 1971 to 2025, same year and following year",
+                "subtitle": "Average of 17 countries, 1971 to 2025, in the year of the rate change and the year after",
                 "format": "percent",
                 "x": x,
-                "series": [
-                    {"name": "Same year", "data": [r(mean.loc[False, "same_nominal"]), r(mean.loc[True, "same_nominal"])]},
-                    {"name": "Following year", "data": [r(mean.loc[False, "next_nominal"]), r(mean.loc[True, "next_nominal"])]},
-                ],
+                "series": bars("same_nominal", "next_nominal"),
             },
         ],
         "note": [

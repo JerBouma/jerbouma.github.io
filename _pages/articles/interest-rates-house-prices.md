@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "Theory says a house is worth more when money is cheap. Half a century of data from 17 countries shows that rising rates did slow house prices, but later and less than the simple model predicts."
+standfirst: "Theory says a house is worth more when money is cheap. Half a century of data from 17 countries shows that rising rates slowed house prices about a year later, although prices before inflation mostly kept rising."
 key_points:
   - "In 17 rich countries from 1971 to 2025, real house prices rose almost 4% in the year after long-term rates fell, and were flat in the year after they rose."
   - "The effect came about a year late, and it showed in 16 of the 17 countries. Japan was the exception."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1981 the average 30-year mortgage in the United States carried a rate of 16.6%. Forty years later, in 2021, it was 3.0%, and the monthly payment on the same loan had fallen to less than a third. Over those forty years American house prices more than doubled after inflation.
+In 1981 the rate on a new 30-year fixed mortgage in the United States averaged 16.6%. Forty years later, in 2021, it was 3.0%, and the monthly payment on the same loan had fallen to less than a third. Over those forty years American house prices more than doubled after inflation.
 
-Do higher interest rates lower house prices? In the data they did, but with a delay and by less than the textbook model suggests. In 17 rich countries from 1971 to 2025, real house prices rose almost 4% in the year after long-term interest rates fell, and were flat in the year after they rose. That matters for anyone who values property or lends against it, because the rate is the one input that moves for every buyer at the same time. I use the OECD's house prices and long-term interest rates for 17 countries, and Freddie Mac's mortgage rate for the United States, from 1971 to 2025. How housing did as an investment over the very long run is in [did housing earn as much as stocks](/articles/housing-vs-stocks).
+Do higher interest rates lower house prices? On average they stopped house prices from rising faster than inflation, with a delay of about a year. In 17 rich countries from 1971 to 2025, real house prices rose almost 4% in the year after long-term interest rates fell, and were flat in the year after they rose. That matters for anyone who values property or lends against it, because the rate is the one input that moves for every buyer at the same time. I use the OECD's house prices and long-term interest rates for 17 countries, and Freddie Mac's mortgage rate for the United States, from 1971 to 2025. How housing did as an investment over the very long run is in [did housing earn as much as stocks](/articles/housing-vs-stocks).
 
 ## The Theory: A House Is Worth Its Rent Over the Cost of Money
 
@@ -131,7 +131,7 @@ print(pd.Series(gap).sort_values().round(3))
 
 **In 16 of the 17 countries real house prices grew less in the year after rates rose.** The gap was largest in New Zealand, Ireland and Australia, at about 7 percentage points, and smallest in Canada and the United States, at less than 2. Japan was the exception. Its data starts in 1989, at the top of its asset bubble, and its house prices then fell for most of two decades whatever rates did.
 
-The small US gap fits how Americans borrow. Most US mortgages run at a fixed rate for 30 years, so a rate rise only reaches the buyers who take a new loan. In Australia, Britain and Scandinavia far more loans have a rate that follows the market or is fixed for only a few years, so a rise reaches existing owners much sooner. The data shows the difference between countries, and the mortgage types are my reading of it.
+The small US gap may come from how Americans borrow. Most US mortgages run at a fixed rate for 30 years, so a rate rise only reaches the buyers who take a new loan. That is my reading, and Canada's gap was just as small.
 
 ## How Far Rates Fell Did Not Decide How Far Prices Rose
 
@@ -162,7 +162,7 @@ print(change.round(3), change.corr().iloc[0, 1].round(2))
 
 **The size of the fall in rates said nothing about the size of the boom.** Italy's rate fell the most, and its real house prices ended where they started. In Germany they rose by about 30%, in New Zealand and Sweden they roughly quadrupled. Across the 17 countries the correlation between the two was zero, which means that knowing how far a country's rate fell tells you nothing about how far its prices rose.
 
-Cheap money did matter. Real prices rose in every country but Japan while rates fell everywhere, which is the direction the theory predicts. The falling rate pushed prices the same way everywhere, and how far they went came from each country itself: how much it built, how easily its households could borrow, and how fast its population and incomes grew. Edward Glaeser, Joshua Gottlieb and Joseph Gyourko came to a similar answer for the US boom. Their estimate is that lower real rates "can explain only one-fifth of the rise in prices from 1996 to 2006", because the simple user cost model predicts a far larger effect of rates than markets show.[^ggg]
+Cheap money did matter. Real prices rose in every country but Japan while rates fell everywhere, which is the direction the theory predicts. The falling rate pushed in the same direction everywhere, and how far prices went came from each country itself: how much it built, how easily its households could borrow, and how fast its population and incomes grew. Edward Glaeser, Joshua Gottlieb and Joseph Gyourko came to a similar answer for the US boom. Their estimate is that lower real rates "can explain only one-fifth of the rise in prices from 1996 to 2006", and once they generalise the simple user cost model, it predicts a much smaller effect of rates, in line with what earlier studies measured.[^ggg]
 
 ## Where It Misleads: Inflation and the 2022 Rate Rise
 
@@ -189,15 +189,15 @@ print(change.sort_values().round(3), outstanding[["Average Rate", "Market Rate"]
 {% endcapture %}
 {% include ft-chart.html id="irh-2022" src="/assets/data/article-charts.json" label="Change in real house prices by country from 2021 to 2025, and the rate on new and outstanding US mortgages from 2013 to 2025" code=code_2022 mcp="How much did the OECD real house price index change from the fourth quarter of 2021 to the fourth quarter of 2025 in the United States, United Kingdom, Germany, France, Netherlands, Canada, Australia, Japan, Sweden, Spain, Italy, Denmark, Norway, Switzerland, New Zealand, Belgium and Ireland, and how did the US 30-year mortgage rate compare with the average rate on outstanding US mortgages from 2013 to 2025?" %}
 
-**From the end of 2021 to the end of 2025 real house prices fell in 11 of the 17 countries, and by about a quarter in New Zealand, but rose by about 6% in the United States.** Part of the US answer is in the second tab. The average American with a mortgage kept paying about 4% while a new loan cost more than 7% at the end of 2023. An owner who moved would have given up that cheap rate, so fewer homes came up for sale, and with fewer homes on offer prices held up. That is my reading; the data shows the gap between the two rates, not how many owners stayed put because of it. In Germany, where most loans also have a long fixed rate, real prices fell by a fifth, so a fixed rate alone doesn't explain it either.
+**From the end of 2021 to the end of 2025 real house prices fell in 11 of the 17 countries, and by about a quarter in New Zealand, but rose by about 6% in the United States.** Part of the US answer is in the second tab. The average American with a mortgage kept paying about 4% while a new loan cost more than 7% at the end of 2023. An owner who moved would have given up that cheap rate, so fewer homes came up for sale, and with fewer homes on offer prices held up. That is my reading; the data shows the gap between the two rates, not how many owners stayed put because of it.
 
 The sensitivity check runs the main result again on parts of the data. Before 2000 the gap between the year after a fall and the year after a rise was about 2.4 percentage points, and from 2000 on about 5.1. Without the 1970s it was 3.5, and without 2022 and 2023 it was 3.7. So the result doesn't hang on one decade or one episode.
 
 ## What This Means for a House Price Assumption
 
-The textbook claim holds in this data: higher interest rates were followed by weaker house prices, in nearly every country and in every part of the period I tested. What it doesn't show is an effect as large as the simple model suggests. A rise in rates mostly stopped real gains for a year or so instead of pushing prices down at once, and how far rates moved over a long stretch didn't explain how far prices went.
+The textbook claim holds in this data: higher interest rates were followed by weaker house prices, in nearly every country and in every part of the period I tested. The effect was milder than the theory makes it sound. A rise in rates mostly stopped real gains for a year or so, prices in money usually kept rising, and the data shows the timing, not the cause. How far rates moved over a long stretch also didn't explain how far prices went.
 
-For a valuation or a credit model I would treat the rate as the force that moves all housing markets in the same direction, with a lag of about a year, and look elsewhere for the size of the move: building, credit and incomes. Next to that, a rate rise reaches prices faster where loans follow the market, so the share of variable-rate loans belongs in the model too. The series to watch are the long-term rate itself and, in the United States, the gap between the rate on a new mortgage and the rate owners already pay. As long as that gap is wide, fewer homes come up for sale, and a rate rise does less to US prices than it does elsewhere.
+For a valuation or a credit model I would treat a rate rise as a reason to expect flat real prices about a year later, and look elsewhere for the size of a boom or a fall: building, credit and incomes. The series to watch are the long-term rate itself and, in the United States, the gap between the rate on a new mortgage and the rate owners already pay. After 2022 that gap was wide, and US real prices rose while they fell in most of the 17 countries.
 
 [^poterba]: [James M. Poterba, Tax Subsidies to Owner-Occupied Housing: An Asset-Market Approach, Quarterly Journal of Economics (1984)](https://doi.org/10.2307/1883123){:target="_blank"}
 [^ggg]: [Edward L. Glaeser, Joshua D. Gottlieb and Joseph Gyourko, Can Cheap Credit Explain the Housing Boom?, NBER Working Paper 16230 (2010)](https://ideas.repec.org/p/nbr/nberwo/16230.html){:target="_blank"}
