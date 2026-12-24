@@ -130,7 +130,7 @@ def charts() -> tuple[dict, dict]:
         "source": WORLD_BANK,
         "note": [
             "The ratio divides the monthly price of a tonne of urea by that of a tonne of US maize, both in dollars. It is a rough measure of what a farmer gives up for fertilizer: a farmer outside the United States pays local prices and sells at local prices.",
-            "Urea is quoted at the Black Sea until February 2022 and in the Middle East from March 2022. Maize is US yellow maize at the Gulf ports and wheat US hard red winter wheat.",
+            "Urea is quoted at the Black Sea until February 2022 and in the Middle East from March 2022. Before 1977 the World Bank has one urea price per year, so the ratio moves with maize alone within each of those years. Maize is US yellow maize at the Gulf ports and wheat US hard red winter wheat.",
         ],
         "tabs": [
             {**line("Urea priced in maize", ratio, {"Urea in maize": "Tonnes of maize per tonne of urea"}, "ratio", 2, markers=[{"x": "1974-01", "label": "1974"}, {"x": "2008-08", "label": "2008"}, {"x": "2021-11", "label": "November 2021"}]), "label": "1960 to 2025"},
@@ -152,7 +152,7 @@ def charts() -> tuple[dict, dict]:
         1,
         subtitle="Average price of each month in US dollars per tonne, January 2023 to December 2025",
         source=WORLD_BANK,
-        markers=[{"x": "2025-06", "label": "Israel-Iran war, EU tariffs"}],
+        markers=[{"x": "2025-06", "label": "Israel-Iran war"}],
         note=[
             "Urea is prilled urea at the port of export in the Middle East and DAP the price at the US Gulf. The prices are in dollars of the day.",
             "The EU tariffs on fertilizer from Russia and Belarus apply from 1 July 2025 and rise each year to 2028.",

@@ -873,7 +873,7 @@
    "source": "World Bank, Commodity Price Data (The Pink Sheet)",
    "note": [
     "The ratio divides the monthly price of a tonne of urea by that of a tonne of US maize, both in dollars. It is a rough measure of what a farmer gives up for fertilizer: a farmer outside the United States pays local prices and sells at local prices.",
-    "Urea is quoted at the Black Sea until February 2022 and in the Middle East from March 2022. Maize is US yellow maize at the Gulf ports and wheat US hard red winter wheat."
+    "Urea is quoted at the Black Sea until February 2022 and in the Middle East from March 2022. Before 1977 the World Bank has one urea price per year, so the ratio moves with maize alone within each of those years. Maize is US yellow maize at the Gulf ports and wheat US hard red winter wheat."
    ],
    "tabs": [
     {
@@ -2828,7 +2828,7 @@
    "markers": [
     {
      "x": "2025-06",
-     "label": "Israel-Iran war, EU tariffs"
+     "label": "Israel-Iran war"
     }
    ],
    "note": [
