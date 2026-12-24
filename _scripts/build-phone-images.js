@@ -269,7 +269,8 @@ function adapt(cfg) {
       // long amounts on the value axis: $10,000,000 reads as $10M
       for (const a of ys) {
         const f = a.type !== "category" && a.axisLabel.formatter;
-        if (typeof f === "function") a.axisLabel.formatter = (v) => String(f(v)).replace(/,000,000,000$/, "B").replace(/,000,000$/, "M");
+        // a log axis that starts far below one has no honest "0"
+        if (typeof f === "function") a.axisLabel.formatter = (v) => (a.type === "log" && v > 0 && String(f(v)) === "0" ? "" : String(f(v)).replace(/,000,000,000$/, "B").replace(/,000,000$/, "M"));
       }
       const amounts = ys[0] && ys[0].type === "category" ? xs[0] : ys[0];
       if (cfg.max[k] != null && amounts) { amounts.max = cfg.max[k]; if (amounts.type !== "log") amounts.interval = cfg.max[k] / 4; }
@@ -591,6 +592,8 @@ const server = http.createServer((req, res) => {
               if (item.type !== "tspan" || item.invisible) continue;
               const r = item.getBoundingRect().clone();
               if (item.transform) r.applyTransform(item.transform);
+              // a point far off a log scale has no place
+              if (!Number.isFinite(r.x + r.width)) continue;
               left = Math.max(left, -r.x);
               right = Math.max(right, r.x + r.width - inst.getWidth());
             }
