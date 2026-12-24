@@ -1,0 +1,746 @@
+{
+ "charts": {
+  "hid-decades": {
+   "type": "tabs",
+   "title": "US inflation and share returns by decade",
+   "source": "Robert Shiller, US stock market data; data to 31 December 2025",
+   "note": [
+    "A decade runs from December of the year before it to December of its last year. The 2020s are left out: the data ends in December 2025, six years into that decade, when consumer prices had risen by 3.9% a year.",
+    "The three decades returned 0.0% a year after inflation on average, the other 11 full decades from the 1880s 8.7%. Of the 364 ways to pick three of the 14 decades, 8 average as little or less, so the gap is hard to put down to chance.",
+    "Before 1913 the price index is Shiller's splice of older wholesale and consumer price series."
+   ],
+   "tabs": [
+    {
+     "label": "Inflation",
+     "type": "bar",
+     "stack": true,
+     "subtitle": "Rise in US consumer prices a year, per decade, 1880s to 2010s",
+     "format": "percent",
+     "x": [
+      "1880s",
+      "1890s",
+      "1900s",
+      "1910s",
+      "1920s",
+      "1930s",
+      "1940s",
+      "1950s",
+      "1960s",
+      "1970s",
+      "1980s",
+      "1990s",
+      "2000s",
+      "2010s"
+     ],
+     "series": [
+      {
+       "name": "1910s, 1940s and 1970s",
+       "data": [
+        null,
+        null,
+        null,
+        0.0658,
+        null,
+        null,
+        0.0536,
+        null,
+        null,
+        0.0736,
+        null,
+        null,
+        null,
+        null
+       ],
+       "color": "#f59e0b"
+      },
+      {
+       "name": "Other decades",
+       "data": [
+        -0.0216,
+        0.0012,
+        0.0238,
+        null,
+        -0.0094,
+        -0.0204,
+        null,
+        0.0222,
+        0.0252,
+        null,
+        0.051,
+        0.0293,
+        0.0252,
+        0.0175
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return after inflation",
+     "type": "bar",
+     "stack": true,
+     "subtitle": "Total return of US shares a year after inflation, dividends reinvested, per decade, 1880s to 2010s",
+     "format": "percent",
+     "x": [
+      "1880s",
+      "1890s",
+      "1900s",
+      "1910s",
+      "1920s",
+      "1930s",
+      "1940s",
+      "1950s",
+      "1960s",
+      "1970s",
+      "1980s",
+      "1990s",
+      "2000s",
+      "2010s"
+     ],
+     "series": [
+      {
+       "name": "1910s, 1940s and 1970s",
+       "data": [
+        null,
+        null,
+        null,
+        -0.0193,
+        null,
+        null,
+        0.0339,
+        null,
+        null,
+        -0.0141,
+        null,
+        null,
+        null,
+        null
+       ],
+       "color": "#f59e0b"
+      },
+      {
+       "name": "Other decades",
+       "data": [
+        0.0833,
+        0.0556,
+        0.0772,
+        null,
+        0.1631,
+        0.0211,
+        null,
+        0.1666,
+        0.0513,
+        null,
+        0.1158,
+        0.1463,
+        -0.0317,
+        0.1136
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "hid-path": {
+   "type": "line",
+   "title": "US shares through the three high-inflation decades",
+   "subtitle": "Total return after inflation, dividends reinvested, end of the year before each decade = 100, at each year end",
+   "source": "Robert Shiller, US stock market data; data to 31 December 2025",
+   "format": "number",
+   "xname": "Years into the decade",
+   "x": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "series": [
+    {
+     "name": "1910s",
+     "data": [
+      100.0,
+      99.9,
+      108.0,
+      108.9,
+      95.8,
+      91.7,
+      122.1,
+      118.2,
+      74.9,
+      78.5,
+      82.3
+     ]
+    },
+    {
+     "name": "1940s",
+     "data": [
+      100.0,
+      89.7,
+      72.8,
+      78.3,
+      96.5,
+      113.3,
+      153.0,
+      117.8,
+      113.0,
+      117.3,
+      139.5
+     ]
+    },
+    {
+     "name": "1970s",
+     "data": [
+      100.0,
+      97.3,
+      107.1,
+      126.2,
+      96.5,
+      63.5,
+      82.0,
+      95.8,
+      84.1,
+      83.2,
+      86.7
+     ]
+    },
+    {
+     "name": "Pace of the other decades",
+     "data": [
+      100.0,
+      108.7,
+      118.3,
+      128.6,
+      139.9,
+      152.1,
+      165.4,
+      179.9,
+      195.6,
+      212.7,
+      231.3
+     ],
+     "dashed": true,
+     "reference": true
+    }
+   ],
+   "note": [
+    "The dashed line grows at 8.7% a year, the average return after inflation of the other 11 full decades from the 1880s to the 2010s.",
+    "Shiller's prices are monthly averages of daily closes, so the lowest points within a month were lower than shown."
+   ]
+  },
+  "hid-split": {
+   "type": "bar",
+   "title": "What US share returns were made of in the high-inflation decades and after",
+   "subtitle": "Return after inflation a year, split into dividends, real dividend growth and the change in the price-to-dividend ratio",
+   "source": "Robert Shiller, US stock market data; data to 31 December 2025",
+   "format": "percent",
+   "cards": false,
+   "x": [
+    "1910s",
+    "1920s",
+    "1940s",
+    "1950s",
+    "1970s",
+    "1980s"
+   ],
+   "series": [
+    {
+     "name": "Dividends",
+     "data": [
+      0.0587,
+      0.0542,
+      0.0565,
+      0.0488,
+      0.04,
+      0.0419
+     ]
+    },
+    {
+     "name": "Dividend growth",
+     "data": [
+      -0.0451,
+      0.0699,
+      0.0087,
+      0.0254,
+      -0.0129,
+      0.0175
+     ]
+    },
+    {
+     "name": "Valuation",
+     "data": [
+      -0.033,
+      0.0271,
+      -0.0319,
+      0.0799,
+      -0.0413,
+      0.0502
+     ]
+    }
+   ],
+   "note": [
+    "The split is in logs, so that the three parts add up to the total: the dividend income, the growth of dividends per share after inflation and the change in what investors paid for a dollar of dividends. In ordinary returns the totals are 1910s -1.9%, 1920s 16.3%, 1940s 3.4%, 1950s 16.7%, 1970s -1.4%, 1980s 11.6%.",
+    "Earnings tell the same story in the 1940s and 1970s, when profits per share grew faster than prices while the price-to-earnings ratio fell by about half. In the 1910s profits per share swung widely during the war and fell in 1917 to 1919, so the trailing ratio is a poor guide there."
+   ]
+  },
+  "hid-cape": {
+   "type": "line",
+   "title": "Valuation of US shares since 1881",
+   "subtitle": "Cyclically adjusted price-to-earnings ratio (price over ten years of average real earnings), December of each year, 1881 to 2025",
+   "source": "Robert Shiller, US stock market data; data to 31 December 2025",
+   "format": "number",
+   "x": [
+    "1881",
+    "1882",
+    "1883",
+    "1884",
+    "1885",
+    "1886",
+    "1887",
+    "1888",
+    "1889",
+    "1890",
+    "1891",
+    "1892",
+    "1893",
+    "1894",
+    "1895",
+    "1896",
+    "1897",
+    "1898",
+    "1899",
+    "1900",
+    "1901",
+    "1902",
+    "1903",
+    "1904",
+    "1905",
+    "1906",
+    "1907",
+    "1908",
+    "1909",
+    "1910",
+    "1911",
+    "1912",
+    "1913",
+    "1914",
+    "1915",
+    "1916",
+    "1917",
+    "1918",
+    "1919",
+    "1920",
+    "1921",
+    "1922",
+    "1923",
+    "1924",
+    "1925",
+    "1926",
+    "1927",
+    "1928",
+    "1929",
+    "1930",
+    "1931",
+    "1932",
+    "1933",
+    "1934",
+    "1935",
+    "1936",
+    "1937",
+    "1938",
+    "1939",
+    "1940",
+    "1941",
+    "1942",
+    "1943",
+    "1944",
+    "1945",
+    "1946",
+    "1947",
+    "1948",
+    "1949",
+    "1950",
+    "1951",
+    "1952",
+    "1953",
+    "1954",
+    "1955",
+    "1956",
+    "1957",
+    "1958",
+    "1959",
+    "1960",
+    "1961",
+    "1962",
+    "1963",
+    "1964",
+    "1965",
+    "1966",
+    "1967",
+    "1968",
+    "1969",
+    "1970",
+    "1971",
+    "1972",
+    "1973",
+    "1974",
+    "1975",
+    "1976",
+    "1977",
+    "1978",
+    "1979",
+    "1980",
+    "1981",
+    "1982",
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "CAPE",
+     "data": [
+      16.0,
+      15.4,
+      14.9,
+      13.4,
+      16.3,
+      18.2,
+      15.5,
+      14.9,
+      16.6,
+      14.4,
+      18.2,
+      18.0,
+      15.6,
+      16.7,
+      16.5,
+      16.5,
+      18.7,
+      21.4,
+      18.5,
+      20.7,
+      21.7,
+      19.6,
+      16.0,
+      18.2,
+      19.6,
+      17.7,
+      11.3,
+      14.6,
+      14.8,
+      13.7,
+      13.9,
+      13.4,
+      11.2,
+      10.2,
+      12.9,
+      11.4,
+      6.4,
+      6.1,
+      6.2,
+      4.8,
+      6.1,
+      8.0,
+      7.8,
+      9.3,
+      11.1,
+      13.0,
+      18.6,
+      25.3,
+      22.0,
+      16.1,
+      9.3,
+      8.3,
+      12.3,
+      11.6,
+      16.2,
+      21.1,
+      13.0,
+      15.8,
+      16.3,
+      13.9,
+      10.1,
+      9.6,
+      10.7,
+      11.6,
+      15.0,
+      11.4,
+      10.7,
+      10.2,
+      10.5,
+      11.3,
+      12.1,
+      12.9,
+      11.8,
+      15.8,
+      18.9,
+      17.2,
+      13.7,
+      17.4,
+      18.6,
+      17.6,
+      22.0,
+      18.6,
+      21.0,
+      22.8,
+      23.7,
+      19.7,
+      21.8,
+      22.3,
+      17.3,
+      15.9,
+      16.6,
+      18.6,
+      13.5,
+      8.3,
+      10.3,
+      11.6,
+      9.7,
+      9.0,
+      8.7,
+      9.4,
+      7.8,
+      8.5,
+      9.8,
+      9.6,
+      11.7,
+      14.1,
+      13.4,
+      14.7,
+      17.7,
+      15.8,
+      18.4,
+      20.4,
+      21.2,
+      19.9,
+      25.0,
+      27.7,
+      33.0,
+      38.8,
+      44.2,
+      37.3,
+      30.5,
+      23.1,
+      26.6,
+      27.1,
+      26.4,
+      27.3,
+      26.0,
+      15.4,
+      20.3,
+      22.4,
+      20.5,
+      21.2,
+      24.9,
+      26.8,
+      26.0,
+      27.9,
+      32.1,
+      28.3,
+      30.3,
+      33.8,
+      38.3,
+      28.3,
+      31.5,
+      37.7,
+      39.6
+     ],
+     "area": true
+    }
+   ],
+   "bands": [
+    {
+     "from": "1909",
+     "to": "1919",
+     "label": "1910s"
+    },
+    {
+     "from": "1939",
+     "to": "1949",
+     "label": "1940s"
+    },
+    {
+     "from": "1969",
+     "to": "1979",
+     "label": "1970s"
+    }
+   ],
+   "note": [
+    "The ratio fell from 15 to 6 over the 1910s, from 16 to 11 over the 1940s and from 17 to 9 over the 1970s, and was back at 22, 19 and 18 ten years later.",
+    "Modigliani and Cohn's paper appeared in the Financial Analysts Journal of March-April 1979, at the end of the third shaded decade."
+   ]
+  },
+  "hid-world": {
+   "type": "bar",
+   "title": "Share returns by decade of inflation in 16 countries",
+   "subtitle": "Median return of shares a year after inflation, in the decade and in the next decade, decades grouped by their inflation, 1870s to 2010s",
+   "source": "Jordà-Schularick-Taylor Macrohistory Database (R6); data to 2020",
+   "format": "percent",
+   "cards": false,
+   "x": [
+    "Below 0%",
+    "0% to 3%",
+    "3% to 6%",
+    "6% to 20%"
+   ],
+   "series": [
+    {
+     "name": "In the decade",
+     "data": [
+      0.0559,
+      0.0569,
+      0.0498,
+      -0.0023
+     ]
+    },
+    {
+     "name": "The next decade",
+     "data": [
+      0.0362,
+      0.0144,
+      0.0331,
+      0.0971
+     ]
+    }
+   ],
+   "note": [
+    "A country's decade counts when all ten years have data, and 207 decades of 16 countries do: 35 with inflation below 0% a year, 84 from 0% to 3%, 39 from 3% to 6% and 49 from 6% to 20%. Decades with inflation of 20% a year or more (Germany's 1920s, Finland, France and Italy in the 1940s, Portugal in the 1920s) are left out, and the next decade counts only where it is complete.",
+    "Of the 49 decades with inflation of 6% or more, 15 are the 1910s and 14 the 1970s, so they are a few shared episodes rather than 49 separate cases. They lost money after inflation in 51% of cases; without the 1980s, when inflation was high but falling, the median is -1.7% and the share with a loss 64%."
+   ]
+  },
+  "hid-scatter": {
+   "type": "scatter",
+   "title": "US inflation and share returns in every full decade",
+   "xname": "Inflation a year",
+   "yname": "Return after inflation a year",
+   "xformat": "percent",
+   "yformat": "percent",
+   "subtitle": "Rise in consumer prices and total return of US shares after inflation, both a year, per decade, 1880s to 2010s",
+   "source": "Robert Shiller, US stock market data; data to 31 December 2025",
+   "highlight": 10,
+   "points": [
+    {
+     "name": "1880s",
+     "x": -0.0216,
+     "y": 0.0833
+    },
+    {
+     "name": "1890s",
+     "x": 0.0012,
+     "y": 0.0556
+    },
+    {
+     "name": "1900s",
+     "x": 0.0238,
+     "y": 0.0772
+    },
+    {
+     "name": "1910s",
+     "x": 0.0658,
+     "y": -0.0193,
+     "pos": "bottom"
+    },
+    {
+     "name": "1920s",
+     "x": -0.0094,
+     "y": 0.1631
+    },
+    {
+     "name": "1930s",
+     "x": -0.0204,
+     "y": 0.0211
+    },
+    {
+     "name": "1940s",
+     "x": 0.0536,
+     "y": 0.0339
+    },
+    {
+     "name": "1950s",
+     "x": 0.0222,
+     "y": 0.1666
+    },
+    {
+     "name": "1960s",
+     "x": 0.0252,
+     "y": 0.0513
+    },
+    {
+     "name": "1970s",
+     "x": 0.0736,
+     "y": -0.0141,
+     "pos": "top"
+    },
+    {
+     "name": "1980s",
+     "x": 0.051,
+     "y": 0.1158
+    },
+    {
+     "name": "1990s",
+     "x": 0.0293,
+     "y": 0.1463
+    },
+    {
+     "name": "2000s",
+     "x": 0.0252,
+     "y": -0.0317
+    },
+    {
+     "name": "2010s",
+     "x": 0.0175,
+     "y": 0.1136
+    }
+   ],
+   "note": [
+    "With the 1980s counted as a fourth high-inflation decade, the four averaged 2.9% a year after inflation. The correlation between inflation and the return over all 14 decades is -0.35."
+   ]
+  }
+ }
+}
