@@ -121,7 +121,7 @@ function pageFor(id) {
   const subs = unique(panels.map((p) => p.spec.subtitle));
   const subtitle = w.subtitle || short(spec.subtitle || (subs.length === 1 ? subs[0] : ""));
   const own = (p) => !w.subtitle && p.spec.subtitle && short(p.spec.subtitle) !== subtitle ? `<p class="ph-note">${esc(short(p.spec.subtitle))}</p>` : "";
-  const source = w.source || spec.source || unique(panels.map((p) => p.spec.source)).join("; ");
+  const source = w.source || short(spec.source) || unique(panels.map((p) => short(p.spec.source))).join("; ");
   const events = panels.map((p) => eventsOf(p.spec));
   const sameEvents = events.every((e) => e === events[0]);
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
