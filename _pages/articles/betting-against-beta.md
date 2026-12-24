@@ -4,7 +4,7 @@ seo_title: "Betting Against Beta: The Low-Beta Trade Tested Since 1963"
 date: 2034-12-26 15:00:00 +0100
 last_modified_at: 2034-12-26
 permalink: /articles/betting-against-beta
-excerpt: "Borrowing to own low-beta US shares and selling high-beta ones earned 5.4% a year from 1966 to 2025 with every share weighted equally, before and after the paper that named it. Weighted by market value it earned 3.6%, which could simply be chance."
+excerpt: "Borrowing to own low-beta US shares and selling high-beta ones earned 5.4% a year from 1966 to 2025 with every share weighted equally, before and after the data of the paper that named it. Weighted by market value it earned 3.6%, which could simply be chance."
 description: "Betting against beta tested on US shares from 1966 to 2025: the low-beta trade earned 5.4% a year with equal weights and 3.6% weighted by market value, and lost 62% from 2019 to 2025."
 layout: single
 classes: wide-sidebar article-document
@@ -17,20 +17,20 @@ standfirst: "Investors who can't borrow reach for high-beta shares to get more r
 key_points:
   - "From 1963 to 2025 the highest-beta fifth of US shares earned 9.7% a year above Treasury bills and the lowest-beta fifth 6.3%: risk was paid, but the gap was a little over half of what the CAPM predicts."
   - "Levering up the low-beta shares and selling the high-beta ones earned 5.4% a year from 1966 to 2025 with every share weighted equally, and 3.6% weighted by market value, which could simply be chance."
-  - "The trade has almost no market risk but lost 62% of its value from September 2019 to October 2025, in years when high-beta shares led the market."
+  - "The trade has almost no market risk but lost 62% of its value from September 2019 to October 2025, and once profitability, investment and momentum are counted even the equal-weighted 5.4% shrinks to an amount that could be chance."
 cover:
   image: /assets/images/articles/betting-against-beta/cover.jpg
   alt: "Ink and colour painting of a large brown hare lying at rest in the grass, looking back over its shoulder, while a small grey tortoise walks past it in the lower right corner."
   credit: "Hare and tortoise, Takeuchi Seihō, illustrated book, about 1905, CC0 (Metropolitan Museum of Art, via Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:MET_2013_799_06.jpg"
-  position: "50% 85%"
+  position: "50% 60%"
   creator: "Takeuchi Seihō"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 From 1963 to 2025, the fifth of US shares that moved most with the market earned about 3.4 percentage points a year more than the fifth that moved least. For the extra market risk they carried, the CAPM predicts a gap of about 6 points.
 
-Can an investor collect the difference by borrowing to own the low-beta shares and selling the high-beta ones? Andrea Frazzini and Lasse Pedersen built that trade and found it paid well. In my test it earned 5.4% a year from 1966 to 2025 when every share counts the same, both before and after their paper. Among the largest companies it earned 3.6% a year, too little to tell apart from chance. Shares as a whole were still paid for their risk, and the high-beta shares did earn more than the low-beta ones. The trade collects the part of the reward for beta that the CAPM promises and the data did not show. The usual explanation is that investors who can't borrow buy risky shares instead and push up their price. I use Kenneth French's US shares sorted on beta, July 1963 to December 2025.
+Can an investor collect the difference by borrowing to own the low-beta shares and selling the high-beta ones? Andrea Frazzini and Lasse Pedersen built that trade and found it paid well. In my test it earned 5.4% a year from 1966 to 2025 when every share counts the same, both before and after the end of their data. Weighted by market value, so that the largest companies decide, it earned 3.6% a year, too little to tell apart from chance. Shares as a whole were still paid for their risk, and the high-beta shares did earn more than the low-beta ones. The trade collects the part of the reward for beta that the CAPM promises and the data did not show. The usual explanation is that investors who can't borrow buy risky shares instead and push up their price. I use Kenneth French's US shares sorted on beta, July 1963 to December 2025.
 
 ## High-Beta Shares Earned More, Just Not Enough
 
@@ -114,9 +114,9 @@ fit = sm.OLS(trade, sm.add_constant(market.loc[trade.index])).fit()
 
 One dollar in the trade grew to about $3.90, against $33 in the market above bills. The comparison isn't quite fair, because the trade took almost no market risk, so its return comes on top of whatever an investor holds. Next to that, the dollar was worth $9.40 at its high in the autumn of 2019 and lost more than half of it afterwards.
 
-## With Equal Weights the Trade Held Up After the Paper
+## With Equal Weights the Trade Held Up After the Paper's Data
 
-French's value-weighted groups weigh every share by its market value, so a few large companies decide the result. Frazzini and Pedersen weigh shares by their rank on beta instead, which gives the many small companies far more say. With the same trade built from French's groups with equal weights, and the data split at the end of their sample:
+French's value-weighted groups weigh every share by its market value, so a few large companies decide the result. Frazzini and Pedersen weigh shares by their rank on beta instead, which gives the many small companies far more say. Built from French's groups with equal weights, the trade earned more, and it kept doing so after the end of the paper's data:
 
 {% capture code_halves %}
 ```python
@@ -146,8 +146,21 @@ trades = {
     "Equal-weighted": betting_against_beta(toolkit.performance.get_fama_and_french_portfolios("beta_5", period="monthly", weighting="equal").loc["1963-07":"2025-12"]),
 }
 
+# the value-weighted trade within five size groups, from French's 25 portfolios on size and beta
+by_size = toolkit.performance.get_fama_and_french_portfolios("size_beta_25", period="monthly").loc["1963-07":"2025-12"]
+sizes = {
+    "Smallest": ("SMALL LoBETA", "SMALL HiBETA"),
+    "Second": ("ME2 BETA1", "ME2 BETA5"),
+    "Middle": ("ME3 BETA1", "ME3 BETA5"),
+    "Fourth": ("ME4 BETA1", "ME4 BETA5"),
+    "Largest": ("BIG LoBETA", "BIG HiBETA"),
+}
+for name, (low, high) in sizes.items():
+    trades[name] = betting_against_beta(by_size[[low, high]].set_axis(["Lo 20", "Hi 20"], axis=1))
+
 # average return per year up to March 2012, the end of Frazzini and Pedersen's data, and after it, with its t-value
 for name, trade in trades.items():
+    print(name, "July 1966 to December 2025", round(trade.mean() * 12, 4))
     for label, part in {"before": trade.loc[:"2012-03"], "after": trade.loc["2012-04":]}.items():
         t_value = part.mean() / part.std() * np.sqrt(len(part))
         print(name, label, round(part.mean() * 12, 4), round(t_value, 2))
@@ -155,9 +168,9 @@ for name, trade in trades.items():
 {% endcapture %}
 {% include ft-chart.html id="bta-halves" src="/assets/data/article-charts.json" label="Average return per year of the betting against beta trade, value-weighted and equal-weighted, before and after April 2012" code=code_halves mcp="Using Kenneth French's five US portfolios formed on beta, value-weighted and equal-weighted (monthly), what did a beta-neutral trade long the lowest fifth and short the highest fifth, each scaled to a beta of one, return per year from July 1966 to March 2012 and from April 2012 to December 2025?" %}
 
-**With equal weights the trade returned 5.7% a year up to March 2012 and 4.6% after it, and both are too large to be chance.** The value-weighted trade fell from 4.3% to 1.3% a year, and in both periods that could be chance. Neither drop is large enough to say the trade weakened once it was published.
+**With equal weights the trade returned 5.7% a year up to March 2012 and 4.6% after it, and both are too large to be chance.** The value-weighted trade fell from 4.3% to 1.3% a year, and in both periods that could be chance. Neither drop is large enough to say the trade weakened after the paper's data ended.
 
-So the clear result sits in the smaller companies. That is also where the trade is hardest to run: small shares cost more to buy and sell, and the high-beta ones among them are the most expensive to borrow for a short sale.
+French also sorts shares on size and beta at the same time, which lets me run the trade within each size group. It earned about 5% a year among the smallest companies, a real effect, and about 4% among the largest, which could be chance. So the clear result sits in the smaller companies. That is also where the trade is hardest to run, because small shares cost more to buy and sell, and to borrow for a short sale.
 
 ## A Trade Without Market Risk Still Lost Three-Fifths
 
@@ -196,25 +209,25 @@ trade_after_borrowing = trade - 0.01 / 12 * borrowed
 {% endcapture %}
 {% include ft-chart.html id="bta-years" src="/assets/data/article-charts.json" label="Yearly return of the betting against beta trade and the US market above Treasury bills, and the trade's fall from its previous high, 1967 to 2025" code=code_years mcp="Using Kenneth French's five US portfolios formed on beta (value-weighted, monthly), what was the return per calendar year from 1967 to 2025 and the maximum drawdown of a beta-neutral trade long the lowest fifth and short the highest fifth, each scaled to a beta of one?" %}
 
-**From its high in September 2019 to October 2025 the trade lost 62% of its value.** It fell by more than a third in 1999, at the height of the dot-com boom, and by a third in 2009, when shares rebounded from the financial crisis. In 2023 and 2024, when a few large technology companies led the market, it lost more than 30% in each year. In all of these years the market rose. The trade did best when high-beta shares fell hardest, as in 2000 and 2022, which makes it a hedge against falls and a cost in strong rallies.
+**From its high in September 2019 to October 2025 the trade lost 62% of its value.** It fell by more than a third in 1999, at the height of the dot-com boom, and by a third in 2009, when shares rebounded from the financial crisis. In 2023 and 2024, when a few large technology companies led the market, it lost more than 30% in each year. In all of these years the market rose. The trade did gain in 2000 and 2022, when high-beta shares fell hardest, but it lost in 2008 along with the market, and in most of the years the market fell it lost money too. A beta near zero did not make it a hedge.
 
-Two smaller traps change the result less. The trade assumes the money for the low-beta side is borrowed at the bill rate. At 1 percentage point above it, the value-weighted return drops from 3.6% to 3.1% a year, and trading and short-selling costs come on top. And part of what the trade earns is the lean towards profitable companies that invest with caution, which also explains most of [the low-volatility anomaly](/articles/low-volatility-anomaly). Once those traits and momentum are counted, nothing is left of the value-weighted 3.6%.
+Two smaller traps change the result less. The trade assumes the money for the low-beta side is borrowed at the bill rate. At 1 percentage point above it, the value-weighted return drops from 3.6% to 3.1% a year, and trading and short-selling costs come on top. And part of what the trade earns is the lean towards profitable companies that invest with caution, which also explains most of [the low-volatility anomaly](/articles/low-volatility-anomaly). Once those traits, size and momentum are counted, nothing is left of the value-weighted 3.6%, and the equal-weighted 5.4% shrinks to about 2%, which could be chance.
 
 ## What This Means for a Low-Beta Portfolio
 
-Over 62 years of US shares, more market risk came with more return, as the textbook says. What the data did not deliver is the full reward the CAPM attaches to beta: the gap between the highest and the lowest beta fifth was a little over half of what the model predicts. Betting against beta collects that shortfall. With every share weighted equally it earned about 5% a year, before and after the paper that named it. Among the largest companies the result is too small to tell apart from chance.
+Over 62 years of US shares, more market risk came with more return, as the textbook says. What the data did not deliver is the full reward the CAPM attaches to beta: the gap between the highest and the lowest beta fifth was a little over half of what the model predicts. Betting against beta collects that shortfall. With every share weighted equally it earned about 5% a year, before and after the end of the paper's data. Among the largest companies the result is too small to tell apart from chance, and most of what the trade earned is the same lean towards profitable, cautious companies that the standard factors already measure.
 
-For a professional this changes how a low-beta portfolio should be judged. Owning low-beta shares unlevered gives a lower return with less risk, which the CAPM allows for. The trade claims more than that, namely that low-beta shares levered up to the market's risk beat the market. That held clearly only where the small companies count, and the levered version can lose more than half its value while the market rises. A manager who levers a low-beta portfolio needs to be measured against a benchmark with the same lean towards profitable, cautious companies, and should expect long stretches like 2019 to 2025.
+For a professional this changes how a low-beta portfolio should be judged. Owning low-beta shares unlevered gives a lower return with less risk, which the CAPM allows for. The trade claims more than that, namely that low-beta shares levered up to a beta of one beat high-beta shares cut down to the same beta. That held clearly only where the small companies count, and the levered version can lose more than half its value while the market rises. A manager who levers a low-beta portfolio needs to be measured against a benchmark with the same lean towards profitable, cautious companies, and should expect long stretches like 2019 to 2025.
 
-The series to watch is the gap between what the high-beta fifth earns and what the CAPM predicts for it. Over 62 years it was about a point a year below the model, and the trade only pays while that gap stays open.
+The series to watch is the return gap between the lowest and the highest beta fifth, set against the gap the CAPM predicts from their betas. Over 62 years the real gap was about 2.5 points a year smaller than the model's, and the trade only pays while that shortfall lasts.
 
 ### Data and method
 
-**Source:** the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}: the monthly returns of the [portfolios formed on beta](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_port_form_beta.html){:target="_blank"}, value-weighted and equal-weighted, July 1963 to December 2025, and the monthly Fama/French five factors, the momentum factor and the one-month Treasury bill.
+**Source:** the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}: the monthly returns of the [portfolios formed on beta](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_port_form_beta.html){:target="_blank"}, value-weighted and equal-weighted, and of the 25 portfolios formed on size and beta, July 1963 to December 2025, and the monthly Fama/French five factors, the momentum factor and the one-month Treasury bill.
 
 **How the series is built:** at the end of each June French sorts all shares on the NYSE, AMEX and NASDAQ on their beta, estimated with the Scholes-Williams method on the 60 months before (at least 24), with NYSE breakpoints, into five groups held for the next twelve months, with dividends.
 
-**What I did to it:** the trade holds the lowest-beta fifth levered to a beta of one and sells short the highest-beta fifth cut to a beta of one, both as returns above bills. Each fifth's beta is its regression on the market over the 60 months before (at least 36), known at the start of the month, so the trade starts in July 1966. Averages are the average month times twelve. Where the text says a result could simply be chance, its t-value is below 2; the t-values are in the chart notes. The value-weighted trade's CAPM alpha is 4.0% a year (t-value 1.9), and its alpha against the five Fama/French factors and momentum is -2.6% a year (t-value -1.5). Sizing the trade with the betas of single shares that French publishes, shrunk towards one as Frazzini and Pedersen do, leaves it with a beta of about 0.2, which adds market return after 2012; I use the groups' own betas so the trade stays close to zero.
+**What I did to it:** the trade holds the lowest-beta fifth levered to a beta of one and sells short the highest-beta fifth cut to a beta of one, both as returns above bills. Each fifth's beta is its regression on the market over the 60 months before (at least 36), known at the start of the month, so the trade starts in July 1966. Averages are the average month times twelve. Where the text says a result could simply be chance, its t-value is below 2; the t-values are in the chart notes. The value-weighted trade's CAPM alpha is 4.0% a year (t-value 1.9), and its alpha against the five Fama/French factors and momentum is -2.6% a year (t-value -1.5); for the equal-weighted trade the two are 5.6% (t-value 4.6) and 2.0% (t-value 1.8). Within French's 25 portfolios on size and beta, the trade from the lowest and highest beta group of each size fifth returned 5.3% a year in the smallest (t-value 3.5) and 4.2% in the largest (t-value 1.7). Sizing the trade with the average prior beta of each group that French publishes, shrunk towards one as Frazzini and Pedersen shrink the betas of single shares, leaves it with a beta of about 0.2, which adds market return after 2012; I use the groups' own betas so the trade stays close to zero.
 
 **Limits:** this is a simple version of the trade, with two of French's five groups, not the paper's ranked weights on every share from 1926. Its return per unit of risk is 0.22 value-weighted and 0.58 equal-weighted, against 0.78 in the paper's US data. No trading costs, short-selling fees or taxes are taken off. French updates the library with new versions of the underlying database, which can move earlier figures slightly.
 

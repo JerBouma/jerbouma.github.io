@@ -293,34 +293,67 @@
    ]
   },
   "bta-halves": {
-   "type": "bar",
-   "title": "Average return of the betting against beta trade before and after the paper's data",
-   "subtitle": "Average return per year of the trade, value-weighted and equal-weighted, July 1966 to March 2012 (the end of Frazzini and Pedersen's data) and April 2012 to December 2025",
-   "source": "Kenneth French Data Library, portfolios formed on beta and Fama/French factors (monthly), data to 31 December 2025",
-   "x": [
-    "Value-weighted",
-    "Equal-weighted"
-   ],
-   "series": [
-    {
-     "name": "July 1966 to March 2012",
-     "data": [
-      0.0433,
-      0.057
-     ]
-    },
-    {
-     "name": "April 2012 to December 2025",
-     "data": [
-      0.0134,
-      0.0455
-     ]
-    }
-   ],
-   "format": "percent",
+   "type": "tabs",
+   "title": "Average return of the betting against beta trade by weighting and company size",
+   "subtitle": "Average return per year of the trade, value-weighted and equal-weighted, July 1966 to March 2012 (the end of Frazzini and Pedersen's data) and April 2012 to December 2025, and value-weighted within five size groups of US shares, July 1966 to December 2025",
+   "source": "Kenneth French Data Library, portfolios formed on beta, on size and beta (5x5) and Fama/French factors (monthly), data to 31 December 2025",
    "note": [
     "Value-weighted groups weigh each share by its market value, so the largest companies count most; equal-weighted groups give every share the same weight, so the many small companies count most. The trade is built the same way from both.",
-    "t-values of the average: value-weighted 1.8 before and 0.3 after, equal-weighted 3.8 and 2.6. The t-value of the change between the two periods is -0.6 value-weighted and -0.4 equal-weighted, so neither drop is distinguishable from chance. Over the whole period the equal-weighted trade returned 5.4% a year (t-value 4.5)."
+    "t-values of the average: value-weighted 1.8 before and 0.3 after, equal-weighted 3.8 and 2.6. The t-value of the change between the two periods is -0.6 value-weighted and -0.4 equal-weighted, so neither drop is distinguishable from chance. Over the whole period the equal-weighted trade returned 5.4% a year (t-value 4.5).",
+    "The size groups are French's 25 portfolios formed every June on market value (NYSE quintiles) and, within each, on beta; the trade uses the lowest and highest beta group of each size group. t-values from the smallest to the largest: 3.5, 3.9, 3.2, 2.4, 1.7."
+   ],
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Before and after",
+     "title": "Average return per year before and after April 2012",
+     "x": [
+      "Value-weighted",
+      "Equal-weighted"
+     ],
+     "series": [
+      {
+       "name": "July 1966 to March 2012",
+       "data": [
+        0.0433,
+        0.057
+       ]
+      },
+      {
+       "name": "April 2012 to December 2025",
+       "data": [
+        0.0134,
+        0.0455
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "By company size",
+     "title": "Average return per year within five size groups",
+     "x": [
+      "Smallest",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Largest"
+     ],
+     "series": [
+      {
+       "name": "Betting against beta",
+       "data": [
+        0.0526,
+        0.0566,
+        0.0535,
+        0.047,
+        0.0421
+       ]
+      }
+     ],
+     "format": "percent"
+    }
    ]
   },
   "bta-years": {

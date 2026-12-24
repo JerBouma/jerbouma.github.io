@@ -193,20 +193,60 @@ def main() -> None:
         }
     print("halves", pd.DataFrame(halves).round(4).to_string())
     value_half, equal_half = halves["Value-weighted"], halves["Equal-weighted"]
+    # within five size groups: the same trade from the lowest and highest beta fifth of each size fifth
+    file_size = "25_Portfolios_ME_BETA_5x5_CSV.zip"
+    by_size = french_monthly(file_size, "Average Value Weighted Returns -- Monthly").loc[START:END]
+    sizes = {
+        "Smallest": ("SMALL LoBETA", "SMALL HiBETA"),
+        "Second": ("ME2 BETA1", "ME2 BETA5"),
+        "Middle": ("ME3 BETA1", "ME3 BETA5"),
+        "Fourth": ("ME4 BETA1", "ME4 BETA5"),
+        "Largest": ("BIG LoBETA", "BIG HiBETA"),
+    }
+    size_trades = {}
+    for name, (low, high) in sizes.items():
+        pair = by_size[[low, high]].rename(columns={low: "Lo 20", high: "Hi 20"})
+        size_trades[name], _ = betting_against_beta(pair, market, bills)
+    size_average = pd.Series({name: series.mean() * 12 for name, series in size_trades.items()})
+    size_t = pd.Series({name: t_value(series) for name, series in size_trades.items()})
+    size_six = pd.Series(
+        {
+            name: sm.OLS(series, sm.add_constant(factors.loc[series.index, ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "MOM"]])).fit().params.iloc[0] * 12
+            for name, series in size_trades.items()
+        }
+    )
+    print("by size", pd.DataFrame({"average": size_average, "t": size_t, "six-factor alpha": size_six}).round(4).to_string())
+
     halves_chart = {
-        "type": "bar",
-        "title": "Average return of the betting against beta trade before and after the paper's data",
-        "subtitle": "Average return per year of the trade, value-weighted and equal-weighted, July 1966 to March 2012 (the end of Frazzini and Pedersen's data) and April 2012 to December 2025",
-        "source": SOURCE,
-        "x": ["Value-weighted", "Equal-weighted"],
-        "series": [
-            {"name": "July 1966 to March 2012", "data": values([value_half["before"], equal_half["before"]], 4)},
-            {"name": "April 2012 to December 2025", "data": values([value_half["after"], equal_half["after"]], 4)},
-        ],
-        "format": "percent",
+        "type": "tabs",
+        "title": "Average return of the betting against beta trade by weighting and company size",
+        "subtitle": "Average return per year of the trade, value-weighted and equal-weighted, July 1966 to March 2012 (the end of Frazzini and Pedersen's data) and April 2012 to December 2025, and value-weighted within five size groups of US shares, July 1966 to December 2025",
+        "source": "Kenneth French Data Library, portfolios formed on beta, on size and beta (5x5) and Fama/French factors (monthly), data to 31 December 2025",
         "note": [
             "Value-weighted groups weigh each share by its market value, so the largest companies count most; equal-weighted groups give every share the same weight, so the many small companies count most. The trade is built the same way from both.",
             f"t-values of the average: value-weighted {value_half['t before']:.1f} before and {value_half['t after']:.1f} after, equal-weighted {equal_half['t before']:.1f} and {equal_half['t after']:.1f}. The t-value of the change between the two periods is {value_half['t difference']:.1f} value-weighted and {equal_half['t difference']:.1f} equal-weighted, so neither drop is distinguishable from chance. Over the whole period the equal-weighted trade returned {equal_half['all']:.1%} a year (t-value {equal_half['t all']:.1f}).",
+            "The size groups are French's 25 portfolios formed every June on market value (NYSE quintiles) and, within each, on beta; the trade uses the lowest and highest beta group of each size group. t-values from the smallest to the largest: " + ", ".join(f"{v:.1f}" for v in size_t) + ".",
+        ],
+        "tabs": [
+            {
+                "type": "bar",
+                "label": "Before and after",
+                "title": "Average return per year before and after April 2012",
+                "x": ["Value-weighted", "Equal-weighted"],
+                "series": [
+                    {"name": "July 1966 to March 2012", "data": values([value_half["before"], equal_half["before"]], 4)},
+                    {"name": "April 2012 to December 2025", "data": values([value_half["after"], equal_half["after"]], 4)},
+                ],
+                "format": "percent",
+            },
+            {
+                "type": "bar",
+                "label": "By company size",
+                "title": "Average return per year within five size groups",
+                "x": list(sizes),
+                "series": [{"name": "Betting against beta", "data": values(size_average, 4)}],
+                "format": "percent",
+            },
         ],
     }
 
