@@ -48,11 +48,11 @@ rebased = house_prices / house_prices.loc["1889"] * 100
 fall_1889_to_1895 = rebased.loc["1895"] / 100 - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="au93-land" src="/assets/data/article-charts.json" label="House prices in Australia, 1870 to 1905, 1889 = 100" code=code_land mcp="According to the Global Macro Database, what was the house price index of Australia in each year from 1870 to 1905, rebased to 1889 = 100?" %}
+{% include ft-chart.html id="au93-land" src="/assets/data/article-charts.json" label="House prices in Melbourne, 1870 to 1905, 1889 = 100" code=code_land mcp="According to the Global Macro Database, what was the house price index of Australia in each year from 1870 to 1905, rebased to 1889 = 100?" %}
 
-**House prices in Australia rose by half between 1883 and 1889, and by 1895 they had lost more than half of their value at the peak.**
+**House prices in Melbourne rose by half between 1883 and 1889, and by 1895 they had lost more than half of their value at the peak.**
 
-The national index shows the boom in a milder form than Melbourne lived it, since it also holds the prices of Sydney and the other colonies. The order of events is clear all the same. Prices turned in 1890, and by 1892 they were already about 30% below the peak, before a single large bank had closed. The first to go were the building societies and land banks of Melbourne. In 1891 and 1892 a long list of them suspended, with almost £3 million of deposits at stake, and the deposits of Victoria's building societies halved in two years.[^rba]
+Prices turned in 1890, and by 1892 they were already about 30% below the peak, before the wave of bank closures of 1893. The first to go were the building societies and land banks of Melbourne. In 1891 and 1892 a long list of them suspended, with almost £3 million of deposits at stake, and the deposits of Victoria's building societies halved in two years.[^rba]
 
 ## British Money Stopped Coming
 
@@ -77,11 +77,11 @@ capital.index = capital.index.astype(str)
 
 **In 1885 Australia borrowed about 11% of its GDP from abroad in a single year, and in 1893 it borrowed nothing at all.**
 
-The turn came from the other side of the world. In November 1890 Barings, one of the oldest banks in London, could not pay its debts after lending too much to Argentina, and the [Baring crisis](/articles/baring-crisis-1890) made British credit much harder to come by for borrowers far away.[^rba] The colonial governments found it hard to raise new loans in London, and without that money there was little left to pay for the building. Investment fell from close to 30% of GDP in the late 1880s to about 15% in the years after 1893, which left the builders, brickmakers and timber yards of Melbourne without work.
+The turn came from the other side of the world. In November 1890 Barings, one of the oldest banks in London, could not pay its debts after lending too much to Argentina, and the [Baring crisis](/articles/baring-crisis-1890) made British credit much harder to come by for borrowers far away.[^rba] The colonial governments found it hard to raise new loans in London, and without that money there was little left to pay for the building. Investment fell from close to 30% of GDP in the late 1880s to about 15% in the years after 1893.
 
 ## Thirteen Banks Closed Their Doors
 
-By early 1893 the trading banks were left with loans that the land companies could no longer repay, against land that nobody wanted to buy, and their depositors began to take their money out. Twelve of the thirteen banks that closed were open again by August, as new companies with the same name, after their shareholders had lost their capital. More than 85% of the deposits were to be paid back in cash, but only over the following years, and the rest was turned into preference shares. Some depositors had to wait until 1918 for the last of their money.[^rba] The Bank of New South Wales, the Bank of Australasia and the Union Bank, which had stayed out of the land trade, kept their doors open and took in the deposits that the others lost.
+By early 1893 the trading banks were left with loans that the land companies could no longer repay, against land that nobody wanted to buy, and their depositors began to take their money out. Twelve of the thirteen banks that closed were open again by August, as new companies with the same name, after their shareholders had lost their capital. More than 85% of the deposits were to be paid back in cash, but only over the following years, and the rest was turned into preference shares. Some depositors had to wait until 1918 for the last of their money.[^rba] The Bank of New South Wales, the Bank of Australasia and the Union Bank, which had lent more carefully, kept their doors open and took in the deposits that the others lost.
 
 Output and prices fell for years after the banks closed:
 
@@ -113,7 +113,7 @@ to_2025 = depression.loc["1880":"2025", ["Real GDP per person"]]
 {% endcapture %}
 {% include ft-chart.html id="au93-depression" src="/assets/data/article-charts.json" label="Real GDP per person and consumer prices in Australia, 1880 to 1915 and 1880 to 2025, 1889 = 100" code=code_depression mcp="What were the real GDP per person and the inflation rate of Australia in each year from 1880 to 2025 according to the Global Macro Database, and how did real GDP per person in 1897, 1907 and 2025 compare with 1889?" %}
 
-**By 1897 the average Australian produced about a fifth less than in 1889, and it took until 1907 to get back to the level of the boom.**
+**By 1897 the average Australian produced about a fifth less than in 1889, and output per person first passed the level of the boom again in 1907.**
 
 That makes the 1890s a deeper fall than the 1930s, when output per person in Australia fell by about a tenth and no trading bank closed.[^rba] Prices fell as well, by about 14% between 1891 and 1895, which made every debt that was left heavier to carry. By 1893 more than a quarter of trade unionists in Melbourne had no work.[^dep] Then, from 1895, came a drought that lasted until 1902.[^drought] How much of the long slump came from the banks and how much from the drought and the end of the building boom is hard to separate, since the data shows the timing and not the cause.
 
@@ -146,28 +146,28 @@ then_now = pd.DataFrame({"From 1889": from_peak(1889), "From 1989": from_peak(19
 {% endcapture %}
 {% include ft-chart.html id="au93-then-now" src="/assets/data/article-charts.json" label="Real GDP per person in Australia by years after the peaks of 1889 and 1989, peak year = 100" code=code_then_now mcp="What was the real GDP per person of Australia in each year from 1889 to 1904 and from 1989 to 2004 according to the Global Macro Database, and how did each year compare with 1889 and with 1989?" %}
 
-**After 1989 output per person fell by about 3% and was above its old peak within four years, against a fall of a fifth and eighteen years after 1889.**
+**After 1989 output per person fell by about 3% and was above its old peak within four years. After 1889 it fell by a fifth and took eighteen years to pass its old peak.**
 
-The losses of the 1990s were large, but depositors were kept out of them. The state governments guaranteed the deposits of the banks they owned, and the four large banks could carry their losses with their own capital. The closest echo of 1893 was the Pyramid Building Society in Victoria: after runs in 1990 its accounts were frozen, and the state government guaranteed that depositors would get their money back over up to five years.[^gl] My reading is that the difference came from who carried the losses. In 1893 depositors and foreign lenders carried them, in a country without a central bank, and in the 1990s it was mostly the two state governments that owned the worst banks. For the next such bust, the series to watch are the same in both episodes: property prices, and how much of the lending against them is paid for with money borrowed abroad or with deposits that can leave in a hurry.
+The losses of the 1990s were large, but the state governments guaranteed the deposits of the banks they owned, and the four large banks could carry their losses with their own capital. The closest echo of 1893 was the Pyramid Building Society in Victoria: after runs in 1990 its accounts were frozen, and the state government guaranteed that depositors would get back what they had put in over up to five years, which after the wait still left them with a loss.[^gl] My reading is that the difference came from who carried the losses. In 1893 depositors and foreign lenders carried them, in a country without a central bank, and in the 1990s it was mostly the two state governments that owned the worst banks. For the next such bust, the series to watch are the same in both episodes: property prices, and how much of the lending against them is paid for with money borrowed abroad or with deposits that can leave in a hurry.
 
 [^rba]: [Chay Fisher and Christopher Kent, "Two Depressions, One Banking Collapse", Reserve Bank of Australia Research Discussion Paper 1999-06](https://www.rba.gov.au/publications/rdp/1999/1999-06/two-depressions-output-and-banking.html){:target="_blank"}
 [^dep]: [Tony Dingle, "Depressions", eMelbourne, the Encyclopedia of Melbourne](https://www.emelbourne.net.au/biogs/EM00460b.htm){:target="_blank"}
 [^boom]: [Graeme Davison, "Land Boom", eMelbourne, the Encyclopedia of Melbourne](https://www.emelbourne.net.au/biogs/EM00825b.htm){:target="_blank"}
 [^drought]: [Tom Griffiths, "Drought", eMelbourne, the Encyclopedia of Melbourne](https://www.emelbourne.net.au/biogs/EM00489b.htm){:target="_blank"}
-[^gl]: [Joanna Gizycki and Philip Lowe, "The Australian Financial System in the 1990s", Reserve Bank of Australia Conference, 2000](https://www.rba.gov.au/publications/confs/2000/gizycki-lowe.html){:target="_blank"}
+[^gl]: [Marianne Gizycki and Philip Lowe, "The Australian Financial System in the 1990s", Reserve Bank of Australia Conference, 2000](https://www.rba.gov.au/publications/confs/2000/gizycki-lowe.html){:target="_blank"}
 
 ### Data and method
 
 **Source:** the Global Macro Database (Müller, Xu, Lehbib and Chen, 2025) for Australia: house prices from 1870, the current account balance and investment as shares of GDP, real GDP per person and consumer price inflation, yearly from 1870 to 2025.
 
-**How the series is built:** before 1970 the house price index comes from the long-run index of Jordà, Schularick and Taylor, a historical reconstruction for Australia that leans on Melbourne and Sydney. The figures before 1901 are for the six colonies together, which federated into the Commonwealth of Australia that year. Real GDP per person is output after inflation divided by the population.
+**How the series is built:** before 1970 the house price index comes from the long-run index of Jordà, Schularick and Taylor, and before 1900 it covers Melbourne alone, from Butlin's 1964 series of house prices in the city. The figures before 1901 are for the six colonies together, which federated into the Commonwealth of Australia that year. Real GDP per person is output after inflation divided by the population.
 
 **What I did to it:** house prices and real GDP per person are set to 100 in 1889, the last year before both fell. The consumer price level is chained from the yearly inflation rate. For the comparison with 1989, real GDP per person is set to 100 in each peak year and followed for 15 years.
 
-**Limits:** output, prices and trade for the 1880s and 1890s are reconstructions, and yearly estimates differ on whether the largest fall in output came in 1892 or 1893. The national house price index moves much less than land in Melbourne did. The dates and figures for the banks come from the sources, not from the data, and the reasons I give for the depth of the depression are my reading.
+**Limits:** output, prices and trade for the 1880s and 1890s are reconstructions, and the Reserve Bank's estimates put the first large fall in output in 1892, where this series has it in 1893. The dates and figures for the banks come from the sources, not from the data, and the reasons I give for the depth of the depression are my reading.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Chay Fisher and Christopher Kent, "[Two Depressions, One Banking Collapse](https://www.rba.gov.au/publications/rdp/1999/1999-06.html){:target="_blank"}" (Reserve Bank of Australia, 1999), which compares the banks of the 1890s and the 1930s with the data behind both. Joanna Gizycki and Philip Lowe, "[The Australian Financial System in the 1990s](https://www.rba.gov.au/publications/confs/2000/gizycki-lowe.html){:target="_blank"}" (Reserve Bank of Australia, 2000), on the bank losses after 1989.
+**Further reading:** Chay Fisher and Christopher Kent, "[Two Depressions, One Banking Collapse](https://www.rba.gov.au/publications/rdp/1999/1999-06.html){:target="_blank"}" (Reserve Bank of Australia, 1999), which compares the banks of the 1890s and the 1930s with the data behind both. Marianne Gizycki and Philip Lowe, "[The Australian Financial System in the 1990s](https://www.rba.gov.au/publications/confs/2000/gizycki-lowe.html){:target="_blank"}" (Reserve Bank of Australia, 2000), on the bank losses after 1989.
 
 {% include ft-charts-script.html %}

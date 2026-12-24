@@ -74,11 +74,11 @@ def charts() -> dict:
     # 1. The land boom and its end: house prices with 1889 = 100
     boom = pd.DataFrame({"House prices": house_prices / house_prices.loc["1889"] * 100}).loc["1870":"1905"]
     out["au93-land"] = {
-        **line("House prices in Australia", boom, {"House prices": "House prices"}, "number", 1, area=True),
-        "subtitle": "Index of house prices, yearly, 1870 to 1905, 1889 = 100",
+        **line("House prices in Melbourne", boom, {"House prices": "House prices"}, "number", 1, area=True),
+        "subtitle": "Index of house prices, yearly, 1870 to 1905, 1889 = 100, Melbourne until 1900",
         "note": [
-            "Before 1970 the database takes the long-run house price index of Jordà, Schularick and Taylor, which for Australia is a historical reconstruction from sales and advertised prices, weighted towards Melbourne and Sydney. It is a yearly index in current prices.",
-            "Land in and around Melbourne rose and fell much more than this national index. Prices of building blocks in the new suburbs, the heart of the boom, are not in it separately.",
+            "The database's index for Australia comes from Jordà, Schularick and Taylor before 1970. Before 1900 it covers Melbourne alone, from Butlin's 1964 series of house prices in the city, and after that it takes in more of the capital cities. It is a yearly index in current prices.",
+            "The prices of building blocks in the new suburbs, where the boom was wildest, are not in it separately.",
         ],
         "source": GMD,
         "markers": markers(("1891", "Land banks fail"), ("1893", "Banks suspend")),
@@ -115,7 +115,7 @@ def charts() -> dict:
         "subtitle": "Real GDP per person and the consumer price level, yearly, 1880 to 1915 and 1880 to 2025, 1889 = 100",
         "note": [
             "Real GDP per person is output after inflation divided by the population. The price level is built from the database's yearly consumer price inflation, chained to 1889 = 100. The database carries the price index of the year before forward in 1887, 1891, 1898, 1900, 1903 and 1910, so inflation in those years is zero by construction.",
-            "Yearly estimates of Australian output in the 1890s differ on whether the largest fall came in 1892 or 1893, because some are built on years ending in June. All of them show a fall of about a fifth in output per person over the decade.",
+            "The Reserve Bank of Australia's paper by Fisher and Kent puts the first large fall in output in 1892, where this series has it in 1893. Both show a fall of about a fifth in output per person over the decade.",
             "The longer tab uses a log scale, on which equal steps are equal percentage changes.",
         ],
         "source": GMD,
