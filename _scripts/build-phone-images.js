@@ -17,10 +17,10 @@ const { Cache, hash, fileText } = require("./deploy-cache");
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1]; };
 const site = path.resolve(flag("--site", path.join(__dirname, "..", "_site")));
-const out = path.resolve(flag("--out", path.join(site, caching ? "assets/images/medium" : "assets/images/medium/phone")));
 // --cache (the nightly job): draw into the Medium images folder, only what changed, and leave no
 // image where there is a problem, so build-medium-images.js draws that one the old way
 const caching = args.includes("--cache") && args.splice(args.indexOf("--cache"), 1).length > 0;
+const out = path.resolve(flag("--out", path.join(site, caching ? "assets/images/medium" : "assets/images/medium/phone")));
 const only = args;
 const words = JSON.parse(fs.readFileSync(flag("--words", path.join(__dirname, "phone-charts.json")), "utf8"));
 const data = JSON.parse(fs.readFileSync(path.join(site, "assets/data/article-charts.json"), "utf8")).charts;
@@ -602,7 +602,7 @@ const server = http.createServer((req, res) => {
     }
     fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 1));
   }
-  if (cache) cache.prune();
+  if (cache && !only.length) cache.prune();
   if (browser) await browser.close();
   server.close();
   fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 1));
