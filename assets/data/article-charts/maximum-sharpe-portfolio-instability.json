@@ -1,0 +1,4043 @@
+{
+ "charts": {
+  "msi-shift": {
+   "type": "tabs",
+   "title": "Weights of the maximum Sharpe portfolio of six Vanguard funds, as estimated and with one expected return moved by one percentage point",
+   "subtitle": "Long only, estimated on monthly returns from June 1986 to December 2025",
+   "source": "Vanguard fund prices with dividends via Yahoo Finance, Treasury bill rate from the Kenneth French Data Library; data to 31 December 2025",
+   "note": [
+    "Expected returns are the average monthly returns above the one-month Treasury bill rate from June 1986 to December 2025, times 12; the covariance is the sample covariance of the same months. Each row moves the expected return of one fund by one percentage point a year and keeps everything else as estimated.",
+    "After almost 40 years of data the standard error of the expected returns was 1.1% to 3.2% a year, so a one point change is smaller than the uncertainty in every one of them. One point more for long corporate bonds moved 50% of the portfolio."
+   ],
+   "tabs": [
+    {
+     "label": "One point higher",
+     "type": "hbar",
+     "stack": true,
+     "format": "percent",
+     "x": [
+      "As estimated",
+      "US large caps +1 point",
+      "US small caps +1 point",
+      "International shares +1 point",
+      "Long Treasuries +1 point",
+      "Long corporate bonds +1 point",
+      "High yield bonds +1 point"
+     ],
+     "series": [
+      {
+       "name": "US large caps",
+       "data": [
+        0.273,
+        0.361,
+        0.273,
+        0.273,
+        0.263,
+        0.288,
+        0.131
+       ]
+      },
+      {
+       "name": "US small caps",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "International shares",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Long Treasuries",
+       "data": [
+        0.284,
+        0.3,
+        0.284,
+        0.284,
+        0.359,
+        0.0,
+        0.201
+       ]
+      },
+      {
+       "name": "Long corporate bonds",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.491,
+        0.0
+       ]
+      },
+      {
+       "name": "High yield bonds",
+       "data": [
+        0.443,
+        0.339,
+        0.443,
+        0.443,
+        0.378,
+        0.222,
+        0.668
+       ]
+      }
+     ]
+    },
+    {
+     "label": "One point lower",
+     "type": "hbar",
+     "stack": true,
+     "format": "percent",
+     "x": [
+      "As estimated",
+      "US large caps -1 point",
+      "US small caps -1 point",
+      "International shares -1 point",
+      "Long Treasuries -1 point",
+      "Long corporate bonds -1 point",
+      "High yield bonds -1 point"
+     ],
+     "series": [
+      {
+       "name": "US large caps",
+       "data": [
+        0.273,
+        0.189,
+        0.273,
+        0.273,
+        0.296,
+        0.273,
+        0.514
+       ]
+      },
+      {
+       "name": "US small caps",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "International shares",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Long Treasuries",
+       "data": [
+        0.284,
+        0.268,
+        0.284,
+        0.284,
+        0.0,
+        0.284,
+        0.3
+       ]
+      },
+      {
+       "name": "Long corporate bonds",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.319,
+        0.0,
+        0.187
+       ]
+      },
+      {
+       "name": "High yield bonds",
+       "data": [
+        0.443,
+        0.543,
+        0.443,
+        0.443,
+        0.384,
+        0.443,
+        0.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "msi-flat": {
+   "type": "scatter",
+   "labels": false,
+   "highlight": [
+    0,
+    501
+   ],
+   "points": [
+    {
+     "name": "As estimated",
+     "x": 0.0,
+     "y": 0.665
+    },
+    {
+     "name": "Draw 1",
+     "x": 0.284,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 2",
+     "x": 0.257,
+     "y": 0.604,
+     "label": false
+    },
+    {
+     "name": "Draw 3",
+     "x": 0.307,
+     "y": 0.628,
+     "label": false
+    },
+    {
+     "name": "Draw 4",
+     "x": 0.199,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 5",
+     "x": 0.36,
+     "y": 0.604,
+     "label": false
+    },
+    {
+     "name": "Draw 6",
+     "x": 0.564,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 7",
+     "x": 0.285,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 8",
+     "x": 0.282,
+     "y": 0.61,
+     "label": false
+    },
+    {
+     "name": "Draw 9",
+     "x": 0.307,
+     "y": 0.605,
+     "label": false
+    },
+    {
+     "name": "Draw 10",
+     "x": 0.443,
+     "y": 0.603,
+     "label": false
+    },
+    {
+     "name": "Draw 11",
+     "x": 0.255,
+     "y": 0.641,
+     "label": false
+    },
+    {
+     "name": "Draw 12",
+     "x": 0.185,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 13",
+     "x": 0.295,
+     "y": 0.619,
+     "label": false
+    },
+    {
+     "name": "Draw 14",
+     "x": 0.317,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 15",
+     "x": 0.284,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 16",
+     "x": 0.154,
+     "y": 0.649,
+     "label": false
+    },
+    {
+     "name": "Draw 17",
+     "x": 0.282,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 18",
+     "x": 0.046,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 19",
+     "x": 0.369,
+     "y": 0.587,
+     "label": false
+    },
+    {
+     "name": "Draw 20",
+     "x": 0.129,
+     "y": 0.638,
+     "label": false
+    },
+    {
+     "name": "Draw 21",
+     "x": 0.083,
+     "y": 0.655,
+     "label": false
+    },
+    {
+     "name": "Draw 22",
+     "x": 0.286,
+     "y": 0.618,
+     "label": false
+    },
+    {
+     "name": "Draw 23",
+     "x": 0.117,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 24",
+     "x": 0.153,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 25",
+     "x": 0.104,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 26",
+     "x": 0.395,
+     "y": 0.572,
+     "label": false
+    },
+    {
+     "name": "Draw 27",
+     "x": 0.249,
+     "y": 0.632,
+     "label": false
+    },
+    {
+     "name": "Draw 28",
+     "x": 0.443,
+     "y": 0.615,
+     "label": false
+    },
+    {
+     "name": "Draw 29",
+     "x": 0.029,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 30",
+     "x": 0.245,
+     "y": 0.613,
+     "label": false
+    },
+    {
+     "name": "Draw 31",
+     "x": 0.646,
+     "y": 0.567,
+     "label": false
+    },
+    {
+     "name": "Draw 32",
+     "x": 0.396,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 33",
+     "x": 0.234,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 34",
+     "x": 0.089,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 35",
+     "x": 0.175,
+     "y": 0.637,
+     "label": false
+    },
+    {
+     "name": "Draw 36",
+     "x": 0.287,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 37",
+     "x": 0.179,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 38",
+     "x": 0.251,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 39",
+     "x": 0.422,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 40",
+     "x": 0.3,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 41",
+     "x": 0.443,
+     "y": 0.608,
+     "label": false
+    },
+    {
+     "name": "Draw 42",
+     "x": 0.111,
+     "y": 0.659,
+     "label": false
+    },
+    {
+     "name": "Draw 43",
+     "x": 0.312,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 44",
+     "x": 0.08,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 45",
+     "x": 0.263,
+     "y": 0.559,
+     "label": false
+    },
+    {
+     "name": "Draw 46",
+     "x": 0.141,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 47",
+     "x": 0.369,
+     "y": 0.633,
+     "label": false
+    },
+    {
+     "name": "Draw 48",
+     "x": 0.046,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 49",
+     "x": 0.127,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 50",
+     "x": 0.727,
+     "y": 0.616,
+     "label": false
+    },
+    {
+     "name": "Draw 51",
+     "x": 0.263,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 52",
+     "x": 0.151,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 53",
+     "x": 0.645,
+     "y": 0.558,
+     "label": false
+    },
+    {
+     "name": "Draw 54",
+     "x": 0.443,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 55",
+     "x": 0.17,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 56",
+     "x": 0.122,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 57",
+     "x": 0.074,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 58",
+     "x": 0.185,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 59",
+     "x": 0.443,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 60",
+     "x": 0.417,
+     "y": 0.597,
+     "label": false
+    },
+    {
+     "name": "Draw 61",
+     "x": 0.101,
+     "y": 0.659,
+     "label": false
+    },
+    {
+     "name": "Draw 62",
+     "x": 0.261,
+     "y": 0.593,
+     "label": false
+    },
+    {
+     "name": "Draw 63",
+     "x": 0.443,
+     "y": 0.562,
+     "label": false
+    },
+    {
+     "name": "Draw 64",
+     "x": 0.443,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 65",
+     "x": 0.498,
+     "y": 0.604,
+     "label": false
+    },
+    {
+     "name": "Draw 66",
+     "x": 0.154,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 67",
+     "x": 0.204,
+     "y": 0.653,
+     "label": false
+    },
+    {
+     "name": "Draw 68",
+     "x": 0.174,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 69",
+     "x": 0.443,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 70",
+     "x": 0.273,
+     "y": 0.594,
+     "label": false
+    },
+    {
+     "name": "Draw 71",
+     "x": 0.484,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 72",
+     "x": 0.447,
+     "y": 0.57,
+     "label": false
+    },
+    {
+     "name": "Draw 73",
+     "x": 0.278,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 74",
+     "x": 0.09,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 75",
+     "x": 0.099,
+     "y": 0.647,
+     "label": false
+    },
+    {
+     "name": "Draw 76",
+     "x": 0.443,
+     "y": 0.593,
+     "label": false
+    },
+    {
+     "name": "Draw 77",
+     "x": 0.284,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 78",
+     "x": 0.12,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 79",
+     "x": 0.068,
+     "y": 0.659,
+     "label": false
+    },
+    {
+     "name": "Draw 80",
+     "x": 0.557,
+     "y": 0.552,
+     "label": false
+    },
+    {
+     "name": "Draw 81",
+     "x": 0.217,
+     "y": 0.632,
+     "label": false
+    },
+    {
+     "name": "Draw 82",
+     "x": 0.472,
+     "y": 0.576,
+     "label": false
+    },
+    {
+     "name": "Draw 83",
+     "x": 0.449,
+     "y": 0.527,
+     "label": false
+    },
+    {
+     "name": "Draw 84",
+     "x": 0.194,
+     "y": 0.592,
+     "label": false
+    },
+    {
+     "name": "Draw 85",
+     "x": 0.443,
+     "y": 0.583,
+     "label": false
+    },
+    {
+     "name": "Draw 86",
+     "x": 0.469,
+     "y": 0.584,
+     "label": false
+    },
+    {
+     "name": "Draw 87",
+     "x": 0.201,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 88",
+     "x": 0.156,
+     "y": 0.637,
+     "label": false
+    },
+    {
+     "name": "Draw 89",
+     "x": 0.306,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 90",
+     "x": 0.108,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 91",
+     "x": 0.229,
+     "y": 0.639,
+     "label": false
+    },
+    {
+     "name": "Draw 92",
+     "x": 0.227,
+     "y": 0.601,
+     "label": false
+    },
+    {
+     "name": "Draw 93",
+     "x": 0.415,
+     "y": 0.614,
+     "label": false
+    },
+    {
+     "name": "Draw 94",
+     "x": 0.069,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 95",
+     "x": 0.555,
+     "y": 0.594,
+     "label": false
+    },
+    {
+     "name": "Draw 96",
+     "x": 0.617,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 97",
+     "x": 0.284,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 98",
+     "x": 0.072,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 99",
+     "x": 0.323,
+     "y": 0.508,
+     "label": false
+    },
+    {
+     "name": "Draw 100",
+     "x": 0.4,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 101",
+     "x": 0.399,
+     "y": 0.602,
+     "label": false
+    },
+    {
+     "name": "Draw 102",
+     "x": 0.339,
+     "y": 0.576,
+     "label": false
+    },
+    {
+     "name": "Draw 103",
+     "x": 0.15,
+     "y": 0.645,
+     "label": false
+    },
+    {
+     "name": "Draw 104",
+     "x": 0.036,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 105",
+     "x": 0.393,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 106",
+     "x": 0.186,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 107",
+     "x": 0.242,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 108",
+     "x": 0.123,
+     "y": 0.639,
+     "label": false
+    },
+    {
+     "name": "Draw 109",
+     "x": 0.422,
+     "y": 0.553,
+     "label": false
+    },
+    {
+     "name": "Draw 110",
+     "x": 0.363,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 111",
+     "x": 0.224,
+     "y": 0.644,
+     "label": false
+    },
+    {
+     "name": "Draw 112",
+     "x": 0.252,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 113",
+     "x": 0.343,
+     "y": 0.601,
+     "label": false
+    },
+    {
+     "name": "Draw 114",
+     "x": 0.153,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 115",
+     "x": 0.443,
+     "y": 0.623,
+     "label": false
+    },
+    {
+     "name": "Draw 116",
+     "x": 0.512,
+     "y": 0.592,
+     "label": false
+    },
+    {
+     "name": "Draw 117",
+     "x": 0.426,
+     "y": 0.58,
+     "label": false
+    },
+    {
+     "name": "Draw 118",
+     "x": 0.322,
+     "y": 0.633,
+     "label": false
+    },
+    {
+     "name": "Draw 119",
+     "x": 0.309,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 120",
+     "x": 0.556,
+     "y": 0.552,
+     "label": false
+    },
+    {
+     "name": "Draw 121",
+     "x": 0.053,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 122",
+     "x": 0.407,
+     "y": 0.591,
+     "label": false
+    },
+    {
+     "name": "Draw 123",
+     "x": 0.544,
+     "y": 0.577,
+     "label": false
+    },
+    {
+     "name": "Draw 124",
+     "x": 0.174,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 125",
+     "x": 0.443,
+     "y": 0.603,
+     "label": false
+    },
+    {
+     "name": "Draw 126",
+     "x": 0.333,
+     "y": 0.624,
+     "label": false
+    },
+    {
+     "name": "Draw 127",
+     "x": 0.211,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 128",
+     "x": 0.443,
+     "y": 0.592,
+     "label": false
+    },
+    {
+     "name": "Draw 129",
+     "x": 0.378,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 130",
+     "x": 0.255,
+     "y": 0.645,
+     "label": false
+    },
+    {
+     "name": "Draw 131",
+     "x": 0.141,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 132",
+     "x": 0.294,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 133",
+     "x": 0.197,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 134",
+     "x": 0.53,
+     "y": 0.584,
+     "label": false
+    },
+    {
+     "name": "Draw 135",
+     "x": 0.312,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 136",
+     "x": 0.14,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 137",
+     "x": 0.443,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 138",
+     "x": 0.518,
+     "y": 0.567,
+     "label": false
+    },
+    {
+     "name": "Draw 139",
+     "x": 0.04,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 140",
+     "x": 0.366,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 141",
+     "x": 0.331,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 142",
+     "x": 0.405,
+     "y": 0.628,
+     "label": false
+    },
+    {
+     "name": "Draw 143",
+     "x": 0.189,
+     "y": 0.656,
+     "label": false
+    },
+    {
+     "name": "Draw 144",
+     "x": 0.263,
+     "y": 0.599,
+     "label": false
+    },
+    {
+     "name": "Draw 145",
+     "x": 0.243,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 146",
+     "x": 0.301,
+     "y": 0.613,
+     "label": false
+    },
+    {
+     "name": "Draw 147",
+     "x": 0.164,
+     "y": 0.653,
+     "label": false
+    },
+    {
+     "name": "Draw 148",
+     "x": 0.146,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 149",
+     "x": 0.31,
+     "y": 0.624,
+     "label": false
+    },
+    {
+     "name": "Draw 150",
+     "x": 0.443,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 151",
+     "x": 0.415,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 152",
+     "x": 0.187,
+     "y": 0.632,
+     "label": false
+    },
+    {
+     "name": "Draw 153",
+     "x": 0.329,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 154",
+     "x": 0.325,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 155",
+     "x": 0.116,
+     "y": 0.659,
+     "label": false
+    },
+    {
+     "name": "Draw 156",
+     "x": 0.286,
+     "y": 0.646,
+     "label": false
+    },
+    {
+     "name": "Draw 157",
+     "x": 0.488,
+     "y": 0.544,
+     "label": false
+    },
+    {
+     "name": "Draw 158",
+     "x": 0.524,
+     "y": 0.57,
+     "label": false
+    },
+    {
+     "name": "Draw 159",
+     "x": 0.233,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 160",
+     "x": 0.056,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 161",
+     "x": 0.302,
+     "y": 0.641,
+     "label": false
+    },
+    {
+     "name": "Draw 162",
+     "x": 0.032,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 163",
+     "x": 0.152,
+     "y": 0.645,
+     "label": false
+    },
+    {
+     "name": "Draw 164",
+     "x": 0.557,
+     "y": 0.579,
+     "label": false
+    },
+    {
+     "name": "Draw 165",
+     "x": 0.319,
+     "y": 0.597,
+     "label": false
+    },
+    {
+     "name": "Draw 166",
+     "x": 0.376,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 167",
+     "x": 0.033,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 168",
+     "x": 0.363,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 169",
+     "x": 0.443,
+     "y": 0.61,
+     "label": false
+    },
+    {
+     "name": "Draw 170",
+     "x": 0.369,
+     "y": 0.637,
+     "label": false
+    },
+    {
+     "name": "Draw 171",
+     "x": 0.108,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 172",
+     "x": 0.167,
+     "y": 0.611,
+     "label": false
+    },
+    {
+     "name": "Draw 173",
+     "x": 0.284,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 174",
+     "x": 0.274,
+     "y": 0.641,
+     "label": false
+    },
+    {
+     "name": "Draw 175",
+     "x": 0.465,
+     "y": 0.611,
+     "label": false
+    },
+    {
+     "name": "Draw 176",
+     "x": 0.284,
+     "y": 0.6,
+     "label": false
+    },
+    {
+     "name": "Draw 177",
+     "x": 0.087,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 178",
+     "x": 0.156,
+     "y": 0.625,
+     "label": false
+    },
+    {
+     "name": "Draw 179",
+     "x": 0.334,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 180",
+     "x": 0.05,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 181",
+     "x": 0.091,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 182",
+     "x": 0.443,
+     "y": 0.616,
+     "label": false
+    },
+    {
+     "name": "Draw 183",
+     "x": 0.385,
+     "y": 0.59,
+     "label": false
+    },
+    {
+     "name": "Draw 184",
+     "x": 0.345,
+     "y": 0.614,
+     "label": false
+    },
+    {
+     "name": "Draw 185",
+     "x": 0.48,
+     "y": 0.58,
+     "label": false
+    },
+    {
+     "name": "Draw 186",
+     "x": 0.25,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 187",
+     "x": 0.443,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 188",
+     "x": 0.261,
+     "y": 0.637,
+     "label": false
+    },
+    {
+     "name": "Draw 189",
+     "x": 0.072,
+     "y": 0.661,
+     "label": false
+    },
+    {
+     "name": "Draw 190",
+     "x": 0.339,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 191",
+     "x": 0.36,
+     "y": 0.639,
+     "label": false
+    },
+    {
+     "name": "Draw 192",
+     "x": 0.198,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 193",
+     "x": 0.177,
+     "y": 0.653,
+     "label": false
+    },
+    {
+     "name": "Draw 194",
+     "x": 0.414,
+     "y": 0.608,
+     "label": false
+    },
+    {
+     "name": "Draw 195",
+     "x": 0.339,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 196",
+     "x": 0.384,
+     "y": 0.583,
+     "label": false
+    },
+    {
+     "name": "Draw 197",
+     "x": 0.621,
+     "y": 0.56,
+     "label": false
+    },
+    {
+     "name": "Draw 198",
+     "x": 0.155,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 199",
+     "x": 0.417,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 200",
+     "x": 0.07,
+     "y": 0.661,
+     "label": false
+    },
+    {
+     "name": "Draw 201",
+     "x": 0.284,
+     "y": 0.61,
+     "label": false
+    },
+    {
+     "name": "Draw 202",
+     "x": 0.167,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 203",
+     "x": 0.102,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 204",
+     "x": 0.381,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 205",
+     "x": 0.423,
+     "y": 0.604,
+     "label": false
+    },
+    {
+     "name": "Draw 206",
+     "x": 0.443,
+     "y": 0.625,
+     "label": false
+    },
+    {
+     "name": "Draw 207",
+     "x": 0.223,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 208",
+     "x": 0.051,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 209",
+     "x": 0.233,
+     "y": 0.548,
+     "label": false
+    },
+    {
+     "name": "Draw 210",
+     "x": 0.224,
+     "y": 0.646,
+     "label": false
+    },
+    {
+     "name": "Draw 211",
+     "x": 0.284,
+     "y": 0.61,
+     "label": false
+    },
+    {
+     "name": "Draw 212",
+     "x": 0.494,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 213",
+     "x": 0.17,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 214",
+     "x": 0.443,
+     "y": 0.615,
+     "label": false
+    },
+    {
+     "name": "Draw 215",
+     "x": 0.424,
+     "y": 0.578,
+     "label": false
+    },
+    {
+     "name": "Draw 216",
+     "x": 0.284,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 217",
+     "x": 0.361,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 218",
+     "x": 0.84,
+     "y": 0.535,
+     "label": false
+    },
+    {
+     "name": "Draw 219",
+     "x": 0.154,
+     "y": 0.618,
+     "label": false
+    },
+    {
+     "name": "Draw 220",
+     "x": 0.1,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 221",
+     "x": 0.443,
+     "y": 0.623,
+     "label": false
+    },
+    {
+     "name": "Draw 222",
+     "x": 0.201,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 223",
+     "x": 0.176,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 224",
+     "x": 0.198,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 225",
+     "x": 0.337,
+     "y": 0.624,
+     "label": false
+    },
+    {
+     "name": "Draw 226",
+     "x": 0.047,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 227",
+     "x": 0.443,
+     "y": 0.618,
+     "label": false
+    },
+    {
+     "name": "Draw 228",
+     "x": 0.54,
+     "y": 0.615,
+     "label": false
+    },
+    {
+     "name": "Draw 229",
+     "x": 0.188,
+     "y": 0.656,
+     "label": false
+    },
+    {
+     "name": "Draw 230",
+     "x": 0.229,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 231",
+     "x": 0.13,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 232",
+     "x": 0.269,
+     "y": 0.593,
+     "label": false
+    },
+    {
+     "name": "Draw 233",
+     "x": 0.159,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 234",
+     "x": 0.094,
+     "y": 0.655,
+     "label": false
+    },
+    {
+     "name": "Draw 235",
+     "x": 0.289,
+     "y": 0.528,
+     "label": false
+    },
+    {
+     "name": "Draw 236",
+     "x": 0.443,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 237",
+     "x": 0.443,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 238",
+     "x": 0.286,
+     "y": 0.632,
+     "label": false
+    },
+    {
+     "name": "Draw 239",
+     "x": 0.214,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 240",
+     "x": 0.223,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 241",
+     "x": 0.312,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 242",
+     "x": 0.398,
+     "y": 0.599,
+     "label": false
+    },
+    {
+     "name": "Draw 243",
+     "x": 0.184,
+     "y": 0.653,
+     "label": false
+    },
+    {
+     "name": "Draw 244",
+     "x": 0.157,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 245",
+     "x": 0.149,
+     "y": 0.645,
+     "label": false
+    },
+    {
+     "name": "Draw 246",
+     "x": 0.137,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 247",
+     "x": 0.105,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 248",
+     "x": 0.027,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 249",
+     "x": 0.557,
+     "y": 0.486,
+     "label": false
+    },
+    {
+     "name": "Draw 250",
+     "x": 0.279,
+     "y": 0.644,
+     "label": false
+    },
+    {
+     "name": "Draw 251",
+     "x": 0.727,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 252",
+     "x": 0.075,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 253",
+     "x": 0.443,
+     "y": 0.614,
+     "label": false
+    },
+    {
+     "name": "Draw 254",
+     "x": 0.246,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 255",
+     "x": 0.262,
+     "y": 0.535,
+     "label": false
+    },
+    {
+     "name": "Draw 256",
+     "x": 0.077,
+     "y": 0.661,
+     "label": false
+    },
+    {
+     "name": "Draw 257",
+     "x": 0.42,
+     "y": 0.598,
+     "label": false
+    },
+    {
+     "name": "Draw 258",
+     "x": 0.415,
+     "y": 0.583,
+     "label": false
+    },
+    {
+     "name": "Draw 259",
+     "x": 0.316,
+     "y": 0.633,
+     "label": false
+    },
+    {
+     "name": "Draw 260",
+     "x": 0.443,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 261",
+     "x": 0.664,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 262",
+     "x": 0.147,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 263",
+     "x": 0.285,
+     "y": 0.611,
+     "label": false
+    },
+    {
+     "name": "Draw 264",
+     "x": 0.443,
+     "y": 0.567,
+     "label": false
+    },
+    {
+     "name": "Draw 265",
+     "x": 0.489,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 266",
+     "x": 0.143,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 267",
+     "x": 0.101,
+     "y": 0.661,
+     "label": false
+    },
+    {
+     "name": "Draw 268",
+     "x": 0.381,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 269",
+     "x": 0.443,
+     "y": 0.62,
+     "label": false
+    },
+    {
+     "name": "Draw 270",
+     "x": 0.279,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 271",
+     "x": 0.064,
+     "y": 0.653,
+     "label": false
+    },
+    {
+     "name": "Draw 272",
+     "x": 0.292,
+     "y": 0.649,
+     "label": false
+    },
+    {
+     "name": "Draw 273",
+     "x": 0.297,
+     "y": 0.598,
+     "label": false
+    },
+    {
+     "name": "Draw 274",
+     "x": 0.557,
+     "y": 0.574,
+     "label": false
+    },
+    {
+     "name": "Draw 275",
+     "x": 0.455,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 276",
+     "x": 0.475,
+     "y": 0.616,
+     "label": false
+    },
+    {
+     "name": "Draw 277",
+     "x": 0.477,
+     "y": 0.542,
+     "label": false
+    },
+    {
+     "name": "Draw 278",
+     "x": 0.1,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 279",
+     "x": 0.465,
+     "y": 0.602,
+     "label": false
+    },
+    {
+     "name": "Draw 280",
+     "x": 0.131,
+     "y": 0.645,
+     "label": false
+    },
+    {
+     "name": "Draw 281",
+     "x": 0.155,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 282",
+     "x": 0.082,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 283",
+     "x": 0.065,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 284",
+     "x": 0.279,
+     "y": 0.647,
+     "label": false
+    },
+    {
+     "name": "Draw 285",
+     "x": 0.485,
+     "y": 0.623,
+     "label": false
+    },
+    {
+     "name": "Draw 286",
+     "x": 0.468,
+     "y": 0.623,
+     "label": false
+    },
+    {
+     "name": "Draw 287",
+     "x": 0.381,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 288",
+     "x": 0.159,
+     "y": 0.649,
+     "label": false
+    },
+    {
+     "name": "Draw 289",
+     "x": 0.284,
+     "y": 0.628,
+     "label": false
+    },
+    {
+     "name": "Draw 290",
+     "x": 0.073,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 291",
+     "x": 0.238,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 292",
+     "x": 0.443,
+     "y": 0.62,
+     "label": false
+    },
+    {
+     "name": "Draw 293",
+     "x": 0.443,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 294",
+     "x": 0.08,
+     "y": 0.659,
+     "label": false
+    },
+    {
+     "name": "Draw 295",
+     "x": 0.224,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 296",
+     "x": 0.227,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 297",
+     "x": 0.353,
+     "y": 0.588,
+     "label": false
+    },
+    {
+     "name": "Draw 298",
+     "x": 0.477,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 299",
+     "x": 0.509,
+     "y": 0.599,
+     "label": false
+    },
+    {
+     "name": "Draw 300",
+     "x": 0.261,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 301",
+     "x": 0.086,
+     "y": 0.659,
+     "label": false
+    },
+    {
+     "name": "Draw 302",
+     "x": 0.223,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 303",
+     "x": 0.036,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 304",
+     "x": 0.462,
+     "y": 0.539,
+     "label": false
+    },
+    {
+     "name": "Draw 305",
+     "x": 0.162,
+     "y": 0.638,
+     "label": false
+    },
+    {
+     "name": "Draw 306",
+     "x": 0.341,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 307",
+     "x": 0.156,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 308",
+     "x": 0.215,
+     "y": 0.579,
+     "label": false
+    },
+    {
+     "name": "Draw 309",
+     "x": 0.356,
+     "y": 0.641,
+     "label": false
+    },
+    {
+     "name": "Draw 310",
+     "x": 0.08,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 311",
+     "x": 0.318,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 312",
+     "x": 0.159,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 313",
+     "x": 0.222,
+     "y": 0.62,
+     "label": false
+    },
+    {
+     "name": "Draw 314",
+     "x": 0.443,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 315",
+     "x": 0.338,
+     "y": 0.596,
+     "label": false
+    },
+    {
+     "name": "Draw 316",
+     "x": 0.257,
+     "y": 0.561,
+     "label": false
+    },
+    {
+     "name": "Draw 317",
+     "x": 0.175,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 318",
+     "x": 0.148,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 319",
+     "x": 0.265,
+     "y": 0.624,
+     "label": false
+    },
+    {
+     "name": "Draw 320",
+     "x": 0.27,
+     "y": 0.561,
+     "label": false
+    },
+    {
+     "name": "Draw 321",
+     "x": 0.144,
+     "y": 0.656,
+     "label": false
+    },
+    {
+     "name": "Draw 322",
+     "x": 0.121,
+     "y": 0.655,
+     "label": false
+    },
+    {
+     "name": "Draw 323",
+     "x": 0.078,
+     "y": 0.661,
+     "label": false
+    },
+    {
+     "name": "Draw 324",
+     "x": 0.384,
+     "y": 0.611,
+     "label": false
+    },
+    {
+     "name": "Draw 325",
+     "x": 0.333,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 326",
+     "x": 0.105,
+     "y": 0.656,
+     "label": false
+    },
+    {
+     "name": "Draw 327",
+     "x": 0.557,
+     "y": 0.571,
+     "label": false
+    },
+    {
+     "name": "Draw 328",
+     "x": 0.198,
+     "y": 0.625,
+     "label": false
+    },
+    {
+     "name": "Draw 329",
+     "x": 0.349,
+     "y": 0.553,
+     "label": false
+    },
+    {
+     "name": "Draw 330",
+     "x": 0.283,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 331",
+     "x": 0.284,
+     "y": 0.605,
+     "label": false
+    },
+    {
+     "name": "Draw 332",
+     "x": 0.167,
+     "y": 0.639,
+     "label": false
+    },
+    {
+     "name": "Draw 333",
+     "x": 0.349,
+     "y": 0.605,
+     "label": false
+    },
+    {
+     "name": "Draw 334",
+     "x": 0.153,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 335",
+     "x": 0.443,
+     "y": 0.608,
+     "label": false
+    },
+    {
+     "name": "Draw 336",
+     "x": 0.631,
+     "y": 0.57,
+     "label": false
+    },
+    {
+     "name": "Draw 337",
+     "x": 0.331,
+     "y": 0.625,
+     "label": false
+    },
+    {
+     "name": "Draw 338",
+     "x": 0.192,
+     "y": 0.601,
+     "label": false
+    },
+    {
+     "name": "Draw 339",
+     "x": 0.153,
+     "y": 0.649,
+     "label": false
+    },
+    {
+     "name": "Draw 340",
+     "x": 0.1,
+     "y": 0.656,
+     "label": false
+    },
+    {
+     "name": "Draw 341",
+     "x": 0.545,
+     "y": 0.583,
+     "label": false
+    },
+    {
+     "name": "Draw 342",
+     "x": 0.033,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 343",
+     "x": 0.116,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 344",
+     "x": 0.462,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 345",
+     "x": 0.443,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 346",
+     "x": 0.134,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 347",
+     "x": 0.271,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 348",
+     "x": 0.523,
+     "y": 0.584,
+     "label": false
+    },
+    {
+     "name": "Draw 349",
+     "x": 0.035,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 350",
+     "x": 0.217,
+     "y": 0.646,
+     "label": false
+    },
+    {
+     "name": "Draw 351",
+     "x": 0.268,
+     "y": 0.558,
+     "label": false
+    },
+    {
+     "name": "Draw 352",
+     "x": 0.665,
+     "y": 0.543,
+     "label": false
+    },
+    {
+     "name": "Draw 353",
+     "x": 0.214,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 354",
+     "x": 0.128,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 355",
+     "x": 0.143,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 356",
+     "x": 0.619,
+     "y": 0.571,
+     "label": false
+    },
+    {
+     "name": "Draw 357",
+     "x": 0.224,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 358",
+     "x": 0.045,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 359",
+     "x": 0.185,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 360",
+     "x": 0.205,
+     "y": 0.639,
+     "label": false
+    },
+    {
+     "name": "Draw 361",
+     "x": 0.118,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 362",
+     "x": 0.202,
+     "y": 0.625,
+     "label": false
+    },
+    {
+     "name": "Draw 363",
+     "x": 0.332,
+     "y": 0.623,
+     "label": false
+    },
+    {
+     "name": "Draw 364",
+     "x": 0.169,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 365",
+     "x": 0.317,
+     "y": 0.584,
+     "label": false
+    },
+    {
+     "name": "Draw 366",
+     "x": 0.01,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 367",
+     "x": 0.226,
+     "y": 0.626,
+     "label": false
+    },
+    {
+     "name": "Draw 368",
+     "x": 0.284,
+     "y": 0.61,
+     "label": false
+    },
+    {
+     "name": "Draw 369",
+     "x": 0.165,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 370",
+     "x": 0.217,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 371",
+     "x": 0.273,
+     "y": 0.593,
+     "label": false
+    },
+    {
+     "name": "Draw 372",
+     "x": 0.295,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 373",
+     "x": 0.419,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 374",
+     "x": 0.083,
+     "y": 0.655,
+     "label": false
+    },
+    {
+     "name": "Draw 375",
+     "x": 0.727,
+     "y": 0.602,
+     "label": false
+    },
+    {
+     "name": "Draw 376",
+     "x": 0.081,
+     "y": 0.656,
+     "label": false
+    },
+    {
+     "name": "Draw 377",
+     "x": 0.15,
+     "y": 0.648,
+     "label": false
+    },
+    {
+     "name": "Draw 378",
+     "x": 0.213,
+     "y": 0.638,
+     "label": false
+    },
+    {
+     "name": "Draw 379",
+     "x": 0.247,
+     "y": 0.583,
+     "label": false
+    },
+    {
+     "name": "Draw 380",
+     "x": 0.374,
+     "y": 0.586,
+     "label": false
+    },
+    {
+     "name": "Draw 381",
+     "x": 0.318,
+     "y": 0.626,
+     "label": false
+    },
+    {
+     "name": "Draw 382",
+     "x": 0.124,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 383",
+     "x": 0.427,
+     "y": 0.619,
+     "label": false
+    },
+    {
+     "name": "Draw 384",
+     "x": 0.284,
+     "y": 0.638,
+     "label": false
+    },
+    {
+     "name": "Draw 385",
+     "x": 0.392,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 386",
+     "x": 0.304,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 387",
+     "x": 0.192,
+     "y": 0.619,
+     "label": false
+    },
+    {
+     "name": "Draw 388",
+     "x": 0.181,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 389",
+     "x": 0.305,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 390",
+     "x": 0.443,
+     "y": 0.619,
+     "label": false
+    },
+    {
+     "name": "Draw 391",
+     "x": 0.451,
+     "y": 0.594,
+     "label": false
+    },
+    {
+     "name": "Draw 392",
+     "x": 0.203,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 393",
+     "x": 0.238,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 394",
+     "x": 0.205,
+     "y": 0.655,
+     "label": false
+    },
+    {
+     "name": "Draw 395",
+     "x": 0.331,
+     "y": 0.507,
+     "label": false
+    },
+    {
+     "name": "Draw 396",
+     "x": 0.383,
+     "y": 0.611,
+     "label": false
+    },
+    {
+     "name": "Draw 397",
+     "x": 0.449,
+     "y": 0.591,
+     "label": false
+    },
+    {
+     "name": "Draw 398",
+     "x": 0.189,
+     "y": 0.639,
+     "label": false
+    },
+    {
+     "name": "Draw 399",
+     "x": 0.219,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 400",
+     "x": 0.165,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 401",
+     "x": 0.219,
+     "y": 0.651,
+     "label": false
+    },
+    {
+     "name": "Draw 402",
+     "x": 0.443,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 403",
+     "x": 0.083,
+     "y": 0.658,
+     "label": false
+    },
+    {
+     "name": "Draw 404",
+     "x": 0.216,
+     "y": 0.626,
+     "label": false
+    },
+    {
+     "name": "Draw 405",
+     "x": 0.052,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 406",
+     "x": 0.262,
+     "y": 0.613,
+     "label": false
+    },
+    {
+     "name": "Draw 407",
+     "x": 0.179,
+     "y": 0.64,
+     "label": false
+    },
+    {
+     "name": "Draw 408",
+     "x": 0.302,
+     "y": 0.643,
+     "label": false
+    },
+    {
+     "name": "Draw 409",
+     "x": 0.41,
+     "y": 0.597,
+     "label": false
+    },
+    {
+     "name": "Draw 410",
+     "x": 0.443,
+     "y": 0.627,
+     "label": false
+    },
+    {
+     "name": "Draw 411",
+     "x": 0.569,
+     "y": 0.605,
+     "label": false
+    },
+    {
+     "name": "Draw 412",
+     "x": 0.214,
+     "y": 0.609,
+     "label": false
+    },
+    {
+     "name": "Draw 413",
+     "x": 0.121,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 414",
+     "x": 0.557,
+     "y": 0.552,
+     "label": false
+    },
+    {
+     "name": "Draw 415",
+     "x": 0.336,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 416",
+     "x": 0.133,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 417",
+     "x": 0.455,
+     "y": 0.586,
+     "label": false
+    },
+    {
+     "name": "Draw 418",
+     "x": 0.686,
+     "y": 0.616,
+     "label": false
+    },
+    {
+     "name": "Draw 419",
+     "x": 0.443,
+     "y": 0.593,
+     "label": false
+    },
+    {
+     "name": "Draw 420",
+     "x": 0.279,
+     "y": 0.642,
+     "label": false
+    },
+    {
+     "name": "Draw 421",
+     "x": 0.489,
+     "y": 0.638,
+     "label": false
+    },
+    {
+     "name": "Draw 422",
+     "x": 0.46,
+     "y": 0.581,
+     "label": false
+    },
+    {
+     "name": "Draw 423",
+     "x": 0.32,
+     "y": 0.631,
+     "label": false
+    },
+    {
+     "name": "Draw 424",
+     "x": 0.398,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 425",
+     "x": 0.337,
+     "y": 0.594,
+     "label": false
+    },
+    {
+     "name": "Draw 426",
+     "x": 0.443,
+     "y": 0.628,
+     "label": false
+    },
+    {
+     "name": "Draw 427",
+     "x": 0.609,
+     "y": 0.613,
+     "label": false
+    },
+    {
+     "name": "Draw 428",
+     "x": 0.448,
+     "y": 0.576,
+     "label": false
+    },
+    {
+     "name": "Draw 429",
+     "x": 0.461,
+     "y": 0.581,
+     "label": false
+    },
+    {
+     "name": "Draw 430",
+     "x": 0.445,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 431",
+     "x": 0.443,
+     "y": 0.623,
+     "label": false
+    },
+    {
+     "name": "Draw 432",
+     "x": 0.05,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 433",
+     "x": 0.061,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 434",
+     "x": 0.443,
+     "y": 0.626,
+     "label": false
+    },
+    {
+     "name": "Draw 435",
+     "x": 0.529,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 436",
+     "x": 0.366,
+     "y": 0.616,
+     "label": false
+    },
+    {
+     "name": "Draw 437",
+     "x": 0.171,
+     "y": 0.655,
+     "label": false
+    },
+    {
+     "name": "Draw 438",
+     "x": 0.142,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 439",
+     "x": 0.443,
+     "y": 0.624,
+     "label": false
+    },
+    {
+     "name": "Draw 440",
+     "x": 0.35,
+     "y": 0.62,
+     "label": false
+    },
+    {
+     "name": "Draw 441",
+     "x": 0.217,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 442",
+     "x": 0.081,
+     "y": 0.657,
+     "label": false
+    },
+    {
+     "name": "Draw 443",
+     "x": 0.249,
+     "y": 0.606,
+     "label": false
+    },
+    {
+     "name": "Draw 444",
+     "x": 0.203,
+     "y": 0.612,
+     "label": false
+    },
+    {
+     "name": "Draw 445",
+     "x": 0.2,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 446",
+     "x": 0.206,
+     "y": 0.653,
+     "label": false
+    },
+    {
+     "name": "Draw 447",
+     "x": 0.454,
+     "y": 0.555,
+     "label": false
+    },
+    {
+     "name": "Draw 448",
+     "x": 0.504,
+     "y": 0.599,
+     "label": false
+    },
+    {
+     "name": "Draw 449",
+     "x": 0.234,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 450",
+     "x": 0.492,
+     "y": 0.637,
+     "label": false
+    },
+    {
+     "name": "Draw 451",
+     "x": 0.246,
+     "y": 0.6,
+     "label": false
+    },
+    {
+     "name": "Draw 452",
+     "x": 0.271,
+     "y": 0.546,
+     "label": false
+    },
+    {
+     "name": "Draw 453",
+     "x": 0.447,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 454",
+     "x": 0.361,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 455",
+     "x": 0.343,
+     "y": 0.598,
+     "label": false
+    },
+    {
+     "name": "Draw 456",
+     "x": 0.195,
+     "y": 0.632,
+     "label": false
+    },
+    {
+     "name": "Draw 457",
+     "x": 0.47,
+     "y": 0.583,
+     "label": false
+    },
+    {
+     "name": "Draw 458",
+     "x": 0.125,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 459",
+     "x": 0.341,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 460",
+     "x": 0.443,
+     "y": 0.574,
+     "label": false
+    },
+    {
+     "name": "Draw 461",
+     "x": 0.443,
+     "y": 0.617,
+     "label": false
+    },
+    {
+     "name": "Draw 462",
+     "x": 0.519,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 463",
+     "x": 0.727,
+     "y": 0.622,
+     "label": false
+    },
+    {
+     "name": "Draw 464",
+     "x": 0.206,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 465",
+     "x": 0.222,
+     "y": 0.645,
+     "label": false
+    },
+    {
+     "name": "Draw 466",
+     "x": 0.106,
+     "y": 0.66,
+     "label": false
+    },
+    {
+     "name": "Draw 467",
+     "x": 0.557,
+     "y": 0.553,
+     "label": false
+    },
+    {
+     "name": "Draw 468",
+     "x": 0.443,
+     "y": 0.579,
+     "label": false
+    },
+    {
+     "name": "Draw 469",
+     "x": 0.443,
+     "y": 0.532,
+     "label": false
+    },
+    {
+     "name": "Draw 470",
+     "x": 0.18,
+     "y": 0.602,
+     "label": false
+    },
+    {
+     "name": "Draw 471",
+     "x": 0.172,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 472",
+     "x": 0.387,
+     "y": 0.607,
+     "label": false
+    },
+    {
+     "name": "Draw 473",
+     "x": 0.02,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 474",
+     "x": 0.727,
+     "y": 0.55,
+     "label": false
+    },
+    {
+     "name": "Draw 475",
+     "x": 0.052,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 476",
+     "x": 0.161,
+     "y": 0.636,
+     "label": false
+    },
+    {
+     "name": "Draw 477",
+     "x": 0.046,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Draw 478",
+     "x": 0.488,
+     "y": 0.633,
+     "label": false
+    },
+    {
+     "name": "Draw 479",
+     "x": 0.365,
+     "y": 0.634,
+     "label": false
+    },
+    {
+     "name": "Draw 480",
+     "x": 0.202,
+     "y": 0.63,
+     "label": false
+    },
+    {
+     "name": "Draw 481",
+     "x": 0.191,
+     "y": 0.646,
+     "label": false
+    },
+    {
+     "name": "Draw 482",
+     "x": 0.084,
+     "y": 0.652,
+     "label": false
+    },
+    {
+     "name": "Draw 483",
+     "x": 0.257,
+     "y": 0.641,
+     "label": false
+    },
+    {
+     "name": "Draw 484",
+     "x": 0.727,
+     "y": 0.595,
+     "label": false
+    },
+    {
+     "name": "Draw 485",
+     "x": 0.326,
+     "y": 0.629,
+     "label": false
+    },
+    {
+     "name": "Draw 486",
+     "x": 0.14,
+     "y": 0.654,
+     "label": false
+    },
+    {
+     "name": "Draw 487",
+     "x": 0.073,
+     "y": 0.662,
+     "label": false
+    },
+    {
+     "name": "Draw 488",
+     "x": 0.273,
+     "y": 0.599,
+     "label": false
+    },
+    {
+     "name": "Draw 489",
+     "x": 0.057,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 490",
+     "x": 0.201,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 491",
+     "x": 0.254,
+     "y": 0.6,
+     "label": false
+    },
+    {
+     "name": "Draw 492",
+     "x": 0.05,
+     "y": 0.664,
+     "label": false
+    },
+    {
+     "name": "Draw 493",
+     "x": 0.486,
+     "y": 0.621,
+     "label": false
+    },
+    {
+     "name": "Draw 494",
+     "x": 0.506,
+     "y": 0.568,
+     "label": false
+    },
+    {
+     "name": "Draw 495",
+     "x": 0.205,
+     "y": 0.65,
+     "label": false
+    },
+    {
+     "name": "Draw 496",
+     "x": 0.137,
+     "y": 0.635,
+     "label": false
+    },
+    {
+     "name": "Draw 497",
+     "x": 0.43,
+     "y": 0.613,
+     "label": false
+    },
+    {
+     "name": "Draw 498",
+     "x": 0.377,
+     "y": 0.594,
+     "label": false
+    },
+    {
+     "name": "Draw 499",
+     "x": 0.283,
+     "y": 0.616,
+     "label": false
+    },
+    {
+     "name": "Draw 500",
+     "x": 0.029,
+     "y": 0.663,
+     "label": false
+    },
+    {
+     "name": "Equal weights",
+     "x": 0.5,
+     "y": 0.539
+    }
+   ],
+   "title": "Maximum Sharpe portfolios of 500 resampled histories of six Vanguard funds",
+   "subtitle": "Share of the portfolio different from the estimate, and Sharpe ratio on the estimates of June 1986 to December 2025",
+   "xname": "Share of the portfolio moved",
+   "yname": "Sharpe ratio on the estimates",
+   "xformat": "percent",
+   "yformat": "ratio",
+   "source": "Vanguard fund prices with dividends via Yahoo Finance, Treasury bill rate from the Kenneth French Data Library; data to 31 December 2025",
+   "note": [
+    "Each draw takes 475 months with replacement from the funds' monthly returns, estimates the expected returns and covariance from them and finds the long-only maximum Sharpe portfolio (Michaud's resampling with the bootstrap). The Sharpe ratio of every draw's portfolio is then measured with the estimates of the real history, so the estimate itself has the highest one.",
+    "The share moved is half the sum of the absolute differences in weight with the estimated portfolio: the part of the money that would change hands. The two orange points are the estimated portfolio and equal weights."
+   ]
+  },
+  "msi-errors": {
+   "type": "bar",
+   "format": "percent",
+   "title": "Share of the maximum Sharpe portfolio of six Vanguard funds moved by an error of one standard error in one fund's input",
+   "subtitle": "Average of an error up and down, estimates of June 1986 to December 2025",
+   "x": [
+    "US large caps",
+    "US small caps",
+    "International shares",
+    "Long Treasuries",
+    "Long corporate bonds",
+    "High yield bonds"
+   ],
+   "series": [
+    {
+     "name": "Expected return",
+     "data": [
+      0.249,
+      0.039,
+      0.033,
+      0.231,
+      0.285,
+      0.345
+     ]
+    },
+    {
+     "name": "Volatility",
+     "data": [
+      0.032,
+      0.0,
+      0.0,
+      0.015,
+      0.0,
+      0.043
+     ]
+    }
+   ],
+   "source": "Vanguard fund prices with dividends via Yahoo Finance, Treasury bill rate from the Kenneth French Data Library; data to 31 December 2025",
+   "note": [
+    "One standard error is how far the estimate could easily be off by chance: for an expected return the volatility over the square root of the number of years (1.1% to 3.2% a year here), for a volatility about the volatility over the square root of twice the number of months (0.2% to 0.6%). The correlations stay as estimated.",
+    "Each bar is the average share of the portfolio that moved when that one input was one standard error higher and when it was one standard error lower."
+   ]
+  },
+  "msi-rolling": {
+   "type": "tabs",
+   "title": "Weights of the maximum Sharpe and minimum variance portfolios of six Vanguard funds, set each December",
+   "source": "Vanguard fund prices with dividends via Yahoo Finance, Treasury bill rate from the Kenneth French Data Library; data to 31 December 2025",
+   "note": [
+    "Each December the weights come from the 60 months up to and including that month, long only and fully invested.",
+    "From one December to the next the maximum Sharpe portfolio moved 33% of its money on average and the minimum variance portfolio 12%, measured as half the sum of the absolute changes in the weights it was set to."
+   ],
+   "tabs": [
+    {
+     "label": "Maximum Sharpe",
+     "type": "bar",
+     "stack": true,
+     "format": "percent",
+     "max": 1,
+     "subtitle": "Maximum Sharpe weights from the five years before, December 1991 to December 2025",
+     "x": [
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "US large caps",
+       "data": [
+        0.3,
+        0.106,
+        0.0,
+        0.0,
+        0.03,
+        0.145,
+        0.229,
+        0.757,
+        0.647,
+        0.687,
+        0.255,
+        0.038,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.48,
+        0.544,
+        0.376,
+        0.681,
+        0.28,
+        0.185,
+        0.053,
+        0.36,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ]
+      },
+      {
+       "name": "US small caps",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.056,
+        0.062,
+        0.022,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.029,
+        0.219,
+        0.134,
+        0.168,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.0,
+        0.0,
+        0.042,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "International shares",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.224,
+        0.612,
+        0.049,
+        0.206,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.285,
+        0.166,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Long Treasuries",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.243,
+        0.174,
+        0.313,
+        0.735,
+        0.933,
+        0.305,
+        0.476,
+        0.0,
+        0.298,
+        0.213,
+        0.951,
+        0.596,
+        0.479,
+        0.579,
+        0.473,
+        0.23,
+        0.507,
+        0.456,
+        0.174,
+        0.265,
+        0.316,
+        0.187,
+        0.44,
+        0.474,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Long corporate bonds",
+       "data": [
+        0.7,
+        0.802,
+        0.82,
+        0.324,
+        0.028,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.476,
+        0.286,
+        0.593,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "High yield bonds",
+       "data": [
+        0.0,
+        0.092,
+        0.18,
+        0.676,
+        0.886,
+        0.794,
+        0.75,
+        0.0,
+        0.179,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.104,
+        0.239,
+        0.478,
+        0.175,
+        0.0,
+        0.198,
+        0.496,
+        0.421,
+        0.527,
+        0.728,
+        0.013,
+        0.0,
+        0.449,
+        0.054,
+        0.404,
+        0.628,
+        0.222,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Minimum variance",
+     "type": "bar",
+     "stack": true,
+     "format": "percent",
+     "max": 1,
+     "subtitle": "Minimum variance weights from the five years before, December 1991 to December 2025",
+     "x": [
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "US large caps",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.032,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.046,
+        0.025,
+        0.029,
+        0.044,
+        0.0,
+        0.032,
+        0.323,
+        0.0,
+        0.031,
+        0.05,
+        0.055,
+        0.023,
+        0.104,
+        0.0,
+        0.022,
+        0.004,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "US small caps",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "International shares",
+       "data": [
+        0.049,
+        0.029,
+        0.0,
+        0.0,
+        0.024,
+        0.018,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.015,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Long Treasuries",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.124,
+        0.12,
+        0.284,
+        0.403,
+        0.463,
+        0.336,
+        0.331,
+        0.286,
+        0.166,
+        0.15,
+        0.596,
+        0.533,
+        0.517,
+        0.487,
+        0.463,
+        0.324,
+        0.294,
+        0.204,
+        0.146,
+        0.13,
+        0.161,
+        0.17,
+        0.306,
+        0.292,
+        0.257,
+        0.164,
+        0.133,
+        0.0
+       ]
+      },
+      {
+       "name": "Long corporate bonds",
+       "data": [
+        0.588,
+        0.53,
+        0.583,
+        0.573,
+        0.237,
+        0.028,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "High yield bonds",
+       "data": [
+        0.363,
+        0.441,
+        0.417,
+        0.427,
+        0.739,
+        0.921,
+        1.0,
+        0.876,
+        0.88,
+        0.716,
+        0.597,
+        0.476,
+        0.639,
+        0.64,
+        0.67,
+        0.834,
+        0.817,
+        0.082,
+        0.467,
+        0.452,
+        0.463,
+        0.482,
+        0.654,
+        0.602,
+        0.796,
+        0.832,
+        0.866,
+        0.839,
+        0.83,
+        0.694,
+        0.708,
+        0.743,
+        0.836,
+        0.867,
+        1.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "msi-century": {
+   "type": "tabs",
+   "title": "Weights of the maximum Sharpe portfolio of six US size and value portfolios, as estimated and with one expected return moved by one percentage point",
+   "subtitle": "Long only, estimated on monthly returns from July 1926 to December 2025",
+   "source": "Kenneth French Data Library, six portfolios formed on size and book-to-market; data to 31 December 2025",
+   "note": [
+    "Kenneth French's six value-weighted portfolios split US shares into small and large at the NYSE median market value and into growth, neutral and value at the 30th and 70th percentiles of book-to-market. Expected returns are the average monthly returns above the Treasury bill rate times 12.",
+    "With almost a century of data the standard error of the expected returns was still 1.8% to 2.8% a year."
+   ],
+   "tabs": [
+    {
+     "label": "One point higher",
+     "type": "hbar",
+     "stack": true,
+     "format": "percent",
+     "x": [
+      "As estimated",
+      "Small growth +1 point",
+      "Small neutral +1 point",
+      "Small value +1 point",
+      "Large growth +1 point",
+      "Large neutral +1 point",
+      "Large value +1 point"
+     ],
+     "series": [
+      {
+       "name": "Small growth",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Small neutral",
+       "data": [
+        0.0,
+        0.0,
+        0.899,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Small value",
+       "data": [
+        0.578,
+        0.578,
+        0.0,
+        0.745,
+        0.346,
+        0.508,
+        0.312
+       ]
+      },
+      {
+       "name": "Large growth",
+       "data": [
+        0.422,
+        0.422,
+        0.101,
+        0.255,
+        0.654,
+        0.309,
+        0.266
+       ]
+      },
+      {
+       "name": "Large neutral",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.183,
+        0.0
+       ]
+      },
+      {
+       "name": "Large value",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.422
+       ]
+      }
+     ]
+    },
+    {
+     "label": "One point lower",
+     "type": "hbar",
+     "stack": true,
+     "format": "percent",
+     "x": [
+      "As estimated",
+      "Small growth -1 point",
+      "Small neutral -1 point",
+      "Small value -1 point",
+      "Large growth -1 point",
+      "Large neutral -1 point",
+      "Large value -1 point"
+     ],
+     "series": [
+      {
+       "name": "Small growth",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Small neutral",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.488,
+        0.145,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Small value",
+       "data": [
+        0.578,
+        0.578,
+        0.578,
+        0.0,
+        0.756,
+        0.578,
+        0.578
+       ]
+      },
+      {
+       "name": "Large growth",
+       "data": [
+        0.422,
+        0.422,
+        0.422,
+        0.328,
+        0.022,
+        0.422,
+        0.422
+       ]
+      },
+      {
+       "name": "Large neutral",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Large value",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.184,
+        0.077,
+        0.0,
+        0.0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
