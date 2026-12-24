@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of December 2025, a mean-variance optimiser fed the average returns of 49 US industries over the ten years before put three quarters of the money in chips, a fifth in precious metals and the rest in coal. The market held 28 of those industries at more than half a percent each, with software and chips the largest at about a fifth each.
+At the end of December 2025, I gave a mean-variance optimiser the average returns of 49 US industries over the ten years before. It put three quarters of the money in chips, a fifth in precious metals and the rest in coal. The market held 28 of those industries at more than half a percent each, with software and chips the largest at about a fifth each.
 
 Fischer Black and Robert Litterman proposed to start somewhere else: from the returns at which the market's own weights are already the best mix, and only then to add the investor's views. Does that starting point hold up? As a forecast it did. The returns implied by market weights missed each industry's next ten years by about 5.5 percentage points a year, against 7.5 for the ten-year averages. But the model is only as good as its views, and with the averages as views the portfolio again crowded into a few industries and trailed the market after costs. Holding the market is the textbook default, and spreading money over many industries lowers risk. Nothing here goes against either. What I test is the model's starting point, and what happens when the views are simply past returns. I use Kenneth French's 49 US industry portfolios and their market values from 1926 to 2025.
 
 ## Ten Years of Averages Picked Three Industries
 
-Harry Markowitz showed in [Portfolio Selection](https://doi.org/10.2307/2975974){:target="_blank"} (1952) that the best mix of assets depends on their expected returns and on how they move together. Black and Litterman, then at Goldman Sachs, described the trouble with that in practice in [Global Portfolio Optimization](https://doi.org/10.2469/faj.v48.n5.28){:target="_blank"} (1992): fed with historical average returns, an optimiser gives extreme portfolios that few investors would want to hold.
+Harry Markowitz showed in [Portfolio Selection](https://doi.org/10.2307/2975974){:target="_blank"} (1952) that the best mix of assets depends on their expected returns and on how they move together. Black and Litterman, then at Goldman Sachs, wrote in [Global Portfolio Optimization](https://doi.org/10.2469/faj.v48.n5.28){:target="_blank"} (1992) that asset allocation models "tend to result in portfolios that are badly behaved". Their answer was to use the returns of the market's equilibrium as "neutral starting points".
 
-My optimiser takes the mean-variance portfolio that trades expected return against risk at a fixed rate, with a risk aversion of 2.5, a common value for the world market in work on the Black-Litterman model. No weight may go below zero, and the inputs are the monthly returns above Treasury bills of the ten years before.
+My optimiser takes the mean-variance portfolio that trades expected return against risk at a fixed rate, with a risk aversion of 2.5. No weight may go below zero, and the inputs are the monthly returns above Treasury bills of the ten years before.
 
 At the end of 2025 the optimiser and the market had almost nothing in common:
 
@@ -71,7 +71,7 @@ The averages are correct numbers for the decade they cover. But ten years is sho
 
 ## The Market's Own Forecast Is Far Narrower
 
-Their answer was to turn the optimiser around. Instead of asking which weights the expected returns lead to, ask which expected returns would make the market's weights the best mix. Those implied returns depend on how much each industry moves with the market as a whole: an industry that swings with it earns a higher return in this reckoning, and one that moves on its own a lower one. Guangliang He and Litterman later set out the reasoning in "The Intuition Behind Black-Litterman Model Portfolios" (1999).
+That means turning the optimiser around. Instead of asking which weights the expected returns lead to, ask which expected returns would make the market's weights the best mix. Those implied returns depend on how much each industry moves with the market as a whole: an industry that swings with it earns a higher return in this reckoning, and one that moves on its own a lower one.
 
 The market's implied returns were far closer together than the averages:
 
@@ -111,7 +111,7 @@ Fed back into the same optimiser, these implied returns give exactly the market 
 
 A starting point is only useful if it is closer to what happens next. Each December from 1940 to 2015, I took both forecasts for every industry, its ten-year average and its implied return, and compared them with the industry's average return over the following ten years.
 
-In almost every decade the implied returns came closer:
+In most years the implied returns came closer:
 
 {% capture code_forecast %}
 ```python
@@ -151,7 +151,7 @@ Neither forecast could say which industries would do best. The implied returns r
 
 ## Views From History Gave Back the Gain
 
-The second half of the model adds views. Black-Litterman blends each view with the implied return, weighted by how sure the investor is, and then optimises as before. Here the views are the same ten-year averages, at the model's default confidence. Using past returns as views is common in practice, and it is what I test here. A manager with real information is a different case.
+The second half of the model adds views. Black-Litterman blends each view with the implied return, weighted by how sure the investor is, and then optimises as before. Here the views are the same ten-year averages, at the model's default confidence. So this tests views taken from past returns. A manager with real information is a different case.
 
 I set three portfolios every December from 1989 to 2024 and held each for the next year: the market, the optimiser on the averages, and Black-Litterman with the averages as views. Every trade cost 0.5% of the amount traded.
 
@@ -210,7 +210,7 @@ for first, last in ((1989, 2024), (1940, 1988)):
 
 **With the averages as views, Black-Litterman earned 8.7% a year after costs from 1990 to 2025, against 9.7% for the plain optimiser and 11.1% for the market.** A dollar in the market grew to about $44, against $20 in the Black-Litterman portfolio. Both optimised portfolios swung more than the market as well, because they held about three to five industries at a time, and they moved about a third of their money every year.
 
-This is what the textbook expects. A portfolio of a few industries carries risk that spreading the money would have removed, and that risk is not paid for. The second tab, from 1941 to 1989, shows the same order: the market earned about 12% a year and both optimisers less than 9%.
+This is what the textbook expects. A portfolio of a few industries carries risk that spreading the money would have removed, and that risk is not paid for. The second tab, from 1941 to 1989, puts the market first again at about 12% a year, with both optimisers below 9%. In that period Black-Litterman finished a little ahead of the plain optimiser.
 
 With views from history, Black-Litterman ended up close to the optimiser it was meant to fix.
 
@@ -247,15 +247,15 @@ for confidence in (0.05, 0.1, 0.25, 0.5, 0.75):
 {% endcapture %}
 {% include ft-chart.html id="blm-confidence" src="/assets/data/article-charts.json" label="Share of the Black-Litterman portfolio of 49 US industries away from the market weights, by confidence in the views, December 2025" code=code_confidence mcp="What are the Black-Litterman returns of Kenneth French's 49 US industry portfolios at their market weights of December 2025, with each industry's average return above Treasury bills from January 2016 to December 2025 as its view, with a view confidence of 0.05 and of 0.5?" %}
 
-**At the default confidence, about three quarters of the portfolio moved away from the market, almost as much as with the averages alone.** At 5% confidence in each view, almost half of it still moved, spread over about 16 industries instead of six. Each view is weak on its own, but they all point the same way, and the optimiser adds them up.
+**At the default confidence, about three quarters of the portfolio moved away from the market, almost as much as with the averages alone.** At 5% confidence in each view, almost half of it still moved, spread over about 16 industries instead of six. Each view is weak on its own, but the model treats the errors of the 49 views as unrelated, so together they count for far more than the one market starting point.
 
-Lower confidence helped without closing the gap. At 5%, the portfolio set each December earned 9.9% a year from 1990 to 2025 after costs, still below the market's 11.1%, and 10.4% from 1941 to 1989 against 12.2%. The trading costs are not what decides it either: before costs, Black-Litterman with the default confidence earned 9.1% a year from 1990.
+Lower confidence helped without closing the gap. At 5%, the portfolio set each December earned 9.9% a year from 1990 to 2025 after costs, still below the market's 11.1%. It also trailed the market from 1941 to 1989, and costs are not what decides it: they took about a third of a percentage point a year.
 
-The test also has limits of its own. Industries are not the asset classes Black and Litterman had in mind: their own examples were global portfolios of bonds, shares and currencies, with a few views on a handful of markets, not one on every asset. And the implied returns lean on the risk aversion. At 2.5 the market's implied return above Treasury bills was about 7% a year at the end of 2025; a different choice scales every implied return up or down.
+The test also has limits of its own. Industries are not the asset classes Black and Litterman had in mind: their paper starts from the equilibrium returns of shares, bonds and currencies across countries and adds views where the investor has them, not one on every asset. And the implied returns lean on the risk aversion. At 2.5 the market's implied return above Treasury bills was about 7% a year at the end of 2025; a different choice scales every implied return up or down.
 
 ## What This Means for a Strategic Allocation
 
-The starting point of Black-Litterman held up. On 49 US industries and 76 years of forecasts, the returns implied by market weights were closer to the next decade than the ten-year averages in about four of every five years, both before and after the paper was published. They did not predict which industries would win, and they came closer because they did not spread the industries far apart.
+The starting point of Black-Litterman held up. On 49 US industries and 76 years of forecasts, the returns implied by market weights were closer to the next decade than the ten-year averages in about four of every five years, and in almost every year after the paper was published. They did not predict which industries would win, and they came closer because they did not spread the industries far apart.
 
 The rest depends on the views, and the model cannot make them better than they are. Past averages used as views took the portfolio back to a few industries and cost more than two percentage points a year against the market from 1990 to 2025. For a professional, I would start from market weights when a model needs expected returns, and give views only where there is information the market weights don't already hold, keeping them few. Before trading, measure how much of the portfolio the views moved away from the market and ask whether that much confidence is earned. In this test, 49 weak views from past returns moved almost half of the money or more, and the portfolio trailed the market in both periods.
 
@@ -271,6 +271,6 @@ The rest depends on the views, and the model cannot make them better than they a
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads Kenneth French's portfolios and factors and calculates the Black-Litterman returns and the mean-variance weights ([Portfolio docs](/projects/financetoolkit/docs/portfolio)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
-**Further reading:** Fischer Black and Robert Litterman, [Asset Allocation: Combining Investor Views with Market Equilibrium](https://doi.org/10.3905/jfi.1991.408013){:target="_blank"} (Journal of Fixed Income, 1991). Michael Best and Robert Grauer, [On the Sensitivity of Mean-Variance-Efficient Portfolios to Changes in Asset Means](https://doi.org/10.1093/rfs/4.2.315){:target="_blank"} (Review of Financial Studies, 1991). Jay Walters, [The Black-Litterman Model in Detail](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1314585){:target="_blank"} (2014).
+**Further reading:** Richard Michaud, [The Markowitz Optimization Enigma: Is 'Optimized' Optimal?](https://doi.org/10.2469/faj.v45.n1.31){:target="_blank"} (Financial Analysts Journal, 1989). Michael Best and Robert Grauer, [On the Sensitivity of Mean-Variance-Efficient Portfolios to Changes in Asset Means](https://doi.org/10.1093/rfs/4.2.315){:target="_blank"} (Review of Financial Studies, 1991).
 
 {% include ft-charts-script.html %}
