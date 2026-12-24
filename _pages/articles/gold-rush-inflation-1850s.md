@@ -4,8 +4,8 @@ seo_title: "Gold Rush Inflation: Prices in Britain and America, 1850s"
 date: 2034-06-13 15:00:00 +0200
 last_modified_at: 2034-06-13
 permalink: /articles/gold-rush-inflation-1850s
-excerpt: "The gold of California and Australia ended 35 years of falling prices in Britain. Consumer prices settled almost a fifth higher, then stopped rising while the economy grew into the new money."
-description: "Gold rush inflation in data: after the finds in California and Australia, British consumer prices rose almost a fifth, Australia's nearly doubled and America's rose an eighth."
+excerpt: "The gold of California and Australia ended 35 years of falling prices in Britain. Consumer prices rose almost a fifth in a few years, and after that only slowly, as the economy grew into the new money."
+description: "Gold rush inflation in data: after the gold finds of 1848 and 1851, British prices rose almost a fifth, Australia's nearly doubled and America's rose an eighth."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -26,7 +26,7 @@ cover:
 
 In January 1848 a carpenter named James Marshall saw flakes of gold in the channel of a sawmill he was building for John Sutter on the American River in California. By the next year tens of thousands of people had sailed or walked there, the forty-niners. In 1851 it happened again on the other side of the world, first near Bathurst in New South Wales and within months at Ballarat and Bendigo in Victoria, where the fields were richer still. In the 1850s the world dug up more than three and a half times as much gold a year as in the 1840s.[^gold]
 
-Did all that gold raise prices in Britain and America? It did, but only once. British consumer prices had drifted down for 35 years after the Napoleonic Wars. The new gold ended that, and prices around 1860 were almost a fifth higher than around 1850, after which they stopped rising. Under the gold standard gold was the money itself, so a flood of new gold worked much like printing money, except that nobody decided how much. I follow it in the Bank of England's millennium dataset and the Global Macro Database, from 1815 to 1875.
+Did all that gold raise prices in Britain and America? It did, mostly in one step. British consumer prices had drifted down for 35 years after the Napoleonic Wars. The new gold ended that, and prices around 1860 were almost a fifth higher than around 1850. After that they rose only slowly. Under the gold standard gold was the money itself, so a flood of new gold worked much like printing money, except that nobody decided how much. I follow it in the Bank of England's millennium dataset and the Global Macro Database, from 1815 to 1875.
 
 ## Gold Flowed Into British Pockets
 
@@ -50,7 +50,7 @@ rise_1851_to_1856 = coin.loc["1856"] / coin.loc["1851"] - 1
 
 **Coin in circulation in Britain grew by three fifths between 1851 and 1856.**
 
-Many people expected that to end badly for anyone who lived on a fixed sum of gold. In 1859 the French economist Michel Chevalier wrote a book on the probable fall in the value of gold, which Richard Cobden, the free-trade campaigner, translated into English the same year.[^chevalier] He expected gold to lose much of its value against goods, so that lenders, landlords and people with a pension in pounds would lose and debtors would gain.
+Many people expected that to end badly for anyone who lived on a fixed sum of gold. In 1859 the French economist Michel Chevalier wrote a book on the probable fall in the value of gold, which Richard Cobden, the free-trade campaigner, translated into English the same year.[^chevalier] If gold lost value against goods, everyone who was owed a fixed sum in pounds, such as lenders, landlords and holders of government bonds, would lose, and debtors would gain.
 
 ## Prices Stopped Falling and Rose by Almost a Fifth
 
@@ -90,15 +90,15 @@ inflation_2025 = economics.get_inflation_rate(period="yearly")["United Kingdom"]
 
 **Consumer prices averaged almost a fifth more in 1858 to 1862 than in 1849 to 1852.**
 
-The peak came in the middle of the decade, when the Crimean War against Russia and a run of poor harvests drove up the price of grain at the same time. Prices fell back after the war and after the [Panic of 1857](/articles/panic-of-1857), but they did not return to their level of before the gold. Wholesale prices, of grain, cotton, iron and coal, rose more than a quarter. Workers felt it first: pay rose more slowly than prices, and what a wage could buy fell by about a tenth between 1852 and 1854. By 1858 it had caught up again.
+The peak came in the middle of the decade, when the Crimean War against Russia and a run of poor harvests drove up the price of grain at the same time. Prices fell back after the war and after the [Panic of 1857](/articles/panic-of-1857), but they did not return to their level of before the gold. Wholesale prices, of grain, cotton, iron and coal, rose more than a quarter. Workers felt it first. Pay rose more slowly than prices, and what a wage could buy fell by about a tenth between 1852 and 1854. By 1858 it had caught up again.
 
-The question of how much gold had lost in value led William Stanley Jevons, then a young economist in Manchester, to build one of the first price indices. He compared the average prices of a long list of goods in 1860 to 1862 with those of 1845 to 1850. "The lowest estimate of the fall that I arrive at is 9 per cent," he wrote in 1863, adding that "in my own opinion the fall is nearer 15 per cent."[^jevons] That was far less than Chevalier had feared. On the same years, consumer prices in the Bank of England's dataset rose about a tenth and wholesale prices about a fifth, so his estimate sits between the two.
+The question of how much gold had lost in value led William Stanley Jevons, then a young economist in Manchester, to build one of the first price indices. He compared the average prices of a long list of goods in 1860 to 1862 with those of 1845 to 1850. "The lowest estimate of the fall that I arrive at is 9 per cent," he wrote in 1863, adding that "in my own opinion the fall is nearer 15 per cent."[^jevons] On the same years, consumer prices in the Bank of England's dataset rose about a tenth and wholesale prices about a fifth, so his estimate sits between the two.
 
 Under gold, a rise of a fifth in a decade was a lot. In the First World War prices rose that much in a single year, and again in 1975, long after Britain left gold for good in 1931. In 2025 British consumer prices were about a hundred times their level of the late 1840s, and they rose 3.4% in that year alone.
 
 ## Australia Felt It Far More Than America
 
-The closer to the diggings, the larger the shock. In Victoria whole towns emptied as clerks, sailors and shepherds left for the goldfields, ships lay in Melbourne's bay without crews, and everything that had to be carried to the diggings cost several times its price in the city. Consumer prices in Australia and America, next to Britain, against their level of the years before the Australian finds:
+In Australia the shock was far larger. In Victoria clerks, sailors and shepherds left their work for the goldfields, the colony's population grew within a few years, and wages and the price of everything that had to be carried to the diggings rose with it. Prices in Australia went far beyond anything seen in Britain or America:
 
 {% capture code_abroad %}
 ```python
@@ -134,7 +134,7 @@ Australia's prices came down slowly once the first rush was over and more ships,
 
 ## The Economy Grew Into the New Gold
 
-Why did prices make one step up and then stop, while gold kept coming? Part of the answer is that the economy grew as fast as the gold arrived. The 1850s and 1860s were the years of the railway boom, the steamship and free trade, and every extra sale needed coins and banknotes to pay for it. Coin, output and prices in Britain, against their level of 1851:
+Why did prices make one large step and then creep up only slowly, while gold kept coming? Much of the answer is that output grew too. The 1850s and 1860s were the years of the railway boom, the steamship and free trade, and every extra sale needed coins and banknotes to pay for it. Coin grew far faster than output, and still prices hardly followed:
 
 {% capture code_money %}
 ```python
@@ -162,11 +162,11 @@ print(data.loc[["1856", "1860", "1870"]].round(0))
 
 **By 1870 Britain had more than twice the coin of 1851, and the prices of what it produced were only about a fifth higher.**
 
-Output grew by about three fifths in those years, so most of the new coin paid for more goods, and only a smaller part went into higher prices. Next to that, gold spread over far more than Britain. France used both gold and silver as money, and as gold became cheaper its people paid with gold coins and sold their silver, much of which went to India and China to pay for tea, silk and cotton. That is my reading of why the gold did not do what Chevalier expected: the data shows how much money and output grew, but not where each sovereign went.
+Output grew by about three fifths in those years, so much of the new coin paid for more goods, and a smaller part went into higher prices. The rest of the gap is a matter of where the coin ended up. Banks and households held more of it as incomes rose, and much of the new gold went on from London to other countries. That is my reading, because the data shows how much coin and output grew and can't show where each sovereign went.
 
 ## Then and Now: South African Gold Did It Again, More Slowly
 
-The next flood of gold came forty years later. After 1873 prices in Britain and America fell for more than two decades, in what was called the [Long Depression](/articles/long-deflation-1873-1896). Then gold was found on the Witwatersrand in South Africa in 1886, a new process using cyanide got far more gold out of its rock, and in 1896 prospectors struck gold in the Klondike in Canada. By 1913 the world produced more than three times as much gold a year as in 1891.[^gold] British prices after both floods, from a low year:
+The next flood of gold came forty years later. After 1873 prices in Britain and America fell for more than two decades, in what was called the [Long Depression](/articles/long-deflation-1873-1896). Then gold was found on the Witwatersrand in South Africa in 1886,[^witwatersrand] a new process using cyanide got far more gold out of its rock, and in 1896 prospectors struck gold in the Klondike in Canada. By 1913 the world produced more than three times as much gold a year as in 1891.[^gold] Prices answered again, but more gently:
 
 {% capture code_then %}
 ```python
@@ -194,15 +194,16 @@ us_1896_to_1913 = united_states.loc["1913"] / united_states.loc["1896"] - 1
 
 **From 1896 to 1913 consumer prices rose about 18% in Britain and in America.**
 
-That is about as much as after the first gold rushes, but it took 17 years where the rise of the 1850s came mostly in five. By then the world economy was much larger, and more countries had put their money on gold, so the new gold was spread over far more. In both waves prices went up in a step, and nobody decided how big it would be. That depended on how much gold was dug up and how fast trade grew to take it in. The series that tell how such a wave works out are the growth of money against the growth of real output, and the price indices of the countries that receive the money first.
+After 1851 British prices had risen about 30% in only five years. The second rise was smaller and much slower. By then the world economy was much larger, and more countries had put their money on gold, so the new gold was spread over far more. In both waves prices went up in a step, and nobody decided how big it would be. That depended on how much gold was dug up and how fast trade grew to take it in. The series that tell how such a wave works out are the growth of money against the growth of real output, and the price indices of the countries that receive the money first.
 
 [^gold]: [Canada Year Book 1939, world production of gold, from the Director of the United States Mint](https://www66.statcan.gc.ca/eng/1939/193904100338_p.%20338.pdf){:target="_blank"}
+[^witwatersrand]: [South African History Online, The discovery of gold](https://www.sahistory.org.za/article/discovery-gold-1884){:target="_blank"}
 [^chevalier]: [Michel Chevalier, On the Probable Fall in the Value of Gold, translated by Richard Cobden (Manchester, 1859)](https://archive.org/details/onprobablefallin00chev){:target="_blank"}
 [^jevons]: [W. Stanley Jevons, A Serious Fall in the Value of Gold Ascertained (1863), in Investigations in Currency and Finance](https://archive.org/details/investigationsin00jevo){:target="_blank"}
 
 ### Data and method
 
-**Source:** British consumer prices, wholesale prices, real wages, coin in circulation, real GDP and the GDP deflator come from the Bank of England's [A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"} (Thomas and Dimsdale, version 3.1), yearly. Consumer prices of Australia and the United States, and of Britain after 2016, come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen). World gold production is from the Canada Year Book of 1939.
+**Source:** British consumer prices, wholesale prices, real wages, coin in circulation, real GDP and the GDP deflator come from the Bank of England's [A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"} (Thomas and Dimsdale, version 3.1), yearly. Consumer prices of Australia and the United States, and of Britain in the comparison from 1845 to 2025, come from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen). World gold production is from the Canada Year Book of 1939.
 
 **How the series is built:** the consumer price indices follow what a household bought, mostly food in the 19th century. Wholesale prices cover goods traded in bulk. Coin in circulation is the coin held outside the Bank of England, mostly gold sovereigns. The GDP deflator is the price of everything the economy produced. The American price level is built from the Global Macro Database's yearly inflation rates.
 
