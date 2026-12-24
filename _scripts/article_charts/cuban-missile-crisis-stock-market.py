@@ -206,7 +206,7 @@ def charts() -> tuple[dict, dict]:
         markers=[{"x": "5", "label": "Removal announced, 1962"}, {"x": "7", "label": "Ceasefire, 2025"}],
         note=[
             "Day 0 is the last close before each crisis became public: 22 October 1962, hours before Kennedy's television address, and 12 June 2025, the evening before Israel's first strikes on Iran. In 1962 Khrushchev's answer came on Sunday 28 October, before day 5. In 2025 the United States struck three Iranian nuclear sites over the weekend between day 5 and day 6, and the ceasefire began on day 7.",
-            "In the week before Kennedy's address, while the crisis was still secret, the index had already fallen from 57.27 on 15 October to 54.96, about 4%.",
+            "In the week before Kennedy's address the index had already fallen from 57.27 on 15 October to 54.96, about 4%.",
 
         ],
     )
