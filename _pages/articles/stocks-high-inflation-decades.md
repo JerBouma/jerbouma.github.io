@@ -4,8 +4,8 @@ seo_title: "Stock Returns in High-Inflation Decades: 1910s, 1940s, 1970s"
 date: 2034-07-11 15:00:00 +0200
 last_modified_at: 2034-07-11
 permalink: /articles/stocks-high-inflation-decades
-excerpt: "In the three US decades with the most inflation since 1871, the 1910s, 1940s and 1970s, shares about kept pace with prices and earned nothing on top, against about 9% a year in the other decades. Each time the decade after was among the best."
-description: "How US stocks did in high-inflation decades: in the 1910s, 1940s and 1970s shares returned about 0% a year after inflation, against about 9% in other decades."
+excerpt: "In the three US decades with the most inflation since 1871, the 1910s, 1940s and 1970s, shares only kept pace with prices, while an ordinary decade earned about 9% a year on top. Each time, the decade after was among the best."
+description: "How US stocks did in high-inflation decades: in the 1910s, 1940s and 1970s shares only kept pace with prices, against about 9% a year after inflation in other decades."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A share is a claim on a business that can raise its prices, so over a long stretch it should keep up with inflation. I compared the three US decades in which prices rose fastest, and what came after them."
 key_points:
-  - "In the 1910s, 1940s and 1970s, the three US decades with the most inflation since 1871, shares returned about 0% a year after inflation on average, against about 9% in the other full decades."
-  - "Dividends kept coming in each time. What took 3 to 4 percentage points a year off the return was the price investors paid for those dividends, and in the decade after, that price recovered."
-  - "The level of inflation alone did not decide a decade: the 1980s had almost as much inflation as the 1940s and returned about 12% a year after inflation, because inflation was falling."
+  - "In the 1910s, 1940s and 1970s, the three US decades with the most inflation since 1871, shares only kept pace with prices, while an ordinary decade earned about 9% a year on top."
+  - "Companies kept paying dividends. What held the return back was that investors paid less and less for those dividends, and in the decade after, that price recovered."
+  - "Falling inflation was a different story: the 1980s began with almost as much inflation as the 1940s, it came down, and shares returned about 12% a year after inflation."
 cover:
   image: /assets/images/articles/stocks-high-inflation-decades/cover.jpg
   alt: "Painting of a wide river in winter, its grey water covered with drifting plates of broken ice, a line of bare poplars on an island and snow-covered hills behind it under a pale sky."
@@ -30,11 +30,11 @@ cover:
 
 Over the ten years to December 1979, US consumer prices doubled. A dollar put into US shares at the start, with every dividend reinvested, was worth about 13% less in buying power at the end.
 
-How did shares do in the decades of high inflation? In the United States since 1871, three decades stand out for inflation: the 1910s, the 1940s and the 1970s. In those three, shares kept up with prices on average and earned nothing on top, against about 9% a year after inflation in the other decades. Next to that, each of the three was followed by one of the best decades in the record. That matters for anyone who uses a long-run real return of shares in a plan, because it shows that the long-run figure can hide ten years without any. The test covers ten-year spans of the US market and 16 other markets, using Robert Shiller's monthly US data from 1871 to December 2025 and the Jordà-Schularick-Taylor returns of 16 countries to 2020. What a single year of high inflation does to shares is covered in [stocks during inflation](/articles/stocks-during-inflation).
+How did shares do in the decades of high inflation? In the United States since 1871, three decades stand out: the 1910s, the 1940s and the 1970s. In each of them shares about kept pace with prices and earned nothing on top, while an ordinary decade earned about 9% a year after inflation. Each of the three was also followed by one of the best decades in the record. That matters for anyone who builds a plan on the long-run return of shares, because that figure can hide ten years without any. I use Robert Shiller's monthly US data from 1871 to December 2025 and the Jordà-Schularick-Taylor returns of 16 countries to 2020. What a single year of high inflation does to shares is in [stocks during inflation](/articles/stocks-during-inflation).
 
 ## Three Decades Stand Out for Inflation
 
-A share should be safe from inflation over the long run, because the company behind it sells at the prices of the day. US shares have done that over the whole record: from 1871 to 2025 they returned about 7% a year after inflation. The question here is what happened in the decades when prices rose fastest.
+A share should be safe from inflation over the long run, because the company behind it sells at the prices of the day. Over the whole record US shares did that, with about 7% a year after inflation from 1871 to 2025. The question is what happened when prices rose fastest.
 
 Three decades had far more inflation than any other:
 
@@ -70,13 +70,11 @@ print("High-inflation decades:", round(high.iloc[:, 1].mean(), 3), "Other decade
 {% endcapture %}
 {% include ft-chart.html id="hid-decades" src="/assets/data/article-charts.json" label="US inflation and the return of US shares after inflation per decade, 1880s to 2010s" code=code_decades mcp="Using Robert Shiller's monthly US stock market data from 1871 to December 2025, what was the yearly rise in the consumer price index and the yearly real total return of US shares in every decade from the 1880s to the 2010s, measured from December to December?" %}
 
-**In the 1910s, 1940s and 1970s US consumer prices rose by 5% to 7% a year, against 3% or less in every other full decade but one.** Each was a decade of war or of an oil shock. Prices nearly doubled in the 1910s, most of it after the United States entered the First World War in 1917. In the 1940s the rise came in two bursts: at the start of the Second World War, and again in 1946, when the wartime price controls were lifted. In the 1970s it came with the [Great Inflation](/articles/great-inflation-1970s), when the oil embargo of 1973 quadrupled the price of oil.
-
-That one is the 1980s, at about 5% a year, and I come back to it later. The 2020s are not counted, because the data ends in December 2025, six years into that decade.
+**In the 1910s, 1940s and 1970s US consumer prices rose by 5% to 7% a year, against 3% or less in every other full decade except the 1980s, which come back at the end.** Each was a decade of war or of an oil shock. In the 1910s it was the First World War, which the United States entered in 1917, and in the 1940s the Second World War and the end of its price controls in 1946. The 1970s brought the [Great Inflation](/articles/great-inflation-1970s), when the oil embargo of 1973 quadrupled the price of oil.
 
 ## Shares Kept Up With Prices and Earned Nothing More
 
-The textbook expectation is that shares beat inflation in any long stretch, high inflation or not, since profits rise with prices. Over these three decades, that held only just:
+The textbook expectation is that shares beat inflation over any long stretch, since profits rise with prices. In these three decades they got little further than keeping up:
 
 {% capture code_path %}
 ```python
@@ -112,17 +110,17 @@ for decade in [1910, 1940, 1970]:
 {% endcapture %}
 {% include ft-chart.html id="hid-path" src="/assets/data/article-charts.json" label="Real total return of US shares through the 1910s, 1940s and 1970s, start of each decade = 100" code=code_path mcp="Using Robert Shiller's monthly US stock market data, show the real total return index of US shares at the end of every year from December 1909 to December 1919, December 1939 to December 1949 and December 1969 to December 1979, each set to 100 at its start." %}
 
-**On average the three decades returned about 0% a year after inflation, against about 9% in the other full decades since the 1880s.** The 1910s and 1970s each ended in a loss of more than a tenth, and the 1940s with a gain of about 40%, much less than an ordinary decade would have brought. Only 8 of the 364 ways to pick three of the 14 decades give an average this low, so it is unlikely to be chance.
+**On average the three decades returned about 0% a year after inflation, while the other decades returned about 9%.** The 1910s and 1970s each ended with a loss of more than a tenth after inflation, and the 1940s with a gain of about 40%, far less than an ordinary decade brought. A gap this large is hard to put down to chance.
 
-The worst moments came with the inflation itself. Shares lost about a third after inflation in 1917, the year prices rose by almost a fifth, and lost about half in the [crash of 1973 and 1974](/articles/stock-market-crash-1973-1974). In the 1940s they fell in the first years of the war and again in 1946, but rose strongly in between, while prices were held down by controls.
+The worst moments came with the inflation itself. Shares lost about a third after inflation in 1917 and about half in the [crash of 1973 and 1974](/articles/stock-market-crash-1973-1974). In the 1940s they fell in the first years of the war and again in 1946, and rose strongly in between, while controls held prices down.
 
-Government bonds offered no shelter either: a ten-year Treasury, rolled every month, lost between 1.5% and 3% a year after inflation in each of these decades, so the usual ordering of shares above bonds still held.
+Government bonds were no shelter either. A ten-year Treasury lost money after inflation in each of these decades, so shares still did better than bonds.
 
 ## Investors Paid Less for Every Dollar of Dividends
 
-Why would shares earn nothing when companies can raise their prices? Franco Modigliani and Richard Cohn gave an answer in 1979, at the end of the third of these decades. In [Inflation, Rational Valuation and the Market](https://rpc.cfainstitute.org/research/financial-analysts-journal/1979/inflation-rational-valuation-and-the-market){:target="_blank"} they argued that investors made a mistake: they valued company profits against interest rates that were high only because of inflation, and they forgot that inflation shrinks the real value of what companies owe. "Rationally valued, the level of the S&P 500 at the end of 1977 should have been 200," they wrote. It stood at about 100.
+Why would shares earn nothing when companies can raise their prices? Franco Modigliani and Richard Cohn gave an answer in 1979, at the end of the third of these decades. In [Inflation, Rational Valuation and the Market](https://rpc.cfainstitute.org/research/financial-analysts-journal/1979/inflation-rational-valuation-and-the-market){:target="_blank"} they argued that investors made a mistake. They compared company profits with interest rates that were high only because of inflation, and they forgot that inflation also shrinks the real value of what companies owe. "Rationally valued, the level of the S&P 500 at the end of 1977 should have been 200," they wrote. It stood at about 100.
 
-If they were right, the damage in these decades should show up in the price investors paid, while the companies themselves kept up with prices. The return can be split into three parts: the dividends paid out, the growth of those dividends after inflation, and the change in what investors paid for each dollar of dividends:
+If they were right, the damage should show up in the price investors paid for shares, while the companies themselves kept up with prices. The return after inflation can be split into three parts: the dividends paid out, the growth of those dividends after inflation, and the change in what investors paid for each dollar of dividends:
 
 {% capture code_split %}
 ```python
@@ -157,13 +155,13 @@ print(pd.DataFrame(rows).T.round(4))
 {% endcapture %}
 {% include ft-chart.html id="hid-split" src="/assets/data/article-charts.json" label="US share returns after inflation split into dividends, real dividend growth and the change in valuation, 1910s to 1980s" code=code_split mcp="Using Robert Shiller's monthly US stock market data, split the real total return of US shares in the 1910s, 1920s, 1940s, 1950s, 1970s and 1980s into dividend income, growth of real dividends and the change in the price-to-dividend ratio, each a year, from December to December." %}
 
-**In each of the three decades, the falling price of dividends took 3 to 4 percentage points a year off the return.** The dividends themselves brought in 4% to 6% a year, enough to offset most of that. In the 1940s and 1970s profits per share grew faster than prices, while the price-to-earnings ratio, what investors paid for a dollar of yearly profit, fell by about half. That is the pattern Modigliani and Cohn described.
+**Each time, investors came to pay less for every dollar of dividends, and that took about 3 to 4 percentage points a year off the return.** The dividends themselves brought in 4% to 6% a year, which made up for most of it. Profits tell the same story in the 1940s and 1970s: they grew faster than prices, while what investors paid for a dollar of profit fell by about half, as Modigliani and Cohn described.
 
-In the 1910s dividends fell behind prices as well, by about 4% a year, so in that decade the companies paid their shareholders less in real terms, next to the lower valuation.
+The 1910s were worse, because dividends also fell behind prices, so the companies paid their shareholders less in real terms as well.
 
 ## The Decade After Was Among the Best
 
-If the lower price was a mistake, it should have been corrected once inflation came down. It was, each time:
+If the lower price was a mistake, it should have been corrected once inflation came down. A common measure of that price is the cyclically adjusted price-to-earnings ratio: the share price divided by the average profit per share of the past ten years, after inflation. It was corrected each time:
 
 {% capture code_cape %}
 ```python
@@ -186,13 +184,13 @@ print(december.loc[["1909-12", "1919-12", "1929-12", "1939-12", "1949-12", "1959
 {% endcapture %}
 {% include ft-chart.html id="hid-cape" src="/assets/data/article-charts.json" label="Cyclically adjusted price-to-earnings ratio of US shares, December of each year, 1881 to 2025" code=code_cape mcp="Using Robert Shiller's monthly US stock market data, show the cyclically adjusted price-to-earnings ratio (CAPE) of US shares in December of every year from 1881 to 2025. What was it in December 1909, 1919, 1929, 1939, 1949, 1959, 1969, 1979 and 1989?" %}
 
-**The 1920s, 1950s and 1980s returned 12% to 17% a year after inflation, and the cyclically adjusted price-to-earnings ratio, price over ten years of average profits after inflation, rose by at least three quarters in each.** These are three of the four best decades in the record. The 1920s followed the sharp [depression of 1920 and 1921](/articles/depression-of-1920-1921), when prices fell back. The 1950s followed the end of the [post-war inflation](/articles/inflation-after-ww2), and the 1980s the [Volcker shock](/articles/volcker-shock-1979), when the Federal Reserve raised rates to break inflation.
+**In the decades after, the 1920s, 1950s and 1980s, shares returned 12% to 17% a year after inflation, three of the four best decades in the record.** That ratio rose by at least three quarters in each of them. Each came after inflation was beaten: the 1920s after the sharp [depression of 1920 and 1921](/articles/depression-of-1920-1921), the 1950s after the end of the [post-war inflation](/articles/inflation-after-ww2) and the 1980s after the [Volcker shock](/articles/volcker-shock-1979), when the Federal Reserve raised interest rates to break inflation.
 
-Modigliani and Cohn's own claim got its test in the years after their paper. The S&P 500 first averaged more than 200 in a month in December 1985, eight years after the date they named, but by then consumer prices were about three quarters higher. In the prices of 1977, the index reached their 200 only in early 1994. They were right about the direction, and it took far longer than a correction of a mistake would suggest.
+Modigliani and Cohn's own forecast took much longer. Measured in the prices of 1977, the S&P 500 reached their 200 only in early 1994, sixteen years after the date they named. They were right about the direction, but it took far longer than the correction of a mistake would suggest.
 
 ## Sixteen Countries Show the Same Shape
 
-The United States is one market with three such decades. The Jordà-Schularick-Taylor database has the yearly returns of shares in 16 countries, and many of them went through worse inflation. Grouping every decade of every country by its inflation gives the same shape:
+The United States is one market with three such decades. The Jordà-Schularick-Taylor database has the yearly returns of shares in 16 countries, many of which went through worse inflation. Grouping every decade of every country by how fast its prices rose gives the same shape:
 
 {% capture code_world %}
 ```python
@@ -229,13 +227,13 @@ print(decades.groupby(groups, observed=False)[["In the decade", "The next decade
 {% endcapture %}
 {% include ft-chart.html id="hid-world" src="/assets/data/article-charts.json" label="Median real return of shares in a decade and in the next decade, decades of 16 countries grouped by inflation, 1870s to 2010s" code=code_world mcp="Using the Jorda-Schularick-Taylor long-run equity returns, nominal and real, for all 16 countries from 1870 to 2020, take inflation from the two and group every complete decade of every country by its yearly inflation: below 0, 0 to 3, 3 to 6 and 6 to 20 percent. What was the median real return of shares a year in those decades and in the decade after?" %}
 
-**In a typical decade with inflation of 6% to 20% a year, shares in the 16 countries returned about 0% after inflation, against 5% to 6% in decades with less inflation.** Half of those decades ended with a loss. In the next decade, the typical return was about 10% a year, more than after any other group.
+**In a typical decade with inflation of 6% to 20% a year, shares in the 16 countries earned nothing after inflation, against about 5% to 6% a year in decades with less inflation.** Half of those decades ended with a loss. In the decade after, the typical return was about 10% a year, more than after any other kind of decade.
 
-That looks like strong evidence, but the 49 decades are far from separate tests. Most of the high-inflation decades are the 1910s and the 1970s, when the same war and the same oil shocks hit every country at once. So the US pattern was no American quirk in those episodes, but the data says less about how a new episode would go.
+That looks like strong evidence, but most of those decades are the 1910s and the 1970s, when the same war and the same oil shocks hit every country at once. Other countries went through the same thing, then, though in a few shared episodes, which says less about how a new one would go.
 
 ## The 1980s Show Where the Rule Breaks
 
-The first trap is to read the level of inflation as the whole story. Every full US decade, with its inflation and its return after inflation:
+The first trap is to read the level of inflation as the whole story. One decade with a lot of inflation went very well:
 
 {% capture code_scatter %}
 ```python
@@ -270,17 +268,17 @@ print("Windows with inflation of 6% or more:", len(high), round(high["Return"].m
 {% endcapture %}
 {% include ft-chart.html id="hid-scatter" src="/assets/data/article-charts.json" label="Inflation and the return of US shares after inflation in every full decade, 1880s to 2010s" code=code_scatter mcp="Using Robert Shiller's monthly US stock market data, give the yearly rise in consumer prices and the yearly real total return of US shares for every decade from the 1880s to the 2010s. Which decades had inflation of 5 percent a year or more, and what did shares return after inflation in each?" %}
 
-**The 1980s had about as much inflation as the 1940s, about 5% a year, and returned about 12% a year after inflation.** What set it apart was the direction of inflation, which started that decade at more than 12% and ended it below 5%, so investors paid more for profits year after year. Count the 1980s as a fourth high-inflation decade, and the average for the four rises from about 0% to about 3% a year, still far below an ordinary decade. In the 16 countries, about half of the decades with high but falling inflation were the 1980s as well, and without the 1980s the typical high-inflation decade lost money.
+**The 1980s had about as much inflation as the 1940s, and shares returned about 12% a year after inflation.** Inflation fell over that decade, from more than 12% to below 5%, so investors paid more for profits year after year. Even with the 1980s counted as a fourth high-inflation decade, the four returned only about 3% a year on average, far below an ordinary decade.
 
-The second trap runs the other way. The worst decade of all, the 2000s, had ordinary inflation of about 2.5% a year and still lost about 3% a year after inflation, because it started from the highest valuations in the record during the dot-com boom.
+The second trap runs the other way. The worst decade of all, the 2000s, had ordinary inflation and still lost about 3% a year after inflation, because it started from the highest valuations in the record, at the end of the dot-com boom.
 
-The third trap is the calendar. Decades that start in a year ending in 0 are an arbitrary cut. As a sensitivity check, I took every ten-year window that starts in any month since 1881. In the windows with inflation of 6% a year or more, shares returned about 1% a year after inflation, and more than half of them ended with a loss. The result doesn't depend on where the decades start.
+The third trap is the calendar, because decades that start in a year ending in 0 are an arbitrary cut. Over every ten-year span that starts in any month since 1881, those with inflation of 6% a year or more still returned only about 1% a year after inflation, and more than half ended with a loss.
 
 ## What This Means for a Long-Run Return Assumption
 
-The textbook claim holds: over the long run, US shares beat inflation by a wide margin, and over the 20 years that include each of these decades and the one after it, they still returned between 5% and 10% a year after inflation. What the three decades add is that the long-run figure can come with ten years of nothing, and that those ten years were the decades of high inflation. A bond did no better in any of them.
+The textbook claim holds: over the long run, US shares beat inflation by a wide margin. Even over the twenty years that include each of these decades and the one after it, they returned at least 5% a year after inflation. The three decades show that the long-run figure can come with ten years of nothing, and those were the decades of high inflation. A bond did no better in any of them.
 
-For a plan built on a real return of shares, such as a pension fund or an endowment that spends a fixed share of its assets, I would include a scenario in which inflation stays high for a decade and the valuation of shares falls by about half while profits keep up. That is how all three decades went, and dividends were what kept the return near zero. The series to watch is the direction of inflation more than its level, together with the price investors pay for profits: in this data, a decade that began with high inflation that then fell went better than one that began with low inflation and high valuations.
+For a plan built on the long-run return of shares, such as a pension fund or an endowment, I would include a scenario in which inflation stays high for a decade and investors come to pay about half as much for profits. That is roughly how all three decades went. The series to watch is the direction of inflation more than its level, together with the price investors pay for profits: a decade that began with high inflation that then fell went better than one that began with low inflation and high valuations.
 
 ### Data and method
 
