@@ -836,3 +836,45 @@ get_earnings_attributes--leuz:
     chart: line
     format: ratio
     subtitle: Median of the absolute accruals over the absolute operating cash flow
+
+get_cash_runway:
+  chart: tabs
+  title: Cash Runway
+  tabs:
+  - label: Runway
+    ticker: Cash Runway
+    transpose: true
+    chart: bar
+    format: number
+    subtitle: Months the cash lasts at the current use of cash
+  - label: Monthly Cash Burn
+    ticker: Monthly Cash Burn
+    transpose: true
+    chart: bar
+    format: compact
+    subtitle: Cash used by the operations per month
+
+get_sales_efficiency:
+  chart: tabs
+  title: Sales Efficiency
+  tabs:
+  - label: Magic Number
+    ticker: Magic Number
+    transpose: true
+    chart: bar
+    format: ratio
+    subtitle: Revenue added per unit of selling and marketing expenses
+  - label: Payback Period
+    ticker: Payback Period
+    transpose: true
+    chart: bar
+    format: number
+    subtitle: Months of gross profit needed to earn the spending back
+
+get_calculated_billings:
+  chart: bar
+  ticker: Calculated Billings
+  transpose: true
+  format: compact
+  title: Calculated Billings
+  subtitle: Revenue plus the change in deferred revenue

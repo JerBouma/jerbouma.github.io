@@ -793,3 +793,10 @@ get_unlevered_beta--miles-ezzell--variant:
     end_date: '2025-12-31'
     show_columns: Unlevered Beta
     method: miles_ezzell
+get_calculated_billings:
+  question: What were the calculated billings of Apple and Microsoft from 2021 to 2023?
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2021-01-01"
+    end_date: "2023-12-31"

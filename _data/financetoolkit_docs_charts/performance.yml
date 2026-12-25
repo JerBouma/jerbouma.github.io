@@ -735,3 +735,22 @@ get_currency_contribution:
   format: percent
   title: Local Return and Currency Contribution
   subtitle: Apple's yearly return for a euro investor, split into the share's own return in dollars and the dollar's move against the euro
+
+get_factor_returns:
+  chart: bar
+  columns: [Mkt-RF, SMB, HML, RMW, CMA, MOM]
+  format: percent
+  title: Factor Returns
+  subtitle: Return per month of the five Fama and French factors and momentum
+
+get_fama_and_french_portfolios:
+  chart: bar
+  columns:
+    - {Hlth: Healthcare}
+    - {Softw: Software}
+    - Banks
+    - Oil
+    - {Util: Utilities}
+  format: percent
+  title: Industry Portfolio Returns
+  subtitle: Value-weighted return per year

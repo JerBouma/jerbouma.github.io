@@ -334,6 +334,8 @@ $$
 \text{Real Retail Sales} = \frac{\text{Retail Sales} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
 $$
 
+The growth to read is the change from the month before or the year before, since the advance estimate is revised in later releases and the latest month can change after publication. The series covers retail trade and food services only, so it leaves out most spending on services, which is a large part of household consumption.
+
 **Also known as:** retail trade, consumer spending (proxy).
 
 **References:**
@@ -508,6 +510,8 @@ The formula of the Federal Reserve's rate is as follows:
 $$
 \text{Capacity Utilization} = \frac{\text{Industrial Production Index}}{\text{Capacity Index}}
 $$
+
+A high share means little spare capacity, so price pressure tends to build, and a low share means slack. The two countries measure different things: the United States is industry's output over the Federal Reserve's estimate of sustainable maximum output, while the euro area is manufacturers' own answer on how full their capacity is, so read each against its own history.
 
 **Also known as:** capacity utilisation, plant utilization, TCU, industrial slack.
 
@@ -836,6 +840,8 @@ The Global Supply Chain Pressure Index (GSCPI) of the Federal Reserve Bank of Ne
 
 The index is the first principal component of the series after removing the part explained by demand, measured in standard deviations from its average: zero is the average pressure and 1 is one standard deviation above it. It is not a rate, so it is not a decimal fraction. The index peaked in December 2021 at more than four standard deviations, when the reopening after COVID-19 met congested ports.
 
+A rise is more strain on supply chains, which tends to reach goods prices with a lag, and not a sign of stronger activity. Its monthly values move with the survey and freight inputs, so a single month is read against the trend of the index.
+
 **Also known as:** GSCPI, supply chain pressure, supply chain index, shipping and delivery pressure.
 
 **References:**
@@ -988,6 +994,8 @@ Get the Atlanta Fed's GDPNow nowcast: the US real GDP growth of the running quar
 GDPNow is the Federal Reserve Bank of Atlanta's nowcast of US real GDP growth in the running quarter: the growth the data released so far point to, before the Bureau of Economic Analysis (BEA) publishes it. It forecasts each of the 13 subcomponents of GDP the BEA adds up (such as consumer spending on goods and services, business investment, residential investment, government spending, net exports and inventories) from the monthly data released during the quarter, with a dynamic factor model and bridge equations, and aggregates them as the BEA does (a bottom-up nowcast).
 
 It is updated six or seven times a month after major releases, so the latest quarter changes until the BEA's advance estimate; for a quarter the BEA has published, the value is the final nowcast before that estimate. It is a model estimate, not an official forecast of the Atlanta Fed.
+
+The nowcast is an annualized rate, so 0.025 is 2.5% a year for that quarter and not the growth over the quarter, and it compares with the BEA's advance estimate only once that estimate is out.
 
 **Also known as:** GDPNow, GDP nowcast, Atlanta Fed GDPNow, real-time GDP estimate.
 
@@ -1149,6 +1157,8 @@ Releases quoted in percent, such as an inflation or unemployment rate, are decim
 Each release is dated by the local date and time of its country, in the time zone of its capital (New York for the United States, Luxembourg for the euro area), as it is announced there: Japan's GDP at 8:50 on a Monday in Tokyo is on that Monday, although it is still Sunday in UTC. The start and end date select those local dates.
 
 As time series, the releases give the actual value of every event by the period it covers, with the consensus estimate next to it. The series can be analysed further with the Econometrics class, for example how unusual the latest value is or how long it has been above or below zero.
+
+Releases quoted in percent are decimals, so 4.1% is stored as 0.041, while survey levels such as the PMI and the confidence indices keep their points. The change column is in the unit of the value it changes, so compare a release only with earlier values of the same event.
 
 **Also known as:** economic calendar, macro calendar, economic releases.
 
@@ -1584,6 +1594,916 @@ Which returns:
 
 ---
 
+## get_electricity_access
+Get the electricity access of a variety of countries: the share of the population with electricity.
+
+The proportion of the population with access to electricity is the number of people living in households with an electricity connection over the population (Sustainable Development Goal 7.1.1; the World Bank is its custodian). Access to electricity underpins health, education and productivity, and the investment needed to reach the people without it is a large part of the energy transition in developing countries.
+
+The formula is as follows:
+
+$$
+\text{Electricity Access} = \frac{\text{Population With Access to Electricity}}{\text{Population}}
+$$
+
+The figures combine household surveys and censuses with a model that fills the years between them, so the latest years are estimates. The measure counts a connection, not the reliability or the quantity of the supply, and is published as 100% for the countries with universal access.
+
+Close relatives are the renewable energy, the carbon footprint and the safe drinking water.
+
+**Also known as:** electrification, power access, energy access.
+
+**References:**
+
+- paper | World Bank, Tracking SDG 7: The Energy Progress Report: [https://trackingsdg7.esmap.org](https://trackingsdg7.esmap.org){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 7.1.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-07-01-01.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series EG_ACS_ELEC](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 7.1.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Electricity Access.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The share is the publisher's own figure for urban and rural areas together, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2010-01-01", end_date="2023-12-31")
+
+economics.get_electricity_access(countries=['Vietnam', 'Brazil', 'Nigeria'])
+```
+
+Which returns:
+
+|      |   Vietnam |   Brazil |   Nigeria |
+|:-----|----------:|---------:|----------:|
+| 2010 |     0.974 |    0.986 |     0.48  |
+| 2011 |     0.99  |    0.993 |     0.559 |
+| 2012 |     0.979 |    0.995 |     0.53  |
+| 2013 |     0.985 |    0.996 |     0.556 |
+| 2014 |     0.992 |    0.997 |     0.542 |
+| 2015 |     0.993 |    0.997 |     0.525 |
+| 2016 |     0.992 |    0.997 |     0.593 |
+| 2017 |     1     |    0.998 |     0.544 |
+| 2018 |     1     |    0.997 |     0.565 |
+| 2019 |     0.994 |    0.998 |     0.554 |
+| 2020 |     0.998 |    0.997 |     0.554 |
+| 2021 |     1     |    0.995 |     0.595 |
+| 2022 |     1     |    1     |     0.605 |
+| 2023 |     0.998 |    0.998 |     0.612 |
+
+---
+
+## get_safe_drinking_water
+Get the safe drinking water of a variety of countries: the share of the population using safely managed drinking water services.
+
+The proportion of the population using safely managed drinking water services is the share who use an improved source on their premises, available when needed and free of contamination (Sustainable Development Goal 6.1.1; the World Health Organization and UNICEF are its custodians). Clean water is basic to public health and its provision is a large infrastructure investment.
+
+The formula is as follows:
+
+$$
+\text{Safe Drinking Water} = \frac{\text{Population Using Safely Managed Drinking Water}}{\text{Population}}
+$$
+
+The estimates come from the Joint Monitoring Programme of the two agencies, which fits a smooth trend through the household surveys and censuses, so the latest years are estimates. A basic improved source that is not on the premises or not free of contamination does not count, which is why the figures are below the older measure of access to an improved source.
+
+Close relatives are the electricity access, the water stress and the poverty rate.
+
+**Also known as:** clean water, drinking water, water supply, water services.
+
+**References:**
+
+- paper | WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation and Hygiene: [https://washdata.org](https://washdata.org){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 6.1.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-06-01-01.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series SH_H2O_SAFE](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 6.1.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Safe Drinking Water.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The share is the publisher's own figure for urban and rural areas together, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2010-01-01", end_date="2023-12-31")
+
+economics.get_safe_drinking_water(countries=['United States', 'Vietnam', 'Brazil'])
+```
+
+Which returns:
+
+|      |   United States |   Vietnam |   Brazil |
+|:-----|----------------:|----------:|---------:|
+| 2010 |          0.9556 |    0.5116 |   0.7925 |
+| 2011 |          0.9572 |    0.517  |   0.7948 |
+| 2012 |          0.9589 |    0.5225 |   0.797  |
+| 2013 |          0.9605 |    0.5279 |   0.8047 |
+| 2014 |          0.9621 |    0.5334 |   0.8123 |
+| 2015 |          0.9637 |    0.5388 |   0.8199 |
+| 2016 |          0.9654 |    0.5442 |   0.8273 |
+| 2017 |          0.9669 |    0.5495 |   0.835  |
+| 2018 |          0.9685 |    0.5548 |   0.8426 |
+| 2019 |          0.9701 |    0.5601 |   0.8501 |
+| 2020 |          0.9716 |    0.5653 |   0.8574 |
+| 2021 |          0.9732 |    0.5705 |   0.8643 |
+| 2022 |          0.9747 |    0.5756 |   0.8712 |
+| 2023 |          0.9757 |    0.5807 |   0.8795 |
+
+---
+
+## get_air_pollution
+Get the air pollution of a variety of countries: the annual mean level of fine particulate matter (PM2.5), weighted by population, in micrograms per cubic metre.
+
+Fine particulate matter is the airborne particles smaller than 2.5 micrometres, which reach deep into the lungs and cause heart and lung disease. The annual mean level, weighted by where people live, is the exposure of the average resident (Sustainable Development Goal 11.6.2). The World Health Organization's air quality guideline for the annual mean is 5 micrograms per cubic metre, and higher levels link a country's growth to health costs.
+
+The levels combine satellite observations and ground monitors in a model, so they are estimates for the whole country area; a rural or urban breakdown is available from the source but not used here, so the value covers all areas together.
+
+A higher level means the average resident breathes more fine particles, and a level above the guideline of 5 micrograms per cubic metre carries added health risk. A national figure can hide a heavily polluted city, and dust or wildfire smoke can move a single year without any change in policy.
+
+Close relatives are the carbon footprint, the renewable energy and the safe drinking water.
+
+**Also known as:** PM2.5, particulate matter, smog, air quality.
+
+**References:**
+
+- paper | [World Health Organization, WHO global air quality guidelines](https://www.who.int/publications/i/item/9789240034228){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 11.6.2 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-11-06-02.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series EN_ATM_PM25](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 11.6.2)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Air Pollution.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The unit is micrograms per cubic metre, as published, for all areas together.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2012-01-01", end_date="2023-12-31")
+
+economics.get_air_pollution(countries=['Netherlands', 'United States', 'India'])
+```
+
+Which returns:
+
+|      |   Netherlands |   United States |   India |
+|:-----|--------------:|----------------:|--------:|
+| 2012 |       13.2553 |          8.9551 | 55.6119 |
+| 2013 |       12.8163 |          8.7841 | 57.5208 |
+| 2014 |       12.3346 |          8.7582 | 56.3463 |
+| 2015 |       12.1544 |          8.4289 | 56.5021 |
+| 2016 |       11.1817 |          7.6822 | 59.4098 |
+| 2017 |       11.1327 |          8.015  | 54.2748 |
+| 2018 |       11.125  |          8.2865 | 53.31   |
+| 2019 |       10.3873 |          7.4651 | 46.7109 |
+| 2020 |        9.3797 |          7.8229 | 41.9974 |
+| 2021 |        9.462  |          8.253  | 44.7699 |
+| 2022 |        9.6455 |          7.957  | 43.037  |
+| 2023 |        9.0322 |          9.8307 | 42.4967 |
+
+---
+
+## get_water_stress
+Get the water stress of a variety of countries: the freshwater withdrawn as a share of the freshwater available.
+
+The level of water stress is the total freshwater withdrawn by all sectors over the total renewable freshwater resources, after taking the environmental flow requirements into account (Sustainable Development Goal 6.4.2; the Food and Agriculture Organization is its custodian). A high level means demand presses on supply, a risk for agriculture, industry and cities that depend on the water.
+
+The formula is as follows:
+
+$$
+\text{Water Stress} = \frac{\text{Total Freshwater Withdrawal}}{\text{Total Renewable Freshwater Resources} - \text{Environmental Flow Requirements}}
+$$
+
+The ratio is a national average, which hides the difference between regions and seasons: a country with plenty of water in one basin and scarcity in another shows a moderate figure. A value above 100% means the withdrawals exceed the renewable resources, usually from the use of groundwater that is not replenished or of desalination.
+
+Close relatives are the safe drinking water, the electricity access and the carbon footprint.
+
+**Also known as:** water scarcity, water withdrawal, water use.
+
+**References:**
+
+- paper | Food and Agriculture Organization of the United Nations, AQUASTAT: [https://www.fao.org/aquastat/en/](https://www.fao.org/aquastat/en/){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 6.4.2 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-06-04-02.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series ER_H2O_STRESS](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 6.4.2)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Water Stress.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The level is the publisher's own figure for all sectors, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2010-01-01", end_date="2022-12-31")
+
+economics.get_water_stress(countries=['Netherlands', 'United States', 'India'])
+```
+
+Which returns:
+
+|      |   Netherlands |   United States |   India |
+|:-----|--------------:|----------------:|--------:|
+| 2010 |        0.2075 |          0.2654 |  0.6649 |
+| 2011 |        0.1935 |          0.2614 |  0.6643 |
+| 2012 |        0.2035 |          0.2574 |  0.6637 |
+| 2013 |        0.202  |          0.2534 |  0.6631 |
+| 2014 |        0.1802 |          0.2494 |  0.6624 |
+| 2015 |        0.1597 |          0.2454 |  0.6618 |
+| 2016 |        0.1523 |          0.2454 |  0.6612 |
+| 2017 |        0.1503 |          0.2454 |  0.6606 |
+| 2018 |        0.1637 |          0.2454 |  0.6599 |
+| 2019 |        0.17   |          0.2454 |  0.6593 |
+| 2020 |        0.168  |          0.2454 |  0.6587 |
+| 2021 |        0.1608 |          0.2454 |  0.6587 |
+| 2022 |        0.1666 |          0.2454 |  0.6587 |
+
+---
+
+## get_greenhouse_gas_emissions
+Get the greenhouse gas emissions of a variety of countries: the gases released on their territory in a year, in million tonnes of CO2 equivalent or in tonnes per person.
+
+Greenhouse gas emissions are the carbon dioxide, methane, nitrous oxide and fluorinated gases a country releases into the atmosphere, each weighted by its global warming potential into CO2 equivalents. These are territorial emissions: they count what is emitted within the borders, whoever consumes the goods, which sets them apart from the consumption-based carbon footprint. They are the figures countries report in their national inventories under the United Nations Framework Convention on Climate Change and, for the European Union, Regulation (EU) 2018/1999, and the base of the EU's targets for 2030 and 2050.
+
+The emissions exclude land use, land use change and forestry (LULUCF), the sinks and sources of forests and soils, so the total shows what the economy releases rather than what the land absorbs. A fall in the emissions with growing output means the economy decarbonises, which the emissions per person and the energy intensity put in context. The latest year is a first estimate that the inventory of the following year revises.
+
+The GWP weights are conventions of the reporting rules: the emissions of methane, for example, are far more sensitive to the time horizon than those of carbon dioxide. Per person figures fall with population growth even when the total rises.
+
+Close relatives are the carbon footprint, the renewable energy, the energy intensity and the carbon price.
+
+**Also known as:** CO2 emissions, carbon emissions, GHG emissions, territorial emissions.
+
+**References:**
+
+- paper | United Nations Framework Convention on Climate Change, Reporting requirements for national greenhouse gas inventories: [https://unfccc.int/process-and-meetings/transparency-and-reporting/reporting-and-review-under-the-convention](https://unfccc.int/process-and-meetings/transparency-and-reporting/reporting-and-review-under-the-convention){:target="_blank"}
+- paper | Regulation (EU) 2018/1999 on the Governance of the Energy Union and Climate Action: [https://eur-lex.europa.eu/eli/reg/2018/1999/oj](https://eur-lex.europa.eu/eli/reg/2018/1999/oj){:target="_blank"}
+- paper | [Eurostat, Greenhouse gas emissions by source sector (`env_air_gge`), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/env_air_gge_esms.htm){:target="_blank"}
+- source | Eurostat, [Net greenhouse gas emissions, Sustainable Development Goals indicator 13.10](https://ec.europa.eu/eurostat/databrowser/view/sdg_13_10/default/table){:target="_blank"} (`sdg_13_10`)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+- <u>per_capita (bool, optional):</u> Whether to return the tonnes per person instead of the million tonnes of the whole
+country. Defaults to False.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Greenhouse Gas Emissions.
+
+**Notes:**
+
+- The emissions are the total without LULUCF and memo items, in million tonnes of CO2 equivalent, or tonnes per person
+when the per person figures are chosen. Eurostat covers the European Union, its members, the other European countries and the
+candidates that report.
+- The series ends with a first estimate of the latest year, which later inventories revise.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_greenhouse_gas_emissions(countries=['Germany', 'France', 'Netherlands'], per_capita=True)
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |      11   |      6.9 |          11.5 |
+| 2016 |      10.9 |      7   |          11.5 |
+| 2017 |      10.7 |      7   |          11.2 |
+| 2018 |      10.3 |      6.7 |          10.9 |
+| 2019 |       9.6 |      6.5 |          10.5 |
+| 2020 |       8.8 |      5.9 |           9.5 |
+| 2021 |       9.2 |      6.2 |           9.6 |
+| 2022 |       9   |      5.9 |           8.7 |
+| 2023 |       8   |      5.5 |           8   |
+
+---
+
+## get_municipal_waste
+Get the municipal waste of a variety of countries: the waste a person leaves behind in a year, in kilograms.
+
+Municipal waste is the waste collected by or for municipalities: what households throw away and similar waste from shops, offices and public institutions. Generation per person is the measure the EU waste policy follows, because prevention (producing less waste) comes first in the waste hierarchy of the Waste Framework Directive, ahead of reuse, recycling, recovery and disposal.
+
+A high figure points to high consumption and a throwaway economy, but also to a wide collection system, since countries differ in what municipalities collect and in how tourism and commerce add to it. Compare a country with its own history and with countries that define municipal waste the same way, and read it next to the recycling rate and the circular material use rate.
+
+The definitions of what counts as municipal waste harmonised in 2019 (Implementing Decision (EU) 2019/1004), and older figures follow the national definitions, so a break in the series can reflect the method rather than the waste. Per person figures use the population of the year, which tourism and migration make a rough denominator.
+
+Close relatives are the municipal recycling rate, the circular material use rate and the environmental taxes.
+
+**Also known as:** household waste, waste generation, rubbish per person.
+
+**References:**
+
+- paper | Commission Implementing Decision (EU) 2019/1004 laying down rules for the calculation, verification and reporting of data on waste: [https://eur-lex.europa.eu/eli/dec_impl/2019/1004/oj](https://eur-lex.europa.eu/eli/dec_impl/2019/1004/oj){:target="_blank"}
+- paper | [Eurostat, Municipal waste statistics (`env_wasmun`), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm){:target="_blank"}
+- source | Eurostat, [Municipal waste by waste management operations](https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table){:target="_blank"} (`env_wasmun`, waste generated, kilograms per capita)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Municipal Waste.
+
+**Notes:**
+
+- The figure is kilograms per person per year, for the European Union, its members and the other European countries
+that report to Eurostat.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_municipal_waste(countries=['Germany', 'France', 'Netherlands'])
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |       632 |      516 |           523 |
+| 2016 |       633 |      553 |           520 |
+| 2017 |       627 |      558 |           513 |
+| 2018 |       606 |      557 |           511 |
+| 2019 |       609 |      555 |           508 |
+| 2020 |       641 |      534 |           533 |
+| 2021 |       648 |      564 |           513 |
+| 2022 |       608 |      534 |           473 |
+| 2023 |       613 |      526 |           465 |
+
+---
+
+## get_municipal_recycling_rate
+Get the municipal recycling rate of a variety of countries: the share of municipal waste that is recycled.
+
+The recycling rate is the amount of municipal waste that is recycled, as materials or through composting and digestion, over the municipal waste generated. It is the measure behind the EU targets of 55% by 2025, 60% by 2030 and 65% by 2035 (Waste Framework Directive, Directive 2008/98/EC as amended in 2018). A rising rate means less waste ends in landfill or incineration and more of it returns as material.
+
+The formula is as follows:
+
+$$
+\text{Recycling Rate} = \frac{\text{Municipal Waste Recycled}}{\text{Municipal Waste Generated}}
+$$
+
+Both are taken per person, so the population cancels. Preparing for reuse is counted as recycling. The rate is a reporting measure: it counts the waste sent to recycling, while losses in the sorting and recycling process vary, and since 2020 the EU counts the waste that enters the final recycling step, which lowers the figures of countries that previously counted collected waste. Countries also differ in what they count as municipal waste.
+
+A higher recycling rate means a larger share of municipal waste returns as material, to be compared with the EU targets and with how much waste a country generates per person. A jump or drop can come from a change in what is counted rather than in what households do.
+
+Close relatives are the municipal waste and the circular material use rate.
+
+**Also known as:** recycling, waste recycling, recycled share.
+
+**References:**
+
+- paper | Directive 2008/98/EC on waste (Waste Framework Directive): [https://eur-lex.europa.eu/eli/dir/2008/98/oj](https://eur-lex.europa.eu/eli/dir/2008/98/oj){:target="_blank"}
+- paper | Commission Implementing Decision (EU) 2019/1004 laying down rules for the calculation, verification and reporting of data on waste: [https://eur-lex.europa.eu/eli/dec_impl/2019/1004/oj](https://eur-lex.europa.eu/eli/dec_impl/2019/1004/oj){:target="_blank"}
+- source | Eurostat, [Municipal waste by waste management operations](https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table){:target="_blank"} (`env_wasmun`, recycling and waste generated, kilograms per capita)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Municipal Recycling Rate.
+
+**Notes:**
+
+- The rate is the recycling over the waste generated, both from Eurostat. A country that does not report both has no
+rate for that year.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_municipal_recycling_rate(countries=['Germany', 'France', 'Netherlands'])
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |    0.6677 |   0.407  |        0.5182 |
+| 2016 |    0.6714 |   0.3978 |        0.5346 |
+| 2017 |    0.6715 |   0.4014 |        0.5458 |
+| 2018 |    0.6716 |   0.4075 |        0.5597 |
+| 2019 |    0.6667 |   0.4108 |        0.5689 |
+| 2020 |    0.7036 |   0.3933 |        0.5704 |
+| 2021 |    0.713  |   0.4078 |        0.5789 |
+| 2022 |    0.6974 |   0.4007 |        0.5751 |
+| 2023 |    0.6868 |   0.403  |        0.5806 |
+
+---
+
+## get_circular_material_use_rate
+Get the circular material use rate of a variety of countries: the share of the materials an economy uses that comes from recycled waste.
+
+The circular material use rate (CMU) is the part of the material used in the economy that stems from recycled waste instead of from extraction. A higher rate means the economy replaces primary raw materials with secondary ones, which lowers the extraction, the dependence on imported resources and the waste that is lost. It is one of the indicators of the EU's circular economy monitoring framework.
+
+The formula is as follows:
+
+$$
+\text{Circular Material Use Rate} = \frac{\text{Circular Use of Materials}}{\text{Overall Material Use}}
+$$
+
+The overall material use is the domestic material consumption plus the circular use of materials, so the rate is a share of all material use. It depends on the structure of the economy: a country that builds and mines a lot uses large amounts of materials that recycling cannot replace, so a low rate does not by itself mean a poor recycling system, and a high rate can come from a small total material use.
+
+Close relatives are the municipal recycling rate, the municipal waste and the energy intensity.
+
+**Also known as:** CMU, circularity rate, circular economy.
+
+**References:**
+
+- paper | [European Commission, Circular economy monitoring framework](https://environment.ec.europa.eu/topics/circular-economy/monitoring-framework_en){:target="_blank"}
+- paper | [Eurostat, Circular material use rate (`env_ac_cur`), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/env_ac_cur_esms.htm){:target="_blank"}
+- source | Eurostat, [Circular material use rate](https://ec.europa.eu/eurostat/databrowser/view/env_ac_cur/default/table){:target="_blank"} (`env_ac_cur`)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Circular Material Use Rate.
+
+**Notes:**
+
+- The rate is the publisher's own figure, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_circular_material_use_rate(countries=['Germany', 'France', 'Netherlands'])
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |     0.117 |    0.19  |         0.274 |
+| 2016 |     0.118 |    0.196 |         0.297 |
+| 2017 |     0.117 |    0.19  |         0.285 |
+| 2018 |     0.121 |    0.199 |         0.28  |
+| 2019 |     0.125 |    0.174 |         0.259 |
+| 2020 |     0.129 |    0.166 |         0.261 |
+| 2021 |     0.123 |    0.162 |         0.277 |
+| 2022 |     0.126 |    0.181 |         0.261 |
+| 2023 |     0.128 |    0.181 |         0.302 |
+
+---
+
+## get_environmental_taxes
+Get the environmental taxes of a variety of countries: the tax revenue on energy, transport, pollution and resources as a share of the gross domestic product.
+
+Environmental taxes are taxes whose base is a physical unit of something with a proven negative effect on the environment, such as fuel, vehicles, emissions or the extraction of resources (Regulation (EU) No 691/2011). Their revenue over GDP shows how far a country prices pollution: a high share means the tax system leans on taxing the use of energy and resources, a low share means it leans on labour and consumption.
+
+The formula is as follows:
+
+$$
+\text{Environmental Taxes} = \frac{\text{Revenue from Environmental Taxes}}{\text{Gross Domestic Product}}
+$$
+
+Energy taxes, mostly on fuels, make up the largest part, so the share also follows fuel prices and consumption: the revenue falls when people drive less or switch to electric vehicles, and countries with high excise duties on fuel show high shares without having a stricter environmental policy. The revenue is not a measure of how much is spent on the environment, and the carbon price of an emissions trading system is outside it.
+
+Close relatives are the carbon price, the greenhouse gas emissions and the energy intensity.
+
+**Also known as:** green taxes, eco taxes, energy taxes, pollution taxes.
+
+**References:**
+
+- paper | Regulation (EU) No 691/2011 on European environmental economic accounts: [https://eur-lex.europa.eu/eli/reg/2011/691/oj](https://eur-lex.europa.eu/eli/reg/2011/691/oj){:target="_blank"}
+- paper | [Eurostat, Environmental tax revenues (`env_ac_tax`), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/env_ac_tax_esms.htm){:target="_blank"}
+- source | Eurostat, [Environmental tax revenues](https://ec.europa.eu/eurostat/databrowser/view/env_ac_tax/default/table){:target="_blank"} (`env_ac_tax`, total environmental taxes, percentage of GDP)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Environmental Taxes.
+
+**Notes:**
+
+- The share is the publisher's own figure, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_environmental_taxes(countries=['Germany', 'France', 'Netherlands'])
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |    0.0262 |   0.0214 |        0.0366 |
+| 2016 |    0.0258 |   0.0223 |        0.0368 |
+| 2017 |    0.0256 |   0.023  |        0.0364 |
+| 2018 |    0.0246 |   0.0237 |        0.0363 |
+| 2019 |    0.0242 |   0.0231 |        0.0361 |
+| 2020 |    0.024  |   0.0213 |        0.0357 |
+| 2021 |    0.0223 |   0.0216 |        0.0343 |
+| 2022 |    0.0183 |   0.0203 |        0.029  |
+| 2023 |    0.0168 |   0.0181 |        0.0287 |
+
+---
+
+## get_energy_intensity
+Get the energy intensity of a variety of countries: the energy an economy uses per unit of output, in kilograms of oil equivalent per thousand euro of gross domestic product.
+
+The energy intensity of the economy is the gross inland energy consumption over the gross domestic product. It shows how much energy is needed to produce a unit of output: a falling intensity means the economy gets more output from the same energy, through efficiency or a shift towards less energy-hungry activities such as services. It is the energy side of decoupling growth from resource use.
+
+The formula is as follows:
+
+$$
+\text{Energy Intensity} = \frac{\text{Gross Inland Energy Consumption}}{\text{Gross Domestic Product}}
+$$
+
+The output is measured in purchasing power standards, which removes price level differences between countries so that they can be compared; the intensity in chain-linked euro volumes suits the comparison of one country over time. The level depends on the structure of the economy (heavy industry, climate, transport distances), so compare a country with its own history and with similar economies.
+
+Close relatives are the energy import dependency, the greenhouse gas emissions and the renewable energy.
+
+**Also known as:** energy efficiency, energy use per GDP, energy consumption per output.
+
+**References:**
+
+- paper | Regulation (EC) No 1099/2008 on energy statistics: [https://eur-lex.europa.eu/eli/reg/2008/1099/oj](https://eur-lex.europa.eu/eli/reg/2008/1099/oj){:target="_blank"}
+- source | Eurostat, [Energy intensity of the economy](https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ei/default/table){:target="_blank"} (`nrg_ind_ei`, in purchasing power standards)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Energy Intensity.
+
+**Notes:**
+
+- The unit is kilograms of oil equivalent per thousand euro in purchasing power standards; the countries and the
+European Union as Eurostat covers them.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_energy_intensity(countries=['Germany', 'France', 'Netherlands'])
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |    112.1  |   133.83 |        142.56 |
+| 2016 |    109.14 |   129.54 |        143.2  |
+| 2017 |    105.09 |   126.05 |        138.18 |
+| 2018 |     99.49 |   121.51 |        129.79 |
+| 2019 |     96.01 |   113.09 |        124.62 |
+| 2020 |     91.06 |   105.13 |        120.1  |
+| 2021 |     88.84 |   107.07 |        111.77 |
+| 2022 |     78.89 |    92.18 |         91.74 |
+| 2023 |     67.68 |    86.44 |         85.51 |
+
+---
+
+## get_energy_import_dependency
+Get the energy import dependency of a variety of countries: the share of the energy a country uses that it imports.
+
+The energy import dependency is the net imports of energy, all products together, over the gross available energy (the gross inland consumption plus the bunkers). A dependency of 60% means that net imports cover 60% of the energy the country uses; a negative value means the country is a net exporter of energy. It is a measure of energy security: a high dependency on a few suppliers exposes a country to price shocks and supply cuts.
+
+The formula is as follows:
+
+$$
+\text{Energy Import Dependency} = \frac{\text{Net Imports}}{\text{Gross Inland Energy Consumption} + \text{International Maritime Bunkers}}
+$$
+
+The share is taken for all energy products, so it hides the mix: oil, gas and coal are not equally replaceable, and a country can depend on imports for gas alone. Stock changes enter through the gross inland consumption in the denominator, so a year of large stock building lowers it and raises the figure.
+
+Close relatives are the energy intensity, the renewable energy and the greenhouse gas emissions.
+
+**Also known as:** energy dependence, energy security, net energy imports.
+
+**References:**
+
+- paper | Regulation (EC) No 1099/2008 on energy statistics: [https://eur-lex.europa.eu/eli/reg/2008/1099/oj](https://eur-lex.europa.eu/eli/reg/2008/1099/oj){:target="_blank"}
+- source | Eurostat, [Energy import dependency](https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table){:target="_blank"} (`nrg_ind_id`, all products)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Energy Import Dependency.
+
+**Notes:**
+
+- The dependency is the publisher's own figure, published in percent and divided by 100 here. A country that
+exports more energy than it uses (Norway) has a negative dependency.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_energy_import_dependency(countries=['Germany', 'France', 'Netherlands'])
+```
+
+Which returns:
+
+|      |   Germany |   France |   Netherlands |
+|:-----|----------:|---------:|--------------:|
+| 2015 |    0.6213 |   0.4593 |        0.4842 |
+| 2016 |    0.6375 |   0.4736 |        0.4588 |
+| 2017 |    0.6396 |   0.4874 |        0.517  |
+| 2018 |    0.6348 |   0.4677 |        0.5952 |
+| 2019 |    0.6706 |   0.4758 |        0.643  |
+| 2020 |    0.6368 |   0.4443 |        0.6803 |
+| 2021 |    0.634  |   0.4405 |        0.5845 |
+| 2022 |    0.6865 |   0.5189 |        0.803  |
+| 2023 |    0.6683 |   0.4485 |        0.7081 |
+
+---
+
 ## get_carbon_price
 Get the price of emitting one tonne of CO2 under the EU Emissions Trading System (EU ETS): the clearing price of the primary auctions of EU emission allowances (EUAs).
 
@@ -1671,7 +2591,7 @@ A climate scenario of the Network for Greening the Financial System (NGFS) is a 
 
 Each scenario combines two models. An integrated assessment model (REMIND-MAgPIE, GCAM or MESSAGEix-GLOBIOM) projects the energy system, emissions and the carbon price. NiGEM, the macroeconometric model of the National Institute of Economic and Social Research, then translates the scenario into GDP, inflation, interest rates, equity prices, exchange rates and energy prices. NiGEM separates the transition risk (the policies and technologies of the move to a low-carbon economy), the physical risk (the damage of climate change) and both together, the combined risk.
 
-The variables come in the units of the NGFS. GDP, domestic demand, exports and imports are in billions of 2017 PPP US dollars, equity prices are an index with 2017 = 100 and the effective exchange rate is an index. The oil price is in US dollars per barrel, the gas and coal prices in US dollars per barrel of oil equivalent, and rates are decimal fractions (0.041 for 4.1%). The carbon price comes from the integrated assessment model itself: US dollars of 2010 per tonne of CO2 for the world and the model's regions, every five years to 2100.
+The variables come in the units of the NGFS. GDP, domestic demand, exports and imports are in billions of 2017 PPP US dollars, equity prices are an index with 2017 = 100 and the effective exchange rate is an index. The oil price is in US dollars per barrel, the gas and coal prices in US dollars per barrel of oil equivalent, and rates are decimal fractions (0.041 for 4.1%). The carbon price comes from the integrated assessment model itself: US dollars of 2010 per tonne of CO2 for the world and the model's regions, every five years to 2100 (every ten years after 2060 for some models).
 
 A level is the NiGEM baseline, a world without further climate change and policy (the Baseline scenario), with the scenario's deviation applied. The deviation from the baseline shows the effect of the scenario itself: relative for levels (-0.034 for 3.4% lower GDP) and in decimal points for rates (0.0094 for 0.94 percentage points higher).
 
@@ -2689,6 +3609,8 @@ For countries outside these statistics, the government expenditure by function w
 
 Data comes from the IMF's Quarterly Government Finance Statistics, further information can be found within [https://data.imf.org/en/datasets/IMF.STA:QGFS](https://data.imf.org/en/datasets/IMF.STA:QGFS){:target="_blank"}
 
+A rising interest bill can come from more debt or from debt being refinanced at higher rates, and the level alone does not separate the two, so read it beside the debt to GDP ratio. The amounts are in national currency, so compare countries through their growth rates rather than through their levels.
+
 **Also known as:** interest payments, debt service cost, interest outlays, cost of government debt.
 
 **References:**
@@ -2775,6 +3697,8 @@ $$
 $$
 
 The ratio is a decimal fraction (0.0402 for 4.02% of GDP). On quarterly data the interest and the GDP are both summed over the last four quarters, an annual ratio without seasonal swings, and on yearly data over the year.
+
+The ratio is roughly the average interest rate on the government's debt times its debt to GDP ratio, so a rise comes from a higher rate, more debt or both, and the debt dynamics of the government module separate the two. Compare countries and years on the same IMF definitions of interest and GDP.
 
 **Also known as:** interest to GDP, debt service to GDP.
 
@@ -2863,6 +3787,8 @@ $$
 $$
 
 The ratio is a decimal fraction (0.1351 for 13.51% of revenue). On quarterly data the interest and the revenue are both summed over the last four quarters, an annual ratio without the seasonal swings of tax receipts, and on yearly data over the year.
+
+A rising share means less of what the government collects is left for other spending, and it can rise with a fall in revenue in a downturn even when the interest bill is unchanged. The four-quarter sum has no seasonal swings, so consecutive quarters can be compared directly.
 
 **Also known as:** interest to revenue, interest burden on revenue, debt affordability.
 
@@ -3028,6 +3954,8 @@ $$
 $$
 
 The ratio is a decimal fraction (0.0311 for 3.11% of GDP).
+
+Each function follows the COFOG classification rather than a national budget line, so a function's total can differ from the budget of the ministry that carries its name, and countries compare only on that shared definition. A change in the ratio can come from the spending or from GDP, so read the spending in its own amount before attributing a move to the government.
 
 **Also known as:** defence spending to GDP, military spending to GDP, health spending to GDP, education spending to GDP, social spending to GDP, COFOG to GDP.
 
@@ -3307,6 +4235,8 @@ Returns are decimal fractions (0.08 for 8%) in local currency, and in real terms
 
 The database is licensed under CC BY-NC-SA 4.0: it may be used for non-commercial purposes with attribution, and its authors expressly exclude commercial data providers. Accepting the licence confirms that the use is non-commercial.
 
+The returns are nominal unless real is set, which divides each year's return by that year's CPI change, so a high return in a high-inflation decade may not be a gain in purchasing power. Set equity and housing returns against bills and bonds to read the premium of the riskier asset, and read a single decade against the full history.
+
 **Also known as:** rate of return on everything, long-run returns, JST macrohistory, historical equity premium.
 
 **References:**
@@ -3403,6 +4333,8 @@ $$
 \text{Real Value} = \frac{\text{Value} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
 $$
 
+A move across decades shows the regime of an era, while a single year is read within its own history. The early values rest on thinner evidence than the recent ones, so a change between two early dates is less certain than one in recent decades.
+
 **Also known as:** three centuries of macroeconomic data, BoE millennium dataset, long run UK data.
 
 **References:**
@@ -3487,6 +4419,8 @@ The variables are decimals per year of the horizon, where year 0 is the end of t
 
 The distribution per year, the quantiles of the 20,000 scenarios and their mean, summarises the set; every single scenario is available as well (20,000 columns per variable).
 
+The scenario set holds decimal rates and returns for each year of the horizon, where year 0 is the end of the quarter the set is for, so the value at a horizon is the rate that many years ahead along each path. Read the real-world set and the market-consistent set separately, since the first describes expected outcomes and the second is calibrated to market prices, so their averages and tails differ for that reason. Judge a result by the distribution across the thousands of scenarios rather than by any single path.
+
 **Also known as:** DNB scenarioset, uniform scenario set, CP2022 scenarios, P-set, Q-set, regulatory economic scenario generator.
 
 **References:**
@@ -3570,6 +4504,8 @@ The asset classes and the funds that track them, with the start of their history
 
 A return is the change of the dividend-adjusted price over each period, as a decimal, in US dollars. The prices come from FinancialModelingPrep when an API key is set on the Economics class and from Yahoo Finance otherwise.
 
+The proxies are listed funds, so their prices move daily with the market, and their correlation with equities partly reflects the listing and not only the underlying assets. Each proxy starts at its own date, so compare the returns over the period all of them cover.
+
 **Also known as:** private market proxies, listed private equity, alternative asset returns, hedge fund replication.
 
 **References:**
@@ -3649,6 +4585,8 @@ Robert Shiller's US stock market data is the monthly history of the S&P Composit
 Prices are monthly averages of daily closes and dividends and earnings are trailing twelve-month totals. The long interest rate is a decimal fraction (0.0475 for 4.75%).
 
 The CAPE is a long-run valuation gauge. Across the history of the data, higher starting CAPE ratios have gone with lower average returns over the following ten years, while saying little about returns over the next year, so it is not a timing tool. Comparisons with the distant past are imperfect, as accounting rules, payout policy (buybacks instead of dividends) and the composition of the index have changed. The Total Return CAPE corrects for the shift in payout policy.
+
+A high CAPE means the price is high against ten years of average real earnings, and unlike the trailing P/E it does not jump when earnings fall in a recession. Comparisons with the distant past need the caveat that accounting rules and inflation have changed.
 
 **Also known as:** Shiller data, CAPE, Shiller PE, long-run stock returns.
 
@@ -3840,6 +4778,8 @@ $$
 $$
 
 The inputs are those of Robert Shiller's data (see the Shiller stock market data): the CAPE of the S&P Composite, the consumer price index and the 10-year Treasury yield, monthly from 1881, when ten years of inflation are available. The result equals the Excess CAPE Yield of Shiller's own file. Every value is a decimal (0.03 for 3%), and the trailing inflation is annually compounded.
+
+A high value means the stocks' earnings yield exceeds the real bond yield, so stocks look relatively cheap, and a negative value means bonds pay more than the stocks' earnings yield. The real bond yield is deflated by past inflation rather than expected inflation, so the measure reacts to past inflation and is a decade-long signal rather than a guide to the next year.
 
 **Also known as:** ECY, excess CAPE yield, CAPE yield spread, real equity risk premium.
 
@@ -4153,7 +5093,7 @@ Get the unemployment rate of a variety of countries: the share of the labour for
 
 The unemployment rate is the share of the labour force that is without work but available for and looking for work. The unemployed are people of working age who are without work, are available for work and have taken specific steps to find work, and the labour force is the unemployed plus those in employment. Applying this definition uniformly gives unemployment rates that are more internationally comparable than those based on national definitions of unemployment. The data is based on labour force surveys (LFS) and seasonally adjusted, and the rate is a decimal fraction of the labour force (0.036 for 3.6%).
 
-Monthly, every country comes from its most current publisher. Eurostat covers the euro area and the countries it publishes for, estimating the monthly figures of European Union countries without a monthly labour force survey. The Office for National Statistics covers the United Kingdom and the IBGE Brazil, both as the average of the three months ending in each month, as their labour force surveys report it. Eurostat and the ONS publish weeks before the OECD republishes their figures; every other country comes from the OECD. The United States is extended with the months the Bureau of Labor Statistics has published since. The Global Macro Database (GMDB) is an alternative, annual source with the same decimal fractions.
+Monthly, every country comes from its most current publisher. Eurostat covers the euro area and the countries it publishes for, estimating the monthly figures of European Union countries without a monthly labour force survey. The Office for National Statistics covers the United Kingdom as the average of the three months centred on each month (a quarter's figure equals its middle month), and the IBGE covers Brazil as the average of the three months ending in each month, as its labour force survey reports it. Eurostat and the ONS publish weeks before the OECD republishes their figures; every other country comes from the OECD. The United States is extended with the months the Bureau of Labor Statistics has published since. The Global Macro Database (GMDB) is an alternative, annual source with the same decimal fractions.
 
 The unemployment rate is a lagging indicator: it tends to rise only once a slowdown is under way, so its change matters more than its level. The Sahm rule, for example, flags a US recession when the three-month average rises 0.5 percentage points above its low of the previous twelve months. Levels differ between countries for structural reasons (labour market rules, participation), so compare a country with its own history or its estimated natural rate rather than with other countries.
 
@@ -4381,6 +5321,8 @@ $$
 \text{Job Vacancy Rate} = \frac{\text{Job Vacancies}}{\text{Occupied Posts} + \text{Job Vacancies}}
 $$
 
+The job vacancy rate is the share of posts, occupied or not, that employers are trying to fill, so it measures unmet labour demand. Read it with the unemployment rate: a high vacancy rate beside a low unemployment rate points to a tight labour market, while a shift of the Beveridge curve, vacancies against unemployment, means the matching of vacancies and job seekers has changed.
+
 **Also known as:** vacancy rate, job openings rate, JOLTS, labour demand.
 
 **References:**
@@ -4483,6 +5425,8 @@ Both changes are over a year: on quarterly data the change of the unemployment r
 
 Quarterly data comes from the OECD's unemployment rate and the year-over-year growth of real GDP (see the gross domestic product growth), yearly data from the Global Macro Database (the unemployment rate and real GDP).
 
+Each coefficient is one regression over the sample, or over a rolling window when window is set, so a rolling coefficient shows whether the link between growth and unemployment has changed. The potential growth moves with the intercept, so it is less certain when the sample is short, and the R squared is the share of the variation in yearly unemployment changes that growth explains, so a low value means growth says little about unemployment in that sample.
+
 **Also known as:** Okun's coefficient, Okun's law, unemployment-output relationship, growth-unemployment trade-off.
 
 **References:**
@@ -4557,6 +5501,8 @@ $$
 $$
 
 The job vacancy rate (Eurostat's job vacancy statistics and, for the United States, the JOLTS job openings rate) is the vacancies over the occupied posts plus the vacancies, and the unemployment rate the unemployed over the employed plus the unemployed. Their product is therefore the vacancies per unemployed person when the occupied posts equal the employed persons. The occupied posts of the surveys leave out parts of the economy (agriculture, and for Eurostat in some countries the public sector), so the ratio is somewhat lower than the vacancies over the unemployed counted directly; for the United States the two differ by the gap between payroll and household survey employment, a few percent.
+
+Tightness moves with either of its two rates, so a rise can come from fewer unemployed people or from more vacancies, and the two causes say different things about the market. A high ratio with unemployment rising too points to vacancies and job seekers failing to match rather than to stronger demand alone.
 
 **Also known as:** V/U ratio, vacancies to unemployment, job openings per unemployed, Beveridge curve, labor market tightness.
 
@@ -4656,6 +5602,8 @@ $$
 $$
 
 The inflation rate is the change of the consumer price index on a year earlier (the harmonised index for the countries of Eurostat). The result is a decimal (0.04 for 4%).
+
+A negative real wage growth means pay bought less than a year earlier, the squeeze households feel when inflation outruns pay. Both series are changes on the same period a year earlier, so a single month's or quarter's move is read against the same period of the year before rather than the one before it.
 
 **Also known as:** wage inflation, earnings growth, pay growth, real wages, average hourly earnings, labour cost index, compensation growth.
 
@@ -4758,6 +5706,8 @@ $$
 \text{Employment to Population Ratio} = \frac{\text{Employed}}{\text{Population}}
 $$
 
+A fall in participation with a steady unemployment rate means people left the labour force rather than that jobs were lost, so read the two ratios together with the unemployment rate. The ratios cover people aged 15 and over, so an ageing population moves them without any change in behaviour.
+
 **Also known as:** participation rate, labor force participation, LFPR, employment rate, employment to population ratio, EPOP, labour supply.
 
 **References:**
@@ -4835,6 +5785,8 @@ $$
 $$
 
 The data is the ILO's modelled estimates, yearly from 2004 for around 190 countries, with GDP at basic prices less taxes on production. The latest years are estimates the ILO revises.
+
+The labour share moves with the profit share and wage growth, so read a change alongside them to see where the shift went.
 
 **Also known as:** labour share, labor share of income, wage share, factor shares, labour income share.
 
@@ -5318,6 +6270,516 @@ Which returns:
 
 ---
 
+## get_under_five_mortality_rate
+Get the under-five mortality rate of a variety of countries: the deaths of children before their fifth birthday, per 1,000 live births.
+
+The under-five mortality rate is the probability that a child born in a year dies before reaching the age of five, per 1,000 live births. It is the main indicator of child survival (Sustainable Development Goal 3.2, which asks for a rate of at most 25 per 1,000 in every country by 2030) and reflects the state of health care, nutrition, sanitation and income: it falls fast as a country develops, and its level is one of the clearest differences between rich and poor countries.
+
+The figures are modelled estimates of the United Nations Inter-agency Group for Child Mortality Estimation, which combines the household surveys, censuses and registration data of each country into a smooth series with an uncertainty range, so the latest years are projections of the trend where new data is missing and the figures are revised with every release. The rate is published for both sexes together.
+
+A lower under-five mortality rate means more children survive to their fifth birthday, and a fall of the same number of deaths is a far larger step where the rate is already low. Compare countries at a similar income, and do not read a small yearly change in the modelled figures as a measured one.
+
+Close relatives are the maternal mortality ratio, the life tables and the poverty rate.
+
+**Also known as:** child mortality, infant mortality, U5MR, child survival.
+
+**References:**
+
+- paper | United Nations Inter-agency Group for Child Mortality Estimation (UN IGME), Levels and Trends in Child Mortality: [https://childmortality.org](https://childmortality.org){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 3.2.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-03-02-01.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series SH_DYN_MORT](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 3.2.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Under-Five Mortality Rate.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The rate is in deaths per 1,000 live births, as published, for both sexes.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2010-01-01", end_date="2023-12-31")
+
+economics.get_under_five_mortality_rate(countries=['Netherlands', 'United States', 'Vietnam'])
+```
+
+Which returns:
+
+|      |   Netherlands |   United States |   Vietnam |
+|:-----|--------------:|----------------:|----------:|
+| 2010 |        4.4442 |          7.3059 |   23.1132 |
+| 2011 |        4.3328 |          7.1665 |   22.8129 |
+| 2012 |        4.2428 |          7.0423 |   22.5459 |
+| 2013 |        4.1713 |          6.9345 |   22.2512 |
+| 2014 |        4.1168 |          6.839  |   21.9513 |
+| 2015 |        4.0785 |          6.7529 |   21.6353 |
+| 2016 |        4.055  |          6.6741 |   21.2857 |
+| 2017 |        4.0421 |          6.6023 |   20.8883 |
+| 2018 |        4.0321 |          6.54   |   20.4683 |
+| 2019 |        4.0209 |          6.4939 |   20.0095 |
+| 2020 |        4.0048 |          6.4699 |   19.4923 |
+| 2021 |        3.982  |          6.465  |   18.9442 |
+| 2022 |        3.9532 |          6.4733 |   18.3796 |
+| 2023 |        3.9202 |          6.4826 |   17.8254 |
+
+---
+
+## get_maternal_mortality_ratio
+Get the maternal mortality ratio of a variety of countries: the deaths of women from pregnancy and childbirth, per 100,000 live births.
+
+The maternal mortality ratio is the number of women who die from pregnancy-related causes during pregnancy or within 42 days of its end, per 100,000 live births. It measures the safety of childbirth and so the reach and quality of health care for women (Sustainable Development Goal 3.1, which asks for fewer than 70 per 100,000 live births in every country by 2030).
+
+The formula is as follows:
+
+$$
+\text{Maternal Mortality Ratio} = \frac{\text{Maternal Deaths}}{\text{Live Births}} \cdot 100000
+$$
+
+The figures are modelled estimates of the United Nations Maternal Mortality Estimation Inter-Agency Group (the World Health Organization, UNICEF, UNFPA, the World Bank Group and the United Nations Population Division), which adjusts for the underreporting and misclassification of maternal deaths in civil registration. They are revised with each round and the ratio of a country with few births moves strongly from year to year.
+
+A higher maternal mortality ratio means childbirth is more dangerous, which points to weak access to skilled care. Read the trend over several years rather than one year, above all for a country with few births.
+
+Close relatives are the under-five mortality rate, the life tables and the poverty rate.
+
+**Also known as:** maternal deaths, MMR, childbirth mortality.
+
+**References:**
+
+- paper | [World Health Organization, Trends in maternal mortality 2000 to 2023](https://www.who.int/publications/i/item/9789240108462){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 3.1.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-03-01-01.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series SH_STA_MORT](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 3.1.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Maternal Mortality Ratio.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The ratio is in deaths per 100,000 live births, as published.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2010-01-01", end_date="2022-12-31")
+
+economics.get_maternal_mortality_ratio(countries=['Netherlands', 'United States', 'Vietnam'])
+```
+
+Which returns:
+
+|      |   Netherlands |   United States |   Vietnam |
+|:-----|--------------:|----------------:|----------:|
+| 2010 |        6.4446 |         14.5839 |   62.3189 |
+| 2011 |        6.5866 |         15.3436 |   61.0552 |
+| 2012 |        6.0639 |         15.6815 |   60.4216 |
+| 2013 |        5.6158 |         16.0628 |   59.6567 |
+| 2014 |        5.4729 |         16.5358 |   59.0146 |
+| 2015 |        5.1286 |         17.0217 |   57.6287 |
+| 2016 |        5.2649 |         17.7895 |   56.0467 |
+| 2017 |        5.0108 |         17.8565 |   54.7343 |
+| 2018 |        4.7895 |         17.5501 |   53.1889 |
+| 2019 |        4.814  |         17.519  |   52.2033 |
+| 2020 |        3.8157 |         22.4582 |   51.3338 |
+| 2021 |        4.9279 |         31.2146 |   52.2359 |
+| 2022 |        4.4097 |         20.0367 |   49.1046 |
+
+---
+
+## get_women_in_parliament
+Get the share of women in parliament of a variety of countries: the seats of the national parliament that women hold.
+
+The proportion of seats held by women in national parliaments is the number of seats held by women over the total number of seats, on 1 February of the year (Sustainable Development Goal 5.5.1). It is the standard measure of the political representation of women, and tracks wider differences in the position of women in society and in the economy.
+
+The formula is as follows:
+
+$$
+\text{Women in Parliament} = \frac{\text{Seats Held by Women}}{\text{Total Number of Seats}}
+$$
+
+For a parliament with two chambers the figure covers the lower chamber, or the single chamber, as the Inter-Parliamentary Union reports it. A quota system raises the share quickly, so the level reflects the rules of the electoral system as much as the attitudes of voters, and it can fall in the year of an election.
+
+Close relatives are the labour force participation, the labour share and the income inequality.
+
+**Also known as:** female representation, women in politics, gender parity in parliament.
+
+**References:**
+
+- paper | [Inter-Parliamentary Union, Women in national parliaments](https://data.ipu.org/women-ranking){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 5.5.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-05-05-01a.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series SG_GEN_PARL](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 5.5.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Women in Parliament.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The figure is the share of the seats on 1 February of each year, as the Inter-Parliamentary Union reports it.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2024-12-31")
+
+economics.get_women_in_parliament(countries=['Netherlands', 'United States', 'Vietnam'])
+```
+
+Which returns:
+
+|      |   Netherlands |   United States |   Vietnam |
+|:-----|--------------:|----------------:|----------:|
+| 2015 |        0.3733 |          0.1935 |    0.243  |
+| 2016 |        0.3733 |          0.1935 |    0.243  |
+| 2017 |        0.38   |          0.1908 |    0.2672 |
+| 2018 |        0.36   |          0.1949 |    0.2672 |
+| 2019 |        0.3133 |          0.2356 |    0.2672 |
+| 2020 |        0.3333 |          0.2343 |    0.2672 |
+| 2021 |        0.3333 |          0.2725 |    0.2672 |
+| 2022 |        0.4067 |          0.2771 |    0.3026 |
+| 2023 |        0.4067 |          0.2943 |    0.3026 |
+| 2024 |        0.3867 |          0.291  |    0.3063 |
+
+---
+
+## get_internet_usage
+Get the internet usage of a variety of countries: the share of the population that uses the internet.
+
+The proportion of individuals using the internet is the number of people who used the internet in the last three months over the population (Sustainable Development Goal 17.8.1; the International Telecommunication Union is its custodian). It measures the digital reach of an economy, and with it the market for online services and the access to information and finance.
+
+The formula is as follows:
+
+$$
+\text{Internet Usage} = \frac{\text{Individuals Using the Internet}}{\text{Population}}
+$$
+
+The estimate comes from household surveys, which most countries run only every few years, so the years between them and the latest years are modelled and the figure is revised when a new survey arrives. The internet can be accessed from any device, so the measure includes mobile use.
+
+A higher share of internet users means more of the population can be reached online, with less room left for the number of users to grow. It counts any use in the last three months, so it does not say how good or affordable the connection is.
+
+Close relatives are the labour productivity, the education completion rate and the electricity access.
+
+**Also known as:** internet penetration, internet users, digital access, online population.
+
+**References:**
+
+- paper | [International Telecommunication Union, Measuring digital development](https://www.itu.int/en/ITU-D/Statistics/Pages/default.aspx){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 17.8.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-17-08-01.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series IT_USE_ii99](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 17.8.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Internet Usage.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The share is the publisher's own figure for both sexes, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2024-12-31")
+
+economics.get_internet_usage(countries=['Netherlands', 'United States', 'Vietnam'])
+```
+
+Which returns:
+
+|      |   Netherlands |   United States |   Vietnam |
+|:-----|--------------:|----------------:|----------:|
+| 2015 |         0.917 |           0.746 |     0.45  |
+| 2016 |         0.904 |           0.855 |     0.53  |
+| 2017 |         0.932 |           0.873 |     0.581 |
+| 2018 |         0.919 |           0.885 |     0.698 |
+| 2019 |         0.933 |           0.894 |     0.687 |
+| 2020 |         0.913 |           0.903 |     0.703 |
+| 2021 |         0.921 |           0.913 |     0.742 |
+| 2022 |         0.925 |           0.927 |     0.786 |
+| 2023 |         0.97  |           0.935 |     0.781 |
+| 2024 |         0.97  |           0.947 |     0.842 |
+
+---
+
+## get_homicide_rate
+Get the homicide rate of a variety of countries: the victims of intentional homicide per 100,000 people.
+
+The intentional homicide rate is the number of victims of the unlawful death inflicted on a person with the intent to cause death or serious injury, per 100,000 people (Sustainable Development Goal 16.1.1; the United Nations Office on Drugs and Crime is its custodian). It is the best-measured indicator of violence and a proxy for security and the rule of law, which investors weigh in the risk of a country.
+
+The formula is as follows:
+
+$$
+\text{Homicide Rate} = \frac{\text{Victims of Intentional Homicide}}{\text{Population}} \cdot 100000
+$$
+
+The figures come from the criminal justice or public health records of the countries, which classify homicide in different ways, and a country with few homicides shows a rate that moves with a handful of cases. A country that does not report to the United Nations Office on Drugs and Crime has no value.
+
+Close relatives are the poverty rate, the income inequality and the unemployment rate.
+
+**Also known as:** murder rate, violent crime, intentional homicide.
+
+**References:**
+
+- paper | [United Nations Office on Drugs and Crime, Global Study on Homicide](https://www.unodc.org/unodc/en/data-and-analysis/global-study-on-homicide.html){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 16.1.1 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-16-01-01.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series VC_IHR_PSRC](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 16.1.1)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Homicide Rate.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The rate is in victims per 100,000 people, as published, for both sexes.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2015-01-01", end_date="2023-12-31")
+
+economics.get_homicide_rate(countries=['Netherlands', 'Germany', 'Brazil'])
+```
+
+Which returns:
+
+|      |   Netherlands |   Germany |   Brazil |
+|:-----|--------------:|----------:|---------:|
+| 2015 |          0.61 |      0.83 |    28.85 |
+| 2016 |          0.55 |      1.16 |    30.12 |
+| 2017 |          0.76 |      0.98 |    31.16 |
+| 2018 |          0.57 |      0.95 |    27.16 |
+| 2019 |          0.71 |      0.75 |    21.24 |
+| 2020 |          0.69 |      0.94 |    22.87 |
+| 2021 |          0.71 |      0.83 |    21.74 |
+| 2022 |          0.8  |      0.82 |    21.1  |
+| 2023 |          0.69 |      0.91 |    20.58 |
+
+---
+
+## get_education_completion_rate
+Get the education completion rate of a variety of countries: the share of young people who finish primary, lower secondary or upper secondary school.
+
+The completion rate is the share of children and young people three to five years older than the intended age of entry into the last grade of a level who have completed that level (Sustainable Development Goal 4.1.2; the UNESCO Institute for Statistics is its custodian). It measures how many people finish school rather than only how many enrol, and so the human capital of the future labour force.
+
+The formula is as follows:
+
+$$
+\text{Completion Rate} = \frac{\text{Completers}}{\text{Age Group Population}}
+$$
+
+The figure comes from household and labour force surveys, so many countries have a value only for the survey years. It covers both sexes, all areas and all wealth groups together; the rate can exceed the share who finish on time, because the age group sits three to five years above the intended age.
+
+Close relatives are the labour force participation, the labour productivity and the poverty rate.
+
+**Also known as:** school completion, graduation rate, educational attainment, schooling.
+
+**References:**
+
+- paper | [UNESCO Institute for Statistics, SDG 4 data and indicators](https://uis.unesco.org){:target="_blank"}
+- paper | [United Nations Statistics Division, SDG indicator 4.1.2 metadata](https://unstats.un.org/sdgs/metadata/files/Metadata-04-01-02.pdf){:target="_blank"}
+- source | United Nations Statistics Division, [Global SDG Indicators Database, series SE_TOT_CPLR](https://unstats.un.org/sdgs/dataportal){:target="_blank"} (SDG indicator 4.1.2)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+- <u>level (str, optional):</u> The education level. Options are: "primary" (primary education), "lower_secondary"
+(lower secondary education), "upper_secondary" (upper secondary education). Defaults to "upper_secondary".
+
+**Returns:**
+
+pd.DataFrame: A DataFrame containing the Education Completion Rate.
+
+**Notes:**
+
+- The database answers a request for every country slowly, up to a minute the first time (the answer is then kept for a week), and a request for a few countries within seconds, so name the countries wanted.
+- The rate is the publisher's own figure for both sexes, all areas and all wealth quintiles, published in percent and divided by 100 here.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2010-01-01", end_date="2023-12-31")
+
+economics.get_education_completion_rate(countries=['United States', 'Vietnam', 'Brazil'])
+```
+
+Which returns:
+
+|      |   United States |   Vietnam |   Brazil |
+|:-----|----------------:|----------:|---------:|
+| 2010 |          0.9012 |           |          |
+| 2011 |                 |    0.4839 |    0.587 |
+| 2012 |                 |           |    0.586 |
+| 2013 |          0.9153 |           |    0.601 |
+| 2014 |                 |    0.5511 |    0.611 |
+| 2015 |          0.9299 |           |    0.633 |
+| 2016 |          0.9359 |           |    0.64  |
+| 2017 |          0.9396 |           |    0.642 |
+| 2018 |          0.9264 |           |    0.663 |
+| 2019 |          0.934  |           |    0.693 |
+| 2020 |          0.9504 |           |    0.73  |
+| 2021 |          0.9458 |    0.5789 |    0.734 |
+| 2022 |          0.9254 |           |    0.735 |
+| 2023 |          0.9285 |           |    0.737 |
+
+---
+
 ## get_poverty_rate
 Get the poverty rate of a variety of countries: the share of people whose income falls below the poverty line.
 
@@ -5562,7 +7024,7 @@ Which returns:
 | 2025-07 |         170412 |     163140 |         7272 |                103373 |
 | 2025-08 |         170750 |     163370 |         7380 |                103251 |
 | 2025-09 |         171261 |     163656 |         7605 |                102964 |
-| 2025-10 |         171401 |     163708 |         7693 |                103028 |
+| 2025-10 |                |            |              |                       |
 | 2025-11 |         171541 |     163760 |         7781 |                103092 |
 | 2025-12 |         171495 |     163992 |         7503 |                103321 |
 
@@ -5694,6 +7156,10 @@ $$
 
 The average is the default.
 
+Rising continued claims with steady initial claims means that people who lose their jobs take longer to find new ones, since the level is a stock of insured unemployed and not a flow of new claims. Each value is dated to the week of unemployment it covers, a week before the week it is filed, so line it up with the initial claims by that week rather than by the release date.
+
+The highest monthly claims are the largest weekly figure in the period, which catches a spike that the average smooths out, so read it beside the average when claims move in a short burst.
+
 **Also known as:** continuing claims, continued claims, insured unemployment, ongoing jobless claims.
 
 **References:**
@@ -5787,6 +7253,8 @@ The Department of Labor publishes the rate weekly from 1971, in percent with one
 
 Each week is dated like the continued claims, by the Saturday ending the week of unemployment, as FRED dates IURSA. On monthly, quarterly or yearly data the weeks are combined into that period as for the initial claims: by default their average, or the highest, lowest or last week.
 
+The rate is narrower than the unemployment rate because it counts only people receiving state benefits, so a rise shows more people claiming benefits and not all unemployment. Compare it with the unemployment rate for the wider picture.
+
 **Also known as:** IUR, insured unemployment rate, covered unemployment rate.
 
 **References:**
@@ -5871,6 +7339,8 @@ A life table describes the mortality of a population by single year of age. It i
 The measures are the probability of dying within the year (qx), the probability of surviving it (px), the age-specific death rate (mx), the number of survivors out of 100,000 births (lx), the number dying (dx), the person-years lived within the year (Lx) and above the age (Tx), and the life expectancy at the age (ex). Probabilities and rates are fractions; the others are counts or years.
 
 For countries outside Europe the UN World Population Prospects publish life tables for every country (bulk files at population.un.org/wpp), and the Human Mortality Database long national histories (with free registration).
+
+The drop in survivors from one age to the next is the number dying at that age, so the steps in lx show where deaths concentrate, and life expectancy at birth is ex at age 0. Probabilities and rates are fractions while survivors and years are counts, so check the measure before comparing levels across tables.
 
 **Also known as:** mortality table, qx table, survival table, actuarial table.
 
@@ -7282,6 +8752,8 @@ $$
 
 The Bureau of Economic Analysis publishes the profits quarterly from 1947, seasonally adjusted at annual rates (a quarter's profits times four), in billions of dollars. Profits include those the rest of the world pays US corporations and exclude those US subsidiaries of foreign companies send abroad.
 
+A rising profit share means corporations took a larger part of the income the economy earned, and the labour income share in the Jobs module shows the other side of that split, so read the two together. Profits after tax are the before tax figure less the tax on corporate income, so a change in the tax rate moves the gap between the two measures and not the profits before tax.
+
 **Also known as:** corporate earnings, national accounts profits, profits with IVA and CCAdj, NIPA profits, profit share, profit margin of the economy.
 
 **References:**
@@ -7624,6 +9096,8 @@ $$
 \text{Net International Investment Position} = \text{External Financial Assets} - \text{External Liabilities}
 $$
 
+The net international investment position is a stock: what the country's residents own abroad less what they owe to the rest of the world, in millions of US dollars at each period's end. A positive value makes the country a net creditor and a negative value a net debtor, and a country with years of current account deficits drifts towards the negative side. The position also changes when exchange rates and asset prices move with no transaction, so read a change against the current account, which is the flow that builds it, rather than as saving or borrowing alone.
+
 **Also known as:** NIIP, net foreign assets, net external position, net external assets.
 
 **References:**
@@ -7707,6 +9181,8 @@ $$
 $$
 
 The ratio is a decimal fraction (-0.35 for -35% of GDP).
+
+The position is turned into national currency with the end-of-period rate and divided by GDP in national currency, so a change in the ratio comes from the position or the economy and not from the gap between the end- of-period and the average exchange rate. A negative ratio marks dependence on foreign financing, which leaves a country exposed when capital inflows stop, while a positive one means the country is owed income from abroad.
 
 **Also known as:** NIIP to GDP, net foreign assets to GDP.
 
@@ -7792,6 +9268,8 @@ Reserve assets are the external assets that a central bank or other monetary aut
 Reserves are a country's buffer against a sudden stop of capital inflows: they let a central bank pay for imports and service foreign debt, and defend its currency, when foreign financing dries up. Their adequacy is judged against what they may have to cover, such as months of imports (see the reserves import cover) or short-term external debt (the Greenspan-Guidotti rule asks for reserves at least equal to the external debt falling due within a year).
 
 The World Bank publishes the total reserves including gold, from the IMF's International Financial Statistics, as the end-of-year stock in millions of current US dollars, yearly, with the euro area and the European Union as aggregates. A change therefore includes valuation effects (exchange rates, the gold price) as well as purchases and sales.
+
+Reserves are read against the claims they may have to meet, and by the balance of payments identity a fall in them alongside a current account deficit means the deficit is being paid from the buffer rather than covered by new foreign lending.
 
 **Also known as:** international reserves, FX reserves, official reserve assets.
 
@@ -8206,6 +9684,8 @@ $$
 \text{Annualized} = \left(\frac{I_{t}}{I_{t-1}}\right)^{12} - 1
 $$
 
+A trimmed mean below the headline CPI points to large increases, such as in energy or food, having lifted the headline, and one above it points to large decreases having pulled it down. The annualized change compounds one month's move over twelve months and is very sensitive to a single month, so read the year over year change for the trend.
+
 **Also known as:** median CPI, trimmed-mean CPI, Cleveland Fed median CPI, underlying inflation, trend inflation.
 
 **References:**
@@ -8289,6 +9769,8 @@ $$
 $$
 \text{Purchasing Power of Cash} = \frac{100 \cdot \text{Overnight Rate Growth} \cdot \text{CPI}_{\text{Start}}}{\text{CPI}}
 $$
+
+A value of 80 means the money has lost a fifth of its purchasing power since the start of the range, and the cash line shows how much the overnight rate on the same money offset. The cash line stays above 100 only when the interest outpaced inflation, so the gap between the two lines is the share of the loss the deposit rate recovered.
 
 **Also known as:** real value of money, value of money, real value of cash, real return on cash, inflation erosion.
 
@@ -8381,6 +9863,8 @@ Each country's headline index comes monthly from its official publisher:
 China is not included: the National Bureau of Statistics of China publishes its producer prices as changes rather than as an index, and its database refuses automated requests. Its monthly year-on-year figure is in the economic calendar.
 
 None of the indices is seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels.
+
+The producer price index is what domestic producers receive for their output, so it shows cost pressure upstream. Set a producer rise against the consumer index's change over the same months, since a rise the consumer index has not yet shown has either not been passed on or not reached the shops.
 
 **Also known as:** PPI, wholesale prices, factory gate prices, upstream inflation.
 
@@ -8661,6 +10145,8 @@ $$
 
 The export and import price indices are those of the export price index and the import price index, monthly from each country's official publisher. Eurostat covers the euro area, the European Union and around 35 European countries (the industrial producer prices on the non-domestic market over the import prices of industrial products, both 2021 = 100), the Bureau of Labor Statistics the United States (the export and import price indices of all commodities, 2000 = 100) and the Bank of Japan Japan (in yen, 2020 = 100). Both indices of a country have the same base year, so the terms of trade are 100 in that year. They cover goods (for Eurostat industrial goods), not services.
 
+A value above 100 means export prices have risen relative to import prices since the base year, so a unit of exports buys more imports, and a fall below 100 costs real income even when output is unchanged. The terms of trade show in the current account and, for commodity exporters, in the exchange rate, so read a fall beside those.
+
 **Also known as:** terms of trade index, TOT, export to import price ratio, net barter terms of trade.
 
 **References:**
@@ -8756,6 +10242,8 @@ $$
 $$
 \text{Price to Rent Ratio} = \frac{\text{Nominal House Price Index}}{\text{Rent Price Index}} \cdot 100
 $$
+
+A nominal index that rises while the real one stays flat means inflation accounts for the whole move, since the real index is the nominal one divided by the consumer deflator.
 
 **Also known as:** real estate prices, property prices, housing index, price to income ratio, price to rent ratio, housing affordability, housing valuation.
 
@@ -8933,9 +10421,11 @@ Get the year-on-year growth of commercial real estate prices of around twenty ec
 
 Commercial real estate prices are the prices of offices, retail, industrial and apartment buildings, as distinct from residential house prices (see the house prices, a different asset class and market). Their year-on-year growth shows how this market moves.
 
-The prices come from the commercial property price indices the Bank for International Settlements collects from national sources, for around twenty economies: the euro area, the United States (from 1945), Japan, Denmark, the Netherlands, Germany, France, Spain and around ten more. Per country the index is a nominal one of commercial property, preferably of all commercial property in the whole country. When a FRED API key is set on the Economics class, the United States comes from FRED's series sourced from the IMF's Financial Soundness Indicators instead.
+The prices come from the commercial property price indices the Bank for International Settlements collects from national sources, for around twenty economies: the euro area, the United States (from 1945), Japan, Denmark, the Netherlands, Germany, France, Spain and around ten more. Per country the index is a nominal one of commercial property, preferably of all commercial property in the whole country. The United Arab Emirates and Argentina publish prices per square metre rather than an index, so they have no column. When a FRED API key is set on the Economics class, the United States comes from FRED's series sourced from the IMF's Financial Soundness Indicators instead.
 
 These are transaction-based indices rather than the appraisal-smoothed indices of institutional benchmarks such as the NCREIF Property Index, which is not freely available anywhere. Appraisals lag and smooth market values (Geltner, 1993), so expect more volatility and less autocorrelation than an appraisal-based series would show.
+
+The growth is over a year, so a positive value means commercial property costs more than a year earlier. The national indices differ in method and coverage, so the direction of the growth is more comparable across countries than the size of a move.
 
 **Also known as:** commercial property price index, CRE price index.
 
@@ -9021,6 +10511,8 @@ $$
 $$
 
 Where the Exchange Rate is the average of the month in units of the currency per US dollar (e.g. 0.854 euro per US dollar, an EUR/USD rate of 1.171) and the Price is the price in US dollars, or in the currency when one is given.
+
+Compare a commodity with its own history, since the units differ and the levels cannot be set against each other. A real price well above its own long-run range says the commodity is dear in today's money, and the Pink Sheet's monthly averages smooth out the spikes within a month.
 
 **Also known as:** Pink Sheet, commodity price history, long-run gold price, real gold price, real oil price, inflation-adjusted commodity prices, oil price in euros, gold price in local currency.
 
@@ -9454,11 +10946,13 @@ Which returns:
 ## get_central_bank_policy_rate
 Get the central bank policy rate of a variety of countries: the rate a central bank sets to steer inflation and the economy.
 
-The central bank policy rate is the interest rate a central bank sets on its loans and advances to commercial banks. Monetary authorities use it to control inflation, stabilize the currency and steer the economy.
+The central bank policy rate is the interest rate a central bank steers money markets with, such as its target for overnight lending between banks or the rate it pays on deposits, depending on its framework. Monetary authorities use it to control inflation, stabilize the currency and steer the economy.
 
-The Bank for International Settlements (BIS) publishes the daily policy rates of around fifty central banks, including the Federal Reserve, the European Central Bank (as "Euro Area"), the Bank of England and the Bank of Japan, some back to the 1940s. For the United States it reports the midpoint of the Federal Reserve's target range for the federal funds rate (0.03875 for a range of 3.75% to 4.00%). For the euro area it reports the main refinancing rate up to 17 September 2024 and the deposit facility rate from 18 September 2024, when the ECB began steering money markets with it; the European Central Bank rates have either rate throughout. Yearly data comes from the Global Macro Database (GMDB) instead, taken at the end of the year rather than averaged over it.
+The Bank for International Settlements (BIS) publishes the daily policy rates of around fifty central banks, including the Federal Reserve, the European Central Bank (as "Euro Area"), the Bank of England and the Bank of Japan, some back to the 1940s. For the United States it reports the midpoint of the Federal Reserve's target range for the federal funds rate (0.03875 for a range of 3.75% to 4.00%). For the euro area it reports the main refinancing rate up to 17 September 2024 and the deposit facility rate from 18 September 2024, when the ECB began steering money markets with that rate. Yearly data comes from the Global Macro Database (GMDB) instead, except for the euro area and, from the year they adopted the euro, its members: those are the BIS rate on the last day of each year (4.50% for 2023 and 3.00% for 2024). The fall between these two years is partly the change from the main refinancing rate to the deposit facility rate (3.15% and 3.00% at the end of 2024). The current year holds the rate so far. Projections are the Global Macro Database's, which has none for the euro area as a whole. When the BIS cannot be reached, the euro area rates are empty.
 
 The rate is a decimal fraction per annum (0.05375 for 5.375%), like every other rate in the Finance Toolkit.
+
+A change in the policy rate is a decision, so the path of moves says more than one month's level.
 
 **Also known as:** policy rate, benchmark rate, base rate.
 
@@ -9528,11 +11022,11 @@ Which returns:
 
 |      |   Netherlands |   Germany |   United States |
 |:-----|--------------:|----------:|----------------:|
-| 2021 |       -0.005  |   -0.005  |          0.0012 |
-| 2022 |        0.0044 |    0.0044 |          0.0438 |
-| 2023 |        0.0362 |    0.0362 |          0.0538 |
-| 2024 |        0.0356 |    0.0356 |          0.0438 |
-| 2025 |        0.0213 |    0.0213 |          0.0362 |
+| 2021 |         0     |     0     |          0.0012 |
+| 2022 |         0.025 |     0.025 |          0.0438 |
+| 2023 |         0.045 |     0.045 |          0.0538 |
+| 2024 |         0.03  |     0.03  |          0.0438 |
+| 2025 |         0.02  |     0.02  |          0.0362 |
 
 ---
 
@@ -9641,6 +11135,8 @@ The long-term interest rate is the yield on government bonds with ten years to m
 The OECD publishes the rates as averages of daily rates, and the Global Macro Database (GMDB) is an alternative source. Both give the rate as a decimal fraction per annum (0.0357 for 3.57%), so the two are directly interchangeable. A few countries report a national long-term rate to the OECD that is not a 10-year government bond yield, such as Brazil, whose series is the TJLP (Taxa de Juros de Longo Prazo), the long-term lending rate of the national development bank BNDES.
 
 Daily and weekly 10-year yields come from the issuers themselves: the U.S. Department of the Treasury (par yield, from 1990), the Bank of England (nominal par yield of gilts, from 1993), the Japanese Ministry of Finance (JGBs, from 1974) and the European Central Bank (the euro area yield curve of all central government bonds, from 2004). The euro area rate is the 10-year zero-coupon rate of the ECB's Svensson curve, converted from continuous to annual compounding, while the other three are par yields of bonds paying coupons twice a year, quoted with semi-annual (bond-equivalent) compounding. Other countries have no daily source.
+
+A higher yield means a higher cost of long-term government borrowing and of the long loans that depend on it. Read it against the central bank policy rate: a long rate above the policy rate means markets expect higher short rates or ask a premium for holding long bonds.
 
 **Also known as:** 10-year yield, government bond rate, long-term yield.
 
@@ -9753,6 +11249,8 @@ $$
 
 Days(t-1) is the number of calendar days the previous rate applies to (three over a weekend) and the Day Count is that of each money market: 360 for €STR and SOFR (ACT/360) and 365 for SONIA and TONA (ACT/365). The value on a day includes the interest up to that day, so the first day is 1.
 
+The compounded growth of one unit shows what money deposited at the overnight rate earned, which is the figure to set against inflation. Three of the benchmarks are unsecured overnight borrowing rates and SOFR is secured by Treasuries, so a gap between two countries' overnight rates partly reflects which benchmark is measured rather than a difference in policy.
+
 **Also known as:** €STR, ESTR, SONIA, TONA, SOFR, overnight risk-free rate.
 
 **References:**
@@ -9836,7 +11334,7 @@ $$
 
 The nominal rate is the long-term interest rate (the 10-year government bond yield, the default), the short-term interest rate (the 3-month money market rate) or the central bank policy rate, and the inflation rate the year-over-year change in consumer prices. Both are decimal fractions (0.05 for 5%), so the result is one as well (-0.0016 for a real rate of -0.16%).
 
-Monthly, the year-over-year inflation rate (of national statistical offices, Eurostat for the euro area and the BIS) is subtracted from the OECD's monthly long or short-term rate, the monthly average of the daily rates, or from the policy rate at the end of the month (see the central bank policy rate). For the euro area these are the OECD's euro area 10-year yield and 3-month EURIBOR, or the ECB's policy rate (the main refinancing rate up to 17 September 2024 and the deposit facility rate from 18 September 2024), minus euro area inflation (Eurostat's HICP). Yearly, the annual inflation rate of the Global Macro Database (GMDB) is subtracted from its annual long or short-term rate (or the OECD's as the source) or its end-of-year policy rate.
+Monthly, the year-over-year inflation rate (of national statistical offices, Eurostat for the euro area and the BIS) is subtracted from the OECD's monthly long or short-term rate, the monthly average of the daily rates, or from the policy rate at the end of the month (see the central bank policy rate). For the euro area these are the OECD's euro area 10-year yield and 3-month EURIBOR, or the ECB's policy rate (the main refinancing rate up to 17 September 2024 and the deposit facility rate from 18 September 2024), minus euro area inflation (Eurostat's HICP). Yearly, the annual inflation rate of the Global Macro Database (GMDB) is subtracted from its annual long or short-term rate (or the OECD's as the source) or the end-of-year policy rate (from the BIS for the euro area and its members).
 
 This is the ex post real rate: the nominal rate minus the inflation realised in the same year, not the inflation investors expected when the rate was set. It shows how savers and borrowers actually fared; the ex ante real rate subtracts the expected inflation instead, such as the yield on inflation-linked bonds (the real yield curve) or the nominal rate minus survey or breakeven inflation expectations (the inflation expectations, the breakeven inflation expectations).
 
@@ -9847,6 +11345,10 @@ The formula for the gap to the natural rate is as follows:
 $$
 \text{Real Interest Rate Gap} = \text{Real Interest Rate} - \text{Natural Rate of Interest}
 $$
+
+The rate type changes what the figure measures: the policy rate in real terms shows the stance of policy, and the long rate the real cost of long borrowing, so compare the same type over time. The monthly inflation is the year over year change of that month, so a jump in prices lowers the real rate at once, while the nominal rate moves only when markets reprice it.
+
+A positive gap means the real rate restrains the economy and a negative one stimulates it. The natural rate is an estimate revised with each quarter's data, so read the trend of the gap rather than its level.
 
 **Also known as:** inflation-adjusted interest rate, ex post real rate.
 
@@ -10175,7 +11677,7 @@ Which returns:
 ## get_yield_curve_recession_probability
 Get the yield curve recession probability: the chance of a US recession twelve months ahead that the spread of the 10-year Treasury yield over the 3-month Treasury bill implies, as the New York Fed calculates it.
 
-The yield curve recession probability is the chance of a US recession twelve months ahead that the spread of the 10-year Treasury yield over the 3-month Treasury bill implies. Estrella and Mishkin (1996, 1998) showed that this term spread predicts US recessions two to six quarters ahead better than other financial and macroeconomic indicators. The Federal Reserve Bank of New York publishes the probability each month from a probit fitted on the monthly average spread (Estrella and Trubin, 2006), with an intercept of -0.5333 and a slope of -0.6330 on the spread in percentage points, the coefficients that reproduce every probability of its published file.
+The yield curve recession probability is the chance of a US recession twelve months ahead that the spread of the 10-year Treasury yield over the 3-month Treasury bill implies. Estrella and Mishkin (1996, 1998) showed that this term spread predicts US recessions two to six quarters ahead better than other financial and macroeconomic indicators. The Federal Reserve Bank of New York publishes the probability each month from a probit fitted on the monthly average spread, the form Estrella and Trubin (2006) use, with an intercept of -0.5333 and a slope of -0.6330 on the spread in percentage points. These are the New York Fed's coefficients: they reproduce every probability of its published file (allmonth.xls). Estrella and Trubin's own estimate on 1959-2005 Treasury data is -0.6045 and -0.7374.
 
 The 3-month yield is the bond-equivalent yield of the 3-month bill, both yields are monthly averages and the term spread is in percentage points. N is the standard normal cumulative distribution function, Bill Yield and Bill Discount Rate are those of the 3-month bill and Bond Yield the 10-year yield. The formula is as follows:
 
@@ -10200,6 +11702,7 @@ The probability of a month is that of a recession twelve months later (the New Y
 - paper | Estrella, A. and Mishkin, F. S. (1996). "The Yield Curve as a Predictor of U.S. Recessions." Current Issues in Economics and Finance, 2(7), Federal Reserve Bank of New York.
 - paper | Estrella, A. and Mishkin, F. S. (1998). "Predicting U.S. Recessions: Financial Variables as Leading Indicators." Review of Economics and Statistics, 80(1), 45-61.
 - paper | Estrella, A. and Trubin, M. R. (2006). "The Yield Curve as a Leading Indicator: Some Practical Issues." Current Issues in Economics and Finance, 12(5), Federal Reserve Bank of New York.
+- paper | Federal Reserve Bank of New York. Recession probability file (allmonth.xls), the source of the coefficients.
 - paper | Federal Reserve Bank of New York. "The Yield Curve as a Leading Indicator." [https://www.newyorkfed.org/research/capital_markets/ycfaq](https://www.newyorkfed.org/research/capital_markets/ycfaq){:target="_blank"}
 - source | FRED (Federal Reserve Bank of St. Louis), [Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity](https://fred.stlouisfed.org/series/GS10){:target="_blank"} (GS10)
 - source | FRED (Federal Reserve Bank of St. Louis), [3-Month Treasury Bill Secondary Market Rate, Discount Basis](https://fred.stlouisfed.org/series/TB3MS){:target="_blank"} (TB3MS)
@@ -10377,6 +11880,8 @@ The shares come in two weightings, as the FHFA publishes them: by the number of 
 
 See the data: [https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics](https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics){:target="_blank"}
 
+A wider gap means more homeowners hold loans far below the market rate and are less likely to move, and the shares below each rate bucket show where those loans sit. The gap alone is not enough: it matters only when a large share of the loans sit below the market rate.
+
 **Also known as:** mortgage rate lock-in, outstanding mortgage rate distribution.
 
 **References:**
@@ -10483,6 +11988,8 @@ Every curve comes from the official source:
 - Germany: the real yields of the inflation-linked German federal securities the Bundesbank publishes, interpolated to constant maturities between 3 and 30 years from 2014. Germany has four to six of these bonds outstanding at a time, so only the maturities between its shortest (at least two years) and longest bond are filled. The bonds are indexed to euro area inflation (HICP excluding tobacco).
 
 Yields are decimal fractions per annum (0.0174 for 1.74%).
+
+A rise in the real curve with the nominal curve unchanged means the breakeven inflation fell. The nominal minus real gap is the breakeven inflation, which also carries an inflation risk and a liquidity premium, so a move in it is not a pure change in expected inflation.
 
 **Also known as:** TIPS yield curve, real Treasury yield curve, index-linked gilt curve, Bund linker real yields, inflation-linked bond yields.
 
@@ -10731,6 +12238,8 @@ Model-based inflation expectations are the inflation expected over the next 1 to
 
 The expected inflation of each horizon is the average yearly CPI inflation over the next 1 to 30 years, a decimal fraction (0.0304 for 3.04%).
 
+Reading the horizons against each other shows the expected path of inflation, and a long horizon above a short one says the model expects inflation to pick up. Because the model splits the Treasury yields into expected inflation and premia from estimated inputs, compare it with the breakeven and survey measures, since the three can disagree when the premia change.
+
 **Also known as:** Cleveland Fed inflation expectations, model-based inflation expectations, expected inflation term structure.
 
 **References:**
@@ -10808,6 +12317,8 @@ Every series comes from the official source:
 - Euro Area: the average longer-term (five years ahead) HICP inflation forecast of the ECB's quarterly Survey of Professional Forecasters, from 1999.
 
 Rates are decimal fractions (0.0223 for 2.23%).
+
+A higher survey inflation expectation means forecasters see faster price rises over the longer term. Compare it with the central bank's inflation target and with breakeven inflation: the survey moves in steps as forecasters revise, so a move in the breakeven that it does not share points to the bond market's premia rather than to the outlook.
 
 **Also known as:** survey-based inflation expectations, long-term inflation expectations, Consensus Economics inflation forecasts, Survey of Professional Forecasters.
 
@@ -10987,6 +12498,8 @@ Every component comes from its publisher, daily from October 2005, when the Dail
 - Treasury General Account: the closing balance of the Treasury's account at the Federal Reserve in the Daily Treasury Statement, published the next business day.
 - Overnight Reverse Repo: the amount accepted in the New York Fed's overnight reverse repo operations of the day, published the same afternoon; zero before the facility opened in 2013.
 
+The Treasury's cash and the money funds' parking move the measure as well as the Fed's asset purchases, so split net liquidity into its components before reading a policy effect.
+
 **Also known as:** Fed net liquidity, dollar liquidity.
 
 **References:**
@@ -11079,6 +12592,8 @@ $$
 
 Laubach and Williams found that the natural rate of the United States varied considerably over time and moved with the trend growth rate of output. It covers the United States only.
 
+A higher Laubach-Williams Natural Rate means a higher real short rate is needed before policy restrains the United States economy. Compare the real policy rate with it, and read the trend rather than one quarter, since each release re-estimates the past.
+
 The Holston-Laubach-Williams Natural Rate of Holston, Laubach and Williams (2017) applies the Laubach-Williams model to the United States, Canada and the euro area, with the trend growth entering one for one. Since 2023 it accounts for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator.
 
 The formula for the Holston-Laubach-Williams Natural Rate defines the Output Gap as the gap between the log of real GDP and the log of potential real GDP:
@@ -11094,6 +12609,10 @@ $$
 $$
 
 Holston, Laubach and Williams find that the natural rate fell to historically low levels in all three economies in the decades before the pandemic, partly with a slower trend growth, and that the declines resemble each other, which points to global forces.
+
+A real short rate above the estimate restrains output and one below it stimulates it, so comparing the real rate with this estimate reads the stance of policy. The estimates are uncertain and revised as each quarter's data arrive, so read the trend rather than the level, and expect an earlier date to differ from the first published figure.
+
+The output gap is the gap of output from its potential, so a positive value means output above potential and a negative one below it. It enters the estimate through the IS and Phillips relations, so read it with the natural rate rather than alone.
 
 **Also known as:**
 
@@ -11179,6 +12698,8 @@ Consumer inflation expectations are the inflation US households expect one, thre
 The New York Fed fits a distribution to each respondent's probabilities and reports the median across respondents of the mean of those distributions, with the 25th and 75th percentile across respondents as a measure of disagreement; the point prediction is the single number a respondent gives when asked directly.
 
 Household expectations run above those of professional forecasters (see the inflation expectations) and of the bond market (see the breakeven inflation expectations), and react more to the prices households pay often, such as gasoline (Coibion and Gorodnichenko, 2015) and groceries (D'Acunto, Malmendier, Ospina and Weber, 2021).
+
+The 25th and 75th percentiles bound the middle half of the respondents' expectations, so a wider range means households disagree more about inflation, which is a separate signal from the median moving up or down.
 
 **Also known as:** SCE, household inflation expectations, New York Fed survey.
 
@@ -11578,6 +13099,8 @@ The debt service ratio is the share of income that goes to interest payments and
 
 The Bank for International Settlements computes it for the private non-financial sector of around 30 economies, and for households and non-financial corporations separately for about half of them, quarterly from 1999. The debt service is interest plus amortisation, assuming the average remaining maturity of the debt, and the income is disposable income plus interest paid for households, and gross operating surplus plus interest paid for corporations.
 
+The ratio is a decimal share of income, so 0.15 means 15% of income goes to interest and repayments. Repayments count with interest, so a longer average maturity lowers the ratio at a given debt, and a fall can reflect a longer maturity rather than a lighter debt load.
+
 **Also known as:** DSR, debt service burden, debt service-to-income ratio.
 
 **References:**
@@ -11730,6 +13253,8 @@ $$
 
 Credit is the Bank for International Settlements' total credit to the non-financial sector (see the credit to GDP ratio) in national currency, adjusted for breaks, from all lenders, quarterly for around 45 economies.
 
+The impulse is a decimal share of GDP, so 0.02 means new credit was two percentage points of GDP higher than a year before. Each value needs the same quarter of the year before, so the first values come a year after the credit series starts.
+
 **Also known as:** credit impulse, change in new credit, credit flow, second derivative of credit, Chinese credit impulse.
 
 **References:**
@@ -11816,6 +13341,8 @@ The markets and their maturities:
 - "Japan Government Bonds": the S&P/JPX JGB VIX, from options on JGB futures, 1 month, from 2015.
 
 The volatility is a decimal fraction per annum (0.155 for a VIX of 15.5), and the MOVE a decimal yield change per annum (0.0105 for a MOVE of 105 basis points). The Cboe SKEW index is not included since it is not a volatility.
+
+The volatility is read across the maturities as a curve, where a rising curve means options price more volatility further out than now. Each index measures a different market, such as bonds or oil, so a level is comparable only with the same index's history.
 
 **Also known as:** VIX, VSTOXX, MOVE index, volatility term structure, implied volatility index, fear index.
 
@@ -11910,6 +13437,8 @@ Two authorities publish them:
 The Federal Reserve's growth and inflation variables (GDP, disposable income and CPI, and the international GDP growth and inflation) are annualized quarter-on-quarter rates, as the Federal Reserve publishes them, so a "Real GDP growth" of -0.054 is a quarterly contraction of about 1.4%.
 
 Growth rates, inflation, interest rates, spreads and the VIX are decimal fractions (0.054 for 5.4%); price index levels, the stock market index and exchange rates are as published.
+
+A scenario is an assumed path, so a result under it shows how a bank or insurer would fare on that path and not how likely the path is. Read the adverse path against the baseline to judge how severe the stress is, since the two authorities define their variables differently.
 
 **Also known as:** supervisory scenarios, CCAR, DFAST, EBA stress test, adverse scenario, severely adverse scenario.
 
@@ -12062,6 +13591,8 @@ $$
 
 The categories are credit spreads (Credit), stock valuations (Equity Valuation), how easily financial institutions can fund their activities (Funding), the valuations of assets considered stores of value (Safe Assets), and implied and realized volatility in equity, credit, currency and commodity markets (Volatility).
 
+A positive value is stress above the index's average and a negative one stress below it, so the level is read against zero and the change shows whether stress is building. The category contributions show what drives a move, and because the index is built from market prices, it tracks how markets price risk rather than the state of the real economy.
+
 **Also known as:** OFR FSI, OFR stress index.
 
 **References:**
@@ -12213,9 +13744,9 @@ Which returns:
 ---
 
 ## get_economic_policy_uncertainty
-Get the Economic Policy Uncertainty index of Baker, Bloom and Davis: how much newspapers write about uncertainty over economic policy, monthly for 21 countries and the world.
+Get the Economic Policy Uncertainty index of Baker, Bloom and Davis: how much newspapers write about uncertainty over economic policy, monthly for 20 countries and the world.
 
-The Economic Policy Uncertainty index of Baker, Bloom and Davis measures how much newspapers write about uncertainty over economic policy, monthly for 21 countries and the world. It counts the newspaper articles that contain terms about the economy, about policy (such as legislation, deficit, regulation or central bank) and about uncertainty.
+The Economic Policy Uncertainty index of Baker, Bloom and Davis measures how much newspapers write about uncertainty over economic policy, monthly for 20 countries and the world. It counts the newspaper articles that contain terms about the economy, about policy (such as legislation, deficit, regulation or central bank) and about uncertainty.
 
 Each newspaper's monthly count is divided by its number of articles, scaled to a standard deviation of one, averaged over the newspapers and normalized to an average of 100 over a base period (1985 to 2009 for the United States). The Share is that of each newspaper and month, with Articles the articles about the economy, policy and uncertainty; the Scaled Share divides it by the newspaper's standard deviation of the share over the base period (Share Deviation); Average Scaled Share is the average over the newspapers and Base Average its average over the base period. The formula is as follows:
 

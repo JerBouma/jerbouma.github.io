@@ -98,7 +98,7 @@ Calculate the Beta: how strongly an asset's returns move with those of the bench
 
 Beta is the slope of an asset's returns on those of the market: the part of its risk that comes from moving with the market as a whole. In the Capital Asset Pricing Model (CAPM) of Sharpe, Lintner and Mossin this is the only risk that earns a premium, because the rest disappears in a diversified portfolio, so Beta sets the return investors require and enters the cost of equity. The market is the benchmark, a broad index such as the S&P 500.
 
-Beta is read against 1, the benchmark's own Beta: above 1 the asset tends to amplify market moves, below 1 to dampen them, and a negative Beta means it tends to move against the market. A Beta close to zero can come from a low correlation with the market rather than from low volatility, so it is worth checking both before calling a stock defensive. Every estimate rests on a sample of returns and moves from one window to the next, which is why the estimators differ in how they deal with estimation noise, late reactions to the market and asymmetry between rising and falling markets.
+Every estimate rests on a sample of returns and moves from one window to the next, which is why the estimators differ in how they deal with estimation noise, late reactions to the market and asymmetry between rising and falling markets.
 
 The Ordinary Least Squares Beta (OLS Beta) is the textbook Beta: the slope of the least squares regression of the asset returns on the benchmark returns.
 
@@ -110,6 +110,8 @@ $$
 
 Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark over the same dates, for example the daily returns within a year for a yearly Beta. Each period's Beta comes from the daily returns within that period, so a yearly figure rests on about 250 observations and can swing with a single turbulent month; monthly returns over a rolling window of 36 give a steadier estimate. A stock that trades thinly or reacts to the market a day late gets too low an Ordinary Least Squares Beta, as part of its reaction falls on the next day.
 
+Beta is read against 1, the benchmark's own Beta: above 1 the asset tends to amplify market moves, below 1 to dampen them, and a negative Beta means it tends to move against the market. A Beta close to zero can come from a low correlation with the market rather than from low volatility, so it is worth checking both before calling a stock defensive.
+
 The Blume Adjusted Beta pulls the Ordinary Least Squares Beta a third of the way towards 1. Blume (1971) found that Betas estimated in one window drift towards 1 in the next, about a third of the way, as an extreme estimate is partly noise. The adjustment forecasts that drift.
 
 The formula for the Blume Adjusted Beta is as follows:
@@ -118,7 +120,9 @@ $$
 \text{Beta}_{\text{Blume}} = 0.67 \cdot \text{Beta}_{\text{OLS}} + 0.33
 $$
 
-Where $$\text{Beta}_{\text{OLS}}$$ is the Ordinary Least Squares Beta, the covariance of the asset and benchmark returns over the variance of the benchmark returns. It suits a forecast of next year's Beta better than a description of last year's, and leaves the ranking of the assets unchanged.
+Where $$\text{Beta}_{\text{OLS}}$$ is the Ordinary Least Squares Beta, the covariance of the asset and benchmark returns over the variance of the benchmark returns.
+
+Read the Blume Adjusted Beta as the Ordinary Least Squares Beta moved a third of the way towards 1: an estimate above 1 comes down and one below 1 comes up, and the ranking of the assets does not change. It is built to forecast the next window's Beta rather than to describe this one, so judge it against the Beta that follows.
 
 The Vasicek Beta shrinks the Ordinary Least Squares Beta towards the average Beta of the assets, by how uncertain the estimate is. Vasicek (1973) treated the Beta of an asset as a draw from the Betas of all assets (the prior) and combined it with the asset's own estimate in a Bayesian way, so a noisy estimate moves further towards the average than a precise one, where the Blume Adjusted Beta moves every estimate by the same fraction.
 
@@ -136,6 +140,8 @@ $$
 
 Where $$\text{Beta}_{\text{prior}}$$ and $$\sigma_{\text{prior}}^{2}$$ are the mean and the sample variance of the Ordinary Least Squares Betas of the assets over the same period. A Beta estimated from few or noisy returns ends up close to the average of the assets, one estimated precisely stays close to its own value.
 
+Read a Vasicek Beta between the Ordinary Least Squares Beta and the average Beta of the assets: the more an estimate is pulled towards that average, the less its own sample was trusted. The gap to the Ordinary Least Squares Beta therefore reflects how noisy the estimate is rather than a change in the market risk of the asset, so compare the two instead of reading the Vasicek Beta against 1. With fewer than two assets there is no set of other betas to average over, and the prior becomes a Beta of 1 with a variance of 0.25, which pulls the estimate towards the market.
+
 The Dimson Beta adds the slopes on the benchmark returns of the periods before and after to the slope on the same period. Dimson (1979) showed that shares that trade infrequently react to market news with a delay, so their prices only catch up in later periods and the Ordinary Least Squares Beta understates their market risk; summing the slopes collects the delayed part of the reaction.
 
 The formula for the Dimson Beta starts from a multiple regression of the asset return $$R_{a,t}$$ of every date t on the benchmark returns $$R_{m,t+k}$$ from L periods before ($$k = -L$$) to L periods after ($$k = L$$), with intercept a, slopes $$b_{k}$$ and residual $$e_{t}$$:
@@ -150,7 +156,7 @@ $$
 \text{Beta}_{\text{Dimson}} = \sum_{k=-L}^{L} b_{k}
 $$
 
-For a liquid stock the slopes on the neighbouring periods are close to zero and the Dimson Beta is close to the Ordinary Least Squares Beta; a clearly higher Dimson Beta points to a delayed reaction to the market.
+Read the Dimson Beta against the Ordinary Least Squares Beta: the gap is the slope on the lagged and leading benchmark returns, the part of the reaction that arrives late. For a liquid stock those slopes are close to zero and the two Betas are close; a Dimson Beta well above the Ordinary Least Squares Beta points to a delayed reaction. Only the leads and lags set by the number of lags are summed, so a reaction that takes longer than that is not captured.
 
 The Scholes-Williams Beta corrects for nonsynchronous trading with three simple regressions. Scholes and Williams (1977) showed that the slopes on the previous, the same and the next benchmark return, divided by one plus twice the autocorrelation of the benchmark, give a consistent Beta when prices are recorded at different times than the market's.
 
@@ -174,7 +180,7 @@ $$
 \text{Beta}_{\text{SW}} = \frac{\text{Beta}_{\text{lag}} + \text{Beta}_{0} + \text{Beta}_{\text{lead}}}{1 + 2 \cdot \rho_{m}}
 $$
 
-A value clearly above the Ordinary Least Squares Beta points to a delayed reaction to the market.
+Read the Scholes-Williams Beta against the Ordinary Least Squares Beta: the lagged and leading slopes carry the late part of the reaction, so a value above the Ordinary Least Squares Beta points to a delayed reaction, as with the Dimson Beta. The sum is divided by one plus twice the benchmark's autocorrelation, so a positively autocorrelated benchmark shrinks the estimate; that is a correction for timing, not a change in risk.
 
 The Upside Beta is the Ordinary Least Squares Beta over the periods in which the benchmark rose only. Together with the Downside Beta it shows whether an asset follows the market more closely in one direction than in the other, which a single Beta averages away.
 
@@ -184,7 +190,9 @@ $$
 \text{Beta}_{\text{up}} = \frac{\operatorname{cov}\left(R_{a}, R_{m}\right)}{\operatorname{var}\left(R_{m}\right)}
 $$
 
-Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark, both taken over the periods in which the benchmark return was positive only. An Upside Beta above the Downside Beta means the asset takes part in rising markets more than in falling ones.
+Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark, both taken over the periods in which the benchmark return was positive only.
+
+Read the Upside Beta as the asset's market exposure on the days the market rose: a higher value means it takes part in rising markets more strongly. Each half holds fewer observations than the full sample, so a gap between the Upside and Downside Betas can be noise; one that holds over several windows is more telling.
 
 The Downside Beta is the Ordinary Least Squares Beta over the periods in which the benchmark fell only. Bawa and Lindenberg (1977) built an asset pricing model on downside risk alone, and Ang, Chen and Xing (2006) found that stocks that fall more with the market than they rise with it earn higher average returns, a premium for downside risk that the ordinary Beta does not capture.
 
@@ -194,7 +202,9 @@ $$
 \text{Beta}_{\text{down}} = \frac{\operatorname{cov}\left(R_{a}, R_{m}\right)}{\operatorname{var}\left(R_{m}\right)}
 $$
 
-Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark, both taken over the periods in which the benchmark return was negative only. A Downside Beta above the Upside Beta means the asset falls harder in down markets than it rises in up markets. Each half holds fewer observations than the full sample, so both are noisier than the Ordinary Least Squares Beta.
+Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark, both taken over the periods in which the benchmark return was negative only.
+
+Read the Downside Beta as the exposure on the days the market fell: a value above the Upside Beta means the asset falls harder in down markets than it rises in up markets. Both halves hold fewer observations than the full sample, so both are noisier than the Ordinary Least Squares Beta.
 
 The Frazzini-Pedersen Beta is the Beta of the betting against beta factor of Frazzini and Pedersen (2014): a correlation with the benchmark over five years times the ratio of the volatilities over one year, shrunk towards 1. Correlations move more slowly than volatilities, hence the longer window for the correlation, and three-day returns allow for a late reaction to the market.
 
@@ -210,6 +220,8 @@ $$
 \text{Beta}_{\text{FP}} = 0.6 \cdot \text{Beta}_{\text{TS}} + 0.4
 $$
 
+Read the Frazzini-Pedersen Beta as the Beta the betting against beta factor uses: a high value means the asset is treated as a high-Beta stock, the kind the factor sells against the low-Beta stocks it buys. The 0.4 weight on 1 pulls every value towards the market Beta, so the values differ less than the time series Beta and are best compared as a ranking.
+
 Frazzini and Pedersen found that stocks with a low Beta earned more, and those with a high Beta less, than the Capital Asset Pricing Model predicts, as investors who cannot borrow buy high-Beta stocks for leverage. The Beta is an estimate at a date from the daily returns up to it, so it needs years of history before its first value.
 
 The Fama Beta is the Beta the asset would have if it moved perfectly with the benchmark: its total risk in units of market risk. Fama (1972) used it to split a portfolio's return for selectivity into net selectivity and the return the portfolio needs for being undiversified.
@@ -221,6 +233,8 @@ $$
 $$
 
 Where $$\sigma_{a}$$ and $$\sigma_{m}$$ are the standard deviations of the asset and benchmark returns over the same dates. It equals the Ordinary Least Squares Beta divided by the correlation of the two, so it is never below the absolute value of that Beta and is far above it for an asset with a low correlation to the market.
+
+Read the Fama Beta as the asset's total risk in units of market risk: 1 means its standard deviation equals the market's, above 1 it is more volatile than the market and below 1 less. It carries no sign, so a negative correlation with the market gives the same value as a positive one; read it next to the Ordinary Least Squares Beta for the direction.
 
 **Also known as:**
 
@@ -291,8 +305,9 @@ pd.DataFrame: Beta values.
 
 **Notes:**
 
-- Daily Beta is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
-not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the Beta
+per day is then estimated from the intraday bars within each day, and with `rolling` it runs over a rolling
+window of daily returns. Without either, a single day holds one return, so the call raises an error.
 - The OLS Beta of a stock that trades thinly or reacts to the market a day late understates its market
 risk, because part of the reaction falls on the next day. Dimson and Scholes-Williams add the slopes on
 the neighbouring benchmark returns to correct for that; their leads and lags come from the full history,
@@ -383,6 +398,8 @@ $$
 
 Where Market Cap(t-1) is the market capitalization at the previous close, $$N_{\text{Earlier}}$$ the number of residuals before the date t, $$N_{\text{Smaller}}$$ the number of those with $$\left\lvert \text{Residual}(s)\right\rvert < \left\lvert \text{Residual}_{t}\right\rvert$$ and $$N_{\text{Equal}}$$ the number with $$\left\lvert \text{Residual}(s)\right\rvert = \left\lvert \text{Residual}_{t}\right\rvert$$. The Residual Largest Since of a date t is the last earlier date s with $$\text{Residual}(s) \leq \text{Residual}_{t}$$ when $$\text{Residual}_{t} < 0$$, and with Residual(s) >= Residual(t) when $$\text{Residual}_{t} > 0$$.
 
+Read the Residual as the part of the return the market did not explain: a large residual means the asset moved for its own reasons in that period, while the Beta-Implied Return is what the market move alone would have produced. The Residual Percentile places that residual against the asset's own earlier residuals, so a value near one marks a move that is unusual for this stock, and the Residual Value puts the same move in money. The trap is that a Beta which changed during the period leaves that change in the residual, as the Beta is estimated before the period starts.
+
 **Also known as:** beta-adjusted return, market-implied move, idiosyncratic return, abnormal return.
 
 **References:**
@@ -459,8 +476,8 @@ Which returns:
 | Implied Return         | -0.0827           | 0.0123           | -0.1449           | -0.0927           |
 | Actual Return          | -0.0926           | -0.0007          | -0.1726           | -0.1077           |
 | Residual               | -0.0099           | -0.013           | -0.0277           | -0.015            |
-| Residual Value         | -48347351494.8513 | -5363936335.6989 | -22181285336.4301 | -20387198986.0407 |
-| Residual Percentile    | 0.4231            | 0.8482           | 0.7588            | 0.4896            |
+| Residual Value         | -48347376007.3639 | -5363936838.6103 | -22181189698.2545 | -20387201396.1837 |
+| Residual Percentile    | 0.422             | 0.8482           | 0.7588            | 0.4896            |
 | Residual Largest Since | 2026-11-04        | 2026-10-27       | 2026-11-04        | 2026-11-04        |
 
 ---
@@ -525,8 +542,9 @@ pd.DataFrame: CAPM values.
 
 **Notes:**
 
-- Daily CAPM is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
-not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the CAPM
+per day is then based on the Beta of the intraday bars within each day, and with `rolling` it runs over a
+rolling window of daily returns. Without either, a single day holds one return, so the call raises an error.
 - Related measures: `get_returns`, `get_market_risk_premium` (economics module, an expected market risk
 premium for a cost of equity), `get_alpha`.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
@@ -565,8 +583,6 @@ Calculate the factor asset correlations: how closely each asset's excess returns
 
 The factor asset correlation shows how closely an asset's excess returns move with each of the Fama and French five factors: the market, size, value, profitability and investment factors. Where the Fama and French model runs a linear regression and reads the exposure to each factor from its R-squared or slope, this measure takes the correlation instead.
 
-A correlation close to 1 with the market factor means the asset moves mostly with the market; a positive correlation with the size factor (SMB) points to a small-company tilt, with the value factor (HML) to a value tilt and a negative one to a growth tilt, and likewise for profitability (RMW) and investment (CMA). The square of a correlation is the R-squared of a regression on that factor alone. Unlike the slopes of the Fama and French model, the correlations look at every factor on its own, so factors that move together, such as value and investment, can both show a high correlation where the regression credits only one of them. They say how closely the asset follows a factor, not how much it moves with it: a slope (Beta) gives the size.
-
 The formula for the factor asset correlation is as follows:
 
 $$
@@ -579,6 +595,8 @@ $$
 
 Where RF is the daily risk free rate of the Fama and French dataset, corr the Pearson correlation and the factor returns the daily Fama and French 5 Factor returns, all within each period (such as each year).
 
+A correlation close to 1 with the market factor means the asset moves mostly with the market; a positive correlation with the size factor (SMB) points to a small-company tilt, with the value factor (HML) to a value tilt and a negative one to a growth tilt, and likewise for profitability (RMW) and investment (CMA). The square of a correlation is the R-squared of a regression on that factor alone. Unlike the slopes of the Fama and French model, the correlations look at every factor on its own, so factors that move together, such as value and investment, can both show a high correlation where the regression credits only one of them. They say how closely the asset follows a factor, not how much it moves with it: a slope (Beta) gives the size.
+
 **References:**
 
 - paper | Fama, E.F. and French, K.R. (2015). "A Five-Factor Asset Pricing Model." Journal of Financial Economics, 116(1), 1-22.
@@ -590,7 +608,8 @@ Where RF is the daily risk free rate of the Fama and French dataset, corr the Pe
 - <u>period (str, optional):</u> The period to use for the calculation. Options are: "daily", "weekly", "monthly",
 "quarterly", "yearly", "all" (one value over the whole date range). Defaults to "quarterly" if the Toolkit
 is initialised with quarterly=True, otherwise "yearly".
-- <u>factors_to_calculate (list of str, optional):</u> List of factors to calculate scores and residuals for.
+- <u>factors_to_calculate (str &#124; list[str], optional):</u> A factor or a list of factors to calculate scores and
+residuals for.
 Defaults to ["Mkt-RF", "SMB", "HML", "RMW", "CMA"].
 - <u>region (str, optional):</u> The region whose factors to use (the factors of Ken French's library
 for that region's stocks). Options are: "United States", "Developed", "Developed ex US",
@@ -644,8 +663,6 @@ Calculate the factor correlations: how closely the Fama and French five factors 
 
 The Fama and French five factors are the daily returns of portfolios that each capture one source of stock returns: the market (Mkt-RF, the realized return of the market over the risk-free rate), size (SMB, small minus big companies), value (HML, high minus low book-to-market), profitability (RMW, robust minus weak profitability) and investment (CMA, conservative minus aggressive investment).
 
-Factors that move closely together capture much of the same return, so a high correlation between two of them means an exposure to one largely comes with an exposure to the other. The risk-free rate can be correlated with each factor as well.
-
 The formula for the factor correlation is as follows:
 
 $$
@@ -653,6 +670,8 @@ $$
 $$
 
 Where corr is the Pearson correlation of the daily Fama and French 5 Factor returns within each period (such as each year).
+
+A high factor correlation means the two factors move closely together, so an exposure to one largely comes with an exposure to the other. A factor correlation near zero means the two carry different sources of return. The trap is to read the matrix as how much an asset moves with each factor: it only shows how the factors relate to each other, and the slopes of a regression on the factors answer that other question. The matrix also shows how the risk-free rate correlates with each factor.
 
 **References:**
 
@@ -662,10 +681,12 @@ Where corr is the Pearson correlation of the daily Fama and French 5 Factor retu
 
 **Args:**
 
-- <u>period (str, optional):</u> The period to use for the calculation. Options are: "daily", "weekly", "monthly",
-"quarterly", "yearly", "all" (one value over the whole date range). Defaults to "quarterly" if the Toolkit
-is initialised with quarterly=True, otherwise "yearly".
-- <u>factors_to_calculate (list of str, optional):</u> List of factors to calculate scores and residuals for.
+- <u>period (str, optional):</u> The period to use for the calculation, each period's correlation taken over its
+daily factor returns. Options are: "weekly", "monthly", "quarterly", "yearly", "all" (one value over the
+whole date range). Defaults to "quarterly" if the Toolkit is initialised with quarterly=True, otherwise
+"yearly".
+- <u>factors_to_calculate (str &#124; list[str], optional):</u> A factor or a list of factors to calculate scores and
+residuals for.
 Defaults to ["Mkt-RF", "SMB", "HML", "RMW", "CMA"].
 - <u>exclude_risk_free (bool, optional):</u> Whether to exclude the risk-free rate from the results. Defaults to True.
 - <u>region (str, optional):</u> The region whose factors to use (the factors of Ken French's library
@@ -711,6 +732,283 @@ Which returns:
 | (Period('2025', 'Y-DEC'), 'HML')    |  -0.3814 |  0.2143 |  1      |  0.3573 | 0.2218 |
 | (Period('2025', 'Y-DEC'), 'RMW')    |  -0.4273 | -0.2924 |  0.3573 |  1      | 0.0657 |
 | (Period('2025', 'Y-DEC'), 'CMA')    |   0.0586 |  0.2143 |  0.2218 |  0.0657 | 1      |
+
+---
+
+## get_factor_returns
+Obtain the factor returns of Kenneth R. French's data library: the returns of the Fama and French five factors, the momentum factor and the risk-free rate of a region, each over the whole history published for it.
+
+A factor is the return of a portfolio that is long the stocks with much of a characteristic and short those with little of it, so its return is the premium the characteristic earned. The factors are the market (Mkt-RF, the return of the market over the one-month Treasury bill), size (SMB, small minus big companies), value (HML, high minus low book-to-market), profitability (RMW, robust minus weak operating profitability), investment (CMA, conservative minus aggressive investment) and momentum (MOM, the stocks with the highest returns over the prior twelve months, skipping the last one, minus those with the lowest). The risk-free rate (RF) is the return of the one-month U.S. Treasury bill.
+
+Ken French publishes the factors of the United States and of six international regions (Developed, Developed ex US, Europe, Japan, Asia Pacific ex Japan and North America). The U.S. market, value and risk-free returns start in July 1926, momentum in November 1926 (January 1927 in the monthly file) and size, profitability and investment in July 1963; the regional factors start in July 1990 and their momentum in November 1990. Each factor keeps its own history, so a factor is empty (NaN) on the dates before it starts.
+
+Ken French builds every factor per frequency from the returns of its portfolios at that frequency: the monthly HML is the monthly return of the value portfolios minus that of the growth portfolios. That is not the daily HML compounded over the month, which is the return of a long-short position rebalanced every day, and the two differ most when the legs move far apart: the U.S. momentum factor of August 1932 is -52.6% in the monthly file and -26.8% compounded from the daily one, that of April 2009 -34.4% and -26.8%, and the U.S. HML of the 1930s averages 4.0% a year in the monthly file and 1.3% compounded from the daily one. The monthly, quarterly, yearly and whole-range returns therefore come from the monthly files, compounded into quarters, years or the whole range, and the daily and weekly returns from the daily files.
+
+The formula for the return of a period and the cumulative return is as follows:
+
+$$
+\text{Period Return} = \prod_{i=1}^{N} (1 + \text{Return}_{i}) - 1
+$$
+
+$$
+\text{Cumulative Return} = \prod_{j=1}^{M} (1 + \text{Period Return}_{j})
+$$
+
+Where N is the number of monthly returns in the quarter, year or whole range (or of daily returns in the week) and M the number of periods so far.
+
+A positive factor return means the stocks with much of the characteristic did better than those with little of it over that period, and a negative one that the premium ran the other way. A single month or year says little about whether a premium exists, so compare long periods and regions, and note that the returns are before trading costs.
+
+**References:**
+
+- paper | Fama, E.F. and French, K.R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56.
+- paper | Jegadeesh, N. and Titman, S. (1993). "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency." Journal of Finance, 48(1), 65-91.
+- paper | Carhart, M.M. (1997). "On Persistence in Mutual Fund Performance." Journal of Finance, 52(1), 57-82.
+- paper | Fama, E.F. and French, K.R. (2012). "Size, Value, and Momentum in International Stock Returns." Journal of Financial Economics, 105(3), 457-472.
+- paper | Fama, E.F. and French, K.R. (2015). "A Five-Factor Asset Pricing Model." Journal of Financial Economics, 116(1), 1-22.
+- source | Kenneth R. French Data Library, [Fama/French 5 Factors (2x3) [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5_factors_2x3.html){:target="_blank"} (F-F_Research_Data_5_Factors_2x3_daily)
+- source | Kenneth R. French Data Library, [Fama/French 3 Factors [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html){:target="_blank"} (F-F_Research_Data_Factors_daily)
+- source | Kenneth R. French Data Library, [Momentum Factor (Mom) [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_mom_factor_daily.html){:target="_blank"} (F-F_Momentum_Factor_daily)
+- source | Kenneth R. French Data Library, [Developed and regional 5 Factors and Momentum Factor [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}
+- source | Kenneth R. French Data Library, [the same 5 Factors, 3 Factors and Momentum Factor [Monthly]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"} (F-F_Research_Data_5_Factors_2x3, F-F_Research_Data_Factors, F-F_Momentum_Factor and the regional files)
+
+**Args:**
+
+- <u>factors_to_calculate (str &#124; list[str] &#124; None, optional):</u> A factor or a list of factors to return.
+Options are: "Mkt-RF" (market), "SMB" (size), "HML" (value), "RMW" (profitability), "CMA"
+(investment), "MOM" (momentum), "RF" (risk-free rate). Defaults to None, which returns all seven.
+- <u>region (str, optional):</u> The region whose factors to return. Options are: "United States",
+"Developed", "Developed ex US", "Europe", "Japan", "Asia Pacific ex Japan", "North America".
+Defaults to "United States".
+- <u>period (str, optional):</u> The period of the returns: daily from the daily files, weekly compounded
+from them, monthly from the monthly files and quarterly, yearly and all (one return over the
+whole months of the date range) compounded from those. Options are: "daily", "weekly",
+"monthly", "quarterly", "yearly", "all". Defaults to "daily".
+- <u>cumulative (bool, optional):</u> Whether to return the cumulative return as the growth of 1 over the date
+range (each column from its own first return) instead of the return of every period. Defaults to
+False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None,
+which uses the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order to the returns,
+such as "sma:12" (moving average), "zscore:60" or "compound" (the cumulative return), or with
+cumulative=True "drawdown" (the fall of the growth of 1 from its running peak). Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The factor returns as decimals, a column per factor and a row per period.
+
+**Notes:**
+
+- Every region's factors are U.S. dollar returns, with the U.S. one-month Treasury bill as the
+risk-free rate.
+- The market, value and risk-free returns come from the three factor file, which holds the same values
+as the five factor file (the monthly U.S. market return differs by at most 0.07% in a month) and starts
+earlier for the United States. SMB is that of the five factor file
+(the average of its size legs of the book-to-market, profitability and investment sorts), which differs
+from the SMB of the three factor file that `get_carhart_four_factor_model` uses.
+- The momentum file names its factor "Mom" for the United States and "WML" (winners minus losers) for the
+other regions; both are returned as MOM.
+- The returns cover the whole history of the file unless the Toolkit is given a start date, from which they
+then start (with the monthly files, from the month of the start date); they end at the Toolkit's end date
+or the last month Ken French published (he updates the files monthly). A period that is only partly
+covered (the first year of a factor) compounds the months or days it has. A factor that starts after the
+others is named in a warning.
+- The weekly returns compound the daily long-short returns, as Ken French publishes no weekly files for
+every region and factor.
+- Ken French marks a missing value with -99.99 or -999, which is returned as NaN.
+- Related measures: `get_fama_and_french_portfolios`, `get_factor_correlations`,
+`get_fama_and_french_model`, `get_carhart_four_factor_model`.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["SPY"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2025-01-01",
+    end_date="2025-06-30",
+    benchmark_ticker=None,
+)
+
+toolkit.performance.get_factor_returns(period="monthly")
+```
+
+Which returns:
+
+| Date    |   Mkt-RF |     SMB |     HML |     RMW |     CMA |     MOM |     RF |
+|:--------|---------:|--------:|--------:|--------:|--------:|--------:|-------:|
+| 2025-01 |   0.0283 | -0.0127 |  0.0197 | -0.0248 | -0.0328 |  0.0095 | 0.0037 |
+| 2025-02 |  -0.0246 | -0.0478 |  0.0443 |  0.012  |  0.0331 | -0.0098 | 0.0033 |
+| 2025-03 |  -0.064  | -0.0136 |  0.0271 |  0.0221 | -0.0045 | -0.0273 | 0.0034 |
+| 2025-04 |  -0.0081 | -0.0198 | -0.031  | -0.032  | -0.0257 |  0.0506 | 0.0035 |
+| 2025-05 |   0.0615 | -0.0073 | -0.0282 |  0.0089 |  0.0202 |  0.0212 | 0.0038 |
+| 2025-06 |   0.0492 | -0.0008 | -0.0101 | -0.0349 |  0.0085 | -0.0273 | 0.0034 |
+
+---
+
+## get_fama_and_french_portfolios
+Obtain the portfolio returns of Kenneth R. French's data library: the returns of the 12 or 49 industry portfolios, of the six portfolios formed on size and book-to-market or on size and momentum, of the five portfolios formed on operating profitability or of the 25 portfolios formed on book-to-market and operating profitability. These are the U.S. stock portfolios the Fama and French factors are built from and tested on.
+
+The 49 industry portfolios of Fama and French (1997) assign every NYSE, AMEX and NASDAQ stock to an industry by its four-digit SIC code at the end of June of each year. The six portfolios formed on size and book-to-market are the 2x3 sort of Fama and French (1993): the stocks are split at the end of June by the median NYSE market capitalization into small and big, and by the 30th and 70th NYSE percentiles of book-to-market into low (growth), middle and high (value). The six portfolios formed on size and prior return split the stocks every day by the median NYSE market capitalization and by the 30th and 70th NYSE percentiles of their return from 250 to 21 trading days before (the prior 2-12 month return of the momentum strategies of Jegadeesh and Titman (1993) and Carhart (1997)) into losers, middle and winners.
+
+The value-weighted returns weigh the stocks of a portfolio by their market capitalization and the equal-weighted returns weigh them equally. The industry and size and book-to-market portfolios start in July 1926, the size and prior return portfolios in November 1926. Each portfolio keeps its own history, so an industry without stocks on a date (such as Soda and Hlth in the 1920s) is empty (NaN) on that date.
+
+The six portfolios are the legs of the Fama and French factors. With the long-short returns, the value premium (HML) of the size and book-to-market portfolios and the momentum premium (WML, winners minus losers) of the size and prior return portfolios are added as Fama and French define them: the long leg is the average of the small and the big long portfolio, the short leg that of the small and the big short portfolio, and the premium the long leg minus the short leg. The middle portfolios (ME1 BM2, ME2 BM2, ME1 PRIOR2 and ME2 PRIOR2) are in neither leg. Each leg is compounded over the period first and the premium is the difference of the legs' period returns, as Ken French builds his monthly factors, which is not the daily premium compounded.
+
+The formula for the return of a period, the long-short returns and the cumulative return is as follows:
+
+$$
+\text{Period Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
+$$
+
+$$
+\text{Value} = \frac{1}{2} \cdot (\text{SMALL HiBM} + \text{BIG HiBM})
+$$
+
+$$
+\text{Growth} = \frac{1}{2} \cdot (\text{SMALL LoBM} + \text{BIG LoBM})
+$$
+
+$$
+\text{HML} = \text{Value} - \text{Growth}
+$$
+
+$$
+\text{HML Small} = \text{SMALL HiBM} - \text{SMALL LoBM}
+$$
+
+$$
+\text{HML Big} = \text{BIG HiBM} - \text{BIG LoBM}
+$$
+
+$$
+\text{Winners} = \frac{1}{2} \cdot (\text{SMALL HiPRIOR} + \text{BIG HiPRIOR})
+$$
+
+$$
+\text{Losers} = \frac{1}{2} \cdot (\text{SMALL LoPRIOR} + \text{BIG LoPRIOR})
+$$
+
+$$
+\text{WML} = \text{Winners} - \text{Losers}
+$$
+
+$$
+\text{WML Small} = \text{SMALL HiPRIOR} - \text{SMALL LoPRIOR}
+$$
+
+$$
+\text{WML Big} = \text{BIG HiPRIOR} - \text{BIG LoPRIOR}
+$$
+
+$$
+\text{Cumulative Return} = \prod_{j=1}^{M} (1 + \text{Period Return}_{j})
+$$
+
+Where N is the number of daily returns in the period, every portfolio return in the long-short formulas is a Period Return of the same period and M the number of periods so far.
+
+A portfolio with a higher return than another did better over the period, which is not evidence that its sort earns a premium. Compare the two legs over long histories, read a positive HML or WML as value or winners ahead of growth or losers, and remember that an industry portfolio with few stocks can be driven by one company.
+
+The columns carry Ken French's own names. The 49 industries are Agric (Agriculture), Food (Food Products), Soda (Candy and Soda), Beer (Beer and Liquor), Smoke (Tobacco Products), Toys (Recreation), Fun (Entertainment), Books (Printing and Publishing), Hshld (Consumer Goods), Clths (Apparel), Hlth (Healthcare), MedEq (Medical Equipment), Drugs (Pharmaceutical Products), Chems (Chemicals), Rubbr (Rubber and Plastic Products), Txtls (Textiles), BldMt (Construction Materials), Cnstr (Construction), Steel (Steel Works), FabPr (Fabricated Products), Mach (Machinery), ElcEq (Electrical Equipment), Autos (Automobiles and Trucks), Aero (Aircraft), Ships (Shipbuilding and Railroad Equipment), Guns (Defense), Gold (Precious Metals), Mines (Non-Metallic and Industrial Metal Mining), Coal (Coal), Oil (Petroleum and Natural Gas), Util (Utilities), Telcm (Communication), PerSv (Personal Services), BusSv (Business Services), Hardw (Computers), Softw (Computer Software), Chips (Electronic Equipment), LabEq (Measuring and Control Equipment), Paper (Business Supplies), Boxes (Shipping Containers), Trans (Transportation), Whlsl (Wholesale), Rtail (Retail), Meals (Restaurants, Hotels and Motels), Banks (Banking), Insur (Insurance), RlEst (Real Estate), Fin (Trading) and Other (Almost Nothing). The size and book-to-market portfolios are SMALL LoBM, ME1 BM2, SMALL HiBM, BIG LoBM, ME2 BM2 and BIG HiBM, and the size and prior return portfolios SMALL LoPRIOR, ME1 PRIOR2, SMALL HiPRIOR, BIG LoPRIOR, ME2 PRIOR2 and BIG HiPRIOR, where ME1 and ME2 are the small and big halves and BM2 and PRIOR2 the middle groups.
+
+**References:**
+
+- paper | Fama, E.F. and French, K.R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56.
+- paper | Jegadeesh, N. and Titman, S. (1993). "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency." Journal of Finance, 48(1), 65-91.
+- paper | Fama, E.F. and French, K.R. (1997). "Industry Costs of Equity." Journal of Financial Economics, 43(2), 153-193.
+- paper | Carhart, M.M. (1997). "On Persistence in Mutual Fund Performance." Journal of Finance, 52(1), 57-82.
+- source | Kenneth R. French Data Library, [49 Industry Portfolios [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html){:target="_blank"} (49_Industry_Portfolios_daily)
+- source | Kenneth R. French Data Library, [6 Portfolios Formed on Size and Book-to-Market (2 x 3) [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html){:target="_blank"} (6_Portfolios_2x3_daily)
+- source | Kenneth R. French Data Library, [6 Portfolios Formed on Size and Momentum (2 x 3) [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_6_port_form_sz_pr_12_2_daily.html){:target="_blank"} (6_Portfolios_ME_Prior_12_2_Daily)
+- source | Kenneth R. French Data Library, [12 Industry Portfolios [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_12_ind_port.html){:target="_blank"} (12_Industry_Portfolios_daily)
+- source | Kenneth R. French Data Library, [Portfolios Formed on Operating Profitability [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_port_form_op.html){:target="_blank"} (Portfolios_Formed_on_OP_Daily)
+- source | Kenneth R. French Data Library, [25 Portfolios Formed on Book-to-Market and Operating Profitability (5 x 5) [Daily]](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports_beme_op.html){:target="_blank"} (25_Portfolios_BEME_OP_5x5_daily)
+
+**Args:**
+
+- <u>portfolios (str, optional):</u> The set of portfolios. Options are: "industries_49" (49 industry
+portfolios), "industries_12" (12 industry portfolios), "size_book_to_market_6" (six portfolios
+formed on size and book-to-market), "size_momentum_6" (six portfolios formed on size and the prior
+2-12 month return), "operating_profitability_5" (five portfolios formed on operating profitability,
+the quintiles), "book_to_market_operating_profitability_25" (25 portfolios formed on book-to-market
+and operating profitability). Defaults to "industries_49".
+- <u>weighting (str, optional):</u> How the stocks within a portfolio are weighted. Options are: "value"
+(value-weighted, by market capitalization), "equal" (equal-weighted). Defaults to "value".
+- <u>period (str, optional):</u> The period of the returns, compounded from the daily returns. Options are:
+"daily", "weekly", "monthly", "quarterly", "yearly", "all" (one return over the whole date range).
+Defaults to "daily".
+- <u>long_short (bool, optional):</u> Whether to add the long-short returns after the six portfolios: "HML",
+"HML Small", "HML Big", "Value" and "Growth" for the size and book-to-market portfolios, "WML",
+"WML Small", "WML Big", "Winners" and "Losers" for the size and prior return portfolios. Only for
+those two sets. Defaults to False.
+- <u>cumulative (bool, optional):</u> Whether to return the cumulative return as the growth of 1 over the date
+range (each column from its own first return) instead of the return of every period. Defaults to
+False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None,
+which uses the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order to the returns,
+such as "sma:12" (moving average), "zscore:60" or "compound" (the cumulative return), or with
+cumulative=True "drawdown" (the fall of the growth of 1 from its running peak). Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The portfolio returns as decimals, a column per portfolio (and long-short return) and a
+row per period.
+
+**Notes:**
+
+- The returns are U.S. dollar returns of U.S. stocks; Ken French publishes these daily portfolios for the
+United States only.
+- The returns cover the whole history of the file unless the Toolkit is given a start date, from which they
+then start; they end at the Toolkit's end date or the last month Ken French published (he updates the
+files monthly). A period that is only partly covered (the first year of a portfolio) compounds the days it has.
+A portfolio that starts after the others is named in a warning.
+- Ken French marks a missing value with -99.99 or -999, which is returned as NaN.
+- The long-short returns follow Ken French's factors without being them: the monthly HML of the size and
+book-to-market portfolios is within 0.06% of the HML of his monthly three factor file in 1,162 of 1,204
+months (at most 1.7%, in March 1937), as his monthly factor comes from monthly rather than compounded
+daily portfolio returns, and the WML of the size and prior return portfolios, which are formed every day,
+differs more from his momentum factor, which is formed every month (a correlation of 0.95 of their
+monthly returns).
+The size factor is the average of the three small portfolios minus the average of the three big ones.
+- Related measures: `get_factor_returns`, `get_fama_and_french_model`.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["SPY"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+    benchmark_ticker=None,
+)
+
+toolkit.performance.get_fama_and_french_portfolios(
+    period="yearly", show_columns=["Hlth", "Softw", "Banks", "Oil", "Util"]
+)
+```
+
+Which returns:
+
+| Date   |    Hlth |   Softw |   Banks |     Oil |    Util |
+|:-------|--------:|--------:|--------:|--------:|--------:|
+| 2021   |  0.0331 |  0.2841 |  0.2699 |  0.6116 |  0.1947 |
+| 2022   | -0.2566 | -0.3694 | -0.1608 |  0.6522 |  0.0387 |
+| 2023   |  0.0422 |  0.6051 |  0.1645 | -0.0188 | -0.0449 |
+| 2024   | -0.0479 |  0.2585 |  0.3254 |  0.0164 |  0.2883 |
+| 2025   |  0.4202 |  0.213  |  0.2575 |  0.0769 |  0.1437 |
 
 ---
 
@@ -761,6 +1059,8 @@ $$
 
 Where MKT, ME, IA, ROE and EG are the factors above; the q-factor model leaves out EG.
 
+Read the q5 loadings as tilts, as with the Fama and French slopes: a positive ME slope is a small-company tilt, a positive IA slope a tilt towards firms that invest conservatively, a positive ROE slope a tilt towards profitable firms and a positive EG slope one towards firms with high expected investment growth. The EG slope is the factor the q-factor model does not have, so it shows what expected growth adds to the explanation. As with any factor regression, the R Squared is the share of the daily excess return the factors explain, and the rest is stock-specific news.
+
 **Also known as:** Fama-French model, three-factor model, five-factor model, FF3, FF5, q-factor model, q5 model, Hou-Xue-Zhang model.
 
 **References:**
@@ -779,7 +1079,8 @@ Where MKT, ME, IA, ROE and EG are the factors above; the q-factor model leaves o
 initialised with quarterly=True, otherwise "yearly".
 - <u>method (str, optional):</u> The regression. Options are: "multi" (one regression on all factors
 together), "simple" (a separate regression per factor). Defaults to "multi".
-- <u>factors_to_calculate (list of str, optional):</u> List of factors to calculate scores and residuals for.
+- <u>factors_to_calculate (str &#124; list[str], optional):</u> A factor or a list of factors to calculate scores and
+residuals for.
 Options are: "Mkt-RF", "SMB", "HML", "RMW", "CMA" for the Fama and French model and "MKT", "ME",
 "IA", "ROE", "EG" (q5 only) for the q-factor models. Defaults to None, which takes every factor
 of the model.
@@ -831,8 +1132,8 @@ Multi Index of (ticker, parameter) as the columns and one row per period. When
 - The q-factors of global-q.org (Hou, Xue and Zhang) are updated once a year, through December of the year
 before, so the periods of the current year are empty with model="q" or "q5". Their risk-free rate (RF) is
 the one-month Treasury bill rate as well.
-- Daily Fama and French results is not an option as it would attempt to do a linear regression on a
-single data point which will not give any meaningful results.
+- There is no regression per day, as a single day holds one daily return and a regression needs many;
+`rolling` fits the regression at every date on the last `rolling` daily observations instead.
 - The regression is estimated on the daily observations falling inside each period, so its Intercept, Slope
 and Residuals are all on a daily scale. The `Factor Value` and `Residuals` columns reported by the Simple
 Linear Regression therefore describe the **last daily observation** within the period, which is the only
@@ -874,7 +1175,7 @@ Which returns:
 ## get_grs_test
 Calculate the Gibbons, Ross and Shanken (GRS) test: whether the Fama and French factors explain the returns of all the Toolkit's tickers together, judged by whether their alphas are jointly zero.
 
-The Gibbons, Ross and Shanken (GRS) test checks whether a factor model prices a set of assets, by testing whether the alphas of all of them are jointly zero. One alpha can look significant by chance when many tickers are tested; the GRS statistic tests all of them at once, taking into account that the tickers' residuals are correlated. A low p-value means that at least one ticker earns a return the factors do not explain, so the factor model does not price this set of assets. With only the market factor it is the original test of whether the market portfolio is mean-variance efficient (the CAPM).
+The Gibbons, Ross and Shanken (GRS) test checks whether a factor model prices a set of assets, by testing whether the alphas of all of them are jointly zero. One alpha can look significant by chance when many tickers are tested; the GRS statistic tests all of them at once, taking into account that the tickers' residuals are correlated. With only the market factor it is the original test of whether the market portfolio is mean-variance efficient (the CAPM).
 
 The formula for the GRS test is as follows:
 
@@ -908,6 +1209,8 @@ $$
 
 Where the first line regresses the daily excess return of each ticker i on the factors, as in the Fama and French model, fitted by least squares on the T days all tickers and factors have, with $$f_{t}$$ the factors (by default Mkt-RF, SMB, HML, RMW and CMA) and RF the risk-free rate of the Fama and French dataset. $$\hat{\Sigma}$$ is the covariance of the residuals and $$\hat{\Omega}$$ the covariance of the factors. GRS is F-distributed with N and $$T - N - L$$ degrees of freedom, for N tickers and L factors. $$\hat{\theta}_{p}^{2}$$ is the squared (daily) Sharpe ratio of the factors and $$\hat{\theta}^{2}$$ that of the factors and tickers together: the GRS statistic is large when adding the tickers improves the best Sharpe ratio.
 
+A low p-value means that at least one ticker earns a return the factors do not explain, so the factor model does not price this set of assets. A high p-value does not show that the factors price them, only that the data give no reason to reject it. The test pools all tickers, so one ticker with a large alpha can drive it, and the alphas of the tickers are worth reading one by one.
+
 **Also known as:** GRS test, Gibbons-Ross-Shanken test, joint alpha test, test of mean-variance efficiency.
 
 **References:**
@@ -918,8 +1221,8 @@ Where the first line regresses the daily excess return of each ticker i on the f
 
 **Args:**
 
-- <u>factors_to_calculate (list[str] &#124; None, optional):</u> The factors. Options are: "Mkt-RF", "SMB", "HML",
-"RMW", "CMA". Defaults to None, which takes all five; ["Mkt-RF"] tests the CAPM
+- <u>factors_to_calculate (str &#124; list[str] &#124; None, optional):</u> A factor or a list of factors. Options are:
+"Mkt-RF", "SMB", "HML", "RMW", "CMA". Defaults to None, which takes all five; ["Mkt-RF"] tests the CAPM
 and ["Mkt-RF", "SMB", "HML"] the three-factor model.
 - <u>region (str, optional):</u> The region whose factors to use (the factors of Ken French's library
 for that region's stocks). Options are: "United States", "Developed", "Developed ex US",
@@ -993,14 +1296,12 @@ The model is a multiple linear regression (ordinary least squares) of the excess
 The formula for the Carhart four factor model is as follows:
 
 $$
-\text{Excess Return} = \text{Daily Asset Return} - \text{RF}
-$$
-
-$$
 \text{Excess Return} = \text{Intercept} + \text{Beta}_{1} \cdot (\text{Mkt} - \text{RF}) + \text{Beta}_{2} \cdot \text{SMB} + \text{Beta}_{3} \cdot \text{HML} + \text{Beta}_{4} \cdot \text{MOM} + \text{Residuals}
 $$
 
-Where RF is the daily risk free rate of the Fama and French dataset, so that Mkt - RF is the market factor (Mkt-RF). The regression is fitted on the daily returns within each period (such as each quarter).
+Where Excess Return is the daily asset return minus RF, the daily risk free rate of the Fama and French dataset, so that Mkt - RF is the market factor (Mkt-RF). The regression is fitted on the daily returns within each period (such as each quarter).
+
+A positive Momentum slope means the asset's returns move with the prior winners, a negative one with the prior losers, so the slope shows whether the asset takes part in the momentum premium. A Momentum slope that stays large next to the Size and Value slopes shows exposure to momentum that the Fama and French three factors do not capture. The slope is estimated over short periods, so it can swing with a few months of returns and is worth judging over several periods.
 
 **Also known as:** Carhart model, four-factor model, momentum-augmented Fama-French model.
 
@@ -1053,8 +1354,7 @@ Index of (ticker, parameter) as the columns and one row per period.
 **Notes:**
 
 - The dataset from Ken French is not always fully up to date. Therefore, some periods could be excluded.
-- Daily Carhart results is not an option as it would attempt to do a linear regression on a single data
-point which will not give any meaningful results.
+- There is no regression per day, as a single day holds one daily return and a regression needs many.
 - The factors come from the Fama and French **three** factor file rather than the five factor file
 used by `get_fama_and_french_model`. The two files agree on Mkt-RF, HML and RF but not on SMB: the
 five factor SMB averages three separate size legs, while Carhart (1997) extends the three factor
@@ -1168,7 +1468,7 @@ Which returns:
 ## get_alpha
 Calculate the Alpha: how much an asset returned above (or below) its benchmark, as the plain difference of the returns, the annualized Active Premium or Jensen's Alpha above the return its Beta explains.
 
-Alpha is the part of a return that the benchmark does not explain: what an investment earned above or below what holding the benchmark would have given. As the benchmark itself can be held passively, Alpha measures whether stock selection or timing added value. The measures differ in what they take as the return the investment should have earned: the benchmark's own return, or the return the Capital Asset Pricing Model (CAPM) expects for the investment's market risk. A positive Alpha means the investment outperformed on that measure, a negative one that it underperformed. One period of outperformance is weak evidence of skill, as Alpha is noisy, so look at it over several periods or next to its risk (the Appraisal Ratio and the Information Ratio scale it by that).
+Alpha is the part of a return that the benchmark does not explain: what an investment earned above or below what holding the benchmark would have given. As the benchmark itself can be held passively, Alpha measures whether stock selection or timing added value. The measures differ in what they take as the return the investment should have earned: the benchmark's own return, or the return the Capital Asset Pricing Model (CAPM) expects for the investment's market risk.
 
 The Alpha is the plain difference between the return of an asset and that of its benchmark over the same period, also called the active return. It makes no adjustment for risk: an asset with a Beta of 2 shows a large positive Alpha in a rising market without any skill.
 
@@ -1179,6 +1479,8 @@ $$
 $$
 
 Where $$R_{a}$$ is the return of the asset and $$R_{m}$$ that of the benchmark over the period, each the daily returns within the period compounded. Over a rolling window the Alpha is the average of that difference over the periods of the window.
+
+A positive Alpha means the investment beat the return it is measured against, a negative one that it fell short of it. One period of outperformance is weak evidence of skill, as Alpha is noisy, so look at it over several periods or next to its risk (the Appraisal Ratio and the Information Ratio scale it by that).
 
 The Active Premium is the difference between the annualized return of an asset and that of its benchmark over the whole date range, the annualized active return of Bacon (2008). Where the Alpha compares the returns of each period, the Active Premium compares the growth rates over the full history in one number per asset, so it says by how much a year the asset grew faster or slower than the benchmark.
 
@@ -1268,6 +1570,8 @@ the periods without a value left out.
 
 **Notes:**
 
+- A ticker that listed (or stopped trading) within a period is compared with the benchmark over the dates it
+traded, not over the whole period. The full results show the benchmark return of the whole period.
 - The annualized method agrees with PerformanceAnalytics' ActivePremium on the daily returns (252 observations
 a year). PerformanceAnalytics compares on the dates both have a return; the Toolkit annualizes each on
 its own calendar within the ticker's history, so a cryptocurrency keeps its weekend returns.
@@ -1307,7 +1611,7 @@ Which returns:
 ## get_treynor_ratio
 Calculate the Treynor Ratio: the excess return an asset earns per unit of market risk (Beta), which judges its return against the risk that diversification cannot remove.
 
-The Treynor Ratio, introduced by Treynor (1965), evaluates the performance of an investment in relation to its market risk exposure: the return above the risk-free rate it earns for each unit of Beta. Where the Sharpe ratio divides by the total volatility, the Treynor Ratio divides by the market risk only, as the rest of the risk disappears in a diversified portfolio. It suits a holding that is part of a larger, diversified portfolio, and a higher value means more excess return per unit of market risk.
+The Treynor Ratio, introduced by Treynor (1965), evaluates the performance of an investment in relation to its market risk exposure: the return above the risk-free rate it earns for each unit of Beta. Where the Sharpe ratio divides by the total volatility, the Treynor Ratio divides by the market risk only, as the rest of the risk disappears in a diversified portfolio.
 
 The formula for the Treynor Ratio is as follows:
 
@@ -1316,6 +1620,8 @@ $$
 $$
 
 Where the Portfolio Return is the daily returns within each period compounded, so the first period of the date range has a value as well.
+
+A higher Treynor Ratio means more excess return per unit of market risk. Because it divides by the market risk only, it suits a holding within a larger, diversified portfolio. Compare it with the benchmark's own Treynor Ratio, its return above the risk free rate, as the benchmark has a Beta of 1. The main trap is a Beta close to zero or below it, which makes the ratio very large or turns its sign around, so it no longer ranks investments.
 
 The Modified Treynor Ratio of Bacon (2008) divides by the systematic risk instead, Beta times the volatility of the benchmark, which expresses the excess return per unit of market-driven volatility like a Sharpe ratio.
 
@@ -1326,6 +1632,8 @@ $$
 $$
 
 Where the benchmark volatility is the standard deviation of its daily returns within the period scaled to the period ($$\sqrt{252}$$ for a year), or the standard deviation of its returns over the rolling window.
+
+A higher Modified Treynor Ratio means more excess return per unit of market-driven volatility. Compare it with the benchmark's own value, which is its Sharpe ratio, as the benchmark's Beta is 1. A Beta close to zero or below it distorts it as it does the Treynor Ratio.
 
 **Also known as:** Treynor's measure, reward-to-volatility ratio.
 
@@ -1344,9 +1652,10 @@ Where the benchmark volatility is the standard deviation of its daily returns wi
 - <u>period (str, optional):</u> The period to use for the calculation. Options are: "daily", "weekly", "monthly",
 "quarterly", "yearly", "all" (one value over the whole date range). Defaults to "quarterly" if the Toolkit
 is initialised with quarterly=True, otherwise "yearly".
-- <u>rolling (int, optional):</u> The rolling window size to use for the Beta component of the
-calculation. If set, Beta is estimated over a rolling window of this many periods across
-the full return history instead of per `period`. At least 2. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, Beta
+is estimated over a rolling window of this many periods across the full return history
+instead of per `period`, and the excess return is the mean excess return of the `period`
+returns over the same window, as for the rolling Sharpe ratio. At least 2. Defaults to None.
 - <u>modified (bool, optional):</u> Whether to return the modified Treynor ratio, the excess return
 divided by Beta times the benchmark volatility. Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
@@ -1372,8 +1681,9 @@ pd.DataFrame: Treynor Ratio values.
 
 **Notes:**
 
-- Daily Treynor Ratio is not an option as the standard deviation for 1 day is close to zero. Therefore,
-it does not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the
+Treynor Ratio per day is then computed from the intraday bars within each day, and with `rolling` it runs over
+a rolling window of daily returns. Without either, a single day holds one return, so the call raises an error.
 - PerformanceAnalytics' TreynorRatio annualizes the excess return over the whole sample and estimates
 Beta on excess returns; the Toolkit takes the return and Beta of each period (Beta on the daily returns
 within it). The modified ratio follows the same formula.
@@ -1431,7 +1741,9 @@ $$
 \text{Smart Sharpe Ratio} = \frac{\text{SR}}{\sqrt{1 + 2 \cdot \sum_{k=1}^{n - 1} \frac{n - k}{n} \cdot \left\lvert \rho\right\rvert^{k}}}
 $$
 
-Where SR is the Sharpe Ratio, n the number of excess returns and $$\rho$$ their first-order autocorrelation, so the autocorrelation at lag k is taken as rho to the power k. Without autocorrelation the penalty is 1 and the Smart Sharpe Ratio equals the Sharpe Ratio; the stronger the autocorrelation, the lower it is. It simplifies the correction of Lo (2002), which uses the autocorrelation at every lag rather than powers of the first one, and it penalizes negative autocorrelation as well, which in fact lowers the risk over several periods.
+Where SR is the Sharpe Ratio, n the number of excess returns and $$\rho$$ their first-order autocorrelation, so the autocorrelation at lag k is taken as rho to the power k. It simplifies the correction of Lo (2002), which uses the autocorrelation at every lag rather than powers of the first one, and it penalizes negative autocorrelation as well, which in fact lowers the risk over several periods.
+
+The Smart Sharpe Ratio is never larger in size than the Sharpe Ratio, as the penalty is at least 1, so the gap between the two for the same asset is how much positive autocorrelation flatters the plain ratio. Without autocorrelation the two are equal, and the stronger the positive autocorrelation, the lower the Smart Sharpe Ratio is. Negative autocorrelation raises the penalty as well, although it lowers the risk of holding the asset over several periods, so a Smart Sharpe Ratio below the Sharpe Ratio can overstate that risk when the autocorrelation is negative.
 
 The Lo Annualized Sharpe Ratio is the Sharpe Ratio annualized as Lo (2002) proposes, with the annualization corrected for serially correlated returns. Multiplying a Sharpe Ratio by the square root of the number of returns in a year assumes independent returns; with autocorrelated returns (smoothed prices of illiquid assets and hedge funds, momentum or mean reversion) the variance of a yearly return is no longer that many times the variance of one return, and the usual annualization overstates or understates the ratio.
 
@@ -1457,7 +1769,9 @@ $$
 \text{Adjusted Sharpe Ratio} = \text{SR} \cdot \left(1 + \frac{S}{6} \cdot \text{SR} - \frac{K - 3}{24} \cdot \text{SR}^{2}\right)
 $$
 
-Where SR is the Sharpe Ratio, S the skewness and K the kurtosis of the excess returns (3 for a normal distribution). For normal returns it equals the Sharpe Ratio. The corrections grow with the Sharpe Ratio itself, so they matter most for the high ratios of strategies that may hide tail risk, and hardly at all for a ratio of daily returns.
+Where SR is the Sharpe Ratio, S the skewness and K the kurtosis of the excess returns (3 for a normal distribution).
+
+Compare the Adjusted Sharpe Ratio with the Sharpe Ratio of the same asset: a lower value means that negative skewness or fat tails cost it, a higher one that positive skewness helps it. For normal returns the two are equal, and the gap grows with the ratio itself, so it matters most for high ratios and hardly at all for a ratio of daily returns.
 
 The Probabilistic Sharpe Ratio (PSR) of Bailey and López de Prado (2012) is the probability that the true Sharpe Ratio of an asset is above a benchmark Sharpe Ratio, given the length of the sample and the skewness and kurtosis of the returns. A Sharpe Ratio is an estimate: a short, lumpy sample can show a high ratio by chance, and skewed, fat-tailed returns make the estimate less precise than the normal distribution suggests. The PSR folds that uncertainty into one number.
 
@@ -1467,7 +1781,9 @@ $$
 \text{PSR}(\text{SR}^{*}) = \Phi\left(\frac{\left(\widehat{\text{SR}} - \text{SR}^{*}\right) \cdot \sqrt{n - 1}}{\sqrt{1 - \gamma_{3} \cdot \widehat{\text{SR}} + \frac{\gamma_{4} - 1}{4} \cdot \widehat{\text{SR}}^{2}}}\right)
 $$
 
-Where $$\widehat{\text{SR}}$$ is the observed Sharpe Ratio, $$\text{SR}^{*}$$ the benchmark Sharpe Ratio (0 tests for any skill at all), n the number of returns, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the kurtosis of the returns (3 for a normal distribution), and $$\Phi$$ the standard normal distribution function. It is a probability between 0 and 1: close to 1 the Sharpe Ratio is very likely above the benchmark, near 0.5 the evidence is inconclusive and a low value means the observed ratio could well be noise. It does not depend on the time scale, as long as the observed and the benchmark Sharpe Ratio share it.
+Where $$\widehat{\text{SR}}$$ is the observed Sharpe Ratio, $$\text{SR}^{*}$$ the benchmark Sharpe Ratio (0 tests for any skill at all), n the number of returns, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the kurtosis of the returns (3 for a normal distribution), and $$\Phi$$ the standard normal distribution function. It is a probability between 0 and 1, and it does not depend on the time scale, as long as the observed and the benchmark Sharpe Ratio share it.
+
+Read the PSR as the confidence that the true Sharpe Ratio beats the benchmark: close to 1 it is very likely above, near 0.5 the sample cannot tell it from the benchmark, and a low value means the observed ratio could be noise. For a positive Sharpe Ratio a longer sample raises it, while negative skewness or fat tails lower it, since both widen the denominator.
 
 The Deflated Sharpe Ratio (DSR) of Bailey and López de Prado (2014) is the Probabilistic Sharpe Ratio against the best Sharpe Ratio that luck alone would give among the strategies tried. A reported Sharpe Ratio is often the best of many variations, parameter combinations or lookback windows tried in a backtest, and the more are tried, the higher the best one is by chance even without skill (selection bias, or backtest overfitting).
 
@@ -1572,7 +1888,8 @@ days times the median number of bars per day for the intraday returns within a
 day (period="daily" with an intraday_period), or the periods in a year for a
 rolling Sharpe ratio (e.g. 12 for monthly, and the daily observations per year
 of each ticker for daily). This applies to method="standard", "smart" and
-"adjusted"; method="lo" is annualized either way. The probabilistic and deflated
+"adjusted" (which adjusts the annualized Sharpe ratio); method="lo" is annualized
+either way. The probabilistic and deflated
 methods return probabilities, which do not depend on the time scale as long as the
 observed and the benchmark Sharpe ratio share it (Bailey and López de Prado, 2012),
 so annualize=True returns the same probability; for method="probabilistic" it reads
@@ -1616,10 +1933,15 @@ overstate N (Bailey and López de Prado, 2014). Pass `n_trials` whenever the num
 known, as the quality of the correction depends directly on it.
 - The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the daily risk free rate spread over the
-bars of a day. Without intraday data a single day holds one return, so the result is empty and logs why.
+bars of a day. Without intraday data a single day holds one return, so the call raises an error.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default, while Sharpe
 (1994) and the Ken French factor files use a short-term Treasury bill; initialise the Toolkit with the 13-week
 Treasury bill as its risk free rate (the 5, 10 and 30 year yields are the other choices) for a short rate.
+- With annualize=True the Adjusted Sharpe Ratio adjusts the annualized Sharpe ratio, as Pezier and White
+(2008) and PerformanceAnalytics' AdjustedSharpeRatio do, with the skewness and kurtosis of the returns
+within the period (or the rolling window). Without it the per-observation Sharpe ratio is adjusted, where
+the corrections are small. The skewness and kurtosis are the bias-corrected sample estimates, where
+PerformanceAnalytics takes the moment (population) estimates, so the two differ slightly on short samples.
 - The Adjusted, Probabilistic and Deflated Sharpe Ratios use the **non-excess (raw)** kurtosis
 convention, i.e. a Normal distribution has a kurtosis of 3, not 0, the non-excess kurtosis of
 `risk_model.get_kurtosis`.
@@ -1684,7 +2006,9 @@ $$
 \text{Smart Sortino Ratio} = \frac{\text{Sortino Ratio}}{\sqrt{1 + 2 \cdot \sum_{k=1}^{n - 1} \frac{n - k}{n} \cdot \left\lvert \rho\right\rvert^{k}}}
 $$
 
-Where n is the number of excess returns and $$\rho$$ their first-order autocorrelation, so the autocorrelation at lag k is taken as rho to the power k. Without autocorrelation the penalty is 1 and the Smart Sortino Ratio equals the Sortino Ratio; the stronger the autocorrelation, the lower it is.
+Where n is the number of excess returns and $$\rho$$ their first-order autocorrelation, so the autocorrelation at lag k is taken as rho to the power k.
+
+The Smart Sortino Ratio divides the Sortino Ratio by the same penalty as the Smart Sharpe Ratio, which is at least 1, so it is never above the Sortino Ratio in size. The gap between the two is the part of the plain ratio that positive autocorrelation flatters, and it is zero without autocorrelation. The penalty also applies to negative autocorrelation, so a low Smart Sortino Ratio can overstate the risk of holding the asset over several periods.
 
 The Adjusted Sortino Ratio is the Sortino Ratio divided by the square root of 2, as Jack Schwager proposed to make it comparable with the Sharpe ratio: for symmetric returns the downside deviation is about $$\frac{1}{\sqrt{2}}$$ times the standard deviation, so the Sortino Ratio is about $$\sqrt{2}$$ times the Sharpe ratio.
 
@@ -1694,7 +2018,9 @@ $$
 \text{Adjusted Sortino Ratio} = \frac{\text{Sortino Ratio}}{\sqrt{2}}
 $$
 
-Where the Sortino Ratio is the average excess return divided by the downside deviation. An Adjusted Sortino Ratio above the Sharpe ratio of the same returns points to returns skewed to the upside, one below it to returns skewed to the downside.
+Where the Sortino Ratio is the average excess return divided by the downside deviation.
+
+An Adjusted Sortino Ratio above the Sharpe ratio of the same returns points to returns skewed to the upside, one below it to returns skewed to the downside. Read it next to the Sharpe ratio of the same returns, as the adjustment is only meant to make the two comparable.
 
 The Probabilistic Sortino Ratio is the probability that the true Sortino Ratio of an asset is above zero, with the standard error of the Probabilistic Sharpe Ratio of Bailey and López de Prado (2012) applied to it, as quantstats does. It weighs the observed ratio against the length of the sample and the skewness and kurtosis of the returns.
 
@@ -1704,7 +2030,9 @@ $$
 \text{PSoR} = \Phi\left(\frac{\text{SoR} \cdot \sqrt{n - 1}}{\sqrt{1 - \gamma_{3} \cdot \text{SoR} + \frac{\gamma_{4} - 1}{4} \cdot \text{SoR}^{2}}}\right)
 $$
 
-Where SoR is the Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and $$\Phi$$ the standard normal distribution function. Close to 1 the Sortino Ratio is very likely positive, near 0.5 the evidence is inconclusive. That standard error was derived for the Sharpe ratio; for the Sortino ratio it has no formal justification, so read the probability as indicative.
+Where SoR is the Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and $$\Phi$$ the standard normal distribution function.
+
+Close to 1 the true Sortino Ratio is very likely positive, near 0.5 its sign is uncertain, and close to 0 it is very likely negative. That standard error was derived for the Sharpe ratio; for the Sortino ratio it has no formal justification, so read the probability as indicative.
 
 The Probabilistic Adjusted Sortino Ratio is the probability that the true Adjusted Sortino Ratio of an asset is above zero, with the standard error of the Probabilistic Sharpe Ratio of Bailey and López de Prado (2012) applied to it. The Adjusted Sortino Ratio is the Sortino Ratio divided by the square root of 2, as quantstats defines it.
 
@@ -1714,7 +2042,9 @@ $$
 \text{PASoR} = \Phi\left(\frac{\text{ASoR} \cdot \sqrt{n - 1}}{\sqrt{1 - \gamma_{3} \cdot \text{ASoR} + \frac{\gamma_{4} - 1}{4} \cdot \text{ASoR}^{2}}}\right)
 $$
 
-Where ASoR is the Adjusted Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and $$\Phi$$ the standard normal distribution function. As the Adjusted Sortino Ratio is smaller than the Sortino Ratio, the probability lies closer to 0.5 than the Probabilistic Sortino Ratio of the same returns. That standard error was derived for the Sharpe ratio, so read the probability as indicative.
+Where ASoR is the Adjusted Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and $$\Phi$$ the standard normal distribution function.
+
+As the Adjusted Sortino Ratio is smaller in size than the Sortino Ratio, its probability lies closer to 0.5 than the Probabilistic Sortino Ratio of the same returns. Read it as the probability that the true Adjusted Sortino Ratio is positive: close to 1 it is very likely positive, close to 0 very likely negative. The standard error is the Sharpe one, so the same caveat applies.
 
 **Also known as:**
 
@@ -1790,7 +2120,7 @@ probabilistic adjusted methods these are probabilities between 0 and 1.
 
 - The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the daily risk free rate spread over the
-bars of a day. Without intraday data a single day holds one return, so the result is empty and logs why.
+bars of a day. Without intraday data a single day holds one return, so the call raises an error.
 - By default one Sortino ratio is reported per `period`, computed from the daily excess returns within that
 period. With `rolling`, `period` sets the frequency of the returns themselves and the ratio is computed over
 a rolling window of `rolling` such returns. A period needs at least two observations for a Sortino ratio,
@@ -1895,7 +2225,7 @@ pd.DataFrame: Safety-First Ratio values.
 
 - The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the threshold compounded over the bars
-of a year. Without intraday data a single day holds one return, so the result is empty and logs why.
+of a year. Without intraday data a single day holds one return, so the call raises an error.
 - The threshold is compounded down to the returns the ratio is computed from: by default the **daily**
 returns falling inside each `period`, 252 a year for a ticker that trades on trading days and 365 for one
 that also trades on weekends (such as a cryptocurrency). With `rolling`, `period` instead sets the
@@ -1954,6 +2284,8 @@ $$
 
 Where N is the *total* number of observations in both, as the paper weighs every outcome by its probability, and the Excess Return is the return minus the risk-free rate, the MAR of the Sortino Ratio (whose Downside Deviation this is).
 
+A higher Upside Potential Ratio means more of the return sits above the minimum acceptable return for each unit of the downside below it. Read it against the Sortino Ratio of the same asset: this ratio counts only the upside and the downside, while the Sortino Ratio uses the whole mean excess return. The threshold is the main trap, as a different minimum acceptable return changes both sides of the ratio and can rank assets differently.
+
 The Farinelli-Tibiletti Ratio of Farinelli and Tibiletti (2008) generalizes the Upside Potential Ratio with free orders for the gains and the losses, of which the Upside Potential Ratio is the case $$p = 1$$ and $$q = 2$$.
 
 The formula for the Farinelli-Tibiletti Ratio is as follows:
@@ -1962,7 +2294,9 @@ $$
 \text{Farinelli-Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
 $$
 
-Where p is the order of the gains, q the order of the losses, and N and the Excess Return are those of the Upside Potential Ratio. A higher p rewards large gains more and a higher q penalizes large losses more, so investors who fear crashes rank assets with a high q.
+Where p is the order of the gains, q the order of the losses, and N and the Excess Return are those of the Upside Potential Ratio.
+
+Read the Farinelli-Tibiletti Ratio like the Upside Potential Ratio: a higher value means more gain per unit of loss, but its ranking depends on the orders p and q chosen, so compare assets at the same orders. A higher q weighs large losses more, so an asset that ranks well at a high q is one whose losses stay small even in the tail.
 
 **Also known as:** UPR, Farinelli-Tibiletti ratio, one-sided variability ratio.
 
@@ -2010,7 +2344,7 @@ pd.DataFrame: Upside Potential Ratio values.
 
 - The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the daily risk free rate spread over the
-bars of a day. Without intraday data a single day holds one return, so the result is empty and logs why.
+bars of a day. Without intraday data a single day holds one return, so the call raises an error.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
@@ -2156,18 +2490,6 @@ $$
 \text{Calmar Ratio} = \frac{\text{Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
 $$
 
-The annualized Calmar Ratio is the definition of the reference libraries instead, one value per ticker over the whole date range. The formula for the annualized Calmar Ratio is as follows:
-
-$$
-\text{Calmar Ratio} = \frac{\text{Annualized Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
-$$
-
-$$
-\text{Annualized Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
-$$
-
-Where both are measured over the daily returns of the whole date range, N is their number and the observations per year are 252 (365 for a ticker that trades on weekends, such as a cryptocurrency). Young (1991) measured it over the last 36 months.
-
 A higher Calmar Ratio means more return for each unit of the deepest loss along the way. As it rests on a single drawdown, one bad episode decides the ratio of a whole period.
 
 **Also known as:** Drawdown ratio.
@@ -2223,7 +2545,7 @@ per ticker.
 **Notes:**
 
 - The annualized method agrees with PerformanceAnalytics' CalmarRatio, empyrical's `calmar_ratio` and quantstats'
-calmar on the daily returns (252 observations a year). ffn (`calc_calmar_ratio`) counts the years of the
+calmar on the daily returns (252 observations a year, 365 for a ticker that trades on weekends). ffn (`calc_calmar_ratio`) counts the years of the
 annualized return in calendar days, which differs slightly.
 - For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
 computed over a rolling window of `rolling` such returns. The return is that of the window, compounded,
@@ -2285,6 +2607,8 @@ $$
 $$
 
 Where both are measured over the daily returns of the whole date range, N is their number and the observations per year are 252 (365 for a ticker that trades on weekends). With one largest drawdown, $$D_{\text{Lar}}$$ is the Maximum Drawdown.
+
+A higher Sterling Ratio means more return for each unit of the typical large drawdown, the idea of the Calmar Ratio with the few deepest drawdowns averaged rather than the single worst one, so compare it with the Calmar Ratio of the same asset. The fixed adjustment is a convention that keeps the ratio finite for a period without a drawdown, and a different adjustment can change the ranking of assets.
 
 The original form of Deane Sterling Jones, popularised by Kestner (1996), divides the compound annual return of the last three years by the average of the maximum drawdown of each of those three years plus 10%: an average of annual maxima, one per year, where $$D_{\text{Lar}}$$ averages the deepest drawdowns wherever they fall (two of them can lie in the same year).
 
@@ -2391,6 +2715,8 @@ $$
 
 Where $$\text{Drawdown}_{d}$$ is the drawdown from the running peak at every one of the D observations on which the asset is below that peak, which by default is every such day within the period. This weighs the time spent under water as well as the depth, so the ratio differs from the version that sums one drawdown per episode.
 
+Read the Burke Ratio as excess return per unit of drawdown risk: a higher value means the asset earned more above the risk free rate for the drawdowns it suffered. The sum grows with every day spent under water, so the ratio falls as an asset stays below its peak longer, and it is only comparable across assets measured over the same period and frequency.
+
 The Modified Burke Ratio of Bacon (2008) divides by the root mean square drawdown instead, so that it does not shrink as the number of observations grows.
 
 The formula for the Modified Burke Ratio is as follows:
@@ -2400,6 +2726,8 @@ $$
 $$
 
 Where N is the number of observations the drawdowns are measured over, so the Modified Burke Ratio equals the Burke Ratio times $$\sqrt{N}$$.
+
+Read the Modified Burke Ratio like the Burke Ratio, on the scale of a root mean square drawdown: a higher value means more excess return per unit of typical drawdown depth, and it does not shrink with the length of the sample. Since it equals the Burke Ratio times the square root of N, the two rank assets the same way only over the same number of observations.
 
 **References:**
 
@@ -2415,10 +2743,10 @@ Where N is the number of observations the drawdowns are measured over, so the Mo
 is initialised with quarterly=True, otherwise "yearly".
 - <u>within_period (bool, optional):</u> Whether to calculate the drawdowns within the specified
 period or for the entire period. Thus whether to look at the drawdowns within a specific
+year (if period = 'yearly') or look at the entirety of all years. Defaults to True.
 - <u>rolling (int &#124; None, optional):</u> The rolling window size to use for the calculation. If set, the
 Burke Ratio is calculated over a rolling window of this many periods across the full return
 history instead of per `period`. At least 2. Defaults to None.
-year (if period = 'yearly') or look at the entirety of all years. Defaults to True.
 - <u>modified (bool, optional):</u> Whether to return the modified Burke ratio, the Burke ratio
 times the square root of the number of observations the drawdowns are measured over.
 Defaults to False.
@@ -2594,7 +2922,7 @@ Which returns:
 ## get_m2_ratio
 Calculate the M2 Ratio (Modigliani-Modigliani Measure): the return an asset would have earned at the volatility of the benchmark, which puts its risk-adjusted performance in percentage points that compare directly with the benchmark's return.
 
-The M2 Ratio of Modigliani and Modigliani (1997) rescales the (dimensionless) Sharpe ratio back into return-space. It asks what return the portfolio would have earned had it been leveraged or de-leveraged, via risk-free borrowing or lending, to match the benchmark's volatility exactly. That produces a number directly comparable to the benchmark's actual return: an M2 above the benchmark's return means the portfolio earned more for its risk than the benchmark, below it less.
+The M2 Ratio of Modigliani and Modigliani (1997) rescales the (dimensionless) Sharpe ratio back into return-space. It asks what return the portfolio would have earned had it been leveraged or de-leveraged, via risk-free borrowing or lending, to match the benchmark's volatility exactly. That produces a number directly comparable to the benchmark's actual return.
 
 The formula for the M2 Ratio is as follows:
 
@@ -2603,6 +2931,8 @@ $$
 $$
 
 Where M Squared is the M2 Ratio. The benchmark's standard deviation is part of the formula, so the measure needs a benchmark.
+
+Read the M2 Ratio in the units of the benchmark's return: above that return the portfolio earned more for each unit of risk, below it less, and the difference is read in the same percentage points as the returns. A portfolio more volatile than the benchmark is scaled down and a less volatile one is scaled up, so the M2 Ratio only compares portfolios measured against the same benchmark.
 
 The M2 for Sortino of Bacon (2008) matches the downside risk of the benchmark instead of its total risk.
 
@@ -2627,6 +2957,8 @@ $$
 $$
 \text{Geometric M Squared Excess Return} = \frac{1 + \text{M Squared}}{1 + \text{Benchmark Return}} - 1
 $$
+
+Read the M2 for Sortino against the benchmark's return, as for the M2 Ratio: above it the portfolio earned more per unit of downside risk than the benchmark did. The two can disagree when the total and the downside risk of a portfolio move apart, as the M2 Ratio scales by volatility and this one by downside deviation.
 
 **Also known as:** M-squared, Modigliani-Modigliani measure, RAP.
 
@@ -2674,8 +3006,8 @@ pd.DataFrame: M2 ratio values.
 
 **Notes:**
 
-- Daily M2 is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
-not give any useful insights.
+- There is no M2 Ratio per day, as a single day holds one return and has no standard deviation; with
+`rolling`, period="daily" gives the M2 Ratio over a rolling window of daily returns.
 - PerformanceAnalytics annualizes over the whole sample and uses population standard deviations;
 the Toolkit uses the return of each period and sample standard deviations. Its M2Sortino multiplies
 the per-observation Sortino ratio by the difference of the annualized downside deviations; the
@@ -2770,8 +3102,10 @@ pd.DataFrame: Tracking error values.
 
 **Notes:**
 
-- Daily Tracking Error is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
-not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the
+Tracking Error per day is then computed from the intraday bars within each day, and with `rolling` it runs
+over a rolling window of daily returns. Without either, a single day holds one return, so the call raises an
+error.
 - By default one Tracking Error is reported per `period`, computed from the daily returns within that
 period, so it is a daily figure: multiply by $$\sqrt{252}$$ to compare it with the annualized tracking error
 funds report. With `rolling`, the returns of `period` itself are used instead.
@@ -2862,8 +3196,10 @@ pd.DataFrame: Information ratio values.
 
 **Notes:**
 
-- Daily Information Ratio is not an option as the standard deviation for 1 day is close to zero.
-Therefore, it does not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the
+Information Ratio per day is then computed from the intraday bars within each day, and with `rolling` it runs
+over a rolling window of daily returns. Without either, a single day holds one return, so the call raises an
+error.
 - By default it is computed from the daily returns within each period and is not annualized: multiply by
 $$\sqrt{252}$$ to compare it with the annualized figures in the literature. With `rolling`, the returns of
 `period` itself are used instead.
@@ -3227,7 +3563,7 @@ Which returns:
 ## get_win_rate
 Calculate the Win Rate of an investment portfolio or asset against its benchmark: the share of days within each period in which the asset's return exceeds the benchmark's return.
 
-The Win Rate, also called the batting average, is the share of days on which an asset beat its benchmark. Where the average return can come from a few large wins, the Win Rate shows how consistently the asset outperforms: a manager who beats the benchmark on most days has a high Win Rate even with modest gains.
+The Win Rate, also called the batting average, is the share of days on which an asset beat its benchmark.
 
 The formula for the Win Rate is as follows:
 
@@ -3246,6 +3582,10 @@ $$
 $$
 
 Where $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Up},\text{Win}}$$ the number of those days with an Asset Return above the Benchmark Return; the down market win rate counts the days with a Benchmark Return below 0 instead.
+
+A high Win Rate means the asset beat its benchmark on most days, which is consistency rather than size: where the average return can come from a few large wins, the Win Rate shows how often the asset outperformed. Read it next to the average excess return, since a high Win Rate with a small average edge is steady but thin, and a low one can still come with a large gain from a few big wins.
+
+Read the up market Win Rate as the share of the benchmark's rising days on which the asset beat it: a high value means it keeps pace with the market when the market rises, a low one that it lags even in good markets. Read it with the down market Win Rate, where a high value means the asset lost less than the benchmark on most days the benchmark fell.
 
 **Also known as:** batting average.
 
@@ -3341,6 +3681,8 @@ $$
 $$
 
 Where the product runs over the W returns of the window, $$N_{\text{Above}}$$ is the number of windows with a Window Return above the Benchmark Window Return and $$N_{\text{Differ}}$$ the number of windows in which the two differ.
+
+A higher probability of outperformance means the asset beat its benchmark in more windows of this length, which is more reliable than the gap of a single period. Consecutive windows share returns, so the probability rests on fewer independent periods than the count suggests. Compare windows of different lengths, as an asset can lag over a month and still come out ahead over three years.
 
 The windows end at every period from the first full window onwards, so consecutive windows overlap and a longer window has fewer of them. Measured on its own the window return is compared with 0 instead of the benchmark's, the share of windows with a gain.
 
@@ -4171,8 +4513,9 @@ pd.DataFrame: Kappa Ratio values.
 
 **Notes:**
 
-- Daily Kappa Ratio is not an option as the standard deviation for 1 day is close to zero.
-Therefore, it does not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the
+Kappa Ratio per day is then computed from the intraday bars within each day, and with `rolling` it runs over a
+rolling window of daily returns. Without either, a single day holds one return, so the call raises an error.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
@@ -4310,6 +4653,8 @@ $$
 $$
 
 Where T is the number of months. With a gamma of 0 it is the annualized geometric mean of the excess returns, Morningstar Return.
+
+A higher MRAR means more return is left after the variation of the monthly returns is penalized. Compare it with the annualized geometric mean excess return of the same fund, which is the MRAR at a gamma of 0: the gap is the cost of the variation, and a fund with the same average return but more volatile months shows a lower MRAR. Morningstar ranks funds within their category on it, so a value only means something next to funds measured over the same window and risk free rate.
 
 **References:**
 
@@ -5164,6 +5509,8 @@ $$
 
 Where the difference of the dates is in days, and the periods per year are 4 quarters, 12 months, 52 weeks and 252 trading days, so the rates are consistent with each other: ($$1 + \text{CDGR}$$) ^ 252 equals $$1 + \text{CAGR}$$. Measured on calendar time, the rate does not depend on how often an asset trades, so a stock (which trades on weekdays) and a cryptocurrency (which trades every day) are measured over the same years.
 
+A higher Compound Growth Rate means the investment grew faster on average per year from its first value to its last, and it says nothing about the path in between. Pair it with a measure of volatility or drawdown, since two investments with the same rate can have very different paths, and compare rates only over the same dates.
+
 **Also known as:** CAGR, compound annual growth rate, annualized return.
 
 **References:**
@@ -5257,6 +5604,10 @@ $$
 $$
 
 Where $$\rho_{1}$$ is the first order autocorrelation of each ticker's period returns over the date range; the first period has no predecessor and is NaN. The smoothing index measures how smoothed the returns are.
+
+A higher period return means the asset grew more over the period with its dividends reinvested, the figure many other measures start from. Read it against the benchmark's return over the same dates, since a return on its own says nothing about the risk taken to earn it. A cumulative return above 1 means the investment ended above where it started, and two cumulative values are only comparable over the same dates.
+
+Read the unsmoothed return as the return the asset would show without the smoothing that the lag-one autocorrelation of its reported returns reveals. Where that autocorrelation is positive the unsmoothed returns swing more than the reported ones, so the reported volatility understates the risk. The Smoothing Index is a separate measure: it is 1 for no smoothing and falls as the returns are smoothed more.
 
 **Also known as:** periodic return, holding period return.
 
@@ -5362,6 +5713,8 @@ $$
 $$
 
 Where a Local Return of 10% and a Currency Return of -5% (the listing currency lost 5% against the currency of the Toolkit) give a Return of 4.5% and a Currency Contribution of -5.5 percentage points. The contribution holds the cross term, the currency move on the local gain, so the three returns of a period reconcile.
+
+A positive Currency Contribution means the exchange rate added to the return in the Toolkit's currency, and a negative one that it took away, so read it next to the Local Return, which is the asset's own performance. The contribution includes the cross term, so it is the part of the return the currency explains and not the currency return on its own, and a short period can be dominated by one move in the exchange rate.
 
 **Also known as:** currency effect, currency return, exchange rate effect, FX impact, local return, local currency return.
 
@@ -5469,6 +5822,8 @@ $$
 
 Where the Annual Risk Free Rate is the Treasury yield of each day, the second Daily Risk Free Rate line applies to a ticker that trades on weekends, with the calendar days since the previous return, and M is the number of periods so far. The Period Risk Free Rate runs over the same N days as the Period Return, so a period the data covers in part (such as the current year) earns the risk free rate of the days it covers. The compounding starts at 1 at the beginning of the date range, so the first cumulative value is 1 plus the excess return of the first period.
 
+A positive excess return means the asset beat the risk free rate over the period and a negative one that it fell short of it, so the sign shows whether taking the risk paid. Compare it across periods of the same length, as the excess return of a longer period is measured over more days.
+
 **Also known as:** risk premium.
 
 **References:**
@@ -5559,7 +5914,7 @@ $$
 
 Where $$\sigma_{A}$$ and $$\sigma_{B}$$ are the standard deviations: the Pearson correlation of the period returns (such as monthly) within the Toolkit's date range, using the overlapping (pairwise complete) observations of each pair. The period returns compound the daily returns within each period, so the first period of the range has one too. Next to an asset that trades on other days, such as a cryptocurrency, each pair takes the returns between the days both traded: the returns of the days only one of them traded are compounded into the next day both traded, so a coin's week ends on the same day as a stock's.
 
-The frequency of the returns sets the number of observations: yearly returns over five years give only a handful of points per pair, which makes the correlations close to meaningless, so monthly or weekly returns over the same span give more observations. Correlations between equity markets rise in bear markets (Longin and Solnik, 2001), so a matrix estimated over a calm stretch understates how much assets fall together when it matters.
+A correlation near 1 means two assets tended to move together over the period, so holding both diversifies little. A correlation near zero means no linear relation between them, and a negative one means they tended to move in opposite directions. The frequency of the returns sets the number of observations: yearly returns over five years give only a handful of points per pair, which makes the correlations close to meaningless, so monthly or weekly returns over the same span give more observations. Correlations between equity markets rise in bear markets (Longin and Solnik, 2001), so a matrix estimated over a calm stretch understates how much assets fall together when it matters.
 
 **References:**
 
@@ -5701,7 +6056,9 @@ $$
 \text{Appraisal Ratio} = \frac{\text{Jensen Alpha}}{\operatorname{std}\left(\text{CAPM Residual}\right)}
 $$
 
-Where $$R_{a}$$ is the return of the asset, $$R_{m}$$ that of the benchmark, $$R_{f}$$ the risk free rate, Beta the slope of the asset returns on the benchmark returns and the Jensen Alpha the return of the asset above $$R_{f} + \text{Beta} \cdot (R_{m} - R_{f})$$. It is the information ratio of the CAPM regression: the Alpha per unit of the risk taken to earn it. A higher Appraisal Ratio is a better use of specific risk; it depends on the benchmark, which sets both the Alpha and the residuals.
+Where $$R_{a}$$ is the return of the asset, $$R_{m}$$ that of the benchmark, $$R_{f}$$ the risk free rate, Beta the slope of the asset returns on the benchmark returns and the Jensen Alpha the return of the asset above $$R_{f} + \text{Beta} \cdot (R_{m} - R_{f})$$.
+
+Read the Appraisal Ratio as the Alpha earned per unit of specific risk: a higher value means the asset's return above the CAPM expectation is large relative to the risk the market does not explain. The residual standard deviation is put on the scale of the period, so a yearly Alpha gets a yearly denominator. The ratio depends on the benchmark, which sets both the Alpha and the residuals, so compare it only across assets measured against the same one.
 
 The Modified Jensen Alpha is the Jensen Alpha per unit of Beta, one of the ways Bacon (2008) scales the Jensen Alpha by risk. Where the Appraisal Ratio divides by the risk the market does not explain, the Modified Jensen Alpha divides by the exposure to the market itself, so it compares the Alpha of managers who take different amounts of market risk.
 
@@ -5713,6 +6070,8 @@ $$
 
 Where the Jensen Alpha is the return of the asset above the CAPM expected return $$R_{f} + \text{Beta} \cdot (R_{m} - R_{f})$$, with $$R_{f}$$ the risk free rate and $$R_{m}$$ the return of the benchmark, and Beta the slope of the asset returns on the benchmark returns. It is only meaningful for a clearly positive Beta: with a Beta close to zero it becomes very large, and a negative Beta flips its sign.
 
+Read the Modified Jensen Alpha as the alpha earned per unit of market exposure: a higher value means more Jensen Alpha for each unit of Beta, so managers who take different amounts of market risk can be compared. Because it divides by Beta, the value is unstable for a Beta near zero and changes sign for a negative one, so read it only for an asset with a clearly positive Beta.
+
 The Alternative Jensen Alpha is the Jensen Alpha per unit of systematic risk, the Beta times the volatility of the benchmark, the other way Bacon (2008) scales the Jensen Alpha by risk. It measures the market risk in the unit of a return, the volatility the asset takes on through its Beta.
 
 The formula for the Alternative Jensen Alpha is as follows:
@@ -5722,6 +6081,8 @@ $$
 $$
 
 Where the Jensen Alpha is the return of the asset above the CAPM expected return $$R_{f} + \text{Beta} \cdot (R_{m} - R_{f})$$, with $$R_{f}$$ the risk free rate and $$R_{m}$$ the return of the benchmark, Beta the slope of the asset returns on the benchmark returns and $$\sigma_{m}$$ the standard deviation of the benchmark returns. Like the Modified Jensen Alpha it is only meaningful for a clearly positive Beta.
+
+Read the Alternative Jensen Alpha as a Sharpe-like ratio on the market-driven part of the risk: a higher value means more Jensen Alpha for each unit of the volatility the asset takes on through its Beta, and it is unitless, so it can be set next to other assets measured against the same benchmark. Since the Beta is in the denominator, a Beta close to zero or below it distorts it, as it does the Modified Jensen Alpha.
 
 **Also known as:**
 
@@ -5778,8 +6139,10 @@ pd.DataFrame: Appraisal Ratio values.
 
 **Notes:**
 
-- Daily Appraisal Ratio is not an option as the standard deviation for 1 day is close to
-zero. Therefore, it does not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the
+Appraisal Ratio per day is then computed from the intraday bars within each day, and with `rolling` it runs
+over a rolling window of daily returns. Without either, a single day holds one return, so the call raises an
+error.
 - PerformanceAnalytics' AppraisalRatio annualizes the returns over the whole sample and takes the
 population standard deviation of the residuals; the Toolkit uses the return, Beta and residuals of
 each period. The three methods follow the same formulas.
@@ -5876,8 +6239,9 @@ pd.DataFrame: Selectivity and Diversification values, with a Multi Index of
 
 **Notes:**
 
-- Daily Fama Decomposition is not an option as the standard deviation for 1 day is close
-to zero. Therefore, it does not give any useful insights.
+- The daily period needs intraday data (initialise the Toolkit with an intraday period) or `rolling`: the Fama
+Decomposition per day is then computed from the intraday bars within each day, and with `rolling` it runs over
+a rolling window of daily returns. Without either, a single day holds one return, so the call raises an error.
 - Related measures: `get_alpha` (the Jensen Alpha).
 
 **As an example:**
@@ -5940,10 +6304,10 @@ The CVaR rests on the few returns in the tail: at an alpha of 0.05 a year of dai
 is initialised with quarterly=True, otherwise "yearly".
 - <u>within_period (bool, optional):</u> Whether to calculate the CVaR within the specified
 period or for the entire period. Thus whether to look at the CVaR within a specific
+year (if period = 'yearly') or look at the entirety of all years. Defaults to True.
 - <u>rolling (int &#124; None, optional):</u> The rolling window size to use for the calculation. If set, the
 STARR Ratio is calculated over a rolling window of this many periods across the full return
 history instead of per `period`. At least 2. Defaults to None.
-year (if period = 'yearly') or look at the entirety of all years. Defaults to True.
 - <u>alpha (float, optional):</u> The confidence level used for the CVaR calculation (e.g. 0.05
 for the worst 5% of outcomes). Defaults to 0.05.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
@@ -6017,7 +6381,7 @@ $$
 \text{Rachev Ratio} = \frac{\text{ES}_{\text{right}}(\alpha)}{\text{ES}_{\text{left}}(\alpha)}
 $$
 
-Where $$\text{ES}_{\text{right}}(\alpha)$$ is the average of the best alpha fraction of returns and $$\text{ES}_{\text{left}}(\alpha)$$ the average magnitude of the worst alpha fraction of returns, both the historical Expected Shortfall (Conditional Value at Risk) of the returns, by default the daily returns within each year (or quarter). Alpha is 0.05 by default for the best and worst 5% of the returns; the original allows a different tail size for each side, which this function keeps equal.
+Where $$\text{ES}_{\text{right}}(\alpha)$$ is the average of the best alpha fraction of excess returns and $$\text{ES}_{\text{left}}(\alpha)$$ the average magnitude of the worst alpha fraction of excess returns, both the historical Expected Shortfall (Conditional Value at Risk) of the returns less the risk free rate, by default the daily excess returns within each year (or quarter), as Biglova and others define the ratio, $$\frac{\text{ETL}_{\alpha}(r_{f} - r)}{\text{ETL}_{\beta}(r - r_{f})}$$. Alpha is 0.05 by default for the best and worst 5% of the returns; the original allows a different tail size for each side, which this function keeps equal.
 
 A ratio above 1 indicates that the average size of extreme gains outweighs the average size of extreme losses, a positively skewed tail profile, and a ratio below 1 that the losses in the tail are the larger, as for a strategy that sells options or for most equity indices in a crash year. As both tails come from the same returns and are on the same scale, the ratio has no unit and needs no annualization, but it does depend on the frequency: daily and monthly tails differ in shape. Biglova and others use it as the objective of portfolio selection, preferring the portfolio with the best trade-off between the tails.
 
@@ -6089,11 +6453,11 @@ Which returns:
 
 |      |   TSLA |    AMD |   PLTR |
 |:-----|-------:|-------:|-------:|
-| 2021 | 1.207  | 1.156  | 1.2787 |
-| 2022 | 0.9467 | 0.9398 | 0.9303 |
-| 2023 | 1.1166 | 1.3484 | 1.6233 |
-| 2024 | 1.308  | 0.8907 | 2.0306 |
-| 2025 | 1.0925 | 1.4023 | 1.0685 |
+| 2021 | 1.2052 | 1.1537 | 1.2772 |
+| 2022 | 0.9442 | 0.9371 | 0.9281 |
+| 2023 | 1.1121 | 1.3422 | 1.6177 |
+| 2024 | 1.3031 | 0.8865 | 2.0223 |
+| 2025 | 1.0883 | 1.3969 | 1.0648 |
 
 ---
 
@@ -6233,6 +6597,8 @@ $$
 $$
 
 Where $$f_{i,t}$$ is the factor of ticker i at period t, $$R_{i,t}$$ its forward return from t over the horizon h, Spearman the rank correlation over the N tickers (the information coefficient IC), $$w_{i,t}$$ the weight of the factor-weighted portfolio with return $$R_{F}$$, $$R_{U}$$ the mean return of the equally weighted tickers, $$\alpha$$ and $$\beta$$ the least squares intercept and slope and P the number of periods in a year. The demeaned return is $$R_{i,t}$$ less the mean return over the tickers of the group of i (all tickers without groups). The Standard Error of a quantile is the standard deviation $$\sigma$$ of its returns over the T periods divided by $$\sqrt{T}$$, and the Standard Error per Period divides it by $$\sqrt{h}$$.
+
+A positive Information Coefficient means that tickers with a higher value of the factor tended to earn higher forward returns over the horizon, and a positive alpha of the factor-weighted portfolio over the equally weighted tickers means the factor paid in the sample. Read the IC period by period, as a single period is noisy, and judge the quantile returns by their Standard Error, the standard deviation of their returns over the periods divided by the square root of their number. The alpha ignores costs, and the weights can be dominated by a few extreme values of the factor.
 
 **References:**
 
@@ -6610,11 +6976,11 @@ Which returns:
 
 |      |   Sharpe Difference |   Standard Error |   Z-Statistic |   P-Value |
 |:-----|--------------------:|-----------------:|--------------:|----------:|
-| 2021 |              0.0088 |           0.0509 |        0.1723 |    0.8632 |
+| 2021 |              0.0088 |           0.0509 |        0.172  |    0.8635 |
 | 2022 |             -0.0007 |           0.0326 |       -0.0218 |    0.9826 |
-| 2023 |              0.016  |           0.0556 |        0.2881 |    0.7733 |
-| 2024 |             -0.0632 |           0.046  |       -1.3738 |    0.1695 |
-| 2025 |             -0.0111 |           0.0478 |       -0.2329 |    0.8158 |
+| 2023 |              0.016  |           0.0556 |        0.2875 |    0.7737 |
+| 2024 |             -0.063  |           0.046  |       -1.3711 |    0.1704 |
+| 2025 |             -0.0111 |           0.0478 |       -0.2325 |    0.8162 |
 
 ---
 
@@ -6721,7 +7087,7 @@ Which returns:
 ## get_coskewness
 Calculate the co-skewness of each asset with the benchmark: how the asset's return moves with the squared, i.e. large, moves of the market in either direction.
 
-Co-skewness measures how the return of an asset moves with the squared, and so the large, moves of the market in either direction. An asset with a negative co-skewness does worse when the market makes large moves and adds to the downside skewness of a market portfolio, so investors demand a higher return for holding it (Kraus and Litzenberger, 1976; Harvey and Siddique, 2000). A positive co-skewness works as a hedge against large market moves.
+Co-skewness measures how the return of an asset moves with the squared, and so the large, moves of the market in either direction.
 
 The formulas for the standardized and the residual co-skewness are as follows:
 
@@ -6742,6 +7108,8 @@ r_{i} = \alpha + \beta \cdot r_{m} + \epsilon_{i}
 $$
 
 Where the first line is the standardized co-skewness and the second the residual co-skewness of Harvey and Siddique (2000), $$r_{i}$$ is the asset return, $$r_{m}$$ the benchmark return and $$\epsilon_{i}$$ the residual of the regression in the last line. The residual version only looks at the part of the asset's return the market does not explain, so the market's own skewness does not enter through the beta. For the benchmark itself the standardized co-skewness is the benchmark's skewness.
+
+A negative Co-skewness means the asset does worse when the market makes large moves in either direction, the risk investors are paid to bear, and a positive one means it does better then (Kraus and Litzenberger, 1976; Harvey and Siddique, 2000). The residual version is the one to read for skewness beyond the market beta, as it removes what the beta already explains.
 
 **Also known as:** coskewness, systematic skewness, co-skewness beta.
 
@@ -6818,7 +7186,7 @@ Which returns:
 ## get_cokurtosis
 Calculate the co-kurtosis of each asset with the benchmark: how the asset's return moves with the cubed moves of the market, i.e. how much it shares the market's extreme moves.
 
-Co-kurtosis measures how the return of an asset moves with the cubed moves of the market, and so how much it shares the market's extreme moves. An asset with a high co-kurtosis adds to the fat tails of a market portfolio, and Dittmar (2002) shows that investors who dislike kurtosis demand a higher return for holding it.
+Co-kurtosis measures how the return of an asset moves with the cubed moves of the market, and so how much it shares the market's extreme moves.
 
 The formulas for the standardized and the residual co-kurtosis are as follows:
 
@@ -6839,6 +7207,8 @@ r_{i} = \alpha + \beta \cdot r_{m} + \epsilon_{i}
 $$
 
 Where the first line is the standardized co-kurtosis and the second the residual co-kurtosis, $$r_{i}$$ is the asset return, $$r_{m}$$ the benchmark return and $$\epsilon_{i}$$ the residual of the regression in the last line, the residual form Harvey and Siddique (2000) use for co-skewness. For the benchmark itself the standardized co-kurtosis is the benchmark's non-excess kurtosis (3 for normal returns); for an asset with a correlation ρ to normally distributed market returns it is 3ρ.
+
+Compare the Co-kurtosis with 3 times the correlation with the market, its value for normal returns: above that, the asset's large moves line up with the market's large moves more than normal returns would, which amplifies the market in its tails, and below it they line up less. Dittmar (2002) shows that investors who dislike kurtosis demand a higher return for holding such an asset. The residual version isolates the tail behaviour that the market beta does not explain, so it is the one to read for tail risk beyond the beta.
 
 **Also known as:** cokurtosis, systematic kurtosis, co-kurtosis beta.
 
@@ -7249,6 +7619,8 @@ $$
 
 Where $$R_{k}$$ is the k-th largest daily return within the period and top the number of largest returns averaged. With a top of 1, the default, it is the largest daily return of the period; the paper also uses the average of the five largest daily returns of the month as a robustness check.
 
+A high MAX means the stock had an extreme up day within the period, which Bali, Cakici and Whitelaw read as lottery-like demand rather than as a trend. In the paper a high MAX went with lower returns in the following month, so a high value is a reason for caution, not a sign of strength. A top of 1 makes the measure sensitive to a single day, so compare it with the average of the top few days before drawing a conclusion.
+
 **Also known as:** MAX, MAX effect.
 
 **References:**
@@ -7600,6 +7972,8 @@ $$
 
 Where $$\text{MKT}_{t}$$ is the market factor (Mkt-RF), the regression is ordinary least squares on the monthly excess returns of the 36 months up to and including the month shown, and the sum and the standard deviation run over the F formation months, the last 12 months without the most recent one (months t-12 to t-2 for a signal used in month t). The standard deviation has $$n - 1$$ in the denominator.
 
+Read Residual Momentum as a ranking signal: a high value means the stock's residual returns rose over the formation months relative to their volatility, which the paper found predicts higher returns in the next month. It is meant to be compared across stocks in the same month rather than read as a level, and because it is standardized, a steady but small residual gain can rank above a large, erratic one.
+
 **Also known as:** residual momentum, idiosyncratic momentum, factor-neutral momentum.
 
 **References:**
@@ -7692,6 +8066,8 @@ $$
 $$
 
 Where $$L_{t}$$ is the innovation in aggregate liquidity (the paper's non-traded factor) or the traded liquidity factor, MKT, SMB and HML are the Fama and French three factors and the regression is ordinary least squares on the monthly excess returns of the 60 months up to and including the month shown, with at least 36 of them, as the paper estimates historical liquidity betas.
+
+A high Liquidity Beta means the stock's return falls when market liquidity dries up and rises when it improves, which the paper treats as a risk investors are paid for. Read it next to the market and size betas in the same regression: a high value with a low market beta points to an exposure to liquidity rather than to the market. The estimate rests on up to 60 months, so the ranking across stocks says more than the exact value.
 
 **Also known as:** Pastor-Stambaugh liquidity beta, liquidity risk beta, BetaLiquidityPS, LIQ beta.
 
@@ -7795,6 +8171,8 @@ $$
 
 Where $$\Delta\text{Log Leverage}_{t}$$ is the log change of the leverage and the mean runs over the quarters $$s \leq t$$ in the same quarter of the year. The total financial assets and liabilities are those of security brokers and dealers in the Financial Accounts of the United States (Z.1) of the Federal Reserve, the log changes are seasonally adjusted with quarterly dummies estimated on the data up to each quarter (in real time, as in the paper) from 1968, and the regression is ordinary least squares on the quarterly excess returns of the 40 quarters up to and including the quarter shown, with at least 20 of them.
 
+A high Intermediary Beta means the stock's return falls when broker-dealer leverage falls, the quarters in which intermediaries deleverage and their marginal value of wealth is high, so it is an exposure investors who depend on intermediaries will want paid for. Compare the betas across assets over the same quarters, since each one is a time series regression on the same leverage factor. With 40 quarters at most, the estimate is noisy, so the sign and the ranking say more than the exact value.
+
 **Also known as:** broker-dealer leverage beta, leverage factor beta, AEM beta, BetaBDLeverage, intermediary leverage beta.
 
 **References:**
@@ -7891,7 +8269,9 @@ $$
 \text{Momentum}_{6,2} = \prod_{m=2}^{6} (1 + R_{t-m}) - 1
 $$
 
-Where $$R_{t-m}$$ is the return of the month m months before month t, so the signal compounds months t-6 to t-2. It responds faster to a change in trend than the Twelve-Minus-One Momentum, at the cost of more noise.
+Where $$R_{t-m}$$ is the return of the month m months before month t, so the signal compounds months t-6 to t-2.
+
+A high Six-Minus-One Momentum means the stock gained over the five months from six to two months before the current one, and it reads as a ranking signal, not as a forecast for one stock. Because its window is shorter than the twelve-month one, it responds faster to a change in trend and carries more noise, so compare it with the Twelve-Minus-One Momentum of the same stock before reading a turn into it.
 
 The Intermediate Momentum is the return over months 12 to 7 before month t, the first half of the momentum year. Novy-Marx (2012) found that this intermediate horizon, rather than the recent past, drives most of the profitability of momentum strategies: stocks that rose six to twelve months ago kept outperforming more reliably than those that rose in the last six months.
 
@@ -8263,6 +8643,8 @@ $$
 
 Where the wealth and its running peak start at 1 ($$\text{Peak}_{0} = 1$$), N is the number of daily returns and P the daily returns in a year (252, or 365 for a ticker that trades on weekends such as a cryptocurrency). The excess return of each day (the return minus the daily risk-free rate) is drawn together with the return. Each statistic is summarized by the mean, the median, the standard deviation and the 5th, 25th, 75th and 95th percentiles over the resamples; the 5th to 95th percentile is a 90% bootstrap interval.
 
+Read the spread of each statistic as the chance variation around the history: a narrow interval means the statistic is stable across resamples, a wide one means the history alone says little about it. Resampling days independently breaks up any serial correlation, so a resample is a path without the trends or reversals of the history, and the spread of the drawdown and the other path statistics describes that world. Shuffling keeps the same returns and only shows how much their order mattered.
+
 **Also known as:** bootstrapped performance statistics.
 
 **References:**
@@ -8633,6 +9015,8 @@ $$
 
 Where $$\bar{r}$$ is the average log return, V the growth of 1 ($$V_{0} = 1$$), i runs from 1 to N, P is the number of returns in a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns), N the number of returns and Std the sample standard deviation (with $$n - 1$$ in the denominator). The Annualized Return compounds continuously from the average log return, which equals the compounded annual growth over the returns.
 
+Read the VWR against the Annualized Return of the same asset: while the deviation stays within the maximum deviation, the penalty only shrinks the return and keeps its sign, and the VWR reaches zero at the maximum deviation. Beyond it the penalty turns negative and flips the sign, so a gaining asset can end with a negative VWR and a losing one with a positive one, which is why the VWR is read as a ranking and not as a return.
+
 **Also known as:** VWR.
 
 **References:**
@@ -8821,7 +9205,7 @@ b = \left(2 \cdot n \cdot \pi^{-} - \theta^{2} \cdot (\pi^{+} - \pi^{-})\right) 
 $$
 
 $$
-c = n \cdot \left(\pi^{-}\right)^{2}
+c = n \cdot (\pi^{-})^{2}
 $$
 
 $$
@@ -8833,6 +9217,8 @@ $$
 $$
 
 Where p is the precision, the share of the N returns that are above 0, $$\pi^{+}$$ the Average Gain, the average of the returns above 0, $$\pi^{-}$$ the Average Loss, the average of the returns of 0 or below, $$p^{*}$$ the Implied Precision, $$n^{*}$$ the Implied Frequency, n the number of bets a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns), $$\theta$$ the target Sharpe ratio, N the number of returns and $$\Phi$$ the standard normal distribution function. The Implied Precision is the precision that reaches theta at the measured gains, losses and frequency, the Implied Frequency the number of bets a year that reaches theta at the measured precision, gains and losses.
+
+A high Probability of Failure means the measured precision is unlikely to reach the Implied Precision, so the strategy is unlikely to deliver the target Sharpe ratio with the bets it makes. Compare the Implied Precision with the precision p: the closer they are, the less room for error there is, and the Implied Frequency gives the number of bets a year the strategy would need at its current gains and losses. The probability rests on N returns, so a short history gives a wide, less reliable estimate.
 
 **Also known as:** probability of strategy failure.
 

@@ -878,3 +878,18 @@ get_currency_contribution:
     start_date: "2021-01-01"
     end_date: "2025-12-31"
     show_columns: "AAPL"
+get_factor_returns:
+  question: What did the Fama and French factors and momentum return in each month from January to June 2025?
+  tool: performance
+  arguments:
+    period: monthly
+    start_date: "2025-01-01"
+    end_date: "2025-06-30"
+get_fama_and_french_portfolios:
+  question: What did the health, software, bank, oil and utility industry portfolios of Fama and French return per year from 2021 to 2025?
+  tool: performance
+  arguments:
+    period: yearly
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    show_columns: Hlth,Softw,Banks,Oil,Util

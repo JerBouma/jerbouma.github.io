@@ -36,14 +36,14 @@ get_earnings_calendar:
     end_date: "2025-12-31"
     show_columns: EPS,Estimated EPS
 get_revenue_geographic_segmentation:
-  question: How was Apple's revenue split across the Americas, Asia Pacific, China, Europe and Japan from fiscal 2021 to 2025?
+  question: How was Apple's revenue split across the Americas, Europe, Greater China, Japan and the rest of Asia Pacific from fiscal 2021 to 2025?
   tool: market_data
   arguments:
     tickers: AAPL
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_revenue_product_segmentation:
-  question: How was Nvidia's revenue split across automotive, data center, gaming, OEM and professional visualization from fiscal 2021 to 2025?
+  question: How was Nvidia's revenue split across automotive, data center, gaming, OEM and professional visualization from 2021 to 2024?
   tool: market_data
   arguments:
     tickers: NVDA

@@ -2524,6 +2524,8 @@ $$
 
 Where the OBV starts at 0 on the start date. The Long Run is 1 when the Fast Change is positive and the Slow Change is not zero, else 0; the Short Run is 1 when the Fast Change is negative and the Slow Change is not zero, else 0. Here $$n_{\text{short}}$$ is the `short_window`, $$n_{\text{long}}$$ the `long_window`, $$n_{\text{extreme}}$$ the `extreme_window` and $$n_{\text{run}}$$ the `run_window`.
 
+A Fast Average above the Slow Average means the volume flowing into the price has recently been stronger than in the longer run, the crossover of a moving average system applied to OBV. Compare the two averages with each other and read the flags rather than the level of OBV, which depends on the start date.
+
 **Also known as:** AOBV, Archer OBV.
 
 **References:**
@@ -2709,6 +2711,8 @@ Breadth is measured per date in several ways:
 - McClellan Oscillator: the ratio-adjusted version, the 19-period minus the 39-period exponential moving average (smoothing constants of 0.10 and 0.05) of the net advances divided by advancers plus decliners (times 1,000); unchanged issues are left out. Each average starts from the simple average of its first 19 or 39 values, so the oscillator starts once the 39-period average exists (NaN before), as does its running total, the McClellan Summation Index.
 - Percentage Above the short and long moving average: the share of tickers trading above their 50 and 200-period average, a gauge of how broad a trend is.
 - New Highs and New Lows: the tickers whose close is above the highest (below the lowest) close of the previous $$n - 1$$ periods, so the highest or lowest of the last n periods; a close that only equals the previous high is no new high. NaN until at least one ticker has a full window.
+
+A rising index with a falling Advance-Decline Line is a negative divergence, a warning that breadth does not confirm the index. An Advance-Decline Ratio above one means more tickers rose than fell, and a McClellan Oscillator above zero means the recent net advances run above their longer average. Breadth is only as broad as the tickers it is computed from, so read it over a long span rather than one date, and keep the survivorship bias of past dates in mind.
 
 **Also known as:** market internals, breadth statistics.
 
@@ -3005,6 +3009,8 @@ $$
 $$
 
 Where Price is the close, $$x_{t-k}$$ the value of x k periods ago and H the Hilbert transform, whose bandwidth follows the Period of the period before. The Detrender is $$H(\text{Smooth})$$, $$Q_{1}$$ is $$H(\text{Detrender})$$ and $$I_{1}$$ is the Detrender of three periods ago. Angles are in degrees. The Raw Period keeps the value of the period before while Im or Re is zero, and the Bounded Period is the Raw Period limited to between 0.67 and 1.5 times the Period of the period before and then to between 6 and 50.
+
+A short Dominant Cycle Period means the price swings quickly and a long one that it moves in slow waves or trends. The period follows the rhythm of the price rather than a setting, so compare it with the price's own swings. It is bounded between 6 and 50 periods, so a value that stays at either bound means the cycle lies outside the range the filter measures.
 
 **References:**
 
@@ -3671,6 +3677,8 @@ $$
 
 Where $$I_{1}$$ and $$Q_{1}$$ are the In Phase and Quadrature components (see the Hilbert Transform Phasor Components), and the Fast Limit and Slow Limit bound the smoothing factor Alpha. Angles are in degrees.
 
+MAMA is read against the price and against FAMA, whose crossings Ehlers takes as changes of direction. The smoothing factor is the fast limit while the phase changes by one degree or less per period, falls as the phase changes faster, and stops at the slow limit once the change exceeds the ratio of the two limits in degrees. MAMA therefore follows the price closely when the phase changes slowly and flattens when it changes fast. Compare MAMA values only at the same limits.
+
 **Also known as:** MAMA, FAMA, MESA adaptive moving average.
 
 **References:**
@@ -3781,7 +3789,9 @@ $$
 \text{Band Pass} = \frac{1 - \alpha}{2} \cdot (\text{Price} - \text{Price}_{t-2}) + \beta \cdot (1 + \alpha) \cdot \text{Band Pass}_{t-1} - \alpha \cdot \text{Band Pass}_{t-2}
 $$
 
-Where Price is the median price or the close and Price(t-2) the price two periods ago. The Band-Pass Filter swings around zero like a sine wave while the cycle of n periods is present: its peaks and troughs mark the turns of that cycle and its amplitude its strength. A narrower band (a smaller delta) isolates the cycle more sharply but takes longer to respond. Angles are in degrees.
+Where Price is the median price or the close and Price(t-2) the price two periods ago. Angles are in degrees.
+
+The Band-Pass Filter swings around zero like a sine wave: its sign shows which half of the cycle the price is in, and its size how strongly that cycle is present. Its size depends on how far the price moves over two periods, so read the swings against their own recent range rather than a fixed level. A narrower band, a smaller delta, isolates the cycle more sharply but takes longer to respond.
 
 The High-Pass Filter, the one-pole high-pass filter, removes the trend and keeps the cycles shorter than the cutoff period n.
 
@@ -3797,7 +3807,9 @@ $$
 \text{High Pass} = \left(1 - \frac{\alpha}{2}\right) \cdot (\text{Price} - \text{Price}_{t-1}) + (1 - \alpha) \cdot \text{High Pass}_{t-1}
 $$
 
-Where Price is the median price or the close and Price(t-1) the price of the period before. It swings around zero: positive while the price rises faster than its trend and negative while it falls behind it. With one pole it removes the trend gradually, so some of the longer cycles stay in. Angles are in degrees.
+Where Price is the median price or the close and Price(t-1) the price of the period before. Angles are in degrees.
+
+Above zero means the price is rising faster than its trend over the cutoff period, and below zero that it is falling behind it. With one pole some longer cycles stay in, so compare it with the Two-Pole High-Pass Filter, which removes them more completely, before reading a swing as a turn of the cycle.
 
 The Two-Pole High-Pass Filter removes the trend and keeps the cycles shorter than the cutoff period n, with a steeper cut than the one-pole High-Pass Filter.
 
@@ -3817,7 +3829,9 @@ $$
 \text{Two Pole High Pass} = \left(1 - \frac{\alpha}{2}\right)^{2} \cdot (\text{Price} - 2 \cdot \text{Price}_{t-1} + \text{Price}_{t-2}) + 2 \cdot (1 - \alpha) \cdot \text{Two Pole High Pass}_{t-1} - (1 - \alpha)^{2} \cdot \text{Two Pole High Pass}_{t-2}
 $$
 
-Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. It swings around zero like the High-Pass Filter; the second difference removes a straight-line trend completely, so it leaves the cycles without the drift of the trend. Angles are in degrees.
+Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. Angles are in degrees.
+
+The filter swings around zero, and because of the second difference a straight-line trend settles to zero, so a steady rise or fall reads near zero and the swings come from the cycles and bends of the price. Its steeper cut keeps fewer of the longer cycles than the one-pole High-Pass Filter, so the two differ at the same cutoff period.
 
 The Butterworth Filter, the two-pole Butterworth low-pass filter, smooths away the cycles shorter than the cutoff period n and keeps the trend, with a flat response below the cutoff.
 
@@ -3909,7 +3923,9 @@ $$
 \text{Roofing Filter} = \frac{\left(1 - b + a^{2}\right) \cdot (\text{High Pass} + \text{High Pass}_{t-1})}{2} + b \cdot \text{Roofing Filter}_{t-1} - a^{2} \cdot \text{Roofing Filter}_{t-2}
 $$
 
-Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. The Roofing Filter swings around zero with the cycles between m and n periods: its peaks and troughs mark the turns of those cycles, without the trend that would push an oscillator to one side or the noise that would make it jitter. Angles are in degrees.
+Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. Angles are in degrees.
+
+The size of the Roofing Filter reflects the strength of the cycles between the shortest and the longest period, so its peaks and troughs mark the turns of those cycles without the drift of the trend. Compare values only for the same pair of periods, since moving either end of the band changes which cycles it keeps.
 
 **Also known as:**
 
@@ -4339,7 +4355,9 @@ $$
 \text{Reflex} = \frac{\text{Reflex Sum}}{\sqrt{\text{Mean Square}}}
 $$
 
-Where Price is the close, Filter(t-k) the smoothed price k periods ago and $$\text{SuperSmoother}(x, k)$$ Ehlers' two-pole low-pass filter that removes the cycles shorter than k periods. The Reflex swings around zero with the cycle: its peaks and troughs mark the turns of the cycle, at about the time they happen rather than after them.
+Where Price is the close, Filter(t-k) the smoothed price k periods ago and $$\text{SuperSmoother}(x, k)$$ Ehlers' two- pole low-pass filter that removes the cycles shorter than k periods.
+
+The Reflex is read against zero and its own swings, since it is in standard units: a peak or trough marks a turn of the cycle, and the Reflex shows it at about the time it happens rather than after. The window n sets the cycle length the SuperSmoother lets through, so compare Reflex values only for the same window.
 
 The Trendflex sums the differences between the latest smoothed price and each smoothed price of the window without adjusting them, so it measures how far the price has moved away from its recent path: the trend.
 
@@ -4601,6 +4619,8 @@ Every other date has an $$\text{Event}_{t}$$ of 0.
 
 Each value uses the prices up to its date only.
 
+An event is 1 on a date a rise through the threshold sets off and -1 for a fall, and 0 on every other date, so count the events rather than the dates they fall on. A higher threshold gives fewer events, and the CUSUM threshold is in daily volatilities while the z-score threshold is in standard deviations, so compare the two filters only through the number of events they produce. The sign gives the side of the move that set the event off, not a forecast of the next move.
+
 **Also known as:** CUSUM filter, symmetric CUSUM filter, event-based sampling, z-score filter, event filter.
 
 **References:**
@@ -4820,6 +4840,8 @@ Where $$x_{t}$$ is $$r_{t}$$, or $$r_{t}$$ minus the mean or median $$r_{t}$$ of
 
 Labels look forward by construction: the label of a date is the return of the periods after it. López de Prado points out that a fixed threshold ignores the volatility, so that quiet periods are labeled 0 and volatile ones rarely, which the scaled threshold and the triple-barrier labels address.
 
+A label of 1 means the return over the next horizon periods beat the threshold, -1 that it fell beyond it, and 0 that it stayed within it, so a quiet series gets mostly 0. The label is a training target built from the future, not a forecast, and a fixed threshold labels the same move differently in quiet and in volatile periods, which is why the scaled threshold exists.
+
 **Also known as:** fixed-time horizon labels, fixed horizon method, return labels, excess return labels, relative labels.
 
 **References:**
@@ -4916,6 +4938,8 @@ Where, for every window length L, an OLS fits $$p_{t+l} = b_{0} + b_{1} \cdot l 
 
 Labels look forward by construction: the label of a date describes the prices of up to the longest window after it.
 
+The Label is the sign of the trend and the t-Value its strength: a large absolute t-Value means the trend in the chosen window is clear, while a small one means the window had no clear direction and its sign is little more than noise. Choose the dates to train on by the t-Value rather than the label alone, and compare labels only at the same range of lengths, since the Holding Period sets how far ahead each label looks.
+
 **Also known as:** trend scanning, trend-scanning method, t-value labels.
 
 **References:**
@@ -5006,6 +5030,8 @@ Where $$\sigma_{t}$$ is the exponentially weighted volatility up to t (the Score
 
 Labels look forward by construction: the score of a date is the return of the periods after it, divided by the volatility known at the date.
 
+A label of 1 means the ticker is among the top share of the universe on that date by volatility-adjusted return, -1 among the bottom share, and 0 in the middle, which the tail set leaves out. The ranking runs across the tickers of one date, so a universe with few tickers gives coarse labels, and the labels say which tickers did better than the others, not whether the market rose.
+
 **Also known as:** tail sets, tail set labels, cross-sectional quantile labels.
 
 **References:**
@@ -5091,6 +5117,8 @@ $$
 Where $$D_{d,j}$$ is the share of the prices of part j of the window in price decile d of the whole window, with the highest decile in the top row, and W is the template. The Label is 1 when the Score reaches the threshold, else 0.
 
 Unlike the other labels, the score looks back: it uses the prices of the window up to and including the date, so a flag is known at the close of the date.
+
+A label of 1 means the score reached the threshold, so the prices of the window fit the flag template closely enough, and 0 means they do not. The threshold sets how strict the match is, so compare labels only at the same template and threshold, and a label of 1 says the shape fits, not that the move will continue.
 
 **Also known as:** matrix flags, bull flag, bear flag, flag pattern, template matching.
 
@@ -5278,6 +5306,8 @@ Where the return attribution sums run over the dates t after $$\text{Start}_{i}$
 
 The weights look forward by construction, as the spans of the labels do.
 
+A return attribution weight is relative to the number of labels, since the weights add up to that number: a weight above 1 means the label counts for more than an average one in training and a weight below 1 for less. With a decay factor d of 1 every label counts the same under time decay, and a lower d makes the oldest labels count less, measured in unique information rather than in dates.
+
 **Also known as:** sample weights, return attribution, time decay, time-decay weights.
 
 **References:**
@@ -5390,6 +5420,8 @@ $$
 $$
 
 Where $$\text{Long Bets}_{t}$$ and $$\text{Short Bets}_{t}$$ are the bets open on t: placed on or before t and closing after t, at the end of their holding period. F is the mixture of two normal distributions that matches the first five moments of $$c_{t}$$ on the dates bets are placed, and the reserve bet size uses the first of its two lines for $$c_{t} \geq 0$$ and the second otherwise. For the probability bet size, p is the hit rate known when bet i is placed, N the standard normal distribution function, $$m_{i}$$ is 0 when $$p \leq 0.5$$, and $$m_{t}$$ averages $$m_{i}$$ over the bets open on t (0 without an open bet). With a step size s, Steps is $$\frac{m_{t}}{s}$$ rounded to the nearest whole number and the Discrete $$m_{t}$$ is capped at -1 and 1. Here Step Size is the `step_size`.
+
+A reserve bet size has the sign of the net open bets and grows as the net count moves away from zero in the distribution fitted to it, so an unusually large net count gives a bet close to 1 or -1 and a net count near zero a small one. Because it rests on that fitted distribution, compare it with the Budget bet size, which spreads the budget over the bets open at their most, rather than treating the two as the same measure.
 
 The bets come from the meta-labels: the Side is the side of a bet, the Holding Period the periods until it closes at a barrier and the Label (1 or 0) whether it made money.
 
@@ -8791,6 +8823,8 @@ $$
 
 Where $$\text{ROC Window}_{i}$$, $$\text{SMA Window}_{i}$$ and $$\text{Weight}_{i}$$ are the i-th rate of change window, smoothing window and weight, and $$\text{ROC}(x, n)$$ is the rate of change of x over n periods. Pring smooths with Simple Moving Averages; another moving average can smooth the Rates of Change and the signal line instead. Here $$n_{\text{signal}}$$ is the `signal_window`.
 
+A KST above zero means the four smoothed rates of change are on balance positive, so the price is rising across the cycles it covers, and below zero the opposite. The signal line is a smoothing of the KST itself, so it lags the KST, and the weights and windows set the KST's scale, so compare it with its own history rather than a fixed level.
+
 **Also known as:** KST, KSTEXT, Pring's Know Sure Thing, Summed Rate of Change.
 
 **References:**
@@ -9226,6 +9260,8 @@ Where RSV is the raw stochastic value. Wilder's moving average with window k is 
 
 The KDJ has no single primary source; it extends Lane's stochastic.
 
+J is three times K minus two times D, so it moves faster than K and D and is the noisiest of the three lines. Because J is not bounded by the 0 to 100 range of the stochastic, compare it with its own history as well as with those levels.
+
 **Also known as:** KDJ, KDJ stochastic, random index.
 
 **References:**
@@ -9554,6 +9590,8 @@ $$
 $$
 
 Where $$n_{\text{short}}$$ is the `short_window`, $$n_{\text{long}}$$ the `long_window` and $$n_{\text{cycle}}$$ the `cycle_window` (23, 50 and 10 by default, as Schaff uses), PF the smoothed first fraction and Factor the smoothing factor, the `factor` (0.5 by default, as Schaff uses). A fraction over a window without a range keeps its previous value and each smoothing starts on its first input, as in Schaff (2008).
+
+A value near 100 means the MACD sits at the top of its range over the cycle, and a value near 0 at the bottom. Because the STC is a double smoothing of a rescaled MACD, a turn in it is read against the level it had come from, and a shorter cycle window makes the value swing between its ends more often.
 
 With Fries' Elastic Volume Weighted Moving Average in place of the EMAs, the MACD is the Elastic Volume Weighted MACD and the result the Elastic Volume Weighted Schaff Trend Cycle (EVSTC): the averages move towards the price by the share of the window's volume traded in each period, so the cycle turns faster on heavy volume and hardly moves on light volume.
 
@@ -9899,6 +9937,8 @@ $$
 
 Where A and B are the distances from the previous close to the high and to the low, C the distance from the high to the low and D the distance between the previous open and close, all in absolute terms, and K is the larger of A and B. R takes the first of its three cases that holds, and the Accumulative Swing Index is the running sum of the Swing Index since the first period. The limit move is the largest move a futures contract may make in one period. A stock has none, so the limit move is a scale in price units: the Swing Index stays within -100 and 100 only for moves within it, and only the shape of the ASI, not its level, carries meaning. Here Limit Move is the `limit_move`.
 
+A Swing Index above zero means the period's move was up on balance and below zero that it was down, and its size is the strength of that move relative to the limit move. Read the Accumulative Swing Index for the direction of the price: a breakout of the ASI through a previous high or low swing point confirms a breakout of the price, as Wilder (1978) describes. Because the limit move scales the index, compare the shape of the ASI rather than its level, and do not compare values across different limit moves.
+
 **Also known as:** SI, ASI, Wilder Swing Index, Accumulation Swing Index.
 
 **References:**
@@ -10005,6 +10045,8 @@ $$
 $$
 
 Where $$n$$ is the `window` (14 by default), $$n_{\text{smooth}}$$ the `smooth_window` (5 by default) and Multiplier the `multiplier` (4.236 by default). QQE is a trailing line: it is the Long Line while the RSI Moving Average stays above QQE and the Short Line while it stays below. On the period the RSI Moving Average crosses QQE, QQE restarts at $$\text{RSI Moving Average} - \text{Distance}$$ (crossing upwards) or $$\text{RSI Moving Average} + \text{Distance}$$ (crossing downwards). The EMA over $$2 \cdot n - 1$$ periods has the smoothing constant $$\frac{1}{n}$$ of Wilder's average.
+
+The RSI Moving Average above the QQE is an uptrend and below it a downtrend, and the crossing of the two lines is the change of trend that the QQE marks. The distance of the stop line is a multiple of the average move of the RSI, so in a stretch of little movement the line sits close to the RSI and crosses on small moves, while a sharp move widens the distance and delays the crossings. Compare the crossings with the price, since the RSI measures the momentum of the price rather than its level.
 
 **Also known as:** QQE, QQE fast and slow line.
 
@@ -10802,6 +10844,8 @@ $$
 
 Where MA is the exponential moving average by default. The Long Run is 1 when the Short Change is positive and the Long Change is not zero, else 0. The Short Run is 1 when the Short Change is negative and the Long Change is not zero, else 0. Here $$n_{\text{short}}$$ is the `short_window`, $$n_{\text{long}}$$ the `long_window` and Lookback the `lookback`.
 
+The Long Run and the Short Run cannot both be 1, since they need opposite signs of the Short Change, so the pair shows the direction of the fast average over the lookback, and both at 0 means the short average is flat or the long one did not move. The flags use only the change over the lookback, so a short lookback makes them flip on small moves.
+
 **Also known as:** AMAT, Archer Moving Averages Trends.
 
 **References:**
@@ -11167,7 +11211,7 @@ Which returns:
 ## get_projection_oscillator
 Calculate the Projection Oscillator of a price series: where the close lies within Widner's Projection Bands, 0 on the lower band and 1 on the upper band.
 
-The Projection Oscillator of Mel Widner (1995) builds on his Projection Bands. Widner projects every high and low of the window forward to the latest period along the least-squares slope of the highs and of the lows over the window. The upper Projection Band is the highest of the projected highs and the lower band the lowest of the projected lows, so the bands follow the trend of the window rather than lying flat like the highest high and lowest low of the Stochastic Oscillator. The Projection Oscillator is the stochastic within those bands: high readings mean the close is near the top of its trend channel, and Widner reads turns from extreme readings as signals.
+The Projection Oscillator of Mel Widner (1995) builds on his Projection Bands. Widner projects every high and low of the window forward to the latest period along the least-squares slope of the highs and of the lows over the window. The upper Projection Band is the highest of the projected highs and the lower band the lowest of the projected lows, so the bands follow the trend of the window rather than lying flat like the highest high and lowest low of the Stochastic Oscillator. The Projection Oscillator is the stochastic within those bands.
 
 The formula for the Projection Oscillator is as follows:
 
@@ -11184,6 +11228,8 @@ $$
 $$
 
 Where Slope High and Slope Low are the least-squares slopes of the highs and of the lows over the window of n periods, and the max and min run over i from 0 to $$n - 1$$.
+
+A reading near 1 means the close sits at the top of the trend channel and near 0 at the bottom, and Widner reads extreme readings as signals of a turn. The bands tilt with the least-squares slopes of the window, so the same close can read differently under a rising or a falling window; compare readings only for the same window.
 
 **Also known as:** PO, Projection Oscillator, Projection Bands, Widner.
 
@@ -11467,7 +11513,7 @@ Which returns:
 ## get_random_walk_index
 Calculate Poulos' Random Walk Index (RWI): how much larger the move up (or down) is than a random walk would make over the same number of periods, so above 1 a trend.
 
-The Random Walk Index of E.M. Poulos (1991) compares a move with the one a random walk would make. A random walk moves on average by its average range times the square root of the number of periods. The index divides the move from a low (high) k periods ago to the current high (low) by that expected move and takes the largest ratio over the lookbacks from 2 to the window. An RWI High above 1 means the prices rose further than chance would carry them, an uptrend; an RWI Low above 1 a downtrend. When both are below 1 the market moves at random.
+The Random Walk Index of E.M. Poulos (1991) compares a move with the one a random walk would make. A random walk moves on average by its average range times the square root of the number of periods. The index divides the move from a low (high) k periods ago to the current high (low) by that expected move and takes the largest ratio over the lookbacks from 2 to the window.
 
 The formula for the Random Walk Index is as follows:
 
@@ -11484,6 +11530,8 @@ $$
 $$
 
 Where $$\text{ATR}_{k}$$ is the average True Range over the last k periods, and the max runs over k from 2 to the window.
+
+An RWI High above 1 means the rise over some lookback is larger than a random walk would make over it, an uptrend, and an RWI Low above 1 means the same for a fall, a downtrend. When both stay below 1 the prices move no further than chance would carry them. Read the two together, since the index is a maximum over the lookbacks and a single lookback can set it.
 
 **Also known as:** RWI, Random Walk Index.
 
@@ -11853,7 +11901,9 @@ $$
 \text{SMA} = \frac{\sum_{i=0}^{n - 1} \text{Close}_{t-i}}{n}
 $$
 
-Where Close(t-i) is the closing price i periods ago and n the number of periods. A close above the SMA reads as an uptrend and a close below it as a downtrend, and the crossing of a shorter SMA above a longer one as a buy signal (Murphy, 1999). Because every price weighs the same, the SMA lags the price by about half its window and moves twice for one price: when it enters the window and when it drops out of it.
+Where Close(t-i) is the closing price i periods ago and n the number of periods. Because every price weighs the same, the SMA lags the price by about half its window and moves twice for one price: when it enters the window and when it drops out of it.
+
+A close above the Simple Moving Average means the price is above its average over the window, and a rising average means the prices of the window are climbing. Set a shorter SMA against a longer one: the shorter above the longer means the recent prices run above the older ones, the crossing that Murphy (1999) reads as a buy signal. The trap is a sideways market, where the price keeps crossing the average and the crossings give false signals.
 
 The Exponential Moving Average (EMA) weights the prices with exponentially decaying weights, so the latest price weighs the most and older prices fade without ever dropping out abruptly.
 
@@ -11869,7 +11919,9 @@ $$
 \text{EMA} = \alpha \cdot \text{Close} + (1 - \alpha) \cdot \text{EMA}_{t-1}
 $$
 
-Where EMA(t-1) is the EMA of the period before. The EMA follows the price more closely than an SMA of the same length and turns earlier, at the cost of more false turns in a sideways market. It is read like the SMA: the direction of the average and the price above or below it give the trend.
+Where EMA(t-1) is the EMA of the period before. The EMA follows the price more closely than an SMA of the same length and turns earlier, at the cost of more false turns in a sideways market.
+
+A rising Exponential Moving Average with the price above it is read as an uptrend, a falling one with the price below it as a downtrend. Compare it with a longer EMA: a shorter one above it means recent prices run above the older ones.
 
 The Double Exponential Moving Average (DEMA) of Patrick Mulloy (1994) reduces the lag of the EMA by subtracting the EMA of the EMA, which lags twice as much, from twice the EMA.
 
@@ -11890,6 +11942,8 @@ $$
 $$
 
 Where $$\text{EMA}(x, n)$$ is the exponential moving average of x over n periods, with $$\alpha = \frac{2}{n + 1}$$. The DEMA is not a double smoothing: it stays close to the price and turns earlier than the EMA, but it overshoots the price after a sharp move.
+
+The DEMA sits closer to the price than the EMA of the same length, because the subtraction removes part of the EMA's lag, so its turns come earlier and so do the false ones. The trap is the overshoot after a sharp move, where the DEMA runs past the price before the trend has really turned. A rising DEMA with the price above it is read as an uptrend.
 
 The Triple Exponential Moving Average (TEMA) of Patrick Mulloy (1994) takes the lag reduction of the DEMA one step further with a third EMA.
 
@@ -11915,6 +11969,8 @@ $$
 
 Where $$\text{EMA}(x, n)$$ is the exponential moving average of x over n periods, with $$\alpha = \frac{2}{n + 1}$$. The TEMA follows the price even more closely than the DEMA and overshoots it further after a sharp move; it suits short-term signals rather than smoothing.
 
+The Triple Exponential Moving Average changes direction on small moves, so compare it with a slower average before acting. The price above a rising TEMA is read as an uptrend.
+
 The Zero Lag Exponential Moving Average (ZLEMA) of John Ehlers and Ric Way (2010) removes the lag of the EMA by feeding it the price extrapolated by the lag the EMA would otherwise have.
 
 The formula for the Zero Lag Exponential Moving Average first sets that lag from the number of periods n, rounded down to a whole period:
@@ -11931,6 +11987,8 @@ $$
 
 Where Close(t-Lag) is the close Lag periods ago and $$\text{EMA}(x, n)$$ the exponential moving average of x over n periods, with $$\alpha = \frac{2}{n + 1}$$. The ZLEMA turns with the price, almost without lag, but the extrapolation makes it noisier than the EMA.
 
+Against the EMA of the same length, which lags by about half the window, the ZLEMA's turns come with the price, and so do its false turns. The extrapolation amplifies every change in the price, so a single large move can swing it hard, and its turns should be checked against the price before acting. A price above a rising ZLEMA is read as an uptrend.
+
 The Wilder Moving Average (RMA), also called Wilder's smoothing or the smoothed moving average, is the average J. Welles Wilder (1978) built his Relative Strength Index, Average True Range and Average Directional Index on: an EMA with a smoothing factor of $$\frac{1}{n}$$ rather than $$\frac{2}{n + 1}$$.
 
 The formula for the Wilder Moving Average is as follows:
@@ -11940,6 +11998,8 @@ $$
 $$
 
 Where RMA(t-1) is the average of the period before and n the number of periods. Each period moves the average $$\frac{1}{n}$$ of the way to the close, so it reacts more slowly than an EMA of the same n: a Wilder's average of n periods equals an EMA of $$2 \cdot n - 1$$ periods. Wilder used 14 periods.
+
+The Wilder Moving Average turns later than an SMA or an EMA of the same length, so a turn in the price shows in it late, and a rise in it means the closes have been above it on balance.
 
 The Triangular Moving Average (TMA) is a simple moving average of a simple moving average, which gives the prices in the middle of the window the largest weight and the oldest and latest prices the smallest.
 
@@ -11951,6 +12011,8 @@ $$
 
 Where $$\text{SMA}(x, k)$$ is the simple moving average of x over k periods and $$n_{1}$$ and $$n_{2}$$ split the n periods of the window: both $$\frac{n + 1}{2}$$ for an odd n, $$\frac{n}{2}$$ and $$\frac{n}{2} + 1$$ for an even n. The weights rise and fall linearly, 1, 2, ..., 2, 1, so the TMA is also called the symmetric weighted moving average. It is smoother than an SMA of the same length, at the cost of more lag.
 
+The Triangular Moving Average is an SMA of an SMA, so a turn in it confirms a turn in the price rather than leading it, and it turns about as late as an SMA of the same length. Use it to see the underlying direction, while a shorter average is the better tool for timing. A price above a rising TMA is read as an uptrend.
+
 The Weighted Moving Average (WMA), also called the linearly weighted moving average, gives each price a weight that rises linearly from the oldest to the latest price of the window.
 
 The formula for the Weighted Moving Average is as follows:
@@ -11960,6 +12022,8 @@ $$
 $$
 
 Where $$\text{Close}_{i}$$ is the i-th closing price of the window of n periods, from $$i = 1$$ for the oldest to $$i = n$$ for the latest. The latest price weighs n times as much as the oldest, so the WMA follows the price more closely than the SMA of the same length, and unlike the EMA it forgets a price completely once it leaves the window.
+
+A Weighted Moving Average above the SMA of the same length means the latest prices are the higher ones. The price above a rising WMA is read as an uptrend.
 
 The Hull Moving Average (HMA) of Alan Hull (2005) combines weighted moving averages of different lengths to remove almost all lag while staying smooth.
 
@@ -11975,7 +12039,9 @@ $$
 \text{HMA} = \text{WMA}\left(\text{Raw HMA}, \left\lfloor \sqrt{n}\right\rfloor\right)
 $$
 
-Where $$\text{WMA}(x, k)$$ is the weighted moving average of x over k periods. Hull reads the direction of the HMA as the trend: a rising HMA an uptrend, a falling HMA a downtrend, with a turn of the HMA as the signal. Like the DEMA it overshoots the price after a sharp move.
+Where $$\text{WMA}(x, k)$$ is the weighted moving average of x over k periods. Like the DEMA it overshoots the price after a sharp move.
+
+The Hull Moving Average's small lag makes its turns come close to those of the price, and a turn of the HMA itself is the signal that Hull (2005) describes. The overshoot after a sharp move can produce a false turn, so check the price before acting on one, and set its turns against the EMA of the same length, which turns later.
 
 The Sine Weighted Moving Average (SINWMA) weights the prices of the window with the first half of a sine wave, so the prices in the middle of the window weigh the most.
 
@@ -11993,6 +12059,8 @@ $$
 
 Its weights rise and fall smoothly instead of linearly, so it is a smoother version of the Triangular Moving Average, with a similar lag of about half the window.
 
+The Sine Weighted Moving Average puts its weight in the middle of the window, so it lags by about half the window, as the Triangular Moving Average does, and its turns come after those of the price. Compare it with the Triangular Moving Average of the same length, since the two differ only in the shape of their weights.
+
 The Fibonacci Weighted Moving Average (FWMA) weights the prices of the window with the Fibonacci numbers, which grow by about 1.618 a period, so the latest prices weigh by far the most.
 
 The formula for the Fibonacci Weighted Moving Average is as follows:
@@ -12003,6 +12071,8 @@ $$
 
 Where $$\text{Close}_{i}$$ is the i-th closing price of the window of n periods, from $$i = 1$$ for the oldest to $$i = n$$ for the latest, and $$F_{i}$$ the i-th Fibonacci number: 1, 1, 2, 3, 5, 8, and so on. Since the weights grow geometrically, it behaves much like an EMA, with the latest few prices making up most of the average.
 
+The direction of the Fibonacci Weighted Moving Average is set by the last few periods, since the latest prices carry most of its weight, so one large move can turn it quickly. Compare it with an EMA of a similar speed, which weights the recent prices in the same way. A rising average with the price above it is read as an uptrend.
+
 The Pascal Weighted Moving Average (PWMA) weights the prices of the window with a row of Pascal's triangle, the binomial coefficients, which form a bell curve that peaks in the middle of the window.
 
 The formula for the Pascal Weighted Moving Average is as follows:
@@ -12012,6 +12082,8 @@ $$
 $$
 
 Where $$\text{Close}_{i}$$ is the i-th closing price of the window of n periods, from $$i = 0$$ for the oldest to $$i = n - 1$$ for the latest, and $$B_{i}$$ the binomial coefficient "$$n - 1$$ choose i", the i-th number of row $$n - 1$$ of Pascal's triangle. The bell-shaped weights make it the smoothest of the symmetric averages, with the lag of half the window, and close to a Gaussian smoothing for a long window.
+
+The Pascal Weighted Moving Average puts the most weight on the middle of the window, so it lags by about half the window and confirms a turn of the price late. Its smoothness is what it gives up for that lag, so compare it with a shorter average when the timing of turns matters.
 
 The Kaufman Adaptive Moving Average (KAMA) of Perry Kaufman changes its speed with the efficiency of the price move: it follows the price closely in a clean trend and barely moves in a choppy, sideways market.
 
@@ -12049,7 +12121,9 @@ $$
 \text{KAMA} = \text{KAMA}_{t-1} + \text{SC} \cdot (\text{Close} - \text{KAMA}_{t-1})
 $$
 
-Where $$\text{Close}_{t-i}$$ is the close i periods ago. The ER runs from 0, a price that went nowhere, to 1, a price that moved in a straight line. Kaufman's settings are $$n = 10$$, $$f = 2$$ and $$s = 30$$. A KAMA that turns signals a trend; one that flattens, a market without direction.
+Where $$\text{Close}_{t-i}$$ is the close i periods ago. The ER runs from 0, a price that went nowhere, to 1, a price that moved in a straight line. Kaufman's settings are $$n = 10$$, $$f = 2$$ and $$s = 30$$.
+
+A rising Kaufman Adaptive Moving Average is read as an uptrend and a falling one as a downtrend, while a flat one means a market without direction. A turn of the KAMA is the signal; check that the price confirms it.
 
 The Tillson T3 Moving Average (T3) of Tim Tillson (1998) applies a generalized DEMA three times, for an average that is both smooth and quick.
 
@@ -12089,6 +12163,8 @@ $$
 
 Where $$\text{EMA}(x, n)$$ is the exponential moving average of x over n periods, with $$\alpha = \frac{2}{n + 1}$$, and k runs from 2 to 6. A volume factor of 0 makes it the EMA applied three times, 1 the DEMA applied three times; Tillson uses 0.7. The T3 is smoother than the DEMA and TEMA and overshoots the price less after a sharp move.
 
+The volume factor sets the trade-off of the Tillson T3 Moving Average: a higher factor gives quicker turns and more overshoot, a lower one a calmer line that lags more. The factor is a setting rather than a fitted value, so compare T3 averages only at the same factor and period. A price above a rising T3 is read as an uptrend.
+
 The Arnaud Legoux Moving Average (ALMA) of Arnaud Legoux and Dimitris Kouzis-Loukas (2009) weights the prices of the window with a Gaussian curve whose peak can be moved towards the latest price, which balances smoothness against lag.
 
 The formula for the Arnaud Legoux Moving Average first places the peak m of the curve at a fraction o of the window of n periods, rounded down to a whole period, and sets the width s of the curve so that $$\sigma$$ widths fit in the window:
@@ -12113,6 +12189,8 @@ $$
 
 Where i runs from 0 for the oldest to $$n - 1$$ for the latest price. An offset o close to 1 puts the weight on the latest prices and makes the ALMA quick; close to 0, it puts it on the oldest and makes the ALMA smooth. A larger $$\sigma$$ narrows the curve. The authors' settings are $$n = 9$$, $$o = 0.85$$ and $$\sigma = 6$$.
 
+The offset places the peak of the Arnaud Legoux weights in the window: an offset near 1 makes the average quick and one near 0 makes it smooth. Because the offset and sigma are settings, compare averages only with the same ones, and read a price above a rising ALMA as an uptrend.
+
 The Volume Weighted Moving Average (VWMA) weights each close with the volume traded in its period, so the prices at which most shares changed hands count the most.
 
 The formula for the Volume Weighted Moving Average is as follows:
@@ -12121,7 +12199,9 @@ $$
 \text{VWMA} = \frac{\sum_{i=0}^{n - 1} \text{Close}_{t-i} \cdot \text{Volume}_{t-i}}{\sum_{i=0}^{n - 1} \text{Volume}_{t-i}}
 $$
 
-Where Close(t-i) and Volume(t-i) are the close and the volume i periods ago and n the number of periods. It is read like the SMA, and the gap between the two says where the volume was: a VWMA above the SMA of the same length shows that the higher closes of the window came with the heavier volume, below it the lower closes.
+Where Close(t-i) and Volume(t-i) are the close and the volume i periods ago and n the number of periods.
+
+A Volume Weighted Moving Average above the SMA of the same length means the higher closes of the window came with the heavier volume, below it the lower closes. The price above or below the VWMA is read as the direction of the trend.
 
 The McGinley Dynamic (MD) of John McGinley (1997) is a moving average that adjusts its speed to the market: it speeds up when the price falls away below it and slows down when the price rises above it, so it hugs the price without the whipsaws of a fast average.
 
@@ -12132,6 +12212,8 @@ $$
 $$
 
 Where MD(t-1) is the Dynamic of the period before, n the number of periods and k a constant that scales the speed. The fourth power of the ratio of the close to the Dynamic makes it move faster as the price moves away from it, more so downwards than upwards. McGinley suggested $$k = 0.6$$ to follow the price more closely.
+
+The McGinley Dynamic slows down when the price moves above it and speeds up when the price falls below it, so it follows falls more closely than rises. Read it against the price itself rather than as a crossover of two averages, since it has one speed setting and no second length to cross. A price above a rising Dynamic is read as an uptrend.
 
 The Variable Index Dynamic Average (VIDYA) of Tushar Chande (1992) is an EMA whose smoothing factor grows with the strength of the price move, measured by the absolute Chande Momentum Oscillator.
 
@@ -12160,6 +12242,8 @@ $$
 $$
 
 Where $$\text{Close}_{t-i}$$ is the close i periods ago and VIDYA(t-1) the average of the period before. In a strong trend, where the price moves mostly one way, the CMO is close to 1 and the VIDYA follows the price like an EMA; in a sideways market the CMO is close to 0 and the VIDYA barely moves.
+
+A rising Variable Index Dynamic Average is read as an uptrend and a falling one as a downtrend, and a flat one as a sideways market. Compare it with the price: a long flat stretch means the momentum behind the moves is weak.
 
 The Fractal Adaptive Moving Average (FRAMA) of John Ehlers (2005) adapts its speed to the fractal dimension of the price: quick when the price trends, slow when it moves back and forth.
 
@@ -12201,6 +12285,8 @@ $$
 
 Where FRAMA(t-1) is the average of the period before. The dimension runs from 1, a price that moves in a straight line, to 2, a price that fills the plane as it moves back and forth, and $$\alpha$$ from 1 to 0.01 with it (Ehlers, 2005): the FRAMA follows a trend closely and flattens in a sideways market.
 
+The fractal dimension sets the speed of the Fractal Adaptive Moving Average: a trend gives a dimension near 1 and a quick average, a sideways market one near 2 and a slow average, so it reacts most to a move when the price is trending. A flat FRAMA means the price moves back and forth without direction, and a rising one with the price above it a trend.
+
 The Holt-Winters Moving Average (HWMA) applies the exponential smoothing of Holt (1957) and Winters (1960), which smooths the level and the trend of a series separately, to the price, with the acceleration of the price as a third part, and adds the three up into a forecast of the next price.
 
 The formula for the Holt-Winters Moving Average smooths the level F towards the close, with the smoothing factor $$\alpha$$, starting from the level the velocity V and acceleration A of the period before project:
@@ -12227,6 +12313,8 @@ $$
 
 Where $$\alpha$$, $$\beta$$ and $$\gamma$$ lie between 0 and 1; larger values make each part follow the price more closely. Because it projects the trend forward, the HWMA has little lag in a steady trend, but it overshoots the price when the trend turns.
 
+The direction of the Holt-Winters Moving Average is read as the trend, and a price well above it as the trend speeding up. Because it is the level projected one step ahead, it sits a little above the price in an uptrend and a little below it in a downtrend. Its three smoothing factors set how far the forecast leads the price, so compare averages only at the same factors.
+
 The Elastic Volume Weighted Moving Average (EVWMA) of Christian Fries (2001) moves the average towards each close by the share of the volume that traded in that period, so a period of heavy trading moves it much more than a quiet one.
 
 The formula for the Elastic Volume Weighted Moving Average first sums the volume over the last n periods:
@@ -12243,6 +12331,8 @@ $$
 
 Where Volume(t-i) is the volume i periods ago and EVWMA(t-1) the average of the period before. Fries divides by the number of shares outstanding instead, which makes the average an estimate of the price the holders of those shares paid on average; the volume over n periods stands in for it. The EVWMA does not move in a period without volume, however far the price moves.
 
+A price above the Elastic Volume Weighted Moving Average means the price is above the volume weighted average of the recent closes, and below it the opposite. The average moves only in periods with volume, and a heavy period moves it much more than a quiet one, so a flat stretch means little volume relative to the window rather than a stable price.
+
 The Volume Adjusted Moving Average (VAMA) weights each close with its traded value relative to the average volume, so the closes of the busiest periods count the most.
 
 The formula for the Volume Adjusted Moving Average first gives each period a weight: its close times its volume relative to the simple moving average of the volume over n periods:
@@ -12258,6 +12348,8 @@ $$
 $$
 
 Where Close(t-i) and Weight(t-i) are the close and the weight i periods ago. Like the VWMA, it leans towards the prices at which most trading took place, and since the weight includes the close, also somewhat towards the higher prices of the window.
+
+The Volume Adjusted Moving Average includes the price in its weights, so it sits above an SMA of the same length even when the volume is flat; compare it with the Volume Weighted Moving Average, which weights by volume alone. The price above a rising VAMA is read as an uptrend.
 
 The SuperSmoother of John Ehlers is a low-pass filter that removes the cycles shorter than its critical period n with far less lag than a moving average of the same length.
 
@@ -12294,6 +12386,8 @@ $$
 $$
 
 Where Price is the close and Price(t-1) the close of the period before. Averaging the last two prices removes the two-period cycle completely; the three-pole filter is smoother at the cost of more lag. The SuperSmoother shows the trend and the longer cycles, and Ehlers uses it as the smoothing step of most of his later indicators. Angles are in degrees.
+
+A rising SuperSmoother is read as an uptrend or the rising half of a cycle and a falling one the opposite. Compare it with the price: the distance between the two is mostly the short swings the filter removes.
 
 The Hilbert Transform Instantaneous Trendline of John Ehlers (2001) averages the price over its dominant cycle, measured with the Hilbert transform, so that the average removes exactly that cycle and leaves the trend.
 
@@ -12377,7 +12471,9 @@ $$
 \text{Trendline} = \frac{4 \cdot \text{Average} + 3 \cdot \text{Average}_{t-1} + 2 \cdot \text{Average}_{t-2} + \text{Average}_{t-3}}{10}
 $$
 
-Where Price is the close and $$x_{t-k}$$ the value of x k periods ago. Because it averages over exactly one cycle, the trendline follows the trend without the swings of the cycle. Ehlers compares it with the smoothed price to tell a trend from a cycle: the further the price stays from the trendline, the more the market trends. Angles are in degrees.
+Where Price is the close and $$x_{t-k}$$ the value of x k periods ago. Because it averages over exactly one cycle, the trendline follows the trend without the swings of the cycle. Angles are in degrees.
+
+The price is compared with the Hilbert Transform Instantaneous Trendline to tell a trend from a cycle: the further the price stays from it, the more the market trends, while crossings back and forth are read as a cycle (Ehlers, 2001).
 
 **Also known as:**
 
@@ -12801,7 +12897,9 @@ $$
 \text{Typical Price} = \frac{\text{High} + \text{Low} + \text{Close}}{3}
 $$
 
-Where High, Low and Close are the highest, lowest and closing price of the period. It counts the close as one of three prices, so it lies between the middle of the range and the close.
+Where High, Low and Close are the highest, lowest and closing price of the period.
+
+A Typical Price above the close means the period closed in the lower half of its range, and one below the close that it closed in the upper half. It counts the close as one of three prices, so it lies between the middle of the range and the close.
 
 The Average Price is the average of the open, high, low and close of a period: the four prices of a bar weighted equally.
 
@@ -12812,6 +12910,8 @@ $$
 $$
 
 Where Open, High, Low and Close are the opening, highest, lowest and closing price of the period. It is the only one of the four transforms that includes the open, so it also reflects a gap between the close of the period before and the open.
+
+The Average Price above the close means the close finished below the average of the four prices of its bar, and one below it means the close finished above them. Because the open is in the average, a gap at the open moves it, where the Typical Price and the Weighted Close Price would not move at all.
 
 The Median Price is the middle of the high and the low of a period, the centre of its range. The Awesome Oscillator and the Fractal Adaptive Moving Average are built on it.
 
@@ -12832,6 +12932,8 @@ $$
 $$
 
 Where High, Low and Close are the highest, lowest and closing price of the period. It weights the close more than the Typical Price does, so it lies closer to the close while still reflecting the range.
+
+A Weighted Close Price above the Typical Price means the close sits in the upper half of the period's range, and below it means the lower half, since the close counts twice while the high and low count once. The two are equal only when the close is at the middle of the high and low, so the gap between them measures how far the close pulls the price away from that middle.
 
 **Also known as:**
 
@@ -13162,6 +13264,8 @@ $$
 
 Where $$\text{SMA}(x, n)$$ is the simple moving average of x over n periods, each average with its own window. The Trend keeps its value of the period before while the close stays between Low Average(t-1) and High Average(t-1). The HiLo Activator is the Low Average while the Trend is 1 and the High Average while it is -1. Here $$n_{\text{high}}$$ is the `high_window` and $$n_{\text{low}}$$ the `low_window`.
 
+A close above the activator means the trend is up and the line is the stop beneath the price, and a close below it means the trend is down and the line is the stop above it. The line flips only when the close breaks out of the band between the two averages, so the distance between the price and the activator is how far the close can move against the trend before it flips.
+
 **Also known as:** HiLo, Gann HiLo, Gann HiLo Activator, HiLo Activator.
 
 **References:**
@@ -13264,7 +13368,9 @@ $$
 \text{Falling Extreme} = \min\left(\text{Extreme}_{t-1}, \text{Low}\right)
 $$
 
-Where Extreme is the extreme price of the current leg. In a rising leg the trend turns down when the Low falls to the Down Threshold or below, and otherwise the Extreme follows the highs; in a falling leg the trend turns up when the High rises to the Up Threshold or above, and otherwise the Extreme follows the lows. A leg only turns once a minimum number of periods has passed since its extreme. Here Sensitivity is is the `sensitivity`.
+Where Extreme is the extreme price of the current leg. In a rising leg the trend turns down when the Low falls to the Down Threshold or below, and otherwise the Extreme follows the highs; in a falling leg the trend turns up when the High rises to the Up Threshold or above, and otherwise the Extreme follows the lows. A leg only turns once a minimum number of periods has passed since its extreme. Here Sensitivity is the `sensitivity`.
+
+The Trend Direction shows whether the current leg is rising from its last low (1) or falling from its last high (-1), and the Periods Since Pivot shows how long ago that extreme was set. A long run of periods since the pivot means the leg has not reversed by the sensitivity. The Zig Zag value is the extreme of the current leg, so it moves while the leg runs and is replaced when the trend turns.
 
 **Also known as:** ZIGZAG, Zig Zag, swing filter, filtered waves.
 
@@ -13370,7 +13476,9 @@ $$
 \text{Anchored VWAP} = \frac{\text{Cumulative Sum}(\text{Typical Price} \cdot \text{Volume})}{\text{Cumulative Sum}(\text{Volume})}
 $$
 
-Where $$\text{Sum}(x, n)$$ is the sum of x over the last n periods and the cumulative sums run from the anchor on. A price above the VWAP trades above the average price paid over the window, a price below it beneath it. Here $$n$$ is the `window`.
+Where $$\text{Sum}(x, n)$$ is the sum of x over the last n periods and the cumulative sums run from the anchor on. Here $$n$$ is the `window`.
+
+A price above the VWAP means it trades above the volume-weighted typical price since the window or anchor began, and a price below it means the opposite. The distance between the two is how far the price has moved from the average price traded. Because the VWAP is built from past volume, a long window or an anchor set far back makes it slow to move, so it reads as a reference for the price paid rather than a forecast.
 
 **Also known as:** VWAP, anchored VWAP, AVWAP, session VWAP, cumulative VWAP.
 
@@ -13479,6 +13587,8 @@ $$
 $$
 
 Where the Extreme Point is the highest high of an uptrend or the lowest low of a downtrend, and AF, the acceleration factor, starts at a set value and rises by a fixed step with every new extreme point, up to a maximum (Wilder's 0.02, 0.02 and 0.2). On a reversal the SAR is the extreme point of the trade that ends. A close through the SAR flips the trend, and the SAR then serves as the stop of the new position.
+
+A Parabolic SAR below the price is an uptrend and one above it a downtrend, and the SAR value is the level of the trailing stop. The SAR closes in on the price the longer a trend runs, so a narrowing gap between the two means a long trend with the stop close to the price. In a sideways market the SAR flips often, so a flip is a weak signal there.
 
 **Also known as:** Parabolic SAR, stop and reverse, PSAR, SAREXT, extended parabolic SAR.
 
@@ -13857,6 +13967,8 @@ $$
 
 Where a Peak is a close above every close within n periods before and after it, and a Valley a close below every one of them; the max and min run over i from 1 to n. Extreme is the Peak or Valley. An Extreme within the sensitivity of an Existing Level merges into it, otherwise it starts a new Level. $$\text{Resistance}_{t}$$ is the most recent level from the peaks published up to t, and $$\text{Support}_{t}$$ the same for the valleys, with each level published n periods after its peak or valley, when it is confirmed. Here Sensitivity is the `sensitivity`.
 
+Read a Resistance level above the price as a ceiling and a Support level below it as a floor: the nearer the price sits to a level, the more it is testing it. The value changes only when a new peak or valley is confirmed, and then only if that extreme starts a new level or merges into the current one. A higher sensitivity merges more peaks and valleys into one level, so it gives fewer levels.
+
 **Also known as:** support and resistance zones, floors and ceilings.
 
 **References:**
@@ -14199,6 +14311,8 @@ $$
 
 Where SMMA is Wilder's smoothed moving average, and the Jaw, Teeth and Lips are then each shifted forward by their own number of periods. Here $$n_{\text{jaw}}$$ is the `jaw_window`, $$n_{\text{teeth}}$$ the `teeth_window` and $$n_{\text{lips}}$$ the `lips_window`.
 
+Read the lines as a whole rather than as crossover signals, since each one is an average shifted forward and so reflects the prices some periods back.
+
 **Also known as:** Alligator, Williams Alligator, Gator Oscillator, jaw, teeth, lips.
 
 **References:**
@@ -14335,6 +14449,8 @@ The patterns are the following:
 - Hikkake: an inside bar followed by a candle that breaks out of it with a lower high and low (1, a false breakdown) or a higher high and low (-1, a false breakout), confirmed (2 or -2) by the first close beyond the other side of the inside bar within 3 candles; Modified Hikkake: the same after two inside bars in a row, the first closing near its low (bullish) or high (bearish).
 
 The sizes in these descriptions are relative to the ticker's own recent candles: a real body is long (short) when it is longer (shorter) than the average real body of the 10 previous candles, a doji's body is at most 10% and a very short shadow less than 10% of their average high-low range, a short shadow is shorter than their average shadow (half the average sum of both shadows), a long shadow is longer than the candle's own real body and a very long shadow longer than twice that body, "near" is within 20% and "far" at least 60% of the average high-low range of the 5 previous candles, and two prices are the same ("equal") when they are within 5% of that range.
+
+A 1 marks a bullish pattern and a -1 a bearish one, on the candle that completes it. Read a pattern against the trend it appears in, because the same shape signals a reversal at the end of a move and a pause within a trend. The sizes are relative to the ticker's own recent candles, so a candle just short of a size condition is no pattern at all.
 
 **Also known as:** candle patterns, Japanese candlesticks, CDL.
 
@@ -14619,6 +14735,8 @@ $$
 
 Where Other High and Other Low are the highest high and the lowest low of the other periods from $$t - l - r$$ to t, besides $$t - r$$. Each fractal is 1 when its condition holds, else 0. Here Right Bars is the `right_bars`.
 
+An up fractal of 1 marks a high that is higher than the bars on both sides of it, and a down fractal of 1 a low lower than those on both sides. The mark appears Right Bars after the high or low, so it is a level to watch rather than a turn on the bar where it sits, and the price has to break the level for the signal Williams used.
+
 **Also known as:** Williams Fractal, fractals, swing high, swing low, FRACTAL.
 
 **References:**
@@ -14700,6 +14818,8 @@ The rules are DeMark's:
 - TD Buy Setup: from the flip on, every close below the close four bars earlier counts 1 to 9, and a close that is not below breaks it. The setup is complete on its ninth bar; the count then stops until the next flip. The TD Sell Setup counts closes above the close four bars earlier.
 - TD Buy Countdown: starts on the bar that completes a buy setup and counts every bar, not necessarily in a row, that closes at or below the low two bars earlier, up to 13. The 13th bar also needs a low at or below the close of the eighth countdown bar, else the countdown waits at 12. The TD Sell Countdown counts closes at or above the high two bars earlier, its 13th bar a high at or above the close of the eighth.
 - Cancellation: a buy countdown ends when a sell setup completes (which starts the sell countdown) or when a close rises above the TDST level of its setup, the highest true high (the high, or the previous close when higher) of its nine bars; a sell countdown ends on a completed buy setup or a close below the lowest true low of its setup.
+
+A completed count is a possible turn, not a certain one: DeMark reads a completed buy countdown as a low and a completed sell countdown as a high. The cancellation rules decide whether a count still stands when the other side completes, so check them before reading a completed count as a turn.
 
 **Also known as:** TD Sequential, DeMark Sequential, TD Setup, TD Countdown, TDST, TD9, TD13.
 
@@ -14985,6 +15105,8 @@ Every signal is 1 on the period a line is crossed upwards, -1 on the period it i
 - Lower Bollinger Band: the price recovering above (1) or breaking down below (-1) the lower band.
 - New High/Low: a close above every close of the previous n periods (1), a 52-week high with daily prices by default, or below every one of them (-1).
 
+The moving average and MACD crossovers are trend changes that lag the price, while the RSI and Bollinger signals mark the price moving into or out of a zone or band it can stay in for a long time, so count the signals rather than the periods they stay on.
+
 **Also known as:** trading signals, golden cross, death cross, crossovers, breakouts, MACD crossover, RSI signal, 52-week high, new high.
 
 **References:**
@@ -15197,6 +15319,8 @@ Seasonality is the tendency of returns to differ with the time of year or the da
 
 A pattern needs many years and a high t-statistic before it says much, and even then it can fade once it is published (McLean and Pontiff, 2016).
 
+A month or weekday whose average return sits above the others is a candidate for seasonality, but the t-statistic and the number of observations show whether the average can be told from noise: a small t-statistic or few years of data means the difference is not reliable. Read the hit rate beside the average, since an average pulled up by a few large months differs from one most years share, and compare the median with the average for the same reason.
+
 **Also known as:** seasonal returns, monthly seasonality.
 
 **References:**
@@ -15397,6 +15521,8 @@ Relative strength compares the price performance of a ticker with that of a benc
 - Relative Strength: the price divided by the Benchmark's, set to 1 on the first date. It rises while the ticker outperforms the Benchmark.
 - Mansfield Relative Strength: the relative strength against its own moving average (of a year by default) minus 1. Above zero the ticker is gaining on the Benchmark.
 - Relative Strength Rating: the ticker's performance over the last year, the last quarter weighing most (the 3, 6, 9 and 12-month returns weighted 0.4, 0.2, 0.2 and 0.2), ranked against the other tickers from 1 (weakest) to 99 (strongest), from daily prices. Investor's Business Daily publishes the original rating with a proprietary formula; this weighting is a public approximation of it. Tickers with the same score share the highest rank among them, so the rating reads as the share of the other tickers outperformed or matched and tied leaders both rate 99. It needs many tickers to be meaningful, such as the constituents of an index.
+
+A Relative Strength line that rises means the ticker has outperformed the Benchmark since the first date, and one that falls means it has lagged. Mansfield values above zero mean the ticker is above its own average of that ratio, and the Rating ranks the weighted performance over the last year against the other tickers, so a high Rating says the ticker beat most of them rather than how much it gained.
 
 **Also known as:** relative strength, price relative, Mansfield relative strength, RS rating, relative performance.
 
@@ -16634,7 +16760,9 @@ $$
 \text{Lower Line} = \text{Middle Line} - k \cdot \text{SMA}(\text{High} - \text{Low}, n)
 $$
 
-Keltner used $$n = 10$$ and $$k = 1$$. With such a short average and narrow channel the price leaves it often, so the rule trades often and follows every trend from its start, at the cost of many false breakouts in a market without a trend. The average high-low range leaves out the gaps between periods, so the channel is narrower than one built on the Average True Range for an asset that gaps often.
+Keltner used $$n = 10$$ and $$k = 1$$. The average high-low range leaves out the gaps between periods, so the channel is narrower than one built on the Average True Range for an asset that gaps often.
+
+A close above the upper line is a breakout the rule would buy, and a close below the lower line one it would sell. With so short an average the price leaves the channel often, so the rule follows every trend from its start and also gives many false breakouts in a market without a trend. Check a breakout against the price's recent range before reading it as a signal, since a narrow channel is breached more often.
 
 The Aberration Bands place one Average True Range above and below a short simple moving average of the typical price. They come from Keith Fitschen's Aberration breakout system, a trend-following system for futures that buys a close above the upper band and sells a close below the lower band.
 
@@ -16654,7 +16782,7 @@ $$
 \text{Lower Band} = \text{Middle Band} - \text{ATR}(a)
 $$
 
-A close outside the bands marks a breakout in that direction. With a short average the bands follow the price closely, so they catch trends early and, like every breakout system, give false signals in a market that moves sideways.
+A close above the upper band is a breakout upwards and a close below the lower band one downwards. The bands sit only one Average True Range from the average, so a breakout needs a move about the size of a typical range. With a short average the bands follow the price closely, which catches trends early and gives false signals when the price moves sideways.
 
 **Also known as:**
 
@@ -17811,6 +17939,8 @@ $$
 $$
 
 Where $$b_{0}$$ and $$b_{1}$$ are the intercept and slope of the least-squares line through the n prices of the period, with time x from 0 to $$n - 1$$, k is each number of standard deviations, and StdDev(Close) the sample standard deviation (with $$n - 1$$ in the denominator) of the prices of the period.
+
+A price near the upper band lies well above the least-squares line of the period, and one near the lower band well below it. The bands use the standard deviation of the prices themselves rather than of their distance from the line, so a strong trend widens them. The line is fitted over the whole date range unless a window is given, so its values use prices after each date: read the channel as a description of the period, not a forecast.
 
 **Also known as:** standard deviation channel, StDevAll, linear regression channel, regression bands.
 
