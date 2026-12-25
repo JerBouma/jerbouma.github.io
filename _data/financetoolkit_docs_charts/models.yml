@@ -51,6 +51,19 @@ get_altman_z_score:
   - {from: 1.1, to: 2.6, label: Grey, tone: mid}
   - {from: 2.6, label: Safe, tone: good}
 
+# each version of the score has its own limits
+get_altman_z_score--private:
+  zones:
+  - {to: 1.23, label: Distress, tone: bad}
+  - {from: 1.23, to: 2.9, label: Grey, tone: mid}
+  - {from: 2.9, label: Safe, tone: good}
+
+get_altman_z_score--emerging:
+  zones:
+  - {to: 4.35, label: Distress, tone: bad}
+  - {from: 4.35, to: 5.85, label: Grey, tone: mid}
+  - {from: 5.85, label: Safe, tone: good}
+
 get_ohlson_o_score:
   chart: line
   transpose: true
@@ -148,6 +161,10 @@ get_beneish_m_score:
   subtitle: Above -1.78, the profile of an earnings manipulator (eight-variable model)
   zones:
   - {from: -1.78, label: Likely manipulator, tone: bad}
+
+get_beneish_m_score--five:
+  zones:
+  - {from: -2.22, label: Likely manipulator, tone: bad}
 
 get_magic_formula:
   chart: heatmap

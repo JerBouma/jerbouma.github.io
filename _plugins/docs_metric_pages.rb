@@ -662,26 +662,64 @@ module DocsMetricPages
   # ...") is split there. No reading in the text, no heading.
   READS = /\b(?:means(?! run)|signals (?:a|an|that|the)|suggests?|indicates?|points? to|shows?|tells?|rejects?|rejected|(?:is|are) (?:often |usually |best |also )?read|read (?:it|as|against|next|together|with|like)|warns?|best (?:compared|used)|compares?|comparable|suits?|typical(?:ly)?|usually|useful|overbought|oversold|bullish|bearish|marks? a|follows the price|depends on|depends heavily|an? (?:very )?(?:higher|lower|high|low|large|small|positive|negative) (?:value|ratio|score|reading|figure|share|number|result|level|[A-Z]{2,})|(?:above|below) (?:zero|0|1|one))\b/i
 
-  def with_headings(text, name)
-    blocks = text.split(/\n\s*\n/)
-    display = blocks.each_index.select { |i| blocks[i].lstrip.start_with?("$$") }
-    return text if display.empty?
+  # A paragraph on who publishes the data, since when and on which base. It matters less to a
+  # reader than what the metric is and how to read it, so it moves under the example.
+  DATA = /\b(?:Eurostat|OECD|GMDB|Global Macro Database|ONS|IBGE|BLS|BEA|FRED|ILO|EMMI|IMF|FHFA|EIOPA|Cboe|FinancialModelingPrep|Bank for International Settlements|BIS|Bureau of|Office for National|Statistics|Census|Department of|publishe[sd]|republishes|publisher|compile[sd]|dataset|database|(?:yearly|monthly|quarterly|daily) from|base year|20(?:10|15) = 100|spliced?|splices|seasonally adjusted|survey|decimal fraction|national currency)\b/
+
+  def data_paragraph?(block)
+    found = block.scan(DATA).size
+    found >= 2 && found * 40 >= block.split.size && found > block.scan(READS).size
+  end
+
+  # The text of a page in two parts: what the metric is, its formula and how to read it (with
+  # headings), and the paragraphs on where the data comes from. Pages the rules get wrong are
+  # corrected in _data/docs_sections.yml, by the opening words of a paragraph.
+  def with_headings(text, name, page_key, sections)
+    sections ||= {}
+    reading = sections.dig("readings", page_key)
+    moved, kept = %w[data keep].map { |k| Array(sections.dig(k, page_key)) }
+    blocks = text.split(/\n\s*\n/).map(&:strip)
+    (moved + kept + [reading]).select { |o| o.is_a?(String) }.each do |opening|
+      warn "docs_sections.yml: no paragraph of #{page_key} opens with \"#{opening}\"" if blocks.none? { |b| b.include?(opening) }
+    end
     short = name.sub(/\s*\([^()]*\)\s*\z/, "")
-    first, last = display.first, display.last
-    prose = ->(b) { !b.match?(/\A\s*(?:\*\*|\{:|- |\||#|\$\$|<|\[|Related methods|The \[[^\]]*\]\([^)]*\) page explains)/) }
-    tail = blocks[(last + 1)..].flat_map do |b|
-      next [b] unless b.match?(/\AWhere\b/)
+    prose = ->(b) { !b.match?(/\A\s*(?:\*\*|\{:|- |\||#|\$\$|<|\[|Related m|A related m|Close relatives|The \[[^\]]*\]\([^)]*\) page explains)/) }
+    data, blocks = blocks.each_with_index.partition do |b, i|
+      next true if moved.any? { |o| b.start_with?(o) }
+      next false if kept.any? { |o| b.start_with?(o) } || (reading && b.start_with?(reading))
+      i.positive? && prose.(b) && prose.(blocks[i - 1]) && !blocks[i - 1].rstrip.end_with?(":") &&
+        !b.rstrip.end_with?(":") && !b.match?(/\AWhere\b/) && data_paragraph?(b)
+    end.map { |part| part.map(&:first) }
+    display = blocks.each_index.select { |i| blocks[i].lstrip.start_with?("$$") }
+    first, last = display.first, display.last || 0
+    tail = blocks[(last + 1)..].to_a.flat_map do |b|
+      next [b] unless first && b.match?(/\AWhere\b/)
       sentences = b.split(/(?<=[.!?])\s+(?=[A-Z])/)
       cut = (1...sentences.size).find { |i| sentences[i].match?(READS) }
       cut ? [sentences[0...cut].join(" "), sentences[cut..].join(" ")] : [b]
     end
-    reading = tail.index { |b| prose.(b) && !b.match?(/\AWhere\b/) && b.match?(READS) }
-    tail.insert(reading, "## #{short} Interpretation\n{: #interpretation}") if reading
     head = blocks[0..last]
-    # the sentence that introduces the formula goes under the heading, with a page's opening kept above it
-    lead = first.positive? && blocks[first - 1].rstrip.end_with?(":") ? first - 1 : first
-    head.insert(lead, "## #{short} Formula\n{: #formula}") if lead.positive?
-    (head + tail).join("\n\n")
+    interpretation = "## #{short} Interpretation\n{: #interpretation}"
+    start = tail.index { |b| reading ? b.start_with?(reading) : prose.(b) && !b.match?(/\AWhere\b/) && b.match?(READS) } unless reading == false
+    start = nil unless reading || first || prose.(blocks.first.to_s)
+    tail.insert(start, interpretation) if start
+    if first
+      # the sentence that introduces the formula goes under the heading, with a page's opening kept above it
+      lead = first.positive? && blocks[first - 1].rstrip.end_with?(":") ? first - 1 : first
+      head.insert(lead, "## #{short} Formula\n{: #formula}") if lead.positive?
+    end
+    # some texts say how to read the metric before the formula
+    if reading && !start && (early = head.index { |b| b.start_with?(reading) })
+      head.insert(early, interpretation)
+    end
+    [(head + tail).join("\n\n"), data.join("\n\n")]
+  end
+
+  def data_section(name, data)
+    return "" if data.empty?
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    heading = short.match?(NOT_A_THING) || short.match?(/\bData\z/) ? "About the Data" : "#{short} Data"
+    "## #{heading}\n{: #data}\n\n<!--terms-->\n\n#{data}\n\n<!--/terms-->\n\n"
   end
 
   # Names that are an instruction or a file, which "in Python" doesn't fit
@@ -892,7 +930,9 @@ module DocsMetricPages
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
     # the text where terms link to their own pages (link_terms, once every page exists)
-    out << "<!--terms-->\n\n" << with_headings(description, name) << "\n\n<!--/terms-->\n\n"
+    page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
+    text, data = with_headings(description, name, page_key, site.data["docs_sections"])
+    out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
     # Python, or the same question through the Finance Toolkit MCP: the
     # question asks for exactly what the example's first table shows, so it
     # sits between the code and "Which returns:"
@@ -955,6 +995,7 @@ module DocsMetricPages
     if !notes.empty? && !out.include?('id="notes"')
       out << "## Notes\n{: #notes}\n\n" << notes << "\n\n"
     end
+    out << data_section(name, data)
     out << references_section(parts[:references])
     unless related.empty?
       # same pill buttons as the module switcher on the docs pages
@@ -1614,7 +1655,8 @@ module DocsMetricPages
       cls = CLASSES[key]
       url = urls[id]
       out = +""
-      out << "<!--terms-->\n\n" << with_headings(c["description"].to_s.strip, c["title"]) << "\n\n<!--/terms-->\n\n"
+      text, data = with_headings(c["description"].to_s.strip, c["title"], url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
+      out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
       code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
       unless code.strip.empty?
         python = "#{install_line(code, key)}#{code.strip}\n"
@@ -1638,6 +1680,7 @@ module DocsMetricPages
         end
         out << next_step(c["title"], key, true)
       end
+      out << data_section(c["title"], data)
       out << references_section(c["references"].to_s)
       metrics, related = [], []
       Array(c["related"]).each do |name|
@@ -1704,7 +1747,7 @@ module DocsMetricPages
   # page's own names stay as they are. A name shared by several pages links only
   # where one of them is in the same module, or the name is one page's title.
   ACRONYM = /\A[A-Z0-9][A-Za-z0-9\/&'-]*[A-Z][A-Za-z0-9\/&'-]*\z/
-  PROTECTED = /\$\$.*?\$\$|`[^`\n]*`|\[[^\]\n]*\]\([^)\n]*\)(?:\{:[^}\n]*\})?|<[^>\n]+>|https?:\/\/\S+|^\*\*Also known as:\*\*.*$|^\{:[^}\n]*\}$|^#+ .*$/m
+  PROTECTED = /\$\$.*?\$\$|`[^`\n]*`|\[[^\]\n]*\]\([^)\n]*\)(?:\{:[^}\n]*\})?|<[^>\n]+>|https?:\/\/\S+|^\*\*Also known as:\*\*[^\n]*$|^\{:[^}\n]*\}$|^#+ [^\n]*$/m
 
   def link_terms(site, built)
     config = site.data["docs_terms"] || {}
