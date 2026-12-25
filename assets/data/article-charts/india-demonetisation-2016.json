@@ -1,0 +1,388 @@
+{
+ "charts": {
+  "dmn-cash": {
+   "type": "bar",
+   "title": "Cash held by the public in India",
+   "x": [
+    "2010-11",
+    "2011-12",
+    "2012-13",
+    "2013-14",
+    "2014-15",
+    "2015-16",
+    "2016-17",
+    "2017-18",
+    "2018-19",
+    "2019-20"
+   ],
+   "series": [
+    {
+     "name": "Cash held by the public",
+     "data": [
+      9.12,
+      10.24,
+      11.41,
+      12.46,
+      13.86,
+      15.97,
+      12.64,
+      17.6,
+      20.52,
+      23.5
+     ]
+    }
+   ],
+   "format": "number",
+   "markers": [
+    {
+     "x": "2016-17",
+     "label": "Demonetisation"
+    }
+   ],
+   "yname": "Trillions of rupees",
+   "subtitle": "Currency with the public at the end of each fiscal year (March), trillions of rupees, 2010-11 to 2019-20",
+   "note": [
+    "Each bar is the cash held by households and companies at the end of India's fiscal year, which runs from April to March: the 2016-17 bar is the end of March 2017, almost five months after the old notes were cancelled.",
+    "The low came earlier, in the weeks around the turn of 2017, before the new notes reached the banks and cash machines. A yearly figure does not show it."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+  },
+  "dmn-growth": {
+   "type": "line",
+   "title": "Real GDP growth in India",
+   "x": [
+    "2014Q1",
+    "2014Q2",
+    "2014Q3",
+    "2014Q4",
+    "2015Q1",
+    "2015Q2",
+    "2015Q3",
+    "2015Q4",
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3",
+    "2017Q4",
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4"
+   ],
+   "series": [
+    {
+     "name": "Real GDP on a year before",
+     "data": [
+      0.0669,
+      0.0732,
+      0.076,
+      0.0714,
+      0.0759,
+      0.075,
+      0.0755,
+      0.0825,
+      0.0865,
+      0.0878,
+      0.0936,
+      0.0881,
+      0.0617,
+      0.0655,
+      0.0604,
+      0.063,
+      0.0827,
+      0.0732,
+      0.0682,
+      0.0612,
+      0.0561,
+      0.0498,
+      0.0432,
+      0.0351
+     ]
+    }
+   ],
+   "format": "percent",
+   "markers": [
+    {
+     "x": "2016Q4",
+     "label": "Demonetisation"
+    },
+    {
+     "x": "2017Q3",
+     "label": "GST"
+    }
+   ],
+   "subtitle": "Real GDP on the same quarter a year before, calendar quarters, 2014 to 2019",
+   "note": [
+    "The quarters are calendar quarters: the fourth quarter of 2016 is October to December, the quarter in which the notes were cancelled.",
+    "The official national accounts measure the informal economy, where most payments were in cash, mostly from indicators of the formal one, so they may show the effect of the cash shortage later or less than it was.",
+    "The goods and services tax (GST) replaced most indirect taxes on 1 July 2017, so the quarters from then on also carry its effect."
+   ],
+   "source": "OECD, Quarterly National Accounts"
+  },
+  "dmn-inflation": {
+   "type": "line",
+   "title": "Inflation in India",
+   "x": [
+    "2015-01",
+    "2015-02",
+    "2015-03",
+    "2015-04",
+    "2015-05",
+    "2015-06",
+    "2015-07",
+    "2015-08",
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12",
+    "2017-01",
+    "2017-02",
+    "2017-03",
+    "2017-04",
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-09",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2018-10",
+    "2018-11",
+    "2018-12"
+   ],
+   "series": [
+    {
+     "name": "Inflation over 12 months",
+     "data": [
+      0.0518,
+      0.0535,
+      0.0532,
+      0.0495,
+      0.0492,
+      0.0537,
+      0.0366,
+      0.0363,
+      0.0427,
+      0.049,
+      0.0537,
+      0.0556,
+      0.0572,
+      0.054,
+      0.049,
+      0.0535,
+      0.0578,
+      0.0571,
+      0.0614,
+      0.0518,
+      0.0439,
+      0.0422,
+      0.036,
+      0.0346,
+      0.0316,
+      0.0361,
+      0.0377,
+      0.0313,
+      0.0222,
+      0.0146,
+      0.0232,
+      0.0318,
+      0.0334,
+      0.0361,
+      0.0492,
+      0.0524,
+      0.051,
+      0.0436,
+      0.0435,
+      0.0449,
+      0.0491,
+      0.0489,
+      0.041,
+      0.0365,
+      0.0365,
+      0.0335,
+      0.0234,
+      0.0207
+     ]
+    }
+   ],
+   "format": "percent",
+   "markers": [
+    {
+     "x": "2016-11",
+     "label": "Demonetisation"
+    },
+    {
+     "x": "2017-07",
+     "label": "GST"
+    }
+   ],
+   "subtitle": "Consumer prices on the same month a year before, monthly, January 2015 to December 2018",
+   "note": [
+    "Inflation is the rise in the national consumer price index over the previous 12 months. It was 4.2% in October 2016 and 1.5% in June 2017, the lowest of these four years.",
+    "The Reserve Bank of India's target, set in 2016, is 4% with a band of 2% to 6%."
+   ],
+   "source": "National consumer price index via the Bank for International Settlements"
+  },
+  "dmn-cash-gdp": {
+   "type": "tabs",
+   "title": "Cash held by the public in India against GDP",
+   "subtitle": "Currency with the public at the end of each fiscal year (March) as a share of that year's nominal GDP, 2005-06 to 2019-20 and to 2024-25",
+   "note": [
+    "The share is the cash held by the public at the end of March divided by the GDP of the fiscal year that ends then, both in current rupees. It was 11.9% in March 2016, 8.5% in March 2017 and 11.4% in March 2025.",
+    "The data ends with the fiscal year 2024-25, the last one that closed before December 2025."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Cash held by the public in India against GDP",
+     "x": [
+      "2005-06",
+      "2006-07",
+      "2007-08",
+      "2008-09",
+      "2009-10",
+      "2010-11",
+      "2011-12",
+      "2012-13",
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20"
+     ],
+     "series": [
+      {
+       "name": "Cash held by the public, share of GDP",
+       "data": [
+        0.1171,
+        0.1171,
+        0.1198,
+        0.1245,
+        0.1244,
+        0.1233,
+        0.1206,
+        0.1181,
+        0.1142,
+        0.1145,
+        0.1194,
+        0.0846,
+        0.106,
+        0.1118,
+        0.1203
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2016-17",
+       "label": "Demonetisation"
+      }
+     ],
+     "label": "2005-06 to 2019-20"
+    },
+    {
+     "type": "line",
+     "title": "Cash held by the public in India against GDP",
+     "x": [
+      "2005-06",
+      "2006-07",
+      "2007-08",
+      "2008-09",
+      "2009-10",
+      "2010-11",
+      "2011-12",
+      "2012-13",
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+     ],
+     "series": [
+      {
+       "name": "Cash held by the public, share of GDP",
+       "data": [
+        0.1171,
+        0.1171,
+        0.1198,
+        0.1245,
+        0.1244,
+        0.1233,
+        0.1206,
+        0.1181,
+        0.1142,
+        0.1145,
+        0.1194,
+        0.0846,
+        0.106,
+        0.1118,
+        0.1203,
+        0.1427,
+        0.1325,
+        0.1254,
+        0.1177,
+        0.1141
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2016-17",
+       "label": "Demonetisation"
+      },
+      {
+       "x": "2020-21",
+       "label": "Pandemic"
+      },
+      {
+       "x": "2023-24",
+       "label": "2,000-rupee note withdrawn"
+      }
+     ],
+     "label": "2005-06 to 2024-25"
+    }
+   ]
+  }
+ }
+}
