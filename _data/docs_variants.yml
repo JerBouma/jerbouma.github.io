@@ -1250,7 +1250,7 @@ fixedincome:
       | 2025-12-29       | 0.0364 |           0.035  |            0.0363 |            0.0365 |            0.0368 |
       | 2025-12-30       | 0.0364 |           0.0353 |            0.0363 |            0.0365 |            0.037  |
       | 2025-12-31       | 0.0365 |           0.0355 |            0.0363 |            0.0365 |            0.037  |
-    match: ['The Overnight Bank Funding Rate (OBFR) is']
+    match: ['The Overnight Bank Funding Rate (OBFR) is', 'Read the OBFR beside the EFFR']
     example: |
       ```python
       from financetoolkit import FixedIncome
@@ -1276,7 +1276,7 @@ fixedincome:
       | 2025-12-29       | 0.0375 |           0.0359 |            0.0375 |            0.0376 |            0.0377 |
       | 2025-12-30       | 0.0369 |           0.0359 |            0.0369 |            0.037  |            0.0378 |
       | 2025-12-31       | 0.0382 |           0.0359 |            0.0382 |            0.0383 |            0.0385 |
-    match: ['The Tri-Party General Collateral Rate (TGCR) is']
+    match: ['The Tri-Party General Collateral Rate (TGCR) is', 'A higher TGCR means money market']
     example: |
       ```python
       from financetoolkit import FixedIncome
@@ -1302,7 +1302,7 @@ fixedincome:
       | 2025-12-29       | 0.0375 |           0.036  |            0.0375 |            0.0376 |            0.0381 |
       | 2025-12-30       | 0.0369 |           0.0358 |            0.0369 |            0.037  |            0.0378 |
       | 2025-12-31       | 0.0382 |           0.0359 |            0.0382 |            0.0383 |            0.039  |
-    match: ['The Broad General Collateral Rate (BGCR) is']
+    match: ['The Broad General Collateral Rate (BGCR) is', 'A BGCR well above the TGCR means']
     example: |
       ```python
       from financetoolkit import FixedIncome
@@ -1328,7 +1328,7 @@ fixedincome:
       | 2025-12-29 |        0.0215 |
       | 2025-12-30 |        0.0215 |
       | 2025-12-31 |        0.0215 |
-    match: ['The main refinancing operations (MRO) rate is']
+    match: ['The main refinancing operations (MRO) rate is', 'A higher main refinancing rate means']
   get_european_central_bank_rates--lending:
     argument: 'rate="lending"'
     output: |
@@ -1344,7 +1344,7 @@ fixedincome:
       | 2025-12-29 |     0.024 |
       | 2025-12-30 |     0.024 |
       | 2025-12-31 |     0.024 |
-    match: ['The marginal lending facility rate is']
+    match: ['The marginal lending facility rate is', 'Read the marginal lending rate as']
   get_european_central_bank_rates--deposit:
     argument: 'rate="deposit"'
     output: |
@@ -1360,7 +1360,7 @@ fixedincome:
       | 2025-12-29 |      0.02 |
       | 2025-12-30 |      0.02 |
       | 2025-12-31 |      0.02 |
-    match: ['The deposit facility rate is the interest', 'With ample excess liquidity']
+    match: ['The deposit facility rate is the interest', 'A higher deposit facility rate means']
   get_government_bond_yield--3-month:
     argument: 'short_term=True'
     output: |
@@ -1374,7 +1374,7 @@ fixedincome:
       | 2023-10 | -0.0001 |          0.0546 |    0.0397 |
       | 2023-11 |  0.0002 |          0.0541 |    0.0397 |
       | 2023-12 |  0.0005 |          0.0532 |    0.0393 |
-    match: ['The short-term (3-month) interest rate is', 'https://data.oecd.org/interest/short-term-interest-rates.htm']
+    match: ['The short-term (3-month) interest rate is', 'A higher three-month interest rate means', 'https://data.oecd.org/interest/short-term-interest-rates.htm']
     example: |
       ```python
       from financetoolkit import FixedIncome

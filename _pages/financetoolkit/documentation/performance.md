@@ -756,6 +756,8 @@ $$
 
 Where N is the number of monthly returns in the quarter, year or whole range (or of daily returns in the week) and M the number of periods so far.
 
+A positive factor return means the stocks with much of the characteristic did better than those with little of it over that period, and a negative one that the premium ran the other way. A single month or year says little about whether a premium exists, so compare long periods and regions, and note that the returns are before trading costs.
+
 **References:**
 
 - paper | Fama, E.F. and French, K.R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56.
@@ -909,6 +911,8 @@ $$
 $$
 
 Where N is the number of daily returns in the period, every portfolio return in the long-short formulas is a Period Return of the same period and M the number of periods so far.
+
+A portfolio with a higher return than another did better over the period, which is not evidence that its sort earns a premium. Compare the two legs over long histories, read a positive HML or WML as value or winners ahead of growth or losers, and remember that an industry portfolio with few stocks can be driven by one company.
 
 The columns carry Ken French's own names. The 49 industries are Agric (Agriculture), Food (Food Products), Soda (Candy and Soda), Beer (Beer and Liquor), Smoke (Tobacco Products), Toys (Recreation), Fun (Entertainment), Books (Printing and Publishing), Hshld (Consumer Goods), Clths (Apparel), Hlth (Healthcare), MedEq (Medical Equipment), Drugs (Pharmaceutical Products), Chems (Chemicals), Rubbr (Rubber and Plastic Products), Txtls (Textiles), BldMt (Construction Materials), Cnstr (Construction), Steel (Steel Works), FabPr (Fabricated Products), Mach (Machinery), ElcEq (Electrical Equipment), Autos (Automobiles and Trucks), Aero (Aircraft), Ships (Shipbuilding and Railroad Equipment), Guns (Defense), Gold (Precious Metals), Mines (Non-Metallic and Industrial Metal Mining), Coal (Coal), Oil (Petroleum and Natural Gas), Util (Utilities), Telcm (Communication), PerSv (Personal Services), BusSv (Business Services), Hardw (Computers), Softw (Computer Software), Chips (Electronic Equipment), LabEq (Measuring and Control Equipment), Paper (Business Supplies), Boxes (Shipping Containers), Trans (Transportation), Whlsl (Wholesale), Rtail (Retail), Meals (Restaurants, Hotels and Motels), Banks (Banking), Insur (Insurance), RlEst (Real Estate), Fin (Trading) and Other (Almost Nothing). The size and book-to-market portfolios are SMALL LoBM, ME1 BM2, SMALL HiBM, BIG LoBM, ME2 BM2 and BIG HiBM, and the size and prior return portfolios SMALL LoPRIOR, ME1 PRIOR2, SMALL HiPRIOR, BIG LoPRIOR, ME2 PRIOR2 and BIG HiPRIOR, where ME1 and ME2 are the small and big halves and BM2 and PRIOR2 the middle groups.
 
@@ -2928,6 +2932,8 @@ $$
 
 Where M Squared is the M2 Ratio. The benchmark's standard deviation is part of the formula, so the measure needs a benchmark.
 
+Read the M2 Ratio in the units of the benchmark's return: above that return the portfolio earned more for each unit of risk, below it less, and the difference is read in the same percentage points as the returns. A portfolio more volatile than the benchmark is scaled down and a less volatile one is scaled up, so the M2 Ratio only compares portfolios measured against the same benchmark.
+
 The M2 for Sortino of Bacon (2008) matches the downside risk of the benchmark instead of its total risk.
 
 The formula for the M2 for Sortino is as follows:
@@ -2951,8 +2957,6 @@ $$
 $$
 \text{Geometric M Squared Excess Return} = \frac{1 + \text{M Squared}}{1 + \text{Benchmark Return}} - 1
 $$
-
-Read the M2 Ratio in the units of the benchmark's return: above that return the portfolio earned more for each unit of risk, below it less, and the difference is read in the same percentage points as the returns. A portfolio more volatile than the benchmark is scaled down and a less volatile one is scaled up, so the M2 Ratio only compares portfolios measured against the same benchmark.
 
 Read the M2 for Sortino against the benchmark's return, as for the M2 Ratio: above it the portfolio earned more per unit of downside risk than the benchmark did. The two can disagree when the total and the downside risk of a portfolio move apart, as the M2 Ratio scales by volatility and this one by downside deviation.
 

@@ -11006,6 +11006,8 @@ $$
 
 The frequency 0 and, for an even n, 0.5 are not doubled, so the density summed over the frequencies and divided by n equals the variance (with n in the denominator). The Periodogram is unbiased in large samples but noisy: its variance at every frequency does not shrink however long the sample, so a single peak can be chance.
 
+A peak in the Periodogram is read as a candidate cycle of 1 / f periods, not as a confirmed one, since a single ordinate is very noisy. Compare it with the Welch Method, where a cycle that is real tends to stay visible after averaging.
+
 The Welch Method of Welch (1967) averages the periodograms of overlapping segments of the series, each tapered by a window. It trades frequency resolution for a much lower variance, and the fast Fourier transform of short segments made it quick to calculate.
 
 The formula for the Welch Method first tapers each segment of L values (256 by default) with the Hann window $$w_{t}$$, which falls to zero at both ends of the segment, with pi the circle constant:

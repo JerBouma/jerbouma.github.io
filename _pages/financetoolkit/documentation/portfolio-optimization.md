@@ -1116,6 +1116,8 @@ Estimate the annualized expected return of every asset with every estimator the 
 
 The expected return of an asset is the input that mean-variance weights are most sensitive to (Chopra and Ziemba, 1993), and it can only be estimated from a short and noisy history: the precision of an average return grows with the length of the history in years, not with the number of periods within them (Merton, 1980), so even decades of data leave it imprecise. An optimizer that takes such estimates at face value bets most on the assets whose averages happen to be highest in the sample. The estimators differ in how they deal with this: by weighting recent periods, by deriving the returns from a model of risk, by shrinking the averages towards a common value or by using only an ordering of the assets. Setting them side by side shows how much the choice moves the weights' most sensitive input.
 
+Read each asset across the columns: a large move from the Historical Mean to a shrunk, CAPM or centroid figure shows how much of that asset's estimate came from its own average. Where the estimators disagree on which assets lead, mean-variance weights built on them will disagree too.
+
 The Historical Mean is the arithmetic average return per period, scaled to a year. It is the sample estimate of the expected return in the mean-variance analysis of Markowitz (1952), unbiased but noisy.
 
 The formula for the Historical Mean is as follows:
@@ -1303,8 +1305,6 @@ $$
 Assets ranked together share the average $$c_{j}$$ of the positions they occupy. Every asset's expected return over its volatility is its centroid value, so the ordering sets the Sharpe ratios and the size of the past returns plays no part, which removes their estimation error from the weights.
 
 Read the Centroid Expected Return as a rank score: the top asset gets the highest value, and the values are fixed by the ordering and the number of assets, so the spacing between them says nothing about how much better one asset is expected to do than another. Each value is scaled by the asset's volatility, so two assets at the same rank but with different risks get different expected returns, and the riskier one looks more attractive, which is the trap to check when the ordering comes from a score rather than from a view.
-
-Read each asset across the columns: a large move from the Historical Mean to a shrunk, CAPM or centroid figure shows how much of that asset's estimate came from its own average, and an asset whose figures agree across the columns is one that the history and the models place in the same spot. Where the estimators disagree on which assets lead, mean-variance weights built on them will disagree too, so the table shows how much the choice of estimator can move a portfolio.
 
 **Also known as:**
 
@@ -2540,6 +2540,8 @@ d_{i,j} = \sqrt{1 - \rho_{i,j}^{2}}
 $$
 
 Where $$\rho_{i,j}$$ is the Pearson correlation of the covariance estimate. Like the Absolute Angular Codependence it puts strongly negatively correlated assets close together, and it pushes weakly correlated assets further apart.
+
+A higher Squared Angular Codependence means one asset explains more of the other's variance, so the pair sits closer together. The sign is lost, so a hedge and a near copy look alike; compare with the Pearson Correlation to tell which it is.
 
 The Generic Non-Parametric Representation Codependence (GNPR) combines how two assets move together, from the ranks of their returns, with how much their return distributions differ (Marti, Andler, Nielsen and Donnat, 2016). Two assets are close when they move together and their returns are distributed alike.
 

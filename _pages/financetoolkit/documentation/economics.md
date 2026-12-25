@@ -1775,6 +1775,8 @@ Fine particulate matter is the airborne particles smaller than 2.5 micrometres, 
 
 The levels combine satellite observations and ground monitors in a model, so they are estimates for the whole country area; a rural or urban breakdown is available from the source but not used here, so the value covers all areas together.
 
+A higher level means the average resident breathes more fine particles, and a level above the guideline of 5 micrograms per cubic metre carries added health risk. A national figure can hide a heavily polluted city, and dust or wildfire smoke can move a single year without any change in policy.
+
 Close relatives are the carbon footprint, the renewable energy and the safe drinking water.
 
 **Also known as:** PM2.5, particulate matter, smog, air quality.
@@ -2106,6 +2108,8 @@ $$
 $$
 
 Both are taken per person, so the population cancels. Preparing for reuse is counted as recycling. The rate is a reporting measure: it counts the waste sent to recycling, while losses in the sorting and recycling process vary, and since 2020 the EU counts the waste that enters the final recycling step, which lowers the figures of countries that previously counted collected waste. Countries also differ in what they count as municipal waste.
+
+A higher recycling rate means a larger share of municipal waste returns as material, to be compared with the EU targets and with how much waste a country generates per person. A jump or drop can come from a change in what is counted rather than in what households do.
 
 Close relatives are the municipal waste and the circular material use rate.
 
@@ -6273,6 +6277,8 @@ The under-five mortality rate is the probability that a child born in a year die
 
 The figures are modelled estimates of the United Nations Inter-agency Group for Child Mortality Estimation, which combines the household surveys, censuses and registration data of each country into a smooth series with an uncertainty range, so the latest years are projections of the trend where new data is missing and the figures are revised with every release. The rate is published for both sexes together.
 
+A lower under-five mortality rate means more children survive to their fifth birthday, and a fall of the same number of deaths is a far larger step where the rate is already low. Compare countries at a similar income, and do not read a small yearly change in the modelled figures as a measured one.
+
 Close relatives are the maternal mortality ratio, the life tables and the poverty rate.
 
 **Also known as:** child mortality, infant mortality, U5MR, child survival.
@@ -6359,6 +6365,8 @@ $$
 $$
 
 The figures are modelled estimates of the United Nations Maternal Mortality Estimation Inter-Agency Group (the World Health Organization, UNICEF, UNFPA, the World Bank Group and the United Nations Population Division), which adjusts for the underreporting and misclassification of maternal deaths in civil registration. They are revised with each round and the ratio of a country with few births moves strongly from year to year.
+
+A higher maternal mortality ratio means childbirth is more dangerous, which points to weak access to skilled care. Read the trend over several years rather than one year, above all for a country with few births.
 
 Close relatives are the under-five mortality rate, the life tables and the poverty rate.
 
@@ -6528,6 +6536,8 @@ $$
 $$
 
 The estimate comes from household surveys, which most countries run only every few years, so the years between them and the latest years are modelled and the figure is revised when a new survey arrives. The internet can be accessed from any device, so the measure includes mobile use.
+
+A higher share of internet users means more of the population can be reached online, with less room left for the number of users to grow. It counts any use in the last three months, so it does not say how good or affordable the connection is.
 
 Close relatives are the labour productivity, the education completion rate and the electricity access.
 
@@ -12308,7 +12318,7 @@ Every series comes from the official source:
 
 Rates are decimal fractions (0.0223 for 2.23%).
 
-The survey moves in steps as forecasters revise their view, so a move in the breakeven that the survey does not share points to the bond market's premia rather than to the forecasters' outlook.
+A higher survey inflation expectation means forecasters see faster price rises over the longer term. Compare it with the central bank's inflation target and with breakeven inflation: the survey moves in steps as forecasters revise, so a move in the breakeven that it does not share points to the bond market's premia rather than to the outlook.
 
 **Also known as:** survey-based inflation expectations, long-term inflation expectations, Consensus Economics inflation forecasts, Survey of Professional Forecasters.
 
@@ -12581,6 +12591,8 @@ $$
 $$
 
 Laubach and Williams found that the natural rate of the United States varied considerably over time and moved with the trend growth rate of output. It covers the United States only.
+
+A higher Laubach-Williams Natural Rate means a higher real short rate is needed before policy restrains the United States economy. Compare the real policy rate with it, and read the trend rather than one quarter, since each release re-estimates the past.
 
 The Holston-Laubach-Williams Natural Rate of Holston, Laubach and Williams (2017) applies the Laubach-Williams model to the United States, Canada and the euro area, with the trend growth entering one for one. Since 2023 it accounts for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator.
 

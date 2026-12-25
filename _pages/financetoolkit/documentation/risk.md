@@ -9823,6 +9823,8 @@ $$
 
 Where $$r_{j}$$ are the intraday log returns, the Realized Variance and Bipower Variation those of the day, alpha the significance level, $$\Phi$$ the standard normal distribution and $$\Phi_{\text{inv}}$$ its quantile, so the p-value is one-sided, and $$\mu_{q} = \mathbb{E}\left[\left\lvert Z\right\rvert^{4/3}\right]$$ of a standard normal Z. The tripower quarticity estimates the integrated quarticity, which sets the variance of the statistic.
 
+A Z Statistic above the quantile of the significance level, or a P Value below that level, is read as a jump within that day. A day that does not reach it may still hold a small jump hidden by a volatile day, and over many days some are flagged by chance, at about the significance level for days without a jump.
+
 **Also known as:** BNS jump test, Barndorff-Nielsen Shephard jump test, Huang-Tauchen test, ratio jump statistic.
 
 **References:**

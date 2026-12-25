@@ -4256,7 +4256,7 @@ $$
 
 At a strike of zero the price is Margrabe's exact value. Both approximations take $$F_{2} + K$$ as a lognormal price and lose accuracy as it approaches zero, but the Bjerksund-Stensland Approximation stays close to the exact value there, where the Kirk Approximation can overprice the put by several tenths.
 
-The spread value is the price of the right to the difference between the two prices above the strike, so a call rises with the first asset's forward price and falls with the second's. A higher correlation lowers the volatility of the spread and so the value of both the call and the put, the opposite of a single asset, where volatility raises value. Where the spread is near its intrinsic value with little time left, there is little volatility left to pay for.
+The spread value is the price of the right to the difference between the two prices above the strike, so a call rises with the first asset's forward price and falls with the second's. A higher correlation lowers the volatility of the spread and so the value of both the call and the put. Where the spread is near its intrinsic value with little time left, there is little volatility left to pay for.
 
 **Also known as:**
 
@@ -5437,6 +5437,8 @@ C(S, K, r, q) = P(K, S, q, r)
 $$
 
 Li (2010) found it more accurate than the earlier approximations he compared. It is slower than the closed forms as it solves the boundary at every point of the integral.
+
+Read a QD+ value against the European Black-Scholes value of the same option, as the difference is the early exercise premium it finds. Compare it with the QD Fixed Point value where precision matters: a gap between the two is the error of approximating the exercise boundary instead of solving it.
 
 The Barone-Adesi-Whaley Approximation (Barone-Adesi and Whaley, 1987) writes the early exercise premium as a power of the stock price, which solves the Black-Scholes equation once a term of the equation is left out. The premium is scaled so that the option value meets the exercise value at the critical stock price $$S^{*}$$, beyond which exercising is optimal.
 
@@ -7891,6 +7893,8 @@ $$
 $$
 
 Where a sets the overall level of the variance, b the slope of the wings, $$\rho$$ between -1 and 1 their asymmetry (a negative rho, the usual equity skew, makes the left wing steeper), m shifts the smile along the log-moneyness and $$\sigma$$ sets how rounded the smile is at its minimum. Each expiry is fitted on its own, which lets the smile follow the quotes closely, but a single slice can carry butterfly arbitrage and two slices can cross, which is calendar-spread arbitrage. The fit keeps the total variance non-negative through Gatheral's condition $$a + b \cdot \sigma \cdot \sqrt{1 - \rho^{2}} \geq 0$$.
+
+A more negative rho in an SVI slice means lower strikes carry more implied volatility relative to higher ones, and a higher b means both wings rise faster away from the forward. Compare the parameters across expiries with care, as a slice fitted to few quotes can trade one parameter for another, and check whether neighbouring slices cross.
 
 The Surface SVI Parametrization (SSVI) of Gatheral and Jacquier (2014) describes all expiries at once: every slice is an SVI smile whose shape depends only on the at-the-money total variance of its expiry, so three parameters fit the whole surface. Gatheral and Jacquier give conditions on those parameters under which the surface is free of static arbitrage.
 
