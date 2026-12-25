@@ -132,7 +132,7 @@ def charts() -> dict:
 
     # 4. Cash to GDP, 2005-06 to 2019-20 and to 2024-25
     pandemic = ("2020-21", "Pandemic")
-    note_withdrawn = ("2023-24", "2,000-rupee note withdrawn")
+    note_withdrawn = ("2023-24", "Note withdrawn")
     out["dmn-cash-gdp"] = {
         "type": "tabs",
         "title": "Cash held by the public in India against GDP",
