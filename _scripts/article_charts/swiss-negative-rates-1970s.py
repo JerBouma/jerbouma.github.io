@@ -29,12 +29,12 @@ GMD = "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
 BRAZIL_MARKERS = [
     ("2009-10-19", "2% tax"),
     ("2010-10-18", "6% on bonds"),
-    ("2011-12-01", "Off shares"),
+    ("2011-07-26", "Derivatives tax"),
     ("2013-06-04", "Off bonds"),
 ]
 BRAZIL_NOTE = [
     "A falling line is a rising real. A dollar bought 1.71 reais on 19 October 2009, when the tax of 2% on foreign money going into Brazilian shares and bonds began, and 1.53 on 26 July 2011, the strongest the real got.",
-    "The tax on bonds went to 4% on 4 October 2010 and to 6% on 18 October 2010. The tax on shares was dropped on 1 December 2011 and the one on bonds on 4 June 2013.",
+    "The tax on bonds went to 4% on 4 October 2010 and to 6% on 18 October 2010. A tax on the notional amount of currency derivatives followed on 26 July 2011. The tax on shares was dropped on 1 December 2011 and the one on bonds on 4 June 2013.",
 ]
 
 # The D-mark per dollar: the BIS shows Germany's rate before 1999 converted to euros
@@ -151,7 +151,7 @@ def charts() -> dict:
         "subtitle": "Francs per 100 D-marks, daily, 1976 to 1980, cross rate of the dollar rates",
         "note": [
             "The cross rate is the francs per dollar divided by the D-marks per dollar. The BIS shows the D-mark before 1999 converted to euros, so it is multiplied back by 1.95583.",
-            "On 1 October 1978 the Swiss National Bank said it would keep 100 D-marks well above 80 francs. A week before, on 26 September, they had cost 75.",
+            "On 1 October 1978 the Swiss National Bank said it would keep 100 D-marks well above 80 francs. Five days before, on 26 September, they had cost 75.",
         ],
         "source": BIS_FX,
     }

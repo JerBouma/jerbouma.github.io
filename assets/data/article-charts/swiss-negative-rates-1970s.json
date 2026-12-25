@@ -9565,7 +9565,7 @@
    "subtitle": "Francs per 100 D-marks, daily, 1976 to 1980, cross rate of the dollar rates",
    "note": [
     "The cross rate is the francs per dollar divided by the D-marks per dollar. The BIS shows the D-mark before 1999 converted to euros, so it is multiplied back by 1.95583.",
-    "On 1 October 1978 the Swiss National Bank said it would keep 100 D-marks well above 80 francs. A week before, on 26 September, they had cost 75."
+    "On 1 October 1978 the Swiss National Bank said it would keep 100 D-marks well above 80 francs. Five days before, on 26 September, they had cost 75."
    ],
    "source": "Bank for International Settlements, bilateral exchange rates"
   },
@@ -13178,8 +13178,8 @@
      "label": "6% on bonds"
     },
     {
-     "x": "2011-12-01",
-     "label": "Off shares"
+     "x": "2011-07-26",
+     "label": "Derivatives tax"
     },
     {
      "x": "2013-06-04",
@@ -13189,7 +13189,7 @@
    "subtitle": "Reais per dollar, daily, 2008 to 2014",
    "note": [
     "A falling line is a rising real. A dollar bought 1.71 reais on 19 October 2009, when the tax of 2% on foreign money going into Brazilian shares and bonds began, and 1.53 on 26 July 2011, the strongest the real got.",
-    "The tax on bonds went to 4% on 4 October 2010 and to 6% on 18 October 2010. The tax on shares was dropped on 1 December 2011 and the one on bonds on 4 June 2013."
+    "The tax on bonds went to 4% on 4 October 2010 and to 6% on 18 October 2010. A tax on the notional amount of currency derivatives followed on 26 July 2011. The tax on shares was dropped on 1 December 2011 and the one on bonds on 4 June 2013."
    ],
    "source": "Bank for International Settlements, bilateral exchange rates"
   }

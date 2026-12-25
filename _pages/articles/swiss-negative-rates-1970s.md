@@ -26,7 +26,7 @@ cover:
 
 On 4 July 1972 the Swiss government told its banks to stop paying interest on the francs that foreigners kept with them, and to charge a commission on any new money that foreigners brought in.[^chron] For foreigners, a new deposit in a Swiss bank now cost money to hold. It was a negative interest rate in all but name, about forty years before central banks in Europe and Japan made the term common.
 
-Why would a country charge savers for keeping their money in it? Because that money was pushing up the franc faster than Swiss exporters could live with, and the charge did not stop it. A dollar bought about 4.3 francs in 1970 and fewer than 1.5 in September 1978, even after the charge had reached 10% a quarter. What finally turned the franc was a promise by the Swiss National Bank (SNB) to print as many francs as it took to keep the D-mark above a set price. That matters because it is about the clearest test of whether a fee on foreign money can hold a currency down when the central bank's own policy points the other way. I follow it in the Bank for International Settlements' daily exchange rates and the Global Macro Database's consumer prices, 1965 to 1985.
+Why would a country charge savers for keeping their money in it? Because that money was pushing up the franc faster than Swiss exporters could live with, and the charge did not stop it. A dollar bought about 4.3 francs in 1970 and fewer than 1.5 in September 1978, with the charge in place for most of those years. What finally turned the franc was a promise by the Swiss National Bank (SNB) to buy foreign currency on a large scale, paid for with new francs, until the D-mark was back above a set price. That matters because it is about the clearest test of whether a fee on foreign money can hold a currency down when the central bank's own policy points the other way. I follow it in the Bank for International Settlements' daily exchange rates and the Global Macro Database's consumer prices, 1965 to 1985.
 
 ## A Fee on Foreign Money
 
@@ -39,24 +39,29 @@ The rules of 1972 were the defence of a country that still had a fixed exchange 
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1970-01-01", end_date="1980-12-31")
+economics = Economics(start_date="1970-01-01", end_date="2025-12-31")
 
+# daily, 1970 to 1980
 franc = economics.get_exchange_rates(countries=["Switzerland"], period="daily")
+franc = franc.loc["1970":"1980"]
+
+# monthly averages, 1970 to 2025
+franc_monthly = economics.get_exchange_rates(countries=["Switzerland"], period="monthly")
 ```
 {% endcapture %}
-{% include ft-chart.html id="snr-franc" src="/assets/data/article-charts.json" label="Swiss francs per US dollar, daily 1970 to 1980 and monthly 1970 to 2025" code=code_franc mcp="Using the BIS exchange rates, how many Swiss francs did a US dollar buy each day from 1970 to 1980, and what was the lowest point in 1978?" %}
+{% include ft-chart.html id="snr-franc" src="/assets/data/article-charts.json" label="Swiss francs per US dollar, daily 1970 to 1980 and monthly 1970 to 2025" code=code_franc mcp="Using the BIS exchange rates, how many Swiss francs did a US dollar buy each day from 1970 to 1980, what was the lowest point in 1978, and what was the monthly average in each month up to December 2025?" %}
 
 **A dollar bought about a third as many francs on 26 September 1978 as at the end of 1970.**
 
-Part of that is the dollar's own fall: American inflation ran far above Swiss inflation for most of the decade, so the franc had to rise to keep the two price levels in line. In 1978, however, the franc rose far faster than prices could explain, and a dollar lost about a quarter of its value in francs in nine months.[^rich] The franc never gave that strength back. In December 2025 a dollar bought 0.80 francs on average, less than a fifth of what it bought in 1970.
+Part of that is the dollar's own fall: from 1974 American inflation ran above Swiss inflation, and from 1976 far above it, so the franc had to rise to keep the two price levels in line. In 1978, however, the franc rose far faster than prices could explain, and a dollar lost about a quarter of its value in francs in nine months.[^rich] The dollar recovered in the early 1980s, but in December 2025 it bought 0.80 francs on average, less than a fifth of what it bought in 1970.
 
 ## The Charge Grew and the Franc Kept Rising
 
 The charge changed shape several times. The rules of 1972 were dropped in October 1974 and replaced a month later by a new decree against the inflow of foreign money. In January 1975 the ban on interest was extended to all francs held by foreigners and the charge on new deposits was raised. In February 1978 the amount a foreigner could add before paying the charge was cut, and by 1979 the charge stood at 10% a quarter.[^chron] On paper, a foreigner who parked new money in a Swiss bank lost a tenth of it every three months.
 
-It hardly showed in the exchange rate. Georg Rich of the SNB looked back on these years in 2001 and wrote that the restrictions on foreign money "appeared to have little effect on the exchange rate so long as the SNB was determined to stick to its monetary targets."[^rich] From 1975 the SNB had set itself a target for the growth of the money supply, and it kept to it. As long as francs stayed scarce, a fee on one way of holding them did not change the bet that they would be worth more next year. My reading is that much of the money also came in through routes the charge did not cover, such as forward contracts and Swiss shares and bonds, which later rules tried to close. The sources say the measures had little effect, not exactly why.
+It hardly showed in the exchange rate. Georg Rich of the SNB looked back on these years in 2001 and wrote that the restrictions on foreign money "appeared to have little effect on the exchange rate so long as the SNB was determined to stick to its monetary targets."[^rich] From 1975 the SNB had set itself a target for the growth of the money supply, and it largely held to it. As long as francs stayed scarce, a fee on one way of holding them did not change the bet that they would be worth more next year.
 
-The strong franc did bring Swiss prices down. Inflation is the rise in the average level of consumer prices over a year:
+The strong franc did bring Swiss inflation down. Inflation is the rise in the average level of consumer prices over a year:
 
 {% capture code_inflation %}
 ```python
@@ -72,7 +77,7 @@ inflation = economics.get_inflation_rate(countries=["Switzerland", "United State
 
 **Swiss inflation fell from almost 10% in 1974 to 1% in 1978.**
 
-Imports became cheaper in francs, and the tight money supply did the rest. By 1978 the problem had turned around. With the franc still rising, Swiss watches, machines and hotel rooms were getting dearer for the rest of the world, and the SNB could no longer rule out a recession with falling prices. Interest rates were already close to zero, so cutting them was not much of an option.[^rich]
+Imports became cheaper in francs, and the tight money supply did the rest. By 1978 the problem had turned around. With the franc still rising, Swiss watches and machines were getting dearer for the rest of the world, and the SNB could no longer rule out a recession with falling prices. Interest rates were already close to zero, so cutting them was not much of an option.[^rich]
 
 ## A Floor Under the D-Mark Worked Where the Charge Had Not
 
@@ -95,15 +100,15 @@ mark = rates["Switzerland"] / (rates["Germany"] * 1.95583) * 100
 
 **In late September 1978, 100 D-marks cost about 75 francs. The SNB promised to keep them well above 80.**
 
-On 1 October 1978 the SNB set an exchange-rate target for the first time since the franc had floated.[^chron] It would buy foreign currency until 100 marks cost well above 80 francs, and for the time being it gave up its money target.[^rich] Where the charge had asked foreigners to stay away, the promise told them the SNB would create whatever francs they wanted at that price. The franc turned within days, and the mark did not fall below 80 francs again in these years.
+On 1 October 1978 the SNB set an exchange-rate target for the first time since the franc had floated.[^chron] It would buy foreign currency until 100 marks cost well above 80 francs, and for the time being it gave up its money target.[^rich] Where the charge had asked foreigners to stay away, the promise told them the SNB would supply the francs they wanted at that price. The franc turned within days, and the mark did not fall below 80 francs again in these years.
 
 Defending the floor meant buying foreign money on a large scale, and the Swiss money supply jumped. Short-term rates between banks fell to zero and even a little below in early 1979, this time without any rule behind it.[^rich] The charge on foreign money was no longer needed. It was cut to 2.5% a quarter in November 1979, suspended the same month and abolished in August 1980.[^chron]
 
-The cost showed up later. The francs created in 1978 were hard to take back, and by 1981 Swiss inflation was back at 6.5%. In Rich's words, the SNB "was successful in defusing the exchange rate problems," but "it could not prevent a resurgence of inflation."[^rich]
+The francs created in 1978 were hard to take back, and by 1981 Swiss inflation was back at 6.5%. In Rich's words, the SNB "was successful in defusing the exchange rate problems," but "it could not prevent a resurgence of inflation."[^rich]
 
 ## Then and Now: Brazil Taxed Foreign Money in 2009
 
-The same fight came back three decades later in Brazil. After the crisis of 2008, low interest rates in the United States and Europe sent money looking for yield in emerging markets, and Brazil, with its high interest rates, drew a large share. Its finance minister, Guido Mantega, coined the term "currency wars" for it. From 19 October 2009 Brazil charged a tax of 2% on foreign money going into its shares and bonds, and in October 2010 it raised the tax on bonds to 6%:[^cg]
+The same fight came back three decades later in Brazil. After the crisis of 2008, low interest rates in the United States and Europe sent money looking for yield in emerging markets, and Brazil, with its high interest rates, drew a large share. Its finance minister, Guido Mantega, coined the term "currency wars" for it. From 19 October 2009 Brazil charged a tax of 2% on foreign money going into its shares and bonds, and in October 2010 it raised the tax on bonds to 6%. On 26 July 2011 it added a tax on bets on the real through currency derivatives:[^cg]
 
 {% capture code_brazil %}
 ```python
@@ -117,15 +122,15 @@ real = economics.get_exchange_rates(countries=["Brazil"], period="daily")
 {% endcapture %}
 {% include ft-chart.html id="snr-brazil" src="/assets/data/article-charts.json" label="Brazilian reais per US dollar, daily, 2008 to 2014" code=code_brazil mcp="Using the BIS exchange rates, how many Brazilian reais did a US dollar buy each day from 2008 to 2014, and when was the real strongest?" %}
 
-**The real kept rising for almost two years after the tax began, to 1.53 per dollar in July 2011.**
+**Almost two years after the first tax, a dollar bought 1.53 reais in July 2011, against 1.71 when the tax began.**
 
-Marcos Chamon and Márcio Garcia studied the dozen measures Brazil took and found that they opened a gap between prices in Brazil and abroad but did little to the exchange rate: even taken as lasting, together they weakened the real by only about 5%.[^cg] The real turned in the second half of 2011, when the euro crisis pulled money out of emerging markets and Brazil's central bank started to cut its rate. Brazil dropped the tax on shares in December 2011 and the one on bonds in June 2013, by then because the real was falling too fast.
+Marcos Chamon and Márcio Garcia studied Brazil's measures and found that those taken from late 2009 to the middle of 2011 opened a gap between prices in Brazil and abroad, but did not change the exchange rate in a way they could measure. The real did weaken strongly after the tax on derivatives, and the authors give part of that to an interest rate cut that markets had not expected.[^cg] The euro crisis pulled money out of emerging markets in the same months. Brazil dropped the tax on shares in December 2011 and the one on bonds in June 2013, by then because the real was falling too fast.
 
-Switzerland went back to charging for francs in 2015, this time through the policy rate itself. From January the SNB charged 0.75% a year on the deposits banks held with it above an exemption, after it gave up its floor under the euro ([the franc's 2015 unpegging](/articles/swiss-franc-unpeg-2015)).[^snb15] In Brazil, as in Switzerland in the 1970s, the fee changed who paid to hold the currency. The exchange rate turned only when interest rates or the supply of money changed. For a similar case, I would watch the central bank's foreign reserves and money supply before the size of the fee.
+Switzerland went back to charging for francs in 2015, this time through the policy rate itself. From January the SNB charged 0.75% a year on the deposits banks held with it above an exemption, after it gave up its floor under the euro ([the franc's 2015 unpegging](/articles/swiss-franc-unpeg-2015)).[^snb15] In both countries a fee on foreign money did little while the rest of policy kept the currency attractive. In Switzerland the turn came with the promise to supply francs, and in Brazil with a tax on currency bets together with a surprise cut in interest rates. For a similar case, I would watch the central bank's foreign reserves and money supply before the size of the fee.
 
 [^chron]: [Swiss National Bank, Monetary and currency chronicle (Geld- und währungspolitische Chronik)](https://www.snb.ch/en/the-snb/organisation/history/geld-und-waehrungspolitische-chronik){:target="_blank"}
 [^rich]: [Georg Rich, Monetary Policy Under Low Interest Rates: The Experience of Switzerland in the late 1970s, Swiss National Bank, 11 April 2001](https://www.snb.ch/en/mmr/speeches/id/ref_20010411_ri){:target="_blank"}
-[^cg]: [Marcos Chamon and Márcio Garcia, Capital Controls in Brazil: Effective?, Journal of International Money and Finance, 2016 (working paper version)](https://www.econ.puc-rio.br/mgarcia/Artigos/Chamon_Garcia_CapitalControls.pdf){:target="_blank"}
+[^cg]: [Marcos Chamon and Márcio Garcia, Capital Controls in Brazil: Effective?, Journal of International Money and Finance, 2016](https://econpapers.repec.org/RePEc:eee:jimfin:v:61:y:2016:i:c:p:163-187){:target="_blank"}
 [^snb15]: [Swiss National Bank, Swiss National Bank discontinues minimum exchange rate and lowers interest rate to -0.75%, 15 January 2015](https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115){:target="_blank"}
 
 ### Data and method
@@ -134,9 +139,9 @@ Switzerland went back to charging for francs in 2015, this time through the poli
 
 **How the series is built:** the exchange rates are francs (or reais) per dollar as reported to the BIS, with the monthly series the average of each month. Before 1999 the BIS shows the D-mark converted to euros at the fixed rate of 1.95583 marks per euro. Inflation is the change in the yearly average of consumer prices.
 
-**What I did to it:** I computed the francs per 100 D-marks as the francs per dollar divided by the D-marks per dollar, after converting the BIS series back to marks. The dates of the Swiss measures come from the SNB's chronicle and those of Brazil's tax from Chamon and Garcia's table of measures. The long franc series ends in December 2025.
+**What I did to it:** I computed the francs per 100 D-marks as the francs per dollar divided by the D-marks per dollar, after converting the BIS series back to marks. The dates of the Swiss measures come from the SNB's chronicle and those of Brazil's taxes from Chamon and Garcia's table of measures. The long franc series ends in December 2025.
 
-**Limits:** the charge applied to the growth of foreigners' franc deposits above an allowance, and its rate and allowance changed several times, so no single number describes it. The exchange rate shows what happened while the rules were in force, not what would have happened without them. Why the charge had so little effect is my reading of the timing and of the sources cited, not something the data proves.
+**Limits:** the charge applied to the growth of foreigners' franc deposits above an allowance, and its rate and allowance changed several times, so no single number describes it. I left out the rates of 1972 and 1974, for which I found no primary source. The exchange rate shows what happened while the rules were in force, not what would have happened without them, and the reasons for the small effect come from the sources cited, not from the data.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
