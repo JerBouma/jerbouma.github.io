@@ -1,0 +1,863 @@
+{
+ "charts": {
+  "jdl-prices": {
+   "type": "tabs",
+   "title": "Consumer prices in Japan",
+   "subtitle": "Consumer price level, yearly, 1936 = 100, on a log scale, 1936 to 1956 and 1936 to 2025",
+   "note": [
+    "On a log scale equal steps are equal percentage changes, so a tenfold rise from 100 to 1,000 takes as much room as one from 1,000 to 10,000.",
+    "For the war and occupation years the index is a historical reconstruction, and in those years official prices and black-market prices differed widely, so read it for its size and not to the decimal. Consumer prices were about 100 times their 1944 level in 1949, rose 3.2% in 2025, and in 2025 were about nine times their level of 1949."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Consumer prices in Japan",
+     "x": [
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945",
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956"
+     ],
+     "series": [
+      {
+       "name": "Consumer prices",
+       "data": [
+        100.0,
+        107.7,
+        118.1,
+        132.0,
+        153.5,
+        155.6,
+        159.9,
+        169.5,
+        229.4,
+        2467.4,
+        4705.5,
+        10086.3,
+        18450.7,
+        24351.8,
+        22705.5,
+        26739.4,
+        28089.1,
+        29868.7,
+        31915.3,
+        31559.3,
+        31648.4
+       ]
+      }
+     ],
+     "format": "number",
+     "log": true,
+     "markers": [
+      {
+       "x": "1945",
+       "label": "Surrender"
+      },
+      {
+       "x": "1949",
+       "label": "Dodge Line"
+      }
+     ],
+     "label": "1936 to 1956"
+    },
+    {
+     "type": "line",
+     "title": "Consumer prices in Japan",
+     "x": [
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945",
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956",
+      "1957",
+      "1958",
+      "1959",
+      "1960",
+      "1961",
+      "1962",
+      "1963",
+      "1964",
+      "1965",
+      "1966",
+      "1967",
+      "1968",
+      "1969",
+      "1970",
+      "1971",
+      "1972",
+      "1973",
+      "1974",
+      "1975",
+      "1976",
+      "1977",
+      "1978",
+      "1979",
+      "1980",
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Consumer prices",
+       "data": [
+        100.0,
+        107.7,
+        118.1,
+        132.0,
+        153.5,
+        155.6,
+        159.9,
+        169.5,
+        229.4,
+        2467.4,
+        4705.5,
+        10086.3,
+        18450.7,
+        24351.8,
+        22705.5,
+        26739.4,
+        28089.1,
+        29868.7,
+        31915.3,
+        31559.3,
+        31648.4,
+        32582.7,
+        32434.3,
+        32790.2,
+        33991.5,
+        35845.4,
+        38262.7,
+        41184.4,
+        42711.9,
+        45559.3,
+        47828.4,
+        49741.6,
+        52440.7,
+        55199.2,
+        59364.4,
+        63174.0,
+        66268.4,
+        73959.5,
+        91040.9,
+        101790.4,
+        111341.6,
+        120374.2,
+        125436.0,
+        130158.0,
+        140299.4,
+        147167.8,
+        151192.1,
+        154036.0,
+        157523.9,
+        160761.2,
+        161727.1,
+        161906.0,
+        162979.1,
+        166717.3,
+        171814.9,
+        177449.2,
+        180525.6,
+        182797.0,
+        184049.2,
+        183852.4,
+        184102.8,
+        187232.8,
+        188484.9,
+        187841.1,
+        186571.0,
+        185229.6,
+        183548.2,
+        183065.3,
+        183029.6,
+        182582.5,
+        182975.9,
+        183065.3,
+        185605.3,
+        183101.1,
+        181813.4,
+        181294.5,
+        181205.3,
+        181813.4,
+        186857.3,
+        188323.9,
+        188109.2,
+        189003.6,
+        190828.1,
+        191775.9,
+        191740.1,
+        191275.1,
+        196068.5,
+        202454.0,
+        208016.6,
+        214652.4
+       ]
+      }
+     ],
+     "format": "number",
+     "log": true,
+     "markers": [
+      {
+       "x": "1949",
+       "label": "Dodge Line"
+      }
+     ],
+     "label": "1936 to 2025"
+    }
+   ]
+  },
+  "jdl-money": {
+   "type": "bar",
+   "title": "Base money and consumer prices in Japan",
+   "x": [
+    "1947",
+    "1948",
+    "1949",
+    "1950",
+    "1951",
+    "1952",
+    "1953",
+    "1954",
+    "1955"
+   ],
+   "series": [
+    {
+     "name": "Base money (M0)",
+     "data": [
+      1.3286,
+      0.6154,
+      0.0033,
+      0.1885,
+      0.1994,
+      0.1382,
+      0.1077,
+      -0.0092,
+      0.0903
+     ]
+    },
+    {
+     "name": "Consumer prices",
+     "data": [
+      1.1435,
+      0.8293,
+      0.3198,
+      -0.0676,
+      0.1777,
+      0.0505,
+      0.0634,
+      0.0685,
+      -0.0112
+     ]
+    }
+   ],
+   "format": "percent",
+   "markers": [
+    {
+     "x": "1949",
+     "label": "Dodge Line"
+    }
+   ],
+   "subtitle": "Change on the year before, 1947 to 1955",
+   "note": [
+    "Base money (M0) is the money the central bank creates: the banknotes in circulation and the deposits banks hold with it. In 1947 and 1948 the Reconstruction Finance Bank raised most of its money by selling bonds to the Bank of Japan.",
+    "Base money grew 62% in 1948 and hardly at all in 1949. Prices fell 7% in 1950 and rose 18% in 1951, the first full year of the Korean War."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+  },
+  "jdl-yen": {
+   "type": "tabs",
+   "title": "Yen per US dollar",
+   "subtitle": "Average of the year, on a log scale, 1940 to 1956 and 1940 to 2025",
+   "note": [
+    "Before April 1949 Japan had no single exchange rate: exports and imports were in effect settled at a different rate for each product, and the yearly figures for 1945 to 1948 are an official rate of the time. The rate of 360 yen per dollar held from 25 April 1949 until August 1971.",
+    "The database gives 361.1 for 1950 to 1952 and 360 from 1953, a difference in how the yearly figure was recorded. In 2025 a dollar cost about 150 yen on average."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Yen per US dollar",
+     "x": [
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945",
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956"
+     ],
+     "series": [
+      {
+       "name": "Yen per dollar",
+       "data": [
+        4.27,
+        4.27,
+        4.29,
+        4.29,
+        4.29,
+        6.9,
+        14.99,
+        44.05,
+        160.0,
+        330.0,
+        361.1,
+        361.1,
+        361.1,
+        360.0,
+        360.0,
+        360.0,
+        360.0
+       ]
+      }
+     ],
+     "format": "number",
+     "log": true,
+     "markers": [
+      {
+       "x": "1945",
+       "label": "Surrender"
+      },
+      {
+       "x": "1949",
+       "label": "Dodge Line"
+      }
+     ],
+     "label": "1940 to 1956"
+    },
+    {
+     "type": "line",
+     "title": "Yen per US dollar",
+     "x": [
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945",
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956",
+      "1957",
+      "1958",
+      "1959",
+      "1960",
+      "1961",
+      "1962",
+      "1963",
+      "1964",
+      "1965",
+      "1966",
+      "1967",
+      "1968",
+      "1969",
+      "1970",
+      "1971",
+      "1972",
+      "1973",
+      "1974",
+      "1975",
+      "1976",
+      "1977",
+      "1978",
+      "1979",
+      "1980",
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Yen per dollar",
+       "data": [
+        4.27,
+        4.27,
+        4.29,
+        4.29,
+        4.29,
+        6.9,
+        14.99,
+        44.05,
+        160.0,
+        330.0,
+        361.1,
+        361.1,
+        361.1,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        357.62,
+        358.07,
+        347.79,
+        303.12,
+        271.31,
+        291.84,
+        296.6,
+        296.15,
+        268.27,
+        210.26,
+        218.95,
+        226.23,
+        220.51,
+        249.19,
+        237.48,
+        237.54,
+        238.26,
+        168.28,
+        144.6,
+        128.22,
+        138.01,
+        144.66,
+        134.51,
+        126.6,
+        111.06,
+        102.15,
+        94.15,
+        108.77,
+        120.88,
+        130.78,
+        113.77,
+        107.75,
+        121.41,
+        125.14,
+        115.93,
+        108.16,
+        110.18,
+        116.31,
+        117.77,
+        103.44,
+        93.54,
+        87.71,
+        79.7,
+        79.75,
+        97.62,
+        105.82,
+        121.08,
+        108.65,
+        112.19,
+        110.47,
+        108.98,
+        106.74,
+        109.87,
+        131.55,
+        140.59,
+        151.43,
+        149.66
+       ]
+      }
+     ],
+     "format": "number",
+     "log": true,
+     "markers": [
+      {
+       "x": "1949",
+       "label": "360 yen"
+      },
+      {
+       "x": "1971",
+       "label": "End of 360"
+      }
+     ],
+     "label": "1940 to 2025"
+    }
+   ]
+  },
+  "jdl-output": {
+   "type": "tabs",
+   "title": "Real GDP per person in Japan",
+   "subtitle": "Real GDP per person, 1936 = 100, 1935 to 1960, and its change per year, 1946 to 1960",
+   "note": [
+    "In 1946 real GDP per person was about half its level of 1941, the highest before the war's end. It passed that level again in 1956.",
+    "Yearly figures can't show the slowdown within 1949 and early 1950, when firms cut jobs and many small firms went bankrupt. For the year as a whole output per person still grew about 3% in 1949."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Real GDP per person in Japan",
+     "x": [
+      "1935",
+      "1936",
+      "1937",
+      "1938",
+      "1939",
+      "1940",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1945",
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956",
+      "1957",
+      "1958",
+      "1959",
+      "1960"
+     ],
+     "series": [
+      {
+       "name": "Real GDP per person, 1936 = 100",
+       "data": [
+        94.3,
+        100.0,
+        104.1,
+        110.5,
+        128.3,
+        131.0,
+        131.1,
+        128.6,
+        128.5,
+        120.7,
+        92.0,
+        63.4,
+        68.9,
+        79.2,
+        81.3,
+        90.3,
+        101.0,
+        110.1,
+        114.8,
+        120.5,
+        130.2,
+        137.1,
+        146.2,
+        154.4,
+        166.4,
+        184.0
+       ]
+      }
+     ],
+     "format": "number",
+     "markers": [
+      {
+       "x": "1945",
+       "label": "Surrender"
+      },
+      {
+       "x": "1949",
+       "label": "Dodge Line"
+      }
+     ],
+     "label": "Level"
+    },
+    {
+     "type": "bar",
+     "title": "Real GDP per person in Japan, change per year",
+     "x": [
+      "1946",
+      "1947",
+      "1948",
+      "1949",
+      "1950",
+      "1951",
+      "1952",
+      "1953",
+      "1954",
+      "1955",
+      "1956",
+      "1957",
+      "1958",
+      "1959",
+      "1960"
+     ],
+     "series": [
+      {
+       "name": "Real GDP per person",
+       "data": [
+        -0.3115,
+        0.0869,
+        0.1503,
+        0.0263,
+        0.1103,
+        0.1186,
+        0.0899,
+        0.0432,
+        0.0493,
+        0.0804,
+        0.0533,
+        0.0663,
+        0.0559,
+        0.0774,
+        0.1062
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "1949",
+       "label": "Dodge Line"
+      }
+     ],
+     "label": "Change per year"
+    }
+   ]
+  },
+  "jdl-then-now": {
+   "type": "tabs",
+   "title": "Inflation in Japan after 1949 and in Israel after 1985",
+   "subtitle": "Change in consumer prices per year, and the consumer price level with the year of the plan = 100 on a log scale, from two years before to four years after the year of each plan",
+   "note": [
+    "Year 0 is the year of each plan: 1949 for Japan, when the Dodge Line was announced in March, and 1985 for Israel, when the Economic Stabilization Plan began on 1 July. A plan in the middle of the year shows only partly in that year's figure.",
+    "Inflation in Israel was about 370% in 1984 and about 20% in 1987. In Japan it was about 80% in 1948 and prices fell 7% in 1950."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "bar",
+     "title": "Inflation in Japan and Israel by years from the plan",
+     "x": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "series": [
+      {
+       "name": "Japan, plan of 1949",
+       "data": [
+        1.1435,
+        0.8293,
+        0.3198,
+        -0.0676,
+        0.1777,
+        0.0505,
+        0.0634
+       ]
+      },
+      {
+       "name": "Israel, plan of 1985",
+       "data": [
+        1.4595,
+        3.7322,
+        3.0716,
+        0.4764,
+        0.1908,
+        0.1638,
+        0.2032
+       ]
+      }
+     ],
+     "format": "percent",
+     "xname": "Years from the plan",
+     "markers": [
+      {
+       "x": "0",
+       "label": "Plan"
+      }
+     ],
+     "label": "Inflation per year"
+    },
+    {
+     "type": "line",
+     "title": "Consumer prices in Japan and Israel by years from the plan",
+     "x": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "series": [
+      {
+       "name": "Japan, plan of 1949",
+       "data": [
+        41.4,
+        75.8,
+        100.0,
+        93.2,
+        109.8,
+        115.3,
+        122.7
+       ]
+      },
+      {
+       "name": "Israel, plan of 1985",
+       "data": [
+        5.2,
+        24.7,
+        100.0,
+        148.1,
+        177.5,
+        206.4,
+        248.2
+       ]
+      }
+     ],
+     "format": "number",
+     "log": true,
+     "xname": "Years from the plan",
+     "markers": [
+      {
+       "x": "0",
+       "label": "Plan"
+      }
+     ],
+     "label": "Price level"
+    }
+   ]
+  }
+ }
+}
