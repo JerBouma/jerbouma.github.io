@@ -4,7 +4,7 @@ Writes assets/data/article-charts/mortgage-rate-spread.json and nothing else. Ev
 Finance Toolkit's Economics module: Freddie Mac's weekly 30-year fixed mortgage rate (Primary Mortgage Market
 Survey, from April 1971), the OECD's monthly US long-term interest rate (the 10-year Treasury yield, monthly
 average), the ICE BofA MOVE index of Treasury option volatility (from 2002, needs a FinancialModelingPrep key), and
-through FixedIncome the Federal Reserve Board's fitted Treasury curve for the 5-year yield.
+through FixedIncome the Federal Reserve Board's fitted Treasury curve for the daily 5-year yield.
 
 The spread is the monthly average of the weekly mortgage rate minus the monthly average 10-year yield. The swing
 of the 10-year yield in a year is the standard deviation of its twelve monthly changes, in basis points.
@@ -186,9 +186,15 @@ def charts():
 
     # 3. sensitivity: the spread over the 5-year yield, closer to how long a mortgage lasts
     fixedincome = FixedIncome(start_date="1971-01-01", end_date="2025-12-31")
-    curve = fixedincome.get_federal_reserve_yield_curve(maturity_years=[5], period="monthly")
-    curve.index = pd.PeriodIndex(curve.index.astype(str), freq="M")
-    five = (frame["Mortgage"] - curve["5Y"]).reindex(frame.index)
+    curve = fixedincome.get_federal_reserve_yield_curve(maturity_years=[5], period="daily")
+    five_year = curve["5Y"].groupby(curve.index.asfreq("M")).mean()
+    five = (frame["Mortgage"] - five_year).reindex(frame.index)
+    above_five = (five > 0.02).astype(int)
+    runs_five = (above_five.diff() != 0).cumsum()
+    numbers["longest_runs_above_2_five"] = sorted(
+        ((str(g.index[0]), str(g.index[-1]), len(g)) for _, g in five.groupby(runs_five) if above_five.loc[g.index[0]] == 1),
+        key=lambda r: -r[2],
+    )[:2]
     numbers["five_average"] = five.mean()
     numbers["five_2022_2025_above_average"] = five.loc["2022-01":].mean() - five.mean()
     numbers["ten_2022_2025_above_average"] = spread.loc["2022-01":].mean() - average
@@ -206,7 +212,7 @@ def charts():
         ],
         "format": "percent",
         "note": [
-            "The 5-year yield is the zero-coupon yield of the Federal Reserve Board's fitted Treasury curve (Gürkaynak, Sack and Wright), as a monthly average. The 10-year yield is the OECD's monthly average of the constant-maturity yield.",
+            "The 5-year yield is the zero-coupon yield of the Federal Reserve Board's fitted Treasury curve (Gürkaynak, Sack and Wright), averaged per month from daily values. The 10-year yield is the OECD's monthly average of the constant-maturity yield.",
             "Freddie Mac moved its survey from a poll of lenders to the rates in loan applications on 17 November 2022. The spread over the 10-year was already 2.9 percentage points in October 2022, before the change.",
         ],
         "source": "Freddie Mac, Primary Mortgage Market Survey, via FRED; OECD, Main Economic Indicators; Federal Reserve Board, Treasury yield curve (Gürkaynak, Sack and Wright); data to 31 December 2025",
