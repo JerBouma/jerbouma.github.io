@@ -25,7 +25,7 @@ The Models module takes the financial statements of a company and works out what
 ## get_factor_analysis
 Factor analysis (predictive power) of the models.
 
-Factor analysis tests whether a model score says anything about future returns: whether the tickers that score high on a model, such as the Piotroski F-Score or the Altman Z-Score, go on to return more than those that score low. Its central measure is the information coefficient (IC), the Spearman rank correlation in each period between the model scores of the tickers at the end of the period and their returns over the following horizon. An IC of 1 means the score ranked the later returns perfectly, -1 that it ranked them in reverse and 0 that it said nothing about them.
+Factor analysis tests whether a model score says anything about future returns: whether the tickers that score high on a model, such as the Piotroski F-Score or the Altman Z-Score, go on to return more than those that score low. Its central measure is the information coefficient (IC), the Spearman rank correlation in each period between the model scores of the tickers at the end of the period and their returns over the following horizon.
 
 The IC matters because it measures skill in Grinold and Kahn's fundamental law of active management, IR ≈ IC × √breadth: a small but consistent IC across many tickers and periods gives a high information ratio.
 
@@ -60,6 +60,8 @@ $$
 $$
 
 Where $$w_{i,t}$$ is the weight of the factor portfolio and $$R_{F,t}$$ its return, regressed on the return $$R_{U,t} = \bar{R}_{t}$$ of the equally weighted tickers for its alpha and beta, and the $$\text{Demeaned Return}_{i,t}$$ is $$R_{i,t} - \bar{R}_{t}$$. The Per Period Return turns a mean return over h periods into one period and the Per Period Standard Error divides its standard error by $$\sqrt{h}$$. The standard error of a quantile is the standard deviation of its return over the T periods divided by $$\sqrt{T}$$.
+
+An IC of 1 means the score ranked the later returns perfectly, -1 that it ranked them in reverse and 0 that it said nothing about them, so a mean IC above zero says the score ranks the returns in the right direction. Read the mean IC with its t-statistic, since a mean IC with a small t-statistic over the periods is not evidence of skill. The top minus bottom spread and the alpha of the factor portfolio show the return the score would have earned before costs, the turnover shows the costs that trading it would have raised, and the rank autocorrelation shows how slowly the ranks change.
 
 **References:**
 
@@ -591,6 +593,8 @@ Every version of the score combines the liquidity, the accumulated and the curre
 
 Share buybacks charged to retained earnings and accumulated losses both lower the retained earnings term, so a company that returns most of its earnings scores lower without being closer to distress, which is why the score is best read as a trend and next to its equity term. None of the versions is meant for banks or insurers, whose working capital and sales do not have the meaning the models were estimated on.
 
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
+
 The Altman Z-Score is the original model of Altman (1968), estimated on listed US manufacturers. It measures the equity cushion at the market value of the shares, so a falling share price lowers the score before the accounts show any distress.
 
 The formula for the Altman Z-Score starts from five ratios: $$X_{1}$$ the working capital, $$X_{2}$$ the retained earnings and $$X_{3}$$ the earnings before interest and taxes (EBIT), each over the total assets, $$X_{4}$$ the market value of the equity over the total liabilities and $$X_{5}$$ the sales over the total assets:
@@ -986,6 +990,8 @@ A score of 0 is a bankruptcy probability of 0.5, the point from which the model 
 
 The probability is only as good as the sample it was fitted on, which had its own bankruptcy rate, industries and decade, so it is a ranking more than a calibrated chance of failure today. The leverage term takes the book liabilities, so a company with negative equity after large buybacks, as some profitable companies have, shows a liabilities to assets ratio above one and a high probability without being close to failure. Since IFRS 16 and ASC 842 put lease liabilities on the balance sheet, airlines, retailers and other lease-heavy companies carry more liabilities than the companies of the sample did, which raises their score. Banks and insurers, whose liabilities are their business, fall outside it.
 
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
+
 **Also known as:** Zmijewski Score, ZFC score.
 
 **References:**
@@ -1093,6 +1099,8 @@ Springate (1978) classifies a company with a score below 0.862 as failing and on
 
 The sales to total assets term rewards asset turnover, so a retailer or distributor that turns its assets quickly scores higher than a utility or a property company with the same profitability and liquidity, without being safer. Banks and insurers have no working capital in the sense of the model and fall outside it. Since IFRS 16 and ASC 842 brought leases onto the balance sheet, the right-of-use assets raise the total assets and the current lease liabilities lower the working capital, so lease-heavy companies score lower than the companies it was estimated on without being closer to failure.
 
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
+
 **Also known as:** Springate Score, S-Score.
 
 **References:**
@@ -1192,6 +1200,8 @@ Where Working Capital is the Total Current Assets minus the Total Current Liabil
 Grover (2003) treats a score of -0.02 or lower as the profile of a company headed for bankruptcy, and the higher the score, the further the company is from that profile. Of the three terms the operating return on assets carries by far the largest weight, so the score mostly measures how much operating profit the assets earn, with liquidity second. The weight on the return on assets is small and negative, so at the same operating profit a higher net income lowers the score slightly, and the net income hardly moves it at all: interest, taxes and one-off items below the operating line leave the score almost unchanged. The score is best compared with the company's own history and with peers in the same industry, and next to the Altman Z-Score and the Springate Score, which weigh similar ratios.
 
 The score misleads where the balance sheet differs from that of a manufacturer. Banks and insurers have no meaningful working capital, and companies that collect cash before they deliver, such as retailers and subscription businesses, run a negative working capital without any distress. Since IFRS 16 and ASC 842 brought leases onto the balance sheet, the right-of-use assets raise the total assets and the current lease liabilities lower the working capital of lease-heavy companies, both of which lower the score compared with the companies it was estimated on. The score uses no market data, so it reacts only when the accounts are published, and it says nothing about how close a company is to its debt maturities or covenants.
+
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
 
 **Also known as:** Grover Score, Grover G-Score.
 
@@ -1434,6 +1444,8 @@ Where $$X_{1}$$ is the Profit Before Tax to Current Liabilities, $$X_{2}$$ the C
 A score below zero puts a company in the at risk region, with a financial profile like that of companies that failed, and the more negative the score, the more it resembles them; a score above zero is a solvent profile (Agarwal and Taffler, 2007). Profitability carries about half of the discriminating power, so a loss year pulls the score down sharply. Read it as a trend and against peers, and next to the Altman Z-Score, which answers the same question for US companies.
 
 A negative score is a warning, not a forecast of failure. Agarwal and Taffler (2007) find that most companies that failed had a negative score in their last accounts, yet many more companies have a negative score than fail, so the chance that a given company at risk fails within the year stays small. The model was estimated on industrial companies only, with separate models for retailers and service companies, so it is not meant for banks and insurers and is less reliable for retailers, software or service companies. A company with little inventory and current liabilities that are customer prepayments, such as a subscription business, shows a low or negative no-credit interval without being short of cash. Since IFRS 16 put lease liabilities on the balance sheet, lease-heavy companies carry more current liabilities than the companies of the sample did, which lowers $$X_{1}$$ and raises $$X_{3}$$, and both lower the score.
+
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
 
 **Also known as:** Taffler Z-Score, UK z-score.
 
@@ -2199,6 +2211,10 @@ nothing about the rating the company would get if it borrowed.
 - A coverage ratio below the lowest bound of the table gets the worst rating.
 - The market capitalization is compared with five billion in the reporting
 currency; for companies that do not report in US dollars, pass the firm type.
+- The Pre-tax Cost of Debt is in the currency of the risk free rate, the Toolkit's
+one rate for every ticker: a company that reports in another currency is said in
+a warning, and gets the cost of debt in its own currency from a Toolkit with the
+risk free rate of that currency, such as the euro area spot rates of the ECB.
 - The Total of a basket has no share price; its market capitalization is the sum
 of those of its companies, and is missing when one of them has none.
 
@@ -2236,6 +2252,105 @@ Which returns:
 | T    | Default Spread          | 0.0089   | 0.19    | 0.0089  | 0.0111   | 0.0089  |
 | T    | Risk Free Rate          | 0.0144   | 0.0296  | 0.0397  | 0.0421   | 0.0429  |
 | T    | Pre-tax Cost of Debt    | 0.0233   | 0.2196  | 0.0486  | 0.0532   | 0.0518  |
+
+---
+
+## get_cash_runway
+Calculate the cash runway of a company: how many months its cash lasts when its operations keep using as much cash as they did.
+
+A company whose operations use more cash than they bring in, such as a young software company or a biotechnology company without a product on the market, lives off the cash it raised before. The cash runway divides that cash by the amount used per month, and so says how much time there is until new funding or a lower use of cash is needed.
+
+The formula for the Cash Runway is as follows:
+
+$$
+\text{Monthly Cash Burn} = -\frac{\text{Operating Cash Flow}}{\text{Months}}
+$$
+
+$$
+\text{Cash Runway} = \frac{\text{Cash and Short Term Investments}}{\text{Monthly Cash Burn}}
+$$
+
+Where Operating Cash Flow is that of the cash flow statement over one period, a year by default (the trailing four quarters on quarterly data), Months the number of months in that period and Cash and Short Term Investments the balance at the end of it. With the capital expenditure included, the Free Cash Flow takes the place of the Operating Cash Flow.
+
+A negative Monthly Cash Burn means that the operations brought in cash. There is then no runway to measure and the Cash Runway is NaN.
+
+The Australian Securities Exchange (ASX) has companies that it admitted under its "commitments test", mostly ones with a developing business, publish this measure every quarter, in quarters instead of months: the cash and unused finance facilities over the net cash used in operating activities in the latest quarter, or "N/A" when the operations brought in cash. Below two quarters they have to explain how they will continue. A burn over one quarter of quarterly data follows that window. Two differences remain: the short term investments, which can be sold within a year, are included here, and unused facilities are not, as the statements do not hold them.
+
+The runway carries the past forward and is not a forecast. It does not know of a funding round after the balance sheet date, of debt that falls due or of a plan to spend more or less, and one large receipt or payment can move it a lot, more so over a single quarter.
+
+**Also known as:** runway, months of cash, estimated quarters of funding.
+
+**References:**
+
+- paper | ASX (2020). Listing Rules Appendix 4C, "Quarterly cash flow report for entities subject to Listing Rule 4.7B", version of 17 July 2020, item 8.5, as filed by for example CurveBeam AI ([https://announcements.asx.com.au/asxpdf/20241031/pdf/069v698jlh88vm.pdf](https://announcements.asx.com.au/asxpdf/20241031/pdf/069v698jlh88vm.pdf){:target="_blank"}).
+- paper | ASX (2021). Guidance Note 23, "Quarterly Reports", section 7 ([https://www.asx.com.au/content/dam/asx/rules-guidance-notes-waivers/asx-listing-rules/guidance-notes/gn23-quarterly-reporting.pdf](https://www.asx.com.au/content/dam/asx/rules-guidance-notes-waivers/asx-listing-rules/guidance-notes/gn23-quarterly-reporting.pdf){:target="_blank"}).
+
+**Args:**
+
+- <u>include_capital_expenditure (bool, optional):</u> Whether the cash burn includes the capital expenditure, so
+that it is the negative of the Free Cash Flow. Defaults to False, the operations only.
+- <u>rounding (int, optional):</u> The number of decimals to round the results to. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the values. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>trailing (int &#124; None, optional):</u> The number of periods the cash burn is averaged over. The window
+counts calendar periods, so a period without a report makes it NaN. Defaults to None, which
+is 4 on quarterly data (a trailing twelve months) and single years on yearly data. Use 1 on
+quarterly data for the burn of the latest quarter only.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker the Cash and Short Term Investments, the Monthly Cash Burn and the Cash
+Runway in months.
+
+**Notes:**
+
+- Rivian in the example below shows what the capital expenditure can add: with
+the capital expenditure included, its runway in 2025 is 29.3 months instead of 93.7.
+- A balance of 0 is read as not reported: the Cash and Short Term Investments and the Cash Runway are NaN,
+with a warning naming the ticker, and not a runway of 0 months.
+- When the statements are converted to another currency, the balance is converted at the rate at the end of
+the period and the cash flow at the average rate, which moves the runway a little.
+- Related measure: the defensive interval ratio (`Toolkit.ratios.get_defensive_interval_ratio`) sets the
+liquid assets, receivables included, against all cash expenses as if no revenue came in, so it also has a
+value for a company that uses no cash.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["BYND", "RIVN"],
+    start_date="2022-01-01",
+    end_date="2025-12-31",
+    enforce_source="YahooFinance",
+)
+
+toolkit.models.get_cash_runway()
+```
+
+Which returns:
+
+|      |                                 |        2022 |        2023 |        2024 |        2025 |
+|:-----|:--------------------------------|------------:|------------:|------------:|------------:|
+| BYND | Cash and Short Term Investments | 3.09922e+08 | 1.90505e+08 | 1.31913e+08 | 2.0389e+08  |
+| BYND | Monthly Cash Burn               | 2.6687e+07  | 8.98542e+06 | 8.23442e+06 | 1.20776e+07 |
+| BYND | Cash Runway                     |     11.6132 |     21.2016 |     16.0197 |     16.8817 |
+| RIVN | Cash and Short Term Investments | 1.1568e+10  | 9.368e+09   | 7.7e+09     | 6.082e+09   |
+| RIVN | Monthly Cash Burn               | 4.21e+08    | 4.055e+08   | 1.43e+08    | 6.49167e+07 |
+| RIVN | Cash Runway                     |     27.4774 |     23.1023 |     53.8462 |     93.6893 |
 
 ---
 
@@ -2467,6 +2582,8 @@ The balance sheet is split into operating and financial items:
 - Common equity: the Total Shareholder Equity minus the preferred stock.
 - Operating: everything else, so the net operating assets are the net financial obligations plus the common equity (the operating assets minus the operating liabilities and the minority interest).
 
+A positive leverage effect means the borrowing added to the return on common equity, which holds only while the RNOA stays above the net borrowing cost. A negative FLEV, from net financial assets, makes the leverage effect a drag whenever the RNOA is above that cost, that is, whenever those assets earn less than the operations. The margin and turnover split shows which part of the RNOA moved: the margin shows what the operations keep from each unit of revenue, and the turnover how much revenue each unit of net operating assets generates.
+
 **Also known as:** Nissim-Penman decomposition, ROCE decomposition, advanced DuPont analysis.
 
 **References:**
@@ -2573,8 +2690,6 @@ The Return Decomposition splits the share price return over a window into the gr
 
 The return decomposition separates the two sources of a share's price return over a window: the growth of its Earnings per Share and the change of the multiple investors pay for those earnings, the Price-to-Earnings ratio. Adding the dividends paid over the window gives the total return.
 
-It shows whether a share rose because the company earned more or because investors paid more for the same earnings, e.g. a share whose earnings beat expectations but whose price fell because its multiple contracted.
-
 Since the share price equals the Earnings per Share times the P/E ratio, the price relative over a window is the product of the earnings relative and the multiple relative, which is the earnings and valuation split of equity returns used in return attribution (e.g. Bogle, "Common Sense on Mutual Funds").
 
 The formula for the return decomposition is as follows:
@@ -2612,6 +2727,8 @@ The formula for the logarithmic form is as follows:
 $$
 \ln\left(1 + \text{Total Return}\right) = \ln\left(1 + \text{EPS Growth}\right) + \ln\left(1 + \text{PE Change}\right) + \ln\left(1 + \frac{\text{Window Dividends}}{\text{Price}}\right)
 $$
+
+A share can rise because the company earned more or because investors paid more for the same earnings: a share whose earnings beat expectations but whose price fell because its multiple contracted is the case the split is for. Read the EPS growth and the P/E change together, since the price return is their product and a large gain in one can be cancelled by a fall in the other. The dividend return is added on top, so the total return can be positive when the price return is slightly negative.
 
 **Also known as:** earnings and multiple decomposition, P/E expansion and contraction, multiple expansion, return attribution by earnings growth and re-rating.
 
@@ -3118,6 +3235,214 @@ Which returns:
 
 ---
 
+## get_sales_efficiency
+Calculate the sales efficiency of a listed company: the magic number and the payback period of its selling and marketing expenses.
+
+The magic number is the revenue a company adds, as an amount per year, for every unit it spent on selling and marketing in the period before. The payback period turns it around and takes the cost of delivering that revenue into account: the number of months the gross profit on the added revenue needs to earn the spending back. Together they answer whether a company that spends heavily to grow gets the growth it pays for, which the selling and marketing to revenue ratio does not show.
+
+Both come from the analysis of software companies. O'Driscoll (2010) describes the magic number with subscription revenue and chose it because it needs nothing but reported figures, so it can be compared between listed companies. A subscription starts to show in the revenue after it is sold, which is why the spending is that of the period before.
+
+These are proxies for listed companies. They use the total reported revenue, not the annual recurring revenue or the revenue of new customers, which the financial statements do not hold. The revenue added is therefore net of churn and includes expansion, price increases, one-off sales, acquisitions and currency effects, and the gross margin is that of the whole company, services included. The payback period is not the customer acquisition cost payback a company reports itself, which uses the recurring revenue of new customers and is usually shorter.
+
+The formula for the Sales Efficiency is as follows:
+
+$$
+\text{New Revenue} = (\text{Revenue} - \text{Revenue}_{t-1}) \cdot \text{Periods per Year}
+$$
+
+$$
+\text{Gross Margin} = \frac{\text{Revenue} - \text{Cost of Goods Sold}}{\text{Revenue}}
+$$
+
+$$
+\text{Magic Number} = \frac{\text{New Revenue}}{\text{Selling and Marketing Expenses}_{t-1}}
+$$
+
+$$
+\text{Payback Period} = \frac{12 \cdot \text{Selling and Marketing Expenses}_{t-1}}{\text{New Revenue} \cdot \text{Gross Margin}}
+$$
+
+Where Revenue, Cost of Goods Sold and Selling and Marketing Expenses are those of the income statement over one period, a year by default (the trailing four quarters on quarterly data), (t-1) is the period before, without overlap, and Periods per Year is 1 for a year and 4 for a quarter. The Payback Period is in months.
+
+O'Driscoll (2010) reads a magic number above 1 as a compelling investment and one below 0.5 as a business model that does not work yet. These are rules of thumb of a venture capital investor for subscription companies, not estimated thresholds. Outside such companies, where revenue does not recur and depends less on selling and marketing, neither measure has a basis.
+
+The published magic number compares two consecutive quarters, which a window of one period gives on quarterly data. It reacts sooner, but four times the change of one quarter also repeats the season: a company with a strong fourth quarter looks efficient in that quarter and wasteful in the next. The default compares whole years, which leaves the season out and, at the end of a fiscal year, equals the figure on yearly data. Published benchmarks are mostly on the quarterly form, with the spending of one quarter before and not that of one year before, so compare those with the figures over a single quarter.
+
+**Also known as:** SaaS magic number, sales and marketing efficiency, CAC payback, customer acquisition cost payback, S&M payback.
+
+**References:**
+
+- paper | O'Driscoll, R. (2010). "Magic Number Math." Scale Venture Partners ([https://www.scalevp.com/blog/magic-number-math](https://www.scalevp.com/blog/magic-number-math){:target="_blank"}).
+- paper | Ball, J. "Clouded Judgement", which publishes the gross margin adjusted payback of listed software companies on the quarterly change of revenue ([https://cloudedjudgement.substack.com](https://cloudedjudgement.substack.com){:target="_blank"}).
+
+**Args:**
+
+- <u>rounding (int, optional):</u> The number of decimals to round the results to. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the values. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>trailing (int &#124; None, optional):</u> The number of periods to sum the revenue and expenses over,
+each sum compared with the one of as many periods before it. The window counts calendar
+periods, so a period without a report makes it NaN. Defaults to None, which is 4 on
+quarterly data (a trailing twelve months against the twelve months before) and single
+years on yearly data. Use 1 on quarterly data for the change between two quarters.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker the Gross Margin as a decimal, the Magic Number and the Payback
+Period in months.
+
+**Notes:**
+
+- Not every company reports Selling and Marketing Expenses separately from General and
+Administrative Expenses. The data then gives 0, which is read as not reported: both measures are
+NaN, with a warning naming the ticker.
+- The Magic Number is negative when the revenue shrinks. The Payback Period is NaN when the revenue
+does not grow or the Gross Margin is not positive, as the expenses are then never earned back, and
+it becomes very long when the revenue hardly grows.
+- The first value needs two windows of data: two years, or eight quarters on quarterly data unless
+`trailing` is shorter.
+- Related measures: the selling and marketing to revenue ratio
+(`Toolkit.ratios.get_selling_and_marketing_ratio`) and the Rule of 40
+(`Toolkit.models.get_rule_of_40`).
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["CRM", "DDOG", "HUBS"],
+    start_date="2022-01-01",
+    end_date="2025-12-31",
+    enforce_source="YahooFinance",
+)
+
+toolkit.models.get_sales_efficiency()
+```
+
+Which returns:
+
+|      |                |   2022 |    2023 |    2024 |    2025 |
+|:-----|:---------------|-------:|--------:|--------:|--------:|
+| CRM  | Gross Margin   | 0.7334 |   0.755 |  0.7719 |         |
+| CRM  | Magic Number   |        |  0.2591 |  0.2535 |         |
+| CRM  | Payback Period |        | 61.3384 |  61.333 |         |
+| DDOG | Gross Margin   |  0.793 |  0.8074 |  0.8079 |  0.7996 |
+| DDOG | Magic Number   |        |  0.9151 |  0.9124 |  0.9819 |
+| DDOG | Payback Period |        | 16.2405 | 16.2781 | 15.2856 |
+| HUBS | Gross Margin   | 0.8221 |  0.8441 |  0.8503 |  0.8376 |
+| HUBS | Magic Number   |        |  0.4957 |   0.428 |  0.4133 |
+| HUBS | Payback Period |        | 28.6773 | 32.9746 | 34.6654 |
+
+---
+
+## get_calculated_billings
+Calculate the calculated billings of a company, its revenue plus the change in its deferred revenue: an estimate of what it invoiced its customers.
+
+A company that is paid in advance, such as for a yearly subscription, invoices the full amount at once but recognizes it as revenue over the time it delivers. Until then the amount is deferred revenue, a liability on the balance sheet. The revenue of a period therefore mostly reflects contracts sold earlier, while the billings also hold what was invoiced now for later periods. So they can show that sales speed up or slow down before the revenue does.
+
+The formula for the Calculated Billings is as follows:
+
+$$
+\text{Calculated Billings} = \text{Revenue} + \text{Deferred Revenue} - \text{Deferred Revenue}_{t-1}
+$$
+
+Where Revenue is that of the income statement over one period, a year by default (the trailing four quarters on quarterly data), Deferred Revenue is the current and the non-current deferred revenue of the balance sheet at the end of that period and (t-1) is the end of the period before, so the start of this one.
+
+Billings above the revenue mean that the deferred revenue grew: more was invoiced than recognized. Billings below it mean that the deferred revenue shrank: part of the revenue was drawn from earlier invoices without new ones to replace them. Their growth rates can be shown next to each other.
+
+The measure is not part of US GAAP or IFRS and companies define it differently. Smartsheet (2024) uses the formula above, while others also deduct the change in unbilled receivables or leave out the deferred revenue that came with an acquisition, neither of which the statements here hold. So the result can differ from the billings a company publishes. It also moves with the timing and the length of the invoices: a customer that goes from paying per year to paying per month lowers the billings without buying less.
+
+**Also known as:** billings, implied billings.
+
+**References:**
+
+- paper | Smartsheet Inc. (2024). Annual report on Form 10-K for the fiscal year ended January 31, 2024, "Calculated billings" ([https://www.sec.gov/Archives/edgar/data/1366561/000136656124000062/smar-20240131.htm](https://www.sec.gov/Archives/edgar/data/1366561/000136656124000062/smar-20240131.htm){:target="_blank"}).
+
+**Args:**
+
+- <u>rounding (int, optional):</u> The number of decimals to round the results to. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the values. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1. Use 4 on
+quarterly data for the growth over a year.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>trailing (int &#124; None, optional):</u> The number of periods the billings cover: the revenue is summed
+over them and the deferred revenue compared with that of as many periods before. The window
+counts calendar periods, so a period without a report makes it NaN. Defaults to None, which
+is 4 on quarterly data (a trailing twelve months) and single years on yearly data. Use 1 on
+quarterly data for the billings of each quarter, which follow the season of the renewals.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker the Revenue, the Deferred Revenue at the end of the period (current and
+non-current) and the Calculated Billings.
+
+**Notes:**
+
+- Without any deferred revenue the data gives 0, which is read as not reported: the Deferred Revenue and
+the Calculated Billings are NaN, with a warning naming the ticker, and not equal to the revenue.
+- Only a total of 0 is read as not reported. When a company states its current deferred revenue in some
+periods only, next to a non-current part in all of them, the billings of the first period with both include
+the whole current part.
+- Deferred revenue that a company only states within its other liabilities is not in the data. For
+Apple, for example, only the current part is.
+- When the statements are converted to another currency, the balances are converted at the rate at the end
+of the period and the revenue at the average rate, so the billings then include the effect of
+the exchange rate on the deferred revenue.
+- Related measures: the deferred revenue ratio (`Toolkit.ratios.get_deferred_revenue_ratio`) and the sales
+efficiency (`Toolkit.models.get_sales_efficiency`).
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "MSFT"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2023-12-31",
+)
+
+toolkit.models.get_calculated_billings()
+```
+
+Which returns:
+
+|      |                     |        2021 |        2022 |        2023 |
+|:-----|:--------------------|------------:|------------:|------------:|
+| AAPL | Revenue             | 3.65817e+11 | 3.94328e+11 | 3.83285e+11 |
+| AAPL | Deferred Revenue    |   7.612e+09 |   7.912e+09 |   8.061e+09 |
+| AAPL | Calculated Billings | 3.66786e+11 | 3.94628e+11 | 3.83434e+11 |
+| MSFT | Revenue             | 1.68088e+11 |  1.9827e+11 | 2.11915e+11 |
+| MSFT | Deferred Revenue    |  4.4141e+10 |  4.8408e+10 |  5.3813e+10 |
+| MSFT | Calculated Billings | 1.73049e+11 | 2.02537e+11 |  2.1732e+11 |
+
+---
+
 ## get_piotroski_score
 Calculate the Piotroski Score, a comprehensive financial assessment tool that helps investors and analysts evaluate a company's financial health and fundamental strength.
 
@@ -3169,7 +3494,7 @@ $$
 $$
 
 $$
-\text{Number of Shares Criteria} = 1 \quad \text{if } \text{Common Stock Issued} = 0
+\text{Number of Shares Criteria} = 1 \quad \text{if } \text{Common Stock Issued} \leq 0
 $$
 
 $$
@@ -3262,6 +3587,8 @@ The Beneish M-Score separates companies that manipulated their earnings from tho
 Each of those signals is an index that compares a ratio with its value a year earlier, so an index of 1 means no change, and a probit model weighs the indices into one score: the higher the score, the more the company looks like the manipulators.
 
 Fast-growing companies are flagged more often because sales growth itself raises the score, and the model was estimated without financial companies and is not suited to banks and insurers, so a score above the threshold is a prompt to read the accounts, not a finding.
+
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
 
 The Eight-Variable Beneish M-Score is the model of Beneish (1999), which weighs eight indices: the five of the five-variable model and the indices of the overhead costs, the leverage and the total accruals.
 
@@ -3485,6 +3812,8 @@ A rank of 1 is the most attractive company of the group on both counts together;
 
 The return on capital leaves out goodwill and other intangible assets, so a company that grew through acquisitions shows a high return on the tangible capital without having earned it on what it paid, and a company whose capital is in brands, software or research, expensed under IAS 38 rather than capitalized, shows a return far above that of a manufacturer. A company with little or negative capital, such as one whose suppliers fund its working capital, has no meaningful return on capital and gets none. The EBIT of a single year can be lifted by a cyclical peak or by one-off items, which makes a cyclical company look cheapest just before its profits fall. Banks and insurers have no operating income or working capital in this sense, which is why Greenblatt leaves them out.
 
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
+
 **Also known as:** Greenblatt formula, earnings yield and return on capital ranking.
 
 **References:**
@@ -3565,6 +3894,8 @@ Each signal is 1 when the company does better than the median of its peers, the 
 - Accounting conservatism: research and development (G6), capital expenditure (G7) and advertising (G8, selling and marketing expenses) relative to assets above the median, as these investments depress current earnings.
 
 As in the paper, the return on assets, the cash flow return on assets and the three intensities are scaled by the total assets at the start of the year, and the variances are taken over the past five years with at least three available.
+
+A higher G-Score means more of the eight signals are met, which Mohanram (2005) built to separate winners from losers among low book-to-market (growth) stocks. Each signal is relative to the median of the tickers given, so the score changes when the group does, and two scores are comparable only within the same group and period.
 
 **Also known as:** G-Score, growth stock score.
 
@@ -3791,6 +4122,8 @@ Montier found that companies scoring 5 or 6 underperformed the market markedly, 
 
 Each sign has an innocent explanation. A fast-growing company raises its receivables, inventory and assets as a matter of course, and an acquisition adds them in one step, so growth companies collect signs without any manipulation. A longer useful life under IAS 16, or a large share of assets under construction, which are not depreciated until they are in use, lowers the depreciation rate, and a company whose sales are seasonal or that changed its fiscal year end shows jumps in the days ratios. The signs are binary, so a tiny increase counts as much as a large one, and the score of a single year moves a lot; a score that stays high for several years says more. Banks and insurers have no inventory or working capital in this sense, and the score is not meant for them.
 
+A warning names the banks, insurers, brokers and lenders among the tickers: those whose company profile puts them in such an industry, or that report no cost of goods sold in most periods.
+
 **Also known as:** C-Score, cooking the books score.
 
 **References:**
@@ -3866,7 +4199,7 @@ The Quality Score follows the Quality Minus Junk (QMJ) score of Asness, Frazzini
 
 The Quality Score rates how high the quality of a company is against the other tickers, following the Quality Minus Junk (QMJ) score of Asness, Frazzini and Pedersen (2019). A company is of high quality when it is profitable, growing, safe and pays out to its shareholders.
 
-Every measure is ranked across the tickers given in each period and turned into a z-score, each of the four components is the z-score of the average of its measures, and the Quality Score is the z-score of their sum. A positive score is a higher quality than the average of the tickers given.
+Every measure is ranked across the tickers given in each period and turned into a z-score, each of the four components is the z-score of the average of its measures, and the Quality Score is the z-score of their sum.
 
 A higher value of a measure is a higher quality, so the measures marked "low" enter with a minus sign. Profitability takes the Gross Profits to Assets (Novy-Marx 2013), Return on Equity, Return on Assets, Cash Flow to Assets, Gross Margin and Low Accruals. Growth takes the change in Gross Profits to Assets, Return on Equity, Return on Assets, Cash Flow to Assets and Gross Margin over the growth years. Safety takes a low Beta (of the period's returns against the benchmark), low leverage, a low Ohlson O-Score, a high Altman Z-Score and low earnings volatility (the standard deviation of the Return on Equity over the growth years). Payout takes the low equity issuance, the low debt issuance and the net payout ratio.
 
@@ -3905,6 +4238,8 @@ $$
 $$
 
 Where Diluted Shares(t-1) are those of a year earlier and Z is the rank z-score across the tickers.
+
+A positive Quality Score means the company is of higher quality than the average of the tickers given, and a negative one lower. The score is relative to the group, so the same company moves when the other tickers change. The four components show where the quality comes from: a company high on profitability but low on payout scores differently from one high on safety, so read the components beside the total. Compare scores only for the same tickers and period.
 
 **Also known as:** QMJ, Quality Minus Junk, quality factor, quality composite.
 
@@ -3988,7 +4323,7 @@ The Value Score ranks how cheap each company is against the others on six valuat
 
 The Value Score rates how cheap a company is against the other tickers on six valuation yields at once, the value counterpart of the Quality Score. A single multiple can mislead (a loss makes the earnings yield useless, a large debt load flatters the price-to-sales ratio), so composites of several yields pick value more reliably: O'Shaughnessy's Value Composite Two combines these six, and Asness, Moskowitz and Pedersen (2013) find a value premium across markets and asset classes.
 
-Every yield is ranked across the tickers given in each period and turned into a z-score, and the Value Score is the z-score of their average. A higher yield is cheaper, so a positive score is cheaper than the average of the tickers given.
+Every yield is ranked across the tickers given in each period and turned into a z-score, and the Value Score is the z-score of their average.
 
 The formula for the yields is as follows:
 
@@ -4015,6 +4350,8 @@ $$
 $$
 \text{Shareholder Yield} = \frac{\left\lvert \text{Dividends Paid}\right\rvert + \left\lvert \text{Common Stock Purchased}\right\rvert - \left\lvert \text{Common Stock Issued}\right\rvert}{\text{Market Capitalization}}
 $$
+
+A higher Value Score means the company is cheaper than the average of the tickers given on its yields, so a positive score is cheaper than the group and a negative one dearer. The score is relative to the group and the period, so the same company can move in rank when the others change, and a negative yield, from a loss or a net share issue, counts as expensive on that measure. Compare scores within the same group rather than across different universes.
 
 **Also known as:** value composite, VC2, cheapness score, value factor score.
 
@@ -4390,6 +4727,8 @@ $$
 
 Where Recent EPS is the average EPS of the last 3 years and Past EPS that of the 3 years ending ten years earlier, (t-j) is j years earlier, and the minimum runs over the past 10 years ($$j = 0$$ to 9) for the earnings stability and the past 20 years ($$j = 0$$ to 19) for the dividend record. Every criterion is 1 when the condition of its line holds and 0 when not; Criteria Met adds the criteria that could be evaluated, and Criteria Evaluated is their number.
 
+A higher Criteria Met means the stock passes more of Graham's tests, with seven the most. It is read against Criteria Evaluated, because a company with less data is tested on fewer criteria and its count is not comparable with a full one. Graham meant the criteria as a minimum, so a 0 in one of the seven columns names the test a company failed.
+
 **Also known as:** Graham defensive investor criteria, Graham screen, Graham's seven criteria, defensive stock selection.
 
 **References:**
@@ -4475,7 +4814,9 @@ $$
 
 Where $$\Delta$$ is the change over the year.
 
-The balance sheet version is Sloan's (1996). The cash flow version, earnings minus free cash flow, takes the accruals from the cash flow statement instead: Hribar and Collins (2002) showed that balance sheet changes misstate accruals when a company acquires, divests or discontinues operations (their own measure is earnings before extraordinary items minus cash flow from operations), and subtracting the investing cash flow as well counts the investment in long-term operating assets as an accrual, as the broad accruals of Richardson, Sloan, Soliman and Tuna (2005) do. Values near zero or negative are a sign of high earnings quality.
+The balance sheet version is Sloan's (1996). The cash flow version, earnings minus free cash flow, takes the accruals from the cash flow statement instead: Hribar and Collins (2002) showed that balance sheet changes misstate accruals when a company acquires, divests or discontinues operations (their own measure is earnings before extraordinary items minus cash flow from operations), and subtracting the investing cash flow as well counts the investment in long-term operating assets as an accrual, as the broad accruals of Richardson, Sloan, Soliman and Tuna (2005) do.
+
+A higher accruals ratio means more of the earnings are not backed by cash, and Sloan links high accruals to lower future returns, so values near zero or negative are a sign of high earnings quality. The two versions count different things: Hribar and Collins (2002) show that balance sheet changes misstate accruals when a company acquires or divests, which the cash flow version avoids, so where they disagree the cash flow version is the better guide.
 
 **Also known as:** Sloan ratio, accrual ratio.
 
@@ -4739,6 +5080,8 @@ $$
 
 Where COA are the Current Operating Assets, COL the Current Operating Liabilities, NCOA the Non-Current Operating Assets, NCOL the Non-Current Operating Liabilities, FINL the Financial Liabilities and Delta the change over the year. Every change is over the average of the total assets at the start and the end of the year. The total accruals are the change in the common equity other than the cash, the change of Total Assets - Total Liabilities - Preferred Stock - Cash, with the short term investments counted as financial assets.
 
+Each component shows how much of the total accruals comes from that part of the balance sheet, scaled by the average total assets, so the components add up to the total. Richardson et al. (2005) study how persistent each part is in earnings, so the parts are worth reading one by one rather than only through their total. A negative component offsets accruals from the other parts, and the total is the figure to compare with the balance sheet accruals ratio.
+
 **Also known as:** Richardson accruals, total accruals, change in net operating assets, change in working capital, change in net financial assets, balance sheet accruals.
 
 **References:**
@@ -4940,6 +5283,8 @@ $$
 
 Where the first digit d runs from 1 to 9, the maximum runs over d, the Mean Absolute Deviation is the FSD Score, and N is the number of items. The Critical Value is the Kolmogorov-Smirnov statistic above which the digits depart from Benford's law at the 5% level.
 
+A higher Mean Absolute Deviation means the first digits of the company's items depart further from Benford's law, which Amiram, Bozanic and Rouen link to restatements and lower earnings quality. A Kolmogorov-Smirnov statistic above its critical value means the digits depart from the law at the 5% level, and the critical value shrinks as the number of items grows, so a company with many items is flagged for smaller departures. A departure is a reason to look at the statements, not evidence of misstatement.
+
 **Also known as:** Benford's law, first digit test, FSD score, financial statement divergence, digit analysis.
 
 **References:**
@@ -5033,6 +5378,8 @@ $$
 $$
 
 Where EPS(t-k) is the EPS a year earlier, so the streak counts the consecutive periods up to t with a rise, up to 8. The means run over the window of years up to t, so the consistency runs from -1 (every change a decline) to 1 (every change an increase).
+
+A higher earnings consistency means the changes in EPS over the window were more often rises on balance: 1 when every change is an increase, -1 when every change is a decline, and values near zero where rises and falls offset each other. The streak is capped at 8 periods and resets to zero at the first period without a rise, so a long run reads as 8. Read the two together, since the streak looks only at the latest run of rises while the consistency looks at the whole window.
 
 **Also known as:** earnings streak, number of earnings increases, earnings consistency, consecutive earnings increases.
 
@@ -5128,6 +5475,8 @@ $$
 $$
 \text{Enterprise Value} = \text{Market Capitalization} + \text{Total Debt} + \text{Preferred Equity} + \text{Minority Interest} - \text{Cash and Cash Equivalents} - \text{Short Term Investments}
 $$
+
+A higher enterprise value than market capitalization means the company carries more debt, preferred equity and minority interest than the cash and marketable securities it holds, so the value of its operations is above the value of its shares. A lower one means net cash. Compare enterprise value with market capitalization to see how much debt, preferred equity and minority interest add to the price of the company, since an enterprise value multiple counts those claims as well. The value can turn negative when the cash and investments exceed the market value of the shares plus the debt, preferred equity and minority interest.
 
 **Also known as:** EV breakdown, enterprise value components, EV bridge.
 
@@ -5330,8 +5679,6 @@ The corporate tax rate (Tc) is the percentage of a company's profits that is pai
 
 The market value of equity (E) is the total value of the company's outstanding shares of common stock, the current stock price times the number of shares outstanding. The market value of debt (D) is the total value of the company's outstanding debt obligations, such as bonds and loans, at the current market price of the debt instruments. The total market value of capital (V) is their sum ($$V = E + D$$), the total value of the company's financing through equity and debt.
 
-The WACC is the discount rate for the free cash flow to the firm and the hurdle rate for new investments, so analysts usually build it from forward-looking inputs: a long-term government bond yield, an equity risk premium of a few percent, a beta measured over several years and the yield on the company's debt. Small changes matter: in a DCF with 2.5% perpetual growth, moving the WACC from 8% to 9% lowers the terminal value by about 15%.
-
 Most debt is not traded, so by default the book value of the debt stands in for its market value and the Cost of Debt is the Interest Expense over the Total Debt. With the value of the debt set to its market value, the debt is instead valued as Damodaran (2012, chapter 8) does: as one coupon bond, with the interest expense as its coupon, the book debt as its face value and the average maturity of the debt as its life (five years unless set otherwise), discounted at the pre-tax cost of debt of the company's synthetic rating. Debt taken on when rates were lower is then worth less than its book value, and the Cost of Debt is the rate the company would pay today:
 
 $$
@@ -5341,6 +5688,8 @@ $$
 $$
 \text{Cost of Debt} = k_{d} = \text{Risk Free Rate} + \text{Default Spread of the synthetic rating}
 $$
+
+A higher WACC means investors require more to fund the company, so its future cash flows are worth less today. It is read as the hurdle rate for new investments and the discount rate for the free cash flow to the firm: compare it with the Return on Invested Capital, as a return above the WACC creates value and a return below it destroys value (Damodaran, 2012). Analysts usually build it from forward-looking inputs: a long-term government bond yield, an equity risk premium, a beta measured over several years and the yield on the company's debt. Small changes matter: in a DCF with 2.5% perpetual growth, moving the WACC from 8% to 9% lowers the terminal value by about 15%, so test a range.
 
 **Also known as:** WACC, blended cost of capital, discount rate.
 
@@ -5482,6 +5831,8 @@ $$
 $$
 \text{WACC} = \frac{\text{Equity}}{\text{Value}} \cdot \text{Cost of Equity} + \frac{\text{Debt}}{\text{Value}} \cdot \text{Pre Tax Cost of Debt} \cdot (1 - \text{Effective Tax Rate})
 $$
+
+The optimal debt ratio is the one with the lowest WACC in the table, and it is a target only if the business and its rating would really carry that debt. The table stops at 90% debt, so a lowest WACC at either end is the edge of the table and not an optimum. The WACC falls as debt replaces equity while the interest is covered, and rises once the rating falls and the cost of debt and the beta climb, so read the rows on either side of the minimum together. The beta and the cost of equity at each ratio show what the leverage costs, which is what stops the WACC from falling without limit.
 
 **Also known as:** optimal debt ratio, target capital structure, WACC-minimizing leverage.
 
@@ -5644,6 +5995,8 @@ $$
 
 It needs five years of estimates, so it is the model most often without a rate.
 
+A higher Claus-Thomas rate means the price is lower relative to the book value and the abnormal earnings forecast, so the market requires a higher return on the same forecast. The growth in perpetuity is set at the 10-year risk-free rate less three percentage points, which stands in for inflation, so a change in the risk-free rate moves the growth of the perpetuity as well as the discount rate. Read it with the Average Implied Cost of Capital rather than alone.
+
 The Ohlson-Juettner-Nauroth Model of Ohlson and Juettner-Nauroth (2005) values a share by its expected earnings and their abnormal growth, without book values: the growth from the first to the second forecast year decays towards a perpetual growth rate. Gode and Mohanram (2003) derived the closed form for the cost of equity used here.
 
 The formula for the Ohlson-Juettner-Nauroth Model starts from the short-term growth $$g_{2}$$ of the consensus EPS estimates from the first year $$\text{EPS}_{1}$$ to the second $$\text{EPS}_{2}$$, and the perpetual growth g, the expected inflation, which Gode and Mohanram set at the risk free rate less three percentage points:
@@ -5687,6 +6040,8 @@ r_{\text{Average}} = \operatorname{mean}\left(r_{\text{Easton}}, r_{\text{GLS}},
 $$
 
 A model without a rate for a period, because an estimate is missing or no rate solves its equation, is left out of the mean, so the averages of different periods can rest on different models.
+
+A higher average means the five models together require a higher return for the share's price and forecasts. Averages are comparable across companies or periods only when the same models are in them, which the models left out for lack of a rate does not guarantee. Where one model sits far from the others, its assumptions about the years after the forecast are usually the cause, not the market.
 
 **Also known as:**
 
@@ -5931,7 +6286,7 @@ Which returns:
 ## get_equity_duration
 Calculate the implied equity duration of Dechow, Sloan and Soliman (2004): the weighted average time, in years, at which the shareholders receive the cash flows that make up the market value of the shares.
 
-The implied equity duration of Dechow, Sloan and Soliman (2004) is the weighted average time, in years, at which the shareholders receive the cash flows that make up the market value of the shares. Like a bond's duration, it measures how sensitive the value of the shares is to the discount rate. Growth companies, whose value lies in cash flows far ahead, have a long duration and value companies a short one; Weber (2018) finds that short-duration shares earn higher returns.
+The implied equity duration of Dechow, Sloan and Soliman (2004) is the weighted average time, in years, at which the shareholders receive the cash flows that make up the market value of the shares. Like a bond's duration, it measures how sensitive the value of the shares is to the discount rate.
 
 The cash flows to equity of the forecast years follow from a return on equity and a sales growth that revert to their long-run levels, with the book value growing at the sales growth. The part of the market value they do not explain is received as a perpetuity from the end of the forecast.
 
@@ -5962,6 +6317,8 @@ $$
 $$
 
 Where the sums run over the forecast years t = 1 to T, ROE₀ is the Return on Equity of the year up to the period (Net Income over the shareholders' equity at its start), Growth₀ the revenue growth over that year, B₀ the Total Shareholder Equity minus the Preferred Stock, P the market value of equity (the share price times the diluted shares) and r the cost of equity, a yearly rate, annually compounded. The autoregressive coefficients 0.57 and 0.24 are those Dechow, Sloan and Soliman estimate.
+
+A longer duration means the value of the shares rests on cash flows further in the future, so the shares are more sensitive to a change in the cost of equity. Growth companies sit at the long end and value companies at the short end, and Weber (2018) finds that the short-duration shares earned the higher returns, so the figure is a risk measure as well as a description of growth. Read the duration in years, and compare it only with companies at a similar cost of equity.
 
 **Also known as:** implied equity duration, cash flow duration, equity duration.
 
@@ -6060,6 +6417,8 @@ $$
 $$
 
 Where FY0 is the last fiscal year of the statements (its reported EPS), FY1 the year after it, FYn the furthest year whose consensus enough analysts cover and Y the years between FY1 and FYn. Short Term Growth is the growth over the next fiscal year and Long Term Growth the compound growth per year from FY1 to FYn.
+
+A higher Long Term Growth means the analysts expect earnings per share to grow faster per year over the later years. A positive Growth Disparity means the long-term figure is above the short-term one, which Da and Warachka link to lower returns. Both are forecasts of the consensus and not of the company, and the long-term growth weights the furthest year with enough estimates, so compare it with the company's own growth history before using it.
 
 **Also known as:** long-term growth forecast, LTG, implied EPS growth, consensus growth, earnings forecast disparity, growth disparity.
 
@@ -6588,6 +6947,8 @@ $$
 \text{Maintenance Capital Expenditure} = \max\left(\text{Capital Expenditure} - \frac{\text{PPE}_{t-1}}{\text{Revenue}_{t-1}} \cdot \max\left(\text{Change in Revenue}, 0\right), 0\right)
 $$
 
+A higher owner earnings figure means more cash could be paid out without shrinking the business, so it is the figure to set against the price. The Total and Greenwald estimates bracket it: Total gives the lower figure, and Greenwald the same or a higher one, since it takes the growth capital expenditure out of the capital expenditure. The gap between the two is the growth spending the Greenwald estimate assumes, so a company that invests heavily in growth looks much better on Greenwald than on Total, and the Greenwald figure depends on that assumption.
+
 **Also known as:** owner earnings, Buffett owner earnings, maintenance free cash flow.
 
 **References:**
@@ -6706,6 +7067,8 @@ $$
 \text{Normalized Net Income} = \operatorname{mean}\left(\text{Net Income}\right)
 $$
 
+A higher normalized figure means the company earns more in a typical year of its cycle than its latest reported earnings show. A normalized figure above the reported one means the latest year is below the cycle average, a trough, and one below it means a peak, so compare the two with the company's own cycle. The average-earnings method suits a company that did not grow over the cycle, while the margin and return methods keep its growth, and each is only as good as the years it averages over.
+
 **Also known as:** normalised earnings, mid-cycle earnings, cyclically adjusted earnings.
 
 **References:**
@@ -6791,10 +7154,7 @@ Which returns:
 ## get_lintner_dividend_model
 Lintner's dividend model shows the payout ratio a company aims for and how fast it moves its dividend towards that target when its earnings change.
 
-Lintner's dividend model describes how companies set their dividends: they aim for a target share of the earnings, but move the dividend only part of the way to that target each year, so that they rarely have to cut it again. Lintner (1956) found this pattern when he interviewed the managers of 28 companies. Regressing the yearly change in the dividends on the earnings and the dividends of the year before estimates both parts:
-
-- The Speed of Adjustment: the share of the gap to the target dividend closed in a year. Close to 1, the dividend follows the earnings each year; close to 0, the dividend is smooth and hardly reacts to the earnings. Lintner's companies had a speed of about 0.3.
-- The Target Payout Ratio: the share of the earnings the company pays out in the long run, about 0.5 for Lintner's companies.
+Lintner's dividend model describes how companies set their dividends: they aim for a target share of the earnings, but move the dividend only part of the way to that target each year, so that they rarely have to cut it again. Lintner (1956) found this pattern when he interviewed the managers of 28 companies. Regressing the yearly change in the dividends on the earnings and the dividends of the year before estimates both parts.
 
 Fama and Babiak (1968) confirmed the model on 392 companies, and Brav, Graham, Harvey and Michaely (2005) found that managers still smooth dividends this way, while share buybacks take the role of the flexible payout.
 
@@ -6811,6 +7171,8 @@ $$
 $$
 \text{Target Payout Ratio} = \frac{b}{c}
 $$
+
+A speed of adjustment close to 1 means the dividend follows the earnings each year, and one close to 0 means the dividend is smooth and hardly reacts to them. The target payout ratio is the long-run share of earnings the company aims for, so a payout that sits below it is one the dividend has yet to close the gap on over the years. Lintner's companies had a speed of about 0.3 and a target of about 0.5, so read the estimates against the company's own history and not against these figures.
 
 **Also known as:** partial adjustment model of dividends, dividend smoothing, target payout ratio.
 
@@ -7189,6 +7551,8 @@ $$
 
 Where the Industry Unlevered Beta is Damodaran's unlevered beta of the industry, corrected for cash: the average regression beta unlevered at the industry's debt to equity, divided by one minus the industry's cash over firm value.
 
+A higher bottom-up beta means the business is more sensitive to the market, given the industry's unlevered beta and the company's own debt. Compare it with the company's regression beta: a large difference points to a mix of businesses or leverage that differs from the industry, which the bottom-up figure is designed to set aside. The figure changes with the debt, the tax rate and the industry's annual update, not with the company's recent returns.
+
 **Also known as:** bottom-up beta, relevered industry beta, pure play beta.
 
 **References:**
@@ -7317,6 +7681,8 @@ $$
 
 The cost of equity is a yearly rate.
 
+A higher cost of equity means the company's exposure to the size and value factors, times their premiums, requires a higher return than its market beta alone. A company with a positive value loading gets a higher rate than the CAPM gives when the value premium is positive over the sample, and a large growth company with negative loadings gets a lower one. The premiums come from the same history as the loadings, so compare the rate with the CAPM rate of the same company rather than reading it as an absolute number.
+
 **Also known as:** three-factor cost of equity, Fama-French cost of capital, FF3 required return.
 
 **References:**
@@ -7444,6 +7810,8 @@ $$
 Where n is the amortizable life in years, RD the research and development expense, RD(t-k) that of k years before year t, and Adjusted Invested Capital(t-1) the Adjusted Invested Capital at the beginning of the period (a year earlier).
 
 The expense of the current year is not amortized yet, and that of n years ago is written off in full this year, as in Damodaran's R&D converter.
+
+The adjusted return differs from the reported one only through the research spending: where R&D is growing, the adjusted operating income is above the reported one, since the spending is larger than its amortization, and the invested capital rises as well, so the two effects partly offset. Compare the adjusted and reported returns of the same company over time, because the gap moves with the growth of research spending rather than with the return itself.
 
 **Also known as:** R&D capitalization, research asset, capitalized R&D, adjusted operating income for R&D.
 
@@ -7731,7 +8099,7 @@ Which returns:
 ## get_intrinsic_valuation
 Intrinsic value shows what a share is worth by its discounted future cash flows, independent of its market price.
 
-The intrinsic value of a share is what it is worth independent of its market price. A Discounted Cash Flow (DCF) valuation estimates it from the cash flows the business is expected to generate: those cash flows are projected for a number of periods and discounted to the present to account for the time value of money, and a terminal value captures everything after them. Comparing the intrinsic value with the share price shows whether the market prices the share above or below it.
+The intrinsic value of a share is what it is worth independent of its market price. A Discounted Cash Flow (DCF) valuation estimates it from the cash flows the business is expected to generate: those cash flows are projected for a number of periods and discounted to the present to account for the time value of money, and a terminal value captures everything after them.
 
 The formula for the Discounted Cash Flow valuation is as follows:
 
@@ -7795,8 +8163,6 @@ $$
 \text{Enterprise Value} = \text{Invested Capital} + \text{Present Value of Economic Profits} + \text{Present Value of Continuing Value}
 $$
 
-In a five-year DCF the discounted terminal value can make up most of the enterprise value, so the result is driven mostly by the gap between the WACC and the perpetual growth rate. The intrinsic value is therefore better read as a range over several WACC and growth assumptions than as a single number, with the perpetual growth rate at or below long-run nominal GDP growth (Koller, Goedhart and Wessels, 2020).
-
 The Free Cash Flow to Equity Valuation discounts the Free Cash Flow to Equity, the cash flow left for the shareholders after the debt holders are paid, at the Cost of Equity, which gives the Equity Value directly (Damodaran, Investment Valuation, chapter 14).
 
 The formula for the Free Cash Flow to Equity Valuation is as follows:
@@ -7814,6 +8180,10 @@ $$
 $$
 
 Where the FCFE Projections are the projected Free Cash Flows to Equity, discounted at the Cost of Equity, and N is the number of projection periods.
+
+Compare the intrinsic value with the share price: a value above the price means the market prices the share below what its projected cash flows are worth on these assumptions. In a five-year DCF the discounted terminal value can make up most of the enterprise value, so the result is driven mostly by the gap between the WACC and the perpetual growth rate. The intrinsic value is therefore better read as a range over several WACC and growth assumptions than as a single number, with the perpetual growth rate at or below long-run nominal GDP growth (Koller, Goedhart and Wessels, 2020).
+
+The Free Cash Flow to Equity valuation gives the equity value directly, so its value per share sits beside the share price without subtracting the debt again. Because the free cash flow to equity counts the net borrowing, a company that raises debt to fund its projections shows a higher value, so check the leverage assumption before comparing it with the firm-level value.
 
 **Also known as:** DCF, discounted cash flow, fair value, intrinsic value.
 
@@ -7841,7 +8211,10 @@ ticker. Defaults to None, which uses the Weighted Average Cost of Capital of eac
 period valued, calculated over a year (the last 4 quarters with quarterly data, with a beta of
 their daily returns). With the Free Cash Flow to Equity it is the cost of equity instead, which
 defaults to the Cost of Equity of the weighted average cost of capital (the Capital Asset
-Pricing Model) of the period valued.
+Pricing Model) of the period valued. A period can have no rate, such as one with debt and no
+interest expense, which has no cost of debt: that period is not valued with `historical=True`,
+while the valuation of the latest period then uses the rate of the latest period with one and a
+warning names that period and rate.
 - <u>periods (int, optional):</u> The number of periods to use for the cash flow projections, at least 1.
 Defaults to 5.
 - <u>cash_flow_type (str, optional):</u> The type of cash flow to use for the cash flow projections. Both
@@ -8270,16 +8643,16 @@ Which returns:
 
 |      |       KO |
 |:-----|---------:|
-| 2021 | 133.744  |
-| 2022 |  68.4186 |
-| 2023 |  59.3591 |
-| 2024 | 102.976  |
-| 2025 | 104.728  |
-| 2026 | 107.347  |
-| 2027 | 110.03   |
-| 2028 | 112.781  |
-| 2029 | 115.601  |
-| 2030 | 118.491  |
+| 2021 | 116.3    |
+| 2022 |  68.4591 |
+| 2023 |  59.3435 |
+| 2024 | 102.827  |
+| 2025 | 104.764  |
+| 2026 | 107.383  |
+| 2027 | 110.068  |
+| 2028 | 112.819  |
+| 2029 | 115.64   |
+| 2030 | 118.531  |
 
 ---
 
@@ -8310,6 +8683,8 @@ Where N is the number of high-growth periods and t runs from 1 to N.
 
 With transition periods it becomes the Three-Stage Dividend Discount Model: between the high-growth and the stable phase, the growth rate declines in equal steps from the high to the stable rate, and those dividends are discounted explicitly as well. In transition period k (of n), dividends grow at High Growth Rate - (High Growth Rate - Stable Growth Rate) * k / (n + 1), and the Terminal Value is taken at the end of the transition phase.
 
+The intrinsic value is the present value of the dividends of the high-growth phase plus the terminal value, so the terminal value carries most of the result when the stable growth is close to the rate of return: a small change in the gap between the two moves the value a lot. Read the result as a range over the rate of return and the stable growth, and compare it with the share price. The model values dividends, so a company that pays none gets a value that says little about its cash flows.
+
 **Also known as:** two-stage DDM, two-stage dividend discount model, three-stage DDM, three-stage dividend discount model.
 
 **References:**
@@ -8324,6 +8699,8 @@ With transition periods it becomes the Three-Stage Dividend Discount Model: betw
 tickers, or a list or dict that contains a rate of return for each ticker. Defaults
 to None, which uses the latest Cost of Equity of each company: the CAPM with the
 equity risk premium of its country, as in the weighted average cost of capital.
+Where the latest period has none, it is that of the latest period with one, and a
+warning names that period and rate.
 - <u>high_growth_rate (float, list or dict, optional):</u> The constant growth rate applied
 to dividends during the explicit high-growth phase. Can be one number to use for all
 tickers, or a list or dict that contains a high growth rate for each ticker.
@@ -8389,9 +8766,9 @@ Which returns:
 
 |     |   High-Growth Periods = 5 |
 |:----|--------------------------:|
-| JNJ |                   296.375 |
-| PEP |                   294.698 |
-| PG  |                   201.233 |
+| JNJ |                   296.488 |
+| PEP |                   290.167 |
+| PG  |                   208.159 |
 
 ---
 
@@ -8494,10 +8871,11 @@ Which returns:
 
 |      |       KO |     PEP |
 |:-----|---------:|--------:|
-| 2022 |  75.9677 | 211.132 |
-| 2023 |  65.5951 | 203.877 |
-| 2024 | 115.099  | 382.255 |
-| 2025 | 117.365  | 292.194 |
+| 2021 | 116.3    | 386.963 |
+| 2022 |  72.1123 | 207.075 |
+| 2023 |  63.4256 | 197.859 |
+| 2024 | 111.802  | 373.575 |
+| 2025 | 114.789  | 288.183 |
 
 ---
 
@@ -9078,6 +9456,8 @@ $$
 
 Where $$\text{Cash Flow Projection}_{0}$$ is the Free Cash Flow to Firm, N the number of projection periods and g the Perpetual Growth Rate. The debt is kept at its current level over the projection periods and grows at the perpetual growth rate after them, with the company. The rates are yearly rates, annually compounded.
 
+The APV and the WACC valuation differ because the APV keeps the debt at its current level while the WACC keeps the debt ratio fixed. Compare them under the same assumptions and read the gap as the effect of that debt policy on the value, not as an error in either.
+
 **Also known as:** APV, adjusted present value, Myers APV, valuation with tax shields.
 
 **References:**
@@ -9098,7 +9478,9 @@ kept within 0 and the long-run growth rate of 2.5%, as in the intrinsic valuatio
 - <u>unlevered_cost_of_capital (float, list or dict, optional):</u> The return required on the
 assets without debt, which discounts the cash flows. Defaults to None, which uses
 the risk-free rate plus the latest unlevered beta (over a
-year) times the equity risk premium of the Cost of Equity.
+year) times the equity risk premium of the Cost of Equity. Where the latest period
+has none, it is that of the latest period with one, and a warning names that period
+and rate, as it does for the cost of debt of the tax savings.
 - <u>market_risk_premium (float &#124; None, optional):</u> The annual equity risk premium of the
 unlevered cost of capital. Defaults to None, which takes the equity risk premium of
 each company's country, as the Cost of Equity of the weighted average cost of capital.
@@ -9184,7 +9566,7 @@ Which returns:
 ## get_reverse_discounted_cash_flow
 Calculate the growth rate the share price implies, a reverse Discounted Cash Flow (DCF), or the number of years of value-creating growth it implies (the competitive advantage period).
 
-A reverse Discounted Cash Flow (DCF) turns the usual valuation around. Instead of estimating growth to arrive at a value, it takes the current share price as given and solves for the yearly cash flow growth over the projection periods at which the DCF value per share equals that price. The answer is the market's expectation, which can then be compared with the company's history: an implied growth far above what the company has achieved signals optimism.
+A reverse Discounted Cash Flow (DCF) turns the usual valuation around. Instead of estimating growth to arrive at a value, it takes the current share price as given and solves for the yearly cash flow growth over the projection periods at which the DCF value per share equals that price.
 
 The DCF is the same as that of the intrinsic valuation, by default on the Free Cash Flow to the Firm.
 
@@ -9234,6 +9616,10 @@ $$
 
 The Competitive Advantage Period is the T at which the value per share equals the Share Price, interpolated within the year in which the value reaches the share price.
 
+The implied growth is the market's expectation for the cash flows, so set it against the growth the company has achieved: an implied growth far above that history means the price assumes more than the company has delivered. The implied growth depends on the WACC and the perpetual growth rate as much as on the cash flows, so test it across a range of those inputs before comparing it with the company's record.
+
+The competitive advantage period is the number of years of returns above the cost of capital that the price already counts on. Read it beside the return on new invested capital that the formula uses: the value a year adds is proportional to the gap between that return and the WACC, so a small gap makes a long period matter little.
+
 **Also known as:** reverse DCF, market-implied growth, expectations investing, market-implied competitive advantage period (MICAP).
 
 **References:**
@@ -9250,7 +9636,10 @@ long-run growth rate of 2.5%.
 The discount rate, one number or a number per ticker. Defaults to None,
 which uses the latest Weighted Average Cost of Capital of each company,
 calculated over a year (the last 4 quarters with quarterly data) whatever
-`trailing` the cash flows use, as the rate is a yearly one.
+`trailing` the cash flows use, as the rate is a yearly one. Where the latest
+period has none (a period with debt and no interest expense has no cost of
+debt), it is that of the latest period with one, and a warning names that
+period and rate.
 - <u>periods (int, optional):</u> The number of projection periods, at least 1. Defaults to 5.
 - <u>cash_flow_type (str, optional):</u> The cash flow to project. The reported cash flows are after interest
 (cash flows to equity), so that discounting them at the WACC and subtracting the debt counts the
@@ -9378,7 +9767,10 @@ The value is a perpetuity, so it is very sensitive to the cost of capital: a WAC
 The discount rate, one number or a number per ticker. Defaults to None,
 which uses the latest Weighted Average Cost of Capital of each company,
 calculated over a year (the last 4 quarters with quarterly data) whatever
-`trailing` the cash flows use, as the rate is a yearly one.
+`trailing` the cash flows use, as the rate is a yearly one. Where the latest
+period has none (a period with debt and no interest expense has no cost of
+debt), it is that of the latest period with one, and a warning names that
+period and rate.
 - <u>periods (int, optional):</u> The number of periods the operating margin and tax rate
 are averaged over; with `trailing`, the number of trailing sums, `trailing`
 calendar periods apart so that they do not overlap, counted back from the
@@ -9498,7 +9890,8 @@ more. Defaults to 0.005.
 The expected discount rate. Defaults to None, which uses the latest Weighted
 Average Cost of Capital of each company, calculated over a year (the last 4
 quarters with quarterly data) whatever `trailing` the cash flows use, as the
-rate is a yearly one.
+rate is a yearly one. Where the latest period has none, it is that of the
+latest period with one, and a warning names that period and rate.
 - <u>weighted_average_cost_of_capital_volatility (float, optional):</u> Its standard
 deviation, 0 or more. Defaults to 0.01.
 - <u>periods (int, optional):</u> The number of projection periods, at least 1. Defaults to 5.
@@ -9560,6 +9953,8 @@ A peer comparison sets a company's valuation, profitability, growth and leverage
 The metrics are the Price-to-Earnings, EV-to-EBITDA, Price-to-Book and Price-to-Sales ratios, the Gross, Operating and Net Profit Margin, the Return on Equity and on Invested Capital, Revenue Growth, the Debt-to-Equity ratio and the Dividend Yield.
 
 The Peer Mean of the four valuation multiples is the harmonic mean of the positive values, the average of multiples Baker and Ruback (1999) favour: the arithmetic mean is dominated by peers with earnings (or book value, or sales) close to zero, and a negative multiple says nothing about the price paid. The other metrics use the arithmetic mean.
+
+A percentile above 50 means the company is above the median of its peers on that metric. For a valuation multiple a higher percentile means it is more expensive than most of them, while for a margin or a return a higher one means it is better run. Read the company against the median rather than the mean, since a single extreme peer moves the mean, and keep in mind that a small peer group makes every percentile coarse.
 
 **Also known as:** comparable companies analysis, comps, relative valuation, peer group analysis.
 

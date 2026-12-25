@@ -660,6 +660,8 @@ The four measures are the following:
 - Diversification Ratio: the weighted average volatility of the assets over the portfolio's volatility, $$\frac{w' \cdot \sigma}{\sqrt{w' \cdot \Sigma \cdot w}}$$; one for a single asset, higher as the assets move less together (Choueifaty and Coignard, 2008).
 - Effective Number of Bets: the covariance matrix is split into uncorrelated principal components, $$p_{k}$$ is the share of the portfolio's variance from component k, and the number of bets is $$\exp\left(-\sum_{k=1}^{N} p_{k} \cdot \ln\left(p_{k}\right)\right)$$: 1 when all risk comes from one source and N when it spreads evenly over all of them (Meucci, 2009). Equal weights in assets that all follow the market are many assets but close to one bet.
 
+The Herfindahl-Hirschman Index and the Effective Number of Assets carry the same information inverted, so the two should never disagree, and the Diversification Ratio and the Effective Number of Bets are the measures to read beside them. A Diversification Ratio near one means the portfolio's risk is almost the weighted average of its assets' volatilities, so holding them together gained little, whatever the number of holdings.
+
 **Also known as:** concentration, HHI, effective N, ENB, diversification ratio.
 
 **References:**
@@ -780,6 +782,8 @@ $$
 Where $$r_{t}$$ is the portfolio return of each of the T periods, P the periods per year, $$\text{Excess}_{t} = r_{t} - \frac{\text{Risk Free Rate}}{P}$$, $$\text{Wealth}_{t}$$ the compounded value of 1 invested at the start and $$\text{Peak}_{t}$$ its running high, from $$\text{Peak}_{0} = 1$$. The Maximum Drawdown is the largest fall of the compounded value from its peak, the minimum over every period. The Value at Risk is the historical $$\alpha$$ quantile of the returns per period and $$I_{t}$$ is 1 when $$r_{t} \leq \text{Value at Risk}$$ and 0 otherwise.
 
 Losses, drawdowns, the Value at Risk and the Conditional Value at Risk are negative returns, as in the Risk module.
+
+Read the annualized return and volatility together, since a higher return bought with a higher volatility is not better on its own; the Sharpe and Sortino ratios combine the two against the risk free rate, and the benchmark column shows what the same date range would have given without the weights. The Sortino ratio counts only the shortfalls below the risk free rate, so it does not penalize large gains the way the Sharpe ratio does, and the drawdown and the tail loss come from the periods in this date range, so a range without a crash shows little of the worst case.
 
 **Also known as:** portfolio risk report, portfolio VaR.
 
@@ -945,6 +949,8 @@ Backtest the portfolio optimizers out of sample against equal weights (1/N) and 
 An out-of-sample backtest shows how the weights of a portfolio optimizer would have done when they were set with only the data known at the time. On every rebalancing date (the last trading day of each month, quarter or year) each optimizer sets its weights from the daily returns of a lookback window up to and including that date, and the portfolio holds them from the next day on, so no weight is estimated with a return it is then measured on (walk-forward). Between rebalancing dates the weights drift with the prices, as those of a portfolio that does not trade. The 1/N portfolio is rebalanced to equal weights on the same dates and the benchmark is bought and held.
 
 Each rebalancing trades from the drifted weights to the new ones. Its turnover is $$\sum_{i=1}^{N} \left\lvert w_{i,\text{new}} - w_{i,\text{drifted}}\right\rvert$$ and its cost the transaction cost times the turnover, taken from the portfolio's value, so the returns shown are after costs (DeMiguel, Garlappi and Uppal, 2009). With a maximum turnover, a portfolio trades towards its new weights only as far as the limit allows. DeMiguel et al. found that none of fourteen optimizers consistently beat 1/N out of sample, because the estimation error in the expected returns outweighs the gain from optimizing; a backtest shows whether that holds for these assets.
+
+Compare the optimizer's line with the equal-weight and benchmark lines after costs: a gap over these dates says the optimizer did better here, but one history cannot separate skill from luck, so a small gap is not evidence in either direction. Set the turnover beside the costs it generated, since a strategy whose gross gain is consumed by trading costs does not beat the 1/N portfolio in practice, whatever its gross line shows.
 
 **Also known as:** walk-forward backtest, rolling optimization backtest.
 
@@ -1120,6 +1126,8 @@ $$
 
 Where $$r_{i,t}$$ is the return of asset i in period t of the T periods and P the number of periods in a year (252 for daily returns). It is the expected return for a single period scaled to a year, without compounding, which is the input mean-variance analysis assumes; a few extreme periods move it as much as many ordinary ones.
 
+A higher Historical Mean means the asset's returns averaged more per period over these dates, which is an estimate of the expected return and not a forecast of what the asset will earn. Set it against the Geometric Mean of the same history: a large gap between the two comes from volatility, and the Historical Mean is the one that flatters volatile assets. Figures are comparable across assets only over identical dates, since a shorter or later history of the same asset gives a different average.
+
 The Geometric Mean is the compounded average return over the history: the constant yearly return that turns the first value into the last, also called the compound annual growth rate (CAGR).
 
 The formula for the Geometric Mean is as follows:
@@ -1129,6 +1137,8 @@ $$
 $$
 
 Where $$r_{i,t}$$ is the return of asset i in period t of the T periods and P the number of periods in a year. It lies below the arithmetic average by about half the variance of the returns, so volatile assets look less attractive than with the Historical Mean; it describes the growth of wealth that was achieved rather than the expected return of a single period.
+
+A higher Geometric Mean means the asset compounded faster over the same dates, which is the growth an investor holding it actually received, and a volatile asset with a high Historical Mean can show a lower figure here than a calm one. Do not set it beside a forward-looking figure such as the CAPM Expected Return as if both estimated the same quantity, because this one is a realized growth rate over a history. For the same average return, more dispersion between the periods gives a lower value.
 
 The Exponentially Weighted Mean is the average return with weights that fall geometrically with the age of a period, so recent periods count most and the estimate follows changes in the trend.
 
@@ -1292,6 +1302,10 @@ $$
 
 Assets ranked together share the average $$c_{j}$$ of the positions they occupy. Every asset's expected return over its volatility is its centroid value, so the ordering sets the Sharpe ratios and the size of the past returns plays no part, which removes their estimation error from the weights.
 
+Read the Centroid Expected Return as a rank score: the top asset gets the highest value, and the values are fixed by the ordering and the number of assets, so the spacing between them says nothing about how much better one asset is expected to do than another. Each value is scaled by the asset's volatility, so two assets at the same rank but with different risks get different expected returns, and the riskier one looks more attractive, which is the trap to check when the ordering comes from a score rather than from a view.
+
+Read each asset across the columns: a large move from the Historical Mean to a shrunk, CAPM or centroid figure shows how much of that asset's estimate came from its own average, and an asset whose figures agree across the columns is one that the history and the models place in the same spot. Where the estimators disagree on which assets lead, mean-variance weights built on them will disagree too, so the table shows how much the choice of estimator can move a portfolio.
+
 **Also known as:**
 
 - Historical Mean: mean historical return, arithmetic mean return, sample mean
@@ -1371,6 +1385,9 @@ pd.DataFrame: The annualized expected return per asset (rows) and estimator
 
 - The geometric and exponential geometric averages are compounded annual returns; the
 others are arithmetic returns per period times P, without compounding.
+- The CAPM Expected Return takes the benchmark's arithmetic average return times P.
+PyPortfolioOpt's `capm_return` compounds the benchmark's return by default
+(`compounding=True`); the values here match its `compounding=False`.
 - James-Stein needs at least three assets to shrink (with two, its β is negative
 and clipped to 0); skfolio and Riskfolio-Lib leave β unclipped. Bayes-Stein
 uses Jorion's Σ, where skfolio's and Riskfolio-Lib's Bayes-Stein estimators use S.
@@ -1595,6 +1612,8 @@ $$
 
 Where S is the sample covariance (with $$n - 1$$ in the denominator), $$\nu$$ the average of its diagonal, the average variance, I the identity matrix and $$\delta$$ the intensity between 0 (the sample covariance) and 1 (the scaled identity). It gives a predictable amount of shrinkage for every sample, where the estimated intensities change with it.
 
+The diagonal moves towards the average variance: an asset more volatile than average gets a smaller variance here than in the sample, and a calmer one a larger variance. Every off-diagonal covariance is cut by the same share, so the pairwise co-movement keeps its ordering and the estimate is the sample matrix with its extremes pulled in, not a new view on the assets. Because the share is chosen rather than fitted, a result that holds for two different shares says little about which one is right.
+
 The Semicovariance measures how the assets move together below a return of zero, each return above it counting as zero, for an investor who minds only losses (Estrada, 2008). Markowitz (1959) proposed the semivariance as the measure of downside risk; Estrada made it usable in mean-variance optimizers as a symmetric matrix.
 
 The formula for the Semicovariance is as follows:
@@ -1655,6 +1674,8 @@ $$
 
 The signal eigenvectors and the total variance stay; what goes are the smallest eigenvalues, which make the inverse of the matrix, and with it optimized weights, chase estimation error.
 
+The Denoised Covariance keeps the sample variances on the diagonal, so what changes is how the assets co-move: a correlation that falls after denoising was carried by eigenvalues that random returns alone could produce. The denoising acts on the spectrum as a whole, so a single pair can move either way, and the difference matrix against the sample is what to read rather than any one entry. If most eigenvalues lie above the upper edge, few are replaced and the estimate stays close to the sample; if most lie below it, the denoised matrix is mostly their average.
+
 The Spectral Denoised Covariance sets the eigenvalues of the correlation matrix that random returns alone could produce to zero, so only the signal remains (López de Prado, 2020).
 
 The formula for the Spectral Denoised Covariance starts from the eigenvalues $$\lambda_{k}$$ and eigenvectors $$v_{k}$$ of the sample correlation matrix (with $$n - 1$$ in the denominator) and the upper edge $$\lambda^{+}$$ of the Marcenko-Pastur distribution, with $$\sigma^{2}$$ the variance of the noise, fitted so that the Marcenko-Pastur density matches the eigenvalues:
@@ -1684,6 +1705,8 @@ $$
 $$
 
 It keeps only the common factors, so the correlations of the assets come from their exposure to them; it needs at least one eigenvalue above the edge.
+
+The correlations of this matrix come only from the eigenvalues above the upper edge, so a pair's value is what the few common factors say about it and nothing from the noise part. The number of those eigenvalues, which the Random Matrix Statistics output reports as the signal count, is also the rank of the matrix: with fewer of them than assets, a calculation that needs the inverse of the matrix has none.
 
 The Targeted Shrinkage Covariance shrinks the part of the correlation matrix that random returns alone could produce towards its own diagonal, and leaves the signal part as it is (López de Prado, 2020).
 
@@ -1751,7 +1774,7 @@ $$
 \Sigma_{i,j} = g_{i,j} \cdot s_{i} \cdot s_{j}
 $$
 
-Gerber et al. found that it leads to portfolios that did better out of sample than those of the sample covariance, as it is less affected by noise and outliers; the original statistic need not give a positive semidefinite matrix, which is then replaced by the nearest one.
+Gerber et al. found that it leads to portfolios that did better out of sample than those of the sample covariance, as it is less affected by noise and outliers; the original statistic need not give a positive semidefinite matrix, which is then repaired by eigenvalue clipping.
 
 The Detoned Covariance removes the first principal components of the correlation matrix, the market, and rescales the rest to a unit diagonal (López de Prado, 2020). The market component makes all assets look alike; without it, the groups of assets that move together for other reasons stand out.
 
@@ -1827,6 +1850,8 @@ $$
 
 With four or fewer assets every pair is linked and it is the sample covariance. The precision matrix is zero for pairs that are not linked, so they co-move only through the assets between them.
 
+The precision matrix is what the estimate is built on: a zero in it, which this method forces for pairs without a link, means the two assets are unrelated once the rest are held fixed, while the covariance itself is generally dense and does not show those zeros. Because the links follow the strongest correlations, a small change in the sample can rewire the graph and move the pattern of zeros, so two estimates should be compared only when their graphs match.
+
 The Geodesic Shrinkage moves the sample covariance towards the identity matrix scaled by the average variance along the geodesic of the positive definite matrices, the shortest path between the two in their natural geometry, rather than along a straight line (Bhatia, 2007; Musolas, Smith and Marzouk, 2021).
 
 The formula for the Geodesic Shrinkage starts from the sample covariance S (with $$n - 1$$ in the denominator) of the N assets and the target F, the identity matrix I times the average variance $$\nu$$:
@@ -1850,6 +1875,8 @@ $$
 $$
 
 The smallest eigenvalues rise and the largest fall in proportion, so the matrix stays positive definite and better conditioned for every delta, where a straight-line shrinkage moves the eigenvalues by the same amount.
+
+The matrix keeps the eigenvectors of the sample covariance, so the directions of risk the history found stay in place and only their sizes move towards the average variance. Read a difference from the sample matrix as a change in those sizes rather than in the directions, and expect the variances and correlations to change as a consequence. The order of the directions by size is kept, so a direction that dominated the sample still dominates after the estimate, only less strongly.
 
 The Regime Adjusted Exponentially Weighted Covariance rescales an exponentially weighted covariance by a short-term volatility update: a multiplier that compares the risk the covariance predicted with the risk that followed, so the estimate catches up when volatility changes faster than the exponential average can follow (Paleologo, 2025).
 
@@ -1912,6 +1939,8 @@ $$
 $$
 
 The split m is the one of a few candidates whose estimates lie closest to the second parts' sample covariances (Lam, 2016). The estimate shrinks the extreme eigenvalues without a model or a target.
+
+A high variance along a direction means the second part of the periods moved that way, since the sizes come from periods that did not choose the directions, so the estimate is not inflated by the same noise that picked them. Compared with the sample covariance, its largest directions tend to come out smaller and its smallest larger, which is the correction the method is for. The output averages over many random splits of the history, so it reflects the whole history rather than one choice of split.
 
 The Constant Conditional Correlation GARCH Covariance forecasts the covariance of the next period from a GARCH(1, 1) volatility per asset and a constant correlation between their standardized returns (Bollerslev, 1990). It follows the current level of volatility rather than its average over the history.
 
@@ -2236,6 +2265,8 @@ $$
 
 Where $$q = \frac{T}{N}$$, $$x_{j}$$ are the 1,000 points between $$\lambda^{-}$$ and $$\lambda^{+}$$ and k is a Gaussian kernel density of the eigenvalues. The density holds between the edges $$\lambda^{-}$$ and $$\lambda^{+}$$. The noise variance $$\sigma^{2}$$ minimizes the Fit Error (López de Prado, 2020, section 2.4), and the signal eigenvalues are those above $$\lambda^{+}$$.
 
+Read the Upper Edge as the largest eigenvalue that unrelated returns would reach for this number of periods and assets, and count the Signal Eigenvalues as the factors that stand clearly above it. The Signal Share is the part of the total variance those factors carry, so a high share with few signal eigenvalues means a handful of common factors drives the correlation. The fit is a rough guide with a handful of assets, where too few eigenvalues pin the density down, so the count only means much for a larger universe.
+
 **Also known as:** Marchenko-Pastur fit, Marcenko-Pastur fit.
 
 **References:**
@@ -2494,6 +2525,8 @@ $$
 
 Where $$\rho_{i,j}$$ is the Pearson correlation of the covariance estimate. Assets that move strongly against each other end up close together, as hedges of one another, so a cluster can hold both sides of a hedge.
 
+A pair that is close in this distance but far apart in the Pearson Correlation is a pair that moves against each other, since the distance ignores the sign. The distance is zero only where the absolute correlation is one, so it measures how strongly two assets are linked regardless of direction and does not say which way they move.
+
 The Squared Angular Codependence is the squared Pearson correlation of the covariance estimate, the share of the variance of one asset that the other explains, the same construction as the Absolute Angular Codependence on the squared correlation (López de Prado, 2020, chapter 3).
 
 The formula for the Squared Angular Codependence and its distance $$d_{i,j}$$ is as follows:
@@ -2531,6 +2564,8 @@ c_{i,j} = 1 - d^{2}
 $$
 
 A theta of 1 compares only how the assets move together, 0 only how their returns are distributed. Two assets with the same ranks but a different volatility are close at $$\theta = 1$$ and apart at $$\theta = 0$$.
+
+A pair with a moderate correlation gets a smaller codependence here than under the absolute version, because squaring a number between zero and one makes it smaller, so this matrix keeps only the strong relations close. Read the distance together with the Pearson Correlation to see the sign this measure drops: a close pair here with a strongly negative Pearson Correlation is a hedge.
 
 **Also known as:**
 
@@ -2795,6 +2830,9 @@ all equal (one asset alone) has no quality and is left as it is. Across seeds th
 clusters of well-separated groups agree; where groups overlap, a k-means start can
 settle elsewhere, which the seed fixes.
 - The codependence and its distance are those of `get_codependence_matrix`.
+- skfolio's HierarchicalClustering picks the number of clusters from the sum of the average distances within
+the clusters, so its default cut can differ from the Hierarchical Clustering here; with the same number of
+clusters the clusters match.
 
 **As an example:**
 
@@ -2854,6 +2892,8 @@ $$
 $$
 
 Where $$r_{t,i}$$ is the return of asset i in each of the T periods, $$\mu_{i}$$ its average return, $$w_{t}$$ the weight of period t and span the span of the exponential weights. The first weights are those of the sample, semi and CCC-GARCH estimators and the second those of the exponential one. The semi estimator counts only the deviations below the average and sets the others to zero. The CCC-GARCH estimator uses as returns the standardized residuals of the CCC-GARCH(1, 1) model, rescaled to unit variance and multiplied by each asset's volatility for the next period (Bollerslev, 1990), which gives the coskewness the model expects for the next period.
+
+A positive entry means the products of the three deviations from the average are positive on balance, which happens in a period when none or two of the three assets are below their averages, and a negative entry means they are negative on balance. Each entry is a sum of such products, so a single large move can set the sign of an entry, which is why coskewness from a short history is unstable.
 
 **Also known as:** third co-moment matrix, M3.
 
@@ -2960,6 +3000,8 @@ $$
 
 Where $$r_{t,i}$$ is the return of asset i in each of the T periods, $$\mu_{i}$$ its average return, $$w_{t}$$ the weight of period t and span the span of the exponential weights. The first weights are those of the sample, semi and CCC-GARCH estimators and the second those of the exponential one. The semi estimator puts $$\min\left(r_{t,i} - \mu_{i}, 0\right)$$ in place of every deviation, the lower semi cokurtosis. The CCC-GARCH estimator takes the standardized residuals of the CCC-GARCH(1, 1) model at the next-period volatilities as the returns, the next-period cokurtosis of the model.
 
+With the default standardized moments, a diagonal entry is the kurtosis of one asset, which is 3 for a normal distribution, so a diagonal above 3 marks heavier tails than normal, and an off-diagonal entry is large when two assets have their extreme returns in the same periods. The fourth power gives the largest deviations most of the weight, so one extreme period can set an entry, and a short history is a poor guide to joint tails.
+
 **Also known as:** fourth co-moment matrix, M4.
 
 **References:**
@@ -3044,6 +3086,8 @@ The simulated histories come from one of the following:
 - The normal distribution: histories drawn from a multivariate normal distribution with the average returns and the sample covariance.
 
 Block bootstraps keep the dependence between consecutive returns, such as volatility clustering, that drawing single periods would break.
+
+A wide interval says the single history cannot pin the number down; it does not show that the estimate is biased, and a narrow one is no guarantee, because the spread only reflects variation inside this history. A regime change that the history does not contain is therefore invisible to the intervals, however precise they look.
 
 **Also known as:** bootstrapped uncertainty set.
 
@@ -3136,6 +3180,8 @@ The loadings can be estimated in the following ways:
 
 The Alpha is the annualized intercept, α times the number of periods in a year. The R Squared is the share of an asset's variance the factors explain and the Residual Volatility (with $$n - 1$$ in the denominator, annualized) what they leave, the idiosyncratic risk the factor covariance keeps on the diagonal.
 
+A loading is the change in an asset's return for a unit change in a factor, measured with the other factors in the model, so a loading of zero means the factor explains none of the asset's return in this sample, not that the asset is unrelated to it. Read the R Squared with the loadings: a low value leaves most of the asset's variance to its own risk, which the residual volatility shows, while the Alpha is only the part the factors do not explain and carries its own sampling error.
+
 **Also known as:** factor exposures, factor betas.
 
 **References:**
@@ -3226,6 +3272,8 @@ Calculate how much each factor, by default the five factors of Fama and French, 
 Factor risk contributions split the risk of a portfolio among the factors it is exposed to rather than among its assets, so they show whether the risk comes from the market, from a style such as value or size, or from the assets themselves. The portfolio's exposure to the factors is y = B'w, with B the loadings of the assets on the factors, and the marginal risk of the factors follows from that of the assets m = ∂ρ/∂w through the pseudo-inverse of B': ∂ρ/∂y = pinv(B')'m. A factor contributes its exposure times its marginal risk, and the part of the weights the factors cannot span forms an Other factor, so the contributions add up to the risk measure (Meucci, 2009; Roncalli and Weisang, 2016). With fewer assets than factors the factors span every portfolio and Other is zero.
 
 The risk measure is any of the asset risk contributions: the volatility (annualized), the expected shortfall, the drawdowns or the other measures of the Risk module (per period).
+
+Read each factor's contribution as its share of the portfolio's risk, so the contributions add up to the total and a negative one means that factor reduces the risk. A large Other row says the portfolio's risk comes from asset-specific risk the factors cannot span, and a factor can carry a large share with a small exposure when the portfolio's risk moves most with it.
 
 **Also known as:** factor risk decomposition, factor risk budget, risk factor contributions.
 
@@ -3327,6 +3375,8 @@ Entropy Pooling turns views on the assets into a new set of probabilities for th
 Views are annualized, like those of the Black-Litterman model, and can be set on the expected return of an asset (an arithmetic return a year) or on the difference between the expected returns of two, on the volatility of an asset, on the correlation of two assets, and as a ranking of the expected returns from the highest to the lowest. A ranking view (Meucci, 2008) states only the order, not by how much: every asset's expected return under the new probabilities is at most that of the asset ranked above it. Each view is an equality or an inequality. The views on volatilities hold the expected returns found with the views on them, and the views on correlations hold both the expected returns and the volatilities, the sequential treatment of Meucci, Ardia and Keel (2011).
 
 The views of several experts can be pooled. Every expert's views give their own probabilities, which are combined with the weights of the experts, any weight left to sum to one going to the equal prior probabilities: linearly, as their weighted average (Stone, 1961), or logarithmically, as their weighted geometric average scaled to sum to one (Genest and Zidek, 1986). Optionally, an expert far from the consensus weighs less, by a penalty on the relative entropy of their probabilities to those of the consensus.
+
+Read the posterior probabilities against the equal prior, or the prior moments against the posterior ones: a view the history already supports changes them little, while a view it contradicts pushes the probability onto the periods that point the view's way. The posterior moments then rest on those periods, so a large change in an expected return or volatility after a view far from the history says more about the view than about the asset.
 
 **Also known as:** fully flexible views, fully flexible probabilities.
 
@@ -3676,6 +3726,12 @@ above one (borrowed). Defaults to None, which uses the latest weights of the
 Portfolio the Toolkit came from, or equal weights.
 - <u>by (str, optional):</u> What to look through to. Options are: "sector" (the sectors), "country" (the
 countries), "holdings" (the holdings). Defaults to "sector".
+- <u>include_benchmark (bool, optional):</u> Whether to include the benchmark, a fund, as an
+asset as well, looked through as any other fund, with its weight under
+"Benchmark" or its ticker. Without weights it has the weight the Portfolio
+holds it at (none when it does not hold it, which leaves the result as it
+is without the benchmark), or an equal share with the other assets when
+there is no Portfolio. Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Toolkit's rounding.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -3794,6 +3850,8 @@ $$
 $$
 \alpha_{t} = \frac{R - B - M \cdot \sum_{s=1}^{T} (R_{s} - B_{s})}{\sum_{s=1}^{T} (R_{s} - B_{s})^{2}} \cdot (R_{t} - B_{t})
 $$
+
+Read each sector's Allocation and Selection as the two decisions the portfolio made: a positive Allocation means the overweights went to sectors that beat the benchmark or the underweights to those that lagged, and a positive Selection means its stocks beat the benchmark's within the sector. Interaction is the product of the weight difference and the return difference, so it is large only where the portfolio both weighted a sector differently and picked stocks differently from the benchmark there.
 
 **Also known as:** BHB attribution, Brinson-Hood-Beebower attribution.
 
@@ -3936,6 +3994,8 @@ $$
 
 Where $$w_{i,t}$$ is the weight of each of the N assets in period t, $$\beta_{i,f}$$ its loading on each of the K factors f and $$\text{Average Exposure}_{f}$$ the average exposure over the periods. The Specific Return holds the alphas of the assets (and the risk free rate, as the Fama and French factors are excess returns) and their residual returns. The Tilt Return is what the average exposure earned and the Timing Return what moving the exposures around it added, which is zero for weights that stay the same.
 
+Read the Common Return against the Specific Return to see how much of the result the factors explain, a large Specific Return meaning the assets' own returns drove it. Read the Tilt Return against the Timing Return to see whether the average exposures or their changes earned the common part.
+
 **Also known as:** factor return attribution, returns-based attribution.
 
 **References:**
@@ -4032,6 +4092,8 @@ The minimum variance portfolio is the fully invested portfolio with the lowest v
 The weights minimize w'Σw subject to the weights summing to one and lying between the minimum and maximum weight, where Σ is the annualized covariance matrix of the returns.
 
 An L2 regularization γ adds the penalty γ w'w, so the weights minimize w'(Σ + γI)w, a ridge on the weights. With the weights summing to one, w'w is the squared distance from the equal weights plus 1/N, so a higher γ moves the portfolio towards equal weights, which tempers the estimation error in Σ.
+
+The optimizer never looks at expected returns, so a high weight reflects a low variance and low co-movement with the other assets in the sample, not a good return, and an asset with a poor expected return can still hold a large weight. With the default bounds the weights are long only and fully invested, and the result is only as reliable as the covariance it is built from, so a large weight on an asset with a short or calm history reflects that history rather than a lasting safety.
 
 **Also known as:** global minimum variance portfolio, GMV, lowest risk portfolio.
 
@@ -4199,6 +4261,8 @@ The weights maximize $$\frac{w' \cdot \mu - r_{f}}{\sqrt{w' \cdot \Sigma \cdot w
 
 An L2 regularization $$\gamma$$ adds the penalty $$\gamma \cdot w' \cdot w$$ to the variance in the denominator, $$\frac{w' \cdot \mu - r_{f}}{\sqrt{w' \cdot (\Sigma + \gamma \cdot I) \cdot w}}$$, which moves the portfolio towards equal weights.
 
+Read the weights as the mix that the expected returns make most efficient, so the ratio the result reports is an in-sample figure built from those expected returns, not a measured outcome. Compare the weights with the minimum variance portfolio, since the difference is what the expected returns add, and a difference that rests on a few assets with noisy estimates should not be trusted.
+
 **Also known as:** tangency portfolio, optimal risky portfolio, max Sharpe.
 
 **References:**
@@ -4357,9 +4421,11 @@ Which returns:
 ## get_mean_variance_weights
 Calculate the weights of a mean-variance efficient portfolio.
 
-A mean-variance efficient portfolio is one that no other portfolio beats on both expected return and volatility (Markowitz, 1952). With a target return, it is the portfolio with the lowest volatility that expects that return. With a target volatility σ*, it is the portfolio with the highest expected return whose annualized volatility is at most σ*: max w'μ subject to w'Σw ≤ σ*². Without either, it is the portfolio that maximizes the investor's utility, the expected return minus half the risk aversion times the variance: w'μ - (λ/2) w'Σw.
+A mean-variance efficient portfolio is one that no other portfolio beats on both expected return and volatility (Markowitz, 1952). With a target return, it is the portfolio with the lowest volatility that expects at least that return. With a target volatility σ*, it is the portfolio with the highest expected return whose annualized volatility is at most σ*: max w'μ subject to w'Σw ≤ σ*². Without either, it is the portfolio that maximizes the investor's utility, the expected return minus half the risk aversion times the variance: w'μ - (λ/2) w'Σw.
 
 An L2 regularization γ adds the penalty γ w'w, which moves the portfolio towards equal weights: with a target return the weights minimize w'(Σ + γI)w, the utility becomes w'μ - (λ/2) w'Σw - γ w'w and with a target volatility the weights maximize w'μ - γ w'w, with the volatility limit still on w'Σw.
+
+Above the minimum variance portfolio, a higher target return or a lower risk aversion gives a portfolio with more volatility, so the weights trace the frontier as the setting moves. Read a single set of weights against the return and volatility it reports rather than against another method's weights, because a different setting puts the same method at a different point of the frontier.
 
 **Also known as:** Markowitz portfolio, efficient portfolio, quadratic utility portfolio.
 
@@ -4377,7 +4443,7 @@ An L2 regularization γ adds the penalty γ w'w, which moves the portfolio towar
 **Args:**
 
 - <u>target_return (float &#124; None, optional):</u> The annualized return the portfolio must
-expect, e.g. 0.12 for 12%, with the cash of a net exposure other than one
+at least expect, e.g. 0.12 for 12%, with the cash of a net exposure other than one
 at the risk free rate. Defaults to None, which uses the target
 volatility or the risk aversion.
 - <u>risk_aversion (float, optional):</u> The investor's risk aversion λ; higher values
@@ -4489,8 +4555,11 @@ Volatility, Sharpe Ratio and Risk Contribution.
 
 **Notes:**
 
-- A target return outside what the assets can reach within the constraints
-raises an error that states the reachable range.
+- The target return is a lower bound on the expected return, as on the efficient
+frontier of Markowitz (1952) and Merton (1972): a target below the return of the
+minimum variance portfolio within the constraints gives that portfolio. A target
+above the highest return the assets can reach within the constraints raises an
+error that states that return.
 - A target volatility below that of the minimum variance portfolio within the
 constraints raises an error that states that volatility. Above the volatility
 of the highest return portfolio the target does not bind, and that portfolio
@@ -5120,6 +5189,8 @@ Hierarchical Risk Parity (López de Prado, 2016) splits the risk over clusters o
 
 The risk of each half is that of its inverse risk portfolio, every asset weighted by the inverse of its own risk: the variance by default, as in the paper, or another risk measure of the historical returns, such as the CVaR, which splits by the losses in the worst periods, or the CDaR, which splits by the drawdowns. Raffinot (2017, 2018) allocates across hierarchical clusters with such measures.
 
+The weight of an asset depends on where its cluster sits in the tree and not on its return: the method uses the covariance matrix and the cluster order, and the returns only when a risk measure other than variance is chosen, so two assets with the same variance can get different weights when they sit in different branches. Read a weight as a branch's share of the whole budget and compare branches rather than single assets, since changing the linkage method changes the tree and so the weights.
+
 **Also known as:** HRP, hierarchical clustering portfolio.
 
 **References:**
@@ -5286,6 +5357,8 @@ Where A and D are the covariance blocks of the two halves of a cluster and B the
 
 The halves are then split further on Ã and D̃. The assets are clustered and ordered as in Hierarchical Risk Parity, so γ = 0 gives its weights.
 
+Set against the Hierarchical Risk Parity weights, which the method reduces to at zero, the difference is what the cross-half covariance adds to each split; set against the minimum variance weights, which it moves towards as the share rises, it shows how far the split stays from the full information. A large swing between two runs with different shares means the cross-half block carries much of the result, so check that the result is not driven by a small, noisy block.
+
 **Also known as:** Schur complementary portfolio, Schur allocation.
 
 **References:**
@@ -5417,6 +5490,8 @@ w = W \cdot v
 $$
 
 Where W is the N by K matrix whose column k holds the weights of method k optimized on all periods, and v the weights the final method gives the K portfolios, optimized on the returns of the K portfolios. With folds, the periods are cut into that many consecutive blocks; for each block the methods are optimized on the other periods and their portfolios earn the block's returns, so every return the final method sees is out of sample (a K-fold cross-validation without shuffling). Without folds it uses the in-sample returns R W, which favours the methods that fit the past best.
+
+Read the weights of the final method as each portfolio's share of the blend, and the stacked weights as the blend itself: a method with a near-zero share adds little that the others do not already give. With folds the shares reflect out-of-sample performance, and without them they reflect in-sample fit, so a method that fits the past best gets the largest share in the second case, which is the case to distrust.
 
 **Also known as:** stacking, stacked generalization, ensemble optimization.
 
@@ -5556,6 +5631,8 @@ The clustering uses the correlation distance √((1 - ρ) / 2) with Ward linkage
 
 The risk of a cluster is that of its inverse risk portfolio: the variance by default, or, as in the paper, another risk measure of the historical returns, such as the CVaR or the CDaR. With equal weights within the clusters, the assets of a cluster share its weight equally while the clusters are still split by the risk of their inverse risk portfolios, the HERC2 variant of Riskfolio-Lib.
 
+Read a HERC weight as the asset's share of its cluster times the cluster's share of the whole, so a small weight can come from a cluster with many assets rather than from the asset itself. The number of clusters decides how the weight splits between the groups, so two runs should be compared only when they use the same number of clusters, whether it is given or chosen by one of the criteria above.
+
 **Also known as:** HERC, hierarchical clustering-based risk parity.
 
 **References:**
@@ -5683,7 +5760,10 @@ annualized. With the same clusters, the weights equal those of Riskfolio-Lib's
 HCPortfolio and skfolio's HierarchicalEqualRiskContribution with the same risk
 measure. Riskfolio-Lib's own
 two-order difference sums the standard deviation of the distances within each
-cluster, which can pick another number of clusters.
+cluster, which can pick another number of clusters, and skfolio's
+HierarchicalClustering picks it from the sum of the average distances within the
+clusters, so its default cut and weights can differ (on 10 assets up to 0.285 in
+a weight, and no difference with the same 6 clusters).
 - HERC is long only and fully invested, so short positions and a net or gross
 exposure do not apply.
 
@@ -5722,6 +5802,8 @@ Calculate the Nested Clustered Optimization (NCO) weights, optimized within clus
 Nested Clustered Optimization (López de Prado, 2019) optimizes the weights within clusters of similar assets and then across the clusters. The assets are clustered by their correlations, the objective is optimized within every cluster, and then once more across the clusters, each cluster acting as one asset that holds its own optimal portfolio. Estimation noise in the covariance matrix mostly sits among correlated assets, which is what makes mean-variance weights unstable; by optimizing within and across clusters separately, the noise stays contained and the weights steadier out of sample.
 
 With W the matrix whose column k holds the optimal weights within cluster k, the clusters have the expected returns W'μ and the covariance matrix W'ΣW; the weights across the clusters v are optimal for those, and the weight of every asset is w = W v. With another risk measure than the variance, the minimum variance objective minimizes that measure of the historical returns and the risk parity objective equalizes its risk contributions, within the clusters and across them on the returns of the clusters' portfolios.
+
+Each asset's weight is its share of its cluster's portfolio times the share the cluster gets across clusters, so an asset with a low weight may simply belong to a cluster the optimizer gave little, and the cluster composition is the first thing to check. The within-cluster weights depend on the objective chosen for them, so the same assets can get different weights under another objective, and the expected returns enter only through that objective.
 
 **Also known as:** NCO, nested clustered optimisation.
 
@@ -5984,6 +6066,8 @@ The Omega ratio of Keating and Shadwick (2002) divides the gains above a minimum
 
 With $$\tau$$ the minimum acceptable return, $$\Omega(w) = 1 + \frac{\bar{r}' \cdot w - \tau}{\mathbb{E}\left[\max\left(0, \tau - r'_{t} \cdot w\right)\right]}$$. This ratio is maximized exactly as a linear programme with the Charnes-Cooper transformation: with $$y = \kappa \cdot w$$ and $$\kappa > 0$$, maximize $$\bar{r}' \cdot y - \tau \cdot \kappa$$ subject to $$\frac{\sum_{t=1}^{T} \max\left(0, \tau \cdot \kappa - r'_{t} \cdot y\right)}{T} = 1$$ and the weight constraints, then $$w = \frac{y}{\kappa}$$.
 
+An Omega ratio of one means the average return equals the minimum acceptable return, and a ratio above one means the average return is above it, the more so the more the returns above that level outweigh the shortfalls below it. The weights are the mix with the highest ratio over the historical returns, so a high ratio can rest on a few large gains above the minimum acceptable return, and the downside the portfolio leaves should be checked separately.
+
 **Also known as:** Omega optimization, maximum gain-loss ratio.
 
 **References:**
@@ -6098,9 +6182,9 @@ Which returns:
 ## get_mean_risk_weights
 Calculate the weights of a mean-risk portfolio with a risk measure other than the volatility.
 
-A mean-risk portfolio is the portfolio with the lowest risk, the lowest risk at a target return, or the highest ratio of the average excess return to the risk. Mean-variance analysis measures risk by the variance; the mean-risk portfolios keep its trade-off between expected return and risk and measure the risk of the historical portfolio returns in another way. Measures that only count losses leave upside swings unpenalized, the dispersion measures count deviations in proportion to their size rather than their square, and the drawdown measures penalize deep and long falls.
+A mean-risk portfolio is the portfolio with the lowest risk, the lowest risk at a target return or above, or the highest ratio of the average excess return to the risk. Mean-variance analysis measures risk by the variance; the mean-risk portfolios keep its trade-off between expected return and risk and measure the risk of the historical portfolio returns in another way. Measures that only count losses leave upside swings unpenalized, the dispersion measures count deviations in proportion to their size rather than their square, and the drawdown measures penalize deep and long falls.
 
-There are two objectives. The minimum risk portfolio minimizes the risk measure, at a target expected return when one is given. The maximum ratio portfolio maximizes the expected excess return over the risk measure, with the transformation of Charnes and Cooper (1962) that turns the ratio into a problem of the same kind as the minimum risk one; with the volatility as the measure, it would be the maximum Sharpe ratio portfolio.
+There are two objectives. The minimum risk portfolio minimizes the risk measure, with at least a target expected return when one is given. The maximum ratio portfolio maximizes the expected excess return over the risk measure, with the transformation of Charnes and Cooper (1962) that turns the ratio into a problem of the same kind as the minimum risk one; with the volatility as the measure, it would be the maximum Sharpe ratio portfolio.
 
 The Mean-MAD Optimization weighs the expected return of a portfolio against its Mean Absolute Deviation, the average absolute deviation of the portfolio returns from their mean. Konno and Yamazaki (1991) proposed this measure as the risk of a portfolio model that a linear programme solves, so that large portfolios can be optimized as linear programmes, and showed that it gives the mean-variance portfolios when returns are normally distributed.
 
@@ -6399,7 +6483,7 @@ Defaults to "mad".
 - <u>objective (str, optional):</u> Options are: "minimum_risk" (the lowest risk), "maximum_ratio" (the highest
 average excess return per unit of risk). Defaults to "minimum_risk".
 - <u>target_return (float &#124; None, optional):</u> The annualized expected return the
-minimum risk portfolio must have, e.g. 0.12 for 12%, with the cash of a
+minimum risk portfolio must at least have, e.g. 0.12 for 12%, with the cash of a
 net exposure other than one at the risk free rate. Defaults to None,
 no target.
 - <u>alpha (float, optional):</u> The tail probability of the CVaR, the CVaR
@@ -6504,6 +6588,10 @@ boundary period when αT is not a whole number (Rockafellar and Uryasev,
 moments divide by $$T - 1$$, and skfolio's lower partial moment is below the mean;
 those scale the measure but leave the weights the same. The Gini mean
 difference here is that of the Risk module, $$\frac{\sum_{i=1}^{T} \sum_{j=1}^{T} \left\lvert X_{i} - X_{j}\right\rvert}{T \cdot (T - 1)}$$.
+- The target return is a lower bound on the expected return, as in skfolio's
+MeanRisk and Riskfolio-Lib: a target below the return of the minimum risk
+portfolio within the constraints gives that portfolio, and a target above the
+highest return the constraints allow raises an error that states that return.
 - The risk free rate is the Toolkit's, averaged over the returns and converted to
 a rate per period. For the maximum ratio, some portfolio within the constraints
 needs an average return above it; otherwise the method returns an error that
@@ -6554,6 +6642,8 @@ e' \cdot w_{F} = 1 - e' \cdot w_{B}
 $$
 
 Where e is a vector of ones and $$\gamma$$ the multiplier of the budget constraint. The weights are therefore affine in λ until a free asset reaches a bound or the gradient (Σw)_j - λ μ_j + γ of a bound asset changes sign, which frees it. That λ is a corner. On the line between two corners the Sharpe ratio has a single stationary point, which gives the maximum Sharpe ratio portfolio in closed form.
+
+A corner is where an asset reaches a bound or leaves one, so the set of assets at their bounds changes only at corners. An asset that stays at a bound across many corners is held there by the constraints rather than by the estimates, and the frontier is read from the highest return corner down to the minimum variance corner.
 
 **Also known as:** CLA, corner portfolios, turning points of the efficient frontier.
 
@@ -6698,6 +6788,8 @@ The objectives replace the expected return $$\mu' \cdot w$$ by $$R(w)$$:
 - The maximum Sharpe ratio: maximize $$\frac{R(w) - r_{f}}{\sqrt{w' \cdot \Sigma \cdot w}}$$, solved with the Charnes-Cooper transformation (Charnes and Cooper, 1962).
 - The utility: maximize $$R(w) - \left(\frac{\lambda}{2}\right) \cdot w' \cdot \Sigma \cdot w$$ with $$\lambda$$ the risk aversion.
 - The minimum variance: minimize $$w' \cdot \Sigma \cdot w$$ subject to $$R(w)$$ being at least the target return.
+
+Compare the robust return of the weights with the plain expected return of the same weights: the gap is what the protection costs in expected return, and the portfolio with the smallest gap is not necessarily the one with the best expected return. Raising the confidence level widens the region, so the gap grows with it, and the result describes the least favourable case within the region rather than the most likely one.
 
 **Also known as:** robust mean-variance, robust Markowitz.
 
@@ -6869,6 +6961,8 @@ The distributionally robust mean-CVaR portfolio minimizes the expected loss plus
 
 With $$X = \xi' \cdot w$$ the portfolio return, $$\alpha$$ the tail probability, $$\rho$$ the risk aversion and $$\epsilon$$ the radius, the weights minimize the largest value of $$\mathbb{E}_{Q}\left[-X\right] + \rho \cdot \text{CVaR}_{\alpha,Q}(-X)$$ over the distributions Q in the ball, where the distance between two distributions is the least average 1-norm change in the returns of the assets that turns one into the other (the type-1 Wasserstein distance), and returns stay at or above -100%. Mohajerin Esfahani and Kuhn (2018) show that this worst case is a linear programme: with the CVaR written as the minimum over $$\tau$$ of $$\tau + \frac{\mathbb{E}\left[\max\left(-X - \tau, 0\right)\right]}{\alpha}$$ the loss is the maximum of two linear pieces, and its worst case is the minimum of $$\lambda \cdot \epsilon + \frac{\sum_{t=1}^{T} s_{t}}{T}$$ over $$\lambda \geq 0$$, with $$s_{t}$$ bounding each piece in period t after the most harmful shift of the returns. Per asset that shift is either none or down to -100%, so the worst case is found exactly. At a radius of 0 it is the historical mean-CVaR portfolio.
 
+A larger radius moves the portfolio towards holdings whose losses stay small under heavier-tailed distributions than the sample shows, and at a radius of zero it is the historical mean-CVaR portfolio. Compare the weights with that historical portfolio: the gap grows with the radius, and since the radius is a choice, the result states how much protection was wanted rather than a forecast.
+
 **Also known as:** Wasserstein robust CVaR, DRO CVaR, distributionally robust mean-CVaR.
 
 **References:**
@@ -6991,6 +7085,8 @@ Calculate the weights of the maximum diversification portfolio.
 The maximum diversification portfolio of Choueifaty and Coignard (2008) is the fully invested portfolio with the highest diversification ratio, the weighted average volatility of its assets divided by its own volatility. The ratio is one for a single asset and grows as the assets move less together, so the portfolio holds the assets that diversify each other most. It needs no expected returns, and when every asset has the same Sharpe ratio it is also the maximum Sharpe ratio portfolio.
 
 The weights maximize DR(w) = w'σ / √(w'Σw) subject to the weights summing to one and lying between the minimum and maximum weight, with σ the volatilities of the assets and Σ their annualized covariance matrix. The square of the ratio is the number of independent risk factors a long-only portfolio effectively holds.
+
+The ratio measures the gain from holding the assets together, and the weights go to the holdings that offset each other most, not to those with the best return or the lowest volatility. With the bounds not binding, the weight of an asset uncorrelated with the others falls as its volatility rises, so the portfolio leans towards the calm assets.
 
 **Also known as:** most diversified portfolio, MDP, maximum diversification ratio.
 
@@ -7122,6 +7218,8 @@ Calculate the weights of the portfolio of the Toolkit's assets that follows the 
 The minimum tracking error portfolio is the fully invested portfolio with the lowest tracking error, the volatility of its return minus the benchmark's (Roll, 1992). With the information ratio as the objective it is instead the portfolio with the highest information ratio, the expected return above the benchmark per unit of tracking error, which is what an active manager measured against the benchmark maximizes.
 
 The tracking error is $$\text{TE}(w) = \sqrt{\operatorname{var}\left(R \cdot w - r_{b}\right)}$$, which equals $$\sqrt{w' \cdot \Sigma_{\text{AA}} \cdot w - 2 \cdot w' \cdot \Sigma_{\text{Ab}} + \sigma_{b}^{2}}$$, with $$\Sigma_{\text{AA}}$$ the annualized covariance matrix of the assets, $$\Sigma_{\text{Ab}}$$ their covariances with the benchmark and $$\sigma_{b}^{2}$$ the benchmark's variance. The information ratio is $$\frac{w' \cdot \mu + \left(1 - \sum w\right) \cdot r_{f} - \mu_{b}}{\text{TE}(w)}$$, with $$\mu$$ and $$\mu_{b}$$ the annualized expected returns and the part not invested at the risk free rate $$r_{f}$$, which leaves the tracking error as it is.
+
+A low tracking error means the portfolio's returns move with the benchmark's, not that it earns the benchmark's return: a steady gap above the benchmark has no volatility of its own and adds nothing to the figure. The information ratio, when it is the objective, adds the part not invested at the risk free rate to its numerator and leaves the tracking error unchanged, so an under-invested portfolio can look better on that ratio for reasons unrelated to its holdings.
 
 **Also known as:** index tracking, benchmark tracking, minimum active risk portfolio.
 
@@ -7272,6 +7370,8 @@ The growth optimal portfolio, the Kelly criterion of Kelly (1956) applied to a p
 
 The exact method maximizes the average log return over the historical returns, $$\frac{\sum_{t=1}^{T} \ln\left(1 + r'_{t} \cdot w\right)}{T}$$. The approximate method maximizes its second-order approximation $$w' \cdot \mu - \frac{w' \cdot \Sigma \cdot w}{2}$$, which is a mean-variance portfolio with a risk aversion of one; it uses the expected returns and covariance matrix instead of the returns themselves. Both keep the weights summing to one and between the minimum and maximum weight. The weights are then multiplied by the fraction and the remainder, 1 - fraction, is held in cash at the risk free rate (borrowed when the fraction is above one).
 
+The growth mix is the one that compounds fastest over these returns, not the one with the highest average return: the logarithm falls without limit as a period's return approaches minus one hundred per cent, so one period with a near-total loss weighs heavily against an asset. The approximate method is a mean-variance portfolio with a fixed risk aversion, so its weights match the exact ones only where the returns are small and close to normal, and a gap between the two methods shows that the second-order approximation is not adequate for these returns.
+
 **Also known as:** Kelly portfolio, log-optimal portfolio, maximum geometric return, fractional Kelly.
 
 **References:**
@@ -7411,6 +7511,8 @@ Calculate the weights of the resampled efficient portfolio (Michaud resampling).
 The resampled efficient portfolio of Michaud (1998) is the average of the optimal weights over many return histories that could have been observed instead of the actual one. A single optimization takes the estimated expected returns and covariances at face value and piles into the assets whose estimates happen to be highest; averaging over resampled histories only gives an asset a large weight when it earns it in most of them, which makes the weights more diversified and more stable from one estimate to the next.
 
 Every draw has as many periods as the returns. With parametric resampling, as in Michaud, the draws come from a multivariate normal distribution with the estimated expected returns and covariance; with the bootstrap they are periods of the actual returns drawn with replacement, which keeps their fat tails and skew. The objective is optimized on the sample mean and sample covariance of every draw within the constraints, and the weights are averaged.
+
+A weight in the resampled portfolio is an average over the draws, so an asset that is favoured in only a few of them gets a small weight even when a single optimization on the estimates would have given it a large one. Compare the result with the weights of the same objective on the estimates themselves: a large gap marks assets whose weight rests on the noise in their estimates, which the averaging spreads out.
 
 **Also known as:** Michaud resampling, resampled efficiency, resampled efficient frontier, portfolio resampling.
 
@@ -7628,6 +7730,8 @@ $$
 
 The posterior returns of the assets are the asset part of $$\mu_{a}$$. Factor views are premiums, without the risk free rate; without factor views and with the factors left out, it is the Black-Litterman Model itself.
 
+Compare the posterior return of each asset with its implied return: a move for an asset that no view names shows how much its loading on the viewed factors carries the change, which is the channel the augmented model adds to the asset-only one. A factor view that the implied premium already matches leaves the returns where they were, so a result far from the implied return needs a view that the market portfolio does not agree with.
+
 The Bayesian Black-Litterman Model of Kolm and Ritter (2017) puts the views on the factors of a factor model rather than on the assets: the prior is the factor model itself, with the historical average factor returns as the prior factor premiums, the views update those premiums, and the asset returns follow from the model. It takes views on the factors only, never on the assets, and needs no market weights.
 
 The formula for the Bayesian Black-Litterman Model starts from the prior factor premiums $$\mu_{f}$$, the historical average factor returns with uncertainty $$\tau \cdot \Sigma_{f}$$, and the views on the factors as the rows of P with the view returns Q and the uncertainties Omega; the posterior premiums $$\Pi_{\text{hat}}$$ and their uncertainty $$S_{\text{hat}}$$ are:
@@ -7652,6 +7756,8 @@ $$
 
 Without views the expected return of every asset is its average return, $$\alpha + B \cdot \mu_{f}$$, and the weights are the mean-variance portfolio of $$\mu$$ and $$\Sigma_{\text{Post}}$$; a view on a factor moves every asset in proportion to its loading on that factor.
 
+The posterior covariance adds the uncertainty of the premiums to the factor covariance and the residual variance, so the residual part does not shrink with the views: an asset with a large residual variance keeps its risk whatever is said about the factors. The intercept of each asset is not moved by the views, so an asset with a high intercept keeps part of its return from the history however the views are set.
+
 **Also known as:**
 
 - Black-Litterman Model: BL model, equilibrium returns with views, implied returns
@@ -7666,9 +7772,9 @@ Without views the expected return of every asset is its average return, $$\alpha
 - paper | Black-Litterman Model: Walters, J. (2014). "The Black-Litterman Model in Detail." SSRN Working Paper 1314585.
 - paper | Augmented Black-Litterman Model: Cheung, W. (2009). "The Augmented Black-Litterman Model: A Ranking-Free Approach to Factor-Based Portfolio Construction and Beyond." SSRN Working Paper 1347648.
 - paper | Bayesian Black-Litterman Model: Kolm, P. and Ritter, G. (2017). "On the Bayesian Interpretation of Black-Litterman." European Journal of Operational Research, 258(2), 564-572.
+- library | Referenced against PyPortfolioOpt's [BlackLittermanModel](https://github.com/PyPortfolio/PyPortfolioOpt/blob/v1.6.0/pypfopt/black_litterman.py#L86){:target="_blank"} (Black-Litterman Model)
 - library | Referenced against Riskfolio-Lib's [augmented_black_litterman](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.augmented_black_litterman){:target="_blank"} (Augmented Black-Litterman Model)
 - library | Referenced against Riskfolio-Lib's [black_litterman_bayesian](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.black_litterman_bayesian){:target="_blank"} (Bayesian Black-Litterman Model)
-- library | Shares similar logic as PyPortfolioOpt's [BlackLittermanModel](https://pyportfolioopt.readthedocs.io/en/latest/BlackLitterman.html#pypfopt.black_litterman.BlackLittermanModel){:target="_blank"} (Black-Litterman Model)
 - library | Shares similar logic as Riskfolio-Lib's [black_litterman](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.black_litterman){:target="_blank"} (Black-Litterman Model)
 - library | Shares similar logic as PyPortfolioOpt's [market_implied_risk_aversion](https://pyportfolioopt.readthedocs.io/en/latest/BlackLitterman.html#pypfopt.black_litterman.market_implied_risk_aversion){:target="_blank"}
 
@@ -7838,6 +7944,8 @@ The optimizers find weights that meet a set of limits; this checks weights that 
 - The net exposure $$\sum_{i=1}^{N} w_{i}$$, which the optimizers hold at exactly `net_exposure`.
 - The gross exposure $$\sum_{i=1}^{N} \left\lvert w_{i}\right\rvert$$ against `gross_exposure`, when given.
 - The turnover $$\sum_{i=1}^{N} \left\lvert w_{i} - w_{0,i}\right\rvert$$ from the current weights $$w_{0,i}$$ against `maximum_turnover`, when there are current weights.
+
+Read each row as one limit: a Difference of zero, shown as Within in the Result column, means the weights meet it, and a positive or negative Difference is the amount by which the value is over the maximum or under the minimum, in the same decimal units as the weights. The Result column restates that amount in percentage points, and a breach here is a breach of the weights as given, because nothing is scaled or repaired.
 
 **Also known as:** constraint check, limit check, compliance check, mandate check, investment guideline check.
 

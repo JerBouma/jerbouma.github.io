@@ -280,7 +280,11 @@ $$
 \text{Macaulay Duration} = \frac{\sum \left(t \cdot \text{PV}_{t}\right)}{\text{Dirty Price}}
 $$
 
-Where the cash flows $$\text{CF}_{t}$$ are the coupons, 100 times the annual coupon rate divided by 2 per half year, and the principal of 100 repaid with the last coupon, on the bond's actual coupon dates. It is measured in years and never exceeds the maturity: a zero-coupon bond's Macaulay Duration equals its maturity, and the higher the coupon, the shorter the duration. It is also the holding period over which a parallel shift in yields leaves the bond's return about unchanged, as the price change and the reinvestment of the coupons offset each other, which is why it is the target of immunisation.
+Where the cash flows $$\text{CF}_{t}$$ are the coupons, 100 times the annual coupon rate divided by 2 per half year, and the principal of 100 repaid with the last coupon, on the bond's actual coupon dates. It is measured in years and never exceeds the maturity: a zero-coupon bond's Macaulay Duration equals its maturity, and the higher the coupon, the shorter the duration.
+
+A higher Macaulay Duration means the bond's value arrives later, so its price is more sensitive to a change in yield; the Modified Duration gives that sensitivity. It is also read as the holding period over which a parallel shift in yields leaves the bond's return about unchanged, as the price change and the reinvestment of the coupons offset each other, which is why it is the target of immunisation.
+
+The Macaulay Duration is the average time to the cash flows in years, weighted by their share of the price, so a value of 8 means the cash flows arrive on average 8 years out and it can never exceed the maturity. Compare bonds on duration rather than on coupon alone, since a higher coupon pulls the cash flows forward and shortens the duration below that of a zero-coupon bond of the same maturity.
 
 The Modified Duration is the percentage change in the bond's price for a change in its yield. Hicks (1939) showed that the elasticity of the price with respect to one plus the yield equals the Macaulay Duration; dividing that by one plus the per-period yield gives the derivative with respect to the yield itself, which turns the Macaulay Duration from a time into a price sensitivity.
 
@@ -1094,6 +1098,8 @@ $$
 
 A bill with half a year or less remaining takes the simple restatement onto the purchase price and a 365-day year. Beyond that an equivalent coupon-bearing note would have paid a coupon at the six month point, so the U.S. Treasury's semi-annually compounded solution (31 CFR 356, Appendix B) is used instead. Applying the simple formula to a 52-week bill instead overstates its yield, by about 4 to 7 basis points at discount yields of 4 to 5% (4.2265% instead of 4.1829% at a 4% discount yield).
 
+The bond-equivalent yield is the figure to set against a coupon yield or a Treasury note, since it puts a bill on the same basis. It is above the discount yield quoted for the bill, and the gap grows with the days to maturity, with the semi-annual solution taking over beyond half a year. A value below the discount yield would point to a price or day-count problem in the input.
+
 **Also known as:** BEY, coupon-equivalent yield, investment rate, T-bill yield.
 
 **References:**
@@ -1192,6 +1198,8 @@ $$
 $$
 
 Where the Dirty Price is the Price plus the Accrued Interest, the Modified Duration is the Macaulay Duration divided by $$1 + \frac{\text{YTM}}{m}$$ and the Dollar Duration the Modified Duration times the Dirty Price divided by 100. $$\text{DV}_{01}$$ is the DV01, $$\Delta y$$ the yield change and the Price Change the estimated change of the dirty price as a decimal. A maturity that is not a whole number of coupon periods places today inside a coupon period: the coupon schedule runs back from maturity, the next coupon is paid after the remaining part of the period and the Accrued Interest is the coupon earned over the part that has passed. Given a price, the yield to maturity is the YTM at which the first two lines give that price, solved with the secant method.
+
+The duration columns are sensitivities to the yield, in years, so a modified duration of 8 means a price change of about 8% for a one-point change in yield. Convexity adds the curvature that the duration leaves out, and the Price Change row combines the two for the yield change given, so it is an estimate for that move and not an exact price for a large one.
 
 **Also known as:** bond calculator, price-yield calculator.
 
@@ -1294,6 +1302,8 @@ Retrieve the ICE BofA Option-Adjusted Spreads (OASs): the extra yield that US co
 The ICE BofA Option-Adjusted Spreads (OASs) are the spreads of the ICE BofA US corporate bond indices over the spot Treasury curve, per maturity and per rating category. ICE Data Indices calculates them and FRED (Federal Reserve Bank of St. Louis) republishes them. They measure the extra yield investors demand for the credit risk of corporate bonds once the embedded options are taken out.
 
 The Option-Adjusted Spread (OAS) of a bond is the constant spread over the Treasury curve at which a model of its embedded options, discounting its possible cash flows, reproduces the bond's market price. ICE adds it to the semi-annually compounded forward rates of the Treasury curve (ICE Bond Index Methodologies), so it is a semi-annually compounded spread. The spread of an index is the average of the spreads of its bonds, weighted by their market value.
+
+A spread is the corporate credit compensation over Treasuries in that rating or maturity bucket, so a wider value means investors ask more for that risk. It is not the yield gap of any one bond, and the buckets' members change, so a jump can come from a changed index as well as from a changed market. Compare the buckets with each other and over time rather than reading a single level as cheap or expensive.
 
 **References:**
 
@@ -1631,6 +1641,8 @@ The High Quality Market (HQM) corporate bond yield curve is the curve of yields 
 
 There are two curves. Spot rates are zero-coupon yields, the rate to discount a single payment at that maturity, for 17 maturities. Par yields are the coupons a bond priced at par would pay, for 2, 5, 10 and 30 years, comparable to the Treasury par yield curve. Both are semi-annual bond-equivalent rates, compounded twice a year, as the Treasury publishes them, and every value is the average over the month.
 
+Read a point on the curve as the yield on high quality corporate debt at that maturity, not as the yield of one traded bond, so it is the discount rate for long corporate liabilities rather than a price to trade at. Its shape shows how much more the market asks for a longer horizon, and its level moves with Treasury yields as well as with credit, so compare it with the Treasury par curve at the same maturity to tell the two apart.
+
 **Also known as:** HQM curve, corporate bond yield curve, pension discount curve, AA corporate curve.
 
 **References:**
@@ -1708,6 +1720,8 @@ $$
 
 Both yields are semi-annual bond-equivalent par yields, compounded twice a year, so the spread is a difference of semi-annually compounded rates.
 
+Read the spread as the credit compensation for investment grade companies at each maturity, so a wider value means more is asked for default and liquidity risk at that horizon. Because it subtracts a Treasury yield of the same maturity, a move in both yields that leaves the spread unchanged is a rate move and not a credit move. Read the shape across maturities as well as the level, since the compensation may rise more steeply at one horizon than at another.
+
 **Also known as:** corporate credit spread curve, credit spread term structure, investment grade spread.
 
 **References:**
@@ -1784,6 +1798,8 @@ Corporate bond yields are what companies pay to borrow in the bond market. The c
 - United States: Moody's seasoned Aaa and Baa corporate bond yields, from 1919.
 
 The yields can also be expressed as spreads over government bonds: for Germany over the yield on public debt securities outstanding (from 1956), for Australia over the Australian government bond yield of the same tenor (end of month, interpolated between 5 and 10 years for 7 years, from 2013), and for the United States over the 10-year Treasury yield.
+
+Yields are what companies pay on their debt, and a spread over the government yield is the credit compensation on top of it. A rise in the spread with the government yield unchanged means the market charges more for corporate risk, while a rise in both is a move in rates. Judge each country against its own history, since the series differ in rating, tenor and averaging.
 
 **Also known as:** corporate credit spread, corporate bond yield by rating, euro credit spread, BBB spread.
 
@@ -1961,6 +1977,8 @@ The default rates come from CEREP, the central repository where every credit rat
 
 Default rates rise steeply down the rating scale, from close to zero for investment grade to tens of percent a year for CCC, and a probability of default calibrated on the calm years of the history is lower than one calibrated on its worst years. Rates for the top ratings rest on very few defaults.
 
+The rate is the share of a rating's issuers that defaulted within one year, a frequency across many companies and not the probability for any one of them. A high value in a single year marks a bad year for that rating, so judge a rating by its average across the years rather than by one of them.
+
 **Also known as:** default frequency, annual default rate by rating, historical default rates.
 
 **References:**
@@ -2039,6 +2057,8 @@ An implied default probability is the likelihood of default that the market pric
 The spreads are the ICE BofA option-adjusted spreads of the US corporate bond indices per rating (AAA to CCC), semi-annually compounded spreads over the Treasury curve, and the hazard rate is a continuously compounded intensity.
 
 Spreads also pay for liquidity and for the uncertainty of the losses, so these risk-neutral probabilities are higher than the default rates that are observed historically; the gap is the credit risk premium.
+
+The probability is what the spread implies under the assumed recovery and piecewise flat hazard rates, so it is the market's price for default and not a forecast of it, and a different recovery share moves it directly. A value above the historical default rate of the same rating is expected, since the spread also pays for liquidity and risk.
 
 **Also known as:** implied default probability, hazard rate, credit triangle, risk-neutral default probability.
 
@@ -2321,6 +2341,8 @@ $$
 $$
 
 Where $$\text{Treasury Yield}_{10}$$ is the 10-year Treasury yield. Monthly spreads subtract the monthly average 10-year Treasury constant maturity yield; daily spreads are the ones FRED publishes against the daily 10-year yield.
+
+Read the Aaa and Baa yields as what the safest and the riskiest investment grade companies pay to borrow, and the Baa minus Aaa gap as the extra compensation for default risk inside investment grade. A widening gap with the Treasury yield unchanged means the market asks more for the risk of the lower rated group, though the gap also carries some liquidity, so read it against its own history rather than against a fixed level.
 
 **Also known as:** Moody's Aaa, Moody's Baa, Moody's seasoned corporate bond yields.
 
@@ -2751,6 +2773,8 @@ Where DF(t) is the discount factor of a cash flow after t coupon periods, Spot R
 
 The par yield is a nominal annual coupon rate paid at the coupon frequency, like the government bond yield curve.
 
+A par yield is a coupon, not a return: on an upward sloping spot curve it lies below the spot rate of the same maturity, because it averages the lower rates before it, and above it on a falling curve. A par yield between two quoted maturities is interpolated from the bootstrap, so compare it with the quoted neighbours before reading it as a traded rate.
+
 **Also known as:** par rate, par coupon rate.
 
 **References:**
@@ -2947,6 +2971,8 @@ Where $$\zeta$$ is the vector of the N coefficients $$\zeta_{j}$$, W the matrix 
 The convergence speed α, EIOPA's alpha, sets how fast the forward rate converges to the UFR. EIOPA sets it as the smallest alpha of at least 0.05 for which the instantaneous forward rate at the convergence point lies within a basis point of ω, with the convergence point at the later of 60 years and the last liquid point plus 40 years.
 
 The zero rates are annually compounded, as EIOPA publishes them, and the instantaneous forward rate is continuously compounded, so it converges to $$\ln\left(1 + \text{UFR}\right)$$.
+
+Read the rates beyond the last liquid point as a convention set by the ultimate forward rate, not as market prices: past that point the curve drifts towards the UFR, so a long-maturity rate mostly reflects the assumed UFR and the speed of convergence. Inside the liquid maturities the curve reprices the quoted instruments exactly, so a gap to a quote there points to the inputs rather than to the method.
 
 **Also known as:** Smith-Wilson extrapolation, Smith-Wilson method.
 
@@ -3195,7 +3221,11 @@ Government bond yields are what governments pay to borrow. The OECD publishes th
 
 The long-term (10-year) government bond yield is the yield of government bonds with ten years to maturity, as priced in the market rather than the coupon at which they were issued. It is the bond yield as each market quotes it, compounded with the coupon frequency of the country's bonds. It holds the expected path of short-term rates over the decade, a term premium for lending that long and, for some governments, a premium for credit risk, and it sets the cost of long-term borrowing in the country.
 
+Read the 10-year yield as the market price of long borrowing: a rise means investors ask more to hold ten-year debt, which can come from higher expected short rates, a larger term premium or more credit risk, and this series does not separate them. Compare it with the 3-month rate of the same country, since a long rate above the short rate is the usual upward slope and a short rate above the long one is the inversion that the yield curve spread flags.
+
 The short-term (3-month) interest rate is the three-month interbank offered rate, such as EURIBOR for the euro area, a simple interest rate; where a country has no such rate, the OECD uses a three-month money market or Treasury bill rate. It follows the central bank's policy rate and the market's expectation of it.
+
+The three-month rate is simple and not compounded, so put it on the same basis as a bond yield compounded at its coupon frequency before subtracting one from the other.
 
 **Also known as:** treasury yield, bond yield by maturity.
 
@@ -3285,6 +3315,8 @@ Every curve comes from the official source:
 With monthly data, every other European Union member, such as France, Italy, Spain, the Netherlands and Poland, is included with its 10-year yield, the long-term interest rate for convergence purposes the ECB publishes monthly.
 
 Each curve keeps the form its source publishes: the Euro Area and Germany curves are continuously compounded zero-coupon rates, while the other countries publish par or benchmark bond yields, which compound with the coupon frequency of their bonds. The two are not interchangeable: a continuously compounded zero rate r equals an annually compounded zero rate of $$\exp\left(r\right) - 1$$, and a par yield is the coupon rate at which a bond prices at par, which differs from the zero rate of the same maturity whenever the curve is not flat.
+
+The slope between two maturities of one country shows whether the market expects short rates to rise or fall, and a curve whose short end lies above its long end is inverted. Compare levels across countries only on one compounding basis.
 
 **Also known as:** yield curve, term structure of interest rates, sovereign curve, Treasury curve, Bund curve, JGB curve.
 
@@ -3590,6 +3622,8 @@ $$
 
 Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the rate at the shortest maturity is $$\beta_{0} + \beta_{1}$$, $$\beta_{2}$$ the first curvature, a hump (or a trough when negative) that peaks at about 1.8 times $$\tau_{1}$$ years, and $$\beta_{3}$$ the second curvature, which peaks at about 1.8 times $$\tau_{2}$$ years. A negative $$\beta_{1}$$ is an upward-sloping curve and a positive $$\beta_{1}$$ an inverted one. With the dozen maturities a government curve has, the six parameters are weakly identified: the level and the second curvature can offset each other, so similar curves can have quite different parameters from one date to the next. The fitted curve is more reliable than its individual parameters, and beyond the longest maturity it tends to the level $$\beta_{0}$$.
 
+Read the four factors as a summary of one date's curve: the level is the long-run rate, the slope is the short rate less the level, so a negative slope means an upward curve, and the two curvatures show the humps. A change in the slope with the level unchanged is a change in the shape of the curve. Six parameters trade off against each other, so a parameter that jumps while the fitted curve barely moves is an identification effect, and the rate at a chosen maturity is the figure to compare.
+
 The Nelson-Siegel Model is the three-factor curve of Nelson and Siegel (1987): a level, a slope and one hump, a parsimonious form that fits the usual shapes of the yield curve, upward-sloping, inverted and humped, with four parameters. Diebold and Li (2006) showed that its three factors read as the level, slope and curvature of the curve and are a good basis to forecast it.
 
 The formula for the Nelson-Siegel Model builds the zero rate at a maturity of m years from the loadings of its factors. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the decay $$\tau_{1}$$, and the curvature loading $$C_{1}$$ is 0 at both ends and peaks in between:
@@ -3609,6 +3643,8 @@ y(m) = \beta_{0} + \beta_{1} \cdot L_{1} + \beta_{2} \cdot C_{1}
 $$
 
 Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the rate at the shortest maturity is $$\beta_{0} + \beta_{1}$$, and $$\beta_{2}$$ the curvature, a hump (or a trough when negative) that peaks at about 1.8 times $$\tau_{1}$$ years. A negative $$\beta_{1}$$ is an upward-sloping curve and a positive $$\beta_{1}$$ an inverted one. With three factors the parameters are better identified than those of the Nelson-Siegel-Svensson Model, which makes them suited to tracking the level, slope and curvature over time, but a single hump can miss the shape of the long end.
+
+The three factors are the level, slope and curvature of one date's curve, the factors that a comparison or a forecast over time uses. A long end that a single hump cannot follow shows up in the residuals rather than in the factors.
 
 **Also known as:**
 
@@ -3725,6 +3761,8 @@ $$
 \text{Roll Down Approximation} = -D \cdot (z(T - h) - z(T))
 $$
 
+Read the total as the return over the horizon if the curve does not move: a positive value on an upward curve pays for holding a longer bond, and a negative value on an inverted curve means holding it costs money while the curve stays put. It is not a forecast, since a parallel rise in yields larger than the total gives a loss, so compare the total with the modified duration times the yield move one expects over the horizon.
+
 **Also known as:** bond carry, rolldown, horizon return on an unchanged curve.
 
 **References:**
@@ -3805,6 +3843,8 @@ Calculate the principal components of a country's government bond yield curve: t
 The principal components of the yield curve are the few independent movements that explain nearly all of how the curve changes. Litterman and Scheinkman (1991) found that three components explain over 95% of the changes of Treasury yields: a parallel shift (level, PC1, loading about equally on every maturity), a steepening (slope, PC2, with opposite signs at the short and long end) and a bending (curvature, PC3, moving the middle against both ends). Hedging a bond portfolio against the first two covers most of its interest rate risk.
 
 The components are the eigenvectors of the covariance matrix of the yield changes (or levels), sorted by the share of the variance they explain. Their sign is arbitrary, so PC1 is oriented as a rise in all yields (its loadings sum to a positive number), PC2 as a steepening (the longest maturity loads above the shortest) and the others so that their loadings sum to a positive number. The yields keep the compounding of the government bond yield curve they come from.
+
+Read the components as shares of the curve's movement and the loadings as how each maturity moves with them: a large first component means most of the change is a parallel move, so a level hedge covers most of the risk, while a larger second or third share means the curve is changing shape. The shares come from the sample of changes in the window, so a different window gives different shares, and the signs are a convention rather than a direction of the market.
 
 **Also known as:** PCA of the yield curve, level slope curvature, term structure factors.
 
@@ -3986,6 +4026,8 @@ $$
 
 A curve is fitted only to the maturities the securities of the day span, so the longest maturities start later (the 10-year point in 1971, the 20-year point in 1981 and the 30-year point in 1985). The Board notes that the curves are a staff research product rather than an official statistical release.
 
+The point is the Board's fitted rate at that maturity, a smooth line through the prices of off-the-run securities, so it is the typical yield for that term rather than the yield of any single bond. A gap between this curve and the Treasury par curve of the same day reflects the fitting choice and the liquidity of the newest bonds rather than a mispricing that could be traded.
+
 **Also known as:** GSW yield curve, Gürkaynak-Sack-Wright curve, Fed zero-coupon curve.
 
 **References:**
@@ -4072,6 +4114,8 @@ Where $$\beta_{0}$$ to $$\beta_{3}$$ are Beta 0 to Beta 3 and $$\tau_{1}$$ and $
 
 When Tau 1 and Tau 2 are close, the two curvature loadings nearly coincide, so the fit can give Beta 2 and Beta 3 large values of opposite sign (with the level moving into Beta 1): the curve they describe, and the yields, are unaffected, but single parameters are then hard to read on their own. The Board notes that the parameters are a staff research product rather than an official statistical release.
 
+Read the parameters together rather than one at a time, since the yields they produce at fixed maturities are the figure to compare across days. A change in the number of parameters over time is a change in the model, not in the market.
+
 **Also known as:** GSW parameters, Svensson parameters, Nelson-Siegel-Svensson betas, Fed yield curve factors.
 
 **References:**
@@ -4139,6 +4183,8 @@ Every rate is an annually compounded spot rate, as Solvency II defines the term 
 Up to the last liquid point the curve follows market rates (for the euro, swap rates minus a credit risk adjustment); beyond it each curve converges to the ultimate forward rate (UFR), as Solvency II prescribes, so long maturities reflect the regulatory assumption more than market prices.
 
 Four curves are published: the basic spot curve, the spot curve with the volatility adjustment, and the basic curve after the upward and downward interest rate shocks of the Solvency II standard formula. Insurers that are allowed to apply the volatility adjustment discount with that curve, and the shocked curves give the interest rate risk capital requirement of the standard formula.
+
+Read a rate as the one the insurer discounts with, so a difference from a market curve at a long maturity reflects the ultimate forward rate rather than market pricing: beyond the last liquid point the curve is built toward the regulatory forward rate. Compare the basic and the volatility-adjusted curves at the same maturity to see what the adjustment adds, and read the shocked curves as the sensitivity that sets the interest rate capital, not as forecasts of rates.
 
 **Also known as:** Solvency II discount curve, EIOPA RFR, risk-free rate term structure, UFR curve.
 
@@ -4410,6 +4456,8 @@ Where $$K(T)$$ is the zero-coupon inflation swap rate, $$f_{i}$$ the forward yea
 
 The year-on-year rates carry no convexity adjustment, which needs the volatilities of real and nominal rates.
 
+Read the zero-coupon rate as the average inflation the government bond market expects over the whole life, a breakeven rather than a forecast, since it is built from the yields of bonds and also carries the liquidity of those bonds and any compensation for inflation risk. The year-on-year rate is the expected inflation of one year ahead, so a year-on-year rate above the zero-coupon rate of the same maturity says the market expects inflation to rise over the period.
+
 **Also known as:** ZCIS rate, YoY swap rate, zero-coupon breakeven inflation, inflation swap curve.
 
 **References:**
@@ -4515,6 +4563,8 @@ S_{k} = \exp\left(C_{k} - \frac{\sum_{j=1}^{12} C_{j}}{12}\right)
 $$
 
 Where $$I(0)$$ is the CPI of the base month, m the months after it, K the annually compounded zero-coupon inflation swap rate (interpolated linearly between whole years), n and r the annually compounded nominal and real zero rates of the Treasury and TIPS curves, $$\text{Mean}_{k}$$ the mean over the months of calendar month k and S the seasonal factors (all 1 without seasonality), with $$S_{M}$$ that of the calendar month of m and $$S_{B}$$ that of the base month.
+
+The forward index is the expected CPI level in a given month, so comparing it with the index that has been published shows whether the market expects inflation above or below what has been priced so far. The seasonal factors come from the CPI history, so the path within a year reflects past seasonality and not a forecast of this year's monthly pattern. A month that looks out of line with its neighbours is best read against the same calendar month in other years.
 
 **Also known as:** forward CPI, CPI fixing curve, inflation index curve, seasonal adjustment of inflation swaps.
 
@@ -4624,6 +4674,8 @@ $$
 
 Where L is the principal, the amount borrowed, r the rate per payment (the rate divided by the payments per year), n the number of payments (the years times the payments per year) and $$\text{Payment}_{0}$$ the Payment on the first date, the base of the Change.
 
+Read the payment as the monthly cost of the loan at that rate, with the principal held fixed, so the change column isolates what a rate move alone does to the cost. The total interest is what the buyer pays beyond the amount borrowed, and the first payment's interest shows how little of an early payment repays principal on a long loan. A zero rate gives the principal divided by the number of payments.
+
 **Also known as:** mortgage payment, monthly payment, annuity payment, mortgage calculator, loan calculator, cost of a mortgage.
 
 **References:**
@@ -4701,6 +4753,8 @@ $$
 $$
 
 Where P is the payment per period, r the rate per payment (the rate divided by the payments per year), n the number of payments (the years times the payments per year) and $$\text{Affordable Loan}_{0}$$ the Affordable Loan on the first date, the base of the Change.
+
+The affordable loan is the principal a fixed monthly payment supports at each rate: a fall in it is the borrowing power that higher rates take away from the same budget. The change against the start date shows that loss in proportion. The figure is for a 30-year loan by default at the stated rate, so a shorter term gives a different amount for the same payment.
 
 **Also known as:** affordability, how much can I borrow, mortgage affordability, borrowing capacity, loan amount from payment.
 
@@ -4782,11 +4836,7 @@ $$
 \text{Balance}(k) = \text{Balance}(k - 1) - \text{Principal}(k)
 $$
 
-$$
-\text{Balance}(0) = L
-$$
-
-Where L is the principal, r = Rate / payments per year the rate per payment, n the number of payments and Payment the annuity payment of the loan, the same every period. Early payments are mostly interest, the more so the higher the rate: the first payment of a 400,000 US dollar loan at 7.18% is 2,393.33 of interest and 316.41 of repayment. As the balance falls, the interest part shrinks and the repayment part grows, so half the loan is repaid well after half the term.
+Where L is the principal, the balance before the first payment, r = Rate / payments per year the rate per payment, n the number of payments and Payment the annuity payment of the loan, the same every period. Early payments are mostly interest, the more so the higher the rate: the first payment of a 400,000 US dollar loan at 7.18% is 2,393.33 of interest and 316.41 of repayment. As the balance falls, the interest part shrinks and the repayment part grows, so half the loan is repaid well after half the term.
 
 The schedule shows how sensitive the cost of a home is to the rate: at a higher rate the same payment repays less of the loan in the early years, and the total interest over the term can exceed the principal. Compare schedules at the rates of different dates to see how the rate environment changes the cost of the same house, and the loan payment and affordable loan of the same module for the payment and the loan size a payment can carry.
 
@@ -4856,6 +4906,8 @@ Retrieve the results of the US Treasury auctions held between the start and end 
 Treasury auction results record every bill, note, bond, TIPS and floating rate note the US Treasury sold: the yield it sold at, how many times the offering was bid (the bid-to-cover ratio) and who bought it. The U.S. Department of the Treasury publishes them through its Fiscal Data API, from 1979 on. Auction results show the demand for US government debt at issuance: a lower bid-to-cover ratio means fewer bids for every dollar offered, and the share for indirect bidders (which include foreign central banks) shows who bought.
 
 The yield of notes and bonds is the high yield of the auction, a bond-equivalent yield compounded twice a year, and that of bills the investment rate (the bond equivalent yield); the high discount rate is the discount rate bills are quoted at. The bidder shares are each class's part of the competitive awards: primary dealers (who must bid at every auction), direct bidders (buying for their own account) and indirect bidders (bidding through a dealer, such as foreign and international monetary authorities and investment funds).
+
+Read the high yield against the yields of earlier auctions of the same tenor, since the auction sets the price of new debt and a rise over successive auctions means the Treasury paid more to sell it. Read the bid-to-cover ratio the same way, over time for one security type, because its level differs by tenor and by the size of the offering, and read the indirect share as the part of demand that came through dealers rather than as a measure of total demand.
 
 **Also known as:** Treasury auction results, bid-to-cover ratio, auction demand, indirect bidders, Treasury issuance.
 
@@ -4948,6 +5000,8 @@ $$
 Where the price is a clean price per 100 of par, the equation of the Price + Accrued Interest is solved for the yield to maturity y, C = 100 * Coupon / 2 is the half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years. The G Spread (G-Spread) is taken over the Treasury par yield at the bond's maturity T on the bond's Price Date.
 
 Coupons are semi-annual, the US convention for corporate bonds, and the yield is a nominal annual rate compounded twice a year (bond-equivalent), like the Treasury par yields it is compared with. The coupon periods fall on the bond's actual coupon dates, counted back from maturity (on the last day of the month for a bond maturing on a month's last day), and the time in the current period is counted on the 30/360 Bond Basis, the day count of US corporate bonds: 30 days to a month and 180 days to a coupon period.
+
+The G spread is the yield over the Treasury of the same maturity, so it is the extra the market asks for a bond's credit and liquidity risk. The modified duration says how far the price moves for a change in yield, so a long bond with a wide spread loses the most when spreads widen. The universe holds only the bonds that the three default ETFs own, so a missing issuer is absent from those holdings rather than from the market.
 
 **Also known as:** corporate bond prices, bond yields, bond screener, credit spreads per bond, G-spread.
 
@@ -5163,6 +5217,8 @@ Coupons are semi-annual and fall on the actual coupon dates, counted back from m
 
 Floating rate notes accrue at the 13-week bill rate plus a spread, which resets every week: their yield is the index rate plus the discount margin, simple interest on actual/360 compounded at each quarterly payment, the rate at which the Treasury's pricing formula gives the price, and their duration that to the index rate, which their coupons follow, so it is close to zero. The Coupon of a floating rate note is the rate it accrues at, as FedInvest lists it.
 
+The yield of each security is the one its own price implies, so an older and a newer issue of the same maturity can show different yields. The gap comes from the coupon and liquidity of each issue rather than from a mispricing.
+
 **Also known as:** Treasury bond prices, Treasury yields per security, CUSIP yields, off-the-run Treasuries, FedInvest prices.
 
 **References:**
@@ -5327,6 +5383,8 @@ $$
 
 Where t is the maturity in years, $$\kappa$$ the decay rate, fitted with the coefficients, and $$a_{k}$$ the coefficients of the nine exponentials, which add up to 1 so that $$d(0) = 1$$. The slowest exponential governs the long end, so the forward rates tend to $$\kappa$$ at long maturities rather than swing. With nine free parameters it follows the prices more closely than the parametric models and leaves smaller residuals, but some of the bond-specific deviations then end up in the curve.
 
+The residuals of the exponential spline measure how far each bond sits from the fitted curve. Because its nine coefficients can absorb some bond-specific deviation, a small residual does not show that the bond is fairly priced.
+
 The McCulloch Cubic Spline fits the discount function with a cubic spline, a smooth curve made of cubic pieces joined at knots. McCulloch (1971, 1975) introduced the spline estimate of the term structure: the discount function is linear in the spline's coefficients, so it is fitted to the bond prices by least squares, and the number of knots grows with the number of bonds.
 
 The formula for the McCulloch Cubic Spline is as follows:
@@ -5336,6 +5394,8 @@ d_{t} = \sum_{j=1}^{J} c_{j} \cdot B_{j,t}
 $$
 
 Where t is the maturity in years, $$B_{j,t}$$ the cubic B-spline basis functions on the knots, $$c_{j}$$ their coefficients and J the number of basis functions, about the square root of the number of bonds, with $$d(0) = 1$$. The knots lie at quantiles of the maturities, so that as many bonds mature between every two knots, as McCulloch places them. It is the most flexible of the curves and fits the prices closest, but its forward rates can swing between knots and beyond the longest bond, so its residuals understate how rich or cheap a bond is and its long end is less reliable.
+
+A residual on a long bond is only as reliable as the least reliable part of the curve, so confirm it against the Svensson fit before reading the bond as rich or cheap.
 
 **Also known as:**
 
@@ -5575,6 +5635,8 @@ $$
 Where the date is day t of month M with D days, the fifth line is solved for the Real Yield y with C the real half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years, and the Nominal Yield is the Treasury par yield (bond-equivalent, compounded semi-annually) at the security's maturity on the price date, interpolated linearly between the curve's maturities. Yields are compounded semi-annually; the time in the current coupon period is counted in actual days (actual/actual).
 
 The reference CPI and the index ratio are truncated to six decimal places and rounded to five (31 CFR 356, Appendix B, I.B), and the reference CPI of the dated date is the one TreasuryDirect publishes with the security.
+
+The adjusted price is what a buyer pays per 100 of original par, so an index ratio above 1 means inflation has lifted the principal since the dated date. The breakeven inflation rate is the inflation at which the TIPS and the nominal Treasury of the same maturity earn the same, so a buyer who expects inflation above it does better holding the TIPS, and one who expects less does better with the nominal bond. It is a market price, not a forecast, since it also carries the difference in liquidity and any premium for inflation risk.
 
 **Also known as:** TIPS, Treasury inflation-indexed securities, inflation-linked Treasuries.
 
@@ -5993,6 +6055,8 @@ The marginal lending facility rate is the interest rate banks pay when they borr
 
 The deposit facility rate is the interest banks receive for depositing money with the central bank overnight. It forms the bottom of the corridor of the key rates, with the marginal lending rate at the top and the main refinancing rate in between, and the Governing Council reviews it, with the other key rates, every six weeks as part of its monetary policy. With ample excess liquidity in the banking system the deposit facility rate is the rate that steers money markets: the euro short-term rate (€STR) trades just below it. The main refinancing rate matters more when banks rely on the ECB's weekly operations for funding.
 
+The corridor is the gap between the marginal lending rate and the deposit facility rate. A move in the deposit facility rate is the signal of a policy decision, while a market rate that moves away from it points to liquidity conditions rather than to a new decision.
+
 **Also known as:** ECB rates, deposit facility rate.
 
 **References:**
@@ -6081,6 +6145,8 @@ The Secured Overnight Financing Rate (SOFR) is the volume-weighted median of the
 
 SOFR is the US dollar reference rate that replaced dollar LIBOR in loans and derivatives. Being a repo rate, it can jump at month and quarter ends and when reserves get scarce, so the spread between its 1st and 99th percentiles, or between SOFR and the EFFR, shows strain in the repo market.
 
+The EFFR shows a move in the target range first, while a drift within the range without a decision points to funding conditions in the federal funds market rather than to a new policy stance.
+
 **Also known as:** Fed rates, federal funds rate, FOMC rate.
 
 **References:**
@@ -6165,7 +6231,9 @@ In the Vasicek model the volatility is constant, so the rate can turn negative. 
 
 The models describe a continuously compounded short rate, so the yields are converted to continuous compounding first (US bill yields from their bond-equivalent quote). The parameters are estimated by regressing the change of the rate on its level over the period (CIR on the changes scaled by the square root of the rate, which needs a rate above zero throughout).
 
-A model calibrated to the history does not reproduce today's curve, which is what the comparison with the market shows. The Hull-White model adds a time-varying mean that does.
+A model calibrated to the history does not reproduce today's curve, which is what the comparison with the market shows and the Curve RMSE measures: the root mean squared difference between the model's and the market's zero-coupon rates over the maturities of the curve. The Hull-White model adds a time-varying mean that does.
+
+The speed of reversion sets the half-life of a shock, and a half-life that is long against the length of the sample means the rate barely reverted within it, so the long-run mean is poorly estimated and should not be trusted as a level. Read the Feller ratio next to the CIR results, since a ratio below 1 means the model's rate can reach zero. A large Curve RMSE means the model's curve misses today's market by that much, so check it before pricing with the model.
 
 **Also known as:** short rate model, mean reversion of interest rates, Vasicek model, CIR model, equilibrium term structure model.
 
@@ -6174,6 +6242,8 @@ A model calibrated to the history does not reproduce today's curve, which is wha
 - paper | Vasicek, O. (1977). "An Equilibrium Characterization of the Term Structure." Journal of Financial Economics, 5(2), 177-188.
 - paper | Cox, J.C., Ingersoll, J.E. and Ross, S.A. (1985). "A Theory of the Term Structure of Interest Rates." Econometrica, 53(2), 385-407.
 - paper | Feller, W. (1951). "Two Singular Diffusion Problems." Annals of Mathematics, 54(1), 173-182.
+- library | Referenced against QuantLib's [Vasicek.discountBond](https://www.quantlib.org/reference/class_quant_lib_1_1_vasicek.html){:target="_blank"} (Vasicek)
+- library | Referenced against QuantLib's [CoxIngersollRoss.discountBond](https://www.quantlib.org/reference/class_quant_lib_1_1_cox_ingersoll_ross.html){:target="_blank"} (CIR)
 
 **Args:**
 
@@ -6192,13 +6262,25 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: Per model (columns Vasicek and CIR) the Speed of Mean Reversion, the
-Long-Run Mean, the Volatility, the Current Rate, the Half-Life in years and (CIR
-only) the Feller Ratio, then the zero-coupon rate per maturity (continuously compounded), with the market's
-zero-coupon rates in the Market column.
+Long-Run Mean, the Volatility, the Current Rate, the Half-Life in years, (CIR only)
+the Feller Ratio and the Curve RMSE, then the zero-coupon rate per maturity (annually
+compounded), with the market's zero-coupon rates in the Market column. The parameters
+and the Current Rate describe the continuously compounded short rate.
 
 **Notes:**
 
 - Related measures: the short rate simulation (the Hull-White model), the swaption price.
+- The parameters are estimated from the history of the short rate (the real-world
+dynamics, without a market price of risk), not fitted to today's curve, so the model
+curve generally differs from the market's: with constant parameters the Vasicek and CIR
+curves run from the current rate towards a long-run yield, rising, falling or with a
+single hump, and cannot follow a curve that is inverted at the short end and rises
+further out. The Curve RMSE (a decimal, on the annually compounded zero-coupon rates)
+shows how far apart the two are; a curve fitted exactly to the market is the Hull-White
+or CIR++ model of the swaption price and the zero-coupon bond option.
+- Over a few decades of daily data the speed of mean reversion carries the upward
+small-sample bias of the regression (about 0.1 on 40 years of a rate with a speed of 0.5),
+while the long-run mean and the volatility are recovered closely.
 
 **As an example:**
 
@@ -6220,20 +6302,21 @@ Which returns:
 | Current Rate            |    0.0425 | 0.0425 |   0.0425 |
 | Half-Life               |    7.9398 | 4.6816 |          |
 | Feller Ratio            |           | 1.6148 |          |
-| Zero Rate 1M            |    0.0424 | 0.0424 |   0.041  |
-| Zero Rate 1.5M          |    0.0424 | 0.0423 |   0.041  |
-| Zero Rate 2M            |    0.0423 | 0.0422 |   0.0415 |
-| Zero Rate 3M            |    0.0422 | 0.0421 |   0.042  |
-| Zero Rate 4M            |    0.0421 | 0.0419 |   0.0427 |
-| Zero Rate 6M            |    0.0419 | 0.0416 |   0.0425 |
-| Zero Rate 1Y            |    0.0413 | 0.0407 |   0.0439 |
-| Zero Rate 2Y            |    0.0402 | 0.039  |   0.0464 |
-| Zero Rate 3Y            |    0.0391 | 0.0375 |   0.047  |
-| Zero Rate 5Y            |    0.0371 | 0.0347 |   0.0477 |
-| Zero Rate 7Y            |    0.0353 | 0.0324 |   0.0485 |
-| Zero Rate 10Y           |    0.0328 | 0.0297 |   0.0497 |
-| Zero Rate 20Y           |    0.0269 | 0.0242 |   0.0548 |
-| Zero Rate 30Y           |    0.0232 | 0.0216 |   0.0534 |
+| Curve RMSE              |    0.0135 | 0.0151 |          |
+| Zero Rate 1M            |    0.0434 | 0.0433 |   0.0419 |
+| Zero Rate 1.5M          |    0.0433 | 0.0432 |   0.0418 |
+| Zero Rate 2M            |    0.0432 | 0.0431 |   0.0423 |
+| Zero Rate 3M            |    0.0431 | 0.043  |   0.0429 |
+| Zero Rate 4M            |    0.043  | 0.0428 |   0.0436 |
+| Zero Rate 6M            |    0.0428 | 0.0425 |   0.0435 |
+| Zero Rate 1Y            |    0.0422 | 0.0416 |   0.0449 |
+| Zero Rate 2Y            |    0.041  | 0.0398 |   0.0475 |
+| Zero Rate 3Y            |    0.0399 | 0.0382 |   0.0481 |
+| Zero Rate 5Y            |    0.0378 | 0.0354 |   0.0489 |
+| Zero Rate 7Y            |    0.0359 | 0.033  |   0.0497 |
+| Zero Rate 10Y           |    0.0334 | 0.0301 |   0.051  |
+| Zero Rate 20Y           |    0.0273 | 0.0245 |   0.0563 |
+| Zero Rate 30Y           |    0.0235 | 0.0218 |   0.0548 |
 
 ---
 
@@ -6251,6 +6334,8 @@ Where f is the instantaneous forward rate.
 The paths start at today's rate and are simulated with an Euler scheme (CIR's are kept at or above zero) or, with the exact scheme, by drawing the rate at the end of every step from its exact distribution given the rate at the start: normal for Vasicek and Hull-White (r' = r e^(-aΔ) + m (1 - e^(-aΔ)) + σ √((1 - e^(-2aΔ)) / (2a)) Z, with m the mean of the step) and a scaled non-central chi-squared for CIR (Glasserman, 2003, Monte Carlo Methods in Financial Engineering, sections 3.3 and 3.4). The exact scheme has no discretization error at any step size, and its CIR rate stays at or above zero without being cut off, which matters most when the Feller ratio is below 1.
 
 The simulated short rates are continuously compounded, the rate these models describe.
+
+The percentiles are the range of rate outcomes the model allows under its assumptions, not a forecast of the rate. The 5th and 95th percentiles bracket nine in ten simulated paths at each date, and a wide band comes from volatility and a long horizon. Vasicek and Hull-White are normal, so their band is symmetric around the mean; only the CIR band can be lopsided, from the skew of its distribution.
 
 **Also known as:** interest rate simulation, Hull-White model, Monte Carlo short rate, interest rate scenarios.
 
@@ -6317,9 +6402,9 @@ Which returns:
 |       0 | 0.0425 | 0.0425 | 0.0425 | 0.0425 | 0.0425 | 0.0425 |
 |       1 | 0.0489 | 0.0393 | 0.0449 | 0.0489 | 0.0529 | 0.0587 |
 |       2 | 0.0483 | 0.035  | 0.0429 | 0.0483 | 0.0537 | 0.0614 |
-|       3 | 0.0485 | 0.0332 | 0.0421 | 0.0484 | 0.0547 | 0.0643 |
-|       4 | 0.0493 | 0.0324 | 0.0423 | 0.0492 | 0.0563 | 0.0666 |
-|       5 | 0.0503 | 0.0322 | 0.0427 | 0.0503 | 0.0579 | 0.0689 |
+|       3 | 0.0486 | 0.0333 | 0.0422 | 0.0485 | 0.0548 | 0.0644 |
+|       4 | 0.0492 | 0.0323 | 0.0422 | 0.0492 | 0.0563 | 0.0666 |
+|       5 | 0.0503 | 0.0322 | 0.0427 | 0.0502 | 0.0578 | 0.0688 |
 
 ---
 
@@ -6375,6 +6460,8 @@ $$
 Where Option Next is the option's value on the next date of the tree, the exercise value counts on the exercise dates $$T_{0} = T$$, $$T_{1}$$ to $$T_{n-1}$$, and $$B(T_{k})$$ is the value on the tree of the coupon bond's payments after $$T_{k}$$. The price is per 1 of notional (0.01 is 1% of the notional).
 
 The short rate and the model parameters are continuously compounded. The zero-coupon curve is annually compounded, and the strike is a nominal annual rate paid m times a year, with no day count.
+
+A swaption price per unit of notional is the value today of the right to enter the swap, so multiplying it by the notional gives the cost of that right. With no strike, each swaption is at the forward swap rate, so the price is driven mostly by the fitted volatility and the time to expiry, and the grid is most useful when compared across expiries and tenors. A Bermudan is at least as valuable as its European counterpart of the same expiry, and the difference is the value of its extra exercise dates.
 
 **Also known as:** swaption price, Bermudan swaption, Hull-White swaption, CIR++ swaption, Jamshidian decomposition, interest rate option.
 
@@ -6480,6 +6567,8 @@ The swap rate is a nominal annual rate paid m times a year on year fractions wit
 
 The default curve is EIOPA's risk-free rate term structure, which EIOPA derives from the swap rates of each currency (for the euro, swap rates minus a credit risk adjustment) and publishes at each month end. The government curve is the zero-coupon curve of the government bond yield curve of the day, whose par rates are those of government bonds rather than swaps.
 
+The swap rate is the fixed rate that the market exchanges for the floating rate over that term, so a higher rate at a maturity means the fixed side of a new swap costs more on this curve. The annuity is the discounted value of one unit a year on the fixed leg, and the PV01 is the annuity times the notional times 0.0001, the value of a one basis point move in the rate. Compare a swap rate with the government yield of the same maturity: the difference is the swap spread, which is a difference between two curves rather than a bond yield.
+
 **Also known as:** par swap rate, swap curve, interest rate swap rate, forward swap rate, PV01, swap annuity, PVBP.
 
 **References:**
@@ -6573,6 +6662,8 @@ $$
 Where $$P_{t} = (1 + r_{t})^{-t}$$ is the discount factor of the annually compounded zero rate $$r_{t}$$ of the curve, interpolated linearly between its maturities, the times are years (a month is a twelfth of a year) and Days in Year is 360 on ACT/360, the money market day count of US dollar and euro rates, or 365 on ACT/365. The FRA rate is simple interest on that day count.
 
 The default curve is the zero-coupon curve of the government bond yield curve of the day, whose bills price the first months. The EIOPA curve is EIOPA's swap-based risk-free rate term structure of the last month end, which starts at 1 year.
+
+Read the FRA rate as the simple rate fixed today for the period, which is the rate the loan would pay: the agreement settles the difference between it and the floating rate at the start. A rate above the current short rate means the curve rises over that period, and it is simple interest on the day count, so compare it with other simple rates on the same count and not with an annual yield.
 
 **Also known as:** FRA.
 
@@ -6671,6 +6762,8 @@ Where the Curve Price is the dirty price of the bond on the swap curve, the annu
 
 The default curve is EIOPA's US dollar risk-free rate term structure, which EIOPA derives from US dollar swap rates, of the last month end on or before each bond's Price Date. The government curve is the Treasury zero-coupon curve of the Price Date instead, which gives the asset swap spread over Treasuries.
 
+Read the spread as the extra over the floating rate that the bond pays on top of the swap curve, so a higher value means the bond is cheap against swaps. The par spread assumes the investor pays par, so for a bond priced away from par the two versions differ, and the market value spread moves with the price. Compare the asset swap spread with the I-spread of the same bond to see how much the choice of price convention and curve moves the answer.
+
 **Also known as:** ASW, asset swap spread, par-par asset swap, proceeds asset swap, market value asset swap.
 
 **References:**
@@ -6760,6 +6853,8 @@ Where the Yield to Maturity is a nominal annual rate compounded twice a year and
 The default curve is EIOPA's US dollar risk-free rate term structure, which EIOPA derives from US dollar swap rates, of the last month end on or before each bond's Price Date. The government curve is the Treasury zero-coupon curve, which makes the I-spread a spread over the Treasury par curve, close to the G-Spread.
 
 **Also known as:** interpolated spread, I-spread, spread over swaps, swap spread of a bond.
+
+Read the I-spread as the yield a bond pays over the swap rate of its own maturity: a wider value means more compensation for credit and liquidity against swaps, and a bond yielding less than its swap rate has a negative spread. The spread compares a yield with a swap rate, so a move in the swap curve changes it even when the bond's price is unchanged, and the comparison is only fair on the same curve date.
 
 **References:**
 
@@ -6852,6 +6947,8 @@ $$
 Where the Spot Rate is in units of the country's currency per unit of the base country's currency, and $$r_{\text{country}}(T)$$ and $$r_{\text{base}}(T)$$ are the annually compounded zero rates of the two currencies at the tenor T in years (a month is a twelfth of a year).
 
 The spot rates are the daily exchange rates against the US dollar the Bank for International Settlements compiles. The default curves are EIOPA's risk-free rate term structures, which EIOPA derives from the swap rates of each currency and publishes at each month end for the euro and about 20 other currencies; they start at 1 year, so a shorter tenor uses the 1-year zero rate. The government curves are the zero-coupon curves of the government bond yield curves of the date, whose bills price the first months, for the countries that have one.
+
+A forward below the spot means the country's rates are below the base country's, so its currency is at a forward premium, and a forward above the spot means the reverse. The forward points carry that interest rate gap over the tenor. The rates here are covered interest parity values, not traded forwards, so a traded forward that departs from them by more than the costs of trading is a deviation of the kind the literature documents (Du, Tepper and Verdelhan, 2018), not a profit.
 
 **Also known as:** FX forward, currency forward, forward exchange rate, forward points, swap points, covered interest parity, outright forward.
 

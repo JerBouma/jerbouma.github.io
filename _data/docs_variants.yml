@@ -378,8 +378,6 @@ performance:
     block: Fama Beta
   get_sharpe_ratio:
     refs: ["Return.excess", "rolling_sharpe", "[SharpeRatio]", "empyrical", "quantstats' [sharpe]"]
-    cut: [["The plain Sharpe ratio only looks at", "**See definition:**"]]
-    trim: [" The variants are also known as"]
   get_sharpe_ratio--adjusted:
     block: Adjusted Sharpe Ratio
     argument: 'method="adjusted"'
@@ -392,10 +390,6 @@ performance:
       | 2023   |  1.5603 |  0.0303 |  0.6773 |   2.2952 |
       | 2024   |  1.4902 | -0.8125 |  1.3636 |   1.6766 |
       | 2025   |  0.7315 |  0.0595 |  2.3471 |  -0.0457 |
-    match:
-      - 'The Sharpe ratio is calculated as the difference'
-      - 'The Adjusted Sharpe Ratio (ASR'
-      - text: 'Where SR is the Sharpe ratio and S and K are the skewness and the non-excess (raw) kurtosis of the same returns, so K - 3 is the excess kurtosis.'
   get_sharpe_ratio--probabilistic:
     block: Probabilistic Sharpe Ratio
     argument: 'method="probabilistic"'
@@ -409,10 +403,6 @@ performance:
       | 2024   | 0.9277 | 0.2083 | 0.9094 |   0.955  |
       | 2025   | 0.7707 | 0.5236 | 0.9876 |   0.4818 |
     drop: [annualize] # a probability can't be annualized
-    match:
-      - 'The Sharpe ratio is calculated as the difference'
-      - 'The Probabilistic Sharpe Ratio (PSR)'
-      - text: 'Where $$\widehat{\text{SR}}$$ is the observed Sharpe ratio, $$\text{SR}^{*}$$ the benchmark Sharpe ratio, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis of the same returns, n the number of return observations and $$\Phi$$ the standard normal CDF.'
   get_sharpe_ratio--deflated:
     block: Deflated Sharpe Ratio
     argument: 'method="deflated"'
@@ -426,11 +416,6 @@ performance:
       | 2024   | 0.7162 | 0.0751 | 0.6649 |   0.6449 |
       | 2025   | 0.4231 | 0.2867 | 0.9137 |   0.0894 |
     drop: [annualize] # a probability can't be annualized
-    match:
-      - 'The Sharpe ratio is calculated as the difference'
-      - 'The Deflated Sharpe Ratio (DSR)'
-      - 'Where hat(SR) is the observed'
-      - 'This codebase does not track'
 
   get_sharpe_ratio--smart:
     block: Smart Sharpe Ratio
@@ -444,10 +429,6 @@ performance:
       | 2024   |  1.4387 | -0.7609 |  1.3107 |   1.5804 |
       | 2025   |  0.6222 |  0.0573 |  2.2128 |  -0.0421 |
     refs: ["smart_sharpe", "autocorr_penalty"]
-    match:
-      - 'The Sharpe ratio is calculated as the difference'
-      - 'The Smart Sharpe ratio of quantstats'
-      - 'Where n is the number of excess returns'
   get_sharpe_ratio--lo:
     block: Lo Annualized Sharpe Ratio
     argument: 'method="lo"'
@@ -461,10 +442,6 @@ performance:
       | 2025   |  1.0755 |  0.067  |  3.0685 |  -0.0553 |
     refs: []
     drop: [annualize] # always annualized
-    match:
-      - 'The Sharpe ratio is calculated as the difference'
-      - 'The annualized Sharpe ratio of Lo'
-      - 'Where q is the number of observations in a year'
 risk:
   get_downside_deviation--semi-deviation:
     block: Semi-Deviation

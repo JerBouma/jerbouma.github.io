@@ -39,6 +39,8 @@ $$
 \text{Smallest Weight}_{n} = \text{Total Weight} - \text{Cumulative Weight}_{N-n}
 $$
 
+Reading down the cumulative weight shows how the weight is spread across the holdings. The smallest-weight line is a running sum from the bottom of the list, so compare it with the largest holding's weight rather than with any single small holding. Treat the weights as the positions at the date Financial Modeling Prep published them, which can be weeks behind the fund.
+
 **Also known as:** fund holdings, ETF constituents, fund portfolio.
 
 **References:**
@@ -117,6 +119,8 @@ Get the ETFs and funds that hold each ticker: the shares and market value each h
 The holders of a ticker are the ETFs and funds that own it, the reverse of a fund's holdings: each with the shares and market value it holds and how much of the fund the ticker makes up, the most shares first. They show how much of a company is held through index and other exchange traded funds, and so how much of its trading follows their flows rather than news about the company itself: stocks held more by ETFs are more volatile (Ben-David, Franzoni and Moussawi, 2018, "Do ETFs Increase Volatility?").
 
 The holders are those of the latest holdings Financial Modeling Prep publishes, whatever the Toolkit's dates. The tickers are the holdings here (companies, or funds held by other funds), not the funds: a ticker that no ETF or fund holds returns no data and stays among the Toolkit's tickers.
+
+The weight of the ticker in each holder is how much of that fund it makes up, so a large weight means the fund is concentrated in the company, while the shares and market value show how much buying and selling the holder can move. Exposure through an index fund reflects that fund's rules rather than a view on the company. Read the list as the latest publication, which can be weeks old.
 
 **Also known as:** ETF holders, ETF ownership.
 
@@ -370,7 +374,9 @@ A fund's profile brings together who issues it, what it holds, what it costs and
 
 Where the fund information describes the fund itself (its identifiers, description and website), the profile adds how it trades: the latest price, the premium or discount and the volume. The expense ratio is what holding the fund costs every year. A premium means buying the fund costs more than its holdings are worth, and a discount that it costs less.
 
-The NAV is the latest one published, struck at a New York close (the last 16:00 close before its update), so the premium compares the close on that date with the NAV (SEC Rule 6c-11), not the latest price. A NAV days older than the close mostly shows how the market moved since, not what the fund trades at.
+The NAV is the latest one published, struck at a New York close, so the premium compares the close on that date with the NAV (SEC Rule 6c-11), not the latest price. A NAV days older than the close mostly shows how the market moved since, not what the fund trades at.
+
+A premium above zero means the price is above the NAV, so buying the fund costs more than its holdings are worth at that close, and a discount below zero means the reverse. Read the premium beside the volume, since a wide premium is harder to trade in a thinly traded fund, and the expense ratio is the yearly cost of holding the fund whatever the premium.
 
 **Also known as:** ETF profile.
 
@@ -387,7 +393,7 @@ The NAV is the latest one published, struck at a New York close (the last 16:00 
 - <u>stale_nav (bool, optional):</u> Whether to give the premium for a NAV that is not
 current, comparing it with the nearest close available. Defaults to False,
 which leaves the premium empty without a close within three days before the
-NAV Date.
+NAV Date or when the NAV is likely of the trading day before it.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Toolkit.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -402,10 +408,18 @@ pd.DataFrame: The profile fields (rows) per fund (columns).
 **Notes:**
 
 - The dollar volume of a fund listed in another currency is converted at the exchange rate of every day.
-- NAV Date is the New York close the NAV was struck at. The premium is empty without a close within three
-days before the NAV Date (an end date in the past), when the NAV is in another currency than the listing
-(a close in pence, GBp or GBX, is compared in pounds) and, with a logged warning, when it exceeds 50%
-either way, which is a data error rather than a price.
+- FinancialModelingPrep publishes the NAV without its date, so NAV Date is the latest New York close the NAV
+can be struck at: the last 16:00 close 16 hours or more before the NAV was updated. An issuer can publish
+its NAV a trading day later, so a NAV within 0.25% of the close of the trading day before while further
+from that of the NAV Date is taken to be of that day and gets no premium, with a logged warning (the
+premium is not taken from the close the NAV fits best, which would make every premium small).
+- The premium is also empty without a close within three days before the NAV Date (an end date in the
+past), when the NAV is in another currency than the listing (a close in pence, GBp or GBX, is compared in
+pounds) and, with a logged warning, when it exceeds 50% either way, which is a data error rather than a
+price.
+- With a currency of the Toolkit, the Price is converted at the rate of its day, the NAV at the rate of the
+NAV Date (that of the close it is compared with, so the premium is the fund's own) and the assets,
+published in the NAV's currency, at the latest rate.
 - Including a stale NAV, the premium is given however old the NAV is: it compares the NAV with the last
 close on or before the NAV Date, or with the latest close when the prices end before the NAV Date or the
 NAV has no date.
@@ -457,6 +471,8 @@ Tracking is how closely a fund returns what its benchmark returns, ideally the i
 Next to these come the correlation, beta and R squared of the fund's returns with the benchmark's. The tracking difference can also be given per calendar year, the return of the fund minus that of the benchmark in each year.
 
 A fund listed in another currency than the benchmark (a London listing of an S&P 500 fund in pounds against SPY in dollars) is compared with the benchmark converted into the fund's currency at the exchange rate of each date, as the fund's own returns include the move of that currency. The daily closes of the fund and the benchmark can differ by the timing of their last trade or the hours of their exchanges, which adds noise to a daily tracking error; a tracking error from monthly returns avoids most of it.
+
+A Tracking Difference below zero means the fund trailed its benchmark over the period, and the gap is usually the costs its return carries, so compare it with the fund's expense ratio. A small Tracking Error with a large difference says the fund follows its index closely but at a cost, while a large Tracking Error says it strays from the index from one period to the next, whatever the difference over the whole period.
 
 **Also known as:** tracking difference, tracking error, index tracking.
 
@@ -541,6 +557,8 @@ $$
 \text{Effective Number of Holdings} = \frac{1}{\text{Herfindahl Hirschman Index}}
 $$
 
+A higher Herfindahl Hirschman Index means the weight sits in fewer holdings, and the Effective Number of Holdings is the count of equal holdings that would give the same index. Read it beside the number of holdings: a fund with many holdings and a small effective number is concentrated in a few of them, and the weight of the ten largest shows the same from another side. Compare funds only on the same holdings publication, since the list changes with each one.
+
 **Also known as:** fund concentration, portfolio concentration.
 
 **References:**
@@ -581,15 +599,15 @@ toolkit.etf.get_concentration()
 
 Which returns:
 
-|                              | VOO     | QQQ     | RSP      |
-|:-----------------------------|:--------|:--------|:---------|
-| Number of Holdings           | 515.0   | 101.0   | 503.0    |
-| Largest Holding              | AAPL    | AAPL    | MRNA     |
-| Largest Weight               | 0.0769  | 0.0846  | 0.0035   |
-| Top 10 Weight                | 0.3725  | 0.4516  | 0.0281   |
-| Herfindahl-Hirschman Index   | 0.0217  | 0.0298  | 0.002    |
-| Effective Number of Holdings | 46.0154 | 33.5134 | 489.8022 |
-| Cash and Derivatives Weight  | 0.0006  | 0.0018  | 0.0013   |
+|                              | VOO    | QQQ     | RSP      |
+|:-----------------------------|:-------|:--------|:---------|
+| Number of Holdings           | 507.0  | 101.0   | 504.0    |
+| Largest Holding              | AAPL   | AAPL    | AGPXX    |
+| Largest Weight               | 0.0815 | 0.0749  | 0.0037   |
+| Top 10 Weight                | 0.3684 | 0.4431  | 0.0259   |
+| Herfindahl-Hirschman Index   | 0.0205 | 0.028   | 0.002    |
+| Effective Number of Holdings | 48.88  | 35.7127 | 499.7112 |
+| Cash and Derivatives Weight  | 0.0019 | 0.0007  | 0.0032   |
 
 ---
 
@@ -601,6 +619,8 @@ The overlap of two funds is how much of them is the same: the sum, over the hold
 The weights are taken as listed, not scaled to add up to one, so the overlap of a fund whose list of holdings is incomplete is at most the weight that list covers, also with itself on the diagonal (1 for a complete list). Holdings are matched on an identifier both funds give: the ISIN when both have one, else the CUSIP, else the symbol (or, without one, the name), so a bond one fund lists by name and another by ISIN, or a share listed under two tickers, is one holding.
 
 The holdings are the latest Financial Modeling Prep publishes, whatever the Toolkit's dates. The date Financial Modeling Prep updated them can be weeks after the positions, which can be of different dates per fund, so two funds can be compared on positions some weeks apart.
+
+An overlap near 1 means two funds hold almost the same assets, so holding both adds little diversification, and an overlap near 0 means they share little. The overlap counts only the weights each fund lists, so a fund with an incomplete holdings list shows a lower overlap than it has in fact; check the list's coverage before comparing funds. The positions can be weeks apart, so treat small differences with caution.
 
 **Also known as:** ETF overlap, portfolio overlap, holdings overlap.
 
@@ -721,6 +741,8 @@ Value every fund through its holdings, as the weighted valuation ratios of the c
 A look-through valuation values a fund through the companies it holds: the price-to-earnings, price-to-book, price-to-sales and price-to-free-cash-flow ratio, the dividend yield and the net profit margin of its largest holdings, weighted by their weight in the fund. The multiples are weighted harmonic means, the multiple of the fund as a whole, so one holding with a very high multiple does not dominate. When the holdings' earnings (or book value, sales or free cash flow) add up to a loss or to about zero, the fund has no meaningful multiple.
 
 The ratios are the trailing twelve month ratios Financial Modeling Prep calculates for every holding. The coverage says how much of the fund the valuation rests on: the share of the fund's weight held in holdings with a usable, non-zero price-to-earnings ratio (or, without price-to-earnings ratios, the first other multiple there is).
+
+A lower look-through multiple means the holdings are cheaper per unit of earnings, weighted by their size in the fund. Read the coverage next to it, since a valuation resting on a small share of the fund says little about the fund as a whole. Compare the figure with the same multiple of a benchmark index rather than with a fixed level, since the multiples move with the sectors the fund holds.
 
 **Also known as:** look-through valuation, fund P/E, weighted average P/E.
 
@@ -959,6 +981,8 @@ The return excluding some holdings or sectors is the return a fund would have ha
 The contributions are calculated as in the contribution: weights rolled back from the fund's current holdings to the start of the period, and price returns from the close before the start date to the close on the end date. The same caveat applies: the longer the period, the more the rolled back weights drift from the fund's actual weights.
 
 Only the priced holdings count. What the contribution puts in the remainder (cash, holdings without a price and the drift of the rolled back weights) would otherwise all fall on the holdings that remain and, once most of the fund is excluded, dominate their return. The return of all priced holdings, the same calculation without excluding anything, is therefore the like-for-like comparison; for a stock index fund it is close to the fund's own return.
+
+The return excluding some holdings is a return per unit of weight that stays in the fund. A value above the return of all priced holdings means the excluded holdings were pulling the fund down, and a value below it means they were carrying it up. Read it beside the contributions of the same period, since a few large holdings can explain most of the gap.
 
 **Also known as:** ex-sector return, return excluding holdings.
 

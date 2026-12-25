@@ -1,0 +1,1 @@
+{"charts":{"get_calculated_billings":{"title":"Calculated Billings","type":"bar","x":["2021","2022","2023"],"series":[{"name":"AAPL","data":[366786000000.0,394628000000.0,383434000000.0]},{"name":"MSFT","data":[173049000000.0,202537000000.0,217320000000.0]}],"format":"compact","subtitle":"Revenue plus the change in deferred revenue"}}}
