@@ -192,16 +192,17 @@ def main():
     print("Black-Litterman with the averages as views:", bl2025[bl2025 > 0.005].round(3).to_dict(), "moved from the market", round(moved(bl2025, market_w), 3))
     shown = list(market_w.sort_values(ascending=False).index[:8])
     shown += [k for k in history[history > 0.005].sort_values(ascending=False).index if k not in shown]
+    shown += [k for k in bl2025[bl2025 > 0.005].sort_values(ascending=False).index if k not in shown]
     charts["blm-weights"] = {
         "type": "tabs",
         "title": "Weights of 49 US industries in the market and in the mean-variance portfolio of their ten-year average returns",
         "source": SOURCE,
         "note": [
             "Market weights are each industry's market value at the end of December 2025 (French's number of firms times their average size) over the total. The mean-variance portfolio maximises the expected return minus 1.25 times the variance (a risk aversion of 2.5), long only and fully invested, with expected returns and the covariance from the monthly returns above the Treasury bill rate of January 2016 to December 2025.",
-            f"The other {len(market_w) - len(shown)} industries are left out of the chart: together they hold {1 - market_w[shown].sum():.0%} of the market and nothing in the mean-variance portfolio.",
+            f"The other {len(market_w) - len(shown)} industries are left out of the chart: together they hold {1 - market_w[shown].sum():.0%} of the market and nothing in either optimised portfolio.",
         ],
         "tabs": [
-            {"label": label, "type": "bar", "format": "percent", "subtitle": "December 2025, largest market weights and every holding of the mean-variance portfolio",
+            {"label": label, "type": "bar", "format": "percent", "subtitle": "December 2025, largest market weights and every holding of the optimised portfolios",
              "x": [NAMES[k] for k in shown],
              "series": [{"name": n, "data": [r(w.get(k, 0), 3) for k in shown]} for n, w in series]}
             for label, series in (
@@ -221,8 +222,8 @@ def main():
     order = list(mu.index)
     highlight = [order.index(k) for k in ("Chips", "Gold")]
     charts["blm-implied"] = {
-        "type": "scatter", "labels": False, "highlight": highlight,
-        "points": [{"name": NAMES[k], "x": r(mu[k], 4), "y": r(implied[k], 4), "label": k in ("Chips", "Gold", "Coal", "Util", "Softw")} for k in order],
+        "type": "scatter", "highlight": highlight,
+        "points": [dict({"name": NAMES[k], "x": r(mu[k], 4), "y": r(implied[k], 4)}, **({"pos": "left"} if k in ("Chips", "Gold", "Coal") else {}), **({} if k in ("Chips", "Gold", "Coal", "Util", "Softw") else {"label": False})) for k in order],
         "title": "Ten-year average return and market-implied return of 49 US industries",
         "subtitle": "Return above Treasury bills a year, December 2025",
         "xname": "Average of January 2016 to December 2025", "yname": "Implied by the market weights",
@@ -289,7 +290,7 @@ def main():
             growth = (1 + out[name]["returns"]["return"]).cumprod()
             yearly = [1.0] + [float(growth[growth.index.year == y].iloc[-1]) for y in years]
             series.append({"name": {"Historical averages": "Mean-variance"}.get(name, name), "data": [r(v, 3) for v in yearly]})
-        tab = {"label": label, "type": "line", "log": True, "format": "price",
+        tab = {"label": label, "type": "line", "log": True, "min": 0.5, "format": "price",
                "subtitle": f"Value of $1 with dividends, after trading costs, end of {years[0] - 1} to end of {years[-1]}, log scale", "x": x, "series": series}
         tabs.append(tab)
     charts["blm-growth"] = {
@@ -321,7 +322,7 @@ def main():
         "type": "bar", "format": "percent",
         "title": "Share of the Black-Litterman portfolio of 49 US industries away from the market weights, by confidence in the views",
         "subtitle": "Views: every industry's ten-year average return, December 2025",
-        "x": [f"{c:.0%}" for c in levels] + ["Mean-variance"],
+        "x": [f"{c:.0%} confidence" for c in levels] + ["Mean-variance, no market start"],
         "xname": "Confidence in each view",
         "series": [{"name": "Share of the portfolio away from the market weights", "data": [r(v, 3) for v in away] + [r(moved(history, market_w), 3)]}],
         "source": SOURCE,

@@ -6,14 +6,14 @@
    "source": "Kenneth French Data Library, 49 industry portfolios and the one-month Treasury bill rate; data to 31 December 2025",
    "note": [
     "Market weights are each industry's market value at the end of December 2025 (French's number of firms times their average size) over the total. The mean-variance portfolio maximises the expected return minus 1.25 times the variance (a risk aversion of 2.5), long only and fully invested, with expected returns and the covariance from the monthly returns above the Treasury bill rate of January 2016 to December 2025.",
-    "The other 39 industries are left out of the chart: together they hold 33% of the market and nothing in the mean-variance portfolio."
+    "The other 37 industries are left out of the chart: together they hold 32% of the market and nothing in either optimised portfolio."
    ],
    "tabs": [
     {
      "label": "Market and averages",
      "type": "bar",
      "format": "percent",
-     "subtitle": "December 2025, largest market weights and every holding of the mean-variance portfolio",
+     "subtitle": "December 2025, largest market weights and every holding of the optimised portfolios",
      "x": [
       "Software",
       "Chips",
@@ -24,7 +24,9 @@
       "Autos",
       "Insurance",
       "Precious metals",
-      "Coal"
+      "Coal",
+      "Steel",
+      "Fabricated products"
      ],
      "series": [
       {
@@ -38,6 +40,8 @@
         0.031,
         0.027,
         0.026,
+        0.002,
+        0.0,
         0.002,
         0.0
        ]
@@ -54,7 +58,9 @@
         0.0,
         0.0,
         0.207,
-        0.046
+        0.046,
+        0.0,
+        0.0
        ]
       }
      ]
@@ -63,7 +69,7 @@
      "label": "With Black-Litterman",
      "type": "bar",
      "format": "percent",
-     "subtitle": "December 2025, largest market weights and every holding of the mean-variance portfolio",
+     "subtitle": "December 2025, largest market weights and every holding of the optimised portfolios",
      "x": [
       "Software",
       "Chips",
@@ -74,7 +80,9 @@
       "Autos",
       "Insurance",
       "Precious metals",
-      "Coal"
+      "Coal",
+      "Steel",
+      "Fabricated products"
      ],
      "series": [
       {
@@ -88,6 +96,8 @@
         0.031,
         0.027,
         0.026,
+        0.002,
+        0.0,
         0.002,
         0.0
        ]
@@ -104,7 +114,9 @@
         0.0,
         0.0,
         0.207,
-        0.046
+        0.046,
+        0.0,
+        0.0
        ]
       },
       {
@@ -119,7 +131,9 @@
         0.091,
         0.0,
         0.126,
-        0.045
+        0.045,
+        0.105,
+        0.009
        ]
       }
      ]
@@ -128,7 +142,6 @@
   },
   "blm-implied": {
    "type": "scatter",
-   "labels": false,
    "highlight": [
     36,
     26
@@ -294,7 +307,7 @@
      "name": "Precious metals",
      "x": 0.2377,
      "y": 0.0194,
-     "label": true
+     "pos": "left"
     },
     {
      "name": "Mining",
@@ -306,7 +319,7 @@
      "name": "Coal",
      "x": 0.2401,
      "y": 0.0605,
-     "label": true
+     "pos": "left"
     },
     {
      "name": "Oil and gas",
@@ -317,8 +330,7 @@
     {
      "name": "Utilities",
      "x": 0.0958,
-     "y": 0.0325,
-     "label": true
+     "y": 0.0325
     },
     {
      "name": "Telecoms",
@@ -347,14 +359,13 @@
     {
      "name": "Software",
      "x": 0.176,
-     "y": 0.0697,
-     "label": true
+     "y": 0.0697
     },
     {
      "name": "Chips",
      "x": 0.2707,
      "y": 0.0856,
-     "label": true
+     "pos": "left"
     },
     {
      "name": "Measuring equipment",
@@ -714,6 +725,7 @@
      "label": "1990 to 2025",
      "type": "line",
      "log": true,
+     "min": 0.5,
      "format": "price",
      "subtitle": "Value of $1 with dividends, after trading costs, end of 1989 to end of 2025, log scale",
      "x": [
@@ -888,6 +900,7 @@
      "label": "1941 to 1989",
      "type": "line",
      "log": true,
+     "min": 0.5,
      "format": "price",
      "subtitle": "Value of $1 with dividends, after trading costs, end of 1940 to end of 1989, log scale",
      "x": [
@@ -1118,12 +1131,12 @@
    "title": "Share of the Black-Litterman portfolio of 49 US industries away from the market weights, by confidence in the views",
    "subtitle": "Views: every industry's ten-year average return, December 2025",
    "x": [
-    "5%",
-    "10%",
-    "25%",
-    "50%",
-    "75%",
-    "Mean-variance"
+    "5% confidence",
+    "10% confidence",
+    "25% confidence",
+    "50% confidence",
+    "75% confidence",
+    "Mean-variance, no market start"
    ],
    "xname": "Confidence in each view",
    "series": [
