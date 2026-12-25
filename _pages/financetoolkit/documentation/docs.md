@@ -1,8 +1,9 @@
 ---
 title: Documentation
-seo_title: Finance Toolkit Documentation
-excerpt: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1400+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
-description: "Documentation for the Finance Toolkit, an open-source Python package with 1400+ transparent financial methods: a reference for every module and function."
+seo_title: "Finance Toolkit Documentation: 1400+ Metrics in Python"
+seo_title_suffix: false
+excerpt: "The Finance Toolkit is a free and open-source Python library with 1400+ financial metrics. Every metric has its own page with the definition, the formula and an example."
+description: "Documentation of the Finance Toolkit, a free Python library with 1400+ financial metrics. Every page has the definition, the formula and an example."
 author_profile: false
 permalink: /projects/financetoolkit/docs
 classes: wide-sidebar
@@ -17,9 +18,9 @@ sidebar:
     nav: "financetoolkit-docs"
 ---
 
-These pages document the Finance Toolkit, an open-source toolkit in which all relevant financial methods (1400+) are written down in the most simplistic way allowing for complete transparency of the calculation method. Each class has an introduction page like this one, and the sidebar leads to a page for every function that shows how to use it through the [Finance Toolkit MCP](/projects/financetoolkit/mcp) in an AI assistant and in Python. The [Playground](/projects/mcp-chat?server=ft) shows what that looks like in an assistant, with saved answers to hundreds of example prompts. The Python examples are also embedded in the code. For simplicity sake, only the controller modules are included here given that the models themselves should be relatively straightforward. Make sure to also have a look at the [Getting Started](#getting-started) section below and the one that opens every module page.
+The Finance Toolkit is my free and open-source Python library with 1400+ financial metrics, from [ratios](/projects/financetoolkit/docs/ratios) and [valuation models](/projects/financetoolkit/docs/models) to [risk](/projects/financetoolkit/docs/risk), [performance](/projects/financetoolkit/docs/performance), [technical indicators](/projects/financetoolkit/docs/technicals), [options](/projects/financetoolkit/docs/options) and [macroeconomic data](/projects/financetoolkit/docs/economics). Every metric has its own page here with the definition, the formula, how to read the result and an example in Python. Every formula is written out in the code as well, so you can always check how a number was calculated.
 
-The Toolkit Module is a collection of functions that collect and parse data, including historical data, fundamental data (balance, income and cash flow statements) and metrics from Financial Modeling Prep such as enterprise values, company profiles and more. From this module you can access all related sub-modules.
+You can use it in two ways: in Python, or by asking questions in ChatGPT, Claude and other AI assistants through the [Finance Toolkit MCP](/projects/financetoolkit/mcp). The [Playground](/projects/mcp-chat?server=ft) has saved answers to hundreds of questions, which shows what that looks like. This page covers the data itself: historical prices, financial statements, company profiles, analyst estimates and more, which every module builds on.
 
 {% include ft-docs-start.html %}
 

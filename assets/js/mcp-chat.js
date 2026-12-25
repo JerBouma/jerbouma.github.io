@@ -902,6 +902,7 @@
       var nodes = Array.prototype.slice.call(content.childNodes);
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
+        if (n.nodeType === 1 && (n.id === 'formula' || n.id === 'interpretation')) continue;  // the text goes on under them
         if (n.nodeType === 1 && (n.classList.contains('docs-example') || /^H[1-6]$/.test(n.tagName) || n.classList.contains('docs-next'))) break;
         if (n.nodeType === 3) {
           var t = n.textContent.trim();
@@ -925,7 +926,7 @@
         label = lab ? lab.textContent.trim() : '';
         // the result sits inside the example card or right after it, up to the next heading
         var around = Array.prototype.slice.call(ex.children);
-        for (var s = ex.nextElementSibling; s && !/^H[1-6]$/.test(s.tagName); s = s.nextElementSibling) around.push(s);
+        for (var s = ex.nextElementSibling; s && !/^H[1-6]$/.test(s.tagName) && !s.classList.contains('docs-next'); s = s.nextElementSibling) around.push(s);
         var res = null;
         around.some(function (c) { res = c.matches('.docs-result') ? c : c.querySelector('.docs-result'); return res; });
         if (res) {

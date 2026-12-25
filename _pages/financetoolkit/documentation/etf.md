@@ -12,7 +12,7 @@ sidebar:
     nav: "financetoolkit-docs-etf"
 ---
 
-The ETF module analyzes exchange-traded funds: their holdings, sector and country weightings, tracking against what they follow, concentration, the overlap between funds, valuation and liquidity.
+The ETF module shows what is inside an exchange-traded fund and what it costs you to hold it: the holdings, the sector and country weights, how closely the fund follows its index, how concentrated it is, how liquid it is and how it is valued. The [overlap](/projects/financetoolkit/docs/etf/overlap) between funds shows how much two ETFs hold of the same.
 
 {% include ft-docs-start.html %}
 

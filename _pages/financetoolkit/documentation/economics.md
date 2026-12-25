@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-economics"
 ---
 
-The Economics module provides insights for 60+ countries into key economic indicators such as the Consumer Price Index (CPI), Gross Domestic Product (GDP), Unemployment Rates and government interest rates. It can also be used as a standalone module.
+The Economics module gives you macroeconomic data for 60+ countries without an API key: the [Consumer Price Index (CPI)](/projects/financetoolkit/docs/economics/consumer-price-index), [Gross Domestic Product (GDP)](/projects/financetoolkit/docs/economics/gross-domestic-product-gdp), [unemployment rates](/projects/financetoolkit/docs/economics/unemployment-rates), [central bank policy rates](/projects/financetoolkit/docs/economics/central-bank-policy-rate), government debt and series that go back centuries. It also works on its own, without loading any companies.
 
 {% include ft-docs-start.html key="none" %}
 

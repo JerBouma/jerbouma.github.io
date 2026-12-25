@@ -17,7 +17,7 @@ sidebar:
     nav: "financetoolkit-docs-ratios"
 ---
 
-The Ratios Module contains 130+ ratios divided into 5 categories: efficiency, liquidity, profitability, solvency and valuation. Each ratio is calculated using the data from the Toolkit module.
+Financial ratios set the figures of a company's financial statements against each other and against its share price, which makes companies of a different size comparable. The Ratios module calculates 130+ of them, such as the [Price-to-Earnings ratio](/projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe), [Return on Equity](/projects/financetoolkit/docs/ratios/return-on-equity-roe), [Debt-to-Equity ratio](/projects/financetoolkit/docs/ratios/debt-to-equity-ratio) and [Current Ratio](/projects/financetoolkit/docs/ratios/current-ratio), divided over efficiency, liquidity, profitability, solvency and valuation.
 
 {% include ft-docs-start.html %}
 
