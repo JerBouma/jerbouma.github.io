@@ -1,11 +1,11 @@
 ---
-title: "The 2008 Yen Carry Trade Unwind: The Australian Dollar Halved"
+title: "The 2008 Yen Carry Trade Unwind: Down 46% in Three Months"
 seo_title: "The 2008 Yen Carry Trade Unwind: How It Happened and Why"
 date: 2035-06-05 15:00:00 +0200
 last_modified_at: 2035-06-05
 permalink: /articles/yen-carry-trade-unwind-2008
 excerpt: "Between July and late October 2008 the Australian dollar lost 46% of its value against the yen, about seven years of the interest it paid over Japan in three months. Japanese savers who had bought it with borrowed money were forced out at the same time."
-description: "The 2008 yen carry trade unwind: why Japanese savers borrowed in yen to buy Australian dollars, and how the Australian dollar lost 46% against the yen in three months."
+description: "The 2008 yen carry trade unwind: why Japanese savers borrowed yen to buy Australian dollars, and how that currency lost 46% against the yen in three months."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -53,9 +53,9 @@ gap = rates["Australia"] - rates["Japan"]
 
 **In July 2008 the Australian rate was 7.25% and the Japanese rate 0.5%, a gap of almost seven percentage points a year.**
 
-Japanese households held a great deal of savings, and they reached for that gap in several ways. Next to the margin accounts, banks and brokers sold them bonds in Australian and New Zealand dollars, and investment funds that bought foreign bonds. The margin accounts were the ones that mattered for the crash, because they were bought with borrowed money and could be closed within seconds. A study by the Reserve Bank of Australia found that their bets on foreign currencies peaked at about $45 billion in August 2007, with the biggest positions in the Australian and New Zealand dollars, and that the average account borrowed six to eight times its deposit.[^rba09] Hedge funds and banks abroad ran the same trade.
+Japanese households held a great deal of savings, and they reached for that gap in several ways. Next to the margin accounts, banks and brokers sold them bonds in Australian and New Zealand dollars. The margin accounts were the ones that mattered for the crash, because the positions in them were held with borrowed money and could be closed within seconds. A study by the Reserve Bank of Australia found that their bets on foreign currencies peaked at about $45 billion in August 2007, with large positions in the Australian and New Zealand dollars, and that the average position was six to eight times the size of the deposit behind it.[^rba09] Hedge funds and banks abroad ran the same trade.
 
-The trade pays as long as the exchange rate stays roughly where it is. With six times the deposit borrowed, a fall of a sixth in the Australian dollar is enough to lose all of it, and seven percentage points of interest a year don't make up for that. [Over long periods](/articles/currency-carry-trade-returns) the interest has won, but the losses have come in a few sharp episodes.
+The trade pays as long as the exchange rate stays roughly where it is. With a position six times the deposit, a fall of a sixth in the Australian dollar is enough to lose all of it, and seven percentage points of interest a year don't make up for that. [Over long periods](/articles/currency-carry-trade-returns) the interest has won, but the losses have come in a few sharp episodes.
 
 ## The Australian Dollar Lost Almost Half Its Value in Yen
 
@@ -122,7 +122,7 @@ Most of the loss was the Australian dollar itself, and the yen's rise was the sm
 
 ## Then and Now: In 2007 and 2024 the Interest Gap Stayed
 
-Carry trades have been shaken out more than once since. In the summer of 2024 the yen was at its weakest in almost four decades, and investors around the world had again borrowed it to buy currencies and assets that paid more. On 31 July 2024 the Bank of Japan raised its policy rate, and a few days later weak American jobs figures set off the selling.[^bis] An Australian dollar bought about a sixth fewer yen within four weeks, the same size of fall as in August 2007:
+Carry trades have been shaken out more than once since. In the summer of 2024 the yen was at its weakest in almost four decades, and investors around the world had again borrowed it to buy currencies and assets that paid more. From the middle of July the yen began to rise as these trades were closed. On 31 July 2024 the Bank of Japan raised its policy rate, and two days later weak American jobs figures brought the sharpest part of the selling.[^bis] By 5 August an Australian dollar bought about a sixth fewer yen than in mid-July, the same size of fall as in August 2007:
 
 {% capture code_then_now %}
 ```python
@@ -147,7 +147,7 @@ for year, high in {"2007": "2007-07-20", "2008": "2008-07-21", "2024": "2024-07-
 
 **In 2007 and 2024 the Australian dollar lost about a sixth in yen and then won part of it back, while in 2008 it kept falling for three months.**
 
-My reading of the difference is the interest gap. In 2007 and 2024 the extra interest on Australian dollars stayed, so once the forced selling was done the trade paid again and buyers came back. In 2008 the reason for the trade disappeared as well. The Reserve Bank of Australia cut its rate from 7.25% to 3% between September 2008 and April 2009, and the Bank of Japan went from 0.5% to 0.1%, so the gap shrank from almost seven percentage points to under three. The data shows the timing, not the cause, and in 2008 the world economy fell with it, which neither 2007 nor 2024 had.
+My reading of the difference is the interest gap. In 2007 and 2024 the extra interest on Australian dollars stayed, so once the forced selling was done the trade paid again and buyers came back. In 2007 that lasted only until the new turmoil of January 2008 took the rate back down close to its August low. In 2008 the reason for the trade disappeared as well. The Reserve Bank of Australia cut its rate from 7.25% to 3% between September 2008 and April 2009, and the Bank of Japan went from 0.5% to 0.1%, so the gap shrank from almost seven percentage points to under three. The data shows the timing, not the cause, and in 2008 the world economy fell with it, which neither 2007 nor 2024 had.
 
 At the end of 2025 the gap between the Australian and the Japanese policy rate was a little under three percentage points, less than half of what it was in July 2008. To see the next unwind coming, I would watch that gap first. Next to that, the published positions of Japanese margin traders and of speculators in yen futures in Chicago show how many would have to buy yen at the same moment if it turned.
 
@@ -168,6 +168,6 @@ At the end of 2025 the gap between the Australian and the Japanese policy rate w
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both the exchange rates and the policy rates ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Brunnermeier, Nagel and Pedersen, "[Carry Trades and Currency Crashes](https://www.nber.org/papers/w14473){:target="_blank"}" (NBER Working Paper 14473, 2008), on why currencies with high interest rates tend to fall suddenly and far. Galati, Heath and McGuire, "[Evidence of carry trade activity](https://www.bis.org/publ/qtrpdf/r_qt0709e.htm){:target="_blank"}" (BIS Quarterly Review, September 2007), on how large the positions were just before the first shakeout.
+**Further reading:** Brunnermeier, Nagel and Pedersen, "[Carry Trades and Currency Crashes](https://www.nber.org/papers/w14473){:target="_blank"}" (NBER Working Paper 14473, 2008), on why currencies with high interest rates tend to fall suddenly and far. Galati, Heath and McGuire, "[Evidence of carry trade activity](https://www.bis.org/publ/qtrpdf/r_qt0709e.htm){:target="_blank"}" (BIS Quarterly Review, September 2007), on how large the positions were in the run-up to the first shakeout.
 
 {% include ft-charts-script.html %}
