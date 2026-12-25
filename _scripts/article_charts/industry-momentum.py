@@ -189,7 +189,7 @@ def main() -> None:
         "type": "bar",
         "cards": False,
         "title": "Industry momentum on last month's return",
-        "subtitle": "Average return per year, the seven best US industries minus the seven worst, ranked on last month (held one month) or on the past six months (held six)",
+        "subtitle": "Average return per year, the seven best US industries minus the seven worst, ranked on last month or on six months",
         "x": keys,
         "series": [
             {"name": "Last month", "data": [r(one_stats[k][0]) for k in keys]},
@@ -197,7 +197,7 @@ def main() -> None:
         ],
         "format": "percent",
         "note": [
-            "The one-month strategy ranks the 49 industries on their return in the month before and holds the best seven minus the worst seven for one month, formed again every month.",
+            "The one-month strategy ranks the 49 industries on their return in the month before and holds the best seven minus the worst seven for one month, formed again every month. The six-month strategy ranks on the past six months and holds each portfolio for six months.",
             "t-values of the one-month strategy: " + ", ".join(f"{k} {one_stats[k][1]:.1f}" for k in keys) + ".",
         ],
         "source": SOURCE_IND,
@@ -262,39 +262,28 @@ def main() -> None:
     print(f"turnover per month {avg_turnover:.3f}, per year {avg_turnover * 12:.2f}; 0.25% cost 1963-1995 {pct(early_net.mean() * 12, 2)}")
     breakeven = ind[late].mean() / turnover[late].mean()
     print(f"breakeven cost 1995-2025 {pct(breakeven, 2)} per trade")
-    ew, _ = strategy(equal, 6, 6)
-    ew_stats = {k: (ew[a:b].mean() * 12, t_value(ew[a:b])) for k, (a, b) in PERIODS.items()}
-    for k, (m, t) in ew_stats.items():
-        print(f"equal {k}: {pct(m, 2)} t {t:.1f}")
+    ew, ew_turnover = strategy(equal, 6, 6)
+    ew_rows = []
+    for c in COSTS:
+        net = ew - ew_turnover * c
+        ew_rows.append((net[late].mean() * 12, t_value(net[late])))
+        print(f"equal cost {c}: 1995-2025 {pct(ew_rows[-1][0], 2)} t {ew_rows[-1][1]:.1f}")
+    labels = ["No costs", "0.1%", "0.25%", "0.5%"]
     charts["inm-costs"] = {
-        "type": "tabs",
-        "title": "Industry momentum after costs and with equal weights",
-        "subtitle": "Average return per year, the seven best US industries of the past six months minus the seven worst",
-        "tabs": [
-            {
-                "label": "Cost per trade, 1995 to 2025",
-                "type": "bar",
-                "cards": False,
-                "x": ["No costs", "0.1%", "0.25%", "0.5%"],
-                "series": [{"name": "Industry momentum", "data": [r(m) for m, _ in cost_rows]}],
-                "format": "percent",
-            },
-            {
-                "label": "Equal weights",
-                "type": "bar",
-                "cards": False,
-                "x": keys,
-                "series": [
-                    {"name": "Value weights", "data": [r(stats[k][0]) for k in keys]},
-                    {"name": "Equal weights", "data": [r(ew_stats[k][0]) for k in keys]},
-                ],
-                "format": "percent",
-            },
+        "type": "bar",
+        "cards": False,
+        "title": "Industry momentum after costs",
+        "subtitle": "Average return per year by cost per trade, US industries, August 1995 to December 2025",
+        "x": labels,
+        "series": [
+            {"name": "Value weights", "data": [r(m) for m, _ in cost_rows]},
+            {"name": "Equal weights", "data": [r(m) for m, _ in ew_rows]},
         ],
+        "format": "percent",
         "note": [
             f"Costs are charged on the change in the strategy's weights each month, ignoring the drift of weights between rebalancing: on average it buys and sells {avg_turnover * 100:.0f}% of the money behind each side (one dollar long and one dollar short) every month. A cost of 0.25% per trade is the cost of buying or selling one dollar's worth.",
-            "t-values after costs, 1995 to 2025: " + ", ".join(f"{lab} {t:.1f}" for lab, (_, t) in zip(["no costs", "0.1%", "0.25%", "0.5%"], cost_rows)) + f". The strategy breaks even at {pct(breakeven, 1)} per trade.",
-            "With equal weights every share in an industry counts the same, so small companies weigh as much as the largest. t-values: " + ", ".join(f"{k} {ew_stats[k][1]:.1f}" for k in keys) + ".",
+            "t-values, value weights: " + ", ".join(f"{lab} {t:.1f}" for lab, (_, t) in zip(labels, cost_rows)) + f"; equal weights: " + ", ".join(f"{lab} {t:.1f}" for lab, (_, t) in zip(labels, ew_rows)) + f". With value weights the strategy breaks even at {pct(breakeven, 1)} per trade.",
+            "With equal weights every share in an industry counts the same, so small companies weigh as much as the largest. These returns are compounded from Ken French's daily equal-weighted returns; his monthly file gives 11.3% a year before costs over the same period. Before 1995 the daily and monthly equal-weighted files differ by far more (20.1% against 6.1% a year from 1927 to 1963), so they are not shown.",
         ],
         "source": SOURCE_IND,
     }
