@@ -5,7 +5,7 @@ date: 2035-05-29 15:00:00 +0200
 last_modified_at: 2035-05-29
 permalink: /articles/nelson-siegel-yield-curve
 excerpt: "Four numbers were enough to draw the US Treasury curve from 1990 to 2025: on the maturities from 3 months to 10 years the Nelson-Siegel curve missed by about 3 basis points in a typical month. Beyond the last maturity it was fitted to, the miss grew to about 20."
-description: "The Nelson-Siegel model tested on US Treasury yields from 1990 to 2025: four numbers fit the curve within about 3 basis points, but the parameters jump and the curve misses beyond 10 years."
+description: "The Nelson-Siegel model tested on US Treasury yields, 1990 to 2025: four numbers fit within about 3 basis points, but the parameters jump and long yields miss."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -36,7 +36,7 @@ That curve is the one Charles Nelson and Andrew Siegel proposed in 1987: a level
 
 Nelson and Siegel wanted a curve that is "parsimonious", with as few parameters as possible, and that can still be rising, falling, humped or S-shaped.[^ns] Their curve adds three parts. The level is the yield at a very long maturity. The slope says how far the shortest yield sits below or above that level, and it fades out with maturity. The curvature adds a hump, or a dip, in the middle. The fourth number, the decay, sets how fast the slope fades and where the hump sits.
 
-On their own data, Treasury bills with up to a year to maturity from 1981 to 1983, the curve explained 96% of the differences in yields across maturities. Since then the Treasury curve has taken very different shapes, each drawn with the same four numbers:
+On their own data, Treasury bills with up to a year to maturity from 1981 to 1983, the curve explained 96% of the differences in yields across maturities, and in a first version of the paper its median error was just over seven basis points.[^nber] Since then the Treasury curve has taken very different shapes, each drawn with the same four numbers:
 
 {% capture code_shapes %}
 ```python
@@ -61,7 +61,7 @@ for month in ["2020-06", "2023-06", "2025-12"]:
 {% endcapture %}
 {% include ft-chart.html id="nsc-shapes" src="/assets/data/article-charts.json" label="US Treasury zero-coupon yields and the fitted Nelson-Siegel curve in June 2020, June 2023 and December 2025" code=code_shapes mcp="Fit the Nelson-Siegel model to the US Treasury zero-coupon curve at the end of June 2020, June 2023 and December 2025, and give the fitted yields at 1, 3 and 6 months and 1, 2, 5, 10, 20 and 30 years next to the actual zero-coupon yields." %}
 
-In June 2020, three months after the Federal Reserve cut its rate to almost zero as the pandemic spread, the curve started near zero and rose steeply after five years. In June 2023, after the Fed had raised its rate above 5%, it was inverted, with bills paying well above the 10-year note. **In both months and in December 2025 the four numbers followed the shape of the curve closely, apart from the 20-year yield, which stuck out above its neighbours.**
+In June 2020, three months after the Federal Reserve cut its rate to almost zero as the pandemic spread, the curve started near zero and rose steeply after five years. In June 2023, after the Fed had raised its rate above 5%, it was inverted, with bills paying well above the 10-year note. **In all three months the four numbers followed the shape of the curve closely, and the clearest miss was the 20-year yield in June 2023.**
 
 ## A Typical Miss of Three Basis Points
 
@@ -99,11 +99,11 @@ other_countries = fixedincome.get_nelson_siegel_svensson(
 )
 ```
 {% endcapture %}
-{% include ft-chart.html id="nsc-fit" src="/assets/data/article-charts.json" label="Root mean squared error of the Nelson-Siegel and Svensson fits of the US Treasury zero-coupon curve, monthly, and the average gap by maturity, January 1990 to December 2025" code=code_fit mcp="What was the root mean squared error of the Nelson-Siegel and of the Svensson fit of the US Treasury zero-coupon curve at each month end from January 1990 to December 2025?" %}
+{% include ft-chart.html id="nsc-fit" src="/assets/data/article-charts.json" label="Root mean squared error of the Nelson-Siegel and Svensson fits of the US Treasury zero-coupon curve, monthly, and the average gap by maturity, January 1990 to December 2025" code=code_fit mcp="Fit the Nelson-Siegel model to the US Treasury zero-coupon curve at each month end from January 1990 to December 2025, and give the root mean squared error of each fit and the fitted yields at 1 and 3 months and 1, 2, 5, 10, 20 and 30 years next to the actual zero-coupon yields." %}
 
-**The curve missed the eight yields by about 3 basis points in a typical month, and by more than 10 in only four months, three of them in the autumn of 2008.** That is less than half the seven basis points Nelson and Siegel had on their bills. The worst months came after Lehman Brothers collapsed in September 2008, when investors rushed into bills and their yields fell far more than those of longer notes. The Svensson curve, which adds a second hump and so two more numbers, roughly halved the gap again.
+**The curve missed the eight yields by about 3 basis points in a typical month, and by more than 10 in only four months, three of them in the autumn of 2008.** That is less than half what Nelson and Siegel had on their bills. The worst months came after Lehman Brothers collapsed in September 2008, when investors rushed into bills and their yields fell far more than those of longer notes. The Svensson curve, which adds a second hump and so two more numbers, roughly halved the gap again.
 
-On the whole curve, from one month to 30 years, the fit was looser, about 7 basis points in a typical month, and most of the extra gap came from one maturity. The 20-year yield was missed by about 15 basis points on average, three times as much as most other maturities. In more than half of the months it was quoted, the 20-year yield sat above the 30-year yield. A curve with a single hump cannot rise to 20 years, dip at 30 and still fit the short end, so it splits the difference.
+On the whole curve, from one month to 30 years, the fit was looser, about 7 basis points in a typical month, and the largest gap was at 20 years. The 20-year yield was missed by about 15 basis points on average, three times as much as most other maturities. In more than half of the months it was quoted, the 20-year yield sat above the 30-year yield. A curve with a single hump cannot rise to 20 years, dip at 30 and still fit the short end, so it splits the difference.
 
 ## The Numbers Jump Unless the Decay Is Fixed
 
@@ -137,9 +137,9 @@ ten_year = zero_curve["10Y"]
 {% endcapture %}
 {% include ft-chart.html id="nsc-level" src="/assets/data/article-charts.json" label="Level of the Nelson-Siegel curve with the decay fitted every month and with the decay fixed, against the 10-year US Treasury zero-coupon yield, January 1990 to December 2025" code=code_level mcp="Give the Nelson-Siegel level, slope, curvature and decay of the US Treasury zero-coupon curve at each month end from January 1990 to December 2025, next to the 10-year zero-coupon yield." %}
 
-With the decay chosen afresh every month, the level moved by more than a percentage point from one month to the next on average, against about a fifth of a point for the 10-year yield. In August 2007 it put the yield at a very long maturity at almost 40%, when no Treasury yield was above 5.1%. The curve still fitted, because a small change in the decay can be offset by large, opposite changes in the betas.
+With the decay chosen afresh every month, the level moved by more than a percentage point from one month to the next on average, against about a fifth of a point for the 10-year yield. In August 2007 the best-fitting decay jumped from about two years to more than 30, the top of the range searched, and the level, which then describes a maturity far beyond any bond, came out at almost 40% when no Treasury yield was above 5.1%. The curve itself still fitted, because the slope and the curvature moved by just as much in the opposite direction.
 
-**With the decay fixed, the level followed the 10-year yield almost exactly, and the slope and the curvature followed the shape of the curve.** I measure that with the correlation, which is 1 when two series move in perfect step and 0 when they are unrelated. The level had a correlation of 0.97 with the 10-year yield, the same as Diebold and Li found on the years 1985 to 2000. The price is a slightly looser fit, about 6 basis points instead of 3, which I think is a small cost for anyone who tracks the parameters over time.
+**With the decay fixed, the level followed the 10-year yield closely, and the slope and the curvature followed the shape of the curve.** I measure that with the correlation, which is 1 when two series move in perfect step and 0 when they are unrelated. The level had a correlation of 0.97 with the 10-year yield, the same as Diebold and Li found on the years 1985 to 2000. The price is a slightly looser fit, about 6 basis points instead of 3, which I think is a small cost for anyone who tracks the parameters over time.
 
 ## Beyond Ten Years the Curve Is a Guess
 
@@ -170,13 +170,13 @@ gap_svensson = (svensson - thirty_year).dropna() * 10_000
 gap_ten_year = (zero_curve["10Y"] - thirty_year).dropna() * 10_000
 ```
 {% endcapture %}
-{% include ft-chart.html id="nsc-extrapolate" src="/assets/data/article-charts.json" label="The 30-year US Treasury zero-coupon yield and the yield at 30 years of Nelson-Siegel and Svensson curves fitted to 3 months to 10 years, January 1990 to December 2025" code=code_extrapolate mcp="Give the 10-year and 30-year US Treasury zero-coupon yields at each month end from January 1990 to December 2025, and the Nelson-Siegel parameters of the curve fitted to the maturities up to 10 years." %}
+{% include ft-chart.html id="nsc-extrapolate" src="/assets/data/article-charts.json" label="The 30-year US Treasury zero-coupon yield and the yield at 30 years of Nelson-Siegel and Svensson curves fitted to 3 months to 10 years, January 1990 to December 2025" code=code_extrapolate mcp="Give the 10-year and 30-year US Treasury zero-coupon yields at each month end from January 1990 to December 2025." %}
 
-**Fitted up to 10 years, the curve missed the 30-year yield by about 20 basis points in a typical month, and by more than a percentage point in one month in ten.** At the 10-year point it was fitted to, the miss was less than 2 basis points. The worst year was 2012, when the Fed held short rates near zero. It still beat simply taking the 10-year yield as the 30-year yield, which missed by about 50 basis points in a typical month.
+**Fitted up to 10 years, the curve missed the 30-year yield by about 20 basis points in a typical month, and by more than a percentage point in one month in ten.** At the 10-year point it was fitted to, the miss was less than 2 basis points. The worst year was 2012, when the Fed held short rates near zero. Over the whole period the curve still beat simply taking the 10-year yield as the 30-year yield, which missed by about 50 basis points in a typical month.
 
-The extra flexibility of the Svensson curve, which halved the gap within the data, made this worse: its 30-year yield was off by about 40 basis points in a typical month and by more than a percentage point in about a third of the months. The second hump bends to fit small differences between the quoted yields, and beyond the last of them nothing holds it in place, so a better fit inside the data told little about the curve outside it. The central banks that publish Svensson curves fit them to bonds with up to 30 years to run, so their curves are not stretched in this way.
+The extra flexibility of the Svensson curve, which halved the gap within the data, made this worse: its 30-year yield was off by about 40 basis points in a typical month and by more than a percentage point in about a third of the months. The second hump bends to fit small differences between the quoted yields, and beyond the last of them nothing holds it in place, so a better fit inside the data told little about the curve outside it.
 
-The fit itself was not a feature of the US curve alone. On the whole government curves of Japan, Canada and Sweden, the same four numbers missed by about 4 basis points in a typical month from 1990 (2000 for Canada) to 2025, against about 7 on the US curve from one month to 30 years.
+The fit itself was not a feature of the US curve alone. On the whole government curves of Japan, Canada and Sweden, the same four numbers missed by about 4 basis points in a typical month from 1990 (2000 for Canada) to 2025.
 
 ## What This Means for Building and Reading a Yield Curve
 
@@ -185,6 +185,7 @@ The textbook view holds up in this data: the Nelson-Siegel curve is a good, comp
 For a professional the limits sit in two places. The first is the parameters. Read them only with the decay fixed, as Diebold and Li did, because with a decay chosen every month the level can move by more than a percentage point in a month that the curve itself hardly changes, which makes it useless as a series to track or to hedge. Next to that, treat everything beyond the longest maturity the curve was fitted to as a guess. A miss of 20 basis points at 30 years is a large error for a pension fund or an insurer whose liabilities sit at that end, and more parameters made it larger. I would fit the curve to every maturity the liabilities touch and, where the market quotes none, use a method built for extrapolation, such as the Smith-Wilson curve with an explicit ultimate forward rate, and say which one was used. The [three moves behind the curve's changes](/articles/yield-curve-three-factors) describe how that curve tends to shift once it is built.
 
 [^ns]: [Charles R. Nelson and Andrew F. Siegel, Parsimonious Modeling of Yield Curves, The Journal of Business (1987)](https://doi.org/10.1086/296409){:target="_blank"}
+[^nber]: [Charles R. Nelson and Andrew F. Siegel, Parsimoneous Modeling of Yield Curves for U.S. Treasury Bills, NBER Working Paper 1594 (1985)](https://www.nber.org/papers/w1594){:target="_blank"}
 [^dl]: [Francis X. Diebold and Canlin Li, Forecasting the Term Structure of Government Bond Yields, Journal of Econometrics (2006)](https://doi.org/10.1016/j.jeconom.2005.03.005){:target="_blank"}
 
 ### Data and method
@@ -193,7 +194,7 @@ For a professional the limits sit in two places. The first is the parameters. Re
 
 **How the series are built:** the zero-coupon yields are bootstrapped from the par yields: bill yields are converted to annual compounding, and beyond one year the par yields are interpolated linearly to every coupon date and each discount factor follows from the earlier ones. The 20-year yield is quoted from October 1993 and the 30-year yield is missing from March 2002 to January 2006, when the Treasury did not issue the bond. The 1-month bill is quoted from 2001 and the 2-, 4- and 1.5-month bills later still, so the comparison over time uses the eight maturities quoted throughout, 3 months to 10 years.
 
-**What I did to it:** the Nelson-Siegel and Svensson curves are fitted each month by least squares on continuously compounded zero rates: given the decay the betas follow exactly, and the decay is searched on a grid and refined. The level is kept at or above the lower of zero and the longest yield. The fit error is the root mean squared gap between fitted and actual yields. For the fixed decay I use Diebold and Li's value of 0.0609 a month, a decay of 1.37 years. The test beyond the data fits the curves to 3 months to 10 years only and compares their yield at 30 years with the 30-year zero-coupon yield, in the 385 months it is quoted. The correlations are of the levels, month by month.
+**What I did to it:** the Nelson-Siegel and Svensson curves are fitted each month by least squares on continuously compounded zero rates: given the decay the betas follow exactly, and the decay is searched on a grid from 0.1 to 30 years and refined, which can take it to about 32 years. The few months at that limit give the largest jumps in the level. The level is kept at or above the lower of zero and the longest yield. The fit error is the root mean squared gap between fitted and actual yields. For the fixed decay I use Diebold and Li's value of 0.0609 a month, a decay of 1.37 years. The test beyond the data fits the curves to 3 months to 10 years only and compares their yield at 30 years with the 30-year zero-coupon yield, in the 385 months it is quoted. The correlations are of the levels, month by month.
 
 **Limits:** bootstrapped yields carry the quirks of single bonds, such as the 20-year bond's yield above the 30-year, and a fitted curve smooths these away, so part of the gap is not an error of the model at all. The fit is measured at month ends and on yields, not on the prices of individual bonds. Nelson and Siegel fitted bills up to one year and Diebold and Li maturities up to 10 years, so the test at 30 years asks more of the curve than either paper did.
 

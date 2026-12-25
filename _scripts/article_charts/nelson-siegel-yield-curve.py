@@ -107,7 +107,7 @@ def main():
             "The zero-coupon yields are bootstrapped from the Treasury's par yields. The curve is the Nelson-Siegel "
             "model fitted to every maturity quoted that month: a level, a slope, a curvature and a decay, four "
             "numbers in all.",
-            "The 1.5- and 4-month bills, which are quoted only from 2018 and 2022, are fitted but not shown.",
+            "The 4-month bill, quoted from October 2022, and the 1.5-month bill, quoted from February 2025, are fitted but not shown.",
         ],
     }
 
@@ -157,8 +157,8 @@ def main():
             "The 20-year yield is quoted from October 1993 and the 30-year yield is missing from March 2002 to January "
             "2006, when the Treasury did not issue the bond.",
             f"On the whole curves of Japan, Canada and Sweden the median error was {countries['Japan']:.0f}, "
-            f"{countries['Canada']:.0f} and {countries['Sweden']:.0f} basis points, against "
-            f"{whole['Root Mean Squared Error'].median() * 10_000:.0f} for the US curve from 1 month to 30 years.",
+            f"{countries['Canada']:.0f} and {countries['Sweden']:.0f} basis points (Japan and Sweden from January 1990, "
+            "Canada from January 2000). Their curves cover different maturities, up to 40 years for Japan and 10 years for Sweden.",
         ],
     }
 
