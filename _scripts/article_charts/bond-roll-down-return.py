@@ -136,10 +136,10 @@ def main():
         "directLabels": False,
         "x": list(five.index),
         "series": [
-            {"name": "Promised by the curve", "data": [r(v) for v in five["promised"]]},
             {"name": "Earned", "data": [r(v) for v in five["earned"]]},
+            {"name": "Promised by the curve", "data": [r(v) for v in five["promised"]]},
         ],
-        "markers": [{"x": "1980-03", "label": "Volcker's tightening"}, {"x": "2008-09", "label": "Lehman Brothers"}],
+        "markers": [{"x": "1980-07", "label": "Bought July 1980"}],
         "note": [
             "A five-year zero-coupon Treasury is bought at the end of each month, held for a year and sold as a four-year bond. Promised: the return over a one-year Treasury if the curve stays the same (carry plus roll-down). Earned: what the curve a year later gave. The last purchase is December 2024, sold in December 2025.",
             "Averages: promised %.1f%%, earned %.1f%% a year. A regression of earned on promised gives a slope of %.2f (Newey-West t-value %.1f against zero, %.1f against one, 12 lags, R-squared %.2f). The purchases overlap by 11 months, so the 763 months hold about 64 independent years." % (five["promised"].mean() * 100, five["earned"].mean() * 100, b, t, t1, r2),
@@ -172,8 +172,8 @@ def main():
                 "subtitle": "Average return over the one-year zero-coupon yield in the year after purchase, months sorted into fifths by the promise, " + sub,
                 "x": names,
                 "series": [
-                    {"name": "Promised by the curve", "data": [r(v) for v in f["promised"]]},
                     {"name": "Earned", "data": [r(v) for v in f["earned"]]},
+                    {"name": "Promised by the curve", "data": [r(v) for v in f["promised"]]},
                 ],
             }
         )
@@ -212,7 +212,7 @@ def main():
               "slope %.2f t %.2f | December only %.2f t %.2f n %d" % (bb, tt, mm.params.iloc[1], mm.tvalues.iloc[1], len(dec)))
     charts["rdn-eras"] = {
         "type": "tabs",
-        "title": "Where the return of a five-year Treasury came from",
+        "title": "Promised and earned return of a five-year Treasury by period",
         "source": FED,
         "tabs": [
             {
@@ -222,8 +222,8 @@ def main():
                 "subtitle": "Average return over the one-year zero-coupon yield in the year after purchase, five-year US Treasury, by months of purchase",
                 "x": [e[0] for e in eras],
                 "series": [
-                    {"name": "Promised by the curve", "data": parts["promised"]},
                     {"name": "Earned", "data": parts["earned"]},
+                    {"name": "Promised by the curve", "data": parts["promised"]},
                 ],
             },
             {
