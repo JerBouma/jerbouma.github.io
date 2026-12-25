@@ -4,8 +4,8 @@ seo_title: "Cointegration Tested: Do Stock Pairs Stay Cointegrated?"
 date: 2035-04-17 15:00:00 +0200
 last_modified_at: 2035-04-17
 permalink: /articles/cointegration-pairs
-excerpt: "Pairs of S&P 500 shares in the same industry that passed the Engle-Granger cointegration test over three years passed it again over the next three about 11% of the time, hardly more often than the 10% of pairs that had failed."
-description: "Cointegration tested on S&P 500 pairs and Brent and WTI oil, 1990 to 2025: a pair that passed the Engle-Granger test over three years passed again 11% of the time."
+excerpt: "Pairs of S&P 500 shares in the same industry that passed the cointegration test over three years passed it again over the next three about one time in nine, hardly more often than pairs that had failed."
+description: "Cointegration tested on S&P 500 pairs and Brent and WTI oil, 1990 to 2025: a pair of shares that passed the Engle-Granger test over three years passed again only about one time in nine."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Two prices that each wander at random can still be tied together, and a test from 1987 tells you when they are. The question is what a pass on a few years of prices tells you about the years after."
 key_points:
-  - "Of the pairs of S&P 500 shares in the same industry that passed the Engle-Granger test over three years, about 11% passed again over the next three, against about 10% of the pairs that had failed."
-  - "Brent and WTI crude oil stayed within $3 a barrel of each other in nine of ten months from 1990 to 2010, until transport bottlenecks near Cushing pushed the gap to $25 in 2011."
-  - "Three years of weekly prices are too few for a slow link: in made-up pairs whose gap halves in about a quarter, the test found the link less than a quarter of the time."
+  - "Pairs of S&P 500 shares in the same industry that passed the cointegration test over three years passed again about one time in nine, hardly more often than pairs that had failed."
+  - "Brent and WTI crude oil stayed close for twenty years because refiners can swap one for the other, until transport bottlenecks in Oklahoma pulled them apart in 2011."
+  - "Three years of prices are too few for the test to find a link when the gap closes slowly, so a pass on shares is largely luck."
 cover:
   image: /assets/images/articles/cointegration-pairs/cover.jpg
   alt: "Painting of a woman in a long striped dress, seen from behind with a parasol in her hand, walking down a misty street while two small dogs run ahead of her."
@@ -30,13 +30,13 @@ cover:
 
 In 1987 Robert Engle and Clive Granger published a test for whether two prices that each wander at random are tied together over the long run.[^eg] They called such a pair cointegrated, and Granger received a share of the 2003 Nobel prize in economics for the idea. It sits behind most pairs trades and many hedges: if the gap between two prices keeps coming back to its usual size, a trader can bet on it closing and a risk manager can hedge one price with the other.
 
-Cointegration is real where something holds two prices together. Brent and WTI crude oil, which refiners can swap for one another, passed the test over twenty years beyond any doubt. The harder question is what a pass on a few years of share prices says about the years after. Among pairs of S&P 500 shares in the same industry from 1990 to 2025, about one pair in nine that passed over three years passed again over the next three, hardly more often than pairs that had failed. Related shares may well be linked, but three years of prices are too few for the test to tell.
+Over twenty years the test clearly found the link between Brent and WTI crude oil, which refiners can swap for one another. For shares, a pass on a few years of prices says very little about the years after. Among pairs of S&P 500 shares in the same industry from 1990 to 2025, about one pair in nine that passed the test over three years passed it again over the next three, and so did about one in ten of the pairs that had failed. Related shares may well be linked, but three years of prices are too few for the test to tell.
 
 I use the World Bank's monthly oil prices from 1990, and the weekly total-return prices of the companies in the S&P 500, with the members of each date, to the end of 2025.
 
 ## Brent and WTI Stayed Within a Few Dollars for Twenty Years
 
-Michael Murray explained cointegration with a drunk walking her dog.[^murray] Each of them wanders at random, so neither path can be predicted, but when the dog strays too far it comes back to her, and the distance between them keeps returning to its usual size. Correlation asks whether two prices move the same way from week to week. Cointegration asks whether the gap between their levels keeps closing.
+Michael Murray explained cointegration with a drunk walking her dog.[^murray] Each of them wanders at random, so neither path can be predicted, but when the dog strays too far it comes back to her, and the distance between them keeps returning to its usual size. Two prices are cointegrated in the same way when the gap between them keeps closing, and a pair passes the Engle-Granger test when that gap closes too reliably to be chance.
 
 Brent, the North Sea crude, and West Texas Intermediate (WTI), the American one priced at Cushing in Oklahoma, are the textbook case. The price of oil went from about $10 a barrel to $134 between 1990 and 2010, yet the two hardly drifted apart:
 
@@ -66,17 +66,17 @@ gregory_hansen = econometrics.get_engle_granger_cointegration(method="gregory_ha
 {% endcapture %}
 {% include ft-chart.html id="coi-oil" src="/assets/data/article-charts.json" label="Monthly average price of Brent and WTI crude oil, the gap between them, and the Engle-Granger cointegration test per six years, 1990 to 2025" code=code_oil mcp="What were the World Bank's monthly average prices of Brent and WTI crude oil from January 1990 to December 2025, and does the Gregory-Hansen cointegration test find a link between the two with a shift, and in which month?" %}
 
-In nine of ten months the two were within $3 a barrel of each other, and WTI was usually the dearer one, by about $1.30 on average. Over these twenty years the test finds a link beyond any doubt, and the reason for it is physical. A refiner can switch between crudes of about the same quality, and American refiners bought imported crude priced like Brent next to WTI, so when one grew too dear they bought more of the other and the gap closed again.
+In nine of ten months the two were within $3 a barrel of each other. **Over these twenty years the test finds a link beyond any doubt, and the reason for it is physical.** A refiner can switch between crudes of about the same quality, so when one grew too dear, refiners bought more of the other and the gap closed again.
 
 ## In 2011 the Barrels Could Not Move
 
-**The link broke when the oil could not get out of Cushing fast enough.** Transport bottlenecks near Cushing held American crude back, and it sold at a discount to Brent.[^eia] In the autumn of 2011 Brent cost $25 a barrel more than WTI on a monthly average, and over the five years from 2011 to 2015 the gap averaged about $11. Over those five years the test finds no link at all. A version of the test by Allan Gregory and Bruce Hansen, which allows the link to shift once, puts the shift in the autumn of 2010, a few months before the gap opened.[^gh]
+**The link broke when the oil could not get out of Cushing fast enough.** Transport bottlenecks there held American crude back, and it sold at a discount to Brent.[^eia] In the autumn of 2011 Brent cost about $25 a barrel more than WTI, and over the five years to 2015 the test finds no link at all. A version of the test by Allan Gregory and Bruce Hansen, which allows the link to shift once, dates the break to the autumn of 2010, a few months before the gap opened.[^gh]
 
-Even this pair didn't pass every time. Tested on six years at a time, Brent and WTI passed in four of the six windows, and they failed from 2002 to 2007, when the gap was still only a few dollars. So a link the test finds beyond doubt over twenty years can still be missed on six, and a professional who tests shares rarely has twenty steady years to work with.
+Even this pair failed now and then on shorter stretches. Tested on six years at a time, Brent and WTI missed twice, once from 2002 to 2007, when the gap was still only a few dollars. A link that is clear over twenty years can still be missed in six, and someone who tests shares rarely has twenty steady years to work with.
 
-## Coca-Cola and PepsiCo Passed Once in Twelve Tries
+## Coca-Cola and PepsiCo Passed About as Often as Chance
 
-Coca-Cola and PepsiCo look like the perfect pair: two companies selling soft drinks to the same shops and the same customers. With dividends reinvested, both shares rose about 35-fold from 1990 to 2025 and ended almost level with each other. Yet the test, run on each three years in turn, found a link between them only once, in the three years from 2020 to 2022:
+Coca-Cola and PepsiCo look like the perfect pair: two companies selling soft drinks to the same shops and the same customers. With dividends reinvested, both shares rose about 35-fold from 1990 to 2025 and ended almost level. Yet the test, run on each three years in turn, found a link between them only once, from 2020 to 2022:
 
 {% capture code_kopep %}
 ```python
@@ -102,11 +102,11 @@ for start in range(1990, 2026, 3):
 {% endcapture %}
 {% include ft-chart.html id="coi-kopep" src="/assets/data/article-charts.json" label="Total-return price of Coca-Cola and PepsiCo from 1990 to 2025 and the Engle-Granger cointegration test per three years" code=code_kopep mcp="Are Coca-Cola (KO) and PepsiCo (PEP) cointegrated on weekly prices according to the Engle-Granger test in each three-year period from 1990-1992 to 2023-2025?" %}
 
-One pass in twelve tries is about what chance alone gives, since the test is built to pass one pair in twenty that has no link at all. On the way from 1990 to 2025 one share ran ahead of the other for years at a time, and a gap that takes years to close looks to the test like no link. PepsiCo also sells snacks, which Coca-Cola doesn't, so the two businesses are less alike than their drinks.
+**One pass in twelve tries is about what chance alone gives.** At its usual setting the test passes about one pair in twenty that has no link at all. On the way from 1990 to 2025 one share often ran ahead of the other for years, and a gap that takes years to close looks to the test like no link. PepsiCo also sells snacks, which Coca-Cola doesn't, so the two businesses are less alike than their drinks.
 
 ## A Pass Did Not Predict the Next One
 
-To see whether this holds more widely, I tested every pair of S&P 500 shares in the same industry in one three-year window and again in the next, from the early 1990s to 2025. The members are those in the index at the end of the year before, so the test only uses what was known at the time, and the industries are those of the Finance Database. On average about one pair in ten passed in a window.
+To see whether this holds more widely, I tested every pair of S&P 500 shares in the same industry over three years and again over the next three, from 1990 to 2025. Each time I took the companies that were in the index then, so the test only uses what was known at the time. In a typical three years about one pair in ten passed.
 
 A pass said little about the next three years:
 
@@ -185,13 +185,13 @@ pass_rate = table.groupby("kind")["before"].mean()
 {% endcapture %}
 {% include ft-chart.html id="coi-repeat" src="/assets/data/article-charts.json" label="Share of pairs of S&P 500 shares in the same industry that passed the cointegration test in the next three years, and share of weeks their gap stayed in its old range, by result in the three years before, 1990 to 2025" code=code_repeat mcp="With the Engle-Granger test on weekly prices, is any pair of JPMorgan Chase (JPM), Bank of America (BAC), Citigroup (C) and Wells Fargo (WFC) cointegrated from 2017 to 2019, or from 2020 to 2022?" %}
 
-**Of the pairs that passed, about 11% passed again three years later, against about 10% of the pairs that had failed.** Across the eleven windows that gap could simply be chance. A second check is closer to how a hedge is used in practice. It keeps the hedge ratio from the first three years and counts how often the gap stays within its old range in the next three. In made-up prices, a pair that really is linked, with a gap that halves in about a quarter, keeps its gap in range in about three quarters of the weeks, and two prices with no link in about half. The pairs of shares that had passed kept their gap in range in less than half of the weeks, no better than prices with no link at all. My reading is that the regression behind the test fits the first three years as closely as it can, so a pair partly passes because its old range looks narrow, and that narrow range didn't hold.
+**Of the pairs that passed, about one in nine passed again three years later, against about one in ten of the pairs that had failed.** A difference that small could simply be chance. A second check is closer to how a hedge is used. It keeps the hedge ratio from the first three years, which is how much of one share is held against the other, and asks how often the gap between the two shares stays within its old range in the next three. The pairs that had passed kept it there in less than half of the weeks, no better than two made-up prices with no link at all. My reading is that a pair partly passes because its gap happened to look narrow in the years the test was fitted on, and that narrow range didn't hold.
 
 ## Where It Misleads
 
 ### A Slow Link Looks Like No Link
 
-The test needs time, and the slower the gap between two prices closes, the more years of data it takes before the test can tell a link from chance. To see how much, I made up pairs of prices that really are linked, with three years of weekly data each, and ran the same test on them:
+The slower the gap between two prices closes, the more years of data the test needs to tell a link from chance. To see how much, I made up pairs of prices that really are linked, each with three years of weekly data, and ran the same test on them:
 
 {% capture code_power %}
 ```python
@@ -260,15 +260,15 @@ stays_in_range = {label: in_range(half_life) for label, half_life in [("No link"
 {% endcapture %}
 {% include ft-chart.html id="coi-power" src="/assets/data/article-charts.json" label="Share of simulated pairs of prices that pass the cointegration test on three years of weekly data, by how fast the gap between the two closes" code=code_power mcp="Using the Engle-Granger test on weekly prices from January 2023 to December 2025, are Visa (V) and Mastercard (MA) cointegrated, and what is the half-life of their spread in the pairs trading statistics?" %}
 
-**When the gap halved in about a month, the test found the link 85% of the time, and when it took a quarter, only 23%.** With a gap that takes half a year or more, the test passed only a little more often than on two prices with no link at all. So a failed test on three years is no proof that two shares aren't linked. It is also why passes don't repeat: for most pairs the test can't tell either way, so a pass is mostly the luck of the draw.
+**When the gap took about three months to close by half, the test found the link fewer than one time in four.** Only a gap that halved within about a month was found reliably. So a failed test on three years is no proof that two shares aren't linked, and for most pairs a pass is largely the luck of the draw, which is why passes don't repeat.
 
 ### Chance Passes Crowd Out Real Ones
 
-At the 5% level the test is built to pass about one pair in twenty that has no link at all, and on three years of made-up random prices it passed about 7% of them. As a check, I dealt the same shares into industries at random, so that each pair held two companies from different industries. Those pairs passed in the first window almost as often as pairs from the same industry, about 8% of the time against 9%. With thousands of pairs tested, a list of the pairs that passed is mostly a list of chance passes.
+With thousands of pairs tested, chance alone produces a lot of passes. As a check, I dealt the same shares into industries at random, so that each pair held two companies from different businesses. Those pairs passed almost as often as pairs from the same industry. A list of the pairs that passed is mostly a list of chance passes.
 
 ### Longer or Shorter Windows Don't Change It
 
-More data gives the test more power, so I reran it on two-year and five-year windows:
+With more years the test should find more links, so I reran it on two-year and five-year windows:
 
 {% capture code_window %}
 ```python
@@ -328,13 +328,13 @@ for years in [2, 3, 5]:
 {% endcapture %}
 {% include ft-chart.html id="coi-window" src="/assets/data/article-charts.json" label="Share of pairs of S&P 500 shares in the same industry that passed the cointegration test again, by window length, 1990 to 2025" code=code_window mcp="With the Engle-Granger test on weekly prices, is any pair of Home Depot (HD), Lowe's (LOW), Target (TGT) and Walmart (WMT) cointegrated over the five years from 2010 to 2014?" %}
 
-With two years of data, about 11% of the earlier passes repeated, the same as for the pairs that had failed. With five years, the earlier passes did slightly worse than the failures, about 8% against 10%, so in no version did a pass give a pair a head start.
+Neither length changed the answer. With two years, pairs that had passed were about as likely to pass the next time as pairs that had failed, and with five years slightly less likely, so in no version did a pass give a pair a head start.
 
 ## What This Means for a Pairs or Hedge Model
 
-**I would treat a passed cointegration test on a few years of share prices as a lead that still needs checking.** The link that held in this data had a reason outside the prices: refiners who could swap one crude for the other. Two companies in the same industry rarely have a reason that strong, and their passes repeated about as often as those of pairs that had failed. It also fits how little [the simple pairs trading rule earned after 2002](/articles/pairs-trading), the last year of the study that made it famous, since that rule also chooses its pairs from their past prices.
+**I would treat a passed cointegration test on a few years of share prices as a lead that still needs checking.** The one link that held in this data had a reason outside the prices: refiners who could swap one crude for the other. Two companies in the same industry rarely have a reason that strong, and the pairs that passed were hardly more likely to pass again than the pairs that had failed. It also fits how little [the simple pairs trading rule earned after 2002](/articles/pairs-trading), the last year of the study that made it famous, since that rule also chooses its pairs from their past prices.
 
-For a model that relies on a spread, the test is a start. What it needs next is a reason the two prices can't drift apart for long, a test on years that were not used to choose the pair, and a watch on what could break the link, such as the capacity of a pipeline or a deal that changes one of the companies. Brent and WTI lost their link while the bottlenecks near Cushing lasted and passed again in the later windows, while Coca-Cola and PepsiCo, for all their likeness, passed the test about as often as chance would.
+For a model that relies on a spread, the test is a start. Next to it, the model needs a reason the two prices can't drift apart for long, a test on years that were not used to choose the pair, and a watch on what could break the link, such as the capacity of a pipeline or a deal that changes one of the companies.
 
 [^eg]: [Robert F. Engle and C. W. J. Granger, Co-Integration and Error Correction: Representation, Estimation, and Testing, Econometrica (1987)](https://doi.org/10.2307/1913236){:target="_blank"}
 [^murray]: [Michael P. Murray, A Drunk and Her Dog: An Illustration of Cointegration and Error Correction, The American Statistician (1994)](https://doi.org/10.1080/00031305.1994.10476017){:target="_blank"}
