@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Claudia Sahm wanted a trigger that would send out stimulus payments as soon as a recession began, without waiting for anyone to declare it. Her rule uses nothing but the unemployment rate. How well has it worked?"
 key_points:
-  - "From 1953 to 2020 the three-month average US unemployment rate rose half a point above its low of the previous year in all 11 recessions, in the median case two months after the recession had begun."
-  - "Outside recessions the rule went off twice in 76 years, in 2003 and 2024. A year after those two signals unemployment had moved by less than a point, while a year after the signals in recessions it was 2 points higher on average."
-  - "The half-point level was set on US data. In France 7 of 9 signals came without a fall in GDP, and in Germany and Italy about half the falls in GDP came without a signal."
+  - "In all 11 US recessions from 1953 to 2020 the three-month average unemployment rate rose half a point above its low of the previous year, usually about two months after the recession had begun."
+  - "Outside recessions the rule went off only twice, in 2003 and 2024. A year after those two signals unemployment had moved by less than a point, while a year after a signal in a recession it was about 2 points higher."
+  - "The half-point level was set on US data. In France most signals came without a fall in GDP, and in Germany and Italy about half the falls in GDP came without a signal."
 cover:
   image: /assets/images/articles/sahm-rule-recession-indicator/cover.jpg
   alt: "People with umbrellas stand in a line along the stone front of an employment office on a rainy street, while a man walks past and a red car drives by in the foreground."
@@ -28,13 +28,15 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-In July 2024 the average US unemployment rate of the past three months reached 4.1%, half a percentage point above its low of the year before. By the rule Claudia Sahm proposed in 2019, a rise of that size had come with every US recession since 1970. In the data to December 2025 no recession followed.
+In July 2024 the average US unemployment rate of the past three months reached 4.1%, half a percentage point above its low of the year before. By the rule Claudia Sahm proposed in 2019, a rise like that had come with every US recession since 1970. In the data to December 2025 no recession followed.
 
-Does a half-point rise in unemployment mark every recession? In the United States it did, from 1953 to 2020, in all 11 of them, and it went off outside a recession only twice, in 2003 and 2024. The rule is meant to confirm early that a recession has begun, rather than to forecast one, and in the median case it did so two months in, long before the official dating. I test it on the US unemployment rate from 1950 to 2025, against the recession dates of the National Bureau of Economic Research (NBER), with the rates as they were first published as a check, and on nine other rich countries.
+Does a half-point rise in unemployment mark every recession? In the United States it did. In all 11 recessions from 1953 to 2020 the rule went off, usually about two months after the recession had begun, and outside them it went off only twice, in 2003 and 2024. The rule is meant to confirm early that a recession has begun, rather than to forecast one. In other rich countries the same half-point level worked far less well.
+
+I test it on the US unemployment rate from 1950 to 2025, against the recession dates of the National Bureau of Economic Research (NBER), and on nine other rich countries.
 
 ## A Rule Built to Pay Out Stimulus Early
 
-Sahm proposed the rule in 2019, in a chapter of a book on how to fight the next recession.[^sahm] Her idea was to pay households automatic stimulus as soon as the economy turned, and the trigger had to be simple and public. She chose the three-month average of the unemployment rate, and the payments would start once it rose 0.5 percentage points above its lowest level of the previous 12 months. Such a rise, she wrote, "has occurred only during or closely following recessions". The average smooths out the noise of a single month, and comparing with the recent low, rather than with a fixed level, lets the rule work whether unemployment normally sits at 4% or at 6%.
+Sahm proposed the rule in 2019, in a chapter of a book on how to fight the next recession.[^sahm] Her idea was to pay households automatic stimulus as soon as the economy turned, so the trigger had to be simple and public. She took the unemployment rate, averaged over three months to smooth out the noise of a single month, and compared it with its lowest level of the previous 12 months. Once it stood 0.5 percentage points above that low, the payments would start. Such a rise, she wrote, "has occurred only during or closely following recessions". Because the rule compares with the recent low and not with a fixed level, it works whether unemployment normally sits at 4% or at 6%.
 
 The rule went off in every recession since 1953, and in only two years outside one:
 
@@ -67,13 +69,13 @@ crossings = sahm[(sahm >= 0.005) & (sahm.shift(1) < 0.005)]
 {% endcapture %}
 {% include ft-chart.html id="sah-rule" src="/assets/data/article-charts.json" label="Sahm rule indicator of the United States with recessions, 1950 to 2025" code=code_rule mcp="What was the Sahm rule indicator of the United States each month from January 1956 to December 2025, in which months did it reach 0.5 percentage points, and which months were NBER recessions?" %}
 
-**From 1953 to 2020 the indicator reached half a point in all 11 US recessions.** In the deep ones it went far beyond that, to about 4 points in 2009 and to 9.4 points in June 2020, when the pandemic closed much of the economy within weeks. The one early signal came in November 1959, at the end of a steel strike that had kept steelworkers out for almost four months, and the recession of 1960 began half a year later. Sahm noted that one herself.
+**From 1953 to 2020 the indicator reached half a point in all 11 US recessions.** In the deep ones it went far beyond that, to about 4 points in 2009. One signal came early, in November 1959, at the end of a steel strike that had kept steelworkers out for almost four months. The recession of 1960 began half a year later, and Sahm noted that one herself.
 
-The false alarms came in two very different years. In 2003 the recession of 2001 had been over for more than a year, but firms were still not hiring, the jobless recovery as it became known, and the indicator touched exactly 0.5 in the summer. In 2024 there was no recession to recover from. The economy kept growing, while unemployment crept up from one of its lowest levels in decades.
+The two false alarms came in very different years. In 2003 the recession of 2001 had been over for more than a year, but firms were still not hiring, the 'jobless recovery' as it became known. In 2024 there was no recession to recover from. The economy kept growing, while unemployment crept up from one of its lowest levels in decades.
 
 ## The Signal Came About Two Months Into Each Recession
 
-Timing is what the rule was built for. Counted from the first month of each recession as the NBER dates it, the signal came:
+Timing is what the rule was built for, so the question is how long after the start of each recession, as the NBER dates it, the signal came:
 
 {% capture code_timing %}
 ```python
@@ -141,13 +143,13 @@ for threshold in [0.003, 0.004, 0.005, 0.006, 0.007, 0.01]:
 {% endcapture %}
 {% include ft-chart.html id="sah-timing" src="/assets/data/article-charts.json" label="Months from the start of each US recession to the Sahm rule signal, 1953 to 2020" code=code_timing mcp="For each NBER recession from 1957 to 2020, how many months after the first recession month did the US Sahm rule indicator first reach 0.5 percentage points?" %}
 
-**In the median recession the signal came two months after the start in the revised data, and three months after it in the data known at the time.** The longest wait was the recession that began at the end of 1973, when the OPEC oil embargo quadrupled the price of oil. Output fell for months before firms let people go, and the rule needed seven months. Pascal Michaillat and Emmanuel Saez found almost the same average delay, 2.1 months.[^ms]
+**In the typical recession the signal came about two months after it had begun.** The longest wait was the recession that began at the end of 1973, when the OPEC oil embargo quadrupled the price of oil. Output fell for months before firms let people go, and the rule needed seven months. Pascal Michaillat and Emmanuel Saez found almost the same delay.[^ms]
 
-Two or three months may sound late for a recession signal, but it is early compared with the official dating. The NBER declares a recession only once the data leave little doubt: it announced that the recession had begun in December 2007 on 1 December 2008, almost a year later.[^nber] By then the rule had been signalling since the spring. Sahm made the same point, that her trigger "signals a recession well before the official dating of a recession".
+Two months may sound late for a recession signal, but it is early compared with the official dating. The NBER declares a recession only once the data leave little doubt. It announced the recession that began in December 2007 on 1 December 2008, almost a year later, and by then the rule had been signalling since the spring.[^nber]
 
 ## A Real Signal Was Followed by More Unemployment
 
-The difference between the real signals and the false alarms only showed afterwards. In the year before the signals of 2001, 2008 and 2024 the number of people at work had barely changed, so in the month itself 2024 looked like the start of a recession. What came next did not:
+In the month itself a false alarm looked like the real thing. In the year before the signals of 2001, 2008 and 2024 the number of people at work had barely changed. The difference only showed in what came next:
 
 {% capture code_after %}
 ```python
@@ -182,13 +184,13 @@ employed = survey["Employed"].pct_change(12, fill_method=None).loc[signals]
 {% endcapture %}
 {% include ft-chart.html id="sah-after" src="/assets/data/article-charts.json" label="US unemployment in the 18 months after each Sahm rule signal, 1953 to 2025" code=code_after mcp="How much did the three-month average US unemployment rate change in the 12 and 18 months after July 2003, July 2024 and February 2008, and how did the number of employed people in the household survey change in the 12 months before each of those months?" %}
 
-**A year after a signal in a recession, unemployment was on average 2 points higher, and never less than about 0.9 points. A year after the false alarms of 2003 and 2024 it had moved by less than a point.** In 2003 unemployment was already falling again. In 2024 it rose another 0.2 points in the following year, and about 0.4 points by the end of 2025, while the indicator itself stood at 0.35 points in December 2025.
+**A year after a signal in a recession, unemployment was on average about 2 points higher, and after the false alarms of 2003 and 2024 it had moved by less than a point.** In 2003 unemployment was already falling again. In 2024 it kept creeping up, but by less than half a point to the end of 2025.
 
-A recession feeds on itself: people who lose their jobs spend less, which costs other people their jobs. The rule picks up the first round of that. When the rise stops after a few months, as in 2003 and 2024, the signal was most likely a pause in hiring and not the start of a downturn. A professional only knows that some months later, so on its own a signal is a reason to look harder at the other data.
+A recession feeds on itself: people who lose their jobs spend less, which costs other people their jobs. The rule picks up the first round of that. When the rise stops after a few months, as in 2003 and 2024, the signal was most likely a pause in hiring and not the start of a downturn. That only becomes clear some months later, so on its own a signal is a reason to look harder at the other data.
 
 ## Outside the United States the Half-Point Rule Worked Less Well
 
-Sahm calibrated the rule on the US labour market, where firms hire and fire quickly. In other rich economies the same half-point rule went off at the wrong times, or not at all. There is no official recession dating like the NBER's for most of them, so I use the rough test of two or more quarters of falling GDP:
+Sahm set the half-point level on the US labour market, where firms hire and fire quickly. Most other countries have no official recession dates like the NBER's, so I use a rough stand-in, two or more quarters in a row of falling GDP. In nine other rich economies the same rule often went off at the wrong time, or not at all:
 
 {% capture code_countries %}
 ```python
@@ -255,23 +257,23 @@ scores = pd.DataFrame(scores).T
 {% endcapture %}
 {% include ft-chart.html id="sah-countries" src="/assets/data/article-charts.json" label="Sahm rule signals and falls in GDP in ten countries, 1956 to 2025" code=code_countries mcp="For the United Kingdom, Canada, France, Germany, Italy, Spain, the Netherlands, Japan and Australia, in which months from 1960 to December 2025 did the Sahm rule indicator reach 0.5 percentage points after at least six months below it, and in which quarters did real GDP fall?" %}
 
-**In France 7 of the 9 signals came without a fall in GDP, and in Australia 5 of 8.** In Canada it was about half. The rule misses the other way in Germany and Italy, where about half the falls in GDP came without a signal. Firms there tend to keep their staff through a downturn, helped by public schemes that pay part of the wages of workers on short hours, so unemployment rises slowly or not at all. That is my reading. The data shows that it happened, and not why.
+**In France most signals came without a fall in GDP, and in Germany and Italy about half the falls in GDP came without a signal.** Canada and Australia had many false alarms as well. Firms in Germany and Italy tend to keep their staff through a downturn, helped by public schemes that pay part of the wages of workers on short hours, so unemployment rises slowly or not at all. That is my reading. The data shows that it happened, and not why.
 
-The US is not perfect on this rough test either. It caught all eight falls in GDP, but five of its 13 signals came without one, among them 2001, a recession in which GDP never fell for two quarters in a row. The test is cruder than the NBER's dates, so the exact counts matter less than the pattern, which is that a level that fits the US labour market does not fit every country.
+The US looks worse on this rough test as well, partly because some of its recessions, such as the one of 2001, never had two quarters of falling GDP. The test is cruder than the NBER's dates, so the counts matter less than the pattern, which is that a level that fits the US labour market does not fit every country.
 
 ## Where the Rule Misleads
 
-The first trap is the data. Unemployment rates are revised after they are published, and the rule's record above uses the revised figures. Those are not the figures a professional had at the time. On the real-time figures of the Federal Reserve Bank of St. Louis, which run from the end of 1959, the jobless recovery of 2003 stayed just under the line, at 0.47 points, but November 1976, when the recovery from the oil-crisis recession paused, touched exactly 0.5. The count of false alarms stays at two either way. The timing is a month worse, and the rate for a month is published early in the month after, so a professional saw each signal about a month later again.
+The first trap is the data. Unemployment rates are revised after they are first published, and the record above uses the revised figures, which a professional did not have at the time. On the figures as first published the signal came about a month later in the typical recession, and the rate of a month is only published early in the month after. The count of false alarms stays at two, but not the same two: 2003 stayed just under the line, and a pause in the recovery of 1976 touched it.
 
-The second is the level itself, which was chosen with the history in view. At 0.6 points the rule would have given no false alarm at all from 1950 to 2025, at the cost of signalling about a month later. At 0.4 it would have been a little earlier with the same two false alarms, and at 0.3 it would have had four. The rule had seven recessions behind it when Sahm proposed it, and a level that fits the past that well says little about the next recession.
+The second is the level itself, which was chosen with the history in view. A slightly higher level would have given no false alarm at all from 1950 to 2025, at the cost of a later signal, and one of 0.3 points would have given twice as many. A level that fits the past that well says little about the next recession.
 
-The third is the period. Sahm's sample starts in 1970, and before it the rule caught the recessions of 1953, 1957 and 1960, the last one with the early signal of the steel strike. After she published it, it caught the recession of 2020, which nobody needed an indicator to see, and gave a false alarm in 2024. One false alarm in the only real test since then is too little to judge the rule on. It does show that the rule depends on how quickly US firms hire and fire, and that can change.
+The third is how little has happened since. Sahm's sample starts in 1970, and the rule also caught the three recessions from 1953 to 1960 before it. Since she published it, it caught the recession of 2020, which nobody needed an indicator to see, and gave a false alarm in 2024. That is too little to judge the rule on, and the rule depends on how quickly US firms hire and fire, which can change.
 
 ## What This Means for a Recession Call
 
-Over 76 years of US data the Sahm rule did what it was built for. It confirmed all 11 recessions from 1953 to 2020, in the median case two months after they began, with two false alarms. A professional who saw it go off had good reason to think a recession had started, months before the NBER said so. It does not warn ahead, though, and for that the indicators that lead are needed, such as [the yield curve, which inverted before every US recession since 1962](/articles/yield-curve-inversion-recession).
+Over 76 years of US data the Sahm rule did what it was built for. It confirmed every recession from 1953 to 2020, usually about two months after it began, with two false alarms. A professional who saw it go off had good reason to think a recession had started, months before the NBER said so. It does not warn ahead, though, and for that the indicators that lead are needed, such as [the yield curve, which inverted before every US recession since 1962](/articles/yield-curve-inversion-recession).
 
-What separated the signals in recessions from the two false alarms was what came next: in every recession unemployment kept rising, by 2 points on average within the year. So after a signal, the series to watch are the three-month average unemployment rate each month, how far it is above its low of the past year, and whether the number of people at work starts to fall. Outside the United States the half-point level needs testing per country before anyone relies on it, as the rule gave far more false alarms in France, Canada and Australia, and missed half the falls in GDP in Germany and Italy.
+What told the real signals apart from the false alarms was what came next: in every recession unemployment kept rising, by about 2 points on average within the year. So after a signal, the thing to watch is whether the three-month average unemployment rate keeps climbing and whether the number of people at work starts to fall. Outside the United States the half-point level needs testing per country before anyone relies on it.
 
 [^sahm]: [Claudia Sahm, Direct Stimulus Payments to Individuals, in Recession Ready: Fiscal Policies to Stabilize the American Economy, The Hamilton Project, 2019](https://www.hamiltonproject.org/papers/direct_stimulus_payments_to_individuals){:target="_blank"}
 [^ms]: [Pascal Michaillat and Emmanuel Saez, Has the Recession Started?, 2024](https://arxiv.org/abs/2408.05856){:target="_blank"}
