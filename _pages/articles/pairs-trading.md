@@ -425,7 +425,7 @@ for cost in [0, 0.0005, 0.001]:
     print(cost, [round(monthly.loc[a:b].mean() * 12, 4) for a, b in periods])
 
 # the same shares throughout: the members at the end of 1989 with a price on every day to 2025
-fixed = [t for t in members(pd.Timestamp("1989-12-31")) if returns[t].loc["1989-01":"2025-12"].notna().mean() > 0.999]
+fixed = [t for t in members(pd.Timestamp("1989-12-31")) if t in returns.columns and returns[t].loc["1989-01":"2025-12"].notna().mean() > 0.999]
 monthly, _ = pairs_trading(returns[fixed])
 print(len(fixed), [round(monthly.loc[a:b].mean() * 12, 4) for a, b in periods])
 
