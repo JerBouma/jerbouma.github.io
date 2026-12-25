@@ -1557,7 +1557,7 @@
    ],
    "note": [
     "Over time: each month the Nelson-Siegel model (four parameters) and the Svensson model (six) are fitted to the zero-coupon yields of the eight maturities quoted over the whole period, 3 months to 10 years, in continuous compounding. The error is the root mean squared gap between the fitted and the actual yields.",
-    "By maturity: the Nelson-Siegel curve is fitted to every maturity quoted that month, from 1 month to 30 years. The 20-year yield is quoted from October 1993 and the 30-year yield is missing from March 2002 to January 2006, when the Treasury did not issue the bond.",
+    "By maturity: the Nelson-Siegel curve is fitted to every maturity quoted that month, from 1 month to 30 years. The 20-year yield is quoted from October 1993 and the 30-year yield is missing from March 2002 to January 2006, when the Treasury did not issue the bond. In more than half of the months in which both are quoted, the 20-year yield sat above the 30-year yield.",
     "On the whole curves of Japan, Canada and Sweden the median error was 4, 4 and 4 basis points (Japan and Sweden from January 1990, Canada from January 2000). Their curves cover different maturities, up to 40 years for Japan and 10 years for Sweden."
    ]
   },
@@ -6847,7 +6847,7 @@
    ],
    "note": [
     "Each month the curves are fitted to the eight maturities from 3 months to 10 years only, and their yield at 30 years is set against the 30-year zero-coupon yield. The 30-year yield is missing from March 2002 to January 2006, when the Treasury did not issue the bond.",
-    "Median gap: 20 basis points for Nelson-Siegel, 41 for Svensson, 27 for Nelson-Siegel with the decay fixed and 51 for simply taking the 10-year yield."
+    "Median gap: 20 basis points for Nelson-Siegel, 41 for Svensson, 27 for Nelson-Siegel with the decay fixed and 51 for simply taking the 10-year yield. The Nelson-Siegel curve missed by more than a percentage point in one month in ten, the Svensson curve in about a third of the months."
    ]
   }
  }
