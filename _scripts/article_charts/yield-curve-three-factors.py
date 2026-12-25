@@ -191,7 +191,7 @@ def main():
                 "xname": "Last year of the window",
                 "x": [str(y) for y in rolling.index],
                 "series": [{"name": col, "data": [r(v) for v in rolling[col]]} for col in rolling.columns],
-                "markers": [{"x": "1991", "label": "Litterman and Scheinkman"}, {"x": "2015", "label": "End of zero rates"}],
+                "markers": [{"x": "1991", "label": "1991 paper"}, {"x": "2015", "label": "End of zero rates"}],
             },
             {
                 "label": "Shape of the level move",
@@ -244,14 +244,14 @@ def main():
         "format": "percent",
         "title": "Share of each Treasury yield's moves explained by three moves, by frequency and period",
         "max": 1,
-        "subtitle": "Share of the variance of the change of each par yield, components fitted on each sample: monthly and daily January 1990 to December 2025, zero rates January 2009 to November 2015",
+        "subtitle": "Share of the variance of the change of each par yield, by frequency and period",
         "xname": "Maturity",
         "x": [label(m) for m in maturities],
         "series": [{"name": name, "data": [r(v) for v in values]} for name, values in variants.items()],
         "source": PAR_SOURCE,
         "note": [
             f"Daily changes, January 1990 to December 2025: the three moves explain {daily_table.loc['Explained Variance'].sum():.1%} of all yield changes, against {explained.sum():.1%} for monthly changes.",
-            "January 2009 to November 2015 are the months the Federal Reserve held its target range at 0 to 0.25%. The 3-month bill then moved by about 4 basis points in a typical month, against about 21 over the whole period.",
+            "Monthly and daily: January 1990 to December 2025. Zero rates: January 2009 to November 2015, the months the Federal Reserve held its target range at 0 to 0.25%, with the components fitted on those months only. The 3-month bill then moved by about 4 basis points in a typical month, against about 21 over the whole period.",
         ],
     }
     zero_changes = zero_rates.diff().dropna() * 10_000

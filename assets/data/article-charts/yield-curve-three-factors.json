@@ -415,7 +415,7 @@
      "markers": [
       {
        "x": "1991",
-       "label": "Litterman and Scheinkman"
+       "label": "1991 paper"
       },
       {
        "x": "2015",
@@ -473,7 +473,7 @@
    "format": "percent",
    "title": "Share of each Treasury yield's moves explained by three moves, by frequency and period",
    "max": 1,
-   "subtitle": "Share of the variance of the change of each par yield, components fitted on each sample: monthly and daily January 1990 to December 2025, zero rates January 2009 to November 2015",
+   "subtitle": "Share of the variance of the change of each par yield, by frequency and period",
    "xname": "Maturity",
    "x": [
     "3 months",
@@ -529,7 +529,7 @@
    "source": "US Department of the Treasury, Daily Treasury Par Yield Curve Rates; data to 31 December 2025",
    "note": [
     "Daily changes, January 1990 to December 2025: the three moves explain 96.2% of all yield changes, against 98.5% for monthly changes.",
-    "January 2009 to November 2015 are the months the Federal Reserve held its target range at 0 to 0.25%. The 3-month bill then moved by about 4 basis points in a typical month, against about 21 over the whole period."
+    "Monthly and daily: January 1990 to December 2025. Zero rates: January 2009 to November 2015, the months the Federal Reserve held its target range at 0 to 0.25%, with the components fitted on those months only. The 3-month bill then moved by about 4 basis points in a typical month, against about 21 over the whole period."
    ]
   }
  }
