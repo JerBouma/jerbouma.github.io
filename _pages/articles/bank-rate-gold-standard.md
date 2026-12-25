@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Before 1914 a pound was a fixed weight of gold, and the Bank of England kept only a small stock of it. Its answer to every drain was the same: change the price of money, and change it again until the gold came back."
+standfirst: "Before 1914 a pound was a fixed weight of gold, and the Bank of England kept only a small stock of it. When gold drained away, its main answer was to raise the price of money, and to raise it again until the gold came back."
 cover:
   image: /assets/images/articles/bank-rate-gold-standard/cover.jpg
   alt: "Black-and-white photograph of the Bank of England's long windowless wall and columns on a busy London street around 1901, with a horse-drawn omnibus, carriages and men in top hats in the foreground."
@@ -26,11 +26,11 @@ cover:
 
 In the autumn of 1873, a bank failure in New York set off a panic on Wall Street, and London felt it within days. The Bank of England answered by raising Bank Rate, the rate at which it lent to the City, six times in six weeks, until it reached 9% in early November. Before Christmas it had cut the rate back to 4.5%, and by the end of the year it had changed it 24 times.[^boe] [The Panic of 1873](/articles/panic-of-1873) has the story of the crash itself.
 
-Why would a central bank change its rate two dozen times in one year? Because a pound was a fixed weight of gold, anyone could turn Bank of England notes into gold coins, and the Bank kept only a small reserve of that gold. When gold left the country, a higher rate drew money back to London, and once it had come back the rate came down again. From 1870 to the outbreak of the First World War in 1914 the Bank changed Bank Rate 309 times, about seven times a year. In those same years the pound kept its gold price and long-term interest rates barely changed, which is what the changes were meant to protect. I follow it in the Bank of England's own list of every change in Bank Rate since 1694 and in its millennium dataset of British economic history, 1870 to 1914.
+Why would a central bank change its rate two dozen times in one year? Because a pound was a fixed weight of gold, anyone could turn Bank of England notes into gold coins, and the Bank kept only a small reserve of that gold. When gold left the country, a higher rate drew money back to London, and once it had come back the rate came down again. From 1870 to the outbreak of the First World War in 1914 the Bank changed Bank Rate 309 times, about seven times a year. In those same years the pound kept its gold price, which is what the changes were for, and long-term interest rates barely changed. I follow it in the Bank of England's own list of every change in Bank Rate since 1694 and in its millennium dataset of British economic history, 1870 to 1914.
 
 ## Seven Changes a Year, and More in a Crisis
 
-Under the gold standard a sovereign, the one-pound coin, held a fixed weight of gold, and the Bank of England exchanged its notes for sovereigns on demand. That made the Bank's gold the anchor of the whole system, and Walter Bagehot, the editor of The Economist, worried about how little of it there was. In Lombard Street, his book of 1873 on the London money market, he wrote that the cash held against all the credit of the country was "so exceedingly small that a bystander almost trembles".[^small] His advice was that whoever held that reserve should, "at the very beginning of an unfavourable foreign exchange at once", raise the rate of interest.[^duty] The Bank did, in quiet years a handful of times and in a crisis almost every week:
+Under the gold standard a sovereign, the one-pound coin, held a fixed weight of gold, and the Bank of England exchanged its notes for sovereigns on demand. That made the Bank's gold the anchor of the whole system, and Walter Bagehot, the editor of The Economist, worried about how little of it there was. In Lombard Street, his book of 1873 on the London money market, he wrote that the cash held against all the credit of the country was "so exceedingly small that a bystander almost trembles".[^small] His advice was that whoever held that reserve should, "at the very beginning of an unfavourable foreign exchange at once", raise the rate of interest.[^duty] The Bank followed that advice year after year, and in 1873 it did so first when the Vienna stock exchange crashed in May and again after the panic in New York in September:
 
 {% capture code_changes %}
 ```python
@@ -51,9 +51,9 @@ rate_1873 = rate.loc["1873-01-01":"1873-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="bgs-changes" src="/assets/data/article-charts.json" label="Number of changes in Bank Rate in each year from 1870 to 31 July 1914, and Bank Rate on each day of 1873" code=code_changes mcp="On which days did the Bank of England change Bank Rate between 1 January 1870 and 31 July 1914, how many changes were there in each year, and what was Bank Rate on each day of 1873?" %}
 
-**On average the Bank changed Bank Rate about seven times a year, and in the panic year of 1873 it did so 24 times.**
+**In quiet years Bank Rate moved a handful of times, and in the worst weeks of a crisis it moved twice in a week.**
 
-The busy years were years of trouble, abroad or in the City itself. In 1890 Barings, one of the oldest banks in London, nearly failed over its loans to Argentina, and the rate moved eleven times that year ([how the Bank and the City rescued Barings](/articles/baring-crisis-1890)). In 1895, on the other hand, the rate stayed at 2% for the whole year, at the end of two decades of falling prices ([the Long Depression](/articles/long-deflation-1873-1896)), when the Bank had no drain of gold to answer. Almost every change was a step of half a point or a full point, and nine in ten were announced on a Thursday.
+The busy years were years of trouble, abroad or in the City itself. In 1890 Barings, one of the oldest banks in London, nearly failed over its loans to Argentina, and the rate moved eleven times that year ([how the Bank and the City rescued Barings](/articles/baring-crisis-1890)). In 1907 a panic in New York drew gold out of London, and the rate went to 7%, its highest since 1873 ([the Panic of 1907](/articles/panic-of-1907)). In 1895, on the other hand, the rate stayed at 2% for the whole year, at the end of two decades of falling prices ([the Long Depression](/articles/long-deflation-1873-1896)). Almost every change was a step of half a point or a full point, and nine in ten were announced on a Thursday.
 
 ## The Pound Stayed at Its Gold Price
 
@@ -82,7 +82,7 @@ That steadiness was what all the changes in Bank Rate were for. Bagehot describe
 
 ## Short Rates Swung, Long Rates Stayed Put
 
-Consols were British government bonds that were never repaid and paid the same interest forever, and their yield was the cost of borrowing for the long term. If the swings in Bank Rate had made investors doubt the pound, consols would have fallen in price and their yield would have risen, and that hardly happened:
+Consols were British government bonds without a date on which they had to be repaid, and their yield was the cost of borrowing for the long term. The government could pay them off at £100, and in 1888 it used that right to swap them for a stock with a lower coupon. If the swings in Bank Rate had made investors doubt the pound, consols would have fallen in price and their yield would have risen, and that hardly happened:
 
 {% capture code_consols %}
 ```python
@@ -108,13 +108,15 @@ december = policy.loc[policy.index.month == 12, "United Kingdom"].loc["2017":"20
 
 **From one year to the next the average Bank Rate moved by more than half a percentage point, and the consol yield by less than a tenth of a point.**
 
-My reading is that investors treated every rise as temporary, because the Bank had always cut again once the gold came back, and hardly anyone expected the pound to leave gold. That trust let the Bank move its short rate as sharply as it needed to without making long-term borrowing dearer for the government or the railways. The consol yield drifted slowly, down until the late 1890s and up again after that, but it never followed Bank Rate from one year to the next.
+My reading is that investors treated every rise as temporary, because the Bank had always cut again once the gold came back, and hardly anyone expected the pound to leave gold. That trust let the Bank move its short rate as sharply as it needed to without making long-term borrowing dearer for the government or the railways. The consol yield drifted slowly, down until the late 1890s and up again after that, and it hardly reacted to Bank Rate from one year to the next.
 
-The arrangement ended in a week. At the end of July 1914, as Europe went to war, the Bank's reserve fell by nearly two-thirds in a few days, and Bank Rate went from 3% to 10% in three days, the highest since the panic of 1866. After an extended bank holiday and a moratorium on debts it was back at 5% by 8 August, and banks paid their customers in new Treasury notes rather than gold coin.[^bu] The pound only returned to gold in 1925 ([Churchill's return to gold](/articles/churchill-gold-standard-1925)), and for six years. In December 2025 Bank Rate was 3.75%, inside the range of 2% to 7% that the Bank used before 1914, although by then the Bank set it to bring inflation to a target of 2%.
+The arrangement ended in a week. At the end of July 1914, as Europe went to war, the Bank's reserve fell by nearly two-thirds in a few days, and Bank Rate went from 3% to 10% in three days, the highest since the panic of 1866. After an extended bank holiday and a moratorium on debts it was back at 5% by 8 August, and banks paid their customers in new Treasury notes rather than gold coin.[^bu] The pound only returned to gold in 1925 ([Churchill's return to gold](/articles/churchill-gold-standard-1925)), and for six years.
+
+In December 2025 Bank Rate was 3.75%, inside the range of 2% to 9% that the Bank used from 1870 to 1914, although by then the Bank set it to bring inflation to a target of 2%.
 
 ## Then and Now: Bank Rate Defended the Pound Again, and Long Rates Rose
 
-After 1914 the rate moved far less often. From the summer of 1932 it sat at 2% for almost twenty years, apart from a few weeks when war broke out in 1939. It became a tool again in November 1951, when the new government of Winston Churchill raised it to defend the pound, which was fixed at $2.80 under the Bretton Woods system. For the next sixteen years the Bank raised it whenever the pound came under pressure, to 7% in September 1957 and again in 1961, 1964 and 1966, and cut it when the pressure eased. The Bank used the old method, while long-term rates went their own way:
+After 1914 the rate moved far less often. From the summer of 1932 it sat at 2% for almost twenty years, apart from a few weeks when war broke out in 1939. It became a tool again in November 1951, when the new government of Winston Churchill raised it to defend the pound, which was fixed at $2.80 under the Bretton Woods system. For the next sixteen years the Bank raised it whenever the pound came under pressure, to 7% in September 1957 and again in 1961, 1964 and 1966, and cut it when the pressure eased.[^boe] The Bank used the old method, while long-term rates went their own way:
 
 {% capture code_1957 %}
 ```python
@@ -132,7 +134,7 @@ rates = rates.loc["1951":"1967"]
 
 **From 1951 to 1967 the consol yield rose from below 4% to almost 7%, while from 1870 to 1914 it had stayed within a band of little more than one point.**
 
-In those years the Bank changed Bank Rate 35 times, about twice a year, far less often than before 1914, and each rise did less to calm the market. Prices rose by a few percent a year, and markets no longer took it for granted that the pound would keep its value, so every defence of the rate also raised what the government paid to borrow for the long term. In November 1967 the pound was devalued anyway, on the same day that Bank Rate went to 8% ([the 1967 devaluation](/articles/pound-devaluation-1967)). For any currency that is defended with interest rates, the series I would watch is the long-term yield next to the short rate. As long as the long yield stays put, the market believes the defence, and once it climbs with the short rate, it no longer does.
+In those years the Bank changed Bank Rate 35 times, about twice a year, far less often than before 1914. Prices rose by a few percent a year, and my reading is that markets no longer took it for granted that the pound would keep its value, so every defence of the pound also raised what the government paid to borrow for the long term. In November 1967 the pound was devalued anyway, on the same day that Bank Rate went to 8% ([the 1967 devaluation](/articles/pound-devaluation-1967)). For any currency that is defended with interest rates, the series I would watch is the long-term yield next to the short rate. In these two episodes the long yield stayed put while the market believed the defence, and climbed with the short rate once it no longer did.
 
 [^boe]: [Bank of England, Official Bank Rate history data from 1694](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy/baserate.xlsx){:target="_blank"}
 [^small]: [Walter Bagehot, Lombard Street: A Description of the Money Market (1873), chapter I](https://www.gutenberg.org/ebooks/4359){:target="_blank"}
