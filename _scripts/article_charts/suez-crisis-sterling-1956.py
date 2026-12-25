@@ -83,7 +83,7 @@ def charts() -> dict:
         "subtitle": "Daily, 1956 to 1957, with the $2.80 parity and the $2.78 floor; monthly, January 1957 to December 2025",
         "note": [
             "The first tab zooms in on a range of about 3 cents around the $2.80 parity: under the Bretton Woods rules the pound could move 1% either side of it, and the Bank of England had promised to keep it between $2.78 and $2.82.",
-            "The BIS series is the price of a dollar in pounds, turned around here into dollars per pound. A few days in early 1956 sit just under $2.78, which is most likely a difference in the time of day the rate was taken.",
+            "The BIS series is the price of a dollar in pounds, turned around here into dollars per pound. On some days early in 1956 and on most days from July to September 1957 it sits a fraction of a cent under $2.78, still inside the 1% margin of the IMF rules; it may be taken at another time of day or in another market than the rate the Bank defended.",
             "The pound was devalued to $2.40 in November 1967 and let float in June 1972. In December 2025 it was worth about $1.34 on average.",
         ],
         "source": BIS_FX,
@@ -171,8 +171,8 @@ def charts() -> dict:
         ),
         "subtitle": "Daily, 2 January to 30 December 2025; a higher line is a weaker peso",
         "note": [
-            "The midterm election was held on Sunday 26 October 2025, so the first trading day after it is Monday 27 October. The BIS figure for that day catches the peso near its best level of the day; it gave most of the gain back on 28 October.",
-            "The US Treasury did not say how many pesos it bought. Argentina's central bank drew about $2.5 billion of the $20 billion swap line and settled it in December 2025.",
+            "The midterm election was held on Sunday 26 October 2025, so the first trading day after it is Monday 27 October. The BIS figure for that day catches the peso near its best level of the day; it had given most of the gain back by the close, and on 28 October the peso was hardly stronger than before the vote.",
+            "The US Treasury did not say how many pesos it bought. In January 2026 it said that Argentina had repaid the swap in full.",
         ],
         "source": BIS_FX,
     }

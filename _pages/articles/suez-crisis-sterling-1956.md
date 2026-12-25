@@ -4,8 +4,8 @@ seo_title: "Suez Crisis 1956: How a Run on the Pound Forced Britain Out"
 date: 2035-08-28 15:00:00 +0200
 last_modified_at: 2035-08-28
 permalink: /articles/suez-crisis-sterling-1956
-excerpt: "In November 1956 Britain lost $279 million of its reserves defending the pound at $2.80, and Washington would not let it borrow from the IMF until its troops left Egypt. Within weeks the invasion was over."
-description: "The Suez crisis of 1956 and the pound: why a run on sterling, not a trade deficit, forced Britain to stop its invasion of Egypt, and how the IMF loan came only after it withdrew."
+excerpt: "In November 1956 Britain lost $279 million of its reserves defending the pound at $2.80, and Washington would not let it borrow from the IMF until it agreed to pull its troops out of Egypt. Within weeks the invasion was over."
+description: "Suez crisis 1956: how a run on the pound, not a trade deficit, stopped Britain's invasion of Egypt, and why the IMF loan came once it agreed to leave."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On the morning of 6 November 1956, British paratroopers and marines held Port Said and were moving south along the Suez Canal. In London the Cabinet met to decide whether to go on. Harold Macmillan, the Chancellor of the Exchequer, had to tell his colleagues that the pound was losing reserves fast and that the United States would not support a British loan from the International Monetary Fund "until we had agreed to the cease-fire".[^boughton] That evening the Prime Minister, Anthony Eden, announced the ceasefire.
+On the morning of 6 November 1956, British marines were coming ashore at Port Said, where paratroopers had landed the day before at the northern end of the Suez Canal. In London the Cabinet met to decide whether to go on. Harold Macmillan, the Chancellor of the Exchequer, had to tell his colleagues that the pound was losing reserves fast and, as he later wrote, that the United States would not support a British loan from the International Monetary Fund "until we had agreed to the cease-fire".[^boughton] That evening the Prime Minister, Anthony Eden, announced the ceasefire.
 
-How could a run on its currency stop a country that had just won the fighting? Britain had promised to keep the pound at $2.80, and it could only do that while it had dollars to sell. The money that could refill its reserves had to come through the IMF, and in the IMF nothing large could pass without the Americans. I follow the pound through the crisis in the daily exchange rates of the Bank for International Settlements, with the current account from the Bank of England's millennium dataset and Bank Rate, and close with a later episode where the US Treasury itself bought another country's currency.
+How could a run on its currency stop a country that was winning the fighting? Britain had promised to keep the pound at $2.80, and it could only do that while it had dollars to sell. The money that could refill its reserves had to come through the IMF, and in the IMF nothing large could pass without the Americans. I follow the pound through the crisis in the daily exchange rates of the Bank for International Settlements, with the current account from the Bank of England's millennium dataset and Bank Rate, and close with a later episode where the US Treasury itself bought another country's currency.
 
 ## A Canal Taken and a Pound That Could Not Move
 
 On 26 July 1956 the Egyptian President, Gamal Abdel Nasser, nationalised the Suez Canal Company, which had run the canal for almost a century. The canal was the shortest route between Europe and Asia and carried much of Europe's oil from the Gulf, and for Eden it was "our back door to the East". Britain, France and Israel soon began to plan a war to take it back, while their diplomats talked.
 
-The pound was not free to react to any of this. Under the Bretton Woods system the pound had been set at $2.80 since 1949, and the Bank of England had promised to keep it between $2.78 and $2.82. Whenever more people wanted to sell pounds than to buy them, the Bank bought the pounds with its own dollars and gold. Britain also published its reserves every month, and the government had kept them above $2 billion since the late 1940s. Everybody in the market knew that a fall through that floor would mean the pound was about to be devalued or let go.[^boughton]
+The pound was not free to react to any of this. Under the Bretton Woods system the pound had been set at $2.80 since 1949, and the Bank of England had promised to keep it between $2.78 and $2.82. Whenever more people wanted to sell pounds than to buy them, the Bank bought the pounds with its own dollars and gold. Britain also published its reserves every month, and since the late 1940s the government had aimed to keep at least $2 billion. Everybody in the market knew that a fall through that floor would mean the pound was about to be devalued or let go.[^boughton]
 
 So the pressure showed up in the reserves and hardly at all in the price:
 
@@ -82,7 +82,7 @@ The run did not come from trade. The pound was the money of the sterling area, a
 
 Next to that came oil. Egypt had blocked the canal by sinking ships in it, and the government feared having to pay for far more oil in scarce dollars while it stayed closed.
 
-## Washington Said No Until the Troops Left
+## Washington Said No Until Britain Agreed to Leave
 
 Macmillan had counted on American help. He had met the US Treasury Secretary, George Humphrey, in Washington in September, and came home believing that money would be there after the American presidential election of 6 November. Humphrey had promised nothing.[^boughton]
 
@@ -90,15 +90,15 @@ Israel attacked Egypt at the end of October, and Britain and France began to bom
 
 Macmillan always denied that money was the decisive reason for the ceasefire. Boughton finds no other explanation that fits the evidence. How Washington's answer reached the Cabinet is less clear, because the records don't back Macmillan's own account of his phone calls to New York and Washington.[^boughton]
 
-The ceasefire turned out not to be enough. The Americans wanted every British and French soldier out of Egypt, and they kept the money back until they got it. In late November Humphrey would only say that the United States would support Britain when it was "conforming to rather than defying the United Nations".[^boughton] Macmillan was due to tell Parliament in early December how much the reserves had lost in November, and without help that figure would show them below the floor. On 3 December the Cabinet gave in and promised to have all its troops out before Christmas.
+The ceasefire turned out not to be enough. The Americans wanted every British and French soldier out of Egypt, and they kept the money back until Britain promised it. In late November Humphrey would only say that the United States would support Britain when it was "conforming to rather than defying the United Nations".[^boughton] Macmillan was due to tell Parliament in early December how much the reserves had lost in November, and without help that figure would show them below the floor. On 3 December the Cabinet gave in and promised to have all its troops out before Christmas.
 
 ## The Largest Loan the IMF Had Made
 
 The help came as soon as the promise was given. At a meeting that same day Humphrey swept aside his own doubts and told the British that if they went to the Fund at all, they should go for everything they could get. In the words of the British ambassador's report, the point was to show "beyond all doubt to the world that sterling was supported".[^boughton] So the next day Macmillan announced, in the same speech, a loss of $279 million in November, which put the reserves below the $2 billion floor, and "an immediate approach" to the IMF.
 
-On 10 December the IMF's board agreed to a package of $1.3 billion, the largest it had ever made: an immediate drawing of $561 million and another $739 million on stand-by. The US Export-Import Bank added a loan of $500 million later that month. Britain never drew on the stand-by. As Macmillan said, the point was to put enough money "into the shop window" to make speculators give up, and it worked. Within five weeks of the loan the pound was back at its parity of $2.80.[^boughton]
+On 10 December the IMF's board agreed to a package of $1.3 billion, the largest it had ever made: an immediate drawing of $561 million and another $739 million on stand-by. The US Export-Import Bank added a loan of $500 million later that month. Britain never drew on the stand-by. As Macmillan said, the point was to put enough money "into the shop window" to make speculators give up, and it worked.[^boughton] By the middle of January 1957 the pound touched its parity of $2.80 again.
 
-What the Bank of England did not do was raise its interest rate:
+The Bank of England left its interest rate alone:
 
 {% capture code_rate %}
 ```python
@@ -120,7 +120,7 @@ The last British and French troops left Port Said on 22 December. Eden, ill and 
 
 ## Then and Now: In 2025 Washington Bought Pesos Before an Election
 
-The same lever, used the other way round, showed up in Argentina in 2025. From the spring the peso lost more than a quarter of its value against the dollar, while President Javier Milei's party went into the midterm elections of 26 October. In October the US Treasury stepped in itself. It bought pesos in the market, which it almost never does, and agreed a $20 billion currency swap with Argentina's central bank, signed later that month.[^swap] In between, President Trump made the condition plain: "If he loses, we are not going to be generous with Argentina."[^trump]
+The same lever, used the other way round, showed up in Argentina in 2025. From the spring the peso lost more than a quarter of its value against the dollar, while President Javier Milei's party went into the midterm elections of 26 October. In October the US Treasury stepped in itself. It bought pesos in the market, which it almost never does, and agreed a $20 billion currency swap with Argentina's central bank.[^swap] In between, President Trump made the condition plain: "If he loses, we are not going to be generous with Argentina."[^trump]
 
 What followed shows how far that kind of support reaches:
 
@@ -138,7 +138,7 @@ peso = economics.get_exchange_rates(countries=["Argentina"], period="daily", rou
 
 **A dollar cost about 1,460 pesos at the end of December 2025, only a little less than in the days before the vote.**
 
-Milei's party won about 41% of the vote, far more than expected, and the peso jumped on the Monday after. By Tuesday evening it had given most of that back.[^fade] The swap stopped a run before a vote, which was what it was meant to do, but it did not change what the market thought the peso was worth. Argentina's central bank drew only a small part of the swap line and settled it in December.[^repaid]
+Milei's party won clearly, and the peso jumped in the first hours of trading on the Monday after. By the close it had given back most of that rise,[^fade] and the next day a dollar cost hardly less than before the vote. The American money bought the peso about a week, and less than two weeks after the first purchases it was back at its weakest level of the year. Neither the swap nor the vote changed for long what the market thought the peso was worth. In January 2026 the US Treasury said Argentina had repaid the swap in full.[^repaid]
 
 In 1956 the United States kept its money back until an ally did what it wanted. In 2025 it offered the money first and said what it expected in return. In both cases the currency's defence was decided outside the country. For a professional, the figures to watch were the same both times. The first is how far the reserves are above the level the market treats as the line of defence. The second is who stands behind those reserves and on what terms, because when a peg depends on a loan, the conditions of that loan are part of the exchange rate.
 
@@ -157,7 +157,7 @@ In 1956 the United States kept its money back until an ally did what it wanted. 
 
 **What I did to it:** I turned the price of a dollar in pounds around into dollars per pound, with the Toolkit's reciprocal transform, and drew the $2.80 parity and the $2.78 floor as flat lines. Nothing else is changed.
 
-**Limits:** the exchange rate under a peg shows almost nothing of a run. The reserves show it, but the Toolkit's reserve series start in 1960, so the monthly reserve losses of 1956 come from Boughton and are not charted. The BIS series has a few days early in 1956 just below $2.78, most likely because of the time of day the rate was taken. The daily peso figure for 27 October 2025 catches the peso near the best level of that day.
+**Limits:** the exchange rate under a peg shows almost nothing of a run. The reserves show it, but the Toolkit's reserve series start in 1960, so the monthly reserve losses of 1956 come from Boughton and are not charted. The BIS series sits a fraction of a cent below $2.78 on some days early in 1956 and on most days from July to September 1957, still inside the 1% margin the IMF rules allowed. It may be taken at another time of day or in another market than the rate the Bank defended. The daily peso figure for 27 October 2025 catches the peso near the best level of that day.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the BIS series and the Bank of England's millennium dataset directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
