@@ -422,7 +422,9 @@ module DocsMetricPages
   # candlestick patterns), gets no "Indicator".
   INDICATOR_WORDS = /\b(?:Indicators?|Index|Oscillator|Averages?|Ratio|Lines?|Signals?|Filter|Transform|Weights|Sizes|Labels|Points|Levels|Patterns|Candles|Summary|Uniqueness|Analysis|Effects|Gaps|Sweep|Components|Mode|Phase|Period)\z/
 
-  def search_profile(name, key, fn_name, formula)
+  # reads: the page's text says how to read the metric (reads?), so the title and the
+  # description may promise it.
+  def search_profile(name, key, fn_name, formula, reads = true)
     short = name.sub(/\s*\([^()]*\)\s*\z/, "")
     if key == "options" && short.match?(/\A[A-Z][a-z]+\z/)
       short = "Option #{short}"
@@ -442,15 +444,20 @@ module DocsMetricPages
               [name, short].uniq
             end
     hook = if kind == :series then "Definition and Historical Data"
-           elsif formula then "Formula and Interpretation"
-           else "Definition and Interpretation"
+           else "#{formula ? 'Formula' : 'Definition'} and #{reads ? 'Interpretation' : 'Example'}"
            end
     closing = case kind
               when :data then ["With every parameter and an example in Python.", "With an example in Python."]
               when :test then ["With the test statistic, how to read the p-value and an example in Python.", "With how to read the p-value and an example in Python."]
-              when :indicator then ["With the formula, how to read its signals and an example in Python.", "With the formula and an example in Python."]
+              when :indicator
+                [("With the formula, how to read its signals and an example in Python." if formula && reads),
+                 ("With the formula and an example in Python." if formula),
+                 ("With how to read its signals and an example in Python." if reads && !formula), "With an example in Python."].compact
               when :series then ["With the historical data and an example in Python."]
-              else formula ? ["With the formula, how to read it and an example in Python.", "With the formula and an example in Python."] : ["With what it means and an example in Python."]
+              else
+                if formula then [("With the formula, how to read it and an example in Python." if reads), "With the formula and an example in Python."].compact
+                else [("With what it means and an example in Python." if reads), "With an example in Python."].compact
+                end
               end
     words = case kind
             when :test then ["test", "p-value", "test statistic", "interpretation", "formula"]
@@ -477,11 +484,11 @@ module DocsMetricPages
   # Discovery, Portfolio) get "Name in Python | Finance Toolkit". When a title runs past
   # 60 characters the added word goes first, then the bracketed acronym, then
   # the part after the colon.
-  def seo_title_for(name, key = nil, formula = false, fn_name = nil)
+  def seo_title_for(name, key = nil, formula = false, fn_name = nil, reads = true)
     short = name.sub(/\s*\([^()]*\)\s*\z/, "")
     candidates = []
     if key && !DATA_CLASSES.include?(key)
-      profile = search_profile(name, key, fn_name, formula)
+      profile = search_profile(name, key, fn_name, formula, reads)
       candidates += profile[:names].map { |n| "#{n}: #{profile[:hook]}" }
       # the acronym is what many people search for ("macd formula"), so a shorter
       # hook that keeps it beats a longer one without it
@@ -713,6 +720,22 @@ module DocsMetricPages
       head.insert(early, interpretation)
     end
     [(head + tail).join("\n\n"), data.join("\n\n")]
+  end
+
+  # Does the text say how to read the metric? Under its heading, or between the formulas of a
+  # page with more than one, where a heading would split the formulas.
+  def reads?(text, page_key, sections)
+    return true if text.include?("{: #interpretation}")
+    return false if sections&.dig("readings", page_key) == false
+    blocks = text.split(/\n\s*\n/).map(&:strip)
+    first = blocks.index { |b| b.start_with?("$$") }
+    !!first && blocks[(first + 1)..].any? { |b| !b.match?(/\A(?:Where\b|\$\$|\*\*|\{:|<|#|\[)/) && !b.end_with?(":") && b.match?(READS) }
+  end
+
+  # Altman's Z'' and Z' are primes, which the theme would curl as quotation marks; the
+  # parameters are HTML by now, with theirs already curled
+  def primes(text)
+    text.gsub(/\bZ(?:''|’‘|’’)/, "Z″").gsub(/\bZ['’](?=-)/, "Z′")
   end
 
   def data_section(name, data)
@@ -1504,25 +1527,27 @@ module DocsMetricPages
         related = related_for(anchor, pool, urls).map { |a| { :title => functions[a][:title], :url => urls[a], :group => group } }
 
         formula = parts[:description].match?(/^\s*\$\$\s*$/)
-        profile = search_profile(info[:title], key, fn_name, formula)
-        # a method's own block makes the search description, not the function's opener
-        description = unique_description(info[:title], written_description(site, url, profile[:closing]) || description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
-        summaries[anchor] = summary_for(parts[:description])
-        page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
-        # a variant's page has no MCP question of its own (the function's asks for the default)
         # a function's notes split by method: general ones on every page, one that
         # names a method only on that method's page
         family = ([base_anchor] + functions.keys.select { |a| a.start_with?("#{base_anchor}--") && urls[a] })
                  .map { |a| [a, functions[a][:title]] }
         parts = parts.merge(:notes => notes_for_page(notes_for(parts[:arguments].to_s), anchor, family))
-        page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
+        # a variant's page has no MCP question of its own (the function's asks for the default)
+        content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
+        reads = reads?(content[/<!--terms-->(.*?)<!--\/terms-->/m, 1].to_s, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
+        profile = search_profile(info[:title], key, fn_name, formula, reads)
+        # a method's own block makes the search description, not the function's opener
+        description = unique_description(info[:title], written_description(site, url, profile[:closing]) || description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
+        summaries[anchor] = summary_for(parts[:description])
+        page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
+        page.content = primes(content)
         page.data.merge!(
           "layout"               => "single",
-          "title"                => info[:title],
-          "seo_title"            => seo_title_for(info[:title], key, formula, fn_name),
+          "title"                => primes(info[:title]),
+          "seo_title"            => primes(seo_title_for(info[:title], key, formula, fn_name, reads)),
           "seo_title_suffix"     => false,
-          "description"          => description,
-          "excerpt"              => description,
+          "description"          => primes(description),
+          "excerpt"              => primes(description),
           "permalink"            => url,
           "classes"              => "wide-sidebar",
           "author_profile"       => false,
@@ -1533,6 +1558,7 @@ module DocsMetricPages
           "docs_function"        => fn_name,
           "docs_aka"             => also_known_as(parts[:description]),
           "docs_formula"         => formula,
+          "docs_reads"           => reads,
           "docs_code"            => parts[:example].to_s.partition(/^Which returns:/)[0][/```(?:python)?\n(.*?)```/m, 1].to_s.strip,
           "docs_keywords"        => (profile[:keywords] + also_known_as(parts[:description])).uniq.join(", "),
           "image"                => "/assets/images/projects/FinanceToolkit.jpg",
@@ -1703,8 +1729,9 @@ module DocsMetricPages
       out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?('class="ft-chart"')
       page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
       page.content = out
-      seo = ["#{c['title']}: Definition and Interpretation", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }
-      description = unique_description(c["title"], written_description(site, url, [" With how to read it and an example in Python.", " With an example in Python."]) || description_for(c["description"].to_s), seen_descriptions)
+      reads = reads?(text, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
+      seo = ["#{c['title']}: Definition and #{reads ? 'Interpretation' : 'Example'}", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }
+      description = unique_description(c["title"], written_description(site, url, [(" With how to read it and an example in Python." if reads), " With an example in Python."].compact) || description_for(c["description"].to_s), seen_descriptions)
       class_page = site.pages.find { |pg| pg.url == cls[:url] || pg.url == "#{cls[:url]}.html" }
       page.data.merge!(
         "layout"           => "single",
@@ -1871,7 +1898,7 @@ module DocsMetricPages
       next if same.size < 2
       keep = same.find { |_, key, _| key == "toolkit" } || same.first
       (same - [keep]).each do |page, key, title|
-        page.data["seo_title"] = seo_title_for("#{title} (#{CLASSES[key][:name]})", key, page.data["docs_formula"], page.data["docs_function"])
+        page.data["seo_title"] = seo_title_for("#{title} (#{CLASSES[key][:name]})", key, page.data["docs_formula"], page.data["docs_function"], page.data["docs_reads"])
       end
     end
   end
