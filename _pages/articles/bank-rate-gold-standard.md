@@ -112,7 +112,7 @@ My reading is that investors treated every rise as temporary, because the Bank h
 
 The arrangement ended in a week. At the end of July 1914, as Europe went to war, the Bank's reserve fell by nearly two-thirds in a few days, and Bank Rate went from 3% to 10% in three days, the highest since the panic of 1866. After an extended bank holiday and a moratorium on debts it was back at 5% by 8 August, and banks paid their customers in new Treasury notes rather than gold coin.[^bu] The pound only returned to gold in 1925 ([Churchill's return to gold](/articles/churchill-gold-standard-1925)), and for six years.
 
-In December 2025 Bank Rate was 3.75%, inside the range of 2% to 9% that the Bank used from 1870 to 1914, although by then the Bank set it to bring inflation to a target of 2%.
+In December 2025 Bank Rate was 3.75%, inside the range of 2% to 9% that the Bank used from 1870 to July 1914, although by then the Bank set it to bring inflation to a target of 2%.
 
 ## Then and Now: Bank Rate Defended the Pound Again, and Long Rates Rose
 

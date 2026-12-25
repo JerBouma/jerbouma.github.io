@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of December 2025, a portfolio optimiser fed the average returns of 49 US industries over the previous ten years put three quarters of the money in chips and the rest in precious metals and coal. The market itself spread its money far wider, with software and chips the largest at about a fifth each.
+At the end of December 2025, I gave a portfolio optimiser the average returns of 49 US industries over the previous ten years. It put three quarters of the money in chips and the rest in precious metals and coal. The market itself spread its money far wider, with software and chips the largest at about a fifth each.
 
 Fischer Black and Robert Litterman proposed to start somewhere else: from the returns that would make the market's own weights the best mix, and only then to add the investor's views. I tested both halves on Kenneth French's 49 US industry portfolios from 1926 to 2025. The starting point held up, and as a forecast of the next ten years it missed by about a quarter less than the past averages. But when the views were simply past returns, the portfolio again crowded into a few industries and trailed the market. Holding the market is the textbook default, and spreading money over many industries lowers risk. Nothing here goes against either.
 
@@ -63,7 +63,7 @@ print("Share away from the market:", round((optimised - market_weights).abs().su
 {% endcapture %}
 {% include ft-chart.html id="blm-weights" src="/assets/data/article-charts.json" label="Weights of 49 US industries in the market and in the mean-variance portfolio of their ten-year average returns, December 2025" code=code_weights mcp="What were the market values of Kenneth French's 49 US industry portfolios at the end of December 2025, and what share of their total did each industry have?" %}
 
-**The optimiser held three industries, and four fifths of its money would have had to change hands to get back to the market.** Each of the three had earned about a quarter a year more than Treasury bills over the decade, and precious metals almost tripled in 2025 alone. The optimiser reads such a decade as the future. But ten years is short for estimating an expected return, and the optimiser treats every gap between two averages as real.
+**The optimiser held three industries, and four fifths of its money would have had to change hands to get back to the market.** Each of the three had earned about 25 percentage points a year more than Treasury bills over the decade, and precious metals almost tripled in 2025 alone. The optimiser reads such a decade as the future. But ten years is short for estimating an expected return, and the optimiser treats every gap between two averages as real.
 
 ## The Market's Own Forecast Is Far Narrower
 
