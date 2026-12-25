@@ -1,6 +1,6 @@
 ## Getting Started
 
-Ratios are where most company analysis starts: they turn the raw line items of the balance sheet, income statement and cash flow statement into numbers you can compare across companies and over time. The Ratios module calculates 80+ of them in five categories, efficiency, liquidity, profitability, solvency and valuation, each with one documented formula, so a margin or a coverage ratio means the same thing for every company. Where the built-in set falls short, you define your own.
+Ratios are where most company analysis starts: they turn the raw line items of the balance sheet, income statement and cash flow statement into numbers you can compare across companies and over time. The Ratios module calculates 130+ of them in five categories, efficiency, liquidity, profitability, solvency and valuation, each with one documented formula, so a margin or a coverage ratio means the same thing for every company. Where the built-in set falls short, you define your own.
 
 ### Loading the Data
 
