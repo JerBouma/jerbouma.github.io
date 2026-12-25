@@ -22,16 +22,16 @@ main:
     sublinks:
       - title: Getting Started
         url: /modelling/getting-started
-      - title: Setting up your Project
-        url: /modelling/setting-up-your-project
       - title: Structure your Model
         url: /modelling/structure-your-model
-      - title: Build your Model
-        url: /modelling/build-your-model
-      - title: Test your model
-        url: /modelling/test-your-model
-      - title: Working with AI
-        url: /modelling/working-with-ai
+      - title: Setting up your Project
+        url: /modelling/setting-up-your-project
+      - title: Agentic Financial Models
+        url: /modelling/agentic-financial-models
+      - title: From Project to Production
+        url: /modelling/production
+      - title: Governance
+        url: /modelling/governance
   - title: "Insights"
     url: /insights
     sublinks:
@@ -4235,88 +4235,84 @@ financescenarios-docs-architecture:
 modelling:
   - title: "Introduction"
     url: /modelling/introduction
+    children:
+      - title: "Four Ways to Automate a Decision"
+        url: /modelling/introduction#four-ways-to-automate-a-decision
+      - title: "The Journey of a Model"
+        url: /modelling/introduction#the-journey-of-a-model
   - title: "Getting Started"
     url: /modelling/getting-started
     children:
-      - title: "Learning the Basics"
-        url: /modelling/getting-started#learning-the-basics
-      - title: "Installing and Working with Python"
-        url: /modelling/getting-started#installing-and-working-with-python
-      - title: "Jupyter Notebooks as your Playground"
-        url: /modelling/getting-started#jupyter-notebooks-as-your-playground
-      - title: "From the Basics to an AI Assistant"
-        url: /modelling/getting-started#from-the-basics-to-an-ai-assistant
-      - title: "The Next Steps"
-        url: /modelling/getting-started#the-next-steps
-  - title: 'Setting up your Project'
-    url: /modelling/setting-up-your-project
-    children:
-      - title: Managing your Project
-        url: /modelling/setting-up-your-project#managing-your-project
-      - title: Directory Structure
-        url: /modelling/setting-up-your-project#directory-structure
-      - title: Dependency Management
-        url: /modelling/setting-up-your-project#dependency-management
-      - title: Setting up Linters
-        url: /modelling/setting-up-your-project#setting-up-linters
-      - title: Creating a Git Workflow
-        url: /modelling/setting-up-your-project#creating-a-git-workflow
-      - title: Adding Git Exceptions
-        url: /modelling/setting-up-your-project#adding-git-exceptions
-      - title: Instructions for AI Assistants
-        url: /modelling/setting-up-your-project#instructions-for-ai-assistants
+      - title: "What the Agent Does"
+        url: /modelling/getting-started#what-the-agent-does
+      - title: "AI or Logic"
+        url: /modelling/getting-started#ai-or-logic
   - title: "Structure your Model"
     url: /modelling/structure-your-model
     children:
-      - title: "The Data Layer"
-        url: /modelling/structure-your-model#the-data-layer
-      - title: "The Visualization Layer"
-        url: /modelling/structure-your-model#the-visualization-layer
-      - title: "The Controlling Layer"
-        url: /modelling/structure-your-model#the-controlling-layer
-      - title: "The Supportive Layer"
-        url: /modelling/structure-your-model#the-supportive-layer
-      - title: "Structure and AI Assistants"
-        url: /modelling/structure-your-model#structure-and-ai-assistants
-      - title: "Combining Everything"
-        url: /modelling/structure-your-model#combining-everything
-  - title: "Build your Model"
-    url: /modelling/build-your-model
+      - title: "Orchestration, Logic and Visualisation"
+        url: /modelling/structure-your-model#separating-orchestration-logic-and-visualisation
+      - title: "Testing and Review"
+        url: /modelling/structure-your-model#testing-and-review
+  - title: "Setting up your Project"
+    url: /modelling/setting-up-your-project
     children:
-      - title: "Default Styling (PEP8)"
-        url: /modelling/build-your-model#default-styling
-      - title: "Naming Conventions"
-        url: /modelling/build-your-model#naming-conventions
-      - title: "Applying Typing"
-        url: /modelling/build-your-model#applying-typing
-      - title: "Writing Docstrings"
-        url: /modelling/build-your-model#writing-docstrings
-      - title: "Creating Documentation"
-        url: /modelling/build-your-model#creating-documentation
-      - title: "Reviewing AI-Written Code"
-        url: /modelling/build-your-model#reviewing-ai-written-code
-  - title: "Test your Model"
-    url: /modelling/test-your-model
-    children:
-      - title: "Tests and AI Assistants"
-        url: /modelling/test-your-model#tests-and-ai-assistants
-  - title: "Working with AI"
-    url: /modelling/working-with-ai
-    children:
-      - title: "The Building Blocks"
-        url: /modelling/working-with-ai#the-building-blocks
       - title: "Instruction Files"
-        url: /modelling/working-with-ai#instruction-files
+        url: /modelling/setting-up-your-project#instruction-files
       - title: "Rules"
-        url: /modelling/working-with-ai#rules
+        url: /modelling/setting-up-your-project#rules
       - title: "Skills"
-        url: /modelling/working-with-ai#skills
+        url: /modelling/setting-up-your-project#skills
       - title: "Hooks"
-        url: /modelling/working-with-ai#hooks
+        url: /modelling/setting-up-your-project#hooks
       - title: "MCP Servers"
-        url: /modelling/working-with-ai#mcp-servers
-      - title: "A Workflow that Keeps You in Control"
-        url: /modelling/working-with-ai#a-workflow-that-keeps-you-in-control
+        url: /modelling/setting-up-your-project#mcp-servers
+  - title: "Agentic Financial Models"
+    url: /modelling/agentic-financial-models
+    children:
+      - title: "Is a Model Worth Building?"
+        url: /modelling/agentic-financial-models#is-a-model-worth-building
+      - title: "A Factor Model"
+        url: /modelling/agentic-financial-models#a-factor-model-where-does-a-return-come-from
+      - title: "Interest Rate Hedging"
+        url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
+      - title: "ALM Scenario Analysis"
+        url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
+      - title: "What Comes Next"
+        url: /modelling/agentic-financial-models#what-comes-next
+  - title: "From Project to Production"
+    url: /modelling/production
+    children:
+      - title: "Access and Setup"
+        url: /modelling/production#access-and-setup
+      - title: "Data Engineering"
+        url: /modelling/production#data-engineering
+      - title: "The Model"
+        url: /modelling/production#the-model
+      - title: "CI/CD"
+        url: /modelling/production#cicd
+      - title: "Scheduled Jobs"
+        url: /modelling/production#scheduled-jobs
+      - title: "Agents and Apps"
+        url: /modelling/production#agents-and-apps
+      - title: "Monitoring and Recovery"
+        url: /modelling/production#monitoring-and-recovery
+      - title: "Azure, Databricks and GitHub"
+        url: /modelling/production#azure-databricks-and-github
+      - title: "A Hobby Project"
+        url: /modelling/production#the-same-for-a-hobby-project
+  - title: "Governance"
+    url: /modelling/governance
+    children:
+      - title: "The Nine-Item Checklist"
+        url: /modelling/governance#the-nine-item-checklist
+      - title: "Nine Risks"
+        url: /modelling/governance#nine-risks-each-with-an-owner
+      - title: "Testing an Agent"
+        url: /modelling/governance#testing-an-agent
+      - title: "Rules from Regulators"
+        url: /modelling/governance#rules-from-regulators
+
 articles:
   - title: "Options"
     children:

@@ -1,0 +1,29 @@
+{%- comment -%}
+A worked approach in numbered steps, each with an owner, what happens, the prompt for the agent and what you check.
+items: "owner~Title~What happens~Prompt~Check|..." with owner you, logic or agent. Prompt and check are optional.
+pick: "Label=Value;..." shows the two ways into the "you" step: choose and press run, or ask the prompt.
+{%- endcomment -%}
+<ol class="mf-steps">
+  {%- assign steps = include.items | split: "|" -%}
+  {%- for step in steps %}{% assign f = step | split: "~" %}
+  {%- case f[0] %}{% when "you" %}{% assign who = "You" %}{% when "logic" %}{% assign who = "Code" %}{% else %}{% assign who = "AI agent" %}{% endcase %}
+  <li class="mf-steps__step mf-t-{{ f[0] }}">
+    <div class="mf-steps__who"><span class="mf-steps__num">{{ forloop.index }}</span><em>{{ who }}</em></div>
+    <div class="mf-steps__body">
+      <p><strong>{{ f[1] }}.</strong> {{ f[2] }}</p>
+      {%- if forloop.first %}{% assign chosen = include.pick %}{% else %}{% assign chosen = include.pick_again %}{% endif -%}
+      {%- if f[0] == "you" and chosen %}
+      <div class="mf-ways">
+        <div><small><i class="fas fa-hand-pointer" aria-hidden="true"></i> Choose and run</small>
+          <dl>{% assign picks = chosen | split: ";" %}{% for p in picks %}{% assign kv = p | split: "=" %}<div><dt>{{ kv[0] }}</dt><dd>{{ kv[1] }}</dd></div>{% endfor %}</dl>
+          <span class="mf-ways__run" aria-hidden="true"><i class="fas fa-play"></i> Run</span></div>
+        <div><small><i class="fas fa-comment" aria-hidden="true"></i> Or ask</small>
+          <p class="mf-steps__prompt">“{{ f[3] }}”</p>
+          <em>The agent turns the question into the same run of the code.</em></div>
+      </div>
+      {%- elsif f[3] and f[3] != "" %}<p class="mf-steps__prompt">“{{ f[3] }}”</p>{% endif %}
+      {%- if f[4] and f[4] != "" %}<p class="mf-steps__check"><i class="fas fa-check" aria-hidden="true"></i><span>{{ f[4] }}</span></p>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

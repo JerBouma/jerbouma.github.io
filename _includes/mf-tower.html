@@ -1,0 +1,7 @@
+{%- comment -%} The building blocks of a model in production, the first one at the bottom. items: "icon~Title~Line~Link|..." {%- endcomment -%}
+<ol class="mf-tower">
+  {%- assign items = include.items | split: "|" -%}
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <li><a href="{{ f[3] }}"><b>{{ forloop.index }}</b><i class="fas fa-{{ f[0] }}" aria-hidden="true"></i><strong>{{ f[1] }}</strong><span>{{ f[2] }}</span></a></li>
+  {%- endfor %}
+</ol>

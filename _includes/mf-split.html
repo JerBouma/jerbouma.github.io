@@ -1,0 +1,23 @@
+{%- comment -%}
+Two panels side by side: what logic (code) should do and what the AI agent should do, with the rule that decides.
+logic: "item|item|...", agent: "item|item|...", rule_test, rule_logic, rule_agent
+{%- endcomment -%}
+<div class="mf-split">
+  <div class="mf-split__panels">
+    <div class="mf-split__panel mf-t-{{ include.ltone | default: "logic" }}">
+      <div class="mf-split__head"><i class="fas fa-{{ include.licon | default: "calculator" }}" aria-hidden="true"></i><div><strong>{{ include.ltitle | default: "Logic does" }}</strong><span>{{ include.lsub | default: "Same input, same output" }}</span></div></div>
+      <ul>{% assign items = include.logic | split: "|" %}{% for it in items %}<li><i class="fas fa-check" aria-hidden="true"></i>{{ it }}</li>{% endfor %}</ul>
+    </div>
+    <div class="mf-split__panel mf-t-{{ include.rtone | default: "agent" }}">
+      <div class="mf-split__head"><i class="fas fa-{{ include.ricon | default: "robot" }}" aria-hidden="true"></i><div><strong>{{ include.rtitle | default: "The AI agent does" }}</strong><span>{{ include.rsub | default: "Language, judgment and choosing" }}</span></div></div>
+      <ul>{% assign items = include.agent | split: "|" %}{% for it in items %}<li><i class="fas fa-check" aria-hidden="true"></i>{{ it }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  {%- if include.rule_test %}
+  <div class="mf-split__rule">
+    <strong>{{ include.rule_test }}</strong>
+    <span class="mf-split__yes mf-t-logic"><i class="fas fa-arrow-right" aria-hidden="true"></i>{{ include.rule_logic }}</span>
+    <span class="mf-split__no mf-t-agent"><i class="fas fa-arrow-right" aria-hidden="true"></i>{{ include.rule_agent }}</span>
+  </div>
+  {%- endif %}
+</div>

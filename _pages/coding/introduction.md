@@ -1,8 +1,10 @@
 ---
 title: Financial Modelling with Python
-excerpt: "How financial models are built today: what every component of a Python model does, how to work on it with AI coding agents, and a free agent kit that teaches any agent the same practices."
-description: "A guide to building financial models in Python with AI coding agents: every component explained, plus a free agent kit for Claude Code, Copilot and Cursor."
+seo_title: "Financial Modeling with Python and AI Agents"
+excerpt: "How financial models are built today with agentic development: what you own, when plain code should decide instead of the AI agent, how to structure and set up a Python model, and the financial models of asset management."
+description: "A guide to financial modeling in Python with AI agents: what the agent should build, how to structure, set up and test the model, and where plain code decides."
 permalink: /modelling/introduction
+guide_published: 2023-11-30
 classes: wide-sidebar modelling-intro
 redirect_from:
   - /modelling
@@ -11,45 +13,91 @@ sidebar:
   nav: "modelling"
 ---
 
-<p class="mi-lead">AI coding agents now write most of the code in a financial model. What they can't do for you is decide what a good model looks like. This guide is about exactly that: what every part of a model does, why it is there, and how you steer an agent to build it the way you would.</p>
+{% include mi-banner.html %}
 
-I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the [Finance Toolkit](/projects/financetoolkit). The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter explains one component in depth, and how you work on it together with an agent.
+<p class="mi-lead">AI coding agents can write much of the code in a financial model. They cannot decide what a good model looks like, and this guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would.</p>
+
+I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the {% include tip.html t="finance-toolkit" %}. The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
+
+The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wonders whether a simple model can pick better shares. The model gives every company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well and less of those that score badly. Tested on past years, this would have earned 1.0% a year more than the market, before costs. The fund and its figures are an illustration. Whether the model is worth building depends on how much of that 1.0% survives the costs and the real world, and the guide returns to this question at every step.
+
+When an agent writes the code, three things stay with you:
+
+{% include mf-cards.html cols="3" tone="you" items="sitemap~The architecture~Where each calculation lives, and how a change is checked before it reaches the fund.|robot~The agent's brief~Which tasks it gets, with which data, and which parts of the model it never touches.|graduation-cap~The financial theory~Whether the number answers what the fund needs to know. An agent can write a scoring function in an afternoon, but not tell you whether profitability and debt are the right things to score, or whether a 1.0% backtest is a fair guide." %}
+
+## Four Ways to Automate a Decision
+
+What separates the four stages of decision automation is who writes the rules. Each step up finds more in the data and is harder to explain:
+
+{% include mi-stages.html %}
+
+The biggest step is from the second stage to the third. For the share-picking model, a learned score might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, and with enough variants one of them looks good by chance.
+
+{% include mi-fit.html %}
 
 ## The Journey of a Model
 
-From your first lines of Python to a model that an agent can extend safely, each chapter builds on the previous one. Start at the beginning, or jump to the question you have right now.
+The chapters follow the share-picking model from idea to production: how the code is structured and set up, whether a model is worth building, what the models look like, what they need in production and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
 
-<div class="mi-path">
-  {%- assign steps = "getting-started|Getting Started|Where do I begin?|Nail down the basics of Python, Pandas and NumPy, and learn when to let an assistant take over.|fa-graduation-cap;setting-up-your-project|Setting up your Project|What does a solid project need?|Dependencies with uv, linters, a Git workflow and the files that keep a model working for years.|fa-folder-open;structure-your-model|Structure your Model|Where does each piece of code go?|The Model-View-Controller pattern for financial models, and why it makes every change easy to review.|fa-sitemap;build-your-model|Build your Model|What does good model code look like?|Naming, type hints and docstrings, and the financial choices to check in every change.|fa-code;test-your-model|Test your Model|How do I know nothing broke?|Recorded tests that flag every changed number, whoever changed it.|fa-vial;working-with-ai|Working with AI|How do I make an agent follow all this?|Instruction files, rules, Skills, hooks and MCP servers, with a ready-made kit.|fa-robot" | split: ";" %}
-  {%- for s in steps %}{% assign f = s | split: "|" %}
-  <a class="mi-step" href="/modelling/{{ f[0] }}">
-    <span class="mi-step__top"><i class="fas {{ f[4] }}" aria-hidden="true"></i><span class="mi-step__num">{{ forloop.index }}</span></span>
-    <span class="mi-step__q">{{ f[2] }}</span>
-    <strong class="mi-step__title">{{ f[1] }}</strong>
-    <span class="mi-step__text">{{ f[3] }}</span>
-    <span class="mi-step__more">Read chapter <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-  </a>
-  {%- endfor %}
-</div>
+Start at the beginning, or jump to the question you have right now.
 
-## The Agent Kit
+<ol class="mi-journey">
+  <li class="mi-end mi-end--start"><span class="mi-end__label">The idea</span> Buy more of the profitable companies with little debt. On past years that earned 1.0% a year extra, before costs.</li>
+  <li class="mi-stop">
+    <a href="/modelling/getting-started">
+      <span class="mi-stop__num" aria-hidden="true">1</span>
+      <span class="mi-stop__q">Where do I begin?</span>
+      <strong class="mi-stop__title">Getting Started <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Where an agent helps, and the gates a model has to pass before you build it.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> Is there a licence for the company figures the fund wants to score? Without it the project stops here.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/structure-your-model">
+      <span class="mi-stop__num" aria-hidden="true">2</span>
+      <span class="mi-stop__q">How should a model be designed?</span>
+      <strong class="mi-stop__title">Structure your Model <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Data, calculations and checks each get their own place, so you can review what the agent writes.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> Adding return on equity to the score changes a few named files, in a set order.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/setting-up-your-project">
+      <span class="mi-stop__num" aria-hidden="true">3</span>
+      <span class="mi-stop__q">How do I set up the agent?</span>
+      <strong class="mi-stop__title">Setting up your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Instruction files, rules, skills, hooks and MCP servers.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> A written rule fixes the definition of return on equity, so the score does not move with the agent's habits.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/agentic-financial-models">
+      <span class="mi-stop__num" aria-hidden="true">4</span>
+      <span class="mi-stop__q">How does it work end to end?</span>
+      <strong class="mi-stop__title">Agentic Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Whether a model is worth building, then a factor model, an interest rate hedge and an ALM scenario analysis.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> If half of the backtest repeats, the model is worth EUR 5.5 million a year after all costs.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/production">
+      <span class="mi-stop__num" aria-hidden="true">5</span>
+      <span class="mi-stop__q">What does it take to run it for others?</span>
+      <strong class="mi-stop__title">From Project to Production <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Access, data, CI/CD, scheduled runs, agents and apps, and monitoring.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> The score runs as a job, and the app shows which run a ranking came from.</span>
+    </a>
+  </li>
+  <li class="mi-stop">
+    <a href="/modelling/governance">
+      <span class="mi-stop__num" aria-hidden="true">6</span>
+      <span class="mi-stop__q">What has to be signed off?</span>
+      <strong class="mi-stop__title">Governance <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
+      <span class="mi-stop__text">Who signs off, what goes on the model card and what you monitor.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> Month by month, the scores show sooner than the return whether the model still works.</span>
+    </a>
+  </li>
+  <li class="mi-end mi-end--finish"><span class="mi-end__label">In production</span> Signed off, monitored and with a plan for when the signal fades.</li>
+</ol>
 
-<div class="mi-kit">
-  <div class="mi-kit__text">
-    <p class="mi-kit__kicker">Free download</p>
-    <h3>Teach any coding agent what this guide teaches you</h3>
-    <p>Ready-made instruction files and skills that you copy into your repository. One <code>AGENTS.md</code> holds the rules from this guide (the structure, the conventions, the testing approach and the financial choices an agent should never make silently), and every tool's own file points to it. That way Claude Code, GitHub Copilot, Cursor, Codex, Gemini CLI and other agents all follow the same instructions.</p>
-    <div class="mi-kit__actions">
-      <a class="btn btn--info" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i> Download the kit (.zip)</a>
-      <a class="mi-kit__browse" href="https://github.com/JerBouma/jerbouma.github.io/tree/main/agent-kit" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Browse the files</a>
-    </div>
-  </div>
-  <ul class="mi-kit__files">
-    <li><span class="mi-kit__name"><code>AGENTS.md</code></span><span>All instructions; read by Codex, Cursor, Copilot and most agents</span></li>
-    <li><span class="mi-kit__name"><code>CLAUDE.md</code><code>GEMINI.md</code></span><span>Point Claude Code and Gemini CLI to the same instructions</span></li>
-    <li><span class="mi-kit__name"><code>.github/</code></span><span>Copilot instructions, plus a rule for model files</span></li>
-    <li><span class="mi-kit__name"><code>.cursor/rules/</code></span><span>Cursor rules, always on and for model files</span></li>
-    <li><span class="mi-kit__name"><code>.claude/skills/</code></span><span>Four skills: add a metric, write tests, review a change, set up a project</span></li>
-    <li><span class="mi-kit__name"><code>.claude/settings.json</code></span><span>A hook that formats and lints every edit</span></li>
-  </ul>
-</div>
+{% include tips-script.html %}

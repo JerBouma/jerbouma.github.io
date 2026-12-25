@@ -252,12 +252,15 @@
         name: s.name,
         type: isBar ? 'bar' : 'line',
         // highlight: the index of one bar to set apart, e.g. a benchmark among the stocks
+        // valueLabels: each bar carries its value, above a gain and below a loss
         data: isBar && spec.highlight !== undefined && spec.series.length === 1
           ? s.data.map(function (v, j) { return j === spec.highlight ? { value: v, itemStyle: { color: PALETTE[2] } } : v; })
-          : s.data,
+          : isBar && spec.valueLabels
+            ? s.data.map(function (v) { return { value: v, label: { show: true, position: v < 0 ? 'bottom' : 'top', color: text, fontSize: 11, formatter: function () { return fmt(v); } } }; })
+            : s.data,
         // dots: markers only, for a level that jumps (the Parabolic SAR)
         // a dashed line is a level to compare with (e.g. the realized volatility), drawn without points
-        showSymbol: s.dots || (!many && !isBar && !s.dashed),
+        showSymbol: s.dots || (!many && !isBar && !s.dashed && spec.symbols !== false),
         symbolSize: s.dots ? 3 : 6,
         showAllSymbol: s.dots ? true : 'auto',
         smooth: false,

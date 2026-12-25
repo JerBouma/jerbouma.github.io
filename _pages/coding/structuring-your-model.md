@@ -1,381 +1,47 @@
 ---
 title: Structure your Model
-seo_title: Structure a Financial Model in Python
-excerpt: "How to structure a financial model in Python with the model-view-controller pattern, so data, calculations and output stay apart."
-description: "How to structure a financial model in Python with the model-view-controller pattern, so data, calculations and output stay apart."
+seo_title: "Structure a Python Financial Model with MVC"
+excerpt: "How to structure a financial model in Python so an AI agent can work in it: the model-view-controller pattern, how the layers link, which code and test conventions to give your agent and how to review what it writes."
+description: "Structure a financial model in Python for AI agents with model, view and controller layers, tests on top and a review checklist for AI-written code."
 permalink: /modelling/structure-your-model
+redirect_from:
+  - /modelling/build-your-model
+  - /modelling/test-your-model
+guide_published: 2023-11-30
 classes: wide-sidebar
 author_profile: false
 sidebar:
     nav: "modelling"
 ---
 
-{% include mermaid.html %}
+A model is built in the order of the standard {% include tip.html t="crispdm" label="data project process" %}, from the business question to the deployment, and work flows back when an evaluation shows that the question was wrong or the data does not hold what the decision needs. This chapter is about the model step, where the agent writes most of its code.
 
-The structure of a model is the part you should design yourself, even when an assistant writes all the code. It decides where every calculation lives, how data flows and how easy it is to check a change. Once you have chosen a structure, write it down in your [instruction file](/modelling/working-with-ai#instruction-files) so the assistant follows it in every task. Treat the guidelines below as a reference rather than as strict rules: what matters most is a structure that is understandable and maintainable.
+## Separating Orchestration, Logic and Visualisation
 
-My preferred approach for structuring a model is the **Model, View, Controller (MVC)** pattern. This software design pattern is commonly used to separate user interfaces, data, and controlling logic. It emphasizes separating the software's business logic from its presentation. This "separation of concerns" makes it easier to divide the work and to maintain the code. Models and Views should ideally function independently, while Controllers depend on Models or a combination of Models and Views. Note that while many variations of this pattern exist (see [Wikipedia](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller#See_also){: target="_blank"}), they all adhere to the same core principles.
+An agent writes whatever the project allows, so the first decision is which code orchestrates, which calculates and which draws. I keep one folder per topic. A single controller orchestrates: it fetches the data and calls the others. The logic sits next to it in model files, named after what they cover: `profitability_model.py`, `solvency_model.py`. That is the {% include tip.html t="mvc" label="Model, View, Controller" %} pattern with one rule on top: higher files may call lower ones and never the other way round. The [Finance Toolkit](/projects/financetoolkit) is organised this way. A folder that grows is split by subtopic, each with its own controller, and collecting data gets its own files inside the topic, so a provider that renames a field never touches a ratio. Here is the share-picking model as one such folder, with three made-up companies. Follow the request through it:
 
-The following diagrams illustrate different data flows within the MVC pattern, depending on the model's structure and purpose.
+{% include mf-mvc.html %}
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1em; margin-bottom: 10px;">
+A model runs as one flow, from settings to sources to calculation to output. Calculation functions know no files, column names or settings. The controller fetches the input, calls them and stores the result, and reading and writing sit behind a fixed interface, so a test can run on data held in memory. Settings are checked when they are loaded, and an unknown one is refused.
 
-{% raw %}
-<div class="mermaid">
-flowchart TB;
-Step0["User"] -- Uses --> Step1["Controller"]
-Step1["Controller"] -- Manipulates --> Step2["Model"]
-Step2["Model"] -- Updates --> Step3["View"]
-Step3["View"] -- Sees --> Step0["User"]
-</div>
+Every run records the code version, the input, the valuation date and a run id, and no run overwrites another. I calculate the base first and then variants with one change at a time, so a new weight in the score shows up as a variant next to the base. When an equity figure is missing the score stops and does not fill in a zero.
 
-<div class="mermaid">
-flowchart TB;
-Step0["User"] -- Uses -->  Step1["Controller"]
-Step1["Controller"] -- Manipulates --> Step2["Model"]
-Step2["Model"] -- Returns --> Step1["Controller"]
-Step1["Controller"] -- Sees --> Step0["User"]
-</div>
+## Testing and Review
 
-<div class="mermaid">
-flowchart TB;
-Step0["User"] -- Uses -->  Step1["Controller"]
-Step1["Controller 1"] -- Activates --> Step2["Controller 2"]
-Step2["Controller 2"] -- Manipulates --> Step3["Model"]
-Step3["Model"] -- Returns --> Step2["Controller 2"]
-Step2["Controller 2"] -- Sees --> Step0["User"]
-</div>
-{% endraw %}
+A test is a question about your model with the answer written down, which the computer asks again after every change. You write it once, and I use [pytest](https://docs.pytest.org){: target="_blank"} to run them. An agent can change many files in a minute and you will not reread them all, but the tests run in seconds and tell you which number moved. Each kind protects you from something else:
 
-</div>
+{% include mf-cards.html cols="2" tone="you" items="calculator~A wrong formula~A few figures small enough to work out by hand, such as an income of 12 on an average equity of 100, have to give 12%.|clock-rotate-left~A silent change~Results are saved and every later run is compared with them, so a change you did not ask for shows up.|route~A broken chain~Each part can be right while the whole is wrong, so one test runs from saved statements to the finished table.|satellite-dish~A source that changed~A scheduled check asks whether the data provider still answers, apart from the other tests." %}
 
-The main advantage of the MVC pattern is its clear structure, which makes it obvious which module does what. For instance, if you need to find the Gross Margin ratio calculation or understand the data used for it, you know to look in the Model and Controller, respectively.
+The first matters most, because a saved result only shows that the model still does what it did before. Tests are also what lets you change things: an agent can rewrite a whole part and you know within a minute whether the answers held. When a result changes on purpose, read the difference and make sure you can explain it.
 
-{: .notice--info }
-**The Importance of Separation of Concerns for Financial Modelling**<br>The Model, View, Controller (MVC) structure works well for financial models because they often combine different datasets and complex calculations, which requires overarching logic to manage the data flow correctly.<br><br>For example, during scenario analysis or time-based simulations, a dedicated module is needed to track the current period, scenario, dataset, etc. This is where the Controller comes in. The actual calculations should be independent of this tracking logic, which is why they are separated into the Model. Similarly, visualization is distinct from both calculation and control logic and is thus separated into the View.<br><br>This modular structure simplifies debugging, as each component has a specific purpose, making it easier to pinpoint formula or data issues. When calculation and data components are combined, it becomes harder to find where an issue comes from.
+A skill tells the agent how to write these tests, and [Setting up your Project](/modelling/setting-up-your-project#skills) shows it. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
 
-### The Data Layer
+<span id="reviewing-ai-written-code"></span>Tests catch what you thought of in advance, and a review catches the rest. Take a company that earns 12 and whose equity grew from 80 to 120 over the year. Dividing by the closing equity gives a return of 10%, and dividing by the average of 100 gives 12%. Both versions run and both pass a test written from their own output, and only a reader who knows that income is earned over a year picks the second.
 
-The Model layer is where data manipulation occurs. This can range from complex calculations to simple data transformations. Ideally, Models should operate on various data inputs and have minimal dependencies.
+Ask six questions of every change:
 
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant M as Profitability Model
-participant F as get_gross_margin
-U->>M: Provides data
-M->>F: Calculates gross margin
-F-->>M: Gross margin
-M-->>U: Returns gross margin
-</div>
+{% include mf-rows.html tone="you" numbered="true" items="Formula~Which earnings does the P/E use, trailing or forward?|Units~Is it 0.05 or 5, and are returns simple or logarithmic?|Periods~252 or 365 days, and are annual and quarterly figures mixed?|Missing data~What happens with a missing quarter or a zero in the denominator?|Hidden numbers~Is a risk-free rate typed into a formula?|Fit~Does the code sit in the right layer, and did it reuse a helper?" %}
 
-For example, a Gross Margin calculation function shouldn't require input data with specific column names. Instead, it should accept generic inputs like two Series, Arrays, Floats, or Integers. This leads to "dumb" calculation functions that contain no application-specific logic.
+When you do not understand a choice, ask the agent to explain it before you accept it. A formatter, a linter and a type checker can enforce the style rules, so your review stays on the finance. The docstring is where most of the knowledge lives: what the number measures, the formula, what each term means, how to read it, where it breaks down and the source. A wrong argument should stop with a message that names the valid ones. [Setting up your Project](/modelling/setting-up-your-project#rules) shows where these conventions live.
 
-You can see how simple [such a model](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/profitability_model.py){:target="_blank"} and below:
-
-```python
-def get_gross_margin(revenue: pd.Series, cost_of_goods_sold: pd.Series) -> pd.Series:
-    """
-    Calculate the gross margin, a profitability ratio that measures the percentage of
-    revenue that exceeds the cost of goods sold.
-
-    Args:
-        revenue (float or pd.Series): Total revenue of the company.
-        cost_of_goods_sold (float or pd.Series): Total cost of goods sold of the company.
-
-    Returns:
-        float | pd.Series: The gross margin percentage value.
-    """
-    return (revenue - cost_of_goods_sold) / revenue
-```
-
-Each function is categorized in a specific module. For example, the Gross Margin calculation belongs in the `profitability_model.py` module, alongside other profitability ratio functions. Similarly, other ratio categories like liquidity, solvency, efficiency, and valuation reside in their respective model files (`liquidity_model.py`, `solvency_model.py`, `efficiency_model.py`, and `valuation_model.py`, respectively).
-
-Because these functions are so small, they are also the easiest to verify. You can put the formula from a textbook next to the code and check it line by line. This is the layer to review most carefully when an assistant adds something: the controller and view only move data around, but a wrong formula here ends up in every result.
-
-### The Visualization Layer
-
-The View layer is responsible for presenting data. This can be a table, a graph, a dashboard, etc. In some cases, the data structure (like a DataFrame) produced by the Model might suffice as a "View," making a dedicated View component optional.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant M as Profitability Model
-participant F as get_gross_margin
-participant V as Profitability View
-participant P as plot_gross_margin
-U->>M: Provides data
-M->>F: Calculates gross margin
-F-->>M: Gross margin
-M-->>U: Returns gross margin
-U->>V: Provides gross margin
-V->>P: Plots gross margin
-V-->>U: Shows plot
-</div>
-
-Below is an example of what such a view could look like:
-
-```python
-def plot_gross_margin(gross_margin: pd.Series) -> pd.Series:
-    """
-    Plot the gross margin, a profitability ratio that measures the percentage of
-    revenue that exceeds the cost of goods sold.
-
-    Args:
-        gross_margin (pd.Series): Gross Margin of the company.
-
-    Returns:
-        A plot of the gross margin.
-    """
-    gross_margin.plot(
-        kind="bar",
-        title="Gross Margin",
-        ylabel="Gross Margin (%)",
-        xlabel="Date",
-        color="green"
-    )
-```
-
-Similar to the Model layer, the View layer is typically organized into modules. For example, the Gross Margin plotting function belongs in the `profitability_view.py` module, along with other profitability visualization functions. Likewise, visualizations for other ratio categories reside in corresponding view files (`liquidity_view.py`, `solvency_view.py`, `efficiency_view.py`, and `valuation_view.py`, respectively).
-
-### The Controlling Layer
-
-The Controller layer contains the logic that connects the Model and View. It handles application-specific logic and data preparation. For example, when calculating the Gross Margin, the Controller extracts the 'Revenue' and 'Cost of Goods Sold' data from the specific dataset and passes it to the Model function.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant C as Ratios Controller
-participant M as Profitability Model
-U->>C: Requests data
-C->>M: Calculates gross margin
-M-->>C: Gross margin
-C-->>U: Shows gross margin
-</div>
-
-The Controller should perform <u>no</u> core calculations. Assistants regularly break this rule by computing something "just here" inside a controller method, so it is worth stating explicitly in your instructions. Its only job is to direct the data flow between the Model and View. Controller logic is often encapsulated within classes. For instance, the Gross Margin calculation might be accessed via a method within a `Ratios` class (see [the actual code](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/ratios_controller.py#L2310-L2374){: target="_blank"}):
-
-```python
-class Ratios:
-    """
-    The Ratios Module
-    """
-    def __init__(
-        self,
-        tickers: str | list[str],
-        historical: pd.DataFrame,
-        balance: pd.DataFrame,
-        income: pd.DataFrame,
-        cash: pd.DataFrame,
-        quarterly: bool = False,
-        rounding: int | None = 4,
-    ):
-        """
-        Initializes the Ratios Controller Class. Remaining docstring omitted.
-        """
-        # The necessary data initialization is done here.
-
-    def get_gross_margin(
-        self,
-        rounding: int | None = None,
-        growth: bool = False,
-        lag: int | list[int] = 1,
-    ) -> pd.DataFrame:
-        """
-        Calculate the gross margin, a profitability ratio that measures the percentage of
-        revenue that exceeds the cost of goods sold. Remaining docstring omitted.
-        """
-        gross_margin = profitability_model.get_gross_margin(
-                self._income_statement.loc[:, "Revenue", :],
-                self._income_statement.loc[:, "Cost of Goods Sold", :],
-            )
-
-        if growth:
-            return calculate_growth(
-                gross_margin, lag=lag, rounding=rounding if rounding else self._rounding
-            )
-
-        return gross_margin.round(rounding if rounding else self._rounding)
-```
-
-Unlike the Model and View layers, a single Controller module might handle multiple related functionalities. This is because the Controller acts as the central coordinator or "glue." So in this case, this function would fit in the `ratios_controller.py` module.
-
-It's also possible, and sometimes useful, to have multiple Controllers. For example, the Finance Toolkit uses a main `toolkit_controller.py` for initialization.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant T as Toolkit Controller
-participant F as Fundamentals Model
-participant H as Historical Model
-participant R as Ratios Controller
-U->>T: Initializes
-T->>F: Fundamental data
-F-->>T: Statements
-T->>H: Historical data
-H-->>T: Prices
-T->>R: Initializes ratios
-</div>
-
-This main controller then initializes a dedicated `ratios_controller.py` responsible for ratio calculations. This separation prevents the main Toolkit Controller from becoming overloaded and allows the Ratios Controller to be potentially used independently. For example, in `toolkit_controller.py`, the Ratios Controller is initialized like this (see [the actual code](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/toolkit_controller.py#L400-L523){: target="_blank"}):
-
-```python
-class Toolkit:
-    """
-    The Finance Toolkit
-    """
-    def __init__(
-        self,
-        tickers: list | str,
-        api_key: str = "",
-        start_date: str | None = None,
-        end_date: str | None = None,
-        quarterly: bool = False,
-        rounding: int | None = 4,
-    ):
-        """
-        Initializes an Toolkit object. Remaining docstring omitted.
-        """
-        # The necessary data initialization is done.
-
-    def ratios(self) -> Ratios:
-        """
-        The Ratios Module. Remaining docstring omitted.
-        """
-        # The necessary data collection is done here as depicted in the graph above.
-
-        return Ratios(
-            tickers=tickers,
-            historical=self._quarterly_historical_data
-            if self._quarterly
-            else self._yearly_historical_data,
-            balance=self._balance_sheet_statement,
-            income=self._income_statement,
-            cash=self._cash_flow_statement,
-            custom_ratios_dict=self._custom_ratios,
-            quarterly=self._quarterly,
-            rounding=self._rounding,
-        )
-```
-
-### The Supportive Layer
-
-In addition to the Model, View, and Controller modules, a `helpers` module is useful. This module houses utility functions used across different parts of the application.
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant C as Ratios Controller
-participant M as Profitability Model
-participant H as Helpers
-U->>C: Requests data
-C->>M: Calculates gross margin
-M-->>C: Gross margin
-C->>H: Calculates growth
-H-->>C: Growth
-C-->>U: Shows result
-</div>
-
-For example, consider a function that calculates the growth of a pd.Series or pd.DataFrame. Since growth calculation might be needed for ratios, technical indicators, performance metrics, etc., placing it in a central `helpers` module avoids code duplication. See [the actual code](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/helpers.py#L129-L207){: target="_blank"} and an example below:
-
-```python
-def calculate_growth(
-    dataset: pd.Series | pd.DataFrame,
-    lag: int | list[int] = 1,
-    rounding: int | None = 4,
-    axis: str = "columns",
-) -> pd.Series | pd.DataFrame:
-    """
-    Calculates growth for a given dataset. Defaults to a lag of 1
-    (i.e. 1 year or 1 quarter).
-
-    Args:
-        dataset (pd.Series | pd.DataFrame): the dataset to calculate the growth values for.
-        lag (int | str): the lag to use for the calculation. Defaults to 1.
-        rounding (int | None): the number of decimals to round the results to.
-        Defaults to 4.
-        axis (str): the axis to use for the calculation. Defaults to "columns".
-
-    Returns:
-        pd.Series | pd.DataFrame: _description_
-    """
-    return dataset.pct_change(periods=lag, axis=axis).round(rounding)
-```
-
-Other examples of helper functions include reading data from files (e.g., XLSX, CSV) or handling common errors. Usually, a single `helpers` module suffices.
-
-### Structure and AI Assistants
-
-A clear structure is what makes AI-assisted development manageable. Assistants produce the best results when a task is small and well-defined, such as "add the operating margin to `profitability_model.py` with a matching controller method and test". They tend to produce tangled code when the task is vague and the codebase has no clear place for things.
-
-The separation of concerns also determines how easy it is to review what an assistant changed. A change that only touches one model function and its test can be checked in a minute. A change that mixes data handling, calculations and plotting in one function cannot. When you review generated code, ask yourself:
-
-- **Is each piece in the right layer?** Calculations belong in the Model, data selection in the Controller, presentation in the View. A calculation inside a Controller method is a sign to move it.
-- **Does the Model function stay generic?** It should take series or numbers, not a specific DataFrame with specific column names.
-- **Did it reuse what exists?** Assistants sometimes write a new growth calculation instead of calling the one in `helpers`. Duplicated logic drifts apart over time.
-
-### Combining Everything
-
-As discussed in the [Setting up your Project](/modelling/setting-up-your-project) page, the Model, View, and Controller components for Gross Margin calculations would typically reside in `profitability_model.py`, `profitability_view.py`, and `profitability_controller.py`, respectively. The `helpers.py` module is usually placed at the package's root level.
-
-The Finance Toolkit applies this approach and uses the structure shown in the final diagram:
-
-<div class="mermaid">
-sequenceDiagram
-autonumber
-participant U as User
-participant T as Toolkit Controller
-participant F as Fundamentals Model
-participant H as Historical Model
-participant R as Ratios Controller
-participant M as Profitability Model
-participant X as Helpers
-U->>T: Initializes
-T->>F: Fundamental data
-T->>H: Historical data
-T->>R: Initializes ratios
-R->>M: Calculates gross margin
-R->>X: Calculates growth
-R-->>U: Shows result
-</div>
-
-Following this structure, here's how you might execute the code:
-
-```python
-from financetoolkit import Toolkit
-
-companies = Toolkit(['AMZN', 'ASML', 'META'], api_key="FINANCIAL_MODELING_PREP_KEY")
-
-companies.ratios.get_gross_margin()
-```
-
-Which returns the following dataset based on the actual financial statements:
-
-|      |   2013 |   2014 |   2015 |   2016 |   2017 |   2018 |   2019 |   2020 |   2021 |   2022 |
-|:-----|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
-| AMZN | 0.2723 | 0.2948 | 0.3304 | 0.3509 | 0.3707 | 0.4025 | 0.4099 | 0.3957 | 0.4203 | 0.4381 |
-| ASML | 0.3977 | 0.4264 | 0.4606 | 0.4481 | 0.4503 | 0.4311 | 0.4146 | 0.4863 | 0.5271 | 0.4965 |
-| META | 0.7618 | 0.8273 | 0.8401 | 0.8629 | 0.8658 | 0.8325 | 0.8194 | 0.8058 | 0.8079 | 0.7835 |
-
-Alternatively, the growth of the Gross Margin can be calculated as follows:
-
-```python
-companies.ratios.get_gross_margin(growth=True)
-```
-
-Which returns the growth of the Gross Margin based on the same financial statements:
-
-|      |   2013 |   2014 |   2015 |    2016 |   2017 |    2018 |    2019 |    2020 |   2021 |    2022 |
-|:-----|-------:|-------:|-------:|--------:|-------:|--------:|--------:|--------:|-------:|--------:|
-| AMZN |        | 0.0828 | 0.1207 |  0.0621 | 0.0563 |  0.0858 |  0.0185 | -0.0347 | 0.0623 |  0.0422 |
-| ASML |        | 0.0723 | 0.08   | -0.0271 | 0.005  | -0.0426 | -0.0384 |  0.173  | 0.0839 | -0.058  |
-| META |        | 0.0859 | 0.0155 |  0.0272 | 0.0034 | -0.0386 | -0.0157 | -0.0165 | 0.0026 | -0.0303 |
-
-With this structure in place, you are ready to start building your model. Visit [Build your Model](/modelling/build-your-model) to continue!
-
-[Build your Model](/modelling/build-your-model){: .btn .btn--info .btn--large .align-center}
+{% include tips-script.html %}

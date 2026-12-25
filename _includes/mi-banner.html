@@ -1,0 +1,38 @@
+{%- comment -%} The banner of the guide: the running example from statements to portfolio. Illustration only. {%- endcomment -%}
+<figure class="mi-banner" role="img" aria-label="From company statements to a score function, a ranking of shares and a portfolio that leans toward the best scores">
+  <div class="mi-banner__panel">
+    <svg viewBox="0 0 200 110" aria-hidden="true">
+      <rect class="s-head" x="8" y="10" width="184" height="16" rx="4"/>
+      {%- for y in (0..3) %}{% assign top = y | times: 20 | plus: 36 %}
+      <rect class="s-line" x="8" y="{{ top }}" width="70" height="8" rx="4"/><rect class="s-line" x="98" y="{{ top }}" width="38" height="8" rx="4"/><rect class="s-line" x="154" y="{{ top }}" width="38" height="8" rx="4"/>
+      {%- endfor %}
+    </svg>
+    <span>Statements</span>
+  </div>
+  <div class="mi-banner__panel">
+    <pre aria-hidden="true"><b>def</b> <i>company_score</i>(firm):
+    roe = return_on_equity(firm)
+    debt = debt_to_equity(firm)
+    <b>return</b> score(roe, debt)</pre>
+    <span>Code you can test</span>
+  </div>
+  <div class="mi-banner__panel">
+    <svg viewBox="0 0 200 110" aria-hidden="true">
+      {%- assign widths = "172,148,121,96,70" | split: "," %}
+      {%- for w in widths %}{% assign top = forloop.index0 | times: 21 | plus: 6 %}
+      <rect class="{% if forloop.index < 3 %}s-bar{% else %}s-line{% endif %}" x="14" y="{{ top }}" width="{{ w }}" height="13" rx="4"/>
+      {%- endfor %}
+    </svg>
+    <span>A score per share</span>
+  </div>
+  <div class="mi-banner__panel">
+    <svg viewBox="0 0 200 110" aria-hidden="true">
+      <line class="s-axis" x1="8" y1="58" x2="192" y2="58"/>
+      {%- assign tops = "12,26,40,58,58,58" | split: "," %}{% assign heights = "46,32,18,16,28,40" | split: "," %}
+      {%- for t in tops %}{% assign x = forloop.index0 | times: 31 | plus: 12 %}
+      <rect class="{% if forloop.index < 4 %}s-bar{% else %}s-line{% endif %}" x="{{ x }}" y="{{ t }}" width="21" height="{{ heights[forloop.index0] }}" rx="3"/>
+      {%- endfor %}
+    </svg>
+    <span>A portfolio that leans</span>
+  </div>
+</figure>

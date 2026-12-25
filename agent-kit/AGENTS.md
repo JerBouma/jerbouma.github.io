@@ -6,7 +6,7 @@ Replace everything in <angle brackets> with the details of your own project, del
 not apply, and keep this file short: it is read at the start of every session.
 -->
 
-<Project name> is a Python package that <one sentence on what the model calculates, for whom>.
+<Project name> is a Python model that <one sentence on what the model calculates, for whom>.
 
 The people working on this model care most about three things: every number can be traced back
 to a documented formula, the structure stays predictable, and no result changes without someone
@@ -15,25 +15,34 @@ noticing. Optimize for that over cleverness or brevity.
 ## Commands
 
 - Install: `uv sync`
-- Run all tests: `uv run pytest tests`
-- Run one test file: `uv run pytest tests/<category>/test_<category>_model.py`
-- Lint and format: `uv run pre-commit run --all-files`
+- Run all tests: `uv run pytest`
+- Run one test file: `uv run pytest tests/<topic>/test_<topic>_model.py`
+- Lint and format: `uv run ruff check --fix && uv run ruff format`
+- Types: `uv run mypy`
+- Vulnerable packages: `uv run pip-audit`
 
 Run the tests and the linters before you consider a task done.
 
 ## Structure
 
+`model/example/` shows the shape of a topic. Copy it for a new one and delete it once the
+first real topic works.
+
 The model follows a Model-View-Controller structure. Put code in the right layer:
 
-- `<package>/<category>/<category>_model.py`: calculations only. Pure functions that take
+- `model/<topic>/<topic>_model.py`: calculations only. Pure functions that take
   `pd.Series`, `pd.DataFrame` or floats and return the same. No data loading, no plotting,
   no printing, no knowledge of column names.
-- `<package>/<category>/<category>_view.py`: plots and tables. Takes results, returns figures.
-- `<package>/<category>/<category>_controller.py`: selects the right data, calls model
+- `model/<topic>/<topic>_view.py`: plots and tables. Takes results, returns figures.
+- `model/<topic>/<topic>_controller.py`: selects the right data, calls model
   functions and helpers, and returns the result. No calculations in the controller.
-- `<package>/helpers.py`: shared utilities (growth, data reading, error handling). Reuse these
+- A topic that grows gets a sub-folder, such as `model/example/growth/`, with its own
+  controller, model and view. The topic's controller inherits the sub-folder's controller.
+- `model/model_controller.py` is the entry point that hands out the topics.
+- `model/helpers.py`: shared utilities (growth, data reading, error handling). Reuse these
   instead of writing a new version.
-- `tests/` mirrors the package. Every function has a test in the matching `test_<module>.py`.
+- `tests/` mirrors `model/`, sub-folders included: one `test_<module>.py` for each model,
+  controller and view. Saved input lives in `tests/datasets/`.
 
 If you are unsure where something belongs, ask before writing it.
 
@@ -66,7 +75,7 @@ obvious from this file or the existing code:
 - Every new or changed function gets a test with small, hand-checkable inputs.
 - Expected results are recorded with the `recorder` fixture in `tests/conftest.py`.
 - For a new calculation, verify at least one expected value by hand and show it in your summary.
-- Never rerun tests with `--record-mode=rewrite` to make a failing test pass. Show the difference
+- Never rerun tests with `--rewrite-expected` to make a failing test pass. Show the difference
   between the expected and the actual values and explain why the result changed instead.
 
 ## Skills
@@ -74,7 +83,7 @@ obvious from this file or the existing code:
 Step-by-step instructions for recurring tasks live in `.claude/skills/<name>/SKILL.md`. Your tool
 may load them automatically; if it does not, read the matching file before starting the task:
 
-- `add-financial-metric`: adding a ratio, indicator or model.
+- `add-metric`: adding a ratio, indicator or model.
 - `write-model-tests`: writing or updating tests for model functions.
 - `review-model-change`: reviewing a change before it is committed.
 - `set-up-model-project`: setting up a new project with this structure.

@@ -337,6 +337,33 @@ readers do not read off random characters that represent icons */
 .fa-0 {
   --fa: "\30"; }
 
+.fa-1 {
+  --fa: "\31"; }
+
+.fa-2 {
+  --fa: "\32"; }
+
+.fa-3 {
+  --fa: "\33"; }
+
+.fa-4 {
+  --fa: "\34"; }
+
+.fa-5 {
+  --fa: "\35"; }
+
+.fa-6 {
+  --fa: "\36"; }
+
+.fa-7 {
+  --fa: "\37"; }
+
+.fa-8 {
+  --fa: "\38"; }
+
+.fa-9 {
+  --fa: "\39"; }
+
 .fa-at {
   --fa: "\40"; }
 
@@ -364,8 +391,17 @@ readers do not read off random characters that represent icons */
 .fa-comments {
   --fa: "\f086"; }
 
+.fa-user-check {
+  --fa: "\f4fc"; }
+
+.fa-box-archive {
+  --fa: "\f187"; }
+
 .fa-circle-notch {
   --fa: "\f1ce"; }
+
+.fa-scissors {
+  --fa: "\f0c4"; }
 
 .fa-table {
   --fa: "\f0ce"; }
@@ -379,17 +415,26 @@ readers do not read off random characters that represent icons */
 .fa-bars {
   --fa: "\f0c9"; }
 
+.fa-ruler-horizontal {
+  --fa: "\f547"; }
+
 .fa-lightbulb {
   --fa: "\f0eb"; }
 
 .fa-sitemap {
   --fa: "\f0e8"; }
 
+.fa-compress {
+  --fa: "\f066"; }
+
 .fa-asterisk {
   --fa: "\2a"; }
 
 .fa-pen-to-square {
   --fa: "\f044"; }
+
+.fa-users {
+  --fa: "\f0c0"; }
 
 .fa-plug {
   --fa: "\f1e6"; }
@@ -405,6 +450,9 @@ readers do not read off random characters that represent icons */
 
 .fa-pills {
   --fa: "\f484"; }
+
+.fa-bullseye {
+  --fa: "\f140"; }
 
 .fa-folder {
   --fa: "\f07b"; }
@@ -427,11 +475,17 @@ readers do not read off random characters that represent icons */
 .fa-globe {
   --fa: "\f0ac"; }
 
+.fa-c {
+  --fa: "\43"; }
+
 .fa-chart-area {
   --fa: "\f1fe"; }
 
 .fa-star {
   --fa: "\f005"; }
+
+.fa-shapes {
+  --fa: "\f61f"; }
 
 .fa-shuffle {
   --fa: "\f074"; }
@@ -444,6 +498,9 @@ readers do not read off random characters that represent icons */
 
 .fa-microchip {
   --fa: "\f2db"; }
+
+.fa-weight-hanging {
+  --fa: "\f5cd"; }
 
 .fa-fire {
   --fa: "\f06d"; }
@@ -463,6 +520,9 @@ readers do not read off random characters that represent icons */
 .fa-train {
   --fa: "\f238"; }
 
+.fa-rotate-left {
+  --fa: "\f2ea"; }
+
 .fa-circle-play {
   --fa: "\f144"; }
 
@@ -472,11 +532,20 @@ readers do not read off random characters that represent icons */
 .fa-arrow-down-wide-short {
   --fa: "\f160"; }
 
+.fa-arrows-left-right {
+  --fa: "\f07e"; }
+
 .fa-shield-halved {
   --fa: "\f3ed"; }
 
 .fa-layer-group {
   --fa: "\f5fd"; }
+
+.fa-arrows-to-dot {
+  --fa: "\e4be"; }
+
+.fa-list-ol {
+  --fa: "\f0cb"; }
 
 .fa-language {
   --fa: "\f1ab"; }
@@ -487,11 +556,17 @@ readers do not read off random characters that represent icons */
 .fa-code {
   --fa: "\f121"; }
 
+.fa-magnifying-glass-chart {
+  --fa: "\e522"; }
+
 .fa-arrow-up-right-from-square {
   --fa: "\f08e"; }
 
 .fa-chart-pie {
   --fa: "\f200"; }
+
+.fa-object-group {
+  --fa: "\f247"; }
 
 .fa-chart-line {
   --fa: "\f201"; }
@@ -505,11 +580,20 @@ readers do not read off random characters that represent icons */
 .fa-bottle-water {
   --fa: "\e4c5"; }
 
+.fa-cube {
+  --fa: "\f1b2"; }
+
 .fa-bitcoin-sign {
   --fa: "\e0b4"; }
 
+.fa-lock-open {
+  --fa: "\f3c1"; }
+
 .fa-money-bill-transfer {
   --fa: "\e528"; }
+
+.fa-satellite-dish {
+  --fa: "\f7c0"; }
 
 .fa-wrench {
   --fa: "\f0ad"; }
@@ -532,11 +616,17 @@ readers do not read off random characters that represent icons */
 .fa-basket-shopping {
   --fa: "\f291"; }
 
+.fa-scale-unbalanced {
+  --fa: "\f515"; }
+
 .fa-comment-dots {
   --fa: "\f4ad"; }
 
 .fa-hand-holding-dollar {
   --fa: "\f4c0"; }
+
+.fa-hand-pointer {
+  --fa: "\f25a"; }
 
 .fa-shirt {
   --fa: "\f553"; }
@@ -553,6 +643,12 @@ readers do not read off random characters that represent icons */
 .fa-file-pdf {
   --fa: "\f1c1"; }
 
+.fa-tag {
+  --fa: "\f02b"; }
+
+.fa-comment {
+  --fa: "\f075"; }
+
 .fa-envelope {
   --fa: "\f0e0"; }
 
@@ -562,11 +658,23 @@ readers do not read off random characters that represent icons */
 .fa-circle-info {
   --fa: "\f05a"; }
 
+.fa-water {
+  --fa: "\f773"; }
+
+.fa-calendar-check {
+  --fa: "\f274"; }
+
 .fa-landmark {
   --fa: "\f66f"; }
 
+.fa-arrow-rotate-left {
+  --fa: "\f0e2"; }
+
 .fa-chart-gantt {
   --fa: "\e0e4"; }
+
+.fa-gear {
+  --fa: "\f013"; }
 
 .fa-cart-shopping {
   --fa: "\f07a"; }
@@ -589,14 +697,26 @@ readers do not read off random characters that represent icons */
 .fa-sliders-h {
   --fa: "\f1de"; }
 
+.fa-flask {
+  --fa: "\f0c3"; }
+
 .fa-calculator {
   --fa: "\f1ec"; }
 
 .fa-download {
   --fa: "\f019"; }
 
+.fa-forward {
+  --fa: "\f04e"; }
+
 .fa-house {
   --fa: "\f015"; }
+
+.fa-calendar-week {
+  --fa: "\f784"; }
+
+.fa-arrow-right-arrow-left {
+  --fa: "\f0ec"; }
 
 .fa-stop {
   --fa: "\f04d"; }
@@ -619,8 +739,14 @@ readers do not read off random characters that represent icons */
 .fa-car {
   --fa: "\f1b9"; }
 
+.fa-mountain-sun {
+  --fa: "\e52f"; }
+
 .fa-podcast {
   --fa: "\f2ce"; }
+
+.fa-bell {
+  --fa: "\f0f3"; }
 
 .fa-location-dot {
   --fa: "\f3c5"; }
@@ -640,11 +766,17 @@ readers do not read off random characters that represent icons */
 .fa-link {
   --fa: "\f0c1"; }
 
+.fa-play {
+  --fa: "\f04b"; }
+
 .fa-magnifying-glass {
   --fa: "\f002"; }
 
 .fa-search {
   --fa: "\f002"; }
+
+.fa-receipt {
+  --fa: "\f543"; }
 
 .fa-chevron-down {
   --fa: "\f078"; }
@@ -682,6 +814,12 @@ readers do not read off random characters that represent icons */
 .fa-arrow-trend-up {
   --fa: "\e098"; }
 
+.fa-bezier-curve {
+  --fa: "\f55b"; }
+
+.fa-traffic-light {
+  --fa: "\f637"; }
+
 .fa-percent {
   --fa: "\25"; }
 
@@ -690,6 +828,9 @@ readers do not read off random characters that represent icons */
 
 .fa-hammer {
   --fa: "\f6e3"; }
+
+.fa-rotate {
+  --fa: "\f2f1"; }
 
 .fa-spinner {
   --fa: "\f110"; }
@@ -714,6 +855,9 @@ readers do not read off random characters that represent icons */
 
 .fa-moon {
   --fa: "\f186"; }
+
+.fa-calendar {
+  --fa: "\f133"; }
 
 .fa-clone {
   --fa: "\f24d"; }
@@ -748,11 +892,20 @@ readers do not read off random characters that represent icons */
 .fa-database {
   --fa: "\f1c0"; }
 
+.fa-calendar-day {
+  --fa: "\f783"; }
+
+.fa-arrows-up-down {
+  --fa: "\f07d"; }
+
 .fa-square-envelope {
   --fa: "\f199"; }
 
 .fa-envelope-square {
   --fa: "\f199"; }
+
+.fa-dice {
+  --fa: "\f522"; }
 
 .fa-brain {
   --fa: "\f5dc"; }
@@ -808,7 +961,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url("fa-brands-400.woff2?v=f89f0ea90c") format("woff2"); }
+  src: url("fa-brands-400.woff2?v=ab0142fceb") format("woff2"); }
 
 .fab,
 .fa-brands {
@@ -985,7 +1138,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url("fa-regular-400.woff2?v=01ae181e91") format("woff2"); }
+  src: url("fa-regular-400.woff2?v=b92613b8f2") format("woff2"); }
 
 .far,
 .fa-regular {
@@ -1000,7 +1153,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("fa-solid-900.woff2?v=73b014bdff") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=41065309f2") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -1010,38 +1163,38 @@ readers do not read off random characters that represent icons */
   font-family: 'Font Awesome 5 Brands';
   font-display: block;
   font-weight: 400;
-  src: url("fa-brands-400.woff2?v=f89f0ea90c") format("woff2"); }
+  src: url("fa-brands-400.woff2?v=ab0142fceb") format("woff2"); }
 
 @font-face {
   font-family: 'Font Awesome 5 Free';
   font-display: block;
   font-weight: 900;
-  src: url("fa-solid-900.woff2?v=73b014bdff") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=41065309f2") format("woff2"); }
 
 @font-face {
   font-family: 'Font Awesome 5 Free';
   font-display: block;
   font-weight: 400;
-  src: url("fa-regular-400.woff2?v=01ae181e91") format("woff2"); }
+  src: url("fa-regular-400.woff2?v=b92613b8f2") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-solid-900.woff2?v=73b014bdff") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=41065309f2") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-brands-400.woff2?v=f89f0ea90c") format("woff2"); }
+  src: url("fa-brands-400.woff2?v=ab0142fceb") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-regular-400.woff2?v=01ae181e91") format("woff2");
+  src: url("fa-regular-400.woff2?v=b92613b8f2") format("woff2");
   unicode-range: U+F003,U+F006,U+F014,U+F016-F017,U+F01A-F01B,U+F01D,U+F022,U+F03E,U+F044,U+F046,U+F05C-F05D,U+F06E,U+F070,U+F087-F088,U+F08A,U+F094,U+F096-F097,U+F09D,U+F0A0,U+F0A2,U+F0A4-F0A7,U+F0C5,U+F0C7,U+F0E5-F0E6,U+F0EB,U+F0F6-F0F8,U+F10C,U+F114-F115,U+F118-F11A,U+F11C-F11D,U+F133,U+F147,U+F14E,U+F150-F152,U+F185-F186,U+F18E,U+F190-F192,U+F196,U+F1C1-F1C9,U+F1D9,U+F1DB,U+F1E3,U+F1EA,U+F1F7,U+F1F9,U+F20A,U+F247-F248,U+F24A,U+F24D,U+F255-F25B,U+F25D,U+F271-F274,U+F278,U+F27B,U+F28C,U+F28E,U+F29C,U+F2B5,U+F2B7,U+F2BA,U+F2BC,U+F2BE,U+F2C0-F2C1,U+F2C3,U+F2D0,U+F2D2,U+F2D4,U+F2DC; }
 
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-v4compatibility.woff2?v=b4fbe1e8b4") format("woff2");
+  src: url("fa-v4compatibility.woff2?v=814c6ce0c7") format("woff2");
   unicode-range: U+F041,U+F047,U+F065-F066,U+F07D-F07E,U+F080,U+F08B,U+F08E,U+F090,U+F09A,U+F0AC,U+F0AE,U+F0B2,U+F0D0,U+F0D6,U+F0E4,U+F0EC,U+F10A-F10B,U+F123,U+F13E,U+F148-F149,U+F14C,U+F156,U+F15E,U+F160-F161,U+F163,U+F175-F178,U+F195,U+F1F8,U+F219,U+F27A; }

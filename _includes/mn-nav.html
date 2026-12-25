@@ -1,0 +1,33 @@
+{%- comment -%}
+Navigation of the modelling guide: the chapters, numbered, with the sections of the current chapter
+underneath (the children in _data/navigation.yml). On small
+screens the same list sits behind a bar that says where you are.
+{%- endcomment -%}
+{%- assign chapters = site.data.navigation.modelling -%}
+{%- assign total = chapters.size | minus: 1 -%}
+{%- for c in chapters %}{% if c.url == page.url %}{% assign here = forloop.index0 %}{% assign here_title = c.title %}{% endif %}{% endfor %}
+<nav class="mn" aria-label="Chapters of the guide">
+  <details class="mn__fold" open>
+    <summary class="mn__bar">
+      <span class="mn__where"><small>{% if here > 0 %}Chapter {{ here }} of {{ total }}{% else %}Financial Modelling{% endif %}</small><b>{{ here_title }}</b></span>
+      <span class="mn__toggle" aria-hidden="true"></span>
+      <span class="mn__progress" aria-hidden="true"><i></i></span>
+    </summary>
+    <p class="mn__label">Financial Modelling</p>
+    <ol class="mn__list">
+      {%- for c in chapters %}
+      <li class="mn__item{% if c.url == page.url %} is-current{% elsif forloop.index0 < here %} is-done{% endif %}">
+        <a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="mn__num">{% if forloop.first %}<i class="fas fa-layer-group" aria-hidden="true"></i>{% else %}{{ forloop.index0 }}{% endif %}</span><span>{{ c.title }}</span></a>
+        {%- if c.url == page.url and c.children %}
+        <ol class="mn__heads">
+          {%- for h in c.children %}
+          <li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </details>
+</nav>
+<script>(function(){var f=document.querySelector(".mn__fold");if(f&&window.matchMedia("(max-width: 767px)").matches)f.open=false;})();</script>

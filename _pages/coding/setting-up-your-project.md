@@ -1,351 +1,188 @@
 ---
 title: Setting up your Project
-seo_title: Set Up a Python Financial Modelling Project
-excerpt: "How to set up a financial model in Python: project management, directory structure, dependency management, a Git workflow and exceptions."
-description: "How to set up a financial model in Python: project management, directory structure, dependency management, a Git workflow and exceptions."
+seo_title: "Set Up Python for AI Agents: Rules, Hooks"
+excerpt: "How to set up agentic development for a financial model in Python: instruction files, rules, skills, hooks and MCP servers, and how the practices of a lasting project become part of them."
+description: "Set up a financial modeling project for AI agents with instruction files, rules, skills, hooks and MCP servers, and turn best practices into agent rules."
 permalink: /modelling/setting-up-your-project
+guide_published: 2023-11-30
 classes: wide-sidebar
 author_profile: false
 sidebar:
   nav: "modelling"
+redirect_from:
+  - /modelling/working-with-ai
 ---
 
-{% include mermaid.html %}
+{% include tip.html t="skill" label="Skills" %} and other instructions only help when there is a project for them to sit in, so start from an empty one. It has the folders, the test setup and the agent's instructions already in place, which saves the agent from inventing its own layout on every task:
 
-Once you can read Python comfortably and have a code editor with an assistant, it's time to start your own project and set up the tools that keep a model's quality high.
+<a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
-By applying the structure described here right from the start, you make sure that anything you build stays maintainable and can scale. This matters most when you share your model with others or plan to use it for a long time.
+It is made of four parts:
 
-Your assistant will create most of this setup for you, often in a single request. You don't need to write these files yourself, but you do need to know what each one is for and what its settings do, because together they decide how your model is installed, checked and versioned, and how well the assistant can work in it. This page explains the purpose of each part and what to check.
+{% include mf-cards.html cols="2" items="diagram-project~The model~One folder per topic, each with a controller, a model and a view, and sub-folders when a topic grows.|vial~The tests~The same folders again, so every part of the model has its test in the matching place.|robot~The agent's instructions~What it reads before writing: an instruction file, rules, skills, hooks and the MCP connection.|shield-halved~The checks~What runs without you: the tests and checks on every change, and the model on a schedule." %}
 
-## Managing your Project
+Unzip it, run `git init`, `uv sync` and `uv run pytest`, and fill in the name of your model in `AGENTS.md`. The rest of this chapter goes through the parts.
 
-Starting a new project begins with an empty folder named after the project (e.g., "FinanceToolkit"), opened in your editor, with Git initialized (`git init`) and connected to a remote repository (`git remote add origin URL`). You can ask your assistant to do all of this.
+Every setup needs something to run the code (Python, with [uv](https://docs.astral.sh/uv/){: target="_blank"} to manage the packages), something that remembers every change (a Git repository) and something that writes (Claude Code, Codex or GitHub Copilot). Whichever agent you choose, pick one that shows every change as a diff and asks before it runs commands. A good first task for the share-picking model is small: one function that ranks companies on return on equity, with a test on five made-up companies whose answers you worked out by hand. To follow what the agent writes, a few hours on the free Kaggle courses [Python](https://www.kaggle.com/learn/python){: target="_blank"} and [Pandas](https://www.kaggle.com/learn/pandas){: target="_blank"} is enough.
 
-Every project of mine contains the files below. A good request is to point the assistant to an existing project you trust, such as the [Finance Toolkit](https://github.com/JerBouma/FinanceToolkit){: target="_blank"} repository, and ask it to set up the same files for your new project. Then check each one against the descriptions here. This applies to both personal and professional projects.
+An agent needs to know the layout, the commands and the habits of your project without being told again in every prompt. Ask one to add a factor to the score without that, and it can easily put the data download inside the scoring function, because that is the shortest route to a number. Besides the folders, five building blocks stop it: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers.
 
-This consists of the following files:
+This is where they come in during a single task:
 
-- **README.md**: Includes a (short) description of the repository with useful links, similar to the file you are currently reading.
-- **.gitignore**: Includes Python-specific and project-specific exclusions (e.g., `.idea`, `.vscode`, `.venv`, `.pytest_cache`, `.DS_Store`). See [the Finance Toolkit's `.gitignore`](https://github.com/JerBouma/FinanceToolkit/blob/main/.gitignore){: target="_blank"} for an example.
-- **pyproject.toml**: Includes build setups, linter configurations, and dependencies ([example](https://github.com/JerBouma/FinanceToolkit/blob/main/pyproject.toml){: target="_blank"}). This file is central to the project, containing all necessary information to run it. It succeeds the older `setup.py` and `setup.cfg` files. Read more about it in [PEP 518](https://peps.python.org/pep-0518/){: target="_blank"}.
-- **.pre-commit-config.yaml**: A configuration file for `pre-commit`. It specifies which linters should run before code is committed, which helps keep the code quality high ([example](https://github.com/JerBouma/FinanceToolkit/blob/main/.pre-commit-config.yaml){: target="_blank"}). Activate it by running `pre-commit install` in the terminal.
+{% include mf-lanes.html %}
 
-These files are there to make the model last. For example, if you are still using `append` in Pandas, you haven't kept up with package dependencies, as this functionality was deprecated in v1.4.0 ([January 2022](https://pandas.pydata.org/docs/whatsnew/v1.4.0.html#deprecated-dataframe-append-and-series-append){: target="_blank"}). Failing to keep up with these developments means that without code changes, you'll be stuck on older versions like Pandas v1.4.0 and consequently, older Python versions like 3.8 and 3.9.
+Let the agent explain its design choices in the pull request, and keep merging and releasing to yourself. The same discipline applies to the project around the code: a lock file for the packages, the same checks on your machine and on every pull request, and as few core dependencies as you can manage.
 
-## Directory Structure
+## Instruction Files
 
-The folder structure could look like the following, with emphasis on the `financetoolkit` folder containing the actual financial models:
+The instruction file is the README for your agent. Codex, GitHub Copilot and many other agents read `AGENTS.md`, an open convention, from the root of the repository, and Claude Code reads it too when the project has no `CLAUDE.md` of its own. Every line costs attention in every task, so it holds only what is always true:
 
-![Folder structure of the financetoolkit package showing its module layout](/assets/images/modelling/setting-up-your-project/financetoolkit.png)
+```markdown
+# Equity analysis model
 
-The `tests` folder mirrors this structure but contains unit tests for `pytest`:
+Python 3.12, managed with uv. One folder per topic, each with one controller,
+its model files (profitability_model.py, solvency_model.py) and helpers.py.
+tests/ mirrors those folders.
 
-![Folder structure of the tests directory mirroring the financetoolkit package](/assets/images/modelling/setting-up-your-project/tests.png)
+## Commands
+- Install: `uv sync`
+- Test: `uv run pytest`
+- Lint and format: `uv run ruff check --fix && uv run ruff format`
 
-You can modify this structure, as long as the model is organized in a way that you and others can understand and maintain.
-
-For instance, my [FinanceToolkit](https://github.com/JerBouma/FinanceToolkit){: target="_blank"} package follows this exact structure. You'll find a similar structure in other projects such as [OpenBB](https://github.com/openbq-org/OpenBB){: target="_blank"}, a major open-source finance project. This structure can also be expanded, for example, by adding `_view` modules.
-
-In any case, using the structure described above clarifies the location and purpose of each file, as discussed further in [Structure your Model](/modelling/structure-your-model). A predictable structure also helps AI assistants: when tests mirror the model and every module has a clear name, an assistant (and a colleague) knows where new code and its test belong.
-
-## Dependency Management
-
-Your model is much more likely to keep working over the next few years if you keep its dependencies up to date. This involves defining the <u>minimum</u> required versions of Python, Pandas, NumPy, SciPy, and other libraries for the model to function correctly. It would look something like this in the `pyproject.toml` file:
-
-```toml
-[project]
-requires-python = ">=3.10, <3.13"
-dependencies = [
-    "pandas[computation,performance,plot]>=2.1.0",
-    "requests>=2.31.0",
-    "scikit-learn>=1.3.1",
-]
-
-[dependency-groups]
-dev = [
-    "pytest>=7.4.1",
-    "codespell>=2.2.5",
-    "black>=23.7.0",
-    "pytest-mock>=3.11.1",
-    "pytest-recording>=0.13.0",
-    "pytest-cov>=4.1.0",
-    "ruff>=0.0.287",
-    "pytest-timeout>=2.1.0",
-    "pytest-recorder>=0.2.3",
-    "ipykernel>=6.25.2",
-]
+## Conventions
+- Percentages are stored as fractions (0.05, not 5).
+- A controller calls models and views, a view may call a model, a model calls neither.
+- Every new function gets a test with expected values from a hand calculation.
+- Never rewrite recorded test results to make a test pass.
+- Add packages with `uv add`, never `pip install`, and say why a new package is needed.
+- Work on a branch and open a pull request. Never push to main.
+- Keys live in environment variables, never in files.
 ```
 
-This example uses the dependency manager **uv**, a fast tool written in Rust that handles dependency resolution, virtual environment creation, and package installation. It is much faster than alternatives like pip or Poetry and supports the standard `pyproject.toml` format. The uv documentation is well written and worth reading, see [docs.astral.sh/uv](https://docs.astral.sh/uv/){: target="_blank"}.
+Each line is a decision the agent would otherwise guess. The commands let it check its own work, and the conventions carry the finance: if one function writes a 5% return as 5 and another as 0.05, nothing crashes and the backtest reports a number a hundred times too large.
 
-In practice your assistant runs these commands when it needs a new package, so review what it adds: every dependency is code you rely on and have to keep up to date. Once set up, you can add dependencies using `uv add` (e.g., `uv add pandas`). This command adds the package (like pandas) to the `[project]` dependencies section. With dependencies listed, running `uv sync` installs them all within a virtual environment that uv manages automatically. This command also creates a `uv.lock` file, which records the exact versions of all installed packages and their sub-dependencies. Because the versions are locked, builds are reproducible.
+Keep the file short, well under the 200 lines that [Claude Code advises](https://code.claude.com/docs/en/memory){: target="_blank"} as a ceiling. Add a line when the agent gets something wrong twice, and remove one that no longer matches how the team works, because a stale instruction does more harm than a missing one.
 
-___
+## Rules
 
-**Pro-tip:** Keeping track of new versions for every package can be tedious, so consider using `extras` as defined with Pandas. These optional dependency groups bundle related packages (like those needed for data wrangling), simplifying maintenance. See [pandas' recommended dependencies](https://pandas.pydata.org/docs/getting_started/install.html#install-recommended-dependencies).
+A rule applies to part of the project. It loads only while the agent works on a matching file, so a rule for the model files costs nothing while the agent edits a chart and can be far more specific than the instruction file. In Claude Code, rules live in `.claude/rules/` with a `paths` list, and GitHub Copilot does the same in `.github/instructions/` with `applyTo`. This one is `.claude/rules/model-layer.md`:
 
-___
-
-Additionally, the `[dependency-groups]` section lists dependencies relevant only for development. As a user running the model, you only need the core dependencies listed under `[project]` dependencies. As a developer, you need these additional tools for tasks like running tests, linting, etc.
-
-
-{: .notice--info}
-<b>Why uv over requirements.txt or pip?</b><br>uv is a proper dependency manager that understands the relationships between packages. A `requirements.txt` only lists packages and doesn't prevent incompatible installations, whereas uv resolves the dependencies, and does so quickly thanks to its Rust-based implementation. Pip is a package installer, <u>not</u> a dependency manager, making it less suitable for maintaining consistent environments. While alternatives like Poetry and `pipenv` exist, I prefer uv because of its speed, its adherence to Python standards, and its [rapidly growing adoption](https://docs.astral.sh/uv/){: target="_blank"}.
-
-This is what the installation process looks like:
-
-```shell
-FinanceToolkit % uv sync
-Resolved 72 packages in 0.8s
-Installed 72 packages in 1.2s
- + six==1.16.0
- + asttokens==2.4.1
- + executing==2.0.0
- + idna==3.4
- + multidict==6.0.4
- + parso==0.8.3
- + platformdirs==3.11.0
- + ...
-```
-And this is what adding a new dependency (including extras) looks like:
-
-```shell
-FinanceToolkit % uv add "pandas[computation,performance,plot]"
-Resolved 87 packages in 0.6s
-Installed 15 packages in 0.9s
- + pytz==2023.3.post1
- + tzdata==2023.3
- + contourpy==1.2.0
- + cycler==0.12.1
- + fonttools==4.44.0
- + kiwisolver==1.4.5
- + llvmlite==0.41.1
- + pandas==2.1.2
- + pillow==10.1.0
- + pyparsing==3.1.1
- + bottleneck==1.3.7
- + matplotlib==3.8.1
- + numba==0.58.1
- + numexpr==2.8.7
- + xarray==2023.10.1
+```markdown
+---
+paths:
+  - "**/*_model.py"
+---
+# Model files
+- Functions take plain series or numbers, not a table with particular columns.
+- Annualise daily returns with 252 trading days unless the function takes `periods`.
+- Name the definition in the docstring, for example "trailing twelve months earnings".
 ```
 
-This addition will then be reflected in the `pyproject.toml` file:
+This is where your domain knowledge goes. Without the last line, an agent asked for a return on equity uses whichever definition it saw most often, and the score moves because the definition moved. If a mistake only happens in one part of the project, write a rule for those files; if it happens everywhere, add a line to the instruction file.
 
-```toml
-[project]
-requires-python = ">=3.10, <3.13"
-dependencies = [
-    "pandas[computation,performance,plot]>=2.1.2",  # <-- Added
-    "requests>=2.31.0",
-    "scikit-learn>=1.3.1",
-]
+## Skills
+
+A rule says what is true, and a skill says how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and the skeleton has a fuller version of this one in `add-metric/SKILL.md`:
+
+```markdown
+---
+name: add-metric
+description: Adds a financial metric with its calculation, controller method and test. Use when the user asks for a new ratio or indicator.
+---
+1. Write the function in the topic's `_model.py` file with a docstring that states the formula.
+2. Add a method to the controller that gets the inputs and calls it.
+3. Add a test in `tests/` with expected values from a hand calculation.
+4. Run `uv run pytest` and report a failure instead of editing the test.
 ```
 
-### Setting up Linters
+Writing tests is such a job too. This skill keeps the agent from changing a recorded result to make a test pass:
 
-Linters are tools that analyze code to detect errors, enforce style guidelines, and suggest improvements. They range from code formatters and spell checkers to tools identifying potential bugs or security vulnerabilities. I recommend the following linters to check code quality and consistency before committing changes via Git:
+```markdown
+---
+name: write-model-tests
+description: Write or update tests for model functions. Use when adding tests,
+  when a function has none, or when a test fails after a change.
+---
 
-- [**Black**](https://github.com/psf/black): A PEP 8 compliant opinionated formatter, maintained by the Python Software Foundation.
-- [**Ruff**](https://github.com/astral-sh/ruff): A fast linter that combines the functionality of tools like Flake8 (and its plugins), isort, pydocstyle, yesqa, eradicate, pyupgrade, and autoflake.
-- [**ty**](https://docs.astral.sh/ty/): A fast type checker by Astral (the creators of Ruff and uv) that verifies type hints to help ensure correct usage of variables and functions.
-- [**bandit**](https://github.com/PyCQA/bandit): Designed to find common security vulnerabilities in Python code.
-- [**codespell**](https://github.com/codespell-project/codespell): Identifies common misspellings in code and text files.
-
-These linters can be configured within the `pyproject.toml` file, as shown below:
-
-```toml
-[tool.ruff]
-line-length = 122
-select = ["E", "W", "F", "Q", "W", "S", "UP", "I", "PD", "SIM", "PLC", "PLE", "PLR", "PLW"]
-ignore = ["S105", "S106", "S107", "PLR0913", "S310", "S301"]
-exclude = ["conftest.py"]
-
-[tool.ruff.isort]
-combine-as-imports = true
-force-wrap-aliases = true
-
-[tool.isort]
-profile = "black"
-line_length = 122
-skip_gitignore = true
-combine_as_imports = true
-
-[tool.codespell]
-ignore-words-list = 'te,hsi'
-skip = '*.json,./.git,pyproject.toml,uv.lock,examples'
-
-[tool.ty]
-# See https://docs.astral.sh/ty/ for configuration options
+1. Mirror the folders: `model/<topic>/x.py` is tested in `tests/<topic>/test_x.py`.
+2. Use small inputs, with a zero or a missing value where it matters.
+3. Work out one value by hand and assert it.
+4. Record the full result with the `recorder` fixture.
+5. When a recorded test fails, report the old and new value and why.
+   Never rewrite a recording to make a test pass.
+6. Run the changed test file, then the whole suite.
 ```
 
-The `.pre-commit-config.yaml` file configures which linters should be run automatically before code is committed. Running `pre-commit install` sets up Git hooks based on this file.
+Each step names a place and a check, so the agent cannot stop after writing the function. The last step matters most, because an agent told to make tests pass will edit the tests if that is the quickest way. Good candidates are the tasks you explain more than once. To write one, do the task with the agent, correct it until it is right and ask the agent to write down what it did.
 
-{: .notice--info}
-I recommend downloading [this .pre-commit-config.yaml file](https://github.com/JerBouma/FinanceToolkit/blob/main/.pre-commit-config.yaml){: target="_blank"} as a starting template for your projects. Feel free to modify it, but it provides a solid foundation using common linters.
+## Hooks
 
-With the hooks installed, these checks will run automatically on each `git commit`. For example, the output during a commit might look like this:
+The other blocks are advice. A hook is enforced:
 
-```shell
-(base) FinanceToolkit % git commit -m "v1.5.0 Release featuring Threading"
-check for merge conflicts................................................Passed
-detect private key.......................................................Passed
-black....................................................................Failed
-- hook id: black
-- files were modified by this hook
+{% include mf-split.html ltitle="Hook" lsub="The tool runs it, every time" licon="shield-halved" logic="Blocks pip install, so packages go through uv|Blocks edits to .env|Blocks pushes to the main branch|Formats and lints after every edit" rtitle="Instruction, rule or skill" rsub="The agent follows it most of the time" ricon="book" agent="Which definition of profitability to use|How quarterly and annual figures combine|How to add a factor to the score|When a new package is justified" %}
 
-reformatted financetoolkit/fundamentals_model.py
+A hook is a command the tool runs by itself at a fixed moment, whether or not the agent remembers. It is also a script that runs with your permissions, so read every hook before you add it and keep each one small. In Claude Code, hooks are set in `.claude/settings.json`. This one runs a script before every shell command:
 
-All done! ✨ 🍰 ✨
-1 file reformatted, 1 file left unchanged.
-
-ruff.....................................................................Failed
-- hook id: ruff
-- exit code: 1
-
-financetoolkit/helpers.py:75:33: PLR2004 Magic value used in comparison.
-Found 1 error.
-
-codespell................................................................Passed
-ty.......................................................................Passed
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-pip.sh" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
-This output shows which linters passed and failed based on the files staged for the commit. In this example, Black failed because it needed to reformat a file, and Ruff failed because it detected a 'magic value' (a hardcoded number without clear meaning). There are several ways to address these failures:
+The script reads the command from standard input. Exit code 2 blocks it and sends the message back to the agent, which then tries `uv add` instead. It is `.claude/hooks/block-pip.sh`, it uses Python to read that input and it has to be executable (`chmod +x`):
 
-1.  **Refactor:** Introduce a named constant for the magic value. This is generally the preferred approach as it improves code readability.
-2.  **Suppress:** Add a `# noqa` comment to the specific line causing the issue. This is suitable if the code is already self-explanatory despite the linter warning (e.g., `if len(df.columns) == 1: # noqa`).
-3.  **Configure:** Add an exception rule in the `pyproject.toml` or `.pre-commit-config.yaml` file to ignore this specific error type project-wide. This is generally discouraged as it hides potential issues, but might be acceptable in specific circumstances.
-
-After resolving the issues (e.g., by letting Black reformat and refactoring the magic value, then staging the changes again), the commit can proceed. The benefit of pre-commit hooks is that code quality checks run automatically *before* the commit is finalized. They apply to every line regardless of who wrote it, which makes them a useful first check on code generated by an AI assistant as well.
-
-```shell
-(base) FinanceToolkit % git commit -m "v1.5.0 Release featuring Threading"
-check for merge conflicts................................................Passed
-detect private key.......................................................Passed
-black....................................................................Passed
-ruff.....................................................................Passed
-codespell................................................................Passed
-ty.......................................................................Passed
-[main eb9140d] v1.5.0 Release featuring Threading
- 5 files changed, 683 insertions(+), 729 deletions(-)
+```bash
+#!/bin/bash
+COMMAND=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["tool_input"]["command"])') || exit 2
+if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])pip3?[[:space:]]+install'; then
+  echo "Blocked: use 'uv add <package>' instead of pip install." >&2
+  exit 2
+fi
+exit 0
 ```
 
-### Creating a Git Workflow
+A check like this stops the obvious cases and is no security boundary. A `PostToolUse` hook works the same way and can format and lint each Python file after an edit, for which {% include tip.html t="ruff" %} does both. A hook that blocks too much pushes the agent into workarounds, so start with one practice you have seen broken.
 
-When working with code, you should follow a Git workflow that separates development from production environments. This matters even more with an assistant: let it work on a separate branch, review its changes as a pull request, and only then merge them into the code you rely on. The complexity of the workflow can depend on whether you are working alone or in a team; avoid unnecessary complexity. For example, requiring self-approval of Pull Requests (PRs) from a feature branch is unnecessary if you are the sole developer.
+## MCP Servers
 
-{: .notice--info}
-I recommend using Git even for private projects. Platforms like GitHub offer private repositories for this purpose. The main benefit of Git is version control: you can easily track changes, revert to previous states if mistakes are made, and manage different versions or features concurrently.
+An agent knows what its model was trained on, which is neither your data nor today's. An MCP server gives it a tool to call, so it gets the figure where it would otherwise recall it. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) gives an agent the same 1400+ calculations as the Python package.
 
-A common approach, especially for solo developers, involves at least these branches:
+Connecting one takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
 
--   **main**: This branch represents the stable, production-ready code. Direct pushes to `main` should be avoided; changes should be merged from a development branch.
--   **develop**: This branch contains the latest development changes, potentially unstable but integrating new features. If working alone, you might push directly here. In a team, changes are typically merged from feature branches.
-
-This leads to a workflow visualized as follows:
-
-<div class="mermaid">
-gitGraph LR:
-    commit tag:"v1.0.0"
-    branch develop
-    commit
-    commit
-    commit
-    checkout main
-    merge develop tag:"v1.1.0"
-    checkout develop
-    commit
-    commit
-    checkout main
-    merge develop tag:"v1.1.1"
-    checkout develop
-    commit
-    commit
-    commit
-    commit
-    checkout main
-    merge develop tag:"v1.2.0"
-</div>
-
-When working in a team, you need a more structured workflow with code reviews and testing before merging into the `develop` branch. This prevents issues in one feature branch from affecting others. Additional branches often used in team workflows include:
-
--   **feature/***: These branches are created for specific new features or tasks. Work is done here, and changes are merged into `develop` (usually via Pull Requests). Feature branches are typically deleted after merging. The graph below simplifies this by showing a single 'feature' branch, but many exist in practice.
--   **hotfix/***: These branches are used to address critical bugs found in the production (`main`) branch that require immediate fixes. They branch off `main` and are merged back into both `main` and `develop`.
-
-This team workflow can be visualized as:
-
-<div class="mermaid">
-gitGraph LR:
-    commit tag:"v1.0.0"
-    branch feature
-    commit
-    commit
-    branch develop
-    commit
-    checkout feature
-    commit
-    commit
-    checkout develop
-    merge feature
-    checkout main
-    merge develop tag:"v1.1.0"
-    branch hotfix
-    commit
-    checkout main
-    merge hotfix tag:"v1.1.1"
-    checkout feature
-    commit
-    checkout develop
-    merge feature
-    checkout main
-    merge develop tag:"v1.2.0"
-</div>
-
-This is one common way to structure Git workflows; many variations exist (e.g., Gitflow, GitHub Flow). What matters is that the workflow suits your project and team and clearly separates production code from ongoing development.
-
-### Adding Git Exceptions
-
-The `.gitignore` file specifies intentionally untracked files that Git should ignore. This is useful for excluding generated files (like compiled code), local configuration (IDE settings), sensitive data, or temporary files (like Jupyter Notebook checkpoints). This file is essential when using version control. If you aren't using Git yet, consider adopting it for its change tracking and versioning.
-
-An example `.gitignore` file might look like this:
-
-```shell
-# FinanceToolkit Specific
-*.ipynb
-!examples/*.ipynb
-
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-.DS_Store
-.ipynb_checkpoints/
-.DS_Store
-
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
+```bash
+claude mcp add --transport http --scope project finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
 ```
 
-### Instructions for AI Assistants
+It ends up in `.mcp.json` at the root of the project, which you can also write by hand:
 
-If you work with an AI assistant that edits your project directly, such as Claude Code, GitHub Copilot or Cursor, it helps to write down how the project works in a file at the root of the repository. Common names are `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md`, depending on the tool. The assistant reads this file before it starts, the same way a new colleague would read the README.
+```json
+{
+  "mcpServers": {
+    "finance-toolkit": {
+      "type": "http",
+      "url": "https://financetoolkit.jeroenbouma.com/mcp"
+    }
+  }
+}
+```
 
-Keep it short and specific. For a financial model it could cover:
+A server does not have to run on your machine, and you do not even need a project to use one. The Finance Toolkit is hosted and listed in Claude's connector directory, where connecting it is a click:
 
-- **The structure:** where models, views, controllers and helpers live, and that every function gets a matching test.
-- **The conventions:** PEP 8, type hints, Google-style docstrings, and the linters that must pass before a commit.
-- **The workflow:** which commands install the project (`uv sync`) and run the tests (`pytest tests`), and that recorded test output is never rewritten without a review.
-- **The domain rules:** for example, that ratios are calculated from the reported statements, that percentages are stored as fractions, or which data sources may be used.
+<a class="mf-host" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener"><i class="fas fa-plug" aria-hidden="true"></i><span><strong>Finance Toolkit on Claude</strong>1400+ financial metrics in an ordinary chat</span><em>Connect <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></em></a>
 
-Writing this file is also a good test of your own understanding: if you can't describe your project's structure in a few lines, it is probably not clear enough yet. [Working with AI](/modelling/working-with-ai) covers these files in depth, together with rules, Skills, hooks and MCP servers.
+It is one of many. There are hosted servers for documents, databases, project tools and market data, and when the one you need does not exist you can turn your own Python package into a server, which is how the Finance Toolkit became one. An analyst who has never opened a terminal can then use the same tested calculations as the model does.
 
-Once these setup steps are complete, it's time to focus on structuring your model's code. Visit [Structure your Model](/modelling/structure-your-model) to continue!
+Keys never go in this file, because it is committed with the project. Where a server needs one, the tool asks you to sign in or reads it from an environment variable. Only connect servers you trust, and be careful with servers that can change data as well as read it, because an agent that can write to a data source can also write the wrong figure into it.
 
-[Structure your Model](/modelling/structure-your-model){: .btn .btn--info .btn--large .align-center}
+After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter puts the project to work on [three agentic financial models](/modelling/agentic-financial-models).
+
+{% include tips-script.html %}

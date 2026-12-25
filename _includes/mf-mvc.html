@@ -1,0 +1,43 @@
+{%- comment -%}
+One request through a topic folder, step by step: which file works and what the table gains.
+The three companies are made up. return on equity = profit / equity, score = ROE - 0.2 x debt to equity.
+{%- endcomment -%}
+<div class="mf-walk">
+  <input type="radio" name="mf-walk" id="mf-walk-1" checked>
+  <input type="radio" name="mf-walk" id="mf-walk-2">
+  <input type="radio" name="mf-walk" id="mf-walk-3">
+  <input type="radio" name="mf-walk" id="mf-walk-4">
+  <input type="radio" name="mf-walk" id="mf-walk-5">
+  <div class="mf-walk__files"><p><i class="fas fa-folder-open" aria-hidden="true"></i> score/</p><label for="mf-walk-1" class="is-c"><b>1</b><code>score_controller.py</code></label><label for="mf-walk-2" class="is-m"><b>2</b><code>profitability_model.py</code></label><label for="mf-walk-3" class="is-m"><b>3</b><code>solvency_model.py</code></label><label for="mf-walk-4" class="is-m"><b>4</b><code>score_model.py</code></label><label for="mf-walk-5" class="is-v"><b>5</b><code>score_view.py</code></label><span><code>helpers.py</code> turns 0.12 into 12%</span></div>
+  <div class="mf-walk__pane mf-walk__pane--1 is-c">
+    <p class="mf-walk__q">The fund asks which companies to hold more of</p>
+    <table><thead><tr><th scope="col">Company</th><th scope="col">Profit</th><th scope="col">Equity</th><th scope="col">Debt</th></tr></thead><tbody><tr><td>A</td><td>12</td><td>100</td><td>40</td></tr><tr><td>B</td><td>30</td><td>100</td><td>150</td></tr><tr><td>C</td><td>5</td><td>100</td><td>10</td></tr></tbody></table>
+    <p class="mf-walk__why">The controller manages the topic. It fetches the statements and calls the others in turn, and it calculates nothing itself.</p>
+    <label for="mf-walk-2">Next step →</label>
+  </div>
+  <div class="mf-walk__pane mf-walk__pane--2 is-m">
+    <p class="mf-walk__q">How much does each company earn on its equity?</p>
+    <table><thead><tr><th scope="col">Company</th><th scope="col">Profit</th><th scope="col">Equity</th><th scope="col">Debt</th><th scope="col">Return on equity</th></tr></thead><tbody><tr><td>A</td><td>12</td><td>100</td><td>40</td><td class="is-new">12%</td></tr><tr><td>B</td><td>30</td><td>100</td><td>150</td><td class="is-new">30%</td></tr><tr><td>C</td><td>5</td><td>100</td><td>10</td><td class="is-new">5%</td></tr></tbody></table>
+    <p class="mf-walk__why">A model is a plain calculation. It gets numbers and returns numbers, and does not know which company or which data provider they came from.</p>
+    <label for="mf-walk-3">Next step →</label>
+  </div>
+  <div class="mf-walk__pane mf-walk__pane--3 is-m">
+    <p class="mf-walk__q">How much debt does each company carry?</p>
+    <table><thead><tr><th scope="col">Company</th><th scope="col">Profit</th><th scope="col">Equity</th><th scope="col">Debt</th><th scope="col">Return on equity</th><th scope="col">Debt to equity</th></tr></thead><tbody><tr><td>A</td><td>12</td><td>100</td><td>40</td><td>12%</td><td class="is-new">0.4</td></tr><tr><td>B</td><td>30</td><td>100</td><td>150</td><td>30%</td><td class="is-new">1.5</td></tr><tr><td>C</td><td>5</td><td>100</td><td>10</td><td>5%</td><td class="is-new">0.1</td></tr></tbody></table>
+    <p class="mf-walk__why">A second model covers a second subject. You can test each one on its own, with figures you worked out by hand.</p>
+    <label for="mf-walk-4">Next step →</label>
+  </div>
+  <div class="mf-walk__pane mf-walk__pane--4 is-m">
+    <p class="mf-walk__q">Profit counts for you, debt against you</p>
+    <table><thead><tr><th scope="col">Company</th><th scope="col">Profit</th><th scope="col">Equity</th><th scope="col">Debt</th><th scope="col">Return on equity</th><th scope="col">Debt to equity</th><th scope="col">Score</th></tr></thead><tbody><tr><td>A</td><td>12</td><td>100</td><td>40</td><td>12%</td><td>0.4</td><td class="is-new">4</td></tr><tr><td>B</td><td>30</td><td>100</td><td>150</td><td>30%</td><td>1.5</td><td class="is-new">0</td></tr><tr><td>C</td><td>5</td><td>100</td><td>10</td><td>5%</td><td>0.1</td><td class="is-new">3</td></tr></tbody></table>
+    <p class="mf-walk__why">The rule of the fund lives in one place: here, return on equity minus 0.2 times debt to equity. Change the weight and nothing else has to move.</p>
+    <label for="mf-walk-5">Next step →</label>
+  </div>
+  <div class="mf-walk__pane mf-walk__pane--5 is-v">
+    <p class="mf-walk__q">Show the portfolio manager the ranking</p>
+    <ul class="mf-walk__bars"><li><b>A</b><span style="--w:100%"></span><em>4</em></li><li><b>C</b><span style="--w:75%"></span><em>3</em></li><li><b>B</b><span style="--w:2%"></span><em>0</em></li></ul>
+    <p class="mf-walk__out">The fund buys more of A and less of B. B earns the most and still ends last, because of its debt.</p>
+    <p class="mf-walk__why">A view draws and never calculates or calls the controller. You only need one when a table is not enough.</p>
+    <label for="mf-walk-1">Start again ↻</label>
+  </div>
+</div>

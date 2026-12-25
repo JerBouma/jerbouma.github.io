@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "finance-toolkit": {
+      "type": "http",
+      "url": "https://financetoolkit.jeroenbouma.com/mcp"
+    }
+  }
+}

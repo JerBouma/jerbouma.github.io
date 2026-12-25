@@ -1,111 +1,58 @@
 ---
 title: Getting Started with Python
-seo_title: Getting Started with Python for Finance
-excerpt: "Where to start with Python for finance: nailing down the basics so you understand how code works, and then handing more of the work to an AI assistant."
-description: "Getting started with Python for finance: the basics on Kaggle, your first financial models and managing projects with Git and a code editor."
+seo_title: "Python for Financial Modeling: Get Started"
+excerpt: "What agentic development is, why writing every line by hand no longer works for financial models, and what you need to start with Python and an AI agent."
+description: "Python for financial modeling with AI agents: what agentic development is, where an agent helps, when plain code should decide and what you need to start."
 permalink: /modelling/getting-started
+guide_published: 2023-11-30
 classes: wide-sidebar
 author_profile: false
 sidebar:
   nav: "modelling"
 ---
 
-If you are new to Python or want to get started, this page is for you. In the end, an AI assistant will write most of your code. But before you let it take over, it pays to nail down the basics yourself: how Python works, how data flows through Pandas and NumPy, and why code is written the way it is. Today's models are very capable and you can trust a lot of what they produce. Understanding the basics is what lets you follow the choices they make, steer them when you want something different and explain why your model gives the number it gives.
+More and more financial models in Python are built with an {% include tip.html t="agent" label="AI agent" %}, and that changes what you need to learn. The short version: the agent writes most of the code, you decide what it should do and check what it did, and anything with one right answer stays in plain code.
 
-This page assumes you have little prior knowledge of Python or need a refresher. Once you get the hang of it, the other pages explain how to structure, test and maintain a model, and how to work with an assistant through each of those steps.
+## What the Agent Does
 
-## Learning the Basics
+In agentic development the agent does the hands-on work. It is an {% include tip.html t="llm" %} in a loop with access to your files and a terminal, so it carries on until the task is done, where an autocomplete suggestion only finishes the line you are typing:
 
-Start with the fundamentals, and do these yourself rather than with an assistant: the point is to understand how code works, not just to get it working. If you are completely new to Python or need a refresher, I recommend going through:
+{% include mf-flow.html nodes="you~user~You describe~The task|agent~robot~It reads~Your project|agent~code~It changes~Files|logic~gauge-high~It runs~Tests and checks|you~magnifying-glass~You review~The diff" legend="you~You|agent~AI agent|logic~Plain code" %}
 
-- [Intro to Programming Course](https://www.kaggle.com/learn/intro-to-programming){: target="_blank"} to understand the basics of programming.
-- [Python Course](https://www.kaggle.com/learn/python){: target="_blank"}, which is a concise course for Python.
-- [Pandas Course](https://www.kaggle.com/learn/pandas){: target="_blank"} to understand Pandas, as it is fundamental to Python use in many industries.
-- (Optional) [Machine Learning Course](https://www.kaggle.com/learn/intro-to-machine-learning){: target="_blank"}, but only if you plan on using Machine Learning in your projects.
+If a test fails, the agent reads the error and tries again before you see the result. For financial modelling this moves your time away from typing and looking up syntax, towards deciding what the model should do. I don't think writing every line of a model yourself is a realistic way to work anymore: a model rests on a long tail of libraries, data providers and conventions, and all of it has to be tested, documented and kept up to date.
 
-I recommend Kaggle because it is an entirely free platform (no annoying paywalls). Familiarizing yourself with Kaggle can be a great way to start your own projects, as it offers plenty of datasets to experiment with.
+How does this differ from {% include tip.html t="vibecoding" label="vibe coding" %}? The agent is the same and the rules you work by differ:
 
-{: .notice--info}
-Once you have finished these courses, the most important advice I can offer is: **don't enroll in a "Python Certification" or read books solely about "How to Program in Python"**. What you need is the ability to turn a financial problem into a working model and to understand why it works. You learn that by building real projects, not from courses about syntax. Exceptions include higher-level content such as model architecture.
+{% include mf-split.html ltitle="Agentic development" lsub="The model has to be right next year too" licon="shield-halved" logic="You keep the architecture|You read every change as a diff|Tests and linters check the result" rtitle="Vibe coding" rsub="Fine for a throwaway script" ricon="clock" rtone="you" agent="Whatever runs is accepted|The code often goes unread|Nobody writes a test" %}
 
-I recommend starting with a project that interests you. All the projects listed below originated from a personal need and taught me a lot, especially through building them in the open and receiving feedback from others.
+A model builder looks for what is going on in the data, predicts what comes next and prototypes a solution. An agent does all three faster than you can, so your job moves to asking the right statistical question and judging the answer. For the share-picking model it can show which drivers seem to matter for returns in a model you can interpret, propose cases to test with a more flexible one and produce a first version of the calculation in minutes. Whether a driver that matters in the data is one the fund can explain to its clients stays your call.
 
-<div class="row">
-<div markdown="1" class="thirty-three-column mobile-max-column-width">
+A demo that works does not mean the model should be built. It has to pass five gates, each with its own owner:
 
-<a href="/projects/financetoolkit"><img src="/assets/images/projects/financetoolkit-banner.webp" alt="Finance Toolkit project banner" width="400"></a>
+{% include mf-gates.html items="Data~Data owner~Is the data there, clean and allowed to be used?|Technical~Engineering~Can the model be built and run reliably?|Operational~The team~Does it fit how the team works?|Regulatory~Compliance~Is it allowed, and can it be explained?|Strategic~Management~Does it serve what the firm wants to be good at?" %}
 
-With the **Finance Toolkit**, I wanted to see if I could improve my fundamental analysis using Python while also getting familiar with NumPy and Pandas.
+For the share-picking model the first gate alone can stop the project, if the fund has no licence for the fundamentals it wants to score.
 
-</div>
+## AI or Logic
 
-<div markdown="1" class="thirty-three-column mobile-max-column-width">
+Before choosing any tooling, decide what the agent should do at all.
 
-<a href="/projects/financedatabase"><img src="/assets/images/projects/financedatabase-banner.webp" alt="Finance Database project banner" width="400"></a>
+Ask a language model the same question about a share twice and you can get two different numbers. In December 2026 I asked Claude Sonnet 5.5 questions about funds and shares, 20 times each. Pick one and look at how the answers move from one try to the next:
 
-With the **Finance Database**, I aimed to create a database to find products compatible with the Finance Toolkit functions.
+{% include mf-runs.html %}
 
-</div>
+**Nothing about the prompt changed between tries, and the answer did.** A language model recalls where it should calculate, and nothing in a single answer tells you that the next one will differ. A share's profitability quoted from memory would look plausible, and a backtest built on such figures would look fine until someone ran it again.
 
-<div markdown="1" class="thirty-three-column mobile-max-column-width" style="padding-right:0px">
+A function returns the same output for the same input every time, and an agent works with probabilities. So **anything that can be solved with logic should be**, and one question sorts most tasks:
 
-<a href="https://github.com/JerBouma/PersonalFinance" target="_blank" rel="noopener"><img src="/assets/images/projects/personalfinance-banner.webp" alt="Personal Finance project banner" width="400"></a>
+{% include mf-tree.html question="Can you write a test for it?" yes_title="Plain code" yes_items="Keep the shares that pass a liquidity filter|Compute the profitability ratio|Check that the weights add up to one|Apply the position limit" no_title="The agent" no_items="Read the annual report of a company that changed its accounting|Decide which measure fits the question|Explain why a score moved|Draft the commentary on this month's ranking" %}
 
-With **Personal Finance**, I wanted to understand my spending habits and determine how much money would be left at the end of the month for investing. This also allowed me to experiment with Excel and Power BI integrations.
+The plain code side of that question is not something you have to write from nothing. In finance much of it exists already, and most questions need two things: which companies, and which numbers. I built two open-source projects for those. The {% include tip.html t="finance-database" %} finds the companies and the {% include tip.html t="finance-toolkit" %} calculates the metrics, both with logic that gives the same answer every time. The agent's side stays what it was: understanding your question, choosing what to call and explaining the result.
 
+The two sides then meet in a single question. Ask to compare the large Dutch banks and it runs like this:
 
-</div>
-</div>
+{% include mf-flow.html nodes="you~user~You ask~Compare the large Dutch banks|agent~robot~Agent chooses~Which tools, which measures|data~database~Screen~Finds the banks|logic~calculator~Calculate~Calculates the ratios|agent~robot~Agent explains~What the numbers mean" legend="you~You|agent~AI agent|data~Finance Database|logic~Finance Toolkit" %}
 
-## Installing and Working with Python
+When the agent writes code, tests and your review check it. When it runs the analysis, the numbers come from the tools. Before building any of this, check that the model is worth it, which [Is a Model Worth Building?](/modelling/agentic-financial-models#is-a-model-worth-building) works through.
 
-Today, most Python is written in a code editor with an AI assistant built in, and that is the setup I recommend starting with as well. The most common choice is **Visual Studio Code** with **GitHub Copilot** and/or **Claude Code**:
-
-1. **Install Python.** Download the latest version from [python.org](https://www.python.org/downloads/){: target="_blank"}, or install [uv](https://docs.astral.sh/uv/){: target="_blank"}, which manages Python versions and packages for you and is used throughout this guide.
-2. **Install [Visual Studio Code](https://code.visualstudio.com/){: target="_blank"}** and add the **Python** and **Jupyter** extensions from the Extensions view.
-3. **Add an AI assistant.** Sign in to [GitHub Copilot](https://code.visualstudio.com/docs/copilot/setup){: target="_blank"}, which is built into VS Code and has a free tier, and/or install the [Claude Code](https://docs.anthropic.com/en/docs/claude-code/ide-integrations){: target="_blank"} extension. Both can explain code, answer questions about your project and, in agent mode, create and edit files and run commands for you.
-4. **Open a folder and start.** Create a folder for your first project, open it in VS Code and create a file ending in `.ipynb` to start a notebook.
-
-![VS Code with GitHub Copilot in agent mode, editing files and running tests](/assets/images/modelling/getting-started-with-python/vscode-copilot-agent.webp)
-<p class="image-credit">VS Code with GitHub Copilot in agent mode. Image: <a href="https://code.visualstudio.com/docs/copilot/overview" target="_blank">Visual Studio Code documentation</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank">CC BY 3.0</a>.</p>
-
-### Jupyter Notebooks as your Playground
-
-While you learn the basics, a Jupyter Notebook is the best place to work. It runs code in small blocks (cells) and shows the result of each step immediately, so you can experiment with a dataset, try a calculation and see what happens. Notebooks run directly inside VS Code, so you don't need anything else. Write your first analyses here yourself, cell by cell, until reading and writing Pandas feels natural. See an example of how such a Notebook could look below.
-
-![Jupyter Notebook](/assets/images/modelling/getting-started-with-python/notebook.png)
-
-One of my first projects was simply a collection of Jupyter Notebooks (see [AlgorithmicTrading](https://github.com/JerBouma/AlgorithmicTrading){: target="_blank"}). This was a university project where we used Python for Pairs Trading. It's by no means perfect, but it demonstrates how far you can get with notebooks alone. Once your analyses grow into something you want to reuse, you move them into `.py` files and a proper project, which is what the next pages are about.
-
-Some tips to focus on while learning:
-
-- **Stick to foundational packages like NumPy, Pandas, and SciPy.** These are used in almost every financial model. Hold off on Machine Learning packages like Scikit-learn until you have a solid grasp of the basics. Knowing these few packages well means you can follow almost any financial model, including the ones an assistant builds for you later.
-- **Acquire (financial) datasets to experiment with**. Visit [Kaggle](https://www.kaggle.com/learn/python){: target="_blank"} or use the [Finance Toolkit](/projects/financetoolkit). Install it via `pip install financetoolkit` (or `uv add financetoolkit`), or run `%pip install financetoolkit` in a notebook cell. The [Finance Toolkit examples](/projects/financetoolkit) should help you get started. Since they rely on NumPy, Pandas, and SciPy, you should be able to work with the data quickly.
-- **Look up anything you don't understand.** Someone has likely run into the same problem before, and the documentation of packages like Pandas is excellent.
-- **Don't worry about dependency management, linters, pytest, styling, etc., initially.** Until you have a solid understanding of the basics, these tools will likely only confuse you. You will need them later to build models that last, but while you are still learning they only complicate things.
-
-Looking for project ideas? An AI assistant can suggest plenty. Don't be discouraged if your idea has already been implemented. For example, while multiple applications similar to my Personal Finance tracker exist, I designed mine to provide the specific insights I needed.
-
-### From the Basics to an AI Assistant
-
-While you learn the basics, use an AI assistant as a tutor: ask it to explain an error, a Pandas function or why one approach is faster than another. Once the basics are in place, hand it more and more of the actual work. A good way to make that step:
-
-1. **Describe the analysis, not the code.** "Calculate the 30-day rolling volatility of Apple and Microsoft and plot both" is a better request than asking for specific functions. Be clear about the finance: which prices, which period, annualized or not.
-2. **Follow the choices it makes.** Read through what it built and ask why it chose a certain approach, for example a simple versus a logarithmic return, or how it handled missing days. The code itself will usually be right; the choices are where your own view matters.
-3. **Change something and predict the outcome.** Change the window, a ticker or the period, predict what will happen and check. It's the fastest way to understand code you didn't type.
-4. **Gradually give it more.** Start with single analyses, then whole notebooks, and eventually let it build complete models, as described in the rest of this guide.
-
-{: .notice--info}
-**Why understanding still matters**<br>An assistant can write a correct gross margin function in seconds. Whether it should use revenue or net sales, how missing quarters are treated and where the function belongs in your model are choices, and you want to understand and agree with them. That is what the rest of this guide is about.
-
-## The Next Steps
-
-Once you have the basics down, move from notebooks to real projects:
-
-1. **Move from notebooks to `.py` files.** Real models consist of multiple files that interact with each other, the way packages like Pandas and NumPy are built. You already have the editor for it; the next pages explain how to organize those files. Your assistant becomes far more capable once your project has a clear structure, and from here on it does more and more of the hands-on work.
-2. **Create a public or private project on a platform like [GitHub](https://github.com/){: target="_blank"}.** GitHub is a platform where over 100 million developers collaborate on open-source projects and manage Git repositories (e.g., my own [Finance Toolkit](https://github.com/JerBouma/FinanceToolkit){: target="_blank"}). Platforms often used within companies include Azure DevOps or BitBucket, which share similar functionality. See [GitHub's own guide](https://docs.github.com/en/get-started/using-github/hello-world){: target="_blank"}.
-3. **Download [Git](https://git-scm.com/){: target="_blank"} to version control your project.** Using commands like `git add`, `git commit -m "Initial commit"`, and `git push`, you can create a version history. Your assistant will usually run these commands for you, but understand what they do: every commit is a checkpoint you can return to, which is exactly what you want when an assistant changes many files at once. The pages that follow assume you have Git set up.
-
-Once you have completed these steps, it's time to start setting up your project. Visit [Setting up your Project](/modelling/setting-up-your-project) to continue!
-
-[Setting up your Project](/modelling/setting-up-your-project){: .btn .btn--info .btn--large .align-center}
+{% include tips-script.html %}

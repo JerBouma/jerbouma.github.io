@@ -1,0 +1,19 @@
+name: Run the model
+on:
+  schedule:
+    - cron: "0 6 * * 1-5" # weekdays, 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run python run.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ github.run_id }}
+          path: results/

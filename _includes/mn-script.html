@@ -1,0 +1,29 @@
+<script>
+(function () {
+  var nav = document.querySelector(".mn"), fold = nav && nav.querySelector(".mn__fold");
+  if (!nav) return;
+  var small = window.matchMedia("(max-width: 767px)");
+  // closed on small screens (the bar shows where you are), open beside the text on wide ones
+  function sync() { fold.open = !small.matches; }
+  sync(); small.addEventListener("change", sync);
+  // Escape closes the chapter list on small screens
+  fold.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && small.matches && fold.open) { fold.open = false; fold.querySelector("summary").focus(); }
+  });
+  // the bar sticks right under the masthead, whatever its height is
+  var head = document.querySelector(".masthead");
+  if (head) document.documentElement.style.setProperty("--mn-top", head.offsetHeight + "px");
+  // the sections of the open chapter: close the list on a tap, and light up the one being read
+  var links = [].slice.call(nav.querySelectorAll(".is-current .mn__heads a")), bar = nav.querySelector(".mn__progress i");
+  var heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  links.forEach(function (a) { a.addEventListener("click", function () { if (small.matches) fold.open = false; }); });
+  function mark() {
+    var on = -1;
+    heads.forEach(function (h, i) { if (h && h.offsetParent && h.getBoundingClientRect().top < 160) on = i; });
+    links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+    var root = document.documentElement, room = root.scrollHeight - window.innerHeight;
+    bar.style.width = (room > 0 ? Math.min(100, window.scrollY / room * 100) : 0) + "%";
+  }
+  mark(); window.addEventListener("scroll", mark, { passive: true });
+})();
+</script>

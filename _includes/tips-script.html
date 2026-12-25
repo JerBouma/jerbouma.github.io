@@ -1,0 +1,28 @@
+<script>
+(function () {
+  function place(tip) {
+    var box = tip.querySelector('.mf-tip__box');
+    if (!box) return;
+    box.style.setProperty('--tip-shift', '0px');
+    var r = box.getBoundingClientRect();
+    var pad = 10;
+    var shift = Math.max(pad - r.left, 0) - Math.max(r.right - (window.innerWidth - pad), 0);
+    box.style.setProperty('--tip-shift', shift + 'px');
+    box.style.setProperty('--tip-arrow', (0 - shift) + 'px');
+    var room = Math.ceil(Math.max(0, Math.min(1, (r.height + 70 - tip.getBoundingClientRect().top) / 1000)));
+    tip.classList.toggle('mf-tip--below', room === 1);
+  }
+  document.querySelectorAll('.mf-tip').forEach(function (tip, i) {
+    var box = tip.querySelector('.mf-tip__box');
+    if (box) { box.id = 'mf-tip-' + i; tip.setAttribute('aria-describedby', box.id); }
+    ['mouseenter', 'focusin'].forEach(function (name) {
+      tip.addEventListener(name, function () { tip.classList.remove('mf-tip--shut'); place(tip); });
+    });
+  });
+  // Escape closes an open term, also one opened by the pointer, and focus stays where it is
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.mf-tip').forEach(function (tip) { tip.classList.add('mf-tip--shut'); });
+  });
+})();
+</script>

@@ -1,17 +1,18 @@
-# Financial Modelling Agent Kit
+# Financial Model Skeleton
 
-Instructions, rules and skills that teach any AI coding agent how to build financial models the
-way the [Financial Modelling with Python](https://www.jeroenbouma.com/modelling/introduction)
-guide describes: a Model-View-Controller structure, transparent calculations, recorded tests and
-no silent financial choices.
+An empty project for a financial model: folders, tests, instructions, rules, skills and hooks,
+so an AI coding agent builds on them instead of inventing them again. It follows the [Financial Modelling with Python](https://www.jeroenbouma.com/modelling/introduction)
+guide.
 
-## Installation
+## Getting started
 
-1. Copy everything in this folder, including the hidden folders (`.claude`, `.cursor`,
-   `.github`), into the root of your repository. If a file already exists, merge the content.
-2. Open `AGENTS.md` and replace every `<placeholder>` with your own project's details. Delete
-   what does not apply and add your own domain rules.
-3. Remove the files for tools you don't use (see the table below). Keep `AGENTS.md`.
+1. Unzip into an empty folder, run `git init` and then `uv sync`.
+2. Run `uv run pytest`. The example topic comes with its tests, and they all pass.
+3. Open `AGENTS.md` and replace every `<placeholder>` with your own project's details.
+4. Ask your agent for the first calculation of your model.
+
+Adding it to an existing project instead? Copy the hidden folders and `AGENTS.md`, and merge
+files that already exist.
 
 ## What is in it
 
@@ -28,13 +29,17 @@ of rules.
 | `.cursor/rules/project.mdc` | Cursor, always on |
 | `.cursor/rules/model-layer.mdc` | Cursor, for `*_model.py` files only |
 | `.claude/skills/*/SKILL.md` | Agent Skills: loaded automatically by tools that support them (such as Claude Code and GitHub Copilot); `AGENTS.md` tells other agents where to find them |
-| `.claude/settings.json` | Claude Code hook that formats and lints every edited file |
+| `.claude/rules/model-layer.md` | Claude Code, for `*_model.py` files only |
+| `.claude/settings.json`, `.claude/hooks/` | Claude Code hooks: block `pip install`, format and lint every edit |
+| `.mcp.json` | Connects the Finance Toolkit MCP server |
+| `model/`, `tests/` | One example topic with a controller, model, view and sub-folder, and the same tree in tests |
+| `run.py`, `.github/workflows/` | Runs the model on a schedule, and checks every pull request for secrets, lint, format, types, tests and vulnerable packages |
 
 ## Skills
 
 | Skill | What it does |
 |:--|:--|
-| `add-financial-metric` | Adds a ratio, indicator or model: definition, model function, controller method, test and documentation |
+| `add-metric` | Adds a ratio, indicator or model: definition, model function, controller method, test and documentation |
 | `write-model-tests` | Writes tests that mirror the model and record expected outputs, verified by hand |
 | `review-model-change` | Reviews a change on formula, units, periods, missing data, hidden assumptions, structure and tests |
 | `set-up-model-project` | Sets up a new project with the structure, uv, linters, tests and these instructions |

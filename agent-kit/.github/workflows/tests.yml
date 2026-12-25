@@ -1,0 +1,25 @@
+name: Checks
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the secret scan reads the whole history
+      - name: Secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - name: Lint and security rules
+        run: uv run ruff check
+      - name: Format
+        run: uv run ruff format --check
+      - name: Types
+        run: uv run mypy
+      - name: Tests
+        run: uv run pytest -n auto --timeout=60
+      - name: Known vulnerabilities in packages
+        run: uv run pip-audit

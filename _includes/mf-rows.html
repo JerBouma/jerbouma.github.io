@@ -1,0 +1,11 @@
+{%- comment -%}
+Compact list, one line per item. items: "Name~Text~Right-hand note|..." (note optional). tone as in mf-cards.
+numbered="true" shows 1, 2, 3 before each name; check="true" shows an empty check box.
+{%- endcomment -%}
+{%- assign tone = include.tone | default: "logic" -%}
+<ul class="mf-rows mf-t-{{ tone }}{% if include.cols == "2" %} mf-rows--2{% endif %}">
+  {%- assign items = include.items | split: "|" -%}
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <li>{% if include.numbered %}<b class="mf-rows__n">{{ forloop.index }}</b>{% elsif include.check %}<b class="mf-rows__box" aria-hidden="true"></b>{% endif %}<span class="mf-rows__name">{{ f[0] }}</span><span class="mf-rows__text">{{ f[1] }}</span>{% if f[2] and f[2] != "" %}<em>{{ f[2] }}</em>{% endif %}</li>
+  {%- endfor %}
+</ul>
