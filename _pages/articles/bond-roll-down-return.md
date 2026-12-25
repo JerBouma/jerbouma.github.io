@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "On a steep yield curve a bond gains in price by getting older, with no forecast of rates. One theory says rising rates take that gain away. Sixty years of Treasury curves show which held."
 key_points:
-  - "If the yield curve stays as it is, a longer bond earns more than a one-year Treasury. From 1961 to 2025 a five-year US Treasury earned about what the curve promised, a little over 1% a year extra."
+  - "When the yield curve slopes up and stays as it is, a longer bond earns more than a one-year Treasury. From 1961 to 2025 a five-year US Treasury earned about what the curve promised, a little over 1% a year extra."
   - "Most of that extra return came in the months with the steepest curves, and German government bonds showed the same."
   - "In the 1960s and 1970s rising rates took the whole promise away, and since 1987 the edge of steep curves has been much smaller and could simply be chance."
 cover:
@@ -34,7 +34,7 @@ Does a steep curve really pay what it promises, or do rising rates take it away,
 
 ## A Steep Curve Promises a Return Without a Forecast
 
-Every return in this article is measured against a one-year Treasury, so it is the extra return of holding a longer bond. If the curve stays as it is, a bond earns that extra in two ways. The first is the carry: its own yield is higher than the one-year yield. The second is the roll-down: a year later a five-year bond has become a four-year bond, and on a rising curve a four-year bond yields less, so its price is higher. Ralph Koijen, Tobias Moskowitz, Lasse Pedersen and Evert Vrugt call the two together the carry of a bond, the return it earns when nothing in the market changes.[^carry] I call it the promise of the curve here.
+Every return in this article is measured against a one-year Treasury, so it is the extra return of holding a longer bond. On a rising curve that stays as it is, a bond earns that extra in two ways. The first is the carry: its own yield is higher than the one-year yield. The second is the roll-down: a year later a five-year bond has become a four-year bond, and on a rising curve a four-year bond yields less, so its price is higher. Ralph Koijen, Tobias Moskowitz, Lasse Pedersen and Evert Vrugt call the two together the carry of a bond, the return it earns when nothing in the market changes.[^carry] I call it the promise of the curve here.
 
 How large that promise is depends on the shape of the curve, and it can turn negative:
 
@@ -128,9 +128,9 @@ for name, curve, maturity in [
 {% endcapture %}
 {% include ft-chart.html id="rdn-fifths" src="/assets/data/article-charts.json" label="Average promised and earned return over a one-year government bond by fifth of months sorted by the promise, US five-year and ten-year Treasuries and German five-year bonds" code=code_fifths mcp="Give the 1-year, 4-year, 5-year, 9-year and 10-year zero-coupon yields of the Federal Reserve Board's US Treasury yield curve at each month end from June 1961 to December 2025, and the 1-year, 4-year and 5-year zero-coupon yields of Germany from August 1997 to December 2025." %}
 
-**In the fifth of months with the steepest curves, the five-year bond was promised about 3% a year and earned almost 5%.** In the three groups in between it earned a little over half a percent, whatever it was promised, and with the flattest curves it roughly broke even. Most of the steep months came after the Fed had cut rates in a recession, such as the early 1990s, the years after the dot-com bust and the years after 2008. Even in the steepest group about one bond in seven still lost money against the one-year Treasury, so a large promise is no protection.
+**In the fifth of months with the steepest curves, the five-year bond was promised about 3% a year and earned almost 5%.** In the other four groups it earned little or nothing extra. Most of the steep months came after the Fed had cut rates in a recession, such as the early 1990s, the years after the dot-com bust and the years after 2008. Even in the steepest group about one bond in seven still lost money against the one-year Treasury, so a large promise is no protection.
 
-The ten-year bond, from 1971, tells the same story with larger numbers, and so do German government bonds from 1997, so the pattern is not a quirk of one market.
+The ten-year bond, from 1971, tells the same story with larger numbers. German government bonds from 1997 show the pattern as well, which makes it hard to call it a quirk of one market.
 
 ## For Twenty Years, Rising Rates Took the Promise Away
 
@@ -179,13 +179,13 @@ for name, period in [("1961 to 1986", parts.loc[:"1986-12"]), ("1987 to 2024", p
 
 **From 1961 to 1980, as inflation pushed rates up, the five-year bond earned about 1.6% a year less than a one-year Treasury, although the curve had promised it a little more.** From 1981, when yields peaked, the long fall in rates added more than a point a year on top of the promise. A test that starts in the 1980s sees roll-down at its best.
 
-The edge of steep curves has shrunk as well. Fama and Bliss published their test in 1987, and before that year the months with a steeper curve than usual earned about three points a year more than the months with a flatter one. After it the gap was about one point, and measured on one purchase a year it could simply be chance.
+The edge of steep curves has shrunk as well. Fama and Bliss published their test in 1987, and before that year the months with a steeper curve than usual earned about three points a year more than the months with a flatter one. After it the gap was about one point, and the link between promise and return was weak enough that it could simply be chance.
 
 Roll-down is also often called the return for doing nothing, but a holder who really does nothing keeps the bond to maturity and earns exactly the yield it was bought at. Roll-down is collected by selling the bond after a year and buying a new one, as in this test. Next to that, the test cannot single out the roll-down itself: carry and roll-down are both large when the curve is steep, so the data cannot tell which of the two did the paying.
 
 ## What This Means for a Bond's Expected Return
 
-The textbook view holds here: a longer bond earns more than a short one on average, as a reward for the risk of rates moving, and over sixty years that reward was about what the curve promised. Carry and roll-down are a fair first estimate of what a government bond will earn above cash over the next year, and a far better one than assuming that a steep curve only means rates are about to rise. The evidence for that has been much weaker since 1987.
+The textbook view holds here: a longer bond earns more than a short one on average, as a reward for the risk of rates moving, and over sixty years that reward was about what the curve promised. Carry and roll-down are a fair first estimate of what a government bond will earn above cash over the next year, and a far better one than assuming that a steep curve only means rates are about to rise. Since 1987, though, the extra return on steep curves has been much smaller and could simply be chance.
 
 It is an estimate for the average year, though, and a poor one for any single year. In many years the moves in the curve swamped the promise, and in the 1960s and 1970s rising rates took all of it away for twenty years. I would use the carry and roll-down as the starting point of a bond return assumption, next to a separate view on how much the curve could move. That keeps the risk in view, and the promise is not counted as earned before it is. The [term premium over six decades](/articles/bond-term-premium-history) shows how long the reward for lending long can take to arrive, and the [shape of the curve](/articles/read-the-yield-curve) what else it is read for.
 
