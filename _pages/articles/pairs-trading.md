@@ -4,8 +4,8 @@ seo_title: "Pairs Trading Tested: The Distance Method, 1990 to 2025"
 date: 2035-04-03 15:00:00 +0200
 last_modified_at: 2035-04-03
 permalink: /articles/pairs-trading
-excerpt: "Buying the laggard of two S&P 500 shares that used to move together and selling the leader earned about 4.4% a year from 1990 to 2002, before costs. From 2003 to 2025 it earned about 0.9%, and a cost of 0.1% per trade takes all of that."
-description: "Pairs trading tested with the distance method of Gatev, Goetzmann and Rouwenhorst on S&P 500 members, 1990 to 2025: the profit faded after 2002 and costs take the rest."
+excerpt: "Buying the laggard of two S&P 500 shares that used to move together and selling the leader earned about 4.3% a year from 1990 to 2002, before costs. From 2003 to 2025 it earned about 0.9%, and a cost of 0.1% per trade takes all of that."
+description: "Pairs trading tested with the Gatev, Goetzmann and Rouwenhorst distance method on S&P 500 members, 1990 to 2025: the profit faded after 2002, costs took the rest."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,8 +15,8 @@ share: true
 series: ideas
 standfirst: "When two shares that moved together for a year drift apart, a pairs trader bets they will meet again. A well-known study found that this paid for forty years, so the test is what it earned after the study."
 key_points:
-  - "Trading the 20 S&P 500 pairs whose prices had stayed closest earned about 4.4% a year from 1990 to 2002 and about 0.9% from 2003 to 2025, before costs, a later return that could simply be chance."
-  - "The gap at which a pair opened narrowed from about 8% to under 6%, so a pair that came back together earned less, while one that did not still lost about 5%."
+  - "Trading the 20 S&P 500 pairs whose prices had stayed closest earned about 4.3% a year from 1990 to 2002 and about 0.9% from 2003 to 2025, before costs, a later return that could simply be chance."
+  - "The gap at which a pair opened narrowed from about 8% to under 6%, so a pair that came back together earned less, while one that did not still lost more than 4%."
   - "At a cost of 0.1% per trade the later return turns into a small loss, and pairs of whole US industries never earned more than chance could explain."
 cover:
   image: /assets/images/articles/pairs-trading/cover.jpg
@@ -30,9 +30,9 @@ cover:
 
 In a paper first circulated in 1999, Evan Gatev, William Goetzmann and Geert Rouwenhorst put a trading rule from Wall Street to the test. Find two shares whose prices moved together for a year, wait until they drift apart, then buy the one that fell behind and sell the one that ran ahead. On US shares from 1962 to 2002, the 20 closest pairs earned about 0.8% a month on the money set aside for them, close to 10% a year.[^ggr]
 
-What did the same rule earn after that? On the members of the S&P 500 it earned about 4.4% a year from 1990 to 2002, before costs, and about 0.9% from 2003 to 2025, which could simply be chance. The rule is a bet that two close substitutes can't stay apart for long, so its record says how quickly prices that drift apart for no lasting reason come back together.
+What did the same rule earn after that? On the members of the S&P 500 it earned about 4.3% a year from 1990 to 2002, before costs, and about 0.9% from 2003 to 2025, which could simply be chance. The rule is a bet that two close substitutes can't stay apart for long, so its record says how quickly prices that drift apart for no lasting reason come back together.
 
-The test is market-neutral, so it says nothing about whether shares beat bonds, and a market-neutral trade is not a riskless one: it loses when a pair drifts apart for good. I use the daily total returns of every company that was in the S&P 500 at some point between 1989 and 2025, with the members of each date, and Kenneth French's 49 US industries as a second check.
+The test is market-neutral, so it says nothing about whether shares beat bonds, and a market-neutral trade is not a riskless one: it loses when a pair drifts apart for good. I use the daily total returns of the companies that were in the S&P 500 at some point between 1989 and 2025 and have price data, with the members of each date, and Kenneth French's 49 US industries as a second check.
 
 ## Two Shares That Moved Together
 
@@ -65,11 +65,11 @@ for start in ["2007-05", "2024-03"]:
     print(start, round(band, 4), opened, crossed.index[0] if len(crossed) else "not crossed")
 ```
 {% endcapture %}
-{% include ft-chart.html id="ptd-pair" src="/assets/data/article-charts.json" label="Total-return prices of Exxon Mobil and Chevron over the six months of two pairs trades, from May 2007 and from March 2024" code=code_pair mcp="What was the cumulative total return of Exxon Mobil (XOM) and Chevron (CVX) at each month-end from March 2023 to August 2024, and what are the pairs trading statistics of the two over that period (hedge ratio, half-life, z-score and signal)?" %}
+{% include ft-chart.html id="ptd-pair" src="/assets/data/article-charts.json" label="Total-return prices of Exxon Mobil and Chevron over the six months of two pairs trades, from May 2007 and from March 2024" code=code_pair mcp="What was the cumulative total return of Exxon Mobil (XOM) and Chevron (CVX) at each month-end from May to October 2007 and from March to August 2024, and what are the pairs trading statistics of the two over each of those periods (hedge ratio, half-life, z-score and signal)?" %}
 
-The 2007 trade earned about 5% on each dollar bought and sold. The 2024 trade opened two days after Exxon started an arbitration case to block Chevron's purchase of Hess, which held a share in an oil field off Guyana that Exxon runs.[^hess] Exxon kept running ahead, and when the six months were up the trade had lost about a tenth. The link is my reading of the timing, and the data doesn't show the cause. Either way, the risk of the strategy sits in pairs like this one, which drift apart because something real has changed.
+The 2007 trade earned about 5% on each dollar bought and sold. The 2024 trade opened two days after Exxon started an arbitration case over the oil field off Guyana that it runs. It claimed a right to buy Hess's share of the field first, which put Chevron's purchase of Hess at risk.[^hess] Exxon kept running ahead, and when the six months were up the trade had lost about a tenth. The link is my reading of the timing, and the data doesn't show the cause. Either way, the risk of the strategy sits in pairs like this one, which drift apart because something real has changed.
 
-## About 4.4% a Year Until 2002, Under 1% After
+## About 4.3% a Year Until 2002, Under 1% After
 
 The test runs the rule every month on the members of the S&P 500 at that time, so that six portfolios started one month apart are traded side by side, as in the paper. The return counts every chosen pair as one dollar of capital, also when it never opens, which the paper calls the return on committed capital.
 
@@ -98,9 +98,10 @@ toolkit = Toolkit(sorted(set().union(*snapshots.values())), api_key=API_KEY, ben
 
 returns = toolkit.get_historical_data(period="daily")["Return"]
 returns.index = returns.index.to_timestamp()
-# a series that copies another member, and daily moves that are data errors (reused tickers, bad splits)
-returns = returns.drop(columns=["VMRK"], errors="ignore")
-returns = returns.where((returns < 1) & (returns > -0.9))
+# data errors treated as missing: daily moves beyond 50%, and jumps of more than 25% undone the next day
+following = returns.shift(-1)
+spike = (returns.abs() > 0.25) & (np.sign(returns) != np.sign(following)) & (((1 + returns) * (1 + following) - 1).abs() < 0.05)
+returns = returns.mask((returns.abs() > 0.5) | spike | spike.shift(1, fill_value=False))
 
 # second share classes, so that a company is never paired with itself
 second_class = {"GOOG", "FOX", "NWS", "DISCK", "DISCB", "UA", "CMCSK", "VIA", "LBTYK", "ZG", "BF.A", "HEI.A", "LEN.B", "MOG.B", "BRK.A"}
@@ -185,11 +186,11 @@ print(monthly.groupby(monthly.index.year).apply(lambda m: (1 + m).prod() - 1).ro
 {% endcapture %}
 {% include ft-chart.html id="ptd-periods" src="/assets/data/article-charts.json" label="Average return per year of the 20 closest pairs of S&P 500 shares, 1990 to 2002 and 2003 to 2025, and per year from 1990 to 2025" code=code_periods mcp="Which companies were in the S&P 500 on 31 December 2002 and on 31 December 2015, and what are the pairs trading statistics (hedge ratio, half-life, cointegration p-value and z-score) of the utilities American Electric Power, Xcel Energy, WEC Energy, CMS Energy and DTE Energy from daily prices in 2024 and 2025?" %}
 
-**From 1990 to 2002 the rule earned about 4.4% a year, and from 2003 to 2025 about 0.9%.** The first is too large to be chance, the second could simply be chance. Trading a day later, which the paper used to take out the effect of shares closing at the buying or the selling price, lowers both a little and changes nothing in that picture.
+**From 1990 to 2002 the rule earned about 4.3% a year, and from 2003 to 2025 about 0.9%.** The first is too large to be chance, the second could simply be chance. Trading a day later, which the paper used to take out the effect of shares closing at the buying or the selling price, lowers both a little and changes nothing in that picture.
 
 The earlier return is about half the paper's, partly because the years after 1988 were already weaker in the paper itself. Its own split of the sample shows the return falling to about a third of its level before 1989. Next to that, the S&P 500 holds only large companies, which tend to price news faster than the smaller ones in the paper's sample.
 
-The rule had its best years when the market was in trouble, in 2008 and 2009 during the financial crisis and in 2020 when the pandemic shut down economies. That fits the paper and a later study by Binh Do and Robert Faff, who found that the strategy "performs strongly during periods of prolonged turbulence".[^df] Apart from that it hardly moved with the market at all.
+After 2002 its two best years came when the market was in trouble: 2020, when the pandemic shut down economies, and 2008, in the financial crisis. That fits the paper and a later study by Binh Do and Robert Faff, who found that the strategy "performs strongly during periods of prolonged turbulence".[^df] Apart from that it hardly moved with the market at all.
 
 ## Closer Pairs, Smaller Gains
 
@@ -220,9 +221,10 @@ toolkit = Toolkit(sorted(set().union(*snapshots.values())), api_key=API_KEY, ben
 
 returns = toolkit.get_historical_data(period="daily")["Return"]
 returns.index = returns.index.to_timestamp()
-# a series that copies another member, and daily moves that are data errors (reused tickers, bad splits)
-returns = returns.drop(columns=["VMRK"], errors="ignore")
-returns = returns.where((returns < 1) & (returns > -0.9))
+# data errors treated as missing: daily moves beyond 50%, and jumps of more than 25% undone the next day
+following = returns.shift(-1)
+spike = (returns.abs() > 0.25) & (np.sign(returns) != np.sign(following)) & (((1 + returns) * (1 + following) - 1).abs() < 0.05)
+returns = returns.mask((returns.abs() > 0.5) | spike | spike.shift(1, fill_value=False))
 
 # second share classes, so that a company is never paired with itself
 second_class = {"GOOG", "FOX", "NWS", "DISCK", "DISCB", "UA", "CMCSK", "VIA", "LBTYK", "ZG", "BF.A", "HEI.A", "LEN.B", "MOG.B", "BRK.A"}
@@ -307,7 +309,7 @@ print(trades.groupby("period")["converged"].mean().round(3))
 {% endcapture %}
 {% include ft-chart.html id="ptd-trades" src="/assets/data/article-charts.json" label="Average gap at opening and average result of the trades of the 20 closest pairs of S&P 500 shares, 1990 to 2002 and 2003 to 2025" code=code_trades mcp="For the utilities Xcel Energy, WEC Energy, CMS Energy and DTE Energy, what are the z-score of the spread, its half-life and the Engle-Granger cointegration p-value of each pair, from daily prices from January 2024 to December 2025?" %}
 
-The prices came back together in a little under half of the trades in both periods, and a pair opened about as often. What changed is the size of the gap: from 2003 the closest pairs were even closer, so the rule opened at a gap of under 6% where it had been 8%. A pair that came back together earned about 6.5% instead of 9%. A pair that didn't still lost about 4.5%, because a gap that keeps growing doesn't care how small it was when the trade opened.
+The prices came back together in a little under half of the trades in both periods, and a pair opened about as often. What changed is the size of the gap: from 2003 the closest pairs were even closer, so the rule opened at a gap of under 6% where it had been 8%. A pair that came back together earned about 6.4% instead of 9%. A pair that didn't still lost about 4.4%, because a gap that keeps growing doesn't care how small it was when the trade opened.
 
 **The losses on pairs that stayed apart did not shrink with the gains.** That leaves very little in between. Close to half of the chosen pairs were two utilities in both periods, regulated companies with steady prices that move with interest rates, which makes them each other's closest match. The paper found the same.
 
@@ -342,9 +344,10 @@ toolkit = Toolkit(sorted(set().union(*snapshots.values())), api_key=API_KEY, ben
 
 returns = toolkit.get_historical_data(period="daily")["Return"]
 returns.index = returns.index.to_timestamp()
-# a series that copies another member, and daily moves that are data errors (reused tickers, bad splits)
-returns = returns.drop(columns=["VMRK"], errors="ignore")
-returns = returns.where((returns < 1) & (returns > -0.9))
+# data errors treated as missing: daily moves beyond 50%, and jumps of more than 25% undone the next day
+following = returns.shift(-1)
+spike = (returns.abs() > 0.25) & (np.sign(returns) != np.sign(following)) & (((1 + returns) * (1 + following) - 1).abs() < 0.05)
+returns = returns.mask((returns.abs() > 0.5) | spike | spike.shift(1, fill_value=False))
 
 # second share classes, so that a company is never paired with itself
 second_class = {"GOOG", "FOX", "NWS", "DISCK", "DISCB", "UA", "CMCSK", "VIA", "LBTYK", "ZG", "BF.A", "HEI.A", "LEN.B", "MOG.B", "BRK.A"}
@@ -443,7 +446,7 @@ Before 2003 the rule kept most of its return after the same cost. After 2003 it 
 
 ### The Missing Companies Flatter the Early Years
 
-Only about a third to a half of the S&P 500 members before 2003 have prices in the data, mostly the ones that survived or were bought later. Missing failures flatter a rule that buys the share that fell behind. To see whether that explains the drop, I ran the rule on the same 160 shares throughout, the members at the end of 1989 that have a price on every day to 2025. **In that fixed group the return fell from about 5.9% to 0.9% a year, so the drop is not a result of the changing data.** All 160 survived, so that group flatters both periods.
+Only about a third to a half of the S&P 500 members before 2003 have prices in the data, mostly the ones that survived or were bought later. Missing failures flatter a rule that buys the share that fell behind. To see whether that explains the drop, I ran the rule on the same 160 shares throughout, the members at the end of 1989 that have a price on every day to 2025. **In that fixed group the return fell from about 5.7% to 0.9% a year, so the drop is not a result of the changing data.** All 160 survived, so that group flatters both periods.
 
 ### Whole Industries Don't Pair
 
@@ -451,21 +454,21 @@ The same rule on Kenneth French's 49 US industries earned nothing from 1927 to 1
 
 ## What This Means for a Relative-Value Strategy
 
-From 1990 to 2002 the 20 closest pairs of S&P 500 shares earned about 4.4% a year before costs, and from 2003 to 2025 about 0.9%, which could simply be chance and does not survive a cost of 0.1% per trade. The rule still picked sensible pairs and they still came back together about as often. The gaps became smaller, while the pairs that stayed apart lost as much as before.
+From 1990 to 2002 the 20 closest pairs of S&P 500 shares earned about 4.3% a year before costs, and from 2003 to 2025 about 0.9%, which could simply be chance and does not survive a cost of 0.1% per trade. The rule still picked sensible pairs and they still came back together about as often. The gaps became smaller, while the pairs that stayed apart lost almost as much as before.
 
 **I would treat the simple distance rule as a way to find pairs, not as a source of return on its own.** A relative-value book that trades it has to make money on the trades that converge after costs and borrowing fees, and its risk sits in the trades that don't: a takeover, a lawsuit or a change in the business that makes the two companies no longer the same bet. The numbers to watch are the average gap at which pairs open, next to the round-trip cost and the average loss on pairs that don't converge. As that gap narrows towards the cost, the rule stops paying.
 
 [^ggr]: [Evan Gatev, William N. Goetzmann and K. Geert Rouwenhorst, Pairs Trading: Performance of a Relative-Value Arbitrage Rule, Review of Financial Studies (2006)](https://doi.org/10.1093/rfs/hhj020){:target="_blank"}
-[^hess]: [S&P Global, ExxonMobil starts arbitration over Guyana oil rights, complicating Chevron-Hess deal, 6 March 2024](https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/030624-exxonmobil-starts-arbitration-over-guyana-oil-rights-complicating-chevron-hess-deal){:target="_blank"}
+[^hess]: [Oil & Gas Journal, ExxonMobil files for arbitration in Chevron-Hess Guyana dispute, 6 March 2024](https://www.ogj.com/general-interest/companies/article/14310011/exxonmobil-files-for-arbitration-in-chevron-hess-guyana-dispute){:target="_blank"}
 [^df]: [Binh Do and Robert Faff, Does Simple Pairs Trading Still Work?, Financial Analysts Journal (2010)](https://doi.org/10.2469/faj.v66.n4.1){:target="_blank"}
 
 ### Data and method
 
-**Source:** the members of the S&P 500 (S&P Dow Jones Indices) at the end of every June and December from 1989 to 2025, 1,253 companies in all, and their daily total returns from FinancialModelingPrep, January 1989 to December 2025; Kenneth R. French's 49 US industry portfolios (value-weighted, daily) from July 1926 to December 2025, and his monthly market factor.
+**Source:** the members of the S&P 500 (S&P Dow Jones Indices) at the end of every June and December from 1989 to 2025, 1,253 tickers in all, and their daily total returns from FinancialModelingPrep and, where it has none, Yahoo Finance, January 1989 to December 2025; Kenneth R. French's 49 US industry portfolios (value-weighted, daily) from July 1926 to December 2025, and his monthly market factor.
 
 **How the series are built:** the total returns come from prices adjusted for splits and dividends. Of the members in the early 1990s only about a third have prices in the data, about half in 2001, about 80% from 2009 and nearly all from 2019; the missing ones are mostly companies that went bankrupt or were bought long ago. Ken French assigns every NYSE, AMEX and NASDAQ share to one of 49 industries by its SIC code.
 
-**What I did to it:** at the start of every month from January 1990, the shares that were index members at the end of the last June or December, with a return on every day of the past twelve months, are set to 1 and matched into the 20 pairs with the smallest sum of squared differences between their prices. Over the next six months a pair opens when the gap is more than two standard deviations of its formation-period gap, with one dollar long and one dollar short, and closes when the prices cross, after six months or when a share stops trading. Daily payoffs are averaged over the 20 pairs (committed capital), summed per month and averaged over the six portfolios that run at once; averages per year are twelve times the monthly average. I left out second share classes (such as GOOG next to GOOGL), one series that copies another member, and daily moves beyond +100% or -90%, which are data errors. The rule earned 4.38% a year from 1990 to 2002 (t-value 3.8) and 0.89% from 2003 to 2025 (t-value 1.5); trading a day later, 3.32% (2.9) and 0.50% (0.9). Its beta to the market was 0.03. Costs are charged on every dollar bought or sold, four times per round trip; at 0.05% the returns are 3.80% and 0.33%, at 0.1% 3.21% and -0.23%. The utility share of the pairs comes from the sectors of the Finance Database.
+**What I did to it:** at the start of every month from January 1990, the shares that were index members at the end of the last June or December, with a return on every day of the past twelve months, are set to 1 and matched into the 20 pairs with the smallest sum of squared differences between their prices. Over the next six months a pair opens when the gap is more than two standard deviations of its formation-period gap, with one dollar long and one dollar short, and closes when the prices cross, after six months or when a share stops trading. Daily payoffs are averaged over the 20 pairs (committed capital), summed per month and averaged over the six portfolios that run at once; averages per year are twelve times the monthly average. I left out second share classes (such as GOOG next to GOOGL) and treated two kinds of data errors as missing: daily moves beyond 50%, and jumps of more than 25% that are undone the next day. That also ends a trade at the last price before a real collapse of more than half in a day, which happens rarely among S&P 500 members. The rule earned 4.27% a year from 1990 to 2002 (t-value 3.6) and 0.87% from 2003 to 2025 (t-value 1.5); trading a day later, 3.22% (2.8) and 0.62% (1.1). Its beta to the market was 0.03. Costs are charged on every dollar bought or sold, four times per round trip; at 0.05% the returns are 3.69% and 0.31%, at 0.1% 3.10% and -0.25%. The utility share of the pairs comes from the sectors of the Finance Database.
 
 **Limits:** the paper used every NYSE, AMEX and NASDAQ share that traded on every day of the formation period, not only the largest companies, and its sample ended in 2002, so the two periods here are not a copy of its tables. The early years rest on the members that have data, which flatters them; the fixed group of 160 survivors shows the same drop. No fee to borrow the shares sold and no interest on the cash are counted, and the trades are done at the closing price.
 

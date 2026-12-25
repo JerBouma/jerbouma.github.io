@@ -832,7 +832,7 @@
      ]
     }
    ],
-   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep; data to 31 December 2025",
+   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep and Yahoo Finance; data to 31 December 2025",
    "note": [
     "The prices include reinvested dividends and are set to 1 at the start of the six months in which the pair is traded, as in Gatev, Goetzmann and Rouwenhorst; the pair was chosen on the twelve months before. The position opens once the gap is more than two standard deviations of the gap in the formation period, buying the share that fell behind and selling the one that ran ahead.",
     "The 2007 trade earned 5.1% on each dollar long and short; the 2024 trade lost 9.8% and was closed at the end of the six months."
@@ -855,15 +855,15 @@
       {
        "name": "Trade on the day",
        "data": [
-        0.0438,
-        0.0089
+        0.0427,
+        0.0087
        ]
       },
       {
        "name": "Trade a day later",
        "data": [
-        0.0332,
-        0.005
+        0.0322,
+        0.0062
        ]
       }
      ],
@@ -921,36 +921,36 @@
         0.0043,
         0.0258,
         0.0863,
-        0.0698,
-        0.0458,
+        0.0708,
+        0.0311,
         0.0631,
-        0.0667,
-        0.0049,
-        0.0427,
-        0.0573,
-        0.0322,
-        0.0447,
-        0.019,
-        -0.0025,
-        -0.0538,
-        0.0587,
-        0.0522,
-        0.0041,
-        -0.0104,
-        0.0108,
-        -0.0023,
-        0.016,
+        0.0625,
+        0.0078,
+        0.046,
+        0.0539,
+        0.0293,
+        0.0426,
+        0.0092,
         -0.0018,
-        0.0124,
-        -0.0167,
-        0.0177,
-        -0.0231,
-        0.0684,
-        -0.0056,
-        0.0276,
-        0.0121,
-        -0.0373,
-        -0.0175
+        -0.0538,
+        0.0439,
+        0.0425,
+        0.0031,
+        -0.0109,
+        0.0114,
+        -0.0023,
+        0.0153,
+        0.0001,
+        0.0134,
+        -0.0164,
+        0.0188,
+        -0.0148,
+        0.0703,
+        -0.0088,
+        0.0284,
+        0.0142,
+        -0.0338,
+        -0.0007
        ]
       }
      ],
@@ -967,7 +967,7 @@
      ]
     }
    ],
-   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep; data to 31 December 2025",
+   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep and Yahoo Finance; data to 31 December 2025",
    "note": [
     "At the start of every month the S&P 500 members with a price on every day of the past twelve months are matched into the 20 pairs whose total-return prices, both set to 1 at the start, stayed closest together. Over the next six months a pair opens when the two prices drift more than two standard deviations of their past difference apart, buying one dollar of the share that fell behind and selling one dollar of the one that ran ahead, and it closes when the prices cross, after six months or when a share stops trading.",
     "Returns are on committed capital: every selected pair counts for one dollar, also when it never opens, as in Gatev, Goetzmann and Rouwenhorst. Six portfolios started one month apart run side by side and each month's return is their average. A paper portfolio, before trading costs unless stated.",
@@ -987,25 +987,25 @@
     {
      "name": "1990 to 2002",
      "data": [
-      0.0797,
-      0.0904,
-      -0.0513
+      0.0792,
+      0.0898,
+      -0.0516
      ]
     },
     {
      "name": "2003 to 2025",
      "data": [
-      0.056,
-      0.0653,
-      -0.0449
+      0.0555,
+      0.0643,
+      -0.044
      ]
     }
    ],
    "format": "percent",
-   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep; data to 31 December 2025",
+   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep and Yahoo Finance; data to 31 December 2025",
    "note": [
     "The gap is the difference between the two prices, both set to 1 at the start of trading, on the day the pair opened. A trade where the prices did not cross closes at the end of the six months or when a share stops trading.",
-    "The prices crossed in 47% of the trades from 1990 to 2002 and in 44% from 2003 to 2025, and a pair opened about 1.4 times per six months in both periods."
+    "The prices crossed in 47% of the trades from 1990 to 2002 and in 43% from 2003 to 2025, and a pair opened about 1.4 times per six months in both periods."
    ]
   },
   "ptd-checks": {
@@ -1025,22 +1025,22 @@
       {
        "name": "No costs",
        "data": [
-        0.0438,
-        0.0089
+        0.0427,
+        0.0087
        ]
       },
       {
        "name": "0.05% per trade",
        "data": [
-        0.038,
-        0.0033
+        0.0369,
+        0.0031
        ]
       },
       {
        "name": "0.10% per trade",
        "data": [
-        0.0321,
-        -0.0023
+        0.031,
+        -0.0025
        ]
       }
      ],
@@ -1058,8 +1058,8 @@
       {
        "name": "160 shares in the index at the end of 1989",
        "data": [
-        0.0585,
-        0.0087
+        0.0573,
+        0.0088
        ]
       }
      ],
@@ -1070,10 +1070,10 @@
      "type": "bar",
      "cards": false,
      "x": [
-      "1927 to 1961",
-      "1962 to 1989",
-      "1990 to 2002",
-      "2003 to 2025"
+      "1927-1961",
+      "1962-1989",
+      "1990-2002",
+      "2003-2025"
      ],
      "series": [
       {
@@ -1089,7 +1089,7 @@
      "format": "percent"
     }
    ],
-   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep; data to 31 December 2025; Kenneth R. French Data Library, 49 Industry Portfolios (daily)",
+   "source": "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep and Yahoo Finance; data to 31 December 2025; Kenneth R. French Data Library, 49 Industry Portfolios (daily)",
    "note": [
     "A cost per trade is charged on each dollar bought or sold: four trades per round trip, two when a pair opens and two when it closes.",
     "The same shares throughout are the 160 members of the S&P 500 at the end of 1989 that have a price on every day from 1989 to 2025, so all of them survived. The industries are Kenneth French's 49 US industry portfolios, value-weighted, with the same rule."

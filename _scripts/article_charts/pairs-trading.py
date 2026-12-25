@@ -29,12 +29,10 @@ from financetoolkit import Discovery, Toolkit
 SLUG = "pairs-trading"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 API_KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
-SOURCE = "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep; data to 31 December 2025"
+SOURCE = "S&P 500 members (S&P Dow Jones Indices) and daily total returns via FinancialModelingPrep and Yahoo Finance; data to 31 December 2025"
 SOURCE_IND = "Kenneth R. French Data Library, 49 Industry Portfolios (daily); data to 31 December 2025"
 # second share classes, so that a company is never paired with itself
 SECOND_CLASS = {"GOOG", "FOX", "NWS", "DISCK", "DISCB", "UA", "CMCSK", "VIA", "LBTYK", "ZG", "BF.A", "HEI.A", "LEN.B", "MOG.B", "BRK.A"}
-# a series that copies another member's returns
-BROKEN = {"VMRK"}
 PERIODS = {"1990 to 2002": ("1990-01", "2002-12"), "2003 to 2025": ("2003-01", "2025-12")}
 RULE = (
     "At the start of every month the S&P 500 members with a price on every day of the past twelve months are matched "
@@ -141,10 +139,12 @@ def load():
                           end_date="2025-12-31", progress_bar=False, rounding=None)
         frames.append(toolkit.get_historical_data(period="daily")["Return"])
     returns = pd.concat(frames, axis=1)
-    returns = returns.loc[:, ~returns.columns.duplicated()].drop(columns=list(BROKEN), errors="ignore")
+    returns = returns.loc[:, ~returns.columns.duplicated()]
     returns.index = returns.index.to_timestamp()
-    # daily moves beyond +100% or -90% are data errors (reused tickers, bad splits): treated as missing
-    returns = returns.where((returns < 1) & (returns > -0.9))
+    # data errors treated as missing: daily moves beyond 50%, and jumps of more than 25% undone the next day
+    following = returns.shift(-1)
+    spike = (returns.abs() > 0.25) & (np.sign(returns) != np.sign(following)) & (((1 + returns) * (1 + following) - 1).abs() < 0.05)
+    returns = returns.mask((returns.abs() > 0.5) | spike | spike.shift(1, fill_value=False))
     dates = sorted(snapshots)
 
     def members(day):
@@ -248,6 +248,8 @@ def main() -> None:
         rows[name] = {"gap": t.gap.mean(), "won": t[t.converged].gain.mean(), "lost": t[~t.converged].gain.mean(),
                       "converged": t.converged.mean(), "trades per pair per half year": len(t) / (20 * starts)}
     facts["trades"] = rows
+    extremes = pd.concat([trades.nsmallest(12, "gain"), trades.nlargest(12, "gain")])
+    facts["extreme trades"] = [f"{t.start} {t.pair} {t.gain:.3f} {t.opened.date()} {t.closed.date()}" for t in extremes.itertuples()]
     charts["ptd-trades"] = {
         "type": "bar",
         "title": "Trades of the 20 closest pairs in S&P 500 shares",
@@ -280,7 +282,7 @@ def main() -> None:
     ind = Toolkit(["SPY"], benchmark_ticker=None, start_date="1926-01-01", end_date="2025-12-31").performance.get_fama_and_french_portfolios("industries_49", period="daily")
     ind.index = ind.index.to_timestamp()
     industries, _ = pairs_trading(ind)
-    ind_periods = {"1927 to 1961": ("1927-07", "1961-12"), "1962 to 1989": ("1962-01", "1989-12"), **PERIODS}
+    ind_periods = {"1927-1961": ("1927-07", "1961-12"), "1962-1989": ("1962-01", "1989-12"), "1990-2002": PERIODS["1990 to 2002"], "2003-2025": PERIODS["2003 to 2025"]}
     facts["industries"] = {k: per_year(industries.loc[a:b]) for k, (a, b) in ind_periods.items()}
     facts["industries t"] = {k: t_value(industries.loc[a:b]) for k, (a, b) in ind_periods.items()}
     charts["ptd-checks"] = {
