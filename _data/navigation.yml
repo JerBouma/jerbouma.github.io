@@ -1041,10 +1041,16 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_adjusted_present_value
       - title: "Shumway Hazard Model"
         url: /projects/financetoolkit/docs/models#get_shumway_score
+      - title: Cash Runway
+        url: /projects/financetoolkit/docs/models#get_cash_runway
       - title: "Fundamental Growth Rate"
         url: /projects/financetoolkit/docs/models#get_fundamental_growth_rate
       - title: "Rule of 40"
         url: /projects/financetoolkit/docs/models#get_rule_of_40
+      - title: Sales Efficiency
+        url: /projects/financetoolkit/docs/models#get_sales_efficiency
+      - title: Calculated Billings
+        url: /projects/financetoolkit/docs/models#get_calculated_billings
       - title: "Accrual Quality"
         url: /projects/financetoolkit/docs/models#get_accrual_quality
       - title: "McNichols Accrual Quality"
@@ -2169,6 +2175,10 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_factor_asset_correlations
       - title: "Factor Correlations"
         url: /projects/financetoolkit/docs/performance#get_factor_correlations
+      - title: Factor Returns
+        url: /projects/financetoolkit/docs/performance#get_factor_returns
+      - title: "Fama and French Portfolios"
+        url: /projects/financetoolkit/docs/performance#get_fama_and_french_portfolios
       - title: "Alpha"
         url: /projects/financetoolkit/docs/performance#get_alpha
       - title: "Active Premium"
@@ -3250,6 +3260,28 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_carbon_price
       - title: Climate Scenarios (NGFS)
         url: /projects/financetoolkit/docs/economics#get_climate_scenario
+      - title: Greenhouse Gas Emissions
+        url: /projects/financetoolkit/docs/economics#get_greenhouse_gas_emissions
+      - title: Energy Intensity
+        url: /projects/financetoolkit/docs/economics#get_energy_intensity
+      - title: Energy Import Dependency
+        url: /projects/financetoolkit/docs/economics#get_energy_import_dependency
+      - title: Electricity Access
+        url: /projects/financetoolkit/docs/economics#get_electricity_access
+      - title: Air Pollution
+        url: /projects/financetoolkit/docs/economics#get_air_pollution
+      - title: Safe Drinking Water
+        url: /projects/financetoolkit/docs/economics#get_safe_drinking_water
+      - title: Water Stress
+        url: /projects/financetoolkit/docs/economics#get_water_stress
+      - title: Municipal Waste
+        url: /projects/financetoolkit/docs/economics#get_municipal_waste
+      - title: Municipal Recycling Rate
+        url: /projects/financetoolkit/docs/economics#get_municipal_recycling_rate
+      - title: Circular Material Use Rate
+        url: /projects/financetoolkit/docs/economics#get_circular_material_use_rate
+      - title: Environmental Taxes
+        url: /projects/financetoolkit/docs/economics#get_environmental_taxes
   - title: Jobs & Society
     children:
       - title: Unemployment Rates
@@ -3264,6 +3296,18 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_life_table
       - title: Poverty Rate
         url: /projects/financetoolkit/docs/economics#get_poverty_rate
+      - title: Under-Five Mortality Rate
+        url: /projects/financetoolkit/docs/economics#get_under_five_mortality_rate
+      - title: Maternal Mortality Ratio
+        url: /projects/financetoolkit/docs/economics#get_maternal_mortality_ratio
+      - title: Education Completion Rate
+        url: /projects/financetoolkit/docs/economics#get_education_completion_rate
+      - title: Internet Usage
+        url: /projects/financetoolkit/docs/economics#get_internet_usage
+      - title: Women in Parliament
+        url: /projects/financetoolkit/docs/economics#get_women_in_parliament
+      - title: Homicide Rate
+        url: /projects/financetoolkit/docs/economics#get_homicide_rate
       - title: Nonfarm Payrolls
         url: /projects/financetoolkit/docs/economics#get_nonfarm_payrolls
       - title: Initial Jobless Claims

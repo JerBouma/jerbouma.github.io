@@ -433,11 +433,14 @@ Get the profile of every ticker: what the company is, where it is listed and how
 
 A company profile sums up what a company is, where it is listed and how large it is, as Financial Modeling Prep publishes it. It holds key figures such as the beta, market capitalization, currency, ISIN, industry and IPO date, which together give an overall understanding of the company.
 
+The profile is a snapshot of today, so its beta, market capitalization and industry describe the company now, not on the Toolkit's end date. A beta above one means the price has moved more than the market on average, and below one less. The price, market capitalization and DCF value are converted at today's exchange rate, so the amounts do not follow the exchange rate of an earlier period.
+
 **Also known as:** company profile, company overview.
 
 **References:**
 
 - source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
+- source | Yahoo Finance, through yfinance, for the tickers the plan does not cover.
 
 **Args:**
 
@@ -449,6 +452,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: The profile per ticker, with the profile items as the index.
+
+**Notes:**
+
+- A ticker that the plan of the key does not cover, or that has no key at all, is taken from Yahoo
+Finance, which does not publish every row (the ISIN, the CIK, the DCF and the IPO date are left
+out), unless the source is enforced to Financial Modeling Prep.
 
 **As an example:**
 
@@ -482,11 +491,14 @@ Get the latest quote of every ticker, its price and trading statistics.
 
 A quote is the latest price of a ticker with its trading statistics, as Financial Modeling Prep publishes it: the price and its change, the day's open, low and high, the previous close, the year low and high, the 50 and 200 day average prices, the volume, the market capitalization, the exchange and the time of the quote. Together they show where a ticker trades right now and how that compares with its recent range and averages.
 
+The quote is as current as the provider's last update and does not follow the Toolkit's dates. A price near the Year High or Year Low shows where the stock sits in the past year's range, and a price above its 50 and 200 day averages shows it trades above its recent trend, with the reverse below. Amounts are converted at today's exchange rate, so the percentage change matches the listing currency while the price in the Toolkit's currency also carries today's currency move.
+
 **Also known as:** real-time price, current stock price, live quote.
 
 **References:**
 
 - source | FinancialModelingPrep, [Stock Quote](https://site.financialmodelingprep.com/developer/docs/stable/quote){:target="_blank"} (quote)
+- source | Yahoo Finance, through yfinance, for the tickers the plan does not cover.
 
 **Args:**
 
@@ -498,6 +510,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: The quote per ticker, with the quote items as the index.
+
+**Notes:**
+
+- A ticker that the plan of the key does not cover, or that has no key at all, is taken from Yahoo
+Finance, which does not publish the earnings announcement, unless the source is enforced to
+Financial Modeling Prep.
 
 **As an example:**
 
@@ -535,6 +553,8 @@ The rating is Financial Modeling Prep's quantitative assessment of a company: a 
 - Debt to Equity (DE)
 - Price Earnings (PE)
 - Price to Book (PB)
+
+A row shows where the score stood on that date, so the history shows how it moved and not what the stock will do. A higher score on each of the six components means the company looked stronger on that test, and the components are read before the overall Rating Score, since a company can be strong on returns and weak on valuation. The scores come from FMP's own model, which the Toolkit does not recalculate.
 
 **Also known as:** stock rating, fundamental score, quantitative rating.
 
@@ -731,21 +751,15 @@ $$
 
 - The Benchmark Reaction is the benchmark's return between the same dates, and the Abnormal Reaction is the Reaction minus the Benchmark Reaction (a market-adjusted return). Both need the Toolkit's `benchmark_ticker`.
 
-$$
-\text{Analyst Optimism} = \frac{\text{estimate} - \text{reported}}{P}
-$$
-
-$$
-\text{Forecast Error} = \frac{\left|\text{estimate} - \text{reported}\right|}{P}
-$$
-
-Where P is the share price at the close before day 0 (Frankel and Lee, 1998). A positive optimism is a consensus that was too high. Scaled by the price, both compare across companies. P is the close as traded, as the EPS of that day is, because the dividend-adjusted close falls with every later dividend. It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a London share quoted in pence), so both measures are the same with any currency of the Toolkit. A company that changed the currency it reports in has each announcement taken in the currency of the period it reports on.
+- The Analyst Optimism is the estimate minus the reported EPS, divided by P, and the Forecast Error is the absolute value of that difference, also divided by P, with P the share price at the close before day 0 (Frankel and Lee, 1998). A positive optimism is a consensus that was too high; scaled by the price, both compare across companies. P is the close as traded, as the EPS of that day is: the dividend-adjusted close falls with every later dividend. It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a London share quoted in pence), so both measures are the same with any currency of the Toolkit. A company that changed the currency it reports in has each announcement taken in the currency of the period it reports on.
 
 - The Surprise Streak counts the announcements in a row that beat (+1, +2, ...) or missed (-1, -2, ...) the consensus, the earnings streak of Loh and Warachka (2012), who find that investors underreact to a streak of surprises of the same sign.
 
 The source doesn't say whether a company reported before the open or after the close. A window of one day on either side, the default, covers days -1, 0 and +1, so the reaction is captured either way: on day 0 for a report before the open and on day +1 for one after the close. This is the three-day window of the post-earnings drift literature.
 
 This data requires a Premium FMP subscription.
+
+The EPS and revenue surprise are the reported figure less the consensus, as a fraction of the consensus's size, so 0.05 is a beat of 5% and a negative value a miss. The SUE divides the EPS surprise by the spread of the earlier EPS surprises, so a large SUE marks an unusual beat or miss for that company rather than a large sum of money. Read the reaction against the benchmark reaction, since the abnormal reaction is the part of the move the benchmark did not share.
 
 **Also known as:** earnings beat or miss, standardized unexpected earnings, SUE, forecast error.
 
@@ -823,6 +837,8 @@ News articles are the qualitative companion to the Toolkit's quantitative data. 
 
 Each ticker is matched with the right news feed. A currency pair such as EURUSD or EURUSD=X is searched in the forex news. Any other ticker is searched in both the stock and the crypto news, since a ticker such as BTCUSD cannot be told apart from a stock by its format; the feed it does not belong to simply returns nothing.
 
+The feed carries no sentiment score, so counting articles shows how much coverage a ticker received, not how the news was received. It holds only the articles Financial Modeling Prep collects, so a ticker with no rows in the dates had no article in the feed searched for its type, which is no coverage in those dates rather than a quiet company.
+
 **Also known as:** ticker news, company news feed, crypto news, forex news.
 
 **References:**
@@ -879,6 +895,8 @@ Get the latest official company press releases for the tickers of this Toolkit i
 
 A press release is an official statement a company issues itself, for example to announce its earnings or another corporate event. Financial Modeling Prep collects the releases of the tickers, and the releases here cover the Toolkit's start and end date.
 
+A count of releases reflects how often a company chose to announce, not how much happened to it, and a period without releases means none is in FMP's feed for the Toolkit's dates.
+
 **Also known as:** corporate announcements, company press release feed.
 
 **References:**
@@ -933,7 +951,11 @@ Get the revenue by geographic segmentation (e.g. United States, Europe, Asia).
 
 The geographic segments are the split of a company's revenue over the regions it sells in (e.g. United States, Europe, Asia), as companies report them in their filings. The split shows where a company earns its money, and so how exposed it is to each region.
 
+Each breakdown sits under the same year or quarter as the income statement it splits up: the calendar period most of the fiscal period falls in (see "Fiscal periods and calendar periods" on the Toolkit), so NVIDIA's fiscal year ending in January 2025 is 2024. A fiscal period ending after the end date is left out, and with `point_in_time` a breakdown counts from the filing date of its statements, as the statements do.
+
 This data requires a Premium FMP subscription.
+
+A region's share of a period is its value over the total of the regions in that period, not its growth. A blank period is missing rather than zero revenue, so compare regions only over periods where they are all reported.
 
 **Also known as:** revenue by region, geographic revenue breakdown.
 
@@ -975,13 +997,13 @@ toolkit.get_revenue_geographic_segmentation()
 
 Which returns:
 
-|              |        2021 |        2022 |       2023 |        2024 |        2025 |
-|:-------------|------------:|------------:|-----------:|------------:|------------:|
-| Americas     | 1.53306e+11 | 1.69658e+11 | 1.6256e+11 | 1.67045e+11 | 1.78353e+11 |
-| Asia Pacific | 2.6356e+10  | 2.9375e+10  | 2.9615e+10 | 3.0658e+10  | 3.3696e+10  |
-| China        | 6.8366e+10  | 7.42e+10    | 7.2559e+10 | 6.6952e+10  | 6.4377e+10  |
-| Europe       | 8.9307e+10  | 9.5118e+10  | 9.4294e+10 | 1.01328e+11 | 1.11032e+11 |
-| Japan        | 2.8482e+10  | 2.5977e+10  | 2.4257e+10 | 2.5052e+10  | 2.8703e+10  |
+|                      |        2021 |        2022 |       2023 |        2024 |        2025 |
+|:---------------------|------------:|------------:|-----------:|------------:|------------:|
+| Americas             | 1.53306e+11 | 1.69658e+11 | 1.6256e+11 | 1.67045e+11 | 1.78353e+11 |
+| Europe               | 8.9307e+10  | 9.5118e+10  | 9.4294e+10 | 1.01328e+11 | 1.11032e+11 |
+| Greater China        | 6.8366e+10  | 7.42e+10    | 7.2559e+10 | 6.6952e+10  | 6.4377e+10  |
+| Japan                | 2.8482e+10  | 2.5977e+10  | 2.4257e+10 | 2.5052e+10  | 2.8703e+10  |
+| Rest of Asia Pacific | 2.6356e+10  | 2.9375e+10  | 2.9615e+10 | 3.0658e+10  | 3.3696e+10  |
 
 ---
 
@@ -990,7 +1012,11 @@ Get the revenue by product segmentation (e.g. iPad, Advertisement, Windows).
 
 The product segments are the split of a company's revenue over its products or business lines (e.g. iPad, Advertisement, Windows), as companies report them in their filings. The split shows which products drive the revenue and how much a company depends on each of them.
 
+Each breakdown sits under the same year or quarter as the income statement it splits up: the calendar period most of the fiscal period falls in (see "Fiscal periods and calendar periods" on the Toolkit), so NVIDIA's fiscal year ending in January 2025 is 2024. A fiscal period ending after the end date is left out, and with `point_in_time` a breakdown counts from the filing date of its statements, as the statements do.
+
 This data requires a Premium FMP subscription.
+
+A line's share is read against the total of the lines in the same period, so a high share means the company depends on that line. Compare the lines within one period rather than their absolute sizes across companies that report them differently.
 
 **Also known as:** revenue by product, product segment revenue.
 
@@ -1032,13 +1058,13 @@ toolkit.get_revenue_product_segmentation()
 
 Which returns:
 
-|                            |      2021 |       2022 |       2023 |       2024 |        2025 |
-|:---------------------------|----------:|-----------:|-----------:|-----------:|------------:|
-| Automotive                 | 5.36e+08  | 5.66e+08   | 9.03e+08   | 1.091e+09  | 1.694e+09   |
-| Data Center                | 6.696e+09 | 1.0613e+10 | 1.5005e+10 | 4.7525e+10 | 1.15186e+11 |
-| Gaming                     | 7.759e+09 | 1.2462e+10 | 9.067e+09  | 1.0447e+10 | 1.135e+10   |
-| Oem And Other              | 6.31e+08  | 1.162e+09  | 4.55e+08   | 3.06e+08   | 3.89e+08    |
-| Professional Visualization | 1.053e+09 | 2.111e+09  | 1.544e+09  | 1.553e+09  | 1.878e+09   |
+|                            |       2021 |       2022 |       2023 |        2024 |
+|:---------------------------|-----------:|-----------:|-----------:|------------:|
+| Automotive                 | 5.66e+08   | 9.03e+08   | 1.091e+09  | 1.694e+09   |
+| Data Center                | 1.0613e+10 | 1.5005e+10 | 4.7525e+10 | 1.15186e+11 |
+| Gaming                     | 1.2462e+10 | 9.067e+09  | 1.0447e+10 | 1.135e+10   |
+| OEM And Other              | 1.162e+09  | 4.55e+08   | 3.06e+08   | 3.89e+08    |
+| Professional Visualization | 2.111e+09  | 1.544e+09  | 1.553e+09  | 1.878e+09   |
 
 ---
 
@@ -1047,11 +1073,15 @@ Get the historical prices, volumes, dividends and returns of the tickers.
 
 Historical data is the record of how a ticker traded over time: for each period its open, high, low, close and adjusted close price, its volume and dividends, and the return and cumulative return that follow from them. The cumulative return is the growth of 1 invested at the start: 1.0 on the first date and 1.25 after a 25% gain.
 
+The adjusted close takes out every dividend paid up to today, as Financial Modeling Prep's own adjusted close does, without its rounding to cents: whatever the end date, the adjusted close of a date agrees with Financial Modeling Prep's to within that rounding, and the returns are those of the close with the dividends reinvested.
+
 The benchmark ticker comes along with the results, SPY (the S&P 500) by default but any ticker can be chosen, as models such as CAPM, Alpha and Beta measure a ticker against it.
 
 With an API key in the Toolkit, the data comes from Financial Modeling Prep, a more stable source that uses the subscription. Yahoo Finance can be enforced as the source instead, and is used automatically when the collection from Financial Modeling Prep fails.
 
 Volatility, Excess Return and Excess Volatility are dedicated calculations in the Risk module (e.g. `toolkit.risk.get_volatility`, `toolkit.risk.get_excess_volatility`) and the Performance module (e.g. `toolkit.performance.get_excess_return`).
+
+The cumulative return is the growth of one unit invested at the first date, so 1.25 means a 25% gain since then, and it is read against the benchmark column. The adjusted close includes dividends, so compare adjusted closes across dates for a total return, and use the close for the price actually traded.
 
 **Also known as:** OHLCV, price history, open high low close volume.
 
@@ -1147,6 +1177,8 @@ The benchmark ticker comes along with the results, SPY (the S&P 500) by default 
 
 Volatility is a dedicated calculation in the Risk module (e.g. `toolkit.risk.get_volatility`).
 
+Each bar is the open, high, low, close and volume of its interval, labelled with the minute it starts in UTC, so the bars of different tickers line up by the moment they traded.
+
 **Also known as:** tick data, minute data, intraday price history.
 
 **References:**
@@ -1224,6 +1256,8 @@ Get the dividends of the tickers with their declaration, record and payment date
 A dividend is a payment a company makes to its shareholders, and each comes with a few dates: the declaration date on which the company announces it, the record date on which a shareholder must be registered to receive it and the payment date. Financial Modeling Prep lists every dividend of the tickers with the amount, the adjusted amount and the annualized dividend yield at the time of the dividend, as a decimal (0.0054 is 0.54%).
 
 The dividends cover the Toolkit's start and end date; when the end date is today or later (the default), the dividends scheduled after today are included too. A company that pays no dividend is logged as having no dividend data.
+
+The yield is the one reported for each dividend against the price on that date, so if the price has risen since, today's yield is lower than the dated one. The amounts are in each listing's currency and are not converted to the Toolkit's, and dividends dated after today are scheduled rather than paid, so the company can still change them.
 
 **Also known as:** dividend dates, ex-dividend date, dividend history.
 
@@ -1304,6 +1338,8 @@ Environmental, Social and Governance (ESG) scores are a metric investors and org
 
 Together the scores give a holistic view of a company's sustainability and ethical practices. Investors use them to identify socially responsible investments and to guide capital towards companies that prioritize long-term sustainability and responsible business practices.
 
+The three dimensions can point in different directions for the same company, so read them separately before the combined score. The scores are FMP's own and not on a scale the Toolkit defines, so compare a company with its earlier years or with its industry.
+
 **Also known as:** environmental, social and governance scores, sustainability scores.
 
 **References:**
@@ -1360,6 +1396,8 @@ Which returns:
 Get the ESG risk rating of each company per fiscal year: a letter rating, the industry the company is rated in and its rank within that industry.
 
 An ESG risk rating places a company on a letter scale and ranks it against the companies of its own industry. Where the ESG scores give the Environmental, Social and Governance scores themselves, the rating compares the company within its industry, which is how ESG scores are best compared: what counts as a good environmental record differs between an oil producer and a software company. Financial Modeling Prep publishes the rating per fiscal year, and the ratings here cover the fiscal years of the Toolkit's start and end date.
+
+The ESG risk rating is a letter rating per fiscal year, and the industry rank is written as a position out of the companies in its industry, so "1 out of 5" is the first of five. Read the rank against that count and against the rating's own history, because a letter that stays the same can still hide a change in rank. Ratings from different providers diverge widely, as Berg, Kölbel and Rigobon (2022) show, so this rating is FMP's view and not a fact about the company.
 
 **Also known as:** ESG rating, ESG risk rating, sustainability rating, ESG industry rank.
 
@@ -1423,6 +1461,8 @@ Get the equity risk premium of every country, the extra return investors require
 The equity risk premium is the extra return investors require for holding equities. For a country it is the equity risk premium of a mature market plus a country risk premium, the country's default spread scaled by the volatility of its equities relative to its bonds, following Aswath Damodaran (2012), and it gives country-specific costs of equity and discount rates in a multi-country setting. The table gives the country risk premium and the total equity risk premium, which already includes it, for every country.
 
 In a cost of equity the premium can be applied in one of two ways: beta times the total equity risk premium, or beta times the mature market premium with the country risk premium added on top. For a company that earns its revenue in several countries the premium can be weighted by where the revenue comes from rather than by where the company is listed.
+
+A higher total premium for a country means a higher cost of equity there and a lower value for the same cash flows. The total already includes the country risk premium, so the two are not added together, and the premium is a model input estimated with Damodaran's method rather than an observed return.
 
 **Also known as:** market risk premium, MRP.
 
@@ -1510,6 +1550,8 @@ $$
 \text{OI Commercial Net} = \frac{\text{Commercial Net}}{\text{Open Interest}}
 $$
 
+A positive net position means speculators hold more long than short contracts, and its share of open interest puts that in relation to the market's size. Commercial traders mostly use futures to hedge physical business, so their net short reflects hedging rather than a bearish view, and the report is as of Tuesday and published on Friday.
+
 **Also known as:** COT report, CFTC positioning data, speculator/hedger positioning, net speculative position, managed money positioning.
 
 **References:**
@@ -1566,6 +1608,8 @@ Which returns:
 Get the key executives of each company: their title, pay, gender, year of birth and whether they are still active.
 
 A company's key executives are the officers who lead it. Financial Modeling Prep lists them with their title, pay, gender, year of birth and whether they are still active. The list shows who leads the company and how the leadership team is composed, which is useful when assessing management quality or when following a change at the top.
+
+The list describes who leads the company and not how well they lead it, so a change in it is a change in the leadership team.
 
 **Also known as:** management team, company officers, leadership.
 
@@ -1624,6 +1668,8 @@ Get the compensation of each company's executives per year as reported in the pr
 
 Executive compensation is what a company pays its executives each year, as it reports in the proxy statement (DEF 14A) it files with the SEC: the salary, bonus, stock and option awards, incentive plan compensation, other compensation and the total. Comparing pay with the company's performance shows how well management incentives are aligned with shareholders. The years cover the Toolkit's start and end date.
 
+Each row is one person and one year, and the total is the sum of the parts. Stock and option awards are the values the proxy reports for the grant, so a year's total can swing with the timing of grants, and one executive's totals across years show the trend more reliably than executives compared with each other.
+
 **Also known as:** executive pay, management compensation, proxy statement compensation.
 
 **References:**
@@ -1673,6 +1719,8 @@ Which returns:
 Get the securities other than common stock that each company has registered for listing, mostly notes with their coupon and maturity in the title (e.g. "1.625% Notes due 2026") and the exchange they are listed on.
 
 Besides its common stock, a company can register other securities for listing on an exchange, mostly notes with their coupon and maturity in the title (e.g. "1.625% Notes due 2026"). Financial Modeling Prep lists them with the exchange they are listed on. The list can include notes that have since matured or been redeemed and other securities such as depositary shares of preferred stock, so it shows which debt a company has listed rather than what is outstanding today.
+
+The coupon and maturity in each title identify the note, so compare the maturity with today's date before treating a note as outstanding.
 
 **Also known as:** listed debt, bonds issued, debt securities.
 
@@ -1727,6 +1775,8 @@ Which returns:
 Get the number of employees each company reported in its annual filings over time.
 
 The employee count is the number of employees a company reports in its annual filings. The most recent figure is the current one and the earlier ones show how the workforce developed, which can be set against revenue or profit to see how productive the workforce is. The figures cover the Toolkit's start and end date.
+
+A company reports the count once a year, so a change between two filings can reflect a restructuring or a reclassification as well as hiring.
 
 **Also known as:** headcount, number of employees, workforce size.
 
@@ -1790,6 +1840,8 @@ Get the free float of each company: the number of shares available for public tr
 
 The free float is the number of a company's shares available for public trading. Financial Modeling Prep publishes it next to the number of shares outstanding and as a share of those outstanding shares, as a decimal. A low free float means few shares are available to trade.
 
+A low free float means a small tradable supply, so the same buying or selling moves the price more, and it is read beside the trading volume rather than alone.
+
 **Also known as:** free float, float shares, public float, share liquidity.
 
 **References:**
@@ -1835,6 +1887,8 @@ Which returns:
 Get the mergers and acquisitions each company took part in, as the acquirer or as the target, based on the merger filings (S-4) with the SEC.
 
 A merger or an acquisition is a deal in which one company takes over another, or two companies combine, and the deal is registered with the SEC in a merger filing (S-4). Financial Modeling Prep lists every deal a company took part in, as the acquirer or as the target, with the other party, the filing date and a link to the filing. The deals cover the Toolkit's start and end date.
+
+A deal in the list may not have closed, so the list shows deal activity and not the outcome of the deals, and a long list is not in itself a measure of success.
 
 **Also known as:** M&A, acquisitions, mergers, takeovers.
 
@@ -1892,6 +1946,8 @@ Get the stock splits of each company, with the split ratio as a numerator and de
 
 A stock split divides each share into several, or in a reverse split combines several into one. It changes the number of shares but not the value of the company, which is why historical prices are adjusted for splits. The split ratio is a numerator and a denominator: a 4-for-1 split has numerator 4 and denominator 1, while a reverse split has a numerator smaller than its denominator. The splits cover the Toolkit's start and end date.
 
+Shares and price per share move inversely: a 4-for-1 split multiplies the share count by four and divides the price by four. Historical prices are already adjusted for splits, but a per-share figure reported before a split is not, so check its date against the split. An empty result means FMP has no split recorded in the dates.
+
 **Also known as:** share splits, reverse splits, split history.
 
 **References:**
@@ -1945,6 +2001,8 @@ Get quarterly statistics on the trades of each company's insiders.
 Company insiders (officers, directors and large shareholders) report their trades in the company's shares on Form 4. Financial Modeling Prep sums these filings up per quarter: the number of acquisitions and disposals, their ratio, the number of shares acquired and disposed of, and the number of open market purchases and sales.
 
 Purchases by insiders have been followed by higher returns, while their sales say less about the future (Lakonishok and Lee, 2001). Many disposals are routine, such as sales to cover taxes on vested stock awards. The statistics cover the Toolkit's start and end date.
+
+A value above one means insiders acquired more than they disposed of in the quarter, and the open market purchases and sales are the discretionary trades, so they say more than the totals do.
 
 **Also known as:** insider trading statistics, Form 4 statistics.
 
@@ -2176,6 +2234,8 @@ Beneficial ownership filings are the Schedule 13D, or the short Schedule 13G for
 
 The filings cover the Toolkit's start and end date, by the filing date.
 
+A 13D is filed by an investor with an active intent and a 13G by a passive holder such as an index fund, so the form shows what kind of holder it is. The percentage is the stake on the filing date, which can be months old, so check the date before reading it as current.
+
 **Also known as:** 13D filings, 13G filings, major holders, 5% holders, blockholders, activist stakes.
 
 **References:**
@@ -2237,6 +2297,8 @@ Get the mutual funds that hold each company: the shares each fund holds, how tha
 Registered funds disclose their portfolio holdings every quarter in Form N-PORT. Where the institutional ownership sums up the 13F filings of every investment manager, the mutual fund holders are the funds themselves, largest holding first, with the change in shares since each fund's previous report showing which funds are buying and which are selling.
 
 The holders are those of each fund's latest disclosure, whatever the Toolkit's dates, so the date of the positions differs between funds.
+
+The change in shares since the previous report shows whether a fund is buying or selling, and the weight is the company's share of the fund, so a large weight means the fund is concentrated in the company and not that it owns much of the company.
 
 **Also known as:** fund holders, mutual fund ownership, N-PORT holdings.
 
@@ -2300,6 +2362,8 @@ Get the daily short sale volume of each company.
 Short sale volume is the number of shares sold short during a day. FINRA publishes it in its Reg SHO files, one per trading day from August 2018, for securities listed in the United States. Next to the shares sold short come the short exempt shares among them, the total number of shares reported to FINRA and the short volume ratio, the short volume divided by the total volume as a decimal. The z-score of that ratio, (ratio − mean) / sample standard deviation over the trading days of the window before each day, shows how unusual a day is without the day being part of its own comparison. A ratio well above its usual level means an unusually large share of the day's selling was short selling.
 
 Short sale volume is not short interest, the short positions still open, which FINRA publishes twice a month through api.finra.org. Market makers also sell short to fill buy orders, so short volume is part of ordinary trading. Heavy short selling predicts lower returns in the following weeks (Boehmer, Jones and Zhang, 2008; Diether, Lee and Werner, 2009).
+
+The short volume ratio is the share of the day's volume sold short, as a decimal, so 0.4 is 40%. Its z-score compares the day with the ratio over the earlier days, so it marks an unusual day for that company and is not comparable across companies. Short volume is not short interest, the positions still open, which is read from the short interest data.
 
 **Also known as:** short sale volume, short volume ratio, daily short volume, Reg SHO short volume.
 
@@ -2396,6 +2460,8 @@ $$
 \text{Short Interest to Float} = \frac{\text{Short Interest}}{\text{Float Shares}}
 $$
 
+The data is published twice a month for each settlement date and only after a delay, so read a change between settlement dates rather than the latest figure as the current position.
+
 **Also known as:** short interest, days to cover, short interest ratio, short float, short interest as a percentage of float, Rule 4560.
 
 **References:**
@@ -2469,6 +2535,8 @@ Which returns:
 Get the grades analysts gave each company: per date and grading company the previous and the new grade, and whether the grade was upgraded, downgraded or maintained.
 
 Stock grades are the grades analysts give the companies they follow, changed as their view changes. Financial Modeling Prep lists every grade per date and grading company, with the previous and the new grade and whether the grade was upgraded, downgraded or maintained. Following how the grades change over time shows how sentiment among analysts develops. The grades cover the Toolkit's start and end date.
+
+The grades are each firm's own labels, so read the direction in the Action column rather than comparing labels across firms. A period without rows means no grade was published in it, not that the view stayed the same.
 
 **Also known as:** analyst ratings, upgrades and downgrades, analyst grades.
 
@@ -2553,6 +2621,8 @@ Financial Modeling Prep publishes the current targets, and the measures read fro
 
 The targets are today's, whatever the Toolkit's dates. The targets as they were published over time come from the price target history.
 
+Upside is the consensus target over today's price, minus one, so a positive value means analysts expect a gain from today's quote. Dispersion is the range of targets over the consensus, where a wide range means the analysts disagree, and Revision Momentum compares the last quarter's average target with the last year's, so a positive value means targets have been raised. The Latest Target Date shows how old the consensus is, since it can rest on targets that are months old.
+
 **Also known as:** analyst price target, consensus price target, target upside, stale price targets.
 
 **References:**
@@ -2633,6 +2703,8 @@ Every price target is a dated forecast of the share price about a year ahead. Fi
 A previous target is the analyst company's target before this one, when it published one in the year before: a price target looks about a year ahead, so an older one no longer stands. Without one, the target is new coverage (an initiation, or a company returning after more than a year). The target change is the price target over the previous target, minus one.
 
 The targets cover the Toolkit's start and end date; the previous targets are looked up over the year before the start date as well.
+
+The price target history lists every target an analyst published, with the share price on that date and the upside it implied then, so each row is a revision as it happened. A positive target change means the analyst raised its target over its own previous one, and a missing previous target means new coverage rather than an unchanged view, so count those rows separately. Upside is measured against the share price on the publication date, not today's quote, so compare a target with the price it was set against rather than with the current price.
 
 **Also known as:** price target changes, analyst target revisions, price target news.
 
@@ -2715,6 +2787,8 @@ Get how many analysts recommend each company as a strong buy, buy, hold, sell or
 Analyst recommendations rate the companies analysts follow as a strong buy, buy, hold, sell or strong sell. Financial Modeling Prep counts these recommendations per company and month, with the number of analysts, the share of them recommending a (strong) buy and the mean recommendation on the conventional scale from 1 (strong buy) to 5 (strong sell), as used by I/B/E/S and Zacks. A falling mean recommendation means analysts are turning more positive; changes in consensus recommendations predict returns (Jegadeesh, Kim, Krische and Lee, 2004).
 
 The counts cover the Toolkit's start and end date.
+
+A falling Mean Recommendation means the average view has become more positive, and the Buy Share is the fraction of analysts rating buy or strong buy. Read a move in the mean against the number of analysts behind it, because a month with few analysts can shift the mean on one rating, and the Buy Share is blank in a month without analysts.
 
 **Also known as:** buy/hold/sell ratings, recommendation trends.
 
@@ -2801,6 +2875,8 @@ $$
 \text{Mean Recommendation} = \frac{1 \cdot \text{Strong Buy} + 2 \cdot \text{Buy} + 3 \cdot \text{Hold} + 4 \cdot \text{Sell} + 5 \cdot \text{Strong Sell}}{\text{Analysts}}
 $$
 
+The consensus label is FMP's summary of the same counts and not a second, independent opinion, so read it with the counts behind it. Because it is a single snapshot, read it against the monthly counts in the analyst recommendations to see whether the view has moved.
+
 **Also known as:** consensus rating, street consensus.
 
 **References:**
@@ -2868,6 +2944,8 @@ An earnings call transcript is the full text of the call a company holds along w
 
 By default only the most recent transcript is retrieved. With a fiscal period (e.g. 2025Q4) it is the call of that fiscal quarter, and beyond the latest it is every transcript between the Toolkit's start and end date.
 
+A transcript is the full text of a call as management and the analysts said it, so it is a record of what was said, not a figure, and a word or theme count is only meaningful against the same company's earlier calls.
+
 **Also known as:** earnings call, conference call transcript, earnings transcript.
 
 **References:**
@@ -2930,6 +3008,8 @@ Get statistics about each ticker's historical data, such as its currency, exchan
 
 Historical statistics describe where and how a ticker trades: the currency it is denoted in, the exchange it is listed on and its time zone, the type of instrument and the date it was first traded. They help to compare tickers listed on different exchanges and in different currencies.
 
+The historical statistics are listing facts about a ticker, such as its currency, exchange, time zone, instrument type and first trading date, and not measurements of its prices. The currency is the one the prices are quoted in, so it is what the currency conversions of the other data use. Read the first trading date before using a long history, because a ticker that began trading recently has a short record whatever the Toolkit's start date.
+
 **Also known as:** listing details, instrument information, exchange and currency.
 
 **References:**
@@ -2989,6 +3069,8 @@ Retrieve daily, weekly, monthly, quarterly or yearly US Treasury yields for four
 US Treasury yields are the interest rates the United States government pays on its debt. Four maturities are covered, 13 weeks, 5 years, 10 years and 30 years, from Financial Modeling Prep or Yahoo Finance. With the default division by 100 the yields are decimals (0.042 is 4.2%).
 
 A week, month, quarter or year holds the first (Open), highest, lowest and last (Close) yield of the period. The risk free rate the Performance, Risk and Models modules use for such a period is instead the average of the daily yields within it, which approximates what a holder earned over the period rather than where the yield happened to close at its end.
+
+A higher yield means new buyers of the debt earn more and that discounting at this rate is higher, and a yield's change is read against the same maturity's earlier values. The periodic rows hold the open, high, low and close yield of each week, month, quarter or year, and the risk free rate the models use is the average of the daily yields in the period, not its close.
 
 **Also known as:** US Treasury yields, Treasury rates.
 
@@ -3076,6 +3158,8 @@ The exchange rates between any two currencies are available as well by supplying
 
 With an API key in the Toolkit, the data comes from Financial Modeling Prep, a more stable source that uses the subscription. Yahoo Finance can be enforced as the source instead, and is used automatically when the collection from Financial Modeling Prep fails.
 
+The rate is the price of one unit of the statements' currency in the market data's currency, so a value of 1.1 for statements in EUR and market data in USD means one euro buys 1.1 dollars, and the statement amounts are multiplied by it. A rise means the statements' currency has strengthened against the market data's currency. Compare a ratio built from the two currencies at one rate per period, since mixing rates from different dates puts a currency move into the ratio.
+
 **Also known as:** currency exchange, FX rates, foreign exchange rates.
 
 **References:**
@@ -3161,11 +3245,22 @@ As a snapshot at a point in time, the balance sheet has no trailing results.
 
 With currency conversion, the statement is converted to the currency of the historical data at the closing rate, the exchange rate at the end of each period (IAS 21.39).
 
-**Also known as:** assets, liabilities, shareholders equity, financial position.
+The common-size balance sheet (vertical analysis) shows every line as a share of the total assets at the end of the same period, so the make-up of the balance sheet can be compared across companies of different sizes and across the years of one company. Share counts are left out of it, and a period without positive total assets has no shares. The growth of a share is the growth of a ratio, so the common-size statement has no growth; the change in the shares, in percentage points, is their difference over time.
+
+The formula for the common-size balance sheet is as follows:
+
+$$
+\text{Common-Size Line} = \frac{\text{Line}}{\text{Total Assets}}
+$$
+
+The balance sheet is a snapshot at each period end, so its amounts are stocks to compare across dates, not flows to add up over a year. With currency conversion each period is translated at its closing rate, so a currency move between two period ends shows in the converted amounts as well as in the business.
+
+**Also known as:** assets, liabilities, shareholders equity, financial position, common-size balance sheet, vertical analysis.
 
 **References:**
 
 - paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
+- paper | Fridson, M. and Alvarez, F. (2022). "Financial Statement Analysis: A Practitioner's Guide." Wiley, 5th edition.
 - source | FinancialModelingPrep, [Balance Sheet Statement](https://site.financialmodelingprep.com/developer/docs/stable/balance-sheet-statement){:target="_blank"} (balance-sheet-statement)
 - source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (`Ticker.get_balance_sheet`)
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
@@ -3198,10 +3293,26 @@ of history, so the first periods can be empty. Defaults to None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
+- <u>common_size (bool):</u> Defines whether to return the common-size balance sheet: every line as a decimal
+share of the total assets at the end of the same period. Can not be combined with growth.
+Defaults to False.
+- <u>ttm (bool):</u> Defines whether to return only the trailing twelve months (TTM), as one column: the balance
+sheet of the latest quarter each ticker has reported. Toolkits with annual data collect the quarterly
+statements for it. Can not be combined with growth, transform or calendar_years. Defaults to False.
+- <u>calendar_years (bool):</u> Defines whether to build calendar years from the quarterly statements, so that
+companies whose fiscal years end in different months cover the same months. Each year is the balance sheet
+of its fourth calendar quarter. A quarter counts toward the calendar quarter that holds most of it, so a
+year can differ from the calendar by a month. A year without all of its quarters is left empty. Not
+available with Yahoo Finance or the FinancialModelingPrep Free plan, which only hold the latest few
+quarters; statements you supply yourself work with any plan. Defaults to False.
 
 **Returns:**
 
 pd.DataFrame: A pandas DataFrame with the retrieved balance sheet statement data.
+
+**Raises:**
+
+InvalidArgumentError: If common_size and growth are combined.
 
 **As an example:**
 
@@ -3239,11 +3350,22 @@ With currency conversion, the statement is converted to the currency of the hist
 
 From Yahoo Finance, the Operating Income is the operating income as the company reports it (Yahoo Finance's Total Operating Income as Reported, which matches FinancialModelingPrep's) wherever Yahoo Finance has it, and Yahoo Finance's own operating income, which leaves out items it considers unusual such as restructuring, for the periods without it.
 
-**Also known as:** profit and loss statement, P&L statement, statement of operations.
+The common-size income statement (vertical analysis) shows every line as a share of the revenue of the same period, such as the cost of goods sold and the net income per unit of revenue, so the cost structure and the margins can be compared across companies of different sizes and across periods. With a trailing window, the trailing lines are shares of the trailing revenue. Share counts, per-share figures and tax rates are left out of it, and a period without a positive revenue has no shares. Banks and insurers report their revenue in different ways (gross interest income and premiums, or net of the interest expense and claims), so their shares of revenue are only comparable with companies that report it the same way. The growth of a share is the growth of a ratio, so the common-size statement has no growth; the change in the shares, in percentage points, is their difference over time.
+
+The formula for the common-size income statement is as follows:
+
+$$
+\text{Common-Size Line} = \frac{\text{Line}}{\text{Revenue}}
+$$
+
+The income statement covers a period, so its amounts are flows and a trailing window adds them across periods. Operating Income changes its basis at the boundary between the sources, so a jump at that boundary can reflect the source rather than the business.
+
+**Also known as:** profit and loss statement, P&L statement, statement of operations, common-size income statement, vertical analysis.
 
 **References:**
 
 - paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
+- paper | Fridson, M. and Alvarez, F. (2022). "Financial Statement Analysis: A Practitioner's Guide." Wiley, 5th edition.
 - source | FinancialModelingPrep, [Income Statement](https://site.financialmodelingprep.com/developer/docs/stable/income-statement){:target="_blank"} (income-statement)
 - source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (`Ticker.get_income_stmt`)
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
@@ -3278,6 +3400,21 @@ of history, so the first periods can be empty. Defaults to None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
+- <u>common_size (bool):</u> Defines whether to return the common-size income statement: every line as a decimal
+share of the revenue of the same period, or of the trailing revenue with a trailing window. Can not be
+combined with growth. Defaults to False.
+- <u>ttm (bool):</u> Defines whether to return only the trailing twelve months (TTM), as one column: the latest four
+quarters each ticker has reported summed, without a gap, with the share counts and the tax rate at their
+latest value. Toolkits with annual data collect the quarterly statements for it. When the tickers' latest
+quarters differ, the quarter of each is reported. Can not be combined with growth, transform, calendar_years
+or trailing. Defaults to False.
+- <u>calendar_years (bool):</u> Defines whether to build calendar years from the quarterly statements, so that
+companies whose fiscal years end in different months cover the same months. Each year is its four calendar
+quarters summed, with the share counts and the tax rate averaged over them. A quarter counts toward the
+calendar quarter that holds most of it, so a year can differ from the calendar by a month. A year without
+all of its quarters is left empty. Not available with Yahoo Finance or the FinancialModelingPrep Free plan,
+which only hold the latest few quarters; statements you supply yourself work with any plan. Can not be
+combined with trailing. Defaults to False.
 
 **Returns:**
 
@@ -3285,12 +3422,16 @@ pd.DataFrame: A pandas DataFrame with the retrieved income statement data.
 
 **Raises:**
 
-InvalidArgumentError: If trailing is not a whole number of at least one period.
+InvalidArgumentError: If trailing is not a whole number of at least one period, or common_size and growth
+are combined.
 
 **Notes:**
 
 - A trailing result keeps the value of the latest period for the Weighted Average Shares, Weighted Average
 Shares Diluted and Tax Rate for Calcs rows instead of summing them.
+- On quarterly data a trailing window of four periods read at the fourth quarter of a year is that calendar
+year: January to December for a company whose quarters end in March, June, September and December, and
+within a month of it for the others.
 
 **As an example:**
 
@@ -3325,12 +3466,23 @@ As the cash flow statement covers a period, trailing results are available for i
 
 With currency conversion, the cash flows are converted to the currency of the historical data at the average exchange rate of each period (IAS 7.25), Cash End of Period at the closing rate of the period and Cash Beginning of Period at the closing rate of the period before, so it equals the Cash End of Period before it. Net Change in Cash is the change in the converted cash and Forex Changes on Cash holds the effect of the exchange rate changes on the cash held (IAS 7.28).
 
-**Also known as:** operating cash flow, investing activities, financing activities.
+The common-size cash flow statement (vertical analysis) shows every line as a share of the revenue of the same period from the income statement, such as the operating cash flow and the capital expenditure per unit of revenue, so the cash flows can be compared across companies of different sizes and across periods and tie in with the common-size income statement; another convention takes each source or use of cash as a share of the total inflows or outflows. With a trailing window, the trailing lines are shares of the trailing revenue. A period without a positive revenue has no shares, and banks and insurers, which report their revenue in different ways, are only comparable with companies that report it the same way. The growth of a share is the growth of a ratio, so the common-size statement has no growth; the change in the shares, in percentage points, is their difference over time.
+
+The formula for the common-size cash flow statement is as follows:
+
+$$
+\text{Common-Size Line} = \frac{\text{Line}}{\text{Revenue}}
+$$
+
+The cash flow statement covers a period, so its lines are flows and trailing results add them up. Forex Changes on Cash is the currency effect on the cash balance and not an operating result, so leave it out when judging the cash a business generates.
+
+**Also known as:** operating cash flow, investing activities, financing activities, common-size cash flow statement, vertical analysis.
 
 **References:**
 
 - paper | International Accounting Standards Board. IAS 7 "Statement of Cash Flows", paragraphs 25-28. IFRS Foundation.
 - paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
+- paper | Fridson, M. and Alvarez, F. (2022). "Financial Statement Analysis: A Practitioner's Guide." Wiley, 5th edition.
 - source | FinancialModelingPrep, [Cash Flow Statement](https://site.financialmodelingprep.com/developer/docs/stable/cashflow-statement){:target="_blank"} (cash-flow-statement)
 - source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (`Ticker.get_cashflow`)
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
@@ -3365,6 +3517,21 @@ of history, so the first periods can be empty. Defaults to None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
+- <u>common_size (bool):</u> Defines whether to return the common-size cash flow statement: every line as a
+decimal share of the revenue of the same period from the income statement, or of the trailing revenue
+with a trailing window. Can not be combined with growth. Defaults to False.
+- <u>ttm (bool):</u> Defines whether to return only the trailing twelve months (TTM), as one column: the latest four
+quarters each ticker has reported summed, without a gap, with the cash at the beginning of the first and the
+end of the last of them. Toolkits with annual data collect the quarterly statements for it. When the
+tickers' latest quarters differ, the quarter of each is reported. Can not be combined with growth,
+transform, calendar_years or trailing. Defaults to False.
+- <u>calendar_years (bool):</u> Defines whether to build calendar years from the quarterly statements, so that
+companies whose fiscal years end in different months cover the same months. Each year is its four calendar
+quarters summed, with the cash at the beginning of the first and the end of the last of them. A quarter
+counts toward the calendar quarter that holds most of it, so a year can differ from the calendar by a month.
+A year without all of its quarters is left empty. Not available with Yahoo Finance or the
+FinancialModelingPrep Free plan, which only hold the latest few quarters; statements you supply yourself
+work with any plan. Can not be combined with trailing. Defaults to False.
 
 **Returns:**
 
@@ -3372,12 +3539,16 @@ pd.DataFrame: A pandas DataFrame with the retrieved cash flow statement data.
 
 **Raises:**
 
-InvalidArgumentError: If trailing is not a whole number of at least one period.
+InvalidArgumentError: If trailing is not a whole number of at least one period, or common_size and growth
+are combined.
 
 **Notes:**
 
 - In a trailing result, Cash Beginning of Period is the cash at the beginning of the first period of the
 window and Cash End of Period the cash at the end of the last one.
+- On quarterly data a trailing window of four periods read at the fourth quarter of a year is that calendar
+year: January to December for a company whose quarters end in March, June, September and December, and
+within a month of it for the others.
 
 **As an example:**
 
@@ -3411,6 +3582,8 @@ Which returns:
 Get the filing details of each financial statement period: the reported currency, the CIK, the filing and acceptance dates, the fiscal period and the links to the filing.
 
 The filing details of a financial statement say what was filed and when, as every financial statement comes from a filing: the reported currency, the company's CIK, the filing and acceptance dates, the fiscal period and the links to the filing. With currency conversion, the Toolkit uses the reported currency to convert the financial statements to the currency of the historical data.
+
+The filing details are metadata for each period rather than financial results: they say which filing a figure comes from, when it was filed and the currency it was reported in. The filing date is the date a point-in-time analysis uses, so a figure filed later was not known earlier. Before comparing amounts across companies, check the reported currency, since the statements are converted from it.
 
 **Also known as:** filing details, reporting metadata, reported currency.
 

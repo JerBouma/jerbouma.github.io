@@ -1066,3 +1066,123 @@ get_natural_rate_of_interest--laubach-williams--variant:
     end_date: '2026-06-30'
     show_columns: Natural Rate
     model: laubach_williams
+get_electricity_access:
+  question: What share of people had electricity in Vietnam, Brazil and Nigeria from 2010 to 2023?
+  tool: environment
+  arguments:
+    countries: Vietnam,Brazil,Nigeria
+    start_date: "2010-01-01"
+    end_date: "2023-12-31"
+get_safe_drinking_water:
+  question: What share of people used safely managed drinking water in the United States, Vietnam and Brazil from 2010 to 2023?
+  tool: environment
+  arguments:
+    countries: United States,Vietnam,Brazil
+    start_date: "2010-01-01"
+    end_date: "2023-12-31"
+get_air_pollution:
+  question: How much fine particulate matter was in the air in the Netherlands, the United States and India from 2012 to 2023?
+  tool: environment
+  arguments:
+    countries: Netherlands,United States,India
+    start_date: "2012-01-01"
+    end_date: "2023-12-31"
+get_water_stress:
+  question: What share of their available freshwater did the Netherlands, the United States and India withdraw from 2010 to 2022?
+  tool: environment
+  arguments:
+    countries: Netherlands,United States,India
+    start_date: "2010-01-01"
+    end_date: "2022-12-31"
+get_greenhouse_gas_emissions:
+  question: How many tonnes of greenhouse gases did Germany, France and the Netherlands emit per person from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+    per_capita: true
+get_municipal_waste:
+  question: How much municipal waste per person did Germany, France and the Netherlands produce from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_municipal_recycling_rate:
+  question: What share of municipal waste did Germany, France and the Netherlands recycle from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_circular_material_use_rate:
+  question: What share of the materials used in Germany, France and the Netherlands came from recycled waste from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_environmental_taxes:
+  question: How much did environmental taxes raise as a share of GDP in Germany, France and the Netherlands from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_energy_intensity:
+  question: How much energy did Germany, France and the Netherlands use per unit of GDP from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_energy_import_dependency:
+  question: What share of their energy did Germany, France and the Netherlands import from 2015 to 2023?
+  tool: environment
+  arguments:
+    countries: Germany,France,Netherlands
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_under_five_mortality_rate:
+  question: How many children per 1,000 births died before the age of five in the Netherlands, the United States and Vietnam from 2010 to 2023?
+  tool: jobs
+  arguments:
+    countries: Netherlands,United States,Vietnam
+    start_date: "2010-01-01"
+    end_date: "2023-12-31"
+get_maternal_mortality_ratio:
+  question: What was the maternal mortality ratio of the Netherlands, the United States and Vietnam from 2010 to 2022?
+  tool: jobs
+  arguments:
+    countries: Netherlands,United States,Vietnam
+    start_date: "2010-01-01"
+    end_date: "2022-12-31"
+get_women_in_parliament:
+  question: What share of parliament seats did women hold in the Netherlands, the United States and Vietnam from 2015 to 2024?
+  tool: jobs
+  arguments:
+    countries: Netherlands,United States,Vietnam
+    start_date: "2015-01-01"
+    end_date: "2024-12-31"
+get_internet_usage:
+  question: What share of people used the internet in the Netherlands, the United States and Vietnam from 2015 to 2024?
+  tool: jobs
+  arguments:
+    countries: Netherlands,United States,Vietnam
+    start_date: "2015-01-01"
+    end_date: "2024-12-31"
+get_homicide_rate:
+  question: What was the homicide rate in the Netherlands, Germany and Brazil from 2015 to 2023?
+  tool: jobs
+  arguments:
+    countries: Netherlands,Germany,Brazil
+    start_date: "2015-01-01"
+    end_date: "2023-12-31"
+get_education_completion_rate:
+  question: What share of young people finished upper secondary school in the United States, Vietnam and Brazil from 2010 to 2023?
+  tool: jobs
+  arguments:
+    countries: United States,Vietnam,Brazil
+    start_date: "2010-01-01"
+    end_date: "2023-12-31"

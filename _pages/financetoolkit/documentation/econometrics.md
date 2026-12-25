@@ -624,14 +624,22 @@ L = \texttt{pre\_event\_days} + \texttt{post\_event\_days} + 1
 $$
 
 $$
-t = \frac{\text{CAR}}{\sqrt{L \cdot \hat{\sigma}^{2}}}
+\operatorname{var}\left(\text{CAR}\right) = \hat{\sigma}^{2} \cdot \left(L + \frac{L^{2}}{N} + \frac{\left(\sum R_{m,t} - L \cdot \operatorname{mean}\left(R_{m}\right)\right)^{2}}{S_{m}}\right)
+$$
+
+$$
+t = \frac{\text{CAR}}{\sqrt{\operatorname{var}\left(\text{CAR}\right)}}
 $$
 
 $$
 \hat{\sigma}^{2} = \frac{\sum \hat{\epsilon}_{t}^{2}}{N - 2}
 $$
 
-Where $$R_{t}$$ is the stock's return, $$R_{m,t}$$ the market return, $$\alpha$$ and $$\beta$$ the market model's coefficients, $$\text{AR}_{t}$$ the abnormal return on day t of the event window, L the number of days in the event window, $$\hat{\sigma}^{2}$$ the residual variance of the estimation window and N the number of days in the estimation window. The t-statistic follows a Student-t distribution with $$N - 2$$ degrees of freedom.
+$$
+S_{m} = \sum \left(R_{m,t} - \operatorname{mean}\left(R_{m}\right)\right)^{2}
+$$
+
+Where $$R_{t}$$ is the stock's return, $$R_{m,t}$$ the market return, $$\alpha$$ and $$\beta$$ the market model's coefficients, $$\text{AR}_{t}$$ the abnormal return on day t of the event window, L the number of days in the event window, N the number of days in the estimation window, $$\hat{\sigma}^{2}$$ the residual variance of the estimation window and $$S_{m}$$ the sum of squared deviations of the estimation-window market returns. The variance includes the estimation error of alpha and beta, which the abnormal returns of the event window share (MacKinlay, 1997). The t-statistic follows a Student-t distribution with $$N - 2$$ degrees of freedom.
 
 A positive CAR means the stock rose more around the event than its relation with the market explains, a negative CAR that it fell more. The t-test treats the abnormal returns as independent and uses the residual variance of the estimation window, so a single event is weak evidence; studies average the CARs of many events of the same kind.
 
@@ -702,11 +710,11 @@ Which returns:
 
 |                                |    Value |
 |:-------------------------------|---------:|
-| Cumulative Abnormal Return     |   0.2041 |
-| CAR t-statistic                |   1.9464 |
-| CAR p-value                    |   0.0527 |
+| Cumulative Abnormal Return     |   0.2042 |
+| CAR t-statistic                |   1.8678 |
+| CAR p-value                    |   0.063  |
 | Alpha                          |   0.0018 |
-| Beta                           |   2.0762 |
+| Beta                           |   2.0784 |
 | Estimation Window Observations | 250      |
 
 ---
@@ -1475,13 +1483,9 @@ $$
 \text{CD} = \max\left(\left\lvert z_{\text{het}}(2)\right\rvert, \left\lvert z_{\text{het}}(4)\right\rvert, \left\lvert z_{\text{het}}(8)\right\rvert, \left\lvert z_{\text{het}}(16)\right\rvert\right)
 $$
 
-Its p-value is the bound of the studentized maximum modulus distribution with four horizons and infinite degrees of freedom, with $$\Phi$$ the standard normal distribution function:
+Its p-value comes from the studentized maximum modulus distribution of Chow and Denning (1993) over the four horizons. The horizons overlap, so their statistics are correlated: the correlation comes from the same autocorrelations of the squared deviations that make up the robust statistics (Lo and MacKinlay, 1988). The p-value is one minus the probability that all four statistics lie within plus or minus CD, computed exactly for the multivariate normal distribution with that correlation.
 
-$$
-\text{P Value} = 1 - (2 \cdot \Phi(\text{CD}) - 1)^{4}
-$$
-
-A p-value below the significance level rejects the random walk at one or more of the horizons; the horizon with the largest statistic shows where, and the sign of its variance ratio whether it is momentum or mean reversion. The bound treats the four statistics as independent, which they are not, so the test is conservative: it rejects less often than the significance level says.
+A p-value below the significance level rejects the random walk at one or more of the horizons; the horizon with the largest statistic shows where, and the sign of its variance ratio whether it is momentum or mean reversion.
 
 The Wright Rank Test (R1) of Wright (2000) is the variance ratio test on the ranks of the returns instead of the returns themselves. The Lo-MacKinlay Variance Ratio Test relies on a normal approximation that can be poor in small samples and with fat tails. Under independence every ordering of the ranks is equally likely, so the distribution of the statistic is known exactly in any sample, and a few extreme returns cannot dominate it.
 
@@ -1494,7 +1498,11 @@ $$
 The statistic $$R_{1}$$ is the variance ratio of these standardized ranks: the variance of the sums of q consecutive values over q times the variance of a single value, minus 1 and divided by its standard deviation $$\sqrt{\phi(q)}$$:
 
 $$
-R_{1} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} x_{t-j}^{2}}{n \cdot q}}{\frac{\sum_{t=1}^{n} x_{t}^{2}}{n}} - 1}{\sqrt{\phi(q)}}
+R_{1} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}}{\frac{\sum_{t=1}^{n} x_{t}^{2}}{n - 1}} - 1}{\sqrt{\phi(q)}}
+$$
+
+$$
+m = q \cdot (n - q + 1) \cdot \left(1 - \frac{q}{n}\right)
 $$
 
 $$
@@ -1514,7 +1522,11 @@ $$
 The statistic $$R_{2}$$ is the variance ratio of these scores: the variance of the sums of q consecutive values over q times the variance of a single value, minus 1 and divided by its standard deviation $$\sqrt{\phi(q)}$$:
 
 $$
-R_{2} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} x_{t-j}^{2}}{n \cdot q}}{\frac{\sum_{t=1}^{n} x_{t}^{2}}{n}} - 1}{\sqrt{\phi(q)}}
+R_{2} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}}{\frac{\sum_{t=1}^{n} x_{t}^{2}}{n - 1}} - 1}{\sqrt{\phi(q)}}
+$$
+
+$$
+m = q \cdot (n - q + 1) \cdot \left(1 - \frac{q}{n}\right)
 $$
 
 $$
@@ -1528,24 +1540,26 @@ The Wright Sign Test (S1) of Wright (2000) is the variance ratio test on the sig
 The formula for the Wright Sign Test first replaces each return $$r_{t}$$ by its sign:
 
 $$
-s_{t} = 1 \quad \text{if } r_{t} > 0
+s_{t} = \operatorname{sign}\left(r_{t} - m_{r}\right)
 $$
 
-$$
-s_{t} = -1 \quad \text{if } r_{t} \leq 0
-$$
+Where $$m_{r}$$ is the median of the returns; a return equal to the median counts as -1.
 
 The statistic $$S_{1}$$ is the variance ratio of the signs over the n periods: the variance of the sums of q consecutive signs over q times the variance of a single sign, minus 1 and divided by its standard deviation $$\sqrt{\phi(q)}$$:
 
 $$
-S_{1} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} s_{t-j}^{2}}{n \cdot q}}{\frac{\sum_{t=1}^{n} s_{t}^{2}}{n}} - 1}{\sqrt{\phi(q)}}
+S_{1} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} s_{t-j}^{2}}{m}}{\frac{\sum_{t=1}^{n} s_{t}^{2}}{n - 1}} - 1}{\sqrt{\phi(q)}}
+$$
+
+$$
+m = q \cdot (n - q + 1) \cdot \left(1 - \frac{q}{n}\right),\;\; \text{with the signs centred on their mean}
 $$
 
 $$
 \phi(q) = \frac{2 \cdot (2 \cdot q - 1) \cdot (q - 1)}{3 \cdot q \cdot n}
 $$
 
-The variance ratio of the signs is $$1 + S_{1} \cdot \sqrt{\phi(q)}$$. The p-value is two-sided and comes from the exact distribution of $$S_{1}$$ when every sign is +1 or -1 with equal probability, simulated with random signs. A positive statistic with a p-value below the significance level means rises follow rises and falls follow falls more often than chance. The signs ignore the size of the returns, which costs power, and a strong drift, which makes rises more likely than falls, breaks the assumption of equal probabilities.
+The variance ratio of the signs is $$1 + S_{1} \cdot \sqrt{\phi(q)}$$. The p-value is two-sided and comes from the exact distribution of $$S_{1}$$ when every sign is +1 or -1 with equal probability, simulated with random signs. A positive statistic with a p-value below the significance level means rises follow rises and falls follow falls more often than chance. The signs ignore the size of the returns, which costs power. Measuring them against the median keeps a drift from making rises more likely than falls.
 
 **Also known as:**
 
@@ -2313,21 +2327,21 @@ Which returns:
 
 |                      |     ^GSPC |       GLD |
 |:---------------------|----------:|----------:|
-| Mean t-Statistic     |    2.8649 |    3.2207 |
+| Mean t-Statistic     |    2.8654 |    3.2207 |
 | Mean P-Value         |    0.0042 |    0.0013 |
-| Variance t-Statistic |    0.0566 |   -0.2472 |
-| Variance P-Value     |    0.9548 |    0.8048 |
-| Skewness t-Statistic |   -3.1211 |   -0.0336 |
+| Variance t-Statistic |    0.0574 |   -0.2472 |
+| Variance P-Value     |    0.9542 |    0.8048 |
+| Skewness t-Statistic |   -3.1205 |   -0.0336 |
 | Skewness P-Value     |    0.0018 |    0.9732 |
-| Kurtosis t-Statistic |   -0.9237 |   -2.5345 |
-| Kurtosis P-Value     |    0.3556 |    0.0113 |
-| Q2 Statistic         |    0.8937 |    0.3027 |
-| Q2 P-Value           |    0.3445 |    0.5822 |
+| Kurtosis t-Statistic |   -0.9192 |   -2.5345 |
+| Kurtosis P-Value     |    0.358  |    0.0113 |
+| Q2 Statistic         |    0.8941 |    0.3027 |
+| Q2 P-Value           |    0.3444 |    0.5822 |
 | Q3 Statistic         |    0.0555 |    0.0347 |
-| Q3 P-Value           |    0.8138 |    0.8522 |
-| Q4 Statistic         |    0.0295 |    0.0019 |
-| Q4 P-Value           |    0.8635 |    0.9654 |
-| Joint Statistic      |  223.192  |   44.4134 |
+| Q3 P-Value           |    0.8137 |    0.8522 |
+| Q4 Statistic         |    0.0296 |    0.0019 |
+| Q4 P-Value           |    0.8634 |    0.9653 |
+| Joint Statistic      |  222.775  |   44.4134 |
 | Joint P-Value        |    0      |    0      |
 | Lags                 |    1      |    1      |
 | Observations         | 2512      | 2512      |
@@ -2359,7 +2373,9 @@ $$
 
 Where p is the order of the autoregression and $$\phi_{i}$$ its coefficients. The deviations from the mean of the regime of each date follow an AR(p) whose coefficients every regime shares, the model of Hamilton (1989) for the growth of GNP ($$p = 4$$). A shift of the regime moves the mean at once, while a shock fades with the autoregression.
 
-The regimes are ordered from the lowest to the highest volatility, so Regime 1 is the calmest. Without a switching variance all regimes share one volatility, and they are ordered from the lowest to the highest mean instead, so Regime 1 is the one with the lowest mean. The smoothed probabilities are those of each regime per date given the whole sample. The Expected Duration is the average length of a regime in periods, the Share the fraction of dates in which the regime has the highest smoothed probability, and the Current Regime that regime on the last date, with its smoothed probability.
+A smoothed probability close to 1 means the model is confident that a date belongs to that regime, while values near 1 divided by the number of regimes mean it cannot tell them apart. A longer Expected Duration means a more persistent regime. Compare the mean and volatility of the regimes before naming one calm or turbulent, and remember that the probabilities are fitted with hindsight over the whole sample.
+
+The regimes are ordered from the lowest to the highest volatility, so Regime 1 is the calmest. Without a switching variance all regimes share one volatility, and they are ordered from the lowest to the highest mean instead, so Regime 1 is the one with the lowest mean. Without a switching variance the fit also tries a wider search for starting values, with the regime means drawn from a window 10 standard deviations wide, and keeps that fit only if its log-likelihood is higher and every regime holds at least 5% of the dates on average (the mean of its smoothed probabilities), so the wider search adds no regime of a few observations (the other fits are not held to this). The smoothed probabilities are those of each regime per date given the whole sample. The Expected Duration is the average length of a regime in periods, the Share the fraction of dates in which the regime has the highest smoothed probability, and the Current Regime that regime on the last date, with its smoothed probability.
 
 **Also known as:** Markov switching model, Hamilton regime-switching model, MS-AR, Markov switching autoregression.
 
@@ -2794,6 +2810,8 @@ $$
 
 A rolling window forgets the past at a fixed pace and an expanding one never does, while the Kalman filter estimates how fast the coefficients move. Every rolling and expanding estimate only uses the dates up to it.
 
+Read a time-varying Beta as the slope the asset had at each date: a rising path means the asset has become more sensitive to the benchmark, a falling one less so. Compare the Kalman path with the rolling one, since the filter lets the Beta move at a fitted pace, while a window moves only as the old dates drop out. The first dates rest on few observations, so read them with their standard error in mind.
+
 **Also known as:** Kalman filter beta, dynamic beta, rolling regression, recursive regression.
 
 **References:**
@@ -2967,14 +2985,14 @@ Which returns:
 
 | Date   |   AAPL / MSFT |   AAPL / XOM |   MSFT / XOM |
 |:-------|--------------:|-------------:|-------------:|
-| 2018   |        0.6047 |       0.2794 |       0.2729 |
-| 2019   |        0.578  |       0.2982 |       0.2641 |
-| 2020   |        0.6665 |       0.2879 |       0.226  |
-| 2021   |        0.6199 |       0.1384 |       0.0786 |
+| 2018   |        0.6048 |       0.2794 |       0.2725 |
+| 2019   |        0.578  |       0.2983 |       0.2641 |
+| 2020   |        0.6665 |       0.2883 |       0.2265 |
+| 2021   |        0.62   |       0.1383 |       0.0786 |
 | 2022   |        0.7084 |       0.2283 |       0.1692 |
-| 2023   |        0.5802 |       0.1706 |       0.0386 |
-| 2024   |        0.5378 |       0.1018 |       0.0237 |
-| 2025   |        0.4636 |       0.1991 |       0.114  |
+| 2023   |        0.5802 |       0.1707 |       0.0388 |
+| 2024   |        0.5378 |       0.102  |       0.0238 |
+| 2025   |        0.4637 |       0.1994 |       0.1144 |
 
 ---
 
@@ -3084,7 +3102,7 @@ Which returns:
 
 |    |     |   Hedge Ratio |   Intercept |   Half-Life |   Cointegration P-Value |   Z-Score |   Signal |   Number of Trades |
 |:---|:----|--------------:|------------:|------------:|------------------------:|----------:|---------:|-------------------:|
-| KO | PEP |        0.8685 |     -0.3098 |     290.448 |                  0.8345 |     0.684 |        0 |                 42 |
+| KO | PEP |        0.8683 |     -0.3053 |     290.869 |                  0.7519 |    0.6838 |        0 |                 42 |
 
 ---
 
@@ -4018,7 +4036,7 @@ $$
 R_{t} = x_{t} - T_{t} - S_{t}
 $$
 
-The seasonal pattern is the same in every year and the trend is missing for the first and last k dates. The moving average makes the trend smooth but bends it around outliers, which also end up in the season.
+The classical seasonal part repeats the same pattern every year, so a season that changes over time shows up in the remainder rather than in the season. The trend is missing for the first and last k dates, and the moving average bends around outliers, which then end up in the season. Read the seasonal part as an average pattern, not as a forecast of this year's swing.
 
 **Also known as:**
 
@@ -4423,10 +4441,6 @@ An Impulse Response Function (IRF) traces how a shock to one series of a Vector 
 The formula for the Impulse Response Function is as follows:
 
 $$
-\Psi_{0} = I
-$$
-
-$$
 \Psi_{n} = \sum_{l=1}^{\min\left(n, p\right)} \Phi_{l} \cdot \Psi_{n-l}
 $$
 
@@ -4446,7 +4460,7 @@ $$
 \text{Response}_{i,j}(n) = \Theta_{n,i,j}
 $$
 
-Where $$\Psi_{n}$$ are the moving-average matrices of the VAR(p), $$\Phi_{l}$$ its coefficient matrices, $$\hat{U}$$ its residuals over T observations of k tickers, $$\Sigma_{u}$$ their covariance and P its lower-triangular Cholesky factor. $$\Theta_{n} = \Psi_{n} \cdot P$$ is orthogonalized (a one-standard-deviation shock); without orthogonalization $$\Theta_{n} = \Psi_{n}$$ (a unit reduced-form shock). The response of ticker i, n periods after a shock to ticker j, is the (i, j) element of $$\Theta_{n}$$.
+Where $$\Psi_{n}$$ are the moving-average matrices of the VAR(p), starting from the identity matrix, $$\Phi_{l}$$ its coefficient matrices, $$\hat{U}$$ its residuals over T observations of k tickers, $$\Sigma_{u}$$ their covariance and P its lower-triangular Cholesky factor. $$\Theta_{n} = \Psi_{n} \cdot P$$ is orthogonalized (a one-standard-deviation shock); without orthogonalization $$\Theta_{n} = \Psi_{n}$$ (a unit reduced-form shock). The response of ticker i, n periods after a shock to ticker j, is the (i, j) element of $$\Theta_{n}$$.
 
 Because the orthogonalized shocks come from a Cholesky factor, the order of the tickers is an identifying assumption.
 
@@ -4958,7 +4972,9 @@ $$
 \text{RMSE} = \sqrt{\frac{\sum_{t=1}^{n} (a_{t} - b_{t})^{2}}{n}}
 $$
 
-Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. Squaring the differences makes the Root Mean Squared Error dominated by a few large gaps. For a fund against its index it comes close to the tracking error but is not the same: the tracking error is the standard deviation of the return differences, which leaves out their average, while the Root Mean Squared Error includes it.
+Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. For a fund against its index it comes close to the tracking error but is not the same: the tracking error is the standard deviation of the return differences, which leaves out their average, while the Root Mean Squared Error includes it.
+
+A lower Root Mean Squared Error means the two series stayed closer together in the typical period, and zero means they were identical over the dates. Because the differences are squared, a few large gaps can dominate it: the RMSE is never smaller than the MAE, and a gap well above the MAE shows that.
 
 The Mean Absolute Error (MAE) is the average absolute difference between a series and its forecast, here a second ticker: every difference counts in proportion to its size.
 
@@ -4968,7 +4984,9 @@ $$
 \text{MAE} = \frac{\sum_{t=1}^{n} \left\lvert a_{t} - b_{t}\right\rvert}{n}
 $$
 
-Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. As it does not square the differences, the Mean Absolute Error is less sensitive to occasional outliers than the Root Mean Squared Error, and it is never larger than it: the gap between the Mean Absolute Error and the Root Mean Squared Error shows how uneven the differences are.
+Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one.
+
+A lower Mean Absolute Error means the two series stayed closer together, as the average gap in the units of the series, and it is less sensitive to occasional outliers than the RMSE. Read it as the typical gap between the two series, and read the RMSE next to it, since the gap between the two shows how uneven the differences are.
 
 **Also known as:**
 
@@ -5562,9 +5580,9 @@ Which returns:
 
 |                              |      QQQ |      TLT |      GLD |      USO |
 |:-----------------------------|---------:|---------:|---------:|---------:|
-| Pesaran-Timmermann Statistic |   0.7683 |  -1.195  |   1.307  |  -0.9591 |
-| P-Value                      |   0.2211 |   0.8839 |   0.0956 |   0.8312 |
-| Directional Accuracy         |   0.6313 |   0.4581 |   0.5475 |   0.4637 |
+| Pesaran-Timmermann Statistic |   0.7683 |  -1.195  |   1.307  |  -0.8086 |
+| P-Value                      |   0.2211 |   0.8839 |   0.0956 |   0.7906 |
+| Directional Accuracy         |   0.6313 |   0.4581 |   0.5475 |   0.4693 |
 | Observations                 | 179      | 179      | 179      | 179      |
 
 ---
@@ -5614,7 +5632,7 @@ The forecasts of the models are:
 - Rolling: the sample variance (with $$n - 1$$ in the denominator) of a window of returns before t
 - GARCH, GJR-GARCH and the other GARCH-family models of the risk module: the one-step variance of the model with a constant mean and normal innovations (quasi-maximum likelihood), refitted at a fixed interval on a window of returns before t
 
-The MCS P-Value of a model is the largest p-value of the steps up to its elimination (1 for the last model): it says at which size the model would leave the set. Every model is compared on the dates all of them have a forecast.
+The MCS P-Value of a model is the largest p-value of the steps up to its elimination (1 for the last model): it says at which size the model would leave the set. A high value means the model stays in the set at most sizes, so the data cannot tell it apart from the best forecast, while a low one means it is eliminated early. The set is the models the data cannot reject rather than a ranking, so several models can remain, and every model is compared on the dates all of them have a forecast.
 
 **Also known as:** MCS, Hansen-Lunde-Nason procedure.
 
@@ -6054,6 +6072,8 @@ $$
 
 The z-statistics have p-values from the standard normal distribution. The bound of 1.345 keeps 95% of the efficiency of least squares when the errors are normal. Huber's weights never reach zero, so an extreme outlier keeps some pull, and like every M-estimator it does not protect against an extreme value of an independent ticker (a leverage point).
 
+Read the Huber coefficients against the Ordinary Least Squares ones: where they differ, a few large residuals pull the least squares fit, and the Huber fit shows the slope that the bulk of the observations supports. The z-statistics are the usual ones for a robust fit, so a coefficient can be significant in one fit and not in the other, which says more about the outliers than about the relation.
+
 The Tukey Bisquare M-Estimator of Beaton and Tukey (1974) is a robust regression whose weights fall smoothly to zero: an observation whose residual lies beyond about 4.7 standard deviations is ignored entirely.
 
 The formula for the Tukey Bisquare M-Estimator starts from the residuals $$e_{t}$$ of the current fit and their robust scale s, the median absolute residual scaled to a standard deviation for normal errors:
@@ -6336,7 +6356,7 @@ $$
 
 Where y is the dependent series, X the independent series plus a constant (when a constant is added), e the residuals, n the number of observations and k the number of coefficients.
 
-A Durbin-Watson test helps establish whether the residuals are autocorrelated in the first place.
+Read the GLS coefficients as the same quantities as the Ordinary Least Squares ones: autocorrelated errors leave both estimators unbiased for the same coefficients, and what changes is their standard error. A Durbin-Watson test helps establish whether the residuals are autocorrelated in the first place. The AR(1) correction is estimated from the OLS residuals, so a large gap between the GLS and OLS coefficients means the correction moved the estimates, and the fit should be checked before either is trusted.
 
 **Also known as:** GLS, Prais-Winsten.
 
@@ -7135,7 +7155,7 @@ $$
 \text{Largest Drawdown} = \min\left(\frac{x_{t} - \text{Peak}_{t}}{\left\lvert \text{Peak}_{t}\right\rvert}\right)
 $$
 
-Where $$x(T)$$ is the latest value of a series, $$x(0)$$ its first observation and s runs over its earlier observations. N is the number of earlier observations $$s < T$$, and $$N_{\text{below}}$$, $$N_{\text{equal}}$$ and $$N_{\text{above}}$$ are those below, equal to and above $$x(T)$$. The Rank is $$1 + N_{\text{above}}$$, so it is 1 for the highest of the history. The Change From Highest and the Change From Lowest are the Change Since Start with $$\max\left(x\right)$$ and $$\min\left(x\right)$$ in place of $$x(0)$$, and the Multiple Since Start is $$\frac{x(T)}{x(0)}$$. Years are the years between the first and the latest date, $$\text{Peak}_{t}$$ is the highest value up to t ($$s \leq t$$) and the Largest Drawdown is the lowest over every t. The dates and counts are defined as follows:
+Where $$x(T)$$ is the latest value of a series, $$x(0)$$ its first observation and s runs over its earlier observations. N is the number of earlier observations s < T, and $$N_{\text{below}}$$, $$N_{\text{equal}}$$ and $$N_{\text{above}}$$ are those below, equal to and above $$x(T)$$. The Rank is $$1 + N_{\text{above}}$$, so it is 1 for the highest of the history. The Change From Highest and the Change From Lowest are the Change Since Start with $$\max\left(x\right)$$ and $$\min\left(x\right)$$ in place of $$x(0)$$, and the Multiple Since Start is $$\frac{x(T)}{x(0)}$$. Years are the years between the first and the latest date, $$\text{Peak}_{t}$$ is the highest value up to t ($$s \leq t$$) and the Largest Drawdown is the lowest over every t. The dates and counts are defined as follows:
 
 $$
 \text{Highest Since:}\;\; \text{the last date}\; s < T \;\text{with} \;x(s) \geq x(T)
@@ -7153,18 +7173,18 @@ $$
 
 - Above Level Since: the first date of the run above the level the latest value is in.
 
-- Last Above Level: the last date $$s < T$$ with x(s) > level.
+- Last Above Level: the last date s < T with x(s) > level.
 
 $$
 \text{Last At Or Below Level:}\;\; \text{the last date}\; s < T \;\text{with} \;x(s) \leq \text{level}
 $$
 
 $$
-\text{Observations Above Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) > \text{level}
+\text{Observations Above Level:}\;\; \text{the number of}\; \text{$$s} \leq \text{T$$} \;\text{with} \;x(s) > \text{level}
 $$
 
 $$
-\text{Observations At Or Below Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) \leq \text{level}
+\text{Observations At Or Below Level:}\;\; \text{the number of}\; \text{$$s} \leq \text{T$$} \;\text{with} \;x(s) \leq \text{level}
 $$
 
 An earlier value equal to the latest one counts as half (the percentile rank), so a policy rate that has not changed for years sits in the middle of its own ties. Highest Since is NaN when no earlier value was as high, which makes the latest value the highest of the history; Lowest Since likewise.
@@ -7424,6 +7444,8 @@ Where $$x(m, y)$$ is the value of month m in year y, the last value of the month
 
 A window that ends in an earlier month than it starts (November to February) runs into the next year and is labelled by the year it ends; the same month for both gives the change over twelve months. A year without the value of either month has no change, so the current year is empty until its last month is published.
 
+A higher Change means the series rose more over the same window in that year, measured against the size of its starting value, and the Rank and Largest Since show whether that year stands out among the others.
+
 **Args:**
 
 - <u>from_month (int, optional):</u> The month the window starts, 1 (January) to 12
@@ -7544,9 +7566,10 @@ A value within a rounding error of the level counts as equal to it, so an inflat
 yearly); the weekly to yearly periods take the last value of each period. Defaults to
 None, which is "daily": the series at the dates they are observed, so a monthly
 series is counted month by month.
-- <u>column (str, optional):</u> The historical data column to measure. Defaults to "Close", the
-traded close of the tickers and the series themselves with data=; "Return" measures
-their changes.
+- <u>column (str &#124; None, optional):</u> The historical data column to measure, such as "Close"
+for the traded close of the tickers or "Return" for their changes. Defaults to None,
+which is "Return" for the tickers of a Toolkit (their rises and falls, as a price
+is always positive) and "Close" (the series themselves) with data=.
 - <u>spread_over (str &#124; None, optional):</u> The name of a series to subtract from every
 other series, so the streaks of the spreads over it are measured instead (named
 "<series> - <spread_over>"), e.g. producer price inflation over consumer price
@@ -7595,7 +7618,8 @@ or Previous Run Start then equals.
 - A value at zero or at the level is a run of its own, so it ends a run above or below.
 - Each series uses its own history, and the latest value is the last observation up to
 the end date, which Latest Date shows.
-- Through the Toolkit it measures the prices of the tickers, and on the returns their rises and falls; with
+- Through the Toolkit it measures the returns of the tickers, their rises and falls (column="Close" gives the
+sign of the prices, which is always positive); with
 Econometrics(data=...) any series, such as the inflation rates of Economics or the yield curves of
 FixedIncome. When the Econometrics data takes differences as its changes, the runs of the changes are rises
 and falls in the unit of the series.
@@ -7896,7 +7920,7 @@ Where $$y_{t}$$ is the level of the series, T the number of observations, $$z_{t
 
 - paper | Augmented Dickey-Fuller Test: Dickey, D.A. and Fuller, W.A. (1979). "Distribution of the Estimators for Autoregressive Time Series with a Unit Root." Journal of the American Statistical Association, 74(366a), 427-431.
 - paper | Augmented Dickey-Fuller Test: Said, S.E. and Dickey, D.A. (1984). "Testing for Unit Roots in Autoregressive-Moving Average Models of Unknown Order." Biometrika, 71(3), 599-607.
-- paper | Augmented Dickey-Fuller Test, Phillips-Perron Test, DF-GLS Test: MacKinnon, J.G. (1994). "Approximate Asymptotic Distribution Functions for Unit-Root and Cointegration Tests." Journal of Business & Economic Statistics, 12(2), 167-176.
+- paper | Augmented Dickey-Fuller Test, Phillips-Perron Test: MacKinnon, J.G. (1994). "Approximate Asymptotic Distribution Functions for Unit-Root and Cointegration Tests." Journal of Business & Economic Statistics, 12(2), 167-176.
 - paper | Augmented Dickey-Fuller Test, Phillips-Perron Test: Schwert, G.W. (1989). "Tests for Unit Roots: A Monte Carlo Investigation." Journal of Business & Economic Statistics, 7(2), 147-159.
 - paper | Phillips-Perron Test: MacKinnon, J.G. (2010). "Critical Values for Cointegration Tests." Queen's Economics Department Working Paper No. 1227.
 - paper | Phillips-Perron Test: Phillips, P.C.B., & Perron, P. (1988). "Testing for a Unit Root in Time Series Regression." Biometrika, 75(2), 335-346.
@@ -7960,7 +7984,7 @@ asset. The Zivot-Andrews test adds the (0-indexed) position of the selected brea
 within the used sample ("Break Index"). The point-optimal test has no p-value row, and
 the DF-GLS test with a trend a NaN p-value, as only critical values are published. The
 Ng-Perron tests give MZa, MZt, MSB and MPT with their 5% critical values instead. An
-asset with fewer than 10 observations has NaN values.
+asset with fewer than 10 observations or a constant price has NaN values.
 
 **Notes:**
 
@@ -7979,6 +8003,10 @@ rejection flag follows MZt.
 finite-sample MacKinnon (2010) ones.
 - The DF-GLS lag search follows the ADF test (the AIC on the sample of the largest lag), so
 its lag can differ from arch's DFGLS search; with the same lag the statistics are equal.
+- The DF-GLS critical values and p-value with a constant come from our own simulation of random walks
+with no lagged differences (1,000,000 per sample size, from 10 to 2,000 observations), fitted in $$\frac{1}{T}$$.
+They agree with arch's DFGLS critical values within about 0.01 at 200 observations; the lag search can
+change the sample size, so the lagged cases use the same distribution as the simulation.
 - The point-optimal critical values are interpolated linearly in $$\frac{1}{T}$$ between the sample
 sizes of Table I of Elliott, Rothenberg and Stock (1996) (50, 100, 200, 500 and infinity).
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
@@ -8151,17 +8179,17 @@ u_{t} = \hat{\rho} \cdot u_{t-1} + k_{t}
 $$
 
 $$
-s_{k}^{2} = \frac{\sum k_{t}^{2}}{n}
+s_{k}^{2} = \frac{\sum k_{t}^{2}}{T}
 $$
 
 The statistics $$Z_{t}$$ and $$Z_{\alpha}$$ correct the t-statistic and the normalised coefficient of that autoregression with the long-run variance $$s_{l}^{2}$$ of its residuals $$k_{t}$$:
 
 $$
-Z_{t} = \frac{(\hat{\rho} - 1) \cdot \sqrt{\sum u_{t-1}^{2}}}{s_{l}} - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{s_{l} \cdot \sqrt{\frac{\sum u_{t-1}^{2}}{n^{2}}}}
+Z_{t} = \frac{(\hat{\rho} - 1) \cdot \sqrt{\sum u_{t-1}^{2}}}{s_{l}} - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{s_{l} \cdot \sqrt{\frac{\sum u_{t-1}^{2}}{T^{2}}}}
 $$
 
 $$
-Z_{\alpha} = n \cdot (\hat{\rho} - 1) - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{\frac{\sum u_{t-1}^{2}}{n^{2}}}
+Z_{\alpha} = n \cdot (\hat{\rho} - 1) - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{\frac{\sum u_{t-1}^{2}}{T^{2}}}
 $$
 
 The variance ratio statistics take the long-run covariance $$\hat{\Omega}$$ of the residuals $$\xi_{t}$$ of a first-order vector autoregression of the pair $$z_{t}$$:
@@ -8186,7 +8214,9 @@ $$
 P_{z} = n \cdot \text{Tr}\left(\hat{\Omega} \cdot M^{-1}\right)
 $$
 
-Where $$A_{t}$$ and $$B_{t}$$ are the two prices, $$z_{t}$$ the pair of both, $$z_{d,t}$$ the pair demeaned, T the number of observations and $$n = T - 1$$, $$s_{l}^{2}$$ the Newey-West long-run variance of $$k_{t}$$ with truncation lag l, $$\hat{\omega}_{i,j}$$ the elements of $$\hat{\Omega}$$, $$\omega_{c}$$ the long-run variance of the dependent price given the independent one, c and Pi the coefficients of the vector autoregression and Tr the trace. $$Z_{t}$$ takes the MacKinnon p-value and critical values of the Engle-Granger Test. $$Z_{\alpha}$$ rejects no cointegration below, $$P_{u}$$ and $$P_{z}$$ above the asymptotic critical values of Phillips and Ouliaris (1990) for one regressor with a constant. The statistics are robust to general autocorrelation of the spread, but like the Phillips-Perron test they are sensitive to strongly negative autocorrelation and to the choice of the truncation lag.
+Where $$A_{t}$$ and $$B_{t}$$ are the two prices, $$z_{t}$$ the pair of both, $$z_{d,t}$$ the pair demeaned, T the number of observations and $$n = T - 1$$, $$s_{l}^{2}$$ the Newey-West long-run variance of $$k_{t}$$ with truncation lag l (its sums divided by T, as $$s_{k}^{2}$$), $$\hat{\omega}_{i,j}$$ the elements of $$\hat{\Omega}$$, $$\omega_{c}$$ the long-run variance of the dependent price given the independent one, c and Pi the coefficients of the vector autoregression and Tr the trace. $$Z_{t}$$ takes the MacKinnon p-value and critical values of the Engle-Granger Test. $$Z_{\alpha}$$ rejects no cointegration below, $$P_{u}$$ and $$P_{z}$$ above the asymptotic critical values of Phillips and Ouliaris (1990) for one regressor with a constant.
+
+A $$Z_{t}$$ or $$Z_{\alpha}$$ below its critical value, or a $$P_{u}$$ or $$P_{z}$$ above its own, rejects the null of no cointegration, so the two prices share a long-run relation. $$P_{z}$$ does not depend on which ticker is the dependent one, so it is the statistic to read when the order of the pair is arbitrary. Like the Phillips-Perron test, the statistics are robust to general autocorrelation of the spread but sensitive to strongly negative autocorrelation and to the choice of the truncation lag.
 
 The Gregory-Hansen Test is the residual-based test of Gregory and Hansen (1996) that allows the long-run relation to shift once at an unknown date. A pair whose level or hedge ratio changed, through a merger, a change in index weights or a new regime, looks not cointegrated to the Engle-Granger Test, while it is cointegrated before and after the shift. The test searches every candidate date for the break that makes the residuals most stationary.
 
@@ -8296,9 +8326,11 @@ variances and of Zt* and Z alpha* of the Gregory-Hansen Test.
 shift with trend ("ct") or the regime shift ("cs"). Its break search leaves out the first and
 last `trim` (0.15 by default) of the sample, chooses the ADF lags once on the residuals without
 a break, and its rejection flag and break date follow ADF*.
-- The Phillips-Ouliaris Ẑt and Ẑα differ from arch's by up to about 0.3%, as arch scales
-some of the sample moments by T where the paper's formulas above use n = T - 1; P̂u and P̂z
-are equal.
+- The Phillips-Ouliaris Ẑt, P̂u and P̂z equal arch's. arch scales $$\hat{\rho} - 1$$ in Ẑα by T
+where Phillips and Ouliaris (1990) use n = T - 1, so arch's Ẑα differs from this one by
+$$\hat{\rho} - 1$$.
+- A pair with a constant series or two exactly collinear series has NaN values, with a
+logged warning: the spread has no variance to test.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
 
 **As an example:**
@@ -8928,10 +8960,6 @@ The fractional difference of a series is a difference of a non-integer order d b
 The formula for the fractional difference is as follows:
 
 $$
-\omega_{0} = 1
-$$
-
-$$
 \omega_{k} = -\frac{\omega_{k-1} \cdot (d - k + 1)}{k}
 $$
 
@@ -8947,9 +8975,11 @@ $$
 \text{Weight Loss}_{t} = \frac{\sum_{j=t + 1}^{n - 1} \left\lvert \omega_{j}\right\rvert}{\sum_{j=0}^{n - 1} \left\lvert \omega_{j}\right\rvert}
 $$
 
-Where $$X_{t}$$ is the log price and $$\omega_{k}$$ are the binomial weights of $$(1 - L)^{d}$$ (Hosking, 1981). The fixed-width window (FFD) sums up to L, the last lag whose weight is at least the threshold in absolute value, so every date has the same weights. The expanding window sums over the whole history up to t and is kept from the first date at which the Weight Loss, the share of the weight that falls before the start of the series over its n observations, is at most the threshold.
+Where $$X_{t}$$ is the log price and $$\omega_{k}$$ are the binomial weights of $$(1 - L)^{d}$$ (Hosking, 1981), starting at $$\omega_{0} = 1$$. The fixed-width window (FFD) sums up to L, the last lag whose weight is at least the threshold in absolute value, so every date has the same weights. The expanding window sums over the whole history up to t and is kept from the first date at which the Weight Loss, the share of the weight that falls before the start of the series over its n observations, is at most the threshold.
 
 $$d = 0$$ returns the log prices and $$d = 1$$ the log returns; in between, the smaller d, the more memory the series keeps.
+
+A fractional difference close to $$d = 0$$ stays close to the log prices and keeps most of their memory, while one close to $$d = 1$$ is the return: stationary, but no longer a sign of where the price stands. The threshold of the fixed-width window trades memory against length, as a lower threshold keeps more lags, so each value uses more of the history and the first values need a longer history. Check that the chosen $$d$$ gives a stationary series before modelling, as the memory it keeps is a choice, not a guarantee.
 
 **Also known as:** fractional differentiation, FFD, fixed-width window fracdiff.
 
@@ -9283,6 +9313,8 @@ Where $$y_{t}$$ is the log price over T observations, $$\text{ADF}(r_{1}, r_{2})
 
 An episode is a run of bubble dates of at least the minimum duration, by default the rounded $$\ln\left(T\right)$$ (delta * log(T) with $$\delta = 1$$ in PSY, 2015).
 
+Read the episodes as dates, not as a single flag. An episode is only listed once its run of dates reaches the minimum duration, and its start is known in real time, as the statistic only uses data up to each date, while its end is only known once the statistic has fallen back. A bubble still running at the end of the sample ends on the last date, which says nothing about a collapse, and the critical values come from simulated random walks, so a different number of simulations or confidence level can move the episodes at the margin.
+
 **Also known as:** BSADF, backward sup ADF, PSY date-stamping.
 
 **References:**
@@ -9403,7 +9435,7 @@ $$
 
 Where $$y_{t}$$ is the log price minus its first value, so the test does not depend on the level of the prices, $$\tau$$ is the break date and SE comes from the residuals of all $$T - 1$$ changes. SDFC is the supremum over the break dates (Andrews, 1993), over $$\tau$$ from $$\left\lfloor s \cdot T\right\rfloor$$ to $$T - 1 - \left\lfloor s \cdot T\right\rfloor$$, with s the share of the sample trimmed at each end.
 
-The largest statistic (SDFC) is compared with critical values simulated under a random walk, and its date is the most likely start of the explosive regime.
+A value of SDFC above its simulated critical value rejects a random walk throughout in favour of an explosive regime from the break date that maximizes the statistic. That date is the most likely start of the explosion, but the statistic is searched over many dates, so the critical values matter more than the raw number. The test assumes one switch that lasts to the end of the sample, so it describes a single break rather than a sequence of bubbles.
 
 **Also known as:** DFC, SDFC, Chow-type Dickey-Fuller test, sup DFC, Homm-Breitung test.
 
@@ -10015,6 +10047,8 @@ k = \left\lceil \texttt{percentile} \cdot n\right\rceil
 $$
 
 Where n is the number of observations of the whole sample or of the rolling window and $$y_{0}$$ to $$y_{n-1}$$ are the values sorted from small to large, positions counted from 0. Linear interpolates between the two values around the position (Hyndman and Fan's definition 7); the 0.5 quantile is then the median, the middle value or the mean of the two middle values. Nearest Rank is the k-th smallest value (Hyndman and Fan's definition 1).
+
+A percentile is a value on the scale of the series: the 0.05 percentile of returns is the return that only 5% of the observations fell below. The method matters for short series, as Linear interpolates between values while Nearest Rank jumps from one to the next, so the two differ most when n is small. A rolling percentile moves with its window, so compare it over the same window.
 
 **Also known as:** PERCENTILE, MEDIAN, quantile, rolling quantile, moving percentile, moving median, simple moving median, SMM.
 
@@ -10972,6 +11006,8 @@ $$
 
 The frequency 0 and, for an even n, 0.5 are not doubled, so the density summed over the frequencies and divided by n equals the variance (with n in the denominator). The Periodogram is unbiased in large samples but noisy: its variance at every frequency does not shrink however long the sample, so a single peak can be chance.
 
+A peak in the Periodogram is read as a candidate cycle of 1 / f periods, not as a confirmed one, since a single ordinate is very noisy. Compare it with the Welch Method, where a cycle that is real tends to stay visible after averaging.
+
 The Welch Method of Welch (1967) averages the periodograms of overlapping segments of the series, each tapered by a window. It trades frequency resolution for a much lower variance, and the fast Fourier transform of short segments made it quick to calculate.
 
 The formula for the Welch Method first tapers each segment of L values (256 by default) with the Hann window $$w_{t}$$, which falls to zero at both ends of the segment, with pi the circle constant:
@@ -10990,7 +11026,7 @@ $$
 f_{k} = \frac{k}{L}
 $$
 
-Averaging S segments divides the variance of the estimate by about S, so peaks that stand out are less likely to be chance; the resolution falls to $$\frac{1}{L}$$, so cycles longer than a segment cannot be seen and close frequencies merge.
+A peak in the spectral density means that much of the variance sits in cycles of that length, a frequency $$f$$ being a cycle of $$\frac{1}{f}$$ periods. Averaging S segments divides the variance of the estimate by about S, so a peak that stands out is less likely to be chance, but the resolution falls to $$\frac{1}{L}$$, so cycles longer than a segment cannot be seen and close frequencies merge.
 
 **Also known as:**
 
@@ -11187,7 +11223,9 @@ $$
 \text{DF} = n_{a} + n_{b} - 2
 $$
 
-Where $$\bar{x}_{a}$$ and $$\bar{x}_{b}$$ are the means, $$s_{a}^{2}$$ and $$s_{b}^{2}$$ the sample variances (with $$n - 1$$ in the denominator) and $$n_{a}$$ and $$n_{b}$$ the sizes of the two samples. t follows the t-distribution with DF degrees of freedom: the equal means null is rejected when the two-sided p-value is below the significance level, with a positive t meaning the first sample has the higher mean. Student's version is slightly more powerful, but only valid when the variances are truly equal. When returns are volatile compared with their mean, even large differences in average return need many observations to be significant, and returns that are correlated over time or with each other make the p-value too small.
+Where $$\bar{x}_{a}$$ and $$\bar{x}_{b}$$ are the means, $$s_{a}^{2}$$ and $$s_{b}^{2}$$ the sample variances (with $$n - 1$$ in the denominator) and $$n_{a}$$ and $$n_{b}$$ the sizes of the two samples. $$t$$ follows the t-distribution with DF degrees of freedom under the null.
+
+A positive t means the first sample has the higher mean, and the equal means null is rejected when the two-sided p-value is below the significance level. When returns are volatile compared with their mean, even large differences in average return need many observations to be significant, and returns that are correlated over time or with each other make the p-value too small. Student's version is slightly more powerful but only valid when the variances are truly equal, so Welch's version is the safer default.
 
 The Mann-Whitney U Test of Mann and Whitney (1947), equivalent to the Wilcoxon rank-sum test, compares the two samples through their ranks instead of their values. It tests the null hypothesis that the two samples come from the same distribution against the alternative that one tends to give larger values than the other. Using ranks makes it robust to outliers and fat tails, where the t-test loses power.
 
@@ -11207,7 +11245,9 @@ $$
 z_{U} = \frac{U - \frac{n_{a} \cdot n_{b}}{2} - 0.5 \cdot \operatorname{sign}\left(U - \frac{n_{a} \cdot n_{b}}{2}\right)}{\sigma_{U}}
 $$
 
-Where $$n_{a}$$ and $$n_{b}$$ are the sizes of the two samples, $$n = n_{a} + n_{b}$$ and t the size of every group of tied values. $$z_{U}$$ is standard normal under the null: it is rejected when the two-sided p-value is below the significance level, with U above its mean $$\frac{n_{a} \cdot n_{b}}{2}$$ meaning the first sample tends to the larger values. It detects a shift in location, not a difference in spread: two samples with the same median but different volatility can pass it.
+Where $$n_{a}$$ and $$n_{b}$$ are the sizes of the two samples, $$n = n_{a} + n_{b}$$ and t the size of every group of tied values. $$z_{U}$$ is standard normal under the null.
+
+A $$z_{U}$$ above zero means the first sample tends to the larger values, and the equal distributions null is rejected when the two-sided p-value is below the significance level. The test detects a shift in location, not a difference in spread, so two samples with the same median but different volatility can pass it. Read it next to the t-test: a difference in means that this test misses may be one driven by a few extreme values, which ranks cannot see.
 
 The Wilcoxon Signed-Rank Test of Wilcoxon (1945) compares two samples paired by date, through the ranks of their differences. It tests the null hypothesis that the differences are distributed symmetrically around zero against the alternative that one sample tends to be larger on the same dates. Pairing removes what both samples share, such as a common market move, which makes it more powerful than an unpaired test for two correlated assets.
 
@@ -11231,7 +11271,9 @@ $$
 z_{W} = \frac{W_{\text{pos}} - \frac{m \cdot (m + 1)}{4}}{\sigma_{W}}
 $$
 
-Where $$a_{t}$$ and $$b_{t}$$ are the two samples on date t, m the number of non-zero differences and t the size of every group of tied absolute differences. $$\text{Rank}\left(\left\lvert d_{t}\right\rvert\right)$$ is the rank of $$\left\lvert d_{t}\right\rvert$$ among the non-zero differences, with ties at their average rank, and the sum runs over those differences. $$z_{W}$$ is standard normal under the null: it is rejected when the two-sided p-value is below the significance level, with $$W_{\text{pos}}$$ above its mean meaning the first sample tends to be the larger. Dropping zero differences and ties lowers its power for data with many equal values.
+Where $$a_{t}$$ and $$b_{t}$$ are the two samples on date t, m the number of non-zero differences and t the size of every group of tied absolute differences. $$\text{Rank}\left(\left\lvert d_{t}\right\rvert\right)$$ is the rank of $$\left\lvert d_{t}\right\rvert$$ among the non-zero differences, with ties at their average rank, and the sum runs over those differences. $$z_{W}$$ is standard normal under the null.
+
+A $$z_{W}$$ above zero means the first sample tends to be the larger on the paired dates, and the null that the paired differences are centred on zero is rejected when the two-sided p-value is below the significance level. The signed ranks of the paired differences limit the influence of a few large gaps to their rank. Many zero or tied differences leave fewer informative dates and lower the power of the test, so check how many dates were dropped.
 
 The Kolmogorov-Smirnov Test, in its two-sample form of Smirnov (1948), compares the whole distributions of two samples. It tests the null hypothesis that the two samples come from the same continuous distribution against the alternative that the distributions differ anywhere, in location, spread or shape.
 

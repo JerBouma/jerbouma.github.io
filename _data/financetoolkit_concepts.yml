@@ -160,6 +160,9 @@ arbitrage:
     Where C and P are the call and put prices, S the stock price, K the strike price, r the continuously compounded risk-free rate, q the continuous dividend yield and t the time to expiration in years.
 
 
+    Read a gap from put-call parity as a data problem before it is a trading opportunity. The trade needs both legs at the same moment and pays trading and borrowing costs that the formula leaves out, so a gap inside the bid-ask spread or the cost of borrowing is no arbitrage. The forward rates in the example show the same principle for currencies, where each forward differs from the spot rate by the gap between the two currencies'' interest rates.
+
+
     Covered interest parity applies the same rule to currencies: exchanging today and depositing abroad must give what depositing at home and exchanging forward gives. The Finance Toolkit uses no-arbitrage pricing in the put-call parity gap, the FX forward rates, the implied forward rates of the yield curve and the Treasury futures basis, and in every option pricing model.'
   example: '```python
 
@@ -369,6 +372,9 @@ moneyness:
     Where S is the stock price, K the strike price, r the continuously compounded risk-free rate, q the continuous dividend yield and t the time to expiration in years. It is negative for a strike below the forward, zero at the money forward and positive above.
 
 
+    Moneyness is measured against the forward price, not the stock price: a log-forward moneyness above zero means the strike sits above the forward, so a call is out of the money even when the stock is close to the strike. Compare options across expiries by moneyness rather than by strike, since the forward moves with the rate and the dividend yield. The value nearest zero is the strike closest to the forward, where time value is largest.
+
+
     The delta of an option is a second measure of moneyness: about 0.5 at the money and closer to 1 or 0 deeper in or further out of the money, so skew can be compared at the 25-delta and 10-delta options. In the Finance Toolkit the option chains mark which options are in the money, the theoretical prices and Greeks are laid out over a range of strikes around the stock price, and the volatility surface is fitted on log-moneyness.'
   example: "```python\nfrom financetoolkit import Toolkit\n\ntoolkit = Toolkit(\n    [\"AAPL\"],\n    api_key=\"FINANCIAL_MODELING_PREP_KEY\",\n    start_date=\"2025-01-01\",\n    end_date=\"2025-12-31\",\n)\n\ntoolkit.options.get_delta(\n    strike_price_range=0.1, strike_step_size=10, expiration_time_range=31\n).loc[\"AAPL\", [\"2026-01-30\"]]\n```\n\nWhich returns:\n\n|     |   2026-01-30 |\n|----:|-------------:|\n| 240 |       0.9217 |\n| 250 |       0.8363 |\n| 260 |       0.7116 |\n| 270 |       0.5608 |\n| 280 |       0.406  |\n| 290 |       0.2694 |\n| 300 |       0.1638 |"
   references: '**References:**
@@ -413,6 +419,9 @@ term_structure_of_interest_rates:
 
 
     Where r_1 and r_2 are the annually compounded zero-coupon rates of the near and far maturity and t_1 and t_2 those maturities in years.
+
+
+    The curve is read at the maturity a decision needs, and its slope is the long rate less the short rate, so a positive slope is the usual upward curve. A forward rate is the rate the curve implies for a later loan. It is not a forecast of that rate unless the expectations theory holds, since the term premium moves it away from the expected rate.
 
 
     The Finance Toolkit has the US Treasury par yield curve, government bond yield curves per country, zero-coupon curves bootstrapped from them, the Federal Reserve''s fitted zero-coupon curve of Gürkaynak, Sack and Wright, Nelson-Siegel-Svensson fits (Nelson and Siegel, 1987), forward rates, the yield curve slope and the term premium.'
@@ -476,6 +485,9 @@ compounding:
 
 
     Where r is the yearly rate, m the number of compounding periods per year and t the time in years. The last line restates a rate compounded m times a year as the continuously compounded rate that grows the same.
+
+
+    The compounding of a quoted rate changes its size: for the same growth, the quoted figure is lower the more often it compounds, so 5% compounded monthly is a continuously compounded rate of about 4.99%. The option models here take continuous rates, while the zero curves are annually compounded, so a rate quoted annually or semi-annually is converted before it is set beside an input.
 
 
     Markets quote rates on their own conventions. US Treasury notes and bonds, and the yields to maturity of US corporate bonds, are bond-equivalent yields compounded twice a year. Treasury bills are quoted as a discount yield, simple interest on face value over a 360-day year. US mortgage rates are compounded monthly, and option models discount continuously.
@@ -573,6 +585,9 @@ time_value_of_money:
     An annuity, a series of equal payments, is the time value of money applied to a loan: each payment repays part of the principal and pays the interest on what is still owed, so the present value of the payments at the loan rate equals the amount borrowed.
 
 
+    The present value of a future amount falls as the rate rises and as the wait lengthens. The discount rate carries the whole comparison, so a present value is only as good as the rate chosen.
+
+
     The Finance Toolkit applies it throughout: the present value and yield to maturity of bonds, the zero-coupon curves that discount each maturity, the loan payment and amortization schedule of a mortgage, and the discounted cash flow and dividend discount models of the valuation module.'
   example: '```python
 
@@ -647,6 +662,9 @@ real_and_nominal_interest_rates:
     The real rate can be measured backwards, as the nominal rate minus the inflation that happened, or forwards, from the yields of inflation-linked bonds such as TIPS, which pay a real yield. The gap between the nominal and the real yield of the same maturity is the breakeven inflation rate, the inflation the bond market prices in (Gürkaynak, Sack and Wright, 2010). A real rate above the natural rate of interest restrains the economy and one below it stimulates it (Laubach and Williams, 2003), which is how central banks read the stance of their policy.
 
 
+    A borrower and a lender agree the nominal rate on the inflation they expect, so the real rate they bargain for is the expected one. When inflation turns out higher than expected, the realised real rate falls and the borrower gains at the lender''s expense, although the nominal rate in the contract has not moved. A nominal rate that looks unchanged can therefore hide a large change in what the loan is worth.
+
+
     The Finance Toolkit has the real interest rate per country as the nominal long-term, short-term or policy rate minus inflation, the real yield curves of inflation-linked government bonds, the breakeven inflation rates and the natural rate of interest.'
   example: "```python\nfrom financetoolkit import Economics\n\neconomics = Economics(start_date=\"2026-01-01\", end_date=\"2026-09-30\")\n\neconomics.get_real_interest_rate(\n    countries=[\"United States\", \"Euro Area\", \"Japan\"], rate_type=\"policy\"\n)\n```\n\nWhich returns:\n\n|         |   United States |   Euro Area |   Japan |\n|:--------|----------------:|------------:|--------:|\n| 2026-01 |          0.0124 |      0.003  | -0.0079 |\n| 2026-02 |          0.0121 |      0.001  | -0.0054 |\n| 2026-03 |          0.0037 |     -0.006  | -0.0073 |\n| 2026-04 |         -0.0019 |     -0.01   | -0.006  |\n| 2026-05 |         -0.0062 |     -0.012  | -0.0074 |\n| 2026-06 |          0.0009 |     -0.0055 | -0.0064 |\n| 2026-07 |          0.0026 |     -0.0065 | -0.0095 |\n| 2026-08 |          0.0023 |     -0.0095 | -0.0089 |\n| 2026-09 |          0.0014 |     -0.013  | -0.009  |"
   references: '**References:**
@@ -691,6 +709,9 @@ risk_free_rate:
 
 
     Where the Annual Risk-Free Rate is the Treasury yield of the day and 252 the number of trading days in a year.
+
+
+    A higher risk-free rate means an asset has to earn more before it beats cash, so for the same return the excess return and the ratios built on it fall as rates rise. Read an excess return with the rate the Toolkit used, since a long Treasury yield is not riskless over a short holding period: it moves with interest rates in a way a three-month bill largely does not.
 
 
     The Finance Toolkit uses a US Treasury yield as its risk-free rate: the 10-year yield unless the Toolkit is set to the 13-week, 5-year or 30-year one. The performance, risk and models modules take it per day, or as the average of the daily yields within a week, month, quarter or year, which is closer to what a holder earned than the yield at the end of the period. The option models convert it from its semi-annual quote to continuous compounding. Outside the United States the EIOPA risk-free curves give the rates of the euro and about twenty other currencies.'
@@ -1156,7 +1177,10 @@ market_efficiency:
     Efficiency can only be tested together with a model of the returns investors require, the joint hypothesis problem: a strategy that seems to beat the market may simply carry a risk the model leaves out. Tests of the weak form ask whether past returns predict future returns, tests of the semi-strong form how fast prices react to announcements, and tests of fund managers whether they earn an alpha after costs.
 
 
-    The Finance Toolkit tests the weak form with the variance ratio test, the runs test, the autocorrelation of the returns with the Ljung-Box test and the BDS test, which also picks up nonlinear dependence. The alpha of a ticker against the Capital Asset Pricing Model or a factor model measures whether it earned more than its risk explains.'
+    The Finance Toolkit tests the weak form with the variance ratio test, the runs test, the autocorrelation of the returns with the Ljung-Box test and the BDS test, which also picks up nonlinear dependence. The alpha of a ticker against the Capital Asset Pricing Model or a factor model measures whether it earned more than its risk explains.
+
+
+    A test that does not reject a random walk is not proof of efficiency: it only shows that the pattern the test looks for is absent, and the joint hypothesis problem means a rejection can come from the return model rather than from the market. Read the runs test next to the variance ratio test: a positive Z means returns alternate, a negative one that they stay on one side, and both are evidence about the weak form only.'
   example: "```python\nfrom financetoolkit import Toolkit\n\ntoolkit = Toolkit(\n    [\"^GSPC\", \"BTCUSD\", \"TLT\"],\n    api_key=\"FINANCIAL_MODELING_PREP_KEY\",\n    start_date=\"2021-01-01\",\n    end_date=\"2025-12-31\",\n)\n\ntoolkit.econometrics.get_runs_test(cutoff=\"zero\")\n```\n\nWhich returns:\n\n|                    |    ^GSPC |   BTCUSD |     TLT |\n|:-------------------|---------:|---------:|--------:|\n| Runs               | 632      | 974      | 647     |\n| Expected Runs      | 624.325  | 913.487  | 626.324 |\n| Z-Statistic        |   0.4362 |   2.8338 |   1.17  |\n| P-Value            |   0.6627 |   0.0046 |   0.242 |\n| Observations Above | 675      | 909      | 615     |\n| Observations Below | 579      | 916      | 636     |"
   references: '**References:**
 
@@ -1356,6 +1380,9 @@ factor_models:
     Where the excess return is the return of the asset minus the risk-free rate, Mkt - RF the excess return of the market and the other terms the returns of the long-short factor portfolios. The alpha is the return the factors do not explain and the R-squared the share of the variance they do.
 
 
+    A large loading on one of the factors means the asset''s return moves with that factor, which can explain a return that looked like skill. The alpha is what the factors leave, and a positive alpha is only a sign of skill if it stays after every factor is in the model, so compare it with the R-squared before concluding anything: a low R-squared leaves most of the return to the asset itself.
+
+
     The Finance Toolkit estimates the Capital Asset Pricing Model, the Fama and French model and the Carhart four factor model with the factor returns of Kenneth French''s data library, for several regions. The factor loadings, the factor risk contributions and the factor attribution of a portfolio split its risk and return by factor, the style analysis of Sharpe finds the asset class mix behind a fund, and the Fama-MacBeth regression estimates the premium a factor earns across many assets.'
   example: "```python\nfrom financetoolkit import Toolkit\n\ntoolkit = Toolkit(\n    [\"IWM\", \"VTV\", \"MTUM\"],\n    api_key=\"FINANCIAL_MODELING_PREP_KEY\",\n    start_date=\"2021-01-01\",\n    end_date=\"2025-12-31\",\n)\n\ntoolkit.performance.get_fama_and_french_model(period=\"yearly\")[\"IWM\"].drop(columns=\"Mean Squared Error (MSE)\")\n```\n\nWhich returns:\n\n|      |   Intercept |   Mkt-RF Slope |   SMB Slope |   HML Slope |   RMW Slope |   CMA Slope |   R Squared |\n|-----:|------------:|---------------:|------------:|------------:|------------:|------------:|------------:|\n| 2021 |     -0.0003 |         1.0531 |      0.827  |      0.0728 |     -0.1205 |     -0.0333 |      0.9868 |\n| 2022 |     -0.0001 |         1.0346 |      0.8939 |      0.064  |     -0.0552 |      0.0663 |      0.9917 |\n| 2023 |     -0.0001 |         1.0292 |      0.864  |      0.1416 |     -0.0731 |      0.0793 |      0.9871 |\n| 2024 |      0      |         1.0402 |      0.8721 |      0.1572 |     -0.0685 |      0.014  |      0.9838 |\n| 2025 |      0      |         0.9702 |      0.8647 |      0.1317 |     -0.1869 |     -0.0232 |      0.9826 |"
   references: '**References:**
@@ -1495,7 +1522,7 @@ look_ahead_bias:
     Banz and Breen (1986) showed that results in finance research change when accounting data is matched to prices only once it was actually available, and Fama and French (1992) matched the figures of a fiscal year to returns from June of the following year onwards to make sure the statements had been published.
 
 
-    The Finance Toolkit applies the figures of a financial statement from the last day of the fiscal period they cover, never before: the daily ratios use a period''s figures from its period end and the price-based ratios take the close of that day. That avoids mixing in figures of a period that had not yet ended, but a company files its statements weeks later. With point in time switched on when creating the Toolkit, each period counts from the day its figures were filed with the SEC, as FinancialModelingPrep reports, the statements leave out the periods filed after the end date and the US economic series of FRED are taken as first published. Tickers without filing dates are then left out, and the figures are those reported today, so later restatements remain.'
+    The Finance Toolkit applies the figures of a financial statement from the last day of the fiscal period they cover, never before: the daily ratios use a period''s figures from its period end and the price-based ratios take the close of that day. That avoids mixing in figures of a period that had not yet ended, but a company files its statements weeks later. With point in time switched on when creating the Toolkit, each period counts from the day its figures were filed with the SEC, as FinancialModelingPrep reports, the statements leave out the periods filed after the end date and the US economic series of FRED are taken as first published. Tickers without filing dates are then left out, and the figures are those reported today, so later restatements remain. To see how much of a result depends on look-ahead, run it twice, once with point in time switched on and once without: the part of the result that disappears when the filing dates are applied came from figures that were not yet published when the decision would have been made. A result that holds in both runs is free of that timing problem, though restated figures still bias it.'
   example: "```python\nfrom financetoolkit import Toolkit\n\ntoolkit = Toolkit(\n    [\"AAPL\", \"MSFT\"],\n    api_key=\"FINANCIAL_MODELING_PREP_KEY\",\n    start_date=\"2023-01-01\",\n    end_date=\"2025-12-31\",\n    point_in_time=True,\n)\n\ntoolkit.ratios.get_price_to_earnings_ratio(show_daily=True).loc[\"2025-10-27\":\"2025-11-04\"]\n```\n\nWhich returns:\n\n|            |    AAPL |    MSFT |\n|:-----------|--------:|--------:|\n| 2025-10-27 | 44.1863 | 38.9641 |\n| 2025-10-28 | 44.2176 | 39.7375 |\n| 2025-10-29 | 44.3326 | 39.6994 |\n| 2025-10-30 | 44.6121 | 38.5419 |\n| 2025-10-31 | 36.2184 | 37.9591 |\n| 2025-11-03 | 36.0415 | 37.9019 |\n| 2025-11-04 | 36.1742 | 37.704  |"
   references: '**References:**
 

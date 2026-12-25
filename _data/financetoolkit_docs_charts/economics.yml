@@ -1332,3 +1332,105 @@ get_geopolitical_risk_index:
   format: number
   title: Geopolitical Risk Index
   subtitle: Newspaper-based index of Caldara and Iacoviello
+
+get_electricity_access:
+  chart: line
+  format: percent
+  title: Electricity Access
+  subtitle: Share of the population with electricity
+
+get_safe_drinking_water:
+  chart: line
+  format: percent
+  title: Safe Drinking Water
+  subtitle: Share of the population using safely managed drinking water
+
+get_air_pollution:
+  chart: line
+  format: number
+  title: Air Pollution
+  subtitle: Average PM2.5 level, micrograms per cubic metre
+
+get_water_stress:
+  chart: line
+  format: percent
+  title: Water Stress
+  subtitle: Freshwater withdrawn as a share of what is available
+
+get_greenhouse_gas_emissions:
+  chart: line
+  format: number
+  title: Greenhouse Gas Emissions
+  subtitle: Tonnes of CO2 equivalent per person
+
+get_municipal_waste:
+  chart: line
+  format: number
+  title: Municipal Waste
+  subtitle: Kilograms per person per year
+
+get_municipal_recycling_rate:
+  chart: line
+  format: percent
+  title: Municipal Recycling Rate
+  subtitle: Share of municipal waste that is recycled
+
+get_circular_material_use_rate:
+  chart: line
+  format: percent
+  title: Circular Material Use Rate
+  subtitle: Share of the materials used that are recycled
+
+get_environmental_taxes:
+  chart: line
+  format: percent
+  title: Environmental Taxes
+  subtitle: Tax revenue as a share of GDP
+
+get_energy_intensity:
+  chart: line
+  format: number
+  title: Energy Intensity
+  subtitle: Kilograms of oil equivalent per 1,000 euro of GDP
+
+get_energy_import_dependency:
+  chart: line
+  format: percent
+  title: Energy Import Dependency
+  subtitle: Share of the energy used that is imported
+
+get_under_five_mortality_rate:
+  chart: line
+  format: number
+  title: Under-Five Mortality Rate
+  subtitle: Deaths per 1,000 live births
+
+get_maternal_mortality_ratio:
+  chart: line
+  format: number
+  title: Maternal Mortality Ratio
+  subtitle: Deaths per 100,000 live births
+
+get_women_in_parliament:
+  chart: line
+  format: percent
+  title: Women in Parliament
+  subtitle: Share of the seats held by women
+
+get_internet_usage:
+  chart: line
+  format: percent
+  title: Internet Usage
+  subtitle: Share of the population using the internet
+
+get_homicide_rate:
+  chart: line
+  format: number
+  title: Homicide Rate
+  subtitle: Victims per 100,000 people
+
+get_education_completion_rate:
+  chart: line
+  format: percent
+  title: Education Completion Rate
+  subtitle: Share of young people who finished the level
