@@ -44,6 +44,12 @@ function isShare(p) {
 const shortFile = path.join(__dirname, "phone-subtitles.json");
 const shorter = JSON.parse(fs.readFileSync(shortFile, "utf8"));
 const short = (text) => shorter[text] || text || "";
+// a source line is looked up without the closing sentence the build adds
+// (_plugins/article_chart_data.rb), which stays on the image
+const shortSource = (text) => {
+  const [, line, toolkit = ""] = String(text || "").match(/^([\s\S]*?)(\. (?:Calculated|Retrieved) with the Finance Toolkit)?$/);
+  return short(line) + toolkit;
+};
 
 // the cells of the dashboards, from the manifest
 const manifestFile = path.join(site, "assets/images/medium/manifest.json");
@@ -121,7 +127,7 @@ function pageFor(id) {
   const subs = unique(panels.map((p) => p.spec.subtitle));
   const subtitle = w.subtitle || short(spec.subtitle || (subs.length === 1 ? subs[0] : ""));
   const own = (p) => !w.subtitle && p.spec.subtitle && short(p.spec.subtitle) !== subtitle ? `<p class="ph-note">${esc(short(p.spec.subtitle))}</p>` : "";
-  const source = w.source || short(spec.source) || unique(panels.map((p) => short(p.spec.source))).join("; ");
+  const source = w.source || shortSource(spec.source) || unique(panels.map((p) => shortSource(p.spec.source))).join("; ");
   const events = panels.map((p) => eventsOf(p.spec));
   const sameEvents = events.every((e) => e === events[0]);
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
