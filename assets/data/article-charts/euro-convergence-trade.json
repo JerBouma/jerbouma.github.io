@@ -8,7 +8,7 @@
     "The return counts the coupons and the change in the bond price, in each country's own currency, and then the change of the lira and the peseta against the D-mark over each year. 100 D-marks put in Italian bonds at the end of 1994 were worth about 238 marks at the end of 1998, against 149 in German bonds.",
     "Italy's ten-year yield averaged 13.4% in March 1995 and 4.0% in December 1998."
    ],
-   "source": "Jordà-Schularick-Taylor Macrohistory Database (bond returns); Bank for International Settlements (exchange rates)",
+   "source": "Jordà-Schularick-Taylor Macrohistory Database (bond returns); Bank for International Settlements (exchange rates); OECD, long-term interest rates (yields)",
    "tabs": [
     {
      "type": "line",
@@ -646,7 +646,8 @@
       {
        "name": "Spain",
        "x": 0.3902,
-       "y": 0.0002
+       "y": 0.0002,
+       "pos": "left"
       },
       {
        "name": "Greece",
@@ -3818,9 +3819,10 @@
    ],
    "subtitle": "Ten-year yield minus the German one, in percentage points, monthly averages, January 2015 to December 2025",
    "note": [
-    "Croatian government bonds trade far less than Italian ones, so the monthly gap jumps more. It was 3.9 points in July 2016, 0.89 in December 2019, 2.23 in July 2022 and 0.33 in December 2025."
+    "Croatian government bonds trade far less than Italian ones, so the monthly gap jumps more. It was 3.9 points in July 2016, 0.89 in December 2019, 2.23 in July 2022 and 0.33 in December 2025.",
+    "Government debt in 2025 (Global Macro Database): 56% of GDP in Croatia and 137% in Italy."
    ],
-   "source": "OECD, long-term interest rates"
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025); OECD, long-term interest rates"
   }
  }
 }
