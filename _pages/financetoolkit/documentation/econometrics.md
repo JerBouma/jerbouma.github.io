@@ -15,7 +15,7 @@ sidebar:
     nav: "financetoolkit-docs-econometrics"
 ---
 
-The Econometrics module contains statistical tests and estimators for financial time series and panel data. It covers unit root and cointegration tests, regression estimators (OLS, WLS, GLS, quantile, logit, probit, Fama-MacBeth), causal inference methods (instrumental variables, difference-in-differences, regression discontinuity, propensity score matching, synthetic control), panel data estimators, specification and diagnostic tests, time series forecasting (ARIMA, VAR, VECM) and event studies.
+The Econometrics module contains statistical tests and estimators for financial time series and panel data. With it you can test for [cointegration](/projects/financetoolkit/docs/econometrics/engle-granger-cointegration), [Granger causality](/projects/financetoolkit/docs/econometrics/granger-causality) and unit roots, estimate regressions (OLS, quantile, logit, Fama-MacBeth), measure a causal effect with methods such as [difference-in-differences](/projects/financetoolkit/docs/econometrics/difference-in-differences-did), and forecast with ARIMA, VAR and VECM models.
 
 {% include ft-docs-start.html install='pip install "financetoolkit[econometrics]" -U' note="This module depends on statsmodels and linearmodels, which come with the econometrics extra." %}
 

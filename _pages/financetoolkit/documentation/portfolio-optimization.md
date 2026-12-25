@@ -12,7 +12,7 @@ sidebar:
     nav: "financetoolkit-docs-portfolio-optimization"
 ---
 
-The Portfolio Optimization module builds portfolios from the tickers of a Toolkit: minimum variance, maximum Sharpe ratio, mean-variance, risk parity, Hierarchical Risk Parity, minimum CVaR and Black-Litterman weights, the efficient frontier, risk contributions, stress tests and attribution.
+The Portfolio Optimization module turns a list of tickers into portfolio weights, such as the [minimum variance](/projects/financetoolkit/docs/portfolio-optimization/minimum-variance), [maximum Sharpe ratio](/projects/financetoolkit/docs/portfolio-optimization/maximum-sharpe-ratio) and [Hierarchical Risk Parity](/projects/financetoolkit/docs/portfolio-optimization/hierarchical-risk-parity) portfolios. It also draws the [efficient frontier](/projects/financetoolkit/docs/portfolio-optimization/efficient-frontier), applies Black-Litterman views and shows where the risk and return of a portfolio come from.
 
 {% include ft-docs-start.html %}
 

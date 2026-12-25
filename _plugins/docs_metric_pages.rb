@@ -396,6 +396,23 @@ module DocsMetricPages
     closing ? "#{fitted}#{closing}" : fitted
   end
 
+  # The definition of a page's search result, written for it (_data/docs_descriptions.yml,
+  # keyed "module/slug") and closed with what the page holds ("With the formula, how to read
+  # it and an example in Python."). A page without one falls back to description_for.
+  def written_description(site, url, closings)
+    text = site.data.dig("docs_descriptions", url.delete_prefix("#{DOCS_ROOT}/")).to_s.strip
+    return nil if text.empty?
+    closing = (closings || []).find { |c| text.length + c.length <= 158 }
+    "#{text}#{closing}"
+  end
+
+  # A page changes with its module's docstrings or with its search description and headings,
+  # so its date (sitemap, structured data) is the later of the two files.
+  def changed_at(site, class_page)
+    texts = LastModified.dates(site)["_data/docs_descriptions.yml"]
+    [LastModified.as_time(class_page&.data&.dig("last_modified_at")), texts].compact.max
+  end
+
   # What people add to a metric's name when they search for it, per kind of
   # method: "ljung box test p value", "bollinger bands indicator", "cpi
   # historical data", "sharpe ratio formula". Used for the title, the closing
@@ -429,6 +446,7 @@ module DocsMetricPages
            else "Definition and Interpretation"
            end
     closing = case kind
+              when :data then ["With every parameter and an example in Python.", "With an example in Python."]
               when :test then ["With the test statistic, how to read the p-value and an example in Python.", "With how to read the p-value and an example in Python."]
               when :indicator then ["With the formula, how to read its signals and an example in Python.", "With the formula and an example in Python."]
               when :series then ["With the historical data and an example in Python."]
@@ -456,7 +474,7 @@ module DocsMetricPages
   # people add for its kind (search_profile):
   # "Bollinger Bands Indicator: Formula and Interpretation", "Consumer Price
   # Index: Definition and Historical Data". The data functions (Toolkit,
-  # Discovery, Portfolio) keep "Name | Finance Toolkit". When a title runs past
+  # Discovery, Portfolio) get "Name in Python | Finance Toolkit". When a title runs past
   # 60 characters the added word goes first, then the bracketed acronym, then
   # the part after the colon.
   def seo_title_for(name, key = nil, formula = false, fn_name = nil)
@@ -471,6 +489,9 @@ module DocsMetricPages
       candidates += profile[:names].reject { |n| n.end_with?(" Indicator") && !name.end_with?("Indicator") }.map { |n| "#{n}: #{profile[:fallback]}" }
       short = profile[:short]
     end
+    # a data function is looked for as data to get in code ("income statements python"); a name
+    # that is an instruction, or carries its module in brackets, stays as it is
+    candidates << "#{name} in Python | Finance Toolkit" if DATA_CLASSES.include?(key) && !name.match?(NOT_A_THING) && !name.end_with?(")")
     candidates += ["#{name} | Finance Toolkit", "#{short} | Finance Toolkit", short]
     title = candidates.find { |t| t.length <= 60 } || short
     title.sub(" | ", " &#124; ")
@@ -633,13 +654,129 @@ module DocsMetricPages
     ["Example", names.join(", "), period].reject { |x| x.nil? || x.empty? }.map { |x| CGI.escapeHTML(x) }.join(" · ")
   end
 
+  # The headings of a method's text. The docstrings share one order: what the metric is, "The
+  # formula for the X ...:" with the formulas, "Where ..." for the letters, then how to read
+  # it. The formula and the reading each get a heading with the metric's name, which is what
+  # people search for ("dimson beta formula", "current ratio interpretation"). The text itself
+  # stays as it is; a "Where ..." paragraph that goes on to the reading ("... A lower DSO means
+  # ...") is split there. No reading in the text, no heading.
+  READS = /\b(?:means(?! run)|signals (?:a|an|that|the)|suggests?|indicates?|points? to|shows?|tells?|rejects?|rejected|(?:is|are) (?:often |usually |best |also )?read|read (?:it|as|against|next|together|with|like)|warns?|best (?:compared|used)|compares?|comparable|suits?|typical(?:ly)?|usually|useful|overbought|oversold|bullish|bearish|marks? a|follows the price|depends on|depends heavily|an? (?:very )?(?:higher|lower|high|low|large|small|positive|negative) (?:value|ratio|score|reading|figure|share|number|result|level|[A-Z]{2,})|(?:above|below) (?:zero|0|1|one))\b/i
+
+  # A paragraph on who publishes the data, since when and on which base. It matters less to a
+  # reader than what the metric is and how to read it, so it moves under the example.
+  DATA = /\b(?:Eurostat|OECD|GMDB|Global Macro Database|ONS|IBGE|BLS|BEA|FRED|ILO|EMMI|IMF|FHFA|EIOPA|Cboe|FinancialModelingPrep|Bank for International Settlements|BIS|Bureau of|Office for National|Statistics|Census|Department of|publishe[sd]|republishes|publisher|compile[sd]|dataset|database|(?:yearly|monthly|quarterly|daily) from|base year|20(?:10|15) = 100|spliced?|splices|seasonally adjusted|survey|decimal fraction|national currency)\b/
+
+  def data_paragraph?(block)
+    found = block.scan(DATA).size
+    found >= 2 && found * 40 >= block.split.size && found > block.scan(READS).size
+  end
+
+  # The text of a page in two parts: what the metric is, its formula and how to read it (with
+  # headings), and the paragraphs on where the data comes from. Pages the rules get wrong are
+  # corrected in _data/docs_sections.yml, by the opening words of a paragraph.
+  def with_headings(text, name, page_key, sections)
+    sections ||= {}
+    reading = sections.dig("readings", page_key)
+    moved, kept = %w[data keep].map { |k| Array(sections.dig(k, page_key)) }
+    blocks = text.split(/\n\s*\n/).map(&:strip)
+    (moved + kept + [reading]).select { |o| o.is_a?(String) }.each do |opening|
+      warn "docs_sections.yml: no paragraph of #{page_key} opens with \"#{opening}\"" if blocks.none? { |b| b.include?(opening) }
+    end
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    prose = ->(b) { !b.match?(/\A\s*(?:\*\*|\{:|- |\||#|\$\$|<|\[|Related m|A related m|Close relatives|The \[[^\]]*\]\([^)]*\) page explains)/) }
+    data, blocks = blocks.each_with_index.partition do |b, i|
+      next true if moved.any? { |o| b.start_with?(o) }
+      next false if kept.any? { |o| b.start_with?(o) } || (reading && b.start_with?(reading))
+      i.positive? && prose.(b) && prose.(blocks[i - 1]) && !blocks[i - 1].rstrip.end_with?(":") &&
+        !b.rstrip.end_with?(":") && !b.match?(/\AWhere\b/) && data_paragraph?(b)
+    end.map { |part| part.map(&:first) }
+    display = blocks.each_index.select { |i| blocks[i].lstrip.start_with?("$$") }
+    first, last = display.first, display.last || 0
+    tail = blocks[(last + 1)..].to_a.flat_map do |b|
+      next [b] unless first && b.match?(/\AWhere\b/)
+      sentences = b.split(/(?<=[.!?])\s+(?=[A-Z])/)
+      cut = (1...sentences.size).find { |i| sentences[i].match?(READS) }
+      cut ? [sentences[0...cut].join(" "), sentences[cut..].join(" ")] : [b]
+    end
+    head = blocks[0..last]
+    interpretation = "## #{short} Interpretation\n{: #interpretation}"
+    start = tail.index { |b| reading ? b.start_with?(reading) : prose.(b) && !b.match?(/\AWhere\b/) && b.match?(READS) } unless reading == false
+    start = nil unless reading || first || prose.(blocks.first.to_s)
+    tail.insert(start, interpretation) if start
+    if first
+      # the sentence that introduces the formula goes under the heading, with a page's opening kept above it
+      lead = first.positive? && blocks[first - 1].rstrip.end_with?(":") ? first - 1 : first
+      head.insert(lead, "## #{short} Formula\n{: #formula}") if lead.positive?
+    end
+    # some texts say how to read the metric before the formula
+    if reading && !start && (early = head.index { |b| b.start_with?(reading) })
+      head.insert(early, interpretation)
+    end
+    [(head + tail).join("\n\n"), data.join("\n\n")]
+  end
+
+  def data_section(name, data)
+    return "" if data.empty?
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    heading = short.match?(NOT_A_THING) || short.match?(/\bData\z/) ? "About the Data" : "#{short} Data"
+    "## #{heading}\n{: #data}\n\n<!--terms-->\n\n#{data}\n\n<!--/terms-->\n\n"
+  end
+
+  # Names that are an instruction or a file, which "in Python" doesn't fit
+  NOT_A_THING = /\A(?:Search|Read|Load|Clear|Cache|From|Normalization)\b/
+
+  def example_heading(name)
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    "## #{short.match?(NOT_A_THING) ? 'Example' : "#{short} in Python"}\n{: #example}\n\n"
+  end
+
+  # The install line over an example; an example that takes an API key says where it comes from
+  def install_line(code, module_key = nil)
+    package = module_key == "econometrics" ? '"financetoolkit[econometrics]"' : "financetoolkit"
+    key = code.include?("api_key=") ? ", get a [Financial Modeling Prep API key](/fmp) (the free plan covers 87 tickers)" : ""
+    "Install with `pip install #{package} -U`#{key}, then:\n{: .docs-example__install}\n\n"
+  end
+
+  # Functions the MCP server has no counterpart for
+  NO_MCP = %w[clear_cache get_cache_contents get_normalization_files].freeze
+
+  def on_mcp?(site, key, fn_name, mcp_key = fn_name)
+    return true if site.data.dig("financetoolkit_mcp", key, mcp_key)
+    key != "portfolio" && !NO_MCP.include?(fn_name)
+  end
+
+  # What to do after the example, one box under its result: most readers arrive from a search
+  # on this very page, so it says what the Finance Toolkit is and how to use the metric on their
+  # own companies. The links are tracked as "Docs Next Step" (assets/js/plausible-events.js).
+  NEXT_TITLES = {
+    "economics" => "Use It for Other Countries", "econometrics" => "Run It on Your Own Data",
+    "portfolio" => "Use It on Your Own Portfolio", "portfolio-optimization" => "Use It on Your Own Portfolio",
+    "fixedincome" => "Use It for Other Bonds and Rates", "options" => "Use It for Other Stocks and Options",
+    "etf" => "Use It for Other ETFs", "technicals" => "Calculate It for Other Tickers",
+    "risk" => "Calculate It for Other Tickers", "performance" => "Calculate It for Other Tickers",
+    "discovery" => "Look It Up Yourself", "toolkit" => "Get It for Other Companies"
+  }.freeze
+
+  def next_step(name, key, mcp)
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    url = CLASSES[key][:url]
+    ways = mcp ? "Use it in ChatGPT or Claude with nothing to install, or run it in Python." : "Install it with pip and run the example above on your own data."
+    out = +%(<div class="docs-next">\n<p class="docs-next__title">#{NEXT_TITLES[key] || 'Calculate It for Other Companies'}</p>\n)
+    out << %(<p class="docs-next__text">The <a href="/projects/financetoolkit">Finance Toolkit</a>, my free and open-source Python library with 1400+ metrics, includes <b>#{CGI.escapeHTML(short)}</b>. #{ways}</p>\n)
+    out << %(<div class="docs-next__links">)
+    out << %(<a class="docs-next__button docs-next__button--main" href="/projects/financetoolkit/mcp"><i class="fas fa-comments" aria-hidden="true"></i> Use It in ChatGPT or Claude</a>) if mcp
+    out << %(<a class="docs-next__button#{' docs-next__button--main' unless mcp}" href="#{url}#getting-started"><i class="fab fa-python" aria-hidden="true"></i> Get Started in Python</a>)
+    out << %(<a class="docs-next__more" href="/projects/mcp-chat?server=ft">See example conversations</a>) if mcp
+    out << "</div>\n</div>\n\n"
+  end
+
   # The example card: a tab bar (Python, then the same question for ChatGPT or Claude)
   # with what the example runs on at its right, and one panel per tab, the first
-  # one open (assets/js/docs-tabs.js). The h2 stays for the outline, search and the
-  # Markdown copy; the bar shows its text.
+  # one open (assets/js/docs-tabs.js). The label is for search and the Markdown copy;
+  # the bar shows its text.
   def example_card(label, panels)
     meta = label.sub(/\AExample(?: · )?/, "")
-    out = +%(<div class="docs-example docs-tabs" markdown="1">\n<h2 class="docs-example__label" id="example">#{label}</h2>\n)
+    out = +%(<div class="docs-example docs-tabs" markdown="1">\n<p class="docs-example__label">#{label}</p>\n)
     out << %(<div class="docs-tabs__bar docs-example__bar" role="tablist">)
     panels.each_with_index do |(tab, icon, _), i|
       out << %(<button type="button" role="tab" class="docs-tabs__tab#{' is-active' if i.zero?}" aria-selected="#{i.zero?}"><i class="#{icon}" aria-hidden="true"></i>#{tab}</button>)
@@ -793,7 +930,9 @@ module DocsMetricPages
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
     # the text where terms link to their own pages (link_terms, once every page exists)
-    out << "<!--terms-->\n\n" << description << "\n\n<!--/terms-->\n\n"
+    page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
+    text, data = with_headings(description, name, page_key, site.data["docs_sections"])
+    out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
     # Python, or the same question through the Finance Toolkit MCP: the
     # question asks for exactly what the example's first table shows, so it
     # sits between the code and "Which returns:"
@@ -813,7 +952,7 @@ module DocsMetricPages
       # same question for ChatGPT or Claude in the other, then what it returns
       python = +""
       unless code.strip.empty?
-        python << "Install with `pip install financetoolkit -U`, then:\n{: .docs-example__install}\n\n"
+        python << install_line(code, key)
         python << code.rstrip << "\n\n"
         # the parameters matter to whoever runs the code, so they fold away under
         # it, behind a Parameters button in the code's header (assets/js/copyCode.js)
@@ -828,8 +967,9 @@ module DocsMetricPages
       end
       panels = []
       panels << ["Python", "fab fa-python", python] unless python.empty?
-      panels << ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(name) : mcp]
-      out << example_card(example_label(code), panels)
+      with_mcp = on_mcp?(site, key, fn_name, mcp_key)
+      panels << ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(name) : mcp] if with_mcp
+      out << example_heading(name) << example_card(example_label(code), panels)
       unless result.empty?
         out << "Which returns:\n{: .docs-example__returns}\n\n"
         # the chart (_data/financetoolkit_docs_charts/<module>.yml) with a Table button in its
@@ -844,6 +984,7 @@ module DocsMetricPages
           out << result << "\n\n"
         end
       end
+      out << next_step(name, key, with_mcp)
       out << own_data(fn_name, parameters) if key == "econometrics"
     end
     if !parameters.empty? && !out.include?('id="parameters"')
@@ -854,6 +995,7 @@ module DocsMetricPages
     if !notes.empty? && !out.include?('id="notes"')
       out << "## Notes\n{: #notes}\n\n" << notes << "\n\n"
     end
+    out << data_section(name, data)
     out << references_section(parts[:references])
     unless related.empty?
       # same pill buttons as the module switcher on the docs pages
@@ -1364,7 +1506,7 @@ module DocsMetricPages
         formula = parts[:description].match?(/^\s*\$\$\s*$/)
         profile = search_profile(info[:title], key, fn_name, formula)
         # a method's own block makes the search description, not the function's opener
-        description = unique_description(info[:title], description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
+        description = unique_description(info[:title], written_description(site, url, profile[:closing]) || description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)
@@ -1395,7 +1537,7 @@ module DocsMetricPages
           "docs_keywords"        => (profile[:keywords] + also_known_as(parts[:description])).uniq.join(", "),
           "image"                => "/assets/images/projects/FinanceToolkit.jpg",
           "share"                => true,
-          "last_modified_at"     => class_page.data["last_modified_at"],
+          "last_modified_at"     => changed_at(site, class_page),
           "last_modified_at_from_git" => class_page.data["last_modified_at_from_git"]
         )
         site.pages << page
@@ -1513,13 +1655,14 @@ module DocsMetricPages
       cls = CLASSES[key]
       url = urls[id]
       out = +""
-      out << "<!--terms-->\n\n" << c["description"].to_s.strip << "\n\n<!--/terms-->\n\n"
+      text, data = with_headings(c["description"].to_s.strip, c["title"], url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
+      out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
       code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
       unless code.strip.empty?
-        python = "Install with `pip install financetoolkit -U`, then:\n{: .docs-example__install}\n\n#{code.strip}\n"
+        python = "#{install_line(code, key)}#{code.strip}\n"
         # the same question for ChatGPT or Claude (_data/financetoolkit_mcp/concepts.yml)
         mcp = mcp_question(site, "concepts", id)
-        out << example_card(example_label(code), [["Python", "fab fa-python", python],
+        out << example_heading(c["title"]) << example_card(example_label(code), [["Python", "fab fa-python", python],
                                                   ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(c["title"]) : mcp]])
         unless result.strip.empty?
           out << "Which returns:\n{: .docs-example__returns}\n\n"
@@ -1535,7 +1678,9 @@ module DocsMetricPages
             out << result.strip << "\n\n"
           end
         end
+        out << next_step(c["title"], key, true)
       end
+      out << data_section(c["title"], data)
       out << references_section(c["references"].to_s)
       metrics, related = [], []
       Array(c["related"]).each do |name|
@@ -1559,7 +1704,7 @@ module DocsMetricPages
       page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
       page.content = out
       seo = ["#{c['title']}: Definition and Interpretation", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }
-      description = unique_description(c["title"], description_for(c["description"].to_s), seen_descriptions)
+      description = unique_description(c["title"], written_description(site, url, [" With how to read it and an example in Python.", " With an example in Python."]) || description_for(c["description"].to_s), seen_descriptions)
       class_page = site.pages.find { |pg| pg.url == cls[:url] || pg.url == "#{cls[:url]}.html" }
       page.data.merge!(
         "layout"           => "single",
@@ -1580,7 +1725,7 @@ module DocsMetricPages
         "docs_keywords"    => ([c["title"]] + Array(c["also_known_as"])).join(", "),
         "image"            => "/assets/images/projects/FinanceToolkit.jpg",
         "share"            => true,
-        "last_modified_at" => class_page&.data&.dig("last_modified_at")
+        "last_modified_at" => changed_at(site, class_page)
       )
       site.pages << page
       GENERATED << page.relative_path
@@ -1602,7 +1747,7 @@ module DocsMetricPages
   # page's own names stay as they are. A name shared by several pages links only
   # where one of them is in the same module, or the name is one page's title.
   ACRONYM = /\A[A-Z0-9][A-Za-z0-9\/&'-]*[A-Z][A-Za-z0-9\/&'-]*\z/
-  PROTECTED = /\$\$.*?\$\$|`[^`\n]*`|\[[^\]\n]*\]\([^)\n]*\)(?:\{:[^}\n]*\})?|<[^>\n]+>|https?:\/\/\S+|^\*\*Also known as:\*\*.*$|^\{:[^}\n]*\}$|^#+ .*$/m
+  PROTECTED = /\$\$.*?\$\$|`[^`\n]*`|\[[^\]\n]*\]\([^)\n]*\)(?:\{:[^}\n]*\})?|<[^>\n]+>|https?:\/\/\S+|^\*\*Also known as:\*\*[^\n]*$|^\{:[^}\n]*\}$|^#+ [^\n]*$/m
 
   def link_terms(site, built)
     config = site.data["docs_terms"] || {}

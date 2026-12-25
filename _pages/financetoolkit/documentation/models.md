@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-models"
 ---
 
-The Models module executes well-known models such as DuPont analysis and the Discounted Cash Flow (DCF) model, using data retrieved from the Toolkit module.
+The Models module takes the financial statements of a company and works out what the company is worth, what drives its returns and how close it is to financial distress. It includes the [DuPont analysis](/projects/financetoolkit/docs/models/dupont-analysis), the [Weighted Average Cost of Capital (WACC)](/projects/financetoolkit/docs/models/weighted-average-cost-of-capital-wacc), the Discounted Cash Flow (DCF) model, the [Altman Z-Score](/projects/financetoolkit/docs/models/altman-z-score) and the [Piotroski Score](/projects/financetoolkit/docs/models/piotroski-score).
 
 {% include ft-docs-start.html %}
 

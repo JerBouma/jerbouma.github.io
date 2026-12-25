@@ -4,7 +4,7 @@ seo_title: "Black-Litterman Model Tested on 49 US Industries Since 1940"
 date: 2034-12-12 15:00:00 +0100
 last_modified_at: 2034-12-12
 permalink: /articles/black-litterman-model
-excerpt: "The returns implied by market weights missed the next ten years of 49 US industries by about 5.5 percentage points a year, against 7.5 for ten-year averages. Fed those averages as views, the Black-Litterman portfolio still earned 8.7% a year from 1990 to 2025, against 11.1% for the market."
+excerpt: "Starting from market weights, as Black and Litterman proposed, forecast the next ten years of 49 US industries better than their past averages. But with those averages as views, the portfolio still crowded into a few industries and trailed the market."
 description: "Does the Black-Litterman model work in practice? Tested on 49 US industries since 1940: market weights forecast better than history, but views from history still lost."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Black and Litterman told portfolio managers to start from what the market's own weights imply and then add their views. I tested both halves on 49 US industries: the starting point, and views taken from past returns."
 key_points:
-  - "The returns implied by market weights missed each industry's next ten years by about 5.5 percentage points a year, against 7.5 for the ten-year average, and came closer in 25 of the 27 years from 1989 to 2015."
-  - "With those ten-year averages as views, the Black-Litterman portfolio held about five industries and earned 8.7% a year from 1990 to 2025 after costs, against 11.1% for the market."
-  - "Confidence decides how far the views reach: even at 5% in each of 49 views, almost half of the portfolio moved away from the market, and it still trailed the market."
+  - "The returns implied by market weights missed each industry's next ten years by about a quarter less than its ten-year average, and came closer in most years since 1940."
+  - "With those averages as views, the Black-Litterman portfolio held only a handful of industries and earned 8.7% a year from 1990 to 2025 after costs, against 11.1% for the market."
+  - "Every industry got a view, and together the views outweighed the market: even at a low confidence almost half of the money moved away from it."
 cover:
   image: /assets/images/articles/black-litterman-model/cover.jpg
   alt: "A painting of merchants in black cloaks and tall hats standing in groups under the arcade of the Amsterdam exchange, one in a red cloak in the middle, with the crowded courtyard behind them."
@@ -28,17 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of December 2025, I gave a mean-variance optimiser the average returns of 49 US industries over the ten years before. It put three quarters of the money in chips, a fifth in precious metals and the rest in coal. The market held 28 of those industries at more than half a percent each, with software and chips the largest at about a fifth each.
+At the end of December 2025, a portfolio optimiser fed the average returns of 49 US industries over the previous ten years put three quarters of the money in chips and the rest in precious metals and coal. The market itself spread its money far wider, with software and chips the largest at about a fifth each.
 
-Fischer Black and Robert Litterman proposed to start somewhere else: from the returns at which the market's own weights are already the best mix, and only then to add the investor's views. Does that starting point hold up? As a forecast it did. The returns implied by market weights missed each industry's next ten years by about 5.5 percentage points a year, against 7.5 for the ten-year averages. But the model is only as good as its views, and with the averages as views the portfolio again crowded into a few industries and trailed the market after costs. Holding the market is the textbook default, and spreading money over many industries lowers risk. Nothing here goes against either. What I test is the model's starting point, and what happens when the views are simply past returns. I use Kenneth French's 49 US industry portfolios and their market values from 1926 to 2025.
+Fischer Black and Robert Litterman proposed to start somewhere else: from the returns that would make the market's own weights the best mix, and only then to add the investor's views. I tested both halves on Kenneth French's 49 US industry portfolios from 1926 to 2025. The starting point held up, and as a forecast of the next ten years it missed by about a quarter less than the past averages. But when the views were simply past returns, the portfolio again crowded into a few industries and trailed the market. Holding the market is the textbook default, and spreading money over many industries lowers risk. Nothing here goes against either.
 
-## Ten Years of Averages Picked Three Industries
+## Past Averages Put the Money in a Few Industries
 
-Harry Markowitz showed in [Portfolio Selection](https://doi.org/10.2307/2975974){:target="_blank"} (1952) that the best mix of assets depends on their expected returns and on how they move together. Black and Litterman, then at Goldman Sachs, wrote in [Global Portfolio Optimization](https://doi.org/10.2469/faj.v48.n5.28){:target="_blank"} (1992) that asset allocation models "tend to result in portfolios that are badly behaved". Their answer was to use the returns of the market's equilibrium as "neutral starting points".
+Harry Markowitz showed in [Portfolio Selection](https://doi.org/10.2307/2975974){:target="_blank"} (1952) that the best mix of assets depends on their expected returns and on how they move together. A mean-variance optimiser does that sum: it looks for the weights with the highest expected return for the risk taken. Black and Litterman, then at Goldman Sachs, wrote in [Global Portfolio Optimization](https://doi.org/10.2469/faj.v48.n5.28){:target="_blank"} (1992) that asset allocation models "tend to result in portfolios that are badly behaved".
 
-My optimiser takes the mean-variance portfolio that trades expected return against risk at a fixed rate, with a risk aversion of 2.5. No weight may go below zero, and the inputs are the monthly returns above Treasury bills of the ten years before.
-
-At the end of 2025 the optimiser and the market had almost nothing in common:
+I gave mine the ten-year average return of each industry and allowed no short positions. At the end of 2025 it had almost nothing in common with the market:
 
 {% capture code_weights %}
 ```python
@@ -65,13 +63,11 @@ print("Share away from the market:", round((optimised - market_weights).abs().su
 {% endcapture %}
 {% include ft-chart.html id="blm-weights" src="/assets/data/article-charts.json" label="Weights of 49 US industries in the market and in the mean-variance portfolio of their ten-year average returns, December 2025" code=code_weights mcp="What were the market values of Kenneth French's 49 US industry portfolios at the end of December 2025, and what share of their total did each industry have?" %}
 
-**The optimiser held three industries, and four fifths of its money would have had to change hands to get back to the market.** Each of those three had averaged about 24% to 27% a year above Treasury bills over the decade. Precious metals almost tripled in 2025 alone. The optimiser reads such a decade as the future and leans on it as hard as its risk limit allows.
-
-The averages are correct numbers for the decade they cover. But ten years is short for estimating an expected return, and the optimiser treats every gap between two averages as real.
+**The optimiser held three industries, and four fifths of its money would have had to change hands to get back to the market.** Each of the three had earned about a quarter a year more than Treasury bills over the decade, and precious metals almost tripled in 2025 alone. The optimiser reads such a decade as the future. But ten years is short for estimating an expected return, and the optimiser treats every gap between two averages as real.
 
 ## The Market's Own Forecast Is Far Narrower
 
-That means turning the optimiser around. Instead of asking which weights the expected returns lead to, ask which expected returns would make the market's weights the best mix. Those implied returns depend on how much each industry moves with the market as a whole: an industry that swings with it earns a higher return in this reckoning, and one that moves on its own a lower one.
+Their answer was to turn the optimiser around. Instead of asking which weights the expected returns lead to, ask which expected returns would make the market's weights the best mix. These are called implied returns. An industry that swings with the market as a whole gets a higher one, and an industry that moves on its own a lower one.
 
 The market's implied returns were far closer together than the averages:
 
@@ -103,15 +99,13 @@ print("Largest difference with the market weights:", round((weights - market_wei
 {% endcapture %}
 {% include ft-chart.html id="blm-implied" src="/assets/data/article-charts.json" label="Ten-year average return and market-implied return of 49 US industries, December 2025" code=code_implied mcp="What returns do the market weights of Kenneth French's 49 US industry portfolios at the end of December 2025 imply, with a risk aversion of 2.5 and the covariance of their monthly returns above Treasury bills from January 2016 to December 2025?" %}
 
-**The market weights implied returns between 2% and 13% a year above Treasury bills, while the ten-year averages ran from below zero to 27%.** Chips, which averaged 27%, got about 9%. Precious metals, at 24% in the averages, got 2%, because gold miners move largely on their own and a small industry adds little to the market's risk.
-
-Fed back into the same optimiser, these implied returns give exactly the market weights, so an investor without views holds the market.
+**The ten-year averages ran from below zero to 27% a year above Treasury bills, while the market weights implied between 2% and 13%.** Precious metals, which averaged 24%, got only 2%, because gold miners move largely on their own and a small industry adds little to the market's risk. Fed back into the optimiser, the implied returns give exactly the market weights, so an investor without views simply holds the market.
 
 ## Implied Returns Missed the Next Decade by Less
 
-A starting point is only useful if it is closer to what happens next. Each December from 1940 to 2015, I took both forecasts for every industry, its ten-year average and its implied return, and compared them with the industry's average return over the following ten years.
+A starting point is only useful if it is closer to what happens next. Each December from 1940 to 2015, I took both forecasts for every industry and measured how far each was from the industry's average return over the following ten years.
 
-In most years the implied returns came closer:
+The implied returns came closer in most years, before the paper was published as well as after it:
 
 {% capture code_forecast %}
 ```python
@@ -145,17 +139,15 @@ print(errors.loc[:1988].mean().round(4))
 {% endcapture %}
 {% include ft-chart.html id="blm-forecast" src="/assets/data/article-charts.json" label="Forecast error of the ten-year average return and of the market-implied return of 49 US industries, 1940 to 2015" code=code_forecast mcp="Give me the yearly returns of Kenneth French's 49 value-weighted US industry portfolios from 1931 to 2025." %}
 
-**For the forecasts made from 1989 to 2015, the implied returns missed by about 5.5 percentage points a year on average, against 7.5 for the averages, and they came closer in 25 of those 27 years.** The forecasts made before the paper came out tell the same story. From 1940 to 1988 the implied returns came closer in about three of every four years, with a similar gap between the two.
+**For the forecasts made since 1989, the implied returns missed by about 5.5 percentage points a year on average, against 7.5 for the ten-year averages.** Neither forecast could say which industries would do best. The implied returns came closer because they kept the industries close together, so no single industry could be very far off.
 
-Neither forecast could say which industries would do best. The implied returns ranked them about as well as chance, and the averages a little worse: the best industries of one decade tended to do slightly worse in the next. The implied returns came closer because they kept the industries much closer together, about a third as spread out as the averages, so no single industry could be as far off.
+## Views From Past Returns Trailed the Market
 
-## Views From History Gave Back the Gain
+The second half of the model adds views. A view is the investor's own expected return for an asset, and Black-Litterman blends each one with the implied return, weighted by how confident the investor is, before optimising as before. Here the views are the same ten-year averages, at the model's default confidence. So this tests views taken from past returns. A manager with real information is a different case.
 
-The second half of the model adds views. Black-Litterman blends each view with the implied return, weighted by how sure the investor is, and then optimises as before. Here the views are the same ten-year averages, at the model's default confidence. So this tests views taken from past returns. A manager with real information is a different case.
+Each December from 1989 to 2024 I set three portfolios and held them for a year: the market, the optimiser on the averages, and Black-Litterman with the averages as views. Every trade cost 0.5% of the amount traded.
 
-I set three portfolios every December from 1989 to 2024 and held each for the next year: the market, the optimiser on the averages, and Black-Litterman with the averages as views. Every trade cost 0.5% of the amount traded.
-
-Set each December, both optimised portfolios fell behind the market:
+Both optimised portfolios fell behind the market:
 
 {% capture code_growth %}
 ```python
@@ -208,17 +200,13 @@ for first, last in ((1989, 2024), (1940, 1988)):
 {% endcapture %}
 {% include ft-chart.html id="blm-growth" src="/assets/data/article-charts.json" label="Value of $1 in the US market and in two portfolios of 49 industries set each December, 1990 to 2025 and 1941 to 1989" code=code_growth mcp="Give me the yearly US market excess return (Mkt-RF) and risk-free rate (RF) of Kenneth French's data library from 1941 to 2025." %}
 
-**With the averages as views, Black-Litterman earned 8.7% a year after costs from 1990 to 2025, against 9.7% for the plain optimiser and 11.1% for the market.** A dollar in the market grew to about $44, against $20 in the Black-Litterman portfolio. Both optimised portfolios swung more than the market as well, because they held about three to five industries at a time, and they moved about a third of their money every year.
+**With the averages as views, Black-Litterman earned 8.7% a year after costs from 1990 to 2025, against 11.1% for the market.** It even did a little worse than the plain optimiser it was meant to fix. Both held only a handful of industries at a time, which carries risk that spreading the money would have removed, without a higher return to pay for it. That is what the textbook expects, and from 1941 to 1989 the market came first as well.
 
-This is what the textbook expects. A portfolio of a few industries carries risk that spreading the money would have removed, and that risk is not paid for. The second tab, from 1941 to 1989, puts the market first again at about 12% a year, with both optimisers below 9%. In that period Black-Litterman finished a little ahead of the plain optimiser.
+## Many Weak Views Still Moved Much of the Money
 
-With views from history, Black-Litterman ended up close to the optimiser it was meant to fix.
+By default the model treats each view as about as uncertain as the implied return it is blended with. With one view, that puts the expected return about halfway between the two. Here every one of the 49 industries had a view, and together they outweighed the market.
 
-## Half Confidence Moved Three Quarters of the Money
-
-By default the model treats each view as about as uncertain as the implied return it is blended with. With one view, that puts the expected return about halfway between the two. With 49 views at once, one for every industry, the views together outweigh the market, and the portfolio follows them.
-
-Even a small confidence in 49 views took the portfolio far from the market:
+Even a small confidence in each view took the portfolio far from the market:
 
 {% capture code_confidence %}
 ```python
@@ -247,17 +235,15 @@ for confidence in (0.05, 0.1, 0.25, 0.5, 0.75):
 {% endcapture %}
 {% include ft-chart.html id="blm-confidence" src="/assets/data/article-charts.json" label="Share of the Black-Litterman portfolio of 49 US industries away from the market weights, by confidence in the views, December 2025" code=code_confidence mcp="What are the Black-Litterman returns of Kenneth French's 49 US industry portfolios at their market weights of December 2025, with each industry's average return above Treasury bills from January 2016 to December 2025 as its view, with a view confidence of 0.05 and of 0.5?" %}
 
-**At the default confidence, about three quarters of the portfolio moved away from the market, almost as much as with the averages alone.** At 5% confidence in each view, almost half of it still moved, spread over about 16 industries instead of six. Each view is weak on its own, but the model treats the errors of the 49 views as unrelated, so together they count for far more than the one market starting point.
+**At the default confidence about three quarters of the portfolio moved away from the market, and at a confidence of 5% still almost half.** Each view is weak on its own, but the model treats the errors of the 49 views as unrelated, so together they count for far more than the one market starting point. A lower confidence narrowed the gap with the market's return in both periods without closing it, and the trading costs were not what decided it.
 
-Lower confidence helped without closing the gap. At 5%, the portfolio set each December earned 9.9% a year from 1990 to 2025 after costs, still below the market's 11.1%. It also trailed the market from 1941 to 1989, and costs are not what decides it: they took about a third of a percentage point a year.
-
-The test also has limits of its own. Industries are not the asset classes Black and Litterman had in mind: their paper starts from the equilibrium returns of shares, bonds and currencies across countries and adds views where the investor has them, not one on every asset. And the implied returns lean on the risk aversion. At 2.5 the market's implied return above Treasury bills was about 7% a year at the end of 2025; a different choice scales every implied return up or down.
+The test has limits of its own. Black and Litterman started from the equilibrium returns of shares, bonds and currencies across countries and added views where the investor has them, not 49 industries with a view on each. And the implied returns depend on how much risk the investor is assumed to accept, so a different choice scales all of them up or down.
 
 ## What This Means for a Strategic Allocation
 
-The starting point of Black-Litterman held up. On 49 US industries and 76 years of forecasts, the returns implied by market weights were closer to the next decade than the ten-year averages in about four of every five years, and in almost every year after the paper was published. They did not predict which industries would win, and they came closer because they did not spread the industries far apart.
+The starting point of Black-Litterman held up. On 49 US industries, the returns implied by market weights were closer to the next decade than the past averages in most years since 1940. They did not predict which industries would win, and they came closer because they kept the industries close together.
 
-The rest depends on the views, and the model cannot make them better than they are. Past averages used as views took the portfolio back to a few industries and cost more than two percentage points a year against the market from 1990 to 2025. For a professional, I would start from market weights when a model needs expected returns, and give views only where there is information the market weights don't already hold, keeping them few. Before trading, measure how much of the portfolio the views moved away from the market and ask whether that much confidence is earned. In this test, 49 weak views from past returns moved almost half of the money or more, and the portfolio trailed the market in both periods.
+The rest depends on the views, and the model cannot make them better than they are. Past averages used as views took the portfolio back to a few industries and cost it more than two percentage points a year against the market. When a model needs expected returns, I would start from market weights and add views only where there is information the market does not already hold, and keep them few. Before trading, measure how much of the portfolio the views moved away from the market, and ask whether that much confidence is earned.
 
 ### Data and method
 

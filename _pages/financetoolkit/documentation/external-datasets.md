@@ -3,7 +3,7 @@ title: External Datasets
 seo_title: "External Datasets | Finance Toolkit"
 seo_title_suffix: false
 excerpt: Run every ratio, model, performance and risk metric of the Finance Toolkit on financial statements from any source.
-description: "How to use your own financial statements in the Finance Toolkit: map their line items with the normalisation files and run every ratio, model and risk metric on them."
+description: "How to use your own financial statements in the Finance Toolkit: map the line items once, then run every ratio, model and risk metric on them."
 author_profile: false
 permalink: /projects/financetoolkit/docs/external-datasets
 classes: wide-sidebar

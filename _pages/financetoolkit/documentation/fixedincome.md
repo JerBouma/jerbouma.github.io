@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-fixedincome"
 ---
 
-The Fixed Income module covers a wide variety of calculations including the Effective Yield, Macaulay Duration, Modified Duration, Convexity, Yield to Maturity and derivative pricing models such as Black and Bachelier (used for Swaptions and other instruments).
+The Fixed Income module values bonds and shows how sensitive they are to interest rates, with the [Yield to Maturity](/projects/financetoolkit/docs/fixedincome/yield-to-maturity), [Macaulay Duration](/projects/financetoolkit/docs/fixedincome/macaulay-duration), Modified Duration and Convexity. Next to that, it has [Treasury yields](/projects/financetoolkit/docs/fixedincome/u-s-treasury-par-yield-curve), corporate bond spreads and policy rates, and the Black and Bachelier models for swaptions and other derivatives.
 
 {% include ft-docs-start.html key="partly" %}
 

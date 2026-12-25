@@ -1,0 +1,1283 @@
+{
+ "charts": {
+  "dnb-scatter": {
+   "type": "tabs",
+   "title": "Beta on the days the market fell against beta on the days it rose",
+   "source": "Daily prices via FinancialModelingPrep (S&P 500 members and S&P 500 index); data to 31 December 2025; Kenneth R. French, Data Library (49 industry portfolios, market factor, daily); data to 31 December 2025",
+   "note": [
+    "Each point is one share or industry. Beta on falling days is the slope of its daily return above the risk-free rate on the market's over the days the market fell; beta on rising days the same over the days it rose. Points on the line moved with the market by as much in both directions.",
+    "The shares are the 107 S&P 500 members of December 1990 that were not removed from the index before 2026 and have daily prices for the whole period, measured against the S&P 500 index. The industries are Kenneth French's value-weighted portfolios against his market factor, each over the years it has returns."
+   ],
+   "tabs": [
+    {
+     "label": "107 S&P 500 shares, 1991 to 2025",
+     "type": "scatter",
+     "subtitle": "Beta from daily returns, 1991 to 2025",
+     "xname": "Beta on rising days",
+     "yname": "Beta on falling days",
+     "xformat": "ratio",
+     "yformat": "ratio",
+     "highlight": [
+      48,
+      77,
+      89
+     ],
+     "curve": [
+      [
+       0.2,
+       0.2
+      ],
+      [
+       1.8,
+       1.8
+      ]
+     ],
+     "points": [
+      {
+       "name": "AAPL",
+       "x": 1.13,
+       "y": 1.07,
+       "label": false
+      },
+      {
+       "name": "ABT",
+       "x": 0.63,
+       "y": 0.65,
+       "label": false
+      },
+      {
+       "name": "ADM",
+       "x": 0.82,
+       "y": 0.88,
+       "label": false
+      },
+      {
+       "name": "ADP",
+       "x": 0.88,
+       "y": 0.84,
+       "label": false
+      },
+      {
+       "name": "ADSK",
+       "x": 1.18,
+       "y": 1.2,
+       "label": false
+      },
+      {
+       "name": "AEP",
+       "x": 0.59,
+       "y": 0.59,
+       "label": false
+      },
+      {
+       "name": "AIG",
+       "x": 1.46,
+       "y": 1.59,
+       "label": false
+      },
+      {
+       "name": "APD",
+       "x": 0.91,
+       "y": 0.93,
+       "label": false
+      },
+      {
+       "name": "AVY",
+       "x": 0.96,
+       "y": 0.92,
+       "label": false
+      },
+      {
+       "name": "AXP",
+       "x": 1.48,
+       "y": 1.41,
+       "label": false
+      },
+      {
+       "name": "BAC",
+       "x": 1.55,
+       "y": 1.55,
+       "label": false
+      },
+      {
+       "name": "BALL",
+       "x": 0.8,
+       "y": 0.77,
+       "label": false
+      },
+      {
+       "name": "BAX",
+       "x": 0.61,
+       "y": 0.69,
+       "label": false
+      },
+      {
+       "name": "BDX",
+       "x": 0.6,
+       "y": 0.58,
+       "label": false
+      },
+      {
+       "name": "BF-B",
+       "x": 0.66,
+       "y": 0.62,
+       "label": false
+      },
+      {
+       "name": "BKR",
+       "x": 1.07,
+       "y": 1.17,
+       "label": false
+      },
+      {
+       "name": "BMY",
+       "x": 0.64,
+       "y": 0.7,
+       "label": false
+      },
+      {
+       "name": "CAG",
+       "x": 0.42,
+       "y": 0.43,
+       "label": false
+      },
+      {
+       "name": "CAT",
+       "x": 1.09,
+       "y": 1.05,
+       "label": false
+      },
+      {
+       "name": "CI",
+       "x": 0.86,
+       "y": 1.03,
+       "label": false
+      },
+      {
+       "name": "CL",
+       "x": 0.58,
+       "y": 0.53,
+       "label": false
+      },
+      {
+       "name": "CLX",
+       "x": 0.49,
+       "y": 0.42,
+       "label": false
+      },
+      {
+       "name": "CMI",
+       "x": 1.29,
+       "y": 1.16,
+       "label": false
+      },
+      {
+       "name": "CNP",
+       "x": 0.6,
+       "y": 0.78,
+       "label": false
+      },
+      {
+       "name": "COP",
+       "x": 0.91,
+       "y": 1.01,
+       "label": false
+      },
+      {
+       "name": "CPB",
+       "x": 0.44,
+       "y": 0.43,
+       "label": false
+      },
+      {
+       "name": "CSX",
+       "x": 1.0,
+       "y": 0.97,
+       "label": false
+      },
+      {
+       "name": "CVS",
+       "x": 0.71,
+       "y": 0.73,
+       "label": false
+      },
+      {
+       "name": "CVX",
+       "x": 0.87,
+       "y": 0.91,
+       "label": false
+      },
+      {
+       "name": "D",
+       "x": 0.58,
+       "y": 0.55,
+       "label": false
+      },
+      {
+       "name": "DE",
+       "x": 1.02,
+       "y": 1.03,
+       "label": false
+      },
+      {
+       "name": "DIS",
+       "x": 1.07,
+       "y": 1.06,
+       "label": false
+      },
+      {
+       "name": "DOV",
+       "x": 1.03,
+       "y": 1.05,
+       "label": false
+      },
+      {
+       "name": "DTE",
+       "x": 0.6,
+       "y": 0.63,
+       "label": false
+      },
+      {
+       "name": "DUK",
+       "x": 0.57,
+       "y": 0.54,
+       "label": false
+      },
+      {
+       "name": "ECL",
+       "x": 0.87,
+       "y": 0.8,
+       "label": false
+      },
+      {
+       "name": "ED",
+       "x": 0.49,
+       "y": 0.38,
+       "label": false
+      },
+      {
+       "name": "EIX",
+       "x": 0.68,
+       "y": 0.76,
+       "label": false
+      },
+      {
+       "name": "EMR",
+       "x": 1.06,
+       "y": 1.0,
+       "label": false
+      },
+      {
+       "name": "ETN",
+       "x": 1.05,
+       "y": 0.99,
+       "label": false
+      },
+      {
+       "name": "ETR",
+       "x": 0.59,
+       "y": 0.61,
+       "label": false
+      },
+      {
+       "name": "EXC",
+       "x": 0.67,
+       "y": 0.67,
+       "label": false
+      },
+      {
+       "name": "F",
+       "x": 1.15,
+       "y": 1.16,
+       "label": false
+      },
+      {
+       "name": "FDX",
+       "x": 1.02,
+       "y": 0.99,
+       "label": false
+      },
+      {
+       "name": "GIS",
+       "x": 0.43,
+       "y": 0.33,
+       "label": false
+      },
+      {
+       "name": "GL",
+       "x": 1.11,
+       "y": 1.06,
+       "label": false
+      },
+      {
+       "name": "GPC",
+       "x": 0.85,
+       "y": 0.71,
+       "label": false
+      },
+      {
+       "name": "GWW",
+       "x": 0.88,
+       "y": 0.81,
+       "label": false
+      },
+      {
+       "name": "Halliburton",
+       "x": 1.14,
+       "y": 1.39,
+       "pos": "left"
+      },
+      {
+       "name": "HAS",
+       "x": 0.81,
+       "y": 0.87,
+       "label": false
+      },
+      {
+       "name": "HD",
+       "x": 1.09,
+       "y": 1.01,
+       "label": false
+      },
+      {
+       "name": "HON",
+       "x": 1.04,
+       "y": 1.07,
+       "label": false
+      },
+      {
+       "name": "HPQ",
+       "x": 1.1,
+       "y": 1.1,
+       "label": false
+      },
+      {
+       "name": "HSY",
+       "x": 0.5,
+       "y": 0.49,
+       "label": false
+      },
+      {
+       "name": "IBM",
+       "x": 0.9,
+       "y": 0.84,
+       "label": false
+      },
+      {
+       "name": "IFF",
+       "x": 0.8,
+       "y": 0.75,
+       "label": false
+      },
+      {
+       "name": "IP",
+       "x": 1.08,
+       "y": 1.15,
+       "label": false
+      },
+      {
+       "name": "ITW",
+       "x": 0.99,
+       "y": 0.91,
+       "label": false
+      },
+      {
+       "name": "JNJ",
+       "x": 0.6,
+       "y": 0.56,
+       "label": false
+      },
+      {
+       "name": "KMB",
+       "x": 0.53,
+       "y": 0.48,
+       "label": false
+      },
+      {
+       "name": "KO",
+       "x": 0.61,
+       "y": 0.58,
+       "label": false
+      },
+      {
+       "name": "KR",
+       "x": 0.51,
+       "y": 0.54,
+       "label": false
+      },
+      {
+       "name": "LLY",
+       "x": 0.77,
+       "y": 0.72,
+       "label": false
+      },
+      {
+       "name": "LOW",
+       "x": 1.12,
+       "y": 1.03,
+       "label": false
+      },
+      {
+       "name": "MAS",
+       "x": 1.11,
+       "y": 1.08,
+       "label": false
+      },
+      {
+       "name": "MCD",
+       "x": 0.6,
+       "y": 0.66,
+       "label": false
+      },
+      {
+       "name": "MDT",
+       "x": 0.74,
+       "y": 0.76,
+       "label": false
+      },
+      {
+       "name": "MMM",
+       "x": 0.84,
+       "y": 0.79,
+       "label": false
+      },
+      {
+       "name": "MO",
+       "x": 0.48,
+       "y": 0.57,
+       "label": false
+      },
+      {
+       "name": "MRSH",
+       "x": 0.92,
+       "y": 0.87,
+       "label": false
+      },
+      {
+       "name": "MSI",
+       "x": 1.17,
+       "y": 1.13,
+       "label": false
+      },
+      {
+       "name": "NEE",
+       "x": 0.63,
+       "y": 0.6,
+       "label": false
+      },
+      {
+       "name": "NEM",
+       "x": 0.33,
+       "y": 0.37,
+       "label": false
+      },
+      {
+       "name": "NKE",
+       "x": 0.87,
+       "y": 0.92,
+       "label": false
+      },
+      {
+       "name": "NSC",
+       "x": 0.99,
+       "y": 0.95,
+       "label": false
+      },
+      {
+       "name": "NUE",
+       "x": 1.18,
+       "y": 1.22,
+       "label": false
+      },
+      {
+       "name": "Oracle",
+       "x": 1.28,
+       "y": 1.11
+      },
+      {
+       "name": "Occidental",
+       "x": 1.0,
+       "y": 1.21,
+       "pos": "bottom"
+      },
+      {
+       "name": "Paccar",
+       "x": 1.23,
+       "y": 1.08,
+       "pos": "bottom"
+      },
+      {
+       "name": "PEG",
+       "x": 0.64,
+       "y": 0.67,
+       "label": false
+      },
+      {
+       "name": "PEP",
+       "x": 0.6,
+       "y": 0.59,
+       "label": false
+      },
+      {
+       "name": "PG",
+       "x": 0.58,
+       "y": 0.55,
+       "label": false
+      },
+      {
+       "name": "PH",
+       "x": 1.15,
+       "y": 1.13,
+       "label": false
+      },
+      {
+       "name": "PHM",
+       "x": 1.29,
+       "y": 1.29,
+       "label": false
+      },
+      {
+       "name": "PNC",
+       "x": 1.32,
+       "y": 1.19,
+       "label": false
+      },
+      {
+       "name": "PPG",
+       "x": 1.0,
+       "y": 0.97,
+       "label": false
+      },
+      {
+       "name": "RTX",
+       "x": 0.94,
+       "y": 1.0,
+       "label": false
+      },
+      {
+       "name": "RVTY",
+       "x": 0.9,
+       "y": 0.99,
+       "label": false
+      },
+      {
+       "name": "SHW",
+       "x": 0.8,
+       "y": 0.8,
+       "label": false
+      },
+      {
+       "name": "Schlumberger",
+       "x": 0.98,
+       "y": 1.24
+      },
+      {
+       "name": "SNA",
+       "x": 0.98,
+       "y": 0.93,
+       "label": false
+      },
+      {
+       "name": "SO",
+       "x": 0.52,
+       "y": 0.43,
+       "label": false
+      },
+      {
+       "name": "SPGI",
+       "x": 1.04,
+       "y": 1.0,
+       "label": false
+      },
+      {
+       "name": "SWK",
+       "x": 1.12,
+       "y": 1.12,
+       "label": false
+      },
+      {
+       "name": "SYY",
+       "x": 0.67,
+       "y": 0.77,
+       "label": false
+      },
+      {
+       "name": "TAP",
+       "x": 0.57,
+       "y": 0.52,
+       "label": false
+      },
+      {
+       "name": "TGT",
+       "x": 1.03,
+       "y": 0.93,
+       "label": false
+      },
+      {
+       "name": "TJX",
+       "x": 0.95,
+       "y": 0.89,
+       "label": false
+      },
+      {
+       "name": "TRV",
+       "x": 0.97,
+       "y": 0.93,
+       "label": false
+      },
+      {
+       "name": "TXT",
+       "x": 1.3,
+       "y": 1.35,
+       "label": false
+      },
+      {
+       "name": "UNP",
+       "x": 0.83,
+       "y": 0.87,
+       "label": false
+      },
+      {
+       "name": "VZ",
+       "x": 0.69,
+       "y": 0.6,
+       "label": false
+      },
+      {
+       "name": "WMB",
+       "x": 1.19,
+       "y": 1.39,
+       "label": false
+      },
+      {
+       "name": "Walmart",
+       "x": 0.72,
+       "y": 0.61
+      },
+      {
+       "name": "WY",
+       "x": 1.11,
+       "y": 1.17,
+       "label": false
+      },
+      {
+       "name": "XEL",
+       "x": 0.55,
+       "y": 0.57,
+       "label": false
+      },
+      {
+       "name": "XOM",
+       "x": 0.8,
+       "y": 0.85,
+       "label": false
+      }
+     ]
+    },
+    {
+     "label": "49 US industries, 1926 to 2025",
+     "type": "scatter",
+     "subtitle": "Beta from daily returns, July 1926 to 2025",
+     "xname": "Beta on rising days",
+     "yname": "Beta on falling days",
+     "xformat": "ratio",
+     "yformat": "ratio",
+     "curve": [
+      [
+       0.2,
+       0.2
+      ],
+      [
+       1.8,
+       1.8
+      ]
+     ],
+     "points": [
+      {
+       "name": "Agric",
+       "x": 0.8,
+       "y": 0.82,
+       "label": false
+      },
+      {
+       "name": "Food",
+       "x": 0.68,
+       "y": 0.73
+      },
+      {
+       "name": "Soda",
+       "x": 0.72,
+       "y": 0.76,
+       "label": false
+      },
+      {
+       "name": "Beer",
+       "x": 0.89,
+       "y": 0.95,
+       "label": false
+      },
+      {
+       "name": "Smoke",
+       "x": 0.59,
+       "y": 0.61,
+       "label": false
+      },
+      {
+       "name": "Toys",
+       "x": 0.97,
+       "y": 1.07,
+       "label": false
+      },
+      {
+       "name": "Fun",
+       "x": 1.23,
+       "y": 1.34,
+       "label": false
+      },
+      {
+       "name": "Printing",
+       "x": 0.8,
+       "y": 0.94,
+       "label": false
+      },
+      {
+       "name": "Hshld",
+       "x": 0.8,
+       "y": 0.83,
+       "label": false
+      },
+      {
+       "name": "Clths",
+       "x": 0.72,
+       "y": 0.78,
+       "label": false
+      },
+      {
+       "name": "Hlth",
+       "x": 0.8,
+       "y": 0.94,
+       "label": false
+      },
+      {
+       "name": "MedEq",
+       "x": 0.79,
+       "y": 0.83,
+       "label": false
+      },
+      {
+       "name": "Drugs",
+       "x": 0.76,
+       "y": 0.82,
+       "label": false
+      },
+      {
+       "name": "Chems",
+       "x": 1.05,
+       "y": 1.05,
+       "label": false
+      },
+      {
+       "name": "Rubbr",
+       "x": 0.81,
+       "y": 0.85,
+       "label": false
+      },
+      {
+       "name": "Txtls",
+       "x": 0.84,
+       "y": 0.96,
+       "label": false
+      },
+      {
+       "name": "BldMt",
+       "x": 1.04,
+       "y": 1.05,
+       "label": false
+      },
+      {
+       "name": "Cnstr",
+       "x": 1.3,
+       "y": 1.28,
+       "label": false
+      },
+      {
+       "name": "Steel",
+       "x": 1.32,
+       "y": 1.27,
+       "label": false
+      },
+      {
+       "name": "FabPr",
+       "x": 1.03,
+       "y": 1.13,
+       "label": false
+      },
+      {
+       "name": "Mach",
+       "x": 1.19,
+       "y": 1.17,
+       "label": false
+      },
+      {
+       "name": "Electrical equipment",
+       "x": 1.31,
+       "y": 1.24
+      },
+      {
+       "name": "Autos",
+       "x": 1.3,
+       "y": 1.23,
+       "label": false
+      },
+      {
+       "name": "Aero",
+       "x": 1.2,
+       "y": 1.28,
+       "label": false
+      },
+      {
+       "name": "Ships",
+       "x": 0.97,
+       "y": 1.0,
+       "label": false
+      },
+      {
+       "name": "Guns",
+       "x": 0.65,
+       "y": 0.74,
+       "label": false
+      },
+      {
+       "name": "Gold",
+       "x": 0.36,
+       "y": 0.45,
+       "label": false
+      },
+      {
+       "name": "Mines",
+       "x": 0.9,
+       "y": 0.97,
+       "label": false
+      },
+      {
+       "name": "Coal",
+       "x": 1.2,
+       "y": 1.21,
+       "label": false
+      },
+      {
+       "name": "Oil",
+       "x": 0.92,
+       "y": 0.96,
+       "label": false
+      },
+      {
+       "name": "Utilities",
+       "x": 0.82,
+       "y": 0.85,
+       "label": false
+      },
+      {
+       "name": "Telcm",
+       "x": 0.79,
+       "y": 0.75,
+       "label": false
+      },
+      {
+       "name": "Personal services",
+       "x": 0.82,
+       "y": 0.97
+      },
+      {
+       "name": "BusSv",
+       "x": 0.78,
+       "y": 0.85,
+       "label": false
+      },
+      {
+       "name": "Hardw",
+       "x": 1.08,
+       "y": 1.08,
+       "label": false
+      },
+      {
+       "name": "Softw",
+       "x": 1.24,
+       "y": 1.19,
+       "label": false
+      },
+      {
+       "name": "Chips",
+       "x": 1.16,
+       "y": 1.17,
+       "label": false
+      },
+      {
+       "name": "LabEq",
+       "x": 0.98,
+       "y": 0.98,
+       "label": false
+      },
+      {
+       "name": "Paper",
+       "x": 0.8,
+       "y": 0.96,
+       "label": false
+      },
+      {
+       "name": "Boxes",
+       "x": 0.9,
+       "y": 0.94,
+       "label": false
+      },
+      {
+       "name": "Trans",
+       "x": 1.08,
+       "y": 1.06,
+       "label": false
+      },
+      {
+       "name": "Whlsl",
+       "x": 0.89,
+       "y": 0.9,
+       "label": false
+      },
+      {
+       "name": "Rtail",
+       "x": 0.92,
+       "y": 0.93,
+       "label": false
+      },
+      {
+       "name": "Meals",
+       "x": 0.79,
+       "y": 0.9,
+       "label": false
+      },
+      {
+       "name": "Banks",
+       "x": 1.07,
+       "y": 1.08,
+       "label": false
+      },
+      {
+       "name": "Insur",
+       "x": 0.94,
+       "y": 0.93,
+       "label": false
+      },
+      {
+       "name": "RlEst",
+       "x": 1.08,
+       "y": 1.09,
+       "label": false
+      },
+      {
+       "name": "Fin",
+       "x": 1.29,
+       "y": 1.26,
+       "label": false
+      },
+      {
+       "name": "Other",
+       "x": 0.85,
+       "y": 0.96,
+       "label": false
+      }
+     ]
+    }
+   ]
+  },
+  "dnb-carry": {
+   "type": "tabs",
+   "title": "Gap between beta on falling and on rising days, in the year of sorting and the next year",
+   "source": "Daily prices via FinancialModelingPrep (S&P 500 members and S&P 500 index); data to 31 December 2025; Kenneth R. French, Data Library (49 industry portfolios, market factor, daily); data to 31 December 2025",
+   "note": [
+    "Every year the shares (or industries) are sorted into five equal groups on their beta on falling days minus their beta on rising days, both from that year's daily returns. The bars are each group's average gap in that year and in the year after, averaged over all years: 34 pairs of years for the shares, 98 for the industries.",
+    "A positive gap means a share moved more with the market when it fell than when it rose."
+   ],
+   "tabs": [
+    {
+     "label": "107 S&P 500 shares",
+     "type": "bar",
+     "format": "ratio",
+     "subtitle": "Average gap by group, beta from daily returns, 1991 to 2025",
+     "x": [
+      "Lowest",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Highest"
+     ],
+     "series": [
+      {
+       "name": "Year of sorting",
+       "data": [
+        -0.43,
+        -0.16,
+        -0.02,
+        0.13,
+        0.46
+       ]
+      },
+      {
+       "name": "Next year",
+       "data": [
+        -0.04,
+        -0.02,
+        -0.01,
+        0.02,
+        0.03
+       ]
+      }
+     ]
+    },
+    {
+     "label": "49 US industries",
+     "type": "bar",
+     "format": "ratio",
+     "subtitle": "Average gap by group, beta from daily returns, 1927 to 2025",
+     "x": [
+      "Lowest",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Highest"
+     ],
+     "series": [
+      {
+       "name": "Year of sorting",
+       "data": [
+        -0.28,
+        -0.05,
+        0.06,
+        0.18,
+        0.43
+       ]
+      },
+      {
+       "name": "Next year",
+       "data": [
+        -0.0,
+        0.03,
+        0.07,
+        0.09,
+        0.14
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "dnb-slb": {
+   "type": "line",
+   "format": "ratio",
+   "title": "Schlumberger's beta on falling days, on rising days and over all days",
+   "subtitle": "Beta against the S&P 500 index from each calendar year's daily returns, 1991 to 2025",
+   "source": "Daily prices via FinancialModelingPrep (S&P 500 members and S&P 500 index); data to 31 December 2025",
+   "note": [
+    "Each value uses one calendar year of daily returns: about 125 falling days and 125 rising days. Beta on falling and rising days is measured on returns above the 10-year Treasury yield, the Finance Toolkit's default; ordinary beta on plain returns."
+   ],
+   "x": [
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Falling days",
+     "data": [
+      0.58,
+      0.69,
+      0.68,
+      0.54,
+      0.91,
+      0.9,
+      1.56,
+      1.37,
+      0.89,
+      0.62,
+      0.65,
+      1.17,
+      0.86,
+      0.93,
+      1.6,
+      1.36,
+      1.32,
+      1.63,
+      1.49,
+      1.34,
+      1.36,
+      1.12,
+      1.1,
+      0.81,
+      0.97,
+      0.89,
+      0.32,
+      0.67,
+      1.62,
+      1.61,
+      0.85,
+      1.03,
+      0.87,
+      1.06,
+      1.37
+     ]
+    },
+    {
+     "name": "Rising days",
+     "data": [
+      1.07,
+      1.1,
+      -0.1,
+      0.78,
+      0.17,
+      0.17,
+      0.97,
+      0.81,
+      0.42,
+      -0.29,
+      0.13,
+      0.99,
+      0.48,
+      0.59,
+      1.2,
+      1.81,
+      1.3,
+      0.98,
+      1.46,
+      1.54,
+      1.5,
+      1.48,
+      1.07,
+      1.19,
+      0.53,
+      1.34,
+      0.75,
+      0.57,
+      1.54,
+      1.18,
+      1.07,
+      0.55,
+      0.66,
+      1.04,
+      1.2
+     ]
+    },
+    {
+     "name": "All days",
+     "data": [
+      0.92,
+      0.98,
+      0.54,
+      0.68,
+      0.67,
+      0.76,
+      1.04,
+      1.15,
+      0.55,
+      0.39,
+      0.34,
+      1.06,
+      0.6,
+      0.75,
+      1.19,
+      1.56,
+      1.22,
+      1.21,
+      1.48,
+      1.45,
+      1.46,
+      1.45,
+      1.27,
+      1.17,
+      0.92,
+      1.22,
+      0.78,
+      0.84,
+      1.44,
+      1.49,
+      1.26,
+      0.68,
+      0.77,
+      0.76,
+      1.12
+     ]
+    }
+   ],
+   "directLabels": false
+  },
+  "dnb-sort": {
+   "type": "bar",
+   "format": "percent",
+   "title": "Return of US industries by their beta on falling days",
+   "subtitle": "Average yearly return above the Treasury bill by group, 1927 to 2025",
+   "source": "Kenneth R. French, Data Library (49 industry portfolios, market factor, daily); data to 31 December 2025",
+   "note": [
+    "Every year the industries with returns on almost every day are sorted into five equal groups on their beta on the days the market fell, from that year's daily returns (1927 to 2025) or from the year before's (1928 to 2025). The bars are each group's average yearly return above the one-month Treasury bill, equally weighted across the industries in the group and averaged over the years.",
+    "Highest minus lowest group: 6.8 percentage points a year when the beta is from the same year (t-value 3.1), and 1.8 points when it is from the year before (t-value 0.9), a difference that could simply be chance."
+   ],
+   "x": [
+    "Lowest",
+    "Second",
+    "Middle",
+    "Fourth",
+    "Highest"
+   ],
+   "series": [
+    {
+     "name": "Beta from the year before",
+     "data": [
+      0.09,
+      0.0924,
+      0.0969,
+      0.107,
+      0.1077
+     ]
+    },
+    {
+     "name": "Beta from the same year",
+     "data": [
+      0.0733,
+      0.0784,
+      0.0955,
+      0.1149,
+      0.1417
+     ]
+    }
+   ]
+  }
+ }
+}

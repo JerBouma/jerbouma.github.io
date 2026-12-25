@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-discovery"
 ---
 
-The Discovery Module contains lists of companies, cryptocurrencies, forex, commodities, ETFs and indices including screeners, quotes, performance metrics and more to find and select tickers to use in the Finance Toolkit.
+The Discovery module helps you find what to analyze before you load it into the Finance Toolkit. It has a [stock screener](/projects/financetoolkit/docs/discovery/stock-screener), lists of companies, ETFs, indices, currencies, commodities and cryptocurrencies, and current quotes, news and calendars.
 
 {% include ft-docs-start.html %}
 
