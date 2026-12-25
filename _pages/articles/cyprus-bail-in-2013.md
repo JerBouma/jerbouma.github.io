@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Every euro country that rescued its banks before 2013 had done it with taxpayers' money. Cyprus could no longer borrow that money, and its European partners would not lend it for the banks, so the people who had their savings in those banks were asked to pay instead."
+standfirst: "Every euro country that rescued its banks before 2013 had done it with taxpayers' money. Cyprus could no longer borrow that money, and its European partners would not lend it the money for its two largest banks, so the people who had their savings in those banks were asked to pay instead."
 cover:
   image: /assets/images/articles/cyprus-bail-in-2013/cover.jpg
   alt: "Looking up at the pale grey stone walls of a modern building with deep, narrow window openings against a clear blue sky."
@@ -26,13 +26,13 @@ cover:
 
 In the early hours of Saturday 16 March 2013, after a night of talks in Brussels, the finance ministers of the euro area and the new government of Cyprus agreed on a rescue of the island's banks. It came with a condition no euro country had accepted before: a one-off levy on every bank deposit in Cyprus, 6.75% on savings below €100,000 and 9.9% on everything above.[^bruegel] That Saturday morning people queued at cash machines across the island, and the banks did not open again for almost two weeks.
 
-How did savers end up paying for the banks of a member of the euro? The two largest banks of Cyprus had lost most of their capital in Greece, and the government that should have rescued them had already lost access to the bond market. The levy was voted down, and a week later a second deal spared every deposit up to €100,000 and put the losses on the large depositors instead. I follow Cyprus from 2005 to 2025 in the yearly series of the Global Macro Database and the monthly unemployment rate of the OECD, and the share prices of European banks around March 2013 and around the sale of Spain's Banco Popular in June 2017.
+How did savers end up paying for the banks of a member of the euro? The two largest banks of Cyprus had lost most of their capital in Greece, and the government that should have rescued them had already lost access to the bond market. The levy was voted down, and a week later a second deal spared every deposit up to €100,000 and put the losses on the large depositors instead. I follow Cyprus from 2005 to 2025 in the yearly series of the Global Macro Database and the monthly unemployment rate of Eurostat, and the share prices of European banks around March 2013 and around the sale of Spain's Banco Popular in June 2017.
 
 ## Banks Far Too Large for the Island
 
-Cyprus joined the European Union in 2004 and the euro in 2008, and its banks grew much faster than the economy around them. They paid good rates on deposits, a large part of which came from abroad, many of them from Russia, and they lent the money to Cypriot households for houses and to firms in Greece. By the European Commission's count the banking system was more than five times as large as the country's output.[^ec]
+Cyprus joined the European Union in 2004 and the euro in 2008, and its banks grew much faster than the economy around them. They paid good rates on deposits, a large part of which came from abroad, and they lent the money to Cypriot households for houses and to firms in Greece. By the European Commission's count the banks of Cyprus, the cooperative banks included, held assets of more than five times the country's output.[^ec]
 
-Greece was where it went wrong. Bank of Cyprus and Laiki Bank, the two largest banks, had lent about as much in Greece as the whole Cypriot economy produced in a year, and they had bought several billion euros of Greek government bonds. In the [Greek debt exchange of 2012](/articles/greece-sovereign-defaults), when private bondholders took a loss of more than half, the Cypriot banks wrote off about three quarters of what their Greek bonds had been worth.[^ec] Their Greek loans went bad as the Greek economy shrank, and Laiki had to live on emergency loans from the Central Bank of Cyprus.
+Greece was where it went wrong. Bank of Cyprus and Laiki Bank, the two largest banks, had lent about as much in Greece as the whole Cypriot economy produced in a year, and they had bought several billion euros of Greek government bonds. In the [Greek debt exchange of 2012](/articles/greece-sovereign-defaults), when private bondholders took a loss of more than half, the Cypriot banks wrote off about three quarters of the face value of their Greek bonds.[^ec] Their Greek loans went bad as the Greek economy shrank, and Laiki had to live on emergency loans from the Central Bank of Cyprus.
 
 In the spring of 2012 the government agreed to put €1.8 billion into Laiki, about a tenth of the country's output, and in June it asked the other euro countries for help. It could no longer borrow from investors and had already taken a loan from Russia to pay its bills for 2012. Its debt had risen quickly:
 
@@ -65,7 +65,7 @@ The banks were closed for the Monday and the days after, while the government tr
 
 ## The Large Depositors Paid for Two Banks
 
-The second deal, reached in the night to 25 March, left the small savers alone and was far harder on everyone else. Laiki was closed. Its deposits up to €100,000 were moved to Bank of Cyprus with the bank's good loans, and the deposits above €100,000 stayed behind in what was left of Laiki, to be paid out of whatever its remaining assets would fetch. At Bank of Cyprus the part of each deposit above €100,000 was frozen, and in July 2013 47.5% of it was turned into shares of the bank.[^boc] Shareholders and bondholders of both banks lost almost everything. The euro countries and the IMF lent the state €10 billion, none of it for these two banks.
+The second deal, reached in the night to 25 March, left the small savers alone and was far harder on everyone else. Laiki was closed. Its deposits up to €100,000 were moved to Bank of Cyprus with its loans in Cyprus and Britain, and the deposits above €100,000 stayed behind in what was left of Laiki, to be paid out of whatever its remaining assets would fetch. At Bank of Cyprus the part of each deposit above €100,000 was frozen and more than a third of it was turned into shares straight away. In July 2013 the total was raised to 47.5%.[^boc] Shareholders and bondholders of both banks lost almost everything. The euro countries and the IMF made up to €10 billion available to the state, none of it for these two banks.
 
 When the banks opened again on Thursday 28 March, they did so with capital controls: limits on cash withdrawals, on payments between banks and on money sent abroad. Inside the euro area a euro in a Cypriot bank was suddenly worth less than a euro anywhere else, because it could not be taken out. The controls were eased step by step and lifted completely in April 2015, two years after they were put in place.[^controls]
 
@@ -78,18 +78,18 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(["EUFN", "SAN"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2013-03-01", end_date="2013-04-30", benchmark_ticker=None)
 
-prices = toolkit.get_historical_data()["Adj Close"]
+prices = toolkit.get_historical_data()["Close"]
 prices.index = prices.index.astype(str)
 
 # closing price of Friday 15 March 2013, before the first deal, at 100
 prices = prices / prices.loc["2013-03-15"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="cyb-banks" src="/assets/data/article-charts.json" label="Shares of European banks and Banco Santander, daily from 1 March to 30 April 2013, 15 March 2013 = 100" code=code_banks mcp="What were the daily adjusted closing prices of EUFN and SAN from 1 March to 30 April 2013, set to 100 on 15 March 2013, and how far did each fall by 27 March 2013?" %}
+{% include ft-chart.html id="cyb-banks" src="/assets/data/article-charts.json" label="Shares of European banks and Banco Santander, daily from 1 March to 30 April 2013, 15 March 2013 = 100" code=code_banks mcp="What were the daily closing prices of EUFN and SAN from 1 March to 30 April 2013, set to 100 on 15 March 2013, and how far did each fall by 27 March 2013?" %}
 
 **At the lowest point, at the end of March, Banco Santander's shares were about 13% below their level before the first deal.**
 
-European banks as a whole fell less, about 7%, and both were back where they started by the end of April. There was no run on banks outside Cyprus. Depositors in the rest of the euro area could read in the second deal that savings below €100,000 were safe, and the capital controls kept the problem inside the island.
+European banks as a whole fell less, about 7%, and were back above their level of mid-March by the end of April, while Santander had made up about half of its fall. There was no run on banks outside Cyprus. Depositors in the rest of the euro area could read in the second deal that savings below €100,000 were safe, and the capital controls kept the problem inside the island.
 
 ## The Island Paid in Jobs
 
@@ -123,7 +123,7 @@ The recovery that followed was long. In 2025 the real output of Cyprus was about
 
 ## Then and Now: In 2017 Spain Sold a Failed Bank for One Euro
 
-What Cyprus was pushed into in one weekend was already being written into the law of the European Union. The Bank Recovery and Resolution Directive, which applies to bail-ins from 2016, says that when a bank fails its shareholders and bondholders take the first losses, that deposits up to €100,000 are protected, and that the larger deposits of people and small firms are among the last to lose. It was used for the first time on Banco Popular, Spain's sixth largest bank, which had lost deposits quickly in the spring of 2017. On Tuesday 6 June the European Central Bank judged that it was failing, and before the markets opened the next morning the Single Resolution Board had written off its shares and junior bonds and sold the bank to Banco Santander for one euro.[^popular] No depositor lost anything, and the bank opened as usual:
+What Cyprus was pushed into in one weekend was already being written into the law of the European Union. The Bank Recovery and Resolution Directive, which applies to bail-ins from 2016, says that when a bank fails its shareholders and bondholders take the first losses, that deposits up to €100,000 are protected, and that the larger deposits of people and small firms are among the last to lose. The Single Resolution Board, the euro area's authority for failing banks, used it for the first time on Banco Popular, Spain's sixth largest bank, which had lost deposits quickly in the spring of 2017. On Tuesday 6 June the European Central Bank judged that it was failing, and before the markets opened the next morning the board had written off its shares and junior bonds and sold the bank to Banco Santander for one euro.[^popular] No depositor lost anything, and the bank opened as usual:
 
 {% capture code_popular %}
 ```python
@@ -132,14 +132,14 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(["SAN", "EUFN"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2017-05-01", end_date="2017-06-30", benchmark_ticker=None)
 
-prices = toolkit.get_historical_data()["Adj Close"]
+prices = toolkit.get_historical_data()["Close"]
 prices.index = prices.index.astype(str)
 
 # closing price of 6 June 2017, the evening Banco Popular was resolved, at 100
 prices = prices / prices.loc["2017-06-06"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="cyb-popular" src="/assets/data/article-charts.json" label="Shares of Banco Santander and European banks, daily from 1 May to 30 June 2017, 6 June 2017 = 100" code=code_popular mcp="What were the daily adjusted closing prices of SAN and EUFN from 1 May to 30 June 2017, set to 100 on 6 June 2017, and how much did each change by 9 June 2017?" %}
+{% include ft-chart.html id="cyb-popular" src="/assets/data/article-charts.json" label="Shares of Banco Santander and European banks, daily from 1 May to 30 June 2017, 6 June 2017 = 100" code=code_popular mcp="What were the daily closing prices of SAN and EUFN from 1 May to 30 June 2017, set to 100 on 6 June 2017, and how much did each change by 9 June 2017?" %}
 
 **In the three days after the sale, Santander's shares rose by about 8% and European bank shares hardly moved.**
 
@@ -153,19 +153,19 @@ For a professional, the figures to watch are the ones that decided Cyprus. The f
 [^ecb]: [European Central Bank, Governing Council decision on Emergency Liquidity Assistance requested by the Central Bank of Cyprus, 21 March 2013](https://www.ecb.europa.eu/press/pr/date/2013/html/pr130321.en.html){:target="_blank"}
 [^boc]: [Bank of Cyprus, Recapitalisation through bail-in and resolution exit, announcement of 30 July 2013](https://www.bankofcyprus.com/en-gb/group/news-archive/Recapitalisation-through-Bail-in-and-Resolution-Exit-Bank-of-Cyprus-Announcement){:target="_blank"}
 [^controls]: [The Irish Times, "Cyprus to lift all capital controls on Monday", 3 April 2015](https://www.irishtimes.com/business/economy/cyprus-to-lift-all-capital-controls-on-monday-1.2163953){:target="_blank"}
-[^popular]: [European Central Bank, "ECB determined Banco Popular Español S.A. was failing or likely to fail", 7 June 2017](https://www.bankingsupervision.europa.eu/press/pr/date/2017/html/ssm.pr170607.en.html){:target="_blank"}
+[^popular]: [Single Resolution Board, press release on the resolution of Banco Popular, 7 June 2017](https://www.srb.europa.eu/en/node/315){:target="_blank"}
 
 ### Data and method
 
-**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the yearly government debt of Cyprus and Ireland and the real GDP of Cyprus from 2005 to 2025, and the OECD for the monthly unemployment rate of Cyprus from January 2008 to December 2025. Daily share prices of the iShares MSCI Europe Financials ETF (EUFN) and of Banco Santander's shares listed in New York (SAN) for March and April 2013 and for May and June 2017 are from FinancialModelingPrep. The size of the banks, their losses in Greece and the cost of the rescue are from the European Commission's report on the programme of May 2013.
+**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the yearly government debt of Cyprus and Ireland and the real GDP of Cyprus from 2005 to 2025, and Eurostat for the monthly unemployment rate of Cyprus from January 2008 to December 2025. Daily share prices of the iShares MSCI Europe Financials ETF (EUFN) and of Banco Santander's shares listed in New York (SAN) for March and April 2013 and for May and June 2017 are from FinancialModelingPrep. The size of the banks, their losses in Greece and the cost of the rescue are from the European Commission's report on the programme of May 2013.
 
-**How the series is built:** government debt is the gross debt of the general government at the end of each year as a share of that year's GDP. Real GDP is total output at constant prices, not output per person. The unemployment rate is monthly and seasonally adjusted. The share prices are adjusted for dividends and are in US dollars.
+**How the series is built:** government debt is the gross debt of the general government at the end of each year as a share of that year's GDP. Real GDP is total output at constant prices, not output per person. The unemployment rate is monthly and seasonally adjusted. The share prices are closing prices in US dollars, not adjusted for dividends.
 
-**What I did to it:** I set real GDP to 100 in 2008, the last year before the recession, and the share prices to 100 at the close of Friday 15 March 2013, the last trading day before the first deal, and of Tuesday 6 June 2017, the evening Banco Popular was resolved. The fall of European banks and Santander in 2013 is measured to their lowest close at the end of March, and the move in 2017 to the close of 9 June.
+**What I did to it:** I set real GDP to 100 in 2008, the year before the global financial crisis reached Cyprus, and the share prices to 100 at the close of Friday 15 March 2013, the last trading day before the first deal, and of Tuesday 6 June 2017, the evening Banco Popular was resolved. The fall of European banks and Santander in 2013 is measured to their lowest close at the end of March, and the move in 2017 to the close of 9 June. I use closing prices without the dividend adjustment, because the adjusted series of Santander jumps by about 8% on 9 April 2013, a day its shares hardly moved, and over two months the dividends make little difference.
 
-**Limits:** the Cypriot banks and the stock exchange were closed during the two weeks the article is about, so there are no Cypriot market prices for those days, and Banco Popular's own shares were cancelled in its resolution. The yearly series can't separate the effect of the bail-in from the recession that had started in 2012, and the database dates the start of the Cypriot banking crisis to 2011. Ireland and Cyprus differ in more than the way they rescued their banks.
+**Limits:** the Cypriot banks were closed during the two weeks the article is about and the data has no share prices of Cypriot banks for those weeks, and Banco Popular's own shares were cancelled in its resolution. The yearly series can't separate the effect of the bail-in from the recession that had started in 2012, and the database dates the start of the Cypriot banking crisis to 2011. Ireland and Cyprus differ in more than the way they rescued their banks.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database and the OECD directly ([Economics docs](/projects/financetoolkit/docs/economics)) and share prices from FinancialModelingPrep. The Python button on each chart shows the code and the MCP button a question that returns the same data.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database and Eurostat directly ([Economics docs](/projects/financetoolkit/docs/economics)) and share prices from FinancialModelingPrep. The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
 **Further reading:** Alexander Michaelides, "[Cyprus: from boom to bail-in](https://doi.org/10.1111/1468-0327.12040){:target="_blank"}" (Economic Policy, 2014, vol. 29, no. 80), on how the banks grew and why the rescue took the form it did. Alexander Michaelides and Athanasios Orphanides (eds.), [The Cyprus Bail-in: Policy Lessons from the Cyprus Economic Crisis](https://doi.org/10.1142/p1059){:target="_blank"} (Imperial College Press, 2016), with chapters on the emergency lending to Laiki and the weekends of March 2013. Stavros Zenios, "[The Cyprus Debt: Perfect Crisis and a Way Forward](https://doi.org/10.2139/ssrn.2233239){:target="_blank"}" (2013), written in the weeks before the bail-in.
 

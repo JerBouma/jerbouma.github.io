@@ -2,7 +2,7 @@
 
 Writes assets/data/article-charts/cyprus-bail-in-2013.json and nothing else.
 The macroeconomic series come from the Finance Toolkit's Economics module (the Global Macro
-Database's yearly series and the OECD's monthly unemployment rate), which needs no key. The
+Database's yearly series and Eurostat's monthly unemployment rate), which needs no key. The
 share prices of 2013 and 2017 come from Toolkit.get_historical_data, which needs
 FINANCIAL_MODELING_PREP_API_KEY in the environment.
 
@@ -87,7 +87,7 @@ def charts() -> dict:
 
     # 2. European bank shares around the two deals of March 2013, 15 March 2013 = 100
     toolkit = Toolkit(["EUFN", "SAN"], api_key=key, start_date="2013-03-01", end_date="2013-04-30", benchmark_ticker=None)
-    prices = as_text(toolkit.get_historical_data()["Adj Close"])
+    prices = as_text(toolkit.get_historical_data()["Close"])
     prices = prices / prices.loc["2013-03-15"] * 100
     out["cyb-banks"] = {
         **line(
@@ -100,8 +100,8 @@ def charts() -> dict:
         ),
         "subtitle": "Daily closing prices in US dollars, 1 March to 30 April 2013, 15 March 2013 = 100",
         "note": [
-            "European banks is the iShares MSCI Europe Financials ETF (EUFN), which holds the shares of European banks and insurers; Banco Santander is its share listed in New York (SAN). Both are adjusted for dividends.",
-            "The first deal was agreed in the early hours of Saturday 16 March, so the first trading day after it is Monday 18 March. The banks of Cyprus itself were closed from 16 to 28 March and its stock exchange too, so there are no Cypriot prices for these weeks.",
+            "European banks is the iShares MSCI Europe Financials ETF (EUFN), which holds the shares of European banks and insurers; Banco Santander is its share listed in New York (SAN). Both are closing prices, not adjusted for dividends.",
+            "The first deal was agreed in the early hours of Saturday 16 March, so the first trading day after it is Monday 18 March. The banks of Cyprus itself were closed from 16 to 28 March.",
         ],
         "source": PRICES,
     }
@@ -118,9 +118,9 @@ def charts() -> dict:
         "subtitle": "Real GDP yearly, 2008 = 100, and the unemployment rate monthly",
         "note": [
             "Real GDP is the total output of the economy at constant prices, not output per person. It fell by about a ninth from 2011 to 2014.",
-            "The unemployment rate is the OECD's monthly, seasonally adjusted rate. It had already risen from under 4% in 2008 to 15% in January 2013, before the bail-in.",
+            "The unemployment rate is Eurostat's monthly, seasonally adjusted rate. It had already risen from under 4% in 2008 to 15% in January 2013, before the bail-in.",
         ],
-        "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025) for real GDP; OECD for the unemployment rate",
+        "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025) for real GDP; Eurostat for the unemployment rate",
         "tabs": [
             tab("Real GDP, 2008 to 2018", line("Real GDP of Cyprus", output.loc["2008":"2018"], {"Cyprus": "Real GDP"}, "number", 1, markers=yearly)),
             tab("Real GDP, 2008 to 2025", line("Real GDP of Cyprus", output.loc["2008":"2025"], {"Cyprus": "Real GDP"}, "number", 1, markers=yearly)),
@@ -131,7 +131,7 @@ def charts() -> dict:
 
     # 4. Banco Santander and European banks around the resolution of Banco Popular, 6 June 2017 = 100
     toolkit = Toolkit(["SAN", "EUFN"], api_key=key, start_date="2017-05-01", end_date="2017-06-30", benchmark_ticker=None)
-    prices = as_text(toolkit.get_historical_data()["Adj Close"])
+    prices = as_text(toolkit.get_historical_data()["Close"])
     prices = prices / prices.loc["2017-06-06"] * 100
     out["cyb-popular"] = {
         **line(
@@ -144,7 +144,7 @@ def charts() -> dict:
         ),
         "subtitle": "Daily closing prices in US dollars, 1 May to 30 June 2017, 6 June 2017 = 100",
         "note": [
-            "Banco Popular's own shares were cancelled in the resolution and are not in the data, so the chart shows the buyer, Banco Santander (SAN, listed in New York), and the iShares MSCI Europe Financials ETF (EUFN). Both are adjusted for dividends.",
+            "Banco Popular's own shares were cancelled in the resolution and are not in the data, so the chart shows the buyer, Banco Santander (SAN, listed in New York), and the iShares MSCI Europe Financials ETF (EUFN). Both are closing prices, not adjusted for dividends.",
             "The window ends before Santander sold new shares in July 2017 to pay for Popular's losses.",
         ],
         "source": PRICES,

@@ -258,7 +258,7 @@
       97.6,
       98.3,
       97.8,
-      95.3,
+      95.2,
       96.9,
       93.7,
       92.9,
@@ -301,22 +301,22 @@
       87.3,
       88.2,
       87.1,
-      94.5,
-      98.1,
-      98.4,
-      97.4,
-      94.5,
-      96.5,
-      94.5,
-      94.7,
-      96.0,
-      97.3,
-      101.8,
-      101.9,
-      99.2,
-      99.3,
-      101.8,
-      100.9
+      87.3,
+      90.6,
+      90.9,
+      89.9,
+      87.3,
+      89.1,
+      87.3,
+      87.4,
+      88.6,
+      89.8,
+      94.0,
+      94.1,
+      91.6,
+      91.7,
+      94.0,
+      93.2
      ]
     }
    ],
@@ -337,8 +337,8 @@
    ],
    "subtitle": "Daily closing prices in US dollars, 1 March to 30 April 2013, 15 March 2013 = 100",
    "note": [
-    "European banks is the iShares MSCI Europe Financials ETF (EUFN), which holds the shares of European banks and insurers; Banco Santander is its share listed in New York (SAN). Both are adjusted for dividends.",
-    "The first deal was agreed in the early hours of Saturday 16 March, so the first trading day after it is Monday 18 March. The banks of Cyprus itself were closed from 16 to 28 March and its stock exchange too, so there are no Cypriot prices for these weeks."
+    "European banks is the iShares MSCI Europe Financials ETF (EUFN), which holds the shares of European banks and insurers; Banco Santander is its share listed in New York (SAN). Both are closing prices, not adjusted for dividends.",
+    "The first deal was agreed in the early hours of Saturday 16 March, so the first trading day after it is Monday 18 March. The banks of Cyprus itself were closed from 16 to 28 March."
    ],
    "source": "Daily prices via FinancialModelingPrep"
   },
@@ -348,9 +348,9 @@
    "subtitle": "Real GDP yearly, 2008 = 100, and the unemployment rate monthly",
    "note": [
     "Real GDP is the total output of the economy at constant prices, not output per person. It fell by about a ninth from 2011 to 2014.",
-    "The unemployment rate is the OECD's monthly, seasonally adjusted rate. It had already risen from under 4% in 2008 to 15% in January 2013, before the bail-in."
+    "The unemployment rate is Eurostat's monthly, seasonally adjusted rate. It had already risen from under 4% in 2008 to 15% in January 2013, before the bail-in."
    ],
-   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025) for real GDP; OECD for the unemployment rate",
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025) for real GDP; Eurostat for the unemployment rate",
    "tabs": [
     {
      "type": "line",
@@ -1265,9 +1265,9 @@
       104.3,
       106.1,
       107.2,
-      103.5,
+      103.4,
       101.0,
-      103.5,
+      103.4,
       101.5,
       103.6,
       103.9,
@@ -1337,15 +1337,15 @@
       99.9,
       101.0,
       101.4,
-      100.1,
-      99.8,
-      99.3,
-      99.5,
-      100.3,
-      101.2,
-      103.3,
-      103.6,
-      103.1
+      97.6,
+      97.3,
+      96.8,
+      97.0,
+      97.8,
+      98.7,
+      100.7,
+      101.0,
+      100.5
      ]
     }
    ],
@@ -1358,7 +1358,7 @@
    ],
    "subtitle": "Daily closing prices in US dollars, 1 May to 30 June 2017, 6 June 2017 = 100",
    "note": [
-    "Banco Popular's own shares were cancelled in the resolution and are not in the data, so the chart shows the buyer, Banco Santander (SAN, listed in New York), and the iShares MSCI Europe Financials ETF (EUFN). Both are adjusted for dividends.",
+    "Banco Popular's own shares were cancelled in the resolution and are not in the data, so the chart shows the buyer, Banco Santander (SAN, listed in New York), and the iShares MSCI Europe Financials ETF (EUFN). Both are closing prices, not adjusted for dividends.",
     "The window ends before Santander sold new shares in July 2017 to pay for Popular's losses."
    ],
    "source": "Daily prices via FinancialModelingPrep"
