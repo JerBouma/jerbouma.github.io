@@ -5,7 +5,7 @@ date: 2035-05-01 15:00:00 +0200
 last_modified_at: 2035-05-01
 permalink: /articles/regime-switching
 excerpt: "Refitted month by month on US shares, a regime switching model flagged a storm before only one of the 15 worst months since 1937. Switching to Treasury bills in its storms returned about 9% a year, against 11% for holding shares."
-description: "Hamilton's regime switching model tested on US stocks, 1926 to 2025: known at the time, it saw storms only after the fall, and switching to bills cost return."
+description: "Hamilton's regime switching model tested on US stocks, 1926 to 2025: known at the time, it saw storms only after the fall, and switching to bills earned less than holding shares."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "A Markov switching model splits the stock market into calm spells and storms, and with hindsight it does so convincingly. The test is what it told an investor who only had the months up to then."
+standfirst: "A regime switching model splits the stock market into calm spells and storms, and with hindsight it does so convincingly. The test is what it told an investor who only had the months up to then."
 key_points:
   - "Known at the time, the model flagged a storm before only one of the 15 worst months since 1937, which is no better than chance. It mostly recognised a storm after the fall."
   - "What it did see was risk: after a storm signal, shares swung far more widely the next month, and their average return was not lower."
@@ -71,7 +71,7 @@ summary_three = econometrics.get_markov_regime_switching(regimes=3)
 
 ## Known at the Time, the Storm Showed Up After the Fall
 
-That description judges each month with the returns before and after it, which no investor had. To see what an investor could have known, I refitted the model at the end of every month from 1936 onwards, each time on the returns up to then only, and read off the chance that the market was in a storm at that point. In the autumn of 2008, when Lehman Brothers collapsed, that chance stood at about a fifth at the end of September and jumped to near certainty only after October's fall:
+That description also uses the returns that came after each month, which no investor had. To see what an investor could have known, I refitted the model at the end of every month from the end of 1936, each time on the returns up to then only, and read off the chance that the market was in a storm at that point. In the autumn of 2008, when Lehman Brothers collapsed, that chance stood at about a fifth at the end of September and jumped to near certainty only after October's fall:
 
 {% capture code_realtime %}
 ```python
@@ -126,7 +126,7 @@ flagged_weekly = {str(month): storm_probability(weekly, (month - 1).end_time.nor
 
 **Of the 15 worst months since 1937, the model known at the time had flagged a storm the month before only once, in the slump of 1938.** It flagged a storm in about one month in twelve, so a single hit in 15 is what chance alone would give. Black Monday, the 2008 crash and the pandemic fall of March 2020 all began in what the model called calm. The signal switched on after the first heavy loss and stayed on for a few months.
 
-Part of the reason lies in what the model learned first. Fitted on the years to 1936, the only storm it knew was the Depression, which was far wilder and lasted years. Against that, a fall of a few percent looked like an ordinary calm month, and it took a loss as large as October 1987's to change the model's mind. As later decades added shorter storms, its idea of a storm became milder, but it still needed a fall before it switched.
+Part of the reason lies in what the model learned first. Fitted on the years to 1936, the only storm it knew was the Depression, far wilder and longer than the storms that came later. Against that, a fall of a few percent looked like an ordinary calm month, and it took a loss as large as October 1987's to change the model's mind. As later decades added shorter storms, its idea of a storm became milder, but it still needed a fall before it switched.
 
 ## After a Storm Signal, Shares Swung More Both Ways
 
@@ -179,9 +179,9 @@ average = next_month.groupby(signal).mean()
 {% endcapture %}
 {% include ft-chart.html id="rgs-next" src="/assets/data/article-charts.json" label="Return of the US stock market in the month after a calm or a storm signal, share of months in each range, January 1937 to December 2025" code=code_next mcp="Fit a two-regime Markov switching model to the monthly Fama-French US market factor (Mkt-RF) from July 1926 to February 2009 only. Which regime is the last month in, and what were the monthly returns of Mkt-RF from March to June 2009?" %}
 
-After a storm signal, about two months in five rose more than 5%, against one in seven after a calm signal. Next to that, falls of more than 5% were twice as common. **On average the month after a storm signal earned about 2%, against about 1% after a calm one, a difference that could simply be chance.** With hindsight storm months lost money on average, but that is partly circular, because a big fall is what puts a month in the storm. Known at the time, a storm signal meant more risk, and the return that came with it was, if anything, a little higher.
+After a storm signal, large gains and large falls were both far more common than after a calm one. **On average the month after a storm signal earned about 2%, against about 1% after a calm one, a difference that could simply be chance.** With hindsight storm months lost money on average, but that is partly circular, because a big fall is what puts a month in the storm. Known at the time, a storm signal meant more risk, and the return that came with it was, if anything, a little higher.
 
-## Switching to Bills in a Storm Cost Return
+## Switching to Bills Earned Less Than Holding Shares
 
 The obvious use of a storm signal is to step out of shares until it clears. The rule I tested holds the US stock market after a calm signal and one-month Treasury bills, short loans to the US government that hardly move in price, after a storm signal. It was out of shares in about one month in twelve, and from 1937 to 2025 it fell well behind simply holding shares:
 
@@ -233,15 +233,15 @@ from_1990 = (1 + pd.DataFrame({"Holding shares": market.loc["1990-01":], "Switch
 {% endcapture %}
 {% include ft-chart.html id="rgs-rule" src="/assets/data/article-charts.json" label="Value of $1 held in US shares or switched to Treasury bills in the storm regime known at the time, 1937 to 2025 and 1990 to 2025" code=code_rule mcp="What were the monthly returns of the Fama-French US market factor (Mkt-RF) and the risk-free rate (RF) from January 2020 to June 2020, and which regime does a two-regime Markov switching model fitted on Mkt-RF from July 1926 to March 2020 put March 2020 in?" %}
 
-**The switching rule returned about 9% a year, against 11% for holding shares.** It swung a little less than the market, but not by enough to make up for the lost return, and its worst fall was about as deep, close to half its value.
+**The switching rule returned about 9% a year, against 11% for holding shares.** It swung a little less than the market, but not by enough to make up for the lost return, and its worst fall was about as deep, a little over half its value.
 
-The cost came from the rebounds. The signal was on in April 2020, when US shares rose 14%, and in the spring of 2009, when they rose by about a quarter in four months. The years after Hamilton's paper, from 1990 to 2025, show the same gap, and a cost for each switch makes it slightly wider.
+The cost came from the rebounds. The signal was on in April 2020, when US shares rose 14%, and in the spring of 2009, when they rose by about a quarter in four months.
 
 ## Where It Misleads
 
 ### Hindsight Makes the Rule Look Brilliant
 
-Run on the probabilities of the model fitted on all months, the same rule looks far better. Those probabilities judge each month with its own return and the months after it, which no investor had:
+Run on the probabilities of the model fitted on all months, the same rule looks far better, because it then knows each month's own return and the months after it, which no investor had:
 
 {% capture code_hindsight %}
 ```python
@@ -274,21 +274,21 @@ fall_from_peak = value / value.cummax() - 1
 {% endcapture %}
 {% include ft-chart.html id="rgs-hindsight" src="/assets/data/article-charts.json" label="Value of $1 held in US shares or switched to Treasury bills with the storm regime known with hindsight, January 1937 to December 2025" code=code_hindsight mcp="Fit a two-regime Markov switching model to the monthly Fama-French US market factor (Mkt-RF) from July 1926 to December 2025 and give the probability of the high-volatility regime in each month from June 2008 to June 2009." %}
 
-**With hindsight the rule returned about 14% a year and never lost more than about a quarter of its value, against half for holding shares.** A backtest built on these probabilities says nothing about what the model could have done at the time. The test that counts refits the model on the data known at each date, as I did above.
+**With hindsight the rule returned about 14% a year and never lost more than about a quarter of its value, against half for holding shares.** A test on past data built on these probabilities says nothing about what the model could have done at the time. The test that counts refits the model on the data known at each date, as I did above.
 
 ### Without the 1930s the Storm Is Much Milder
 
-What counts as a storm depends on the years the model is fitted on. On the months from 1946, without the Depression, the storm regime is much milder and covers about a third of all months instead of one in seven. With three regimes instead of two, the wildest one holds only 40 months, all in the 1930s. The model always finds regimes, but what they mean moves with the sample.
+What counts as a storm depends on the years the model is fitted on. On the months from 1946, without the Depression, the storm regime is much milder and covers about a third of all months instead of one in seven. The model always finds regimes, but what they mean moves with the sample.
 
 ### Weekly Returns Gave No Earlier Warning
 
-A monthly model only takes in a month once it has ended, so I ran the same check on weekly returns, again fitted on the data up to the end of the month before each of the 15 worst months. It flagged a storm before two of them, in the bear market of 1974 and after the dotcom boom in 2002, but it also flagged one about one time in ten on ordinary dates. That is no better than the monthly model, and no better than chance.
+A monthly model only takes in a month once it has ended, so I ran the same check on weekly returns. It flagged a storm before two of the 15 worst months, in the bear market of 1974 and after the dotcom boom in 2002, but it also flagged one about one time in ten on ordinary dates, so it did no better than chance.
 
 ## What This Means for a Risk Model
 
 **I would use a regime switching model to describe risk, not to time the market.** It separates calm spells from storms convincingly, and once a storm has started it rightly says that the months ahead will swing widely. That is what Hardy used it for: insurers that guarantee a minimum return over many years need a model with the occasional long storm, which a model with one fixed level of risk misses.
 
-As a forecast of direction it gave no edge in this data, because the signal came after the fall and the months after a signal earned no less than the others. Holding fewer shares after wild months is the risk use of the same pattern, which I tested as a [volatility target on US shares since 1926](/articles/volatility-targeting-strategy). When a regime backtest looks too good, the first question to ask is whether its probabilities were known at the time or worked out with hindsight.
+As a forecast of direction it gave no edge in this data, because the signal came after the fall and the months after a signal earned no less than the others. Holding fewer shares after wild months is the risk use of the same pattern, which I tested as a [volatility target on US shares since 1926](/articles/volatility-targeting-strategy). When a regime test on past data looks too good, the first question to ask is whether its probabilities were known at the time or worked out with hindsight.
 
 [^hamilton]: [James D. Hamilton, A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle, Econometrica (1989)](https://doi.org/10.2307/1912559){:target="_blank"}
 [^hardy]: [Mary R. Hardy, A Regime-Switching Model of Long-Term Stock Returns, North American Actuarial Journal (2001)](https://doi.org/10.1080/10920277.2001.10595984){:target="_blank"}
@@ -299,7 +299,7 @@ As a forecast of direction it gave no edge in this data, because the signal came
 
 **How the series are built:** the market return is the excess return of the market plus the bill rate. Weekly returns are French's weekly series, with each week dated at its end.
 
-**What I did to it:** every model is a two-regime Markov switching model with a switching mean and volatility, fitted by maximum likelihood, with NumPy's random state set to 0 before each fit. The storm regime is the one with the higher volatility, and a month counts as a storm when its probability is above one half. Known at the time: the model is refitted at the end of every month from December 1936 to November 2025 on the returns from July 1926 to that month, and the probability of its last month is the signal for the next month. With hindsight: the smoothed probabilities of the model fitted on all months. After a storm signal the next month's average return was 2.2% against 0.9% (Welch's t-value 1.8, p-value 0.08) and its standard deviation 1.7 times as high (Levene's test, p-value below 0.001). The switching rule moves at the end of the month and earns the bill rate when out of shares; it switched 40 times from 1937 to 2025. The weekly check refits on weekly returns up to the end of the month before each of the 15 worst months, and on every end of June and December from 1936 to 2025 for how often it flags a storm.
+**What I did to it:** every model is a two-regime Markov switching model with a switching mean and volatility, fitted by maximum likelihood, with NumPy's random state set to 0 before each fit. The storm regime is the one with the higher volatility, and a month counts as a storm when its probability is above one half. Known at the time: the model is refitted at the end of every month from December 1936 to November 2025 on the returns from July 1926 to that month, and the probability of its last month is the signal for the next month. With hindsight: the smoothed probabilities of the model fitted on all months. After a storm signal the next month's average return was 2.2% against 0.8% (Welch's t-value 1.8, p-value 0.08) and its standard deviation 1.7 times as high (Levene's test, p-value below 0.001). The switching rule moves at the end of the month and earns the bill rate when out of shares; it switched 40 times from 1937 to 2025. The weekly check refits on weekly returns up to the end of the month before each of the 15 worst months, and on every end of June and December from 1936 to 2025 for how often it flags a storm.
 
 **Limits:** monthly returns hide how a fall unfolds within a month. The fitted regimes depend on the starting values of the likelihood, which is why the seed is fixed. The rule is one simple use of the signal; scaling the amount of shares to the storm probability would be smoother, but it rests on the same signal that arrives late. The test covers the US stock market only.
 
