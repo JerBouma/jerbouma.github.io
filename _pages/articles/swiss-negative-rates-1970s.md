@@ -99,7 +99,7 @@ On 1 October 1978 the SNB set an exchange-rate target for the first time since t
 
 Defending the floor meant buying foreign money on a large scale, and the Swiss money supply jumped. Short-term rates between banks fell to zero and even a little below in early 1979, this time without any rule behind it.[^rich] The charge on foreign money was no longer needed. It was cut to 2.5% a quarter in November 1979, suspended the same month and abolished in August 1980.[^chron]
 
-The price came later. The francs created in 1978 were hard to take back, and Swiss inflation was back at 6.5% in 1981. In Rich's words, the SNB "was successful in defusing the exchange rate problems," but "it could not prevent a resurgence of inflation."[^rich]
+The cost showed up later. The francs created in 1978 were hard to take back, and by 1981 Swiss inflation was back at 6.5%. In Rich's words, the SNB "was successful in defusing the exchange rate problems," but "it could not prevent a resurgence of inflation."[^rich]
 
 ## Then and Now: Brazil Taxed Foreign Money in 2009
 
@@ -121,7 +121,7 @@ real = economics.get_exchange_rates(countries=["Brazil"], period="daily")
 
 Marcos Chamon and Márcio Garcia studied the dozen measures Brazil took and found that they opened a gap between prices in Brazil and abroad but did little to the exchange rate: even taken as lasting, together they weakened the real by only about 5%.[^cg] The real turned in the second half of 2011, when the euro crisis pulled money out of emerging markets and Brazil's central bank started to cut its rate. Brazil dropped the tax on shares in December 2011 and the one on bonds in June 2013, by then because the real was falling too fast.
 
-Switzerland tried a fee on foreign money once more in a different form. From January 2015 the SNB charged -0.75% on the deposits banks held with it above an exemption, as the policy rate itself, after it gave up its floor under the euro ([the franc's 2015 unpegging](/articles/swiss-franc-unpeg-2015)).[^snb15] In Brazil, as in Switzerland in the 1970s, the fee on foreign money changed who paid to hold the currency, while the exchange rate went where the central bank's supply of money sent it. For a similar case, I would watch the central bank's foreign reserves and money supply before the size of the fee.
+Switzerland went back to charging for francs in 2015, this time through the policy rate itself. From January the SNB charged 0.75% a year on the deposits banks held with it above an exemption, after it gave up its floor under the euro ([the franc's 2015 unpegging](/articles/swiss-franc-unpeg-2015)).[^snb15] In Brazil, as in Switzerland in the 1970s, the fee changed who paid to hold the currency. The exchange rate turned only when interest rates or the supply of money changed. For a similar case, I would watch the central bank's foreign reserves and money supply before the size of the fee.
 
 [^chron]: [Swiss National Bank, Monetary and currency chronicle (Geld- und währungspolitische Chronik)](https://www.snb.ch/en/the-snb/organisation/history/geld-und-waehrungspolitische-chronik){:target="_blank"}
 [^rich]: [Georg Rich, Monetary Policy Under Low Interest Rates: The Experience of Switzerland in the late 1970s, Swiss National Bank, 11 April 2001](https://www.snb.ch/en/mmr/speeches/id/ref_20010411_ri){:target="_blank"}

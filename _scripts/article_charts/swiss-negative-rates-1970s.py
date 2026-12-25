@@ -82,7 +82,7 @@ def charts() -> dict:
     inflation = as_str(economics.get_inflation_rate(countries=["Switzerland", "United States"], period="yearly"))
 
     # 1. Francs per dollar, daily 1970 to 1980, and month-end 1970 to 2025
-    charge = ("1972-07-05", "Charge on foreign money")
+    charge = ("1972-07-05", "Foreign charge")
     float_ = ("1973-01-23", "Franc floats")
     allowance = ("1978-02-22", "Allowance cut")
     target = ("1978-10-02", "D-mark target")

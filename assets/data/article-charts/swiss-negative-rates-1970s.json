@@ -5548,7 +5548,7 @@
      "markers": [
       {
        "x": "1972-07-05",
-       "label": "Charge on foreign money"
+       "label": "Foreign charge"
       },
       {
        "x": "1973-01-23",
@@ -7029,7 +7029,7 @@
    ],
    "subtitle": "Rise in consumer prices over the year, yearly, 1965 to 1985",
    "note": [
-    "Swiss inflation peaked at 9.8% in 1974 and fell to 1.0% in 1978, while American inflation was 7.6% in 1978."
+    "Inflation is the rise in the yearly average of consumer prices. Swiss inflation peaked at 9.8% in 1974, fell to 1.0% in 1978 and was back at 6.5% in 1981. American inflation was 7.6% in 1978."
    ],
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
   },
