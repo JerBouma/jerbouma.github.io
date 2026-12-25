@@ -123,7 +123,7 @@ def charts() -> dict:
                     pd.DataFrame({"Rate": rate_1873}),
                     {"Rate": "Bank Rate"},
                     "percent",
-                    markers=markers(("1873-05-07", "Vienna crash"), ("1873-09-25", "After New York panic")),
+                    markers=markers(("1873-05-09", "Vienna crash"), ("1873-09-18", "New York panic")),
                 ),
             ),
         ],
@@ -160,7 +160,7 @@ def charts() -> dict:
         "title": "Bank Rate and the consol yield",
         "subtitle": "%, yearly averages, 1870 to 1914, and Bank Rate at the end of each year, 1870 to 2025",
         "note": [
-            "Consols were British government bonds without a repayment date. Their yield is the interest they paid divided by their market price.",
+            "Consols were British government bonds without a repayment date. Their yield is the interest they paid divided by their market price. In the conversion of 1888 the 3% consols were swapped for a stock paying 2.75%, and 2.5% from 1903; for 1888 to 1903 the dataset uses a corrected yield.",
             "From one year to the next, the yearly average of Bank Rate moved by about 0.6 percentage points on average from 1870 to 1914, and the consol yield by less than 0.1.",
             "Bank Rate at the end of each year comes from the Bank of England's millennium dataset up to 2016 and from the policy rates of the Bank for International Settlements (December of each year) from 2017; from 1946 to 2016, where both have it, they are the same.",
         ],
