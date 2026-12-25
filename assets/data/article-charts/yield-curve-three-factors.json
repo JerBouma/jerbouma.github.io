@@ -1,0 +1,536 @@
+{
+ "charts": {
+  "ycf-shapes": {
+   "type": "line",
+   "format": "number",
+   "title": "The three moves of the US Treasury curve",
+   "subtitle": "Change in each yield in a typical month of each move, basis points, monthly, January 1990 to December 2025",
+   "xname": "Maturity",
+   "x": [
+    "3 months",
+    "6 months",
+    "1 year",
+    "2 years",
+    "3 years",
+    "5 years",
+    "7 years",
+    "10 years"
+   ],
+   "series": [
+    {
+     "name": "Level",
+     "data": [
+      12.2,
+      15.7,
+      19.8,
+      25.0,
+      26.5,
+      26.7,
+      25.5,
+      23.5
+     ]
+    },
+    {
+     "name": "Slope",
+     "data": [
+      -16.4,
+      -13.7,
+      -9.2,
+      -1.7,
+      1.8,
+      6.3,
+      8.1,
+      9.2
+     ]
+    },
+    {
+     "name": "Curvature",
+     "data": [
+      5.4,
+      1.3,
+      -2.6,
+      -5.7,
+      -4.3,
+      0.2,
+      3.1,
+      5.9
+     ]
+    }
+   ],
+   "source": "US Department of the Treasury, Daily Treasury Par Yield Curve Rates; data to 31 December 2025",
+   "note": [
+    "Principal components of the monthly changes of the par yields from 3 months to 10 years (the maturities published over the whole period). The level explains 80.9% of the variation, the slope 14.8% and the curvature 2.7%, together 98.5%.",
+    "A typical month is a move of one standard deviation of that component. The sign of each component is arbitrary: the level is shown as a rise of all yields, the slope as a rise of long yields against short ones."
+   ]
+  },
+  "ycf-months": {
+   "type": "tabs",
+   "title": "Monthly change of US Treasury yields and the three moves",
+   "subtitle": "Change over the month, basis points, par yields from 3 months to 10 years",
+   "tabs": [
+    {
+     "label": "September 2022",
+     "type": "line",
+     "format": "number",
+     "xname": "Maturity",
+     "x": [
+      "3 months",
+      "6 months",
+      "1 year",
+      "2 years",
+      "3 years",
+      "5 years",
+      "7 years",
+      "10 years"
+     ],
+     "series": [
+      {
+       "name": "Actual change",
+       "data": [
+        37.0,
+        60.0,
+        55.0,
+        77.0,
+        79.0,
+        76.0,
+        72.0,
+        68.0
+       ]
+      },
+      {
+       "name": "Level only",
+       "data": [
+        35.6,
+        46.1,
+        58.5,
+        74.0,
+        78.7,
+        79.4,
+        75.7,
+        69.6
+       ]
+      },
+      {
+       "name": "Three moves",
+       "data": [
+        41.0,
+        50.7,
+        61.5,
+        74.6,
+        78.1,
+        77.3,
+        73.1,
+        66.6
+       ]
+      }
+     ]
+    },
+    {
+     "label": "January 2001",
+     "type": "line",
+     "format": "number",
+     "xname": "Maturity",
+     "x": [
+      "3 months",
+      "6 months",
+      "1 year",
+      "2 years",
+      "3 years",
+      "5 years",
+      "7 years",
+      "10 years"
+     ],
+     "series": [
+      {
+       "name": "Actual change",
+       "data": [
+        -90.0,
+        -87.0,
+        -72.0,
+        -49.0,
+        -39.0,
+        -14.0,
+        -8.0,
+        7.0
+       ]
+      },
+      {
+       "name": "Level only",
+       "data": [
+        -20.2,
+        -25.8,
+        -32.2,
+        -40.4,
+        -42.9,
+        -43.2,
+        -41.2,
+        -38.0
+       ]
+      },
+      {
+       "name": "Three moves",
+       "data": [
+        -89.6,
+        -85.2,
+        -73.9,
+        -50.3,
+        -36.8,
+        -15.6,
+        -4.3,
+        4.9
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "US Department of the Treasury, Daily Treasury Par Yield Curve Rates; data to 31 December 2025",
+   "note": [
+    "The three moves are the principal components fitted on the monthly changes from January 1990 to December 2025. Level only adds the average monthly change and the level move of that month; three moves adds the slope and curvature moves as well."
+   ]
+  },
+  "ycf-fit": {
+   "type": "line",
+   "format": "percent",
+   "title": "Share of each Treasury yield's moves explained by the three moves",
+   "max": 1,
+   "subtitle": "Share of the variance of the monthly change of each par yield, January 1990 to December 2025",
+   "xname": "Maturity",
+   "x": [
+    "3 months",
+    "6 months",
+    "1 year",
+    "2 years",
+    "3 years",
+    "5 years",
+    "7 years",
+    "10 years"
+   ],
+   "series": [
+    {
+     "name": "Level",
+     "data": [
+      0.3216,
+      0.5461,
+      0.7816,
+      0.9392,
+      0.9614,
+      0.9386,
+      0.8908,
+      0.8109
+     ]
+    },
+    {
+     "name": "Level and slope",
+     "data": [
+      0.9068,
+      0.9643,
+      0.9525,
+      0.9435,
+      0.9659,
+      0.9904,
+      0.981,
+      0.9356
+     ]
+    },
+    {
+     "name": "All three",
+     "data": [
+      0.9711,
+      0.968,
+      0.9665,
+      0.9925,
+      0.9915,
+      0.9904,
+      0.9942,
+      0.9875
+     ]
+    }
+   ],
+   "source": "US Department of the Treasury, Daily Treasury Par Yield Curve Rates; data to 31 December 2025",
+   "note": [
+    "For each maturity: one minus the variance of what the moves leave out of its monthly change, divided by the variance of that change. The moves are the principal components fitted on all eight maturities together."
+   ]
+  },
+  "ycf-stable": {
+   "type": "tabs",
+   "title": "The three moves of the US Treasury zero-coupon curve over time",
+   "source": "Federal Reserve Board, The U.S. Treasury Yield Curve: 1961 to the Present (Gürkaynak, Sack and Wright); data to 31 December 2025",
+   "tabs": [
+    {
+     "label": "Share explained",
+     "type": "line",
+     "format": "percent",
+     "max": 1,
+     "subtitle": "Share of the variance of monthly yield changes, 1 to 10 years, ten-year windows ending in December of each year, 1972-1981 to 2016-2025",
+     "xname": "Last year of the window",
+     "x": [
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Level",
+       "data": [
+        0.9523,
+        0.9543,
+        0.9531,
+        0.9525,
+        0.9489,
+        0.9435,
+        0.9439,
+        0.9431,
+        0.9421,
+        0.942,
+        0.9468,
+        0.9474,
+        0.9436,
+        0.9427,
+        0.9405,
+        0.9485,
+        0.9414,
+        0.9431,
+        0.9399,
+        0.9382,
+        0.9221,
+        0.9244,
+        0.9207,
+        0.9252,
+        0.9212,
+        0.9158,
+        0.9115,
+        0.8844,
+        0.8788,
+        0.8827,
+        0.8818,
+        0.8678,
+        0.854,
+        0.8426,
+        0.8372,
+        0.843,
+        0.8625,
+        0.9165,
+        0.9117,
+        0.8918,
+        0.8896,
+        0.8919,
+        0.9106,
+        0.9136,
+        0.9142
+       ]
+      },
+      {
+       "name": "All three",
+       "data": [
+        0.9984,
+        0.9983,
+        0.9984,
+        0.9985,
+        0.9984,
+        0.9985,
+        0.9985,
+        0.9984,
+        0.9983,
+        0.9987,
+        0.9985,
+        0.999,
+        0.9989,
+        0.9989,
+        0.9989,
+        0.9987,
+        0.9987,
+        0.9989,
+        0.9987,
+        0.9985,
+        0.9985,
+        0.9987,
+        0.9987,
+        0.9987,
+        0.9986,
+        0.9986,
+        0.9986,
+        0.9985,
+        0.9986,
+        0.9985,
+        0.9983,
+        0.9982,
+        0.9978,
+        0.9977,
+        0.9977,
+        0.9979,
+        0.9979,
+        0.9979,
+        0.9976,
+        0.9974,
+        0.9973,
+        0.9979,
+        0.9984,
+        0.9987,
+        0.9988
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "x": "1991",
+       "label": "Litterman and Scheinkman"
+      },
+      {
+       "x": "2015",
+       "label": "End of zero rates"
+      }
+     ]
+    },
+    {
+     "label": "Shape of the level move",
+     "type": "line",
+     "format": "number",
+     "subtitle": "Change in each zero-coupon yield in a typical month of the level move, basis points, August 1971 to December 1991 and January 1992 to December 2025",
+     "xname": "Maturity",
+     "x": [
+      "1 year",
+      "2 years",
+      "3 years",
+      "5 years",
+      "7 years",
+      "10 years"
+     ],
+     "series": [
+      {
+       "name": "1971 to 1991",
+       "data": [
+        72.7,
+        65.5,
+        58.1,
+        48.5,
+        43.4,
+        39.1
+       ]
+      },
+      {
+       "name": "1992 to 2025",
+       "data": [
+        19.4,
+        25.1,
+        27.2,
+        28.1,
+        27.2,
+        25.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Principal components of the monthly changes of the zero-coupon yields of 1, 2, 3, 5, 7 and 10 years. The Board fits its curve with the Svensson model, a smooth curve with six parameters, which irons out the quirks of single bonds and lifts the share the three moves explain a little above that of the par yields.",
+    "Fitted on August 1971 to December 1991 only, the three moves explain 99.8% of the monthly changes from 1992 to 2025, against 99.8% when fitted on those years themselves."
+   ]
+  },
+  "ycf-misleads": {
+   "type": "line",
+   "format": "percent",
+   "title": "Share of each Treasury yield's moves explained by three moves, by frequency and period",
+   "max": 1,
+   "subtitle": "Share of the variance of the change of each par yield, components fitted on each sample: monthly and daily January 1990 to December 2025, zero rates January 2009 to November 2015",
+   "xname": "Maturity",
+   "x": [
+    "3 months",
+    "6 months",
+    "1 year",
+    "2 years",
+    "3 years",
+    "5 years",
+    "7 years",
+    "10 years"
+   ],
+   "series": [
+    {
+     "name": "Monthly",
+     "data": [
+      0.9711,
+      0.968,
+      0.9665,
+      0.9925,
+      0.9915,
+      0.9904,
+      0.9942,
+      0.9875
+     ]
+    },
+    {
+     "name": "Daily",
+     "data": [
+      0.958,
+      0.8749,
+      0.9141,
+      0.965,
+      0.9669,
+      0.9796,
+      0.987,
+      0.9772
+     ]
+    },
+    {
+     "name": "Zero rates",
+     "data": [
+      0.6343,
+      0.8652,
+      0.8779,
+      0.9607,
+      0.9936,
+      0.9909,
+      0.9912,
+      0.9911
+     ]
+    }
+   ],
+   "source": "US Department of the Treasury, Daily Treasury Par Yield Curve Rates; data to 31 December 2025",
+   "note": [
+    "Daily changes, January 1990 to December 2025: the three moves explain 96.2% of all yield changes, against 98.5% for monthly changes.",
+    "January 2009 to November 2015 are the months the Federal Reserve held its target range at 0 to 0.25%. The 3-month bill then moved by about 4 basis points in a typical month, against about 21 over the whole period."
+   ]
+  }
+ }
+}
