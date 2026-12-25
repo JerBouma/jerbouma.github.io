@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-risk"
 ---
 
-The Risk module calculates important risk metrics such as Value at Risk (VaR), Conditional Value at Risk (CVaR), Maximum Drawdown, Correlations, GARCH, EWMA and more.
+The Risk module measures how much an investment can lose and how strongly its returns move. It calculates [Value at Risk (VaR)](/projects/financetoolkit/docs/risk/value-at-risk-var), [Conditional Value at Risk (CVaR)](/projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar), the [Maximum Drawdown](/projects/financetoolkit/docs/risk/maximum-drawdown-mdd), [volatility](/projects/financetoolkit/docs/risk/volatility) with [GARCH](/projects/financetoolkit/docs/risk/garch-volatility-model) and EWMA models, tail risk and more, for single assets and portfolios.
 
 {% include ft-docs-start.html %}
 

@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-performance"
 ---
 
-The Performance module calculates important performance metrics such as the Sharpe Ratio, Sortino Ratio, Treynor Ratio, Information Ratio, Jensen's Alpha, Beta, Capital Asset Pricing Model (CAPM), R-Squared and more.
+The Performance module shows whether an investment earned enough for the risk that came with it, and how much of its return came from the market. It calculates the [Sharpe Ratio](/projects/financetoolkit/docs/performance/sharpe-ratio), [Sortino Ratio](/projects/financetoolkit/docs/performance/sortino-ratio), [Beta](/projects/financetoolkit/docs/performance/beta), [Alpha](/projects/financetoolkit/docs/performance/alpha), the [Capital Asset Pricing Model (CAPM)](/projects/financetoolkit/docs/performance/capital-asset-pricing-model-capm), factor models and more, against any benchmark.
 
 {% include ft-docs-start.html %}
 

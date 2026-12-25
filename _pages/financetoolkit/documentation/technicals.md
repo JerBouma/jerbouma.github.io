@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-technicals"
 ---
 
-The Technicals Module contains 150+ technical indicators divided into 4 categories: breadth, momentum, overlap and volatility.
+The Technicals module calculates 150+ technical indicators from historical prices and volumes, such as the [Relative Strength Index (RSI)](/projects/financetoolkit/docs/technicals/relative-strength-index-rsi), [MACD](/projects/financetoolkit/docs/technicals/moving-average-convergence-divergence-macd), [Bollinger Bands](/projects/financetoolkit/docs/technicals/bollinger-bands) and the [Average True Range (ATR)](/projects/financetoolkit/docs/technicals/average-true-range-atr). They are divided into breadth, momentum, overlap and volatility.
 
 {% include ft-docs-start.html %}
 

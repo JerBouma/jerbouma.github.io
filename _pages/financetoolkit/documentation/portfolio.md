@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-portfolio"
 ---
 
-The Portfolio module calculates important portfolio metrics, allowing you to compare your portfolio against a benchmark, analyze individual asset performance and load your portfolio directly into the Finance Toolkit.
+The Portfolio module reads your own transactions and shows what your portfolio holds, what it earned and how that compares with a benchmark, including the [money-weighted return](/projects/financetoolkit/docs/portfolio/money-weighted-return). You can also load the portfolio into the Finance Toolkit, so every ratio, risk and performance metric is available for it.
 
 {% include ft-docs-start.html mcp="no" %}
 

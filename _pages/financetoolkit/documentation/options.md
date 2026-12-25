@@ -16,7 +16,7 @@ sidebar:
     nav: "financetoolkit-docs-options"
 ---
 
-The Options module calculates important options metrics including First, Second and Third Order Greeks, the Black-Scholes Model, Option Chains, Implied Volatilities, Breeden–Litzenberger and more.
+The Options module prices options and shows how their value reacts to the stock price, volatility, time and interest rates. It includes the [Black-Scholes model](/projects/financetoolkit/docs/options/black-scholes-model), [the Greeks](/projects/financetoolkit/docs/options/the-greeks) up to the third order, [implied volatility](/projects/financetoolkit/docs/options/implied-volatility), option chains, binomial trees and the Breeden-Litzenberger distribution.
 
 {% include ft-docs-start.html %}
 
