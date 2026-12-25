@@ -124,6 +124,10 @@ def charts():
     out["csr-spread"] = {
         "type": "tabs",
         "title": "US corporate credit spreads and recessions",
+        "note": [
+            "The GZ credit spread of Simon Gilchrist and Egon Zakrajšek is the average spread of the senior unsecured bonds of a large sample of US non-financial companies, each over a synthetic Treasury bond with the same cash flows. The Federal Reserve Board updates it every month.",
+            "Moody's Baa yield is the average yield of seasoned corporate bonds with the lowest investment grade rating and maturities of 20 years or more, here minus the OECD's monthly average 10-year Treasury yield. Shaded months are recessions as dated by the NBER, from the month after the peak to the trough.",
+        ],
         "source": GZ_SOURCE.replace("; NBER", "; Moody's corporate bond yields and the US 10-year Treasury yield (OECD), via FRED; NBER"),
         "tabs": [
             {
@@ -135,10 +139,6 @@ def charts():
                 "series": [{"name": "GZ credit spread", "data": values(gz)}],
                 "bands": bands(spans, "1973-01"),
                 "format": "percent",
-                "note": [
-                    "The GZ credit spread of Simon Gilchrist and Egon Zakrajšek is the average spread of the senior unsecured bonds of a large sample of US non-financial companies, each over a synthetic Treasury bond with the same cash flows. The Federal Reserve Board updates it every month.",
-                    "Shaded months are recessions as dated by the NBER's Business Cycle Dating Committee, from the month after the peak to the trough.",
-                ],
                 "source": GZ_SOURCE,
             },
             {
@@ -150,9 +150,6 @@ def charts():
                 "series": [{"name": "Baa minus 10-year Treasury", "data": values(baa)}],
                 "bands": bands(spans, "1953-04"),
                 "format": "percent",
-                "note": [
-                    "Moody's Baa yield is the average yield of seasoned corporate bonds with the lowest investment grade rating and maturities of 20 years or more. The 10-year Treasury yield is the OECD's monthly average of the constant-maturity yield.",
-                ],
                 "source": BAA_SOURCE,
             },
         ],
@@ -160,16 +157,22 @@ def charts():
 
     # 2. how much each spread rose before each recession, and how much more during it
     def before_during(series, first):
+        """The largest rise in the two years before a recession (from the end of the one before it, if later),
+        and the rise from the month of the peak to the highest level during the recession or the six months after."""
         rows = []
-        for start, end in spans:
+        for k, (start, end) in enumerate(spans):
             i = frame.index.get_loc(start)
-            if i < 24 or frame.index[i - 24] < first or pd.isna(series.iloc[i - 24]):
+            low_i = i - 24
+            if k > 0:
+                low_i = max(low_i, frame.index.get_loc(spans[k - 1][1]) + 1)
+            if low_i < 0 or frame.index[low_i] < first or series.iloc[low_i:i].isna().any():
                 continue
+            window = series.iloc[low_i:i]
+            before = (window - window.cummin()).max()
             last = series.iloc[i - 1]
-            low = series.iloc[i - 24 : i].min()
             j = frame.index.get_loc(end)
             peak = series.iloc[i : j + 7].max()
-            rows.append({"start": start, "before": last - low, "during": peak - last, "last": last, "low": low, "peak": peak})
+            rows.append({"start": start, "before": before, "during": peak - last, "last": last, "window_max": window.max(), "peak": peak})
         return pd.DataFrame(rows).set_index("start")
 
     gz_rows = before_during(frame["GZ"], "1973-01")
@@ -186,38 +189,36 @@ def charts():
     out["csr-before"] = {
         "type": "tabs",
         "title": "Rise of the credit spread before and during US recessions",
+        "note": [
+            "Each recession is named after the year of its peak, the month the NBER dates as its start. The rise before is the largest rise from a low to a later level within the 24 months before, counted from the end of the previous recession when that is later, so a rise that faded before the recession still counts.",
+            "The two years before 1973 are not in the GZ data and the Baa data starts in April 1953, so the recessions that started in November 1973 (GZ) and July 1953 (Baa) are left out.",
+        ],
         "source": GZ_SOURCE.replace("; NBER", "; Moody's corporate bond yields and the US 10-year Treasury yield (OECD), via FRED; NBER"),
         "tabs": [
             {
                 "label": "Credit spread, 6 recessions",
                 "type": "bar",
                 "title": "Rise of the GZ credit spread before and during each recession",
-                "subtitle": "Percentage points: from its low of the two years before to the last month before the recession, and from there to its peak during the recession or the six months after",
+                "subtitle": "Percentage points: the largest rise in the two years before the recession, and the rise from the month it began to the peak during the recession or the six months after",
                 "x": [label(s) for s in gz_rows.index],
                 "series": [
                     {"name": "Before the recession", "data": values(gz_rows["before"])},
                     {"name": "During the recession", "data": values(gz_rows["during"])},
                 ],
                 "format": "percent",
-                "note": [
-                    "Each recession is named after the year of its peak, the month the NBER dates as its start. The two years before 1973 are not in the data, so the recession that started in November 1973 is left out.",
-                ],
                 "source": GZ_SOURCE,
             },
             {
                 "label": "Baa bonds, 10 recessions",
                 "type": "bar",
                 "title": "Rise of the Baa spread before and during each recession",
-                "subtitle": "Percentage points: from its low of the two years before to the last month before the recession, and from there to its peak during the recession or the six months after",
+                "subtitle": "Percentage points: the largest rise in the two years before the recession, and the rise from the month it began to the peak during the recession or the six months after",
                 "x": [label(s) for s in baa_rows.index],
                 "series": [
                     {"name": "Before the recession", "data": values(baa_rows["before"])},
                     {"name": "During the recession", "data": values(baa_rows["during"])},
                 ],
                 "format": "percent",
-                "note": [
-                    "The spread is Moody's Baa yield minus the 10-year Treasury yield. The recession of 1953 is left out, as the data starts in April 1953.",
-                ],
                 "source": BAA_SOURCE,
             },
         ],
