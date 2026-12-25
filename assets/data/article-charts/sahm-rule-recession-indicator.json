@@ -6,7 +6,7 @@
    "note": [
     "The indicator is the three-month average of the unemployment rate minus its lowest three-month average of the previous 12 months. Claudia Sahm's signal is a rise of 0.5 percentage points. Shaded months are recessions as dated by the NBER, from the month after the peak to the trough.",
     "Before 1956 the unemployment rate is the number of unemployed over the labour force in the household survey, which gives the same rates as the official series where both exist. The recession that began at the end of 1948 is left out, because the indicator needs a year of data before it.",
-    "The pandemic took the indicator to 9.4 points in June 2020, which is why the years 2020 and 2021 sit outside both tabs. The October 2025 rate was not published, after the US government shutdown of that autumn, so the three-month average of October 2025 uses two months."
+    "The line opens high in January 1950 because unemployment was still rising after the recession of 1948 and 1949. The pandemic took the indicator to 9.4 points in June 2020, which is why the years 2020 and 2021 sit outside both tabs. The October 2025 rate was not published, after the US government shutdown of that autumn, so the three-month average of October 2025 uses two months."
    ],
    "source": "Bureau of Labor Statistics unemployment rate via the OECD and FRED; NBER recession dates via FRED; data to 31 December 2025",
    "tabs": [
@@ -2785,7 +2785,7 @@
    "title": "When the Sahm rule signalled a US recession",
    "note": [
     "Each recession is named after the year of its peak. The bars count the months from the first month of the recession, as dated by the NBER, to the first month the indicator reached 0.5 points; a negative number is a signal before the recession began. The unemployment rate of a month is published early in the next month, so a professional saw each signal about a month after the month it belongs to.",
-    "The revised data are the unemployment rates as they stand after all revisions. The data known at the time are the real-time indicator of the Federal Reserve Bank of St. Louis, built from the rates as first published, from December 1959. In 1959 the revised data reached 0.5 in November, six months before the recession of 1960, at the end of a long steel strike.",
+    "The revised data are the unemployment rates as they stand after all revisions. The data known at the time are the real-time indicator of the Federal Reserve Bank of St. Louis, built from the rates as first published, from December 1959. In 1959 the revised data reached 0.5 in November, six months before the recession of 1960, at the end of a long steel strike; that is the signal counted here for 1960, while the chart of unemployment after each signal uses the one of October 1960, inside the recession.",
     "A false alarm is a signal that is not followed by a recession within 12 months and does not fall inside one. The median counts each recession's first signal in the revised data, from 1953 to 2020."
    ],
    "source": "Federal Reserve Bank of St. Louis, real-time Sahm rule indicator (Sahm); Bureau of Labor Statistics via the OECD and FRED; NBER recession dates; data to 31 December 2025",
@@ -3250,7 +3250,7 @@
    "title": "Sahm rule signals and falls in GDP in ten countries",
    "note": [
     "A fall in GDP is two or more quarters in a row of falling real GDP. A signal comes with one when it falls between 12 months before the fall began and six months after it ended. Each country starts when both its monthly unemployment rate and its quarterly GDP are available, from 1961 in Canada to 1996 in Italy and the Netherlands, and the United States from 1956.",
-    "The United States is scored here on GDP like the other countries, not on the NBER's recession dates, which is why its 2001 signal counts as one without a fall in GDP: the recession of 2001 never had two quarters of falling GDP."
+    "Countries: US United States, UK United Kingdom, CA Canada, FR France, DE Germany, IT Italy, ES Spain, NL Netherlands, JP Japan, AU Australia. The United States is scored here on GDP like the other countries, not on the NBER's recession dates, which is why its 2001 signal counts as one without a fall in GDP: the recession of 2001 never had two quarters of falling GDP."
    ],
    "source": "Monthly unemployment rates of the OECD, Eurostat and the ONS; quarterly real GDP of the OECD, Eurostat and the ONS; data to 31 December 2025",
    "tabs": [
@@ -3263,14 +3263,14 @@
      "x": [
       "US",
       "UK",
-      "Canada",
-      "France",
-      "Germany",
-      "Italy",
-      "Spain",
-      "Netherl.",
-      "Japan",
-      "Australia"
+      "CA",
+      "FR",
+      "DE",
+      "IT",
+      "ES",
+      "NL",
+      "JP",
+      "AU"
      ],
      "series": [
       {
@@ -3316,14 +3316,14 @@
      "x": [
       "US",
       "UK",
-      "Canada",
-      "France",
-      "Germany",
-      "Italy",
-      "Spain",
-      "Netherl.",
-      "Japan",
-      "Australia"
+      "CA",
+      "FR",
+      "DE",
+      "IT",
+      "ES",
+      "NL",
+      "JP",
+      "AU"
      ],
      "series": [
       {
