@@ -4,8 +4,8 @@ seo_title: "Industry Momentum Tested: Moskowitz and Grinblatt Since 1927"
 date: 2035-03-20 15:00:00 +0100
 last_modified_at: 2035-03-20
 permalink: /articles/industry-momentum
-excerpt: "Buying the US industries that did best over the past six months and selling the ones that did worst earned about 8% a year in the sample of the 1999 paper and about 6% a year after that sample, before costs. It is largely the same trade as stock momentum."
-description: "Industry momentum (Moskowitz and Grinblatt 1999) tested on 49 US industries from 1927 to 2025: about 8% a year in their sample, 6% after it, and largely the same trade as stock momentum."
+excerpt: "Buying the US industries that did best over the past six months and selling the ones that did worst kept earning money after the 1999 paper that made it known, about 6% a year before costs. It is largely the same trade as buying winning shares, crashes included."
+description: "Industry momentum (Moskowitz and Grinblatt 1999) tested on 49 US industries from 1927 to 2025: winning industries kept winning after the paper, but the trade is largely the same as stock momentum."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Shares that rose over the past months tend to keep rising for a while. In 1999 two economists argued that much of this happens at the level of whole industries, which raises the question of whether that held up outside their data."
 key_points:
-  - "Buying the seven US industries with the best past six months and selling the seven worst earned about 6% a year from 1995 to 2025, before costs, after about 8% a year in the original sample."
-  - "Stock momentum and industry momentum are largely the same trade: since 1995 neither earned much that the other did not already explain."
-  - "The strategy crashed with stock momentum, losing about half in one month of 1932 and a third in one month of 2009, and costs of a quarter of a percent per trade take about a quarter of its return."
+  - "Buying the US industries that rose most over the past six months and selling those that fell most earned about 6% a year after 1995, before costs, a little less than in the years of the 1999 paper."
+  - "It is largely the same trade as buying winning shares: since 1995 neither earned much that the other did not already explain."
+  - "It crashed when beaten-down markets bounced back, in 1932 and in 2009, and trading costs take about a quarter of its return."
 cover:
   image: /assets/images/articles/industry-momentum/cover.jpg
   alt: "Large painting of a horse market in Paris: grooms in white shirts lead and ride a crowd of dark and dapple-grey horses that rear and push forward together along a dusty road lined with trees, under a cloudy sky."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1999 Tobias Moskowitz and Mark Grinblatt sorted US shares into 20 industries every month from 1963 to 1995. Buying the three industries that had done best over the past six months and selling the three that had done worst earned 0.43% a month, as much as the better-known strategy of buying winning shares and selling losing ones. They concluded that industries account "for much of the individual stock momentum anomaly".[^mg]
+In 1999 Tobias Moskowitz and Mark Grinblatt sorted US shares into industries every month from 1963 to 1995. Buying the industries that had done best over the past six months and selling those that had done worst earned about as much as the better-known strategy of buying winning shares and selling losing ones. They concluded that industries account "for much of the individual stock momentum anomaly".[^mg]
 
-Did winning industries keep winning after that? In US shares they did: on 49 industries the strategy earned about 6% a year from 1995 to 2025, before costs, after about 8% a year in the years of the paper. The momentum of industries and the momentum of single shares also turned out to be largely the same trade. Since 1995 neither has earned much that the other does not already explain.
+Did winning industries keep winning after that? In US shares they did, a little less than before: about 6% a year from 1995 to 2025, before costs. The momentum of industries and the momentum of single shares also turned out to be largely the same trade, with the same sudden crashes.
 
 The test compares industries with each other, so it says nothing about whether shares as a whole beat bonds or cash, and it does not show that a fund can earn this return. It sits next to the [momentum of single shares](/articles/momentum-crash-2009): a share that rose over the past year tends to keep rising for a few months. I use Kenneth French's 49 US industry portfolios from 1927 to 2025, and his momentum factor for single shares.
 
@@ -76,7 +76,7 @@ print((momentum.groupby(momentum.index.year // 10 * 10).mean() * 12).round(4))
 {% endcapture %}
 {% include ft-chart.html id="inm-periods" src="/assets/data/article-charts.json" label="Average return per year of the seven best US industries of the past six months minus the seven worst, per period and per decade, 1927 to 2025" code=code_periods mcp="Using Kenneth French's 49 US industry portfolios (value-weighted, monthly), what was the average annual return of buying the seven industries with the highest return over the past six months and selling the seven with the lowest, each held for six months, from 1927-07 to 1963-06, from 1963-07 to 1995-07 and from 1995-08 to 2025-12?" %}
 
-**The strategy earned about 6% a year after 1995, against about 8% in the years of the paper.** Over the three decades after the sample that is large enough to be a real effect. Counted from the publication of the paper in 1999 the return was also close to 6% a year, but over those 26 years the swings were so large that it could simply be chance. In the decades before 1963, which the paper did not look at, it earned about 5% a year, again a result that could be chance, mostly because the 1930s were so poor.
+**The strategy earned about 6% a year after 1995, a little less than the 8% in the years of the paper.** Over three decades that is too large to be chance. Counted from the publication of the paper in 1999 the return was about the same, but over those fewer years the swings were large enough that it could simply be chance. Before 1963, a period the paper did not look at, it earned less, mostly because the 1930s were so poor.
 
 Every decade but the 1930s ended with a gain, though the 2000s brought only about 3% a year.
 
@@ -125,13 +125,13 @@ for start, end in [("1963-07", "1995-07"), ("1995-08", "2025-12")]:
 {% endcapture %}
 {% include ft-chart.html id="inm-stocks" src="/assets/data/article-charts.json" label="Return per year of stock momentum and industry momentum in US shares beyond the market, and beyond the market and the other strategy, 1963 to 1995 and 1995 to 2025" code=code_stocks mcp="Using Kenneth French's 49 US industry portfolios and his monthly factors (Mkt-RF, MOM), what is the alpha of the momentum factor MOM against Mkt-RF alone and against Mkt-RF plus an industry momentum strategy (the seven industries with the best six-month return minus the seven worst, held six months), and the other way round, from 1963-07 to 1995-07 and from 1995-08 to 2025-12?" %}
 
-In the years of the paper, stock momentum earned about 10% a year beyond what the market explains, and about half of that was left once industry momentum was counted as well. Industry momentum kept nothing once stock momentum was counted. So in this test, stock momentum explained industry momentum in those years more than the other way round. Moskowitz and Grinblatt built their test differently, so this is a check on their claim and not a copy of it.
+In the years of the paper this test points the other way. Stock momentum kept about half of its return once industry momentum was taken out, while industry momentum kept nothing once stock momentum was taken out. Moskowitz and Grinblatt built their test differently, so this checks their claim without copying it.
 
-**Since 1995 neither strategy earned much beyond the market and the other one.** Stock momentum kept less than 1% a year and industry momentum about 2%, both small enough to be chance. The two have moved so closely together that a portfolio holding one already holds most of the other. Which of the two drives the other is something this test can't settle.
+**Since 1995 neither strategy earned much once the other was taken out.** What was left of each was small enough to be chance. The two have moved so closely together that a portfolio holding one already holds most of the other, and this test can't settle which of the two drives the other.
 
 ## Last Month's Winners Faded
 
-Moskowitz and Grinblatt also found that industry momentum was strongest over the shortest horizon. Ranking on the past month alone worked better than ranking on six months, while for single shares last month's winners tend to fall back the next month, the [short-term reversal](/articles/short-term-reversal).
+Moskowitz and Grinblatt also found that industry momentum was strongest when industries were ranked on the past month alone. That stands out, because for single shares last month's winners tend to fall back the next month, the [short-term reversal](/articles/short-term-reversal).
 
 That one-month version was the part that did not last:
 
@@ -166,13 +166,13 @@ for start, end in [("1927-07", "1963-06"), ("1963-07", "1995-07"), ("1995-08", "
 {% endcapture %}
 {% include ft-chart.html id="inm-horizon" src="/assets/data/article-charts.json" label="Average return per year of US industry momentum ranked on last month and on the past six months, 1927 to 1963, 1963 to 1995 and 1995 to 2025" code=code_horizon mcp="Using Kenneth French's 49 US industry portfolios (value-weighted, monthly), what was the average annual return of buying the seven industries with the highest return in the previous month and selling the seven with the lowest, rebalanced monthly, from 1927-07 to 1963-06, from 1963-07 to 1995-07 and from 1995-08 to 2025-12?" %}
 
-In the paper's years the one-month strategy earned about 14% a year, almost twice the six-month one. After 1995 it earned about 5% a year, which could simply be chance, and before 1963 it earned nothing.
+In the paper's years the one-month strategy earned almost twice as much as the six-month one. After 1995 it earned less than the six-month one, little enough to be chance, and before 1963 it earned nothing.
 
 **The strongest result of the paper is the one that faded most.** A backtest that looks best over a single sample often does so partly because of that sample, and the one-month signal may be a case of it.
 
 ## Industry Momentum Crashed Like Stock Momentum
 
-A dollar put into the strategy in the middle of 1927 had grown, before costs, to about $30 by 1995 and to about $140 by the end of 2025. On the way it went through two crashes that each took a large part of its value:
+A dollar put into the strategy in the middle of 1927 had grown to about $140 by the end of 2025, before costs. On the way it went through two crashes that each took a large part of its value:
 
 {% capture code_growth %}
 ```python
@@ -207,15 +207,15 @@ print(momentum.nsmallest(3).round(3), falls.min().round(3), falls.idxmin())
 {% endcapture %}
 {% include ft-chart.html id="inm-growth" src="/assets/data/article-charts.json" label="Value of one dollar in US industry momentum and its fall from the high, 1927 to 2025" code=code_growth mcp="Using Kenneth French's 49 US industry portfolios (value-weighted, monthly), what was the value of one dollar invested in buying the seven industries with the best six-month return and selling the seven worst, held six months, at each month-end from 1927-07 to 2025-12, and its largest fall from a high?" %}
 
-In August 1932, when the US market rose by more than a third from its Depression low, the strategy lost about half its value in a single month. The industries that had fallen hardest bounced back hardest, and the strategy was short exactly those. Its value did not climb back above the high of the middle of 1932 until 1961.
+In August 1932 the US market rose by more than a third from its Depression low, and the strategy lost about half its value in that single month. The industries that had fallen hardest bounced back hardest, and the strategy was betting against exactly those. It took until 1961 to climb back above its high of 1932.
 
-The same happened in April 2009, a month after the low of the financial crisis, when the strategy lost about a third. Stock momentum lost the same third that month, and it took until 2020 for the strategy to pass its high from before the fall. **Industry momentum carries the same crash risk as stock momentum**, because it holds the same bet: long what went up, short what was beaten down, which hurts most when a fallen market turns.
+The same happened in April 2009, a month after the low of the financial crisis, when the strategy lost about a third and stock momentum fell just as hard. **Industry momentum carries the same crash risk as stock momentum**, because it holds the same bet: buy what went up and sell what was beaten down, which hurts most when a fallen market turns.
 
 ## Where It Misleads
 
 ### Costs Take About a Quarter
 
-The strategy trades a lot. Every month it buys and sells shares worth about half of the money behind each side, about six times that money in a year. At a cost of 0.25% each time a dollar's worth is bought or sold, the return after 1995 falls from about 6.4% to about 4.9% a year:
+The strategy trades a lot: every month it replaces about half of what it holds. At a cost of a quarter of a percent each time a dollar's worth is bought or sold, the return after 1995 falls from about 6% to about 5% a year:
 
 {% capture code_costs %}
 ```python
@@ -252,15 +252,15 @@ for cost in [0, 0.001, 0.0025, 0.005]:
 {% endcapture %}
 {% include ft-chart.html id="inm-costs" src="/assets/data/article-charts.json" label="Average return per year of US industry momentum by cost per trade, with shares weighted by value or equally, 1995 to 2025" code=code_costs mcp="Using Kenneth French's 49 US industry portfolios, both value-weighted and equal-weighted (monthly), what was the average annual return from 1995-08 to 2025-12 of buying the seven industries with the best six-month return and selling the seven worst, held six months, before costs and after a cost of 0.1, 0.25 and 0.5 percent per trade?" %}
 
-After that cost, what is left could simply be chance. Sector funds and futures are cheaper to trade than single shares, but shorting seven industries for months has its own costs, and none of that is in a paper portfolio.
+After that cost, what is left could simply be chance. Sector funds and futures are cheaper to trade than single shares, but betting against seven industries for months has its own costs, and none of that is in a paper portfolio.
 
 ### Equal Weights Make It Look Far Larger
 
-Weighting every share in an industry the same, so that the smallest companies count as much as the largest, raises the return after 1995 by about two thirds, to about 11% a year. Small companies tend to follow the news of their industry with a delay, after the large ones have moved. Moskowitz and Grinblatt weighted shares by value inside each industry, which they noted keeps most of that delay out. A fund that trades the industry through its large companies or a sector fund gets the smaller number, and small shares cost far more to trade than the quarter of a percent used above.
+Weighting every share in an industry the same, so that the smallest companies count as much as the largest, raises the return after 1995 to about 11% a year. Small companies tend to follow the news of their industry with a delay, after the large ones have moved. Moskowitz and Grinblatt weighted shares by value inside each industry, which they noted keeps most of that delay out. A fund that trades an industry through its large companies, or a sector fund, gets the smaller number, and small shares cost far more to trade.
 
 ## What This Means for a Sector Rotation
 
-US industries that did best over six months beat the ones that did worst by about 8% a year from 1963 to 1995 and about 6% a year from 1995 to 2025, before costs. That was a real pattern, and it kept most of its return after the sample ended, although from the paper's publication in 1999 the data can't rule out chance. Since 1995 it and stock momentum have been largely one trade.
+US industries that did best over the past six months kept beating the ones that did worst after the sample of the 1999 paper, by about 6% a year before costs, although counted from the publication itself the data can't rule out chance. Since 1995 the strategy and stock momentum have been largely one trade, with the same crashes.
 
 **I would treat a sector rotation on past returns and a stock momentum strategy as largely the same bet.** A portfolio that already leans towards winning shares holds most of the industry tilt, and adding a sector rotation on top doubles it, including the crashes when a fallen market turns. For a [rotation by the business cycle](/articles/sector-rotation-business-cycle) or by momentum alike, I would judge the record against the market and stock momentum, after trading costs, and with value weights that a fund can really trade.
 
