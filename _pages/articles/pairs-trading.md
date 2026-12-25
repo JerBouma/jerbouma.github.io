@@ -4,7 +4,7 @@ seo_title: "Pairs Trading Tested: The Distance Method, 1990 to 2025"
 date: 2035-04-03 15:00:00 +0200
 last_modified_at: 2035-04-03
 permalink: /articles/pairs-trading
-excerpt: "Buying the laggard of two S&P 500 shares that used to move together and selling the leader earned about 4.3% a year from 1990 to 2002, before costs. From 2003 to 2025 it earned about 0.9%, and a cost of 0.1% per trade takes all of that."
+excerpt: "Buying the laggard of two S&P 500 shares that used to move together and selling the leader earned about 4% a year until 2002. After that it earned less than 1% a year, and a small trading cost takes all of it."
 description: "Pairs trading tested with the Gatev, Goetzmann and Rouwenhorst distance method on S&P 500 members, 1990 to 2025: the profit faded after 2002, costs took the rest."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "When two shares that moved together for a year drift apart, a pairs trader bets they will meet again. A well-known study found that this paid for forty years, so the test is what it earned after the study."
 key_points:
-  - "Trading the 20 S&P 500 pairs whose prices had stayed closest earned about 4.3% a year from 1990 to 2002 and about 0.9% from 2003 to 2025, before costs, a later return that could simply be chance."
-  - "The gap at which a pair opened narrowed from about 8% to under 6%, so a pair that came back together earned less, while one that did not still lost more than 4%."
-  - "At a cost of 0.1% per trade the later return turns into a small loss, and pairs of whole US industries never earned more than chance could explain."
+  - "Buying the share that fell behind in a close pair and selling the one that ran ahead earned about 4% a year from 1990 to 2002, and less than 1% a year after that, which could simply be chance."
+  - "After 2002 the pairs drifted apart by less before a trade opened, so a pair that came back together earned less, while one that stayed apart lost almost as much as before."
+  - "A small trading cost turns the later return into a loss, and the rule did not work on whole US industries at all."
 cover:
   image: /assets/images/articles/pairs-trading/cover.jpg
   alt: "Painting of two rowers in a long red pair-oared boat on a calm brown river, pulling their oars in the same stroke beside a large stone bridge pier, with a line of trees on the far bank."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In a paper first circulated in 1999, Evan Gatev, William Goetzmann and Geert Rouwenhorst put a trading rule from Wall Street to the test. Find two shares whose prices moved together for a year, wait until they drift apart, then buy the one that fell behind and sell the one that ran ahead. On US shares from 1962 to 2002, the 20 closest pairs earned about 0.8% a month on the money set aside for them, close to 10% a year.[^ggr]
+In a paper first circulated in 1999, Evan Gatev, William Goetzmann and Geert Rouwenhorst put a trading rule from Wall Street to the test. Find two shares whose prices moved together for a year, wait until they drift apart, then buy the one that fell behind and sell the one that ran ahead. On US shares from 1962 to 2002, the 20 closest pairs earned close to 10% a year.[^ggr]
 
-What did the same rule earn after that? On the members of the S&P 500 it earned about 4.3% a year from 1990 to 2002, before costs, and about 0.9% from 2003 to 2025, which could simply be chance. The rule is a bet that two close substitutes can't stay apart for long, so its record says how quickly prices that drift apart for no lasting reason come back together.
+Did the rule keep working after that? On the members of the S&P 500 it earned about 4% a year from 1990 to 2002, before trading costs. From 2003 to 2025 it earned less than 1% a year, little enough that it could simply be chance. The rule is a bet that two close substitutes can't stay apart for long, so its record also says how quickly prices that drift apart for no lasting reason come back together.
 
-The test is market-neutral, so it says nothing about whether shares beat bonds, and a market-neutral trade is not a riskless one: it loses when a pair drifts apart for good. I use the daily total returns of the companies that were in the S&P 500 at some point between 1989 and 2025 and have price data, with the members of each date, and Kenneth French's 49 US industries as a second check.
+A pairs trade buys one share and sells another, so it doesn't depend on where the stock market goes, but it loses when a pair drifts apart for good. I use the daily total returns of the S&P 500 members from 1989 to 2025, and Kenneth French's 49 US industries as a second check.
 
-## Two Shares That Moved Together
+## A Pair Can Come Back Together or Drift Apart for Good
 
-The rule chooses its pairs over twelve months. It sets the price of every share, with dividends reinvested, to 1 at the start and picks the 20 pairs whose two prices stayed closest. Over the next six months it opens a pair when the gap between the two prices grows to more than twice its usual size of the past year. It buys one dollar of the share that fell behind, sells one dollar of the one that ran ahead, and closes the trade when the two prices cross again. A pair that has not crossed after six months is closed at whatever it is worth.
+The rule picks the 20 pairs whose prices, with dividends reinvested, stayed closest together over the past year. Over the next six months it waits until the gap between the two prices grows to more than twice its usual size. Then it buys one dollar of the share that fell behind, sells one dollar of the one that ran ahead, and closes the trade when the two prices meet again, or after six months at whatever it is worth.
 
-Exxon Mobil and Chevron were among the pairs the rule chose most often. In the summer of 2007 they drifted apart and came back within a month, while in 2024 they drifted apart and stayed apart:
+Close to half of the pairs were two utilities, regulated companies whose steady prices move with interest rates, as in the paper. Exxon Mobil and Chevron were also among the pairs the rule chose most often. In the summer of 2007 they drifted apart and came back within a month, while in 2024 they drifted apart and stayed apart:
 
 {% capture code_pair %}
 ```python
@@ -67,13 +67,11 @@ for start in ["2007-05", "2024-03"]:
 {% endcapture %}
 {% include ft-chart.html id="ptd-pair" src="/assets/data/article-charts.json" label="Total-return prices of Exxon Mobil and Chevron over the six months of two pairs trades, from May 2007 and from March 2024" code=code_pair mcp="What was the cumulative total return of Exxon Mobil (XOM) and Chevron (CVX) at each month-end from May to October 2007 and from March to August 2024, and what are the pairs trading statistics of the two over each of those periods (hedge ratio, half-life, z-score and signal)?" %}
 
-The 2007 trade earned about 5% on each dollar bought and sold. The 2024 trade opened two days after Exxon started an arbitration case over the oil field off Guyana that it runs. It claimed a right to buy Hess's share of the field first, which put Chevron's purchase of Hess at risk.[^hess] Exxon kept running ahead, and when the six months were up the trade had lost about a tenth. The link is my reading of the timing, and the data doesn't show the cause. Either way, the risk of the strategy sits in pairs like this one, which drift apart because something real has changed.
+The 2007 trade earned about 5% on each dollar bought and sold. The 2024 trade opened two days after Exxon started an arbitration case that put Chevron's purchase of Hess, and its share of an oil field off Guyana, at risk.[^hess] Exxon kept running ahead, and after six months the trade had lost about a tenth. The link with the case is my reading of the timing, and the data doesn't show the cause. **Either way, the risk of the strategy sits in pairs like this one, which drift apart because something real has changed.**
 
-## About 4.3% a Year Until 2002, Under 1% After
+## Most of the Profit Came Before 2003
 
-The test runs the rule every month on the members of the S&P 500 at that time, so that six portfolios started one month apart are traded side by side, as in the paper. The return counts every chosen pair as one dollar of capital, also when it never opens, which the paper calls the return on committed capital.
-
-Most of the return came before 2003:
+I ran the rule every month on the S&P 500 members of that time, as the paper did, and counted one dollar for every chosen pair, also for a pair that never opens. Most of the money came before 2003, and after that the best years were the ones in which the market was in trouble:
 
 {% capture code_periods %}
 ```python
@@ -186,17 +184,13 @@ print(monthly.groupby(monthly.index.year).apply(lambda m: (1 + m).prod() - 1).ro
 {% endcapture %}
 {% include ft-chart.html id="ptd-periods" src="/assets/data/article-charts.json" label="Average return per year of the 20 closest pairs of S&P 500 shares, 1990 to 2002 and 2003 to 2025, and per year from 1990 to 2025" code=code_periods mcp="Which companies were in the S&P 500 on 31 December 2002 and on 31 December 2015, and what are the pairs trading statistics (hedge ratio, half-life, cointegration p-value and z-score) of the utilities American Electric Power, Xcel Energy, WEC Energy, CMS Energy and DTE Energy from daily prices in 2024 and 2025?" %}
 
-**From 1990 to 2002 the rule earned about 4.3% a year, and from 2003 to 2025 about 0.9%.** The first is too large to be chance, the second could simply be chance. Trading a day later, which the paper used to take out the effect of shares closing at the buying or the selling price, lowers both a little and changes nothing in that picture.
+**From 1990 to 2002 the rule earned about 4% a year, and from 2003 to 2025 less than 1%.** The first is too large to be chance, the second could simply be chance. The earlier return is about half of what the paper found, partly because its own data was already weaker after 1988, and partly because the S&P 500 holds only large companies, which price news faster than the smaller ones in the paper's sample.
 
-The earlier return is about half the paper's, partly because the years after 1988 were already weaker in the paper itself. Its own split of the sample shows the return falling to about a third of its level before 1989. Next to that, the S&P 500 holds only large companies, which tend to price news faster than the smaller ones in the paper's sample.
-
-After 2002 its two best years came when the market was in trouble: 2020, when the pandemic shut down economies, and 2008, in the financial crisis. That fits the paper and a later study by Binh Do and Robert Faff, who found that the strategy "performs strongly during periods of prolonged turbulence".[^df] Apart from that it hardly moved with the market at all.
+After 2002 the best years came in the financial crisis of 2008 and in 2020, when the pandemic shut down economies. That fits a later study by Binh Do and Robert Faff, who found that the strategy "performs strongly during periods of prolonged turbulence".[^df] In other years it hardly moved with the market at all.
 
 ## Closer Pairs, Smaller Gains
 
-Why did the return shrink? A pair that came back together earned money and one that did not lost money, so there are three things that can have changed: how often a pair opened, how many came back, and how much each won or lost.
-
-The gap at which a pair opened became smaller, while the loss on a pair that did not come back stayed about the same:
+Why did the return shrink? A pair that came back together made money and one that stayed apart lost money. The gap at which a pair opened became smaller, while the loss on a pair that did not come back stayed about the same:
 
 {% capture code_trades %}
 ```python
@@ -309,9 +303,9 @@ print(trades.groupby("period")["converged"].mean().round(3))
 {% endcapture %}
 {% include ft-chart.html id="ptd-trades" src="/assets/data/article-charts.json" label="Average gap at opening and average result of the trades of the 20 closest pairs of S&P 500 shares, 1990 to 2002 and 2003 to 2025" code=code_trades mcp="For the utilities Xcel Energy, WEC Energy, CMS Energy and DTE Energy, what are the z-score of the spread, its half-life and the Engle-Granger cointegration p-value of each pair, from daily prices from January 2024 to December 2025?" %}
 
-The prices came back together in a little under half of the trades in both periods, and a pair opened about as often. What changed is the size of the gap: from 2003 the closest pairs were even closer, so the rule opened at a gap of under 6% where it had been 8%. A pair that came back together earned about 6.4% instead of 9%. A pair that didn't still lost about 4.4%, because a gap that keeps growing doesn't care how small it was when the trade opened.
+The prices came back together in a little under half of the trades, before and after 2003. From 2003 the closest pairs were even closer, so a trade opened at a smaller gap and a pair that came back together earned about 6% instead of 9%. A pair that didn't still lost about as much as before, because a gap that keeps growing doesn't care how small it was when the trade opened.
 
-**The losses on pairs that stayed apart did not shrink with the gains.** That leaves very little in between. Close to half of the chosen pairs were two utilities in both periods, regulated companies with steady prices that move with interest rates, which makes them each other's closest match. The paper found the same.
+**The losses on pairs that stayed apart did not shrink with the gains, which leaves very little in between.**
 
 Gatev, Goetzmann and Rouwenhorst named two reasons the return could fall: trading became cheaper, and hedge funds that trade exactly this grew fast after the late 1980s. More traders who close a gap quickly leave smaller gaps for the next one. The data shows that the gaps became smaller, but it can't show who closed them.
 
@@ -319,7 +313,7 @@ Gatev, Goetzmann and Rouwenhorst named two reasons the return could fall: tradin
 
 ### Costs Take the Rest
 
-A pair opens about three times a year, and each trade buys and sells two shares on the way in and two on the way out. At a cost of 0.1% per trade, the return from 2003 turns into a small loss:
+A pair opens about three times a year, with two trades on the way in and two on the way out. At a cost of 0.1% per trade, the return from 2003 turns into a small loss:
 
 {% capture code_checks %}
 ```python
@@ -442,21 +436,21 @@ for a, b in [("1927-07", "1961-12"), ("1962-01", "1989-12")] + periods:
 {% endcapture %}
 {% include ft-chart.html id="ptd-checks" src="/assets/data/article-charts.json" label="Average return per year of pairs trading after costs, in the same 160 S&P 500 shares throughout and in 49 US industries" code=code_checks mcp="Using Kenneth French's 49 US industry portfolios (value-weighted, daily), what was the cumulative return of the utilities (Util), telecommunications (Telcm), food products (Food) and machinery (Mach) portfolios in each year from 1962 to 2025?" %}
 
-Before 2003 the rule kept most of its return after the same cost. After 2003 it broke even at about 0.08% per trade, a cost that leaves no room for the price impact of trading or for the fee to borrow the share that is sold.
+Before 2003 the rule kept most of its return after the same cost. After 2003 a cost of less than a tenth of a percent per trade was enough to take all of it, which leaves nothing for the price impact of trading or for the fee to borrow the share that is sold.
 
 ### The Missing Companies Flatter the Early Years
 
-Only about a third to a half of the S&P 500 members before 2003 have prices in the data, mostly the ones that survived or were bought later. Missing failures flatter a rule that buys the share that fell behind. To see whether that explains the drop, I ran the rule on the same 160 shares throughout, the members at the end of 1989 that have a price on every day to 2025. **In that fixed group the return fell from about 5.7% to 0.9% a year, so the drop is not a result of the changing data.** All 160 survived, so that group flatters both periods.
+Before 2003 only a third to a half of the S&P 500 members have prices in the data, mostly the ones that survived, and missing failures flatter a rule that buys the share that fell behind. So I also ran the rule on the same 160 shares throughout, the members at the end of 1989 with a price on every day to 2025. **In that fixed group the return also fell, from about 6% a year to under 1%, so the drop doesn't come from the gaps in the data.** All 160 survived, so that group flatters both periods.
 
 ### Whole Industries Don't Pair
 
-The same rule on Kenneth French's 49 US industries earned nothing from 1927 to 1961 and lost about 2% a year from 1962 to 1989, when it should have worked best. Industries that drift apart usually do so for a reason, a change in oil prices or in demand, and they keep drifting: the [industry momentum](/articles/industry-momentum) of the same data. The rule needs close substitutes, two companies with the same business, and two whole industries are rarely that.
+The same rule on Kenneth French's 49 US industries never earned much, and from 1962 to 1989, when pairs of single shares paid best, it lost about 2% a year. Industries that drift apart usually do so for a reason, such as a change in oil prices or in demand, and they keep drifting: the [industry momentum](/articles/industry-momentum) of the same data. The rule needs two companies in the same business, and two whole industries are rarely that.
 
 ## What This Means for a Relative-Value Strategy
 
-From 1990 to 2002 the 20 closest pairs of S&P 500 shares earned about 4.3% a year before costs, and from 2003 to 2025 about 0.9%, which could simply be chance and does not survive a cost of 0.1% per trade. The rule still picked sensible pairs and they still came back together about as often. The gaps became smaller, while the pairs that stayed apart lost almost as much as before.
+The simple pairs rule earned about 4% a year on S&P 500 shares until 2002 and less than 1% after that, which doesn't survive a small trading cost. The pairs still came back together about as often, but they drifted apart by less first, while the ones that stayed apart lost almost as much as before.
 
-**I would treat the simple distance rule as a way to find pairs, not as a source of return on its own.** A relative-value book that trades it has to make money on the trades that converge after costs and borrowing fees, and its risk sits in the trades that don't: a takeover, a lawsuit or a change in the business that makes the two companies no longer the same bet. The numbers to watch are the average gap at which pairs open, next to the round-trip cost and the average loss on pairs that don't converge. As that gap narrows towards the cost, the rule stops paying.
+**I would treat the simple distance rule as a way to find pairs, not as a source of return on its own.** A relative-value book that trades it has to make money on the trades that converge after costs and borrowing fees, and its risk sits in the ones that don't: a takeover, a lawsuit or a change in the business. The number to watch is the gap at which pairs open. As it narrows towards the cost of a round trip, the rule stops paying.
 
 [^ggr]: [Evan Gatev, William N. Goetzmann and K. Geert Rouwenhorst, Pairs Trading: Performance of a Relative-Value Arbitrage Rule, Review of Financial Studies (2006)](https://doi.org/10.1093/rfs/hhj020){:target="_blank"}
 [^hess]: [Oil & Gas Journal, ExxonMobil files for arbitration in Chevron-Hess Guyana dispute, 6 March 2024](https://www.ogj.com/general-interest/companies/article/14310011/exxonmobil-files-for-arbitration-in-chevron-hess-guyana-dispute){:target="_blank"}
