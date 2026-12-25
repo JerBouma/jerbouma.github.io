@@ -87,7 +87,7 @@ def charts() -> dict:
         subtitle="England, 1630 to 1670, average of 1630 to 1639 = 100",
         source=BOE,
         note=[
-            "The volumes are built from customs records of London and the outports, which survive only for some years. Between those years the dataset fills the gaps with a steady rate of change, so the smooth stretches in the 1640s and 1650s are estimates, and single years say less than the averages over the war.",
+            "In the 1640s and 1650s both series move at a steady rate between some years, so the smooth stretches are estimates and single years say less than the averages over the war.",
         ],
         markers=war,
     )
