@@ -4,8 +4,8 @@ seo_title: "Yield Curve PCA: Level, Slope and Curvature Tested"
 date: 2035-05-15 15:00:00 +0200
 last_modified_at: 2035-05-15
 permalink: /articles/yield-curve-three-factors
-excerpt: "From 1990 to 2025, three moves of the US Treasury curve, a shift of all yields, a steepening and a bend, explained 98.5% of how yields changed from month to month. The shift alone explained 81%, but only a third of the moves of the 3-month bill."
-description: "Litterman and Scheinkman's level, slope and curvature tested on US Treasury yields: three factors explained 98.5% of monthly moves from 1990 to 2025, and held since 1971."
+excerpt: "Since 1990 almost every monthly move of US Treasury yields was a mix of three patterns: all yields shifting together, the curve tilting and a bend in the middle. The shift alone covered about four fifths, but it missed most of what the 3-month bill did."
+description: "Litterman and Scheinkman's level, slope and curvature tested on US Treasury yields: three moves explained 98.5% of monthly yield changes from 1990 to 2025, and the pattern held back to 1971."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A bond portfolio holds many maturities, and each yield can in principle move on its own. In practice they move in a few set patterns, which is what makes interest rate risk manageable. How few, and how reliably?"
 key_points:
-  - "Three moves of the US Treasury curve explained 98.5% of the monthly changes of yields from 3 months to 10 years, 1990 to 2025: a shift of all yields 81%, a steepening 15% and a bend 3%."
-  - "The shift of all yields on its own explained only a third of the moves of the 3-month bill, against more than nine tenths for the 2- to 5-year notes."
-  - "On the Federal Reserve's zero-coupon curve, three moves fitted on the years to 1991 still explained 99.8% of the changes from 1992 to 2025. On the par yields the fit was looser in daily data (96%) and for the bill at zero rates from 2009 to 2015 (63%)."
+  - "Almost every monthly move of US Treasury yields from 1990 to 2025 was a mix of three patterns: all yields shifting together, the curve tilting and a bend in the middle. The shift alone covered about four fifths."
+  - "The shift fitted the 2- to 5-year notes almost perfectly, but covered only about a third of what the 3-month bill did, which follows the Federal Reserve. Adding the tilt closed most of that gap."
+  - "The same three patterns described the curve in every decade since the 1970s, also in the years after they were first found. They fitted less well in daily data, and for the bill at zero rates, when it hardly moved."
 cover:
   image: /assets/images/articles/yield-curve-three-factors/cover.jpg
   alt: "The inside of a church organ, with rows of grey metal pipes of every length, from thin short pipes at the bottom to wide tall ones at the sides."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-In September 2022 every US Treasury yield from three months to ten years rose, the 2-year yield by 0.77 percentage points and the 10-year by 0.68. It was the month the Federal Reserve raised its rate by three quarters of a point for the third time in a row. In January 2001, when the Fed cut its rate twice by a full point in total, the 3-month bill yield fell 0.90 points while the 10-year yield rose a little.
+In September 2022 every US Treasury yield from three months to ten years rose, the 2-year yield by about three quarters of a percentage point. It was the month the Federal Reserve raised its rate by three quarters of a point for the third time in a row. In January 2001 the Fed cut its rate by a full point, and the yield of the 3-month bill fell almost as far, while the 10-year yield rose a little.
 
-How many separate moves does it take to describe what the yield curve does? Robert Litterman and José Scheinkman answered three in 1991: a shift of all yields together, a steepening or flattening, and a bend in the middle. On the US Treasury's yields from 1990 to 2025, those three moves explained 98.5% of how yields changed from month to month. That matters because every interest rate hedge and risk model of a bond portfolio rests on it: if three moves describe the curve, three exposures describe the risk. The test uses the Treasury's daily par yield curve, January 1990 to December 2025, and the Federal Reserve Board's zero-coupon curve from August 1971 for the longer record.
+How many separate moves does it take to describe what the yield curve does? Robert Litterman and José Scheinkman answered three in 1991: a shift of all yields together, a steepening or flattening, and a bend in the middle. On US Treasury yields from 1990 to 2025, those three moves account for almost all of how yields changed from month to month. That matters because every interest rate hedge and risk model of a bond portfolio rests on it: if three moves describe the curve, three exposures describe the risk. I use the Treasury's daily yield curve from January 1990 to December 2025, and a curve the Federal Reserve Board estimates back to 1971 for the longer record.
 
 ## Three Moves Describe the Treasury Curve
 
-Litterman and Scheinkman looked for the common patterns behind the returns of Treasury bonds with a factor analysis, and found three. In their data the first, which they called the level, accounted on average for 89.5% of the variation of yield changes across maturities.[^bliss] It is close to the move that duration measures, with all yields going up or down together. The second, steepness, tilts the curve, and the third, curvature, bends it.[^ls]
+Litterman and Scheinkman found three common patterns behind the returns of Treasury bonds. The first, which they called the level, moves all yields up or down together, close to the move that duration measures, and in their data it accounted for about nine tenths of how yields varied.[^bliss] The second, steepness, tilts the curve, and the third, curvature, bends it.[^ls]
 
-The method behind it is principal component analysis. It takes the monthly changes of all yields together and finds the one pattern that captures as much of their movement as possible, then the next pattern that captures most of what is left, and so on. On the Treasury curve from 1990 to 2025 the three patterns look almost exactly as Litterman and Scheinkman described them:
+The method behind it is called principal component analysis. It takes the monthly changes of all yields together and finds the one pattern that captures as much of their movement as possible, then the pattern that captures most of what is left, and so on. For each pattern it says what share of all the ups and downs of yields it accounts for. On the Treasury curve from 1990 to 2025 the three patterns look almost exactly as Litterman and Scheinkman described them:
 
 {% capture code_shapes %}
 ```python
@@ -58,13 +58,11 @@ typical_month = typical_month.rename(columns={"PC1": "Level", "PC2": "Slope", "P
 {% endcapture %}
 {% include ft-chart.html id="ycf-shapes" src="/assets/data/article-charts.json" label="Change in each US Treasury par yield in a typical month of the level, slope and curvature moves, January 1990 to December 2025" code=code_shapes mcp="What are the principal components of the monthly changes of the US Treasury yield curve from January 1990 to December 2025, and how much of the variation do the first three explain?" %}
 
-**Three moves explained 98.5% of how the curve changed from month to month: the level 81%, the slope 15% and the curvature 3%.** In a typical month the level move lifted the 2- to 5-year yields by about a quarter of a percentage point and the 3-month bill by half as much. The slope move pushed short and long yields in opposite directions, and the curvature move, only a few basis points in size, moved the middle against both ends.
-
-Put in basis points, the typical monthly change of a yield in this period was about 25 basis points, and what the three moves leave out about 3. Everything the eight maturities did on their own fits in that remainder.
+**Together the three moves explained 98.5% of how the curve changed from month to month, and the level alone about four fifths.** In a typical month the level move lifted the 2- to 5-year yields by about a quarter of a percentage point and the 3-month bill by half as much. The slope pushed short and long yields in opposite directions, and the curvature, a much smaller move, pushed the middle against both ends.
 
 ## One Month Was All Level, Another Needed the Slope
 
-The two months from the start show what the moves stand for. September 2022 was almost pure level, the largest rise of the whole curve in a single month since 1990. January 2001 needed the slope as well: the Fed's cuts pulled the short end down while the long end hardly moved. In both months the three moves together came within about ten basis points of every yield:
+The two months from the start show what the moves stand for. September 2022 was almost pure level, the largest rise of the whole curve in a single month since 1990. In January 2001 the Fed's cuts pulled the short end down while the long end hardly moved, so it needed the slope as well. In both months the three moves together came close to every yield:
 
 {% capture code_months %}
 ```python
@@ -89,11 +87,11 @@ for month in ["2022-09", "2001-01"]:
 {% endcapture %}
 {% include ft-chart.html id="ycf-months" src="/assets/data/article-charts.json" label="Monthly change of US Treasury par yields in September 2022 and January 2001 against the level move only and the three moves together" code=code_months mcp="Give the scores of the first three principal components of the monthly changes of the US Treasury yield curve, fitted from January 1990 to December 2025, for September 2022 and January 2001, and the change of each yield in those months." %}
 
-In January 2001 the level move on its own would have put the 10-year yield down by about 0.4 points, where in fact it rose 0.07. With the slope added, the three moves put the 10-year yield up 0.05 and the 3-month bill down 0.90, exactly as far as it fell. A month like that is where a hedge based on duration alone goes wrong, because the yields did not move in parallel at all.
+In January 2001 the level move on its own would have put the 10-year yield down by almost four tenths of a point, when in fact it rose a little. With the slope added, the three moves got both ends of the curve right. A month like that is where a hedge based on duration alone goes wrong, because the yields did not move in parallel at all.
 
 ## The Level Move Misses the Short End
 
-The 98.5% is an average over all eight maturities, and the moves fit them unevenly. The level move fits the middle of the curve far better than its ends:
+The 98.5% is an average over all eight maturities, from the 3-month bill to the 10-year note, and the moves fit them unevenly. The level move fits the middle of the curve far better than its ends:
 
 {% capture code_fit %}
 ```python
@@ -122,15 +120,15 @@ parallel_share = 1 - ((centered.sub(parallel, axis=0)) ** 2).sum().sum() / (cent
 {% endcapture %}
 {% include ft-chart.html id="ycf-fit" src="/assets/data/article-charts.json" label="Share of the monthly changes of each US Treasury par yield explained by the level, by the level and slope, and by all three moves, January 1990 to December 2025" code=code_fit mcp="What are the loadings of the first three principal components of the monthly changes of the US Treasury yield curve from January 1990 to December 2025, and what were the monthly changes of the 3-month and 10-year yields over that period?" %}
 
-**The level move alone explained 94% of the monthly changes of the 2-year yield, but only 32% of those of the 3-month bill.** The bill follows the Fed's rate decisions, which often move the short end without the rest of the curve, as in January 2001. Next to that, the level explained about 81% of the 10-year yield, which also has a life of its own. Adding the slope brings every maturity above 90%, and the curvature adds the last few points.
+**The level move alone explained more than nine tenths of the monthly changes of the 2-year yield, but only about a third of those of the 3-month bill.** The bill follows the Fed's rate decisions, which often move the short end without the rest of the curve, as in January 2001. Adding the slope brings every maturity above 90%, and the curvature adds the last few points.
 
-The level move is close to a parallel shift, but not quite one: it moves the middle of the curve about twice as much as the bill. A strictly parallel shift, the same change in every yield, explains 77% of all the monthly changes, not far below the level's 81%.
+The level move is close to a parallel shift, the same change in every yield, although it moves the middle of the curve about twice as much as the bill.
 
 That is why duration, which assumes all yields move in parallel and which [explained the bond losses of 2022](/articles/bond-duration-losses-2022), is a good first measure for a portfolio of notes. For a portfolio that mixes bills and long bonds, a parallel shift leaves a large part of the risk unmeasured.
 
 ## The Same Three Moves Since the 1970s
 
-A pattern found in one sample can be a feature of that sample. The Federal Reserve Board's zero-coupon curve, which reaches back to 1971 for the 10-year point, covers two decades before the paper and three after it. In all of them, three moves were enough:
+A pattern found in one period can be a feature of that period. The Federal Reserve Board's curve reaches back to 1971 and covers two decades before the paper and three after it. In all of them, three moves were enough:
 
 {% capture code_stable %}
 ```python
@@ -177,13 +175,13 @@ for country, start in [("United States", "1990-01-01"), ("Germany", "1997-01-01"
 {% endcapture %}
 {% include ft-chart.html id="ycf-stable" src="/assets/data/article-charts.json" label="Share of monthly yield changes explained by the level and by all three moves in ten-year windows, and the shape of the level move before and after 1992, US Treasury zero-coupon curve, 1971 to 2025" code=code_stable mcp="Using the Federal Reserve Board's zero-coupon Treasury curve with maturities of 1, 2, 3, 5, 7 and 10 years, what share of the monthly yield changes do the first three principal components explain from August 1971 to December 1991, and from January 1992 to December 2025?" %}
 
-**In every ten-year window since the 1970s the three moves explained between 99.7% and 99.9% of the monthly changes.** This curve starts at 1 year, so it leaves out the bills, and it is a smoothed fit, which is why its shares run higher than on the par yields. Fitted only on the years from 1971 to 1991, before the paper, they still explained 99.8% of the changes from 1992 to 2025. The other government curves I checked on the same six maturities tell the same story: about 99% or more in Germany, the euro area, Japan and Canada.
+**In every ten-year window since the 1970s, the three moves explained more than 99.7% of the monthly changes.** The stronger test is the years after the paper: fitted only on 1971 to 1991, the same three moves still explained almost all of what yields did from 1992 to 2025. The government curves of Germany, the euro area, Japan and Canada told the same story.
 
-What did change was the mix. In the ten years to 2015, when the Fed kept its rate near zero from the end of 2008, the level's share was 84%, against about 95% in the windows ending in the early 1980s. The shape of the level move changed as well. Before 1992 it moved the 1-year yield by almost twice as much as the 10-year, in a period that included the Fed's fight against inflation under Paul Volcker, when short rates swung far more than long ones. After 1992 it moved the middle of the curve most and the 1-year yield least. The three moves are a lasting feature, but their weights and shapes have to be estimated again for the years a portfolio is exposed to.
+What did change was the mix. The level's share was about 95% in the windows ending in the early 1980s and fell to about 84% in the ten years to 2015, when the Fed kept its rate near zero. Before 1992 the level move also shifted short yields far more than long ones, in years that included Paul Volcker's fight against inflation, while since then it has moved the middle of the curve most. The three moves are a lasting feature, but their weights and shapes have to be estimated again for the years a portfolio is exposed to.
 
 ## Daily Data and Zero Rates Loosen the Fit
 
-Monthly changes flatter the result. On daily changes over the same 36 years, the three moves explained 96.2% instead of 98.5%, and for the 6-month bill only 88%. Day-to-day news, auctions and quirks of single bills average out over a month, so a model that is very accurate for monthly risk leaves more unexplained in a daily one:
+Monthly changes flatter the result. On daily changes the three moves explained about 96% instead of 98.5%. News, auctions and quirks of single bills move yields from day to day and largely cancel out over a month, so a model that is very accurate for monthly risk leaves more unexplained in a daily one:
 
 {% capture code_misleads %}
 ```python
@@ -213,15 +211,15 @@ at_zero_rates = explained_per_maturity(zero_rates, "monthly")
 {% endcapture %}
 {% include ft-chart.html id="ycf-misleads" src="/assets/data/article-charts.json" label="Share of the changes of each US Treasury par yield explained by three moves, monthly and daily 1990 to 2025, and monthly January 2009 to November 2015" code=code_misleads mcp="What are the principal components of the daily changes of the US Treasury yield curve from January 1990 to December 2025, and how much of the variation do the first three explain?" %}
 
-**At zero rates, from 2009 to 2015, the three moves explained only 63% of the changes of the 3-month bill.** That looks like a breakdown, but the bill hardly moved: about 4 basis points in a typical month, against about 21 over the whole period. The part the three moves missed was about 2 basis points, so the low share mostly reflects how little there was to explain.
+**At zero rates, from 2009 to 2015, the three moves explained less than two thirds of the changes of the 3-month bill.** That looks like a breakdown, but the bill hardly moved: in a typical month it changed by about a fifth as much as over the whole period, so the low share mostly reflects how little there was to explain.
 
-There is also a limit to what the shapes prove. Roger Lord and Antoon Pelsser showed that level, slope and curvature follow from fairly general conditions on the correlations between yields, and argued that the slope comes from their order alone: yields of neighbouring maturities move more alike than yields far apart.[^lp] The shapes of the three moves are therefore partly a property of the method. More convincing is that a few moves kept explaining nearly all changes in years they were not fitted on, as they did on the Federal Reserve's curve after 1991.
+There is also a limit to what the shapes prove. Roger Lord and Antoon Pelsser showed that the three shapes follow from fairly general conditions on how yields move together, and that a slope already appears when neighbouring maturities move more alike than maturities far apart.[^lp] So the shapes are partly a product of the method. More convincing is that three moves kept explaining nearly all changes in years they were not fitted on, as they did on the Federal Reserve's curve after 1991.
 
 ## What This Means for Interest Rate Risk in a Bond Portfolio
 
-The textbook view holds up in this data. Most of the interest rate risk of a bond portfolio comes from the level of yields, and a parallel shift captures most of it, so duration is the right first measure. On US Treasuries from 1990 to 2025 the level move explained about four fifths of all monthly yield changes, and well over nine tenths for notes of 2 to 5 years. Adding the slope covered almost everything else, and the curvature was small.
+The textbook view holds up in this data. Most of the interest rate risk of a bond portfolio comes from the level of yields, so duration, which treats every move as a parallel shift, is the right first measure. On US Treasuries from 1990 to 2025 the level move explained about four fifths of all monthly yield changes, and well over nine tenths for notes of 2 to 5 years. Adding the slope covered almost everything else, and the curvature was small.
 
-For a professional, the gap sits at the ends of the curve. A portfolio or a liability profile that mixes bills with long bonds needs a slope exposure next to its duration, because the short end moves with the central bank and the level move barely captures it. I would measure risk in the first two moves, keep the third for butterfly trades and portfolios concentrated in the middle of the curve, and re-estimate the moves on recent years. The number to watch is the share the level explains. In the ten years to 2015 it was 84%, against about 95% in the windows ending in the early 1980s, so a risk measure built on duration alone covered noticeably less of the risk at zero rates than it had before.
+For a professional, the gap sits at the ends of the curve. A portfolio or a liability profile that mixes bills with long bonds needs a slope exposure next to its duration, because the short end moves with the central bank and the level move barely captures it. I would measure risk in the first two moves, keep the third for butterfly trades, which bet on the middle of the curve against its ends, and estimate the moves again on recent years. The number to watch is the share the level explains: in the ten years of zero rates it was about a tenth lower than in the early 1980s, so a risk measure built on duration alone covered noticeably less of the risk.
 
 [^ls]: [Robert Litterman and José Scheinkman, Common Factors Affecting Bond Returns, The Journal of Fixed Income (1991)](https://doi.org/10.3905/jfi.1991.692347){:target="_blank"}
 [^bliss]: [Robert R. Bliss, Movements in the Term Structure of Interest Rates, Federal Reserve Bank of Atlanta Economic Review (1997)](https://ideas.repec.org/a/fip/fedaer/y1997iq4p16-33nv.82no.4.html){:target="_blank"}
