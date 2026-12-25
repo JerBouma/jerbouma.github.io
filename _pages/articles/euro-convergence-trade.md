@@ -1,5 +1,5 @@
 ---
-title: "The Euro Convergence Trade: When Greece Borrowed Like Germany"
+title: "Euro Convergence Trade: When Greece Borrowed Like Germany"
 seo_title: "Euro Bond Yield Convergence: The Trade Before the Euro Crisis"
 date: 2035-05-08 15:00:00 +0200
 last_modified_at: 2035-05-08
@@ -17,7 +17,7 @@ standfirst: "In the second half of the 1990s investors bet that southern Europe 
 cover:
   image: /assets/images/articles/euro-convergence-trade/cover.jpg
   alt: "Group photograph of the European Union's heads of state and government and their foreign ministers, standing on a low platform in three rows in front of a grassy bank and bushes, with a pond in the foreground."
-  credit: "European Council of Santa Maria da Feira, 19 June 2000, Portuguese Presidency of the Council, CC BY 4.0 (European Commission Audiovisual Service, Wikimedia Commons)"
+  credit: "European Council of Santa Maria da Feira, 19 June 2000 (cropped), Portuguese Presidency of the Council, CC BY 4.0 (European Commission Audiovisual Service, Wikimedia Commons)"
   link: "https://commons.wikimedia.org/wiki/File:European_Council_of_Santa_Maria_Da_Feira,_19-20.06.2000_(P-006721_00-1).jpg"
   position: "50% 40%"
   creator: "Portuguese Presidency of the Council"
@@ -32,7 +32,7 @@ Lenders had not waited for the decision. Why did they charge Greece, and before 
 
 The yield gap with Germany is the extra interest a government pays above the German one to borrow for ten years. Before the euro, that gap was mostly a payment for currency risk. Whoever lent to Italy in lire wanted to be paid for the chance that the lira would be devalued, or that Italian inflation would eat away the value of the loan. If Italy joined the euro, that chance would disappear, and its yield would have to fall towards the German one. For anyone who held Italian bonds at that moment, a falling yield meant a rising bond price.
 
-So banks and investment funds bought the bonds of the countries that were likely to qualify, well before anyone knew for sure which ones would. Italy's road to the euro under Romano Prodi is told in [the article on the euro's introduction](/articles/euro-introduction-1999). For an investor who counted in D-marks, the bet paid out handsomely:
+Buying the bonds of the countries that were likely to qualify, well before anyone knew for sure which ones would, became known in the markets as the convergence trade. Italy's road to the euro under Romano Prodi is told in [the article on the euro's introduction](/articles/euro-introduction-1999). For an investor who counted in D-marks, the bet paid out handsomely:
 
 {% capture code_return %}
 ```python
@@ -47,8 +47,11 @@ returns.index = returns.index.astype(str).astype(int)
 rates = economics.get_exchange_rates(countries=["Italy", "Spain", "Germany"], period="daily")
 rates.index = rates.index.to_timestamp()
 
-# lire and pesetas per D-mark at the end of each year (the BIS shows all three in euros)
+# the BIS shows the lira, peseta and D-mark converted to euros: back to each currency per dollar
 year_end = rates.groupby(rates.index.year).last()
+year_end = year_end * {"Italy": 1936.27, "Spain": 166.386, "Germany": 1.95583}
+
+# lire and pesetas per D-mark at the end of each year
 per_mark = year_end[["Italy", "Spain"]].div(year_end["Germany"], axis=0)
 
 # value in D-marks of 100 marks put in each country's bonds at the end of 1994
@@ -63,7 +66,7 @@ for year in range(1995, 1999):
 yields = economics.get_long_term_interest_rate(countries=["Italy", "Spain", "Germany"], period="monthly")
 ```
 {% endcapture %}
-{% include ft-chart.html id="ect-return" src="/assets/data/article-charts.json" label="What Italian, Spanish and German government bonds paid in D-marks, 1994 to 1998, and their ten-year yields, 1993 to 1998" code=code_return mcp="Using the Jordà-Schularick-Taylor database, what was the yearly total return on long-term government bonds of Italy, Spain and Germany from 1995 to 1998, how many lire and pesetas per D-mark did the BIS exchange rates give at the end of each year from 1994 to 1998, and what was the monthly ten-year yield of the three countries from 1993 to 1998?" %}
+{% include ft-chart.html id="ect-return" src="/assets/data/article-charts.json" label="What Italian, Spanish and German government bonds paid in D-marks, 1994 to 1998, and their ten-year yields, 1993 to 1998" code=code_return mcp="Using the Jordà-Schularick-Taylor database, what was the yearly total return on long-term government bonds of Italy, Spain and Germany from 1995 to 1998, how many lire, pesetas and D-marks did a US dollar buy at the end of each year from 1994 to 1998 (the BIS rates in euros times 1936.27, 166.386 and 1.95583), and what was the monthly ten-year yield of the three countries from 1993 to 1998?" %}
 
 **100 D-marks put in Italian government bonds at the end of 1994 were worth about 240 marks four years later, against about 150 in German bonds.**
 
@@ -122,9 +125,9 @@ average_gap = gap.groupby(gap.index.year).mean()
 
 A lender is supposed to charge more when the risk of not being paid back is higher, and in 2006 the market did, but only just. Greece and Italy, the two countries with the most debt, had the largest gaps, and those gaps were still a third of a point at most. The second year shows the same countries once lenders had started to look at the debt again. My reading is that investors had learned in the 1990s that joining the euro closed the gap, and took that to mean the gap would stay closed. The prices alone can't show what investors were thinking, so that part is an inference.
 
-## The Gap Came Back in Three Years
+## The Gaps Came Back in Under Three Years
 
-The turn came in October 2009, when the new Greek government said the deficit for that year would be about 12.5% of GDP, not the 3.7% reported before. Greece needed a rescue the next spring ([the Greek debt crisis](/articles/greek-debt-crisis-2010)), Ireland and Portugal followed, and by 2011 lenders were worried about Spain and Italy as well. What had taken five years to close opened again in about three:
+The turn came in October 2009, when the new Greek government said the deficit for that year would be about 12.5% of GDP, not the 3.7% reported before.[^edp] Greece needed a rescue the next spring ([the Greek debt crisis](/articles/greek-debt-crisis-2010)), Ireland and Portugal followed, and by 2011 lenders were worried about Spain and Italy as well. Gaps that had taken most of the 1990s to close opened again in less than three years:
 
 {% capture code_gap %}
 ```python
@@ -151,7 +154,7 @@ The gaps did not go back to the levels of 2006. In December 2025 Greece paid abo
 
 ## Then and Now: Croatia's Gap Fell to a Third of a Point
 
-Croatia is the most recent country to go the same way. The kuna entered the Exchange Rate Mechanism in July 2020,[^ecb] and on 1 January 2023 Croatia became the twentieth member of the euro.[^croatia] Its gap with Germany took the same road as Greece's, with a detour:
+Croatia went the same way two decades later. The kuna entered the Exchange Rate Mechanism in July 2020,[^ecb] and on 1 January 2023 Croatia became the twentieth member of the euro.[^croatia] Its gap with Germany took the same road as Greece's, with a detour:
 
 {% capture code_croatia %}
 ```python
@@ -164,26 +167,29 @@ yields = economics.get_long_term_interest_rate(countries=["Croatia", "Italy", "G
 
 # the gap with Germany, in percentage points
 gap = yields[["Croatia", "Italy"]].sub(yields["Germany"], axis=0)
+
+debt = economics.get_government_debt_to_gdp_ratio(countries=["Croatia", "Italy"])
 ```
 {% endcapture %}
-{% include ft-chart.html id="ect-croatia" src="/assets/data/article-charts.json" label="Ten-year yield gap of Croatia and Italy with Germany, monthly, January 2015 to December 2025" code=code_croatia mcp="What was the monthly long-term interest rate of Croatia, Italy and Germany from January 2015 to December 2025, and the gap of Croatia and Italy with Germany in July 2016, December 2019, July 2022 and December 2025?" %}
+{% include ft-chart.html id="ect-croatia" src="/assets/data/article-charts.json" label="Ten-year yield gap of Croatia and Italy with Germany, monthly, January 2015 to December 2025" code=code_croatia mcp="What was the monthly long-term interest rate of Croatia, Italy and Germany from January 2015 to December 2025, and the gap of Croatia and Italy with Germany in July 2016, December 2019, July 2022 and December 2025? What was the government debt to GDP ratio of Croatia and Italy in 2025?" %}
 
 **In December 2025 Croatia paid about a third of a point more than Germany, less than half of Italy's gap.**
 
-Most of the fall came before the kuna was tied to the euro, from almost four points in 2016 to under one by the end of 2019. In 2022, when interest rates rose across Europe, the gap widened again to about two points, even though the date of entry had been set. It only came back down in the years after Croatia joined.
+Most of the fall came before the kuna entered the mechanism, from almost four points in 2016 to under one by the end of 2019. In 2022, when interest rates rose across Europe, the gap widened again to about two points by the summer, around the time the decision on Croatia's entry was taken. It narrowed in the last months of that year, stayed above a point through 2023, and came down further in 2024 and 2025.
 
-The gaps are small again, and so is the price lenders put on debt. Croatia's government debt was a little over half of its GDP, Italy's more than 130%, and in December 2025 Italy paid about 0.4 points more than Croatia. In 2006 Greece, with almost three times Spain's debt, paid about 0.3 points more than Spain. For a country that is about to join, or has just joined, I would watch the yield gap next to the debt ratio. When a government with a lot of debt borrows at almost the price of one with little, the gap mostly tells you that the currency risk has gone, and very little about whether the debt will be paid.
+By December 2025 the gaps were small again, and so was the price lenders put on debt. In 2025 Croatia's government debt was a little over half of its GDP and Italy's more than 130%, and in December Italy paid about 0.4 points more than Croatia. In 2006 Greece, with almost three times Spain's debt, paid about 0.3 points more than Spain. For a country that is about to join, or has just joined, I would watch the yield gap next to the debt ratio. When a government with a lot of debt borrows at almost the price of one with little, the gap mostly tells you that the currency risk has gone, and very little about whether the debt will be paid.
 
 [^feira]: [Council Decision 2000/427/EC of 19 June 2000 on the adoption by Greece of the single currency on 1 January 2001, EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000D0427){:target="_blank"}
 [^imf]: [International Monetary Fund, Public Information Notice 98/56 on Greece, August 1998](https://www.imf.org/external/np/sec/pn/1998/pn9856.htm){:target="_blank"}
 [^buiter]: [Willem Buiter and Anne Sibert, How the Eurosystem's Treatment of Collateral in its Open Market Operations Weakens Fiscal Discipline in the Eurozone (and what to do about it), CEPR Discussion Paper 5387, 2005](https://econpapers.repec.org/RePEc:cpr:ceprdp:5387){:target="_blank"}
 [^eurostat]: [Eurostat, Report on the Revision of the Greek Government Deficit and Debt Figures, 22 November 2004 (SEC(2004) 1539)](https://edz.bib.uni-mannheim.de/edz/pdf/sek/2004/sek-2004-1539-en.pdf){:target="_blank"}
+[^edp]: [European Commission, Report on Greek Government Deficit and Debt Statistics, 8 January 2010 (COM(2010) 1)](https://ec.europa.eu/eurostat/documents/4187653/6404656/COM_2010_report_greek/c8523cfa-d3c1-4954-8ea1-64bb11e59b3a){:target="_blank"}
 [^ecb]: [European Central Bank, Communiqué on Croatia, 10 July 2020](https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200710_1~88c0f764e7.en.html){:target="_blank"}
 [^croatia]: [Council Decision (EU) 2022/1211 of 12 July 2022 on the adoption by Croatia of the euro on 1 January 2023, EUR-Lex](https://eur-lex.europa.eu/eli/dec/2022/1211/oj/eng){:target="_blank"}
 
 ### Data and method
 
-**Source:** the OECD's long-term interest rates for the ten-year government bond yields of Germany, Italy, Spain, Greece, Croatia and seven other euro countries, monthly, 1993 to 2025; the [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/){:target="_blank"} (licensed CC BY-NC-SA 4.0) for the yearly total return on long-term government bonds of Italy, Spain and Germany, 1995 to 1998; the Bank for International Settlements for daily exchange rates against the US dollar, 1994 to 1998; and the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for general government debt as a share of GDP, 2006 and 2011.
+**Source:** the OECD's long-term interest rates for the ten-year government bond yields of Germany, Italy, Spain, Greece, Croatia and seven other euro countries, monthly, 1993 to 2025; the [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/){:target="_blank"} (licensed CC BY-NC-SA 4.0) for the yearly total return on long-term government bonds of Italy, Spain and Germany, 1995 to 1998; the Bank for International Settlements for daily exchange rates against the US dollar, 1994 to 1998; and the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for general government debt as a share of GDP, 2006, 2011 and 2025.
 
 **How the series is built:** the yields are monthly averages of the yields on government bonds with about ten years to run. The Greek series starts in June 1997 and the Croatian one in December 2005. The bond returns add the coupon to the change in the price of a long government bond over each year, in the country's own currency. The BIS shows the lira, the peseta and the D-mark converted to euros at their fixed rates of 1999.
 

@@ -24,7 +24,7 @@ SLUG = "euro-convergence-trade"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 OECD = "OECD, long-term interest rates"
-JST = "Jordà-Schularick-Taylor Macrohistory Database (bond returns); Bank for International Settlements (exchange rates)"
+JST = "Jordà-Schularick-Taylor Macrohistory Database (bond returns); Bank for International Settlements (exchange rates); OECD, long-term interest rates (yields)"
 GMD_OECD = "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025); OECD, long-term interest rates"
 
 SCATTER_COUNTRIES = [
@@ -35,6 +35,7 @@ SCATTER_COUNTRIES = [
 
 LABELS_2006 = {
     "Finland": {"label": False},
+    "Spain": {"pos": "left"},
     "Netherlands": {"pos": "top"},
     "France": {"pos": "bottom"},
     "Austria": {"pos": "top"},
@@ -85,7 +86,9 @@ def charts() -> dict:
     )
     fx.index = pd.to_datetime(fx.index.astype(str))
     year_end = fx.groupby(fx.index.year).last()
-    # lire and pesetas per D-mark at the end of each year (the BIS converts all three to euros)
+    # the BIS shows the three currencies converted to euros: back to each currency per dollar
+    year_end = year_end * {"Italy": 1936.27, "Spain": 166.386, "Germany": 1.95583}
+    # lire and pesetas per D-mark at the end of each year
     per_mark = year_end[["Italy", "Spain"]].div(year_end["Germany"], axis=0)
     in_marks = pd.DataFrame(index=range(1994, 1999), columns=["Italy", "Spain", "Germany"], dtype=float)
     in_marks.loc[1994] = 100.0
@@ -220,6 +223,11 @@ def charts() -> dict:
 
     # 5. Then and Now: Croatia, 2015 to 2025
     croatia = gap.loc["2015-01":"2025-12", ["Croatia", "Italy"]]
+    debt_2025 = Economics(start_date="2025-01-01", end_date="2025-12-31").get_government_debt_to_gdp_ratio(
+        countries=["Croatia", "Italy"]
+    )
+    debt_2025.index = debt_2025.index.astype(str)
+    debt_2025 = debt_2025.loc["2025"]
     out["ect-croatia"] = {
         **line(
             "Ten-year yield gap of Croatia and Italy with Germany",
@@ -231,8 +239,9 @@ def charts() -> dict:
         "subtitle": "Ten-year yield minus the German one, in percentage points, monthly averages, January 2015 to December 2025",
         "note": [
             "Croatian government bonds trade far less than Italian ones, so the monthly gap jumps more. It was 3.9 points in July 2016, 0.89 in December 2019, 2.23 in July 2022 and 0.33 in December 2025.",
+            f"Government debt in 2025 (Global Macro Database): {debt_2025['Croatia'] * 100:.0f}% of GDP in Croatia and {debt_2025['Italy'] * 100:.0f}% in Italy.",
         ],
-        "source": OECD,
+        "source": GMD_OECD,
     }
 
     return out
