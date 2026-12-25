@@ -68,7 +68,7 @@ def charts() -> tuple[dict, dict]:
     facts["Australian changes 2008-2009"] = rates["Australia"].loc["2008-08-01":"2009-12-31"].loc[lambda s: s.diff() != 0].round(2).to_dict()
     names = {"Australia": "Australia", "Japan": "Japan", "United States": "United States"}
     short = rates.loc["2006-03-09":"2009-12-31"]
-    long = rates.iloc[::5]  # every fifth trading day keeps the long tab light
+    long = rates
     rate_markers = [{"x": "2008-10-08", "label": "Australia cuts by 1 point"}]
     out["ycu-rates"] = {
         "type": "tabs",
