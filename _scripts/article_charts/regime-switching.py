@@ -134,9 +134,9 @@ def main():
              "title": "Probability of the storm regime, with hindsight",
              "subtitle": "Two-regime Markov switching model fitted on all months, July 1926 to December 2025",
              "series": [{"name": "Storm regime", "area": True, "data": [r4(v) for v in smoothed.reindex(market.index)]}]},
-            {"label": "Monthly return", "type": "bar", "format": "percent", "x": x, "bands": bands,
+            {"label": "Monthly return", "type": "bar", "format": "percent", "x": x,
              "title": "Monthly return of the US stock market",
-             "subtitle": "With dividends, storm months shaded, July 1926 to December 2025",
+             "subtitle": "With dividends, July 1926 to December 2025",
              "series": [{"name": "Monthly return", "data": [r4(v) for v in market]}]},
         ],
         "source": SOURCE,
@@ -146,7 +146,7 @@ def main():
             f"months {summary['Regime 2 Mean']:.1%} with {summary['Regime 2 Volatility'] * 12**0.5:.0%}. A calm spell lasted "
             f"{summary['Regime 1 Expected Duration']:.0f} months on average, a storm {summary['Regime 2 Expected Duration']:.0f}.",
             "These are smoothed probabilities: each month is judged with all the returns before and after it, so they "
-            "were not known at the time. A month is shaded when the storm probability is above one half.",
+            "were not known at the time. A month counts as a storm when the probability is above one half.",
         ],
     }
 
