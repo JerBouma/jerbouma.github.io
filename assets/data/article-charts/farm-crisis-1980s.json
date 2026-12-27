@@ -5,7 +5,7 @@
    "title": "Prices of maize, wheat and soybeans after inflation",
    "subtitle": "Yearly average, US dollars per tonne in prices of December 2025",
    "note": [
-    "Monthly export prices of the World Bank (maize and hard red winter wheat at US Gulf ports, US soybeans delivered to Rotterdam), deflated with the US consumer price index to dollars of December 2025 and averaged per year. The 2025 average leaves out October, for which the US consumer price index has no value.",
+    "Monthly export prices of the World Bank at US Gulf ports (yellow maize, hard red winter wheat and US soybeans), deflated with the US consumer price index to dollars of December 2025 and averaged per year. The 2025 average leaves out October, for which the US consumer price index has no value.",
     "These are export prices, not the prices farmers received at the farm gate, which are lower by the cost of transport and handling but move with them."
    ],
    "source": "World Bank, Commodity Price Data (The Pink Sheet); US consumer prices from the Bureau of Labor Statistics",
