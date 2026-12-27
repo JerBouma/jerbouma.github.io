@@ -13,7 +13,7 @@
   }
 
   .t, .r-t { fill: var(--text-primary); }
-  .m { fill: var(--text-muted); }
+  .m, .m-t { fill: var(--text-muted); }
   .a-t { fill: var(--accent-color); }
   .o-t { fill: var(--ill-orange); }
   .a { fill: rgba(56, 189, 248, 0.24); stroke: rgba(56, 189, 248, 0.55); }

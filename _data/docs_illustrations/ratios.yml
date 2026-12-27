@@ -199,3 +199,678 @@ inventory-turnover-ratio:
   color: { Cost of Goods Sold: a, Average Inventory: o }
   numbers: '\frac{[a:120]}{[o:20]} = 6'
   chart: "Home Depot sells and replaces its stock about four to five times a year, and Lowe's between three and four times:"
+
+asset-turnover-ratio:
+  lead: "Take a company with 200 of assets on average over the year that sells goods for 300 in that year:"
+  rows:
+    - parts: [{ size: 200, label: "Average total assets", value: "200" }]
+    - parts: [{ size: 300, label: "Net sales", value: "300", color: o }]
+  alt: "A bar of 200 for the average total assets, and under it a bar of 300 for the net sales."
+  color: { Net Sales: o, Average Total Assets: a }
+  numbers: '\frac{[o:300]}{[a:200]} = 1.5'
+  chart: "Best Buy turned its assets over the most, at about 2.8 times a year in each year from 2021 to 2024, while Dollar General stayed near 1.3 times:"
+
+cash-turnover-ratio:
+  lead: "Take a company that keeps 20 of cash and short-term investments on average over the year and makes 100 of revenue with it:"
+  rows:
+    - parts: [{ size: 20, label: "Average cash and short-term investments", value: "20" }]
+    - parts: [{ size: 100, label: "Revenue", value: "100", color: o }]
+  alt: "A bar of 20 for the average cash and short-term investments, and under it a bar of 100 for the revenue."
+  color: { Revenue: o, Average Cash and Short Term Investments: a }
+  numbers: '\frac{[o:100]}{[a:20]} = 5'
+  chart: "Exxon's cash turnover peaked at about 50 in 2021 and fell to 11 in 2023, far above Microsoft's 3.3 in 2025:"
+
+days-of-inventory-outstanding:
+  lead: "Take a shop that buys goods costing 292 over the year and keeps 40 of stock on average. Its stock lasts for 50 of the 365 days:"
+  rows:
+    - parts:
+        - { size: 50, label: "Stock lasts", label_short: "Stock", value: "50", color: o }
+        - { size: 315, label: "Rest of the year", label_short: "Rest", value: "315", color: g }
+  alt: "A bar of 365 days split into 50 days that the stock lasts and the remaining 315 days."
+  color: { Average Inventory: o, Cost of Goods Sold: a }
+  numbers: '\frac{[o:40]}{[a:292]} \cdot 365 = 50'
+  chart: "Lululemon held its stock longest, peaking at about 126 days in 2023, while Deckers' fell from 105 days in 2022 to 84 in 2024:"
+
+days-of-sales-outstanding:
+  lead: "Take a company with 50 of receivables on average, which makes 365 of revenue over the year, or 1 a day. Its customers take 50 days to pay:"
+  rows:
+    - parts:
+        - { size: 50, label: "Receivables", label_short: "Owed", value: "50", color: o }
+        - { size: 315, label: "Rest of the year", label_short: "Rest", value: "315", color: g }
+  alt: "A bar of 365 days split into 50 days that customers take to pay and the remaining 315 days."
+  color: { Average Accounts Receivable: o, Revenue: a }
+  numbers: '\frac{[o:50]}{[a:365]} \cdot 365 = 50'
+  chart: "Honeywell's customers took the longest to pay, peaking at about 83 days in 2023, while Emerson's fell from about 81 days in 2021 to 58 in 2023:"
+
+operating-cycle:
+  lead: "Take a company whose goods sit in stock for 50 days before they are sold, and whose customers pay 40 days after that. The operating cycle is 90 days:"
+  rows:
+    - parts:
+        - { size: 50, label: "Days in stock", value: "50", color: a }
+        - { size: 40, label: "Days to collect", value: "40", color: o }
+  alt: "A bar of 90 days split into 50 days in stock and 40 days before the customers pay."
+  color: { Days of Sales in Inventory: a, Days of Sales Outstanding: o }
+  numbers: '[a:50] + [o:40] = 90'
+  chart: "KLA's operating cycle peaked at 341 days in 2024, while Applied Materials' never went above 228 days from 2021 to 2025:"
+
+accounts-payables-turnover-ratio:
+  lead: "Take a company that buys goods worth 300 in a year and owes its suppliers 60 on average. It pays them off five times a year:"
+  rows:
+    - parts: [{ size: 300, label: "Cost of goods sold", value: "300", color: o }]
+    - parts: [{ size: 60, label: "Average accounts payable", value: "60" }]
+  alt: "A bar of 300 for the cost of goods sold, and under it a bar of 60 for the average accounts payable."
+  color: { Cost of Goods Sold: o, Average Accounts Payable: a }
+  numbers: '\frac{[o:300]}{[a:60]} = 5'
+  chart: "Colgate-Palmolive paid its suppliers fastest, about 5 times a year in 2021, and that pace fell to 4.2 by 2025, while Procter & Gamble stayed the slowest, between 2.7 and 2.9 times:"
+
+days-of-accounts-payable-outstanding:
+  lead: "Take a company that buys goods for 365 in a year, which comes to 1 a day, and owes its suppliers 60 on average. It takes 60 days to pay them:"
+  rows:
+    - parts:
+        - { size: 60, label: "Owed to suppliers", label_short: "Owed", value: "60", color: o }
+        - { size: 305, label: "Rest of the year", label_short: "Rest", value: "305", color: g }
+  alt: "A bar of 365 days split into 60 days that the suppliers are owed and the remaining 305 days."
+  color: { Average Accounts Payable: o, Cost of Goods Sold: a }
+  numbers: '\frac{[o:60]}{[a:365]} \cdot 365 = 60'
+  chart: "Ford, General Motors and Tesla all paid suppliers after about 73 days in 2021, but by 2025 General Motors took 55 days and Tesla 61:"
+
+cash-conversion-efficiency:
+  lead: "Take a company with 100 of revenue in a year, of which it collects 40 as cash from its operations:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 40, label: "Operating cash flow", value: "40", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 40 for the operating cash flow."
+  color: { Operating Cash Flow: o, Revenue: a }
+  numbers: '\frac{[o:40]}{[a:100]} = 40\%'
+  chart: "Adobe converted the largest share of its revenue into operating cash, between 38% and 46%, while Salesforce's share rose from 23% in 2021 to 35% in 2024:"
+
+receivables-turnover:
+  lead: "Take a company with 60 of receivables on average, which makes 360 of revenue over the year. Its receivables turn over six times in that year:"
+  rows:
+    - parts: [{ size: 360, label: "Revenue", value: "360", color: o }]
+    - parts: [{ size: 60, label: "Average accounts receivable", value: "60" }]
+  alt: "A bar of 360 for the revenue, and under it a bar of 60 for the average accounts receivable."
+  color: { Revenue: o, Average Accounts Receivable: a }
+  numbers: '\frac{[o:360]}{[a:60]} = 6'
+  chart: "Abbott collected its receivables fastest of the three, at 6.7 times in 2021 falling to 6.0 in 2025, while Medtronic was the slowest, at 5.3 to 5.8 times:"
+
+sga-to-revenue-ratio:
+  lead: "Take a company with 100 of revenue that spends 30 on selling, general and administrative costs:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 30, label: "SG&A expenses", value: "30", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 30 for the selling, general and administrative expenses."
+  color: { SGA Expenses: o, Revenue: a }
+  numbers: '\frac{[o:30]}{[a:100]} = 30\%'
+  chart: "PepsiCo's overhead took the largest share of its revenue, close to 40% in every year, while Mondelez's fell from 22% in 2021 to 19% in 2025:"
+
+fixed-asset-turnover:
+  lead: "Take a company with 200 of net property, plant and equipment on average over the year, which makes 280 of revenue with it:"
+  rows:
+    - parts: [{ size: 200, label: "Average net PPE", value: "200" }]
+    - parts: [{ size: 280, label: "Revenue", value: "280", color: o }]
+  alt: "A bar of 200 for the average net property, plant and equipment, and under it a bar of 280 for the revenue."
+  color: { Revenue: o, Average Net PPE: a }
+  numbers: '\frac{[o:280]}{[a:200]} = 1.4'
+  chart: "United's revenue per unit of fixed assets was the lowest in 2021 at 0.7 and reached 1.2 by 2025, while Delta and Southwest stayed between 1.3 and 1.4 from 2023 on:"
+
+operating-ratio:
+  lead: "Take a company with 100 of revenue that pays 60 for the goods it sold and 25 for its operating expenses. Those costs take 85 of every 100 in revenue:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100", color: a }]
+    - parts:
+        - { size: 60, label: "Cost of goods sold", value: "60", color: o }
+        - { size: 25, label: "Operating expenses", label_short: "Expenses", value: "25", color: g }
+  alt: "A bar of 100 for the revenue, and under it the same length split into 60 of cost of goods sold and 25 of operating expenses."
+  color: { Operating Expenses: g, Cost of Goods Sold: o, Revenue: a }
+  numbers: '\frac{[o:60] + 25}{[a:100]} = 85\%'
+  chart: "Norfolk Southern's operating ratio peaked at 77% in 2023, while Union Pacific stayed between 57% and 62%:"
+
+research-and-development-ratio:
+  lead: "Take a company with 100 of revenue that spends 20 of it on research and development:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 20, label: "Research and development", label_short: "R&D", value: "20", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 20 for the research and development expenses."
+  color: { Research and Development Expenses: o, Revenue: a }
+  numbers: '\frac{[o:20]}{[a:100]} = 20\%'
+  chart: "Intel put the largest share of its revenue into research, peaking at 31% in 2024, while Nvidia's share fell from 27% in 2022 to 10% in 2024:"
+
+research-and-development-to-market-cap:
+  lead: "Take a company whose shares are worth 100 together, and that spends 5 on research and development in a year:"
+  rows:
+    - parts: [{ size: 100, label: "Market capitalization", value: "100" }]
+    - parts: [{ size: 5, label: "R&D", value: "5", color: o }]
+  alt: "A bar of 100 for the market capitalization, and under it a short bar of 5 for the research and development expenses."
+  color: { Research and Development Expenses: o, Market Cap: a }
+  numbers: '\frac{[o:5]}{[a:100]} = 5\%'
+  chart: "Intel's research spending reached 19% of its market value in 2024, while AMD's stayed at 5% or less and Nvidia's below 2%:"
+
+research-and-development-capital-to-assets:
+  lead: "Take a company that spends 10 on research in each of five years and has 120 of total assets. Research from earlier years counts for less, so its research capital is 10 + 8 + 6 + 4 + 2 = 30:"
+  columns:
+    title: "Research counted in the capital, from this year back"
+    values: [10, 8, 6, 4, 2]
+    outline: [10, 10, 10, 10, 10]
+    below:
+      - { at: 0.5, label: "This year" }
+      - { at: 4.5, label: "Four years ago", label_short: "4 years ago" }
+  alt: "Five columns of research spending of 10 each year, counted at 10, 8, 6, 4 and 2 from this year back, which together make 30."
+  color: { RD Capital: a, Total Assets: o }
+  formula: 1
+  numbers: '\frac{[a:30]}{[o:120]} = 25\%'
+  chart: "AMD's research capital reached 25% of its assets in 2025, up from 23% in 2024, while Intel's fell from 25% to 22%:"
+
+research-and-development-surprise:
+  lead: "Take a company that spends 12% of its revenue on research, 6% of its assets, and whose research grew 30% in the year, while research relative to assets grew 8%. The flag is 1 when the weakest of these four is above 5%, which it is here:"
+  columns:
+    title: "The four measures in %, each above the 5% line"
+    values: [12, 6, 30, 8]
+    level: { at: 5, label: "5%" }
+    below:
+      - { at: 0.5, label: "Research to revenue", label_short: "R&D/sales" }
+      - { at: 1.5, label: "Research to assets", label_short: "R&D/assets" }
+      - { at: 2.5, label: "Research growth", label_short: "Growth" }
+      - { at: 3.5, label: "Research to assets growth", label_short: "Ratio growth" }
+  alt: "Four columns of 12, 6, 30 and 8 percent for research to revenue, research to assets, research growth and the growth of research to assets, all above the threshold of 5%."
+  chart: "AMD's flag was 1 in each year from 2023 to 2025, while Intel's and Nvidia's were 1 only in 2022:"
+
+selling-and-marketing-ratio:
+  lead: "Take a company with 100 of revenue that spends 25 of it on selling and marketing:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 25, label: "Selling and marketing", label_short: "Sales", value: "25", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 25 for the selling and marketing expenses."
+  color: { Selling and Marketing Expenses: o, Revenue: a }
+  numbers: '\frac{[o:25]}{[a:100]} = 25\%'
+  chart: "HubSpot spent the most on sales and marketing, 50% of its revenue in 2021 falling to 44% in 2025, while Datadog stayed between 28% and 30%:"
+
+general-and-administrative-ratio:
+  lead: "Take a company with 100 of revenue and 10 of general and administrative expenses, the overhead that supports the business:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 10, label: "G&A", value: "10", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 10 for the general and administrative expenses."
+  color: { General and Administrative Expenses: o, Revenue: a }
+  numbers: '\frac{[o:10]}{[a:100]} = 10\%'
+  chart: "Snowflake's overhead fell most, from 22% of its revenue in 2021 to 11% in 2024, while Intuit's went from 10% to 8.5% and Workday's stayed between 9% and 10%:"
+
+stock-based-compensation-ratio:
+  lead: "Take a company with 100 of revenue that pays 8 of its staff costs in its own shares and options rather than in cash:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 8, label: "Stock based pay", label_short: "Pay", value: "8", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 8 for the stock based compensation."
+  color: { Stock Based Compensation: o, Revenue: a }
+  numbers: '\frac{[o:8]}{[a:100]} = 8\%'
+  chart: "Lyft paid the largest share of its revenue in shares, 23% in 2021, which fell to 5% by 2025, while Uber's ranged from 3.5% to 7%:"
+
+deferred-revenue-ratio:
+  lead: "Take a company with 100 of revenue in a year and 30 of deferred revenue on its balance sheet. Its customers have paid 30 for work it still has to deliver:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 30, label: "Deferred revenue", label_short: "Deferred", value: "30", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 30 for the deferred revenue."
+  color: { Deferred Revenue: o, Revenue: a }
+  numbers: '\frac{[o:30]}{[a:100]} = 30\%'
+  chart: "Workday's deferred revenue was the largest share, 61% of revenue in 2021 falling to 53% in 2024, against 29% to 30% for Adobe:"
+
+working-capital-turnover-ratio:
+  lead: "Take a company with 50 of working capital on average, which is its current assets less its current liabilities, and 150 of revenue in the year. Each unit of working capital supports three units of revenue:"
+  rows:
+    - parts: [{ size: 150, label: "Revenue", value: "150", color: o }]
+    - parts: [{ size: 50, label: "Average working capital", label_short: "Capital", value: "50" }]
+  alt: "A bar of 150 for the revenue, and under it a bar of 50 for the average working capital."
+  formula: 0
+  color: { Revenue: o, Average Working Capital: a }
+  numbers: '\frac{[o:150]}{[a:50]} = 3'
+  chart: "MSC Industrial rose from 4.1 to 7.0 over 2021 to 2025 and passed Grainger in 2023, whose ratio stayed between 5.0 and 5.6:"
+
+capex-intensity:
+  lead: "Take a company with 100 of revenue that spends 20 of it on property, plant and equipment and other long-term assets:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100" }]
+    - parts: [{ size: 20, label: "Capital expenditure", label_short: "Capex", value: "20", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 20 for the capital expenditure."
+  color: { Capital Expenditure: o, Revenue: a }
+  numbers: '\frac{[o:20]}{[a:100]} = 20\%'
+  chart: "Intel's capital spending peaked at 47% of its revenue in 2023, while TSMC's share fell from 54% in 2021 to 34% in 2025:"
+
+capex-to-depreciation:
+  lead: "Take a company that depreciates 50 of its assets in a year and spends 75 on new capital expenditure. It invests 1.5 times what the assets lose, so its asset base grows:"
+  rows:
+    - parts: [{ size: 50, label: "Depreciation and amortization", label_short: "Depr.", value: "50", color: a }]
+    - parts: [{ size: 75, label: "Capital expenditure", label_short: "Capex", value: "75", color: o }]
+  alt: "A bar of 50 for the depreciation and amortization, and under it a longer bar of 75 for the capital expenditure."
+  color: { Capital Expenditure: o, Depreciation and Amortization: a }
+  numbers: '\frac{[o:75]}{[a:50]} = 1.5'
+  chart: "Intel's capital expenditure reached 2.7 times its depreciation in 2023, the highest of the three, and was at or above 1 in every year:"
+
+asset-growth:
+  lead: "Take a company with 200 of assets at the start of the year that grows to 230 by its end. Its assets grew by 30, which is 15% of what it started with:"
+  rows:
+    - parts: [{ size: 200, label: "Start of the year", value: "200", color: a }]
+    - parts:
+        - { size: 200, label: "Start", value: "200", color: a }
+        - { size: 30, label: "Growth", label_short: "New", value: "30", color: o }
+  alt: "A bar of 200 for the assets at the start of the year, and under it the same 200 with 30 added for the growth to 230 by the end."
+  color: { Total Assets: o, Beginning Total Assets: a }
+  numbers: '\frac{[o:230] - [a:200]}{[a:200]} = 15\%'
+  chart: "Nvidia's assets grew by 70% in 2024 after 60% in 2023, the largest yearly growth in the chart, while Apple's shrank by 1.6% in 2025:"
+
+net-operating-assets:
+  lead: "Take a company with 100 of total assets at the start of the year. At the end, its operating assets are 80 and its operating liabilities are 30, which leaves 50 of net operating assets:"
+  rows:
+    - parts: [{ size: 80, label: "Operating assets", value: "80", color: a }]
+    - parts:
+        - { size: 30, label: "Operating liabilities", label_short: "Liab.", value: "30", color: o }
+        - { size: 50, label: "Net operating assets", label_short: "Net", value: "50", color: r }
+  alt: "A bar of 80 for the operating assets, and under it the same length split into 30 of operating liabilities and 50 of net operating assets."
+  color: { Operating Assets: a, Operating Liabilities: o }
+  formula: 2
+  numbers: '\frac{[a:80] - [o:30]}{100} = 50\%'
+  chart: "Microsoft's net operating assets rose from 23% of its starting assets in 2021 to 57% in 2025, while Exxon's were the largest of the four in 2024 at 76%:"
+
+abnormal-capital-investment:
+  lead: "Take a company whose capital expenditure has been 10% of its sales in each of the three years before, and which spends 15% of its sales this year. Against its usual level it invests 50% more:"
+  columns:
+    title: "Capital expenditure as a share of sales, by year"
+    values: [10, 10, 10, 15]
+    marked: [3]
+    level: { at: 10, label: "Usual: 10%" }
+    below:
+      - { at: 0.5, label: "Three years ago", label_short: "3 yrs" }
+      - { at: 1.5, label: "Two years ago", label_short: "2 yrs" }
+      - { at: 2.5, label: "Last year", label_short: "Last" }
+      - { at: 3.5, label: "This year", label_short: "Now" }
+  alt: "Four columns of capital expenditure as a share of sales: 10% in each of the three years before and 15% this year, against an average of 10%."
+  formula: 1
+  numbers: '\frac{15\%}{10\%} - 1 = 50\%'
+  chart: "Microsoft's capital investment ran 58% above its three-year average in 2025, the highest of the four, while Exxon's sat 50% below it in 2021:"
+
+investment-to-assets:
+  lead: "Take a company with 200 of total assets at the start of the year. It invests 20 in the year, 16 in property, plant and equipment and 4 in inventory, which is 10% of its assets:"
+  rows:
+    - parts: [{ size: 200, label: "Beginning total assets", label_short: "Assets", value: "200", color: a }]
+    - parts:
+        - { size: 20, label: "Investment", value: "20", color: o }
+  alt: "A bar of 200 for the total assets at the start of the year, and under it a bar of 20 for the investment in property, plant and equipment and inventory."
+  color: { PPE: o, Beginning Total Assets: a }
+  numbers: '\frac{[o:20]}{[a:200]} = 10\%'
+  chart: "Meta's investment reached 22% of its starting assets in 2025, the highest of the four, while Exxon's swung from -3% in 2021 to 21% in 2024:"
+
+inventory-investment:
+  lead: "Take a company with 200 of total assets on average over the year, which adds 10 of inventory in that year:"
+  rows:
+    - parts: [{ size: 200, label: "Average total assets", value: "200", color: a }]
+    - parts: [{ size: 10, label: "Inventory added", label_short: "Added", value: "10", color: o }]
+  alt: "A bar of 200 for the average total assets, and under it a bar of 10 for the inventory added in the year."
+  color: { Inventory: o, Average Total Assets: a }
+  numbers: '\frac{[o:10]}{[a:200]} = 5\%'
+  chart: "Exxon's inventory grew by 1.6% of its total assets in 2022, the largest change in the chart, while Microsoft's never moved by more than 0.4%:"
+
+capital-allocation:
+  lead: "Take a company that spends 100 in a year: 20 on capital expenditure, 30 on research and development, 10 on acquisitions, 10 on working capital, 25 on dividends and 5 on share buybacks. Research and development takes 30% of that:"
+  columns:
+    title: "Each use as a share of the 100 spent"
+    values: [20, 30, 10, 10, 25, 5]
+    marked: [1]
+    below:
+      - { at: 0.5, label: "Capex", label_short: "Capex" }
+      - { at: 1.5, label: "R&D", label_short: "R&D" }
+      - { at: 2.5, label: "Acquisitions", label_short: "Deals" }
+      - { at: 3.5, label: "Working capital", label_short: "Work." }
+      - { at: 4.5, label: "Dividends", label_short: "Divid." }
+      - { at: 5.5, label: "Buybacks", label_short: "Buyb." }
+  alt: "Six columns for the 100 spent: 20 on capital expenditure, 30 on research and development, 10 on acquisitions, 10 on working capital, 25 on dividends and 5 on share buybacks."
+  formula: 2
+  numbers: '\frac{30}{100} = 30\%'
+  chart: "Research and development peaked at 21% of what the company spent in 2023, while capital expenditure stayed between 6% and 8%:"
+
+operating-leverage:
+  lead: "Take a company with 100 of total assets, whose cost of goods sold is 60 and whose selling, general and administrative expenses are 20. Its operating costs come to 0.8 of its assets:"
+  rows:
+    - parts: [{ size: 100, label: "Total assets", value: "100", color: a }]
+    - parts: [{ size: 80, label: "Operating costs", value: "80", color: o }]
+  alt: "A bar of 100 for the total assets, and under it a bar of 80 for the cost of goods sold plus the selling, general and administrative expenses."
+  color: { Cost of Goods Sold: o, Total Assets: a }
+  numbers: '\frac{[o:60] + 20}{[a:100]} = 0.8'
+  chart: "Apple's operating costs peaked at 0.70 times its assets in 2022, far above Coca-Cola's 0.29 to 0.33 and Microsoft's 0.20 to 0.25:"
+
+fixed-asset-age:
+  lead: "Take a company with 100 of net property, plant and equipment at the end of the year, which depreciates 10 of it in that year. At that rate the assets have 10 years of depreciation left:"
+  rows:
+    - parts: [{ size: 100, label: "Net PPE", value: "100", color: a }]
+    - parts: [{ size: 10, label: "Depreciation", label_short: "Depr.", value: "10", color: o }]
+  alt: "A bar of 100 for the net property, plant and equipment, and under it a bar of 10 for the depreciation in one year."
+  color: { Depreciation and Amortization: o, PPE: a }
+  numbers: '\frac{[o:10]}{[a:100]} = 10\%'
+  chart: "Exxon's fixed assets had the most remaining life, peaking at 12.6 years in 2024, while Apple's stayed the shortest, between 4.4 and 5.2 years:"
+
+average-age-of-fixed-assets:
+  lead: "Take a company whose fixed assets have been depreciated by 60 in total, and which writes off 10 of them each year. On average its fixed assets are 6 years old:"
+  blocks: { count: 6, value: 10, top: "Accumulated depreciation: 60", bottom: "Depreciation in one year: 10" }
+  alt: "An accumulated depreciation of 60 cut into 6 blocks of 10, one block being the depreciation of one year."
+  color: { Accumulated Depreciation: a, Depreciation and Amortization: o }
+  numbers: '\frac{[a:60]}{[o:10]} = 6'
+
+useful-life-of-fixed-assets:
+  lead: "Take a company whose fixed assets cost 120 in total, and which writes off 10 of them each year. The assets are useful for 12 years:"
+  blocks: { count: 12, value: 10, top: "Gross PPE: 120", bottom: "Depreciation in one year: 10" }
+  alt: "A gross property, plant and equipment of 120 cut into 12 blocks of 10, one block being the depreciation of one year."
+  color: { Depreciation and Amortization: o, Gross PPE: a }
+  numbers: '\frac{[a:120]}{[o:10]} = 12'
+
+remaining-life-of-fixed-assets:
+  lead: "Take a company with 100 of net property, plant and equipment at the end of the year, which depreciates 10 of it each year. The assets have 10 years of depreciation left:"
+  blocks: { count: 10, value: 10, top: "Net PPE: 100", bottom: "Depreciation in one year: 10" }
+  alt: "A net property, plant and equipment of 100 cut into 10 blocks of 10, one block being the depreciation of one year."
+  color: { PPE: a, Depreciation and Amortization: o }
+  numbers: '\frac{[a:100]}{[o:10]} = 10'
+  chart: "Coca-Cola's remaining life rose from 6.8 years in 2021 to 10.7 in 2024, while Microsoft's stayed between 6.1 and 7.9 years:"
+
+net-long-term-asset-turnover:
+  lead: "Take a company with 100 of net long-term assets on average over the year, after deducting the long-term liabilities that carry no interest. It makes 250 of revenue with them, so each unit of assets brings in 2.5:"
+  rows:
+    - parts: [{ size: 250, label: "Revenue", value: "250", color: o }]
+    - parts: [{ size: 100, label: "Average net long-term assets", label_short: "Net LT assets", value: "100" }]
+  alt: "A bar of 250 for the revenue, and under it a bar of 100 for the average net long-term assets."
+  color: { Revenue: o, Average Net Long Term Assets: a }
+  numbers: '\frac{[o:250]}{[a:100]} = 2.5'
+  chart: "Apple turned its net long-term assets over the most, between 2.3 and 2.5 times, while Microsoft's fell from 2.0 in 2021 to 0.9 in 2025:"
+
+fundamental-signals:
+  lead: "Take a company whose revenue grows 10% in a year while its receivables grow 30%. Receivables that outgrow sales by 20 points are a warning sign:"
+  rows:
+    - title: "Revenue"
+      parts:
+        - { size: 50, label: "Last year", value: "50", color: a }
+        - { size: 5, label: "Growth", label_short: "+5", value: "5", color: o }
+    - title: "Receivables"
+      parts:
+        - { size: 50, label: "Last year", value: "50", color: a }
+        - { size: 15, label: "Growth", label_short: "+15", value: "15", color: o }
+  alt: "Two bars of 50 for the previous year: revenue grows by 5, which is 10%, and receivables grow by 15, which is 30%."
+  color: { Change Net Receivables: o, Change Revenue: a }
+  formula: 3
+  numbers: '30\% - 10\% = 20\%'
+
+net-capital-expenditure:
+  lead: "Take a company that spends 120 on capital expenditure in a year, while its depreciation and amortization is 100. The net capital expenditure of 20 is the part of the spending that goes to growth:"
+  rows:
+    - parts: [{ size: 120, label: "Capital expenditure", value: "120", color: o }]
+    - parts:
+        - { size: 100, label: "Depreciation", value: "100", color: a }
+        - { size: 20, label: "Net", value: "20", color: r }
+  alt: "A bar of 120 for the capital expenditure, and under it a bar of 100 for the depreciation and amortization with the remaining 20 as the net capital expenditure."
+  color: { Capital Expenditure: o, Depreciation and Amortization: a }
+  numbers: '[o:120] - [a:100] = 20'
+  chart: "Alphabet's net capital expenditure reached 70 billion dollars in 2025, the most of the four, while Amazon's fell to 4 billion in 2023 before rising to 66 billion:"
+
+capex-to-operating-cash-flow-ratio:
+  lead: "Take a company whose operations bring in 100 of cash in a year, and that spends 60 of it on capital expenditure:"
+  rows:
+    - parts: [{ size: 100, label: "Cash flow from operations", label_short: "Operations", value: "100", color: a }]
+    - parts: [{ size: 60, label: "Capital expenditure", label_short: "Capex", value: "60", color: o }]
+  alt: "A bar of 100 for the cash flow from operations, and under it a bar of 60 for the capital expenditure."
+  color: { Capital Expenditure: o, Cash Flow from Operations: a }
+  numbers: '\frac{[o:60]}{[a:100]} = 0.6'
+  chart: "Intel's capital spending was 2.9 times its operating cash flow in 2024, the highest of the three, while Microsoft's stayed below 0.5 in every year:"
+
+revenue-per-employee:
+  lead: "Take a company with 500 of revenue and 5 employees. Each employee brings in 100 of it:"
+  blocks: { count: 5, value: 100, top: "Revenue: 500", bottom: "Revenue per employee: 100" }
+  alt: "A revenue of 500 cut into 5 blocks of 100, one block being the revenue per employee."
+  color: { Revenue: a, Employee Count: o }
+  numbers: '\frac{[a:500]}{[o:5]} = 100'
+  chart: "Costco's revenue per employee was the highest, rising from 680 thousand dollars in 2021 to 807 thousand in 2025, while Walmart's was the lowest at 249 thousand in 2021:"
+
+net-income-per-employee:
+  lead: "Take a company with 100 of net income in a year and 5 employees. Each of them stands for 20 of profit:"
+  blocks: { count: 5, value: 20, top: "Net income: 100", bottom: "Net income per employee: 20" }
+  alt: "A net income of 100 cut into 5 blocks of 20, one block being the net income per employee."
+  color: { Net Income: a, Employee Count: o }
+  numbers: '\frac{[a:100]}{[o:5]} = 20'
+  chart: "Nvidia's net income per employee rose from 434 thousand dollars in 2021 to 2.0 million in 2024, while Apple's stayed between 572 thousand and 675 thousand:"
+
+quick-ratio:
+  lead: "Take a company with 30 of cash and 20 of receivables, which it can turn into cash quickly. Against 100 of current liabilities, these liquid assets cover 0.5:"
+  rows:
+    - parts:
+        - { size: 30, label: "Cash", value: "30", color: a }
+        - { size: 20, label: "Receivables", label_short: "Recv.", value: "20", color: a }
+    - parts: [{ size: 100, label: "Current liabilities", value: "100", color: o }]
+  alt: "A bar of 30 for the cash and 20 for the receivables, and under it a bar of 100 for the current liabilities."
+  color: { Cash and Cash Equivalents: a, Accounts Receivable: a, Current Liabilities: o }
+  numbers: '\frac{[a:30] + [a:20]}{[o:100]} = 0.5'
+  chart: "Boeing's quick ratio stayed between 0.19 and 0.30, while RTX's fell from 0.49 in 2021 to 0.32 in 2024 and Lockheed Martin's dipped to 0.21 in 2023:"
+
+cash-ratio:
+  lead: "Take a company with 50 of cash on hand and 100 of current liabilities due within a year. It could pay half of them from its cash today:"
+  rows:
+    - parts: [{ size: 50, label: "Cash", value: "50", color: a }]
+    - parts: [{ size: 100, label: "Current liabilities", value: "100", color: o }]
+  alt: "A bar of 50 for the cash, and under it a bar of 100 for the current liabilities."
+  color: { Cash and Cash Equivalents: a, Short Term Investments: a, Current Liabilities: o }
+  numbers: '\frac{[a:50]}{[o:100]} = 0.5'
+  chart: "Meta's cash covered its current liabilities 2.3 times in 2024, the most of the three, while Netflix's stayed below 1 in every year:"
+
+working-capital:
+  lead: "Take a company with 150 of current assets and 100 of current liabilities. The 50 left over after paying the liabilities is its working capital:"
+  rows:
+    - parts: [{ size: 150, label: "Current assets", value: "150", color: a }]
+    - parts:
+        - { size: 100, label: "Current liabilities", value: "100", color: o }
+        - { size: 50, label: "Working capital", label_short: "Work. cap.", value: "50", color: r }
+  alt: "A bar of 150 for the current assets, and under it the same length split into 100 of current liabilities and 50 of working capital."
+  color: { Current Assets: a, Current Liabilities: o }
+  numbers: '[a:150] - [o:100] = 50'
+  chart: "Qualcomm's working capital rose every year, from 8.1 billion dollars in 2021 to 16.6 billion in 2025, while Analog Devices fell to 1.2 billion in 2023 before rising to 3.9 billion:"
+
+operating-cash-flow-ratio:
+  lead: "Take a company with 100 of current liabilities that fall due within a year. Its operations bring in 50 of cash in that year, which covers half of them:"
+  rows:
+    - parts: [{ size: 100, label: "Current liabilities", value: "100", color: o }]
+    - parts: [{ size: 50, label: "Operating cash flow", label_short: "Cash", value: "50", color: a }]
+  alt: "A bar of 100 for the current liabilities, and under it a bar of 50 for the cash flow from operations."
+  color: { Cash Flow from Operations: a, Current Liabilities: o }
+  numbers: '\frac{[a:50]}{[o:100]} = 0.5'
+  chart: "Cigna's operating cash flow covered 0.24 of its current liabilities in 2023, while CVS's fell from 0.27 in 2021 to 0.11 in 2024:"
+
+operating-cash-flow-sales-ratio:
+  lead: "Take a company with 100 of revenue in a year, of which 40 comes in as cash from its operations:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100", color: a }]
+    - parts: [{ size: 40, label: "Operating cash flow", label_short: "Cash", value: "40", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 40 for the cash flow from operations."
+  color: { Cash Flow from Operations: o, Revenue: a }
+  numbers: '\frac{[o:40]}{[a:100]} = 40\%'
+  chart: "Visa turned the most of its revenue into operating cash, peaking at 64% in 2022, while PayPal's share stayed between 16% and 23%:"
+
+short-term-coverage-ratio:
+  lead: "Take a company with 50 of debt that falls due within the year, and whose operations bring in 60 of cash in that year. It covers its short-term debt 1.2 times:"
+  rows:
+    - parts: [{ size: 50, label: "Short-term debt", label_short: "Debt", value: "50", color: a }]
+    - parts: [{ size: 60, label: "Operating cash flow", label_short: "Cash", value: "60", color: o }]
+  alt: "A bar of 50 for the short-term debt, and under it a longer bar of 60 for the cash flow from operations."
+  color: { Cash Flow from Operations: o, Short Term Debt: a }
+  numbers: '\frac{[o:60]}{[a:50]} = 1.2'
+  chart: "Exelon's operating cash flow covered its short-term debt 2.3 times in 2025, up from 0.9 in 2021, while Dominion's dipped to 0.5 in 2022:"
+
+defensive-interval-ratio:
+  lead: "Take a company with 180 of cash, short-term investments and receivables. Its daily cash costs come to 20, so these liquid assets would last it 9 days without new money:"
+  blocks: { count: 9, value: 20, top: "Cash and receivables: 180", bottom: "Daily cash costs: 20" }
+  alt: "Cash and receivables of 180 cut into 9 blocks of 20, one block being the daily cash costs."
+  color: { Cash and Cash Equivalents: a, Accounts Receivable: a, Daily Operating Expenses: o }
+  numbers: '\frac{[a:180]}{[o:20]} = 9'
+  chart: "Amgen's defensive interval peaked at 411 days in 2023, while Biogen's dipped to 159 days that year, far below its 379 days in 2022:"
+
+cash-to-assets-ratio:
+  lead: "Take a company with 100 of total assets, of which 20 is cash and short-term investments:"
+  rows:
+    - parts: [{ size: 100, label: "Total assets", value: "100", color: a }]
+    - parts: [{ size: 20, label: "Cash", value: "20", color: o }]
+  alt: "A bar of 100 for the total assets, and under it a bar of 20 for the cash and short-term investments."
+  color: { Cash and Short Term Investments: o, Total Assets: a }
+  numbers: '\frac{[o:20]}{[a:100]} = 20\%'
+  chart: "Microsoft's cash fell from 39% of its assets in 2021 to 15% in 2025, while Apple's stayed between 14% and 18% and Exxon's between 2% and 8%:"
+
+asset-tangibility:
+  lead: "Take a company with 100 of assets: 20 in cash, 20 in receivables, 20 in inventory and 40 in property, plant and equipment. Lenders count the cash in full, the receivables at 71.5%, the inventory at 54.7% and the plants at 53.5%, which gives 66.6 of the 100:"
+  rows:
+    - parts:
+        - { size: 20, label: "Cash", value: "20", color: o }
+        - { size: 20, label: "Receivables", label_short: "Recv.", value: "20", color: a }
+        - { size: 20, label: "Inventory", label_short: "Inv.", value: "20", color: a }
+        - { size: 40, label: "Property, plant and equipment", label_short: "PPE", value: "40", color: a }
+  alt: "A bar of 100 for the total assets, split into 20 of cash, 20 of receivables, 20 of inventory and 40 of property, plant and equipment."
+  color: { Cash and Short Term Investments: o, Total Assets: a }
+  numbers: '\frac{20 + 0.715 \cdot 20 + 0.547 \cdot 20 + 0.535 \cdot 40}{100} = 66.6\%'
+  chart: "Microsoft's liquidation value fell from 59% of its assets in 2021 to 39% in 2024, the steepest drop of the four, while Apple's stayed between 35% and 40%:"
+
+asset-liquidity:
+  lead: "Take a company with 100 of total assets: 20 in cash, 20 in other current assets, 40 in tangible fixed assets and 20 in goodwill and intangibles. Its liquidation value counts the cash in full, the other current assets at 75% and the tangible fixed assets at 50%, which makes 55:"
+  rows:
+    - parts:
+        - { size: 20, label: "Cash", value: "20", color: o }
+        - { size: 20, label: "Current", value: "20", color: a }
+        - { size: 40, label: "Tangible fixed assets", label_short: "Tangible", value: "40", color: a }
+        - { size: 20, label: "Goodwill", value: "20", color: a }
+  alt: "A bar of 100 for the total assets, split into 20 of cash, 20 of other current assets, 40 of tangible fixed assets and 20 of goodwill and intangibles."
+  formula: 1
+  numbers: '\frac{20 + 0.75 \cdot 20 + 0.5 \cdot 40}{100} = 55\%'
+  chart: "Microsoft's asset liquidity was the highest of the four in 2021 at 72%, falling to 61% in 2025, while Coca-Cola's stayed between 40% and 49%:"
+
+operating-margin:
+  lead: "Take a company with 100 of revenue that keeps 20 as operating income, after its cost of goods and operating expenses:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100", color: a }]
+    - parts: [{ size: 20, label: "Operating income", label_short: "Profit", value: "20", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 20 for the operating income."
+  color: { Operating Income: o, Revenue: a }
+  numbers: '\frac{[o:20]}{[a:100]} = 20\%'
+  chart: "Booking's operating margin rose from 23% in 2021 to 33% in 2025, while Airbnb's went from 7% in 2021 to 23% in 2024 and Expedia's from 2% to 13%:"
+
+interest-burden-ratio:
+  lead: "Take a company with 100 of operating income. Interest costs 20 of that, which leaves 80 before taxes:"
+  rows:
+    - parts: [{ size: 100, label: "Operating income", value: "100", color: a }]
+    - parts: [{ size: 80, label: "Income before tax", value: "80", color: o }]
+  alt: "A bar of 100 for the operating income, and under it a bar of 80 for the income before tax."
+  color: { Income Before Tax: o, Operating Income: a }
+  numbers: '\frac{[o:80]}{[a:100]} = 0.8'
+  chart: "Disney's interest burden reached 0.87 in 2025, its highest in the chart, up from 0.53 in 2023, while T-Mobile's rose from 0.49 in 2021 to 0.82 in 2024:"
+
+income-before-tax-profit-margin:
+  lead: "Take a company with 100 of revenue that keeps 20 as profit after all expenses and interest, but before income taxes:"
+  rows:
+    - parts: [{ size: 100, label: "Revenue", value: "100", color: a }]
+    - parts: [{ size: 20, label: "Income before tax", label_short: "Profit", value: "20", color: o }]
+  alt: "A bar of 100 for the revenue, and under it a bar of 20 for the income before tax."
+  color: { Income Before Tax: o, Revenue: a }
+  numbers: '\frac{[o:20]}{[a:100]} = 20\%'
+  chart: "Hershey's pretax margin peaked at 22% in 2024 and fell to 10% in 2025, while Hormel's dropped from 10% in 2021 to 5.5% in 2025:"
+
+effective-tax-rate:
+  lead: "Take a company with 100 of income before tax, on which it books 21 as income tax expense:"
+  rows:
+    - parts: [{ size: 100, label: "Income before tax", value: "100", color: a }]
+    - parts: [{ size: 21, label: "Income tax", label_short: "Tax", value: "21", color: o }]
+  alt: "A bar of 100 for the income before tax, and under it a bar of 21 for the income tax expense."
+  color: { Income Tax Expense: o, Income Before Tax: a }
+  numbers: '\frac{[o:21]}{[a:100]} = 21\%'
+  chart: "Meta's effective tax rate jumped to 30% in 2025, the highest of the three, from 12% in 2024, while Alphabet's stayed between 14% and 17%:"
+
+cash-return-on-equity:
+  lead: "Take a company with 100 of shareholder equity on average over the year, which earns 20 of cash from its operations:"
+  rows:
+    - parts: [{ size: 100, label: "Average equity", value: "100", color: a }]
+    - parts: [{ size: 20, label: "Operating cash flow", label_short: "Cash", value: "20", color: o }]
+  alt: "A bar of 100 for the average shareholder equity, and under it a bar of 20 for the cash flow from operations."
+  color: { Cash Flow from Operations: o, Average Total Shareholder Equity: a }
+  numbers: '\frac{[o:20]}{[a:100]} = 20\%'
+  chart: "Apple's cash return on equity peaked at 215% in 2022, far above Coca-Cola's and Microsoft's, which fell from 60% and 59% in 2021 to 26% and 45% in 2025:"
+
+return-on-invested-capital-roic:
+  lead: "Take a company with 120 of equity and 80 of debt on average, so 200 of capital in all. Its operating income is 40, and after 25% tax the profit is 30, which is 15% of the capital:"
+  rows:
+    - title: "Capital"
+      parts:
+        - { size: 120, label: "Equity", value: "120", color: a }
+        - { size: 80, label: "Debt", value: "80", color: a }
+    - title: "Operating income after tax, and the tax"
+      parts:
+        - { size: 30, label: "Profit", value: "30", color: o }
+        - { size: 10, label: "Tax", value: "10", color: g }
+  alt: "A bar of 200 for the capital, made of 120 of equity and 80 of debt, and under it a bar of 40 for the operating income, split into 30 of profit after tax and 10 of tax."
+  color: { Operating Income: o, Average Total Equity: a, Average Total Debt: a }
+  numbers: '\frac{40 \cdot (1 - 0.25)}{120 + 80} = 15\%'
+  chart: "Caterpillar's return on invested capital peaked at 19% in 2023, while Deere's ranged from 7.5% to 14%:"
+
+income-quality-ratio:
+  lead: "Take a company with 100 of net income in a year, but 150 of cash from its operations. Its earnings are backed by cash 1.5 times over:"
+  rows:
+    - parts: [{ size: 100, label: "Net income", value: "100", color: a }]
+    - parts: [{ size: 150, label: "Cash flow from operations", label_short: "Cash", value: "150", color: o }]
+  alt: "A bar of 100 for the net income, and under it a longer bar of 150 for the cash flow from operations."
+  formula: 0
+  color: { Cash Flow from Operations: o, Net Income: a }
+  numbers: '\frac{[o:150]}{[a:100]} = 1.5'
+  chart: "Disney's operating cash flow was 4.2 times its net income in 2023, the highest in the chart, while Netflix's was below 1 in 2021 and reached 1.3 in 2023:"
+
+return-on-tangible-assets-rota:
+  lead: "Take a company with 200 of total assets on average, of which 60 is goodwill and other intangibles. The other 140 is tangible. Its net income of 14 is 10% of the tangible assets:"
+  rows:
+    - parts:
+        - { size: 140, label: "Tangible assets", value: "140", color: a }
+        - { size: 60, label: "Goodwill", label_short: "Goodw.", value: "60", color: a }
+    - parts: [{ size: 14, label: "Net income", label_short: "Profit", value: "14", color: o }]
+  alt: "A bar of 200 for the total assets, made of 140 of tangible assets and 60 of goodwill and intangibles, and under it a bar of 14 for the net income."
+  color: { Net Income: o, Average Total Assets: a }
+  numbers: '\frac{[o:14]}{[a:200] - 60} = 10\%'
+  chart: "Nucor's return on tangible assets fell from 35% in 2021 to 6% in 2025, the steepest fall of the three, while Reliance's dropped from 24% to 10%:"
+
+return-on-capital-employed-roce:
+  lead: "Take a company with 200 of total assets, of which 50 is owed within the year. The other 150 is the capital employed, and an operating profit (EBIT) of 30 is 20% of it:"
+  rows:
+    - parts: [{ size: 200, label: "Total assets", value: "200", color: a }]
+    - parts:
+        - { size: 50, label: "Current liabilities", label_short: "Current", value: "50" }
+        - { size: 150, label: "Capital employed", value: "150", color: a }
+    - parts: [{ size: 30, label: "EBIT", value: "30", color: o }]
+  alt: "A bar of 200 for the total assets, and under it 50 of current liabilities and 150 of capital employed, and under that a bar of 30 for the EBIT."
+  color: { EBIT: o, Total Assets: a, Current Liabilities: a }
+  numbers: '\frac{[o:30]}{200 - 50} = 20\%'
+  chart: "All four oil companies peaked in 2022, when Exxon reached 21% and BP 22%, and fell back to between 6% and 10% in 2025:"
+
+free-cash-flow-operating-cash-flow-ratio:
+  lead: "Take a company whose operations bring in 100 of cash in a year, and which spends 30 of it on capital expenditure. The 70 left is its free cash flow:"
+  rows:
+    - title: "Cash flow from operations: 100"
+      parts:
+        - { size: 70, label: "Free cash flow", label_short: "Free", value: "70", color: o }
+        - { size: 30, label: "Capex", value: "30", color: g }
+  alt: "A bar of 100 for the cash flow from operations, split into 70 of free cash flow and 30 of capital expenditure."
+  color: { Free Cash Flow: o, Cash Flow from Operations: a }
+  numbers: '\frac{[o:70]}{100} = 70\%'
+  chart: "Amazon's free cash flow was negative in 2021 and 2022, at about -32% and -36% of its operating cash flow, while Alphabet's fell from 73% in 2021 to 44% in 2025:"
+
+tax-burden-ratio:
+  lead: "Take a company with 100 of income before tax, which pays 25 in income tax and keeps 75 as net income:"
+  rows:
+    - parts: [{ size: 100, label: "Income before tax", value: "100", color: a }]
+    - parts: [{ size: 75, label: "Net income", value: "75", color: o }]
+  alt: "A bar of 100 for the income before tax, and under it a bar of 75 for the net income."
+  color: { Net Income: o, Income Before Tax: a }
+  numbers: '\frac{[o:75]}{[a:100]} = 75\%'
+  chart: "Cisco's tax burden rose every year, from 80% of its pretax income in 2021 to 92% in 2025, while Accenture's stayed between 75% and 76%:"
+
+cash-tax-rate:
+  lead: "Take a company with 100 of income before tax, on which it pays 25 in cash taxes in the year:"
+  rows:
+    - parts: [{ size: 100, label: "Income before tax", value: "100", color: a }]
+    - parts: [{ size: 25, label: "Taxes paid", value: "25", color: o }]
+  alt: "A bar of 100 for the income before tax, and under it a bar of 25 for the income taxes paid."
+  color: { Income Taxes Paid: o, Income Before Tax: a }
+  numbers: '\frac{[o:25]}{[a:100]} = 25\%'
+  chart: "PepsiCo's cash tax rate rose from 20% in 2021 to 30% in 2025, the highest of the three, while Costco's ranged from 23% to 27% and Procter & Gamble's stayed near 22%:"

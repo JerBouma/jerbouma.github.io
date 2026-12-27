@@ -956,7 +956,7 @@ module DocsMetricPages
     page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
     text, data = with_headings(description, name, page_key, site.data["docs_sections"])
     if (ill = illustration(site, page_key))
-      charted = File.exist?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"))
+      charted = chart_data?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"), chart_id)
       page = { :key => key, :fn => fn_name, :chart => chart_id, :mcp => mcp_key, :parameters => parameters, :notes => notes }
       return illustrated_content(site, name, page_key, ill, text, data, parts, related, page) if charted
       # without a chart the example keeps its card, under the explanation
@@ -1050,6 +1050,15 @@ module DocsMetricPages
   # first paragraph of each part (definitions of the inputs, limits, literature) follows in full
   # under the chart.
   LISTS_PAGES = /\A(?:Related m|A related m|Close relatives|- \[|The \[[^\]]*\]\([^)]*\) page explains)/
+
+  # A chart file whose series are all empty (the source lacks the item) is no chart
+  def chart_data?(file, chart_id)
+    return false unless File.exist?(file)
+    spec = JSON.parse(File.read(file))["charts"][chart_id]
+    return false unless spec
+    series = [spec, *spec["tabs"]].flat_map { |s| s["series"] || [] }
+    series.empty? || series.any? { |s| s["data"].to_a.any? }
+  end
 
   # The entry of a page: _data/docs_illustrations/<module>.yml, by the last part of its address
   def illustration(site, page_key)

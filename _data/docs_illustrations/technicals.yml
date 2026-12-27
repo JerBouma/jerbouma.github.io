@@ -1,0 +1,1464 @@
+# See ratios.yml for how an entry works.
+
+mcclellan-oscillator:
+  lead: 'Take a share over 40 days. Each day it closes higher counts as +1 and each day it closes lower as -1. The oscillator is the difference between a 19-day and a 39-day average of those values:'
+  columns:
+    title: 'Each day: up (+1, blue) or down (-1, orange)'
+    values:
+    - 0
+    - -1
+    - 1
+    - 1
+    - -1
+    - -1
+    - -1
+    - -1
+    - 1
+    - 1
+    - 0
+    - -1
+    - -1
+    - 1
+    - 1
+    - 1
+    - 0
+    - -1
+    - -1
+    - 0
+    - -1
+    - -1
+    - 0
+    - 0
+    - -1
+    - -1
+    - 0
+    - 0
+    - 1
+    - -1
+    - 1
+    - 1
+    - 1
+    - -1
+    - -1
+    - -1
+    - 1
+    - 0
+    - -1
+    - 1
+    marked:
+    - 1
+    - 4
+    - 5
+    - 6
+    - 7
+    - 11
+    - 12
+    - 17
+    - 18
+    - 20
+    - 21
+    - 24
+    - 25
+    - 29
+    - 33
+    - 34
+    - 35
+    - 38
+    title_short: Each day
+  alt: Forty columns of +1 and -1 around a zero line, the down days in orange.
+  chart: 'The McClellan Oscillator of EWJ, the Japan ETF, bottomed at -0.28 in March 2021 and peaked at 0.26 in April 2023, and it was negative at the end of 2025:'
+
+advancers-decliners-ratio:
+  lead: 'Take a share over 12 days. Each day it closes higher than the day before counts as +1, each day it closes lower as -1, and a day with the same close as 0:'
+  columns:
+    title: 'Each day: up (+1, blue) or down (-1, orange)'
+    values:
+    - 1
+    - -1
+    - 0
+    - 1
+    - -1
+    - 1
+    - 1
+    - -1
+    - 1
+    - -1
+    - 1
+    marked:
+    - 1
+    - 4
+    - 7
+    - 9
+    title_short: Each day
+  alt: Eleven columns above and below a zero line, the down days in orange.
+  chart: 'The Advance-Decline Line of the ten country ETFs fell to -50 in October 2022 and climbed to 432 by the end of December 2025, its highest point:'
+
+on-balance-volume-obv:
+  lead: 'Take a share whose On-Balance Volume stands at 45 thousand shares. The next day it closes higher on 25 thousand shares, so the line rises to 70:'
+  columns:
+    title: 'Volume of each day: up days above zero (blue), down days below (orange)'
+    values:
+    - 30
+    - -20
+    - 0
+    - 35
+    - -15
+    - 20
+    - 10
+    - -15
+    - 25
+    - -10
+    - 20
+    marked:
+    - 1
+    - 4
+    - 7
+    - 9
+    title_short: Volume of each day
+  alt: 'Eleven columns of signed volume: up days above zero, down days below. The column for the day with 25 thousand shares is +25.'
+  color:
+    OBV: a
+    Volume: o
+  numbers: "[a:45] + [o:25] = 70"
+  chart: 'The On-Balance Volume of BTC/USD bottomed in September 2023 and peaked in July 2025, and it ended 2025 below zero:'
+
+accumulation-distribution-line-adl:
+  lead: 'Take a day on which a share trades between 100 and 107 and closes at 104, with 15 thousand shares changing hands. The close sits just above the middle of that range, so the day counts as buying of 2.1 thousand shares:'
+  columns:
+    title: 'Money flow volume of each day: buying (blue), selling (orange)'
+    values:
+    - 6.0
+    - -4.5
+    - 14.0
+    - 5.5
+    - 2.14
+    - 2.0
+    - -6.5
+    - 11.43
+    - -6.0
+    - -5.4
+    - 8.4
+    - 6.6
+    marked:
+    - 1
+    - 6
+    - 8
+    - 9
+    title_short: Money flow volume of each day
+  alt: Twelve columns of money flow volume, mostly blue for buying and some orange for selling; the example day is the fifth column, at 2.1.
+  formula: 1
+  numbers: "\\frac{(104 - 100) - (107 - 104)}{107 - 100} \\cdot 15 = 2.1"
+  chart: 'The Accumulation/Distribution Line of GLD went from -56.1 million in March 2021 to a high of 796 million in late December 2025:'
+
+chaikin-oscillator:
+  lead: 'Take a share over 20 days. Its Accumulation/Distribution Line is a running total of volume, weighted by where each close sits in the day''s range. The oscillator is the gap between a 3-day and a 10-day exponential average of that line:'
+  paths:
+    lines:
+    - label: Accumulation/Distribution Line
+      label_short: ADL
+      color: a
+      values:
+      - 19.0
+      - 15.3
+      - 15.3
+      - 4.3
+      - -5.9
+      - 5.1
+      - 1.3
+      - 4.7
+      - -2.5
+      - 3.0
+      - -21.0
+      - -36.4
+      - -58.4
+      - -50.9
+      - -50.9
+      - -65.9
+      - -82.9
+      - -89.5
+      - -82.0
+      - -74.7
+    - label: 3-day average
+      label_short: 3-day
+      color: o
+      values:
+      - 19.0
+      - 17.2
+      - 16.2
+      - 10.3
+      - 2.2
+      - 3.7
+      - 2.5
+      - 3.6
+      - 0.5
+      - 1.7
+      - -9.6
+      - -23.0
+      - -40.7
+      - -45.8
+      - -48.3
+      - -57.1
+      - -70.0
+      - -79.8
+      - -80.9
+      - -77.8
+    - label: 10-day average
+      label_short: 10-day
+      color: a
+      dashed: true
+      values:
+      - 19.0
+      - 18.3
+      - 17.8
+      - 15.3
+      - 11.5
+      - 10.3
+      - 8.7
+      - 8.0
+      - 6.1
+      - 5.5
+      - 0.7
+      - -6.1
+      - -15.6
+      - -22.0
+      - -27.2
+      - -34.3
+      - -43.1
+      - -51.5
+      - -57.1
+      - -60.3
+  alt: 'A running total over 20 days with two averages: the 3-day average follows it closely and the 10-day average lags behind.'
+  chart: 'The Chaikin Oscillator of QQQ swung between -112 million in January 2022 and 108 million in March 2022, and ended 2025 at -14.4 million:'
+
+trin-arms-index:
+  lead: 'Take the stocks of one market on one day, with 1,200 advancing issues and 800 declining ones. The advancing stocks traded 600 million shares and the declining ones 500 million. The issues ratio is 1.5 and the volume ratio 1.2, so the TRIN is 1.25:'
+  rows:
+  - title: Number of issues
+    parts:
+    - size: 1200
+      label: Advancing
+      value: '1,200'
+    - size: 800
+      label: Declining
+      value: '800'
+      color: o
+  - title: Volume (million shares)
+    parts:
+    - size: 600
+      label: Advancing
+      value: '600'
+    - size: 500
+      label: Declining
+      value: '500'
+      color: o
+  alt: 'Two bars on one scale: 1,200 advancing against 800 declining issues, and 600 million shares of advancing against 500 million of declining volume.'
+  numbers: "\\frac{\\frac{[a:1200]}{[o:800]}}{\\frac{[a:600]}{[o:500]}} = 1.25"
+  chart: 'In June 2025 the TRIN of this market swung from 0.21 to 6.43 within a few days, and it closed the year at 0.64:'
+
+new-highs-new-lows:
+  lead: 'Take a market of 100 tickers on one day. 12 of them reach a new high over the past year and 4 reach a new low, so the net count is 8:'
+  rows:
+  - title: 'Tickers at a new high over the past year: 12'
+    parts:
+    - size: 12
+      value: '12'
+    title_short: Tickers at a new high over the past year
+  - title: 'Tickers at a new low: 4'
+    parts:
+    - size: 4
+      value: '4'
+      color: o
+  alt: 'Two bars on one scale: 12 tickers at a new high and 4 at a new low.'
+  color:
+    New Highs: a
+    New Lows: o
+  numbers: "[a:12] - [o:4] = 8"
+  chart: 'Net new highs ranged from -11 in April 2025 to 8 in May 2025, and ended 2025 at 0:'
+
+chaikin-money-flow-cmf:
+  lead: 'Take a share whose money flow volume is shown for its last 10 days. The Chaikin Money Flow divides the sum of these bars by the volume of the same days, so it stays between -1 and 1:'
+  columns:
+    title: 'Money flow volume of the last 10 days: buying (blue), selling (orange)'
+    values:
+    - -3.3
+    - -12.0
+    - -7.0
+    - 13.3
+    - -10.2
+    - 6.0
+    - -3.7
+    - -11.0
+    - -24.0
+    - 8.3
+    marked:
+    - 0
+    - 1
+    - 2
+    - 4
+    - 6
+    - 7
+    - 8
+    title_short: Money flow volume of the last 10 days
+  alt: Ten columns of money flow volume, blue for buying days and orange for selling days.
+  chart: 'The Chaikin Money Flow of ETH/USD peaked at 0.43 in August 2021 and fell to -0.27 in June 2022, and it ended 2025 at -0.17:'
+
+twiggs-money-flow:
+  chart: 'The Twiggs Money Flow of ETH/USD peaked at 0.39 in January 2021 and bottomed at -0.25 in June 2022, and it ended 2025 at -0.1:'
+
+ease-of-movement-emv:
+  chart: 'Ease of Movement for the S&P 500 dropped to -121.9 in April 2025 and rose to 97.0 later that month, and it ended 2025 at -4.28:'
+
+market-breadth:
+  lead: 'Take the 30 stocks of an index on one day. 18 of them rise and 12 fall, so the net advances are 6:'
+  rows:
+  - title: The 30 stocks of one index on one day
+    parts:
+    - size: 18
+      label: Rising
+      value: '18'
+    - size: 12
+      label: Falling
+      value: '12'
+      color: o
+  alt: One bar split into 18 stocks that rose and 12 that fell.
+  numbers: "[a:18] - [o:12] = 6"
+  chart: 'The net advances of the Dow''s 30 members reached 30 in April 2025 and -30 in August 2024, and they ended 2025 at -24:'
+
+time-segmented-volume:
+  lead: 'Take a share over 12 days, with volume in thousands of shares. Each day''s price change is multiplied by that day''s volume, and the Time Segmented Volume adds up the last 5 of these values:'
+  columns:
+    title: 'Price change times volume each day: up (blue), down (orange)'
+    values:
+    - 0
+    - -24000
+    - 14000
+    - 28000
+    - -23000
+    - -26000
+    - -50000
+    - -30000
+    - 22000
+    - 33000
+    - 0
+    - -72000
+    marked:
+    - 1
+    - 4
+    - 5
+    - 6
+    - 7
+    - 11
+    title_short: Price change times volume each day
+  alt: Twelve columns of price change times volume, positive and negative around a zero line.
+  chart: 'The Time Segmented Volume of Apple was at its lowest in April 2025 and at its highest in May 2025, the month after, and it ended 2025 below zero:'
+
+price-volume-trend-pvt:
+  lead: 'Take a share that rises from 100 to 102 on a day with 1,200 shares traded. The rise is 2% of the earlier price, so that day adds 2% of its volume, 24 shares, to the line:'
+  columns:
+    title: 'Step added each day: up (blue), down (orange)'
+    values:
+    - 24.0
+    - -7.8
+    - 44.6
+    - -8.7
+    - 21.4
+    - 24.8
+    - -6.5
+    - -18.9
+    - 53.8
+    - 5.6
+    - 22.0
+    marked:
+    - 1
+    - 3
+    - 6
+    - 7
+    title_short: Step added each day
+  alt: Eleven columns of daily steps; the first, of 24 shares, is the example day.
+  numbers: "\\frac{[a:1200] \\cdot (102 - 100)}{100} = 24"
+  chart: 'The Price Volume Trend of Apple bottomed in March 2021, reached 68.4 million in December 2025 and ended the year at 66.5 million:'
+
+negative-and-positive-volume-index:
+  lead: 'Take a share whose index starts at 1,000. On a day it rises from 100 to 102 on less volume than the day before, the index rises by 2% to 1,020. On days with more volume it stays put:'
+  columns:
+    title: 'Price change of each day (%): days with less volume in blue, more in orange'
+    values:
+    - 2.0
+    - -1.0
+    - 3.0
+    - 1.9
+    - -0.9
+    - 2.9
+    - -0.9
+    - 2.8
+    - -0.9
+    - 1.8
+    - 1.8
+    - -0.9
+    - 2.7
+    marked:
+    - 1
+    - 3
+    - 5
+    - 7
+    - 9
+    - 11
+    title_short: Price change of each day (%)
+  alt: Thirteen columns of daily price change in percent; only the blue ones move the index.
+  numbers: "[a:1000] \\cdot \\left(1 + \\left(\\frac{102}{100} - 1\\right)\\right) = 1020"
+  chart: 'The Negative Volume Index of SPY climbed from its start value of 1,000 in January 2021 to a peak of 5,440 at the end of 2025:'
+
+positive-volume-index:
+  lead: 'Take a share whose index starts at 1,000. On a day it rises from 100 to 104 on more volume than the day before, the index rises by 4% to 1,040. On days with less volume it stays put:'
+  columns:
+    title: 'Price change of each day (%): days with more volume in blue, less in orange'
+    values:
+    - 4.0
+    - -2.9
+    - 2.0
+    - -1.0
+    - 3.9
+    - -0.9
+    - 3.8
+    - -1.8
+    - 2.8
+    - -1.8
+    - 3.7
+    - -0.9
+    - 2.7
+    marked:
+    - 1
+    - 3
+    - 5
+    - 8
+    - 11
+    title_short: Price change of each day (%)
+  alt: Thirteen columns of daily price change in percent; only the blue ones move the index.
+  numbers: "[a:1000] \\cdot \\left(1 + \\left(\\frac{104}{100} - 1\\right)\\right) = 1040"
+  chart: 'The Positive Volume Index of SPY peaked at 1,015 in January 2021 and fell to 352 in April 2025, ending 2025 at 365:'
+
+klinger-volume-oscillator-kvo:
+  lead: 'Take a share over 14 days. Each day''s volume gets a sign: positive when the sum of its high, low and close rose from the day before, negative when it fell. The size also depends on how that day''s range compares with the ranges since the trend last turned:'
+  columns:
+    title: 'Volume force of each day: rising sum (blue), falling sum (orange)'
+    values:
+    - 229
+    - 1200
+    - -800
+    - -173
+    - -762
+    - 220
+    - 300
+    - 455
+    - -1000
+    - -1467
+    - 500
+    - 460
+    - -400
+    marked:
+    - 2
+    - 3
+    - 4
+    - 8
+    - 9
+    - 12
+    title_short: Volume force of each day
+  alt: Thirteen columns of volume force, positive and negative around a zero line.
+  chart: 'The Klinger Volume Oscillator of Apple dropped to -993 million in January 2022 and rose to 962 million in March 2022:'
+
+market-facilitation-index-bw-mfi:
+  lead: 'Take a day on which a share''s price moves across a range of 4 and 200 million shares change hands. Dividing the range by the volume in units of 100 million gives 2:'
+  rows:
+  - title: 'Price range of the day: 4'
+    parts:
+    - size: 4
+      value: '4'
+  - title: 'Volume in units of 100 million: 200 million is 2 units'
+    parts:
+    - size: 2
+      value: '2'
+      color: o
+    title_short: Volume in units of 100 million
+  alt: 'Two bars on one scale: a range of 4 and a volume of 2 units of 100 million shares, which gives 4 divided by 2.'
+  numbers: "\\frac{[a:4]}{\\frac{[o:200000000]}{100000000}} = 2"
+  chart: 'The Market Facilitation Index of Apple peaked at 20.78 in February 2025 and was lowest at 0.92 in March 2021, ending 2025 at 7.05:'
+
+williams-accumulation-distribution-wad:
+  lead: 'Take a share whose Williams accumulation line stands at 5 on one day. The next day it closes at 104 with a true low of 101, so the day adds 3 and the line rises to 8:'
+  columns:
+    title: Accumulation (blue) and distribution (orange) of each day
+    values:
+    - 3
+    - -4
+    - -3
+    - 4
+    - 3
+    - 2
+    - 3
+    - -3
+    - -4
+    - 3
+    - 3
+    - 4
+    - 3
+    marked:
+    - 1
+    - 2
+    - 7
+    - 8
+    title_short: Added or taken off each day
+  alt: Thirteen columns of accumulation and distribution; the seventh is the example day, adding 3.
+  formula: 5
+  numbers: 5 + (104 - 101) = 8
+  chart: 'Williams'' Accumulation/Distribution of Apple was lowest in March 2021 at -9.49 and highest in December 2025 at 186.06:'
+
+relative-volume-rvol:
+  lead: 'Take a share that usually trades about 15 thousand shares a day. On one day it trades 30 thousand, twice its average of the five days before:'
+  columns:
+    title: Shares traded each day, in thousands
+    title_short: Shares traded, in thousands
+    values:
+    - 15
+    - 15
+    - 15
+    - 15
+    - 15
+    - 30
+    marked:
+    - 5
+    level:
+      at: 15
+      label: '15'
+  alt: Five columns of 15 thousand shares and a last column of 30 thousand, which is twice the average of 15.
+  numbers: "\\frac{[o:30]}{[a:15]} = 2"
+  chart: 'The relative volume of Nvidia peaked at 5.01 in November 2021 and fell to 0.31 in November 2022, and it ended 2025 at 0.72:'
+
+volume-flow-indicator-vfi:
+  chart: 'The Volume Flow Indicator of Apple started 2020 at 36.03, fell to -18.23 in March 2021 and ended 2025 at 25.85:'
+
+finite-volume-elements-fve:
+  lead: 'Take a share over six days. Each day''s whole volume counts as buying or selling, or as neither when the move is too small. Here the buying and selling add up to 30 thousand shares out of 120 thousand traded:'
+  columns:
+    title: 'Signed volume of each day: buying (blue), selling (orange)'
+    values:
+    - -24
+    - 10
+    - 24
+    - 19
+    - 22
+    - -21
+    marked:
+    - 0
+    - 5
+    title_short: Signed volume of each day
+  alt: Six columns, two orange below zero and four blue above, that add up to 30 against 120 thousand shares traded.
+  numbers: "\\frac{30}{120} = 0.25"
+  chart: 'The Finite Volume Elements of Apple peaked at 0.62 in December 2024 and bottomed at -0.55 in August 2023:'
+
+volume-zone-oscillator-vzo:
+  lead: 'Take a share over 12 days. Each day''s whole volume gets the sign of the price move, positive on a rise and negative on a fall. The oscillator divides the 5-day exponential average of those signed volumes by the 5-day exponential average of all volume:'
+  columns:
+    title: 'Signed volume of each day: rises (blue), falls (orange)'
+    values:
+    - 0
+    - -12
+    - 14
+    - 14
+    - -23
+    - -13
+    - -25
+    - -10
+    - 22
+    - 11
+    - 0
+    - -24
+    marked:
+    - 1
+    - 4
+    - 5
+    - 6
+    - 7
+    - 11
+    title_short: Signed volume of each day
+  alt: Twelve columns of signed volume around a zero line.
+  chart: 'The Volume Zone Oscillator of Apple went from -0.78 in March 2024 to 0.79 in June 2024, and it ended 2025 at 0.07:'
+
+price-volume-dollar-volume:
+  lead: 'Take a share that closes at 100 after trading 15,000 shares, which makes 1.5 million traded that day. Each column is one day''s value traded in millions:'
+  columns:
+    title: Value traded each day (million)
+    values:
+    - 1.5
+    - 1.22
+    - 0.91
+    - 1.46
+    - 1.13
+    - 1.68
+    - 1.39
+    - 1.01
+    - 1.3
+    - 1.94
+    - 0.87
+    - 1.11
+    marked:
+    - 0
+  alt: Twelve columns between about 0.9 and 1.9, the first at 1.5 for the day at 100 with 15,000 shares.
+  numbers: "[a:100] \\cdot [o:15000] = 1500000"
+  chart: 'The price-volume of Apple peaked in September 2024 and bottomed in November 2023, and it ended 2025 at 7.4 billion:'
+
+price-volume-rank-pvr:
+  lead: 'Take a share over 13 days and rank each day against the day before. A rising price on rising volume is 1, a rising price on falling volume 2, a falling price on rising volume 3, and a falling price on falling volume 4:'
+  columns:
+    title: 'Rank of each day: 1 (blue) to 4 (orange)'
+    values:
+    - 1
+    - 4
+    - 1
+    - 1
+    - 4
+    - 1
+    - 1
+    - 3
+    - 2
+    - 2
+    - 3
+    - 2
+    marked:
+    - 1
+    - 4
+  alt: Twelve columns with values of 1 to 4; the orange ones are days with a falling price on falling volume.
+  chart: 'Apple''s Price Volume Rank hit 4, a falling price on falling volume, at the end of 2025, and 1, a rising price on rising volume, in January 2021:'
+
+buying-and-selling-pressure-basp:
+  chart: 'Buying pressure for Apple peaked at 3.3 in June 2024 and selling pressure at 3.02 in April 2025:'
+
+archer-on-balance-volume-aobv:
+  lead: 'Take a share over 24 days. On-Balance Volume gives a running total of volume, and two exponential averages of that total, a fast one over 3 days and a slow one over 8 days, show when it turns:'
+  paths:
+    lines:
+    - label: On-balance volume
+      label_short: OBV
+      color: a
+      values:
+      - 0
+      - 21
+      - 45
+      - 45
+      - 58
+      - 38
+      - 58
+      - 41
+      - 51
+      - 51
+      - 31
+      - 17
+      - -4
+      - -4
+      - -4
+      - 15
+      - -4
+      - -4
+      - -19
+      - -34
+      - -34
+      - -59
+      - -83
+      - -103
+    - label: Fast average
+      label_short: Fast
+      color: o
+      values:
+      - 0
+      - 10.5
+      - 27.8
+      - 36.4
+      - 47.2
+      - 42.6
+      - 50.3
+      - 45.6
+      - 48.3
+      - 49.7
+      - 40.3
+      - 28.7
+      - 12.3
+      - 4.2
+      - 0.1
+      - 7.5
+      - 1.8
+      - -1.1
+      - -10.1
+      - -22.0
+      - -28.0
+      - -43.5
+      - -63.3
+      - -83.1
+    - label: Slow average
+      label_short: Slow
+      color: a
+      dashed: true
+      values:
+      - 0
+      - 4.7
+      - 13.6
+      - 20.6
+      - 28.9
+      - 30.9
+      - 36.9
+      - 37.8
+      - 40.8
+      - 43.0
+      - 40.4
+      - 35.2
+      - 26.5
+      - 19.7
+      - 14.4
+      - 14.6
+      - 10.4
+      - 7.2
+      - 1.4
+      - -6.5
+      - -12.6
+      - -22.9
+      - -36.3
+      - -51.1
+  alt: 'Three lines over 24 days: the running total of volume, which ends at -103, with a fast and a slow average that follow it.'
+  chart: 'The On-Balance Volume of Apple bottomed in December 2022, peaked in December 2025 and ended the year at 2.43 billion:'
+
+volume-profile:
+  lead: 'Take a share that closed between 90 and 120 over a year. Split that range into six bins of 5 and add up the volume traded at closes in each bin, in millions of shares:'
+  columns:
+    title: Volume at closes in each price bin (million shares)
+    values:
+    - 4
+    - 7
+    - 12
+    - 9
+    - 5
+    - 2
+    below:
+    - at: 0.5
+      label: 90 to 95
+      label_short: '90'
+    - at: 1.5
+      label: 95 to 100
+      label_short: '95'
+    - at: 2.5
+      label: 100 to 105
+      label_short: '100'
+    - at: 3.5
+      label: 105 to 110
+      label_short: '105'
+    - at: 4.5
+      label: 110 to 115
+      label_short: '110'
+    - at: 5.5
+      label: 115 to 120
+      label_short: '115'
+    title_short: Volume per price bin (million)
+  alt: Six columns for the bins from 90 to 120; the largest, at 12 million shares, is the bin from 100 to 105.
+  chart: 'Most of the volume sits in one price range, where up closes had 1.54 billion and down closes 1.26 billion, more than in any other range:'
+
+money-flow-index:
+  lead: 'Take a share over 16 days. Its money flow each day is the typical price times the volume, counted as inflow on up days and outflow on down days. The Money Flow Index compares the two sums over 6 days, on a scale from 0 to 100:'
+  columns:
+    title: 'Money flow of the last 8 days: inflow (blue), outflow (orange)'
+    values:
+    - 1200
+    - 918
+    - -1043
+    - 1224
+    - 924
+    - -1225
+    - -1041
+    - 768
+    marked:
+    - 2
+    - 5
+    - 6
+    title_short: Money flow of the last 8 days
+  alt: Eight columns of money flow, inflows above zero and outflows below it.
+  chart: 'The Money Flow Index of the Nasdaq Composite went from 12.7 in March 2025 to 92.8 in September 2025 and ended 2025 at 42.3:'
+
+williams-r:
+  lead: 'Take a share whose range over the last 5 days runs from a lowest low of 50 to a highest high of 56, and that closes at 51. Williams %R shows where the close sits, from 0 at the top of the range to -100 at the bottom:'
+  rows:
+  - parts:
+    - size: 1
+      color: o
+    - size: 5
+      color: a
+  alt: 'One bar from 50 to 56, split at the close of 51: the part below the close in orange, the part above it in blue.'
+  numbers: "\\frac{56 - 51}{56 - 50} \\cdot -100 = -83.3"
+  chart: 'Williams %R of EUR/USD reached -0.3 in August 2024, near the top of its range, and -99.9 in January 2021, near the bottom:'
+  above:
+  - at: 1
+    label: Close
+    value: '51'
+  below:
+  - at: 0
+    label: Lowest low
+    value: '50'
+  - at: 6
+    label: Highest high
+    value: '56'
+
+aroon-indicator:
+  lead: 'Take a share over 14 days. Aroon Up is 100 on a day when its high is the highest of the last 5 days, and drops by 20 for each day since that high. Aroon Down does the same with the lows:'
+  paths:
+    lines:
+    - label: High
+      color: a
+      values:
+      - 45
+      - 45
+      - 42
+      - 45
+      - 44
+      - 42
+    marks:
+    - line: 0
+      at: 3
+      label: Highest high
+      color: o
+  alt: A line of the highs of six days with the highest marked in orange.
+  formula: 0
+  numbers: "\\frac{5 - 2}{5} \\cdot 100 = 60"
+  chart: 'Aroon Up and Aroon Down of Gold were both at 0 in January 2021 and both at 100 at the end of 2025:'
+
+commodity-channel-index:
+  lead: 'Take a share over 14 days. The Commodity Channel Index compares the typical price, the average of high, low and close, with its 5-day average, in units of the average distance from that average:'
+  paths:
+    lines:
+    - label: Typical price
+      label_short: Typical
+      color: a
+      values:
+      - 49.0
+      - 48.0
+      - 48.3
+      - 50.0
+      - 48.7
+      - 49.7
+      - 51.3
+      - 52.7
+      - 54.7
+      - 56.3
+    - label: 5-day average
+      label_short: Average
+      color: o
+      values:
+      - 47.5
+      - 47.5
+      - 47.7
+      - 48.5
+      - 48.8
+      - 48.9
+      - 49.6
+      - 50.5
+      - 51.4
+      - 52.9
+  alt: Two lines over 10 days, the typical price in blue and its 5-day average in orange, moving around each other.
+  chart: 'The CCI of crude oil peaked at 288 in March 2022 and fell to -264 in March 2023, and it ended 2025 at 38.2:'
+
+relative-vigor-index:
+  lead: 'Take a share over 16 days. The Relative Vigor Index compares how far each day closes from its open with the day''s full range, averaged over 4 days. Its signal line smooths the index with weights of 1, 2, 2 and 1:'
+  columns:
+    title: 'Close minus open each day: up (blue), down (orange)'
+    values:
+    - -3
+    - -1
+    - -2
+    - -3
+    - -2
+    - -1
+    - 3
+    - 0
+    marked:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    title_short: Close minus open each day
+  alt: Eight columns of close minus open, up days above zero and down days below.
+  chart: 'The Relative Vigor Index of the Hang Seng peaked at 0.56 in September 2024 and bottomed at -0.45 in December 2023:'
+
+force-index:
+  lead: 'Take a day on which a share closes at 104, up from 101, on 15 thousand shares. Its raw Force Index is the change in price times the volume, and the bars show that value for each day:'
+  columns:
+    title: 'Raw force of each day: up (blue), down (orange)'
+    values:
+    - 12
+    - 45
+    - -9
+    - -22
+    - 14
+    - 32
+    - -13
+    marked:
+    - 2
+    - 3
+    - 6
+    title_short: Raw force of each day
+  alt: Seven columns of raw force; the example day is the second, at 45, the largest column.
+  formula: 0
+  numbers: "(104 - 101) \\cdot 15 = 45"
+  chart: 'The Force Index of TLT peaked at 56.4 million in December 2023 and reached -47.9 million in April 2025:'
+
+cumulative-force-index:
+  chart: 'The Cumulative Force Index of TLT peaked in December 2021 and bottomed in October 2023 at -1,345 million, and it ended 2025 at -977.5 million:'
+
+ultimate-oscillator:
+  chart: 'The Ultimate Oscillator of the DAX bottomed at 23.3 in June 2022 and peaked at 82.2 in December 2024:'
+
+detrended-price-oscillator:
+  lead: 'Take a share over 12 days. The Detrended Price Oscillator compares the close 4 days back with the 6-day average of the closes up to today. The gap between the two lines is the oscillator:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 56
+      - 56
+      - 59
+      - 60
+      - 61
+      - 58
+      - 59
+      - 56
+      - 54
+      - 51
+      - 51
+      - 53
+    - label: 6-day average
+      label_short: Average
+      color: o
+      values:
+      - 52.33
+      - 53.17
+      - 54.83
+      - 56.5
+      - 57.83
+      - 58.33
+      - 58.83
+      - 58.83
+      - 58.0
+      - 56.5
+      - 54.83
+      - 54.0
+    marks:
+    - line: 0
+      at: 3
+      label: Close 4 days back
+      color: a
+  alt: 'Two lines over 12 days: the closes in blue and their 6-day average in orange.'
+  numbers: 60 - 58.83 = 1.17
+  chart: 'The Detrended Price Oscillator of natural gas peaked at 1.68 in February 2022 and fell to -0.94 in December 2022:'
+
+average-directional-index-adx:
+  lead: 'Take a share over 24 days. The Average Directional Index compares the up moves of the highs with the down moves of the lows over 5 days, and measures how strong the trend is from the gap between the two:'
+  paths:
+    lines:
+    - label: Up moves (+DI)
+      label_short: Up
+      color: a
+      values:
+      - 14.7
+      - 15.8
+      - 13.0
+      - 11.7
+      - 8.9
+      - 7.2
+      - 10.6
+      - 9.0
+      - 7.5
+      - 5.9
+      - 4.9
+      - 15.6
+      - 12.1
+      - 10.0
+    - label: Down moves (-DI)
+      label_short: Down
+      color: o
+      values:
+      - 2.9
+      - 2.3
+      - 6.4
+      - 5.7
+      - 14.0
+      - 11.3
+      - 9.1
+      - 12.8
+      - 16.1
+      - 18.0
+      - 20.6
+      - 17.0
+      - 18.8
+      - 21.3
+  alt: 'Two lines over 14 days: the share of up moves in blue and of down moves in orange, crossing each other.'
+  chart: 'The ADX of USD/JPY peaked at 71.7 in May 2022 and fell to 7.9 in September 2025, its lowest point of the period:'
+
+average-directional-movement-index-rating:
+  chart: 'The ADXR of USD/JPY peaked at 67.2 in May 2022 and reached its low of 9.3 in September 2025:'
+
+chande-momentum-oscillator-cmo:
+  lead: 'Take a share whose daily changes in the close are shown below. The Chande Momentum Oscillator sets the sum of the gains over 5 days against the sum of the losses, between -100 and 100:'
+  columns:
+    title: 'Change in the close each day: gains (blue), losses (orange)'
+    values:
+    - -1
+    - -1
+    - 1
+    - -1
+    - 0
+    - -3
+    - -3
+    - -1
+    - -1
+    - 3
+    marked:
+    - 0
+    - 1
+    - 3
+    - 5
+    - 6
+    - 7
+    - 8
+    title_short: Change in the close each day
+  alt: Ten columns of daily change in the close, gains above zero and losses below.
+  chart: 'The Chande Momentum Oscillator of silver fell to -94.0 in May 2022 and rose to 91.4 in May 2024:'
+
+ichimoku-cloud:
+  lead: 'Take a share whose highest high over 3 days is 110 and whose lowest low is 100. The conversion line is the midpoint of those two:'
+  rows:
+  - parts:
+    - size: 5
+      color: o
+    - size: 5
+      color: a
+  alt: One bar from 100 to 110, split at its midpoint of 105.
+  formula: 0
+  numbers: "\\frac{110 + 100}{2} = 105"
+  chart: 'Both lines of the Nikkei bottomed in March 2022 and peaked in late 2025, the conversion line at 50,855 in November 2025:'
+  above:
+  - at: 5
+    label: Conversion line
+    value: '105'
+  below:
+  - at: 0
+    label: Lowest low
+    value: '100'
+  - at: 10
+    label: Highest high
+    value: '110'
+
+stochastic-oscillator:
+  lead: 'Take a share whose range over the last 5 days runs from a lowest low of 54 to a highest high of 61 and that closes at 56. Stochastic %K is where the close sits in that range, from 0 at the bottom to 100 at the top:'
+  rows:
+  - parts:
+    - size: 2
+      color: o
+    - size: 5
+      color: a
+  alt: 'One bar from 54 to 61, split at the close of 56: the part below the close in orange, the part above it in blue.'
+  formula: 0
+  numbers: "\\frac{100 \\cdot (56 - 54)}{61 - 54} = 28.6"
+  chart: 'The Stochastic %K of GBP/USD fell to 0.1 in October 2023 and reached 100.0 in May 2025, the two ends of its scale:'
+  above:
+  - at: 2
+    label: Close
+    value: '56'
+  below:
+  - at: 0
+    label: Lowest low
+    value: '54'
+  - at: 7
+    label: Highest high
+    value: '61'
+
+stochastic-rsi:
+  chart: 'The Stochastic RSI of GBP/USD reached 0 in January 2021 and 100 in December 2025, and %K ended 2025 at 0.0:'
+
+moving-average-convergence-divergence-macd:
+  lead: 'Take a share over 24 days. The MACD is the gap between a fast and a slow exponential average of the price, here 3 and 6 days. Its signal line is a 3-day exponential average of the MACD line:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 62
+      - 61
+      - 62
+      - 61
+      - 60
+      - 58
+      - 60
+      - 59
+      - 58
+      - 61
+      - 64
+      - 67
+      - 66
+      - 68
+      - 67
+      - 64
+      - 62
+      - 63
+    - label: Fast average, 3 days
+      label_short: Fast
+      color: o
+      values:
+      - 60.0
+      - 60.5
+      - 61.2
+      - 61.1
+      - 60.6
+      - 59.3
+      - 59.6
+      - 59.3
+      - 58.7
+      - 59.8
+      - 61.9
+      - 64.5
+      - 65.2
+      - 66.6
+      - 66.8
+      - 65.4
+      - 63.7
+      - 63.4
+    - label: Slow average, 6 days
+      label_short: Slow
+      color: a
+      dashed: true
+      values:
+      - 58.0
+      - 58.9
+      - 59.8
+      - 60.1
+      - 60.1
+      - 59.5
+      - 59.6
+      - 59.5
+      - 59.0
+      - 59.6
+      - 60.9
+      - 62.6
+      - 63.6
+      - 64.8
+      - 65.5
+      - 65.0
+      - 64.2
+      - 63.8
+  alt: 'Three lines over 18 days: the close in blue, a fast average in orange and a slower dashed average, with the gap between the averages being the MACD.'
+  chart: 'The MACD line of Microsoft peaked at 18.5 in May 2025 and fell to -10.1 in November 2025, ending the year at -1.8:'
+
+percentage-price-oscillator:
+  lead: 'Take a share over 24 days. The Percentage Price Oscillator is the gap between a fast and a slow exponential average, divided by the slow one, so it can be compared between prices of different sizes:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 62
+      - 61
+      - 62
+      - 61
+      - 60
+      - 58
+      - 60
+      - 59
+      - 58
+      - 61
+      - 64
+      - 67
+      - 66
+      - 68
+      - 67
+      - 64
+      - 62
+      - 63
+    - label: Fast average, 3 days
+      label_short: Fast
+      color: o
+      values:
+      - 60.0
+      - 60.5
+      - 61.2
+      - 61.1
+      - 60.6
+      - 59.3
+      - 59.6
+      - 59.3
+      - 58.7
+      - 59.8
+      - 61.9
+      - 64.5
+      - 65.2
+      - 66.6
+      - 66.8
+      - 65.4
+      - 63.7
+      - 63.4
+    - label: Slow average, 6 days
+      label_short: Slow
+      color: a
+      dashed: true
+      values:
+      - 58.0
+      - 58.9
+      - 59.8
+      - 60.1
+      - 60.1
+      - 59.5
+      - 59.6
+      - 59.5
+      - 59.0
+      - 59.6
+      - 60.9
+      - 62.6
+      - 63.6
+      - 64.8
+      - 65.5
+      - 65.0
+      - 64.2
+      - 63.8
+  alt: 'Three lines over 18 days: the close in blue, a fast average in orange and a slower dashed average, with the gap between the averages being the PPO.'
+  chart: 'The Percentage Price Oscillator of Microsoft peaked at 0.04 in May 2025 and bottomed at -0.02 in April 2025:'
+
+relative-strength-index-rsi:
+  lead: 'Take a share whose daily changes over the last five days are shown below. Averaged over those five days, its gains come to 1.2 a day and its losses to 0.6, so the RS is 2:'
+  columns:
+    title: 'Daily change of the price: gains (blue), losses (orange)'
+    values:
+    - 2
+    - -1
+    - 3
+    - -2
+    - 1
+    marked:
+    - 1
+    - 3
+    title_short: Daily change of the price
+  alt: 'Five columns of daily change: gains of 2, 3 and 1 above zero, losses of 1 and 2 below.'
+  numbers: 100 - \frac{100}{1 + \frac{[a:1.2]}{[o:0.6]}} = 66.7
+  chart: 'The RSI of Bitcoin peaked at 89.4 in January 2021 and fell to 19.0 in August 2023, its lowest point of the period:'
+
+connorsrsi:
+  chart: 'ConnorsRSI of Bitcoin bottomed at 0.9 in June 2022 and reached 99.1 in November 2024:'
+
+laguerre-rsi:
+  chart: 'The Laguerre RSI of Bitcoin fell to 0 in January 2021 and reached 100 in November 2025, and it ended 2025 at 36.1:'
+
+dynamic-momentum-index:
+  chart: 'The Dynamic Momentum Index of Bitcoin hit 100 in April 2025 and 0 in June 2022, and it ended 2025 at 54.3:'
+
+intraday-momentum-index:
+  lead: 'Take a share whose moves from open to close over the last five days are shown below. The gains add up to 4 and the losses to 6:'
+  columns:
+    title: 'Move from open to close each day: gains (blue), losses (orange)'
+    values:
+    - 2
+    - -3
+    - 2
+    - -3
+    - 0
+    marked:
+    - 1
+    - 3
+    title_short: Move from open to close each day
+  alt: 'Five columns of open-to-close moves: gains of 2 and 2 above zero, losses of 3 and 3 below, and an unchanged day.'
+  numbers: "\\frac{100 \\cdot [a:4]}{[a:4] + [o:6]} = 40.0"
+  chart: 'The Intraday Momentum Index of Bitcoin reached 99.5 in January 2023 and fell to 6.7 in August 2023:'
+
+relative-momentum-index:
+  chart: 'The Relative Momentum Index of Bitcoin reached 98.9 in January 2021 and fell to 5.6 in May 2022:'
+
+balance-of-power-bop:
+  lead: 'Take a share that opens at 100, reaches 108 and 96, and closes at 104. The gain from open to close is 4 of the 12 points between its high and low, so the balance of power is 0.33:'
+  rows:
+  - parts:
+    - size: 4
+      color: a
+    - size: 4
+      color: o
+    - size: 4
+      color: a
+  alt: One bar from 96 to 108 with the move from the open at 100 to the close at 104 in orange.
+  formula: 0
+  numbers: "\\frac{104 - 100}{108 - 96} = 0.33"
+  chart: 'The Balance of Power of the FTSE 100 hit 1 in September 2025 and -1 in May 2023, and it ended 2025 at -0.3:'
+  above:
+  - at: 4
+    label: Open
+    value: '100'
+  - at: 8
+    label: Close
+    value: '104'
+  below:
+  - at: 0
+    label: Low
+    value: '96'
+  - at: 12
+    label: High
+    value: '108'
+
+awesome-oscillator-ao:
+  lead: 'Take a share over 20 days. The Awesome Oscillator is the gap between a 3-day and a 6-day average of the midpoint of each day''s range:'
+  paths:
+    lines:
+    - label: Midpoint of the range
+      label_short: Midpoint
+      color: a
+      values:
+      - 48.0
+      - 48.0
+      - 49.5
+      - 51.0
+      - 50.0
+      - 48.5
+      - 46.5
+      - 45.5
+      - 44.0
+      - 42.0
+      - 41.0
+      - 42.0
+      - 45.5
+      - 46.0
+      - 45.0
+    - label: 3-day average
+      label_short: 3-day
+      color: o
+      values:
+      - 47.17
+      - 47.83
+      - 48.5
+      - 49.5
+      - 50.17
+      - 49.83
+      - 48.33
+      - 46.83
+      - 45.33
+      - 43.83
+      - 42.33
+      - 41.67
+      - 42.83
+      - 44.5
+      - 45.5
+    - label: 6-day average
+      label_short: 6-day
+      color: a
+      dashed: true
+      values:
+      - 47.5
+      - 47.33
+      - 47.58
+      - 48.33
+      - 49.0
+      - 49.17
+      - 48.92
+      - 48.5
+      - 47.58
+      - 46.08
+      - 44.58
+      - 43.5
+      - 43.33
+      - 43.42
+      - 43.58
+  alt: 'Three lines over 15 days: the midpoint of the range in blue, a 3-day average in orange and a dashed 6-day average.'
+  chart: 'The Awesome Oscillator of Solana peaked at 84.4 in September 2021 and fell to -53.1 in January 2022, ending 2025 at -5.6:'
+
+accelerator-oscillator:
+  chart: 'The Accelerator Oscillator of Solana bottomed at -18.6 in September 2021 and peaked at 22.9 in January 2025:'
+
+rate-of-change-roc:
+  lead: 'Take a share that closed at 53 three days ago and at 50 today. The Rate of Change is the change as a share of the earlier close:'
+  rows:
+  - title: 'Close 3 days ago: 53'
+    parts:
+    - size: 53
+      value: '53'
+  - title: 'Close today: 50'
+    parts:
+    - size: 50
+      value: '50'
+      color: o
+  alt: 'Two bars on one scale: 53 three days ago and 50 today, the second shorter.'
+  numbers: "\\frac{50}{53} - 1 = -0.06"
+  chart: 'Gold''s rate of change reached 0.13 in October 2025 and fell to -0.08 in November 2025:'
+
+momentum:
+  lead: 'Take a share that closed at 53 three days ago and at 50 today. The Momentum is the change in price over those days, in the same currency as the price:'
+  rows:
+  - title: 'Close 3 days ago: 53'
+    parts:
+    - size: 53
+      value: '53'
+  - title: 'Close today: 50, which is 3 below 53'
+    parts:
+    - size: 50
+      value: '50'
+      color: o
+  alt: 'Two bars on one scale: 53 three days ago and 50 today, the second 3 shorter.'
+  numbers: "[a:50] - 53 = -3"
+  chart: 'The momentum of gold reached 445.8 in April 2025 and fell to -345.4 in November 2025, ending 2025 at -46.2:'
+
+know-sure-thing-kst:
+  chart: 'The KST of the S&P 500 bottomed at -0.94 in May 2022 and peaked at 0.87 in August 2022:'
+
+elder-ray-index:
+  lead: 'Take a share that trades between 100 and 105 on one day, while the 13-day average of its close is 102. Bull Power is how far the high reaches above that average, and Bear Power how far the low falls below it:'
+  rows:
+  - parts:
+    - size: 2
+      color: o
+    - size: 3
+      color: a
+  alt: 'One bar from the low of 100 to the high of 105, split at the average of 102: 2 points below it in orange and 3 points above it in blue.'
+  formula: 0
+  numbers: 105 - 102 = 3
+  chart: 'The Bear Power of copper fell to -1.1 in July 2025, and its Bull Power peaked at 0.79 that same month:'
+  above:
+  - at: 2
+    label: Average
+    value: '102'
+  below:
+  - at: 0
+    label: Low
+    value: '100'
+  - at: 5
+    label: High
+    value: '105'
+
+vortex-indicator:
+  chart: 'VI- of AUD/USD peaked at 1.69 in January 2025, above the 1.47 that VI+ reached in April 2025:'
+
+choppiness-index:
+  chart: 'The Choppiness Index of EUR/USD peaked at 79.1 in August 2022, its most choppy reading, and fell to 24.7 in October 2024:'
+
+relative-strength:
+  lead: 'Take five stocks, each ranked from 1 to 99 against the others by its weighted 12-month return. Stocks at 80 and above count as leaders:'
+  columns:
+    title: Relative strength rating of each stock
+    values:
+    - 35
+    - 62
+    - 81
+    - 94
+    - 12
+    below:
+    - at: 0.5
+      label: Stock A
+    - at: 1.5
+      label: Stock B
+    - at: 2.5
+      label: Stock C
+    - at: 3.5
+      label: Stock D
+    - at: 4.5
+      label: Stock E
+    level:
+      at: 80
+      label: 80 and above
+  alt: Five columns for stocks A to E with ratings of 35, 62, 81, 94 and 12, and a dashed level at 80.
+  chart: 'On the last day of 2025 Alphabet''s rating of 99 was the highest of the five and Microsoft''s 1 the lowest, with 80 as the cut-off for leaders:'

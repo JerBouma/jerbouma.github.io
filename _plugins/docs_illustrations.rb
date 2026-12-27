@@ -246,28 +246,46 @@ module DocsIllustrations
     y + pen.size + 8
   end
 
-  # Observations as dots, with an optional line through them (from [x, y] to [x, y]) and the
-  # dots in marked highlighted; across and up name the axes
+  # Observations as dots, with the dots in marked highlighted; across and up name the axes. line is
+  # one straight line from [x, y] to [x, y]; lines draws several, each with its points ("at"), so a
+  # curve too, and a label
   def points(pen, spec)
     c = spec["points"]
     dots = c["dots"]
     ends = Array(c["line"])
-    xs, ys = (dots + ends).transpose
-    top = 30
+    lines = Array(c["lines"])
+    lines += [{ "at" => ends, "color" => c["line_color"], "label" => c["line_label"], "label_short" => c["line_label_short"] }] if ends.any?
+    xs, ys = (dots + lines.flat_map { |l| l["at"] }).transpose
+    named = lines.select { |l| l["label"] }
+    # one line is named beside the axis title; several get a row of their own
+    top = named.size > 1 ? 30 + pen.size + 8 : 30
     height = pen.big? ? 210 : 170
     px = ->(v) { 8 + (v - xs.min) * (pen.w - 16) / (xs.max - xs.min).to_f }
     py = ->(v) { top + 8 + (ys.max - v) * (height - 16) / (ys.max - ys.min).to_f }
     pen.text(0, 14, pen.pick(c, "up"), :bold => true)
     pen.line(0, top + height, pen.w, top + height, "l")
-    pen.out << %(<polyline points="#{ends.map { |x, y| "#{px.(x).round(1)},#{py.(y).round(1)}" }.join(' ')}" class="p-#{c['line_color'] || 'o'}"/>) if ends.any?
     if c["gaps"] && ends.size == 2 # the distance of every dot to the line
       (x1, y1), (x2, y2) = ends
       dots.each { |x, y| pen.line(px.(x), py.(y), px.(x), py.(y1 + (y2 - y1) * (x - x1) / (x2 - x1).to_f), "d") }
     end
+    radius = (pen.big? ? 6 : 5) - (dots.size > 60 ? 2 : 0) - (dots.size > 200 ? 1 : 0)
     dots.each_with_index do |(x, y), i|
-      pen.out << %(<circle cx="#{px.(x).round(1)}" cy="#{py.(y).round(1)}" r="#{pen.big? ? 6 : 5}" class="#{Array(c['marked']).include?(i) ? 'o-t' : 'a-t'}"/>)
+      pen.out << %(<circle cx="#{px.(x).round(1)}" cy="#{py.(y).round(1)}" r="#{radius}" class="#{Array(c['marked']).include?(i) ? 'o-t' : 'a-t'}"/>)
     end
-    pen.text(pen.w, 14, pen.pick(c, "line_label"), :cls => "#{c['line_color'] || 'o'}-t", :anchor => "end", :bold => true)
+    lines.each do |l|
+      at = l["at"].map { |x, y| "#{px.(x).round(1)},#{py.(y).round(1)}" }.join(" ")
+      pen.out << %(<polyline points="#{at}" class="p-#{l['color'] || 'o'}#{' p-dash' if l['dashed']}"/>)
+    end
+    x = 0
+    named.each do |l|
+      label = pen.pick(l, "label")
+      if named.size == 1
+        pen.text(pen.w, 14, label, :cls => "#{l['color'] || 'o'}-t", :anchor => "end", :bold => true)
+      else
+        pen.text(x, 14 + pen.size + 8, label, :cls => "#{l['color'] || 'o'}-t", :bold => true)
+        x += pen.width_of(label) + 24
+      end
+    end
     pen.text(pen.w, top + height + pen.size + 6, pen.pick(c, "across"), :cls => "m", :anchor => "end")
     top + height + pen.size + 12
   end
