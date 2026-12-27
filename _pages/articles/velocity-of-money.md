@@ -4,8 +4,8 @@ seo_title: "Velocity of Money Tested: US, UK and 21 Countries, 1844 to 2025"
 date: 2035-10-02 15:00:00 +0200
 last_modified_at: 2035-10-02
 permalink: /articles/velocity-of-money
-excerpt: "From 1960 to 1991 a dollar of US money was spent about 1.7 times a year on what the economy produced. By 2021 it was 1.1. The velocity of money moved with interest rates, and in 20 of 21 countries it fell over six decades."
-description: "The velocity of money tested on US data from 1959 to 2024, Britain since 1844 and 21 countries: steady at about 1.7 for three decades, then down to 1.1, moving with interest rates."
+excerpt: "For three decades a dollar of US money was spent about 1.7 times a year. Then the pace rose and fell with interest rates, and in almost every country with a long record, money is now spent more slowly than in the 1960s."
+description: "The velocity of money tested on US data since 1959, Britain since 1844 and 21 countries: steady for three decades in the United States, then moving with interest rates, and falling almost everywhere."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The quantity theory says prices follow money as long as people spend it at a steady pace. I checked how steady that pace has been in the United States, in Britain since 1844 and in 21 other countries."
 key_points:
-  - "From 1960 to 1991 US money turned over between 1.6 and 1.8 times a year. It rose to 2.1 in 1997 and fell to 1.1 in 2021."
-  - "Velocity moved with the three-month interest rate: from 2008 to 2019, with rates near zero for most of it, money grew 5.8% a year and spending only 3.5%."
-  - "In 20 of 21 countries with an unbroken record since 1965, money turned over more slowly at the end, in the typical one at well under half the pace."
+  - "For three decades, from 1960 to 1991, a dollar of US money was spent about 1.7 times a year. In 2021 it was spent only 1.1 times."
+  - "The pace moved with interest rates. After 2008, with rates near zero, money grew much faster than spending."
+  - "In 20 of 21 countries with a long record, money was spent more slowly at the end than in the late 1960s."
 cover:
   image: /assets/images/articles/velocity-of-money/cover.jpg
   alt: "Painting of a crowded covered market hall with arches and a stone pillar, where a bearded man in a white turban and robe walks past seated traders, a veiled woman in green holds out her hand and a woman sits on the ground selling embroidery next to a basket of oranges."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1960 to 1991 the average dollar of US money was spent about 1.7 times a year on what the economy produced, never less than 1.6 times and never more than 1.8. In 2021 it was spent 1.1 times.
+From 1960 to 1991 the average dollar of US money was spent about 1.7 times a year on what the economy produced. In 2021 it was spent only 1.1 times.
 
-That number is the velocity of money, and the quantity theory needs it to be steady: only then does more money mean more spending and, beyond what the economy can produce, higher prices. In the United States it held steady for three decades, then rose to 2.1 and fell to 1.1, mostly together with interest rates. In Britain it never settled for long in 170 years, and in almost every country with a long record it fell. None of this overturns the quantity theory: where money grows very fast, prices follow it, as the [test of the quantity theory in 110 countries](/articles/quantity-theory-of-money-test) found. It shows why the link is loose where money grows slowly. I use the Global Macro Database for US money and spending from 1959 to 2024, the OECD's US three-month interest rate, the Bank of England's millennium dataset for Britain from 1844 to 2016 and the same database for 21 countries.
+That number is the velocity of money. The quantity theory needs it to be steady: only then does more money mean more spending and, beyond what the economy can produce, higher prices. In the United States it was steady for three decades and then moved a lot, mostly together with interest rates. In Britain it never settled for long, and in almost every country with a long record it fell. None of this overturns the quantity theory: where money grows very fast, prices follow it, as the [test of the quantity theory in 110 countries](/articles/quantity-theory-of-money-test) found. It does show why the link is loose where money grows slowly. I use the Global Macro Database for US money and spending from 1959 to 2024, the OECD's US three-month interest rate, the Bank of England's millennium dataset for Britain from 1844 to 2016 and the same database for 21 countries.
 
-## For Three Decades, US Money Turned Over 1.7 Times a Year
+## For Three Decades, US Money Was Spent at a Steady Pace
 
-Irving Fisher wrote the idea down as an equation in 1911: the money in an economy times the number of times it is spent in a year equals everything bought times its prices.[^fisher] The number of times money is spent is its velocity. It is measured as nominal GDP, the value of the year's output at its own prices, divided by the money stock. Milton Friedman argued in 1956 that people's demand for money is a stable function of their income and of interest rates, which would make velocity predictable and money growth a guide to spending.
+Irving Fisher wrote the idea down as an equation in 1911: the money in an economy times the number of times it is spent in a year equals everything bought times its prices.[^fisher] That number of times is the velocity. It is measured as nominal GDP, the value of the year's output at its own prices, divided by the money stock. Milton Friedman argued in 1956 that people's demand for money depends in a stable way on their income and on interest rates, which would make velocity predictable.
 
 For the United States I use M2, which counts cash, checking and savings deposits and retail money market funds. For three decades it behaved as Friedman said:
 
@@ -59,13 +59,13 @@ velocity = (gdp["United States"] / money["United States"]).loc[1959:2024]
 {% endcapture %}
 {% include ft-chart.html id="vom-us" src="/assets/data/article-charts.json" label="Velocity of money in the United States, 1959 to 2024" code=code_us mcp="What was the velocity of the US M2 money supply, nominal GDP over M2, each year from 1959 to 2025 according to the Global Macro Database, given that the database dates each December level of M2 to the year after?" %}
 
-**Between 1960 and 1991 velocity stayed between 1.6 and 1.8.** That steadiness is what made the money supply look like a lever for inflation. In October 1979, with inflation in double digits, the Federal Reserve under Paul Volcker began to target the growth of money, and inflation came down in the years that followed.
+**Between 1960 and 1991 a dollar of M2 was spent about 1.7 times a year, year after year.** That steadiness is what made the money supply look like a lever for inflation. In October 1979, with inflation in double digits, the Federal Reserve under Paul Volcker began to target the growth of money, and inflation came down in the years that followed.
 
-Then velocity broke out of its range. It rose to 2.1 in 1997, fell back after 2000 and dropped further after the financial crisis of 2008, to 1.4 by 2019. In 2020, while the pandemic shut down much of the economy, it fell to 1.1. The Fed had stopped setting growth ranges for money in 2000, once the legal requirement for them had expired.[^mpr]
+Then velocity broke out. It rose to about 2.1 in the late 1990s, sank after the financial crisis of 2008 and fell to 1.1 in 2020, when the pandemic shut down much of the economy. By then the Fed had long stopped setting growth ranges for money: it dropped them in 2000, once the legal requirement had expired.[^mpr]
 
 ## Velocity Moved With Interest Rates
 
-Holding money has a cost: the interest you could have earned on a bond or a bill instead. When rates are high, people and firms keep less of it idle and spend each dollar faster. Velocity and the three-month interest rate rose and fell together:
+Holding money has a cost: the interest you could have earned on a bond or a bill instead. When rates are high, people and firms keep less of it idle and spend each dollar faster. So velocity should rise and fall with the three-month interest rate:
 
 {% capture code_rate %}
 ```python
@@ -96,13 +96,13 @@ after = changes.loc[1991:].corr().iloc[0, 1]
 {% endcapture %}
 {% include ft-chart.html id="vom-rate" src="/assets/data/article-charts.json" label="Velocity of money and the three-month interest rate in the United States, 1964 to 2024" code=code_rate mcp="What was the velocity of the US M2 money supply each year from 1964 to 2025, and the US short-term interest rate over the same years? How closely did their yearly changes move together?" %}
 
-**From one year to the next, velocity and the three-month rate moved in the same direction far more often than chance would explain.** A correlation measures how closely two series move together, from 1 when they move exactly together to 0 when they are unrelated. For the yearly changes of velocity and the rate it was 0.63 over six decades, higher before 1991 than after.
+**From one year to the next, velocity and the three-month rate mostly moved in the same direction, far too often to be chance.**
 
-Velocity reached 1.8 in 1981, when the three-month rate averaged 16%. It fell every year from 2009 to 2015, when the rate was close to zero. When the Fed raised rates in 2022 and 2023, velocity rose by about a quarter in three years. The level did not come back, though: after 2008 velocity sat lower at the same interest rate than it had before. Interest rates explain much of the movement from year to year. They do not explain why the level drifted down.
+Velocity was high in 1981, when the three-month rate averaged 16%, and it fell every year from 2009 to 2015, when the rate was close to zero. When the Fed raised rates in 2022 and 2023, velocity rose by about a quarter in three years. The level did not come back, though: after 2008 velocity sat lower at the same interest rate than it had before. Interest rates explain much of the movement from year to year, but not why the level drifted down.
 
 ## When Velocity Fell, More Money Did Not Mean More Spending
 
-Because spending is money times velocity, the growth of nominal GDP splits into two parts: the growth of money and the change in its velocity. For three decades the second part was close to zero. After that it did much of the work:
+Because spending is money times velocity, the growth of spending is about the growth of money plus the change in velocity. For three decades velocity hardly changed, so money and spending grew at almost the same pace. After that the two came apart:
 
 {% capture code_decomp %}
 ```python
@@ -131,13 +131,13 @@ growth = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="vom-decomp" src="/assets/data/article-charts.json" label="Growth of money, spending and velocity in the United States, 1960 to 2024" code=code_decomp mcp="What was the average yearly growth of the US M2 money supply and of US nominal GDP in each decade from 1960 to 2024, from the Global Macro Database, and how much did the velocity of M2 change in each?" %}
 
-**From 2008 to 2019 money grew by 5.8% a year and spending by only 3.5%: the gap went into a falling velocity.** In the 1960s, 1970s and 1980s money and spending grew at almost the same pace, which is the world the quantity theory describes. In the decade after the financial crisis the Fed bought bonds on a large scale and rates were near zero for most of it, and the extra money stayed in deposits instead of being spent.
+**From 2008 to 2019 money grew by almost 6% a year and spending by only 3.5%, because velocity fell.** In the decade after the financial crisis the Fed bought bonds on a large scale and rates were near zero for most of it, and the extra money stayed in deposits instead of being spent.
 
-The pandemic years show the same split in a few years. In 2020 and 2021 M2 grew by about 40%, far more than spending. From 2021 to 2024 money hardly grew at all, while nominal GDP rose by almost a quarter. Much of the money created in 2020 was spent later, as velocity recovered, and that later spending came together with the highest inflation in four decades.
+The pandemic did the same in a much shorter time, and then reversed it. In 2020 and 2021 money grew far faster than spending. From 2021 to 2024 money hardly grew at all, while spending rose by almost a quarter. Much of the money created in 2020 was spent later, and that later spending came together with the highest inflation in four decades.
 
-## Over 170 Years in Britain, Velocity Never Settled
+## In Britain, Velocity Never Settled for Long
 
-A check on another market and a much longer stretch: the Bank of England's millennium dataset gives Britain's broad money and nominal GDP from 1844 to 2016. Velocity there stayed close to 2.3 for four decades before the First World War, but it did not stay put after that:
+Britain gives a much longer record: the Bank of England's millennium dataset has its broad money and nominal GDP from 1844 to 2016. Velocity there was steady for four decades before the First World War, but not after it:
 
 {% capture code_uk %}
 ```python
@@ -175,13 +175,13 @@ changes = pd.Series(changes).sort_values()
 {% endcapture %}
 {% include ft-chart.html id="vom-uk" src="/assets/data/article-charts.json" label="Velocity of money in Britain since 1844 and in 21 countries since 1965" code=code_uk mcp="What were the broad money, the nominal GDP and Bank Rate of the United Kingdom each year from 1844 to 2016, from the Bank of England's millennium of macroeconomic data? And what was the velocity of M2 of Canada, Australia, Germany, Italy and South Africa each year from 1965 to 2025?" %}
 
-**In Britain velocity fell to 1.3 by 1946, rose back to 2.4 by 1980 and fell to 1.0 by 2016.** After the two world wars and the cheap money of the 1930s and 1940s, when Bank Rate sat at 2% for most of two decades, it reached its low. It climbed back as inflation and interest rates rose, until Bank Rate averaged 16% in 1980, its highest in the dataset. Within each of these eras velocity and Bank Rate moved together, as in the United States, but over the whole span the level kept shifting.
+**In Britain velocity fell by almost half by 1946, climbed back by 1980 and then fell again, to about 1 by 2016.** The low came after two world wars and the cheap money of the 1930s and 1940s, when Bank Rate sat at 2% for most of two decades. Velocity climbed back as inflation and interest rates rose, until Bank Rate averaged 16% in 1980. Within each of these eras it moved with Bank Rate, as in the United States, but over the whole span its level kept shifting.
 
-Across 21 countries with an unbroken M2 record from 1965, velocity mostly fell. In 20 of them money turned over more slowly at the end, and in the typical country at well under half the pace of the late 1960s. Ireland is the only exception. My reading is that as countries got richer and their banks grew, people kept more of their savings in deposits that count as money, but the data shows the fall, not its cause.
+In other countries velocity mostly fell. Of the 21 countries with an unbroken M2 record since 1965, 20 spent their money more slowly at the end than in the late 1960s, the typical one at well under half the pace. Ireland is the only exception. My reading is that as countries got richer and their banks grew, people kept more of their savings in deposits that count as money, but the data shows the fall, not its cause.
 
 ## Where Velocity Misleads
 
-The first trap is the definition of money. From May 2020 the Federal Reserve counted savings deposits in M1, the narrow measure of cash and checking deposits.[^h6] M1 more than tripled on paper, and its velocity fell from more than 5 to below 2:
+The first trap is the definition of money. From May 2020 the Federal Reserve counted savings deposits in M1, the narrow measure of cash and checking deposits.[^h6] M1 more than tripled on paper, and its velocity collapsed:
 
 {% capture code_m1 %}
 ```python
@@ -205,17 +205,17 @@ velocity = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="vom-m1" src="/assets/data/article-charts.json" label="Velocity of M1 and M2 in the United States, 1959 to 2024" code=code_m1 mcp="What was the velocity of the US M1 and M2 money supply, nominal GDP over each, every year from 1959 to 2025, from the Global Macro Database?" %}
 
-Spending did not change that month. The same deposits were simply counted in a different measure. Any long series of velocity has breaks like this, and that is why the 21-country check leaves out every series with a jump of more than 30% in a year. Read a sudden move in velocity as a possible change of definition before reading it as a change in behaviour.
+Spending did not change that month: the same deposits were simply counted in a different measure. Any long series of velocity has breaks like this, which is why the 21-country check leaves out every series with a jump of more than 30% in a year. Before reading a sudden move in velocity as a change in behaviour, check whether the definition of money changed.
 
-The second trap is that velocity is a residual. It is calculated as spending divided by money, so "velocity fell" only restates that money grew faster than spending. It explains nothing on its own. It only becomes useful when it can be predicted from something else, as from interest rates above.
+The second trap is that velocity is calculated as spending divided by money, so "velocity fell" only restates that money grew faster than spending. It explains nothing on its own, and it becomes useful only when something else predicts it, as interest rates do above.
 
-The third is the period chosen. Over the full six decades the level of velocity and the level of the three-month rate are only loosely related, because velocity drifted down after 2008. Measured within the years before 1991 or within the years after, the link is close. A model of velocity fitted to one era would have missed the next.
+The third trap is the period chosen. Within the years before 1991, or within the years after, the level of velocity followed the level of the interest rate closely. Over the full six decades it did not, because velocity drifted down after 2008. A model of velocity fitted to one era would have missed the next.
 
 ## What This Means for a Money-Based Forecast
 
-The textbook claim holds where it is strongest: over long periods, and where money grows far faster than the economy, prices follow money. The velocity it assumes, though, has never been a constant. In the United States it held steady for three decades and then rose to 2.1 and fell to 1.1, in Britain it shifted from one era to the next for 170 years, and in almost every country with a long record it fell.
+The textbook claim holds where it is strongest: over long periods, and where money grows far faster than the economy, prices follow money. The velocity it assumes, though, has never been a constant. In the United States it was steady for three decades and then moved with interest rates, in Britain it shifted from one era to the next, and in almost every country with a long record it fell.
 
-For a forecast that starts from money, that means two things. Money growth tells you about spending only together with a view on velocity, and the three-month rate is the best single guide to its yearly moves: when rates rise sharply, as in 2022, money's own growth understates what happens to spending, and when they sit near zero it overstates it. And before reading anything into a sudden move, check whether the definition of money changed.
+For a forecast that starts from money, that means money growth tells you about spending only together with a view on velocity. The three-month rate is the best single guide to its yearly moves: when rates rise sharply, as in 2022, money growth understates what happens to spending, and when they sit near zero it overstates it.
 
 [^fisher]: [Irving Fisher, The Purchasing Power of Money, Macmillan, 1911 (second edition 1922), Chapter II](https://www.econlib.org/library/YPDBooks/Fisher/fshPPM.html?chapter_num=6#book-reader){:target="_blank"}
 [^mpr]: [Federal Reserve, Monetary Policy Report to the Congress, 20 July 2000, Section 1](https://www.federalreserve.gov/boarddocs/hh/2000/july/ReportSection1.htm){:target="_blank"}
