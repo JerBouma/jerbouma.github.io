@@ -1,1 +1,1 @@
-{"index":"","columns":["Stock Price","Call Gamma Exposure","Put Gamma Exposure","Net Gamma Exposure","Gamma Flip Point"],"rows":[["QQQ",650.99,0.0,0.0,0.0,null],["AAPL",358.54,345.51,0.0,345.51,null]],"total":2}
+{"index":"","columns":["Stock Price","Call Gamma Exposure","Put Gamma Exposure","Net Gamma Exposure","Gamma Flip Point"],"rows":[["QQQ",650.99,2149960000.0,-2088930000.0,61035100.0,650.208],["AAPL",358.54,362448000.0,-184064000.0,178383000.0,352.148]],"total":2}

@@ -948,6 +948,48 @@ get_money_supply:
     format: compact
     subtitle: Millions of national currency
 
+get_money_supply--velocity:
+  tabs:
+  - label: Netherlands
+    chart: bar
+    columns:
+    - Netherlands
+    format: ratio
+    subtitle: Nominal GDP as a multiple of the money supply
+  - label: Germany
+    chart: bar
+    columns:
+    - Germany
+    format: ratio
+    subtitle: Nominal GDP as a multiple of the money supply
+  - label: United States
+    chart: bar
+    columns:
+    - United States
+    format: ratio
+    subtitle: Nominal GDP as a multiple of the money supply
+
+get_money_supply--excess-growth:
+  tabs:
+  - label: Netherlands
+    chart: bar
+    columns:
+    - Netherlands
+    format: percent
+    subtitle: Money growth minus GDP growth, per year
+  - label: Germany
+    chart: bar
+    columns:
+    - Germany
+    format: percent
+    subtitle: Money growth minus GDP growth, per year
+  - label: United States
+    chart: bar
+    columns:
+    - United States
+    format: percent
+    subtitle: Money growth minus GDP growth, per year
+
 get_central_bank_policy_rate:
   chart: bar
   format: percent

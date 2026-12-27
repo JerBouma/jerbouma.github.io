@@ -2788,12 +2788,27 @@ models:
     block: Walter Model
   get_economic_value_added--momentum:
     argument: 'method="momentum"'
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["V", "MA", "ADBE"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.models.get_economic_value_added(method="momentum").xs(
+          "Economic Value Added Momentum", level=1
+      ).loc[:, "2022":]
+      ```
     output: |
-      |    |        2022 |        2023 |        2024 |          2025 |
-      |:---|------------:|------------:|------------:|--------------:|
-      | HD | 1.51588e+10 | 1.23632e+10 | 1.21177e+10 |               |
-      | MA | 8.78617e+09 | 9.83479e+09 | 1.15045e+10 |   1.32979e+10 |
-      | V  | 1.14347e+10 | 1.30384e+10 | 1.54647e+10 |   1.53219e+10 |
+      |      |    2022 |   2023 |   2024 |   2025 |
+      |:-----|--------:|-------:|-------:|-------:|
+      | ADBE | -0.0245 | 0.0013 | 0.0175 | 0.1011 |
+      | MA   | 0.0925 | 0.0473 | 0.0665 | 0.0637 |
+      | V    | 0.1228 | 0.0549 | 0.0743 | -0.004 |
     block: Economic Value Added Momentum
   get_beneish_m_score--five:
     argument: 'method="five"'
@@ -4563,23 +4578,49 @@ ratios:
     block: Asset Liquidity
   get_fixed_asset_age--average-age:
     argument: 'method="average_age"'
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "KO", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2023-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.ratios.get_fixed_asset_age(method="average_age")
+      ```
     output: |
-      |      |   2021 |     2022 |    2023 |    2024 |    2025 |
-      |:-----|-------:|---------:|--------:|--------:|--------:|
-      | AAPL |        |          |  6.1537 |  6.4175 |  6.498  |
-      | KO   |        |   7.3286 |  8.1853 |  8.9023 |  8.6848 |
-      | MSFT |        |          |  4.924  |  3.4289 |  2.7422 |
-      | XOM  |        |  11.1481 | 13.1992 | 11.0735 | 10.4138 |
+      |      |    2023 |    2024 |    2025 |
+      |:-----|--------:|--------:|--------:|
+      | AAPL |  6.1537 |  6.4175 |   6.498 |
+      | KO   |  8.1853 |  8.9023 |  8.6848 |
+      | MSFT |   4.924 |  3.4289 |  2.7422 |
+      | XOM  | 13.1992 | 11.0735 | 10.4138 |
     block: Average Age of Fixed Assets
   get_fixed_asset_age--useful-life:
     argument: 'method="useful_life"'
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "KO", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2023-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.ratios.get_fixed_asset_age(method="useful_life")
+      ```
     output: |
-      |      |   2021 |     2022 |    2023 |    2024 |    2025 |
-      |:-----|-------:|---------:|--------:|--------:|--------:|
-      | AAPL |        |          |  9.9487 | 10.4087 | 10.7581 |
-      | KO   |        |  15.1389 | 16.3732 | 18.4865 | 17.84   |
-      | MSFT |        |          | 12.859  | 10.3636 |  9.4704 |
-      | XOM  |        |  19.6628 | 23.6125 | 23.6287 | 21.9313 |
+      |      |    2023 |    2024 |    2025 |
+      |:-----|--------:|--------:|--------:|
+      | AAPL |  9.9487 | 10.4087 | 10.7581 |
+      | KO   | 16.3732 | 18.4865 |   17.84 |
+      | MSFT |  12.859 | 10.3636 |  9.4704 |
+      | XOM  | 23.6125 | 23.6287 | 21.9313 |
     block: Useful Life of Fixed Assets
   get_fixed_asset_age--remaining-life:
     argument: 'method="remaining_life"'

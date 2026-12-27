@@ -605,14 +605,14 @@ get_dupont_analysis--extended--variant:
     end_date: '2025-12-31'
     method: extended
 get_economic_value_added--momentum--variant:
-  question: What was the economic value added momentum of Visa, Mastercard and Home Depot from 2022 to 2025?
+  question: What was the economic value added momentum of Visa, Mastercard and Adobe from 2022 to 2025?
   indicator: get_economic_value_added
   tool: models
   arguments:
-    tickers: V,MA,HD
-    start_date: '2022-01-01'
+    tickers: V,MA,ADBE
+    start_date: '2021-01-01'
     end_date: '2025-12-31'
-    show_columns: Economic Value Added
+    show_columns: Economic Value Added Momentum
     method: momentum
 get_gordon_growth_model--total-payout--variant:
   question: What is Coca-Cola worth per share in the total payout version of the Gordon growth model, based on its own dividend growth and cost of equity, from 2021 to 2025 and projected to 2030?
