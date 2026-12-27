@@ -73,3 +73,14 @@
   }
 }
 .page__content p.docs-ill-source { margin: 0.8em 0 0; color: var(--text-muted); font-size: 0.85em; }
+
+// "Built up from N steps" under the formula: one quiet line until it is opened
+.page__content details.docs-ill-steps {
+  margin: -0.4em 0 1.4em;
+  border: 0;
+  text-align: left;
+
+  > summary { padding: 6px 0; color: var(--text-muted); font-size: 0.88rem; text-align: center; &:hover { color: var(--accent-color); } }
+  .docs-formula__step { border-top: 1px dashed var(--card-border); }
+  > p { margin: 0.9em 0; font-size: 0.95em; }
+}
