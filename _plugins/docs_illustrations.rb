@@ -3,7 +3,7 @@
 require "cgi"
 
 # The illustrations on the Finance Toolkit metric pages, drawn as inline SVG from
-# _data/docs_illustrations.yml: a price cut into the earnings behind it, a timeline of cash.
+# _data/docs_illustrations/: a price cut into the earnings behind it, a timeline of cash.
 # Every figure is drawn twice, for wide and for narrow screens (_sass/_docs-illustrations.scss
 # shows one of them), so labels stay readable on a phone. Colours: a (blue) and o (orange) are
 # the parts, r (outlined) the result, the same as in the formula under the figure.
@@ -13,8 +13,12 @@ module DocsIllustrations
 
   module_function
 
+  def kind(spec)
+    %w[blocks rows columns paths points].find { |k| spec[k] }
+  end
+
   def figure(spec, name)
-    kind = %w[blocks rows columns paths].find { |k| spec[k] } or raise "docs_illustrations.yml: #{name} has no figure"
+    kind = kind(spec) or raise "docs_illustrations: #{name} has no figure"
     svgs = [[WIDE, "wide"], [NARROW, "narrow"]].map do |width, cls|
       pen = Pen.new(width)
       height = send(kind, pen, spec)
@@ -116,7 +120,7 @@ module DocsIllustrations
           pen.text(x + width + 10, y + height / 2 - 4, label)
           pen.text(x + width + 10, y + height / 2 + pen.size, part["value"], :bold => true)
         else
-          raise "docs_illustrations.yml: \"#{label}\" does not fit its bar at #{pen.w}px"
+          raise "docs_illustrations: \"#{label}\" does not fit its bar at #{pen.w}px"
         end
         x += width
       end
@@ -178,18 +182,25 @@ module DocsIllustrations
     bottom + (c["below"] ? pen.size + 12 : 4)
   end
 
-  # Values over time as one or more lines, with a highlighted fall between two points
+  # Values over time (or a payoff over prices) as one or more lines. fall: a highlighted drop between
+  # two points; levels: dashed lines across; marks: dots on a line with a label; below: the axis
   def paths(pen, spec)
     c = spec["paths"]
-    all = c["lines"].flat_map { |l| l["values"] }
+    levels = Array(c["levels"])
+    all = c["lines"].flat_map { |l| l["values"].compact } + levels.map { |l| l["at"] }
     top = 30
     height = pen.big? ? 190 : 150
     scale = height / (all.max - all.min).to_f
     py = ->(v) { top + (all.max - v) * scale }
     c["lines"].each do |l|
       step = pen.w / (l["values"].size - 1).to_f
-      points = l["values"].each_with_index.map { |v, i| "#{(i * step).round(1)},#{py.(v).round(1)}" }
-      pen.out << %(<polyline points="#{points.join(' ')}" class="p-#{l['color'] || 'a'}"/>)
+      points = l["values"].each_with_index.filter_map { |v, i| "#{(i * step).round(1)},#{py.(v).round(1)}" if v }
+      pen.out << %(<polyline points="#{points.join(' ')}" class="p-#{l['color'] || 'a'}#{' p-dash' if l['dashed']}"/>)
+    end
+    levels.each do |l|
+      y = py.(l["at"])
+      pen.line(0, y, pen.w, y, l["color"] == "m" || l["label"].nil? ? "l" : "d")
+      pen.text(l["left"] ? 0 : pen.w, l["under"] ? y + pen.size + 4 : y - 6, pen.pick(l, "label"), :cls => l["color"] == "m" ? "m" : "o-t", :anchor => l["left"] ? "start" : "end", :bold => l["color"] != "m")
     end
     if (f = c["fall"])
       values = c["lines"].first["values"]
@@ -203,6 +214,16 @@ module DocsIllustrations
       pen.text(x2, py.(values[to]) + pen.size + 10, f["low"], :anchor => "middle", :bold => true)
       pen.text(x2 + 10, (py.(values[from]) + py.(values[to])) / 2 + 4, f["label"], :cls => "o-t", :bold => true)
     end
+    Array(c["marks"]).each do |m|
+      values = c["lines"][m["line"].to_i]["values"]
+      x = m["at"] * pen.w / (values.size - 1).to_f
+      y = py.(values[m["at"]])
+      cls = "#{m['color'] || 'o'}-t"
+      pen.out << %(<circle cx="#{x.round(1)}" cy="#{y.round(1)}" r="5" class="#{cls}"/>)
+      label = pen.pick(m, "label")
+      lx, anchor = pen.place(x, label) if label
+      pen.text(lx, m["under"] ? y + pen.size + 10 : y - 12, label, :cls => cls, :anchor => anchor, :bold => true) if label
+    end
     x = 0
     c["lines"].each do |l|
       next unless l["label"]
@@ -210,6 +231,62 @@ module DocsIllustrations
       pen.text(x, 14, label, :cls => "#{l['color'] || 'a'}-t", :bold => true)
       x += pen.width_of(label) + 24
     end
-    top + height + (c["fall"] ? pen.size + 14 : 6)
+    bottom = top + height + (c["fall"] || Array(c["marks"]).any? { |m| m["under"] } ? pen.size + 14 : 6)
+    axis(pen, c["below"], pen.w / (c["lines"].first["values"].size - 1).to_f, bottom)
+  end
+
+  # Labels under a drawing, at a position on its horizontal axis
+  def axis(pen, marks, step, y)
+    return y unless marks
+    marks.each do |m|
+      label = pen.pick(m, "label")
+      x, anchor = pen.place(m["at"] * step, label)
+      pen.text(x, y + pen.size, label, :cls => "m", :anchor => anchor)
+    end
+    y + pen.size + 8
+  end
+
+  # Observations as dots, with the dots in marked highlighted; across and up name the axes. line is
+  # one straight line from [x, y] to [x, y]; lines draws several, each with its points ("at"), so a
+  # curve too, and a label
+  def points(pen, spec)
+    c = spec["points"]
+    dots = c["dots"]
+    ends = Array(c["line"])
+    lines = Array(c["lines"])
+    lines += [{ "at" => ends, "color" => c["line_color"], "label" => c["line_label"], "label_short" => c["line_label_short"] }] if ends.any?
+    xs, ys = (dots + lines.flat_map { |l| l["at"] }).transpose
+    named = lines.select { |l| l["label"] }
+    # one line is named beside the axis title; several get a row of their own
+    top = named.size > 1 ? 30 + pen.size + 8 : 30
+    height = pen.big? ? 210 : 170
+    px = ->(v) { 8 + (v - xs.min) * (pen.w - 16) / (xs.max - xs.min).to_f }
+    py = ->(v) { top + 8 + (ys.max - v) * (height - 16) / (ys.max - ys.min).to_f }
+    pen.text(0, 14, pen.pick(c, "up"), :bold => true)
+    pen.line(0, top + height, pen.w, top + height, "l")
+    if c["gaps"] && ends.size == 2 # the distance of every dot to the line
+      (x1, y1), (x2, y2) = ends
+      dots.each { |x, y| pen.line(px.(x), py.(y), px.(x), py.(y1 + (y2 - y1) * (x - x1) / (x2 - x1).to_f), "d") }
+    end
+    radius = (pen.big? ? 6 : 5) - (dots.size > 60 ? 2 : 0) - (dots.size > 200 ? 1 : 0)
+    dots.each_with_index do |(x, y), i|
+      pen.out << %(<circle cx="#{px.(x).round(1)}" cy="#{py.(y).round(1)}" r="#{radius}" class="#{Array(c['marked']).include?(i) ? 'o-t' : 'a-t'}"/>)
+    end
+    lines.each do |l|
+      at = l["at"].map { |x, y| "#{px.(x).round(1)},#{py.(y).round(1)}" }.join(" ")
+      pen.out << %(<polyline points="#{at}" class="p-#{l['color'] || 'o'}#{' p-dash' if l['dashed']}"/>)
+    end
+    x = 0
+    named.each do |l|
+      label = pen.pick(l, "label")
+      if named.size == 1
+        pen.text(pen.w, 14, label, :cls => "#{l['color'] || 'o'}-t", :anchor => "end", :bold => true)
+      else
+        pen.text(x, 14 + pen.size + 8, label, :cls => "#{l['color'] || 'o'}-t", :bold => true)
+        x += pen.width_of(label) + 24
+      end
+    end
+    pen.text(pen.w, top + height + pen.size + 6, pen.pick(c, "across"), :cls => "m", :anchor => "end")
+    top + height + pen.size + 12
   end
 end

@@ -1,0 +1,3407 @@
+# See ratios.yml for how an entry works.
+
+value-at-risk-var:
+  lead: "Take the returns of 20 days, sorted from the worst to the best. A 5% VaR of -3% means that one day in twenty is worse than that:"
+  columns:
+    title: "The returns of 20 days, from worst to best"
+    values: [-4.1, -2.7, -2.1, -1.7, -1.3, -1.0, -0.7, -0.5, -0.2, 0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.4, 1.7, 2.0, 2.4, 3.0]
+    marked: [0]
+    level: { at: -3, label: "Value at Risk: -3%" }
+  alt: "The returns of 20 days sorted from worst to best, of which only the worst, at -4.1%, falls below the Value at Risk of -3%."
+  chart: "On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for the S&P 500:"
+
+maximum-drawdown-mdd:
+  lead: "Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top was down 30% at the worst point:"
+  paths:
+    lines:
+      - { color: a, values: [100, 108, 104, 114, 120, 112, 103, 95, 98, 88, 84, 92, 99, 96, 108, 118, 126] }
+    fall: { from: 4, to: 10, high: "120", low: "84", label: "-30%" }
+  alt: "A line that rises from 100 to a peak of 120, falls to 84, which is 30% lower, and then rises to 126."
+  formula: [2, 3]
+  color: { Drawdown: o, Wealth: a, Peak: a }
+  numbers: '\frac{[a:84]}{[a:120]} - 1 = [o:-30\%]'
+  separate: true
+  chart: "In 2022 Meta and Netflix both stood more than 70% below their high of that year at the worst point, against about 25% for the S&P 500:"
+
+gaussian-var:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. A normal distribution puts the 5% Value at Risk at the mean minus 1.645 standard deviations, here -2.66%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    - 2
+    - 3
+    level:
+      at: -2.66
+      label: 'Gaussian VaR: -2.66%'
+  alt: The 40 returns sorted from worst to best, the ones at or below the Gaussian VaR shaded, with a level at -2.66%.
+  chart: 'Ether''s Gaussian VaR was deepest in 2021, at about -8.7%, against -1.25% for the S&P 500 that year:'
+
+cornish-fisher-var:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The Cornish-Fisher VaR adjusts the normal quantile for the skew and the fat tails of these returns, to -2.82%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -2.82
+      label: 'Cornish-Fisher VaR: -2.82%'
+  alt: The 40 returns sorted from worst to best, with the Cornish-Fisher VaR of -2.82% as a level.
+  chart: 'Ether''s Cornish-Fisher VaR was -8.29% in 2021 and -5.47% in 2025, while the S&P 500''s -1.03% in 2025 was the smallest loss of the three:'
+
+student-t-var:
+  chart: 'Ether''s Student-T VaR was the deepest of the three in every year, at -8.23% in 2021 and -6.05% in 2025:'
+
+evt-var:
+  chart: 'Ether''s EVT VaR was the deepest in every year, reaching -8.47% in 2021 and -5.83% in 2025:'
+
+kernel-var:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The kernel VaR smooths the returns into a density and takes its 5% point, which lies at -3.21%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    level:
+      at: -3.21
+      label: 'Kernel VaR: -3.21%'
+  alt: The 40 returns sorted from worst to best, with the kernel VaR of -3.21% as a level.
+  chart: 'Ether''s kernel VaR was -8.63% in 2021 and -3.95% in 2023, its smallest loss of the five years:'
+
+garch-var:
+  chart: 'Bitcoin''s GARCH VaR was -5.04% in 2021 and -2.68% in 2025, the smallest loss of its five years:'
+
+filtered-historical-var:
+  chart: 'Ether''s filtered historical VaR was deepest in 2022, at -6.35%, against -2.77% for the S&P 500 that year:'
+
+expectile-var:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The expectile VaR is the level where the weighted gains above it and losses below it balance, at -2.17%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    level:
+      at: -2.17
+      label: 'Expectile VaR: -2.17%'
+  alt: The 40 returns sorted from worst to best, with the expectile of -2.17% as a level.
+  chart: 'Bitcoin''s expectile VaR was -4.68% in 2021, and the S&P 500''s -1.83% in 2022 was its deepest year:'
+
+conditional-value-at-risk-cvar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The worst two, at -4.60% and -3.00%, are the 5% tail below the Value at Risk, and their average, -3.80%, is the Conditional Value at Risk:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -3.8
+      label: 'CVaR: -3.80%'
+  alt: The 40 returns sorted from worst to best, the worst two shaded, with a level at their average of -3.80%.
+  chart: 'ConocoPhillips lost 5.32% on average on its worst days, against 2.75% for the benchmark:'
+  numbers: "\\frac{[o:-4.60\\%] + [o:-3.00\\%]}{2} = -3.80\\%"
+
+gaussian-cvar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. With normal returns the Conditional VaR is the mean minus the standard deviation times the normal density at 1.645 divided by 5%, here -3.30%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    - 2
+    - 3
+    level:
+      at: -3.3
+      label: 'Gaussian CVaR: -3.30%'
+  alt: The 40 returns sorted from worst to best, the ones below the Gaussian VaR shaded, with a level at the Gaussian CVaR of -3.30%.
+  chart: 'ConocoPhillips'' Gaussian CVaR was -4.38%, the deepest of the four, while the benchmark''s -2.46% was the smallest:'
+
+cornish-fisher-cvar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The Cornish-Fisher CVaR corrects the normal tail for the skew and fat tails, to -4.05%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -4.05
+      label: 'Cornish-Fisher CVaR: -4.05%'
+  alt: The 40 returns sorted from worst to best, the ones below the Cornish-Fisher VaR shaded, with a level at -4.05%.
+  chart: 'ConocoPhillips'' Cornish-Fisher CVaR, at -6.89%, is the deepest of the four, and Exxon''s -4.09% the shallowest:'
+
+student-t-cvar:
+  chart: 'ConocoPhillips'' Student-T CVaR was -4.57%, the deepest of the four, and the benchmark''s -2.68% the shallowest:'
+
+laplace-cvar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. A Laplace distribution with the same standard deviation gives a CVaR of -3.72%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -3.72
+      label: 'Laplace CVaR: -3.72%'
+  alt: The 40 returns sorted from worst to best, the worst two shaded, with a Laplace CVaR level of -3.72%.
+  chart: 'ConocoPhillips'' Laplace CVaR was -4.96%, against -2.8% for the benchmark:'
+
+logistic-cvar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. A logistic distribution with the same standard deviation gives a CVaR of -3.49%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -3.49
+      label: 'Logistic CVaR: -3.49%'
+  alt: The 40 returns sorted from worst to best, the worst two shaded, with a logistic CVaR level of -3.49%.
+  chart: 'ConocoPhillips'' Logistic CVaR was -4.65%, against -2.62% for the benchmark:'
+
+evt-cvar:
+  chart: 'ConocoPhillips'' EVT CVaR was -5.47%, against -3.77% for the benchmark:'
+
+kernel-cvar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The kernel CVaR averages the tail of the smoothed density below the kernel VaR, to -4.16%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    level:
+      at: -4.16
+      label: 'Kernel CVaR: -4.16%'
+  alt: The 40 returns sorted from worst to best, the ones below the kernel VaR shaded, with a level at -4.16%.
+  chart: 'ConocoPhillips'' kernel CVaR was -5.62%, the deepest of the four, against -2.94% for the benchmark:'
+
+garch-cvar:
+  chart: 'ConocoPhillips'' GARCH CVaR was -3.62%, against -1.39% for the benchmark:'
+
+filtered-historical-cvar:
+  chart: 'ConocoPhillips'' filtered historical CVaR was -4.23%, against -1.74% for the benchmark:'
+
+entropic-value-at-risk-evar:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The entropic VaR bounds the normal VaR and CVaR from above at -3.89%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    level:
+      at: -3.89
+      label: 'EVaR: -3.89%'
+  alt: The 40 returns sorted from worst to best, the ones below the EVaR shaded, with a level at -3.89%.
+  chart: 'Natural gas''s entropic VaR reached -15.04% in 2022, deeper than crude oil''s in every year:'
+
+historic-entropic-value-at-risk:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. Taking the entropic bound on the returns themselves gives -4.29%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -4.29
+      label: 'Historic EVaR: -4.29%'
+  alt: The 40 returns sorted from worst to best, the worst two shaded, with the historic EVaR level at -4.29%.
+  chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that year:'
+
+conditional-drawdown-at-risk-cdar:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. The Conditional Drawdown at Risk averages the deepest of these falls beyond that level, to -9.2%:'
+  paths:
+    lines:
+    - color: o
+      label: Drawdown
+      values:
+      - 0.0
+      - -0.6
+      - -0.1
+      - -0.4
+      - -0.0
+      - -0.1
+      - -0.3
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - -0.5
+      - -0.1
+      - 0.0
+      - 0.0
+      - -0.9
+      - -1.6
+      - -1.7
+      - -2.6
+      - -1.8
+      - -1.3
+      - -1.9
+      - -2.5
+      - -2.1
+      - -4.7
+      - -3.1
+      - -5.3
+      - -3.9
+      - -2.6
+      - -0.1
+      - -1.6
+      - -6.1
+      - -6.8
+      - -6.1
+      - -2.9
+      - -3.9
+      - -6.7
+      - -9.3
+      - -10.1
+      - -8.1
+    levels:
+    - at: -9.2
+      label: 'CDaR: -9.2%'
+  alt: The daily falls below the highest value so far, with the average of the deepest falls at -9.2%.
+  chart: 'Japan''s Nikkei was deepest in 2024, at -16.16%, while the US index was deepest in 2022, at -24.29%:'
+
+marginal-value-at-risk-mvar:
+  chart: 'The US stock market fund had the largest marginal VaR, at -1.59%, against -0.53% for the gold fund:'
+
+gaussian-marginal-value-at-risk:
+  chart: 'The US stock market fund''s Gaussian marginal VaR was -1.57%, against -0.47% for the gold fund:'
+
+component-value-at-risk:
+  lead: 'Take a portfolio with a 5% Value at Risk of -3% and four holdings. Each holding takes its share of that loss, and the shares add up to the portfolio''s total:'
+  rows:
+  - parts:
+    - size: 1.8
+      label: US stocks
+      label_short: Stocks
+      value: "-1.8%"
+      color: o
+    - size: 0.3
+    - size: 0.4
+    - size: 0.5
+      label: Real estate
+      label_short: Real
+  alt: One bar of 3 units split into US stocks 1.8 in orange, bonds 0.3, gold 0.4 and real estate 0.5 in blue, the parts adding to the portfolio VaR of -3%.
+  numbers: "-1.8\\% - 0.3\\% - 0.4\\% - 0.5\\% = -3\\%"
+  formula: 1
+  chart: 'The US stock market fund''s component VaR was -0.81%, the largest of the four holdings, against -1.09% for the whole portfolio:'
+
+covar:
+  chart: 'JPMorgan''s CoVaR was -2.47%, deeper than Goldman Sachs'' -2.32%, and its Delta-CoVaR of -1.19% was the larger change:'
+
+value-at-risk-backtest:
+  chart: 'All four p-values stay above the 0.05 line: the lowest, for EURUSD, is 0.15 and the highest, for GBPUSD, 0.84:'
+  formula: 0
+
+acerbi-szekely-test:
+  chart: 'All four stay above the 0.05 line: Delta Air Lines is closest to it at 0.07, and Carnival furthest at 0.19:'
+
+tail-ratio:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The 95th percentile, 2.22%, is compared with the 5th percentile, -2.72%, in size:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    - 38
+    - 39
+  alt: The 40 returns sorted from worst to best, the two worst and the two best shaded.
+  numbers: "\\frac{2.22}{2.72} = 0.82"
+  chart: 'Gold''s tail ratio was below 1 in 2021 and above it in each year from 2022, reaching 1.25 in 2025:'
+
+hill-estimator:
+  lead: 'Take the 40 daily returns and the losses beyond the sixth largest. The Hill shape is the average of the log distance of the five largest losses from the sixth, here 0.68:'
+  columns:
+    title: Log distance of the five largest losses from the sixth, in %
+    title_short: Log distances of losses
+    values:
+    - 1.121
+    - 0.693
+    - 0.588
+    - 0.588
+    - 0.427
+    level:
+      at: 0.683
+      label: 'Hill shape: 0.68'
+  alt: Five columns of log distances of the largest losses, with a level at the Hill shape of 0.68.
+  formula: 1
+  chart: 'Bitcoin''s Hill tail index is 3.44, the highest of the four, against 2.84 for the S&P 500:'
+
+pickands-estimator:
+  chart: 'Bitcoin is the only one of the four with a positive shape, 0.38, against -0.43 for gold:'
+  formula: 0
+
+moment-estimator:
+  chart: 'Bitcoin''s moment shape is 0.17, the highest of the four:'
+  formula: 1
+
+generalized-pareto-fit-evt:
+  chart: 'All four shapes are close to zero, from 0.03 for Bitcoin to 0.09 for the benchmark:'
+  formula: 2
+
+mean-excess-function:
+  lead: 'Take 40 daily returns of one share and count the falls, as positive losses. For each threshold, the mean excess is the average amount by which the falls beyond it exceed that threshold:'
+  paths:
+    lines:
+    - color: o
+      label: Mean excess loss (%)
+      values:
+      - 1.25
+      - 1.09
+      - 1.8
+      - 1.56
+      - 1.06
+    below:
+    - at: 0
+      label: '0.0'
+      value: ''
+    - at: 1
+      label: '0.5'
+      value: ''
+    - at: 2
+      label: '1.0'
+      value: ''
+    - at: 3
+      label: '1.5'
+      value: ''
+    - at: 4
+      label: '2.0'
+      value: ''
+  alt: Mean excess losses at five thresholds from 0% to 2%, falling as the threshold rises.
+  formula: 1
+  chart: 'Bitcoin''s mean excess loss rises from 2.27% at the lowest threshold to 2.52% at the highest:'
+
+marginal-expected-shortfall-mes:
+  lead: 'Take 20 days of a firm that moves with the market, sorted by the market''s return from the worst to the best. Its return on the worst tenth of market days, in orange, averages -1.00%:'
+  columns:
+    title: The firm's return on each day, in order of the market's return
+    title_short: Firm return by market order
+    values:
+    - -1.0
+    - -1.0
+    - -0.4
+    - -1.0
+    - -0.6
+    - -0.0
+    - -1.1
+    - -0.1
+    - -0.1
+    - 0.5
+    - 0.3
+    - 0.3
+    - -0.6
+    - 0.1
+    - 0.4
+    - -0.1
+    - -0.0
+    - 0.9
+    - 0.2
+    - 1.6
+    marked:
+    - 0
+    - 1
+    level:
+      at: -1.0
+      label: 'MES: -1.00%'
+  alt: Twenty firm returns in the order of the market's return, the worst market days in orange, with a level at their average of -1.00%.
+  chart: 'On the market''s worst days, Goldman Sachs lost 3.94% on average in 2025, the deepest of the four banks that year:'
+
+srisk:
+  lead: 'Take a bank with 900 of liabilities and a capital ratio of 8%, so it should hold 72 of capital. In a crisis its equity falls by 40%, which leaves 55.2 of it and a shortfall of 16.8, the SRISK:'
+  rows:
+  - parts:
+    - size: 72
+      label: Capital needed
+      value: '72'
+      color: a
+  - parts:
+    - size: 55.2
+      label: Equity left
+      value: '55.2'
+      color: a
+    - size: 16.8
+      label: SRISK
+      value: '16.8'
+      color: o
+  alt: 'Two bars on one scale: 72 of capital needed, and below it 55.2 of equity left with a shortfall of 16.8 in orange.'
+  numbers: 0.08 \cdot 900 - 0.92 \cdot 0.6 \cdot 100 = 16.8
+  formula: 2
+  chart: 'SRISK was 127.5 billion in 2022, the highest of the five years, and 88.7 billion in 2025:'
+
+absorption-ratio:
+  chart: 'The absorption ratio rose from 69.0% to 78.4% over the nine days shown in April 2025:'
+  formula: 0
+
+financial-turbulence:
+  chart: 'Financial turbulence peaked at 8.70 in April 2025, and ended the period at 0.91:'
+  formula: 0
+
+entropic-risk-measure-erm:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. With a risk aversion of 1 the entropic risk measure is -4.61%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -4.61
+      label: 'ERM at risk aversion 1: -4.61%'
+  alt: The 40 returns sorted from worst to best, the worst two shaded, with the entropic risk measure level at -4.61%.
+  chart: 'The oil fund''s entropic risk measure was deepest in 2021 and 2022, against -3.26% for the benchmark in 2021:'
+
+higher-moment-coherent-risk-hmcr:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The higher moment coherent risk of order 2 weighs the deepest losses more heavily, to -4.04%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    - 1
+    level:
+      at: -4.04
+      label: 'HMCR: -4.04%'
+  alt: The 40 returns sorted from worst to best, the worst two shaded, with the HMCR level at -4.04%.
+  chart: 'The oil fund''s higher moment coherent risk is -10.7%, the deepest of the four, against -5.11% for gold:'
+
+expected-quadratic-shortfall-eqs:
+  lead: 'Take 40 daily returns of a share and square each loss, counting gains as zero. The expected quadratic shortfall averages the largest squared losses in the worst 5% of days, here two of them:'
+  columns:
+    title: Squared loss of each day, in squared percent
+    values:
+    - 21.16
+    - 9.0
+    - 7.29
+    - 7.29
+    - 5.29
+    - 2.25
+    - 1.0
+    - 0.81
+    - 0.81
+    - 0.81
+    - 0.64
+    - 0.49
+    - 0.36
+    - 0.36
+    - 0.36
+    - 0.25
+    - 0.09
+    - 0.04
+    - 0.01
+    - 0.01
+    - 0.0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    marked:
+    - 0
+    - 1
+    level:
+      at: 15.08
+      label: 'EQS: 15.08'
+  alt: The 40 squared losses, the two largest of 21.16 and 9.00 shaded, with a level at their average of 15.08.
+  chart: 'The oil fund''s expected quadratic shortfall peaked at 0.0044 in 2022, against 0.00025 for the benchmark in 2023, the lowest value in the chart:'
+
+maximum-drawdown-duration:
+  lead: 'Take an investment that grows from 100 to a peak of 124 on day 5, then falls to 93 on day 9. The maximum drawdown duration is the 4 days from the peak to the bottom:'
+  paths:
+    lines:
+    - color: a
+      values:
+      - 100
+      - 106
+      - 112
+      - 109
+      - 118
+      - 124
+      - 116
+      - 104
+      - 97
+      - 93
+      - 99
+      - 108
+      - 116
+      - 121
+      - 124
+      - 130
+    fall:
+      from: 5
+      to: 9
+      high: '124'
+      low: '93'
+      label: "-25%"
+    below:
+    - at: 5
+      label: Peak
+      value: Day 5
+    - at: 9
+      label: Trough
+      value: Day 9
+  alt: Wealth rising from 100 to a peak of 124 on day 5, falling to 93 on day 9, a drop of 25%, and then rising to 130 on day 15.
+  numbers: 9 - 5 = 4
+  formula: 0
+  chart: 'Hang Seng''s longest drawdown lasted 216 trading days in 2023, while the S&P 500''s worst, 195 days, came in 2022:'
+
+maximum-drawdown-recovery-time:
+  lead: 'Take an investment that peaks at 124 on day 5, falls to 93 on day 9 and is back at 124 on day 14. The recovery time is the 5 days from the bottom back to the peak:'
+  paths:
+    lines:
+    - color: a
+      values:
+      - 100
+      - 106
+      - 112
+      - 109
+      - 118
+      - 124
+      - 116
+      - 104
+      - 97
+      - 93
+      - 99
+      - 108
+      - 116
+      - 121
+      - 124
+      - 130
+    fall:
+      from: 5
+      to: 9
+      high: '124'
+      low: '93'
+      label: "-25%"
+    marks:
+    - line: 0
+      at: 14
+      label: Back at 124
+      under: false
+    below:
+    - at: 9
+      label: Trough
+      value: Day 9
+    - at: 14
+      label: Back at peak
+      value: Day 14
+  alt: Wealth falling from 124 on day 5 to 93 on day 9 and climbing back to 124 on day 14.
+  numbers: 14 - 9 = 5
+  formula: 0
+  chart: 'The high-yield bond fund took 98 trading days to recover in 2023, against 23 for the benchmark that year:'
+
+ulcer-index-ui:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. Falls are drawn as positive depths. The Ulcer Index squares each fall before averaging, so deep falls weigh more, and its root gives the level, 3.7%:'
+  paths:
+    lines:
+    - color: o
+      label: Fall below the high (depth, %)
+      values:
+      - -0.0
+      - 0.6
+      - 0.1
+      - 0.4
+      - 0.0
+      - 0.1
+      - 0.3
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - 0.5
+      - 0.1
+      - -0.0
+      - -0.0
+      - 0.9
+      - 1.6
+      - 1.7
+      - 2.6
+      - 1.8
+      - 1.3
+      - 1.9
+      - 2.5
+      - 2.1
+      - 4.7
+      - 3.1
+      - 5.3
+      - 3.9
+      - 2.6
+      - 0.1
+      - 1.6
+      - 6.1
+      - 6.8
+      - 6.1
+      - 2.9
+      - 3.9
+      - 6.7
+      - 9.3
+      - 10.1
+      - 8.1
+    levels:
+    - at: 3.7
+      label: 'Ulcer index: 3.7%'
+      left: true
+  alt: The daily falls below the highest value so far, with a level at the root mean square of 3.7%, lower than the average depth.
+  chart: 'Boeing''s ulcer index was highest in 2022, at 9.2%, against 4.8% for the benchmark that year:'
+
+drawdown-series:
+  lead: 'Take an investment that grows from 100 to 124 on day 5, falls to 93 on day 9 and climbs back to 124 on day 14. The drawdown on a day is the gap between its value and the highest value so far, as a share of that peak:'
+  paths:
+    lines:
+    - color: a
+      label: Wealth
+      values:
+      - 100
+      - 106
+      - 112
+      - 109
+      - 118
+      - 124
+      - 116
+      - 104
+      - 97
+      - 93
+      - 99
+      - 108
+      - 116
+      - 121
+      - 124
+      - 130
+    - color: m
+      label: Peak
+      values:
+      - 100
+      - 106
+      - 112
+      - 112
+      - 118
+      - 124
+      - 124
+      - 124
+      - 124
+      - 124
+      - 124
+      - 124
+      - 124
+      - 124
+      - 124
+      - 130
+      dashed: true
+    marks:
+    - line: 0
+      at: 9
+      label: 'Trough: 93'
+      under: true
+  alt: Wealth rising from 100 to 124 on day 5, falling to 93 on day 9 and back to 124 on day 14, with a dashed peak line that stays at 124 until a new high.
+  formula: 2
+  numbers: "\\frac{93}{124} - 1 = -25\\%"
+  chart: 'Netflix''s fall from its high was deepest in the second quarter of 2022, at -71.35%, while the benchmark''s deepest point came in the third quarter of 2022:'
+
+drawdown-table:
+  chart: 'Meta''s largest drawdown fell 76.74% from its peak to its trough, the deepest of the nine listed:'
+  formula: 0
+
+pain-index:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. Falls are drawn as positive depths, so higher is deeper. The pain index is the average depth, 2.5%, with days at a new high counting as zero:'
+  paths:
+    lines:
+    - color: o
+      label: Fall below the high (depth, %)
+      values:
+      - -0.0
+      - 0.6
+      - 0.1
+      - 0.4
+      - 0.0
+      - 0.1
+      - 0.3
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - 0.5
+      - 0.1
+      - -0.0
+      - -0.0
+      - 0.9
+      - 1.6
+      - 1.7
+      - 2.6
+      - 1.8
+      - 1.3
+      - 1.9
+      - 2.5
+      - 2.1
+      - 4.7
+      - 3.1
+      - 5.3
+      - 3.9
+      - 2.6
+      - 0.1
+      - 1.6
+      - 6.1
+      - 6.8
+      - 6.1
+      - 2.9
+      - 3.9
+      - 6.7
+      - 9.3
+      - 10.1
+      - 8.1
+    levels:
+    - at: 2.5
+      label: 'Pain index: 2.5%'
+      left: true
+  alt: The daily falls below the highest value so far over 40 days, from 0% at each new high down to -10.1%, with a level at the average depth of 2.5%.
+  chart: 'Boeing''s pain index reached 31.8% in 2024, against 1.1% for the benchmark that year:'
+
+conditional-expected-drawdown-ced:
+  chart: 'Japan''s Nikkei''s conditional expected drawdown reached -24.2% in 2024, the deepest value in the chart:'
+  formula: 4
+
+drawdown-at-risk-dar:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. Falls are drawn as positive depths. The Drawdown at Risk is the depth that only 5% of the days exceed, here -8.1%:'
+  paths:
+    lines:
+    - color: o
+      label: Fall below the high (depth, %)
+      values:
+      - -0.0
+      - 0.6
+      - 0.1
+      - 0.4
+      - 0.0
+      - 0.1
+      - 0.3
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - 0.5
+      - 0.1
+      - -0.0
+      - -0.0
+      - 0.9
+      - 1.6
+      - 1.7
+      - 2.6
+      - 1.8
+      - 1.3
+      - 1.9
+      - 2.5
+      - 2.1
+      - 4.7
+      - 3.1
+      - 5.3
+      - 3.9
+      - 2.6
+      - 0.1
+      - 1.6
+      - 6.1
+      - 6.8
+      - 6.1
+      - 2.9
+      - 3.9
+      - 6.7
+      - 9.3
+      - 10.1
+      - 8.1
+    levels:
+    - at: 8.1
+      label: 'DaR: -8.1%'
+  alt: The daily falls below the highest value so far, with the Drawdown at Risk level at -8.1%, below which only the deepest days lie.
+  chart: 'The S&P 500''s drawdown at risk was deepest in 2022, at -23.35%, close to the euro area''s -23.03%:'
+
+entropic-drawdown-at-risk-edar:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. The entropic drawdown at risk is the tightest bound on those deep falls, to -9.8%:'
+  paths:
+    lines:
+    - color: o
+      label: Drawdown
+      values:
+      - 0.0
+      - -0.6
+      - -0.1
+      - -0.4
+      - -0.0
+      - -0.1
+      - -0.3
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - -0.5
+      - -0.1
+      - 0.0
+      - 0.0
+      - -0.9
+      - -1.6
+      - -1.7
+      - -2.6
+      - -1.8
+      - -1.3
+      - -1.9
+      - -2.5
+      - -2.1
+      - -4.7
+      - -3.1
+      - -5.3
+      - -3.9
+      - -2.6
+      - -0.1
+      - -1.6
+      - -6.1
+      - -6.8
+      - -6.1
+      - -2.9
+      - -3.9
+      - -6.7
+      - -9.3
+      - -10.1
+      - -8.1
+    levels:
+    - at: -9.8
+      label: 'EDaR: -9.8%'
+  alt: The daily falls below the highest value so far, with the entropic drawdown level at -9.8%.
+  chart: 'The S&P 500''s entropic drawdown at risk reached -24.74% in 2022, the deepest figure in the chart:'
+
+drawdown-statistics:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. The average drawdown of the episodes averages the deepest point of each fall from a high back to it, to -3.7%:'
+  paths:
+    lines:
+    - color: o
+      label: Fall below the high (depth, %)
+      values:
+      - -0.0
+      - 0.6
+      - 0.1
+      - 0.4
+      - 0.0
+      - 0.1
+      - 0.3
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - 0.5
+      - 0.1
+      - -0.0
+      - -0.0
+      - 0.9
+      - 1.6
+      - 1.7
+      - 2.6
+      - 1.8
+      - 1.3
+      - 1.9
+      - 2.5
+      - 2.1
+      - 4.7
+      - 3.1
+      - 5.3
+      - 3.9
+      - 2.6
+      - 0.1
+      - 1.6
+      - 6.1
+      - 6.8
+      - 6.1
+      - 2.9
+      - 3.9
+      - 6.7
+      - 9.3
+      - 10.1
+      - 8.1
+    levels:
+    - at: 3.7
+      label: 'Average episode depth: -3.7%'
+      left: true
+      under: true
+  alt: The daily falls below the highest value so far, with a level at the average depth of the separate episodes, -3.7%.
+  chart: 'Netflix''s drawdowns took 25.9 trading days on average to recover, against 15.0 days to the trough:'
+
+average-drawdown:
+  lead: 'Take 40 daily returns of a share in time order, and the fall of the value below its highest level so far on each day, in %. The average drawdown averages every day''s fall, to -2.4%:'
+  paths:
+    lines:
+    - color: o
+      label: Fall below the high (depth, %)
+      values:
+      - -0.0
+      - 0.6
+      - 0.1
+      - 0.4
+      - 0.0
+      - 0.1
+      - 0.3
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - -0.0
+      - 0.5
+      - 0.1
+      - -0.0
+      - -0.0
+      - 0.9
+      - 1.6
+      - 1.7
+      - 2.6
+      - 1.8
+      - 1.3
+      - 1.9
+      - 2.5
+      - 2.1
+      - 4.7
+      - 3.1
+      - 5.3
+      - 3.9
+      - 2.6
+      - 0.1
+      - 1.6
+      - 6.1
+      - 6.8
+      - 6.1
+      - 2.9
+      - 3.9
+      - 6.7
+      - 9.3
+      - 10.1
+      - 8.1
+    levels:
+    - at: 2.4
+      label: 'Average drawdown: -2.4%'
+      left: true
+      under: true
+  alt: The daily falls below the highest value so far, with a level at the average of all days, -2.4%.
+  chart: 'Tesla''s average drawdown reached -72.72% in 2022, against -20.25% for Ford, the shallowest of the three carmakers that year:'
+
+variance:
+  lead: 'Take 8 daily returns in %, which average 0.2%. Each column is the squared distance of one day from that average, and the level is their sum divided by 7, one less than the number of days:'
+  columns:
+    title: Squared distance of each day from the average, in squared percent
+    title_short: Squared distances
+    values:
+    - 1.0
+    - 1.0
+    - 0.04
+    - 3.24
+    - 3.24
+    - 0.04
+    - 0.36
+    - 0.36
+    level:
+      at: 1.33
+      label: 'Variance: 1.33'
+  alt: Eight columns of squared distances from the average, the two largest at 3.24, and a level at the variance of 1.33.
+  chart: 'Target''s variance peaked at 0.2131 in 2022, against 0.0714 for Walmart in that year and 0.0588 for the benchmark:'
+
+excess-volatility:
+  chart: 'Oracle''s excess volatility jumped to 61.7% in 2025, from 32.3% in 2024:'
+
+downside-deviation:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %. Only the days below zero count, in orange, and their squares are summed and divided by all eight days:'
+  columns:
+    title: Daily returns in %, the days below zero in orange; zero is the minimum acceptable return
+    values:
+    - 1.2
+    - -0.8
+    - 0.4
+    - 2.0
+    - -1.6
+    - 0.0
+    - 0.8
+    - -0.4
+    marked:
+    - 1
+    - 4
+    - 7
+    level:
+      at: 0
+      label: ''
+    title_short: Returns below zero in orange
+  alt: Eight daily returns as columns, the three below zero in orange and hanging down from the zero line.
+  numbers: "\\sqrt{\\frac{(-0.8)^{2} + (-1.6)^{2} + (-0.4)^{2}}{8}} = 0.65"
+  chart: 'NextEra Energy''s downside deviation of 1.24% is the highest of the four, against 0.74% for Duke Energy:'
+
+semi-deviation:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %. Here the minimum is their own average of 0.2%, so the days below that average, in orange, count, and their squared distances are summed and divided by seven:'
+  columns:
+    title: Daily returns in %, the days below the average in orange; dashed line at the average
+    title_short: Returns above zero in orange
+    values:
+    - 1.2
+    - -0.8
+    - 0.4
+    - 2.0
+    - -1.6
+    - 0.0
+    - 0.8
+    - -0.4
+    marked:
+    - 1
+    - 4
+    - 5
+    - 7
+    level:
+      at: 0.2
+      label: ''
+  alt: Eight daily returns as columns, the four below the dashed average of 0.2% in orange.
+  numbers: "\\sqrt{\\frac{(-1.0)^{2} + (-1.8)^{2} + (-0.2)^{2} + (-0.6)^{2}}{7}} = 0.81"
+  chart: 'NextEra Energy''s semi-deviation of 1.28% is the highest of the four, against 0.77% for Duke Energy:'
+
+ewma-volatility:
+  lead: 'Take 40 daily returns of one share in time order, with a fall of -4.6% on day 31. The first ten days only warm up the EWMA, which weighs recent days more with a decay of 0.94. The lines start on day 10, and the 10-day window reacts later to the fall:'
+  paths:
+    lines:
+    - color: a
+      label: EWMA
+      values:
+      - 0.51
+      - 0.49
+      - 0.49
+      - 0.49
+      - 0.48
+      - 0.48
+      - 0.51
+      - 0.53
+      - 0.51
+      - 0.54
+      - 0.56
+      - 0.56
+      - 0.56
+      - 0.56
+      - 0.56
+      - 0.85
+      - 0.93
+      - 1.06
+      - 1.09
+      - 1.11
+      - 1.25
+      - 1.27
+      - 1.67
+      - 1.63
+      - 1.59
+      - 1.75
+      - 1.72
+      - 1.82
+      - 1.88
+      - 1.84
+    - color: o
+      label: 10-day window
+      values:
+      - 0.34
+      - 0.34
+      - 0.35
+      - 0.35
+      - 0.37
+      - 0.46
+      - 0.49
+      - 0.48
+      - 0.56
+      - 0.59
+      - 0.61
+      - 0.62
+      - 0.64
+      - 0.64
+      - 1.06
+      - 1.15
+      - 1.34
+      - 1.42
+      - 1.46
+      - 1.66
+      - 1.72
+      - 2.24
+      - 2.25
+      - 2.26
+      - 2.35
+      - 2.31
+      - 2.39
+      - 2.5
+      - 2.47
+      - 2.43
+  alt: 'Two volatility lines from day 10 to day 40: the EWMA line in blue jumps at the fall on day 31 and decays faster than the 10-day window in orange.'
+  chart: 'The daily volatility of the euro against the dollar peaked at 0.87% in April 2025, and the dollar against the yen at 0.98% in that month:'
+
+parkinson-volatility:
+  lead: 'Take a share that trades between 95 and 105 on one day. Parkinson''s estimate uses only that range, not where the day opened or closed:'
+  rows:
+  - parts:
+    - size: 10
+      label: Trading range
+      value: '10'
+  below:
+  - at: 0
+    label: Low
+    value: '95'
+  - at: 10
+    label: High
+    value: '105'
+  alt: One bar from the low of 95 to the high of 105, with the labels Low and High under its ends.
+  chart: 'Bitcoin''s Parkinson volatility was 93.1% in 2021, the highest of the four series, against 10.6% for the S&P 500 that year:'
+
+garman-klass-volatility:
+  lead: 'Take a share that opens at 98 on another day, closes at 103 and trades within 95 to 105. Garman-Klass also counts the move from the open to the close, the orange part:'
+  rows:
+  - parts:
+    - size: 3
+      color: a
+    - size: 5
+      color: o
+      label: Open to close
+      value: '5'
+    - size: 2
+      color: a
+  above:
+  - at: 3
+    label: Open
+    value: '98'
+  - at: 8
+    label: Close
+    value: '103'
+  below:
+  - at: 0
+    label: Low
+    value: '95'
+  - at: 10
+    label: High
+    value: '105'
+  alt: One bar from 95 to 105 with the middle part from the open at 98 to the close at 103 in orange.
+  chart: 'Bitcoin''s Garman-Klass volatility was 97.4% in 2021, against 10.5% for the S&P 500, and gold''s was 19.1% in 2025:'
+
+rogers-satchell-volatility:
+  lead: 'Take a day on which a share opens at 98, closes at 103 and trades within 95 to 105. Rogers-Satchell uses the open and the close against the high and the low, and does not need the day''s drift to be zero:'
+  rows:
+  - parts:
+    - size: 3
+      color: a
+    - size: 5
+      color: o
+      label: Open to close
+      value: '5'
+    - size: 2
+      color: a
+  above:
+  - at: 3
+    label: Open
+    value: '98'
+  - at: 8
+    label: Close
+    value: '103'
+  below:
+  - at: 0
+    label: Low
+    value: '95'
+  - at: 10
+    label: High
+    value: '105'
+  alt: One bar from 95 to 105 with the open at 98 and the close at 103 marked, the middle part in orange.
+  chart: 'Bitcoin''s Rogers-Satchell volatility was 101.3% in 2021, the highest value in the chart, against 10.6% for the S&P 500:'
+
+yang-zhang-volatility:
+  lead: 'Take a day that closes at 99, opens at 101 after a gap overnight, and trades between 98 and 106, closing at 103. Yang-Zhang adds the overnight gap to the day''s own range:'
+  rows:
+  - start: 4
+    parts:
+    - size: 2
+      color: o
+      label: Overnight
+      label_short: Gap
+      value: 99 to 101
+  - start: 3
+    parts:
+    - size: 3
+      color: a
+    - size: 2
+      color: o
+      label: Open to close
+      label_short: Move
+    - size: 3
+      color: a
+  below:
+  - at: 3
+    label: Low
+    value: '98'
+  - at: 11
+    label: High
+    value: '106'
+  alt: 'Two bars: the overnight gap from 99 to 101, and below it the day''s range from 98 to 106 with the open to close move in orange.'
+  chart: 'Bitcoin''s Yang-Zhang volatility was 98.6% in 2021, and the S&P 500''s 20.7% in 2022, its highest of the five years:'
+
+garman-klass-yang-zhang-volatility:
+  lead: 'Take a day on which a share closes at 99, opens at 101 after an overnight gap, and trades between 98 and 106, closing at 103. Both the gap and the range count here:'
+  rows:
+  - start: 4
+    parts:
+    - size: 2
+      color: o
+      label: Overnight
+      label_short: Gap
+      value: 99 to 101
+  - start: 3
+    parts:
+    - size: 3
+      color: a
+    - size: 2
+      color: o
+      label: Open to close
+      label_short: Move
+    - size: 3
+      color: a
+  below:
+  - at: 3
+    label: Low
+    value: '98'
+  - at: 11
+    label: High
+    value: '106'
+  alt: 'Two bars: the overnight gap from 99 to 101, and below it the day''s range from 98 to 106.'
+  chart: 'Gold''s Garman-Klass Yang-Zhang volatility reached 21.0% in 2025, its highest of the five years:'
+
+compounded-volatility:
+  chart: 'Bitcoin''s compounded volatility was 152.0% in 2021 and 126.3% in 2024, while gold''s rose to 32.4% in 2025:'
+  formula: 0
+
+idiosyncratic-volatility:
+  chart: 'Tesla''s idiosyncratic volatility reached 18.8% in June 2025, against 4.3% for Apple that month:'
+  formula: 1
+
+idiosyncratic-skewness:
+  chart: 'Apple''s idiosyncratic skewness fell to -1.32 in May 2025, the lowest value in the chart:'
+  formula: 1
+
+upside-deviation:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %. Now the days above zero count, in orange, and their squares are summed and divided by all eight days:'
+  columns:
+    title: Daily returns in %, the days above zero in orange; zero is the minimum acceptable return
+    values:
+    - 1.2
+    - -0.8
+    - 0.4
+    - 2.0
+    - -1.6
+    - 0.0
+    - 0.8
+    - -0.4
+    marked:
+    - 0
+    - 2
+    - 3
+    - 6
+    level:
+      at: 0
+      label: ''
+    title_short: Returns above zero in orange
+  alt: Eight daily returns as columns, the four above zero in orange and rising from the zero line.
+  numbers: "\\sqrt{\\frac{1.2^{2} + 0.4^{2} + 2.0^{2} + 0.8^{2}}{8}} = 0.88"
+  chart: 'NextEra Energy''s upside deviation was the highest of the four in every year, peaking at 1.40% in 2022:'
+
+volatility-skewness:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %. The upside sum of squares is 6.24 and the downside sum 3.36, and their ratio is the volatility skewness:'
+  rows:
+  - parts:
+    - size: 6.24
+      label: Upside squares
+      value: '6.24'
+      color: a
+  - parts:
+    - size: 3.36
+      label: Downside squares
+      value: '3.36'
+      color: o
+  alt: Two bars on one scale, the upside squares of 6.24 in blue and the downside squares of 3.36 in orange.
+  numbers: "\\frac{6.24}{3.36} = 1.86"
+  chart: 'The Nasdaq 100 ETF''s volatility skewness was above 1 in four of the five years, and the benchmark''s peaked at 1.43 in 2023:'
+
+realized-variance:
+  lead: 'Take a share that moves in six 30-minute steps during one day, by 0.4%, -0.6%, 0.9%, 0.2%, -0.5% and 0.3%. Each column is one step squared, and realized variance is their sum:'
+  columns:
+    title: Squared 30-minute returns, in squared percent
+    values:
+    - 0.16
+    - 0.36
+    - 0.81
+    - 0.04
+    - 0.25
+    - 0.09
+  alt: Six columns of squared 30-minute returns, the largest at 0.81 for a move of 0.9%.
+  numbers: 0.4^{2} + 0.6^{2} + 0.9^{2} + 0.2^{2} + 0.5^{2} + 0.3^{2} = 1.71
+  formula: 0
+  chart: 'Apple''s realized volatility peaked at 0.79% in December 2025, and Microsoft''s own peak that month was 0.71%:'
+
+jump-test:
+  chart: 'Microsoft''s jump test p-value fell to 0.0001 in December 2025, and Apple''s lowest was 0.03:'
+  formula: 3
+
+garch-volatility-model:
+  lead: 'Take 40 daily returns of one share in time order, with a fall of -4.6% on day 31 and a rise of 3.4% on day 34. The absolute return of each day is shown in orange, and the GARCH volatility that follows it, with a constant of 0.05, alpha 0.08 and beta 0.88, in blue:'
+  paths:
+    lines:
+    - color: o
+      label: Absolute return
+      values:
+      - 0.6
+      - 0.5
+      - 0.3
+      - 0.4
+      - 0.1
+      - 0.2
+      - 0.5
+      - 0.2
+      - 0.0
+      - 0.5
+      - 0.2
+      - 0.5
+      - 0.4
+      - 0.4
+      - 0.4
+      - 0.9
+      - 0.7
+      - 0.1
+      - 0.9
+      - 0.8
+      - 0.5
+      - 0.6
+      - 0.6
+      - 0.4
+      - 2.7
+      - 1.7
+      - 2.3
+      - 1.5
+      - 1.4
+      - 2.6
+      - 1.5
+      - 4.6
+      - 0.8
+      - 0.8
+      - 3.4
+      - 1.0
+      - 3.0
+      - 2.7
+      - 0.9
+      - 2.2
+    - color: a
+      label: GARCH volatility
+      values:
+      - 1.51
+      - 1.44
+      - 1.38
+      - 1.31
+      - 1.26
+      - 1.2
+      - 1.15
+      - 1.11
+      - 1.07
+      - 1.03
+      - 1.0
+      - 0.96
+      - 0.94
+      - 0.92
+      - 0.9
+      - 0.88
+      - 0.89
+      - 0.89
+      - 0.86
+      - 0.88
+      - 0.88
+      - 0.87
+      - 0.86
+      - 0.86
+      - 0.84
+      - 1.12
+      - 1.18
+      - 1.3
+      - 1.31
+      - 1.31
+      - 1.45
+      - 1.44
+      - 1.89
+      - 1.8
+      - 1.72
+      - 1.89
+      - 1.81
+      - 1.91
+      - 1.96
+      - 1.87
+  alt: Absolute daily returns in orange and the GARCH(1, 1) volatility in blue over 40 days, the volatility rising after the large moves.
+  chart: 'Bitcoin''s daily volatility peaked at 3.89% in March 2025 and was lowest at 1.81% in September of that year:'
+
+glosten-jagannathan-runkle-garch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. GJR-GARCH adds an extra term to alpha when the shock is negative. A fall of a given size lifts the next day''s volatility more than an equal rise, so the orange curve is steeper on the left. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: GJR-GARCH
+      values:
+      - 1.782
+      - 1.599
+      - 1.432
+      - 1.287
+      - 1.173
+      - 1.098
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: GJR-GARCH and plain GARCH next-day volatility against the shock, the GJR-GARCH curve steeper on the falls.
+  chart: 'Bitcoin''s daily volatility in the GJR-GARCH model peaked at 4.07% in March 2025 and was lowest at 1.83% in July of that year:'
+
+exponential-garch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. EGARCH models the logarithm of the variance, so the orange curve needs no positivity constraints and bends with the sign of the shock, with a gamma term for the asymmetry. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: EGARCH
+      values:
+      - 1.063
+      - 1.069
+      - 1.074
+      - 1.079
+      - 1.085
+      - 1.09
+      - 1.096
+      - 1.146
+      - 1.199
+      - 1.254
+      - 1.312
+      - 1.372
+      - 1.435
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: EGARCH and plain GARCH next-day volatility against the shock, the EGARCH curve steeper on the falls.
+  chart: 'Bitcoin''s daily volatility in the EGARCH model peaked at 4.09% in March 2025 and was lowest at 1.68% in September of that year:'
+
+integrated-garch:
+  lead: 'Take a fall of -3 standard deviations on day 0, after which volatility is at its long-run level, with a constant of 0.05, alpha 0.08 and beta 0.88 for the GARCH(1, 1). In IGARCH the weights of the shock and the last variance add up to 1, so after the fall the orange line never returns to its long-run level:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.118
+      - 1.432
+      - 1.362
+      - 1.297
+      - 1.237
+      - 1.182
+      - 1.131
+      - 1.084
+      - 1.041
+      - 1.002
+      - 0.966
+      - 0.934
+      - 0.904
+      - 0.877
+      - 0.852
+      - 0.83
+      - 0.81
+    - color: o
+      label: IGARCH
+      values:
+      - 1.118
+      - 1.432
+      - 1.391
+      - 1.353
+      - 1.317
+      - 1.283
+      - 1.251
+      - 1.22
+      - 1.192
+      - 1.165
+      - 1.139
+      - 1.115
+      - 1.093
+      - 1.072
+      - 1.052
+      - 1.034
+      - 1.016
+    below:
+    - at: 0
+      label: 'Day 0: fall'
+      value: ''
+    - at: 15
+      label: Day 15
+      value: ''
+  alt: 'Volatility after a fall on day 0: the GARCH line in blue falls back toward its long-run level, the IGARCH line in orange stays high and keeps rising.'
+  chart: 'Bitcoin''s daily volatility in the IGARCH model peaked at 4.22% in March 2025 and was lowest at 1.58% in September of that year:'
+
+asymmetric-power-arch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. APARCH raises the shock to an estimated power delta, here 1.5, before it is combined with the asymmetry, so the orange curve is not a parabola. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: APARCH
+      values:
+      - 1.4
+      - 1.323
+      - 1.251
+      - 1.185
+      - 1.129
+      - 1.084
+      - 1.059
+      - 1.078
+      - 1.111
+      - 1.153
+      - 1.203
+      - 1.257
+      - 1.316
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: APARCH and plain GARCH next-day volatility against the shock, the APARCH curve reshaped by its power or shift.
+  chart: 'Bitcoin''s daily volatility in the APARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September of that year:'
+
+threshold-garch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. TGARCH models the volatility itself, not the variance, so the orange curve is a straight V with two slopes, one for falls and one for rises. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: TGARCH
+      values:
+      - 1.329
+      - 1.28
+      - 1.231
+      - 1.181
+      - 1.132
+      - 1.083
+      - 1.034
+      - 1.074
+      - 1.114
+      - 1.155
+      - 1.195
+      - 1.235
+      - 1.275
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: TGARCH and plain GARCH next-day volatility against the shock, the TGARCH curve steeper on the falls.
+  chart: 'Bitcoin''s daily volatility in the TGARCH model peaked at 4.12% in March 2025 and was lowest at 1.71% in September of that year:'
+
+nonlinear-garch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. NGARCH is symmetric like GARCH, but raises the size of the shock to the estimated power delta, here 1.5, so the orange curve grows faster for big moves. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: NGARCH
+      values:
+      - 1.358
+      - 1.289
+      - 1.226
+      - 1.169
+      - 1.12
+      - 1.081
+      - 1.059
+      - 1.081
+      - 1.12
+      - 1.169
+      - 1.226
+      - 1.289
+      - 1.358
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: NGARCH and plain GARCH next-day volatility against the shock, the NGARCH curve reshaped by its power or shift.
+  chart: 'Bitcoin''s daily volatility in the NGARCH model peaked at 3.96% in March 2025 and was lowest at 1.70% in September of that year:'
+
+absolute-value-garch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. AVGARCH works on the absolute standardized shock, shifted and rotated, so the orange curve has a kink at the shift instead of a smooth minimum. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: AVGARCH
+      values:
+      - 1.378
+      - 1.329
+      - 1.28
+      - 1.231
+      - 1.181
+      - 1.132
+      - 1.083
+      - 1.034
+      - 1.074
+      - 1.114
+      - 1.155
+      - 1.195
+      - 1.235
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: AVGARCH and plain GARCH next-day volatility against the shock, the AVGARCH curve reshaped by its power or shift.
+  chart: 'Bitcoin''s daily volatility in the AVGARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September of that year:'
+
+nonlinear-asymmetric-garch:
+  lead: 'Take a day after a shock of -3 to +3 standard deviations, with yesterday''s variance at its long-run level, in a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88. NAGARCH moves the shock by a shift before squaring it, so the orange curve is lowest at a shock of 0.5 standard deviations rather than at zero. The curve shows next-day volatility against the shock:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: NAGARCH
+      values:
+      - 1.541
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+    below:
+    - at: 0
+      label: "-3"
+      value: ''
+    - at: 6
+      label: '0'
+      value: ''
+    - at: 12
+      label: "+3"
+      value: ''
+  alt: NAGARCH and plain GARCH next-day volatility against the shock, the NAGARCH curve reshaped by its power or shift.
+  chart: 'Bitcoin''s daily volatility in the NAGARCH model peaked at 4.07% in March 2025 and was lowest at 1.82% in September of that year:'
+
+component-garch:
+  lead: 'Take a fall of -3 standard deviations on day 0, with volatility at its long-run level beforehand. The component GARCH splits the variance into a slow part and a fast part; the orange line falls back more slowly than the plain GARCH in blue because the slow part holds on:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.118
+      - 1.432
+      - 1.362
+      - 1.297
+      - 1.237
+      - 1.182
+      - 1.131
+      - 1.084
+      - 1.041
+      - 1.002
+      - 0.966
+      - 0.934
+      - 0.904
+      - 0.877
+      - 0.852
+      - 0.83
+      - 0.81
+    - color: o
+      label: Component GARCH
+      values:
+      - 1.118
+      - 1.432
+      - 1.348
+      - 1.272
+      - 1.203
+      - 1.14
+      - 1.084
+      - 1.033
+      - 0.987
+      - 0.946
+      - 0.91
+      - 0.878
+      - 0.849
+      - 0.823
+      - 0.801
+      - 0.782
+      - 0.765
+    below:
+    - at: 0
+      label: 'Day 0: fall'
+      value: ''
+    - at: 15
+      label: Day 15
+      value: ''
+  alt: 'Volatility after a fall on day 0: the plain GARCH line in blue falls back quickly, the component line in orange more slowly.'
+  chart: 'Bitcoin''s daily volatility in the component GARCH model peaked at 4.18% in March 2025 and was lowest at 1.87% in September of that year:'
+
+fractionally-integrated-garch:
+  chart: 'Bitcoin''s daily volatility in the FIGARCH model peaked at 4.37% in November 2024 and was lowest at 1.66% in September 2025:'
+
+realized-garch:
+  chart: 'Bitcoin''s daily volatility in the realized GARCH model peaked at 4.19% in March 2025 and was lowest at 1.36% in September of that year:'
+
+garch-volatility-forecast:
+  lead: 'Take a GARCH(1, 1) with a constant of 0.05, alpha 0.08 and beta 0.88, fitted to 40 daily returns with a fall of -4.6% on day 31. The forecast for the next 30 days starts at 1.69% and approaches the long-run level of 1.12% slowly, by the factor 0.96 each day:'
+  paths:
+    lines:
+    - color: a
+      label: Forecast volatility
+      values:
+      - 1.686
+      - 1.667
+      - 1.649
+      - 1.631
+      - 1.613
+      - 1.596
+      - 1.58
+      - 1.564
+      - 1.549
+      - 1.534
+      - 1.52
+      - 1.506
+      - 1.492
+      - 1.479
+      - 1.466
+      - 1.454
+      - 1.442
+      - 1.43
+      - 1.419
+      - 1.408
+      - 1.398
+      - 1.388
+      - 1.378
+      - 1.369
+      - 1.359
+      - 1.351
+      - 1.342
+      - 1.334
+      - 1.326
+      - 1.318
+    levels:
+    - at: 1.118
+      label: Long-run level 1.12%
+      color: m
+    below:
+    - at: 0
+      label: Day 1
+      value: ''
+    - at: 29
+      label: Day 30
+      value: ''
+  alt: Forecast volatility falling from 1.69% over 30 days toward the dashed long-run level of 1.12%.
+  formula: 0
+  chart: 'The S&P 500''s daily volatility forecast rises from 0.71% at the start of January 2026 to 0.80% at its end:'
+
+garch-parameters:
+  lead: 'Take the example parameters: alpha 0.08 for the reaction to the last shock and beta 0.88 for the weight of the last volatility. Their sum is the persistence, 0.96, so a volatility shock keeps 96% of its weight from one day to the next:'
+  rows:
+  - parts:
+    - size: 0.08
+      color: o
+    - size: 0.88
+      label: Beta
+      value: '0.88'
+      color: a
+    - size: 0.04
+      color: g
+  alt: One bar of length 1 split into alpha 0.08, beta 0.88 and 0.04 left over.
+  numbers: 0.08 + 0.88 = 0.96
+  formula: 0
+  chart: 'Tesla''s beta is 0.94, the highest of the four, while the benchmark''s alpha is 0.15, the strongest reaction to a shock:'
+
+har-rv-forecast:
+  chart: 'The forecast for the S&P 500 fund peaked at 4.39% in April 2025, and that for the Nasdaq 100 fund at 4.17%:'
+
+news-impact-curve:
+  lead: 'Take a day after a shock of -3 to +3 unconditional standard deviations, with yesterday''s variance at its long-run level. The next day''s volatility is the curve, and the GJR curve is steeper on the falls:'
+  paths:
+    lines:
+    - color: a
+      label: GARCH
+      values:
+      - 1.432
+      - 1.332
+      - 1.245
+      - 1.173
+      - 1.118
+      - 1.084
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+    - color: o
+      label: GJR-GARCH
+      values:
+      - 1.782
+      - 1.599
+      - 1.432
+      - 1.287
+      - 1.173
+      - 1.098
+      - 1.072
+      - 1.084
+      - 1.118
+      - 1.173
+      - 1.245
+      - 1.332
+      - 1.432
+  alt: Two curves of next-day volatility against the shock, the GJR curve steeper on the negative side.
+  formula: 1
+  chart: 'Apple''s next-day volatility after a fall of five standard deviations is 5.18%, against 2.37% after a rise of the same size:'
+
+garch-simulation:
+  chart: 'The upper line of the simulated cumulative return rises from 1.51% in early January 2026 to 5.75% in mid-January:'
+
+skewness:
+  lead: 'Take 40 daily returns of one share, with a fall of -4.6% on day 31. Each column is the cube of one day''s standardized return, and the level is the skewness of the sample, -0.47:'
+  columns:
+    title: Cube of each standardized day
+    values:
+    - -0.02
+    - 0.08
+    - -0.0
+    - 0.05
+    - 0.0
+    - -0.0
+    - 0.08
+    - 0.01
+    - 0.0
+    - 0.08
+    - 0.01
+    - -0.01
+    - 0.05
+    - 0.05
+    - 0.05
+    - -0.12
+    - -0.05
+    - 0.0
+    - -0.12
+    - 0.25
+    - 0.08
+    - -0.02
+    - -0.02
+    - 0.05
+    - -4.64
+    - 1.8
+    - -2.78
+    - 1.28
+    - 1.06
+    - 5.89
+    - -0.69
+    - -24.73
+    - -0.08
+    - 0.25
+    - 12.65
+    - -0.17
+    - -6.48
+    - -4.64
+    - -0.12
+    - 3.68
+    level:
+      at: -0.47
+      label: 'Skewness: -0.47'
+  alt: Forty columns of cubed standardized returns, the fall on day 31 far below zero, with a level at the skewness of -0.47.
+  chart: 'Warner Bros. Discovery''s skewness was -2.15 in 2021, the lowest value in the chart, and 1.97 in 2025, the highest:'
+
+kurtosis:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4), each standardized. Each column is the fourth power of one standardized day, and the level is the kurtosis of the sample, 3 for a normal distribution:'
+  columns:
+    title: Fourth power of each standardized day
+    values:
+    - 0.57
+    - 0.57
+    - 0.0
+    - 5.97
+    - 5.97
+    - 0.0
+    - 0.07
+    - 0.07
+    level:
+      at: 2.64
+      label: 'Kurtosis: 2.64'
+  alt: Eight columns of fourth powers of standardized returns, with a level at a kurtosis of 2.64.
+  chart: 'The benchmark''s excess kurtosis rose to 23.58 in 2025, against 1.80 in 2024, far above Solana''s peak of 6.91 in 2022:'
+
+mean-absolute-deviation-mad:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4), which average 0.2%. Each column is the distance of one day from that average, without squaring, and the level is their mean:'
+  columns:
+    title: Distance of each day from the average, in percent
+    values:
+    - 1.0
+    - 1.0
+    - 0.2
+    - 1.8
+    - 1.8
+    - 0.2
+    - 0.6
+    - 0.6
+    level:
+      at: 0.9
+      label: 'MAD: 0.90'
+  alt: Eight columns of distances from the average, with a level at the mean absolute deviation of 0.90.
+  numbers: "\\frac{1.0 + 1.0 + 0.2 + 1.8 + 1.8 + 0.2 + 0.6 + 0.6}{8} = 0.90"
+  chart: 'In 2025 Mondelez and PepsiCo both reached a mean absolute deviation of 1.04%, against 0.83% for Coca-Cola:'
+
+coefficient-of-variation-cv:
+  chart: 'Oracle''s coefficient of variation was 28.31 in 2025, the highest of the four series that year:'
+
+autocorrelation-acf:
+  lead: 'Take the 40 daily returns in time order. Each column is the correlation of a return with the one k days before, for k from 1 to 10, and the dashed level marks the 95% band:'
+  columns:
+    title: Autocorrelation by lag in days
+    values:
+    - 0.086
+    - -0.238
+    - -0.581
+    - -0.093
+    - 0.369
+    - 0.252
+    - 0.065
+    - -0.274
+    - -0.042
+    - -0.011
+    level:
+      at: 0.31
+      label: '95% band: 0.31'
+  alt: Ten columns of autocorrelations by lag, all of them within the band of 0.31.
+  chart: 'The S&P 500 and Nasdaq 100 funds both fall below the dashed lines at -0.06 at the third lag, the only one outside them:'
+
+hurst-exponent:
+  chart: 'Bitcoin''s Hurst exponent of 0.51 is the only one above 0.5, the value of a random walk:'
+
+rescaled-range-analysis:
+  chart: 'Bitcoin''s rescaled range exponent, 0.49, is the highest of the four, and the benchmark''s 0.45 the lowest:'
+
+detrended-fluctuation-analysis:
+  chart: 'Bitcoin''s DFA exponent, 0.52, is the only one above 0.5 among the four:'
+
+best-fitting-copula:
+  chart: 'The Student-T copula has the lowest AIC, -1889.9, against -1822.25 for the Gaussian:'
+
+copula-parameters:
+  lead: 'Take 40 days of two shares that move together, ranked within each share. Each dot is a day''s pair of ranks scaled between 0 and 1, and the copula is fitted to how the pairs lie:'
+  points:
+    dots:
+    - - 0.146
+      - 0.317
+    - - 0.683
+      - 0.707
+    - - 0.634
+      - 0.415
+    - - 0.512
+      - 0.585
+    - - 0.22
+      - 0.463
+    - - 0.439
+      - 0.439
+    - - 0.756
+      - 0.707
+    - - 0.78
+      - 0.537
+    - - 0.268
+      - 0.512
+    - - 0.341
+      - 0.707
+    - - 0.683
+      - 0.537
+    - - 0.488
+      - 0.39
+    - - 0.878
+      - 0.585
+    - - 0.805
+      - 0.585
+    - - 0.585
+      - 0.585
+    - - 0.22
+      - 0.195
+    - - 0.829
+      - 0.293
+    - - 0.415
+      - 0.463
+    - - 0.146
+      - 0.195
+    - - 0.512
+      - 0.805
+    - - 0.659
+      - 0.707
+    - - 0.341
+      - 0.317
+    - - 0.268
+      - 0.317
+    - - 0.585
+      - 0.585
+    - - 0.098
+      - 0.073
+    - - 0.927
+      - 0.902
+    - - 0.146
+      - 0.122
+    - - 0.902
+      - 0.878
+    - - 0.512
+      - 0.854
+    - - 0.976
+      - 0.951
+    - - 0.073
+      - 0.146
+    - - 0.024
+      - 0.024
+    - - 0.122
+      - 0.268
+    - - 0.683
+      - 0.805
+    - - 0.951
+      - 0.976
+    - - 0.268
+      - 0.171
+    - - 0.341
+      - 0.049
+    - - 0.049
+      - 0.073
+    - - 0.439
+      - 0.195
+    - - 0.829
+      - 0.927
+    marked:
+    - 24
+    - 31
+    - 37
+    up: Rank of the second share
+  alt: Forty dots of ranked pairs running up from the lower left, the lowest ranks of both shares in orange.
+  formula: 2
+  chart: 'The Student-T copula has the lowest AIC, -1889.9, against -1822.25 for the Gaussian:'
+
+copula-simulation:
+  chart: 'The simulated days lie close to a rising line: Home Depot''s largest fall, -3.27%, came with a fall of 2.05% in Lowe''s:'
+
+tail-dependence-coefficient:
+  lead: 'Take 40 days of two shares that move together. Each dot is a day, with the first share''s return across and the second''s up. The orange dots are the days when both fell in their worst tenth, which is 0.75 of the first share''s worst days:'
+  points:
+    dots:
+    - - -0.6
+      - -1.2
+    - - 0.5
+      - 0.6
+    - - -0.3
+      - 0.4
+    - - 0.4
+      - 0.0
+    - - -0.1
+      - -0.9
+    - - -0.2
+      - -0.2
+    - - 0.5
+      - 0.7
+    - - 0.2
+      - 0.8
+    - - -0.0
+      - -0.7
+    - - 0.5
+      - -0.4
+    - - 0.2
+      - 0.6
+    - - -0.5
+      - -0.1
+    - - 0.4
+      - 1.2
+    - - 0.4
+      - 0.9
+    - - 0.4
+      - 0.3
+    - - -0.9
+      - -0.9
+    - - -0.7
+      - 1.0
+    - - -0.1
+      - -0.3
+    - - -0.9
+      - -1.2
+    - - 0.8
+      - -0.0
+    - - 0.5
+      - 0.5
+    - - -0.6
+      - -0.4
+    - - -0.6
+      - -0.7
+    - - 0.4
+      - 0.3
+    - - -2.7
+      - -2.0
+    - - 1.7
+      - 1.8
+    - - -2.3
+      - -1.2
+    - - 1.5
+      - 1.3
+    - - 1.4
+      - 0.0
+    - - 2.6
+      - 2.5
+    - - -1.5
+      - -2.1
+    - - -4.6
+      - -3.8
+    - - -0.8
+      - -1.5
+    - - 0.8
+      - 0.6
+    - - 3.4
+      - 2.3
+    - - -1.0
+      - -0.7
+    - - -3.0
+      - -0.4
+    - - -2.7
+      - -2.2
+    - - -0.9
+      - -0.2
+    - - 2.2
+      - 1.0
+    marked:
+    - 24
+    - 31
+    - 37
+    up: Return of the second share (%)
+  alt: Forty dots of two co-moving returns, the shared worst days in the lower corner marked in orange.
+  chart: 'Apple''s lower tail dependence with the benchmark is 0.46 and its upper 0.49, both well above Exxon''s 0.22:'
+
+fractal-dimension:
+  chart: 'EURUSD''s fractal dimension of 1.515 is the highest of the four, and Bitcoin''s 1.483 the lowest:'
+
+katz-fractal-dimension:
+  chart: 'Bitcoin''s Katz fractal dimension, 1.78, is the highest of the four, and gold''s 1.51 the lowest:'
+
+petrosian-fractal-dimension:
+  chart: 'All four Petrosian dimensions lie between 1.026 and 1.027, with gold the highest:'
+
+correlation-dimension:
+  chart: 'EURUSD''s correlation dimension is 4.06, the highest of the four, and gold''s 3.66 the lowest:'
+
+lyapunov-exponent:
+  chart: 'All four exponents are close to 0.04, from 0.039 for EURUSD to 0.041 for the benchmark:'
+
+eckmann-lyapunov-exponent:
+  chart: 'Bitcoin''s largest exponent, 0.069, is the highest of the four, against 0.054 for the benchmark:'
+
+partial-moments:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %, with a minimum acceptable return of 0%. Each column is the squared shortfall below it, and the level is their average over all eight days:'
+  columns:
+    title: Squared shortfall below zero, in squared percent
+    values:
+    - 0
+    - 0.64
+    - 0
+    - 0
+    - 2.56
+    - 0.0
+    - 0
+    - 0.16
+    level:
+      at: 0.42
+      label: 'Lower partial moment: 0.42'
+  alt: Eight columns of squared shortfalls below zero, with a level at the lower partial moment of 0.42.
+  formula: 0
+  chart: 'Morgan Stanley''s lower partial moment reached 0.81% in 2022, the highest value in the chart, against 0.63% for the benchmark that year:'
+
+central-moments:
+  lead: 'Take 40 daily returns of one share, with a fall of -4.6% on day 31. Each column is the cube of one day''s distance from the average, so the falls come out below zero and the level is their mean, -1.53:'
+  columns:
+    title: Cube of each day's distance from the average, in %
+    values:
+    - -0.09
+    - 0.28
+    - -0.0
+    - 0.17
+    - 0.0
+    - -0.0
+    - 0.28
+    - 0.04
+    - 0.0
+    - 0.28
+    - 0.04
+    - -0.04
+    - 0.17
+    - 0.17
+    - 0.17
+    - -0.41
+    - -0.16
+    - 0.0
+    - -0.41
+    - 0.87
+    - 0.28
+    - -0.09
+    - -0.09
+    - 0.17
+    - -16.48
+    - 6.38
+    - -9.87
+    - 4.53
+    - 3.76
+    - 20.91
+    - -2.43
+    - -87.82
+    - -0.27
+    - 0.87
+    - 44.93
+    - -0.6
+    - -23.03
+    - -16.48
+    - -0.41
+    - 13.06
+    level:
+      at: -1.53
+      label: Third moment
+  alt: Forty columns of cubed distances from the average, the large fall of -4.6% far below zero, with a level at the third moment.
+  chart: 'ConocoPhillips'' fourth central moment peaked in 2022 at 0.0000021, against 0.00000086 for Exxon that year:'
+
+worst-realization:
+  lead: 'Take 40 daily returns of a share, sorted from the worst to the best. The worst realization is the lowest of them, here -4.60%:'
+  columns:
+    title: The 40 daily returns in %, from worst to best
+    values:
+    - -4.6
+    - -3.0
+    - -2.7
+    - -2.7
+    - -2.3
+    - -1.5
+    - -1.0
+    - -0.9
+    - -0.9
+    - -0.9
+    - -0.8
+    - -0.7
+    - -0.6
+    - -0.6
+    - -0.6
+    - -0.5
+    - -0.3
+    - -0.2
+    - -0.1
+    - -0.1
+    - -0.0
+    - 0.2
+    - 0.2
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.4
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.8
+    - 0.8
+    - 1.4
+    - 1.5
+    - 1.7
+    - 2.2
+    - 2.6
+    - 3.4
+    marked:
+    - 0
+    level:
+      at: -4.6
+      label: 'Worst: -4.60%'
+  alt: The 40 returns sorted from worst to best, with the worst at -4.60% shaded.
+  chart: 'Intel''s worst daily return in 2024 was -26.06%, the lowest in the chart, against -2.98% for the benchmark that year:'
+
+gini-mean-difference-gmd:
+  lead: 'Take 8 daily returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %. Each column is the absolute difference between two of them, for all 28 pairs, and the level is their average:'
+  columns:
+    title: Absolute difference between each pair of days, in %
+    values:
+    - 2.0
+    - 0.8
+    - 0.8
+    - 2.8
+    - 1.2
+    - 0.4
+    - 1.6
+    - 1.2
+    - 2.8
+    - 0.8
+    - 0.8
+    - 1.6
+    - 0.4
+    - 1.6
+    - 2.0
+    - 0.4
+    - 0.4
+    - 0.8
+    - 3.6
+    - 2.0
+    - 1.2
+    - 2.4
+    - 1.6
+    - 2.4
+    - 1.2
+    - 0.8
+    - 0.4
+    - 1.2
+    level:
+      at: 1.4
+      label: 'Gini mean difference: 1.40'
+  alt: 28 columns of pairwise differences between the returns, with a level at their average of 1.40.
+  chart: 'Chipotle''s Gini mean difference was 2.74% in 2022, the highest of the four in that year, against 1.71% for the benchmark:'
+
+tail-gini:
+  chart: 'Tesla''s tail Gini reached -10% in 2022, against -3.65% for the benchmark that year:'
+  formula: 0
+
+risk-range:
+  chart: 'Amazon''s CVaR range was 13.52% in 2022, the widest in the chart, against 6.34% for the benchmark:'
+  formula: 2
+
+l-moments:
+  chart: 'Pfizer''s L-skewness reached 0.13 in 2021 and 0.06 in 2024, while the benchmark''s was -0.06 in 2025:'
+  formula: 2
+
+l-moment-risk-measure:
+  chart: 'PayPal''s L-moment risk measure reached 0.98% in 2022, against 0.44% for the benchmark:'
+
+skewness-kurtosis-ratio:
+  chart: 'Microsoft''s skewness-kurtosis ratio fell to -0.17 in 2024 and rose to 0.10 in 2025:'
+
+return-distribution:
+  lead: 'Take the 40 daily returns and count how many fall in each bin of 2 percentage points. Each column is one bin, from the lowest to the highest return:'
+  columns:
+    title: Number of days in each bin of 2 percentage points
+    values:
+    - 1
+    - 5
+    - 28
+    - 5
+    - 1
+  alt: Columns of day counts per 2-point bin of returns, the tallest in the bin around zero.
+  formula: 0
+  chart: 'Most weeks fall in the bin at 0%: 210 weeks for the bond fund against 90 for the stock fund:'
+
+amihud-illiquidity:
+  lead: 'Take 8 days of one share with its daily return in % and its dollar volume in millions. Each column is the size of the move per million dollars traded, and the level is their average:'
+  columns:
+    title: Absolute return per million dollars traded
+    values:
+    - 0.024
+    - 0.02
+    - 0.0067
+    - 0.0667
+    - 0.02
+    - 0.0
+    - 0.0178
+    - 0.0073
+    level:
+      at: 0.0203
+      label: 'Amihud: 0.0203'
+  alt: Eight columns of price moves per million dollars traded, with a level at the average of 0.0203.
+  chart: 'Lyft''s price impact per dollar traded, 0.1277, is the highest of the four, against 0.0002 for the benchmark:'
+
+roll-spread:
+  lead: 'Take 12 trades in one share whose prices bounce between the bid and the ask around a value of 100. The Roll spread reads the spread from how often the price reverses after each move, here 0.13:'
+  paths:
+    lines:
+    - color: a
+      label: Trade price
+      values:
+      - 100.05
+      - 99.95
+      - 99.95
+      - 100.05
+      - 99.95
+      - 100.05
+      - 100.05
+      - 99.95
+      - 100.05
+      - 99.95
+      - 99.95
+      - 100.05
+    levels:
+    - at: 100
+      label: Value 100
+      color: m
+  alt: Twelve trade prices jumping between about 99.95 and 100.05 around a level of 100, with the spread of 0.13 implied by the reversals.
+  chart: 'Roll''s relative spread was 0.50% for Procter & Gamble, the widest of the four, and 0.28% for Coca-Cola:'
+
+share-turnover:
+  lead: 'Take a company with 100 shares outstanding, of which 3 change hands in a day. Its share turnover for the day is the 3 traded against the 100 outstanding:'
+  rows:
+  - parts:
+    - size: 3
+      color: o
+    - size: 97
+      label: Not traded
+      value: '97'
+      color: g
+  alt: One bar of 100 shares split into 3 traded in orange and 97 not traded.
+  numbers: "\\frac{3}{100} = 0.03"
+  formula: 1
+  chart: 'Etsy''s share turnover rose from 48.78% in January 2025 to 120.26% in June:'
+
+price-impact:
+  lead: 'Take eight days of trading in one share. Each dot is a day: the net volume bought (right) or sold (left), in millions of shares, against the price change in dollars (up). The slope of the line through the origin is Kyle''s lambda:'
+  points:
+    dots:
+    - - 1
+      - 0.03
+    - - -2
+      - -0.05
+    - - 3
+      - 0.05
+    - - -1
+      - -0.01
+    - - 2
+      - 0.05
+    - - -3
+      - -0.07
+    - - 1
+      - 0.01
+    - - 2
+      - 0.05
+    up: Price change ($)
+    line:
+    - - -3
+      - -0.0645
+    - - 3
+      - 0.0645
+    line_label: Slope 0.0215
+  alt: Eight dots of net volume against price change lying near a line through the origin with slope 0.0215.
+  chart: 'Kyle''s lambda for Etsy fell from 0.3753 in January 2025 to 0.1986 in June, the highest of the three shares each month:'
+
+amihud-lambda:
+  lead: 'Take 8 days of one share with returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %, and dollar volumes of 50, 40, 60, 30, 80, 20, 45, 55 million, so that with the absolute return on the up axis and the dollar volume in millions across. The line through the origin has the slope of the Amihud lambda:'
+  points:
+    dots:
+    - - 50
+      - 1.2
+    - - 40
+      - 0.8
+    - - 60
+      - 0.4
+    - - 30
+      - 2.0
+    - - 80
+      - 1.6
+    - - 20
+      - 0.0
+    - - 45
+      - 0.8
+    - - 55
+      - 0.4
+    up: Absolute return (%)
+    line:
+    - - 0
+      - 0
+    - - 80
+      - 1.416
+    line_label: Slope 0.0177
+  alt: Eight dots of absolute return against dollar volume, close to a line through the origin with slope 0.0177.
+  chart: 'Lyft''s Amihud lambda reached 0.2398 in April 2025, against 0.1145 for Snap in that month:'
+
+hasbrouck-lambda:
+  lead: 'Take 8 days of one share with returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %, and dollar volumes of 50, 40, 60, 30, 80, 20, 45, 55 million, so that with the signed root of the dollar volume across and the return in % up. The line through the origin has the slope of the Hasbrouck lambda:'
+  points:
+    dots:
+    - - 7.071
+      - 1.2
+    - - -6.325
+      - -0.8
+    - - 7.746
+      - 0.4
+    - - 5.477
+      - 2.0
+    - - -8.944
+      - -1.6
+    - - -4.472
+      - 0.0
+    - - 6.708
+      - 0.8
+    - - -7.416
+      - -0.4
+    up: Return (%)
+    line:
+    - - -9
+      - -1.19
+    - - 9
+      - 1.19
+    line_label: Slope 0.1322
+  alt: Eight dots of return against signed root dollar volume, near a line through the origin with slope 0.1322.
+  chart: 'Lyft''s Hasbrouck lambda peaked at 3.09 in April 2025, against 2.64 for Snap, the next highest share that month:'
+
+roll-impact:
+  chart: 'Etsy''s Roll impact was 8.61 in January 2025, the highest value in the chart:'
+
+pastor-stambaugh-liquidity:
+  chart: 'Etsy''s Pastor-Stambaugh liquidity was 0.10 in January 2025, the highest of the three shares:'
+
+amivest-liquidity-ratio:
+  chart: 'Etsy''s Amivest liquidity rose from 8,107 in January 2025 to 16,955 in June:'
+
+return-to-turnover-ratio:
+  lead: 'Take 8 days of one share with returns (1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8, -0.4) in %, and dollar volumes of 50, 40, 60, 30, 80, 20, 45, 55 million, so that each with its absolute return in % divided by its turnover in % of the shares outstanding. Each column is one day''s ratio, and the level is their average:'
+  columns:
+    title: Absolute return per unit of turnover
+    values:
+    - 1.5
+    - 0.667
+    - 0.667
+    - 1.333
+    - 1.778
+    - 0.0
+    - 0.727
+    - 0.571
+    level:
+      at: 0.905
+      label: 'Average: 0.905'
+  alt: Eight columns of return per unit of turnover, with a level at their average of 0.905.
+  chart: 'Snap''s return-to-turnover ratio was the highest of the three shares in every month, falling from 1.81 in January 2025 to 1.05 in June:'
+
+invariance-illiquidity:
+  chart: 'All three shares show 0.0002 or 0.0001 in every month, against 0.0 for the benchmark:'
+
+martin-liquidity-index:
+  lead: 'Take 8 days of one share with its price moves and its volume in millions of shares. Each column is the squared price move per million shares traded, and the Martin index is their sum, 6.67:'
+  columns:
+    title: Squared price move per million shares traded
+    values:
+    - 1.44
+    - 0.328
+    - 0.108
+    - 1.625
+    - 2.706
+    - 0.0
+    - 0.327
+    - 0.139
+  alt: Eight columns of squared price moves per million shares, with a level at their sum, 6.67.
+  chart: 'The benchmark''s Martin index jumped to 36.95 in April 2025, far above the three shares that month:'
+
+hui-heubel-liquidity-ratio:
+  chart: 'Snap''s Hui-Heubel ratio was 0.80 in January 2025, the highest in the chart:'
+
+bid-ask-spread:
+  chart: 'Snap''s bid-ask spread was 2.45% in April 2025, the widest of the four series that month:'
+
+corwin-schultz-spread:
+  lead: 'Take two days in a row: the first trades between 99 and 103, the second between 98 and 102. The Corwin-Schultz spread backs the spread out of how far the two-day range is above what the single days show:'
+  rows:
+  - start: 1
+    parts:
+    - size: 4
+      label: Day 1
+      value: 99 to 103
+  - start: 0
+    parts:
+    - size: 4
+      label: Day 2
+      value: 98 to 102
+      color: o
+  below:
+  - at: 0
+    label: Low
+    value: '98'
+  - at: 5
+    label: High
+    value: '103'
+  alt: 'Two bars: day 1 from 99 to 103 and day 2 from 98 to 102, on one scale with the lowest low at 98 and highest high at 103.'
+  chart: 'Lyft''s Corwin-Schultz spread reached 1.83% in April 2025, the widest of the three shares that month, against 0.99% for the benchmark:'
+
+abdi-ranaldo-spread:
+  chart: 'Snap''s Abdi-Ranaldo spread was 2.87% in April 2025, against 1.30% for the benchmark:'
+
+fong-holden-trzcinka-spread:
+  chart: 'Only two monthly values are above zero: Etsy''s 0.41% in February 2025 and Lyft''s 0.26% in June 2025:'
+
+bekker-parkinson-volatility:
+  chart: 'Snap''s Bekker-Parkinson volatility reached 16.92% in April 2025, the highest of the four series:'
+
+volume-synchronized-probability-of-informed-trading-vpin:
+  chart: 'The benchmark''s VPIN peaked at 57.2% in April 2025, against 56.5% for Snap in December 2024:'
+
+zero-trading-days:
+  chart: 'Etsy''s zero trading days reached 5.26% in February 2025, and Lyft''s 5.0% in June 2025, while Snap and the benchmark had none:'
+
+price-delay:
+  chart: 'Etsy''s price delay was 0.76 in 2024, the highest of the three shares in any year:'
+
+factor-analysis:
+  chart: 'Volatility''s one-month rank correlation is 0.10, the highest of the four metrics, while Amihud''s -0.03 is the lowest:'
+  formula: 0

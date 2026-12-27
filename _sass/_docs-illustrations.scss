@@ -13,7 +13,7 @@
   }
 
   .t, .r-t { fill: var(--text-primary); }
-  .m { fill: var(--text-muted); }
+  .m, .m-t { fill: var(--text-muted); }
   .a-t { fill: var(--accent-color); }
   .o-t { fill: var(--ill-orange); }
   .a { fill: rgba(56, 189, 248, 0.24); stroke: rgba(56, 189, 248, 0.55); }
@@ -25,6 +25,8 @@
   .p-a, .p-o { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .p-a { stroke: var(--accent-color); }
   .p-o { stroke: var(--ill-orange); }
+  .p-m { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+  .p-dash { stroke-dasharray: 6 5; }
 }
 :root { --ill-orange: #fb923c; }
 :root[data-theme="light"] { --ill-orange: #c2410c; }
@@ -41,8 +43,8 @@
 .page__content p.docs-aka--top { margin: -0.3em 0 1.1em; }
 
 // what supports the explanation keeps a small label instead of a section heading
-.page .page__content:has(.docs-ill) h2.docs-quiet,
-.page .page__content:has(.docs-ill) h2:has(+ .docs-related) {
+.page .page__content:has(.docs-ill, .docs-ill-chart) h2.docs-quiet,
+.page .page__content:has(.docs-ill, .docs-ill-chart) h2:has(+ .docs-related) {
   margin: 2.4em 0 0.7em;
   padding: 0;
   border: 0;

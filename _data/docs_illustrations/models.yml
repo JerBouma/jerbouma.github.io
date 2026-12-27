@@ -1,0 +1,41 @@
+# See ratios.yml for how an entry works.
+
+dupont-analysis:
+  lead: "Take a company with 40 of equity. It has 100 of assets, sells for 80 a year and keeps 8 of that as profit. Each step to the next bar is one of the three factors:"
+  rows:
+    - { title: "Equity", parts: [{ size: 40, value: "40", color: o }] }
+    - { title: "Assets are 2.5 times the equity: equity multiplier", title_short: "Assets, 2.5 times the equity", parts: [{ size: 100, value: "100" }] }
+    - { title: "Revenue is 0.8 times the assets: asset turnover", title_short: "Revenue, 0.8 times the assets", parts: [{ size: 80, value: "80" }] }
+    - { title: "Net income is 10% of the revenue: net profit margin", title_short: "Net income, 10% of the revenue", parts: [{ size: 8, value: "8", color: o }] }
+  alt: "Four bars on one scale: equity of 40, assets of 100 (2.5 times the equity), revenue of 80 (0.8 times the assets) and net income of 8 (10% of the revenue)."
+  color: { Net Profit Margin: a, Asset Turnover: a, Equity Multiplier: a }
+  numbers: '[a:10\%] \cdot [a:0.8] \cdot [a:2.5] = 20\%'
+  chart: "Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show that the margin made the difference, as the turnover and the multiplier barely moved:"
+
+weighted-average-cost-of-capital-wacc:
+  lead: "Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt at 4% interest. The interest lowers its taxes by a quarter, so the debt costs it 3%:"
+  rows:
+    - parts:
+        - { size: 60, label: "60% equity", value: "costs 9%" }
+        - { size: 40, label: "40% debt", value: "costs 3%", color: o }
+  alt: "One bar for the financing of a company, split into 60% equity that costs 9% and 40% debt that costs 3% after tax."
+  color: { Market Value of Equity: a, Cost of Equity: a, Total Debt: o, Cost of Debt: o }
+  formula: 4
+  separate: true
+  numbers: '[a:60\%] \cdot [a:9\%] + [o:40\%] \cdot [o:4\%] \cdot (1 - 25\%) = 6.6\%'
+  chart: "The three American telecom companies below paid between 3% and 5% for their capital in each year from 2022 to 2025:"
+
+gordon-growth-model-ggm:
+  lead: "Take a share that pays a dividend of 5, which grows by 2% a year, while investors require a return of 7%. Each later dividend is a bit higher but worth less today, and all of them together are the value of the share:"
+  columns:
+    title: "Each year's dividend (dashed) and what it is worth today"
+    title_short: "Dividend (dashed) and its worth today"
+    values: [4.77, 4.54, 4.33, 4.13, 3.94, 3.75, 3.58, 3.41, 3.25, 3.1, 2.95, 2.82]
+    outline: [5.1, 5.2, 5.31, 5.41, 5.52, 5.63, 5.74, 5.86, 5.98, 6.09, 6.22, 6.34]
+    below:
+      - { at: 0.5, label: "Year 1" }
+      - { at: 11.5, label: "Year 12, and so on", label_short: "Year 12, etc." }
+  alt: "Twelve yearly dividends that grow from 5.10 to 6.34, each with its value today, which shrinks from 4.77 to 2.82."
+  color: { Dividends Per Share: a, Growth Rate: o, Rate of Return: a }
+  numbers: '\frac{[a:5] \cdot (1 + [o:2\%])}{[a:7\%] - [o:2\%]} = 102'
+  chart: "For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows how strongly it reacts to the two rates:"

@@ -1,0 +1,18 @@
+# See ratios.yml for how an entry works.
+
+macaulay-duration:
+  lead: "Take a bond that repays 100 after two years and pays 5 of interest every half year, at a yield of 10%. Nearly all the money comes at the end, but the interest before it brings the average down to 1.86 years:"
+  columns:
+    title: "Each payment (dashed) and what it is worth today"
+    title_short: "Payment (dashed) and its worth today"
+    values: [4.76, 4.54, 4.32, 86.38]
+    outline: [5, 5, 5, 105]
+    below:
+      - { at: 0.5, label: "6 months", label_short: "0.5" }
+      - { at: 1.5, label: "1 year", label_short: "1" }
+      - { at: 2.5, label: "1.5 years", label_short: "1.5" }
+      - { at: 3.5, label: "2 years" }
+  alt: "Three interest payments of 5 after half a year, one year and one and a half years, and a payment of 105 after two years, each with its slightly lower value today."
+  color: { Dirty Price: a }
+  numbers: '\frac{186.2}{[a:100]} = 1.86 \text{ years}'
+  chart: "The longest US Treasury below matures in almost 30 years, but its interest payments bring the duration down to about 15 years:"
