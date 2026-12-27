@@ -8775,6 +8775,7 @@ linear-regression:
     across: First stock return (%)
   alt: A cloud of 60 dots rising from left to right, with a straight fitted line through them.
   formula: 0
+  chart: "The regression line of Apple's price bottomed at 115.42 in March 2021 and peaked at 284.12 in December 2025:"
 
 slope:
   lead: 'Take a price over ten days. The slope is the straight line fitted through the last five prices, shown here as a dashed line; it measures how fast the price is rising:'
@@ -11335,6 +11336,7 @@ local-projections:
       label: Day 5
   alt: Five bars of the response at horizons 1 to 5, each smaller than the one before.
   formula: 0
+  chart: "The long Treasury bond fund's response stays within 0.05 of zero over the four weeks after the shock, and every interval holds zero:"
 
 forecast-error:
   lead: 'Take 40 days of a forecast and what happened. Each dot is one day, placed by its forecast and its outcome. The dashed diagonal is a perfect forecast; the closer the dots lie to it, the smaller the error:'

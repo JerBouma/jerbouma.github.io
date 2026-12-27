@@ -876,9 +876,9 @@ get_price_transform:
   price: "NVDA"
   price_name: Nvidia
   overlays:
-    - {column: "NVDA", name: "Typical Price", color: "#f97316"}
+    - {column: "NVDA", name: "Weighted Close Price", color: "#f97316"}
   zoom: 252
-  title: Typical Price
+  title: Weighted Close Price
 
 get_zigzag:
   chart: ta

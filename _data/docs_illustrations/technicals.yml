@@ -1914,3 +1914,1824 @@ sample-weights:
 bet-sizes:
   chart: "The bet size of Apple ranged from -0.98 in February 2024 to 0.97 in October 2025:"
 
+
+percentage-volume-oscillator-pvo:
+  lead: 'Take a share over eight days, whose daily volume in millions of shares is shown below. The Percentage Volume Oscillator compares a short average of that volume with a long one, as a share of the long one:'
+  columns:
+    title: Daily volume, in millions of shares
+    values:
+    - 10
+    - 12
+    - 9
+    - 15
+    - 11
+    - 14
+    - 10
+    - 13
+    title_short: Daily volume
+  alt: Eight columns of daily volume, each between 9 and 15 million shares.
+  formula: 0
+  chart: 'The Percentage Volume Oscillator of Nvidia peaked at 0.24 in January 2025 and bottomed at -0.17 in May 2025:'
+
+true-strength-index-tsi:
+  lead: 'Take a share over eight days whose daily change in the close is shown below. The TSI sets the net of these changes against the total of their size, with both smoothed twice:'
+  columns:
+    title: Daily change in the close
+    values:
+    - 2
+    - -1
+    - 3
+    - 1
+    - -2
+    - 4
+    - -1
+    - 2
+    marked:
+    - 1
+    - 4
+    - 6
+    title_short: Daily change
+  alt: Eight columns of daily changes, positive in blue and negative in orange.
+  formula: 1
+  chart: 'The True Strength Index of Microsoft bottomed at -33.4 in August 2024 and peaked at 51.6 in June 2025:'
+
+smi-ergodic-indicator:
+  lead: 'Take a share over eight days whose daily change in the close is shown below. The SMI Ergodic Indicator works on the same kind of changes, with short smoothing periods:'
+  columns:
+    title: Daily change in the close
+    values:
+    - 1
+    - 3
+    - -2
+    - 2
+    - -1
+    - -3
+    - 2
+    - 1
+    marked:
+    - 2
+    - 4
+    - 5
+    title_short: Daily change
+  alt: Eight columns of daily changes, positive in blue and negative in orange.
+  formula: 3
+  chart: 'The SMI Ergodic Indicator of Microsoft bottomed at -47.9 in August 2024 and peaked at 63.8 in May 2025:'
+
+coppock-curve:
+  lead: 'Take a stock index whose two rates of change, over 14 and 11 months, add up to the values below for six months. The Coppock smooths those sums with a weighted average that favours the latest month:'
+  columns:
+    title: Sum of two rates of change, by month
+    values:
+    - 0.02
+    - -0.01
+    - 0.03
+    - 0.05
+    - -0.02
+    - 0.04
+    marked:
+    - 1
+    - 4
+    title_short: Sum of two rates
+  alt: Six columns of monthly sums, two of them negative in orange.
+  formula: 0
+  chart: 'The Coppock Curve of the S&P 500 peaked at 0.73 in August 2021 and bottomed at -0.25 in February 2023:'
+
+directional-movement-index-dmi:
+  lead: 'Take a share over eight days. A rise of the high over the day before counts as an up move, a fall of the low as a down move, and only the larger of the two counts on each day:'
+  paths:
+    lines:
+    - label: Up move
+      color: a
+      values:
+      - 2
+      - 0
+      - 3
+      - 0
+      - 1
+      - 0
+      - 2
+      - 1
+    - label: Down move
+      color: o
+      values:
+      - 0
+      - 1
+      - 0
+      - 2
+      - 0
+      - 1
+      - 0
+      - 0
+  alt: 'Two lines of moves over eight days: the up moves in blue, the down moves in orange, never both on the same day.'
+  chart: 'The Plus DI of Apple peaked at 50.6 in June 2024 and the DX fell to 0.15 in February 2021:'
+
+internal-bar-strength-ibs:
+  lead: 'Take a day on which a share trades between 100 and 110 and closes at 103. The close sits 3 above the low of a range 10 wide:'
+  rows:
+  - parts:
+    - size: 3
+      color: o
+    - size: 7
+      color: a
+  above:
+  - at: 3
+    label: Close
+    value: '103'
+  below:
+  - at: 0
+    label: Low
+    value: '100'
+  - at: 10
+    label: High
+    value: '110'
+  alt: 'One bar from 100 to 110, split at the close of 103: the part below the close in orange, the part above it in blue.'
+  numbers: "\\frac{103 - 100}{110 - 100} = 0.3"
+  chart: 'The Internal Bar Strength of QQQ reached 1.0 in December 2021, a close on the high, and fell to 0.0 in April 2025:'
+
+qstick:
+  lead: 'Take a share over five days whose close minus open, the body of each candle, is shown below. The Qstick is the average of those bodies:'
+  columns:
+    title: Close minus open of each day
+    values:
+    - 2.0
+    - -1.0
+    - 3.0
+    - 1.0
+    - -2.0
+    marked:
+    - 1
+    - 4
+    title_short: Body of each day
+  alt: 'Five columns of day bodies: three above zero and two below, the two negative days in orange.'
+  numbers: "\\frac{2 - 1 + 3 + 1 - 2}{5} = 0.6"
+  chart: 'The Qstick of Apple peaked at 3.33 in April 2025 and bottomed at -1.96 in May 2022:'
+
+efficiency-ratio-er:
+  lead: 'Take a share over five days that closes at 100, 102, 101, 104, 103 and then 105. Its net move is 5, but the daily moves add up to 9 in size:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 102
+      - 101
+      - 104
+      - 103
+      - 105
+    - label: Straight line from 100 to 105
+      color: o
+      values:
+      - 100
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      dashed: true
+  alt: A zigzag line of six closes from 100 to 105, with a dashed straight line between the same two ends.
+  numbers: "\\frac{\\lvert 105 - 100 \\rvert}{2 + 1 + 3 + 1 + 2} = 0.56"
+  chart: 'The Efficiency Ratio of Apple reached 1.0 in March 2022 and fell to 0.001 in February 2024:'
+
+polarized-fractal-efficiency:
+  lead: 'Take a share whose closes over eight days are shown below, against the straight line from its first close to its last. The Polarized Fractal Efficiency measures how much of the path is net move:'
+  alt: A zigzag line of eight closes between 100 and 108 and a dashed straight line from the first close to the last.
+  chart: 'The Polarized Fractal Efficiency of Apple peaked at 0.87 in December 2024 and bottomed at -0.83 in February 2021:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 103
+      - 101
+      - 104
+      - 102
+      - 106
+      - 105
+      - 108
+    - label: Straight line, first to last close
+      color: o
+      values:
+      - 100.0
+      - 101.14
+      - 102.29
+      - 103.43
+      - 104.57
+      - 105.71
+      - 106.86
+      - 108.0
+      dashed: true
+
+vertical-horizontal-filter-vhf:
+  lead: 'Take a share over a window of five closes, 100, 104, 101, 106 and 103. The path between them adds up to 15 in size, and the range from the lowest to the highest close is 6:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 104
+      - 101
+      - 106
+      - 103
+    levels:
+    - at: 106
+      label: 'Highest close: 106'
+    - at: 100
+      label: 'Lowest close: 100'
+      under: true
+  alt: A line of five closes that zigzags between 100 and 106, with dashed levels at the highest and the lowest close.
+  numbers: "\\frac{106 - 100}{4 + 3 + 5 + 3} = 0.4"
+  chart: 'The Vertical Horizontal Filter of Apple peaked at 0.65 in December 2024 and bottomed at 0.17 in March 2023:'
+
+fisher-transform:
+  lead: 'Take a share whose median price ranged from 100 up to 110 over the last periods, and whose median price now sits at 107. The Fisher Transform starts from where the price sits in that range:'
+  rows:
+  - parts:
+    - size: 7
+      color: a
+    - size: 3
+      color: o
+  above:
+  - at: 7
+    label: Median price 107
+    value: '107'
+  below:
+  - at: 0
+    label: Lowest 100
+    value: '100'
+  - at: 10
+    label: Highest 110
+    value: '110'
+  alt: One bar from 100 to 110 with the median price of 107 marked, the part below it in blue and the part above in orange.
+  numbers: "\\frac{107 - 100}{110 - 100} = 0.7"
+  chart: 'The Fisher Transform of Apple peaked at 7.51 in December 2024 and bottomed at -3.82 in March 2024:'
+
+inverse-fisher-transform-of-the-rsi:
+  lead: 'Take a share over ten days whose daily changes are shown below. Gains and losses add up to the same size, so a simple RSI comes out at 50, which the transform maps to 0:'
+  columns:
+    title: Daily change in the close
+    values:
+    - 1
+    - -1
+    - 2
+    - -2
+    - 1
+    - -1
+    - 3
+    - -3
+    - 1
+    - -1
+    marked:
+    - 1
+    - 3
+    - 5
+    - 7
+    - 9
+    title_short: Daily change
+  alt: Ten columns of daily changes, five up in blue and five down in orange, of equal total size.
+  chart: 'The Inverse Fisher RSI of Apple reached 1.00 in December 2024 and fell to -1.00 in January 2024:'
+
+kdj-indicator:
+  lead: 'Take a share whose range over nine days runs from a lowest low of 40 to a highest high of 50, and that closes at 47. The raw stochastic value is where the close sits in that range:'
+  rows:
+  - parts:
+    - size: 7
+      color: o
+    - size: 3
+      color: a
+  above:
+  - at: 7
+    label: Close
+    value: '47'
+  below:
+  - at: 0
+    label: Lowest low
+    value: '40'
+  - at: 10
+    label: Highest high
+    value: '50'
+  alt: 'One bar from 40 to 50, split at the close of 47: the part below the close in orange, the part above it in blue.'
+  numbers: "\\frac{100 \\cdot (47 - 40)}{50 - 40} = 70"
+  chart: 'The J line of the KDJ for Apple reached 114.6 in August 2025 and fell to -13.5 in January 2025:'
+
+premier-stochastic-oscillator-pso:
+  lead: 'Take a share whose range over the last few days runs from 52 to 60, and that closes at 53. Its stochastic is low in that range, and the oscillator rescales it around zero:'
+  rows:
+  - parts:
+    - size: 1
+      color: o
+    - size: 7
+      color: a
+  above:
+  - at: 1
+    label: Close
+    value: '53'
+  below:
+  - at: 0
+    label: Lowest low
+    value: '52'
+  - at: 8
+    label: Highest high
+    value: '60'
+  alt: 'One bar from 52 to 60, split at the close of 53: a short part in orange below the close and the rest in blue.'
+  numbers: "\\frac{100 \\cdot (53 - 52)}{60 - 52} = 12.5"
+  chart: 'The Premier Stochastic Oscillator of Apple peaked at 0.97 in December 2024 and bottomed at -0.94 in March 2024:'
+
+stochastic-momentum-index-smi:
+  lead: 'Take a share whose range runs from 60 to 70 and that closes at 63. The midpoint of the range is 65, so the close sits 2 below it, and the index sets that gap against half the range:'
+  rows:
+  - parts:
+    - size: 3
+      color: o
+    - size: 7
+      color: a
+  above:
+  - at: 3
+    label: Close
+    value: '63'
+  below:
+  - at: 0
+    label: Lowest low
+    value: '60'
+  - at: 5
+    label: Midpoint
+    value: '65'
+  - at: 10
+    label: Highest high
+    value: '70'
+  alt: One bar from 60 to 70, split at the close of 63, with the midpoint of 65 marked in the middle.
+  numbers: "\\frac{100 \\cdot (63 - 65)}{0.5 \\cdot (70 - 60)} = -40"
+  formula: 2
+  chart: 'The Stochastic Momentum Index of Apple peaked at 71.3 in December 2024 and bottomed at -54.9 in April 2024:'
+
+schaff-trend-cycle-stc:
+  lead: 'Take a share whose MACD line is shown below for eight days. The Schaff Trend Cycle places the MACD between its highest and lowest value of the cycle, then smooths that twice:'
+  columns:
+    title: MACD line of each day
+    values:
+    - -2
+    - -1
+    - 1
+    - 2
+    - 3
+    - 1
+    - -1
+    - -2
+    marked:
+    - 0
+    - 1
+    - 6
+    - 7
+    title_short: MACD of each day
+  alt: Eight columns of the MACD line, negative days in orange and positive in blue.
+  chart: 'The Schaff Trend Cycle of Apple reached 100 in July 2025 and 0 in March 2024, the two ends of its scale:'
+
+wavetrend-oscillator:
+  lead: 'Take a share over eight days, whose typical price and its channel average are shown below. The WaveTrend measures the gap between them in units of the typical size of that gap:'
+  paths:
+    lines:
+    - label: Typical price
+      color: a
+      values:
+      - 10.0
+      - 10.4
+      - 10.9
+      - 10.6
+      - 10.2
+      - 10.0
+      - 10.3
+      - 10.8
+    - label: Channel average
+      color: o
+      values:
+      - 10.0
+      - 10.2
+      - 10.55
+      - 10.57
+      - 10.39
+      - 10.19
+      - 10.25
+      - 10.52
+  alt: 'Two lines over eight days: the typical price in blue, a smoother average in orange that follows it with a lag.'
+  chart: 'The WaveTrend of Apple peaked at 79.5 in June 2024 and bottomed at -74.2 in March 2024:'
+
+derivative-oscillator:
+  lead: 'Take a share over eight days, whose daily change in the close is shown below. The derivative oscillator smooths the RSI of these changes twice and subtracts a signal line:'
+  columns:
+    title: Daily change in the close
+    values:
+    - 1
+    - -2
+    - 3
+    - -1
+    - 2
+    - -3
+    - 1
+    - 2
+    marked:
+    - 1
+    - 3
+    - 5
+    title_short: Daily change
+  alt: Eight columns of daily changes, negative days in orange.
+  chart: 'The Derivative Oscillator of Apple reached 12.8 in August 2025 and fell to -13.1 in January 2024:'
+
+swing-index:
+  lead: 'Take a share over eight days, whose change in the close from the day before is shown below. The Swing Index weighs that change against the day''s open and range, and accumulates the result:'
+  columns:
+    title: Close minus previous close
+    values:
+    - 3
+    - -2
+    - 4
+    - 1
+    - -3
+    - 2
+    - 1
+    - -1
+    marked:
+    - 1
+    - 4
+    - 7
+    title_short: Change in close
+  alt: Eight columns of changes in the close, negative days in orange.
+  chart: 'The Accumulative Swing Index of Apple bottomed at 1,368 in April 2024 and peaked at 4,237 in December 2025:'
+
+quantitative-qualitative-estimation-qqe:
+  lead: 'Take a share whose RSI over eight days is shown below, next to the RSI smoothed by an exponential average. The QQE follows the smoothed line with a band set by the typical size of its moves:'
+  paths:
+    lines:
+    - label: RSI
+      color: a
+      values:
+      - 50
+      - 55
+      - 60
+      - 58
+      - 52
+      - 47
+      - 44
+      - 49
+    - label: Smoothed RSI
+      color: o
+      values:
+      - 50
+      - 53.33
+      - 57.78
+      - 57.93
+      - 53.98
+      - 49.33
+      - 45.78
+      - 47.93
+  alt: 'Two lines over eight days: the RSI in blue and its smoothed average in orange.'
+  formula:
+  - 3
+  - 4
+  chart: 'The QQE line of Apple peaked at 77.9 in December 2024 and bottomed at 26.7 in March 2024:'
+
+bias:
+  lead: 'Take a share that closes at 110, while its moving average over the last 26 days stands at 100. The close sits 10 above that average, which is 10% of it:'
+  rows:
+  - title: Moving average
+    parts:
+    - size: 100
+      value: '100'
+  - title: Close
+    parts:
+    - size: 100
+      value: '100'
+    - size: 10
+      color: o
+      value: '10'
+  alt: 'Two bars: the moving average of 100, and the close of 110, the same bar with an extra orange part of 10 on top.'
+  numbers: "\\frac{110}{100} - 1 = 0.1"
+  chart: 'The Bias of Apple peaked at 0.11 in June 2024 and bottomed at -0.20 in April 2025:'
+
+ar-and-br-sentiment-brar:
+  lead: 'Take a share over four days. Each day, the distance from the open up to the high and the distance from the low up to the open are shown below, and the AR sets their totals against each other:'
+  paths:
+    lines:
+    - label: High minus open
+      color: a
+      values:
+      - 2
+      - 3
+      - 1
+      - 4
+    - label: Open minus low
+      color: o
+      values:
+      - 1
+      - 2
+      - 2
+      - 1
+  alt: 'Two lines over four days: the distance from open to high in blue, from low to open in orange.'
+  formula: 0
+  numbers: "\\frac{100 \\cdot (2 + 3 + 1 + 4)}{1 + 2 + 2 + 1} = 166.7"
+  chart: 'The BR of Apple peaked at 311.7 in June 2024 and the AR at 231.7 in December 2024:'
+
+pretty-good-oscillator-pgo:
+  lead: 'Take a share that closes at 110, while its 14-day average close stands at 100. The gap of 10 is measured in units of the average true range, which is 5 here:'
+  blocks:
+    count: 2
+    value: 5
+    top: 'Gap to the average: 10'
+    bottom: 'Average true range: 5'
+  alt: A gap of 10 cut into two blocks of 5, each block one average true range.
+  numbers: "\\frac{110 - 100}{5} = 2"
+  chart: 'The Pretty Good Oscillator of Apple peaked at 5.25 in June 2024 and bottomed at -5.44 in April 2025:'
+
+psychological-line-psl:
+  lead: 'Take a share over ten days, on seven of which it closed higher than the day before. The Psychological Line is the share of up days in percent:'
+  columns:
+    title: 'Each day: up (+1, blue) or down (-1, orange)'
+    values:
+    - 1
+    - -1
+    - 1
+    - 1
+    - -1
+    - 1
+    - 1
+    - -1
+    - 1
+    - 1
+    marked:
+    - 1
+    - 4
+    - 7
+    title_short: Each day
+  alt: 'Ten columns above and below a zero line: seven up days in blue and three down days in orange.'
+  formula: 2
+  numbers: "\\frac{100 \\cdot 7}{10} = 70"
+  chart: 'The Psychological Line of Apple peaked at 91.7 in July 2024 and bottomed at 16.7 in March 2025:'
+
+volatility-based-momentum-vbm:
+  lead: 'Take a share that closes at 106, up 6 from its close 12 days earlier. Its average true range is 3, so the move is two ranges:'
+  blocks:
+    count: 2
+    value: 3
+    top: 'Change over 12 days: 6'
+    bottom: 'Average true range: 3'
+  alt: A change of 6 cut into two blocks of 3, each block one average true range.
+  numbers: "\\frac{106 - 100}{3} = 2"
+  chart: 'The Volatility-Based Momentum of Apple peaked at 6.14 in June 2024 and bottomed at -5.89 in March 2025:'
+
+archer-moving-averages-trends-amat:
+  lead: 'Take a share whose fast and slow averages are shown below over eight days. Archer''s flags read the direction of each average over the lookback period:'
+  paths:
+    lines:
+    - label: Fast average
+      color: a
+      values:
+      - 10.0
+      - 10.5
+      - 11.0
+      - 11.2
+      - 10.8
+      - 10.4
+      - 10.6
+      - 11.0
+    - label: Slow average
+      color: o
+      values:
+      - 10.2
+      - 10.3
+      - 10.4
+      - 10.5
+      - 10.6
+      - 10.6
+      - 10.6
+      - 10.7
+      dashed: true
+  alt: 'Two averages over eight days: the fast one in blue, the slow one dashed in orange.'
+  formula:
+  - 2
+  - 3
+  chart: 'The Long Run flag of Apple switched on in late December 2025 and off again before the year ended, while the Short Run flag was on at the end:'
+
+ttm-trend:
+  lead: 'Take a share over eight days, whose high and low sit one above and below each close. The TTM Trend is 1 on days the close is above the average midpoint of the three days before:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 103
+      - 101
+      - 104
+      - 102
+      - 106
+      - 105
+      - 108
+    - label: Average midpoint of the three days before
+      color: o
+      values:
+      -
+      -
+      -
+      - 101.33
+      - 102.67
+      - 102.33
+      - 104.0
+      - 104.33
+      dashed: true
+  alt: A close line over eight days and a dashed average midpoint line that trails it.
+  chart: 'The TTM Trend of Apple was -1 at the start of 2024 and reached 1 in late December 2025:'
+
+forecast-oscillator:
+  lead: 'Take a share over eight days, with the straight line that fits its last three closes drawn forward. The Forecast Oscillator compares each close with that forecast:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 103
+      - 101
+      - 104
+      - 102
+      - 106
+      - 105
+      - 108
+    - label: Forecast from the three closes before
+      color: o
+      values:
+      -
+      -
+      -
+      - 102.33
+      - 103.67
+      - 103.33
+      - 106.0
+      - 107.33
+      dashed: true
+  alt: A close line over eight days and a dashed forecast line that predicts each close from the three before it.
+  chart: 'The Forecast Oscillator of Apple peaked at 0.21 and bottomed at -0.11, both in April 2025:'
+
+trend-detection-index-tdi:
+  lead: 'Take a share over eight days, whose change over the last three days is shown for the last five days. The Trend Detection Index sets the net of these momentum values against the total of their size:'
+  columns:
+    title: Momentum over three days
+    values:
+    - 4
+    - -1
+    - 5
+    - 1
+    - 6
+    title_short: Momentum
+  alt: Five columns of three-day momentum, all positive in blue.
+  chart: 'The Trend Detection Index of Apple peaked at 355.1 in April 2025 and bottomed at -476.5 in August 2024:'
+
+elder-impulse:
+  lead: 'Take a share over six days, whose impulse is shown below: 1 when both the average and the MACD histogram rise, -1 when both fall, and 0 otherwise:'
+  columns:
+    title: 'Impulse of each day: 1 (blue) or -1 (orange)'
+    values:
+    - 1
+    - 1
+    - -1
+    - -1
+    - 0
+    - 1
+    marked:
+    - 2
+    - 3
+    title_short: Impulse
+  alt: 'Six columns of impulse: blue for rising days, orange for falling ones, and one flat day with no column.'
+  formula:
+  - 2
+  - 3
+  chart: 'The Elder Impulse of Microsoft was -1 in January 2021 and 1 in late December 2025:'
+
+trend-intensity-index:
+  lead: 'Take a share whose close sits above or below its average by the amounts shown below over five days. The index sets the sum of the days above the average against the sum of all the deviations:'
+  columns:
+    title: Close minus its average, each day
+    values:
+    - 2
+    - -1
+    - 3
+    - 1
+    - -2
+    marked:
+    - 1
+    - 4
+    title_short: Deviation
+  alt: Five columns of deviation from the average, the negative days in orange.
+  numbers: "\\frac{100 \\cdot 6}{6 + 3} = 66.7"
+  formula: 3
+  chart: 'The Trend Intensity Index of Microsoft reached 100 in September 2025 and fell to 0 in February 2022:'
+
+wilder-moving-average:
+  lead: 'Take a share over six days. Each new close moves the average a tenth of the way, so the weights of older closes fall away slowly:'
+  columns:
+    title: Weight of each close, oldest to latest
+    values:
+    - 0.059
+    - 0.066
+    - 0.073
+    - 0.081
+    - 0.09
+    - 0.1
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: Oldest
+    - at: 1.5
+      label: ''
+    - at: 2.5
+      label: ''
+    - at: 3.5
+      label: ''
+    - at: 4.5
+      label: ''
+    - at: 5.5
+      label: Latest
+  alt: Six columns that grow from left to right, the rightmost, for the latest close, the tallest.
+  chart: 'Wilder''s Moving Average of the S&P 500 rose from 3,505 in January 2021 to 6,660 at the end of 2025:'
+
+double-exponential-moving-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The double exponential average of five days in orange follows it closely, with less lag than a plain average:'
+  alt: A close line that rises and then turns down, with an orange average that follows it more closely than a plain average does.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: Double EMA, 5 days
+      color: o
+      values:
+      - 111.3
+      - 113.45
+      - 115.58
+      - 117.69
+      - 119.77
+      - 121.83
+      - 123.88
+      - 125.91
+      - 127.94
+      - 127.18
+      - 124.93
+      - 121.94
+      - 118.62
+      - 115.18
+      - 111.75
+  chart: 'The Double Exponential Moving Average of the S&P 500 bottomed at 3,678 in October 2022 and ended 2025 at 6,901:'
+
+triple-exponential-moving-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The triple exponential average of five days in orange follows it, with less lag still:'
+  alt: A close line that rises and then turns down, with an orange average that bends with it a little later.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: Triple EMA, 5 days
+      color: o
+      values:
+      - 112.12
+      - 114.18
+      - 116.21
+      - 118.21
+      - 120.19
+      - 122.17
+      - 124.14
+      - 126.12
+      - 128.1
+      - 126.56
+      - 123.54
+      - 120.03
+      - 116.47
+      - 113.03
+      - 109.73
+  chart: 'The Triple Exponential Moving Average of the S&P 500 bottomed at 3,621 in October 2022 and peaked at 6,876 at the end of 2025:'
+
+zero-lag-exponential-moving-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The zero lag average of five days in orange feeds the EMA with the close pushed forward by its lag:'
+  alt: A close line that rises and then turns down, with an orange average that turns almost together with it.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: Zero lag EMA, 5 days
+      color: o
+      values:
+      - 111.91
+      - 113.94
+      - 115.96
+      - 117.97
+      - 119.98
+      - 121.99
+      - 123.99
+      - 125.99
+      - 128.0
+      - 126.66
+      - 123.11
+      - 119.74
+      - 116.49
+      - 113.33
+      - 110.22
+  chart: 'The Zero Lag Exponential Moving Average of the S&P 500 bottomed at 3,601 in October 2022 and reached 6,898 at the end of 2025:'
+
+hull-moving-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The Hull average of six days in orange turns almost at the same time as the close:'
+  alt: A close line that rises and then turns down, with an orange average that turns very close to the same days.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: Hull average, 6 days
+      color: o
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 127.62
+      - 124.62
+      - 120.43
+      - 116.48
+      - 113.08
+      - 110.0
+  chart: 'The Hull Moving Average of the S&P 500 bottomed at 3,564 in October 2022 and reached 6,888 at the end of 2025:'
+
+kaufman-adaptive-moving-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The adaptive average of five days in orange speeds up while the closes run in one direction:'
+  alt: A close line that rises and then turns down, with an orange average that moves quickly on the climb and flattens at the turn.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: Adaptive average, 5 days
+      color: o
+      values:
+      - 107.83
+      - 110.57
+      - 112.98
+      - 115.21
+      - 117.34
+      - 119.41
+      - 121.45
+      - 123.47
+      - 125.48
+      - 125.43
+      - 125.42
+      - 124.85
+      - 122.69
+      - 118.38
+      - 114.66
+  chart: 'The Kaufman Adaptive Moving Average of the S&P 500 rose from 3,579 in January 2021 to 6,754 at the end of 2025:'
+
+tillson-t3-moving-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The T3 average of five days in orange is smoothed three times over, so it lags but stays smooth:'
+  alt: A close line that rises and then turns down, with a smooth orange average that trails it after the turn.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: T3, 5 days
+      color: o
+      values:
+      - 107.08
+      - 109.17
+      - 111.33
+      - 113.52
+      - 115.7
+      - 117.86
+      - 120.0
+      - 122.11
+      - 124.2
+      - 125.68
+      - 126.16
+      - 125.54
+      - 123.95
+      - 121.59
+      - 118.69
+  chart: 'The Tillson T3 Moving Average of the S&P 500 bottomed at 3,780 in November 2022 and reached 6,863 at the end of 2025:'
+
+mcginley-dynamic:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The McGinley Dynamic of five periods in orange slows on the climb and speeds up when the close falls away:'
+  alt: A close line that rises and then turns down, with an orange line that keeps close to it and turns quickly.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: McGinley Dynamic, 5 periods
+      color: o
+      values:
+      - 107.45
+      - 109.17
+      - 110.96
+      - 112.79
+      - 114.67
+      - 116.57
+      - 118.51
+      - 120.46
+      - 122.43
+      - 123.22
+      - 122.8
+      - 121.36
+      - 119.22
+      - 116.65
+      - 113.85
+  chart: 'The McGinley Dynamic of the S&P 500 rose from 3,420 in January 2021 to 6,580 at the end of 2025:'
+
+variable-index-dynamic-average:
+  lead: 'Take a share over 15 days whose close climbs for two weeks and then turns down. The variable index average of five days in orange reacts more to the larger moves:'
+  alt: A close line that rises and then turns down, with an orange average that flattens during the sideways stretch and follows the moves.
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 112.0
+      - 114.0
+      - 116.0
+      - 118.0
+      - 120.0
+      - 122.0
+      - 124.0
+      - 126.0
+      - 128.0
+      - 125.0
+      - 122.0
+      - 119.0
+      - 116.0
+      - 113.0
+      - 110.0
+    - label: Variable index average, 5 days
+      color: o
+      values:
+      - 106.22
+      - 108.81
+      - 111.21
+      - 113.47
+      - 115.65
+      - 117.77
+      - 119.84
+      - 121.9
+      - 123.93
+      - 124.09
+      - 124.09
+      - 123.44
+      - 121.67
+      - 118.78
+      - 115.85
+  chart: 'The Variable Index Dynamic Average of the S&P 500 rose from 3,437 in January 2021 to 6,520 at the end of 2025:'
+
+elastic-volume-weighted-moving-average:
+  lead: 'Take a share over eight days, some busier than others. On a busy day the average moves far towards the close, on a quiet one hardly at all:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 108.0
+    - label: Elastic volume average, 3 days
+      color: o
+      values:
+      - 100.0
+      - 103.0
+      - 102.42
+      - 103.08
+      - 102.74
+      - 103.88
+      - 104.2
+      - 105.54
+  alt: A close line over eight days and an orange average that jumps more on the heavy-volume days.
+  chart: 'The Elastic Volume Weighted Moving Average of the S&P 500 rose from 3,500 in January 2021 to 6,647 at the end of 2025:'
+
+volume-adjusted-moving-average:
+  lead: 'Take a share over eight days, with its closes in blue. The volume adjusted average over three days in orange weighs each close by its traded value against the average volume:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 108.0
+    - label: Volume adjusted average, 3 days
+      color: o
+      values:
+      -
+      -
+      - 101.47
+      - 102.93
+      - 102.62
+      - 104.17
+      - 104.49
+      - 106.45
+  alt: A close line over eight days and an orange average that leans towards the busier days.
+  chart: 'The Volume Adjusted Moving Average of the S&P 500 rose from 3,587 in January 2021 to 6,798 at the end of 2025:'
+
+triple-exponential-moving-average-trix:
+  formula: 3
+  chart: 'The TRIX of the Nasdaq Composite bottomed at -0.0055 in May 2022 and peaked at 0.0042 in August 2022:'
+  lead: 'Take a share over eight days. The TRIX is the day-to-day percentage change of a triple smoothed average of the close, so it shows only the direction of that average:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 108.0
+    - label: Triple smoothed average, 3 days
+      color: o
+      values:
+      - 100.0
+      - 102.62
+      - 101.44
+      - 103.69
+      - 102.41
+      - 105.52
+      - 105.32
+      - 107.76
+  alt: A close line over eight days and an orange triple smoothed average that trails it.
+
+volume-weighted-average-price-vwap:
+  formula: 1
+  lead: 'Take a share over eight days, some busier than others. The VWAP averages the prices of the last three, and the days on which most shares changed hands count the most:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 108.0
+    - label: VWAP, 3 days
+      color: o
+      values:
+      -
+      -
+      - 101.45
+      - 102.92
+      - 102.6
+      - 104.15
+      - 104.46
+      - 106.43
+  alt: A close line over eight days and an orange VWAP line that follows it, pulled towards the busier days.
+  chart: 'The VWAP of SPY rose from 342.2 in January 2021 to 675.9 at the end of 2025:'
+
+pivot-points:
+  lead: 'The classic version takes the average of the high, low and close as the pivot, and sets each level at a distance from it that the previous range set. Take a share over eight days, with its closes in blue. The levels come from the day before, which traded as high as 110, as low as 96, closed at 104 and opened at 105:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 99.0
+    levels:
+    - at: 110.67
+      label: 'Resistance 1: 110.67'
+    - at: 103.33
+      label: 'Pivot point: 103.33'
+      left: true
+    - at: 96.67
+      label: 'Support 1: 96.67'
+      under: true
+  alt: 'A close line over eight days with three dashed levels: the resistance 1, the pivot point and the support 1 of the day before.'
+  chart: 'The Pivot Point of EUR/USD peaked at 1.2313 in January 2021 and bottomed at 0.9611 in September 2022:'
+  formula: 2
+  numbers: "\\frac{110 + 96 + 104}{3} = 103.3"
+
+fibonacci-pivot-points:
+  lead: 'The Fibonacci version places its levels at Fibonacci ratios of the previous range, 0.382 and 0.618 of it, rather than at the whole range. Take a share over eight days, with its closes in blue. The levels come from the day before, which traded as high as 110, as low as 96, closed at 104 and opened at 105:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 99.0
+    levels:
+    - at: 111.99
+      label: 'Resistance 2: 111.99'
+    - at: 108.68
+      label: 'Resistance 1: 108.68'
+      left: true
+    - at: 103.33
+      label: 'Pivot point: 103.33'
+      left: true
+    - at: 97.99
+      label: 'Support 1: 97.99'
+      under: true
+  alt: A close line over eight days with dashed levels for the pivot point and the Fibonacci resistance and support levels around it.
+  chart: 'The outer resistance of EUR/USD peaked at 1.2365 in January 2021 and bottomed at 0.9674 in September 2022:'
+  formula:
+  - 1
+  - 2
+
+camarilla-pivot-points:
+  lead: 'Camarilla anchors its levels on the previous close, not the pivot, and places them at fixed narrow fractions of the range, so they sit close together. Take a share over eight days, with its closes in blue. The levels come from the day before, which traded as high as 110, as low as 96, closed at 104 and opened at 105:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 99.0
+    levels:
+    - at: 106.57
+      label: 'Resistance 2: 106.57'
+    - at: 105.28
+      label: 'Resistance 1: 105.28'
+      left: true
+    - at: 102.72
+      label: 'Support 1: 102.72'
+      under: true
+      left: true
+    - at: 101.43
+      label: 'Support 2: 101.43'
+      under: true
+  alt: A close line over eight days with dashed levels packed closely around the previous close of 104.
+  chart: 'The outer resistance of EUR/USD peaked at 1.2339 in January 2021 and bottomed at 0.9611 in September 2022:'
+  formula:
+  - 1
+  - 2
+
+woodie-pivot-points:
+  lead: 'Woodie weighs the previous close twice in the pivot, because the close is where the period settled. Take a share over eight days, with its closes in blue. The levels come from the day before, which traded as high as 110, as low as 96, closed at 104 and opened at 105:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 99.0
+    levels:
+    - at: 111.0
+      label: 'Resistance 1: 111.00'
+    - at: 103.5
+      label: 'Woodie pivot: 103.50'
+      left: true
+    - at: 97.0
+      label: 'Support 1: 97.00'
+      under: true
+  alt: 'A close line over eight days with three dashed levels: the resistance 1, the Woodie pivot and the support 1.'
+  chart: 'The outer resistance of EUR/USD peaked at 1.24 in January 2021 and bottomed at 0.9708 in September 2022:'
+  formula:
+  - 0
+  - 3
+
+demark-pivot-points:
+  lead: 'DeMark''s pivot depends on whether the previous close was above or below its open, and gives one resistance and one support. Here the close of 104 sits below the open of 105. Take a share over eight days, with its closes in blue. The levels come from the day before, which traded as high as 110, as low as 96, closed at 104 and opened at 105:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 99.0
+    levels:
+    - at: 107.0
+      label: 'Resistance 1: 107.00'
+    - at: 101.5
+      label: 'Pivot point: 101.50'
+      left: true
+    - at: 93.0
+      label: 'Support 1: 93.00'
+      under: true
+  alt: A close line over eight days with three dashed levels from the DeMark calculation of the day before.
+  chart: 'The Pivot Point line of EUR/USD peaked at 1.2322 in January 2021 and bottomed at 0.96 in September 2022:'
+  formula:
+  - 3
+  - 4
+
+support-resistance-levels:
+  lead: 'Take a share whose closes over eight days are shown below. The highest close, 106, stopped the rise, and the valley at 101 stopped the fall:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100.0
+      - 103.0
+      - 101.0
+      - 104.0
+      - 102.0
+      - 106.0
+      - 105.0
+      - 104.0
+    levels:
+    - at: 106
+      label: 'Resistance: 106'
+    - at: 101
+      label: 'Support: 101'
+      under: true
+  alt: A close line over eight days with dashed levels at the resistance of 106 and the support of 101.
+  formula:
+  - 3
+  - 4
+  chart: 'The support level for Gold rose from 1,632 in November 2022 to 3,960.5 at the end of 2025:'
+
+fibonacci-retracement-levels:
+  lead: 'Take a share that rises from a swing low of 100 to a swing high of 150, then falls back to 130.9. The fall gives back 38.2% of the rise:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 125
+      - 150
+      - 130.9
+    levels:
+    - at: 150
+      label: 'Swing high: 150'
+    - at: 130.9
+      label: '38.2% level: 130.9'
+      left: true
+    - at: 100
+      label: 'Swing low: 100'
+      under: true
+  alt: A price line that climbs from 100 to 150, then falls back to 130.9, which sits on a dashed line at 38.2% of the rise.
+  formula: 0
+  numbers: 150 - 0.382 \cdot (150 - 100) = 130.9
+  chart: 'The 38.2% level of BTC/USD peaked at 120,168 in July 2025 and bottomed at 16,408 in November 2022:'
+
+moving-average:
+  lead: 'Take a share whose closes over five days are 100, 104, 103, 106 and 110. The simple average gives each close the same weight, so the average is their sum divided by 5:'
+  columns:
+    title: 'Weight of each close: 1 each'
+    values:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five equal columns, one for each close of 100, 104, 103, 106 and 110, each with the same weight.
+  chart: 'The 50-day Moving Average of the S&P 500 rose from 3,591 in January 2021 to 6,803 at the end of 2025:'
+  numbers: "\\frac{100 + 104 + 103 + 106 + 110}{5} = 104.6"
+
+exponential-moving-average:
+  lead: 'Take a share over five days. The EMA gives the latest close the largest weight, and each older close gets two thirds of the weight of the close after it:'
+  columns:
+    title: Weight of each close, oldest to latest
+    values:
+    - 0.066
+    - 0.099
+    - 0.148
+    - 0.222
+    - 0.333
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: Oldest
+    - at: 1.5
+      label: ''
+    - at: 2.5
+      label: ''
+    - at: 3.5
+      label: ''
+    - at: 4.5
+      label: Latest
+  alt: Five columns that grow from left to right, the rightmost, for the latest close, the tallest.
+  chart: 'The Exponential Moving Average of the S&P 500 rose from 3,612 in January 2021 to 6,788 at the end of 2025:'
+
+triangular-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. The triangular average gives them the weights 1, 2, 3, 2 and 1, so the middle close counts the most:'
+  columns:
+    title: Weight of each close
+    values:
+    - 1
+    - 2
+    - 3
+    - 2
+    - 1
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns with the weights 1, 2, 3, 2 and 1, the tallest in the middle, one for each close.
+  chart: 'The Triangular Moving Average of the S&P 500 rose from 3,609 in January 2021 to 6,782 at the end of 2025:'
+  numbers: "\\frac{1 \\cdot 100 + 2 \\cdot 104 + 3 \\cdot 103 + 2 \\cdot 106 + 1 \\cdot 110}{1 + 2 + 3 + 2 + 1} = 104.3"
+
+weighted-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. The weights rise from 1 for the oldest close to 5 for the latest:'
+  columns:
+    title: Weight of each close
+    values:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns that grow from left to right, one for each close, with the weights 1 to 5.
+  chart: 'The Weighted Moving Average of the S&P 500 rose from 3,656 in January 2021 to 6,820 at the end of 2025:'
+  numbers: "\\frac{1 \\cdot 100 + 2 \\cdot 104 + 3 \\cdot 103 + 4 \\cdot 106 + 5 \\cdot 110}{1 + 2 + 3 + 4 + 5} = 106.1"
+
+sine-weighted-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. Their weights follow the first half of a sine wave, from 0.5 for the oldest close up to 1 in the middle and back to 0.5 for the latest:'
+  columns:
+    title: Weight of each close
+    values:
+    - 0.5
+    - 0.87
+    - 1.0
+    - 0.87
+    - 0.5
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns, lowest at the ends and tallest in the middle, one for each close.
+  chart: 'The Sine Weighted Moving Average of the S&P 500 rose from 3,606 in January 2021 to 6,788 at the end of 2025:'
+
+fibonacci-weighted-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. Their weights are the Fibonacci numbers 1, 1, 2, 3 and 5, so the latest close weighs five times as much as the oldest:'
+  columns:
+    title: Weight of each close
+    values:
+    - 1
+    - 1
+    - 2
+    - 3
+    - 5
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns that grow from left to right with the weights 1, 1, 2, 3 and 5, one for each close.
+  chart: 'The Fibonacci Weighted Moving Average of the S&P 500 bottomed at 3,614 in October 2022 and peaked at 6,905 in late December 2025:'
+  numbers: "\\frac{1 \\cdot 100 + 1 \\cdot 104 + 2 \\cdot 103 + 3 \\cdot 106 + 5 \\cdot 110}{1 + 1 + 2 + 3 + 5} = 106.5"
+
+pascal-weighted-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. Their weights come from the fourth row of Pascal''s triangle, 1, 4, 6, 4 and 1, so the middle close counts the most:'
+  columns:
+    title: Weight of each close
+    values:
+    - 1
+    - 4
+    - 6
+    - 4
+    - 1
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns in a bell shape with the weights 1, 4, 6, 4 and 1, one for each close.
+  chart: 'The Pascal Weighted Moving Average of the S&P 500 rose from 3,628 in January 2021 to 6,821 in early December 2025:'
+  numbers: "\\frac{1 \\cdot 100 + 4 \\cdot 104 + 6 \\cdot 103 + 4 \\cdot 106 + 1 \\cdot 110}{1 + 4 + 6 + 4 + 1} = 104.25"
+
+arnaud-legoux-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. With an offset of 0.85 the weights form a bell curve that peaks on the second latest close and is almost zero for the oldest:'
+  columns:
+    title: Weight of each close, bell curve
+    values:
+    - 0.002
+    - 0.056
+    - 0.487
+    - 1.0
+    - 0.487
+    title_short: Weight of each close
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns in a bell shape, the tallest for the second latest close and the oldest one almost invisible.
+  chart: 'The Arnaud Legoux Moving Average of the S&P 500 bottomed at 3,685 in October 2022 and reached 6,845 at the end of 2025:'
+
+volume-weighted-moving-average:
+  lead: 'Take a share over five days whose closes are 100, 104, 103, 106 and 110. Those closes came on days when 10, 20, 30, 40 and 50 million shares changed hands. The busiest days weigh the most:'
+  columns:
+    title: Volume of each day, in millions of shares
+    values:
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    title_short: Volume of each day
+    below:
+    - at: 0.5
+      label: '100'
+    - at: 1.5
+      label: '104'
+    - at: 2.5
+      label: '103'
+    - at: 3.5
+      label: '106'
+    - at: 4.5
+      label: '110'
+  alt: Five columns that grow from left to right, one for the volume of each day, with the closes underneath.
+  chart: 'The Volume Weighted Moving Average of the S&P 500 rose from 3,588 in January 2021 to 6,795 at the end of 2025:'
+  numbers: "\\frac{100 \\cdot 10 + 104 \\cdot 20 + 103 \\cdot 30 + 106 \\cdot 40 + 110 \\cdot 50}{10 + 20 + 30 + 40 + 50} = 106.07"
+
+random-walk-index:
+  lead: 'Take a share whose high has risen 6 above its low four periods back. A random walk would have covered about 4 over that span:'
+  rows:
+  - title: Move of the high
+    parts:
+    - size: 6
+      color: a
+      value: '6'
+  - title: Random walk over four periods
+    parts:
+    - size: 4
+      color: o
+      value: '4'
+  alt: 'Two bars on one scale: a move of 6 in blue and a random walk of 4 in orange, the first longer.'
+  formula:
+  - 1
+  - 2
+  numbers: "\\frac{6}{4} = 1.5"
+  chart: 'The RWI High of Apple peaked at 3.44 in December 2024 and the RWI Low at 2.59 in December 2021, and both fell below zero in August 2023:'
+
+price-transform:
+  lead: 'Take a day that trades between 96 and 110 and closes at 104. The typical price is the average of the high, the low and the close:'
+  numbers: "\\frac{110 + 96 + 104}{3} = 103.3"
+  chart: 'The Weighted Close Price of Nvidia, which counts the close twice, rose from 11.40 in October 2022 to 207.27 in October 2025:'
+  rows:
+  - parts:
+    - size: 7.299999999999997
+      color: a
+    - size: 6.7
+      color: o
+  above:
+  - at: 7.3
+    label: Typical price
+    value: '103.3'
+  below:
+  - at: 0
+    label: Low
+    value: '96'
+  - at: 14
+    label: High
+    value: '110'
+  - at: 8
+    label: Close
+    value: '104'
+  alt: A bar from the low of 96 to the high of 110, with the close at 104 and the typical price at 103.3.
+
+average-price:
+  lead: 'Take a day that opens at 100, trades between 96 and 110 and closes at 104. The average price gives all four the same weight:'
+  numbers: "\\frac{100 + 110 + 96 + 104}{4} = 102.5"
+  chart: 'The Average Price of Nvidia rose from 11.41 in October 2022 to 207.50 in October 2025:'
+  rows:
+  - parts:
+    - size: 6.5
+      color: a
+    - size: 7.5
+      color: o
+  above:
+  - at: 6.5
+    label: Average price
+    value: '102.5'
+  below:
+  - at: 0
+    label: Low
+    value: '96'
+  - at: 14
+    label: High
+    value: '110'
+  - at: 4
+    label: Open
+    value: '100'
+  - at: 8
+    label: Close
+    value: '104'
+  alt: A bar from the low of 96 to the high of 110, with the open at 100, the close at 104 and the average price at 102.5.
+
+median-price:
+  lead: 'Take a day that trades between 96 and 110. The median price is the middle of that range, the average of the high and the low:'
+  numbers: "\\frac{110 + 96}{2} = 103"
+  chart: 'The Median Price of Nvidia rose from 11.40 in October 2022 to 207.99 in October 2025:'
+  rows:
+  - parts:
+    - size: 7
+      color: a
+    - size: 7
+      color: o
+  above:
+  - at: 7
+    label: Median price
+    value: '103'
+  below:
+  - at: 0
+    label: Low
+    value: '96'
+  - at: 14
+    label: High
+    value: '110'
+  alt: A bar from the low of 96 to the high of 110, split in the middle at 103.
+
+weighted-close-price:
+  lead: 'Take a day that trades between 96 and 110 and closes at 104. The close counts twice, so the weighted close price leans towards the close:'
+  numbers: "\\frac{110 + 96 + 2 \\cdot 104}{4} = 103.5"
+  chart: 'The Weighted Close Price of Nvidia rose from 11.40 in October 2022 to 207.27 in October 2025:'
+  rows:
+  - parts:
+    - size: 7.5
+      color: a
+    - size: 6.5
+      color: o
+  above:
+  - at: 7.5
+    label: Weighted close
+    value: '103.5'
+  below:
+  - at: 0
+    label: Low
+    value: '96'
+  - at: 14
+    label: High
+    value: '110'
+  - at: 8
+    label: Close
+    value: '104'
+  alt: A bar from the low of 96 to the high of 110, with the close at 104 and the weighted close at 103.5.
+
+midpoint:
+  lead: 'Take a share whose closes over five days are 100, 102, 98, 105 and 104. The highest close is 105 and the lowest 98, and the midpoint sits halfway between them:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 102
+      - 98
+      - 105
+      - 104
+    levels:
+    - at: 105
+      label: 'Highest close: 105'
+    - at: 101.5
+      label: 'Midpoint: 101.5'
+    - at: 98
+      label: 'Lowest close: 98'
+      under: true
+  alt: A line of five closes between 98 and 105, with dashed levels at the highest close, the midpoint and the lowest close.
+  numbers: "\\frac{105 + 98}{2} = 101.5"
+  chart: 'The Midpoint of Amazon rose from 85.39 in January 2023 to 240.68 in November 2025:'
+
+price-zone-oscillator-pzo:
+  chart: 'The Price Zone Oscillator of Apple peaked at 77.6 in June 2024 and bottomed at -68.7 in March 2024:'
+
+inertia:
+  chart: 'The Inertia of Apple peaked at 77.4 in December 2024 and bottomed at 29.1 in March 2024:'
+
+correlation-trend-indicator-cti:
+  chart: 'The Correlation Trend Indicator of Apple reached 0.98 in December 2024 and -0.98 in January 2025:'
+
+projection-oscillator:
+  chart: 'The Projection Oscillator of Apple reached 1.0 in July 2024 and fell to 0.002 in November 2022:'
+
+dv-intermediate-oscillator-dvi:
+  chart: 'The DV Intermediate Oscillator of Apple peaked at 0.99 in March 2022 and bottomed at 0.00 in March 2025:'
+
+supersmoother:
+  chart: 'The SuperSmoother of the S&P 500 bottomed at 3,671 in October 2022 and reached 6,838 at the end of 2025:'
+
+fractal-adaptive-moving-average:
+  chart: 'The Fractal Adaptive Moving Average of the S&P 500 bottomed at 3,667 in October 2022 and peaked at 6,826 in November 2025:'
+
+holt-winters-moving-average:
+  chart: 'The Holt-Winters Moving Average of the S&P 500 bottomed at 3,501 in October 2022 and peaked at 6,937 at the end of 2025:'
+
+hilbert-transform-instantaneous-trendline:
+  chart: 'The Hilbert Transform Instantaneous Trendline of the S&P 500 bottomed at 3,678 in October 2022 and reached 6,855 at the end of 2025:'
+
+parabolic-sar:
+  formula:
+  - 0
+  - 1
+  chart: 'The Parabolic SAR of crude oil bottomed at 46.2 in January 2021 and peaked at 130.5 in March 2022:'

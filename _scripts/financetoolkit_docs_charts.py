@@ -305,7 +305,8 @@ def plot(spec: dict, result, scope) -> dict:
             low, high = coef - 1.96 * frame[spec["se"]], coef + 1.96 * frame[spec["se"]]
         else:
             low, high = frame[spec["low"]], frame[spec["high"]]
-        pvalues = frame[spec["p"]] if spec.get("p") else pd.Series(0.0, index=frame.index)
+        # without p-values, an interval that holds zero is not significant
+        pvalues = frame[spec["p"]] if spec.get("p") else pd.Series(np.where((low <= 0) & (high >= 0), 1.0, 0.0), index=frame.index)
         out.update(type="coef", x=list(frame.index), coef=numbers(coef), low=numbers(low), high=numbers(high), p=numbers(pvalues))
     else:  # line, bar or area over the index
         if kind != "bar":  # a day one market was closed would break a line
@@ -342,7 +343,8 @@ def chart(module: str, function: str, spec: dict, variant: dict | None = None):
         return None, rows
     # chart_expr: the chart from another call (such as more decimals), the table from the example
     if spec.get("chart_expr"):
-        result = eval(spec["chart_expr"], scope)
+        expr = spec["chart_expr"]
+        result = eval(variant_code(expr, function, variant) if variant is not None and not spec.get("own_expr") else expr, scope)
     if spec.get("chart") == "ta":
         return ta_chart(spec, result, scope), rows
     return plot(spec, result, scope), rows
@@ -405,6 +407,7 @@ def variant_specs(specs: dict) -> dict:
             name = (title.group(1) if title else None) or variant.get("block") or base.get("title")
             spec = inherited(base, name)
             spec.update(own)
+            spec["own_expr"] = "chart_expr" in own  # written for the variant itself
             found[f"{module}.{anchor}"] = (function, variant, spec)
     return found
 
