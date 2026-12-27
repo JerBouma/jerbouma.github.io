@@ -16,7 +16,7 @@ series: ideas
 standfirst: "In 2010 two economists found that growth fell off once government debt passed 90% of GDP, and the number went straight into the debate on austerity. I tested it on two centuries of data from the same 20 countries."
 key_points:
   - "From 1946 to 2025, median growth was 1.9% a year in years with government debt above 90% of GDP, against 2.8% at 60% to 90% and 4.6% below 30%."
-  - "Growth fell step by step as debt rose, with no sudden drop at 90%. Compared with other countries in the same year, growth was only clearly lower above about 130%."
+  - "Growth fell step by step as debt rose, with no sudden drop at 90%. Compared with other countries in the same year, growth was only clearly lower above about 110%."
   - "In the 13 times since 1950 that debt rose above 90%, growth had slowed in the years before and picked up again after. After 2010 the gap with other countries halved."
 cover:
   image: /assets/images/articles/debt-growth-90-percent-threshold/cover.jpg
@@ -91,7 +91,7 @@ countries = [
     "United States",
 ]
 
-economics = Economics(start_date="1946-01-01", end_date="2025-12-31")
+economics = Economics(start_date="1945-01-01", end_date="2025-12-31")
 
 debt = economics.get_government_debt_to_gdp_ratio(countries=countries, rounding=30)
 output = economics.get_gross_domestic_product(countries=countries, inflation_adjusted=True, rounding=30)
@@ -118,7 +118,7 @@ result = pd.DataFrame({
 
 Part of that slide has nothing to do with debt. Most of the years with low debt fell in the fast growth of the 1950s to the 1970s, when Europe and Japan were rebuilding, and most of the years with high debt came after 1990, when growth everywhere was slower. To take that out, I compare each country with the median growth of all 20 in the same year.
 
-**Against other countries in the same year, growth hardly changed between 30% and 110% of GDP, and it was about a point lower only above 130%.** That last group is small. It is made up mostly of Japan after the late 1990s, Greece and Italy in the euro crisis and the United Kingdom in the decade after the Second World War. In 2014 economists at the IMF came to a similar conclusion with a larger dataset: they found "no evidence of any particular debt threshold" above which growth suffers badly.[^imf]
+**Against other countries in the same year, growth hardly changed between 30% and 110% of GDP, and only above that was it lower, by up to about a point.** That last group is small. It is made up mostly of Japan after the late 1990s, Greece and Italy in the euro crisis and the United Kingdom in the decade after the Second World War. In 2014 economists at the IMF came to a similar conclusion with a larger dataset: they found "no evidence of any particular debt threshold" above which growth suffers badly.[^imf]
 
 ## Growth Had Often Slowed Before Debt Rose Above 90%
 
@@ -158,7 +158,7 @@ paths = pd.DataFrame({f"{c} {y}": [growth[c].get(y + k, np.nan) for k in window]
 median_path = paths.median(axis=1)
 ```
 {% endcapture %}
-{% include ft-chart.html id="dgt-cross" src="/assets/data/article-charts.json" label="Real GDP growth around the year government debt rose above 90% of GDP" code=code_cross mcp="What was general government debt as a share of GDP and real GDP growth in each year from 1977 to 2025 for Belgium, Canada, France, Greece, Ireland, Italy, Japan, Portugal, Spain, the United Kingdom and the United States, and in which years did debt rise above 90 percent of GDP?" %}
+{% include ft-chart.html id="dgt-cross" src="/assets/data/article-charts.json" label="Real GDP growth around the year government debt rose above 90 percent of GDP" code=code_cross mcp="What was general government debt as a share of GDP and real GDP growth in each year from 1977 to 2025 for Belgium, Canada, France, Greece, Ireland, Italy, Japan, Portugal, Spain, the United Kingdom and the United States, and in which years did debt rise above 90 percent of GDP?" %}
 
 **In the five years before debt rose above 90%, growth averaged about 1.5% a year, and in the five years after, about 2.3%.** In the median episode growth fell from almost 3% to under 1% in the year of the crossing, and picked up again after it. That fits debt pushed up by a slowdown, as in the United States and Portugal in 2010 after the financial crisis, or the United Kingdom in 2020, when the pandemic closed much of the economy.
 
@@ -202,7 +202,7 @@ gap = pd.Series(gap)
 before, after = gap.loc[:2009].median(), gap.loc[2010:].median()
 ```
 {% endcapture %}
-{% include ft-chart.html id="dgt-gap" src="/assets/data/article-charts.json" label="Growth gap between advanced economies with debt above and below 90% of GDP, 1946 to 2025" code=code_gap mcp="What was general government debt as a share of GDP and real GDP growth from 2010 to 2025 for Belgium, Canada, France, Greece, Italy, Japan, Portugal, Spain, the United Kingdom, the United States, Germany, the Netherlands, Sweden and Denmark, and how did the growth of the countries with debt above 90 percent of GDP compare with the others in each year?" %}
+{% include ft-chart.html id="dgt-gap" src="/assets/data/article-charts.json" label="Growth gap between advanced economies with debt above and below 90 percent of GDP, 1946 to 2025" code=code_gap mcp="What was general government debt as a share of GDP and real GDP growth from 2010 to 2025 for Belgium, Canada, France, Greece, Italy, Japan, Portugal, Spain, the United Kingdom, the United States, Germany, the Netherlands, Sweden and Denmark, and how did the growth of the countries with debt above 90 percent of GDP compare with the others in each year?" %}
 
 **From 1946 to 2009 countries with debt above 90% grew about a point a year slower than the others in the median year, and from 2010 to 2025 only about half a point.** Over those 16 years the median growth of years with debt above 90% was 1.6%, close to the 1.7% of years at 60% to 90%. The gap swung widely from year to year, with Greece and Italy far behind in the euro crisis and the United States and Canada growing faster than most countries with less debt.
 
@@ -233,7 +233,7 @@ years_above = (debt.loc[1946:2025, countries] > 0.9).sum().sort_values(ascending
 years_above = years_above[years_above > 0]
 ```
 {% endcapture %}
-{% include ft-chart.html id="dgt-countries" src="/assets/data/article-charts.json" label="Years with government debt above 90% of GDP by country, 1946 to 2025" code=code_countries mcp="In how many years from 1946 to 2025 was general government debt above 90 percent of GDP in each of Australia, Austria, Belgium, Canada, Denmark, Finland, France, Germany, Greece, Ireland, Italy, Japan, the Netherlands, New Zealand, Norway, Portugal, Spain, Sweden, the United Kingdom and the United States?" %}
+{% include ft-chart.html id="dgt-countries" src="/assets/data/article-charts.json" label="Years with government debt above 90 percent of GDP by country, 1946 to 2025" code=code_countries mcp="In how many years from 1946 to 2025 was general government debt above 90 percent of GDP in each of Australia, Austria, Belgium, Canada, Denmark, Finland, France, Germany, Greece, Ireland, Italy, Japan, the Netherlands, New Zealand, Norway, Portugal, Spain, Sweden, the United Kingdom and the United States?" %}
 
 Belgium, Italy, Greece, Japan and the United Kingdom make up 60% of the years above 90%. What looks like a rule about debt is to a large extent the growth record of five economies, each with its own reasons for growing slowly, from an ageing population in Japan to the euro crisis in Greece.
 
@@ -243,7 +243,7 @@ The third is population. Next to having more debt, the countries and decades in 
 
 The textbook view holds up in the data. High government debt went with slower growth, a large debt costs interest that has to be paid from taxes, and it leaves less room to respond to the next recession. Over two centuries in 20 advanced economies, growth was lowest in the years with the most debt.
 
-What the data does not support is a line at 90% of GDP. Growth slid down gradually as debt rose, a good part of the gap came from when countries had high debt, and growth had often slowed before debt got there. Measured against other countries in the same year, only debt far above 90%, around 130% of GDP and more, came with clearly slower growth, and that rests on a handful of countries. For a forecast of growth or of a country's debt, the level of 90% is not a tipping point to plan around. Whether debt is still rising or already falling, the interest rate on it against the growth of the economy, and why it rose in the first place say more.
+What the data does not support is a line at 90% of GDP. Growth slid down gradually as debt rose, a good part of the gap came from when countries had high debt, and growth had often slowed before debt got there. Measured against other countries in the same year, only debt well above 90%, from about 110% of GDP, came with clearly slower growth, and that rests on a handful of countries. For a forecast of growth or of a country's debt, the level of 90% is not a tipping point to plan around. Whether debt is still rising or already falling, the interest rate on it against the growth of the economy, and why it rose in the first place say more.
 
 [^rr]: [Carmen M. Reinhart and Kenneth S. Rogoff, Growth in a Time of Debt, American Economic Review 100(2), 2010](https://scholar.harvard.edu/sites/scholar.harvard.edu/files/rogoff/files/growth_in_time_debt_aer.pdf){:target="_blank"}
 [^hap]: [Thomas Herndon, Michael Ash and Robert Pollin, Does High Public Debt Consistently Stifle Economic Growth? A Critique of Reinhart and Rogoff, PERI Working Paper 322, 2013](https://peri.umass.edu/publication/does-high-public-debt-consistently-stifle-economic-growth-a-critique-of-reinhart-and-rogoff/){:target="_blank"}
