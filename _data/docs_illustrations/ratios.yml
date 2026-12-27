@@ -1660,7 +1660,7 @@ discretionary-cash-flow-to-debt:
     DCF: o
     Total Debt: a
   numbers: "\\frac{[o:30]}{[a:150]} = 20\\%"
-  chart: 'Hershey''s discretionary cash flow was 13% of its debt in 2025, up from 8% in 2021, while Union Pacific''s was negative in 2021, 2022 and 2025:'
+  chart: 'Hershey''s discretionary cash flow was 14% of its debt in 2025, up from 8% in 2021, while Union Pacific''s was negative in 2021, 2022 and 2025:'
 
 free-operating-cash-flow-to-debt-ratio:
   lead: 'Take a company with 100 of operating cash flow, of which 40 goes to capital expenditure. The 60 left is its free operating cash flow, which covers 120 of debt 0.5 times:'

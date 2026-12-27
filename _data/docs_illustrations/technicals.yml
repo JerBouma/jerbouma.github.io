@@ -1242,7 +1242,7 @@ relative-strength-index-rsi:
     title_short: Daily change of the price
   alt: 'Five columns of daily change: gains of 2, 3 and 1 above zero, losses of 1 and 2 below.'
   numbers: 100 - \frac{100}{1 + \frac{[a:1.2]}{[o:0.6]}} = 66.7
-  chart: 'The RSI of Bitcoin peaked at 89.4 in January 2021 and fell to 19.0 in August 2023, its lowest point of the period:'
+  chart: 'The RSI of Bitcoin peaked at 89.3 in January 2021 and fell to 19.0 in August 2023, its lowest point of the period:'
 
 connorsrsi:
   chart: 'ConnorsRSI of Bitcoin bottomed at 0.9 in June 2022 and reached 99.1 in November 2024:'
