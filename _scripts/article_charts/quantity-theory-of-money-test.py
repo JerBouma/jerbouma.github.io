@@ -268,7 +268,7 @@ def main():
             "yname": "Inflation",
             "xformat": "percent",
             "yformat": "percent",
-            "points": points(part[part["Excess"] < 0.5], PERIOD_NAMED),
+            "points": points(part[part["Excess"] < 0.5], [c for c in PERIOD_NAMED if c in part.index and part.loc[c, "Excess"] > 0.15]),
             "curve": diagonal(0.5),
             "height": 440,
         })
