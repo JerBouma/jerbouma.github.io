@@ -8,20 +8,24 @@ require "cgi"
 # shows one of them), so labels stay readable on a phone. Colours: a (blue) and o (orange) are
 # the parts, r (outlined) the result, the same as in the formula under the figure.
 module DocsIllustrations
+  DRAWINGS ||= {} # filled by docs_drawings/, one drawing per page
   WIDE = 930
   NARROW = 340
 
   module_function
 
   def kind(spec)
-    %w[blocks rows columns paths points].find { |k| spec[k] }
+    return "draw" if spec["draw"]
+    (%w[blocks rows columns paths points] + SCENES).find { |k| spec[k] }
   end
 
   def figure(spec, name)
-    kind = kind(spec) or raise "docs_illustrations: #{name} has no figure"
+    own = DRAWINGS[name] if spec["draw"]
+    kind = kind(spec)
+    raise "docs_illustrations: #{name} has no figure" if kind.nil? || (kind == "draw" && own.nil?)
     svgs = [[WIDE, "wide"], [NARROW, "narrow"]].map do |width, cls|
       pen = Pen.new(width)
-      height = send(kind, pen, spec)
+      height = own ? own.call(pen) : send(kind, pen, spec)
       %(<svg class="docs-ill__#{cls}" viewBox="0 0 #{width} #{height.round}" aria-hidden="true" focusable="false">#{pen.out}</svg>)
     end
     %(<figure class="docs-ill" role="img" aria-label="#{CGI.escapeHTML(spec['alt'].to_s.strip)}">#{svgs.join}</figure>)
@@ -59,6 +63,64 @@ module DocsIllustrations
 
     def width_of(value, size = @size)
       value.to_s.length * size * 0.56
+    end
+
+    # one of two values, for the wide and the narrow drawing
+    def s(wide, narrow)
+      big? ? wide : narrow
+    end
+
+    # A label. Two strings are the wide and the narrow wording, | starts a new line
+    def t(x, y, value, cls = "t", at = :start, bold: true, size: @size)
+      value = s(*value) if value.is_a?(Array)
+      value.to_s.split("|").each_with_index { |v, i| text(x, y + i * (size + 4), v, :cls => cls, :anchor => { :start => "start", :mid => "middle", :end => "end" }[at], :bold => bold, :size => size) }
+    end
+
+    def shape(points, cls, width: nil)
+      path("#{poly(points)}Z", cls, :width => width)
+    end
+
+    # a flowing line through points
+    def curve(points, cls, width: nil, close: "")
+      d = +"M#{points[0].map { |v| v.round(1) }.join(' ')}"
+      points.each_cons(2).with_index do |((x1, y1), (x2, y2)), i|
+        x0, y0 = points[[i - 1, 0].max]
+        x3, y3 = points[[i + 2, points.size - 1].min]
+        d << "C#{(x1 + (x2 - x0) / 6.0).round(1)} #{(y1 + (y2 - y0) / 6.0).round(1)} #{(x2 - (x3 - x1) / 6.0).round(1)} #{(y2 - (y3 - y1) / 6.0).round(1)} #{x2.round(1)} #{y2.round(1)}"
+      end
+      path(d + close, cls, :width => width)
+    end
+
+    # a slice between two angles (0 is up, clockwise, 1 is a full turn); inner cuts out a ring
+    def slice(cx, cy, radius, from, to, cls, inner: 0)
+      at = ->(r, a) { [(cx + r * Math.sin(a * 2 * Math::PI)).round(1), (cy - r * Math.cos(a * 2 * Math::PI)).round(1)].join(" ") }
+      big = to - from > 0.5 ? 1 : 0
+      back = inner.zero? ? "L#{cx.round(1)} #{cy.round(1)}" : "L#{at.(inner, to)}A#{inner} #{inner} 0 #{big} 0 #{at.(inner, from)}"
+      path("M#{at.(radius, from)}A#{radius} #{radius} 0 #{big} 1 #{at.(radius, to)}#{back}Z", cls)
+    end
+
+    def arrow(x1, y1, x2, y2, color = "m")
+      line(x1, y1, x2, y2, "s-#{color}")
+      head(x2, y2, Math.atan2(y2 - y1, x2 - x1) * 180 / Math::PI, "#{color}-t", s(7, 5))
+    end
+
+    # a person of a given height, standing on y
+    def person(x, y, high, cls)
+      circle(x, y - high * 0.82, high * 0.17, cls)
+      path("M#{(x - high * 0.25).round(1)} #{y.round(1)}v#{(-high * 0.36).round(1)}a#{(high * 0.25).round(1)} #{(high * 0.24).round(1)} 0 0 1 #{(high * 0.5).round(1)} 0v#{(high * 0.36).round(1)}Z", cls)
+    end
+
+    # a sheet of paper with a folded corner and a few written lines
+    def sheet(x, y, wide, high, cls, lines: 4)
+      f = wide * 0.2
+      shape([[x, y], [x + wide - f, y], [x + wide, y + f], [x + wide, y + high], [x, y + high]], cls)
+      shape([[x + wide - f, y], [x + wide, y + f], [x + wide - f, y + f]], "f-m f-more")
+      lines.times { |i| line(x + wide * 0.15, y + high * (0.34 + i * 0.13), x + wide * (i == lines - 1 ? 0.6 : 0.85), y + high * (0.34 + i * 0.13), "s-m thin") }
+    end
+
+    # a pile of coins seen from the side
+    def pile(x, y, count, wide, cls, thick: 9)
+      count.times { |i| rect(x - wide / 2, y - (i + 1) * thick, wide, thick - 1.5, cls, thick / 2.5) }
     end
 
     # an anchor that keeps a label inside the drawing
@@ -222,6 +284,7 @@ module DocsIllustrations
       pen.out << %(<circle cx="#{x.round(1)}" cy="#{y.round(1)}" r="5" class="#{cls}"/>)
       label = pen.pick(m, "label")
       lx, anchor = pen.place(x, label) if label
+      lx, anchor = x + 10, "start" if label && m["right"] # beside the point, clear of a falling line
       pen.text(lx, m["under"] ? y + pen.size + 10 : y - 12, label, :cls => cls, :anchor => anchor, :bold => true) if label
     end
     x = 0

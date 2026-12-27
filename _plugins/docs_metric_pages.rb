@@ -1067,7 +1067,7 @@ module DocsMetricPages
   end
 
   # [the explanation up to the chart, what follows under it]
-  def illustrated_opening(name, page_key, ill, text, data)
+  def illustrated_opening(name, page_key, ill, text, data, concept: false)
     blocks = text.split(/\n\s*\n/).map(&:strip).reject(&:empty?)
     aka, blocks = blocks.partition { |b| b.start_with?("**Also known as:**") }
     pages, blocks = blocks.partition { |b| b.match?(LISTS_PAGES) }
@@ -1075,6 +1075,10 @@ module DocsMetricPages
     reading = blocks[(cut + 1)..].to_a
     top = blocks[0...cut].reject { |b| b.end_with?("{: #formula}") }
     opening = top.shift
+    # what the Toolkit has on a concept comes last; the next part of the explanation is read first
+    if reading.first.to_s.match?(/\A(?:The|In the) Finance Toolkit/) && (i = top.index { |b| !b.start_with?("$$", "Where") && !b.end_with?(":") })
+      reading.unshift(top.delete_at(i))
+    end
     # a definition that leads to a list keeps the list with it; one that leads to a formula ends there
     if opening.end_with?(":")
       opening = top.first.to_s.start_with?("$$") ? opening.sub(/:\z/, ".") : [opening, top.shift].compact.join("\n\n")
@@ -1108,7 +1112,7 @@ module DocsMetricPages
     details = (details + pages).join("\n\n")
     return [out, ""] if details.empty?
     # a formula's pages speak of "the" metric; a name that is a plural or a list reads better without
-    [out, "## #{ill['more'] || "More on the #{name.sub(/\s*\([^()]*\)\s*\z/, "")}"}\n{: #details .docs-quiet}\n\n<!--terms-->\n\n#{details}\n\n<!--/terms-->\n\n"]
+    [out, "## #{ill['more'] || "More on #{"the " unless concept}#{name.sub(/\s*\([^()]*\)\s*\z/, "")}"}\n{: #details .docs-quiet}\n\n<!--terms-->\n\n#{details}\n\n<!--/terms-->\n\n"]
   end
 
   def illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
@@ -1879,9 +1883,24 @@ module DocsMetricPages
       url = urls[id]
       out = +""
       text, data = with_headings(c["description"].to_s.strip, c["title"], url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
-      out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
+      page_key = url.delete_prefix("#{DOCS_ROOT}/")
+      ill = illustration(site, page_key)
+      charted = ill && chart_data?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/concepts/#{id}.json"), id)
+      raise "docs_illustrations: #{page_key} has a chart but no sentence that introduces it" if charted && ill["chart"].to_s.empty?
+      more = ""
+      if ill
+        opening, more = illustrated_opening(c["title"], page_key, ill, text, data, :concept => true)
+        out << opening
+        data = ""
+      else
+        out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
+      end
       code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
-      unless code.strip.empty?
+      if charted
+        page = { :key => "concepts", :fn => id, :chart => id, :mcp => id }
+        out << "#{ill['chart']}\n\n" << illustrated_chart(site, c["title"], page_key, { :example => c["example"].to_s }, page) << more
+        more = ""
+      elsif !code.strip.empty?
         python = "#{install_line(code, key)}#{code.strip}\n"
         # the same question for ChatGPT or Claude (_data/financetoolkit_mcp/concepts.yml)
         mcp = mcp_question(site, "concepts", id)
@@ -1903,8 +1922,9 @@ module DocsMetricPages
         end
         out << next_step(c["title"], key, true)
       end
-      out << data_section(c["title"], data)
-      out << references_section(c["references"].to_s)
+      out << more << data_section(c["title"], data)
+      references = references_section(c["references"].to_s)
+      out << (ill ? references.sub("{: #references}", "{: #references .docs-quiet}") : references)
       metrics, related = [], []
       Array(c["related"]).each do |name|
         if name.start_with?("concept:")

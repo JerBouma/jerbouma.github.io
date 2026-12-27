@@ -27,9 +27,41 @@
   .p-o { stroke: var(--ill-orange); }
   .p-m { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
   .p-dash { stroke-dasharray: 6 5; }
+
+  // the scenes of docs_scenes.rb: f fills an area, u a shape, s a thin line, b a branch, z a zone
+  .f-a { fill: var(--accent-color); fill-opacity: 0.16; }
+  .f-o { fill: var(--ill-orange); fill-opacity: 0.26; }
+  .f-m { fill: var(--text-muted); fill-opacity: 0.2; }
+  .f-more { fill-opacity: 0.32; }
+  .u-a { fill: var(--accent-color); fill-opacity: 0.55; }
+  .u-o { fill: var(--ill-orange); fill-opacity: 0.8; }
+  .u-m { fill: var(--text-muted); fill-opacity: 0.3; }
+  .off { fill: var(--text-muted); fill-opacity: 0.12; }
+  .s-o { stroke: var(--ill-orange); stroke-width: 2; }
+  .s-a { stroke: var(--accent-color); stroke-width: 2; }
+  .s-m { stroke: var(--text-muted); stroke-width: 1.5; }
+  .s-t { stroke: var(--text-muted); stroke-width: 1.2; }
+  .b-a { fill: none; stroke: var(--accent-color); stroke-opacity: 0.45; }
+  .b-o { fill: none; stroke: var(--ill-orange); stroke-opacity: 0.45; }
+  .p-t { fill: none; stroke: var(--text-primary); stroke-linejoin: round; }
+  .faint { stroke-opacity: 0.7; }
+  .z-a { fill: var(--accent-color); fill-opacity: 0.12; }
+  .z-o { fill: var(--ill-orange); fill-opacity: 0.14; }
+  .z-m { fill: var(--text-muted); fill-opacity: 0.12; }
+  .solid-1 { fill: var(--accent-color); fill-opacity: 0.5; }
+  .solid-2 { fill: var(--accent-color); fill-opacity: 0.3; }
+  .c-up { fill: var(--accent-color); }
+  .c-dn { fill: var(--text-muted); }
+  .bg { fill: var(--ill-page); }
+  .f-none { fill: none; }
+  .dash { stroke-dasharray: 6 5; }
+  .thin { stroke-width: 1; stroke-dasharray: 2 4; }
+  .inner { fill: none; stroke: var(--ill-page); stroke-opacity: 0.6; }
+  .node { fill: var(--ill-page); stroke: var(--accent-color); stroke-width: 2; }
+  .node-o { stroke: var(--ill-orange); }
 }
-:root { --ill-orange: #fb923c; }
-:root[data-theme="light"] { --ill-orange: #c2410c; }
+:root { --ill-orange: #fb923c; --ill-page: #131c2e; }
+:root[data-theme="light"] { --ill-orange: #c2410c; --ill-page: #ffffff; }
 
 .docs-ill-formula {
   margin: 0.4em 0 1.4em;
