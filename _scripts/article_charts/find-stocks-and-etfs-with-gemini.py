@@ -212,7 +212,7 @@ async def luxury() -> dict:
     apparel_names = {"ONON": "On", "HM-B.ST": "H&M", "ADS.DE": "adidas"}
     names = {**luxury_names, **apparel_names}
     found = {row["symbol"] for row in search["rows"]}
-    assert found == (set(names) - {"ADS.DE"}) | {"ADS.HM", "CDI.PA"}, found
+    assert found == set(names) | {"CDI.PA"}, found
     assert "ADS.DE" in {row["symbol"] for row in adidas["rows"]}
     tickers = ",".join(names)
     years = ["2019", "2020", "2021", "2022", "2023", "2024", "2025"]
