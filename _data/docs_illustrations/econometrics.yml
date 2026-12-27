@@ -7913,7 +7913,7 @@ hausman-wu-test:
   formula: 2
 
 two-sample-t-test:
-  lead: 'Take 60 daily returns of two stocks. The two grey lines are the average of each stock; the t-test asks whether the gap between them is bigger than the day-to-day noise:'
+  lead: 'Take 60 daily returns of two stocks. Their averages, the two grey lines, are 0.22% and -0.01%, and the t-test asks whether that gap is bigger than the day-to-day noise would give:'
   paths:
     lines:
     - values:
@@ -8044,13 +8044,11 @@ two-sample-t-test:
       color: o
     levels:
     - at: 0.22
-      label: First average
+      label: ''
       color: m
-      left: true
     - at: -0.01
-      label: Second average
+      label: ''
       color: m
-      under: true
   alt: Two noisy lines of 60 days, each with a dashed level at its average, one slightly above the other.
   formula: 3
   chart: 'Over 2021 to 2025 the t-statistics for Microsoft against Oracle, Microsoft against SAP and Oracle against SAP are -0.53, 0.15 and 0.64, all inside the dashed lines, so none of the three pairs differs in average daily return:'
@@ -8640,142 +8638,52 @@ wald-test:
   formula: 2
 
 linear-regression:
-  lead: 'Take 60 days of returns of two stocks, one against the other. Each dot is one day. The fitted line through them has a slope of 0.78 here, which is the average move of the second stock for each move of the first:'
-  points:
-    dots:
-    - - -0.31
-      - 0.24
-    - - -0.37
-      - 0.15
-    - - 3.17
-      - 4.49
-    - - 0.18
-      - 0.26
-    - - -0.78
-      - -2.09
-    - - 2.11
-      - 0.87
-    - - 1.29
-      - 0.66
-    - - 0.38
-      - -0.15
-    - - 0.84
-      - 1.4
-    - - -1.62
-      - -0.9
-    - - 0.04
-      - 1.27
-    - - -0.13
-      - -0.62
-    - - -4.07
-      - -3.33
-    - - 1.65
-      - 1.98
-    - - 0.83
-      - 2.1
-    - - 0.31
-      - 0.87
-    - - 1.43
-      - 2.17
-    - - -1.08
-      - 0.98
-    - - 0.55
-      - 0.37
-    - - -0.93
-      - -1.7
-    - - 1.38
-      - 3.24
-    - - -0.2
-      - 0.94
-    - - 0.66
-      - 0.61
-    - - 0.35
-      - -1.05
-    - - -2.58
-      - 0.09
-    - - -2.04
-      - -3.07
-    - - -0.53
-      - 0.61
-    - - 0.63
-      - 1.57
-    - - -0.54
-      - 1.22
-    - - -0.9
-      - -1.42
-    - - -1.3
-      - -0.5
-    - - -0.81
-      - -0.13
-    - - -0.07
-      - 0.9
-    - - 1.32
-      - 1.84
-    - - -1.15
-      - -0.97
-    - - 1.24
-      - 0.6
-    - - -1.34
-      - -0.18
-    - - -0.36
-      - -2.18
-    - - -1.34
-      - 0.86
-    - - 1.5
-      - 0.9
-    - - 0.06
-      - -0.52
-    - - 3.42
-      - 3.53
-    - - -2.5
-      - -2.94
-    - - 2.53
-      - 0.36
-    - - -0.35
-      - 0.95
-    - - -2.62
-      - -0.47
-    - - 0.62
-      - 0.46
-    - - -0.94
-      - 1.17
-    - - -2.54
-      - -2.64
-    - - 2.48
-      - 0.98
-    - - 1.79
-      - 0.78
-    - - 1.57
-      - 0.99
-    - - 2.31
-      - 3.09
-    - - 0.75
-      - 1.98
-    - - 1.1
-      - 0.8
-    - - -1.08
-      - 0.18
-    - - 1.07
-      - 3.48
-    - - -0.07
-      - 0.56
-    - - -0.67
-      - 1.68
-    - - -0.58
-      - 0.49
-    lines:
-    - at:
-      - - -4.07
-        - -2.747
-      - - 3.42
-        - 3.069
-      label: 'Least squares: slope 0.78'
-      color: o
-    up: Second stock return (%)
-    across: First stock return (%)
-  alt: A cloud of 60 dots rising from left to right, with a straight fitted line through them.
+  lead: 'Take a share over a window of 14 days. The line that fits its closes best rises by 0.97 a day, which is its slope, and ends at 112.9, which is the value of the linear regression on the last day:'
+  alt: The closes of 14 days zigzag upwards around a straight line that fits them best.
   formula: 0
-  chart: "The regression line of Apple's price bottomed at 115.42 in March 2021 and peaked at 284.12 in December 2025:"
+  chart: 'The regression line of Apple''s price bottomed at 115.42 in March 2021 and peaked at 284.12 in December 2025:'
+  paths:
+    lines:
+    - label: Close
+      color: a
+      values:
+      - 100
+      - 102
+      - 101
+      - 104
+      - 103
+      - 105
+      - 108
+      - 106
+      - 109
+      - 108
+      - 111
+      - 110
+      - 113
+      - 112
+    - label: 'Regression line: slope 0.97 a day'
+      label_short: Slope 0.97 a day
+      color: o
+      values:
+      - 100.257
+      - 101.229
+      - 102.2
+      - 103.171
+      - 104.143
+      - 105.114
+      - 106.086
+      - 107.057
+      - 108.029
+      - 109.0
+      - 109.971
+      - 110.943
+      - 111.914
+      - 112.886
+    below:
+    - at: 0
+      label: Day 1
+    - at: 13
+      label: Day 14
 
 slope:
   lead: 'Take a price over ten days. The slope is the straight line fitted through the last five prices, shown here as a dashed line; it measures how fast the price is rising:'

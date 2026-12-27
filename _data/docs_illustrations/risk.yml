@@ -1268,6 +1268,7 @@ ulcer-index-ui:
     levels:
     - at: 3.7
       label: 'Ulcer index: 3.7%'
+      left: true
   alt: The daily falls below the highest value so far, with a level at the root mean square of 3.7%, lower than the average depth.
   chart: 'Boeing''s ulcer index was highest in 2022, at 9.2%, against 4.8% for the benchmark that year:'
 
@@ -1379,6 +1380,7 @@ pain-index:
     levels:
     - at: 2.5
       label: 'Pain index: 2.5%'
+      left: true
   alt: The daily falls below the highest value so far over 40 days, from 0% at each new high down to -10.1%, with a level at the average depth of 2.5%.
   chart: 'Boeing''s pain index reached 31.8% in 2024, against 1.1% for the benchmark that year:'
 
