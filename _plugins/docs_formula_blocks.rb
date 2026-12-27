@@ -6,7 +6,7 @@
 # (alternatives) is one card with all of them shown.
 module DocsFormulaBlocks
   BLOCK = /\\\[(.+?)\\\]/m
-  RUN = /(?:^\\\[.+?\\\][ \t]*\n+){2,}(?:<p>Where\b.*?<\/p>\s*\n)?/m
+  RUN = /(?:^\\\[(?:(?!\\\]).)+\\\][ \t]*\n+){2,}(?:<p>Where\b.*?<\/p>\s*\n)?/m
   LHS = /\A\s*\\text\{([^}]+)\}(?:_\{[^}]*\}|_\w)?\s*=(.*)\z/m
 
   def self.name_of(tex)

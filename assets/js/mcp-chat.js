@@ -902,7 +902,19 @@
       var nodes = Array.prototype.slice.call(content.childNodes);
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        if (n.nodeType === 1 && (n.id === 'formula' || n.id === 'interpretation')) continue;  // the text goes on under them
+        // a page with an illustration: its example is told in words, then the formula with the example's
+        // numbers; the sentence that introduces the chart stays with the chart
+        if (n.nodeType === 1 && n.classList.contains('docs-ill-formula')) {
+          (n.textContent.match(/\\\[[\s\S]*?\\\]/g) || []).forEach(function (t) {
+            t = t.replace(/\\class\{il-\w\}/g, '');
+            formulas.push(t); flow.push({ tex: t });
+          });
+          continue;
+        }
+        var beside = n.nodeType === 1 && n.nextElementSibling;
+        if (beside && beside.classList.contains('docs-ill-chart')) break;
+        if (beside && beside.classList.contains('docs-ill')) { flow.push({ html: n.outerHTML.replace(/:(<\/p>)$/, '.$1') }); continue; }
+        if (n.nodeType === 1 && (n.id === 'formula' || n.id === 'interpretation') && n.tagName !== 'P') continue;  // the text goes on under them
         if (n.nodeType === 1 && (n.classList.contains('docs-example') || /^H[1-6]$/.test(n.tagName) || n.classList.contains('docs-next'))) break;
         if (n.nodeType === 3) {
           var t = n.textContent.trim();
@@ -912,7 +924,7 @@
         if (n.nodeType !== 1) continue;
         var txt = n.textContent.trim();
         if (n.tagName === 'P' && /^\\\[/.test(txt)) { formulas.push(txt); flow.push({ tex: txt }); continue; }
-        if (n.tagName === 'P' && /^Also known as:/.test(txt)) { explain.push({ aka: n.innerHTML }); continue; }
+        if (n.tagName === 'P' && /^Also known as/.test(txt)) { explain.push({ aka: n.innerHTML }); continue; }
         if (n.tagName === 'P' && /formula is as follows|formulas? (are|is):?$|^the formula/i.test(txt)) { flow.push({ html: n.outerHTML }); continue; }
         if (n.tagName === 'P' || n.tagName === 'UL' || n.tagName === 'OL') {
           explain.push({ html: n.outerHTML, list: n.tagName !== 'P' });
@@ -940,6 +952,8 @@
           if (parts.length) result = { table: parts };
         }
       }
+      var shown = content.querySelector('.docs-ill-chart');
+      if (shown) result = { chart: shown.querySelector('.ft-chart'), table: shown.querySelector('.docs-output') };
       var h1 = page.querySelector('.page__title');
       return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result };
     });
@@ -975,7 +989,7 @@
       if (aka) body.appendChild(el('p', 'mcpc-aka', aka.aka));
       if (!doc.result) return;
       var box = el('div', 'mcpc-result');
-      box.appendChild(el('p', 'mcpc-label', '<i class="fas fa-chart-simple" aria-hidden="true"></i> ' + esc(doc.label.replace(/^Example/, 'Result'))));
+      box.appendChild(el('p', 'mcpc-label', '<i class="fas fa-chart-simple" aria-hidden="true"></i> ' + esc(doc.label.replace(/^Example/, 'Result') || 'Result')));
       if (doc.result.chart) {
         var chart = document.importNode(doc.result.chart, true);
         chart.ftShown = false;

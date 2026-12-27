@@ -25,7 +25,7 @@
 <script>
   // A very long formula would shrink until it can't be read, so before it is drawn its sums go
   // one term per line, also inside a fraction. A phone does that much sooner than a wide screen.
-  function narrowFormula(tex, inStep, limit) {
+  function narrowFormula(tex, inStep, limit, example) {
     // about how many characters wide a formula is drawn; on a wide screen a fraction counts as its
     // longer half and the bars and sizing commands count as what they show, so "Name = fraction" stays one line
     function wide(s) {
@@ -35,7 +35,7 @@
     }
     function seen(s) {
       if (limit > 34) s = wide(s);
-      return s.replace(/\\(?:cdot|times)/g, "*").replace(/\\(?:text|frac|quad)|[{}\\_^]/g, "").length;
+      return s.replace(/\\class\{il-\w\}/g, "").replace(/\\(?:cdot|times)/g, "*").replace(/\\(?:text|frac|quad)|[{}\\_^]/g, "").length;
     }
     // at the plus and minus signs; a term is cut at its multiplications only when it is still too long
     function split(s, long) {
@@ -85,6 +85,25 @@
     for (var i = 0, depth = 0; i < tex.length; i++) {
       if (tex[i] === "{") depth++; else if (tex[i] === "}") depth--; else if (tex[i] === "=" && !depth) eqs.push(i);
     }
+    // under an illustration the formula goes on with the example's numbers: what doesn't fit moves
+    // to the next line at an "=", a long sum at its signs, with as much on each line as fits
+    if (example) {
+      var drawn = function (s) { return seen(wide(s.replace(/\\operatorname/g, ""))); }, most = limit > 34 ? 88 : 32;
+      if (drawn(tex) <= most) return tex;
+      var lines = [tex.slice(0, eqs[0]).trim()], cutUp = false;
+      var add = function (piece) {
+        var now = lines[lines.length - 1];
+        if (!(cutUp && piece[0] === "=") && drawn(now + " " + piece) <= most) lines[lines.length - 1] = now + " " + piece;
+        else { lines.push(piece); cutUp = false; }
+      };
+      eqs.forEach(function (at, n) {
+        if (n && n === eqs.length - 1) return; // the result stays with the numbers before it
+        var part = tex.slice(at, eqs[n + 2 === eqs.length ? n + 2 : n + 1]).trim(), terms = drawn(part) > most ? split(part, limit) : [part];
+        terms.forEach(add);
+        if (terms.length > 1) cutUp = true;
+      });
+      return "\\begin{aligned}&" + lines.map(fractions).join(" \\\\ &{}") + "\\end{aligned}";
+    }
     if (eqs.length !== 1 || seen(tex) <= limit) return fractions(tex);
     var name = tex.slice(0, eqs[0]).trim(), terms = split(tex.slice(eqs[0] + 1).trim(), limit).map(fractions);
     // under a step's heading the name is already there
@@ -99,7 +118,8 @@
         var limit = window.matchMedia("(max-width: 600px)").matches ? 34 : 100;
         MathJax.startup.document.inputJax[0].preFilters.add(function (data) {
           var math = data.math, node = math.start && math.start.node;
-          if (math.display) math.math = narrowFormula(math.math, !!(node && node.parentElement && node.parentElement.closest(".docs-formula__step")), limit);
+          if (math.display) math.math = narrowFormula(math.math, !!(node && node.parentElement && node.parentElement.closest(".docs-formula__step")), limit,
+            !!(node && node.parentElement && node.parentElement.closest(".docs-ill-formula")));
         });
       }
     },
