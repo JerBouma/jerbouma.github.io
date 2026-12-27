@@ -1,1 +1,1 @@
-{"charts":{"get_expected_returns_estimate--centroid":{"title":"Centroid Expected Return","type":"bar","x":[],"series":[{"name":"0","data":[]}],"format":"percent"}}}
+{"charts":{"get_expected_returns_estimate--centroid":{"title":"Centroid Expected Return","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Centroid","data":[-0.0825,0.0762,-0.1731,0.2795]}],"format":"percent"}}}

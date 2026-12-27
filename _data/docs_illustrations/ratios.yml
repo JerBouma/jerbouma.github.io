@@ -554,6 +554,7 @@ average-age-of-fixed-assets:
   alt: "An accumulated depreciation of 60 cut into 6 blocks of 10, one block being the depreciation of one year."
   color: { Accumulated Depreciation: a, Depreciation and Amortization: o }
   numbers: '\frac{[a:60]}{[o:10]} = 6'
+  chart: "Exxon Mobil's fixed assets were the oldest of the four at 10.4 years in 2025, while the average age at Microsoft fell from 4.9 years in 2023 to 2.7:"
 
 useful-life-of-fixed-assets:
   lead: "Take a company whose fixed assets cost 120 in total, and which writes off 10 of them each year. The assets are useful for 12 years:"
@@ -561,6 +562,7 @@ useful-life-of-fixed-assets:
   alt: "A gross property, plant and equipment of 120 cut into 12 blocks of 10, one block being the depreciation of one year."
   color: { Depreciation and Amortization: o, Gross PPE: a }
   numbers: '\frac{[a:120]}{[o:10]} = 12'
+  chart: "Exxon Mobil writes off its fixed assets over about 22 years, more than twice as long as Microsoft with 9.5 years in 2025:"
 
 remaining-life-of-fixed-assets:
   lead: "Take a company with 100 of net property, plant and equipment at the end of the year, which depreciates 10 of it each year. The assets have 10 years of depreciation left:"
@@ -2727,3 +2729,32 @@ factor-analysis:
 
 factor-portfolios:
   chart: 'The highest price-to-book quartile earned 29% a year, against 19% to 20% for the three below it, so the spread between top and bottom was 10%:'
+
+leverage:
+  lead: >-
+    Take a company whose costs are partly fixed and that also pays interest. When its revenue grows by 10%, its
+    operating income grows by 20% and its net income by 30%, as the fixed amounts stay the same:
+  columns:
+    title: Growth in %
+    values:
+    - 10
+    - 20
+    - 30
+    marked:
+    - 1
+    below:
+    - at: 0.5
+      label: 'Revenue: 10%'
+      label_short: Revenue
+    - at: 1.5
+      label: 'Operating income: 20%'
+      label_short: Operating
+    - at: 2.5
+      label: 'Net income: 30%'
+      label_short: Net income
+  alt: 'Three columns: revenue grows by 10%, operating income by 20% and net income by 30%.'
+  formula: 0
+  numbers: "\\frac{20\\%}{10\\%} = 2"
+  chart: >-
+    Apple's debt fell from 2.6 times its equity in 2022 to 1.5 times in 2025. Microsoft's stayed below its equity
+    in every year, and was 0.33 times in 2025:

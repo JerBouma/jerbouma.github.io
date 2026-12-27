@@ -277,6 +277,10 @@ get_economic_value_added:
   title: Economic Value Added
   subtitle: Operating profit after tax minus the cost of the capital employed
 
+get_economic_value_added--momentum:
+  format: percent
+  subtitle: Yearly change in economic value added as a share of the revenue of the year before
+
 get_market_value_added:
   chart: bar
   transpose: true
