@@ -23,14 +23,14 @@ cover:
   alt: "An impressionist painting of the Houses of Parliament in London as a dark blue silhouette against a pink and yellow sunset sky, with sunlight glittering on the Thames and a small boat in the water."
   credit: "Claude Monet, The Houses of Parliament, Sunset, 1903, National Gallery of Art, Washington, CC0 (Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Claude_Monet,_The_Houses_of_Parliament,_Sunset,_1903,_NGA_46523.jpg"
-  position: "50% 40%"
+  position: "50% 20%"
   creator: "Claude Monet"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 From 1946 to 2025, 20 advanced economies grew by a median 1.9% a year in the years their government debt was above 90% of GDP. In the years their debt was below 30% of GDP, they grew by 4.6%.
 
-Does high government debt slow an economy down, and is 90% of GDP the point where it starts? High debt did go with slower growth, by about a point a year. There was no sudden drop at 90%, though, and growth had often slowed before the debt rose. The answer matters for every budget debate, because a hard line at 90% would argue for cutting debt quickly at almost any cost. I use the Global Macro Database, with government debt and real GDP for the same 20 countries Reinhart and Rogoff studied, from 1800 to 2025.
+Does high government debt slow an economy down, and is 90% of GDP the point where it starts? High debt did go with slower growth, by about a point a year. There was no sudden drop at 90%, though, and growth had often slowed before the debt rose. The answer matters for every budget debate, because a hard line at 90% would argue for cutting debt quickly at almost any cost. The test shows how debt and growth moved together, not how much one caused the other. I use the Global Macro Database, with government debt and real GDP for the same 20 countries Reinhart and Rogoff studied, from 1800 to 2025.
 
 ## Above 90% of GDP, Growth Was About a Point Slower
 

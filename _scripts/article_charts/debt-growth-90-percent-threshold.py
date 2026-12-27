@@ -99,12 +99,12 @@ def main():
     rel = part.groupby(groups, observed=False)["relative"].median()
     bin_tabs = [
         {"label": "Growth", "type": "bar", "title": "Real GDP growth by government debt to GDP",
-         "subtitle": "Median growth a year by debt in steps of 10 points of GDP, 20 advanced economies, 1946 to 2025",
-         "x": BIN_NAMES, "xname": "Government debt in the same year", "format": "percent",
+         "subtitle": "Median growth a year by government debt in the same year, in steps of 10 points of GDP, 20 advanced economies, 1946 to 2025",
+         "x": BIN_NAMES, "format": "percent",
          "series": [{"name": "Median growth", "data": [r(v) for v in raw]}], "markers": [{"x": "90-100%", "label": "90%"}]},
         {"label": "Against the same year", "type": "bar", "title": "Real GDP growth against the same year, by government debt to GDP",
          "subtitle": "Median of growth minus the median growth of the 20 countries in the same year, percentage points, 1946 to 2025",
-         "x": BIN_NAMES, "xname": "Government debt in the same year", "format": "percent",
+         "x": BIN_NAMES, "format": "percent",
          "series": [{"name": "Growth against the same year", "data": [r(v) for v in rel]}], "markers": [{"x": "90-100%", "label": "90%"}]},
     ]
     charts["dgt-bins"] = {
@@ -162,7 +162,7 @@ def main():
     charts["dgt-countries"] = {
         "type": "hbar", "title": "Years with government debt above 90% of GDP, by country",
         "subtitle": "Number of years from 1946 to 2025 with general government debt above 90% of GDP, 20 advanced economies",
-        "x": high.index.tolist(), "series": [{"name": "Years above 90%", "data": [int(v) for v in high]}], "source": SOURCE,
+        "x": high.index.tolist(), "series": [{"name": "Years above 90%", "data": [int(v) for v in high]}], "format": "count", "source": SOURCE,
         "note": [f"{len(high)} of the 20 countries had at least one such year. Austria, Denmark, Finland, Germany, Norway and Sweden had none, Australia only 1946." if "Australia" in high.index else f"{len(high)} of the 20 countries had at least one such year."],
     }
 

@@ -94,7 +94,7 @@
      "label": "Growth",
      "type": "bar",
      "title": "Real GDP growth by government debt to GDP",
-     "subtitle": "Median growth a year by debt in steps of 10 points of GDP, 20 advanced economies, 1946 to 2025",
+     "subtitle": "Median growth a year by government debt in the same year, in steps of 10 points of GDP, 20 advanced economies, 1946 to 2025",
      "x": [
       "Below 30%",
       "30-40%",
@@ -111,7 +111,6 @@
       "140-150%",
       "Above 150%"
      ],
-     "xname": "Government debt in the same year",
      "format": "percent",
      "series": [
       {
@@ -162,7 +161,6 @@
       "140-150%",
       "Above 150%"
      ],
-     "xname": "Government debt in the same year",
      "format": "percent",
      "series": [
       {
@@ -474,6 +472,7 @@
      ]
     }
    ],
+   "format": "count",
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen), government debt to GDP and real GDP; data to 31 December 2025",
    "note": [
     "14 of the 20 countries had at least one such year. Austria, Denmark, Finland, Germany, Norway and Sweden had none, Australia only 1946."
