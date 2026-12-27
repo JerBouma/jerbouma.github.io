@@ -181,7 +181,7 @@ chow-denning-test:
   chart: 'Over 2021 to 2025 none of the three sector funds rejects a random walk at the 5% level; the energy fund''s p-value is the highest, at 0.95:'
 
 wright-rank-test:
-  lead: 'Take the same 10 daily returns, one of which is a fall of 20%. The test ranks the days from the worst to the best and works with the ranks, not the returns. That fall gets the lowest rank and a score of -1.57, just below the -1.22 of the day that fell 0.8%:'
+  lead: 'Take 10 daily returns, one of which is a fall of 20%. The test ranks the days from the worst to the best and works with the ranks, not the returns. That fall gets the lowest rank and a score of -1.57, just below the -1.22 of the day that fell 0.8%:'
   columns:
     title: Rank score of each day, in time order
     values:
@@ -206,7 +206,7 @@ wright-rank-test:
   chart: 'Over 2021 to 2025 the energy and financial funds have ratios of 1.03, so their moves tend to carry on, while the technology fund''s ratio of 0.98 means its moves tend to reverse:'
 
 wright-rank-score-test:
-  lead: 'Take the same 10 daily returns. Each rank is turned into a normal score, the value a normal distribution gives at that position, so the 20% fall scores -1.34 and the best day 1.34:'
+  lead: 'Take 10 daily returns. Each rank is turned into a normal score, the value a normal distribution gives at that position, so the 20% fall scores -1.34 and the best day 1.34:'
   columns:
     title: Normal score of each day, in time order
     values:
@@ -231,7 +231,7 @@ wright-rank-score-test:
   chart: 'Over 2021 to 2025 the energy and financial funds both sit at 1.02 and the technology fund at 0.97, the lowest of the three, so its moves are the most likely to reverse:'
 
 wright-sign-test:
-  lead: 'Take the same 10 daily returns and keep only their signs: +1 for a day above the median return of 0.45%, -1 for a day below it. The 20% fall gets -1, the same as a day that fell 0.2%:'
+  lead: 'Take 10 daily returns and keep only their signs: +1 for a day above the median return of 0.45%, -1 for a day below it. The 20% fall gets -1, the same as a day that fell 0.2%:'
   columns:
     title: Sign of each day against the median
     values:
@@ -3842,7 +3842,7 @@ huber-m-estimator:
   chart: 'In a Huber regression over 2021 to 2025, the oil fund''s coefficient is 0.47 and the benchmark''s 0.36, so the oil fund still carries the larger weight:'
 
 tukey-bisquare-m-estimator:
-  lead: 'Take the same 8 days, plus the day on which the fund fell 9% while the market was flat. In a Tukey bisquare fit a residual this far from the rest gets zero weight, so that day does not count and the line follows the other days:'
+  lead: 'Take 8 days of returns of a fund and the market, plus a day on which the fund fell 9% while the market was flat. In a Tukey bisquare fit a residual this far from the rest gets zero weight, so that day does not count and the line follows the other days:'
   points:
     dots:
     - - 3.61
@@ -4594,7 +4594,7 @@ binary-choice-regression:
   chart: 'Over 2025 the logit coefficient on the benchmark is 164.8, far above zero, so the market return moves the chance of a rise a long way:'
 
 probit-model:
-  lead: 'Take the same 40 days. Two S-shaped curves fit the dots: the logit, dashed, and the probit, which is the S-shape of the normal distribution. Their chances of a rise lie close to each other across the market''s returns:'
+  lead: 'Take 40 days of a stock and the market, each marked as a rise or a fall. Two S-shaped curves fit the dots: the logit, dashed, and the probit, which is the S-shape of the normal distribution. Their chances of a rise lie close to each other across the market''s returns:'
   points:
     dots:
     - - 1.6

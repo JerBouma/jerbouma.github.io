@@ -1462,3 +1462,455 @@ relative-strength:
       label: 80 and above
   alt: Five columns for stocks A to E with ratings of 35, 62, 81, 94 and 12, and a dashed level at 80.
   chart: 'On the last day of 2025 Alphabet''s rating of 99 was the highest of the five and Microsoft''s 1 the lowest, with 80 as the cut-off for leaders:'
+
+midpoint-price:
+  lead: "Take a share over nine days. Over its last five days the highest high is 63 and the lowest low is 54, so the midpoint price on the last day is 58.5:"
+  paths: {"lines": [{"label": "Highest high", "color": "a", "values": [61, 61, 61, 63, 63]}, {"label": "Lowest low", "color": "o", "values": [48, 51, 53, 53, 54]}, {"label": "Midpoint", "color": "m", "values": [54.5, 56.0, 57.0, 58.0, 58.5]}]}
+  alt: "Five days of three lines: the highest high of the last five days in blue, the lowest low in orange and the midpoint between them in grey."
+  color: {"Max": "a", "Min": "o"}
+  numbers: "\\frac{[a:63] + [o:54]}{2} = 58.5"
+  chart: "The Midpoint Price of Amazon bottomed at 85.39 in January 2023 and peaked at 240.68 in November 2025:"
+
+holt-winters-channel:
+  chart: "The Holt-Winters Channel of Alphabet rose from a middle band of 83.27 in January 2021 to 304.87 at the end of 2025, and its upper band peaked at 341.65 in December 2025:"
+  formula: 1
+
+gann-hilo-activator:
+  lead: "Take a share over eighteen days. The HiLo Activator follows the average of the lows while the trend is up and the average of the highs while it is down, a trailing stop beneath or above the price:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [51, 54, 53, 56, 55, 58, 57, 60, 58, 57, 55, 56, 59, 61, 60, 63, 62, 65]}, {"label": "HiLo Activator", "color": "o", "values": [49.67, 51.0, 51.67, 53.0, 53.33, 55.0, 55.67, 57.0, 57.0, 57.0, 58.0, 57.33, 55.33, 57.33, 59.0, 60.0, 60.33, 62.0]}]}
+  alt: "The closes of twenty days in blue, and the HiLo Activator in orange, a stop line that stays under the price in an uptrend and above it in a downtrend."
+  chart: "The Gann HiLo Activator of AMD reached 256.63 on its downtrend line in November 2025, and its uptrend line bottomed at 57.55 in November 2022:"
+
+zig-zag:
+  lead: "Take a share over twelve days that rises to a high of 60 and then falls. With a sensitivity of 10%, the zig zag turns down once the price falls to 54, 10% below that high:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [50, 53, 58, 60, 56, 52, 47, 49, 54, 58, 62, 57]}, {"label": "Zig Zag", "color": "a", "values": [50, null, null, 60, null, null, 47, null, null, null, 62, null]}]}
+  alt: "Closes in grey over twelve days, and a blue zig zag line that connects the turning points: a low of 50, a high of 60, a low of 47 and a high of 62."
+  color: {"Extreme": "a"}
+  numbers: "[a:60] \\cdot (1 - 0.1) = 54"
+  formula: 0
+  chart: "The Zig Zag line for silver ran from a swing low of 17.40 in September 2022 to a swing high of 82.67 in December 2025:"
+
+guppy-multiple-moving-averages-gmma:
+  lead: "Take a share over twenty days. The short group is six exponential averages of 3 to 15 days and the long group six of 30 to 60 days. The average of each group is drawn, the short one in blue and the long one in orange:"
+  paths: {"lines": [{"label": "Short group average", "color": "a", "values": [50.0, 50.51, 50.6, 51.43, 51.75, 52.75, 53.2, 54.3, 54.83, 55.99, 56.32, 56.34, 55.9, 55.87, 56.62, 57.65, 58.12, 59.23, 59.77, 60.94], "label_short": "Short group"}, {"label": "Long group average", "color": "o", "values": [50.0, 50.09, 50.14, 50.32, 50.45, 50.71, 50.91, 51.24, 51.51, 51.91, 52.2, 52.42, 52.54, 52.7, 52.99, 53.37, 53.67, 54.11, 54.48, 54.97], "label_short": "Long group"}]}
+  alt: "Two lines over twenty days: the average of the short group in blue, which follows the price closely, and the average of the long group in orange, which lags behind it."
+  chart: "The 3-day average of Apple peaked at 282.7 in December 2025, and its 60-day average ended 2025 at 266.3:"
+
+williams-alligator:
+  lead: "Take a share over forty days, with its median price in grey. The Jaw, the Teeth and the Lips are smoothed averages of that price, each moved forward by a few days; the picture starts on the day all three exist:"
+  paths: {"lines": [{"label": "Median price", "color": "m", "values": [61.12, 62.47, 63.6, 64.45, 64.97, 65.16, 65.06, 64.74, 64.27, 63.78, 63.37, 63.13, 63.16, 63.5, 64.17, 65.15, 66.39, 67.81, 69.3, 70.76]}, {"label": "Jaw", "color": "a", "values": [54.05, 54.02, 54.02, 54.07, 54.18, 54.38, 54.67, 55.05, 55.52, 56.06, 56.64, 57.24, 57.83, 58.4, 58.91, 59.36, 59.73, 60.05, 60.3, 60.52]}, {"label": "Teeth", "color": "o", "values": [54.09, 54.28, 54.59, 55.04, 55.61, 56.3, 57.07, 57.89, 58.71, 59.49, 60.2, 60.81, 61.3, 61.67, 61.93, 62.11, 62.24, 62.36, 62.5, 62.71]}, {"label": "Lips", "color": "a", "dashed": true, "values": [54.94, 55.58, 56.4, 57.34, 58.37, 59.41, 60.42, 61.33, 62.1, 62.69, 63.1, 63.33, 63.42, 63.41, 63.36, 63.32, 63.35, 63.52, 63.84, 64.35]}]}
+  alt: "Median price in grey over twenty days, with the Jaw in blue, the Teeth in orange and the dashed Lips in blue, each a smoothed line moved forward in time."
+  formula: 1
+  chart: "Apple's Gator Oscillator reached 14.65 above zero and -14.48 below it, both in April 2025:"
+
+true-range-tr:
+  lead: "Take a share that closed at 100 yesterday and trades between 104 and 110 today. Its true range is the largest of its high-low range and the distances from yesterday's close, here the distance up to the high:"
+  rows: [{"title": "High minus low: 6", "start": 4, "parts": [{"size": 6, "color": "a"}]}, {"title": "High minus previous close: 10", "start": 0, "parts": [{"size": 10, "color": "o", "value": "10"}]}, {"title": "Low minus previous close: 4", "start": 0, "parts": [{"size": 4, "color": "a"}]}]
+  alt: "Three bars on one scale from the previous close of 100: the high-low range of 6 from 104 to 110, the distance from the previous close to the high of 10 in orange, and the distance to the low of 4."
+  numbers: "\\max(110 - 104, \\lvert 110 - 100\\rvert, \\lvert 104 - 100\\rvert) = 10"
+  formula: 0
+  chart: "The True Range of natural gas peaked at 3.12 in January 2022 and fell to 0.04 in April 2021, the smallest range of the period:"
+
+average-true-range-atr:
+  lead: "Take a share over sixteen days. Each day's true range is the largest of its high-low range and the distances from the previous close, and the average true range is a Wilder average of those ranges, drawn in blue:"
+  paths: {"lines": [{"label": "True range", "color": "m", "values": [2, 4, 2, 4, 2, 4, 3, 2, 3, 2, 4, 3, 2, 4, 2, 4]}, {"label": "Average true range", "color": "a", "values": [2.6, 2.88, 2.7, 2.96, 2.77, 3.02, 3.01, 2.81, 2.85, 2.68, 2.94, 2.95, 2.76, 3.01, 2.81, 3.05], "label_short": "Average"}]}
+  alt: "Two lines over sixteen days: the true range of each day in grey, jumping around, and its Wilder average in blue, a smoother line."
+  formula: 1
+  chart: "The Average True Range of crude oil peaked at 8.11 in March 2022 and reached its lowest, 1.12, in late December 2025:"
+
+normalized-average-true-range:
+  lead: "Take a share that closes at 50 with an Average True Range of 2. The ATR as a share of the price is the Normalized ATR, here 4%:"
+  rows: [{"parts": [{"size": 50, "color": "a", "label": "Close", "value": "50"}]}, {"parts": [{"size": 2, "color": "o", "label": "ATR", "value": "2"}]}]
+  alt: "Two bars on one scale: a close of 50 in blue, and an ATR of 2 in orange, a small part of it."
+  color: {"ATR": "o", "Close": "a"}
+  numbers: "\\frac{[o:2]}{[a:50]} = 4\\%"
+  chart: "The Normalized Average True Range of crude oil peaked at 8.4% in March 2022 and fell to 1.9% in July 2024, its lowest point:"
+
+average-day-range:
+  lead: "Take a share whose daily range, the high minus the low, was 6, 4, 8, 5 and 7 over five days. The average day range is 6:"
+  columns: {"title": "Daily range over five days, the high minus the low", "values": [6, 4, 8, 5, 7], "level": {"at": 6, "label": "Average: 6"}, "title_short": "Daily range over five days, the high minus the low"}
+  alt: "Five columns of daily ranges, 6, 4, 8, 5 and 7, with a dashed line at their average of 6."
+  numbers: "\\frac{6 + 4 + 8 + 5 + 7}{5} = 6"
+  chart: "The Average Day Range of crude oil peaked at 10.13 in March 2022, against 1.07 in late December 2025:"
+
+keltner-channels:
+  lead: "Take a share over sixteen days. The middle line is a 5-day exponential average of the close, and the upper and lower lines lie two average true ranges above and below it:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [53, 56, 55, 58, 57, 60, 58, 57, 55, 56, 59, 61, 60, 63, 62, 65]}, {"label": "Middle line", "color": "o", "values": [52.23, 53.49, 53.99, 55.33, 55.89, 57.26, 57.5, 57.34, 56.56, 56.37, 57.25, 58.5, 59.0, 60.33, 60.89, 62.26], "dashed": true, "label_short": "Middle"}, {"label": "Upper line", "color": "a", "values": [57.43, 59.25, 59.4, 61.26, 61.43, 63.29, 63.53, 62.96, 62.25, 61.73, 63.13, 64.41, 64.53, 66.35, 66.51, 68.35], "label_short": "Upper"}, {"label": "Lower line", "color": "a", "values": [47.03, 47.73, 48.59, 49.4, 50.34, 51.22, 51.48, 51.72, 50.86, 51.01, 51.36, 52.59, 53.47, 54.31, 55.27, 56.17], "label_short": "Lower"}]}
+  alt: "The closes in grey over sixteen days, a dashed orange middle line and a blue band above and below it that widens when the true range grows."
+  formula: 1
+  chart: "The upper line of the Keltner Channels for the DAX fell to 12,945.5 in October 2022 and climbed to 24,745.2 in October 2025:"
+
+original-keltner-channels:
+  lead: "Take a share over sixteen days. The middle line is a 5-day average of the typical price, the average of high, low and close, and the upper and lower lines lie two 5-day averages of the high-low range above and below it:"
+  paths: {"lines": [{"label": "Typical price", "color": "a", "values": [53.0, 56.0, 55.0, 58.0, 57.0, 60.0, 58.0, 57.0, 55.0, 56.0, 59.0, 61.0, 60.0, 63.0, 62.0, 65.0], "label_short": "Typical"}, {"label": "Middle line", "color": "o", "values": [52.0, 53.2, 53.8, 55.2, 55.8, 57.2, 57.6, 58.0, 57.4, 57.2, 57.0, 57.6, 58.2, 59.8, 61.0, 62.2], "dashed": true, "label_short": "Middle"}, {"label": "Upper line", "color": "m", "values": [56.0, 57.2, 57.8, 59.2, 59.8, 61.2, 61.6, 62.0, 61.4, 61.2, 61.0, 61.6, 62.2, 63.8, 65.0, 66.2], "label_short": "Upper"}, {"label": "Lower line", "color": "m", "values": [48.0, 49.2, 49.8, 51.2, 51.8, 53.2, 53.6, 54.0, 53.4, 53.2, 53.0, 53.6, 54.2, 55.8, 57.0, 58.2], "label_short": "Lower"}]}
+  alt: "The typical price of twenty days in blue, a dashed orange middle line of its 5-day average and grey bands two ranges above and below it."
+  formula: 1
+  chart: "The upper line of the original Keltner Channels for the DAX ranged from 12,862.3 in October 2022 to 24,731.2 in October 2025:"
+
+aberration-bands:
+  lead: "Take a share over sixteen days. The middle band is a 5-day average of the typical price, and the bands lie one average true range above and below it:"
+  paths: {"lines": [{"label": "Typical price", "color": "a", "values": [53.0, 56.0, 55.0, 58.0, 57.0, 60.0, 58.0, 57.0, 55.0, 56.0, 59.0, 61.0, 60.0, 63.0, 62.0, 65.0], "label_short": "Typical"}, {"label": "Middle band", "color": "o", "values": [52.0, 53.2, 53.8, 55.2, 55.8, 57.2, 57.6, 58.0, 57.4, 57.2, 57.0, 57.6, 58.2, 59.8, 61.0, 62.2], "dashed": true, "label_short": "Middle"}, {"label": "Upper band", "color": "m", "values": [54.6, 56.08, 56.5, 58.16, 58.57, 60.22, 60.61, 60.81, 60.25, 59.88, 59.94, 60.55, 60.96, 62.81, 63.81, 65.25], "label_short": "Upper"}, {"label": "Lower band", "color": "m", "values": [49.4, 50.32, 51.1, 52.24, 53.03, 54.18, 54.59, 55.19, 54.55, 54.52, 54.06, 54.65, 55.44, 56.79, 58.19, 59.15], "label_short": "Lower"}]}
+  alt: "The typical price in blue, a dashed orange middle band and two grey bands one average true range above and below it."
+  formula: 1
+  chart: "The upper band of the Aberration Bands for the DAX ranged from 12,364.0 in October 2022 to 24,722.9 in October 2025:"
+
+bollinger-bands:
+  lead: "Take a share over five days, with bands two standard deviations away from a five-day average of the close. The middle band is that average, and the upper and lower bands lie two standard deviations above and below it:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [103, 106, 105, 108, 107]}, {"label": "Middle band", "color": "o", "values": [102.0, 103.2, 103.8, 105.2, 105.8], "dashed": true, "label_short": "Middle"}, {"label": "Upper band", "color": "m", "values": [104.83, 106.64, 107.24, 108.64, 109.24], "label_short": "Upper"}, {"label": "Lower band", "color": "m", "values": [99.17, 99.76, 100.36, 101.76, 102.36], "label_short": "Lower"}]}
+  alt: "Nine days of closes in blue, a dashed orange middle band and two grey bands that widen and narrow with the swings of the closes."
+  formula: 1
+  chart: "The middle band of USD/JPY rose from 103.43 in January 2021 to 160.43 in July 2024 and ended 2025 at 156.17:"
+
+price-bands:
+  lead: "Take a share over seven days. The middle band is a 5-day average of the close, and its width is the standard deviation of how far that average strays from a 10-day average, here two times over:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [56, 59, 61, 60, 63, 62, 65]}, {"label": "Middle band", "color": "o", "values": [57.2, 57.0, 57.6, 58.2, 59.8, 61.0, 62.2], "dashed": true, "label_short": "Middle"}, {"label": "Upper band", "color": "m", "values": [58.8, 58.94, 59.4, 59.24, 60.91, 62.77, 64.46], "label_short": "Upper"}, {"label": "Lower band", "color": "m", "values": [55.6, 55.06, 55.8, 57.16, 58.69, 59.23, 59.94], "label_short": "Lower"}]}
+  alt: "Closes in blue over seven days, a dashed orange middle band and two grey bands that widen when the 5-day and 10-day averages move apart."
+  formula: 3
+  chart: "The upper band of the Price Bands for USD/JPY reached 164.09 in July 2024, while its lower band bottomed at 102.61 in January 2021:"
+
+moving-average-envelope:
+  lead: "Take a share over five days. Its five-day average of the close is 100 on the last day, and the envelope sits 2.5% above and below that average:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [100, 103, 97, 101, 99]}, {"label": "Middle band", "color": "o", "values": [100.0, 101.0, 100.2, 100.6, 100.0], "label_short": "Middle"}, {"label": "Upper band", "color": "m", "values": [102.5, 103.52, 102.7, 103.11, 102.5], "label_short": "Upper"}, {"label": "Lower band", "color": "m", "values": [97.5, 98.47, 97.7, 98.08, 97.5], "label_short": "Lower"}]}
+  alt: "Nine days of closes in blue, an orange average of five days, and grey envelope lines 2.5% above and below it."
+  color: {"Middle Band": "o"}
+  numbers: "[o:100] \\cdot (1 + 0.025) = 102.5"
+  formula: 1
+  chart: "The upper band of the moving average envelope for USD/JPY peaked at 164.44 in July 2024 and was at 160.08 at the end of 2025:"
+
+donchian-channels:
+  lead: "Take a share over six days, with a Donchian Channel over three days. The upper line is the highest high, and the lower line the lowest low, of the three days before each day, leaving out the day itself:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [13, 12, 15, 13, 12, 15]}, {"label": "Upper channel", "color": "o", "values": [13, 14, 14, 15, 15, 15]}, {"label": "Lower channel", "color": "m", "values": [10, 10, 10, 11, 11, 11]}]}
+  alt: "Nine days of closes in blue, an orange upper channel and a grey lower channel, each drawn from the three days before, so a close above the upper line breaks out."
+  formula: 0
+  chart: "The upper channel of copper ranged from 3.56 in November 2022 to 5.96 in August 2025:"
+
+volatility-cone:
+  lead: "Take a share over eleven days. Each day's log return is the change of the log of its close, and realized volatility is the standard deviation of those returns, annualized by the square root of the trading days in a year:"
+  columns: {"title": "Daily log return in percent, the last ten days", "values": [3.92, -1.94, 5.72, -1.87, 5.51, -1.8, 5.31, -1.74, 5.13, -3.39], "title_short": "Daily log return in percent, the last ten days"}
+  alt: "Ten columns of daily log returns in percent, some above and some below a zero line."
+  formula: 1
+  chart: "Bitcoin's current realized volatility is 16% for the 10-day window and 39% for the 120-day one, while the 60-day window reads 42%, the highest of the current values:"
+
+supertrend:
+  lead: "Take a share over eighteen days that rises to 70 and then falls back. The Supertrend sits two average true ranges from the median price, under the price while the trend is up (blue) and above it once the trend turns down (orange):"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [54, 56, 58, 60, 62, 64, 66, 68, 70, 68, 66, 64, 62, 60, 58, 56, 54, 52]}, {"label": "Supertrend in an uptrend", "color": "a", "values": [48.67, 50.44, 52.3, 54.2, 56.13, 58.09, 60.06, 62.04, 64.03, 64.03, 64.03, null, null, null, null, null, null, null], "label_short": "Uptrend"}, {"label": "Supertrend in a downtrend", "color": "o", "values": [null, null, null, null, null, null, null, null, null, null, null, 69.99, 67.99, 66.0, 64.0, 62.0, 60.0, 58.0], "label_short": "Downtrend"}]}
+  alt: "The closes in grey over eighteen days, rising to a peak and falling back; the Supertrend is blue under the price while it rises and orange above it after the turn."
+  chart: "The Supertrend of Shopify reached 182.25 in its downtrend in November 2025 and was at its lowest, 78.77, in its uptrend in April 2025:"
+
+profit-maximizer:
+  lead: "Take a share over seventeen days that rises to 70 and then falls back. The Profit Maximizer runs its stops two average true ranges from a 3-day exponential average of the median price, and it switches sides when that average crosses a stop:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [56, 58, 60, 62, 64, 66, 68, 70, 68, 66, 64, 62, 60, 58, 56, 54, 52]}, {"label": "Profit Maximizer in an uptrend", "color": "a", "values": [48.69, 50.42, 52.26, 54.16, 56.1, 58.07, 60.04, 62.03, 62.03, 62.03, 62.03, 62.03, null, null, null, null, null], "label_short": "Uptrend"}, {"label": "Profit Maximizer in a downtrend", "color": "o", "values": [null, null, null, null, null, null, null, null, null, null, null, null, 67.87, 65.94, 63.97, 61.98, 59.99], "label_short": "Downtrend"}]}
+  alt: "The closes in grey over seventeen days, rising to a peak and falling back; the Profit Maximizer is blue while the trend is up and orange after it turns down."
+  chart: "The Profit Maximizer of Shopify peaked at 174.02 in its downtrend in November 2025, and its uptrend line bottomed at 91.90 in May 2025:"
+
+atr-trailing-stop:
+  lead: "Take a share that moves about 2 a day, so its Average True Range is 2. With a multiple of 3 the loss is 6: the stop sits 6 below the close while the price rises and 6 above it when the price falls through it:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [30, 31, 32, 33, 33, 32, 31, 30, 29, 28, 27, 28, 29, 30, 31]}, {"label": "ATR trailing stop", "color": "o", "values": [24, 25, 26, 27, 27, 27, 27, 27, 27, 27, 33, 33, 33, 33, 33], "label_short": "ATR"}]}
+  alt: "Closes in blue over fifteen days and the ATR trailing stop in orange, which trails 6 below the close in a rise and jumps above it when the price falls."
+  numbers: "3 \\cdot 2 = 6"
+  formula: 0
+  chart: "The ATR Trailing Stop of Shopify rose to 179.09 in its downtrend in November 2025, while its uptrend stop ended the year at 153.19:"
+
+bollinger-b-and-bandwidth:
+  lead: "Take a share whose bands run from 90 to 110, with a close of 105. Percent B places the close in the bands, 0 on the lower band and 1 on the upper band:"
+  rows: [{"start": 0, "parts": [{"size": 20, "color": "a", "label": "Bands"}]}]
+  above: [{"at": 15, "label": "Close", "value": "105"}]
+  below: [{"at": 0, "label": "Lower band", "label_short": "Lower", "value": "90"}, {"at": 20, "label": "Upper band", "label_short": "Upper", "value": "110"}]
+  alt: "One bar from 90 to 110 for the bands, with the close of 105 marked above it three quarters of the way along."
+  numbers: "\\frac{105 - 90}{110 - 90} = 0.75"
+  formula: 3
+  chart: "The %B of Apple reached 1.37 in June 2024 and fell to -0.32 in April 2025, while its BandWidth peaked at 0.31 in April 2025:"
+
+mass-index:
+  chart: "The Mass Index of Amazon rose above 27 in November 2021, reaching 27.23, and fell to 21.49 in May 2025:"
+
+chandelier-exit:
+  lead: "Take a share that moves about 2 a day, so its Average True Range is 2. Its highest high over the last three days is 20, and with a multiple of 3 the long exit sits 6 below it:"
+  paths: {"lines": [{"label": "High", "color": "a", "values": [19, 20, 19, 18, 17, 16, 17, 18, 19, 20]}, {"label": "Long exit", "color": "o", "values": [13, 14, 14, 14, 13, 12, 11, 12, 13, 14]}]}
+  alt: "Highs over ten days in blue and the long exit in orange, which sits six below the highest high of the last three days."
+  color: {"Highest High": "a"}
+  numbers: "[a:20] - 3 \\cdot 2 = 14"
+  formula: 2
+  chart: "The long exit of Tesla's Chandelier Exit climbed to 447.64 at the end of 2025 from 221.15 in April 2025, while its short exit peaked at 474.71 in late December:"
+
+safezone-stop:
+  lead: "Take a share over fifteen days. The long stop sits below the previous low by 2.5 times the average downside penetration of the last five days, the amount by which each low dropped under the one before, so that ordinary dips do not reach it:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [56, 55, 58, 57, 60, 58, 57, 55, 56, 59, 61, 60, 63, 62, 65]}, {"label": "Long exit", "color": "a", "values": [49.5, 52.5, 51.5, 54.5, 53.5, 55.67, 53.67, 52.25, 49.83, 50.83, 54.25, 56.25, 56.5, 59.5, 58.5]}, {"label": "Short exit", "color": "o", "values": [60.67, 64.5, 63.5, 66.5, 65.5, 68.5, 66.5, 65.5, 61.0, 62.0, 65.0, 67.0, 66.62, 70.67, 69.67]}]}
+  alt: "The closes in grey over fifteen days, a blue long exit that sits under the price and an orange short exit above it."
+  formula: 8
+  chart: "The SafeZone Stop of Tesla reached 480.26 for its long exit and 518.44 for its short exit, both in late December 2025:"
+
+chaikin-volatility:
+  lead: "Take a share whose average daily range was 10 ten days ago and is 15 now. Chaikin's Volatility is the rise of that average over the period:"
+  rows: [{"title": "Range average ten days ago", "parts": [{"size": 10, "color": "a", "value": "10"}]}, {"title": "Range average now", "parts": [{"size": 15, "color": "o", "value": "15"}]}]
+  alt: "Two bars on one scale: the range average of ten days ago at 10 in blue, and the range average now at 15 in orange."
+  numbers: "\\frac{15}{10} - 1 = 50\\%"
+  formula: 1
+  chart: "Chaikin's Volatility of Nvidia rose to 1.38 in April 2025 and fell to -0.50 later that month:"
+
+relative-volatility-index-rvi:
+  formula: 4
+  chart: "The Relative Volatility Index of JPMorgan Chase ranged from 26.10 in March 2025 to 80.86 in September 2025, and it ended the year at 45.19:"
+
+acceleration-bands:
+  lead: "Take a share over sixteen days. The upper band is a 5-day average of the high pushed up, and the lower band a 5-day average of the low pushed down, each by a range ratio, so the bands widen when a day's range widens:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [53, 56, 55, 58, 57, 60, 58, 57, 55, 56, 59, 61, 60, 63, 62, 65]}, {"label": "Middle band", "color": "o", "values": [52.0, 53.2, 53.8, 55.2, 55.8, 57.2, 57.6, 58.0, 57.4, 57.2, 57.0, 57.6, 58.2, 59.8, 61.0, 62.2], "dashed": true, "label_short": "Middle"}, {"label": "Upper band", "color": "a", "values": [57.08, 58.28, 58.87, 60.27, 60.87, 62.27, 62.67, 63.07, 62.47, 62.27, 62.07, 62.67, 63.27, 64.87, 66.07, 67.26], "label_short": "Upper"}, {"label": "Lower band", "color": "a", "values": [47.08, 48.28, 48.87, 50.27, 50.87, 52.27, 52.67, 53.07, 52.47, 52.27, 52.07, 52.67, 53.27, 54.87, 56.07, 57.26], "label_short": "Lower"}]}
+  alt: "The closes in grey over sixteen days, a dashed orange middle band of their average and blue bands above and below it that move with the range of each day."
+  formula: 1
+  chart: "The upper band of Tesla's Acceleration Bands rose from 293.72 in April 2025 to 501.57 at the end of the year:"
+
+chande-kroll-stop:
+  chart: "The high stop of Meta's Chande Kroll Stop peaked at 776.86 in September 2025, and its low stop reached 750.38 that same month:"
+
+adaptive-price-zone-apz:
+  lead: "Take a share over twenty days. The zone is a band around a double exponential average of the close, with a width that is the same double average of the high-low range times 2:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [50, 52, 51, 54, 53, 56, 55, 58, 57, 60, 58, 57, 55, 56, 59, 61, 60, 63, 62, 65]}, {"label": "Middle band", "color": "o", "values": [50, 50.5, 50.75, 51.62, 52.19, 53.28, 53.98, 55.16, 55.92, 57.13, 57.65, 57.62, 56.95, 56.55, 57.06, 58.17, 58.91, 60.12, 60.89, 62.11], "dashed": true, "label_short": "Middle"}, {"label": "Upper band", "color": "a", "values": [54, 54.5, 54.75, 55.62, 56.19, 57.28, 57.98, 59.16, 59.92, 61.13, 61.65, 61.62, 60.95, 60.55, 61.06, 62.17, 62.91, 64.12, 64.89, 66.11], "label_short": "Upper"}, {"label": "Lower band", "color": "a", "values": [46, 46.5, 46.75, 47.62, 48.19, 49.28, 49.98, 51.16, 51.92, 53.13, 53.65, 53.62, 52.95, 52.55, 53.06, 54.17, 54.91, 56.12, 56.89, 58.11], "label_short": "Lower"}]}
+  alt: "The closes in grey over twenty days, a dashed orange middle band that follows them closely and a blue zone around it, narrow where the ranges are small."
+  formula: 3
+  chart: "The Adaptive Price Zone of QQQ peaked at 637.18 in its upper band in November 2025 and bottomed at 467.90 in April 2025:"
+
+price-distance:
+  lead: "Take a day that opens at 103, after a close of 100 the day before. It trades between 99 and 108 and closes at 105. Its price distance counts the range twice, takes off the body, and adds the gap at the open:"
+  rows: [{"title": "Twice the range, 9 down and 9 up", "parts": [{"size": 9, "color": "a", "value": "9"}, {"size": 9, "color": "a", "value": "9"}]}, {"title": "Minus the body, from 103 to 105", "parts": [{"size": 2, "color": "r", "value": "2"}]}, {"title": "Plus the gap from 100 to 103", "parts": [{"size": 3, "color": "o", "value": "3"}]}]
+  alt: "Three bars on one scale: 18 for twice the range in blue, 2 for the body in outline and 3 for the gap at the open in orange."
+  numbers: "2 \\cdot (108 - 99) - \\lvert 105 - 103\\rvert + \\lvert 103 - 100\\rvert = 19"
+  formula: 0
+  chart: "The Price Distance of Coca-Cola peaked at 7.89 in April 2025 and was down to 0.39 at the end of 2025:"
+
+market-thermometer:
+  lead: "Take a share over twenty days. Each day's thermometer is how far its high rises above the previous high, or its low falls below the previous low, and 0 when the day stays inside the range of the day before:"
+  columns: {"title": "Thermometer of each day", "values": [0, 2, 1, 3, 1, 3, 1, 3, 1, 3, 2, 1, 2, 1, 3, 2, 1, 3, 1, 3], "marked": [3, 5, 7, 9, 14, 17, 19], "title_short": "Thermometer of each day"}
+  alt: "Twenty columns of the thermometer of each day, mostly small and a few tall ones, the tallest in orange."
+  formula: 0
+  chart: "The Market Thermometer of GLD reached 19.42 in late December 2025, far above its average, which peaked at 5.84 in October 2025:"
+
+squeeze-momentum-ttm-squeeze:
+  chart: "The Squeeze Momentum of QQQ swung from -39.89 in March 2025 to 46.83 in May 2025:"
+
+standard-deviation-channel:
+  lead: "Take a share over ten days, with closes that rise from 30 to 42. The regression line is the straight line that fits them best, and the bands sit one standard deviation, about 4, above and below it:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [30, 33, 32, 36, 35, 38, 37, 41, 40, 42]}, {"label": "Regression line", "color": "o", "values": [30.73, 31.99, 33.25, 34.51, 35.77, 37.03, 38.29, 39.55, 40.81, 42.07], "label_short": "Regression"}, {"label": "Upper band", "color": "m", "values": [34.71, 35.97, 37.23, 38.49, 39.75, 41.01, 42.27, 43.53, 44.79, 46.05], "label_short": "Upper"}, {"label": "Lower band", "color": "m", "values": [26.75, 28.01, 29.27, 30.53, 31.79, 33.05, 34.31, 35.57, 36.83, 38.09], "label_short": "Lower"}]}
+  alt: "Ten closes in blue rising over the period, a straight orange regression line through them and two grey bands one standard deviation above and below it."
+  formula: 1
+  chart: "The regression line of Apple rose from 117.16 in January 2021 to 240.68 at the end of 2025, and its upper band at two standard deviations reached 320.58 by then:"
+
+signal-to-noise-ratio-snr:
+  lead: "Take a share whose close is 10 higher than it was 14 days ago, with an Average True Range of 2 over those days. The net move is five times the ATR:"
+  blocks: {"count": 5, "value": 2, "top": "Net move: 10", "bottom": "Average True Range: 2"}
+  alt: "Five blocks of 2 side by side, the first in orange for the average true range, that add up to the net move of 10 shown in blue above them."
+  color: {"Signal": "a", "Noise": "o"}
+  numbers: "\\frac{[a:10]}{[o:2]} = 5"
+  formula: 2
+  chart: "The Signal-to-Noise Ratio of Apple peaked at 7.22 in May 2024 and touched zero in April 2023:"
+
+hilbert-transform-dominant-cycle-period-ht-dcperiod:
+  chart: "The dominant cycle of Apple, in trading days, lengthened to 44.72 at the end of 2024 and shortened to 13.46 in June 2025:"
+
+hilbert-transform-dominant-cycle-phase-ht-dcphase:
+  chart: "The dominant cycle phase of Apple ranged between 314.58 in June 2022 and -44.75 in January 2024, and ended 2025 at 33.19 degrees:"
+
+hilbert-transform-phasor-components-ht-phasor:
+  chart: "The quadrature component of Apple's phasor reached 58.86 in April 2025, against -47.39 in January 2025:"
+
+hilbert-transform-sine-wave-ht-sine:
+  lead: "Take a price that cycles every 20 days, so its phase advances 18 degrees a day. The sine of that phase, in blue, and the lead sine, 45 degrees ahead in orange, cross shortly before the turning points:"
+  paths: {"lines": [{"label": "Sine", "color": "a", "values": [0.0, 0.309, 0.588, 0.809, 0.951, 1.0, 0.951, 0.809, 0.588, 0.309, 0.0, -0.309, -0.588, -0.809, -0.951, -1.0, -0.951, -0.809, -0.588, -0.309, -0.0, 0.309, 0.588, 0.809, 0.951, 1.0, 0.951, 0.809, 0.588, 0.309, 0.0, -0.309, -0.588, -0.809, -0.951, -1.0, -0.951, -0.809, -0.588, -0.309]}, {"label": "Lead sine", "color": "o", "values": [0.707, 0.891, 0.988, 0.988, 0.891, 0.707, 0.454, 0.156, -0.156, -0.454, -0.707, -0.891, -0.988, -0.988, -0.891, -0.707, -0.454, -0.156, 0.156, 0.454, 0.707, 0.891, 0.988, 0.988, 0.891, 0.707, 0.454, 0.156, -0.156, -0.454, -0.707, -0.891, -0.988, -0.988, -0.891, -0.707, -0.454, -0.156, 0.156, 0.454]}], "levels": [{"at": 0, "label": "0", "color": "m"}]}
+  alt: "Two waves over forty days, the sine in blue and the lead sine in orange, 45 degrees ahead, both between -1 and 1 around a zero line."
+  formula: 20
+  chart: "The sine of Apple's cycle phase touched 1.00 in April 2025 and -1.00 in May 2025, the two ends of its range:"
+
+mesa-sine-wave:
+  lead: "Take a share over eleven days. Over a fixed window of 10 days its prices are compared with sine and cosine waves of one cycle, and the angle of that comparison is the phase, here drawn as a sine in blue and a lead sine in orange:"
+  paths: {"lines": [{"label": "Sine", "color": "a", "values": [0.365, 0.252, -0.055, -0.422, -0.828, -0.997, 0.347, 0.972, 0.971, 0.804, 0.535]}, {"label": "Lead sine", "color": "o", "values": [-0.4, -0.506, -0.745, -0.94, -0.982, -0.654, 0.909, 0.854, 0.517, 0.148, -0.219]}], "levels": [{"at": 0, "label": "0", "color": "m"}]}
+  alt: "A sine in blue and a lead sine in orange over eleven days, both between -1 and 1 around a zero line."
+  formula: 6
+  chart: "The MESA Sine Wave of Apple reached 1.00 in August 2021 and -1.00 in April 2021, the two ends of its range:"
+
+hilbert-transform-trend-vs-cycle-mode-ht-trendmode:
+  chart: "The Hilbert Trend Mode of Apple is 0 for a cycle and 1 for a trend, with its first 0 in January 2021 and its value 1 at the end of 2025:"
+
+mesa-adaptive-moving-average-mama:
+  chart: "The MESA Adaptive Moving Average of Apple peaked at 278.03 in December 2025 and bottomed at 117.58 in March 2021:"
+
+swiss-army-knife-filter:
+  chart: "Apple's Swiss Army Knife Filter swung between -9.44 and 7.91, both extremes in April 2025:"
+
+high-pass-filter:
+  lead: "Take a share over forty days: a price that rises slowly and swings in a cycle of 5 days. The one-pole high-pass filter with a cutoff of 10 days removes the trend, so its output is the gap between the price in grey and that trend in blue:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 104.2, 103.15, 98.85, 97.8, 102.0, 106.2, 105.15, 100.85, 99.8, 104.0, 108.2, 107.15, 102.85, 101.8, 106.0, 110.2, 109.15, 104.85, 103.8, 108.0, 112.2, 111.15, 106.85, 105.8, 110.0, 114.2, 113.15, 108.85, 107.8, 112.0, 116.2, 115.15, 110.85, 109.8, 114.0, 118.2, 117.15, 112.85, 111.8]}, {"label": "Trend", "color": "a", "values": [100.0, 101.03, 102.33, 101.68, 100.03, 99.97, 101.99, 103.8, 103.41, 101.9, 101.9, 103.96, 105.78, 105.4, 103.89, 103.9, 105.96, 107.78, 107.4, 105.89, 105.9, 107.96, 109.78, 109.4, 107.89, 107.9, 109.96, 111.78, 111.4, 109.89, 109.9, 111.96, 113.78, 113.4, 111.89, 111.9, 113.96, 115.78, 115.4, 113.89]}]}
+  alt: "The price over forty days in grey with a slow blue trend under it; the gap between them is the high-pass output."
+  formula: 1
+  chart: "The High-Pass Filter of Apple swung from 14.95 in June 2024 to -22.34 in April 2025:"
+
+two-pole-high-pass-filter:
+  lead: "Take a share over forty days: a price that rises slowly and swings in a cycle of 5 days. The two-pole high-pass filter with a cutoff of 10 days removes the trend more steeply, so its output is the gap between the price in grey and the trend in blue:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 104.2, 103.15, 98.85, 97.8, 102.0, 106.2, 105.15, 100.85, 99.8, 104.0, 108.2, 107.15, 102.85, 101.8, 106.0, 110.2, 109.15, 104.85, 103.8, 108.0, 112.2, 111.15, 106.85, 105.8, 110.0, 114.2, 113.15, 108.85, 107.8, 112.0, 116.2, 115.15, 110.85, 109.8, 114.0, 118.2, 117.15, 112.85, 111.8]}, {"label": "Trend", "color": "a", "values": [100.0, 104.2, 105.71, 102.46, 98.67, 99.57, 104.14, 106.46, 103.79, 100.34, 101.41, 106.06, 108.42, 105.77, 102.33, 103.41, 108.06, 110.42, 107.77, 104.33, 105.41, 110.06, 112.42, 109.77, 106.33, 107.41, 112.06, 114.42, 111.77, 108.33, 109.41, 114.06, 116.42, 113.77, 110.33, 111.41, 116.06, 118.42, 115.77, 112.33]}]}
+  alt: "The price over forty days in grey with a blue trend beneath it; the gap between the two is the two-pole high-pass output."
+  formula: 2
+  chart: "The Two-Pole High-Pass Filter of Apple peaked at 12.96 in April 2025 and bottomed at -12.13 in the same month:"
+
+butterworth-filter:
+  lead: "Take a share over forty days with a slow trend and a cycle of about 5 days. The Butterworth filter with a cutoff of 10 days smooths the cycles out and keeps the trend, drawn with the price:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 101.96, 103.67, 104.93, 105.6, 105.64, 105.1, 104.14, 102.97, 101.83, 100.97, 100.59, 100.82, 101.67, 103.07, 104.88, 106.87, 108.78, 110.37, 111.47, 111.96, 111.82, 111.14, 110.09, 108.9, 107.82, 107.09, 106.88, 107.28, 108.31, 109.85, 111.74, 113.73, 115.57, 117.04, 117.96, 118.26, 117.95, 117.15, 116.03]}, {"label": "Butterworth filter", "color": "a", "values": [100.0, 101.96, 102.24, 102.77, 103.59, 104.39, 104.92, 105.03, 104.7, 104.02, 103.14, 102.25, 101.56, 101.24, 101.4, 102.07, 103.22, 104.72, 106.41, 108.08, 109.52, 110.58, 111.15, 111.2, 110.79, 110.05, 109.15, 108.3, 107.71, 107.52, 107.82, 108.64, 109.91, 111.49, 113.19, 114.81, 116.16, 117.08, 117.5, 117.41], "label_short": "Butterworth"}]}
+  alt: "The price over forty days in grey, with a smoother blue Butterworth line that follows the trend and ignores the short cycles."
+  formula: 2
+  chart: "The Butterworth Filter of Apple rose from 117.75 in March 2021 to 279.63 in December 2025:"
+
+gaussian-filter:
+  lead: "Take a share over forty days with a slow trend and a cycle of about 5 days. The Gaussian filter with a cutoff of 10 days is the smoothest of the low-pass filters, drawn with the price:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 101.96, 103.67, 104.93, 105.6, 105.64, 105.1, 104.14, 102.97, 101.83, 100.97, 100.59, 100.82, 101.67, 103.07, 104.88, 106.87, 108.78, 110.37, 111.47, 111.96, 111.82, 111.14, 110.09, 108.9, 107.82, 107.09, 106.88, 107.28, 108.31, 109.85, 111.74, 113.73, 115.57, 117.04, 117.96, 118.26, 117.95, 117.15, 116.03]}, {"label": "Gaussian filter", "color": "a", "values": [100.0, 101.96, 102.89, 103.78, 104.58, 105.1, 105.18, 104.81, 104.08, 103.15, 102.2, 101.47, 101.12, 101.26, 101.95, 103.12, 104.68, 106.42, 108.13, 109.62, 110.71, 111.28, 111.32, 110.88, 110.09, 109.13, 108.24, 107.6, 107.39, 107.69, 108.53, 109.83, 111.46, 113.21, 114.89, 116.27, 117.21, 117.63, 117.52, 116.96], "label_short": "Gaussian"}]}
+  alt: "The price over forty days in grey and the Gaussian filter in blue, a smooth line that follows the trend with little overshoot."
+  formula: 2
+  chart: "The Gaussian Filter of Apple bottomed at 117.66 in March 2021 and reached 279.78 in December 2025:"
+
+decycler:
+  lead: "Take a share over forty days with a slow trend and a cycle of about 5 days. The decycler is the price minus its one-pole high-pass filter with a cutoff of 10 days, so what remains is the trend:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 101.96, 103.67, 104.93, 105.6, 105.64, 105.1, 104.14, 102.97, 101.83, 100.97, 100.59, 100.82, 101.67, 103.07, 104.88, 106.87, 108.78, 110.37, 111.47, 111.96, 111.82, 111.14, 110.09, 108.9, 107.82, 107.09, 106.88, 107.28, 108.31, 109.85, 111.74, 113.73, 115.57, 117.04, 117.96, 118.26, 117.95, 117.15, 116.03]}, {"label": "Decycler", "color": "a", "values": [100.0, 100.48, 101.63, 102.94, 104.08, 104.83, 105.1, 104.86, 104.22, 103.33, 102.38, 101.6, 101.16, 101.2, 101.77, 102.85, 104.34, 106.05, 107.78, 109.32, 110.49, 111.18, 111.33, 110.98, 110.25, 109.32, 108.41, 107.71, 107.4, 107.59, 108.32, 109.54, 111.1, 112.84, 114.54, 115.99, 117.03, 117.56, 117.55, 117.08]}]}
+  alt: "The price over forty days in grey and the decycler in blue, a line that follows the trend and leaves out the short cycles."
+  formula: 2
+  chart: "The Decycler of Apple bottomed at 118.83 in March 2021 and climbed to 275.64 in December 2025:"
+
+roofing-filter:
+  lead: "Take a share over forty days: a price that rises slowly and swings in a cycle of 20 days. The Roofing Filter takes a high-pass filter with a cutoff of 48 days, smooths it, and keeps the cycles between 10 and 48 days. The gap between the price in grey and its trend in blue is what it starts from:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 101.64, 103.15, 104.44, 105.4, 106.0, 106.2, 106.04, 105.55, 104.84, 104.0, 103.16, 102.45, 101.96, 101.8, 102.0, 102.6, 103.56, 104.85, 106.36, 108.0, 109.64, 111.15, 112.44, 113.4, 114.0, 114.2, 114.04, 113.55, 112.84, 112.0, 111.16, 110.45, 109.96, 109.8, 110.0, 110.6, 111.56, 112.85, 114.36]}, {"label": "Trend", "color": "a", "values": [100.0, 101.64, 103.26, 104.8, 106.18, 107.34, 108.19, 108.7, 108.83, 108.61, 108.08, 107.3, 106.39, 105.45, 104.6, 103.95, 103.59, 103.58, 103.94, 104.69, 105.77, 107.11, 108.62, 110.17, 111.65, 112.96, 113.99, 114.69, 115.03, 115.0, 114.64, 114.04, 113.28, 112.49, 111.76, 111.22, 110.96, 111.04, 111.48, 112.29]}]}
+  alt: "The price over forty days in grey with a blue trend under it; the gap between them is the input of the Roofing Filter."
+  formula: 4
+  chart: "The Roofing Filter of Apple swung from -19.27 in April 2025 to 11.95 later that month, and ended 2025 at -1.98:"
+
+even-better-sinewave:
+  chart: "The Even Better Sinewave of Apple touched 1.00 in December 2024 and -1.00 in January 2023, and ended 2025 at -0.98:"
+
+detrended-synthetic-price:
+  chart: "The Detrended Synthetic Price of Apple dropped to -11.03 in April 2025 and peaked at 5.59 in August 2025:"
+
+center-of-gravity-oscillator-cg:
+  lead: "Take a share over eleven days. The Center of Gravity is the balance point of the last ten prices, where the latest price weighs 1, the one before 2, and so on, with a minus sign. Its trigger is the value of the day before:"
+  paths: {"lines": [{"label": "Center of Gravity", "color": "a", "values": [-5.348, -5.368, -5.39, -5.446, -5.471, -5.485, -5.465, -5.472, -5.435, -5.425, -5.372], "label_short": "Center"}, {"label": "Trigger", "color": "o", "values": [-5.348, -5.368, -5.39, -5.446, -5.471, -5.485, -5.465, -5.472, -5.435, -5.425], "dashed": true, "label_short": "Trigger"}]}
+  alt: "The Center of Gravity over eleven days in blue, a negative line, and its one-day-lagged trigger in dashed orange, a line that follows it closely."
+  formula: 0
+  chart: "The Center of Gravity of Apple stayed between -5.72 and -5.36, its lowest in April 2025 and highest in August 2025:"
+
+reflex-oscillator:
+  lead: "Take a share over sixty days. The Reflex smooths the price in blue, a SuperSmoother over 10 days, and compares its latest value with the 20 values before it, scaled in standard units, so the oscillator swings around zero:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [127.73, 125.97, 123.81, 121.84, 120.62, 120.52, 121.64, 123.78, 126.49, 129.17, 131.25, 132.29, 132.11, 130.82, 128.82, 126.66, 124.96, 124.19, 124.63, 126.24, 128.69, 131.46, 133.95, 135.62, 136.13, 135.44, 133.78, 131.64, 129.61, 128.26, 128.0, 128.97, 130.99, 133.66, 136.38, 138.57, 139.76, 139.74, 138.58, 136.65, 134.48, 132.68, 131.77, 132.04, 133.5, 135.87, 138.64, 141.2, 143.0, 143.68, 143.13, 141.58, 139.47, 137.39, 135.92, 135.5, 136.31, 138.22, 140.83, 143.58]}, {"label": "Smoothed price", "color": "a", "values": [127.43, 127.86, 127.29, 125.92, 124.17, 122.54, 121.5, 121.38, 122.28, 124.05, 126.34, 128.66, 130.51, 131.51, 131.49, 130.54, 128.95, 127.19, 125.76, 125.09, 125.42, 126.73, 128.78, 131.15, 133.32, 134.83, 135.4, 134.95, 133.67, 131.95, 130.27, 129.13, 128.88, 129.64, 131.32, 133.57, 135.91, 137.84, 138.97, 139.09, 138.25, 136.72, 134.95, 133.46, 132.67, 132.85, 134.04, 136.02, 138.37, 140.6, 142.22, 142.93, 142.61, 141.42, 139.72, 138.01, 136.77, 136.39, 137.02, 138.6]}]}
+  alt: "The price over sixty days in grey and the smoothed price in blue, which the Reflex compares with its own past values."
+  formula: 4
+  chart: "The Reflex Oscillator of Apple hit -3.21 and 2.39 in August 2023, the two extremes of its whole history:"
+
+trendflex:
+  lead: "Take a share over sixty days. The Trendflex sums how far the smoothed price in blue has moved away from each of its values in the last 20 days, scaled in standard units, so it swings around zero:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [127.73, 125.97, 123.81, 121.84, 120.62, 120.52, 121.64, 123.78, 126.49, 129.17, 131.25, 132.29, 132.11, 130.82, 128.82, 126.66, 124.96, 124.19, 124.63, 126.24, 128.69, 131.46, 133.95, 135.62, 136.13, 135.44, 133.78, 131.64, 129.61, 128.26, 128.0, 128.97, 130.99, 133.66, 136.38, 138.57, 139.76, 139.74, 138.58, 136.65, 134.48, 132.68, 131.77, 132.04, 133.5, 135.87, 138.64, 141.2, 143.0, 143.68, 143.13, 141.58, 139.47, 137.39, 135.92, 135.5, 136.31, 138.22, 140.83, 143.58]}, {"label": "Smoothed price", "color": "a", "values": [127.43, 127.86, 127.29, 125.92, 124.17, 122.54, 121.5, 121.38, 122.28, 124.05, 126.34, 128.66, 130.51, 131.51, 131.49, 130.54, 128.95, 127.19, 125.76, 125.09, 125.42, 126.73, 128.78, 131.15, 133.32, 134.83, 135.4, 134.95, 133.67, 131.95, 130.27, 129.13, 128.88, 129.64, 131.32, 133.57, 135.91, 137.84, 138.97, 139.09, 138.25, 136.72, 134.95, 133.46, 132.67, 132.85, 134.04, 136.02, 138.37, 140.6, 142.22, 142.93, 142.61, 141.42, 139.72, 138.01, 136.77, 136.39, 137.02, 138.6]}]}
+  alt: "The price over sixty days in grey and the smoothed price in blue, whose distance from its own past gives the Trendflex."
+  formula: 3
+  chart: "Apple's Trendflex ranged from -2.23 in August 2023 to 2.33 in August 2025:"
+
+cyber-cycle:
+  lead: "Take a share over forty days: a price that rises slowly and swings in a cycle of 5 days. The Cyber Cycle first smooths the price with a four-period triangular average, in blue, and then removes the trend from it with a high-pass filter:"
+  paths: {"lines": [{"label": "Price", "color": "m", "values": [100.0, 104.2, 103.15, 98.85, 97.8, 102.0, 106.2, 105.15, 100.85, 99.8, 104.0, 108.2, 107.15, 102.85, 101.8, 106.0, 110.2, 109.15, 104.85, 103.8, 108.0, 112.2, 111.15, 106.85, 105.8, 110.0, 114.2, 113.15, 108.85, 107.8, 112.0, 116.2, 115.15, 110.85, 109.8, 114.0, 118.2, 117.15, 112.85, 111.8]}, {"label": "Smoothed price", "color": "a", "values": [100.0, 100.0, 100.0, 102.26, 101.0, 99.74, 100.77, 103.22, 104.26, 103.0, 101.74, 102.77, 105.22, 106.26, 105.0, 103.74, 104.77, 107.22, 108.26, 107.0, 105.74, 106.77, 109.22, 110.26, 109.0, 107.74, 108.77, 111.22, 112.26, 111.0, 109.74, 110.77, 113.22, 114.26, 113.0, 111.74, 112.77, 115.22, 116.26, 115.0]}]}
+  alt: "The price over forty days in grey and its smoothed version in blue, which follows the same swings with less noise."
+  formula: 1
+  chart: "The Cyber Cycle of Apple dropped to -23.33 in April 2025 and peaked at 12.67 in August 2025:"
+
+seasonality:
+  chart: "Averaged over the years of the example, October was the strongest month at 5.27% and September the weakest at -2.52%:"
+
+calendar-effects:
+  lead: "Take ten trading days, four of them at the turn of the month, the last day and the first three days, marked in orange. The turn-of-the-month effect is the average return of those days minus the average of the others:"
+  columns: {"title": "Daily return in percent, turn-of-the-month days in orange", "values": [0.4, -0.3, 0.9, 0.1, 0.2, -0.5, 0.6, 0.8, -0.2, 0.3], "marked": [0, 1, 2, 9], "title_short": "Daily return, %"}
+  alt: "Ten columns of daily returns, some above and some below zero, with the four turn-of-the-month days in orange."
+  formula: 5
+  chart: "Apple's average daily return was 0.11% on the turn-of-the-month days and 0.12% on the other days, a gap of -0.01%:"
+
+indicator-summary:
+  lead: "Take an indicator that has taken ten values, the last one today. Its rank counts the values at or below today's value, here 4 of the 10, so its percentile is 0.4:"
+  columns: {"title": "Values over ten days, today in orange", "values": [0.2, 0.6, -0.1, 0.9, 0.4, 0.7, 0.3, 0.8, 0.5, 0.35], "marked": [9], "title_short": "Values over ten days, today in orange"}
+  alt: "Ten columns of indicator values; the last, today's, is marked in orange, and four of the ten are at or below it."
+  numbers: "\\frac{4}{10} = 0.4"
+  formula: 0
+
+factor-analysis:
+  lead: "Take six shares, ranked on a factor in one month and on their return in the month after. The information coefficient is the rank correlation between the two; for the six dots drawn here it is 0.49:"
+  points: {"dots": [[1.2, 0.5], [-0.4, -0.2], [0.8, 1.1], [2.0, 0.3], [-1.5, -0.8], [0.1, 0.6]], "up": "Return in the next month", "across": "Factor value"}
+  alt: "Six dots, one for each share, with the factor value across and the return of the next month up; they rise from left to right, so the ranks agree."
+  formula: 0
+  chart: "The information coefficient is highest for the Rate of Change over 12 months ahead, at 0.12, and lowest for the Distance from Average over one month, at 0.04:"
+
+heikin-ashi-candles:
+  lead: "Take a share over ten days. The Heikin-Ashi close is the average of the open, high, low and close of each day, and its open is the midpoint of the previous candle's open and close. The close is drawn in grey and both Heikin-Ashi lines in colour:"
+  paths: {"lines": [{"label": "Close", "color": "m", "values": [58, 57, 55, 56, 59, 61, 60, 63, 62, 65]}, {"label": "Heikin-Ashi close", "color": "a", "values": [59.0, 57.5, 56.0, 55.5, 57.5, 60.0, 60.5, 61.5, 62.5, 63.5], "label_short": "HA close"}, {"label": "Heikin-Ashi open", "color": "o", "values": [57.5, 58.25, 57.88, 56.94, 56.22, 56.86, 58.43, 59.46, 60.48, 61.49], "label_short": "HA open"}]}
+  alt: "The close of twenty days in grey, a smoother blue Heikin-Ashi close and an orange Heikin-Ashi open that lags behind it."
+  formula: 0
+  chart: "The Heikin-Ashi close of Apple fell to 178.43 in April 2025 and peaked at 284.58 in early December 2025:"
+
+williams-fractals:
+  lead: "Take a share whose highs over five days are 10, 11, 13, 12 and 11. The third high, 13, is above the two on each side of it, so it marks an up fractal, confirmed two days later:"
+  columns: {"title": "Highs of five days, the fractal in orange", "values": [10, 11, 13, 12, 11], "marked": [2], "title_short": "Highs of five days, the fractal in orange"}
+  alt: "Five columns of daily highs, 10, 11, 13, 12 and 11; the third, at 13, is marked in orange as the up fractal."
+  formula: 0
+  chart: "Apple's first confirmed fractal came in January 2025, and Microsoft's came in the same month:"
+
+td-sequential:
+  chart: "Apple's buy setup reached 9 only once, in January 2025, and its sell setup reached 9 in February 2025 and again in later months, the last in December 2025:"
+
+liquidity-sweep:
+  lead: "Take a candle whose low dips to 97, below the swing low of 100, and that closes at 101, back above that low. The lower shadow below its body is what traders read as the sweep:"
+  rows: [{"start": 0, "parts": [{"size": 6, "color": "a"}]}]
+  above: [{"at": 3, "label": "Swing low", "value": "100"}]
+  below: [{"at": 0, "label": "Low", "value": "97"}]
+  alt: "One bar from 97 to 103 for the candle, with the swing low of 100 marked above it and the low of 97 below its left end."
+  formula: 3
+  chart: "Apple's first liquidity sweep came in January 2025, a bullish one below the lows, and its last one in October 2025:"
+
+fair-value-gaps:
+  lead: "Take three candles. The first trades between 52 and 60, the middle one between 50 and 70 and the third between 64 and 70. The range from 60 to 64 is traded only by the middle candle, a gap 4 wide:"
+  rows: [{"title": "First candle: 52 to 60", "start": 2, "parts": [{"size": 8, "color": "a"}]}, {"title": "Middle candle: 50 to 70", "start": 0, "parts": [{"size": 20, "color": "a"}]}, {"title": "Third candle: 64 to 70", "start": 14, "parts": [{"size": 6, "color": "a"}]}, {"title": "Gap: 60 to 64", "start": 10, "parts": [{"size": 4, "color": "o", "value": "4"}]}]
+  alt: "Three price ranges, one above the other: the first from 52 to 60, the middle from 50 to 70 and the third from 64 to 70, with the gap from 60 to 64 in orange below them."
+  numbers: "64 - 60 = 4"
+  formula: 4
+
+event-filter:
+  chart: "Apple's CUSUM events begin in January 2024 with a run of falling returns, and a run of rising returns follows in the same month:"
+
+triple-barrier-labels:
+  lead: "Take a share at 100 with a profit-taking barrier at 104 and a stop-loss barrier at 97. The label is 1 when the price closes above 104 before it closes below 97:"
+  paths: {"lines": [{"label": "Close", "color": "a", "values": [100, 101, 103, 102, 104, 105, 103, 101, 99, 98]}], "levels": [{"at": 104, "label": "Profit-taking barrier: 104"}, {"at": 97, "label": "Stop-loss barrier: 97"}]}
+  alt: "Ten closes in blue, starting at 100, that reach 105 above a dashed profit-taking line at 104 and never fall to the stop-loss line at 97."
+  formula: 0
+  chart: "The triple-barrier label of Apple is -1 or 1 from January 2024 onward, and its last 1 came in late November 2025:"
+
+fixed-horizon-labels:
+  lead: "Take ten days and the return of each one over the next three days, in percent. A return above +2% is labelled 1, one below -2% -1, and the rest 0:"
+  paths: {"lines": [{"label": "Return over the next three days", "color": "a", "values": [1.5, 3.2, -0.5, -2.8, 0.4, 2.6, -1.1, 4.1, 0.2, -3.0], "label_short": "Return"}], "levels": [{"at": 2, "label": "+2%"}, {"at": -2, "label": "-2%"}]}
+  alt: "Ten returns in blue, a line that moves between two dashed levels at +2% and -2%, with the points above the upper level labelled 1."
+  formula: 0
+  chart: "The fixed-horizon label of Apple starts at -1 in January 2024 and ends at 1 in December 2025:"
+
+trend-scanning-labels:
+  chart: "The t-value of Microsoft's trend-scanning label peaked at 22.36 in January 2024 and fell to -15.98 in July 2024:"
+  formula: 0
+
+tail-set-labels:
+  lead: "Take six shares on one day, each with a score: its return over the next day divided by its volatility. The highest and lowest scores form the two tails, and the middle is left out:"
+  columns: {"title": "Score of six shares on one day, the best and the worst in orange", "values": [0.8, -0.5, 1.2, 0.1, -1.0, 0.4], "marked": [2, 4], "below": [{"at": 0.5, "label": "A"}, {"at": 1.5, "label": "B"}, {"at": 2.5, "label": "C"}, {"at": 3.5, "label": "D"}, {"at": 4.5, "label": "E"}, {"at": 5.5, "label": "F"}], "title_short": "Scores of six shares"}
+  alt: "Six columns of scores for the shares A to F, the highest and the lowest in orange."
+  formula: 0
+  chart: "Apple's tail-set labels start with a -1 for a worst performer in January 2024, and their last 1 for a best performer came in December 2025:"
+
+matrix-flag-labels:
+  chart: "The matrix flag score of Microsoft peaked at 6.38 in May 2024, above the 2.5 threshold for a bull flag, and bottomed at -4.63 in April 2024:"
+  formula: 0
+
+label-uniqueness:
+  lead: "Take a label that is open on three days, the second to the fourth of eight. Other labels are open on some of those days too, so the number of open labels on each day, its concurrency, is drawn in orange over the span:"
+  columns: {"title": "Labels open on each day, the span of one label in orange", "values": [1, 2, 2, 3, 2, 1, 1, 2], "marked": [1, 2, 3], "title_short": "Labels open each day"}
+  alt: "Eight columns of the number of open labels on each day, from 1 to 3, with the three days of the span in orange."
+  formula: 1
+  chart: "The average uniqueness of Apple's labels starts at 0.61 in January 2024 and falls to 0.09 in June 2025, the lowest value of the period:"
+
+sample-weights:
+  chart: "The sample weight of Apple's labels peaked at 12.32 in April 2025 and fell to 0.004 in July 2025:"
+  formula: 2
+
+bet-sizes:
+  chart: "The bet size of Apple ranged from -0.98 in February 2024 to 0.97 in October 2025:"
+

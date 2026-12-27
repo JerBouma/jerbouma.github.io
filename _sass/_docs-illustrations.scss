@@ -43,8 +43,8 @@
 .page__content p.docs-aka--top { margin: -0.3em 0 1.1em; }
 
 // what supports the explanation keeps a small label instead of a section heading
-.page .page__content:has(.docs-ill) h2.docs-quiet,
-.page .page__content:has(.docs-ill) h2:has(+ .docs-related) {
+.page .page__content:has(.docs-ill, .docs-ill-chart) h2.docs-quiet,
+.page .page__content:has(.docs-ill, .docs-ill-chart) h2:has(+ .docs-related) {
   margin: 2.4em 0 0.7em;
   padding: 0;
   border: 0;
