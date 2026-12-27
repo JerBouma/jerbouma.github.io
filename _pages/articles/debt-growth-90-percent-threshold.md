@@ -5,7 +5,7 @@ date: 2035-10-16 15:00:00 +0200
 last_modified_at: 2035-10-16
 permalink: /articles/debt-growth-90-percent-threshold
 excerpt: "In 20 advanced economies from 1946 to 2025, growth was about a point slower in years with government debt above 90% of GDP. Most of that gap came from when and where debt was high, and growth had often slowed before the debt got there."
-description: "The Reinhart-Rogoff 90% debt threshold tested on 20 advanced economies, 1800 to 2025: slower growth with high debt, no clear line at 90%, slow growth often first."
+description: "Reinhart and Rogoff's 90% debt threshold tested on 20 economies, 1800 to 2025: growth was a point slower above 90%, with no clear line, and often slowed first."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
