@@ -4,18 +4,8 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
-  # two quarters, the second one a little higher
   DRAWINGS["economics/gdp-growth"] = lambda do |d|
-    base, u, wd = d.s(222, 202), d.s(1.7, 1.55), d.s(200, 104)
-    x1, x2 = d.s(180, 20), d.s(500, 170)
-    [x1, x2].each { |x| d.bar(x, base - 100 * u, wd, 100 * u, "u-a", "100", :size => d.s(20, 17)) }
-    d.bar(x2, base - 110 * u, wd, 10 * u - 2, "u-o")
-    d.line(x1, base - 100 * u - 1, x2 + wd + d.s(20, 10), base - 100 * u - 1, "s-m dash")
-    d.t(x2 + wd + d.s(24, 10), base - 104 * u + 3, ["+10, so 10% growth", "+10%"], "o-t")
-    d.t(x1 + wd / 2, base + 22, "One quarter", "m", :mid)
-    d.t(x2 + wd / 2, base + 22, "The next", "m", :mid)
-    d.line(0, base, d.w, base, "l")
-    base + 30
+    d.pillars([["The quarter before", "Before"], :a, [[100, :a]]], [["This quarter", "Now"], :o, [[110, :o]]], :line_at => 100, :note => ["10% more", "+10%"], :note_at => 105)
   end
 
   # quantity along, price up
@@ -89,20 +79,8 @@ module DocsIllustrations
     28 + h + 40
   end
 
-  # arrows across a border
   DRAWINGS["economics/account-balance-to-gdp"] = lambda do |d|
-    cx, top, row = d.w / 2.0, 34, d.s(17, 15)
-    len = d.s(250, 104)
-    d.line(cx, 24, cx, top + 11 * row + 8, "s-m dash")
-    6.times { |i| y = top + 8 + i * row; d.path("M#{cx - len} #{y}H#{cx + len - 14}", "p-a", :width => d.s(8, 6)); d.head(cx + len, y, 0, "a-t", d.s(10, 8)) }
-    5.times { |i| y = top + 8 + (i + 6) * row; d.path("M#{cx + len} #{y}H#{cx - len + 14}", "p-o", :width => d.s(8, 6)); d.head(cx - len, y, 180, "o-t", d.s(10, 8)) }
-    d.t(cx - len - 14, top + 2.5 * row + 13, ["Exports: 30", "Out|30"], "a-t", :end)
-    d.t(cx + len + 14, top + 8 * row + 13, ["Imports: 25", "In|25"], "o-t")
-    d.t(cx - 14, 16, ["The country", "Home"], "m", :end)
-    d.t(cx + 14, 16, ["The rest of the world", "Abroad"], "m")
-    b = top + 11 * row + 26
-    d.t(cx, b + 4, ["Every arrow is 5. One more goes out than comes in: 5% of the output of 100", "Each arrow is 5: one more goes out"], "t", :mid)
-    b + 12
+    d.flow([50, :a, ["Exports", "Exports"]], [-40, :o, ["Imports", "Imports"]], [8, :v, ["Primary income", "Primary"]], [-5, :g, ["Secondary income", "Second."]], [nil, :m, ["Balance", "Balance"]], [100, :y, ["GDP", "GDP"], :new])
   end
 
   # the debt under twelve months of output
@@ -180,23 +158,8 @@ module DocsIllustrations
     b0 + 8
   end
 
-  # the last bit of the bar, enlarged
   DRAWINGS["economics/deficit-to-gdp"] = lambda do |d|
-    u, h = d.w / 100.0, d.s(54, 48)
-    d.t(0, 14, "Output: 100", "m")
-    d.rect(0, 24, d.w, h, "f-m", 3)
-    d.bar(0, 24, 38 * u, h, "u-a", "38", :size => d.s(17, 14))
-    d.rect(38 * u, 24, 2 * u, h, "o-t", 0)
-    y = 24 + h + d.s(46, 42)
-    x1, x2 = 30 * u, 50 * u
-    bx, bw = d.s(200, 0), d.s(530, d.w)
-    d.shape([[x1, 24 + h + 3], [x2, 24 + h + 3], [bx + bw, y - 3], [bx, y - 3]], "f-m")
-    k = bw / 20.0
-    d.rect(bx, y, bw, h, "f-m", 3)
-    d.bar(bx, y, 8 * k, h, "u-a", ["Revenue: 38", "Revenue: 38"], :size => d.s(15, 13))
-    d.bar(bx + 8 * k + 1, y, 2 * k - 1, h, "o-t")
-    d.t(bx + 10 * k + 12, y + h / 2 + 5, ["Deficit: 2, spending ends at 40", "Deficit: 2"], "o-t")
-    y + h + 8
+    d.rows(100, [["Output in the year", "Output in the year"], :g, [[100, :g]]], [["Government revenue", "Government revenue"], :a, [[38, :a]]], [["Government spending", "Government spending"], :o, [[40, :o]], nil, ["2 more than it collects", "2 more"]], :high => d.s(46, 42))
   end
 
   # five equal parts of the revenue
@@ -223,15 +186,8 @@ module DocsIllustrations
     y.(98) + 28
   end
 
-  # output cut into ten equal shares
   DRAWINGS["economics/real-gdp-per-capita"] = lambda do |d|
-    slot, h = d.w / 10.0, d.s(78, 66)
-    d.brace(1, d.w - 1, 30, :up => true, :cls => "p-a")
-    d.mid(d.w / 2, 16, ["Real output of the year: 1,000", "Real output: 1,000"], "a-t")
-    d.strip(38, h, [[1, "u-o", "100"]] + [[1, "u-a", "100"]] * 9, :size => d.s(16, 11))
-    10.times { |i| d.person((i + 0.5) * slot, 38 + h + d.s(50, 40), d.s(40, 30), i.zero? ? "u-o" : "u-m") }
-    d.mid(slot / 2, 38 + h + d.s(72, 60), ["100 per person", "100 per person"], "o-t")
-    38 + h + d.s(80, 68)
+    d.share(["Output: 1,000", "Output: 1,000"], [100, :a, nil, nil, 10], :tone => :a, :under => [["Ten residents with 100 each", "Ten residents, 100 each"], :o])
   end
 
   # output that swings around what the economy can make
@@ -346,40 +302,12 @@ module DocsIllustrations
     top + h + 28
   end
 
-  # many prices leave the same point, the basket goes through the middle
   DRAWINGS["economics/inflation-rate"] = lambda do |d|
-    x0, w, top, h = d.s(110, 34), d.s(560, 206), 20, d.s(220, 196)
-    y = ->(v) { top + h - (v + 10) * h / 42.0 }
-    [[28, ["Energy +28%", "Energy +28"]], [17, ["Food +17%", "Food +17"]], [4, ["Rent +4%", "Rent +4"]], [-1, ["Clothes -1%", "Clothes -1"]], [-7, ["Phones -7%", "Phones -7"]]].each do |v, label|
-      d.path("M#{x0} #{y.(0)}C#{x0 + w * 0.4} #{y.(v * 0.25)} #{x0 + w * 0.7} #{y.(v * 0.8)} #{x0 + w} #{y.(v)}", "b-a", :width => 2.5)
-      d.circle(x0 + w, y.(v), 4, "u-a")
-      d.t(x0 + w + 12, y.(v) + 5, label, "m", :start, :bold => false)
-    end
-    d.path("M#{x0} #{y.(0)}C#{x0 + w * 0.4} #{y.(2.5)} #{x0 + w * 0.7} #{y.(8)} #{x0 + w} #{y.(10)}", "p-o", :width => 6)
-    d.circle(x0 + w, y.(10), 7, "o-t")
-    d.t(x0 + w + 14, y.(10) + 5, ["The basket +10%, from 100 to 110", "Basket +10%"], "o-t")
-    d.circle(x0, y.(0), 7, "t")
-    d.t(x0 - 12, y.(0) + 5, "100", "t", :end)
-    d.t(x0 - 6, top + h + 4, ["A year ago", "A year ago"], "m", :mid, :bold => false) if d.big?
-    top + h + 10
+    d.rows(110, [["The basket a year ago", "The basket a year ago"], :a, [[100, :a]]], [["The same basket now: 110", "The same basket now: 110"], :o, [[100, :o], [10, :p, nil, "+10"]]])
   end
 
-  # what 100 of cash buys as prices rise
   DRAWINGS["economics/purchasing-power"] = lambda do |d|
-    left = d.s(60, 30)
-    wd = d.w - left - d.s(190, 56)
-    x, y = d.axes(left, 20, wd, d.s(184, 164), [0, 25], [60, 130])
-    pr = (0..25).map { |i| [x.(i), y.(100 + i)] }
-    bu = (0..25).map { |i| [x.(i), y.(10_000.0 / (100 + i))] }
-    d.shape(pr + bu.reverse, "f-m")
-    d.path(d.poly(pr), "p-o", :width => 4)
-    d.path(d.poly(bu), "p-a", :width => 4)
-    d.t(left - 8, y.(100) + 5, "100", "t", :end)
-    d.t(left + wd + 12, y.(125) + 5, ["Price index: 125", "Prices|125"], "o-t")
-    d.t(left + wd + 12, y.(80) + 5, ["Cash of 100 buys 80", "Buys|80"], "a-t")
-    d.t(left, y.(60) + 20, "At the start", "m", :start, :bold => false)
-    d.t(left + wd, y.(60) + 20, "Now", "m", :end, :bold => false)
-    y.(60) + 28
+    d.pillars([["Prices at the start", "Start"], :a, [[100, :a]]], [["Prices now", "Now"], :o, [[125, :o]]], [["What 100 still buys", "It buys"], :m, [[80, :m]]], :line_at => 100)
   end
 
   # the prices of exports and imports from the same start
@@ -446,18 +374,8 @@ module DocsIllustrations
     y.(0) + 28
   end
 
-  # the same goods at two prices
   DRAWINGS["economics/retail-sales"] = lambda do |d|
-    u, h = d.w / 110.0, d.s(60, 54)
-    d.t(0, 14, ["Sales at the prices of a year ago", "At last year's prices"], "a-t")
-    d.bar(0, 24, 100 * u, h, "u-a", "100", :size => d.s(18, 15))
-    y = 24 + h + 34
-    d.t(0, y - 10, ["The same goods at the latest prices", "At today's prices"], "o-t")
-    d.bar(0, y, 100 * u - 1, h, "u-o", "100", :size => d.s(18, 15))
-    d.bar(100 * u + 1, y, 10 * u - 1, h, "o-t")
-    d.line(100 * u, 20, 100 * u, y + h + 6, "s-t dash")
-    d.t(d.w, 24 + h / 2 + 5, ["+10", "+10"], "o-t", :end)
-    y + h + 10
+    d.signed(nil, [200, 100, 110, 220], [:a, :v, :o, :m], :labels => [["Sales then", "Sales"], ["Prices then", "Then"], ["Latest prices", "Latest"], ["Sales at the latest prices", "Real sales"]], :size => d.s(18, 15))
   end
 
   # the price for each month of delivery
@@ -472,44 +390,16 @@ module DocsIllustrations
     base + d.s(30, 50)
   end
 
-  # a conversion scale
   DRAWINGS["economics/commodity-prices"] = lambda do |d|
-    u, h = d.w / 50.0, d.s(60, 54)
-    d.t(0, 14, ["The barrel in US dollars", "In US dollars"], "o-t")
-    d.bar(0, 24, d.w, h, "u-o", "50", :size => d.s(18, 15))
-    y = 24 + h + 34
-    d.t(0, y - 10, ["The same barrel in euros, at 0.9 per dollar", "In euros, at 0.9"], "a-t")
-    d.bar(0, y, 45 * u, h, "u-a", "45", :size => d.s(18, 15))
-    d.rect(45 * u + 2, y, 5 * u - 2, h, "g", 3)
-    y + h + 6
+    d.rows(50, [["The price in US dollars", "In US dollars"], :o, [[50, :o]]], [["In euros, at 0.9 for each dollar", "In euros, at 0.9"], :a, [[45, :a]], 50])
   end
 
-  # four parts that add up to the rate
   DRAWINGS["economics/taylor-rule"] = lambda do |d|
-    base, u = d.s(224, 204), d.s(27, 24)
-    d.steps(base, u, [[0, 2, "u-a", "2%", ["Neutral rate", "Neutral"], "a-t"], [2, 6, "u-o", "+4%", ["Inflation", "Inflation"], "o-t"], [6, 7, "f-o f-more", "+1%", ["Half of 2 above target", "Above target"], "o-t"], [0, 7, "u-m", "7%", "Policy rate", "t"]])
-    base + 30
+    d.flow([2, :a, ["Neutral rate", "Neutral"]], [4, :o, ["Inflation", "Inflation"]], [1, :v, ["Above the target", "Target"]], [0.5, :g, ["Output gap", "Output"]], [nil, :m, ["Taylor rate", "Rate"]])
   end
 
-  # a dial that turns a little further
   DRAWINGS["economics/balanced-approach-rule"] = lambda do |d|
-    r = d.s(150, 128)
-    cx, cy = d.s(430, 170), r + 28
-    at = ->(v, q) { a = Math::PI * (1 - v / 10.0); [cx + q * Math.cos(a), cy - q * Math.sin(a)] }
-    10.times { |i| d.slice(cx, cy, r, -0.25 + i / 20.0 + 0.003, -0.25 + (i + 1) / 20.0 - 0.003, i < 6 ? "f-a f-more" : i < 8 ? "u-a" : "f-m", :inner => r * 0.8) }
-    (0..10).step(2) { |v| x, y = at.(v, r + 12); d.t(x, y + 4, "#{v}%", v == 8 ? "o-t" : "m", v < 4 ? :end : v > 6 ? :start : :mid) }
-    x, y = at.(7.5, r * 0.76)
-    d.path("M#{cx} #{cy}L#{x.round(1)} #{y.round(1)}", "p-m p-dash", :width => 3)
-    x, y = at.(8, r * 0.78)
-    d.path("M#{cx} #{cy}L#{x.round(1)} #{y.round(1)}", "p-o", :width => 6)
-    d.circle(cx, cy, 10, "o-t")
-    d.t(cx + r + d.s(60, 0), cy - d.s(60, 0), ["This rule: 8%, because the output|gap of 1% counts in full", ""], "o-t") if d.big?
-    d.t(0, cy - 60, "The Taylor rule: 7.5%,|because only half of|the gap counts", "m") if d.big?
-    unless d.big?
-      d.t(cx, cy + 34, "The gap of 1% counts in full: 8%", "o-t", :mid)
-      d.t(cx, cy + 54, "For half in the Taylor rule: 7.5%", "m", :mid)
-    end
-    cy + d.s(18, 62)
+    d.stack(["The rate it calls for: 8%", "The rate: 8%"], [2, :a, ["Neutral rate", "Neutral rate"], "2%"], [4, :o, ["Inflation", "Inflation"], "4%"], [1, :v, ["Half of what is above the target of 2%", "Half above the target"], "1%"], [1, :g, ["The full output gap", "The full output gap"], "1%"])
   end
 
   # the chance of a recession against the slope of the curve
@@ -569,19 +459,7 @@ module DocsIllustrations
     38 + d.s(78, 66) + 30
   end
 
-  # two lines from 100
   DRAWINGS["economics/excess-money-growth"] = lambda do |d|
-    wd = d.w - d.s(200, 76)
-    x, y = d.axes(0, 14, wd, d.s(190, 168), [0, 4], [98, 109])
-    a, b = [[100, 102.2, 104, 106.3, 108], [100, 101, 102.6, 103.7, 105]].map { |l| l.each_with_index.map { |v, i| [x.(i), y.(v)] } }
-    d.shape(a + b.reverse, "f-o")
-    d.path(d.poly(a), "p-a", :width => 4)
-    d.path(d.poly(b), "p-m", :width => 4)
-    d.t(4, y.(100) + 24, "Both at 100", "m", :start, :bold => false)
-    d.t(wd + 12, y.(108) + 5, ["Money: 108", "Money|108"], "a-t")
-    d.t(wd + 12, y.(105) + d.s(5, 5), ["Nominal GDP: 105", "GDP|105"], "m")
-    d.t(d.s(wd + 12, x.(2.6)), d.s(y.(106.5) + 5, y.(107.4)), ["3 points faster", "3 points faster"], "o-t", d.s(:start, :end))
-    d.t(wd, y.(98) + 20, "One year later", "m", :end, :bold => false)
-    y.(98) + 28
+    d.pillars([["Money", "Money"], :a, [[100, :a], [8, :a, nil, "+8"]]], [["Nominal GDP", "GDP"], :o, [[100, :o], [5, :o, nil, "+5"]]], :line_at => 105, :note => ["3 more", "+3"], :note_at => 108)
   end
 end

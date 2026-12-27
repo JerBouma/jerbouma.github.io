@@ -9,11 +9,14 @@ gdp-growth:
     Take an economy whose real GDP is 100 in one quarter and 110 in the next. The growth is the extra
     10 on the earlier 100:
   draw: true
-  alt: Two quarters of 100 and 110, with the extra 10 marked.
-  numbers: "\\frac{110}{100} - 1 = 10\\%"
+  alt: A column of 100 for the quarter before and one of 110 for this quarter, 10% above the dashed line.
+  numbers: "\\frac{[o:110]}{[a:100]} - 1 = 10\\%"
   chart: >-
     The United States grew fastest in 2025, with 0.99% in the second quarter, while Germany's growth stayed
     between 0% and 0.4% in every quarter shown:
+  color:
+    "\\text{Real GDP}_{t-1}": a
+    Real GDP: o
 gdp-deflator:
   lead: >-
     Take an economy that produces 100 of goods and services at the prices of the base year. At current
@@ -95,14 +98,20 @@ current-account-balance:
     billion:
 account-balance-to-gdp:
   lead: >-
-    Take a country with output of 100 in a year. Its exports of goods and services are 30 and its imports
-    25, so the surplus of 5 is 5% of GDP:
+    Take a country with output of 100 in a year. It exports 50 and imports 40. It also earns 8 on its
+    investments and work abroad, net, and sends 5 abroad in transfers such as aid. The surplus of 13 is
+    13% of GDP:
   draw: true
-  alt: Six arrows of 5 out of the country and five into it.
+  alt: >-
+    Steps from exports of 50, down 40 of imports, up 8 of primary income and down 5 of secondary income,
+    to 13, next to a GDP of 100.
   color:
     Exports: a
     Imports of Goods and Services: o
-  numbers: "\\frac{[a:30] - [o:25]}{100} = 5\\%"
+    Net Primary Income: v
+    Net Secondary Income: g
+    Nominal GDP: "y"
+  numbers: "\\frac{[a:50] - [o:40] + [v:8] + ([g:-5])}{[y:100]} = 13\\%"
   chart: 'Turkey''s deficit deepened to 5.1% of GDP in 2022, while Poland''s surplus peaked at 2.4% in
     2020:'
 government-debt:
@@ -176,11 +185,12 @@ deficit-to-gdp:
     Take a country with output of 100 in a year, where the government collects 38 and spends 40. Its deficit
     of 2 is -2% of GDP:
   draw: true
-  alt: A bar of 100 in output, enlarged where the revenue ends at 38 and spending at 40.
+  alt: Output of 100 above government revenue of 38 and expenditure of 40.
   color:
     Government Revenue: a
     Government Expenditure: o
-  numbers: "\\frac{[a:38] - [o:40]}{100} = -2\\%"
+    Nominal GDP: g
+  numbers: "\\frac{[a:38] - [o:40]}{[g:100]} = -2\\%"
   chart: 'New Zealand moved from a surplus of 1.6% of GDP in 2017 to a deficit of 7.6% in 2020:'
 interest-expenditure:
   chart: 'US government interest payments reached 1.24 trillion in 2025, up from 428 billion in 2015:'
@@ -221,10 +231,11 @@ real-gdp-per-capita:
     Take an economy that produces 1,000 of goods and services in a year, shared among 10 residents. Each
     one gets 100:
   draw: true
-  alt: An output of 1,000 cut into ten equal parts of 100, one per person.
+  alt: An output of 1,000 in ten parts of 100, one for each resident.
   color:
     Real Gross Domestic Product: a
-  numbers: "\\frac{[a:1000]}{10} = 100"
+    Population: o
+  numbers: "\\frac{[a:1000]}{[o:10]} = 100"
   chart: >-
     In constant national currency, real GDP per person in the Netherlands peaked at 46,652 in 2022 and
     was 46,647 in 2025, while Germany's peaked at 40,642 that year:
@@ -309,25 +320,30 @@ underlying-inflation:
 consumer-price-index:
   chart: 'Germany''s consumer price index rose from 91.9 in 2008 to 105.8 in 2020:'
 inflation-rate:
-  lead: >-
-    Take a basket of goods that cost 100 a year ago and costs 110 now. Some prices rose faster than others,
-    and together they rose by 10%:
+  lead: 'Take a basket of goods that cost 100 a year ago and costs 110 now. Together, the prices rose
+    by 10%:'
   draw: true
-  alt: Prices that fan out from 100, energy up 28% and phones down 7%, with the basket up 10% in between.
+  alt: The price of the basket a year ago, 100, above the price now, 110.
   formula: 1
-  numbers: "\\frac{110}{100} - 1 = 10\\%"
+  numbers: "\\frac{[o:110]}{[a:100]} - 1 = 10\\%"
   chart: 'Germany''s inflation peaked at 2.75% in 2008 and fell to 0.23% in 2009:'
+  color:
+    "\\text{CPI}_{t-1}": a
+    CPI: o
 purchasing-power:
   lead: >-
     Take prices that rose from an index of 100 at the start to 125 now. Cash of 100 from the start then
     buys 80 of the start's goods:
   draw: true
-  alt: A price index that rises from 100 to 125 while cash of 100 comes to buy only 80.
+  alt: Prices of 100 at the start and 125 now, and 80 as what the same money still buys.
   formula: 0
-  numbers: "\\frac{100 \\cdot 100}{125} = 80"
+  numbers: "\\frac{100 \\cdot [a:100]}{[o:125]} = 80"
   chart: >-
     The purchasing power of 100 in the Netherlands fell to 79 in October 2022, against 88 for the United
     States in June 2022:
+  color:
+    "\\text{CPI}_{\\text{Start}}": a
+    CPI: o
 consumer-confidence-index:
   chart: >-
     Germany's consumer confidence eased from 98.4 in September 2008 to 97.7 in March 2009, while Portugal's
@@ -404,12 +420,16 @@ misery-index:
     and Japan's rose to 5.8% in 2023:
 retail-sales:
   lead: >-
-    Take shop sales of 100 at the prices of a year ago, which are now 110 at the latest prices. The same
-    goods would sell for 110 today:
+    Take shop sales of 200 a year ago, when prices stood at 100. Prices now stand at 110, so the same
+    goods would sell for 220 today:
   draw: true
-  alt: The same goods for 100 a year ago and 110 at the latest prices.
-  numbers: "\\frac{100 \\cdot 110}{100} = 110"
+  alt: Sales of 200, prices then of 100, latest prices of 110, and sales of 220 at the latest prices.
+  numbers: "\\frac{[a:200] \\cdot [o:110]}{[v:100]} = 220"
   chart: 'US retail sales fell to 402 billion in April 2020 and reached 706 billion in December 2025:'
+  color:
+    Retail Sales: a
+    "\\text{CPI}_{\\text{Latest}}": o
+    CPI: v
 industrial-production-index:
   chart: >-
     US industrial production fell to 83.6 in April 2020 and peaked at 101.3 in July 2025, ending December
@@ -446,34 +466,42 @@ commodity-term-structure:
 commodity-prices:
   lead: 'Take a barrel that costs 50 US dollars. At 0.9 euro per dollar it costs 45 euros:'
   draw: true
-  alt: 'The same barrel on one scale: 50 in dollars and 45 in euros.'
+  alt: A price of 50 in US dollars above 45 in euros.
   formula: 0
   color:
     Price in US Dollars: o
-    Price in Currency: a
-  numbers: "[o:50] \\cdot 0.9 = 45"
+    Exchange Rate: a
+  numbers: "[o:50] \\cdot [a:0.9] = 45"
   chart: 'Brent crude rose from 55.6 euros a barrel in October 2025 to 111.6 in October 2026:'
 taylor-rule:
   lead: >-
-    Take a neutral policy rate of 2%, inflation of 4% against a target of 2%, and an output gap of 0.
-    The rule calls for 7%:
+    Take a neutral policy rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential.
+    The rule adds half of the 2 points above the target and half of the output gap, and calls for 7.5%:
   draw: true
-  alt: Steps of 2%, 4% and 1% that add up to a policy rate of 7%.
+  alt: >-
+    Steps of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and 0.5 for the output
+    gap, together 7.5%.
   color:
     Neutral Rate: a
     Inflation Rate: o
-  numbers: 2\% + 4\% + 0.5 \cdot (4\% - 2\%) + 0.5 \cdot 0\% = 7\%
+    Inflation Target: v
+    Output Gap: g
+  numbers: "[a:2\\%] + [o:4\\%] + 0.5 \\cdot ([o:4\\%] - [v:2\\%]) + 0.5 \\cdot [g:1\\%] = 7.5\\%"
   chart: 'The policy rate was 0.1% in 2021, while the Taylor rule called for 7.7%:'
 balanced-approach-rule:
   lead: >-
     Take a neutral rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential.
     The rule weighs the output gap fully and calls for 8%:
   draw: true
-  alt: A dial from 0 to 10% with the balanced rule at 8% and the Taylor rule at 7.5%.
+  alt: >-
+    A column of 8%, made of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and
+    1 for the output gap.
   color:
     Neutral Rate: a
     Inflation Rate: o
-  numbers: 2\% + 4\% + 0.5 \cdot (4\% - 2\%) + 1.0 \cdot 1\% = 8\%
+    Inflation Target: v
+    Output Gap: g
+  numbers: "[a:2\\%] + [o:4\\%] + 0.5 \\cdot ([o:4\\%] - [v:2\\%]) + 1.0 \\cdot [g:1\\%] = 8\\%"
   chart: 'The balanced approach rule peaked at 12.3% in 2022 and fell to -1.3% in 2020:'
 inertial-taylor-rule:
   chart: >-
@@ -485,10 +513,12 @@ yield-curve-recession-probability:
     chance of a recession within 12 months, and the chance rises quickly once the curve inverts:
   draw: true
   alt: The chance of a recession as a falling curve against the spread, at 19.8% for a spread of 0.5.
-  numbers: N(-0.5333 - 0.6330 \cdot 0.5) = 19.8\%
+  numbers: N(-0.5333 - 0.6330 \cdot [o:0.5]) = 19.8\%
   chart: >-
     The probability of a recession within 12 months peaked at 20.7% in February 2026 and fell to 12.4%
     by October:
+  color:
+    Term Spread: o
 recession-indicator:
   chart: 'The NBER indicator is 1 in March and April 2020, the only months marked in the period shown:'
 global-supply-chain-pressure-index:
@@ -502,8 +532,10 @@ national-activity-index:
   draw: true
   alt: Monthly readings that jump above and below zero with a smooth three-month average that ends at
     0.4.
-  numbers: "\\frac{0.3 + 0.6 + 0.3}{3} = 0.4"
+  numbers: "\\frac{[a:0.3] + [a:0.6] + [a:0.3]}{3} = 0.4"
   chart: 'The three-month average stayed between -0.05 and 0.02 from May to October 2026:'
+  color:
+    CFNAI: a
 gdp-nowcast:
   chart: >-
     GDPNow put growth at 4.2% annualized in the fourth quarter of 2025 and 1.2% in the first quarter of
@@ -561,9 +593,12 @@ excess-money-growth:
     Take money and nominal GDP that both stood at 100 a year ago. Money now stands at 108 and GDP at 105,
     so money grew 3 points faster:
   draw: true
-  alt: 'Two lines that start at 100: money ends at 108 and nominal GDP at 105.'
-  numbers: "\\frac{108}{100} - \\frac{105}{100} = 3\\%"
+  alt: Money from 100 to 108 next to nominal GDP from 100 to 105.
+  numbers: "\\frac{[a:108]}{[a:100]} - \\frac{[o:105]}{[o:100]} = 3\\%"
   chart: 'In the Netherlands money grew 11% faster than nominal GDP in 2020, and 5% slower in 2018:'
+  color:
+    Money Supply: a
+    Nominal GDP: o
 central-bank-policy-rate:
   chart: 'The US policy rate rose from 0.1% in 2021 to 5.4% in 2023:'
 overnight-rate:
@@ -578,12 +613,12 @@ real-interest-rate:
     Take a bond that pays 5% in a year when prices rise by 2%. Of the 5%, 2% only keeps up with prices,
     and the remaining 3% is the real return:
   draw: true
-  alt: Steps from a yield of 5%, down 2% for inflation, to a real return of 3%.
+  alt: Steps from a nominal rate of 5%, down 2 of inflation, to 3%.
   formula: 0
   color:
+    Nominal Interest Rate: a
     Inflation Rate: o
-    Real Interest Rate: a
-  numbers: 5\% - [o:2\%] = [a:3\%]
+  numbers: "[a:5\\%] - [o:2\\%] = 3\\%"
   chart: 'The US real policy rate was 1.2% in January 2026 and fell to -0.6% in May:'
 yield-curve-slope:
   lead: >-
@@ -686,13 +721,16 @@ credit-to-gdp-ratio:
     of 2025 and 201% by the fourth, while the United States stayed near 140%:
 credit-impulse:
   lead: >-
-    Take an economy with new credit of 8 of GDP this year, against 5 of GDP a year earlier. The credit
-    impulse is 3 points:
+    Take an economy with a GDP of 100 in both years. New credit is 8 this year, against 5 a year earlier.
+    The credit impulse is 3 points:
   draw: true
-  alt: New credit of 5 a year ago and 8 this year, with the extra 3 marked.
+  alt: New credit of 8 on a GDP of 100 this year, against 5 on a GDP of 100 a year earlier.
   color:
+    "\\text{New Credit}_{t-4}": v
+    "\\text{GDP}_{t-4}": g
     New Credit: a
-  numbers: "\\frac{8}{100} - \\frac{5}{100} = 3\\%"
+    GDP: o
+  numbers: "\\frac{[a:8]}{[o:100]} - \\frac{[v:5]}{[g:100]} = 3\\%"
   chart: >-
     The US credit impulse rose from -3.4% of GDP in the first quarter of 2024 to 1.6% by the fourth quarter
     of 2025:
@@ -729,13 +767,16 @@ energy-intensity:
     Germany's energy intensity fell from 112.1 kilograms of oil equivalent per thousand euros of GDP in
     2015 to 67.7 in 2023:
 energy-import-dependency:
-  lead: 'Take a country that uses 100 of energy in a year, of which it imports 60 more than it exports:'
+  lead: >-
+    Take a country that uses 100 of energy in a year, while ships that refuel in its ports take another
+    20. It imports 60 more than it exports:
   draw: true
-  alt: A column of 100 in energy, 60 of it from net imports.
+  alt: Energy use of 100 inland and 20 by ships, above net imports of 60.
   color:
     Net Imports: o
     Gross Inland Energy Consumption: a
-  numbers: "\\frac{[o:60]}{[a:100] + 0} = 60\\%"
+    International Maritime Bunkers: v
+  numbers: "\\frac{[o:60]}{[a:100] + [v:20]} = 50\\%"
   chart: 'The Netherlands'' import dependency peaked at 80% in 2022, up from 48% in 2015:'
 electricity-access:
   lead: 'Take a country of 100 people, of whom 97 live in a household with electricity:'
@@ -765,10 +806,12 @@ water-stress:
     Take a country with 100 of renewable freshwater, of which 20 must stay in rivers for the environment.
     Of the 80 left it withdraws 20, a water stress of 25%:
   draw: true
-  alt: Freshwater of 100, 80 of it available, with withdrawals of 20 underneath.
+  alt: Freshwater of 100, of which 20 is reserved for nature, above a withdrawal of 20.
   color:
     Total Freshwater Withdrawal: o
-  numbers: "\\frac{[o:20]}{100 - 20} = 25\\%"
+    Total Renewable Freshwater Resources: a
+    Environmental Flow Requirements: v
+  numbers: "\\frac{[o:20]}{[a:100] - [v:20]} = 25\\%"
   chart: 'India''s water stress eased from 66.5% in 2010 to 65.9% in 2022:'
 municipal-waste:
   chart: 'Germany''s municipal waste per person peaked at 648 kilograms in 2021 and was 613 in 2023:'
@@ -874,10 +917,12 @@ initial-jobless-claims:
   draw: true
   alt: Four weeks of 200, 210, 220 and 230 thousand claims with their average at 215.
   formula: 0
-  numbers: "\\frac{200 + 210 + 220 + 230}{4} = 215"
+  numbers: "\\frac{[a:200] + [a:210] + [a:220] + [a:230]}{4} = 215"
   chart: >-
     Weekly initial jobless claims peaked at 6.1 million in April 2020 and fell to 190 thousand in September
     2022:
+  color:
+    Claims: a
 job-vacancy-rate:
   lead: >-
     Take a firm with 100 posts, of which 90 are filled and 10 are open vacancies that employers are trying
@@ -893,26 +938,34 @@ job-vacancy-rate:
     quarter of 2025:
 okun-s-law:
   lead: >-
-    Take a year in which output grows 2 points above potential. With an Okun coefficient of -0.5, unemployment
-    falls by 1 point:
+    Take a country where unemployment rises by 0.5 points in a year without growth, with an Okun coefficient
+    of -0.5. At 2% growth the line says that unemployment falls by 0.5 points. It fell by 0.3, so the
+    error is 0.2:
   draw: true
-  alt: 'Years as dots around a falling line: 2 points more growth goes with 1 point less unemployment.'
+  alt: >-
+    A falling line from an unemployment change of 0.5 at zero growth. At a growth of 2 it reads -0.5,
+    and the year itself lies 0.2 above it at -0.3.
   formula: 0
   color:
     Okun Coefficient: a
     Real GDP Growth: o
-  numbers: 0 + (-0.5) \cdot 2 = -1
+    Intercept: v
+    Error: g
+  numbers: "[v:0.5] + ([a:-0.5]) \\cdot [o:2] + [g:0.2] = -0.3"
   chart: 'Every coefficient in the chart is negative, from -0.13 in Japan to -0.86 in Spain:'
 labour-market-tightness:
   lead: >-
-    Take a labour market with 50 open vacancies and 50 unemployed people, so there is one vacancy for
-    each job seeker. Above the diagonal employers look for people, below it people look for jobs:
+    Take a labour market with 950 people in work, 50 open vacancies and 50 unemployed people, so there
+    is one vacancy for each job seeker:
   draw: true
-  alt: A curve of vacancies against unemployed people that crosses the diagonal at 50 and 50.
-  numbers: "\\frac{50}{950} \\cdot \\frac{950}{50} = 1"
+  alt: Posts that are occupied, 950, above 50 vacancies and 50 unemployed people.
+  numbers: "[a:\\frac{50}{950}] \\cdot [o:\\frac{950}{50}] = 1"
   chart: >-
     The US tightness ratio was 1.34 in the first quarter of 2024 and bottomed at 0.98 in the third quarter
     of 2025:
+  color:
+    Vacancies per Occupied Post: a
+    Employed per Unemployed: o
 wage-growth:
   chart: >-
     Real wage growth in the euro area fell from 2.4% in the first quarter of 2024 to 0.1% in the second
@@ -920,34 +973,43 @@ wage-growth:
 labour-force-participation:
   lead: 'Take 100 people of working age: 55 have jobs, 15 are looking for work and 30 are neither:'
   draw: true
-  alt: 'A bar of 100 people: 55 with a job, 15 who look for one and 30 who do neither.'
+  alt: A population of 100, with 55 employed, 15 unemployed and 30 outside the labour force.
   formula: 0
   color:
     Employed: o
     Unemployed: a
-  numbers: "\\frac{[o:55] + [a:15]}{100} = 70\\%"
+    Population: v
+  numbers: "\\frac{[o:55] + [a:15]}{[v:100]} = 70\\%"
   chart: 'US labour force participation peaked at 62.85% in 2019 and was 61.7% in 2025:'
 labour-share:
   lead: >-
     Take an economy whose income is 100 in a year, of which workers receive 50 in wages and the self-employed
     20:
   draw: true
-  alt: 'A ring of 100 in income: 50 in wages, 20 for the self-employed and 30 for capital.'
+  alt: >-
+    A column of 100 of income: 50 in wages, 20 for the self-employed and 30 for owners of capital, next
+    to a GDP of 100.
   color:
     Compensation of Employees: o
+    Self Employed Labour Income: v
     GDP: a
-  numbers: "\\frac{[o:50] + 20}{100} = 70\\%"
+  numbers: "\\frac{[o:50] + [v:20]}{[a:100]} = 70\\%"
   chart: 'The US labour share fell from 58.4% in 2018 to 55.45% in 2024:'
 unit-labour-costs:
   lead: >-
-    Take an economy that produces 100 of real output per worker, while pay per worker is 60. Each unit
-    of output costs 0.6 in labour:
+    Take an economy where 5 people produce 500 of real output, which is 100 each. Four of them are employees,
+    who earn 240 together, or 60 each. Each unit of output costs 0.6 in labour:
   draw: true
-  alt: Ten blocks of 10 units of output with 6 of pay under each.
-  numbers: "\\frac{60}{100} = 0.6"
+  alt: Output of 500 by five workers, 100 each, above a pay of 240 for four employees, 60 each.
+  numbers: "\\frac{\\frac{[o:240]}{[v:4]}}{\\frac{[a:500]}{[g:5]}} = 0.6"
   chart: >-
     US unit labour costs rose from 123.6 in the first quarter of 2024 to 128.8 in the second quarter of
     2026:
+  color:
+    Compensation of Employees: o
+    Employees: v
+    Real GDP: a
+    Total Employment: g
 continuing-jobless-claims:
   lead: >-
     Take four weeks in which 1.8, 1.9, 2.0 and 2.1 million people claim benefits. Their monthly average
@@ -955,9 +1017,11 @@ continuing-jobless-claims:
   draw: true
   alt: Four weeks of 1.8, 1.9, 2.0 and 2.1 million people on benefits around an average of 1.95 million.
   formula: 0
-  numbers: "\\frac{1.8 + 1.9 + 2.0 + 2.1}{4} = 1.95"
+  numbers: "\\frac{[a:1.8] + [a:1.9] + [a:2.0] + [a:2.1]}{4} = 1.95"
   chart: 'Continued claims peaked at 20.33 million in May 2020 and bottomed out at 1.37 million in June
     2022:'
+  color:
+    Claims: a
 insured-unemployment-rate:
   lead: 'Take 100 workers covered by unemployment insurance, of whom 20 are still claiming benefits:'
   draw: true
@@ -1038,9 +1102,13 @@ millennium-of-uk-macro-data:
     Take 100 of money in a year when prices stood at 50. If prices now stand at 100, the same money is
     worth 200 in current prices:
   draw: true
-  alt: A price index that rises from 50 to 100, next to money of 100 that becomes 200.
-  numbers: "\\frac{100 \\cdot 100}{50} = 200"
+  alt: Money of 100 above the same money in current prices, twice as much.
+  numbers: "\\frac{[a:100] \\cdot [o:100]}{[v:50]} = 200"
   chart: 'The Bank Rate peaked at 17% in 1979 and was 0.25% in 2016:'
+  color:
+    Value: a
+    "\\text{CPI}_{\\text{Latest}}": o
+    CPI: v
 stress-test-scenarios:
   chart: >-
     The scenario's real GDP growth falls to -5.4% in the first quarter of 2026 and rises to 4.0% in 2028,
@@ -1050,12 +1118,16 @@ ofr-financial-stress-index:
     Take a stress index built from credit 0.5, equity valuation 0.3, safe assets 0.2 and funding 0.1,
     with volatility at -0.1. The index reads 1.0:
   draw: true
-  alt: >-
-    Arrows that follow each other from zero, 0.5, 0.3, 0.2 and 0.1 ahead and 0.1 back, to an index of
-    1.0.
+  alt: Steps of 0.5, 0.3, 0.2 and 0.1 up and 0.1 down, to an index of 1.
   formula: 0
-  numbers: 0.5 + 0.3 + 0.2 + 0.1 - 0.1 = 1.0
+  numbers: "[a:0.5] + [o:0.3] + [v:0.2] + [g:0.1] - [y:0.1] = 1.0"
   chart: 'The index rose from -2.98 in May 2026 to -1.39 in October, and volatility did most of the rising:'
+  color:
+    Credit: a
+    Equity Valuation: o
+    Safe Assets: v
+    Funding: g
+    Volatility: "y"
 financial-conditions-index:
   chart: >-
     The Chicago Fed's NFCI was -0.54 in August 2026 and -0.48 in October, while the adjusted index ANFCI
@@ -1065,18 +1137,24 @@ economic-policy-uncertainty:
     Take a base period in which the scaled share of articles on policy uncertainty averages 0.12. The
     share now stands at 0.18, so the index reads 150:
   draw: true
-  alt: The share of newspaper articles over time, now at 0.18 against an average of 0.12.
-  numbers: "\\frac{100 \\cdot 0.18}{0.12} = 150"
+  alt: A share of 0.12 in the base period above a share of 0.18 now.
+  numbers: "\\frac{100 \\cdot [o:0.18]}{[a:0.12]} = 150"
   chart: 'Germany''s index peaked at 1,214 in March 2026 and was 721 in July:'
+  color:
+    Average Scaled Share: o
+    Base Average: a
 geopolitical-risk-index:
   lead: >-
-    Take a base share of articles on geopolitical risk of 0.04. The share now stands at 0.06, so the index
-    reads 150:
+    Take a base period in which 4% of the articles are about geopolitical risk. The share now stands at
+    6%, so the index reads 150:
   draw: true
-  alt: The share of articles in the base period, 0.04, next to the 0.06 of now.
+  alt: A column of 4% for the base period and one of 6% for now, half as much again.
   formula: 1
-  numbers: "\\frac{100 \\cdot 0.06}{0.04} = 150"
+  numbers: "\\frac{100 \\cdot [o:0.06]}{[a:0.04]} = 150"
   chart: 'The world index was 178 in June 2026 and fell to 119 in November:'
+  color:
+    Share: o
+    Base Average: a
 regulatory-scenario-set:
   chart: 'The median simulated rate falls from 3.7% to 2.0%, and the upper band ends at 4.3%:'
 backwardation:
@@ -1084,90 +1162,29 @@ backwardation:
     Take a commodity that costs 80 for delivery now and 72 for delivery in twelve months. The curve slopes
     down, and someone who keeps rolling into the cheaper contract earns the gap when prices do not move:
   draw: true
-  alt: A futures price that rises from 72 to 80 in the twelve months to delivery.
-  numbers: "\\frac{\\ln\\left(\\frac{80}{72}\\right) \\cdot 12}{12} = 10.5\\%"
+  alt: A futures curve that falls from 80 for delivery now to 72 for delivery in twelve months.
+  numbers: "\\frac{\\ln\\left(\\frac{[o:80]}{[a:72]}\\right) \\cdot 12}{[v:12]} = 10.5\\%"
   chart: >-
     Crude oil for delivery in twelve months was cheaper than the front contract on every day shown, 72
     against 83 on 27 November 2026:
+  color:
+    Front: o
+    Far: a
+    Months: v
 contango:
   lead: >-
     Take a commodity that costs 100 today. Someone who buys it now and keeps it for a year pays 3 in interest
     and 2 for storage, so delivery in twelve months is worth 105. The futures curve rises with those costs:
-  areas:
-    from: 94
-    line: a
-    layers:
-    - label: 'Price today: 100'
-      label_short: 'Today: 100'
-      color: m
-      values:
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-      - 100
-    - label: 'Interest: 3'
-      color: a
-      values:
-      - 0.0
-      - 0.25
-      - 0.5
-      - 0.75
-      - 1.0
-      - 1.25
-      - 1.5
-      - 1.75
-      - 2.0
-      - 2.25
-      - 2.5
-      - 2.75
-      - 3.0
-    - label: 'Storage: 2'
-      color: o
-      values:
-      - 0.0
-      - 0.16666666666666666
-      - 0.3333333333333333
-      - 0.5
-      - 0.6666666666666666
-      - 0.8333333333333334
-      - 1.0
-      - 1.1666666666666667
-      - 1.3333333333333333
-      - 1.5
-      - 1.6666666666666667
-      - 1.8333333333333333
-      - 2.0
-    dots:
-    - at: 0
-      label: 'Front: 100'
-    - at: 6
-      label: '6 months: 102.5'
-      label_short: '102.5'
-    - at: 12
-      label: 'Far: 105'
-    below:
-    - at: 0
-      label: Now
-    - at: 6
-      label: 6 months
-    - at: 12
-      label: 12 months
+  draw: true
   alt: >-
-    The futures price over twelve months, built up from today's price of 100, interest that grows to 3
-    and storage that grows to 2.
-  numbers: "\\frac{105}{100} - 1 = 5\\%"
+    A price of 100 for delivery now, 3 of interest and 2 of storage, and 105 for delivery in twelve months.
+  numbers: "\\frac{[a:105]}{[o:100]} - 1 = 5\\%"
   chart: >-
     Gold for delivery in twelve months was dearer than the front contract on every day shown, 3,812.5
     against 3,639.6 on 27 November 2026:
+  color:
+    Far: a
+    Front: o
 cost-of-carry:
   lead: >-
     Take a commodity that costs 100 today. Holding it for a year costs 4% in interest and 2% in storage,
@@ -1175,18 +1192,28 @@ cost-of-carry:
     is 105.1:
   draw: true
   alt: Steps from a price of 100 today, up 4% and 2% and down 1%, to a futures price of 105.1.
-  numbers: 100 \cdot e^{(4\% + 2\% - 1\%) \cdot 1} = 105.1
+  numbers: "[a:100] \\cdot e^{([o:4\\%] + [v:2\\%] - [g:1\\%]) \\cdot 1} = 105.1"
   chart: >-
     Rolling gold futures costs about 5% a year, while crude oil earned between 14% and 16% on the days
     shown:
+  color:
+    Spot Price: a
+    r: o
+    u: v
+    "y": g
 real-and-nominal-interest-rates:
   lead: >-
     Take a savings account that pays 5% while prices rise by 3%. Of the interest, 3 points only make up
     for the higher prices, and 2 points are left as the real rate:
   draw: true
-  alt: A rate of 5% split into 3% for higher prices and a real rate of 2%.
+  alt: >-
+    An interest of 5%, split into 3 points that make up for higher prices and 2 points that are the real
+    rate.
   formula: 1
-  numbers: 5\% - 3\% = 2\%
+  numbers: "[a:5\\%] - [o:3\\%] = 2\\%"
   chart: >-
     The real policy rate in Japan was below zero in every month shown. In September 2026 it was -1.30%
     in the euro area and 0.14% in the United States:
+  color:
+    Nominal Rate: a
+    Inflation Rate: o

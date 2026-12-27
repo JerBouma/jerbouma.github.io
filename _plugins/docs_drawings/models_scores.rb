@@ -102,104 +102,28 @@ module DocsIllustrations
     end
   end
 
-  # seven indices up and down from the constant
   DRAWINGS["models/beneish-m-score"] = lambda do |d|
-    off, base, u = 5, d.s(212, 194), d.s(57, 51)
-    wd = d.w - d.s(230, 0)
-    at = -4.84 + off
-    l = [["DSRI", 0.92], ["GMI", 0.528], ["AQI", 0.404], ["SGI", 0.892], ["DEPI", 0.115], ["SGAI", -0.172], ["LVGI", -0.327]].map do |n, v|
-      a = at
-      at += v
-      [a, at, v.negative? ? "u-o" : "u-a", v.abs > 0.3 ? format("%+.2f", v) : nil, n, v.negative? ? "o-t" : "a-t"]
-    end
-    d.steps(base, u, l, :wide => wd, :size => d.s(13, 10.5))
-    d.line(0, base - 3.22 * u, wd, base - 3.22 * u, "s-o dash")
-    d.t(d.s(wd + 12, 0), base - 3.22 * u + d.s(5, -8), ["-1.78: above this,|manipulation is likely", "Above -1.78: manipulation likely"], "o-t")
-    d.t(d.s(wd + 12, wd), base - 2.52 * u + d.s(12, 38), ["The score: -2.48", "Score: -2.48"], "t", d.s(:start, :end))
-    d.t(d.s(wd + 12, 0), base + d.s(5, 42), ["Starts at -4.84", "The constant to start with: -4.84"], "m", :start, :bold => false)
-    base + d.s(30, 48)
+    d.terms(["What each index adds to the score", "What each index adds"], [-4.84, :n, ["Constant", "Constant"]], [0.92, :a, ["Receivables", "Receivables"]], [0.528, :o, ["Gross margin", "Margin"]], [0.404, :v, ["Asset quality", "Assets"]], [0.892, :g, ["Sales growth", "Sales"]], [0.115, :y, ["Depreciation", "Depreciation"]], [-0.172, :e, ["Overhead", "Overhead"]], [0.094, :m, ["Accruals", "Accruals"]], [-0.327, :a, ["Leverage", "Leverage"]], [-2.39, :m, ["Score", "Score"]])
   end
 
-  # five ratios on the arms of a star
   DRAWINGS["models/five-variable-beneish-m-score"] = lambda do |d|
-    r = d.s(98, 80)
-    cx, cy = d.s(330, 170), r + 26
-    pt = ->(i, k) { a = i * 2 * Math::PI / 5; [cx + k * r * Math.sin(a), cy - k * r * Math.cos(a)] }
-    [1.0, 0.5].each { |k| d.shape((0..4).map { |i| pt.(i, k) }, k == 1 ? "f-m" : "f-a f-more") }
-    5.times { |i| d.line(cx, cy, *pt.(i, 1.0), "s-m") }
-    d.shape((0..4).map { |i| pt.(i, 0.5) }, "p-a f-none", :width => 3)
-    5.times { |i| d.circle(*pt.(i, 0.5), 5, "a-t") }
-    [["Receivables: 1", "Receivables: 1", :mid], ["Margin: 1", "Margin: 1", :start], ["Asset quality: 1", "Assets: 1", :start], ["Sales: 1", "Sales: 1", :end], ["Depreciation: 1", "Depr.: 1", :end]].each_with_index { |(a, b, at), i| x, y = pt.(i, 1.06); d.t(x + (at == :start ? 8 : at == :end ? -8 : 0), y + (i.zero? ? -6 : 8), [a, b], "a-t", at) }
-    lx = cx + r + d.s(150, 0)
-    d.t(d.s(lx, cx), d.s(cy - 16, 2 * r + 52), ["Nothing changed from last year:|every index is 1, the score -2.92", "No index changed: score -2.92"], "t", d.s(:start, :mid))
-    d.t(d.s(lx, cx), d.s(cy + 30, 2 * r + 72), ["The alarm goes off above -2.22", "Alarm above -2.22"], "o-t", d.s(:start, :mid))
-    2 * r + d.s(24, 80)
+    d.ranking([[0.82, :a, ["Receivables", "Receivables"]], [0.91, :o, ["Gross margin", "Margin"]], [0.59, :v, ["Asset quality", "Assets"]], [0.72, :g, ["Sales growth", "Sales"]], [0.11, :y, ["Depreciation", "Depreciation"]]], ["What each index adds to the -6.065", "Added to the -6.065"])
   end
 
-  # the odds on an S-shaped curve
   DRAWINGS["models/ohlson-o-score"] = lambda do |d|
-    left, top, h = d.s(110, 44), 16, d.s(196, 176)
-    w = d.w - left - d.s(150, 6)
-    p = ->(o) { 1 / (1 + Math.exp(-o)) }
-    x = ->(o) { left + (o + 6) / 12.0 * w }
-    y = ->(v) { top + h - v * h }
-    pts = (0..60).map { |i| o = -6 + i * 0.2; [x.(o), y.(p.(o))] }
-    d.shape(pts + [[left + w, y.(0)], [left, y.(0)]], "f-o")
-    d.path(d.poly(pts), "p-o", :width => 4)
-    d.path("M#{x.(-1.81)} #{y.(0)}V#{y.(p.(-1.81))}H#{left}", "p-t p-dash", :width => 2)
-    d.circle(x.(-1.81), y.(p.(-1.81)), 8, "t")
-    d.t(x.(-1.81) - 4, y.(0.14) - 18, ["Score -1.81: a chance of 14%", "-1.81: 14%"], "t", :end)
-    [0, 0.5, 1].each { |v| d.t(left - 8, y.(v) + 5, "#{(v * 100).round}%", "m", :end, :bold => false) }
-    [-6, -3, 0, 3, 6].each { |o| d.t(x.(o), top + h + 20, o.to_s, "m", o == 6 ? :end : :mid, :bold => false) }
-    d.t(d.s(left + w + 14, d.w), top + h + d.s(20, 40), ["O-score", "O-score"], "m", d.s(:start, :end))
-    d.t(x.(1.4), y.(0.4), ["Chance of|bankruptcy", "Chance of|bankruptcy"], "o-t")
-    d.line(left, top + h, left + w, top + h, "l")
-    top + h + d.s(28, 48)
+    d.terms(["What each term adds to the score", "What each term adds"], [-1.32, :n, ["Constant", "Constant"]], [-2.81, :a, ["Size", "Size"]], [3.02, :o, ["Liabilities to assets", "Liabilities"]], [-0.29, :v, ["Working capital", "Working cap."]], [0.08, :g, ["Current ratio, inverted", "Current"]], [0, :y, ["Negative equity: no", "Neg. equity"]], [-0.12, :e, ["Return on assets", "Return"]], [-0.37, :m, ["Cash flow to liabilities", "Cash flow"]], [0, :a, ["Two years of losses: no", "Losses"]], [-0.05, :o, ["Change in income", "Income"]], [-1.86, :m, ["Score", "Score"]])
   end
 
-  # the tail of a bell
   DRAWINGS["models/zmijewski-score"] = lambda do |d|
-    top, h, w, l = 20, d.s(186, 166), d.s(640, 330), d.s(110, 5)
-    x = ->(z) { l + (z + 3.2) / 6.4 * w }
-    y = ->(z) { top + h - Math.exp(-z * z / 2) * h }
-    pts = (0..64).map { |i| z = -3.2 + i * 0.1; [x.(z), y.(z)] }
-    d.shape(pts, "f-m f-more")
-    cut = pts.select { |a, _| a <= x.(-1.16) } + [[x.(-1.16), y.(-1.16)], [x.(-1.16), top + h], [l, top + h]]
-    d.shape(cut, "u-o")
-    d.path(d.poly(pts), "p-t", :width => 3)
-    d.line(x.(-1.16), y.(-1.16) - 34, x.(-1.16), top + h, "s-o")
-    d.t(x.(-1.16) - 8, y.(-1.16) - 24, ["Score: -1.16", "X = -1.16"], "o-t", :end)
-    d.t(x.(-1.3), top + h - 14, "12%", "t", :end, :size => d.s(20, 16))
-    d.t(x.(0), top + h - d.s(62, 48), ["Probability of|bankruptcy: the area|left of the score", "The area to the|left: 12%"], "t", :mid)
-    d.t(x.(0), top + h + 20, "0", "m", :mid, :bold => false)
-    d.line(l, top + h, l + w, top + h, "l")
-    top + h + 28
+    d.terms(["What each ratio adds to the score", "What each ratio adds"], [-4.34, :n, ["Constant", "Constant"]], [-0.23, :a, ["Return on assets", "Return"]], [3.41, :o, ["Liabilities to assets", "Liabilities"]], [-0.01, :v, ["Current ratio", "Current ratio"]], [-1.16, :m, ["Score", "Score"]])
   end
 
-  # the terms against the cut-off
   DRAWINGS["models/springate-score"] = lambda do |d|
-    u, h, y = d.w / 1.2, d.s(70, 60), 38
-    d.strip(y, h, [[0.412, "u-a", "0.41", ["Working capital", "Capital"], "a-t"], [0.307, "f-a f-more", "0.31", ["Operating profit", "Profit"], "a-t"], [0.198, "u-a", "0.20", ["Profit before tax", "Pre-tax"], "a-t"], [0.2, "f-a f-more", "0.20", ["Sales", "Sales"], "a-t"]], :wide => 1.117 * u, :size => d.s(17, 14))
-    d.line(0.862 * u, y - 8, 0.862 * u, y + h + 4, "s-o dash")
-    d.t(0.862 * u, 18, ["Cut-off: 0.862", "Cut-off: 0.862"], "o-t", d.s(:mid, :end))
-    d.t(1.117 * u, 18, "1.12", "t", :end)
-    y + h + 30
+    d.flow([0.41, :a, ["Working capital", "Working"]], [0.31, :o, ["Operating profit", "Profit"]], [0.2, :v, ["Profit before tax", "Pre-tax"]], [0.2, :g, ["Sales", "Sales"]], [nil, :m, ["Score", "Score"]])
   end
 
-  # the terms far above the healthy line
   DRAWINGS["models/grover-score"] = lambda do |d|
-    base, u, x, wd = d.s(214, 194), d.s(275, 245), d.s(290, 20), d.s(190, 124)
-    at = 0
-    [[0.057, "u-m", nil, ["Constant: 0.06", "Constant: 0.06"], "m"], [0.33, "u-a", "0.33", ["Working capital", "Working capital"], "a-t"], [0.34, "f-a f-more", "0.34", ["Operating income", "Operating income"], "a-t"]].each do |v, cls, n, l, tc|
-      d.bar(x, base - (at + v) * u, wd, v * u - 2, cls, n, :size => d.s(20, 17))
-      d.t(x + wd + d.s(24, 14), base - (at + v / 2) * u + (at.zero? ? 0 : 5), l, tc)
-      at += v
-    end
-    d.line(d.s(120, 0), base - 0.01 * u, d.w, base - 0.01 * u, "s-o")
-    d.t(d.w, base + 20, ["Healthy from 0.01", "Healthy from 0.01"], "o-t", :end)
-    d.t(x - 14, base - at * u / 2 + 5, "Score: 0.73", "t", :end) if d.big?
-    d.t(x, base + 20, "Score: 0.73", "t") unless d.big?
-    base + 28
+    d.terms(["What each term adds to the score", "What each term adds"], [0.057, :n, ["Constant", "Constant"]], [0.33, :a, ["Working capital", "Working cap."]], [0.34, :o, ["Operating income", "Income"]], [-0.001, :v, ["Return on assets", "Return"]], [0.73, :m, ["Score", "Score"]])
   end
 
   # nine terms against the constant
@@ -253,25 +177,8 @@ module DocsIllustrations
     base + 8
   end
 
-  # a ladder of ratings
   DRAWINGS["models/synthetic-credit-rating"] = lambda do |d|
-    names = %w[AAA AA A A- BBB BB B CCC]
-    top, row = 12, d.s(27, 25)
-    x, w = d.s(520, 226), d.s(130, 88)
-    [x, x + w].each { |a| d.path("M#{a} #{top - 4}V#{top + 8 * row + 4}", "p-m", :width => 6) }
-    names.each_with_index { |n, i| y = top + (i + 0.5) * row; d.rect(x + 3, y - row * 0.36, w - 6, row * 0.72, i == 3 ? "u-a" : "f-m f-more", 2); d.t(x + w / 2, y + 5, n, i == 3 ? "t" : "m", :mid, :bold => i == 3) }
-    y = top + 3.5 * row
-    s = d.s(46, 27)
-    4.times { |i| d.rect(d.s(90, 0) + i * (s + 4), y - s - 4, s, s, "u-a", 4); d.t(d.s(90, 0) + i * (s + 4) + s / 2, y - s / 2 + 1, "10", "t", :mid, :size => d.s(15, 11)) }
-    d.rect(d.s(90, 0), y + 8, s, s, "u-m", 4)
-    d.t(d.s(90, 0) + s / 2, y + 8 + s / 2 + 5, "10", "t", :mid, :size => d.s(15, 11))
-    d.t(d.s(90, 0), y - s - 16, ["Operating income: 40", "Income: 40"], "a-t")
-    d.t(d.s(90, 0) + s + d.s(12, 8), y + 8 + s / 2 + 5, ["Interest: 10, covered four times", "Interest: 10"], "m")
-    d.arrow(d.s(90, 0) + 4 * (s + 4) + d.s(14, 6), y - d.s(4, 14), x - 10, y - d.s(0, 4), "a")
-    d.t(x + w + 20, y + 5, "Coverage of 4 gives a large|company an A-", "a-t") if d.big?
-    d.t(x + w + 20, top + row, "Low interest", "m", :start, :bold => false) if d.big?
-    d.t(x + w + 20, top + 7.7 * row, "High interest", "m", :start, :bold => false) if d.big?
-    top + 8 * row + 10
+    d.rows(8.5, [["Operating income: 40, or 4 times the interest", "Operating income: 40"], :a, [[4, :a, nil, "4x"]]], [["Interest expense: 10", "Interest expense: 10"], :o, [[1, :o, nil, "1x"]]], [["Rating that belongs to each coverage", "Rating at each coverage"], :m, [[3, :n, nil, ["BBB or lower", "BBB or lower"]], [1.25, :v, nil, "A-"], [1.25, :n, nil, "A"], [1, :n, nil, "A+"], [2, :n, nil, "AA"]]], :high => d.s(46, 42))
   end
 
   # two ranks per company, the lowest sum first
@@ -306,27 +213,8 @@ module DocsIllustrations
     b + 28
   end
 
-  # a thousand companies and the ones that misstate
   DRAWINGS["models/dechow-f-score"] = lambda do |d|
-    per = d.s(50, 40)
-    s = d.w / per.to_f * d.s(0.78, 1.0)
-    top = d.s(12, 30)
-    hot = d.s([[7, 5], [31, 11], [42, 3]], [[6, 6], [27, 14], [33, 21]])
-    1000.times do |i|
-      c, r = i % per, i / per
-      hit = hot.include?([c, r])
-      d.circle((c + 0.5) * s, top + (r + 0.5) * s * d.s(0.78, 1.0), hit ? s * d.s(0.42, 0.62) : s * d.s(0.2, 0.26), hit ? "o-t" : "u-m")
-    end
-    b = top + 1000 / per * s * d.s(0.78, 1.0)
-    lx = per * s + 16
-    if d.big?
-      d.t(lx, 80, "About 3 in 1,000|companies like this|misstate: 0.31%", "o-t")
-      d.t(lx, 160, "0.84 times the|average risk", "t")
-    else
-      d.t(0, 16, "0.31%: about 3 in 1,000", "o-t")
-      d.t(0, b + 20, "0.84 times the average risk", "t")
-    end
-    b + d.s(8, 28)
+    d.rows(0.37, [["The average company", "The average company"], :o, [[0.37, :o, nil, "0.37%"]]], [["This company", "This company"], :a, [[0.31, :a, nil, "0.31%"]], 0.37])
   end
 
   # six signs, four of them on
@@ -347,95 +235,28 @@ module DocsIllustrations
     6 + 6 / cols * row
   end
 
-  # income with and without cash behind it
   DRAWINGS["models/accruals-ratio"] = lambda do |d|
-    d.brace(1, d.w - 1, 30, :up => true)
-    d.mid(d.w / 2, 16, ["Net income: 100", "Net income: 100"])
-    d.strip(38, d.s(78, 66), [[80, "u-a", "80", ["Received in cash", "Received in cash"], "a-t"], [20, "u-o", "20", ["Accruals", "Accruals"], "o-t"]], :size => d.s(22, 18))
-    38 + d.s(78, 66) + 30
+    d.flow([100, :a, ["Net income", "Income"]], [-80, :o, ["From operations", "Operating"]], [30, :v, ["Invested", "Invested"]], [nil, :m, ["Accruals", "Accruals"]], [500, :g, ["Average total assets", "Assets"], :new])
   end
 
-  # terms on two sides of a string
   DRAWINGS["models/kaplan-zingales-index"] = lambda do |d|
-    cx, u, row = d.s(430, 166), d.s(300, 118), d.s(40, 37)
-    items = [[["Debt", "Debt"], 0.94], [["Tobin's Q", "Q"], 0.42], [["Cash flow", "Cash flow"], -0.10], [["Cash", "Cash"], -0.13], [["Dividends", "Dividends"], -0.39]]
-    d.path("M#{cx} 26V#{36 + 5 * row}", "p-m", :width => 3)
-    items.each_with_index do |(n, v), i|
-      y = 52 + i * row
-      x = cx + v * u
-      c = v.positive? ? "o" : "a"
-      d.line(cx, y, x, y, "s-#{c}")
-      d.circle(x, y, d.s(10, 8) + v.abs * d.s(12, 9), "u-#{c}")
-      d.t(cx + (v.positive? ? -12 : 12), y + 5, n, "#{c}-t", v.positive? ? :end : :start)
-      d.t(x + (v.positive? ? 1 : -1) * (d.s(18, 13) + v.abs * d.s(12, 9)), y + 5, format("%.2f", v), "t", v.positive? ? :start : :end)
-    end
-    d.t(cx - 14, 16, ["Loosens", "Loosens"], "a-t", :end)
-    d.t(cx + 14, 16, ["Tightens", "Tightens"], "o-t")
-    b = 52 + 5 * row
-    d.t(cx, b + 4, ["Together 0.74: more tight than loose", "Together 0.74"], "t", :mid)
-    b + 12
+    d.terms(["What each term adds to the index", "What each term adds"], [-0.1, :a, ["Cash flow", "Cash flow"]], [0.42, :o, ["Tobin's Q", "Tobin's Q"]], [0.94, :v, ["Debt", "Debt"]], [-0.39, :g, ["Dividends", "Dividends"]], [-0.13, :y, ["Cash", "Cash"]], [0.74, :m, ["Index", "Index"]])
   end
 
-  # six terms left and right of zero
   DRAWINGS["models/whited-wu-index"] = lambda do |d|
-    l = [[["Size", "Size"], -0.304], [["Pays a dividend", "Dividend"], -0.062], [["Industry growth", "Industry"], 0.010], [["Cash flow", "Cash flow"], -0.009], [["Debt", "Debt"], 0.006], [["Sales growth", "Sales"], -0.004]]
-    zero, u, row = d.s(620, 246), d.s(1500, 640), d.s(35, 32)
-    l.each_with_index do |(n, v), i|
-      y = 6 + i * row
-      wd = [v.abs * u, 2].max
-      d.rect(v.negative? ? zero - wd : zero, y, wd, row - 8, v.negative? ? "u-a" : "u-o", 2)
-      d.t(zero + d.s(40, 22), y + row / 2 + 1, n, v.negative? ? "a-t" : "o-t")
-      d.t(zero - wd - 8, y + row / 2 + 1, format("%.3f", v), "a-t", :end) if v.negative?
-      d.t(d.w, y + row / 2 + 1, format("%.3f", v), "o-t", :end) if v.positive? && d.big?
-    end
-    b = 6 + 6 * row
-    d.line(zero, 0, zero, b, "s-t")
-    d.t(zero, b + 18, ["Together -0.36, nearly all of it from size", "Together -0.36"], "t", :end)
-    b + 26
+    d.terms(["What each term adds to the index", "What each term adds"], [-0.009, :a, ["Cash flow", "Cash flow"]], [-0.062, :o, ["Pays a dividend", "Dividend"]], [0.006, :v, ["Long-term debt", "Debt"]], [-0.304, :g, ["Size", "Size"]], [0.01, :y, ["Industry sales growth", "Industry"]], [-0.004, :e, ["Sales growth", "Sales"]], [-0.36, :m, ["Index", "Index"]])
   end
 
-  # the index over size, for young and old firms
   DRAWINGS["models/size-age-index"] = lambda do |d|
-    left, top, h = d.s(120, 38), 18, d.s(196, 176)
-    w = d.w - left - d.s(190, 56)
-    f = ->(s, a) { -0.737 * s + 0.043 * s * s - 0.04 * a }
-    x = ->(s) { left + (s - 1) / 7.4 * w }
-    y = ->(v) { top + (0 - v) * h / 4.7 }
-    [[0, "p-m", ["Just listed", "New"]], [10, "p-a", ["10 years", "10 yrs"]], [30, "p-m", ["30 years", "30 yrs"]]].each do |a, cls, l|
-      pts = (0..37).map { |i| s = 1 + i * 0.2; [x.(s), y.(f.(s, a))] }
-      d.path(d.poly(pts), cls, :width => a == 10 ? 5 : 2.5)
-      d.t(pts.last[0] + 10, pts.last[1] + 5, l, a == 10 ? "a-t" : "m")
-    end
-    d.circle(x.(4.605), y.(-2.88), 9, "o-t")
-    d.line(x.(4.605), y.(-2.88), x.(4.605), top + h, "s-o dash")
-    d.t(x.(4.605) - 10, y.(-4.4), ["Assets of 100 million: -2.88", "100 million: -2.88"], "o-t", :end)
-    [0, -2, -4].each { |v| d.t(left - 8, y.(v) + 5, v.to_s, "m", :end, :bold => false); d.line(left, y.(v), left + w, y.(v), "s-m thin") }
-    d.t(x.(1), top + h + 20, ["Small", "Small"], "m", :start, :bold => false)
-    d.t(x.(8.4), top + h + 20, ["Large", "Large"], "m", :end, :bold => false)
-    d.t(x.(5.2), y.(-0.55), ["Higher: harder to raise money", "Higher: harder|to raise money"], "t", :mid)
-    d.line(left, top + h, left + w, top + h, "l")
-    top + h + 28
+    d.signed(nil, [-3.39, 0.91, -0.4, -2.88], [:a, :o, :v, :m], :labels => [["Size", "Size"], ["Size squared", "Squared"], ["Age", "Age"], ["Index", "Index"]], :size => d.s(18, 15))
   end
 
-  # three parts that add up to the total
   DRAWINGS["models/accrual-components"] = lambda do |d|
-    base, u = d.s(218, 198), d.s(37, 33)
-    d.steps(base, u, [[0, 3, "u-a", "3%", ["Working capital", "Working|capital"], "a-t"], [3, 5, "f-a f-more", "+2%", ["Long-term operating assets", "Long-term|assets"], "a-t"], [5, 5.04, "m", nil, ["Financial items: 0%", "Financial|0%"], "m"], [0, 5, "u-o", "5%", ["Total accruals", "Total"], "o-t"]], :size => d.s(19, 16))
-    base + d.s(30, 46)
+    d.share(["Total accruals: 6%", "Total accruals: 6%"], [3, :a, ["Working capital", "Working"], "3%"], [2, :o, ["Non-current operating", "Non-current"], "2%"], [1, :v, ["Financial", "Financial"], "1%"], :tone => :m)
   end
 
-  # accruals of three years below and above zero
   DRAWINGS["models/accounting-conservatism"] = lambda do |d|
-    mid, u, wd = d.s(76, 70), d.s(56, 50), d.s(620, d.w)
-    slot = wd / 3.0
-    [[-2, ["Two years ago", "2 years ago"]], [-1, ["Last year", "Last year"]], [1, ["This year", "This year"]]].each_with_index do |(v, l), i|
-      x = i * slot + slot * 0.14
-      d.bar(x, v.negative? ? mid : mid - u, slot * 0.72, v.abs * u, v.negative? ? "u-a" : "u-o", format("%+d", v), :size => d.s(20, 16))
-      d.t(x + slot * 0.36, mid + 2 * u + 24, l, "m", :mid)
-    end
-    d.line(0, mid, wd, mid, "s-t")
-    d.t(d.s(wd + 24, 0), d.s(mid + u, mid + 2 * u + 48), ["Together -2|on assets of 100", "Together -2 on assets of 100"], "t")
-    mid + 2 * u + d.s(32, 56)
+    d.signed(nil, [-2, -1, 1, -2, 20], [:a, :a, :a, :m, :o], :labels => [["Two years ago", "2 ago"], ["Last year", "Last"], ["This year", "Now"], ["Together", "Sum"], ["Total assets", "Assets"]], :size => d.s(18, 15))
   end
 
   # the expected share of each first digit
@@ -466,28 +287,8 @@ module DocsIllustrations
     base + 30
   end
 
-  # points around an expected line, one far above it
   DRAWINGS["models/discretionary-accruals"] = lambda do |d|
-    rnd = Random.new(11)
-    left, top, h = d.s(120, 34), 16, d.s(200, 178)
-    w = d.w - left - d.s(210, 6)
-    x = ->(v) { left + v * w }
-    y = ->(v) { top + h - v * h / 12.0 }
-    line = ->(v) { 2 + v * 8 }
-    34.times { v = 0.03 + rnd.rand * 0.94; q = line.(v) + (rnd.rand - 0.5) * 2.6; d.circle(x.(v), y.(q), d.s(5, 4), "u-m") unless v.between?(0.57, 0.68) && q > 6.5 }
-    d.path("M#{x.(0)} #{y.(2)}L#{x.(1)} #{y.(10)}", "p-a", :width => 3)
-    d.path("M#{x.(0.625)} #{y.(7)}V#{y.(10)}", "p-o", :width => 5)
-    d.circle(x.(0.625), y.(10), 9, "o-t")
-    d.circle(x.(0.625), y.(7), 7, "a-t")
-    d.t(x.(0.625) - 14, y.(10) + 5, ["This company: 10%", "10%"], "o-t", :end)
-    d.t(x.(0.625) + 14, y.(7) + d.s(18, 18), ["Expected: 7%", "7%"], "a-t")
-    d.t(x.(0.625) - 10, y.(8.5) + 5, ["3% on top", "3%"], "t", :end)
-    d.t(d.s(x.(1) + 12, x.(1)), d.s(y.(10) + 5, y.(11)), ["What the growth and the|fixed assets explain", "Explained"], "a-t", d.s(:start, :end))
-    d.t(x.(1), top + h + 20, ["Growth and fixed assets", "Growth and fixed assets"], "m", :end, :bold => false)
-    d.t(left - 8, y.(11) , ["Accruals", ""], "m", :end, :bold => false) if d.big?
-    d.line(left, top + h, x.(1), top + h, "l")
-    d.line(left, top, left, top + h, "l")
-    top + h + 28
+    d.flow([10, :a, ["Total accruals", "Total"]], [-7, :o, ["Expected by the model", "Expected"]], [nil, :m, ["Discretionary accruals", "Left"]])
   end
 
   # seven tests on a list
@@ -508,23 +309,12 @@ module DocsIllustrations
     4 + 7 * row
   end
 
-  # what was put in and what it brings each year
   DRAWINGS["models/return-on-incremental-invested-capital-roiic"] = lambda do |d|
-    u, h = d.w / 100.0, d.s(58, 52)
-    d.t(0, 14, ["Extra capital invested", "Extra capital"], "o-t")
-    d.strip(24, h, [[20, "u-o", "20"]] * 5, :size => d.s(17, 14))
-    y = 24 + h + 34
-    d.t(0, y - 10, ["Extra profit after tax", "Extra profit"], "a-t")
-    d.bar(1, y, 20 * u - 2, h, "u-a", "20", :size => d.s(17, 14))
-    d.t(20 * u + 14, y + h / 2 + 5, ["One fifth of the 100, a return of 20%", "One fifth: 20%"], "t")
-    y + h + 6
+    d.rows(400, [["Capital before", "Capital before"], :g, [[300, :g]]], [["Capital now", "Capital now"], :v, [[400, :v]], nil], [["After-tax profit before", "After-tax profit before"], :o, [[60, :o]]], [["After-tax profit now", "After-tax profit now"], :a, [[80, :a]], nil, ["20 more, on 100 more capital", "20 more, on 100"]], :high => d.s(34, 32))
   end
 
-  # from net income to what the owner can take
   DRAWINGS["models/owner-earnings"] = lambda do |d|
-    base, u = d.s(220, 200), d.s(2.75, 2.45)
-    d.steps(base, u, [[0, 50, "u-a", "50", ["Net income", "Income"], "a-t"], [50, 70, "f-a f-more", "+20", ["Depreciation", "Depr."], "a-t"], [70, 55, "u-o", "-15", ["Maintenance", "Repairs"], "o-t"], [55, 50, "u-o", "-5", ["Working capital", "Working"], "o-t"], [0, 50, "u-m", "50", ["Owner earnings", "Owner"], "t"]], :size => d.s(17, 13))
-    base + 30
+    d.flow([50, :a, ["Net income", "Income"]], [20, :o, ["Depreciation", "Depr."]], [-15, :v, ["Maintenance", "Upkeep"]], [-5, :g, ["Working capital", "Working"]], [nil, :m, ["Owner earnings", "Owner"]])
   end
 
   # five years around their average
@@ -575,121 +365,35 @@ module DocsIllustrations
     y + h + 32
   end
 
-  # how the share moves with the market, with and without debt
   DRAWINGS["models/unlevered-beta"] = lambda do |d|
-    side, h = d.s(520, 236), d.s(212, 190)
-    l = d.s(100, 4)
-    cx, cy = l + side / 2.0, 8 + h / 2.0
-    k = side / 2.0 / 10
-    q = h / 2.0 / 15
-    line = ->(b) { [[cx - 10 * k, cy + 10 * b * q], [cx + 10 * k, cy - 10 * b * q]] }
-    a, o = line.(1.0), line.(1.5)
-    d.shape([[cx, cy], a[1], o[1]], "f-o")
-    d.shape([[cx, cy], a[0], o[0]], "f-o")
-    d.line(l, cy, l + side, cy, "s-m")
-    d.line(cx, 8, cx, 8 + h, "s-m")
-    d.path(d.poly(a), "p-a", :width => 4)
-    d.path(d.poly(o), "p-o", :width => 4)
-    d.t(l + side + 14, o[1][1] + 10, ["With debt: 15% when the market rises 10%", "With|debt: 1.5"], "o-t")
-    d.t(l + side + 14, a[1][1] + d.s(5, 14), ["Without debt: 10%", "Without|debt: 1.0"], "a-t")
-    d.t(l + side, cy + 18, "Market", "m", :end, :bold => false)
-    d.t(cx - 8, 22, "Share", "m", :end, :bold => false)
-    8 + h + 8
+    d.rows(2.2, [["Risk of the shares, and of the debt after tax: 1.65", "Shares, and debt after tax: 1.65"], :t, [[1.5, :a, nil, ["Levered beta: 1.5", "Levered: 1.5"]], [0.15, :v]], nil, ["Debt: 0.15", "0.15"]], [["Spread over 1.5 of financing: 1 of equity and 0.5 of debt after tax", "Over 1.5: equity and debt after tax"], :t, [[1.1, :m, nil, ["Equity: 1", "Equity: 1"]], [0.55, :o, nil, ["Debt: 0.5", "Debt: 0.5"]], [0.55, :h, nil, ["Tax: 0.5", "Tax: 0.5"]]]])
   end
 
-  # the same beta unlevered, for every debt ratio
   DRAWINGS["models/harris-pringle-unlevered-beta"] = lambda do |d|
-    left, top, h = d.s(130, 34), 18, d.s(196, 174)
-    w = d.w - left - d.s(260, 6)
-    x = ->(q) { left + q * w / 3.0 }
-    y = ->(b) { top + h - b * h / 1.65 }
-    [[0.5, "p-m p-dash", 2.5], [1.0, "p-a", 5]].each { |k, cls, wd| d.path(d.poly((0..30).map { |i| q = i / 10.0; [x.(q), y.(1.5 / (1 + k * q))] }), cls, :width => wd) }
-    d.path("M#{x.(1)} #{y.(0)}V#{y.(0.75)}H#{left}", "p-o p-dash", :width => 2)
-    d.circle(x.(1), y.(0.75), 9, "o-t")
-    d.t(x.(1) - 12, y.(0.75) + d.s(28, 26), ["0.75", "0.75"], "o-t", :end)
-    d.t(d.s(x.(3) + 12, x.(3)), y.(1.5 / 4) + d.s(5, 28), ["Harris and Pringle: 1 + debt ratio", "Harris and Pringle"], "a-t", d.s(:start, :end))
-    d.t(d.s(x.(3) + 12, x.(3)), y.(1.5 / 2.5) - d.s(26, 34), ["With a tax rate of 50%|taken into account", "With tax of 50%"], "m", d.s(:start, :end))
-    d.t(x.(0) + 8, y.(1.5) - 8, ["Levered beta: 1.5", "Levered: 1.5"], "t")
-    [0, 1, 2, 3].each { |q| d.t(x.(q), top + h + 20, q.to_s, "m", q == 3 ? :end : :mid, :bold => false) }
-    d.t(x.(3), top + h + d.s(38, 38), ["Debt to equity", "Debt to equity"], "m", :end)
-    [0.5, 1, 1.5].each { |b| d.t(left - 8, y.(b) + 5, b.to_s, "m", :end, :bold => false) }
-    d.line(left, top + h, x.(3), top + h, "l")
-    top + h + 46
+    d.pillars([["Risk of both: 1.8", "Risk: 1.8"], :t, [[1.5, :a, nil, ["Shares: 1.5", "Shares: 1.5"]], [0.3, :v, nil, ["Debt: 0.3", "Debt: 0.3"]]]], [["Spread over both", "Over both"], :t, [[0.9, :m, nil, ["1 of equity: 0.9", "Equity: 0.9"]], [0.9, :o, nil, ["1 of debt: 0.9", "Debt: 0.9"]]]])
   end
 
-  # debt that is set back to its share once a year
   DRAWINGS["models/miles-ezzell-unlevered-beta"] = lambda do |d|
-    mid, u, w = d.s(112, 104), d.s(9, 8), d.w - d.s(230, 0)
-    slot = w / 4.0
-    drift = [[0, 2, 4, 6, 8], [0, -2, -3, -5, -7], [0, 3, 4, 6, 7], [0, -1, -3, -5, -6]]
-    d.path("M0 #{mid}H#{w}", "p-a", :width => 4)
-    drift.each_with_index do |l, i|
-      pts = l.each_with_index.map { |v, k| [i * slot + k * slot / 4.0, mid - v * u] }
-      d.shape(pts + [[(i + 1) * slot, mid]], "f-o")
-      d.path(d.poly(pts), "p-o", :width => 3)
-      up = l.last.positive?
-      d.arrow((i + 1) * slot - 1, pts.last[1], (i + 1) * slot - 1, mid + (up ? -7 : 7), "a")
-      d.t((i + 0.5) * slot, mid + 8.6 * u + d.s(16, 14), "Year #{i + 1}", "m", :mid, :bold => false)
-    end
-    d.t(d.s(w + 14, 0), d.s(mid + 5, 14), ["The target: as much debt|as equity", "The target: a ratio of 1"], "a-t")
-    d.t(d.s(w + 14, 0), d.s(mid - 60, mid + 8.6 * u + 40), ["Drifts for a year,|then goes back", "Drifts, then goes back once a year"], "o-t")
-    mid + 8.6 * u + d.s(24, 48)
+    d.signed(nil, [1.5, 0.3, 1, 0.988, 0.9], [:a, :v, :o, :g, :m], :labels => [["Levered beta", "Levered"], ["Debt beta", "Debt"], ["Debt to equity", "Ratio"], ["Tax factor", "Tax"], ["Unlevered beta", "Result"]], :size => d.s(18, 15))
   end
 
-  # peers without debt, their average and the company
   DRAWINGS["models/bottom-up-beta"] = lambda do |d|
-    v = [0.6, 0.9, 0.7, 1.0, 0.8]
-    base, u, wd = d.s(212, 192), d.s(165, 146), d.s(520, 216)
-    d.cols(base, u, v.each_with_index.map { |q, i| [q, "f-a f-more", q.to_s, d.big? ? "Peer #{i + 1}" : (i + 1).to_s, "m"] }, :wide => wd, :size => d.s(16, 12))
-    x, ww = wd + d.s(60, 24), d.s(120, 62)
-    d.bar(x, base - 0.8 * u, ww, 0.8 * u, "u-a", "0.8", :size => d.s(18, 15))
-    d.bar(x, base - 1.1 * u, ww, 0.3 * u - 2, "u-o", "+0.3", :size => d.s(16, 13))
-    d.line(0, base - 0.8 * u, x + ww, base - 0.8 * u, "s-a dash")
-    d.t(x + ww / 2, base + 22, ["The company", "Company"], "t", :mid)
-    d.t(x + ww + d.s(16, 8), base - 0.95 * u + 5, ["Its own debt", "Debt"], "o-t")
-    d.t(0, d.s(16, 14), ["The peers without their debt: 0.8 on average", "Peers without debt: 0.8"], "a-t")
-    d.line(0, base, d.w, base, "l")
-    base + 30
+    d.flow([0.8, :a, ["Industry beta", "Industry"]], [0.4, :o, ["Debt to equity of 0.5", "Debt"]], [-0.1, :g, ["Tax rate of 25%", "Tax"]], [nil, :m, ["Bottom-up beta", "Result"]])
   end
 
-  # three rewards next to each other
   DRAWINGS["models/fama-french-cost-of-equity"] = lambda do |d|
-    d.brace(1, d.w - 1, 30, :up => true)
-    d.mid(d.w / 2, 16, ["Cost of equity: 9%", "Cost of equity: 9%"])
-    h = d.s(74, 64)
-    d.strip(38, h, [[3, "u-m", "3%", ["Risk-free rate", "Risk free"], "m"], [5, "u-a", "5%", ["Market: 1.0 x 5%", "Market: 1.0 x 5%"], "a-t"], [1, "u-o", "1%"]], :size => d.s(20, 16))
-    d.t(d.w, 38 + h + 21, ["Size: 0.5 x 2%", "Size"], "o-t", :end)
-    38 + h + 30
+    d.share(["Cost of equity: 10%", "Cost of equity: 10%"], [3, :a, ["Risk free rate", "Risk free"], "3%"], [5, :o, ["Market: 1.0 x 5%", "Market"], "5%"], [1, :v, ["Size", "Size"], "1%"], [1, :g, ["Value", "Value"], "1%"], :tone => :m)
   end
 
-  # research comes back in, its amortization goes out
   DRAWINGS["models/capitalized-r-and-d"] = lambda do |d|
-    base, u = d.s(220, 200), d.s(1.32, 1.18)
-    d.steps(base, u, [[0, 100, "u-m", "100", ["Operating income", "Income"], "m"], [100, 150, "u-a", "+50", ["Research added back", "Research"], "a-t"], [150, 120, "u-o", "-30", ["Amortization", "Amortized"], "o-t"], [0, 120, "u-a", "120", ["Adjusted income", "Adjusted"], "a-t"]])
-    base + 30
+    d.rows(600, [["Invested capital, with the research as an asset", "Capital, with the research"], :v, [[600, :v]]], [["Adjusted operating income: 120, of which 30 is tax", "Adjusted income: 120, tax 30"], :a, [[90, :a], [30, :o]], nil, ["90 is left: 15% of 600", "90: 15% of 600"]])
   end
 
-  # what is left of the spending of each year
   DRAWINGS["models/organization-capital"] = lambda do |d|
-    n, base, u = d.s(10, 7), d.s(208, 188), d.s(17, 15)
-    d.cols(base, u, (0...n).map { |i| v = 10 * 0.85**i; [v, i.zero? ? "u-o" : "u-a", v.round(1).to_s.sub(".0", ""), i.zero? ? ["This year", "Now"][d.big? ? 0 : 1] : d.big? ? "#{i} ago" : "-#{i}", i.zero? ? "o-t" : "m"] }, :fill => 0.84, :size => d.s(15, 12))
-    d.path(d.poly((0...n).map { |i| [(i + 0.5) * d.w / n, base - 170 / 10.0 * 0 - 10 * u] }), "p-m p-dash", :width => 2)
-    d.t(d.w, base - 10 * u - 12, ["10 was spent in every year, and 15% of what is left wears out each year", "Spent: 10 a year, 15% wears out"], "m", :end)
-    d.line(0, base, d.w, base, "l")
-    base + 30
+    d.flow([50, :a, ["Stock last year", "Stock"]], [-7.5, :g, ["Wears out: 15%", "Wears"]], [11, :o, ["Spending", "Spending"]], [-1, :v, ["Price rise", "Prices"]], [nil, :m, ["Stock this year", "Now"]])
   end
 
-  # the price and the four cash flows that add up to it
   DRAWINGS["models/cash-flow-return-on-investment-cfroi"] = lambda do |d|
-    pv = (1..4).map { |i| 30 / 1.0771**i }
-    h, y, u = d.s(56, 50), 24, d.w / 120.0
-    d.t(0, 14, ["Four cash flows of 30: 120", "Four cash flows of 30"], "m")
-    d.strip(y, h, [[30, "f-m f-more", "30"]] * 4, :size => d.s(16, 13))
-    y2 = y + h + 34
-    d.t(0, y2 - 10, ["What they are worth today at 7.7%", "Worth today at 7.7%"], "a-t")
-    d.strip(y2, h, pv.each_with_index.map { |v, i| [v, i.even? ? "u-a" : "f-a f-more", v.round(1).to_s] }, :wide => pv.sum * u, :size => d.s(16, 13))
-    d.line(100 * u, y2 - 6, 100 * u, y2 + h + 8, "s-o dash")
-    d.t(100 * u, y2 + h + 24, ["Cost of the assets: 100", "Cost: 100"], "o-t", :end)
-    y2 + h + 32
+    d.rows(134, [["Four years of 30, and 14 of assets at the end", "Four years of 30, 14 at the end"], :a, [[30, :a, nil, nil, 4], [14, :v]]], [["Worth today at 12% a year: 100, what the assets cost", "Worth today at 12%: 100"], :o, [[26.8, :o], [23.9, :o], [21.4, :o], [19.1, :o], [8.9, :w]], 134])
   end
 end

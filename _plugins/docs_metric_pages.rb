@@ -1170,14 +1170,24 @@ module DocsMetricPages
     out << "</details>\n\n"
   end
 
+  # Gives the terms of a formula their colour. A term is the text of a \text{}, a letter,
+  # or a piece of TeX that starts with a backslash ("\\text{EPS}_{2}", "\\beta")
+  def paint_terms(tex, colors)
+    pieces = colors.keys.select { |k| k.start_with?("\\") }.sort_by { |k| -k.size }
+    tex.gsub(/#{Regexp.union(pieces)}|\\text\{[^}]*\}|\\[a-zA-Z]+|(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])/) do |found|
+      c = colors[found] || colors[found[/\A\\text\{(.*)\}\z/, 1]]
+      c ? "\\class{il-#{c}}{#{found}}" : found
+    end
+  end
+
   # The formula in the colours of the illustration, with the example's numbers after it
   def illustrated_formula(formulas, ill)
-    paint = ->(tex) { tex.gsub(/\[([ao]):([^\]]+)\]/) { "\\class{il-#{Regexp.last_match(1)}}{#{Regexp.last_match(2)}}" } }
+    paint = ->(tex) { tex.gsub(/\[([aogvyem]):([^\]]+)\]/) { "\\class{il-#{Regexp.last_match(1)}}{#{Regexp.last_match(2)}}" } }
     formulas = formulas.map do |block|
       tex = block.gsub(/\A\$\$\s*|\s*\$\$\z/, "")
       # the result on the left keeps the colour of the text
       left, equals, right = tex.partition("=")
-      (ill["color"] || {}).each { |term, c| right = right.gsub("\\text{#{term}}") { "\\class{il-#{c}}{\\text{#{term}}}" } }
+      right = paint_terms(right, ill["color"]) if ill["color"]
       left + equals + right
     end
     numbers = ill["numbers"] && paint.(ill["numbers"])

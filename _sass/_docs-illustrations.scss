@@ -32,7 +32,6 @@
   .f-a { fill: var(--accent-color); fill-opacity: 0.16; }
   .f-o { fill: var(--ill-orange); fill-opacity: 0.26; }
   .f-m { fill: var(--text-muted); fill-opacity: 0.2; }
-  .f-more { fill-opacity: 0.32; }
   .u-a { fill: var(--accent-color); fill-opacity: 0.55; }
   .u-o { fill: var(--ill-orange); fill-opacity: 0.8; }
   .u-m { fill: var(--text-muted); fill-opacity: 0.3; }
@@ -57,17 +56,44 @@
   .dash { stroke-dasharray: 6 5; }
   .thin { stroke-width: 1; stroke-dasharray: 2 4; }
   .inner { fill: none; stroke: var(--ill-page); stroke-opacity: 0.6; }
+  // more parts, more colours
+  .g-t { fill: var(--ill-green); }
+  .u-g { fill: var(--ill-green); fill-opacity: 0.6; }
+  .f-g { fill: var(--ill-green); fill-opacity: 0.2; }
+  .s-g { stroke: var(--ill-green); stroke-width: 2; }
+  .p-g { fill: none; stroke: var(--ill-green); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .v-t { fill: var(--ill-violet); }
+  .u-v { fill: var(--ill-violet); fill-opacity: 0.6; }
+  .f-v { fill: var(--ill-violet); fill-opacity: 0.2; }
+  .s-v { stroke: var(--ill-violet); stroke-width: 2; }
+  .p-v { fill: none; stroke: var(--ill-violet); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .y-t { fill: var(--ill-amber); }
+  .u-y { fill: var(--ill-amber); fill-opacity: 0.6; }
+  .f-y { fill: var(--ill-amber); fill-opacity: 0.2; }
+  .s-y { stroke: var(--ill-amber); stroke-width: 2; }
+  .p-y { fill: none; stroke: var(--ill-amber); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .e-t { fill: var(--ill-rose); }
+  .u-e { fill: var(--ill-rose); fill-opacity: 0.6; }
+  .f-e { fill: var(--ill-rose); fill-opacity: 0.2; }
+  .s-e { stroke: var(--ill-rose); stroke-width: 2; }
+  .p-e { fill: none; stroke: var(--ill-rose); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .f-more { fill-opacity: 0.32; }
   .node { fill: var(--ill-page); stroke: var(--accent-color); stroke-width: 2; }
   .node-o { stroke: var(--ill-orange); }
 }
-:root { --ill-orange: #fb923c; --ill-page: #131c2e; }
-:root[data-theme="light"] { --ill-orange: #c2410c; --ill-page: #ffffff; }
+:root { --ill-orange: #fb923c; --ill-page: #131c2e; --ill-green: #34d399; --ill-violet: #a78bfa; --ill-amber: #facc15; --ill-rose: #f472b6; }
+:root[data-theme="light"] { --ill-orange: #c2410c; --ill-page: #ffffff; --ill-green: #047857; --ill-violet: #6d28d9; --ill-amber: #a16207; --ill-rose: #be185d; }
 
 .docs-ill-formula {
   margin: 0.4em 0 1.4em;
   font-size: 1.08em;
   .il-a { color: var(--accent-color); }
   .il-o { color: var(--ill-orange); }
+  .il-g { color: var(--ill-green); }
+  .il-v { color: var(--ill-violet); }
+  .il-y { color: var(--ill-amber); }
+  .il-m { color: var(--text-muted); }
+  .il-e { color: var(--ill-rose); }
   @media (max-width: 700px) { font-size: 1em; }
 }
 
