@@ -1,7 +1,7 @@
 """The charts of /articles/debt-growth-90-percent-threshold.
 
 Writes assets/data/article-charts/debt-growth-90-percent-threshold.json and nothing else. Everything comes
-through the Finance Toolkit's Economics class: the Global Macro Database's general government debt as a share
+through the Finance Toolkit's Economics class: the Global Macro Database's gross government debt as a share
 of GDP and real GDP (and real GDP per person for the check) of the 20 advanced economies Reinhart and Rogoff
 studied in 2010, from 1800 to 2025.
 
@@ -86,8 +86,8 @@ def main():
     charts["dgt-buckets"] = {
         "type": "tabs", "title": "Real GDP growth by government debt to GDP", "tabs": tabs, "source": SOURCE,
         "note": [
-            "The 20 advanced economies of Reinhart and Rogoff (2010). Each country-year is sorted by its general government debt as a share of GDP in that year; growth is the change in real GDP from the year before. Medians, because a few post-war rebound years (the Netherlands and Belgium in 1946) pull the averages up.",
-            "Years before 1946 cover fewer countries: 3 in 1801, 19 from 1880, all 20 from 1914. " + MISSING_2025,
+            "The 20 advanced economies of Reinhart and Rogoff (2010). Each country-year is sorted by its gross government debt as a share of GDP in that year; growth is the change in real GDP from the year before. Medians, because a few post-war rebound years (the Netherlands and Belgium in 1946) pull the averages up.",
+            "Years before 1946 cover fewer countries: 3 in 1801, 18 from 1880, 19 from 1914 and all 20 from 1922. " + MISSING_2025,
         ],
     }
 
@@ -161,7 +161,7 @@ def main():
     high = high[high["debt"] > 0.9].groupby(level="country").size().sort_values(ascending=False)
     charts["dgt-countries"] = {
         "type": "hbar", "title": "Years with government debt above 90% of GDP, by country",
-        "subtitle": "Number of years from 1946 to 2025 with general government debt above 90% of GDP, 20 advanced economies",
+        "subtitle": "Number of years from 1946 to 2025 with gross government debt above 90% of GDP, 20 advanced economies",
         "x": high.index.tolist(), "series": [{"name": "Years above 90%", "data": [int(v) for v in high]}], "format": "count", "source": SOURCE,
         "note": [f"{len(high)} of the 20 countries had at least one such year. Austria, Denmark, Finland, Germany, Norway and Sweden had none, Australia only 1946." if "Australia" in high.index else f"{len(high)} of the 20 countries had at least one such year."],
     }

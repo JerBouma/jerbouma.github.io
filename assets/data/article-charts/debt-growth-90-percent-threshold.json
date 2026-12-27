@@ -82,8 +82,8 @@
    ],
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen), government debt to GDP and real GDP; data to 31 December 2025",
    "note": [
-    "The 20 advanced economies of Reinhart and Rogoff (2010). Each country-year is sorted by its general government debt as a share of GDP in that year; growth is the change in real GDP from the year before. Medians, because a few post-war rebound years (the Netherlands and Belgium in 1946) pull the averages up.",
-    "Years before 1946 cover fewer countries: 3 in 1801, 19 from 1880, all 20 from 1914. Debt for 2025 is missing for Australia, Canada, Japan and Norway; their last year is 2024."
+    "The 20 advanced economies of Reinhart and Rogoff (2010). Each country-year is sorted by its gross government debt as a share of GDP in that year; growth is the change in real GDP from the year before. Medians, because a few post-war rebound years (the Netherlands and Belgium in 1946) pull the averages up.",
+    "Years before 1946 cover fewer countries: 3 in 1801, 18 from 1880, 19 from 1914 and all 20 from 1922. Debt for 2025 is missing for Australia, Canada, Japan and Norway; their last year is 2024."
    ]
   },
   "dgt-bins": {
@@ -434,7 +434,7 @@
   "dgt-countries": {
    "type": "hbar",
    "title": "Years with government debt above 90% of GDP, by country",
-   "subtitle": "Number of years from 1946 to 2025 with general government debt above 90% of GDP, 20 advanced economies",
+   "subtitle": "Number of years from 1946 to 2025 with gross government debt above 90% of GDP, 20 advanced economies",
    "x": [
     "Belgium",
     "Italy",
