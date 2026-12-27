@@ -1075,6 +1075,10 @@ module DocsMetricPages
     reading = blocks[(cut + 1)..].to_a
     top = blocks[0...cut].reject { |b| b.end_with?("{: #formula}") }
     opening = top.shift
+    # a definition that leads to a list keeps the list with it; one that leads to a formula ends there
+    if opening.end_with?(":")
+      opening = top.first.to_s.start_with?("$$") ? opening.sub(/:\z/, ".") : [opening, top.shift].compact.join("\n\n")
+    end
     maths = top.each_index.select { |i| top[i].start_with?("$$") }
     chosen = (maths.empty? ? [] : Array(ill["formula"] || -1)).map { |i| maths[i] or raise "docs_illustrations: #{page_key} has no formula #{i}" }
     formulas = chosen.map { |i| top[i] }

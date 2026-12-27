@@ -373,6 +373,7 @@ research-and-development-surprise:
       - { at: 2.5, label: "Research growth", label_short: "Growth" }
       - { at: 3.5, label: "Research to assets growth", label_short: "Ratio growth" }
   alt: "Four columns of 12, 6, 30 and 8 percent for research to revenue, research to assets, research growth and the growth of research to assets, all above the threshold of 5%."
+  formula: 3
   chart: "AMD's flag was 1 in each year from 2023 to 2025, while Intel's and Nvidia's were 1 only in 2022:"
 
 selling-and-marketing-ratio:
@@ -739,7 +740,7 @@ asset-liquidity:
   alt: "A bar of 100 for the total assets, split into 20 of cash, 20 of other current assets, 40 of tangible fixed assets and 20 of goodwill and intangibles."
   formula: 1
   numbers: '\frac{20 + 0.75 \cdot 20 + 0.5 \cdot 40}{100} = 55\%'
-  chart: "Microsoft's asset liquidity was the highest of the four in 2021 at 72%, falling to 61% in 2025, while Coca-Cola's stayed between 40% and 49%:"
+  chart: "Microsoft's asset liquidity was the highest of the four in 2021 at 72%, falling to about 60% in 2025, while Coca-Cola's stayed between 40% and 49%:"
 
 operating-margin:
   lead: "Take a company with 100 of revenue that keeps 20 as operating income, after its cost of goods and operating expenses:"
