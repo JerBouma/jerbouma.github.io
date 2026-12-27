@@ -184,7 +184,7 @@ def charts():
         "title": "Correlation of the copper-gold ratio with the US 10-year Treasury yield",
         "note": [
             "Each point is the correlation, over the 60 months up to it, between the three-month change in the copper-gold ratio (in logs) and the three-month change in the 10-year yield (in percentage points). A correlation of 1 means they always moved together, 0 that they were unrelated.",
-            "Over 12-month changes the correlation was -0.06 from 1972 to 1989 and 0.47 from 1990 to 2025. In calendar years from 1990 to 2025 it was 0.57 (t-value 4.0), too strong to be chance; from 1973 to 1989 it was 0.05.",
+            "Over 12-month changes the correlation was -0.06 from 1972 to 1989 and 0.47 from 1990 to 2025. In calendar years from 1990 to 2025 it was 0.57 (t-value 4.0), too strong to be chance, and the two moved in the same direction in 23 of the 36 years; from 1973 to 1989 it was 0.05.",
         ],
         "source": MONTHLY_SOURCE,
         "tabs": [

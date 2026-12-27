@@ -4,8 +4,8 @@ seo_title: "The Copper-Gold Ratio and Bond Yields, Tested From 1972 to 2025"
 date: 2035-09-04 15:00:00 +0200
 last_modified_at: 2035-09-04
 permalink: /articles/copper-gold-ratio
-excerpt: "From 1990 to 2025 the copper-gold ratio and the US 10-year Treasury yield moved the same way in about two years out of three. Over the weeks and months that followed, the ratio called the yield's direction about as well as a coin toss."
-description: "Does the copper-gold ratio lead bond yields? From 1990 to 2025 it moved with the US 10-year yield, but over the following weeks it called the direction no better than chance."
+excerpt: "From 1990 to 2025 the copper-gold ratio and the US 10-year Treasury yield moved the same way in about two years out of three. As a forecast of the yield's next move, the ratio did about as well as a coin toss."
+description: "Does the copper-gold ratio lead bond yields? From 1990 to 2025 it moved with the US 10-year yield at the same time, but it called the yield's next move no better than chance."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Copper rises when factories are busy and gold when investors are nervous, so the price of one in the other should say something about growth, and about where bond yields are heading."
 key_points:
-  - "From 1990 to 2025 the copper-gold ratio and the US 10-year Treasury yield moved in the same direction in 23 of 36 calendar years, a link too strong to be chance. Before 1990 there was none."
-  - "Over the next week, month or quarter the ratio's direction matched the yield's in 50% to 52% of cases from 2000 to 2025, close to a coin toss, and after a divergence the yield followed the ratio hardly more often than not."
-  - "From December 2021 to December 2025 gold rose 141% and copper 23%, so the ratio fell to its lowest in the data while the 10-year yield rose from 1.5% to 4.1%."
+  - "From 1990 to 2025 the copper-gold ratio and the US 10-year Treasury yield went the same way in about two years out of three, and their yearly changes were linked too closely to be chance. Before 1990 there was no link."
+  - "In weekly data from 2000, what the ratio had done said almost nothing about the yield's next move: it guessed the direction about as often as a coin."
+  - "From the end of 2021 gold more than doubled while copper rose about a fifth, so the ratio fell to its lowest in the data while the 10-year yield went up."
 cover:
   image: /assets/images/articles/copper-gold-ratio/cover.jpg
   alt: "A small clay crucible on a concrete step holding glowing molten metal, heated from above by the bright yellow flame of a brass torch, with dry leaves and stones beside it."
@@ -30,11 +30,11 @@ cover:
 
 In November 2025 the copper-gold ratio, the price of a pound of copper divided by that of an ounce of gold, fell to its lowest level since the data starts in 1972. Over the four years before, the 10-year US Treasury yield had gone the other way, from 1.5% at the end of 2021 to about 4.1%.
 
-Does the copper-gold ratio tell where bond yields go next? It mostly moves at the same time as they do. From 1990 the ratio and the 10-year yield rose and fell together, but over the weeks and months that followed, the ratio's direction was a coin toss for the yield's. That matters because bond investors watch the ratio as an early read on growth, and an indicator that moves at the same time as yields can describe the bond market but can't forecast it. The test covers the direction and the timing of the two; it doesn't question that growth moves yields. I use the World Bank's monthly copper and gold prices and the 10-year government bond yields of the US, Germany, Britain and Japan from 1972 to 2025, and daily copper and gold futures from 2000.
+Does the copper-gold ratio tell where bond yields go next? Bond investors watch it as an early read on growth. Since 1990 the ratio and the 10-year yield have mostly risen and fallen at the same time. As a forecast of the yield's next move, the ratio did no better than a coin. The test is about direction and timing only, and it doesn't question that growth moves yields. I use the World Bank's monthly copper and gold prices and the 10-year government bond yields of the US, Germany, Britain and Japan from 1972 to 2025, and weekly closes of copper and gold futures from 2000.
 
 ## Copper for Growth, Gold for Fear
 
-The case for the ratio was set out by Jeffrey Mayberry of DoubleLine, the bond firm founded by Jeffrey Gundlach. Copper is wired into houses, cars and power grids, so its price rises when the economy grows, and gold is held for safety, so its price rises when investors worry. Together, he wrote, "the ratio of copper to gold can serve as a leading indicator of the direction of the yield on the 10-year U.S. Treasury note".[^mayberry] That claim has two parts I can test: that the ratio and the yield move in the same direction, and that the ratio moves first. Mayberry adds that "the ratio's absolute level is irrelevant" and that after the two diverge, the yield "has eventually tended to follow suit of copper-gold".
+The case for the ratio was set out by Jeffrey Mayberry of DoubleLine, the bond firm founded by Jeffrey Gundlach. Copper is wired into houses, cars and power grids, so its price rises when the economy grows, and gold is held for safety, so its price rises when investors worry. Together, he wrote, "the ratio of copper to gold can serve as a leading indicator of the direction of the yield on the 10-year U.S. Treasury note".[^mayberry] That claim has two parts I can test: that the ratio and the yield move in the same direction, and that the ratio moves first. He also wrote that the level of the ratio doesn't matter, only its direction, and that when the two part ways the yield tends to catch up with the ratio.
 
 Over half a century, the levels of the ratio and the yield had little in common:
 
@@ -59,11 +59,11 @@ correlation = ratio.corr(treasury)
 {% endcapture %}
 {% include ft-chart.html id="cgr-ratio" src="/assets/data/article-charts.json" label="Copper-gold ratio and the US 10-year Treasury yield, 1972 to 2025" code=code_ratio mcp="Using the World Bank's monthly commodity prices, what were the average prices of copper and gold in each month from January 1972 to December 2025, and what was the US long-term interest rate in each of those months?" %}
 
-**The ratio was highest in 1973 and the yield in 1981, and over the whole period their levels did not move together.** Copper boomed in 1973, while gold was only starting to trade freely after the US stopped exchanging dollars for gold at a fixed price two years earlier. The yield peaked in 1981, when the Federal Reserve under Paul Volcker held interest rates high to break inflation. Mayberry sets the level aside for that reason, so the test is in the direction.
+**The ratio was highest in 1973 and the yield in 1981, and over the whole period their levels did not move together.** Copper boomed in 1973, while gold was only starting to trade freely after the US stopped exchanging dollars for gold at a fixed price two years earlier. The yield peaked in 1981, when the Federal Reserve under Paul Volcker held interest rates high to break inflation. Mayberry sets the level aside for that reason, so I test the direction.
 
 ## Since 1990 They Moved in the Same Direction
 
-To measure how closely two series move, I use the correlation of their changes: 1 means they always rose and fell together, 0 that one said nothing about the other. Before 1990 the changes in the ratio and in the yield were unrelated. After 1990 they moved together, and most closely in the years after the financial crisis of 2008:
+To measure how closely two series move, I use the correlation of their changes: 1 means they always rose and fell together, 0 that one said nothing about the other. Before 1990 the changes in the ratio and in the yield were unrelated. After 1990 they moved together, most closely in the years after the financial crisis of 2008:
 
 {% capture code_together %}
 ```python
@@ -103,13 +103,13 @@ by_country = {country: twelve.corr(yields[country].diff(12).loc["1990-01":]) for
 {% endcapture %}
 {% include ft-chart.html id="cgr-together" src="/assets/data/article-charts.json" label="Rolling correlation of the copper-gold ratio, copper and gold with the US 10-year Treasury yield, 1977 to 2025" code=code_together mcp="Using the World Bank's monthly commodity prices of copper and gold and the US long-term interest rate, what was the correlation between the 12-month change in the copper price divided by the gold price and the 12-month change in the US 10-year yield from January 1990 to December 2025?" %}
 
-**From 1990 to 2025 the ratio and the 10-year yield moved in the same direction in 23 of 36 calendar years.** That is far from a perfect record, but the link is too strong to be chance. It was closest from 2009 to 2021, from the aftermath of the financial crisis of 2008 through the pandemic.
+**From 1990 to 2025 the ratio and the 10-year yield went the same way in about two years out of three.** That is far from a perfect record, and in the years in which the ratio rose or fell a lot, the yield mostly moved the same way. That link is too strong to be chance. It was closest from 2009 to 2021.
 
-The ratio is also a better gauge than either metal alone. Copper on its own moved with the yield, and gold moved a little against it, so dividing one by the other made the link stronger. In Germany and Britain the ratio moved with the 10-year yield too, but less closely than in the US. In Japan, where yields stayed near zero for much of the period, it hardly did.
+The ratio worked better than either metal on its own, because copper tended to move with the yield and gold a little against it. The link was mostly a US one. In Germany and Britain it was weaker, and in Japan, where yields stayed near zero for much of the period, it was hardly there.
 
 ## The Next Move Was a Coin Toss
 
-Moving together is the first half of the claim. The second is that the ratio moves first. Monthly averages can't settle that, because averaging makes any series look as if it carries on from one month to the next, so for this test I use weekly closes of copper and gold futures and the 10-year yield from 2000. Over the same weeks the two often went the same way, and over the weeks that followed, the ratio said almost nothing:
+Moving together is the first half of the claim. The second is that the ratio moves first. Monthly averages can't settle that, because averaging makes a series look as if it carries on from one month to the next, which can pass for a lead. So for this test I use weekly closes of copper and gold futures and the 10-year yield from 2000. In a given month the two went the same way about six times in ten:
 
 {% capture code_lead %}
 ```python
@@ -152,13 +152,13 @@ hits = pd.DataFrame(rows).T
 {% endcapture %}
 {% include ft-chart.html id="cgr-lead" src="/assets/data/article-charts.json" label="How often the US 10-year yield moved the same way as the copper-gold ratio, same period and next period, 2000 to 2025" code=code_lead mcp="Using Yahoo Finance prices of copper futures (HG=F), gold futures (GC=F) and the 10-year Treasury yield index (^TNX) from September 2000 to December 2025, in what share of three-month periods did the yield move in the same direction as the copper price divided by the gold price, over the same three months and over the three months that followed?" %}
 
-**Over the next week, month or quarter the ratio's direction matched the yield's in 50% to 52% of cases, about what a coin would do.** Over a year the yield went the same way as the ratio in about seven years out of ten, but over the year that followed it was a coin toss again.
+**In the month after, the yield went the ratio's way only about half the time, what a coin would do.** It was the same over a week, a quarter and a year: what the ratio had done said almost nothing about the yield's next move.
 
-Mayberry's sharper claim is about the times the two part ways. Those times were common: in a typical month the ratio and the yield moved in opposite directions about two times in five. Afterwards the yield followed the ratio in 51% of the one-month cases and 56% of the three-month ones. The yield turned back about half the time anyway, so that small edge could simply be chance. After Mayberry's paper came out in 2019 it was gone: from 2020 to 2025 the yield followed the ratio in half of the cases.
+Mayberry's sharper claim is about the times the two part ways. After such a split the yield caught up with the ratio only a little more often than not, a small edge that could simply be chance. Since his paper came out in 2019 even that edge has gone.
 
 ## After 2021 Gold Pulled the Ratio Away
 
-In 2022 the Federal Reserve raised interest rates at the fastest pace since the early 1980s to bring down inflation, and the 10-year yield rose from 1.5% at the end of 2021 to a peak of 4.8% in October 2023. The ratio fell. Copper did rise a little over those four years, but gold more than doubled:
+In 2022 the Federal Reserve raised interest rates at the fastest pace since the early 1980s to bring down inflation, and the 10-year yield rose to a peak of 4.8% in October 2023. The ratio fell anyway. Copper rose a little over those four years, and gold far more:
 
 {% capture code_metals %}
 ```python
@@ -175,13 +175,13 @@ rebased = metals / metals.loc["2021-12"] * 100
 {% endcapture %}
 {% include ft-chart.html id="cgr-metals" src="/assets/data/article-charts.json" label="Copper and gold prices, 2019 to 2025, December 2021 = 100" code=code_metals mcp="Using the World Bank's monthly commodity prices, what were the average prices of copper and gold in each month from January 2019 to December 2025, rebased to 100 in December 2021?" %}
 
-**From December 2021 to December 2025 gold rose 141% and copper 23%.** In the same years gold also [came loose from real yields](/articles/gold-real-yields), with which it had moved since the financial crisis of 2008. My reading is that whatever lifted gold had little to do with growth, so it pulled the ratio down without saying anything about yields; the data shows the timing, not the cause.
+**From December 2021 to December 2025 gold more than doubled, while copper rose by about a fifth.** In the same years gold also [came loose from real yields](/articles/gold-real-yields), with which it had moved since the financial crisis of 2008. My reading is that whatever lifted gold had little to do with growth, so it pulled the ratio down without saying anything about yields. The data shows the timing, but it can't show the cause.
 
-Their changes still lined up more often than not: over 12 months the correlation stayed positive from 2022 to 2025, though weaker than before. What drifted was the level, and most charts of the ratio show the level.
+Over a year at a time the ratio and the yield still tended to move the same way after 2021, though less closely than before. What drifted apart was the level, and most charts of the ratio show the level.
 
 ## A Good Fit Picked After the Fact
 
-The ratio is often drawn on the same chart as the 10-year yield, scaled so that the two lines overlap. Over the years from 2010 to 2021, when they moved most closely together, such a scaling fits well. Carried to other years, it misleads:
+The ratio is often drawn on the same chart as the 10-year yield, scaled so that the two lines overlap. Scaled over 2010 to 2021, the years in which they moved most closely, the fit looks very good. Outside those years it misleads:
 
 {% capture code_level %}
 ```python
@@ -203,17 +203,13 @@ pointed_to = intercept + slope * ratio
 {% endcapture %}
 {% include ft-chart.html id="cgr-level" src="/assets/data/article-charts.json" label="US 10-year Treasury yield and the yield the copper-gold ratio pointed to, 1972 to 2025" code=code_level mcp="Using the World Bank's monthly commodity prices of copper and gold and the US long-term interest rate, what were the copper price per pound divided by the gold price per ounce and the US 10-year yield in each month from January 2010 to December 2025?" %}
 
-**In December 2025 the scaled ratio pointed to a 10-year yield of 0.8%, against an actual 4.1%.** In 1981 it pointed to about 1.5% when the yield was above 15%. Any chart drawn over years in which two lines happen to fit looks convincing. Outside those years this one was off by several percentage points.
-
-The second trap is the data. With monthly average prices, the change in the ratio in one month goes with a change in the same direction in the yield the next month, which looks like a lead. It comes from the averaging and is gone with weekly closes.
-
-The third is the market. The link was mostly a US one: weaker in Germany and Britain, and hardly there in Japan. Within the US the result doesn't depend on the final year of the data either. In 2025 US copper futures traded well above the London price while the US weighed tariffs on copper imports, and ending the weekly test in December 2024 gives the same coin toss.
+**In December 2025 the scaled ratio pointed to a 10-year yield of 0.8%, while the actual yield was 4.1%.** Any chart drawn over years in which two lines happen to fit looks convincing, which is why the years are worth checking.
 
 ## What This Means for a Rate View
 
-The copper-gold ratio did carry information about bond yields from 1990 to 2025. When the outlook for growth changed, both moved, and the ratio followed the yield more closely than copper alone. It moved at the same time as the yield, though, and after the two parted ways the yield went either way. **For a professional the ratio helps explain why yields moved; it gave no forecast of where they would go next.**
+The copper-gold ratio did carry information about bond yields from 1990 to 2025. When the outlook for growth changed, both tended to move, and the ratio tracked the yield better than copper alone. They moved at the same time, though, and in the weekly data from 2000 the ratio gave no sign of the yield's next move. **For a professional the ratio helps explain why yields moved, but it gave no forecast of where they would go next.**
 
-In practice that means watching the ratio next to the yield over three to twelve months. When both move together, the bond market is trading on growth. When they part, something else is driving one of them, such as inflation, the central bank or, from 2022 to 2025, the rise in gold, and that is worth knowing before reading anything into the gap.
+In practice that means watching the ratio next to the yield over a few months to a year. When both move together, my reading is that the bond market is trading on growth. When they part, something else is driving one of them, such as inflation, the central bank or, from 2022 to 2025, the rise in gold, and that is worth knowing before reading anything into the gap.
 
 [^mayberry]: [Jeffrey M. Mayberry, The Power of Copper-Gold: A Leading Indicator for the 10-Year Treasury Yield, DoubleLine, 2019](https://doubleline.com/wp-content/uploads/2022/06/The-Power-of-Copper-Gold_Mayberry_2019.pdf){:target="_blank"}
 
