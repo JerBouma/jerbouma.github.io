@@ -1057,8 +1057,15 @@ module DocsMetricPages
     maths = top.each_index.select { |i| top[i].start_with?("$$") }
     chosen = Array(ill["formula"] || -1).map { |i| maths[i] or raise "docs_illustrations.yml: #{page_key} has no formula #{i}" }
     formulas = chosen.map { |i| top[i] }
+    # the formulas the shown one is built from fold under it, with the sentences that lead from
+    # one to the next and the text on their letters; a formula after it is another version of it
+    steps = formula_steps(maths.select { |i| i < chosen.max }.map { |i| top[i] } - formulas, formulas)
+    folded = steps.empty? ? [] : top.each_index.select do |i|
+      steps.include?(top[i]) || top[i].start_with?("Where") ||
+        (top[i].end_with?(":") && (steps.include?(top[i + 1]) || chosen.include?(i + 1)))
+    end
     details = top.each_with_index.filter_map do |block, i|
-      next if chosen.include?(i)
+      next if chosen.include?(i) || folded.include?(i)
       next block unless block.end_with?(":") && chosen.include?(i + 1)
       # "The formula for X is as follows:" has done its work; one that explains the formula stays
       block.match?(/ is as follows:\z/) ? nil : block.sub(/:\z/, ".")
@@ -1069,7 +1076,7 @@ module DocsMetricPages
     out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
     out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n#{ill['lead']}\n\n"
     out << DocsIllustrations.figure(ill, page_key) << "\n\n"
-    out << illustrated_formula(formulas, ill) << "\n\n"
+    out << illustrated_formula(formulas, ill) << "\n\n" << folded_steps(folded.map { |i| top[i] }, steps)
     out << "<!--terms-->\n\n#{reading.first}\n{: #interpretation}\n\n<!--/terms-->\n\n" if reading.any?
     out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page)
     details << data unless data.empty?
@@ -1093,6 +1100,39 @@ module DocsMetricPages
       out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
     end
     out << %(<script src="/assets/js/ft-charts.js?v=#{site.time.to_i}" defer></script>\n)
+  end
+
+  # The formulas that the shown ones use, directly or through another step
+  def formula_steps(others, shown)
+    bare = ->(block) { block.gsub(/\A\$\$\s*|\s*\$\$\z/, "").strip }
+    found = []
+    queue = shown.dup
+    while (now = queue.shift)
+      others.each do |o|
+        next if found.include?(o) || !DocsFormulaBlocks.uses?(bare.(now), bare.(o))
+        found << o
+        queue << o
+      end
+    end
+    others & found
+  end
+
+  # "Built up from N steps", closed until asked for (the markup of docs_formula_blocks.rb)
+  def folded_steps(blocks, steps)
+    return "" if steps.empty?
+    out = +%(<details class="docs-formula__build docs-ill-steps" markdown="1">\n<summary>Built up from #{steps.size} #{steps.size == 1 ? "step" : "steps"}</summary>\n\n)
+    n = 0
+    blocks.each do |block|
+      if steps.include?(block)
+        n += 1
+        tex = block.gsub(/\A\$\$\s*|\s*\$\$\z/, "").strip
+        name = DocsFormulaBlocks.name_of(tex) || "Step #{n}"
+        out << %(<div class="docs-formula__step"><span class="docs-formula__num">#{n}</span><div><p class="docs-formula__name">#{CGI.escapeHTML(name)}</p>\\[#{CGI.escapeHTML(tex.gsub(/\s*\n\s*/, " "))}\\]</div></div>\n\n)
+      elsif !block.match?(/ is as follows:\z/)
+        out << block.sub(/:\z/, steps.include?(blocks[blocks.index(block) + 1]) ? ":" : ".") << "\n\n"
+      end
+    end
+    out << "</details>\n\n"
   end
 
   # The formula in the colours of the illustration, with the example's numbers after it
