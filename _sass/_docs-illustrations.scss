@@ -25,6 +25,8 @@
   .p-a, .p-o { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .p-a { stroke: var(--accent-color); }
   .p-o { stroke: var(--ill-orange); }
+  .p-m { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+  .p-dash { stroke-dasharray: 6 5; }
 }
 :root { --ill-orange: #fb923c; }
 :root[data-theme="light"] { --ill-orange: #c2410c; }

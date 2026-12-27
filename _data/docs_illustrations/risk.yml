@@ -1,0 +1,24 @@
+# See ratios.yml for how an entry works.
+
+value-at-risk-var:
+  lead: "Take the returns of 20 days, sorted from the worst to the best. A 5% VaR of -3% means that one day in twenty is worse than that:"
+  columns:
+    title: "The returns of 20 days, from worst to best"
+    values: [-4.1, -2.7, -2.1, -1.7, -1.3, -1.0, -0.7, -0.5, -0.2, 0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.4, 1.7, 2.0, 2.4, 3.0]
+    marked: [0]
+    level: { at: -3, label: "Value at Risk: -3%" }
+  alt: "The returns of 20 days sorted from worst to best, of which only the worst, at -4.1%, falls below the Value at Risk of -3%."
+  chart: "On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for the S&P 500:"
+
+maximum-drawdown-mdd:
+  lead: "Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top was down 30% at the worst point:"
+  paths:
+    lines:
+      - { color: a, values: [100, 108, 104, 114, 120, 112, 103, 95, 98, 88, 84, 92, 99, 96, 108, 118, 126] }
+    fall: { from: 4, to: 10, high: "120", low: "84", label: "-30%" }
+  alt: "A line that rises from 100 to a peak of 120, falls to 84, which is 30% lower, and then rises to 126."
+  formula: [2, 3]
+  color: { Drawdown: o, Wealth: a, Peak: a }
+  numbers: '\frac{[a:84]}{[a:120]} - 1 = [o:-30\%]'
+  separate: true
+  chart: "In 2022 Meta and Netflix both stood more than 70% below their high of that year at the worst point, against about 25% for the S&P 500:"

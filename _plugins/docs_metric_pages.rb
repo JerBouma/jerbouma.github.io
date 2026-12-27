@@ -955,11 +955,16 @@ module DocsMetricPages
     # the text where terms link to their own pages (link_terms, once every page exists)
     page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
     text, data = with_headings(description, name, page_key, site.data["docs_sections"])
-    if (ill = site.data.dig("docs_illustrations", page_key))
+    if (ill = illustration(site, page_key))
+      charted = File.exist?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"))
       page = { :key => key, :fn => fn_name, :chart => chart_id, :mcp => mcp_key, :parameters => parameters, :notes => notes }
-      return illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
+      return illustrated_content(site, name, page_key, ill, text, data, parts, related, page) if charted
+      # without a chart the example keeps its card, under the explanation
+      out << illustrated_opening(name, page_key, ill, text, data).join
+      data = ""
+    else
+      out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
     end
-    out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
     # Python, or the same question through the Finance Toolkit MCP: the
     # question asks for exactly what the example's first table shows, so it
     # sits between the code and "Which returns:"
@@ -1038,7 +1043,7 @@ module DocsMetricPages
     out
   end
 
-  # A page with an illustration (_data/docs_illustrations.yml) reads as one explanation without
+  # A page with an illustration (_data/docs_illustrations/<module>.yml) reads as one explanation without
   # section headings: what the metric is, a small example drawn out, the formula with the same
   # numbers, how to read it, and a chart of real companies whose buttons hold the Python code and
   # the MCP question, as in the articles. The text is the docstring's; what it says beyond the
@@ -1046,7 +1051,14 @@ module DocsMetricPages
   # under the chart.
   LISTS_PAGES = /\A(?:Related m|A related m|Close relatives|- \[|The \[[^\]]*\]\([^)]*\) page explains)/
 
-  def illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
+  # The entry of a page: _data/docs_illustrations/<module>.yml, by the last part of its address
+  def illustration(site, page_key)
+    mod, _, slug = page_key.rpartition("/")
+    site.data.dig("docs_illustrations", mod.empty? ? "general" : mod, slug)
+  end
+
+  # [the explanation up to the chart, what follows under it]
+  def illustrated_opening(name, page_key, ill, text, data)
     blocks = text.split(/\n\s*\n/).map(&:strip).reject(&:empty?)
     aka, blocks = blocks.partition { |b| b.start_with?("**Also known as:**") }
     pages, blocks = blocks.partition { |b| b.match?(LISTS_PAGES) }
@@ -1055,7 +1067,7 @@ module DocsMetricPages
     top = blocks[0...cut].reject { |b| b.end_with?("{: #formula}") }
     opening = top.shift
     maths = top.each_index.select { |i| top[i].start_with?("$$") }
-    chosen = Array(ill["formula"] || -1).map { |i| maths[i] or raise "docs_illustrations.yml: #{page_key} has no formula #{i}" }
+    chosen = (maths.empty? ? [] : Array(ill["formula"] || -1)).map { |i| maths[i] or raise "docs_illustrations: #{page_key} has no formula #{i}" }
     formulas = chosen.map { |i| top[i] }
     # the formulas the shown one is built from fold under it, with the sentences that lead from
     # one to the next and the text on their letters; a formula after it is another version of it
@@ -1074,17 +1086,23 @@ module DocsMetricPages
 
     out = +""
     out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
-    out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n#{ill['lead']}\n\n"
-    out << DocsIllustrations.figure(ill, page_key) << "\n\n"
-    out << illustrated_formula(formulas, ill) << "\n\n" << folded_steps(folded.map { |i| top[i] }, steps)
+    out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n"
+    out << "#{ill['lead']}\n\n" << DocsIllustrations.figure(ill, page_key) << "\n\n" if DocsIllustrations.kind(ill)
+    out << illustrated_formula(formulas, ill) << "\n\n" if formulas.any?
+    out << folded_steps(folded.map { |i| top[i] }, steps)
     out << "<!--terms-->\n\n#{reading.first}\n{: #interpretation}\n\n<!--/terms-->\n\n" if reading.any?
-    out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page)
     details << data unless data.empty?
     details = (details + pages).join("\n\n")
-    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
-    unless details.empty?
-      out << "## More on the #{short}\n{: #details .docs-quiet}\n\n<!--terms-->\n\n#{details}\n\n<!--/terms-->\n\n"
-    end
+    return [out, ""] if details.empty?
+    # a formula's pages speak of "the" metric; a name that is a plural or a list reads better without
+    [out, "## #{ill['more'] || "More on the #{name.sub(/\s*\([^()]*\)\s*\z/, "")}"}\n{: #details .docs-quiet}\n\n<!--terms-->\n\n#{details}\n\n<!--/terms-->\n\n"]
+  end
+
+  def illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
+    out, details = illustrated_opening(name, page_key, ill, text, data)
+    raise "docs_illustrations: #{page_key} has a chart but no sentence that introduces it" if ill["chart"].to_s.empty?
+    out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page) << details
+    out << own_data(page[:fn], page[:parameters]).sub("## Using Your Own Data\n", "## Using Your Own Data\n{: .docs-quiet}\n") if page[:key] == "econometrics"
     unless page[:parameters].empty?
       table = parameters_table(site, page[:fn], page[:parameters]).sub('<div class="docs-params">', '<div class="docs-params" id="parameters">')
       out << %(<details class="docs-fold" markdown="1">\n<summary>Parameters</summary>\n\n#{table}\n\n</details>\n\n)
@@ -1160,7 +1178,7 @@ module DocsMetricPages
   # (the pattern of _includes/ft-chart.html; ft-charts.js adds Data and Embed)
   def illustrated_chart(site, name, page_key, parts, page)
     own = "/assets/data/financetoolkit-docs-charts/#{page[:key]}/#{page[:chart]}.json"
-    raise "docs_illustrations.yml: #{page_key} has no chart" unless File.exist?(File.join(site.source, own))
+    raise "docs_illustrations: #{page_key} has no chart" unless File.exist?(File.join(site.source, own))
     code, _, rest = parts[:example].partition(/^Which returns:/)
     if (full = full_output(site, page[:key], page[:chart]))
       code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
@@ -1818,8 +1836,8 @@ module DocsMetricPages
     generate_concepts(site, function_urls, built, seen_descriptions)
     distinct_titles(built)
     drawn = built.map { |b| b.first.url.to_s.sub(/\.html\z/, "") }
-    lost = (site.data["docs_illustrations"] || {}).keys.reject { |k| drawn.any? { |u| u.end_with?("/docs/#{k}") } }
-    raise "docs_illustrations.yml: no such page: #{lost.join(', ')}" if lost.any?
+    lost = (site.data["docs_illustrations"] || {}).flat_map { |m, e| e.keys.map { |s| m == "general" ? s : "#{m}/#{s}" } }.reject { |k| drawn.any? { |u| u.end_with?("/docs/#{k}") } }
+    raise "docs_illustrations: no such page: #{lost.join(', ')}" if lost.any?
     link_terms(site, built)
     rewrite_navigation(site)
   end

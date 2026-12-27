@@ -1,5 +1,6 @@
 # Finance Toolkit metric pages that open with an illustration (_plugins/docs_metric_pages.rb,
-# drawn by _plugins/docs_illustrations.rb), by address under /projects/financetoolkit/docs/.
+# drawn by _plugins/docs_illustrations.rb), one file per
+# module, by the last part of the page's address.
 # The definition, formula and interpretation come from the docstring; here is only what it does
 # not have: the small example in the picture and the sentence that introduces the chart.
 #
@@ -10,7 +11,7 @@
 #   numbers: the example filled into the formula ([a:100] is a blue 100)
 #   chart:   the sentence above the chart; every number in it is in the chart
 
-ratios/price-to-earnings-ratio-pe:
+price-to-earnings-ratio-pe:
   lead: "Take a share that costs 100, of a company that earns 5 per share in a year. It takes 20 years of those earnings to add up to the price:"
   blocks: { count: 20, value: 5, top: "Share price: 100", bottom: "Earnings per share: 5" }
   alt: "A share price of 100 cut into 20 blocks of 5, one block being the earnings per share of one year."
@@ -18,7 +19,7 @@ ratios/price-to-earnings-ratio-pe:
   numbers: '\frac{[a:100]}{[o:5]} = 20'
   chart: "In 2024 investors paid about 54 years of earnings for Costco and 41 for Walmart, against 16 for Target:"
 
-ratios/cash-conversion-cycle:
+cash-conversion-cycle:
   lead: "Take a shop that sells its goods after 50 days and gets paid by its customers 40 days later, while its supplier wants the money on day 30. The shop has to find the cash for the 60 days in between:"
   above:
     - { at: 0, label: "Goods arrive", value: "Day 0" }
@@ -38,7 +39,7 @@ ratios/cash-conversion-cycle:
   numbers: '[a:50] + [a:40] - [o:30] = 60 \text{ days}'
   chart: "Amazon's cycle was negative in every year from 2021 to 2025, at about -42 days in 2025, while Costco and Walmart stayed within a week of zero:"
 
-ratios/return-on-equity-roe:
+return-on-equity-roe:
   lead: "Take a company whose shareholders have 100 of equity in it on average over the year, and that earns 15 in that year:"
   rows:
     - parts: [{ size: 100, label: "Average shareholder equity", value: "100" }]
@@ -48,7 +49,7 @@ ratios/return-on-equity-roe:
   numbers: '\frac{[o:15]}{[a:100]} = 15\%'
   chart: "JPMorgan earned between 12% and 17% on its equity in each year from 2021 to 2025, while Goldman Sachs went from 21% in 2021 to 7% in 2023 and back up to 13% in 2025:"
 
-ratios/return-on-assets-roa:
+return-on-assets-roa:
   lead: "Take a company with 100 of assets on average over the year, 40 of it paid for by the shareholders and 60 borrowed. It earns 8 on all of it together:"
   rows:
     - parts:
@@ -60,7 +61,7 @@ ratios/return-on-assets-roa:
   numbers: '\frac{[o:8]}{[a:100]} = 8\%'
   chart: "Banks hold a lot of assets for what they earn. The four large American banks below made between 0.3% and 1.4% on theirs in each year from 2021 to 2025:"
 
-ratios/gross-margin:
+gross-margin:
   lead: "Take a company with 100 of revenue that paid 60 for the goods it sold. It keeps 40 for all its other expenses and its profit:"
   rows:
     - parts: [{ size: 100, label: "Revenue", value: "100" }]
@@ -72,7 +73,7 @@ ratios/gross-margin:
   numbers: '\frac{[a:100] - [o:60]}{[a:100]} = 40\%'
   chart: "Luxury goods sell for far more than they cost to make. Richemont, LVMH and Hermès kept between 63% and 72% of their revenue from 2021 to 2025:"
 
-ratios/net-profit-margin:
+net-profit-margin:
   lead: "Take a company with 100 of revenue that spends 80 on its goods, staff, interest, taxes and everything else. What is left is its net income of 20:"
   rows:
     - parts: [{ size: 100, label: "Revenue", value: "100" }]
@@ -84,7 +85,7 @@ ratios/net-profit-margin:
   numbers: '\frac{[o:20]}{[a:100]} = 20\%'
   chart: "Novo Nordisk kept about a third of its revenue as profit in each year from 2021 to 2025. Eli Lilly went from 20% to 32% in the same period, with a dip in 2023:"
 
-ratios/current-ratio:
+current-ratio:
   lead: "Take a company with 150 of current assets that has to pay 100 within a year. It has 1.5 for every 1 it owes:"
   rows:
     - parts:
@@ -97,7 +98,7 @@ ratios/current-ratio:
   numbers: '\frac{[a:150]}{[o:100]} = 1.5'
   chart: "Pfizer's current ratio fell below 1 in 2023, while Bristol-Myers Squibb and Merck stayed above 1.2 in every year:"
 
-ratios/debt-to-equity-ratio:
+debt-to-equity-ratio:
   lead: "Take a company that is financed with 60 of debt and 40 of equity. It has borrowed 1.5 for every 1 its shareholders have in it:"
   rows:
     - parts:
@@ -108,7 +109,7 @@ ratios/debt-to-equity-ratio:
   numbers: '\frac{[o:60]}{[a:40]} = 1.5'
   chart: "All three machinery makers below have a financing arm that lends to their customers. Caterpillar has about 2 of debt for every 1 of equity, and CNH more than 3 in every year:"
 
-ratios/interest-coverage-ratio:
+interest-coverage-ratio:
   lead: "Take a company that earns 60 before interest and taxes and owes 10 of interest. It earns its interest six times over:"
   blocks: { count: 6, value: 10, top: "EBIT: 60", bottom: "Interest expense: 10" }
   alt: "An EBIT of 60 cut into 6 blocks of 10, one block being the interest expense."
@@ -116,7 +117,7 @@ ratios/interest-coverage-ratio:
   numbers: '\frac{[a:60]}{[o:10]} = 6'
   chart: "Hershey earned its interest about 16 times over from 2021 to 2024 and 7 times in 2025, while Campbell's went from 6 times to 3:"
 
-ratios/price-to-book-ratio-pb:
+price-to-book-ratio-pb:
   lead: "Take a share that costs 60, while the balance sheet shows 40 of net assets for each share. Investors pay 20 on top of the book value:"
   rows:
     - parts: [{ size: 60, label: "Share price", value: "60" }]
@@ -128,7 +129,7 @@ ratios/price-to-book-ratio-pb:
   numbers: '\frac{[a:60]}{[o:40]} = 1.5'
   chart: "Citigroup traded below its book value from 2021 to 2024 and just above it in 2025, when investors paid 2.6 times the book value for JPMorgan:"
 
-ratios/dividend-yield:
+dividend-yield:
   lead: "Take a share that costs 100 and paid 4 of dividends over the past year:"
   rows:
     - parts: [{ size: 100, label: "Share price", value: "100" }]
@@ -138,7 +139,7 @@ ratios/dividend-yield:
   numbers: '\frac{[o:4]}{[a:100]} = 4\%'
   chart: "Coca-Cola's dividend yield stayed close to 3% from 2021 to 2025, while PepsiCo's rose from 2.5% to 3.9%:"
 
-ratios/dividend-payout-ratio:
+dividend-payout-ratio:
   lead: "Take a company that makes a profit of 100, pays 40 of it to its shareholders and keeps the other 60 to invest:"
   rows:
     - parts: [{ size: 100, label: "Net income", value: "100" }]
@@ -150,7 +151,7 @@ ratios/dividend-payout-ratio:
   numbers: '\frac{[o:40]}{[a:100]} = 40\%'
   chart: "McDonald's paid out between 52% and 67% of its profit in each year from 2021 to 2025. Texas Instruments paid out slightly more than it earned in 2024 and 2025:"
 
-ratios/enterprise-value:
+enterprise-value:
   lead: "Take a company whose shares are worth 100 together, with 40 of debt and 20 of cash, and no minority interest or preferred equity. A buyer takes over the debt but gets the cash as well, so the business costs 120:"
   rows:
     - parts:
@@ -164,7 +165,7 @@ ratios/enterprise-value:
   numbers: '[a:100] + [a:40] + [a:0] + [a:0] - [o:20] = 120'
   chart: "Netflix went from an enterprise value of 141 billion dollars in 2022 to 413 billion in 2025. Disney's was 250 billion in 2025, well below its 378 billion of 2021:"
 
-ratios/ev-to-ebitda-ratio:
+ev-to-ebitda-ratio:
   lead: "Take a business that costs 120, debt included and cash deducted, and that earns an EBITDA of 12 a year. A buyer pays ten years of those earnings:"
   blocks: { count: 10, value: 12, top: "Enterprise value: 120", bottom: "EBITDA: 12" }
   alt: "An enterprise value of 120 cut into 10 blocks of 12, one block being the EBITDA of one year."
@@ -172,7 +173,7 @@ ratios/ev-to-ebitda-ratio:
   numbers: '\frac{[a:120]}{[o:12]} = 10'
   chart: "Thermo Fisher stayed between 21 and 23 times its EBITDA from 2021 to 2025, while Agilent went from 30 times in 2021 to 20 in 2023 and 24 in 2025:"
 
-ratios/free-cash-flow-yield:
+free-cash-flow-yield:
   lead: "Take a company whose shares are worth 100 together and that has 6 of cash left in a year after its investments:"
   rows:
     - parts: [{ size: 100, label: "Market capitalization", value: "100" }]
@@ -182,7 +183,7 @@ ratios/free-cash-flow-yield:
   numbers: '\frac{[o:6]}{[a:100]} = 6\%'
   chart: "British American Tobacco's yield fell from 20% in 2023 to 6% in 2025, while Philip Morris was at 4% in 2025:"
 
-ratios/earnings-per-share-eps:
+earnings-per-share-eps:
   lead: "Take a company that earns 50 in a year and has 10 shares, so each share stands for 5 of the profit:"
   blocks: { count: 10, value: 5, top: "Net income: 50, over 10 shares", bottom: "Earnings of one share: 5" }
   alt: "A net income of 50 cut into 10 blocks of 5, one for each share."
@@ -190,7 +191,7 @@ ratios/earnings-per-share-eps:
   numbers: '\frac{[a:50] - 0}{10} = [o:5]'
   chart: "Mastercard's earnings per share went from 8.76 dollars in 2021 to 16.52 in 2025, and Visa's from 5.63 to 10.10:"
 
-ratios/inventory-turnover-ratio:
+inventory-turnover-ratio:
   lead: "Take a shop that has 20 of goods in stock on average and sells goods that cost it 120 over the year. It sells and replaces its whole stock six times:"
   blocks: { count: 6, value: 20, top: "Cost of goods sold: 120", bottom: "Average inventory: 20" }
   alt: "A cost of goods sold of 120 cut into 6 blocks of 20, one block being the average inventory."
@@ -198,103 +199,3 @@ ratios/inventory-turnover-ratio:
   color: { Cost of Goods Sold: a, Average Inventory: o }
   numbers: '\frac{[a:120]}{[o:20]} = 6'
   chart: "Home Depot sells and replaces its stock about four to five times a year, and Lowe's between three and four times:"
-
-models/dupont-analysis:
-  lead: "Take a company with 40 of equity. It has 100 of assets, sells for 80 a year and keeps 8 of that as profit. Each step to the next bar is one of the three factors:"
-  rows:
-    - { title: "Equity", parts: [{ size: 40, value: "40", color: o }] }
-    - { title: "Assets are 2.5 times the equity: equity multiplier", title_short: "Assets, 2.5 times the equity", parts: [{ size: 100, value: "100" }] }
-    - { title: "Revenue is 0.8 times the assets: asset turnover", title_short: "Revenue, 0.8 times the assets", parts: [{ size: 80, value: "80" }] }
-    - { title: "Net income is 10% of the revenue: net profit margin", title_short: "Net income, 10% of the revenue", parts: [{ size: 8, value: "8", color: o }] }
-  alt: "Four bars on one scale: equity of 40, assets of 100 (2.5 times the equity), revenue of 80 (0.8 times the assets) and net income of 8 (10% of the revenue)."
-  color: { Net Profit Margin: a, Asset Turnover: a, Equity Multiplier: a }
-  numbers: '[a:10\%] \cdot [a:0.8] \cdot [a:2.5] = 20\%'
-  chart: "Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show that the margin made the difference, as the turnover and the multiplier barely moved:"
-
-models/weighted-average-cost-of-capital-wacc:
-  lead: "Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt at 4% interest. The interest lowers its taxes by a quarter, so the debt costs it 3%:"
-  rows:
-    - parts:
-        - { size: 60, label: "60% equity", value: "costs 9%" }
-        - { size: 40, label: "40% debt", value: "costs 3%", color: o }
-  alt: "One bar for the financing of a company, split into 60% equity that costs 9% and 40% debt that costs 3% after tax."
-  color: { Market Value of Equity: a, Cost of Equity: a, Total Debt: o, Cost of Debt: o }
-  formula: 4
-  separate: true
-  numbers: '[a:60\%] \cdot [a:9\%] + [o:40\%] \cdot [o:4\%] \cdot (1 - 25\%) = 6.6\%'
-  chart: "The three American telecom companies below paid between 3% and 5% for their capital in each year from 2022 to 2025:"
-
-models/gordon-growth-model-ggm:
-  lead: "Take a share that pays a dividend of 5, which grows by 2% a year, while investors require a return of 7%. Each later dividend is a bit higher but worth less today, and all of them together are the value of the share:"
-  columns:
-    title: "Each year's dividend (dashed) and what it is worth today"
-    title_short: "Dividend (dashed) and its worth today"
-    values: [4.77, 4.54, 4.33, 4.13, 3.94, 3.75, 3.58, 3.41, 3.25, 3.1, 2.95, 2.82]
-    outline: [5.1, 5.2, 5.31, 5.41, 5.52, 5.63, 5.74, 5.86, 5.98, 6.09, 6.22, 6.34]
-    below:
-      - { at: 0.5, label: "Year 1" }
-      - { at: 11.5, label: "Year 12, and so on", label_short: "Year 12, etc." }
-  alt: "Twelve yearly dividends that grow from 5.10 to 6.34, each with its value today, which shrinks from 4.77 to 2.82."
-  color: { Dividends Per Share: a, Growth Rate: o, Rate of Return: a }
-  numbers: '\frac{[a:5] \cdot (1 + [o:2\%])}{[a:7\%] - [o:2\%]} = 102'
-  chart: "For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows how strongly it reacts to the two rates:"
-
-performance/sharpe-ratio:
-  lead: "Take two funds that both earn 6% a year more than the risk free rate. The returns of one swing by 6% a year and those of the other by 12%, so the second has half the Sharpe Ratio:"
-  paths:
-    lines:
-      - { label: "Volatility 12%: Sharpe Ratio 0.5", label_short: "12%: Sharpe 0.5", color: o, values: [100, 108, 101, 95, 104, 113, 105, 98, 110, 119, 109, 103, 114, 122, 112] }
-      - { label: "Volatility 6%: Sharpe Ratio 1", label_short: "6%: Sharpe 1", color: a, values: [100, 103, 101, 100, 103, 107, 105, 103, 107, 111, 108, 107, 110, 114, 112] }
-  alt: "Two lines that start and end at the same value, one swinging twice as much as the other on the way."
-  numbers: '\frac{6\%}{[a:6\%]} = 1 \quad \text{and} \quad \frac{6\%}{[o:12\%]} = 0.5'
-  separate: true
-  chart: "In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500, while Bitcoin earned slightly less than the risk free rate:"
-
-performance/beta:
-  lead: "Take a day on which the market rises by 2%. A stock with a Beta of 1.5 tends to rise by 3% and one with a Beta of 0.5 by 1%, and the same holds when the market falls:"
-  rows:
-    - { title: "The market", parts: [{ size: 2, value: "2%" }] }
-    - { title: "A stock with a Beta of 1.5", parts: [{ size: 3, value: "3%", color: o }] }
-    - { title: "A stock with a Beta of 0.5", parts: [{ size: 1, value: "1%", color: o }] }
-  alt: "Three bars: the market moves 2%, a stock with a Beta of 1.5 moves 3% and one with a Beta of 0.5 moves 1%."
-  chart: "NVIDIA moved about twice as much as the market in every year from 2021 to 2025, or more, while JPMorgan stayed just below 1:"
-
-risk/value-at-risk-var:
-  lead: "Take the returns of 20 days, sorted from the worst to the best. A 5% VaR of -3% means that one day in twenty is worse than that:"
-  columns:
-    title: "The returns of 20 days, from worst to best"
-    values: [-4.1, -2.7, -2.1, -1.7, -1.3, -1.0, -0.7, -0.5, -0.2, 0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.4, 1.7, 2.0, 2.4, 3.0]
-    marked: [0]
-    level: { at: -3, label: "Value at Risk: -3%" }
-  alt: "The returns of 20 days sorted from worst to best, of which only the worst, at -4.1%, falls below the Value at Risk of -3%."
-  chart: "On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for the S&P 500:"
-
-risk/maximum-drawdown-mdd:
-  lead: "Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top was down 30% at the worst point:"
-  paths:
-    lines:
-      - { color: a, values: [100, 108, 104, 114, 120, 112, 103, 95, 98, 88, 84, 92, 99, 96, 108, 118, 126] }
-    fall: { from: 4, to: 10, high: "120", low: "84", label: "-30%" }
-  alt: "A line that rises from 100 to a peak of 120, falls to 84, which is 30% lower, and then rises to 126."
-  formula: [2, 3]
-  color: { Drawdown: o, Wealth: a, Peak: a }
-  numbers: '\frac{[a:84]}{[a:120]} - 1 = [o:-30\%]'
-  separate: true
-  chart: "In 2022 Meta and Netflix both stood more than 70% below their high of that year at the worst point, against about 25% for the S&P 500:"
-
-fixedincome/macaulay-duration:
-  lead: "Take a bond that repays 100 after two years and pays 5 of interest every half year, at a yield of 10%. Nearly all the money comes at the end, but the interest before it brings the average down to 1.86 years:"
-  columns:
-    title: "Each payment (dashed) and what it is worth today"
-    title_short: "Payment (dashed) and its worth today"
-    values: [4.76, 4.54, 4.32, 86.38]
-    outline: [5, 5, 5, 105]
-    below:
-      - { at: 0.5, label: "6 months", label_short: "0.5" }
-      - { at: 1.5, label: "1 year", label_short: "1" }
-      - { at: 2.5, label: "1.5 years", label_short: "1.5" }
-      - { at: 3.5, label: "2 years" }
-  alt: "Three interest payments of 5 after half a year, one year and one and a half years, and a payment of 105 after two years, each with its slightly lower value today."
-  color: { Dirty Price: a }
-  numbers: '\frac{186.2}{[a:100]} = 1.86 \text{ years}'
-  chart: "The longest US Treasury below matures in almost 30 years, but its interest payments bring the duration down to about 15 years:"

@@ -1,0 +1,21 @@
+# See ratios.yml for how an entry works.
+
+sharpe-ratio:
+  lead: "Take two funds that both earn 6% a year more than the risk free rate. The returns of one swing by 6% a year and those of the other by 12%, so the second has half the Sharpe Ratio:"
+  paths:
+    lines:
+      - { label: "Volatility 12%: Sharpe Ratio 0.5", label_short: "12%: Sharpe 0.5", color: o, values: [100, 108, 101, 95, 104, 113, 105, 98, 110, 119, 109, 103, 114, 122, 112] }
+      - { label: "Volatility 6%: Sharpe Ratio 1", label_short: "6%: Sharpe 1", color: a, values: [100, 103, 101, 100, 103, 107, 105, 103, 107, 111, 108, 107, 110, 114, 112] }
+  alt: "Two lines that start and end at the same value, one swinging twice as much as the other on the way."
+  numbers: '\frac{6\%}{[a:6\%]} = 1 \quad \text{and} \quad \frac{6\%}{[o:12\%]} = 0.5'
+  separate: true
+  chart: "In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500, while Bitcoin earned slightly less than the risk free rate:"
+
+beta:
+  lead: "Take a day on which the market rises by 2%. A stock with a Beta of 1.5 tends to rise by 3% and one with a Beta of 0.5 by 1%, and the same holds when the market falls:"
+  rows:
+    - { title: "The market", parts: [{ size: 2, value: "2%" }] }
+    - { title: "A stock with a Beta of 1.5", parts: [{ size: 3, value: "3%", color: o }] }
+    - { title: "A stock with a Beta of 0.5", parts: [{ size: 1, value: "1%", color: o }] }
+  alt: "Three bars: the market moves 2%, a stock with a Beta of 1.5 moves 3% and one with a Beta of 0.5 moves 1%."
+  chart: "NVIDIA moved about twice as much as the market in every year from 2021 to 2025, or more, while JPMorgan stayed just below 1:"
