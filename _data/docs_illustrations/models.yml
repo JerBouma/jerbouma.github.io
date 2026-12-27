@@ -1,41 +1,1096 @@
 # See ratios.yml for how an entry works.
 
 dupont-analysis:
-  lead: "Take a company with 40 of equity. It has 100 of assets, sells for 80 a year and keeps 8 of that as profit. Each step to the next bar is one of the three factors:"
+  lead: >-
+    Take a company with 40 of equity. It has 100 of assets, sells for 80 a year and keeps 8 of that as
+    profit. Each step to the next bar is one of the three factors:
   rows:
-    - { title: "Equity", parts: [{ size: 40, value: "40", color: o }] }
-    - { title: "Assets are 2.5 times the equity: equity multiplier", title_short: "Assets, 2.5 times the equity", parts: [{ size: 100, value: "100" }] }
-    - { title: "Revenue is 0.8 times the assets: asset turnover", title_short: "Revenue, 0.8 times the assets", parts: [{ size: 80, value: "80" }] }
-    - { title: "Net income is 10% of the revenue: net profit margin", title_short: "Net income, 10% of the revenue", parts: [{ size: 8, value: "8", color: o }] }
-  alt: "Four bars on one scale: equity of 40, assets of 100 (2.5 times the equity), revenue of 80 (0.8 times the assets) and net income of 8 (10% of the revenue)."
-  color: { Net Profit Margin: a, Asset Turnover: a, Equity Multiplier: a }
-  numbers: '[a:10\%] \cdot [a:0.8] \cdot [a:2.5] = 20\%'
-  chart: "Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show that the margin made the difference, as the turnover and the multiplier barely moved:"
-
+  - title: Equity
+    parts:
+    - size: 40
+      value: '40'
+      color: o
+  - title: 'Assets are 2.5 times the equity: equity multiplier'
+    title_short: Assets, 2.5 times the equity
+    parts:
+    - size: 100
+      value: '100'
+  - title: 'Revenue is 0.8 times the assets: asset turnover'
+    title_short: Revenue, 0.8 times the assets
+    parts:
+    - size: 80
+      value: '80'
+  - title: 'Net income is 10% of the revenue: net profit margin'
+    title_short: Net income, 10% of the revenue
+    parts:
+    - size: 8
+      value: '8'
+      color: o
+  alt: >-
+    Four bars on one scale: equity of 40, assets of 100 (2.5 times the equity), revenue of 80 (0.8 times
+    the assets) and net income of 8 (10% of the revenue).
+  color:
+    Net Profit Margin: a
+    Asset Turnover: a
+    Equity Multiplier: a
+  numbers: "[a:10\\%] \\cdot [a:0.8] \\cdot [a:2.5] = 20\\%"
+  chart: >-
+    Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show
+    that the margin made the difference, as the turnover and the multiplier barely moved:
 weighted-average-cost-of-capital-wacc:
-  lead: "Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt at 4% interest. The interest lowers its taxes by a quarter, so the debt costs it 3%:"
+  lead: >-
+    Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt
+    at 4% interest. The interest lowers its taxes by a quarter, so the debt costs it 3%:
   rows:
-    - parts:
-        - { size: 60, label: "60% equity", value: "costs 9%" }
-        - { size: 40, label: "40% debt", value: "costs 3%", color: o }
-  alt: "One bar for the financing of a company, split into 60% equity that costs 9% and 40% debt that costs 3% after tax."
-  color: { Market Value of Equity: a, Cost of Equity: a, Total Debt: o, Cost of Debt: o }
+  - parts:
+    - size: 60
+      label: 60% equity
+      value: costs 9%
+    - size: 40
+      label: 40% debt
+      value: costs 3%
+      color: o
+  alt: >-
+    One bar for the financing of a company, split into 60% equity that costs 9% and 40% debt that costs
+    3% after tax.
+  color:
+    Market Value of Equity: a
+    Cost of Equity: a
+    Total Debt: o
+    Cost of Debt: o
   formula: 4
   separate: true
-  numbers: '[a:60\%] \cdot [a:9\%] + [o:40\%] \cdot [o:4\%] \cdot (1 - 25\%) = 6.6\%'
-  chart: "The three American telecom companies below paid between 3% and 5% for their capital in each year from 2022 to 2025:"
-
+  numbers: "[a:60\\%] \\cdot [a:9\\%] + [o:40\\%] \\cdot [o:4\\%] \\cdot (1 - 25\\%) = 6.6\\%"
+  chart: >-
+    The three American telecom companies below paid between 3% and 5% for their capital in each year from
+    2022 to 2025:
 gordon-growth-model-ggm:
-  lead: "Take a share that pays a dividend of 5, which grows by 2% a year, while investors require a return of 7%. Each later dividend is a bit higher but worth less today, and all of them together are the value of the share:"
+  lead: >-
+    Take a share that pays a dividend of 5, which grows by 2% a year, while investors require a return
+    of 7%. Each later dividend is a bit higher but worth less today, and all of them together are the
+    value of the share:
   columns:
-    title: "Each year's dividend (dashed) and what it is worth today"
-    title_short: "Dividend (dashed) and its worth today"
-    values: [4.77, 4.54, 4.33, 4.13, 3.94, 3.75, 3.58, 3.41, 3.25, 3.1, 2.95, 2.82]
-    outline: [5.1, 5.2, 5.31, 5.41, 5.52, 5.63, 5.74, 5.86, 5.98, 6.09, 6.22, 6.34]
+    title: Each year's dividend (dashed) and what it is worth today
+    title_short: Dividend (dashed) and its worth today
+    values:
+    - 4.77
+    - 4.54
+    - 4.33
+    - 4.13
+    - 3.94
+    - 3.75
+    - 3.58
+    - 3.41
+    - 3.25
+    - 3.1
+    - 2.95
+    - 2.82
+    outline:
+    - 5.1
+    - 5.2
+    - 5.31
+    - 5.41
+    - 5.52
+    - 5.63
+    - 5.74
+    - 5.86
+    - 5.98
+    - 6.09
+    - 6.22
+    - 6.34
     below:
-      - { at: 0.5, label: "Year 1" }
-      - { at: 11.5, label: "Year 12, and so on", label_short: "Year 12, etc." }
-  alt: "Twelve yearly dividends that grow from 5.10 to 6.34, each with its value today, which shrinks from 4.77 to 2.82."
-  color: { Dividends Per Share: a, Growth Rate: o, Rate of Return: a }
-  numbers: '\frac{[a:5] \cdot (1 + [o:2\%])}{[a:7\%] - [o:2\%]} = 102'
-  chart: "For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows how strongly it reacts to the two rates:"
+    - at: 0.5
+      label: Year 1
+    - at: 11.5
+      label: Year 12, and so on
+      label_short: Year 12, etc.
+  alt: >-
+    Twelve yearly dividends that grow from 5.10 to 6.34, each with its value today, which shrinks from
+    4.77 to 2.82.
+  color:
+    Dividends Per Share: a
+    Growth Rate: o
+    Rate of Return: a
+  numbers: "\\frac{[a:5] \\cdot (1 + [o:2\\%])}{[a:7\\%] - [o:2\\%]} = 102"
+  chart: >-
+    For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows
+    how strongly it reacts to the two rates:
+extended-dupont-analysis:
+  lead: >-
+    Take a company with 100 of revenue. Its operating income is 30 of that, its interest costs take a
+    fifth of the operating income, and tax takes a quarter of what is left:
+  draw: true
+  alt: A stream of 100 in revenue that narrows to 30 after costs, 24 after interest and 18 after tax.
+  formula: 5
+  chart: 'Alphabet''s return on equity fell from 32% in 2021 to 24% in 2022, then rose to 36% in 2025:'
+enterprise-value-breakdown:
+  lead: >-
+    Take a company whose shares are worth 50 in the market and whose debt is 170. It also holds 20 of
+    cash, which is taken off the total:
+  draw: true
+  alt: Steps of 50 for the shares, 170 for the debt and -20 for the cash that end at 200.
+  color:
+    Market Capitalization: a
+    Total Debt: o
+  separate: true
+  numbers: "[a:50] + [o:170] - 20 = 200"
+  chart: 'The market value of Ford''s shares fell from 84 billion in 2021 to 40 billion in 2024:'
+economic-value-added-eva:
+  lead: >-
+    Take a company with 100 of invested capital, which costs 8% a year to finance. Its operating profit
+    after tax is 11, so 8 of it pays for the capital and 3 is left as economic value added:
+  draw: true
+  alt: A block of capital, 100 wide and 11% high, of which 8% is its cost and 3% the value added.
+  color:
+    Weighted Average Cost of Capital: o
+  numbers: 11 - [o:8\%] \cdot 100 = 3
+  chart: >-
+    Home Depot's economic value added fell from 15 billion in 2022 to 12 billion in 2024, while Visa's
+    reached 15 billion in 2025:
+economic-value-added-momentum:
+  lead: >-
+    Take a company with a revenue of 100 last year, one square for every 1. Its economic value added was
+    10 then and is 13 now, so the growth is 3 squares out of the 100:
+  grid:
+    per_row: 20
+    per_row_short: 10
+    groups:
+    - count: 10
+      color: a
+      label: 'Economic value added last year: 10'
+      label_short: 'Value added last year: 10'
+    - count: 3
+      color: o
+      label: 'Added this year: 3'
+    - count: 87
+      color: m
+      label: Rest of last year's revenue
+      label_short: Rest of the revenue
+  alt: >-
+    A hundred squares for last year's revenue: 10 for the economic value added last year, 3 for what was
+    added this year and the rest in grey.
+  numbers: "\\frac{13 - 10}{100} = 3\\%"
+  chart: >-
+    Adobe's economic value added momentum rose from -2.5% in 2022 to 10.1% in 2025, while Visa's fell
+    from 12.3% to just below zero:
+intrinsic-valuation:
+  lead: >-
+    Take a company whose cash flow is 10 in the first year and grows by 5% a year, discounted at 10%.
+    The cash flows keep growing, while what they are worth today falls a little every year:
+  draw: true
+  alt: >-
+    Dashed columns for the cash flows that grow by 5% a year and filled ones for what they are worth today.
+  formula: 6
+  chart: 'Adobe''s intrinsic value came to about 213 per share, against 68 for Salesforce and 172 for
+    Intuit:'
+free-cash-flow-to-equity-valuation:
+  lead: >-
+    Take a company whose cash to its shareholders is 8 in the first year and grows by 5% a year, discounted
+    at a cost of equity of 10%. The cash keeps rising, while what it is worth today falls a little every
+    year:
+  draw: true
+  alt: >-
+    Two lines over twenty years: the cash to shareholders rises from 8 and its value today falls, with
+    the area under it as the value of the shares.
+  chart: 'Adobe came to about 221 per share in this model, against 61 for Salesforce and 170 for Intuit:'
+total-payout-model:
+  lead: >-
+    Take a company that pays 4 per share in dividends and buys back shares worth 2 per share in a year.
+    Together the 6 per share is what the model values:
+  draw: true
+  alt: A bar of 6 per share, 4 in dividends and 2 in shares bought back.
+  chart: >-
+    Coca-Cola's total payout value fell from 107 per share in 2021 to 72 in 2023, and with the forecasts
+    it reaches 124 in 2030:
+walter-model:
+  lead: >-
+    Take a company that earns 10 per share and pays 4 of it as dividends. The other 6 is kept, and earns
+    20% a year for the shareholders:
+  draw: true
+  alt: Earnings of 10, of which 4 is paid out and 6 is kept, and the 6 growing to 14.9 in five years.
+  formula: 0
+  chart: 'Coca-Cola''s Walter value fell from 189 per share in 2021 to 95 in 2022, then rose to 234 by
+    2025:'
+altman-z-score:
+  lead: >-
+    Take a company whose five ratios give the terms 0.36, 0.56, 0.66, 0.54 and 1.20. Added up they reach
+    3.32, past the grey zone and into the safe one. Without its sales, the last term, it would sit in
+    the grey zone:
+  zones:
+    max: 4
+    zones:
+    - until: 1.81
+      label: Distress
+      color: o
+    - until: 2.99
+      label: Grey zone
+      color: m
+    - label: Safe
+      color: a
+    terms:
+    - size: 0.36
+      label: X1
+      value: '0.36'
+    - size: 0.56
+      label: X2
+      value: '0.56'
+    - size: 0.66
+      label: X3
+      value: '0.66'
+    - size: 0.54
+      label: X4
+      value: '0.54'
+    - size: 1.2
+      label: X5
+      value: '1.20'
+    score: 'Score: 3.32'
+    key: X1 working capital, X2 retained earnings, X3 operating income, X4 market value, X5 sales
+    key_short:
+    - X1 working capital, X2 retained earnings,
+    - X3 operating income, X4 market value, X5 sales
+  alt: >-
+    Five terms that add up to a score of 3.32, over a distress zone up to 1.81, a grey zone up to 2.99
+    and a safe zone.
+  below:
+  - at: 1.81
+    label: Distress
+    value: '1.81'
+  - at: 2.99
+    label: Safe
+    value: '2.99'
+  numbers: 1.2 \cdot 0.3 + 1.4 \cdot 0.4 + 3.3 \cdot 0.2 + 0.6 \cdot 0.9 + 1.0 \cdot 1.2 = 3.32
+  chart: 'Uber''s score rose from -2.04 in 2021 to 1.06 in 2025, and Netflix''s reached 5.29 by 2025:'
+altman-z-score-private-firms:
+  lead: >-
+    Take a company whose five ratios give the terms 0.43, 0.42, 0.62, 0.38 and 1.20 to its score. Together
+    they make 3.05, above the safe line:
+  draw: true
+  alt: Five stacked terms that reach 3.05, just above the safe line of 2.90.
+  numbers: 0.717 \cdot 0.6 + 0.847 \cdot 0.5 + 3.107 \cdot 0.2 + 0.42 \cdot 0.9 + 0.998 \cdot 1.2 = 3.05
+  chart: 'Uber''s score rose from -0.12 in 2021 to 1.33 in 2025, while Netflix''s reached 2.61:'
+altman-z-score-non-manufacturers:
+  lead: >-
+    Take a company whose four ratios give the terms 1.31, 0.98, 0.67 and 0.63 to its score. Together they
+    make 3.59, above the safe line:
+  draw: true
+  alt: >-
+    A gauge with a distress zone up to 1.1, a grey zone up to 2.6 and a safe zone, with the needle at
+    3.59.
+  numbers: 6.56 \cdot 0.2 + 3.26 \cdot 0.3 + 6.72 \cdot 0.1 + 1.05 \cdot 0.6 = 3.59
+  chart: 'Netflix''s score reached 5.29 in 2025, while Uber''s rose from -2.04 to 1.06 over the same years:'
+altman-emerging-market-score:
+  lead: >-
+    Take a company whose ratios X1 to X4 are 0.2, 0.3, 0.1 and 0.6, with the constant 3.25 added to the
+    score. The four terms are 1.31, 0.98, 0.67 and 0.63, and the constant adds 3.25:
+  draw: true
+  alt: A constant of 3.25 and four terms that add up to 6.84, in the safe zone from 5.85.
+  formula: 4
+  numbers: 6.56 \cdot 0.2 + 3.26 \cdot 0.3 + 6.72 \cdot 0.1 + 1.05 \cdot 0.6 + 3.25 = 6.84
+  chart: 'Netflix''s score rose from 5.63 in 2021 to 8.54 in 2025, while Uber''s reached 4.31:'
+taffler-z-score:
+  lead: >-
+    Take a company with X1 of 0.1, X2 of 0.5, X3 of 0.3 and a no-credit interval of 100 days. Current
+    liabilities take a large share of its assets, so the third term is negative. Below zero the profile
+    is that of companies that failed, and this one stays above it:
+  draw: true
+  alt: A score that rises to 5.67, falls by 3.20 for the debts that are due and ends at 5.36, above zero.
+  formula: 5
+  numbers: 12.18 \cdot 0.1 + 2.50 \cdot 0.5 - 10.68 \cdot 0.3 + 0.029 \cdot 100 + 3.20 = 5.36
+  chart: 'Macy''s score was -11.3 in 2020, far below zero, and 2.4 by 2024, while Gap reached 5.9 in that
+    year:'
+campbell-hilscher-szilagyi-score:
+  formula: 1
+  chart: >-
+    The failure probability stayed between 0.02% and 0.07% in every year from 2021 to 2025, and was highest
+    in 2022:
+piotroski-score:
+  lead: >-
+    Take a company that passes seven of the nine tests. It fails the accruals test and the gross margin
+    test, and passes the rest:
+  draw: true
+  alt: Nine tests in three groups with seven ticks and two crosses, for the accruals and the gross margin.
+  chart: 'Tesla''s score fell from 8 in 2022 to 3 in 2023, while Ford''s stayed at 6 or below:'
+beneish-m-score:
+  lead: >-
+    Take a company whose indices are all 1 and whose total accruals are zero. Its M-score is the constant
+    plus the weighted indices, here minus 2.48 in total:
+  draw: true
+  alt: Seven steps up and down from -4.84 to -2.48, below the line of -1.78.
+  formula: 14
+  numbers: "-4.84 + 0.92 + 0.528 + 0.404 + 0.892 + 0.115 - 0.172 + 4.679 \\cdot 0 - 0.327 = -2.48"
+  chart: >-
+    Netflix's M-Score was above the threshold in 2021 and 2022, at -1.67 and -1.33, and below it from
+    2023 on:
+five-variable-beneish-m-score:
+  lead: >-
+    Take a company whose five indices are all 1, meaning no change from the year before. Its M-score is
+    then the constant of minus 6.065 plus the five weights:
+  draw: true
+  alt: A star with five arms, one for each index, all at 1.
+  formula: 9
+  numbers: "-6.065 + 0.823 + 0.906 + 0.593 + 0.717 + 0.107 = -2.92"
+  chart: 'Netflix''s score was -2.13 in 2022, its highest in the period, and -2.75 in 2025:'
+present-value-of-growth-opportunities-pvgo:
+  lead: >-
+    Take a share that costs 100, in a company that earns 5 per share and whose investors require 8% a
+    year. Without any growth, those earnings would be worth 62.5 of the price, and the rest pays for growth:
+  draw: true
+  alt: A price of 100, 62.5 for the earnings without growth and 37.5 for growth.
+  numbers: 100 - \frac{5}{8\%} = 37.5
+  chart: 'Analog Devices'' growth opportunities rose from about 84 per share in 2022 to 194 in 2025:'
+sustainable-growth-rate-sgr:
+  lead: >-
+    Take a company with 100 of equity that earns 20 in a year and pays out 8 of it as dividends. It keeps
+    the other 12, so its equity grows by 12% without new shares or debt:
+  draw: true
+  alt: Steps from 100 of equity, up 20 in earnings and down 8 in dividends, to 112.
+  color:
+    Return on Equity: a
+  numbers: "[a:20\\%] \\cdot 60\\% = 12\\%"
+  chart: 'Deckers'' sustainable growth rate rose from 31% in 2021 to 46% in 2024, while Nike''s fell to
+    6%:'
+internal-growth-rate-igr:
+  lead: >-
+    Take a company with 100 of assets that earns 10 on them and keeps half of its net income. The 5 it
+    keeps can fund growth of about 5.3% without outside money:
+  draw: true
+  alt: A hundred squares of assets, 95 that were there and five added from the earnings.
+  color:
+    Return on Assets: a
+  numbers: "\\frac{[a:10\\%] \\cdot 50\\%}{1 - [a:10\\%] \\cdot 50\\%} = 5.3\\%"
+  chart: 'Adobe''s internal growth rate rose from 22% in 2021 to 32% in 2025, while Intuit''s stayed below
+    11%:'
+graham-number:
+  lead: >-
+    Take a share with earnings of 4 per share and book value of 25 per share. Multiplying the earnings
+    by 22.5 gives 90, and the Graham number is the square root of that times the book value:
+  draw: true
+  alt: A rectangle of 90 by 25 next to a square with the same area and a side of 47.4.
+  numbers: "\\sqrt{22.5 \\cdot 4 \\cdot 25} = 47.4"
+  chart: >-
+    Citigroup's Graham number fell from 143 in 2021 to 93 in 2023, while Wells Fargo's rose to 86 by 2025:
+free-cash-flow-to-firm-fcff:
+  lead: >-
+    Take a company with an operating profit after tax (NOPAT) of 80 and depreciation of 20. It spends
+    60 on capital expenditure and ties up 10 more in working capital, so 30 is left as free cash flow:
+  draw: true
+  alt: Steps from 80 of NOPAT, up 20 and down 60 and 10, to a free cash flow of 30.
+  color:
+    NOPAT: a
+  numbers: "[a:80] + 20 - 60 - 10 = 30"
+  chart: 'Exxon''s free cash flow to the firm peaked at 53 billion in 2022, and fell to 18 billion in
+    2025:'
+free-cash-flow-to-equity-fcfe:
+  lead: >-
+    Take a company with net income of 50, depreciation of 20 and 10 of new net borrowing. It spends 60
+    on capital expenditure and its working capital does not change, so 20 is left for the shareholders:
+  draw: true
+  alt: >-
+    Cash of 50, 20 and 10 that comes in above 60 of capital expenditure and the 20 left for the shareholders.
+  numbers: 50 + 20 + 10 - 60 = 20
+  chart: 'Verizon''s free cash flow to equity fell from 40 billion in 2021 to 8 billion in 2023:'
+two-stage-dividend-discount-model:
+  lead: >-
+    Take a share that pays a dividend of 2 this year, and whose dividend grows by 10% a year in the high
+    growth phase of three years. After that it grows more slowly for good:
+  draw: true
+  alt: Dividends that grow quickly for three years, from 2.00 to 2.66, and more slowly after that.
+  formula: 3
+  chart: >-
+    Johnson & Johnson's two-stage value came to about 296 per share, against 290 for PepsiCo and 208 for
+    Procter & Gamble:
+residual-income:
+  lead: >-
+    Take a company that earns 10 in a year, on shareholders' equity of 100 at the start of the year. At
+    a cost of equity of 8%, the shareholders require 8 of that profit, and the 2 left over is the residual
+    income:
+  draw: true
+  alt: Ten blocks of net income, eight required by the shareholders and two left over.
+  numbers: 10 - 8\% \cdot 100 = 2
+  chart: >-
+    Visa's residual income rose from 12 billion in 2022 to 17 billion in 2025, while Mastercard's reached
+    14 billion:
+market-value-added-mva:
+  lead: >-
+    Take a company whose shares and debt are together worth 150 in the market, while the capital invested
+    in it came to 100:
+  draw: true
+  alt: Invested capital of 100 next to a market value of 150, with the 50 added on top.
+  numbers: 150 - 100 = 50
+  chart: 'Eli Lilly''s market value added rose from 243 billion in 2021 to 939 billion in 2025:'
+tobin-s-q-ratio:
+  lead: >-
+    Take a company whose assets would cost 125 to replace. Its shares are worth 150 and its liabilities
+    100, so the market values it at twice its replacement cost:
+  draw: true
+  alt: A market value of 250 above a replacement cost of 125 that fits in it twice.
+  color:
+    Market Value of Equity: a
+    Total Liabilities: o
+  numbers: "\\frac{[a:150] + [o:100]}{125} = 2"
+  chart: 'Texas Instruments'' Tobin''s Q fell from 7.6 in 2021 to 5.1 in 2025, while Intel''s stayed below
+    1.7:'
+ohlson-o-score:
+  lead: >-
+    Take a company with total assets of 1,000 at a price index of 1, so its size term is ln(1,000), 6.91.
+    Liabilities are half its assets, working capital 0.2 of assets, current liabilities equal to current
+    assets, net income 0.05 of assets and operating cash flow 0.2 of liabilities. Its O-score is -1.81:
+  draw: true
+  alt: 'An S-shaped curve from score to probability: -1.81 gives a chance of bankruptcy of 14%.'
+  formula: 11
+  numbers: >-
+    -1.32 - 0.407 \cdot 6.91 + 6.03 \cdot 0.5 - 1.43 \cdot 0.2 + 0.0757 \cdot 1 - 2.37 \cdot 0.05 - 1.83
+    \cdot 0.2 = -1.81
+  chart: 'Carnival''s score fell from -3.15 in 2021 to -4.11 in 2025, while Royal Caribbean''s reached
+    -4.01:'
+zmijewski-score:
+  lead: >-
+    Take a company with a return on assets of 0.05, liabilities of 0.6 of its assets and current assets
+    of 1.5 times its current liabilities. Its score X is -1.16, which gives a bankruptcy probability of
+    about 12%:
+  draw: true
+  alt: A bell curve with the area to the left of -1.16, 12%, marked as the probability of bankruptcy.
+  formula: 3
+  numbers: "-4.336 - 4.513 \\cdot 0.05 + 5.679 \\cdot 0.6 - 0.004 \\cdot 1.5 = -1.16"
+  chart: >-
+    Delta Air Lines' score fell from 1.02 in 2021 to -0.39 in 2025, below zero, while United's fell to
+    0.01:
+springate-score:
+  lead: >-
+    Take a company with working capital of 0.4 of its total assets, an operating profit of 0.1 of them,
+    earnings before tax of 0.3 of its current liabilities and sales of 0.5 of its total assets. Springate's
+    cut-off is 0.862, and the four terms get past it:
+  draw: true
+  alt: Four terms that add up to 1.12, past the cut-off of 0.862.
+  numbers: 1.03 \cdot 0.4 + 3.07 \cdot 0.1 + 0.66 \cdot 0.3 + 0.4 \cdot 0.5 = 1.12
+  chart: 'Macy''s score fell from 1.29 in 2021 to 0.75 in 2023, while Kohl''s reached 0.64 by 2024:'
+grover-score:
+  lead: >-
+    Take a company with working capital of 0.2 of its total assets, an operating income of 0.1 of them
+    and a return on assets of 0.05. Its score is 0.73, far above the healthy level of 0.01:
+  draw: true
+  alt: Three stacked terms that reach 0.73, with the healthy line at 0.01.
+  formula: 3
+  numbers: 1.65 \cdot 0.2 + 3.404 \cdot 0.1 - 0.016 \cdot 0.05 + 0.057 = 0.73
+  chart: 'Stellantis'' score fell from 0.48 in 2021 to -0.30 in 2025, while Ford''s was 0.14 in 2025:'
+fulmer-h-score:
+  lead: >-
+    Take a small company whose nine terms V1 to V9 add up to 6.15, against a constant of 6.08. Its H-score
+    is 0.07, just above the line below which failure is predicted:
+  draw: true
+  alt: The terms, together 6.15, above the constant of 6.08.
+  formula: 9
+  chart: 'Disney''s H-Score rose from 10.9 in 2021 to 12.7 in 2025, while Comcast''s stood at 11.8 in
+    2024:'
+reverse-discounted-cash-flow:
+  lead: >-
+    Take a share priced at 100 that pays a cash flow of 8 now, with a discount rate of 10% and perpetual
+    growth of 2% after five years. The growth that makes the present values add up to 100 is 1.5% a year:
+  draw: true
+  alt: 'The value of the share for each growth rate: a price of 100 leads to a growth of 1.5% a year.'
+  formula: 3
+  chart: 'Nvidia''s share price implies growth of 44% a year, against 100% a year so far:'
+earnings-power-value:
+  lead: >-
+    Take a company whose normalized operating profit after tax is 10 a year, with a cost of capital of
+    10%. Earnings that never grow are worth their yearly amount divided by that rate:
+  draw: true
+  alt: Earnings of 10 a year for twenty years, each filled up to what it is worth today.
+  formula: 2
+  numbers: "\\frac{10}{10\\%} = 100"
+  chart: 'Apple''s earnings power value was 85 per share, against a share price of 272:'
+monte-carlo-intrinsic-valuation:
+  lead: >-
+    Take a company whose value per share is uncertain. Simulating many possible inputs gives values that
+    mostly lie between 60 and 140, with 95 in the middle. The share price is 120:
+  draw: true
+  alt: A hundred dots for simulated values, piled up around 95, with the share price at 120 to the right.
+  chart: 'Apple''s simulated median value was 95 per share, against a share price of 272:'
+merton-distance-to-default:
+  lead: >-
+    Take a company whose assets are worth 100 and whose debt is 80. The shareholders get what the assets
+    are worth above the debt, here 20, and the lenders get the rest:
+  draw: true
+  alt: >-
+    What lenders and shareholders receive for each asset value: with assets of 100 and a debt of 80 the
+    shareholders get 20.
+  formula: 4
+  chart: >-
+    Ford's distance to default fell from 3.2 standard deviations in 2021 to 2.4 in 2022, then rose to
+    3.6 in 2025:
+iterative-distance-to-default:
+  formula: 5
+  chart: >-
+    Distance to default was 6.1 standard deviations in 2021, fell to 0.6 in 2022, and reached 4.7 in 2025:
+naive-distance-to-default:
+  lead: >-
+    Take a company whose shares are worth 60 and whose debt is 40. The naive model takes their sum, 100,
+    as the asset value:
+  draw: true
+  alt: Assets of 100, 40 of debt and 60 of shares, with the fall of 60 that leads to default.
+  formula: 0
+  numbers: 60 + 40 = 100
+  chart: 'Ford''s distance to default was -0.2 in 2022, the only negative year, and 3.9 in 2025:'
+black-cox-model:
+  lead: >-
+    Take a company whose assets are worth 100 today. Their value rises and falls, and in year two it drops
+    to 70, below the default point of 80. The Black-Cox model counts a default whenever the path touches
+    that point, not only at the end:
+  paths:
+    lines:
+    - values:
+      - 100
+      - 90
+      - 70
+      - 85
+      - 95
+      label: Asset value
+      color: a
+    levels:
+    - at: 80
+      label: 'Default point: 80'
+    marks:
+    - line: 0
+      at: 2
+      label: Touches the default point
+      under: true
+    below:
+    - at: 0
+      label: Today
+    - at: 4
+      label: Horizon
+  alt: >-
+    A line of the asset value over four periods: 100, 90, 70, 85 and 95, with a dashed line at the default
+    point of 80 that the value touches in period two.
+  formula: 2
+  chart: 'Ford''s Black-Cox distance to default was 2.4 in 2022, down from 3.2 in 2021, and 3.6 in 2025:'
+synthetic-credit-rating:
+  lead: >-
+    Take a large company with an operating income of 40 and an interest expense of 10. The operating income
+    covers the interest four times, and on Damodaran's ladder that coverage stands for a rating of A-:
+  draw: true
+  alt: >-
+    An operating income of four blocks of 10 against an interest expense of one, next to a ladder of ratings
+    from AAA to CCC with A- marked.
+  formula: 0
+  color:
+    Interest Coverage Ratio: a
+  numbers: "\\frac{[a:40]}{10} = 4"
+  chart: 'AT&T''s default spread jumped to 19% in 2022, while Apple''s stayed at 0.4% in every year:'
+peer-comparison:
+  chart: 'Price-to-Sales ranks highest among the peers at 100%, and Gross Margin lowest at 50%:'
+magic-formula:
+  lead: >-
+    Take three companies, each ranked from 1 to 3 on earnings yield and on return on capital. Company
+    A ranks 1st on yield and 2nd on return, so its total rank is 3; B totals 4 and C totals 5. The lowest
+    total ranks best:
+  draw: true
+  alt: 'The ranks of three companies on yield and return: A totals 3, B 4 and C 5.'
+  chart: >-
+    Apple ranked first in every year from 2021 to 2025, while Intel's rank fell from 3 in 2021 to 5 in
+    2022:
+mohanram-g-score:
+  lead: >-
+    Take a growth company that meets six of Mohanram's eight signals. Its profit is not steady and its
+    investment is too low, and his high group scores 6 to 8:
+  draw: true
+  alt: Eight signals, six of them met.
+  chart: 'Adobe''s G-Score stayed at 5 in every year from 2023 to 2025, while Apple''s fell from 4 to
+    2:'
+dechow-f-score:
+  lead: >-
+    Take a company with soft assets of 1.0 of its total assets, receivables that rose by 0.05 and inventories
+    that rose by 0.01. Its predicted value is -5.78, a probability of 0.31%, which is about 0.84 times
+    the average risk:
+  draw: true
+  alt: A thousand dots of which three are marked, the companies expected to misstate.
+  formula: 2
+  chart: 'Super Micro''s F-Score rose from 0.65 in 2023 to 6.13 in 2024, then fell to 0.83 in 2025:'
+montier-c-score:
+  lead: >-
+    Take a company that shows four of the six warning signs. The signs for its inventory and its depreciation
+    stay off:
+  draw: true
+  alt: A list of six warning signs, four of them present.
+  chart: 'Microsoft and Super Micro both scored 5 in 2021, while Apple''s score fell from 4 to 2 by 2022:'
+accruals-ratio:
+  lead: >-
+    Take a company with net income of 100 and cash flow from operations of 80, and with no cash flow from
+    investing. Its average total assets are 1,000. The 20 that is not backed by cash is accruals:
+  draw: true
+  alt: A net income of 100, 80 received in cash and 20 in accruals.
+  numbers: "\\frac{100 - 80 - 0}{1000} = 2\\%"
+  chart: 'Apple''s balance sheet accruals ratio was -10.5% in 2021 and -10.8% in 2025:'
+h-model:
+  lead: >-
+    Take a share that pays a dividend of 2. Its dividend growth starts at 10% and falls in a straight
+    line over eight years to the stable rate of 5%, with a 10% rate of return. The stable value is drawn
+    in blue and the extra value from the fading growth in orange:
+  draw: true
+  alt: >-
+    Growth that falls from 10% to 5% in eight years, with the stable value of 42 below it and the extra
+    value of 8 above.
+  numbers: "\\frac{2 \\cdot (1 + 5\\%)}{10\\% - 5\\%} + \\frac{2 \\cdot 4 \\cdot (10\\% - 5\\%)}{10\\%
+    - 5\\%} = 50"
+  chart: 'Coca-Cola''s H-Model value fell from 116 per share in 2021 to 63 in 2023, then rose to 115 in
+    2025:'
+justified-multiples:
+  lead: >-
+    Take a share that earns 1 per share and pays out half of it. Its earnings grow by 4% a year, and investors
+    require a return of 8%. The share is then worth 13 times its earnings, which is 13 blocks of earnings:
+  draw: true
+  alt: Thirteen blocks of one, the first of them the earnings of a year.
+  formula: 1
+  numbers: "\\frac{0.5 \\cdot (1 + 4\\%)}{8\\% - 4\\%} = 13"
+  chart: >-
+    Coca-Cola's justified trailing P/E was 58.6 in 2021, against an actual P/E of 26.3, and fell to 23.9
+    in 2023:
+return-decomposition:
+  lead: >-
+    Take a share whose earnings per share grow by 20% in a year, while its price-to-earnings ratio stays
+    the same. It also pays a dividend of 5% of its price. The price rises 20% and the total return is
+    25%:
+  draw: true
+  alt: Steps from a price of 100, up 20 for earnings growth and 5 for the dividend, to 125.
+  formula: 5
+  color:
+    Price Return: a
+    Dividend Return: o
+  numbers: "[a:20\\%] + [o:5\\%] = 25\\%"
+  chart: 'AMD''s total return was 128% in 2023 after -56% in 2022:'
+quality-score-qmj:
+  chart: 'Intel''s Quality Score fell from 0.20 in 2019 to -1.34 in 2025:'
+value-score:
+  chart: 'Intel''s Value Score fell from 1.43 in 2021 to -0.21 in 2023, then rose to 0.27 in 2025:'
+factor-analysis:
+  formula: 0
+  chart: >-
+    The mean information coefficient of the Piotroski Score was -0.13, and that of the Altman Z-Score
+    0.12:
+kaplan-zingales-index:
+  lead: >-
+    Take a firm with cash flow of 0.1 of its lagged net PPE, Q of 1.5, a debt share of 0.3, dividends
+    of 0.01 and cash of 0.1 of the same base. Its index is 0.74, which is higher, so the firm is more
+    constrained:
+  draw: true
+  alt: >-
+    Terms on two sides of a line: debt 0.94 and Tobin's Q 0.42 tighten, cash flow, cash and dividends
+    loosen.
+  formula: 5
+  numbers: >-
+    -1.001909 \cdot 0.1 + 0.2826389 \cdot 1.5 + 3.139193 \cdot 0.3 - 39.3678 \cdot 0.01 - 1.314759 \cdot
+    0.1 = 0.74
+  chart: 'Ford''s index fell from 1.47 in 2020 to -1.61 in 2023, while Apple''s stayed below -9 in every
+    year:'
+whited-wu-index:
+  lead: >-
+    Take a firm with cash flow of 0.1 of its assets, which pays dividends, long-term debt of 0.3 of assets,
+    total assets of 1,000 million and a sales growth of 0.1 with an industry average of 0.1. Its index
+    is about -0.36:
+  draw: true
+  alt: Bars for the six terms, of which size, -0.304, is by far the largest.
+  formula: 7
+  chart: >-
+    The Whited-Wu index of Standard Motor Products stayed between -0.39 and -0.37 in every year, against
+    about -0.6 for Ford:
+size-age-index:
+  lead: >-
+    Take a firm with total assets of 100 million at 2004 prices and ten years of listing. Its size is
+    ln(100), 4.61, and the index adds the size term, its square and the age term:
+  draw: true
+  alt: >-
+    Curves of the index over firm size for firms just listed and listed for 10 and 30 years, with the
+    firm at -2.88.
+  formula: 2
+  numbers: "-0.737 \\cdot 4.605 + 0.043 \\cdot 4.605^{2} - 0.040 \\cdot 10 = -2.88"
+  chart: >-
+    Airbnb's size-age index moved from -3.16 in 2020 to -3.36 in 2025, while Apple stayed at -4.64 in
+    every year:
+accrual-components:
+  lead: >-
+    Take a company whose working capital rises by 3% of its average total assets and whose non-current
+    operating assets rise by 2%. Its financial items do not change, so its total accruals are 5%:
+  draw: true
+  alt: Steps of 3% and 2% that add up to total accruals of 5%.
+  formula: 8
+  numbers: 3\% + 2\% + 0\% = 5\%
+  chart: >-
+    Apple's change in working capital went from 0.4% in 2021 to -5.6% in 2024, and rose back to 4.3% in
+    2025:
+accounting-conservatism:
+  lead: >-
+    Take a company with average total assets of 100 and non-operating accruals of -2, -1 and 1 in the
+    last three years. Their sum, -2, is negated and divided by 100, which gives a conservatism of 2%:
+  draw: true
+  alt: Non-operating accruals of -2, -1 and +1 in three years.
+  formula: 3
+  numbers: "-\\frac{(-2) + (-1) + 1}{100} = 2\\%"
+  chart: 'Apple''s measure fell from 5.5% in 2021 to -1.9% in 2024, while Microsoft''s stayed near 5%:'
+benford-s-law-score:
+  lead: >-
+    Take the first digits of a long list of reported numbers. Benford's law expects a 1 in 30.1% of them
+    and a 9 in only 4.6%:
+  draw: true
+  alt: The expected share of each first digit, from 30.1% for the 1 to 4.6% for the 9.
+  formula: 0
+  numbers: "\\frac{\\ln\\left(1 + \\frac{1}{1}\\right)}{\\ln\\left(10\\right)} = 30.1\\%"
+  chart: >-
+    The distance of Apple's digits from Benford's law was 0.032 in 2025, against 0.026 in 2024 and 0.036
+    in 2023:
+earnings-consistency:
+  lead: >-
+    Take a company whose earnings per share changed by 1, 2, 1 and -1 over four years. The average change,
+    0.75, divided by the average size of a change, 1.25, gives a consistency of 0.6:
+  draw: true
+  alt: Steps of +1, +2, +1 and -1 that end 3 higher after moves of 5 in total.
+  numbers: "\\frac{1 + 2 + 1 - 1}{1 + 2 + 1 + 1} = 0.6"
+  chart: >-
+    Microsoft's streak of earnings increases rose from 3 in 2021 to 7 in 2025, while Apple's fell to 0
+    in 2024:
+optimal-capital-structure:
+  lead: >-
+    Take a company financed 70% with equity, which costs 10%, and 30% with debt at 4% before tax. With
+    a tax rate of 25% the debt costs 3% after tax, and the cost of capital is 7.9%:
+  draw: true
+  alt: The cost of capital as a curve over the share of debt, lowest at 30% debt with 7.9%.
+  numbers: 70\% \cdot 10\% + 30\% \cdot 4\% \cdot (1 - 25\%) = 7.9\%
+  chart: >-
+    Coca-Cola's cost of capital is lowest at a debt ratio of 10%, and reaches 18.1% at the top of the
+    range:
+implied-cost-of-capital:
+  lead: >-
+    Take a share priced at 25 whose earnings per share rise from 5 this year to 6 next year. The increase
+    of 1 is 4% of the price, and the square root of that gives the return at which the price equals the
+    expected earnings:
+  draw: true
+  alt: A square of 100% by 100% with a small square of 4% in its corner, whose side is 20%.
+  formula: 3
+  numbers: "\\sqrt{4\\%} = 20\\%"
+  chart: 'Coca-Cola''s implied cost of capital peaked at 7.8% in 2024, against 5.7% in 2021:'
+gebhardt-lee-swaminathan-model:
+  lead: >-
+    Take a company whose return on equity is 17% in the first year and 14% in the third, as analysts forecast.
+    After that it fades in a straight line to a target of 8% by year twelve:
+  draw: true
+  alt: A return on equity of 17% in year one and 14% in year three that fades to 8% in year twelve.
+  formula: 1
+  chart: 'Coca-Cola''s return from this model rose from 8.1% in 2024 to 10.3% in 2025:'
+claus-thomas-model:
+  lead: >-
+    Take a company whose abnormal earnings, the earnings above the required return on its book value,
+    are 2 in the first year and rise by 0.2 a year over five years. The model adds what they are worth
+    today to the book value:
+  draw: true
+  alt: A book value followed by five years of abnormal earnings, from 2.0 to 2.8.
+  chart: 'Mondelez''s return rose from 3.4% in 2021 to 8.0% in 2025, while Coca-Cola''s peaked at 7.1%
+    in 2024:'
+nissim-penman-decomposition:
+  lead: >-
+    Take a company whose operations earn 30% on their net operating assets, and whose net borrowing cost
+    is 5%. With a leverage of 0.4, the spread of 25 points adds 10 points to the return on common equity,
+    which is then 40%:
+  draw: true
+  alt: Steps of 30% from the operations and 10% from borrowing that make a return of 40%.
+  formula: 10
+  color:
+    RNOA: a
+    Leverage Effect: o
+  numbers: "[a:30\\%] + [o:0.4] \\cdot 25\\% = 40\\%"
+  chart: >-
+    Coca-Cola's leverage effect added 15 points in 2021 and 11 in 2024, on top of an operating return
+    of 31% in 2021:
+discretionary-accruals:
+  lead: >-
+    Take a company whose total accruals are 10% of its lagged total assets. The Jones model expects 7%
+    of that from its growth and fixed assets, which leaves 3% as discretionary:
+  draw: true
+  alt: Companies around a line of expected accruals, with this one at 10% where the line expects 7%.
+  formula: 3
+  numbers: 10\% - 7\% = 3\%
+  chart: >-
+    Apple's discretionary accruals were 9.2% of lagged assets in 2021 and 8.1% in 2025, close to zero
+    in 2024:
+ohlson-juettner-nauroth-model:
+  chart: 'Coca-Cola''s implied cost of equity peaked at 9.8% in 2024, against 6.8% in 2023:'
+gordon-growth-implied-cost-of-capital:
+  lead: >-
+    Take a share that costs 50 and earns 4 per share next year. With all earnings paid out and no growth,
+    the return the shareholders earn is the earnings divided by the price:
+  draw: true
+  alt: Fifty squares for the price of the share, four of them the earnings of a year.
+  formula: 0
+  numbers: "\\frac{4}{50} = 8\\%"
+  chart: 'Pepsi''s implied return rose from 4.0% in 2021 to 5.8% in 2025, while Mondelez''s rose to 5.7%:'
+average-implied-cost-of-capital:
+  lead: >-
+    Take five models that each estimate the required return on a company. They give 6%, 7%, 8%, 6% and
+    5%, which is 6.4% on average:
+  draw: true
+  alt: Five estimates of 6%, 7%, 8%, 6% and 5% with their average of 6.4%.
+  formula: 0
+  numbers: "\\frac{6\\% + 7\\% + 8\\% + 6\\% + 5\\%}{5} = 6.4\\%"
+  chart: 'Coca-Cola''s average implied cost of capital rose from 5.7% in 2021 to 7.8% in 2024:'
+frankel-lee-value:
+  lead: >-
+    Take a share that costs 100, which the analysts' forecasts make worth 120. Its value to price is 1.2,
+    so the price stays below the value:
+  draw: true
+  alt: A value of 120 above a price of 100, with the missing 20 dashed.
+  formula: 3
+  numbers: "\\frac{120}{100} = 1.2"
+  chart: 'Coca-Cola''s value to price was above 1 in 2021 and 2024, while Apple''s fell to 0.35 in 2025:'
+equity-duration:
+  lead: >-
+    Take a share whose shareholders receive 20 a year for five years, discounted at 10%. The duration
+    is the average time to those payments, weighted by what each is worth today, and comes to 2.8 years:
+  draw: true
+  alt: The present values of five years, 18.2 down to 12.4, that balance at 2.8 years.
+  formula: 5
+  chart: 'Apple''s equity duration stayed near 18.5 years, while Exxon''s fell to 15.3 years in 2024:'
+analyst-growth-forecast:
+  lead: 'Take a company whose earnings per share are 1.00 this year and whose analysts expect 1.20 next
+    year:'
+  draw: true
+  alt: Earnings of 1.00 this year and 1.20 expected next year.
+  formula: 0
+  numbers: "\\frac{1.20}{1.00} - 1 = 20\\%"
+  chart: >-
+    Nvidia's next-year growth forecast was 96%, against 29% over the longer term, while Microsoft's longer-term
+    forecast was 23%:
+analyst-forecast-dispersion:
+  lead: >-
+    Take a company whose analysts' EPS estimates range from 0.90 to 1.10, around an average of 1.00. The
+    spread of 0.20 relative to that average is the dispersion:
+  draw: true
+  alt: Five estimates between 0.90 and 1.10 around an average of 1.00.
+  formula: 0
+  numbers: "\\frac{1.10 - 0.90}{1.00} = 20\\%"
+  chart: >-
+    ASML's forecast dispersion rose from 16% in 2026 to 61% in 2028, while Apple's stayed below 27% from
+    2027 on:
+graham-intrinsic-value:
+  lead: >-
+    Take a company with earnings of 4 per share that grows by 5% a year, at a corporate bond yield of
+    4.4%. Graham pays 8.5 times the earnings for no growth and 2 more times for each point of growth,
+    which gives a value of 74 per share:
+  draw: true
+  alt: 'A bar of 18.5 times the earnings: 8.5 for no growth and five times 2 for growth.'
+  formula: 0
+  numbers: 4 \cdot (8.5 + 2 \cdot 5) = 74
+  chart: 'Johnson & Johnson''s value fell from 630 per share in 2023 to 52 in 2024, then rose to 349 in
+    2025:'
+adjusted-present-value:
+  lead: >-
+    Take a company whose operations are worth 100 without debt. Its debt saves 20 in tax, as the present
+    value of the tax shields, so the adjusted present value is 120:
+  draw: true
+  alt: A column of 100 for the operations with 20 of saved tax on top.
+  formula: 4
+  numbers: 100 + 20 = 120
+shumway-hazard-model:
+  chart: 'The bankruptcy probability was highest in 2024 at 0.26%, and 0.01% in 2021:'
+cash-runway:
+  lead: >-
+    Take a company with 120 of cash and short-term investments, which uses 10 of cash a month. The cash
+    lasts 12 months:
+  draw: true
+  alt: Cash at the start of twelve months, falling from 120 to 10.
+  formula: 1
+  numbers: "\\frac{120}{10} = 12"
+  chart: 'Rivian''s cash runway rose from 23 months in 2023 to 94 in 2025:'
+fundamental-growth-rate:
+  lead: >-
+    Take a company whose operating profit after tax (NOPAT) is 100. It reinvests 40 of it, and the new
+    capital earns 15%. Its operating profit then grows by 6% a year, which is the reinvestment rate times
+    the return:
+  draw: true
+  alt: >-
+    Three squares inside each other: a profit of 100, the 40 that is reinvested and the 6 of extra profit.
+  formula: 6
+  color:
+    Reinvestment Rate: a
+  numbers: "[a:40\\%] \\cdot 15\\% = 6\\%"
+  chart: 'Microsoft''s fundamental growth rate fell from 15% in 2021 to 10% in 2022, and was 12% in 2025:'
+rule-of-40:
+  lead: >-
+    Take a company whose revenue grows by 30% a year and whose free cash flow is 15% of its revenue. Together
+    they make 45%, above the line of 40%:
+  draw: true
+  alt: >-
+    A field with growth and margin as its sides: the company at 30% and 15% lies above the diagonal of
+    40%.
+  formula: 3
+  numbers: 30\% + 15\% = 45\%
+  chart: 'ServiceNow''s score stayed near 55%, while Adobe''s fell from 66% in 2021 to 46% in 2023:'
+sales-efficiency:
+  lead: >-
+    Take a company that spent 100 on selling and marketing last period. This period it added 90 of new
+    revenue, so its magic number is 0.9:
+  draw: true
+  alt: Spending of 100 above new revenue of 90 on one scale.
+  formula: 2
+  numbers: "\\frac{90}{100} = 0.9"
+  chart: 'Datadog''s magic number stayed between 0.91 and 0.98 in every year, against 0.41 for HubSpot
+    in 2025:'
+calculated-billings:
+  lead: >-
+    Take a company with revenue of 100 this year. Its deferred revenue rose from 50 to 60, so it invoiced
+    10 more than it earned, and its calculated billings are 110:
+  draw: true
+  alt: A bar of 110, 100 of revenue and 10 of deferred revenue.
+  formula: 0
+  numbers: 100 + (60 - 50) = 110
+  chart: >-
+    Microsoft's calculated billings rose from 173 billion in 2021 to 217 billion in 2023, while Apple's
+    fell in 2023:
+accrual-quality:
+  chart: 'Microsoft''s accrual error fell from 0.055 in 2020 to 0.020 in 2025:'
+mcnichols-accrual-quality:
+  chart: 'Apple''s McNichols accrual quality fell from 0.028 in 2020 to 0.009 in 2025:'
+earnings-attributes:
+  chart: 'Microsoft''s persistence rose from -0.06 in 2018 to 1.05 in 2025:'
+leuz-earnings-management-measures:
+  chart: >-
+    Apple's operating earnings smoothness ranged between 0.57 and 1.49, lowest in 2020 and highest in
+    2024:
+graham-criteria:
+  lead: >-
+    Take a company that meets five of Graham's seven tests. It fails the financial condition test and
+    the dividend record test, and meets the rest:
+  draw: true
+  alt: 'A list of seven tests, five passed and two failed: the finances and the dividend record.'
+  formula: 9
+  numbers: 1 + 0 + 1 + 0 + 1 + 1 + 1 = 5
+  chart: 'Coca-Cola met more of the criteria over time, rising from 1 in 2000 to 4 in 2025:'
+return-on-incremental-invested-capital-roiic:
+  lead: >-
+    Take a company that invests 100 more in capital, and whose after-tax operating profit rises by 20
+    as a result. Its return on incremental invested capital is 20%:
+  draw: true
+  alt: Extra capital of 100 in five parts of 20 above an extra profit of 20.
+  formula: 2
+  numbers: "\\frac{20}{100} = 20\\%"
+  chart: 'Target''s return on incremental invested capital was 131% in 2023 and -5% in 2024:'
+owner-earnings:
+  lead: >-
+    Take a company with net income of 50, depreciation of 20, maintenance capital expenditure of 15 and
+    5 of working capital needed. Its owner earnings are 50:
+  draw: true
+  alt: Steps from a net income of 50, up 20 and down 15 and 5, to 50.
+  formula: 0
+  numbers: 50 + 20 - 15 - 5 = 50
+  chart: 'Coca-Cola''s owner earnings fell from 11.2 billion in 2021 to 3.4 billion in 2024:'
+normalized-earnings:
+  lead: >-
+    Take a company whose operating income swings between 30 and 70 over five years. Its normalized operating
+    income is the average of the five years, 50:
+  draw: true
+  alt: Five years of 60, 70, 50, 40 and 30 around a normal level of 50.
+  formula: 5
+  numbers: "\\frac{60 + 70 + 50 + 40 + 30}{5} = 50"
+  chart: 'Nucor''s normalized operating income was 6.7 billion in 2022 and 5.3 billion in 2024:'
+lintner-dividend-model:
+  lead: >-
+    Take a company whose earnings rise from 20 to 28 over five years, with a target payout of half. Each
+    year the dividend moves half of the way to the target:
+  draw: true
+  alt: A target that rises from 10 to 14 and a dividend that follows it to 13.
+  formula: 2
+  chart: >-
+    Procter & Gamble's target payout ratio was 28%, against -49% for Coca-Cola and -11% for Johnson &
+    Johnson:
+relative-valuation:
+  lead: >-
+    Take a company whose regression predicts a P/E of 20 from its growth, payout and risk. It trades at
+    25, so its mispricing is 25%:
+  draw: true
+  alt: A P/E of 20 that is explained above the 25 the share trades at.
+  formula: 2
+  numbers: "\\frac{25 - 20}{20} = 25\\%"
+unlevered-beta:
+  lead: >-
+    Take a company with a levered beta of 1.5, a debt to equity ratio of 1 and a tax rate of 50%. Its
+    debt adds 0.5 to the beta, so the beta without debt is 1.0:
+  draw: true
+  alt: >-
+    Two lines of the return on the share against the market, a steeper one with debt and a flatter one
+    without.
+  numbers: "\\frac{1.5 + 0 \\cdot (1 - 50\\%) \\cdot 1}{1 + (1 - 50\\%) \\cdot 1} = 1.0"
+  chart: 'Tesla''s unlevered beta was 2.2 in 2025, against 0.2 for Ford, with the market at 1:'
+harris-pringle-unlevered-beta:
+  lead: >-
+    Take a company with a levered beta of 1.5 and a debt to equity ratio of 1. Harris and Pringle keep
+    the debt at a fixed share of the value, so the unlevered beta is the levered beta over 1 plus the
+    debt ratio, here 0.75:
+  draw: true
+  alt: >-
+    The unlevered beta for each debt ratio: the Harris and Pringle line passes 0.75 at a ratio of 1, below
+    the line that counts taxes.
+  formula: 1
+  numbers: "\\frac{1.5 + 0 \\cdot 1}{1 + 1} = 0.75"
+  chart: 'Tesla''s unlevered beta was 1.94 in 2021 and 2.22 in 2025, while Ford''s fell to 0.20:'
+miles-ezzell-unlevered-beta:
+  lead: >-
+    Take a company with a levered beta of 1.5, a debt to equity ratio of 1, a tax rate of 25% and a cost
+    of debt of 5%. Miles and Ezzell rebalance the debt each year, which gives a tax factor of 0.988, so
+    the unlevered beta is about 0.75:
+  draw: true
+  alt: >-
+    A debt ratio that drifts away from its target during each of four years and is set back to it at the
+    end of the year.
+  formula: 2
+  numbers: "\\frac{1.5 + 0 \\cdot 0.9881 \\cdot 1}{1 + 0.9881 \\cdot 1} = 0.75"
+  chart: 'Tesla''s unlevered beta was 1.94 in 2021 and 2.22 in 2025, while Ford''s fell to 0.20:'
+bottom-up-beta:
+  lead: >-
+    Take an industry whose unlevered beta is 0.8, and a company in it with a debt to equity ratio of 0.5
+    and a tax rate of 25%. Relevering the industry beta gives the company a bottom-up beta of 1.1:
+  draw: true
+  alt: >-
+    Five peers with an average beta of 0.8 without debt, and the company at 0.8 plus 0.3 for its own debt.
+  formula: 1
+  numbers: 0.8 \cdot (1 + (1 - 25\%) \cdot 0.5) = 1.1
+  chart: 'ASML''s bottom-up beta rose from 1.4 in 2021 to 1.8 in 2025, while Coca-Cola''s fell to 0.6:'
+fama-french-cost-of-equity:
+  lead: >-
+    Take a company with a risk free rate of 3%. Its market beta is 1.0 and the market premium 5%. Its
+    size loading is 0.5 and the size premium 2%, and its value loading is zero. Its cost of equity is
+    9%:
+  draw: true
+  alt: 'A bar of 9%: 3% without risk, 5% for the market and 1% for size.'
+  formula: 2
+  numbers: 3\% + 1.0 \cdot 5\% + 0.5 \cdot 2\% = 9\%
+  chart: 'Exxon''s cost of equity peaked at 16% in 2022, while Apple''s peaked at 11% in 2023:'
+capitalized-r-and-d:
+  lead: >-
+    Take a company with operating income of 100 that spends 50 on research and development. Its R&D is
+    an asset that lasts for years, so this year's amortization of 30 is charged, and the adjusted operating
+    income is 120:
+  draw: true
+  alt: Steps from an operating income of 100, up 50 for research and down 30 for amortization, to 120.
+  chart: >-
+    Merck's research spending peaked at 31 billion in 2023, and the amortization of the research asset
+    reached 13 billion in 2025:
+organization-capital:
+  lead: >-
+    Take a company that spends 10 a year on selling, general and administrative expenses that build know-how.
+    Each year 15% of the earlier spending wears out, so the stock of organization capital is the sum of
+    what remains:
+  draw: true
+  alt: What is left of 10 spent in each of the last ten years, from 10 down to 2.3.
+  formula: 1
+  chart: 'Microsoft''s organization capital fell from 44% of total assets in 2022 to 31% in 2025:'
+cash-flow-return-on-investment-cfroi:
+  lead: >-
+    Take a company whose assets cost 100 to buy and that earns gross cash flows of 30 a year for four
+    years, with nothing left at the end. The rate that makes those cash flows worth 100 today is 7.7%:
+  draw: true
+  alt: >-
+    Four cash flows of 30 above what they are worth today at 7.7%, which adds up to the 100 the assets
+    cost.
+  formula: 4
+  chart: >-
+    Home Depot's cash flow return on investment fell from 57% in 2021 to 46% in 2023, and was 47% in 2024:
+creditgrades-model:
+  formula: 4
+  chart: 'The credit spread was 1.5% in 2021, 6.9% in 2022, the highest year, and 5.5% in 2025:'

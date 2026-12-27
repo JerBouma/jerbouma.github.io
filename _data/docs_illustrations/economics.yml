@@ -9,7 +9,7 @@ gdp-growth:
     Take an economy whose real GDP is 100 in one quarter and 110 in the next. The growth is the extra
     10 on the earlier 100:
   draw: true
-  alt: 'Two shelves of loaves of 10: ten in this quarter and eleven in the next.'
+  alt: Two quarters of 100 and 110, with the extra 10 marked.
   numbers: "\\frac{110}{100} - 1 = 10\\%"
   chart: >-
     The United States grew fastest in 2025, with 0.99% in the second quarter, while Germany's growth stayed
@@ -19,7 +19,7 @@ gdp-deflator:
     Take an economy that produces 100 of goods and services at the prices of the base year. At current
     prices the same output is worth 200, so the deflator is 200:
   draw: true
-  alt: The same basket of goods twice, with a price tag of 100 in the base year and of 200 now.
+  alt: The same goods at the prices of the base year, 100, and at current prices, 200.
   color:
     Nominal GDP: a
     Real GDP: o
@@ -32,7 +32,7 @@ consumption-to-gdp:
     Take an economy that produces 100 of output in a year, of which households and government spend 70
     on consumption:
   draw: true
-  alt: A shopping cart with seven of ten parcels, 70 of consumption, and three left outside.
+  alt: A bar of 100 in output, 70 of it consumption.
   color:
     Final Consumption Expenditure: o
     Nominal GDP: a
@@ -44,7 +44,7 @@ investment-to-gdp:
   lead: >-
     Take an economy with output of 100 in a year, of which 25 goes into new machinery, buildings and stock:
   draw: true
-  alt: Three sacks of 25 that are used up and one of 25 that is sown and sprouts.
+  alt: A column of 100 in output, 25 of it invested.
   formula: 0
   color:
     Gross Capital Formation: o
@@ -59,9 +59,7 @@ fixed-investment-to-gdp:
     Take a country whose output is 100 in a year. Businesses, government and households spend 22 of it
     on fixed assets: 10 on machinery, 8 on buildings and 4 on homes:
   draw: true
-  alt: >-
-    A square of 100 for the output next to a machine of 10, an office of 8 and a home of 4, on the same
-    scale.
+  alt: A bar of 100 in output with its 22 of fixed investment split into 10, 8 and 4.
   color:
     Gross Fixed Capital Formation: o
     Nominal GDP: a
@@ -72,7 +70,7 @@ exports:
 exports-to-gdp:
   lead: 'Take a country with output of 100 in a year, of which 30 is sold to buyers abroad:'
   draw: true
-  alt: Seven containers of 10 on the quay and three on a ship, sold abroad.
+  alt: A bar of 100 in output, of which 30 crosses the border.
   color:
     Exports of Goods and Services: o
     Nominal GDP: a
@@ -85,7 +83,7 @@ imports:
 imports-to-gdp:
   lead: 'Take a country with output of 100 in a year, of which its households and firms buy 30 from abroad:'
   draw: true
-  alt: A plane drops three parcels of 10 over a country with an output of 100.
+  alt: Output of 100 with 30 of imports added to it.
   color:
     Imports of Goods and Services: o
     Nominal GDP: a
@@ -114,7 +112,7 @@ debt-to-gdp:
     Take a country whose output is 100 in a year and whose government owes 60. The debt is worth a little
     over seven months of everything the country produces:
   draw: true
-  alt: A clock with twelve months for the output of 100, filled to 7.2 months by a debt of 60.
+  alt: Twelve months of output with a debt of 60 underneath that reaches 7.2 months.
   color:
     Gross Government Debt: o
     Nominal GDP: a
@@ -126,7 +124,7 @@ government-revenue:
 revenue-to-gdp:
   lead: 'Take a country with output of 100 in a year, of which the government collects 40 in revenue:'
   draw: true
-  alt: A temple with ten columns of 10, four of them for government revenue.
+  alt: A hundred squares of output, 40 of them collected by the government.
   color:
     Government Revenue: o
     Nominal GDP: a
@@ -138,7 +136,7 @@ government-tax-revenue:
 tax-revenue-to-gdp:
   lead: 'Take a country with output of 100 in a year, of which the government takes 30 in taxes:'
   draw: true
-  alt: A banknote of 100 from which scissors cut 30 in taxes.
+  alt: A ring of 100 in output, 30 of it paid in taxes.
   color:
     Government Tax Revenue: o
     Nominal GDP: a
@@ -165,7 +163,7 @@ government-deficit:
   lead: >-
     Take a government that spends 100 in a year and collects 80 in revenue. The gap of 20 is its deficit:
   draw: true
-  alt: Spending that rises to 100 and revenue that stays at 80, drawn as the open jaws of a crocodile.
+  alt: Spending that rises to 100 and revenue that stays at 80, with the gap of 20 between them.
   color:
     Government Revenue: a
     Government Expenditure: o
@@ -178,9 +176,7 @@ deficit-to-gdp:
     Take a country with output of 100 in a year, where the government collects 38 and spends 40. Its deficit
     of 2 is -2% of GDP:
   draw: true
-  alt: >-
-    A bar of 100 for the output, filled to 38 by revenue, with a magnifying glass over the 2 that are
-    spent on top.
+  alt: A bar of 100 in output, enlarged where the revenue ends at 38 and spending at 40.
   color:
     Government Revenue: a
     Government Expenditure: o
@@ -195,7 +191,7 @@ interest-expenditure-to-gdp:
 interest-expenditure-to-revenue:
   lead: 'Take a government that collects 40 in revenue in a year, of which 8 goes to interest on its debt:'
   draw: true
-  alt: 'Five taxpayers who pay 8 each: the 8 of the last one goes to the lenders.'
+  alt: A revenue of 40 in five parts of 8, one of which is interest.
   color:
     Interest Payable: o
     Government Revenue: a
@@ -210,7 +206,7 @@ government-debt-dynamics:
     Take a country whose primary balance is 1% of GDP, while the balance that keeps debt stable is 2%.
     The gap of -1 point means debt keeps rising:
   draw: true
-  alt: A person who walks 1% ahead on a treadmill that runs back 2%.
+  alt: Debt that rises by a point a year with a primary balance of 1% and stays level with one of 2%.
   color:
     Primary Balance: a
     Debt Stabilizing Primary Balance: o
@@ -225,7 +221,7 @@ real-gdp-per-capita:
     Take an economy that produces 1,000 of goods and services in a year, shared among 10 residents. Each
     one gets 100:
   draw: true
-  alt: Ten people who together carry an output of 1,000, 100 each.
+  alt: An output of 1,000 cut into ten equal parts of 100, one per person.
   color:
     Real Gross Domestic Product: a
   numbers: "\\frac{[a:1000]}{10} = 100"
@@ -248,7 +244,7 @@ output-gap:
 corporate-profits:
   lead: 'Take an economy whose income totals 100 in a year, of which firms keep 30 as profits:'
   draw: true
-  alt: A tower of ten floors for an income of 100, of which the top three are profits.
+  alt: A column of 100 in income, 30 of it profits.
   formula: 2
   color:
     Profits: o
@@ -262,7 +258,7 @@ trade-balance:
     Take a country that sells 90 of goods and services abroad in a year and buys 100 from abroad. Its
     trade balance is -10, a deficit:
   draw: true
-  alt: Two islands with an arrow of 90 out of the country and one of 100 into it.
+  alt: Exports of 90 above imports of 100, with the missing 10 dashed.
   color:
     Exports of Goods and Services: a
     Imports of Goods and Services: o
@@ -275,7 +271,7 @@ net-international-investment-position:
     Take a country whose residents own 120 of foreign assets and owe 150 to the rest of the world. Its
     investment position is -30:
   draw: true
-  alt: A mountain of 120 in foreign assets above the water and 150 of debts below it.
+  alt: Assets of 120 above a line and liabilities of 150 below it, a position of -30.
   color:
     External Financial Assets: a
     External Liabilities: o
@@ -293,7 +289,7 @@ reserves-import-cover:
     Take a country with 300 of reserves and imports of 100 a month, or 1,200 over the year. Its reserves
     pay for three months of imports:
   draw: true
-  alt: Twelve tins, one for each month of imports, of which the reserves fill the first three.
+  alt: Reserves of 300 that fall by 100 a month and are gone after three months.
   color:
     Total Reserves: a
     Imports of Goods and Services: o
@@ -326,7 +322,7 @@ purchasing-power:
     Take prices that rose from an index of 100 at the start to 125 now. Cash of 100 from the start then
     buys 80 of the start's goods:
   draw: true
-  alt: A banknote of 100 that shrinks to 80 as the price index rises from 100 to 125.
+  alt: A price index that rises from 100 to 125 while cash of 100 comes to buy only 80.
   formula: 0
   numbers: "\\frac{100 \\cdot 100}{125} = 80"
   chart: >-
@@ -367,7 +363,7 @@ terms-of-trade:
     Take a country whose export prices rise to 110 while its import prices stay at 100. Its terms of trade
     are 110, so each unit it sells buys 10% more imports:
   draw: true
-  alt: Ten barrels sold at 110 that pay for eleven crates at 100.
+  alt: Export prices that rise from 100 to 110 while import prices stay at 100.
   color:
     Export Price Index: a
     Import Price Index: o
@@ -379,7 +375,7 @@ household-savings-rate:
   lead: >-
     Take a household with disposable income of 100 in a year, of which 25 is saved and the rest is spent:
   draw: true
-  alt: 'A home, food, a car and a jar of savings that share an income of 100: 30, 25, 20 and 25.'
+  alt: 'A column of 100 in income: 30 for housing, 25 for food, 20 for everything else and 25 saved.'
   color:
     Gross Household Saving: o
     Adjusted Gross Disposable Income: a
@@ -390,7 +386,7 @@ household-debt-to-income-ratio:
     Take the households of a country whose gross disposable income is 100 in a year and whose debts come
     to 190. It would take almost two years of all their income to repay them:
   draw: true
-  alt: A person who pushes a boulder of 190 in debt uphill, next to a stone of 100 for a year of income.
+  alt: Two years of income of 100 each above a debt of 190.
   chart: >-
     Australian households owed the most, peaking at about 199% of their income in 2018, while US households'
     debt was 103% in 2015 and fell to 94% in 2020:
@@ -398,7 +394,7 @@ misery-index:
   lead: >-
     Take an economy with 5% unemployment and 3% inflation. Its misery index is 8, the two added together:
   draw: true
-  alt: Two rain clouds, five drops of unemployment and three of inflation, that fill a puddle of eight.
+  alt: Unemployment and inflation stacked over time, 5% and 3% now, together 8%.
   color:
     Unemployment Rate: a
     Inflation Rate: o
@@ -411,7 +407,7 @@ retail-sales:
     Take shop sales of 100 at the prices of a year ago, which are now 110 at the latest prices. The same
     goods would sell for 110 today:
   draw: true
-  alt: A shirt whose price tag of 100 is crossed out and replaced by 110.
+  alt: The same goods for 100 a year ago and 110 at the latest prices.
   numbers: "\\frac{100 \\cdot 110}{100} = 110"
   chart: 'US retail sales fell to 402 billion in April 2020 and reached 706 billion in December 2025:'
 industrial-production-index:
@@ -438,7 +434,7 @@ commodity-term-structure:
     Take a front futures contract at 80 and a contract twelve months further out at 72. The front trades
     8 above the far one, which is backwardation:
   draw: true
-  alt: Seven barrels for delivery between now and a year from now, the price falling from 80 to 72.
+  alt: Futures prices by month of delivery, falling from 80 now to 72 in twelve months.
   formula: 0
   color:
     Front: a
@@ -450,7 +446,7 @@ commodity-term-structure:
 commodity-prices:
   lead: 'Take a barrel that costs 50 US dollars. At 0.9 euro per dollar it costs 45 euros:'
   draw: true
-  alt: A barrel that costs a pile of 50 dollars or a pile of 45 euros.
+  alt: 'The same barrel on one scale: 50 in dollars and 45 in euros.'
   formula: 0
   color:
     Price in US Dollars: o
@@ -462,7 +458,7 @@ taylor-rule:
     Take a neutral policy rate of 2%, inflation of 4% against a target of 2%, and an output gap of 0.
     The rule calls for 7%:
   draw: true
-  alt: A mixing desk with sliders at 2%, 4%, 1% and 0% that add up to a policy rate of 7%.
+  alt: Steps of 2%, 4% and 1% that add up to a policy rate of 7%.
   color:
     Neutral Rate: a
     Inflation Rate: o
@@ -518,7 +514,7 @@ capacity-utilization:
   lead: 'Take an industry whose plants could make 100 of goods in a year and that actually makes 76 of
     them:'
   draw: true
-  alt: A big wheel with 25 cabins of which 19 are in use, 76 out of 100.
+  alt: A half ring for a capacity of 100, filled to 76.
   color:
     Industrial Production Index: o
     Capacity Index: a
@@ -527,7 +523,7 @@ capacity-utilization:
 money-supply:
   lead: 'Take money of 30 in cash and 70 in demand deposits. The M1 aggregate is 100:'
   draw: true
-  alt: Three banknotes for cash of 30 and a phone with 70 in the account.
+  alt: A bar of 100, 30 in cash and 70 in demand deposits.
   formula: 1
   color:
     Currency: a
@@ -565,7 +561,7 @@ excess-money-growth:
     Take money and nominal GDP that both stood at 100 a year ago. Money now stands at 108 and GDP at 105,
     so money grew 3 points faster:
   draw: true
-  alt: 'Two runners who started at 100: money is at 108 and nominal GDP at 105.'
+  alt: 'Two lines that start at 100: money ends at 108 and nominal GDP at 105.'
   numbers: "\\frac{108}{100} - \\frac{105}{100} = 3\\%"
   chart: 'In the Netherlands money grew 11% faster than nominal GDP in 2020, and 5% slower in 2018:'
 central-bank-policy-rate:
@@ -582,7 +578,7 @@ real-interest-rate:
     Take a bond that pays 5% in a year when prices rise by 2%. Of the 5%, 2% only keeps up with prices,
     and the remaining 3% is the real return:
   draw: true
-  alt: Someone climbs five steps, a yield of 5%, and slides back two, inflation of 2%, to end on the third.
+  alt: Steps from a yield of 5%, down 2% for inflation, to a real return of 3%.
   formula: 0
   color:
     Inflation Rate: o
@@ -629,9 +625,7 @@ net-liquidity:
     Take a central bank with 100 of total assets. Of these, 20 sit in the Treasury's cash account and
     10 in overnight reverse repos, which leaves 70 of net liquidity:
   draw: true
-  alt: >-
-    A doughnut of 100 in assets with a piece of 20 for the Treasury and one of 10 for reverse repos, and
-    70 left.
+  alt: A ring of 100 in assets with 20 for the Treasury, 10 in reverse repos and 70 left.
   color:
     Federal Reserve Total Assets: a
     Treasury General Account: o
@@ -645,7 +639,7 @@ natural-rate-of-interest:
     Take an economy whose trend growth is 1.5% a year, with other determinants adding 0.5 points. Its
     natural rate is 2%:
   draw: true
-  alt: 'A ball that rests at the bottom of a bowl at a rate of 2%: lower is too hot, higher too cold.'
+  alt: A bar of 2%, 1.5% from trend growth and 0.5% from other determinants.
   color:
     Trend Growth: a
     Other Determinants: o
@@ -695,7 +689,7 @@ credit-impulse:
     Take an economy with new credit of 8 of GDP this year, against 5 of GDP a year earlier. The credit
     impulse is 3 points:
   draw: true
-  alt: 'Two taps: a stream of 5 a year ago and one of 8 this year, 3 wider.'
+  alt: New credit of 5 a year ago and 8 this year, with the extra 3 marked.
   color:
     New Credit: a
   numbers: "\\frac{8}{100} - \\frac{5}{100} = 3\\%"
@@ -737,7 +731,7 @@ energy-intensity:
 energy-import-dependency:
   lead: 'Take a country that uses 100 of energy in a year, of which it imports 60 more than it exports:'
   draw: true
-  alt: A light bulb filled for 60 of 100 with imported energy.
+  alt: A column of 100 in energy, 60 of it from net imports.
   color:
     Net Imports: o
     Gross Inland Energy Consumption: a
@@ -746,7 +740,7 @@ energy-import-dependency:
 electricity-access:
   lead: 'Take a country of 100 people, of whom 97 live in a household with electricity:'
   draw: true
-  alt: A grid that links 97 of 100 people, with three that are not connected.
+  alt: A hundred squares, 97 with electricity and three without.
   color:
     Population With Access to Electricity: o
     Population: a
@@ -760,7 +754,7 @@ air-pollution:
 safe-drinking-water:
   lead: 'Take a country of 100 people, of whom 88 use safely managed drinking water:'
   draw: true
-  alt: A drop of water filled for 88 of 100.
+  alt: A bar of 100 people, 88 of whom use safely managed drinking water.
   color:
     Population Using Safely Managed Drinking Water: o
     Population: a
@@ -771,7 +765,7 @@ water-stress:
     Take a country with 100 of renewable freshwater, of which 20 must stay in rivers for the environment.
     Of the 80 left it withdraws 20, a water stress of 25%:
   draw: true
-  alt: 'A river of 100 cut through: 20 is taken out, 60 could still be taken and 20 stays for nature.'
+  alt: Freshwater of 100, 80 of it available, with withdrawals of 20 underneath.
   color:
     Total Freshwater Withdrawal: o
   numbers: "\\frac{[o:20]}{100 - 20} = 25\\%"
@@ -781,7 +775,7 @@ municipal-waste:
 municipal-recycling-rate:
   lead: 'Take 100 of municipal waste in a year, of which 55 is recycled:'
   draw: true
-  alt: 'Two bins: 45 of waste is burned or dumped and 55 is recycled.'
+  alt: A ring of 100 in waste, 55 of it recycled.
   color:
     Municipal Waste Recycled: o
     Municipal Waste Generated: a
@@ -790,7 +784,7 @@ municipal-recycling-rate:
 circular-material-use-rate:
   lead: 'Take an economy that uses 100 of materials in a year, of which 30 comes from recycled waste:'
   draw: true
-  alt: A stream of 100 in materials, 70 new from nature and 30 that loops back from waste.
+  alt: A column of 100 in materials, 70 new and 30 recycled.
   color:
     Circular Use of Materials: o
     Overall Material Use: a
@@ -810,7 +804,7 @@ unemployment-rates:
 labour-productivity:
   lead: 'Take an economy that produces 1,000 of GDP with 500 hours worked. Each hour produces 2:'
   draw: true
-  alt: Clocks of one hour, each with 2 of output under it.
+  alt: A rectangle of 500 hours wide and 2 per hour high, an output of 1,000.
   color:
     Real GDP: a
     Total Hours Worked: o
@@ -835,7 +829,7 @@ maternal-mortality-ratio:
 education-completion-rate:
   lead: 'Take 100 young people of completion age, of whom 90 finish the level:'
   draw: true
-  alt: 'Ten graduation caps of ten people: nine in the air and one on the ground.'
+  alt: Ten groups of 10 young people, nine of which finished the level.
   formula: 0
   color:
     Completers: o
@@ -845,7 +839,7 @@ education-completion-rate:
 internet-usage:
   lead: 'Take 100 people, of whom 85 used the internet in the last three months:'
   draw: true
-  alt: A phone with twenty icons of 5 people, seventeen of them lit.
+  alt: A hundred squares, 85 of them online.
   color:
     Individuals Using the Internet: o
     Population: a
@@ -878,7 +872,7 @@ initial-jobless-claims:
   lead: >-
     Take four weeks of initial claims of 200, 210, 220 and 230 thousand. The monthly average is 215 thousand:
   draw: true
-  alt: Four piles of claim forms of 200, 210, 220 and 230 thousand with a dashed average at 215.
+  alt: Four weeks of 200, 210, 220 and 230 thousand claims with their average at 215.
   formula: 0
   numbers: "\\frac{200 + 210 + 220 + 230}{4} = 215"
   chart: >-
@@ -889,7 +883,7 @@ job-vacancy-rate:
     Take a firm with 100 posts, of which 90 are filled and 10 are open vacancies that employers are trying
     to fill:
   draw: true
-  alt: Ten desks, nine with someone at work and one that is open.
+  alt: A hundred squares, 90 filled posts and 10 open ones.
   color:
     Job Vacancies: o
     Occupied Posts: a
@@ -926,7 +920,7 @@ wage-growth:
 labour-force-participation:
   lead: 'Take 100 people of working age: 55 have jobs, 15 are looking for work and 30 are neither:'
   draw: true
-  alt: One figure for 100 people, filled by 55 with a job, 15 who look for work and 30 who do neither.
+  alt: 'A bar of 100 people: 55 with a job, 15 who look for one and 30 who do neither.'
   formula: 0
   color:
     Employed: o
@@ -938,7 +932,7 @@ labour-share:
     Take an economy whose income is 100 in a year, of which workers receive 50 in wages and the self-employed
     20:
   draw: true
-  alt: 'A pizza of ten slices: five for wages, two for the self-employed and three for capital.'
+  alt: 'A ring of 100 in income: 50 in wages, 20 for the self-employed and 30 for capital.'
   color:
     Compensation of Employees: o
     GDP: a
@@ -949,7 +943,7 @@ unit-labour-costs:
     Take an economy that produces 100 of real output per worker, while pay per worker is 60. Each unit
     of output costs 0.6 in labour:
   draw: true
-  alt: A can for one unit of output, of which 0.60 is pay.
+  alt: Ten blocks of 10 units of output with 6 of pay under each.
   numbers: "\\frac{60}{100} = 0.6"
   chart: >-
     US unit labour costs rose from 123.6 in the first quarter of 2024 to 128.8 in the second quarter of
@@ -959,7 +953,7 @@ continuing-jobless-claims:
     Take four weeks in which 1.8, 1.9, 2.0 and 2.1 million people claim benefits. Their monthly average
     is 1.95 million:
   draw: true
-  alt: Four rows of people on benefits, growing from 1.8 to 2.1 million, with the average at 1.95.
+  alt: Four weeks of 1.8, 1.9, 2.0 and 2.1 million people on benefits around an average of 1.95 million.
   formula: 0
   numbers: "\\frac{1.8 + 1.9 + 2.0 + 2.1}{4} = 1.95"
   chart: 'Continued claims peaked at 20.33 million in May 2020 and bottomed out at 1.37 million in June
@@ -967,7 +961,7 @@ continuing-jobless-claims:
 insured-unemployment-rate:
   lead: 'Take 100 workers covered by unemployment insurance, of whom 20 are still claiming benefits:'
   draw: true
-  alt: Ten umbrellas for 100 insured workers, two of them open in the rain.
+  alt: A bar of 100 insured workers, 20 of whom claim benefits.
   color:
     Continued Claims: o
     Covered Employment: a
@@ -994,7 +988,7 @@ implied-equity-risk-premium:
     Take a share index whose expected return is 8%, while the 10-year Treasury yields 4%. The implied
     premium is 4 points:
   draw: true
-  alt: A cable car from a station at 4%, the Treasury, up to one at 8%, shares.
+  alt: A Treasury yield of 4% next to a return on shares of 8%, of which 4% is the premium.
   color:
     Treasury Bond Rate: o
   numbers: 8\% - [o:4\%] = 4\%
@@ -1019,7 +1013,7 @@ equity-bond-yield-gap:
     Take a stock market that earns 4% on its price and a 10-year bond that pays 4.5%. The gap is -0.5
     percentage points:
   draw: true
-  alt: 'Two flags: shares on a pole of 4% and bonds on one of 4.5%.'
+  alt: An earnings yield of 4% next to a bond yield of 4.5% on one scale.
   color:
     Earnings Yield: a
     Long Interest Rate: o
@@ -1032,8 +1026,7 @@ sahm-rule:
     Take a three-month average unemployment rate that fell to 4.0% and has climbed to 5.0% since. It crossed
     the signal of 0.5 points above the low, and is now 1 point above it:
   draw: true
-  alt: >-
-    Unemployment falls to a low of 4.0%, crosses the alarm line half a point above it and stands at 5.0%.
+  alt: Unemployment falls to a low of 4.0%, crosses the line half a point above it and stands at 5.0%.
   formula: 2
   color:
     Three Month Average: a
@@ -1045,9 +1038,7 @@ millennium-of-uk-macro-data:
     Take 100 of money in a year when prices stood at 50. If prices now stand at 100, the same money is
     worth 200 in current prices:
   draw: true
-  alt: >-
-    Prices that rise over the centuries: one pile of 100 when they stood at 50 and two piles, 200, now
-    that they stand at 100.
+  alt: A price index that rises from 50 to 100, next to money of 100 that becomes 200.
   numbers: "\\frac{100 \\cdot 100}{50} = 200"
   chart: 'The Bank Rate peaked at 17% in 1979 and was 0.25% in 2016:'
 stress-test-scenarios:
@@ -1074,7 +1065,7 @@ economic-policy-uncertainty:
     Take a base period in which the scaled share of articles on policy uncertainty averages 0.12. The
     share now stands at 0.18, so the index reads 150:
   draw: true
-  alt: 'Two front pages: two articles about policy uncertainty in the base period and three now.'
+  alt: The share of newspaper articles over time, now at 0.18 against an average of 0.12.
   numbers: "\\frac{100 \\cdot 0.18}{0.12} = 150"
   chart: 'Germany''s index peaked at 1,214 in March 2026 and was 721 in July:'
 geopolitical-risk-index:
@@ -1082,7 +1073,7 @@ geopolitical-risk-index:
     Take a base share of articles on geopolitical risk of 0.04. The share now stands at 0.06, so the index
     reads 150:
   draw: true
-  alt: 'Two globes: four trouble spots in the base period and six now.'
+  alt: The share of articles in the base period, 0.04, next to the 0.06 of now.
   formula: 1
   numbers: "\\frac{100 \\cdot 0.06}{0.04} = 150"
   chart: 'The world index was 178 in June 2026 and fell to 119 in November:'
@@ -1093,7 +1084,7 @@ backwardation:
     Take a commodity that costs 80 for delivery now and 72 for delivery in twelve months. The curve slopes
     down, and someone who keeps rolling into the cheaper contract earns the gap when prices do not move:
   draw: true
-  alt: A contract bought at 72 that rolls up to 80 as delivery comes closer.
+  alt: A futures price that rises from 72 to 80 in the twelve months to delivery.
   numbers: "\\frac{\\ln\\left(\\frac{80}{72}\\right) \\cdot 12}{12} = 10.5\\%"
   chart: >-
     Crude oil for delivery in twelve months was cheaper than the front contract on every day shown, 72
@@ -1183,9 +1174,7 @@ cost-of-carry:
     and having it at hand is worth 1%. That leaves a net cost of 5%, so the futures price for next year
     is 105.1:
   draw: true
-  alt: >-
-    A barrel at 100 today and at 105.1 in a year, with interest of 4%, storage of 2% and a convenience
-    of -1% in between.
+  alt: Steps from a price of 100 today, up 4% and 2% and down 1%, to a futures price of 105.1.
   numbers: 100 \cdot e^{(4\% + 2\% - 1\%) \cdot 1} = 105.1
   chart: >-
     Rolling gold futures costs about 5% a year, while crude oil earned between 14% and 16% on the days
@@ -1195,7 +1184,7 @@ real-and-nominal-interest-rates:
     Take a savings account that pays 5% while prices rise by 3%. Of the interest, 3 points only make up
     for the higher prices, and 2 points are left as the real rate:
   draw: true
-  alt: 'A glass of beer for a rate of 5%: 3% is foam that makes up for higher prices and 2% is beer.'
+  alt: A rate of 5% split into 3% for higher prices and a real rate of 2%.
   formula: 1
   numbers: 5\% - 3\% = 2\%
   chart: >-
