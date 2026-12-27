@@ -1,0 +1,466 @@
+{
+ "charts": {
+  "lbc-deficit": {
+   "type": "tabs",
+   "title": "Lebanon's current account and government debt",
+   "subtitle": "Both as a share of GDP, yearly, 2000 to 2019",
+   "note": [
+    "The current account is what the country earned abroad from exports, income and transfers minus what it spent abroad on imports and income paid out. A deficit of a fifth of GDP has to be paid for with money coming in from abroad, in Lebanon mostly deposits at its banks.",
+    "Government debt is the gross debt of the general government at the end of each year, in pounds and in dollars, as a share of that year's GDP at the official exchange rate."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "bar",
+     "title": "Current account balance",
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019"
+     ],
+     "series": [
+      {
+       "name": "Current account balance",
+       "data": [
+        -0.176,
+        -0.1969,
+        -0.2371,
+        -0.2559,
+        -0.2082,
+        -0.1278,
+        -0.0507,
+        -0.0646,
+        -0.1409,
+        -0.1904,
+        -0.1964,
+        -0.1383,
+        -0.2344,
+        -0.2565,
+        -0.2614,
+        -0.1712,
+        -0.2038,
+        -0.2277,
+        -0.2416,
+        -0.2096
+       ]
+      }
+     ],
+     "format": "percent",
+     "label": "Current account"
+    },
+    {
+     "type": "line",
+     "title": "Government debt",
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019"
+     ],
+     "series": [
+      {
+       "name": "Government debt",
+       "data": [
+        1.4808,
+        1.6308,
+        1.6312,
+        1.7131,
+        1.6955,
+        1.7893,
+        1.8329,
+        1.693,
+        1.6149,
+        1.445,
+        1.3683,
+        1.3439,
+        1.3106,
+        1.3544,
+        1.3848,
+        1.4094,
+        1.4794,
+        1.504,
+        1.5399,
+        1.7192
+       ],
+       "area": true
+      }
+     ],
+     "format": "percent",
+     "label": "Government debt"
+    }
+   ]
+  },
+  "lbc-pound": {
+   "type": "tabs",
+   "title": "The Lebanese pound and prices",
+   "subtitle": "Official pounds per US dollar, yearly change in consumer prices and what 100 pounds of 2018 bought",
+   "note": [
+    "The exchange rate is the official rate, the yearly average. It stayed at 1,507.5 pounds per dollar until 2022 while the pound traded far lower in the street; the official rate moved to 15,000 in February 2023 and to the market rate of 89,500 in early 2024. The scale is logarithmic.",
+    "Inflation is the change in the average level of consumer prices over each year, against the year before; 100% means prices doubled in a year. Purchasing power is what 100 pounds bought in each year at the average prices of 2018."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Official pounds per US dollar",
+     "x": [
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Pounds per dollar",
+       "data": [
+        1507.5,
+        1507.5,
+        1507.5,
+        1507.5,
+        1507.5,
+        1507.5,
+        1507.5,
+        1507.5,
+        13875.6,
+        89500.0,
+        89500.0
+       ]
+      }
+     ],
+     "format": "number",
+     "log": true,
+     "markers": [
+      {
+       "x": "2019",
+       "label": "Banks close"
+      },
+      {
+       "x": "2020",
+       "label": "Default"
+      }
+     ],
+     "label": "Pounds per dollar"
+    },
+    {
+     "type": "bar",
+     "title": "Inflation",
+     "x": [
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+     ],
+     "series": [
+      {
+       "name": "Inflation",
+       "data": [
+        -0.0375,
+        -0.0082,
+        0.0448,
+        0.0607,
+        0.0289,
+        0.8486,
+        1.5476,
+        1.7121,
+        2.2134
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2019",
+       "label": "Banks close"
+      },
+      {
+       "x": "2020",
+       "label": "Default"
+      }
+     ],
+     "label": "Inflation, 2015 to 2023"
+    },
+    {
+     "type": "bar",
+     "title": "Inflation",
+     "x": [
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Inflation",
+       "data": [
+        -0.0375,
+        -0.0082,
+        0.0448,
+        0.0607,
+        0.0289,
+        0.8486,
+        1.5476,
+        1.7121,
+        2.2134,
+        0.4524,
+        0.146
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2019",
+       "label": "Banks close"
+      },
+      {
+       "x": "2020",
+       "label": "Default"
+      }
+     ],
+     "label": "Inflation, 2015 to 2025"
+    },
+    {
+     "type": "line",
+     "title": "What 100 pounds of 2018 bought",
+     "x": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Purchasing power",
+       "data": [
+        100.0,
+        97.1,
+        52.5,
+        20.6,
+        7.6,
+        2.4,
+        1.6,
+        1.4
+       ]
+      }
+     ],
+     "format": "number",
+     "markers": [
+      {
+       "x": "2019",
+       "label": "Banks close"
+      },
+      {
+       "x": "2020",
+       "label": "Default"
+      }
+     ],
+     "label": "Purchasing power"
+    }
+   ]
+  },
+  "lbc-gdp": {
+   "type": "line",
+   "title": "Real GDP of Lebanon",
+   "x": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "series": [
+    {
+     "name": "Real GDP",
+     "data": [
+      89.9,
+      90.7,
+      93.0,
+      96.6,
+      99.0,
+      99.5,
+      101.0,
+      101.9,
+      100.0,
+      93.1,
+      73.2,
+      68.0,
+      67.6,
+      67.1,
+      62.4
+     ]
+    }
+   ],
+   "format": "number",
+   "markers": [
+    {
+     "x": "2019",
+     "label": "Banks close"
+    },
+    {
+     "x": "2020",
+     "label": "Default, port blast"
+    },
+    {
+     "x": "2024",
+     "label": "War"
+    }
+   ],
+   "subtitle": "Total output at constant prices, yearly, 2010 to 2024, 2018 = 100",
+   "note": [
+    "Real GDP is the total output of the economy at constant prices, not output per person. The data runs to 2024.",
+    "The fall of 2024 includes the war between Israel and Hezbollah from September to November 2024."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
+  },
+  "lbc-srilanka": {
+   "type": "tabs",
+   "title": "Real GDP and inflation in Lebanon and Sri Lanka",
+   "subtitle": "Yearly, by years from the year before the crisis: Lebanon 2018 to 2022, Sri Lanka 2021 to 2025",
+   "note": [
+    "Year 0 is the last year before the crisis: 2018 for Lebanon, whose banks closed in October 2019 and which defaulted in March 2020, and 2021 for Sri Lanka, which stopped paying its foreign debt in April 2022.",
+    "Real GDP is total output at constant prices with year 0 = 100. Inflation is the change in consumer prices over each year."
+   ],
+   "source": "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)",
+   "tabs": [
+    {
+     "type": "line",
+     "title": "Real GDP, year 0 = 100",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "series": [
+      {
+       "name": "Lebanon from 2018",
+       "data": [
+        100.0,
+        93.1,
+        73.2,
+        68.0,
+        67.6
+       ]
+      },
+      {
+       "name": "Sri Lanka from 2021",
+       "data": [
+        100.0,
+        92.7,
+        90.8,
+        95.3,
+        100.0
+       ]
+      }
+     ],
+     "format": "number",
+     "xname": "Years from the year before the crisis",
+     "label": "Real GDP"
+    },
+    {
+     "type": "line",
+     "title": "Inflation",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "series": [
+      {
+       "name": "Lebanon from 2018",
+       "data": [
+        0.0607,
+        0.0289,
+        0.8486,
+        1.5476,
+        1.7121
+       ]
+      },
+      {
+       "name": "Sri Lanka from 2021",
+       "data": [
+        0.0701,
+        0.4495,
+        0.1736,
+        -0.0043,
+        -0.005
+       ]
+      }
+     ],
+     "format": "percent",
+     "xname": "Years from the year before the crisis",
+     "label": "Inflation"
+    }
+   ]
+  }
+ }
+}
