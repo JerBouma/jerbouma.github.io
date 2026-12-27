@@ -1,0 +1,75 @@
+// Finance Toolkit metric pages with an illustration (_plugins/docs_illustrations.rb): the
+// drawing, the formula under it in the same colours, and the quiet labels further down
+.page__content .docs-ill {
+  display: block;
+  width: 100%;
+  margin: 1.5em 0 1.2em;
+
+  svg { display: block; width: 100%; height: auto; overflow: visible; font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+  .docs-ill__narrow { display: none; }
+  @media (max-width: 700px) {
+    .docs-ill__wide { display: none; }
+    .docs-ill__narrow { display: block; }
+  }
+
+  .t, .r-t { fill: var(--text-primary); }
+  .m { fill: var(--text-muted); }
+  .a-t { fill: var(--accent-color); }
+  .o-t { fill: var(--ill-orange); }
+  .a { fill: rgba(56, 189, 248, 0.24); stroke: rgba(56, 189, 248, 0.55); }
+  .o { fill: rgba(249, 115, 22, 0.3); stroke: rgba(249, 115, 22, 0.75); }
+  .r { fill: rgba(56, 189, 248, 0.06); stroke: var(--accent-color); stroke-width: 2; stroke-dasharray: 6 4; }
+  .g { fill: none; stroke: var(--text-muted); stroke-dasharray: 3 3; }
+  .l { stroke: var(--text-muted); }
+  .d { stroke: var(--ill-orange); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .p-a, .p-o { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .p-a { stroke: var(--accent-color); }
+  .p-o { stroke: var(--ill-orange); }
+}
+:root { --ill-orange: #fb923c; }
+:root[data-theme="light"] { --ill-orange: #c2410c; }
+
+.docs-ill-formula {
+  margin: 0.4em 0 1.4em;
+  font-size: 1.08em;
+  .il-a { color: var(--accent-color); }
+  .il-o { color: var(--ill-orange); }
+  @media (max-width: 700px) { font-size: 1em; }
+}
+
+// other names, quiet under the title
+.page__content p.docs-aka--top { margin: -0.3em 0 1.1em; }
+
+// what supports the explanation keeps a small label instead of a section heading
+.page .page__content:has(.docs-ill) h2.docs-quiet,
+.page .page__content:has(.docs-ill) h2:has(+ .docs-related) {
+  margin: 2.4em 0 0.7em;
+  padding: 0;
+  border: 0;
+  color: var(--text-muted);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px !important; // the docs headings are set with !important
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.page__content .docs-ill-chart { margin: 1.4em 0 0; }
+
+.page__content details.docs-fold {
+  margin: 1.6em 0 0;
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  + details.docs-fold { margin-top: 0; border-top: 0; }
+
+  > summary {
+    padding: 12px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    &:hover { color: var(--accent-color); }
+  }
+}
+.page__content p.docs-ill-source { margin: 0.8em 0 0; color: var(--text-muted); font-size: 0.85em; }

@@ -36,7 +36,7 @@ module DocsMarkdownCopies
     end
     root = Kramdown::Document.new(body, input: "html", html_to_native: true).root
     out = +"# #{doc.data['title']}\n\nSource: #{SITE_URL}#{doc.url}\n\n"
-    out << blocks(root.children).gsub(/[ \t]+\n/, "\n").gsub(/\n{3,}/, "\n\n").strip << "\n"
+    out << blocks(root.children).gsub(/\\class\{il-\w\}\{((?:[^{}]|\{[^{}]*\})*)\}/, '\1').gsub(/[ \t]+\n/, "\n").gsub(/\n{3,}/, "\n\n").strip << "\n"
     out << USE_WITH_AI
   end
 
@@ -101,6 +101,8 @@ module DocsMarkdownCopies
   def html_block(el)
     tag = el.value.to_s
     return table(el) if tag == "table"
+    # an illustration is told in words, its labels alone say little
+    return "\n\n(Illustration: #{el.attr['aria-label']})\n\n" if classes(el).split.include?("docs-ill")
     if tag == "pre"
       lang = el.attr["class"].to_s[/language-(\w+)/, 1]
       return "\n\n```#{lang}\n#{plain(el).rstrip}\n```\n\n"
@@ -121,6 +123,7 @@ module DocsMarkdownCopies
       prefix = { "parameters" => "## Parameters", "notes" => "## Notes" }[el.attr["id"]]
       return "#{prefix ? "\n\n#{prefix}\n\n" : ''}#{blocks(el.children)}"
     end
+    return "" if tag == "summary" && %w[Parameters Notes].include?(plain(el).strip)
     return "\n\n**#{inline(el.children).strip}**\n\n" if tag == "summary"
     "\n\n#{inline(el.children).strip}\n\n"
   end

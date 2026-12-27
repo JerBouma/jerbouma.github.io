@@ -955,6 +955,10 @@ module DocsMetricPages
     # the text where terms link to their own pages (link_terms, once every page exists)
     page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
     text, data = with_headings(description, name, page_key, site.data["docs_sections"])
+    if (ill = site.data.dig("docs_illustrations", page_key))
+      page = { :key => key, :fn => fn_name, :chart => chart_id, :mcp => mcp_key, :parameters => parameters, :notes => notes }
+      return illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
+    end
     out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
     # Python, or the same question through the Finance Toolkit MCP: the
     # question asks for exactly what the example's first table shows, so it
@@ -1032,6 +1036,124 @@ module DocsMetricPages
     out << %(<script src="/assets/js/docs-tabs.js?v=#{version}" defer></script>\n) if out.include?("docs-tabs")
     out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?('class="ft-chart"')
     out
+  end
+
+  # A page with an illustration (_data/docs_illustrations.yml) reads as one explanation without
+  # section headings: what the metric is, a small example drawn out, the formula with the same
+  # numbers, how to read it, and a chart of real companies whose buttons hold the Python code and
+  # the MCP question, as in the articles. The text is the docstring's; what it says beyond the
+  # first paragraph of each part (definitions of the inputs, limits, literature) follows in full
+  # under the chart.
+  LISTS_PAGES = /\A(?:Related m|A related m|Close relatives|- \[|The \[[^\]]*\]\([^)]*\) page explains)/
+
+  def illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
+    blocks = text.split(/\n\s*\n/).map(&:strip).reject(&:empty?)
+    aka, blocks = blocks.partition { |b| b.start_with?("**Also known as:**") }
+    pages, blocks = blocks.partition { |b| b.match?(LISTS_PAGES) }
+    cut = blocks.index { |b| b.end_with?("{: #interpretation}") } || blocks.size
+    reading = blocks[(cut + 1)..].to_a
+    top = blocks[0...cut].reject { |b| b.end_with?("{: #formula}") }
+    opening = top.shift
+    maths = top.each_index.select { |i| top[i].start_with?("$$") }
+    chosen = Array(ill["formula"] || -1).map { |i| maths[i] or raise "docs_illustrations.yml: #{page_key} has no formula #{i}" }
+    formulas = chosen.map { |i| top[i] }
+    details = top.each_with_index.filter_map do |block, i|
+      next if chosen.include?(i)
+      next block unless block.end_with?(":") && chosen.include?(i + 1)
+      # "The formula for X is as follows:" has done its work; one that explains the formula stays
+      block.match?(/ is as follows:\z/) ? nil : block.sub(/:\z/, ".")
+    end
+    details += reading.drop(1)
+
+    out = +""
+    out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
+    out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n#{ill['lead']}\n\n"
+    out << DocsIllustrations.figure(ill, page_key) << "\n\n"
+    out << illustrated_formula(formulas, ill) << "\n\n"
+    out << "<!--terms-->\n\n#{reading.first}\n{: #interpretation}\n\n<!--/terms-->\n\n" if reading.any?
+    out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page)
+    details << data unless data.empty?
+    details = (details + pages).join("\n\n")
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    unless details.empty?
+      out << "## More on the #{short}\n{: #details .docs-quiet}\n\n<!--terms-->\n\n#{details}\n\n<!--/terms-->\n\n"
+    end
+    unless page[:parameters].empty?
+      table = parameters_table(site, page[:fn], page[:parameters]).sub('<div class="docs-params">', '<div class="docs-params" id="parameters">')
+      out << %(<details class="docs-fold" markdown="1">\n<summary>Parameters</summary>\n\n#{table}\n\n</details>\n\n)
+    end
+    unless page[:notes].empty?
+      out << %(<details class="docs-fold" markdown="1">\n<summary>Notes</summary>\n\n<div id="notes" markdown="1">\n\n#{page[:notes]}\n\n</div>\n\n</details>\n\n)
+    end
+    out << references_section(parts[:references]).sub("{: #references}", "{: #references .docs-quiet}")
+    unless related.empty?
+      pills = related.map { |r| %(<a href="#{r[:url]}" class="ft-module-pill">#{CGI.escapeHTML(r[:title])}</a>) }
+      # link_terms finds this block by its shape, so the heading's style comes from the stylesheet
+      out << "## #{related_heading(page[:key], related.first[:group])}\n\n"
+      out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
+    end
+    out << %(<script src="/assets/js/ft-charts.js?v=#{site.time.to_i}" defer></script>\n)
+  end
+
+  # The formula in the colours of the illustration, with the example's numbers after it
+  def illustrated_formula(formulas, ill)
+    paint = ->(tex) { tex.gsub(/\[([ao]):([^\]]+)\]/) { "\\class{il-#{Regexp.last_match(1)}}{#{Regexp.last_match(2)}}" } }
+    formulas = formulas.map do |block|
+      tex = block.gsub(/\A\$\$\s*|\s*\$\$\z/, "")
+      # the result on the left keeps the colour of the text
+      left, equals, right = tex.partition("=")
+      (ill["color"] || {}).each { |term, c| right = right.gsub("\\text{#{term}}") { "\\class{il-#{c}}{\\text{#{term}}}" } }
+      left + equals + right
+    end
+    numbers = ill["numbers"] && paint.(ill["numbers"])
+    if numbers && !ill["separate"]
+      formulas[-1] = "#{formulas[-1]} = #{numbers}"
+    elsif numbers
+      formulas << numbers
+    end
+    # each in a box of its own, so docs_formula_blocks.rb doesn't take them for steps of one formula
+    boxes = formulas.map { |f| %(<div markdown="1">\n\n$$\n#{f}\n$$\n\n</div>) }
+    %(<div class="docs-ill-formula" id="formula" markdown="1">\n\n#{boxes.join("\n\n")}\n\n</div>)
+  end
+
+  # The example's result as a chart, with the code, the question and the table behind its buttons
+  # (the pattern of _includes/ft-chart.html; ft-charts.js adds Data and Embed)
+  def illustrated_chart(site, name, page_key, parts, page)
+    own = "/assets/data/financetoolkit-docs-charts/#{page[:key]}/#{page[:chart]}.json"
+    raise "docs_illustrations.yml: #{page_key} has no chart" unless File.exist?(File.join(site.source, own))
+    code, _, rest = parts[:example].partition(/^Which returns:/)
+    if (full = full_output(site, page[:key], page[:chart]))
+      code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
+      rest = full
+    end
+    code = code.strip.sub(/\A```python\n/, "```python\n# pip install financetoolkit\n")
+    question = (site.data.dig("financetoolkit_mcp", page[:key], page[:mcp]) || site.data.dig("financetoolkit_mcp", page[:key], page[:fn]) || {})["question"].to_s.strip
+    action = lambda do |panel, icon, label, title|
+      %(<button type="button" class="ft-chart-action" data-panel="#{panel}" aria-expanded="false" title="#{title}"><i class="fas #{icon}" aria-hidden="true"></i><span>#{label}</span></button>)
+    end
+    out = +%(<div class="ft-chart-box docs-result docs-ill-chart">\n<div class="ft-chart-actions" role="group" aria-label="Behind this chart">)
+    out << action.("python", "fa-code", "Python", "The Python code that returns this chart's data")
+    out << action.("mcp", "fa-comment-dots", "MCP", "The question to ask an AI assistant through the MCP server") unless question.empty?
+    out << action.("table", "fa-table", "Table", "Every row of the result as a table") << "</div>\n"
+    out << %(<div class="ft-chart" data-chart="#{page[:chart]}" data-docs="#{page_key}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
+    out << %(<div class="ft-chart-panel" data-panel="python" hidden markdown="1">\n\n#{code}\n\n</div>\n)
+    unless question.empty?
+      out << <<~HTML
+        <div class="ft-chart-panel" data-panel="mcp" hidden>
+        <div class="ft-chart-panel__card">
+        <p class="ft-chart-panel__label"><i class="fas fa-comment-dots" aria-hidden="true"></i> Ask your AI assistant</p>
+        <p class="ft-chart-panel__question">#{CGI.escapeHTML(question)}</p>
+        <div class="ft-chart-panel__foot">
+        <p class="ft-chart-panel__note">Works in Claude, ChatGPT or any other client connected to the <a href="/projects/financetoolkit/mcp">Finance Toolkit MCP server</a>.</p>
+        <button type="button" class="ft-chart-panel__copy"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        </div>
+        </div>
+        </div>
+      HTML
+    end
+    out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{rest.strip}\n\n</div>\n</div>\n\n)
+    key = code.include?("api_key=") ? " The code needs a [Financial Modeling Prep API key](/fmp), and the free plan covers 87 tickers." : ""
+    out << "The figures come from the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, and the chart's buttons show how to get them yourself.#{key}\n{: .docs-boilerplate .docs-ill-source}\n\n"
   end
 
   # The docs sidebar is how readers move through the documentation, so it says
@@ -1534,7 +1656,7 @@ module DocsMetricPages
         parts = parts.merge(:notes => notes_for_page(notes_for(parts[:arguments].to_s), anchor, family))
         # a variant's page has no MCP question of its own (the function's asks for the default)
         content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
-        reads = reads?(content[/<!--terms-->(.*?)<!--\/terms-->/m, 1].to_s, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
+        reads = reads?(content.include?("docs-ill") ? content : content[/<!--terms-->(.*?)<!--\/terms-->/m, 1].to_s, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
         profile = search_profile(info[:title], key, fn_name, formula, reads)
         # a method's own block makes the search description, not the function's opener
         description = unique_description(info[:title], written_description(site, url, profile[:closing]) || description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
@@ -1556,6 +1678,7 @@ module DocsMetricPages
           "docs_module"          => cls[:name],
           "docs_module_url"      => cls[:url],
           "docs_function"        => fn_name,
+          "docs_chart"           => content[/data-docs="[^"]*" data-src="([^"?]+)/, 1],
           "docs_aka"             => also_known_as(parts[:description]),
           "docs_formula"         => formula,
           "docs_reads"           => reads,
@@ -1654,6 +1777,9 @@ module DocsMetricPages
     end
     generate_concepts(site, function_urls, built, seen_descriptions)
     distinct_titles(built)
+    drawn = built.map { |b| b.first.url.to_s.sub(/\.html\z/, "") }
+    lost = (site.data["docs_illustrations"] || {}).keys.reject { |k| drawn.any? { |u| u.end_with?("/docs/#{k}") } }
+    raise "docs_illustrations.yml: no such page: #{lost.join(', ')}" if lost.any?
     link_terms(site, built)
     rewrite_navigation(site)
   end

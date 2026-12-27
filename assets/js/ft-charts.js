@@ -67,8 +67,8 @@
       var full = actions.offsetWidth;
       // the title keeps at least 300px next to the buttons, or the buttons fold away; only the
       // title shares a row with them, so the subtitle and tabs below use the full width
-      // a docs result has only Table (and Data): those short buttons never fold away
-      var collapse = !box.classList.contains('docs-result') && box.clientWidth - full - 32 < 300;
+      // a docs result with only Table (and Data) keeps those short buttons in view
+      var collapse = (!box.classList.contains('docs-result') || box.classList.contains('docs-ill-chart')) && box.clientWidth - full - 32 < 300;
       actions.classList.toggle('is-collapsed', collapse);
       if (!collapse) menu(false);
       if (head) head.style.paddingRight = (actions.offsetWidth + 16) + 'px';
@@ -1529,19 +1529,20 @@
     actions.appendChild(button);
   }
 
-  // An "Embed" button for the charts in the articles: the one line of HTML that shows this
+  // An "Embed" button for the charts in the articles and on the illustrated docs pages: the one line of HTML that shows this
   // chart on another page (the /embed page draws it from the same data), a credit line to copy,
   // and the licence, in a panel over the chart
   function addEmbed(box, spec) {
     var holder = box.closest('.ft-chart-box');
     var actions = holder && holder.querySelector('.ft-chart-actions');
     var at = location.pathname.match(/^\/articles\/([a-z0-9-]+?)(?:\.html)?\/?$/);
+    var docs = box.getAttribute('data-docs');
     var id = box.getAttribute('data-chart');
-    if (!at || !actions || !id || actions.querySelector('[data-panel="embed"]')) return;
-    var url = location.origin + '/embed?a=' + at[1] + '&c=' + encodeURIComponent(id);
+    if (!(at || docs) || !actions || !id || actions.querySelector('[data-panel="embed"]')) return;
+    var url = location.origin + (docs ? '/embed?d=' + docs : '/embed?a=' + at[1]) + '&c=' + encodeURIComponent(id);
     var label = (box.getAttribute('aria-label') || spec.title || id).replace(/"/g, "'");
     var code = '<iframe src="' + url + '" title="' + label + '" width="100%" height="520" style="border:0" loading="lazy"></iframe>';
-    var credit = 'Source: ' + (spec.source || 'jeroenbouma.com') + ', via Jeroen Bouma, ' + location.origin + '/articles/' + at[1];
+    var credit = 'Source: ' + (spec.source || (docs ? 'Finance Toolkit' : 'jeroenbouma.com')) + ', via Jeroen Bouma, ' + location.origin + (docs ? '/projects/financetoolkit/docs/' + docs : '/articles/' + at[1]);
     var panel = document.createElement('div');
     panel.className = 'ft-chart-panel';
     panel.setAttribute('data-panel', 'embed');
@@ -1549,7 +1550,7 @@
     var card = document.createElement('div');
     card.className = 'ft-chart-panel__card';
     card.innerHTML = '<p class="ft-chart-panel__label"><i class="fas fa-code" aria-hidden="true"></i> Use this chart on your own page</p>' +
-      '<p class="ft-chart-panel__text">Paste this where the chart should appear. It stays interactive and keeps its source and a link to the article. Add <code>&amp;theme=dark</code> to the address for a dark background, and change the height if the chart needs more room.</p>';
+      '<p class="ft-chart-panel__text">Paste this where the chart should appear. It stays interactive and keeps its source and a link to ' + (docs ? 'this page' : 'the article') + '. Add <code>&amp;theme=dark</code> to the address for a dark background, and change the height if the chart needs more room.</p>';
     function row(text, name) {
       var wrap = document.createElement('div');
       wrap.className = 'ft-embed-row';
