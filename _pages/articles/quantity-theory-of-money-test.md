@@ -4,8 +4,8 @@ seo_title: "Quantity Theory of Money Tested in 110 Countries, 1960 to 2025"
 date: 2035-09-18 15:00:00 +0200
 last_modified_at: 2035-09-18
 permalink: /articles/quantity-theory-of-money-test
-excerpt: "In 110 countries from 1960 to 2025, money growth beyond real growth and inflation moved almost one for one over decades. Where money grew less than 10% a year faster than the economy, an extra point of money went with only about two-thirds of a point of inflation, and in a single year with far less."
-description: "The quantity theory of money tested in 110 countries, 1960 to 2025: money growth and inflation one for one over decades, looser at low inflation and in a year."
+excerpt: "In 110 countries from 1960 to 2025, inflation over the decades was about as high as the growth of money beyond what the economy produced. Where money grew slowly the link was looser, and within a single year it was weak."
+description: "The quantity theory of money tested in 110 countries, 1960 to 2025: over decades inflation followed money growth one for one, less closely at low inflation and hardly within a year."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "If a country creates money faster than its economy grows, prices should rise by the difference. It is one of the oldest ideas in economics. I checked it against 110 countries and more than six decades of data."
 key_points:
-  - "Over long periods money and prices moved together. In the typical one of the 19 countries where money grew more than 20% a year faster than the economy, inflation was about 30% a year, almost exactly that gap."
-  - "Where money grew less than 10% a year faster than the economy, the link was looser: an extra point of money growth went with about two-thirds of a point more inflation."
-  - "Over a single year money growth said little about inflation in those countries. In the US, money ran ahead of prices in the 2010s, but from 2020 to 2024 prices rose by about as much as money grew beyond the economy."
+  - "Where money grew more than 20% a year faster than the economy, inflation over the decades was about as high as that gap."
+  - "Where money grew more slowly, as in most rich countries, an extra point of money growth went with only about two-thirds of a point more inflation."
+  - "Over a single year money said little about prices in those countries. In the US, prices rose by almost as much as the money created from 2020, after a decade in which money ran well ahead of them."
 cover:
   image: /assets/images/articles/quantity-theory-of-money-test/cover.jpg
   alt: "Black-and-white photograph of a long factory hall with rows of printing presses, where women and men sit at the machines next to stacks of paper and a man in an apron stands in the aisle on the left."
@@ -28,17 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1960 to 2023 the amount of money in Argentina grew by about 70% a year on average, while its economy grew by about 2% a year. Consumer prices rose by about 70% a year as well.
+From 1960 to 2023 the amount of money in Argentina grew by about 70% a year on average, while its economy grew only slowly. Consumer prices rose by about 70% a year as well.
 
-Does inflation follow money growth? Over long periods it did, almost one for one, wherever money grew much faster than the economy. In countries where money grew more slowly the link was looser, and over a single year it was weak. That matters, because the idea that printing money causes inflation comes up in almost every debate about central banks. The test covers what happened on average across countries and decades. It does not show what causes what. I use the Global Macro Database, with money, consumer prices and real GDP for 110 countries from 1960 to 2025.
+Does inflation follow money? Over long periods it did, almost one for one, in countries where money grew much faster than the economy. Where money grew more slowly the link was looser, and within a single year it was weak. The idea that printing money causes inflation comes up in almost every debate about central banks. The test shows what moved together across countries and decades, not what caused what. I use the Global Macro Database, with money, consumer prices and real GDP for 110 countries from 1960 to 2025.
 
-## An Old Idea in One Equation
+## Where Money Grew Fast, Prices Rose as Fast
 
-The idea goes back at least to David Hume in the 18th century. Irving Fisher wrote it as an equation in 1911: the money in an economy, times the number of times each unit of it is spent in a year, equals the price level times everything bought. If the speed at which money is spent stays the same, prices have to rise as fast as money grows beyond what the economy produces. Milton Friedman put it most bluntly, in his lecture of 1970: inflation is always and everywhere a monetary phenomenon.
+The idea goes back at least to David Hume in the 18th century. Irving Fisher wrote it as an equation in 1911: the money in an economy, times the number of times each unit of it is spent in a year, equals the price level times everything bought. If people keep spending money at the same speed, prices have to rise by the difference between the growth of money and the growth of what the economy produces. I call that difference money growth beyond real growth. Milton Friedman put the idea most bluntly in 1970: inflation is always and everywhere a monetary phenomenon.
 
-The best-known test is by George McCandless and Warren Weber of the Federal Reserve Bank of Minneapolis. With data for 110 countries over the 30 years to 1990 they found that money growth and inflation were "highly correlated" for every measure of money they tried.[^mw] I redo it with M2, a broad measure of money that includes cash and most bank deposits, and with each country's money growth beyond its real GDP growth, which is what the theory says inflation should be.
-
-Countries where money grew faster had higher inflation, close to one for one:
+The best-known test is by George McCandless and Warren Weber of the Federal Reserve Bank of Minneapolis, who found for the 30 years to 1990 that money growth and inflation were "highly correlated" for every measure of money they tried.[^mw] I redo it with M2, a broad measure of money that includes cash and most bank deposits. Countries where money grew faster had higher inflation, close to one for one:
 
 {% capture code_countries %}
 ```python
@@ -90,9 +88,9 @@ averages = pd.DataFrame(averages).T
 {% endcapture %}
 {% include ft-chart.html id="qtm-countries" src="/assets/data/article-charts.json" label="Money growth and inflation in 110 countries, 1960 to 2025" code=code_countries mcp="What was the average yearly growth of the M2 money supply, of real GDP and of the consumer price index of Argentina, Peru, Chile, Germany, Switzerland and the United States from 1960 to the last year each has data, from the Global Macro Database?" %}
 
-**In the typical one of the 19 countries where money grew more than 20% a year faster than the economy, inflation was about 30% a year, almost exactly that gap.** Argentina, Brazil, Peru and Turkey sit on the line. So does the Democratic Republic of the Congo, where prices more than doubled in the average year from 1963 to 1995. No country had money growth like that without high inflation, and no country had inflation above 15% a year without money growth of about the same size.
+**In the 19 countries where money grew more than 20% a year faster than the economy, inflation was typically about 30% a year, almost exactly that gap.** Argentina, Brazil, Peru and Turkey are among them, and so is the Democratic Republic of the Congo, where prices more than doubled in the average year from 1963 to 1995. No country had money growth like that without high inflation, and no country had high inflation for long without it.
 
-The line is not met exactly. In the typical country inflation ran about 2 points a year below the growth of money beyond real GDP. People and firms held more money relative to their spending over time, as banking spread and incomes rose, so not every new unit of money went into prices.
+Inflation did stay a little below what the theory predicts, by about 2 points a year in the typical country. As banking spread and incomes rose, people and firms held more money relative to their spending, so not every new unit of money went into prices.
 
 ## Where Money Grew Slowly, the Link Was Looser
 
@@ -145,13 +143,13 @@ correlation_money = slower["Money"].corr(slower["Inflation"])
 {% endcapture %}
 {% include ft-chart.html id="qtm-low" src="/assets/data/article-charts.json" label="Money growth and inflation in 57 countries with slower money growth, 1960 to 2025" code=code_low mcp="What was the average yearly growth of the M2 money supply, of real GDP and of the consumer price index of Japan, Germany, the United Kingdom, France, China and the United States from 1960 to 2025, from the Global Macro Database?" %}
 
-**In these countries an extra point of money growth went with only about two-thirds of a point more inflation.** In Germany, from 1960 to 2020, money grew almost 5% a year faster than the economy, and inflation was below 3%. In the United Kingdom money ran about 7% a year ahead of the economy, with inflation of 5%. The US was one of the few close to the line, at just under 4% for both.
+**In these countries an extra point of money growth went with only about two-thirds of a point more inflation.** In Germany, for example, money grew almost 5% a year faster than the economy from 1960 to 2020, while prices rose by less than 3% a year.
 
-Paul De Grauwe and Magdalena Polan found a similar divide in about 160 countries, although they split them on inflation and found the link less than one for one even across all countries. In their words, the link "for low-inflation countries (on average less than 10% per annum over the last 30 years) is weak".[^dgp] In my data the link in this group is looser, but it is there. Countries with faster money growth still had higher inflation on average, although money explained much less of the differences between them.
+Paul De Grauwe and Magdalena Polan also found a weak link in low-inflation countries, in a study of about 160 countries.[^dgp] In my data it is weak but still there: countries with faster money growth had higher inflation on average, although money explained much less of the differences between them.
 
 ## Over a Single Year, Money Said Little
 
-How long the averages run matters as much as which countries are in them. A correlation measures how closely two series move together: 1 means they line up exactly, 0 that they are unrelated. Cut each country's data into one-year, five-year and longer periods, and the link grows with the length:
+Prices take time to catch up with money, so the length of the period matters. A correlation measures how closely two series move together: 1 means they line up exactly and 0 that they are unrelated. In the countries with slower money growth it rose with the length of the period:
 
 {% capture code_horizon %}
 ```python
@@ -212,13 +210,13 @@ correlations = pd.DataFrame(correlations).T
 {% endcapture %}
 {% include ft-chart.html id="qtm-horizon" src="/assets/data/article-charts.json" label="Correlation of money growth and inflation by length of period, 1960 to 2025" code=code_horizon mcp="What was the yearly growth of the M2 money supply and of the consumer price index of Japan, Germany, the United Kingdom and the United States in each year from 1960 to 2025, and how closely did the two move together?" %}
 
-**In the countries with slower money growth the correlation was about 0.4 over one year and about 0.7 over ten years or more.** Over all 110 countries it was high even for single years, because a hyperinflation shows up in every year it lasts. For a country with ordinary inflation, though, one year of fast money growth told you little about that year's prices.
+**In those countries the correlation was only about 0.4 over a single year and about 0.7 over ten years or more.** Across all 110 countries it was high even for one year, because a hyperinflation shows up in every year it lasts. For a country with ordinary inflation, though, one year of fast money growth said little about that year's prices.
 
-Prices take time to respond to money. The speed at which money is spent can change a lot from one year to the next, when interest rates move or when people get nervous and hold on to cash. And most central banks set an interest rate and supply whatever money banks ask for at that rate. Then money follows the economy in the short run, as much as the other way around.
+The speed at which money is spent can change a lot from one year to the next, when interest rates move or when people get nervous and hold on to cash. Next to that, most central banks set an interest rate and supply whatever money banks ask for at that rate, so in the short run money follows the economy as much as the other way around.
 
 ## In the US, Prices Kept Pace With the Money of 2020
 
-The United States has an unbroken series from 1960 to 2024. Over the decades the link came and went:
+The United States has an unbroken series from 1960 to 2024, and over the decades the link between its money and its prices came and went:
 
 {% capture code_us %}
 ```python
@@ -248,13 +246,13 @@ ten_years = ((1 + growth).rolling(10).apply(np.prod, raw=True) ** 0.1 - 1).dropn
 {% endcapture %}
 {% include ft-chart.html id="qtm-us" src="/assets/data/article-charts.json" label="US money growth and inflation, 1970 to 2024" code=code_us mcp="What was the yearly growth of the US M2 money supply, of real GDP and of the consumer price index from 1960 to 2025, from the Global Macro Database, given that the database dates each December level of M2 to the year after?" %}
 
-**From 2020 to 2024 money grew about a quarter more than the economy, and consumer prices rose by about a quarter too.** Before that the link was looser. In the 1970s, when inflation rose to double digits, money and prices did move together: money grew about 6% a year faster than output and prices rose about 8% a year. In October 1979 the Fed under Paul Volcker began to target the growth of money, and inflation came down in the 1980s with it. In the 1990s money barely grew faster than the economy, while prices still rose almost 3% a year. In the ten years to 2019 it was the other way around, with money almost 4% a year ahead of the economy and inflation below 2%. After the financial crisis of 2008 interest rates were near zero and the Fed bought bonds on a large scale, and banks, firms and households held on to the extra money instead of spending it.
+**From 2020 to 2024 money grew about a quarter more than the economy, and consumer prices rose by almost as much.** Before that the link was looser. In the 1970s money and prices did rise together, and after the Fed under Paul Volcker began to target the growth of money in October 1979, inflation came down with it in the 1980s. In the decade after the financial crisis of 2008 it was the other way around: money ran well ahead of the economy while inflation stayed below 2%. With interest rates near zero, banks, firms and households held on to the extra money the Fed created by buying bonds.
 
-In 2020, to get through the pandemic, the government sent out payments and the Fed bought bonds on an even larger scale, and in that year alone M2 grew by about a quarter. Inflation was 4.7% in 2021 and 8.0% in 2022, the highest in four decades. In 2022 and 2023 M2 shrank, for the only times since 1960, and inflation came back down to 2.9% in 2024. Prices matched the money created from 2020 on, not the gap that had built up in the decade before. That fits the quantity theory, but it is my reading. Energy prices also rose sharply after Russia invaded Ukraine in 2022, and supply chains were tangled, so the data shows the timing, not the share of each cause.
+In 2020, to get through the pandemic, the government sent out payments and the Fed bought bonds on an even larger scale. Inflation rose to its highest in four decades in 2022, and came back down after M2 shrank in 2022 and 2023, for the only times since 1960. Prices matched the money created from 2020 on, not the money that had built up in the decade before. That fits the quantity theory, but it is my reading. Energy prices also rose sharply after Russia invaded Ukraine in 2022 and supply chains were tangled, so the data shows the timing, not the share of each cause.
 
 ## Where the Quantity Theory Misleads
 
-The first trap is that a few countries carry the fit. In the 30 years to 1990 that McCandless and Weber studied, 17 countries had money growing more than 20% a year faster than their economy. From 1995 to 2025 there were only 3, and without them the fit was looser:
+The first trap is that a few countries carry the fit. In the 30 years to 1990 that McCandless and Weber studied, 17 countries had money growing more than 20% a year faster than their economy. From 1995 to 2025 there were only 3:
 
 {% capture code_periods %}
 ```python
@@ -311,17 +309,17 @@ results = pd.DataFrame(results).T
 {% endcapture %}
 {% include ft-chart.html id="qtm-periods" src="/assets/data/article-charts.json" label="Money growth and inflation, 1960 to 1990 and 1995 to 2025" code=code_periods mcp="What was the average yearly growth of the M2 money supply, of real GDP and of the consumer price index of Brazil, Turkey, Chile, Mexico, Japan and the United States from 1995 to 2025, from the Global Macro Database?" %}
 
-From 1960 to 1990 one point more money growth went with one point more inflation. From 1995 to 2025, after their paper appeared and as most countries brought inflation down, it went with about two-thirds of a point. That says more about the sample than about the theory: after the mid-1990s there were far fewer countries with the very fast money growth where it fits best.
+From 1960 to 1990 one point more money growth went with one point more inflation, and from 1995 to 2025 with clearly less. As most countries brought inflation down, there were far fewer of the cases where the theory fits best, so the change is in the sample more than in the theory.
 
-The second is growth. Money only means something next to what the economy produces. China's money grew by about 15% a year from 1963 to 2024, with inflation of only 3.5%, because its economy grew by almost 9% a year. On money growth alone, without taking off real growth, the link among the countries with slower money growth is only about half as close.
+The second trap is growth. China's money grew by about 15% a year from 1963 to 2024 with inflation of only 3.5%, because its economy grew very fast as well. In the countries with slower money growth, leaving out real growth makes the link only about half as close.
 
-The third is the speed at which money is spent, which the theory assumes stays the same. It did not. In the typical country inflation stayed about 2 points a year below the growth of money beyond real GDP, and in the US the gap moved from one decade to the next. A change in that speed can absorb years of money growth without any inflation, as it did after 2008.
+The third is the speed at which money is spent, which the theory assumes stays the same. In the US it changed from one decade to the next, and a change in it can absorb years of money growth without any inflation, as it did after 2008.
 
 ## What This Means for an Inflation Forecast
 
-The textbook claim holds. Over six decades and 110 countries, sustained money growth far beyond what the economy produced came with inflation of about the same size, and no country had high inflation for long without it. Where money grows by tens of percent a year, its growth is a reliable guide to where prices are going.
+The textbook claim holds. Over six decades and 110 countries, money growth far beyond what the economy produced came with inflation of about the same size, and no country had high inflation for long without it. Where money grows by tens of percent a year, it is a reliable guide to where prices are going.
 
-Where money grows less than 10% a year faster than the economy, it is a weaker guide. An extra point of money growth went with about two-thirds of a point more inflation over decades, and with far less within a single year. For a forecast in a low-inflation economy that makes money one input next to the others. It is best measured over several years, always net of real growth, and read together with how fast money is spent. When money suddenly grows far faster than the economy, as in the US in 2020, it is a warning worth taking seriously, even if the timing and size of the inflation that follows are hard to read from money alone.
+Where money grows more slowly, as in most rich economies, it is a weaker guide over decades and hardly any guide within a year. For a forecast there it is one input next to the others, best measured over several years, always net of real growth, and read together with how fast money is spent. When money suddenly grows far faster than the economy, as in the US in 2020, it is still a warning worth taking seriously, even if the timing and size of the inflation that follows are hard to read from money alone.
 
 [^mw]: [George T. McCandless and Warren E. Weber, Some Monetary Facts, Federal Reserve Bank of Minneapolis Quarterly Review 19(3), 1995](https://www.minneapolisfed.org/research/quarterly-review/some-monetary-facts){:target="_blank"}
 [^dgp]: [Paul De Grauwe and Magdalena Polan, Is Inflation Always and Everywhere a Monetary Phenomenon?, Scandinavian Journal of Economics 107(2), 2005](https://ideas.repec.org/a/bla/scandj/v107y2005i2p239-259.html){:target="_blank"}
