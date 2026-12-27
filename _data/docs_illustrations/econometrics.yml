@@ -5576,3 +5576,6468 @@ anderson-darling-test:
   alt: 'Seven bars: 101 at the 1% and 99% points, 21 at 5% and 95%, 5.3 at 25% and 75%, and 4 at the median.'
   formula: 1
   chart: 'Over 2021 to 2025, on monthly returns, the three p-values sit at 0.11, 0.12 and 0.82, all above the 5% line, so normality is not rejected for any of them:'
+
+lilliefors-test:
+  lead: 'Take 40 standardised daily returns. The test compares their cumulative share below each value with the normal curve, and keeps the largest gap between the two:'
+  paths:
+    lines:
+    - values:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.05
+      - 0.12
+      - 0.15
+      - 0.2
+      - 0.25
+      - 0.33
+      - 0.4
+      - 0.5
+      - 0.6
+      - 0.65
+      - 0.75
+      - 0.85
+      - 0.88
+      - 0.88
+      - 0.93
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      - 0.95
+      label: Sample
+      color: a
+    - values:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.01
+      - 0.01
+      - 0.01
+      - 0.02
+      - 0.03
+      - 0.04
+      - 0.05
+      - 0.07
+      - 0.09
+      - 0.12
+      - 0.15
+      - 0.18
+      - 0.23
+      - 0.27
+      - 0.33
+      - 0.38
+      - 0.44
+      - 0.5
+      - 0.56
+      - 0.62
+      - 0.67
+      - 0.73
+      - 0.77
+      - 0.82
+      - 0.85
+      - 0.88
+      - 0.91
+      - 0.93
+      - 0.95
+      - 0.96
+      - 0.97
+      - 0.98
+      - 0.99
+      - 0.99
+      - 0.99
+      - 1.0
+      - 1.0
+      - 1.0
+      label: Normal
+      color: m
+      dashed: true
+    marks:
+    - line: 0
+      at: 14
+      label: Largest gap
+      color: o
+  alt: Two cumulative curves from left to right, the sample's curve close to the normal one, with a marked point at their largest gap.
+  formula: 1
+  chart: 'Over 2021 to 2025 the Lilliefors p-values are 0.06 for the S&P 500, 0.43 for Bitcoin and 0.87 for the long-dated Treasury fund; only the S&P 500 comes near the 5% line:'
+
+d-agostino-pearson-test:
+  lead: 'Take 80 daily returns. Each bar counts the returns in a band, and the dashed outline shows how many a normal distribution with the same mean and spread would put there:'
+  columns:
+    title: Returns per band (solid), normal expectation (dashed)
+    title_short: Returns (solid), normal (dashed)
+    values:
+    - 2
+    - 11
+    - 29
+    - 28
+    - 10
+    - 0
+    outline:
+    - 1.7
+    - 10.9
+    - 27.3
+    - 27.3
+    - 10.9
+    - 1.7
+    below:
+    - at: 0.5
+      label: "-3 to -2"
+    - at: 1.5
+      label: "-2 to -1"
+    - at: 2.5
+      label: "-1 to 0"
+    - at: 3.5
+      label: 0 to 1
+    - at: 4.5
+      label: 1 to 2
+    - at: 5.5
+      label: 2 to 3
+  alt: Six bars of counts per band, each with a dashed outline of the normal expectation; the outer bands hold more returns than the outline.
+  formula: 2
+  chart: 'Over 2021 to 2025 the D''Agostino-Pearson p-values are 0.24, 0.45 and 0.70 for the S&P 500, Bitcoin and the Treasury fund, all above the 5% line, so none is rejected as normal:'
+
+runs-test:
+  lead: 'Take the sign of each of 20 daily returns, up or down. Runs are stretches of the same sign, and the colours alternate from one run to the next so that each run stands out:'
+  columns:
+    title: 'Sign of each day: up (+1) or down (-1)'
+    values:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - -1
+    - -1
+    - -1
+    - -1
+    - -1
+    marked:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+  alt: Twenty bars of +1 or -1 in time order, in four runs of five days, with alternate runs coloured.
+  formula: 3
+  chart: 'Over 2021 to 2025 Bitcoin''s runs statistic is 2.83, beyond the 1.96 line, so its returns switch sides more often than a random order would give, while the S&P 500''s 0.44 is close to zero:'
+
+bds-test:
+  formula: 3
+  chart: 'Over 2021 to 2025 the BDS statistic is 7.78 for the S&P 500 and 5.95 for Bitcoin, both far beyond the 1.96 line, so their moves are not independent from one period to the next:'
+
+ljung-box-test:
+  lead: 'Take 120 daily returns that carry some memory of the day before. The autocorrelation at each lag is the correlation with the return that many days earlier, and the test adds up their squares:'
+  columns:
+    title: Autocorrelation at each lag, in days
+    values:
+    - 0.48
+    - 0.13
+    - -0.01
+    - -0.03
+    - -0.06
+    - -0.15
+    - -0.11
+    - 0.03
+    - 0.06
+    - 0.05
+    below:
+    - at: 0.5
+      label: Lag 1
+    - at: 9.5
+      label: Lag 10
+  alt: Ten bars of autocorrelation for lags 1 to 10, the first ones clearly positive and the rest fading towards zero.
+  formula: 1
+  chart: 'Over 2021 to 2025 the Ljung-Box statistics of Walmart, Costco and Target are all about 12, below the 18.3 critical value at 5%, so returns show no autocorrelation over ten lags:'
+
+box-pierce-test:
+  lead: 'Take 120 daily returns that carry some memory of the day before. The autocorrelation at each lag is the correlation with the return that many days earlier, and the test adds up their squares:'
+  columns:
+    title: Autocorrelation at each lag, in days
+    values:
+    - 0.48
+    - 0.13
+    - -0.01
+    - -0.03
+    - -0.06
+    - -0.15
+    - -0.11
+    - 0.03
+    - 0.06
+    - 0.05
+    below:
+    - at: 0.5
+      label: Lag 1
+    - at: 9.5
+      label: Lag 10
+  alt: Ten bars of autocorrelation for lags 1 to 10, the first ones clearly positive and the rest fading towards zero.
+  formula: 1
+  chart: 'Over 2021 to 2025 the Box-Pierce statistics for Walmart, Costco and Target are about 12, below the 18.3 critical value at 5%, so no autocorrelation is found:'
+
+cusum-test:
+  lead: 'Take 60 days of standardised residuals, which are stable for 30 days and then shift their level. The running total of the residuals drifts; if it leaves the dashed bounds, the parameters are not stable:'
+  paths:
+    lines:
+    - values:
+      - -0.06
+      - -0.17
+      - -0.04
+      - -0.16
+      - -0.35
+      - -0.27
+      - -0.16
+      - -0.26
+      - -0.31
+      - 0.02
+      - -0.09
+      - -0.14
+      - 0.01
+      - 0.1
+      - 0.3
+      - 0.4
+      - 0.37
+      - 0.39
+      - 0.34
+      - 0.44
+      - 0.51
+      - 0.37
+      - 0.44
+      - 0.36
+      - 0.37
+      - 0.34
+      - 0.38
+      - 0.09
+      - 0.15
+      - 0.0
+      - 0.28
+      - 0.3
+      - 0.38
+      - 0.45
+      - 0.63
+      - 0.9
+      - 1.07
+      - 1.22
+      - 1.38
+      - 1.52
+      - 1.67
+      - 1.74
+      - 1.87
+      - 2.19
+      - 2.47
+      - 2.42
+      - 2.54
+      - 2.71
+      - 2.8
+      - 2.87
+      - 3.02
+      - 3.28
+      - 3.56
+      - 3.71
+      - 3.96
+      - 4.1
+      - 4.29
+      - 4.42
+      - 4.39
+      - 4.47
+      label: Running total of standardised residuals
+      color: a
+    levels:
+    - at: 1.36
+      label: Upper bound
+      color: m
+    - at: -1.36
+      label: Lower bound
+      color: m
+      under: true
+  alt: A running total that stays between two dashed bounds for 30 days and then drifts out of them.
+  formula: 2
+  chart: 'Over 2021 to 2025 the CUSUM statistic is 0.68 for Boeing and 0.44 for Airbus, both below the 1.36 critical value at 5%, so the regression parameters look stable:'
+
+recursive-cusum-test:
+  lead: 'Take 60 days of standardised residuals, which are stable for 30 days and then shift their level. The running total of the residuals drifts; if it leaves the dashed bounds, the parameters are not stable:'
+  paths:
+    lines:
+    - values:
+      - -0.06
+      - -0.17
+      - -0.04
+      - -0.16
+      - -0.35
+      - -0.27
+      - -0.16
+      - -0.26
+      - -0.31
+      - 0.02
+      - -0.09
+      - -0.14
+      - 0.01
+      - 0.1
+      - 0.3
+      - 0.4
+      - 0.37
+      - 0.39
+      - 0.34
+      - 0.44
+      - 0.51
+      - 0.37
+      - 0.44
+      - 0.36
+      - 0.37
+      - 0.34
+      - 0.38
+      - 0.09
+      - 0.15
+      - 0.0
+      - 0.28
+      - 0.3
+      - 0.38
+      - 0.45
+      - 0.63
+      - 0.9
+      - 1.07
+      - 1.22
+      - 1.38
+      - 1.52
+      - 1.67
+      - 1.74
+      - 1.87
+      - 2.19
+      - 2.47
+      - 2.42
+      - 2.54
+      - 2.71
+      - 2.8
+      - 2.87
+      - 3.02
+      - 3.28
+      - 3.56
+      - 3.71
+      - 3.96
+      - 4.1
+      - 4.29
+      - 4.42
+      - 4.39
+      - 4.47
+      label: Running total of recursive residuals
+      color: a
+    levels:
+    - at: 1.36
+      label: Upper bound
+      color: m
+    - at: -1.36
+      label: Lower bound
+      color: m
+      under: true
+  alt: A running total that stays between two dashed bounds for 30 days and then drifts out of them.
+  formula: 3
+  chart: 'Over 2021 to 2025 the recursive CUSUM is 0.71 for Boeing and 0.36 for Airbus, against 0.95 at 5%, so the parameters stay within the bounds for both:'
+
+chu-stinchcombe-white-test:
+  formula: 2
+  chart: 'Over 2021 to 2025 both Chu-Stinchcombe-White statistics, about 1.7, sit below their 5% critical values of about 2.8 and 3.1, so no break is found:'
+
+cusum-of-squares-test:
+  lead: 'Take 60 standardised residuals whose variance rises after day 30. The running share of their squares would follow the straight line if the variance were constant. Here it lags behind on the calm days and catches up on the wild ones:'
+  paths:
+    lines:
+    - values:
+      - 0.0
+      - 0.04
+      - 0.05
+      - 0.05
+      - 0.06
+      - 0.07
+      - 0.08
+      - 0.08
+      - 0.09
+      - 0.12
+      - 0.13
+      - 0.14
+      - 0.14
+      - 0.17
+      - 0.17
+      - 0.17
+      - 0.17
+      - 0.18
+      - 0.18
+      - 0.18
+      - 0.19
+      - 0.19
+      - 0.19
+      - 0.19
+      - 0.19
+      - 0.2
+      - 0.2
+      - 0.22
+      - 0.23
+      - 0.23
+      - 0.26
+      - 0.26
+      - 0.32
+      - 0.33
+      - 0.34
+      - 0.38
+      - 0.41
+      - 0.42
+      - 0.43
+      - 0.53
+      - 0.53
+      - 0.53
+      - 0.6
+      - 0.62
+      - 0.64
+      - 0.64
+      - 0.67
+      - 0.7
+      - 0.72
+      - 0.73
+      - 0.74
+      - 0.75
+      - 0.76
+      - 0.83
+      - 0.83
+      - 0.84
+      - 0.86
+      - 0.89
+      - 0.98
+      - 1.0
+      label: Running share of squared residuals
+      color: a
+    - values:
+      - 0.02
+      - 0.03
+      - 0.05
+      - 0.07
+      - 0.08
+      - 0.1
+      - 0.12
+      - 0.13
+      - 0.15
+      - 0.17
+      - 0.18
+      - 0.2
+      - 0.22
+      - 0.23
+      - 0.25
+      - 0.27
+      - 0.28
+      - 0.3
+      - 0.32
+      - 0.33
+      - 0.35
+      - 0.37
+      - 0.38
+      - 0.4
+      - 0.42
+      - 0.43
+      - 0.45
+      - 0.47
+      - 0.48
+      - 0.5
+      - 0.52
+      - 0.53
+      - 0.55
+      - 0.57
+      - 0.58
+      - 0.6
+      - 0.62
+      - 0.63
+      - 0.65
+      - 0.67
+      - 0.68
+      - 0.7
+      - 0.72
+      - 0.73
+      - 0.75
+      - 0.77
+      - 0.78
+      - 0.8
+      - 0.82
+      - 0.83
+      - 0.85
+      - 0.87
+      - 0.88
+      - 0.9
+      - 0.92
+      - 0.93
+      - 0.95
+      - 0.97
+      - 0.98
+      - 1.0
+      label: Straight line if the variance is constant
+      label_short: Straight line
+      color: m
+      dashed: true
+  alt: A running share rising from 0 to 1 that follows a dashed straight diagonal for 30 days, then bends above it.
+  formula: 2
+  chart: 'Over 2021 to 2025 the CUSUM of squares statistic is 1.75 for Boeing and 2.74 for Airbus; only Airbus is above the 1.36 critical value at 5%, so its variance is not stable:'
+
+durbin-watson-test:
+  lead: 'Take the residuals of a regression over 120 days. Each dot pairs a residual with the one before it; when the dots lean upwards, each residual carries over into the next:'
+  points:
+    dots:
+    - - 0.0
+      - -0.36
+    - - -0.36
+      - 0.63
+    - - 0.63
+      - -0.94
+    - - -0.94
+      - -1.74
+    - - -1.74
+      - 0.2
+    - - 0.2
+      - 1.28
+    - - 1.28
+      - 2.38
+    - - 2.38
+      - 1.02
+    - - 1.02
+      - 1.46
+    - - 1.46
+      - 1.26
+    - - 1.26
+      - 0.87
+    - - 0.87
+      - 1.25
+    - - 1.25
+      - 0.93
+    - - 0.93
+      - 2.26
+    - - 2.26
+      - 1.84
+    - - 1.84
+      - 0.44
+    - - 0.44
+      - 1.04
+    - - 1.04
+      - 1.46
+    - - 1.46
+      - -1.08
+    - - -1.08
+      - -0.21
+    - - -0.21
+      - -0.12
+    - - -0.12
+      - -0.06
+    - - -0.06
+      - -1.15
+    - - -1.15
+      - -1.83
+    - - -1.83
+      - 0.4
+    - - 0.4
+      - 1.63
+    - - 1.63
+      - 2.36
+    - - 2.36
+      - 0.44
+    - - 0.44
+      - -0.74
+    - - -0.74
+      - -0.61
+    - - -0.61
+      - 0.24
+    - - 0.24
+      - 1.08
+    - - 1.08
+      - 1.07
+    - - 1.07
+      - 0.91
+    - - 0.91
+      - 0.45
+    - - 0.45
+      - -0.26
+    - - -0.26
+      - 0.7
+    - - 0.7
+      - -1.01
+    - - -1.01
+      - 1.19
+    - - 1.19
+      - 0.12
+    - - 0.12
+      - -1.89
+    - - -1.89
+      - -0.52
+    - - -0.52
+      - 0.02
+    - - 0.02
+      - 1.05
+    - - 1.05
+      - 1.38
+    - - 1.38
+      - 0.43
+    - - 0.43
+      - 1.15
+    - - 1.15
+      - -0.04
+    - - -0.04
+      - 0.24
+    - - 0.24
+      - -1.31
+    - - -1.31
+      - -1.35
+    - - -1.35
+      - -0.83
+    - - -0.83
+      - -1.46
+    - - -1.46
+      - 0.41
+    - - 0.41
+      - 2.81
+    - - 2.81
+      - 1.11
+    - - 1.11
+      - 0.07
+    - - 0.07
+      - -1.64
+    - - -1.64
+      - -0.72
+    - - -0.72
+      - -0.68
+    - - -0.68
+      - -0.31
+    - - -0.31
+      - -1.43
+    - - -1.43
+      - -1.26
+    - - -1.26
+      - -0.94
+    - - -0.94
+      - 1.05
+    - - 1.05
+      - -0.53
+    - - -0.53
+      - 0.19
+    - - 0.19
+      - 0.39
+    - - 0.39
+      - -0.18
+    - - -0.18
+      - -1.02
+    - - -1.02
+      - 0.2
+    - - 0.2
+      - -0.26
+    - - -0.26
+      - 1.12
+    - - 1.12
+      - 2.35
+    - - 2.35
+      - -0.21
+    - - -0.21
+      - 0.05
+    - - 0.05
+      - -0.46
+    - - -0.46
+      - -1.8
+    - - -1.8
+      - -2.02
+    - - -2.02
+      - -0.42
+    - - -0.42
+      - 1.4
+    - - 1.4
+      - 0.99
+    - - 0.99
+      - 1.76
+    - - 1.76
+      - 1.47
+    - - 1.47
+      - 1.98
+    - - 1.98
+      - 0.1
+    - - 0.1
+      - -1.17
+    - - -1.17
+      - -0.02
+    - - -0.02
+      - -1.41
+    - - -1.41
+      - -2.18
+    - - -2.18
+      - -1.55
+    - - -1.55
+      - -0.03
+    - - -0.03
+      - -0.47
+    - - -0.47
+      - -0.08
+    - - -0.08
+      - -0.74
+    - - -0.74
+      - 1.5
+    - - 1.5
+      - 0.33
+    - - 0.33
+      - 0.14
+    - - 0.14
+      - -0.06
+    - - -0.06
+      - 1.69
+    - - 1.69
+      - 2.14
+    - - 2.14
+      - 1.82
+    - - 1.82
+      - 0.33
+    - - 0.33
+      - 0.93
+    - - 0.93
+      - 2.62
+    - - 2.62
+      - 1.74
+    - - 1.74
+      - -0.59
+    - - -0.59
+      - 0.38
+    - - 0.38
+      - 0.28
+    - - 0.28
+      - 0.39
+    - - 0.39
+      - 0.88
+    - - 0.88
+      - -0.58
+    - - -0.58
+      - 0.69
+    - - 0.69
+      - 0.92
+    - - 0.92
+      - 2.01
+    - - 2.01
+      - -0.14
+    - - -0.14
+      - -0.3
+    - - -0.3
+      - 0.94
+    - - 0.94
+      - 1.01
+    lines:
+    - at:
+      - - -2.18
+        - -0.91
+      - - 2.81
+        - 1.49
+      label: Fitted slope
+      color: o
+    up: Residual today
+    across: Residual the day before
+  alt: A cloud of dots rising from left to right, with a fitted line through them.
+  formula: 0
+
+breusch-godfrey-test:
+  lead: 'Take the residuals of a regression over 120 days. Each dot pairs a residual with the one before it; the test asks whether a fitted line through the dots, with more lags, leaves any pattern:'
+  points:
+    dots:
+    - - 0.0
+      - -0.36
+    - - -0.36
+      - 0.63
+    - - 0.63
+      - -0.94
+    - - -0.94
+      - -1.74
+    - - -1.74
+      - 0.2
+    - - 0.2
+      - 1.28
+    - - 1.28
+      - 2.38
+    - - 2.38
+      - 1.02
+    - - 1.02
+      - 1.46
+    - - 1.46
+      - 1.26
+    - - 1.26
+      - 0.87
+    - - 0.87
+      - 1.25
+    - - 1.25
+      - 0.93
+    - - 0.93
+      - 2.26
+    - - 2.26
+      - 1.84
+    - - 1.84
+      - 0.44
+    - - 0.44
+      - 1.04
+    - - 1.04
+      - 1.46
+    - - 1.46
+      - -1.08
+    - - -1.08
+      - -0.21
+    - - -0.21
+      - -0.12
+    - - -0.12
+      - -0.06
+    - - -0.06
+      - -1.15
+    - - -1.15
+      - -1.83
+    - - -1.83
+      - 0.4
+    - - 0.4
+      - 1.63
+    - - 1.63
+      - 2.36
+    - - 2.36
+      - 0.44
+    - - 0.44
+      - -0.74
+    - - -0.74
+      - -0.61
+    - - -0.61
+      - 0.24
+    - - 0.24
+      - 1.08
+    - - 1.08
+      - 1.07
+    - - 1.07
+      - 0.91
+    - - 0.91
+      - 0.45
+    - - 0.45
+      - -0.26
+    - - -0.26
+      - 0.7
+    - - 0.7
+      - -1.01
+    - - -1.01
+      - 1.19
+    - - 1.19
+      - 0.12
+    - - 0.12
+      - -1.89
+    - - -1.89
+      - -0.52
+    - - -0.52
+      - 0.02
+    - - 0.02
+      - 1.05
+    - - 1.05
+      - 1.38
+    - - 1.38
+      - 0.43
+    - - 0.43
+      - 1.15
+    - - 1.15
+      - -0.04
+    - - -0.04
+      - 0.24
+    - - 0.24
+      - -1.31
+    - - -1.31
+      - -1.35
+    - - -1.35
+      - -0.83
+    - - -0.83
+      - -1.46
+    - - -1.46
+      - 0.41
+    - - 0.41
+      - 2.81
+    - - 2.81
+      - 1.11
+    - - 1.11
+      - 0.07
+    - - 0.07
+      - -1.64
+    - - -1.64
+      - -0.72
+    - - -0.72
+      - -0.68
+    - - -0.68
+      - -0.31
+    - - -0.31
+      - -1.43
+    - - -1.43
+      - -1.26
+    - - -1.26
+      - -0.94
+    - - -0.94
+      - 1.05
+    - - 1.05
+      - -0.53
+    - - -0.53
+      - 0.19
+    - - 0.19
+      - 0.39
+    - - 0.39
+      - -0.18
+    - - -0.18
+      - -1.02
+    - - -1.02
+      - 0.2
+    - - 0.2
+      - -0.26
+    - - -0.26
+      - 1.12
+    - - 1.12
+      - 2.35
+    - - 2.35
+      - -0.21
+    - - -0.21
+      - 0.05
+    - - 0.05
+      - -0.46
+    - - -0.46
+      - -1.8
+    - - -1.8
+      - -2.02
+    - - -2.02
+      - -0.42
+    - - -0.42
+      - 1.4
+    - - 1.4
+      - 0.99
+    - - 0.99
+      - 1.76
+    - - 1.76
+      - 1.47
+    - - 1.47
+      - 1.98
+    - - 1.98
+      - 0.1
+    - - 0.1
+      - -1.17
+    - - -1.17
+      - -0.02
+    - - -0.02
+      - -1.41
+    - - -1.41
+      - -2.18
+    - - -2.18
+      - -1.55
+    - - -1.55
+      - -0.03
+    - - -0.03
+      - -0.47
+    - - -0.47
+      - -0.08
+    - - -0.08
+      - -0.74
+    - - -0.74
+      - 1.5
+    - - 1.5
+      - 0.33
+    - - 0.33
+      - 0.14
+    - - 0.14
+      - -0.06
+    - - -0.06
+      - 1.69
+    - - 1.69
+      - 2.14
+    - - 2.14
+      - 1.82
+    - - 1.82
+      - 0.33
+    - - 0.33
+      - 0.93
+    - - 0.93
+      - 2.62
+    - - 2.62
+      - 1.74
+    - - 1.74
+      - -0.59
+    - - -0.59
+      - 0.38
+    - - 0.38
+      - 0.28
+    - - 0.28
+      - 0.39
+    - - 0.39
+      - 0.88
+    - - 0.88
+      - -0.58
+    - - -0.58
+      - 0.69
+    - - 0.69
+      - 0.92
+    - - 0.92
+      - 2.01
+    - - 2.01
+      - -0.14
+    - - -0.14
+      - -0.3
+    - - -0.3
+      - 0.94
+    - - 0.94
+      - 1.01
+    lines:
+    - at:
+      - - -2.18
+        - -0.91
+      - - 2.81
+        - 1.49
+      label: Fitted slope
+      color: o
+    up: Residual today
+    across: Residual the day before
+  alt: A cloud of dots rising from left to right, with a fitted line through them.
+  formula: 2
+
+non-nested-test:
+  formula: 1
+
+encompassing-test:
+  formula: 1
+  chart: 'Over 2025 both models are rejected against each other: the p-values are 0.00 in both directions, well below the 5% line:'
+
+cox-test:
+  formula: 6
+  chart: 'Over 2025 both models are rejected in the Cox test: the statistics are 5.32 and -62.91, beyond the 1.96 lines in both directions:'
+
+variance-inflation-factor-vif:
+  lead: 'Take two regressors that move together: a stock''s return against that of a close peer. Each dot is one day. When the dots lie along a tight band, the two cannot be told apart in a regression:'
+  points:
+    dots:
+    - - 0.05
+      - -0.23
+    - - 0.52
+      - 0.43
+    - - -0.11
+      - -0.65
+    - - -0.09
+      - -0.09
+    - - 0.5
+      - 0.48
+    - - 0.51
+      - 0.4
+    - - 0.35
+      - 0.07
+    - - -1.42
+      - -1.38
+    - - -0.57
+      - -0.74
+    - - -0.31
+      - -0.4
+    - - 0.74
+      - 0.45
+    - - 0.05
+      - 0.21
+    - - -0.39
+      - -0.5
+    - - 0.38
+      - 0.63
+    - - 0.33
+      - 0.05
+    - - -1.14
+      - -1.17
+    - - 0.54
+      - 0.3
+    - - -0.42
+      - -0.28
+    - - 0.21
+      - 0.53
+    - - 0.46
+      - 0.66
+    - - -0.96
+      - -0.44
+    - - 1.21
+      - 1.3
+    - - -1.01
+      - -1.43
+    - - 0.86
+      - 0.87
+    - - 0.64
+      - 0.91
+    - - -0.17
+      - 0.03
+    - - 1.22
+      - 1.18
+    - - -0.62
+      - -0.55
+    - - -1.36
+      - -1.26
+    - - 0.02
+      - -0.51
+    - - -0.94
+      - -1.14
+    - - -0.07
+      - 0.08
+    - - 0.27
+      - 0.6
+    - - 1.52
+      - 1.21
+    - - -0.23
+      - -0.39
+    - - 0.1
+      - 0.21
+    - - 0.66
+      - 0.74
+    - - 0.79
+      - 0.69
+    - - -0.12
+      - -0.36
+    - - 0.91
+      - 1.08
+    - - -1.0
+      - -0.69
+    - - -0.53
+      - -0.92
+    - - -0.69
+      - -1.1
+    - - -0.32
+      - -0.15
+    - - 0.6
+      - 0.61
+    - - 0.02
+      - -0.26
+    - - 0.95
+      - 0.81
+    - - -1.35
+      - -1.26
+    - - -0.57
+      - -0.24
+    - - 0.75
+      - 0.87
+    - - -0.14
+      - 0.04
+    - - -0.37
+      - -0.16
+    - - -1.93
+      - -1.8
+    - - 0.63
+      - 0.6
+    - - -1.09
+      - -1.07
+    - - 0.41
+      - 0.59
+    - - -1.03
+      - -1.14
+    - - -0.54
+      - -0.92
+    - - 1.5
+      - 1.71
+    - - -1.01
+      - -0.77
+    up: Second regressor
+    across: First regressor
+  alt: A tight cloud of dots along a rising band, showing two regressors that move together.
+  formula: 0
+  chart: 'In 2025 the variance inflation factors of the three large technology stocks are 2.08, 1.82 and 1.44, all below the usual threshold of five:'
+
+sign-bias-test:
+  formula: 1
+  chart: 'Over 2016 to 2025 the sign bias t-statistic is 3.94 for the S&P 500, beyond the 1.96 line, while gold''s is 0.61, so only the S&P 500 reacts differently to good and bad news:'
+
+pearson-goodness-of-fit-test:
+  lead: 'Take 80 daily returns sorted into bands. The Pearson test compares the count in each band with the count a fitted distribution expects, and sums the squared differences:'
+  columns:
+    title: Counts per band (solid), expected (dashed)
+    values:
+    - 3
+    - 8
+    - 29
+    - 35
+    - 3
+    - 2
+    outline:
+    - 1.7
+    - 10.9
+    - 27.3
+    - 27.3
+    - 10.9
+    - 1.7
+    below:
+    - at: 0.5
+      label: "-3 to -2"
+    - at: 1.5
+      label: "-2 to -1"
+    - at: 2.5
+      label: "-1 to 0"
+    - at: 3.5
+      label: 0 to 1
+    - at: 4.5
+      label: 1 to 2
+    - at: 5.5
+      label: 2 to 3
+  alt: Bars for the counts in six bands, with dashed outlines for the expected counts of the fitted distribution.
+  formula: 1
+  chart: 'Over 2016 to 2025 the Pearson statistic is 82.15 for the S&P 500 and 44.30 for gold, both above the 30.14 critical value at 5%, so neither fits the assumed distribution:'
+
+nyblom-test:
+  lead: 'Take 60 days of a series whose level steps up on day 30. The Nyblom test checks whether the parameters stay constant over the sample, and a step in the level makes them drift:'
+  paths:
+    lines:
+    - values:
+      - 98.47
+      - 97.79
+      - 99.3
+      - 99.36
+      - 98.62
+      - 99.56
+      - 99.63
+      - 96.91
+      - 98.21
+      - 99.69
+      - 98.42
+      - 99.44
+      - 102.02
+      - 98.43
+      - 99.9
+      - 100.71
+      - 99.39
+      - 99.81
+      - 100.73
+      - 98.8
+      - 104.63
+      - 100.46
+      - 101.08
+      - 100.67
+      - 97.69
+      - 100.86
+      - 99.3
+      - 101.41
+      - 100.77
+      - 100.72
+      - 108.82
+      - 109.15
+      - 109.58
+      - 110.33
+      - 110.34
+      - 111.9
+      - 109.56
+      - 110.59
+      - 112.27
+      - 109.61
+      - 113.21
+      - 109.88
+      - 110.79
+      - 109.28
+      - 111.16
+      - 111.31
+      - 110.7
+      - 107.42
+      - 110.21
+      - 108.83
+      - 109.46
+      - 106.87
+      - 109.0
+      - 110.73
+      - 110.09
+      - 110.41
+      - 111.89
+      - 112.28
+      - 111.3
+      - 111.53
+      label: Series
+      color: a
+    marks:
+    - line: 0
+      at: 30
+      label: Step
+      color: o
+  alt: A noisy line that steps up near day 30, with the step marked.
+  formula: 3
+  chart: 'Over 2016 to 2025 the joint statistics are 1.25 for the S&P 500 and 1.29 for gold, both above the 5% critical value of 1.00, so the GARCH parameters are not stable:'
+
+gmm-moment-test:
+  formula: 3
+  chart: 'The mean condition is missed for both series, with p-values of 0.004 and 0.001 below the 0.05 line, while the variance condition holds for both:'
+
+heteroskedasticity-test:
+  lead: 'Take 60 days of a stock against the market. The Breusch-Pagan test regresses the squared residuals on the market move in a linear auxiliary regression; the spread of the dots grows with the market move, which it picks up:'
+  points:
+    dots:
+    - - 1.84
+      - -1.21
+    - - 2.91
+      - 1.02
+    - - 1.09
+      - -0.01
+    - - 1.33
+      - 1.44
+    - - -2.53
+      - 0.44
+    - - -1.15
+      - 1.77
+    - - 0.37
+      - 0.72
+    - - 2.8
+      - 1.98
+    - - -1.66
+      - 0.26
+    - - -0.9
+      - -1.38
+    - - -1.86
+      - -0.91
+    - - -2.66
+      - -2.19
+    - - -1.05
+      - -1.73
+    - - -1.33
+      - 0.03
+    - - -1.13
+      - -1.33
+    - - -2.99
+      - -4.71
+    - - -2.81
+      - -4.11
+    - - -1.63
+      - -3.08
+    - - 2.22
+      - 0.64
+    - - 2.51
+      - -1.36
+    - - 1.44
+      - -0.03
+    - - 2.35
+      - 2.83
+    - - -0.65
+      - -1.02
+    - - 2.43
+      - 1.39
+    - - -0.89
+      - -0.38
+    - - -1.93
+      - -0.95
+    - - -0.2
+      - -0.02
+    - - -0.18
+      - 0.47
+    - - 2.72
+      - 4.71
+    - - 0.22
+      - 0.27
+    - - -2.12
+      - 2.36
+    - - 1.19
+      - 2.6
+    - - -1.39
+      - -0.85
+    - - 0.19
+      - 0.32
+    - - 2.96
+      - 0.34
+    - - -0.44
+      - -0.19
+    - - -2.52
+      - 1.7
+    - - 0.87
+      - -0.22
+    - - -1.38
+      - -1.64
+    - - -2.27
+      - -3.12
+    - - 0.22
+      - -0.29
+    - - -2.18
+      - -1.44
+    - - 0.54
+      - 0.94
+    - - 1.44
+      - 2.69
+    - - -0.77
+      - 0.2
+    - - 2.83
+      - 4.39
+    - - 1.81
+      - 2.11
+    - - 0.06
+      - 0.19
+    - - 1.21
+      - 2.45
+    - - -0.39
+      - -0.6
+    - - -0.19
+      - 0.01
+    - - 1.82
+      - 1.65
+    - - 2.15
+      - -2.19
+    - - -0.67
+      - -0.7
+    - - 1.01
+      - 0.15
+    - - 1.2
+      - 1.83
+    - - 2.0
+      - -0.17
+    - - 1.04
+      - 1.29
+    - - 1.98
+      - -1.79
+    - - -2.5
+      - -2.22
+    lines:
+    - at:
+      - - -2.99
+        - -1.758
+      - - 2.96
+        - 1.731
+      label: Fitted line
+      color: o
+    up: Stock return (%)
+    across: Market return (%)
+  alt: A fan of dots that widens away from the middle, with a fitted line through them.
+  formula: 1
+
+white-test:
+  lead: 'Take 60 days of a stock against the market. The White test regresses the squared residuals on the market move, its square and their product, so it also catches a spread that bends rather than grows in a straight line:'
+  points:
+    dots:
+    - - 1.84
+      - -1.21
+    - - 2.91
+      - 1.02
+    - - 1.09
+      - -0.01
+    - - 1.33
+      - 1.44
+    - - -2.53
+      - 0.44
+    - - -1.15
+      - 1.77
+    - - 0.37
+      - 0.72
+    - - 2.8
+      - 1.98
+    - - -1.66
+      - 0.26
+    - - -0.9
+      - -1.38
+    - - -1.86
+      - -0.91
+    - - -2.66
+      - -2.19
+    - - -1.05
+      - -1.73
+    - - -1.33
+      - 0.03
+    - - -1.13
+      - -1.33
+    - - -2.99
+      - -4.71
+    - - -2.81
+      - -4.11
+    - - -1.63
+      - -3.08
+    - - 2.22
+      - 0.64
+    - - 2.51
+      - -1.36
+    - - 1.44
+      - -0.03
+    - - 2.35
+      - 2.83
+    - - -0.65
+      - -1.02
+    - - 2.43
+      - 1.39
+    - - -0.89
+      - -0.38
+    - - -1.93
+      - -0.95
+    - - -0.2
+      - -0.02
+    - - -0.18
+      - 0.47
+    - - 2.72
+      - 4.71
+    - - 0.22
+      - 0.27
+    - - -2.12
+      - 2.36
+    - - 1.19
+      - 2.6
+    - - -1.39
+      - -0.85
+    - - 0.19
+      - 0.32
+    - - 2.96
+      - 0.34
+    - - -0.44
+      - -0.19
+    - - -2.52
+      - 1.7
+    - - 0.87
+      - -0.22
+    - - -1.38
+      - -1.64
+    - - -2.27
+      - -3.12
+    - - 0.22
+      - -0.29
+    - - -2.18
+      - -1.44
+    - - 0.54
+      - 0.94
+    - - 1.44
+      - 2.69
+    - - -0.77
+      - 0.2
+    - - 2.83
+      - 4.39
+    - - 1.81
+      - 2.11
+    - - 0.06
+      - 0.19
+    - - 1.21
+      - 2.45
+    - - -0.39
+      - -0.6
+    - - -0.19
+      - 0.01
+    - - 1.82
+      - 1.65
+    - - 2.15
+      - -2.19
+    - - -0.67
+      - -0.7
+    - - 1.01
+      - 0.15
+    - - 1.2
+      - 1.83
+    - - 2.0
+      - -0.17
+    - - 1.04
+      - 1.29
+    - - 1.98
+      - -1.79
+    - - -2.5
+      - -2.22
+    lines:
+    - at:
+      - - -2.99
+        - -1.758
+      - - 2.96
+        - 1.731
+      label: Fitted line
+      color: o
+    up: Stock return (%)
+    across: Market return (%)
+  alt: A fan of dots that widens away from the middle, with a fitted line through them.
+  formula: 1
+
+goldfeld-quandt-test:
+  lead: 'Take 60 days, split into two halves by the market move. The spread of the dots is narrow on the left and wide on the right, and the test compares the two halves:'
+  points:
+    dots:
+    - - -3.0
+      - -1.7
+    - - -2.9
+      - -1.33
+    - - -2.8
+      - -1.51
+    - - -2.69
+      - -1.68
+    - - -2.59
+      - -1.08
+    - - -2.49
+      - -1.35
+    - - -2.39
+      - -1.18
+    - - -2.29
+      - -0.93
+    - - -2.19
+      - -0.33
+    - - -2.08
+      - -1.19
+    - - -1.98
+      - -0.83
+    - - -1.88
+      - -0.67
+    - - -1.78
+      - -0.81
+    - - -1.68
+      - -0.5
+    - - -1.58
+      - -0.28
+    - - -1.47
+      - -0.43
+    - - -1.37
+      - -0.54
+    - - -1.27
+      - -0.21
+    - - -1.17
+      - -0.45
+    - - -1.07
+      - -0.36
+    - - -0.97
+      - -0.39
+    - - -0.86
+      - -0.21
+    - - -0.76
+      - -0.38
+    - - -0.66
+      - 0.11
+    - - -0.56
+      - -0.26
+    - - -0.46
+      - 0.1
+    - - -0.36
+      - -0.14
+    - - -0.25
+      - -0.31
+    - - -0.15
+      - -0.24
+    - - -0.05
+      - -0.06
+    - - 0.05
+      - -0.31
+    - - 0.15
+      - 0.93
+    - - 0.25
+      - 0.95
+    - - 0.36
+      - -0.65
+    - - 0.46
+      - -0.07
+    - - 0.56
+      - 0.43
+    - - 0.66
+      - -0.26
+    - - 0.76
+      - 0.67
+    - - 0.86
+      - -0.04
+    - - 0.97
+      - 1.0
+    - - 1.07
+      - 0.18
+    - - 1.17
+      - 2.47
+    - - 1.27
+      - 0.56
+    - - 1.37
+      - 0.68
+    - - 1.47
+      - 1.66
+    - - 1.58
+      - 0.42
+    - - 1.68
+      - 0.4
+    - - 1.78
+      - 1.22
+    - - 1.88
+      - 2.39
+    - - 1.98
+      - -0.04
+    - - 2.08
+      - 1.23
+    - - 2.19
+      - 1.11
+    - - 2.29
+      - 1.56
+    - - 2.39
+      - 1.16
+    - - 2.49
+      - 1.9
+    - - 2.59
+      - 2.29
+    - - 2.69
+      - 1.46
+    - - 2.8
+      - 1.28
+    - - 2.9
+      - 2.34
+    - - 3.0
+      - 2.43
+    marked:
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    - 45
+    - 46
+    - 47
+    - 48
+    - 49
+    - 50
+    - 51
+    - 52
+    - 53
+    - 54
+    - 55
+    - 56
+    - 57
+    - 58
+    - 59
+    lines:
+    - at:
+      - - -3.0
+        - -1.467
+      - - 3.0
+        - 1.808
+      label: Fitted line
+      color: o
+    up: Stock return (%)
+    across: Market return (%)
+  alt: A fan of dots, narrow on the left half and wide on the right; the right-hand dots are highlighted, with a fitted line.
+  formula: 2
+
+ramsey-reset-test:
+  lead: 'Take 60 observations whose relation is curved. A straight line fitted through them misses the curve at both ends and in the middle, which the test picks up:'
+  points:
+    dots:
+    - - -2.0
+      - 4.29
+    - - -1.93
+      - 3.61
+    - - -1.86
+      - 3.3
+    - - -1.8
+      - 2.87
+    - - -1.73
+      - 2.64
+    - - -1.66
+      - 3.52
+    - - -1.59
+      - 2.58
+    - - -1.53
+      - 2.36
+    - - -1.46
+      - 2.38
+    - - -1.39
+      - 2.02
+    - - -1.32
+      - 1.47
+    - - -1.25
+      - 1.28
+    - - -1.19
+      - 1.54
+    - - -1.12
+      - 1.05
+    - - -1.05
+      - 1.38
+    - - -0.98
+      - 0.81
+    - - -0.92
+      - 0.56
+    - - -0.85
+      - 0.64
+    - - -0.78
+      - 0.36
+    - - -0.71
+      - 0.49
+    - - -0.64
+      - -0.21
+    - - -0.58
+      - 0.18
+    - - -0.51
+      - 0.66
+    - - -0.44
+      - 0.07
+    - - -0.37
+      - 0.65
+    - - -0.31
+      - 0.71
+    - - -0.24
+      - -0.08
+    - - -0.17
+      - 0.3
+    - - -0.1
+      - -0.13
+    - - -0.03
+      - -0.04
+    - - 0.03
+      - -0.25
+    - - 0.1
+      - 0.12
+    - - 0.17
+      - 0.28
+    - - 0.24
+      - 0.24
+    - - 0.31
+      - 0.18
+    - - 0.37
+      - -0.1
+    - - 0.44
+      - 0.12
+    - - 0.51
+      - 0.35
+    - - 0.58
+      - 0.41
+    - - 0.64
+      - 0.16
+    - - 0.71
+      - 0.73
+    - - 0.78
+      - 1.03
+    - - 0.85
+      - 0.71
+    - - 0.92
+      - 1.14
+    - - 0.98
+      - 1.0
+    - - 1.05
+      - 0.75
+    - - 1.12
+      - 1.18
+    - - 1.19
+      - 1.84
+    - - 1.25
+      - 1.52
+    - - 1.32
+      - 1.67
+    - - 1.39
+      - 1.69
+    - - 1.46
+      - 1.84
+    - - 1.53
+      - 3.23
+    - - 1.59
+      - 2.82
+    - - 1.66
+      - 2.77
+    - - 1.73
+      - 3.44
+    - - 1.8
+      - 3.04
+    - - 1.86
+      - 3.41
+    - - 1.93
+      - 3.86
+    - - 2.0
+      - 3.64
+    lines:
+    - at:
+      - - -2.0
+        - 1.351
+      - - 2.0
+        - 1.452
+      label: Straight line
+      color: o
+    up: Outcome
+    across: Regressor
+  alt: A U-shaped cloud of dots with a straight line through them that misses the curve at the ends.
+  formula: 1
+
+rainbow-test:
+  lead: 'Take 60 observations whose relation is curved. The test fits a straight line on the middle of the sample only, highlighted, and checks whether the middle fits the whole:'
+  points:
+    dots:
+    - - -2.0
+      - 4.29
+    - - -1.93
+      - 3.61
+    - - -1.86
+      - 3.3
+    - - -1.8
+      - 2.87
+    - - -1.73
+      - 2.64
+    - - -1.66
+      - 3.52
+    - - -1.59
+      - 2.58
+    - - -1.53
+      - 2.36
+    - - -1.46
+      - 2.38
+    - - -1.39
+      - 2.02
+    - - -1.32
+      - 1.47
+    - - -1.25
+      - 1.28
+    - - -1.19
+      - 1.54
+    - - -1.12
+      - 1.05
+    - - -1.05
+      - 1.38
+    - - -0.98
+      - 0.81
+    - - -0.92
+      - 0.56
+    - - -0.85
+      - 0.64
+    - - -0.78
+      - 0.36
+    - - -0.71
+      - 0.49
+    - - -0.64
+      - -0.21
+    - - -0.58
+      - 0.18
+    - - -0.51
+      - 0.66
+    - - -0.44
+      - 0.07
+    - - -0.37
+      - 0.65
+    - - -0.31
+      - 0.71
+    - - -0.24
+      - -0.08
+    - - -0.17
+      - 0.3
+    - - -0.1
+      - -0.13
+    - - -0.03
+      - -0.04
+    - - 0.03
+      - -0.25
+    - - 0.1
+      - 0.12
+    - - 0.17
+      - 0.28
+    - - 0.24
+      - 0.24
+    - - 0.31
+      - 0.18
+    - - 0.37
+      - -0.1
+    - - 0.44
+      - 0.12
+    - - 0.51
+      - 0.35
+    - - 0.58
+      - 0.41
+    - - 0.64
+      - 0.16
+    - - 0.71
+      - 0.73
+    - - 0.78
+      - 1.03
+    - - 0.85
+      - 0.71
+    - - 0.92
+      - 1.14
+    - - 0.98
+      - 1.0
+    - - 1.05
+      - 0.75
+    - - 1.12
+      - 1.18
+    - - 1.19
+      - 1.84
+    - - 1.25
+      - 1.52
+    - - 1.32
+      - 1.67
+    - - 1.39
+      - 1.69
+    - - 1.46
+      - 1.84
+    - - 1.53
+      - 3.23
+    - - 1.59
+      - 2.82
+    - - 1.66
+      - 2.77
+    - - 1.73
+      - 3.44
+    - - 1.8
+      - 3.04
+    - - 1.86
+      - 3.41
+    - - 1.93
+      - 3.86
+    - - 2.0
+      - 3.64
+    marked:
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+    lines:
+    - at:
+      - - -2.0
+        - 1.351
+      - - 2.0
+        - 1.452
+      label: Straight line
+      color: o
+    up: Outcome
+    across: Regressor
+  alt: A U-shaped cloud of dots, with the middle dots highlighted and a straight line through them.
+  formula: 2
+
+harvey-collier-test:
+  lead: 'Take 60 observations whose relation is curved. The test checks whether a straight line fitted on the data up to each point predicts the next one, and a curve breaks that prediction:'
+  points:
+    dots:
+    - - -2.0
+      - 4.29
+    - - -1.93
+      - 3.61
+    - - -1.86
+      - 3.3
+    - - -1.8
+      - 2.87
+    - - -1.73
+      - 2.64
+    - - -1.66
+      - 3.52
+    - - -1.59
+      - 2.58
+    - - -1.53
+      - 2.36
+    - - -1.46
+      - 2.38
+    - - -1.39
+      - 2.02
+    - - -1.32
+      - 1.47
+    - - -1.25
+      - 1.28
+    - - -1.19
+      - 1.54
+    - - -1.12
+      - 1.05
+    - - -1.05
+      - 1.38
+    - - -0.98
+      - 0.81
+    - - -0.92
+      - 0.56
+    - - -0.85
+      - 0.64
+    - - -0.78
+      - 0.36
+    - - -0.71
+      - 0.49
+    - - -0.64
+      - -0.21
+    - - -0.58
+      - 0.18
+    - - -0.51
+      - 0.66
+    - - -0.44
+      - 0.07
+    - - -0.37
+      - 0.65
+    - - -0.31
+      - 0.71
+    - - -0.24
+      - -0.08
+    - - -0.17
+      - 0.3
+    - - -0.1
+      - -0.13
+    - - -0.03
+      - -0.04
+    - - 0.03
+      - -0.25
+    - - 0.1
+      - 0.12
+    - - 0.17
+      - 0.28
+    - - 0.24
+      - 0.24
+    - - 0.31
+      - 0.18
+    - - 0.37
+      - -0.1
+    - - 0.44
+      - 0.12
+    - - 0.51
+      - 0.35
+    - - 0.58
+      - 0.41
+    - - 0.64
+      - 0.16
+    - - 0.71
+      - 0.73
+    - - 0.78
+      - 1.03
+    - - 0.85
+      - 0.71
+    - - 0.92
+      - 1.14
+    - - 0.98
+      - 1.0
+    - - 1.05
+      - 0.75
+    - - 1.12
+      - 1.18
+    - - 1.19
+      - 1.84
+    - - 1.25
+      - 1.52
+    - - 1.32
+      - 1.67
+    - - 1.39
+      - 1.69
+    - - 1.46
+      - 1.84
+    - - 1.53
+      - 3.23
+    - - 1.59
+      - 2.82
+    - - 1.66
+      - 2.77
+    - - 1.73
+      - 3.44
+    - - 1.8
+      - 3.04
+    - - 1.86
+      - 3.41
+    - - 1.93
+      - 3.86
+    - - 2.0
+      - 3.64
+    lines:
+    - at:
+      - - -2.0
+        - 1.351
+      - - 2.0
+        - 1.452
+      label: Straight line
+      color: o
+    up: Outcome
+    across: Regressor
+  alt: A U-shaped cloud of dots with a straight line through them that misses the curve.
+  formula: 2
+
+chow-test:
+  lead: 'Take 60 days of a series whose level steps up on day 30. Testing for a break asks whether one set of coefficients fits both halves or whether the level and trend change at a date:'
+  paths:
+    lines:
+    - values:
+      - 98.47
+      - 97.79
+      - 99.3
+      - 99.36
+      - 98.62
+      - 99.56
+      - 99.63
+      - 96.91
+      - 98.21
+      - 99.69
+      - 98.42
+      - 99.44
+      - 102.02
+      - 98.43
+      - 99.9
+      - 100.71
+      - 99.39
+      - 99.81
+      - 100.73
+      - 98.8
+      - 104.63
+      - 100.46
+      - 101.08
+      - 100.67
+      - 97.69
+      - 100.86
+      - 99.3
+      - 101.41
+      - 100.77
+      - 100.72
+      - 108.82
+      - 109.15
+      - 109.58
+      - 110.33
+      - 110.34
+      - 111.9
+      - 109.56
+      - 110.59
+      - 112.27
+      - 109.61
+      - 113.21
+      - 109.88
+      - 110.79
+      - 109.28
+      - 111.16
+      - 111.31
+      - 110.7
+      - 107.42
+      - 110.21
+      - 108.83
+      - 109.46
+      - 106.87
+      - 109.0
+      - 110.73
+      - 110.09
+      - 110.41
+      - 111.89
+      - 112.28
+      - 111.3
+      - 111.53
+      label: Series
+      color: a
+    marks:
+    - line: 0
+      at: 30
+      label: Break
+      color: o
+  alt: A noisy line that sits near 100 for 30 days, steps up near 110, and the break is marked with a dot at day 30.
+  formula: 0
+
+quandt-andrews-test:
+  lead: 'Take 60 days of a series whose level steps up on day 30. Testing for a break asks whether one set of coefficients fits both halves or whether the level and trend change at a date:'
+  paths:
+    lines:
+    - values:
+      - 98.47
+      - 97.79
+      - 99.3
+      - 99.36
+      - 98.62
+      - 99.56
+      - 99.63
+      - 96.91
+      - 98.21
+      - 99.69
+      - 98.42
+      - 99.44
+      - 102.02
+      - 98.43
+      - 99.9
+      - 100.71
+      - 99.39
+      - 99.81
+      - 100.73
+      - 98.8
+      - 104.63
+      - 100.46
+      - 101.08
+      - 100.67
+      - 97.69
+      - 100.86
+      - 99.3
+      - 101.41
+      - 100.77
+      - 100.72
+      - 108.82
+      - 109.15
+      - 109.58
+      - 110.33
+      - 110.34
+      - 111.9
+      - 109.56
+      - 110.59
+      - 112.27
+      - 109.61
+      - 113.21
+      - 109.88
+      - 110.79
+      - 109.28
+      - 111.16
+      - 111.31
+      - 110.7
+      - 107.42
+      - 110.21
+      - 108.83
+      - 109.46
+      - 106.87
+      - 109.0
+      - 110.73
+      - 110.09
+      - 110.41
+      - 111.89
+      - 112.28
+      - 111.3
+      - 111.53
+      label: Series
+      color: a
+    marks:
+    - line: 0
+      at: 30
+      label: Break
+      color: o
+  alt: A noisy line that sits near 100 for 30 days, steps up near 110, and the break is marked with a dot at day 30.
+  formula: 3
+
+hausman-wu-test:
+  formula: 2
+
+two-sample-t-test:
+  lead: 'Take 60 daily returns of two stocks. The two grey lines are the average of each stock; the t-test asks whether the gap between them is bigger than the day-to-day noise:'
+  paths:
+    lines:
+    - values:
+      - 1.6
+      - -0.81
+      - -0.63
+      - -0.62
+      - 0.2
+      - 0.69
+      - 0.73
+      - 0.59
+      - -0.62
+      - -0.04
+      - 0.5
+      - 0.03
+      - -0.88
+      - 2.18
+      - -0.15
+      - -1.07
+      - -0.55
+      - -0.79
+      - -1.87
+      - 0.51
+      - 1.12
+      - -1.13
+      - 0.08
+      - 0.46
+      - 1.36
+      - -0.18
+      - 1.75
+      - -0.34
+      - -0.67
+      - -0.46
+      - 0.88
+      - 0.47
+      - 0.8
+      - -0.46
+      - -0.1
+      - -0.29
+      - 0.36
+      - 0.3
+      - 0.28
+      - -1.13
+      - -0.82
+      - 0.93
+      - 0.57
+      - 2.54
+      - 1.09
+      - -0.03
+      - 0.28
+      - 0.4
+      - 2.84
+      - 0.63
+      - -1.55
+      - 1.05
+      - 0.32
+      - 0.6
+      - -0.19
+      - -1.72
+      - 2.72
+      - 1.01
+      - 0.19
+      - 0.5
+      label: First stock
+      color: a
+    - values:
+      - -0.66
+      - 0.7
+      - -0.27
+      - 0.91
+      - -1.0
+      - 1.44
+      - 2.78
+      - -1.39
+      - -0.86
+      - 1.24
+      - -0.66
+      - -2.67
+      - -1.56
+      - 0.27
+      - 1.94
+      - 0.0
+      - -0.52
+      - -0.02
+      - 0.33
+      - -0.66
+      - 0.75
+      - -0.52
+      - -0.86
+      - -2.2
+      - 0.86
+      - -2.44
+      - -0.15
+      - -0.36
+      - -2.31
+      - -0.27
+      - 0.93
+      - 0.18
+      - 1.01
+      - 0.03
+      - 3.23
+      - 1.63
+      - 0.28
+      - 1.0
+      - -0.98
+      - -1.45
+      - -0.32
+      - -0.38
+      - -0.36
+      - 0.03
+      - -0.29
+      - -0.32
+      - 0.09
+      - -0.04
+      - -0.19
+      - 0.51
+      - 1.65
+      - 1.49
+      - -0.52
+      - 0.07
+      - 0.05
+      - -0.07
+      - -0.55
+      - 0.04
+      - 0.88
+      - 0.06
+      label: Second stock
+      color: o
+    levels:
+    - at: 0.22
+      label: First average
+      color: m
+      left: true
+    - at: -0.01
+      label: Second average
+      color: m
+      under: true
+  alt: Two noisy lines of 60 days, each with a dashed level at its average, one slightly above the other.
+  formula: 3
+  chart: 'Over 2021 to 2025 the t-statistics for Microsoft against Oracle, Microsoft against SAP and Oracle against SAP are -0.53, 0.15 and 0.64, all inside the dashed lines, so none of the three pairs differs in average daily return:'
+
+mann-whitney-u-test:
+  lead: 'Take six daily returns from each of two stocks. The test ranks all twelve from lowest to highest and compares the ranks of the two groups, ignoring the sizes of the moves:'
+  columns:
+    title: Rank of each return, lowest to highest
+    values:
+    - 9
+    - 7
+    - 11
+    - 12
+    - 2
+    - 4
+    - 1
+    - 10
+    - 6
+    - 5
+    - 8
+    - 3
+    marked:
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    below:
+    - at: 2.5
+      label: First stock
+    - at: 8.5
+      label: Second stock
+      color: o
+  alt: Twelve bars of ranks, the first six for one group and the highlighted last six for the other.
+  formula: 2
+  chart: 'Over 2021 to 2025 the Mann-Whitney p-values are 0.73, 0.68 and 0.49 for the three pairs, all above the 5% line, so no pair differs in its typical returns:'
+
+wilcoxon-signed-rank-test:
+  lead: 'Take ten pairs of daily returns and the difference within each pair. The test ranks the sizes of the differences and keeps the sign, so the bigger moves count more:'
+  columns:
+    title: Signed rank of each pair difference
+    values:
+    - 3.0
+    - -2.0
+    - 4.0
+    - 7.0
+    - 8.0
+    - 5.0
+    - -6.0
+    - -9.0
+    - 10.0
+    - -1.0
+    marked:
+    - 1
+    - 6
+    - 7
+    - 9
+    below:
+    - at: 0.5
+      label: Pair 1
+    - at: 9.5
+      label: Pair 10
+  alt: Ten bars of signed ranks, positive ones above zero and negative ones below, the highlighted ones negative.
+  formula: 3
+  chart: 'Over 2021 to 2025 the Wilcoxon p-values are 0.63, 0.96 and 0.63 for the three pairs, all above the 5% line, so the paired returns do not differ:'
+
+kolmogorov-smirnov-test:
+  lead: 'Take the daily returns of two stocks, 40 days each. The test compares the cumulative share of each sample below every value and keeps the largest gap between the two curves:'
+  paths:
+    lines:
+    - values:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.04
+      - 0.04
+      - 0.05
+      - 0.09
+      - 0.15
+      - 0.19
+      - 0.26
+      - 0.31
+      - 0.36
+      - 0.44
+      - 0.49
+      - 0.53
+      - 0.55
+      - 0.61
+      - 0.72
+      - 0.8
+      - 0.84
+      - 0.85
+      - 0.89
+      - 0.89
+      - 0.95
+      - 0.97
+      - 0.99
+      - 0.99
+      - 0.99
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      label: First stock
+      color: a
+    - values:
+      - 0.01
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.03
+      - 0.04
+      - 0.05
+      - 0.06
+      - 0.06
+      - 0.06
+      - 0.07
+      - 0.09
+      - 0.14
+      - 0.16
+      - 0.2
+      - 0.25
+      - 0.25
+      - 0.34
+      - 0.39
+      - 0.5
+      - 0.54
+      - 0.6
+      - 0.75
+      - 0.8
+      - 0.88
+      - 0.93
+      - 0.95
+      - 0.96
+      - 0.96
+      - 0.96
+      - 0.97
+      - 0.97
+      - 0.97
+      - 0.97
+      - 0.97
+      - 0.99
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      label: Second stock
+      color: o
+  alt: Two cumulative curves rising from 0 to 1, close together, with a marked point at their largest gap.
+  formula: 0
+  chart: 'Over 2021 to 2025 the Kolmogorov-Smirnov p-values are 0.13, 0.41 and 0.31 for the three pairs, all above the 5% line, so the return distributions cannot be told apart:'
+
+levene-test:
+  lead: 'Take 60 daily returns of two stocks, one moving in a narrow band and the other in a wide one. Levene''s test measures each return''s distance from its group mean and compares those distances between the two groups, without assuming normal returns:'
+  paths:
+    lines:
+    - values:
+      - 0.31
+      - -0.37
+      - 0.21
+      - -0.27
+      - 0.65
+      - 0.0
+      - -0.91
+      - 0.28
+      - -0.3
+      - 0.34
+      - 0.28
+      - -0.24
+      - 0.35
+      - 0.01
+      - 0.4
+      - 0.12
+      - -0.91
+      - 0.0
+      - -0.22
+      - -0.14
+      - 0.28
+      - -0.39
+      - 0.89
+      - -0.88
+      - -0.91
+      - -0.03
+      - 0.85
+      - 0.11
+      - -0.22
+      - 0.16
+      - 0.12
+      - 0.09
+      - 0.15
+      - 0.43
+      - 0.26
+      - -0.01
+      - -0.28
+      - 0.39
+      - -0.3
+      - 0.42
+      - -0.91
+      - 0.45
+      - 0.28
+      - -0.22
+      - 0.15
+      - 0.16
+      - -0.89
+      - 0.87
+      - 0.72
+      - 0.59
+      - 0.14
+      - -0.19
+      - 0.05
+      - 0.42
+      - 0.81
+      - -0.03
+      - 0.81
+      - -0.33
+      - 0.4
+      - -0.11
+      label: Narrow spread
+      color: a
+    - values:
+      - -0.62
+      - -0.39
+      - -1.61
+      - 3.99
+      - -0.6
+      - -2.4
+      - -0.93
+      - -2.9
+      - 1.63
+      - -1.34
+      - -2.1
+      - 1.83
+      - 2.7
+      - -1.22
+      - 1.34
+      - -2.76
+      - -0.15
+      - 1.11
+      - 6.57
+      - -0.09
+      - -1.09
+      - 5.18
+      - 0.17
+      - 4.92
+      - 0.37
+      - 0.51
+      - -2.27
+      - -1.17
+      - 1.8
+      - -0.12
+      - -2.74
+      - -4.87
+      - 0.8
+      - 0.08
+      - -0.94
+      - 2.06
+      - -3.46
+      - 0.81
+      - -4.32
+      - 1.28
+      - -4.1
+      - 0.03
+      - -1.04
+      - -3.06
+      - 0.57
+      - 1.24
+      - 3.6
+      - -3.85
+      - -3.8
+      - 0.45
+      - 4.05
+      - 1.3
+      - 1.94
+      - -3.22
+      - -2.47
+      - -3.27
+      - -1.17
+      - 1.86
+      - 2.92
+      - 2.6
+      label: Wide spread
+      color: o
+  alt: 'Two lines of 60 days: one stays close to zero, the other swings far above and below it.'
+  formula: 1
+  chart: 'Over 2021 to 2025 Microsoft and Oracle have p-values near zero in the variance test, as do Oracle and SAP, while Microsoft and SAP stay at 0.23:'
+
+brown-forsythe-test:
+  lead: 'Take 60 daily returns of two stocks, one narrow and one wide. The Brown-Forsythe test measures each return''s distance from its group median rather than its mean, which makes it sturdier against fat tails:'
+  paths:
+    lines:
+    - values:
+      - 0.31
+      - -0.37
+      - 0.21
+      - -0.27
+      - 0.65
+      - 0.0
+      - -0.91
+      - 0.28
+      - -0.3
+      - 0.34
+      - 0.28
+      - -0.24
+      - 0.35
+      - 0.01
+      - 0.4
+      - 0.12
+      - -0.91
+      - 0.0
+      - -0.22
+      - -0.14
+      - 0.28
+      - -0.39
+      - 0.89
+      - -0.88
+      - -0.91
+      - -0.03
+      - 0.85
+      - 0.11
+      - -0.22
+      - 0.16
+      - 0.12
+      - 0.09
+      - 0.15
+      - 0.43
+      - 0.26
+      - -0.01
+      - -0.28
+      - 0.39
+      - -0.3
+      - 0.42
+      - -0.91
+      - 0.45
+      - 0.28
+      - -0.22
+      - 0.15
+      - 0.16
+      - -0.89
+      - 0.87
+      - 0.72
+      - 0.59
+      - 0.14
+      - -0.19
+      - 0.05
+      - 0.42
+      - 0.81
+      - -0.03
+      - 0.81
+      - -0.33
+      - 0.4
+      - -0.11
+      label: Narrow spread
+      color: a
+    - values:
+      - -0.62
+      - -0.39
+      - -1.61
+      - 3.99
+      - -0.6
+      - -2.4
+      - -0.93
+      - -2.9
+      - 1.63
+      - -1.34
+      - -2.1
+      - 1.83
+      - 2.7
+      - -1.22
+      - 1.34
+      - -2.76
+      - -0.15
+      - 1.11
+      - 6.57
+      - -0.09
+      - -1.09
+      - 5.18
+      - 0.17
+      - 4.92
+      - 0.37
+      - 0.51
+      - -2.27
+      - -1.17
+      - 1.8
+      - -0.12
+      - -2.74
+      - -4.87
+      - 0.8
+      - 0.08
+      - -0.94
+      - 2.06
+      - -3.46
+      - 0.81
+      - -4.32
+      - 1.28
+      - -4.1
+      - 0.03
+      - -1.04
+      - -3.06
+      - 0.57
+      - 1.24
+      - 3.6
+      - -3.85
+      - -3.8
+      - 0.45
+      - 4.05
+      - 1.3
+      - 1.94
+      - -3.22
+      - -2.47
+      - -3.27
+      - -1.17
+      - 1.86
+      - 2.92
+      - 2.6
+      label: Wide spread
+      color: o
+  alt: 'Two lines of 60 days: one stays close to zero, the other swings far above and below it.'
+  formula: 1
+  chart: 'Over 2021 to 2025 the Brown-Forsythe p-values are near zero for Microsoft against Oracle and for Oracle against SAP, and 0.23 for Microsoft against SAP:'
+
+bartlett-test:
+  lead: 'Take 60 daily returns of two stocks, one narrow and one wide. Bartlett''s test compares the two variances directly, which is the most powerful test when returns are normal and is misled when they are not:'
+  paths:
+    lines:
+    - values:
+      - 0.31
+      - -0.37
+      - 0.21
+      - -0.27
+      - 0.65
+      - 0.0
+      - -0.91
+      - 0.28
+      - -0.3
+      - 0.34
+      - 0.28
+      - -0.24
+      - 0.35
+      - 0.01
+      - 0.4
+      - 0.12
+      - -0.91
+      - 0.0
+      - -0.22
+      - -0.14
+      - 0.28
+      - -0.39
+      - 0.89
+      - -0.88
+      - -0.91
+      - -0.03
+      - 0.85
+      - 0.11
+      - -0.22
+      - 0.16
+      - 0.12
+      - 0.09
+      - 0.15
+      - 0.43
+      - 0.26
+      - -0.01
+      - -0.28
+      - 0.39
+      - -0.3
+      - 0.42
+      - -0.91
+      - 0.45
+      - 0.28
+      - -0.22
+      - 0.15
+      - 0.16
+      - -0.89
+      - 0.87
+      - 0.72
+      - 0.59
+      - 0.14
+      - -0.19
+      - 0.05
+      - 0.42
+      - 0.81
+      - -0.03
+      - 0.81
+      - -0.33
+      - 0.4
+      - -0.11
+      label: Narrow spread
+      color: a
+    - values:
+      - -0.62
+      - -0.39
+      - -1.61
+      - 3.99
+      - -0.6
+      - -2.4
+      - -0.93
+      - -2.9
+      - 1.63
+      - -1.34
+      - -2.1
+      - 1.83
+      - 2.7
+      - -1.22
+      - 1.34
+      - -2.76
+      - -0.15
+      - 1.11
+      - 6.57
+      - -0.09
+      - -1.09
+      - 5.18
+      - 0.17
+      - 4.92
+      - 0.37
+      - 0.51
+      - -2.27
+      - -1.17
+      - 1.8
+      - -0.12
+      - -2.74
+      - -4.87
+      - 0.8
+      - 0.08
+      - -0.94
+      - 2.06
+      - -3.46
+      - 0.81
+      - -4.32
+      - 1.28
+      - -4.1
+      - 0.03
+      - -1.04
+      - -3.06
+      - 0.57
+      - 1.24
+      - 3.6
+      - -3.85
+      - -3.8
+      - 0.45
+      - 4.05
+      - 1.3
+      - 1.94
+      - -3.22
+      - -2.47
+      - -3.27
+      - -1.17
+      - 1.86
+      - 2.92
+      - 2.6
+      label: Wide spread
+      color: o
+  alt: 'Two lines of 60 days: one stays close to zero, the other swings far above and below it.'
+  formula: 1
+  chart: 'Over 2021 to 2025 the Bartlett p-values are near zero for Microsoft against Oracle and for Oracle against SAP, and 0.34 for Microsoft against SAP:'
+
+f-test:
+  lead: 'Take a regression with and without two extra terms. The rows show the sum of squared residuals: the extra terms cut it from 100 to 70, and the F-test asks whether that cut is more than chance would give:'
+  rows:
+  - title: Without the extra terms
+    parts:
+    - size: 100
+      label: Restricted
+      value: '100'
+  - title: With the extra terms
+    parts:
+    - size: 70
+      label: Unrestricted
+      value: '70'
+      color: o
+  alt: 'Two bars of squared residuals on one scale: 100 without the extra terms, 70 with them.'
+  formula: 1
+
+likelihood-ratio-test:
+  formula: 1
+
+wald-test:
+  formula: 2
+
+linear-regression:
+  lead: 'Take 60 days of returns of two stocks, one against the other. Each dot is one day. The fitted line through them has a slope of 0.78 here, which is the average move of the second stock for each move of the first:'
+  points:
+    dots:
+    - - -0.31
+      - 0.24
+    - - -0.37
+      - 0.15
+    - - 3.17
+      - 4.49
+    - - 0.18
+      - 0.26
+    - - -0.78
+      - -2.09
+    - - 2.11
+      - 0.87
+    - - 1.29
+      - 0.66
+    - - 0.38
+      - -0.15
+    - - 0.84
+      - 1.4
+    - - -1.62
+      - -0.9
+    - - 0.04
+      - 1.27
+    - - -0.13
+      - -0.62
+    - - -4.07
+      - -3.33
+    - - 1.65
+      - 1.98
+    - - 0.83
+      - 2.1
+    - - 0.31
+      - 0.87
+    - - 1.43
+      - 2.17
+    - - -1.08
+      - 0.98
+    - - 0.55
+      - 0.37
+    - - -0.93
+      - -1.7
+    - - 1.38
+      - 3.24
+    - - -0.2
+      - 0.94
+    - - 0.66
+      - 0.61
+    - - 0.35
+      - -1.05
+    - - -2.58
+      - 0.09
+    - - -2.04
+      - -3.07
+    - - -0.53
+      - 0.61
+    - - 0.63
+      - 1.57
+    - - -0.54
+      - 1.22
+    - - -0.9
+      - -1.42
+    - - -1.3
+      - -0.5
+    - - -0.81
+      - -0.13
+    - - -0.07
+      - 0.9
+    - - 1.32
+      - 1.84
+    - - -1.15
+      - -0.97
+    - - 1.24
+      - 0.6
+    - - -1.34
+      - -0.18
+    - - -0.36
+      - -2.18
+    - - -1.34
+      - 0.86
+    - - 1.5
+      - 0.9
+    - - 0.06
+      - -0.52
+    - - 3.42
+      - 3.53
+    - - -2.5
+      - -2.94
+    - - 2.53
+      - 0.36
+    - - -0.35
+      - 0.95
+    - - -2.62
+      - -0.47
+    - - 0.62
+      - 0.46
+    - - -0.94
+      - 1.17
+    - - -2.54
+      - -2.64
+    - - 2.48
+      - 0.98
+    - - 1.79
+      - 0.78
+    - - 1.57
+      - 0.99
+    - - 2.31
+      - 3.09
+    - - 0.75
+      - 1.98
+    - - 1.1
+      - 0.8
+    - - -1.08
+      - 0.18
+    - - 1.07
+      - 3.48
+    - - -0.07
+      - 0.56
+    - - -0.67
+      - 1.68
+    - - -0.58
+      - 0.49
+    lines:
+    - at:
+      - - -4.07
+        - -2.747
+      - - 3.42
+        - 3.069
+      label: 'Least squares: slope 0.78'
+      color: o
+    up: Second stock return (%)
+    across: First stock return (%)
+  alt: A cloud of 60 dots rising from left to right, with a straight fitted line through them.
+  formula: 0
+
+slope:
+  lead: 'Take a price over ten days. The slope is the straight line fitted through the last five prices, shown here as a dashed line; it measures how fast the price is rising:'
+  paths:
+    lines:
+    - values:
+      - 105.42
+      - 104.75
+      - 104.48
+      - 105.61
+      - 104.56
+      - 104.1
+      - 104.08
+      - 104.48
+      - 105.07
+      - 104.78
+      label: Price
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      - 104.03
+      - 104.27
+      - 104.5
+      - 104.73
+      - 104.97
+      label: Fitted slope
+      color: o
+      dashed: true
+  alt: A price line over ten days, with a dashed straight line fitted through the last five prices.
+  formula: 0
+  chart: 'Over 2021 to 2025 Apple''s five-day slope swings between -10.08 and 5.90 dollars a day, a wider range than Microsoft''s:'
+
+correlation:
+  lead: 'Take the daily returns of two stocks over 60 days. Each dot is one day. Where the dots cluster in a band that rises from left to right, the two move together, and the correlation measures how tight that band is:'
+  points:
+    dots:
+    - - -0.26
+      - -0.72
+    - - 1.16
+      - 2.28
+    - - -0.43
+      - -1.18
+    - - -0.99
+      - -1.11
+    - - -1.27
+      - -0.06
+    - - -0.92
+      - -1.4
+    - - -0.49
+      - 0.37
+    - - -1.35
+      - 0.12
+    - - 1.01
+      - 1.72
+    - - -1.33
+      - -0.76
+    - - 1.08
+      - 0.27
+    - - -0.46
+      - 0.01
+    - - -0.54
+      - -0.63
+    - - -1.73
+      - -0.36
+    - - 0.31
+      - 0.6
+    - - 0.75
+      - -0.57
+    - - 0.07
+      - 0.9
+    - - -0.12
+      - 0.42
+    - - -0.24
+      - -1.2
+    - - 0.03
+      - -2.73
+    - - -0.48
+      - 0.6
+    - - 0.55
+      - 0.17
+    - - 1.29
+      - 0.46
+    - - 0.94
+      - 0.21
+    - - -2.15
+      - -3.15
+    - - -0.74
+      - -0.32
+    - - -0.67
+      - -0.66
+    - - 0.52
+      - -0.07
+    - - -1.8
+      - 0.74
+    - - -0.88
+      - -1.23
+    - - 0.15
+      - 0.57
+    - - -1.76
+      - -2.77
+    - - 1.35
+      - -0.02
+    - - 1.03
+      - 1.69
+    - - -0.95
+      - -0.92
+    - - -0.33
+      - -0.51
+    - - -0.36
+      - -0.62
+    - - -0.59
+      - -0.38
+    - - -1.32
+      - -0.84
+    - - 1.82
+      - 1.24
+    - - 0.39
+      - -1.12
+    - - -1.32
+      - -0.22
+    - - -1.23
+      - -0.74
+    - - 1.54
+      - 1.43
+    - - -1.03
+      - -0.73
+    - - -1.31
+      - -2.79
+    - - -1.47
+      - -0.29
+    - - 1.82
+      - 1.02
+    - - -1.47
+      - -0.18
+    - - 0.03
+      - 0.13
+    - - 0.55
+      - -0.35
+    - - -1.34
+      - -0.25
+    - - -0.14
+      - -0.82
+    - - -1.19
+      - -1.63
+    - - -1.06
+      - -1.19
+    - - -0.27
+      - 1.15
+    - - 2.2
+      - 2.8
+    - - -0.03
+      - 0.27
+    - - 0.37
+      - -0.01
+    - - -0.32
+      - -1.92
+    up: Second stock return (%)
+    across: First stock return (%)
+  alt: A cloud of 60 dots that rises from left to right, fairly tight around a band.
+  formula: 0
+  chart: 'Over 2021 to 2025 the 30-day correlation of Apple with the benchmark reaches 0.95 at its highest and falls to 0.05 at its lowest, so the link changes a lot:'
+
+percentile:
+  lead: 'Take 20 closing prices, sorted from lowest to highest and shown as their distance above the lowest. The 80th percentile is the level that 80% of the prices fall below; the dashed line marks it:'
+  columns:
+    title: Closing prices, sorted, above the lowest
+    values:
+    - 0.0
+    - 0.56
+    - 1.24
+    - 1.25
+    - 1.68
+    - 2.43
+    - 2.74
+    - 3.02
+    - 3.18
+    - 3.41
+    - 3.54
+    - 3.67
+    - 3.77
+    - 4.04
+    - 4.36
+    - 4.52
+    - 4.81
+    - 4.94
+    - 4.96
+    - 5.01
+    level:
+      at: 4.58
+      label: 80th percentile
+  alt: Twenty bars rising from left to right, from zero to the highest price's distance above the lowest, with a dashed level at the 80th percentile.
+  formula: 1
+  chart: 'Over 2021 to 2025 Microsoft''s rolling median price stays between about 220 and 512 dollars, a wider range than Apple''s:'
+
+percent-rank:
+  lead: 'Take the ten previous closing prices, sorted from lowest to highest, and the latest price, shown dashed. The percent rank is the share of the previous prices below the latest:'
+  columns:
+    title: Previous prices, sorted, above the lowest
+    values:
+    - 0.0
+    - 0.42
+    - 0.93
+    - 1.05
+    - 1.44
+    - 1.49
+    - 1.64
+    - 1.9
+    - 2.1
+    - 2.17
+    level:
+      at: 1.61
+      label: Latest price
+  alt: Ten bars of previous prices sorted from low to high, with a dashed level at the latest price, which sits above most of them.
+  formula: 0
+  chart: 'Over 2021 to 2025 the percent rank of both Apple and Microsoft runs across the full range from 0% to 100%, showing where the latest price sits among the previous 100:'
+
+z-score:
+  lead: 'Take a price over 60 days. Its z-score measures how far the price sits from its average, in standard deviations. The dashed levels mark one standard deviation above and below that average:'
+  paths:
+    lines:
+    - label: Price
+      color: a
+      values:
+      - 98.84
+      - 99.13
+      - 99.91
+      - 100.46
+      - 99.5
+      - 100.57
+      - 101.27
+      - 101.97
+      - 102.72
+      - 103.82
+      - 106.07
+      - 105.45
+      - 105.5
+      - 107.26
+      - 105.92
+      - 106.24
+      - 105.55
+      - 105.53
+      - 106.01
+      - 104.08
+      - 103.09
+      - 101.68
+      - 101.45
+      - 100.76
+      - 102.27
+      - 101.67
+      - 103.39
+      - 102.98
+      - 103.25
+      - 103.29
+      - 103.3
+      - 102.17
+      - 102.51
+      - 102.89
+      - 103.13
+      - 103.75
+      - 102.93
+      - 102.64
+      - 101.97
+      - 100.27
+      - 100.64
+      - 100.0
+      - 99.92
+      - 102.17
+      - 102.4
+      - 102.51
+      - 103.59
+      - 104.83
+      - 106.65
+      - 106.12
+      - 107.92
+      - 107.79
+      - 106.63
+      - 105.7
+      - 106.81
+      - 107.57
+      - 108.85
+      - 107.93
+      - 107.59
+      - 106.39
+    levels:
+    - at: 106.22
+      label: "+1 standard deviation"
+      color: o
+    - at: 101.02
+      label: "-1 standard deviation"
+      color: o
+      under: true
+    - at: 103.62
+      label: Average
+      color: m
+  alt: A wandering price line over 60 days, with dashed levels one standard deviation above and below its average.
+  formula: 0
+  chart: 'Over 2021 to 2025 Apple''s distance from its 30-day mean reaches 3.63 standard deviations at its highest and -3.14 at its lowest:'
+
+mean-absolute-deviation:
+  lead: 'Take 40 days of a price and its 14-day average. The mean absolute deviation is the average gap between the price and that average, over the last 14 days:'
+  paths:
+    lines:
+    - values:
+      - 99.21
+      - 97.18
+      - 97.78
+      - 98.52
+      - 98.21
+      - 98.58
+      - 100.29
+      - 101.35
+      - 102.06
+      - 102.75
+      - 101.88
+      - 102.85
+      - 101.2
+      - 100.87
+      - 100.43
+      - 98.7
+      - 98.59
+      - 100.23
+      - 99.89
+      - 98.69
+      - 98.6
+      - 99.45
+      - 99.64
+      - 99.64
+      - 98.23
+      - 98.73
+      - 99.22
+      - 100.56
+      - 102.05
+      - 102.74
+      - 101.09
+      - 99.66
+      - 98.56
+      - 98.86
+      - 98.07
+      - 99.38
+      - 99.62
+      - 99.99
+      - 100.74
+      - 101.08
+      label: Price
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 100.2
+      - 100.28
+      - 100.39
+      - 100.45
+      - 100.57
+      - 100.69
+      - 100.7
+      - 100.58
+      - 100.44
+      - 100.27
+      - 100.05
+      - 99.79
+      - 99.49
+      - 99.35
+      - 99.33
+      - 99.44
+      - 99.73
+      - 99.91
+      - 99.87
+      - 99.78
+      - 99.79
+      - 99.75
+      - 99.74
+      - 99.74
+      - 99.77
+      - 99.95
+      - 100.12
+      label: 14-day average
+      color: o
+      dashed: true
+  alt: A price line with its moving average dashed, the two lines drifting apart and back together.
+  formula: 0
+  chart: 'Over 2021 to 2025 Microsoft''s mean absolute deviation is the larger of the two, reaching 24.70 dollars at its highest, against 16.05 for Apple:'
+
+standard-error:
+  lead: 'Take 30 days of a price. The standard error measures how much the average of 14 days would move from one sample to the next; the dashed levels show the average plus and minus one standard error:'
+  paths:
+    lines:
+    - values:
+      - 100.63
+      - 102.79
+      - 103.75
+      - 102.67
+      - 102.07
+      - 102.93
+      - 102.89
+      - 104.08
+      - 102.14
+      - 104.25
+      - 106.14
+      - 104.69
+      - 104.39
+      - 103.79
+      - 103.42
+      - 104.42
+      - 103.93
+      - 103.04
+      - 103.8
+      - 105.2
+      - 104.82
+      - 105.18
+      - 103.79
+      - 104.87
+      - 107.26
+      - 107.94
+      - 107.96
+      - 105.96
+      - 105.72
+      - 103.69
+      label: Price
+      color: a
+    levels:
+    - at: 104.72
+      label: Average + 1 SE
+      color: o
+      label_short: "+1 SE"
+    - at: 103.82
+      label: Average - 1 SE
+      color: o
+      under: true
+      label_short: "-1 SE"
+  alt: A price line over 30 days with dashed levels one standard error above and below its average.
+  formula: 0
+  chart: 'Over 2021 to 2025 the standard error of Microsoft''s 14-day price is 7.46 at its highest, against 4.88 for Apple, so its prices spread more widely:'
+
+entropy:
+  lead: 'Take two series of 60 values. One follows a clear pattern and the other is disordered; entropy is high when the next value is hard to predict from the last ones:'
+  paths:
+    lines:
+    - values:
+      - 0.11
+      - 0.37
+      - 1.02
+      - 1.24
+      - 1.79
+      - 1.74
+      - 1.92
+      - 1.91
+      - 1.61
+      - 1.64
+      - 1.04
+      - 0.63
+      - 0.23
+      - -0.14
+      - -0.78
+      - -0.94
+      - -1.52
+      - -1.82
+      - -1.91
+      - -2.01
+      - -2.02
+      - -1.77
+      - -1.39
+      - -0.86
+      - -0.53
+      - -0.02
+      - 0.21
+      - 0.87
+      - 1.31
+      - 1.82
+      - 2.04
+      - 2.0
+      - 2.03
+      - 1.84
+      - 1.52
+      - 1.25
+      - 0.79
+      - 0.38
+      - -0.08
+      - -0.66
+      - -0.98
+      - -1.58
+      - -1.76
+      - -1.92
+      - -2.18
+      - -1.87
+      - -1.68
+      - -1.29
+      - -1.08
+      - -0.56
+      - -0.07
+      - 0.2
+      - 0.87
+      - 1.12
+      - 1.64
+      - 1.93
+      - 2.01
+      - 1.78
+      - 2.02
+      - 1.67
+      label: Ordered series
+      color: a
+    - values:
+      - 1.0
+      - -0.69
+      - -0.39
+      - 2.09
+      - -0.2
+      - -0.43
+      - -0.37
+      - 1.0
+      - -1.57
+      - -0.32
+      - -0.89
+      - 2.51
+      - 1.09
+      - 0.1
+      - 0.24
+      - -0.22
+      - -0.44
+      - -0.16
+      - 1.78
+      - -0.29
+      - -0.27
+      - 0.31
+      - 1.49
+      - 0.49
+      - -1.06
+      - 0.07
+      - 0.03
+      - -1.32
+      - -0.74
+      - 0.35
+      - -0.43
+      - 1.69
+      - 0.36
+      - -0.46
+      - -0.07
+      - -0.91
+      - -0.66
+      - 0.78
+      - -0.06
+      - -1.91
+      - -1.34
+      - 0.6
+      - -1.13
+      - -0.3
+      - 1.12
+      - -0.21
+      - -0.26
+      - -0.38
+      - 1.09
+      - -0.67
+      - -1.21
+      - 0.11
+      - 1.66
+      - 0.4
+      - 1.59
+      - 1.27
+      - -1.08
+      - 0.11
+      - -0.06
+      - 0.06
+      label: Disordered series
+      color: o
+  alt: 'Two lines of 60 values: a smooth wave that repeats, and a jagged line with no pattern.'
+  formula: 2
+  chart: 'Over 2022 to 2025 the permutation entropy of Apple and Microsoft stays close to 1 at all times, so their price patterns look almost fully random:'
+
+approximate-entropy:
+  formula: 3
+  chart: 'Over 2022 to 2025 Apple''s approximate entropy stays between 0.96 and 1.17, a little above Microsoft''s:'
+
+permutation-entropy:
+  formula: 1
+  chart: 'Over 2022 to 2025 the normalized permutation entropy of both stocks stays at about 0.99, close to the fully random value of 1:'
+
+spectral-entropy:
+  formula: 2
+  chart: 'Over 2022 to 2025 the normalized spectral entropy of Apple and Microsoft sits between 0.88 and 0.94, below 1, so their power is concentrated at some frequencies:'
+
+singular-value-decomposition-entropy:
+  formula: 2
+  chart: 'Over 2022 to 2025 the SVD entropy of Apple and Microsoft stays at 0.99 or above, close to its maximum of 1:'
+
+shannon-entropy:
+  formula: 0
+  chart: 'Over 2022 to 2025 the Shannon entropy of both stocks stays between 0.97 and 1, close to its maximum:'
+
+lempel-ziv-entropy:
+  formula: 0
+  chart: 'Over 2022 to 2025 the Lempel-Ziv entropy of Apple and Microsoft stays between 0.22 and 0.24, and low values mean the sequence repeats its patterns:'
+
+kontoyiannis-entropy:
+  formula: 0
+  chart: 'Over 2022 to 2025 Apple''s Kontoyiannis entropy stays between 0.80 and 0.94; the lower it falls, the more its moves follow a pattern that can be predicted:'
+
+share-entropy:
+  formula: 2
+  chart: 'Over 2022 to 2025 the normalized share entropy of all three stocks stays at 0.998 or above, so their volume is spread almost evenly:'
+
+lempel-ziv-complexity:
+  formula: 0
+  chart: 'Over 2022 to 2025 the normalized Lempel-Ziv complexity of Apple and Microsoft runs from about 0.92 to 1.21, around the level of a random series:'
+
+hjorth-parameters:
+  lead: 'Take two series of 60 values: a smooth wave and a jagged series. Mobility measures how fast the shape moves, and complexity how far it departs from a pure sine wave:'
+  paths:
+    lines:
+    - values:
+      - 0.0
+      - 0.2
+      - 0.39
+      - 0.56
+      - 0.72
+      - 0.84
+      - 0.93
+      - 0.99
+      - 1.0
+      - 0.97
+      - 0.91
+      - 0.81
+      - 0.68
+      - 0.52
+      - 0.33
+      - 0.14
+      - -0.06
+      - -0.26
+      - -0.44
+      - -0.61
+      - -0.76
+      - -0.87
+      - -0.95
+      - -0.99
+      - -1.0
+      - -0.96
+      - -0.88
+      - -0.77
+      - -0.63
+      - -0.46
+      - -0.28
+      - -0.08
+      - 0.12
+      - 0.31
+      - 0.49
+      - 0.66
+      - 0.79
+      - 0.9
+      - 0.97
+      - 1.0
+      - 0.99
+      - 0.94
+      - 0.85
+      - 0.73
+      - 0.58
+      - 0.41
+      - 0.22
+      - 0.02
+      - -0.17
+      - -0.37
+      - -0.54
+      - -0.7
+      - -0.83
+      - -0.92
+      - -0.98
+      - -1.0
+      - -0.98
+      - -0.92
+      - -0.82
+      - -0.69
+      label: Smooth wave
+      color: a
+    - values:
+      - 1.59
+      - 0.53
+      - -0.06
+      - -2.24
+      - 0.99
+      - 2.45
+      - 2.48
+      - 0.5
+      - -0.61
+      - 0.93
+      - -2.01
+      - -0.48
+      - 0.64
+      - 0.47
+      - 0.39
+      - -1.49
+      - -1.92
+      - 0.29
+      - 0.96
+      - -0.34
+      - -1.16
+      - 0.38
+      - 1.29
+      - 0.06
+      - -0.92
+      - 1.98
+      - 1.05
+      - -0.24
+      - -0.04
+      - -0.84
+      - 1.47
+      - -0.64
+      - -1.14
+      - -0.06
+      - 2.28
+      - -3.23
+      - -1.33
+      - 0.93
+      - 0.41
+      - 0.22
+      - 0.12
+      - -0.3
+      - 0.48
+      - 0.42
+      - -0.23
+      - -1.2
+      - -0.7
+      - -1.57
+      - 0.51
+      - 0.02
+      - 0.87
+      - 1.42
+      - -0.07
+      - 0.68
+      - -0.28
+      - 0.7
+      - -1.21
+      - 0.13
+      - -0.33
+      - 0.5
+      label: Jagged series
+      color: o
+  alt: A smooth wave and a jagged line, both over 60 values.
+  formula: 2
+  chart: 'Over 2021 to 2025 Apple and Microsoft have a mobility of about 1.4 and a complexity of about 1.2, so their shapes depart a little from a sine wave:'
+
+spectral-density:
+  lead: 'Take a series that swings in a cycle about every four weeks. The spectral density shows how much of the variance sits at each frequency, and the cycle shows as a peak:'
+  columns:
+    title: Power at each frequency (cycles per week)
+    values:
+    - 0.2
+    - 0.4
+    - 0.9
+    - 2.6
+    - 1.1
+    - 0.5
+    - 0.3
+    - 0.2
+    - 0.15
+    - 0.1
+    - 0.1
+    - 0.08
+    marked:
+    - 3
+    below:
+    - at: 0.5
+      label: Low
+    - at: 11.5
+      label: High
+  alt: Twelve bars of power by frequency, one clearly taller than the others, marked as the peak.
+  formula: 2
+  chart: 'Over 2016 to 2025 Apple''s weekly return variance peaks at 0.0092 at one frequency, against 0.0071 for Microsoft''s peak:'
+
+welch-method:
+  formula: 2
+  chart: 'Over 2016 to 2025 the Welch estimate of Apple''s power peaks at 0.0092 and Microsoft''s at 0.0071:'
+
+coherence:
+  formula: 1
+  chart: 'Over 2016 to 2025 the coherence between Apple and Microsoft ranges from 0.10 to 0.70, so they move together more at some cycle lengths than at others:'
+
+arima-forecast:
+  lead: 'Take 40 days of a series. The ARIMA model fits its past changes and carries them forward, shown dashed, for the next ten days:'
+  paths:
+    lines:
+    - values:
+      - 4350.0
+      - 4353.63
+      - 4348.22
+      - 4354.39
+      - 4353.46
+      - 4351.39
+      - 4353.9
+      - 4355.32
+      - 4352.24
+      - 4354.22
+      - 4350.24
+      - 4354.0
+      - 4354.17
+      - 4354.46
+      - 4352.59
+      - 4355.5
+      - 4353.87
+      - 4348.56
+      - 4341.26
+      - 4350.61
+      - 4348.94
+      - 4348.68
+      - 4347.13
+      - 4347.16
+      - 4341.61
+      - 4338.73
+      - 4340.9
+      - 4335.54
+      - 4340.07
+      - 4340.92
+      - 4342.54
+      - 4341.63
+      - 4346.97
+      - 4348.76
+      - 4345.85
+      - 4342.88
+      - 4352.69
+      - 4350.36
+      - 4347.93
+      - 4357.08
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 4357.08
+      - 4357.58
+      - 4358.08
+      - 4358.58
+      - 4359.08
+      - 4359.58
+      - 4360.08
+      - 4360.58
+      - 4361.08
+      - 4361.58
+      - 4362.08
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A line of 40 days with a dashed forecast of ten days continuing it.
+  formula: 2
+  chart: 'Over 2021 to 2025 the ARIMA forecast for gold runs between 4,348 and 4,364 dollars over the next steps, close to the last close:'
+
+exponential-smoothing-forecast:
+  lead: 'Take 40 days of a price. The smoothing forecast carries the latest smoothed level forward as a flat line, shown dashed, for the next five days:'
+  paths:
+    lines:
+    - values:
+      - 100.22
+      - 99.5
+      - 100.71
+      - 100.57
+      - 102.27
+      - 101.11
+      - 101.87
+      - 102.15
+      - 103.17
+      - 102.64
+      - 103.21
+      - 105.03
+      - 104.21
+      - 104.09
+      - 105.43
+      - 105.17
+      - 106.99
+      - 106.79
+      - 106.74
+      - 108.04
+      - 108.55
+      - 109.97
+      - 111.02
+      - 110.51
+      - 112.31
+      - 113.27
+      - 114.39
+      - 115.13
+      - 113.81
+      - 113.48
+      - 114.66
+      - 113.9
+      - 112.5
+      - 112.73
+      - 113.54
+      - 115.1
+      - 116.09
+      - 116.49
+      - 117.46
+      - 118.0
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 118.0
+      - 118.0
+      - 118.0
+      - 118.0
+      - 118.0
+      - 118.0
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A price line over 40 days with a dashed simple smoothing forecast continuing it for five days.
+  formula: 1
+  chart: 'The forecast stays flat at about 271 for every step ahead, with the lower bound between 257 and 265:'
+
+holt-linear-trend-method:
+  lead: 'Take 40 days of a price. The Holt forecast adds a trend to the smoothed level, so the dashed forecast keeps rising for the next five days:'
+  paths:
+    lines:
+    - values:
+      - 100.22
+      - 99.5
+      - 100.71
+      - 100.57
+      - 102.27
+      - 101.11
+      - 101.87
+      - 102.15
+      - 103.17
+      - 102.64
+      - 103.21
+      - 105.03
+      - 104.21
+      - 104.09
+      - 105.43
+      - 105.17
+      - 106.99
+      - 106.79
+      - 106.74
+      - 108.04
+      - 108.55
+      - 109.97
+      - 111.02
+      - 110.51
+      - 112.31
+      - 113.27
+      - 114.39
+      - 115.13
+      - 113.81
+      - 113.48
+      - 114.66
+      - 113.9
+      - 112.5
+      - 112.73
+      - 113.54
+      - 115.1
+      - 116.09
+      - 116.49
+      - 117.46
+      - 118.0
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 118.0
+      - 118.3
+      - 118.6
+      - 118.9
+      - 119.2
+      - 119.5
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A price line over 40 days with a dashed holt forecast continuing it for five days.
+  formula: 2
+  chart: 'The Holt forecast climbs only slightly, from about 271 to 271.5 over five steps ahead:'
+
+damped-trend-method:
+  lead: 'Take 40 days of a price. The damped trend forecast adds a trend that fades, so the dashed forecast flattens out over the next five days:'
+  paths:
+    lines:
+    - values:
+      - 100.22
+      - 99.5
+      - 100.71
+      - 100.57
+      - 102.27
+      - 101.11
+      - 101.87
+      - 102.15
+      - 103.17
+      - 102.64
+      - 103.21
+      - 105.03
+      - 104.21
+      - 104.09
+      - 105.43
+      - 105.17
+      - 106.99
+      - 106.79
+      - 106.74
+      - 108.04
+      - 108.55
+      - 109.97
+      - 111.02
+      - 110.51
+      - 112.31
+      - 113.27
+      - 114.39
+      - 115.13
+      - 113.81
+      - 113.48
+      - 114.66
+      - 113.9
+      - 112.5
+      - 112.73
+      - 113.54
+      - 115.1
+      - 116.09
+      - 116.49
+      - 117.46
+      - 118.0
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 118.0
+      - 118.15
+      - 118.3
+      - 118.45
+      - 118.6
+      - 118.75
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A price line over 40 days with a dashed damped forecast continuing it for five days.
+  formula: 2
+  chart: 'The damped trend forecast stays almost flat at about 271 over the next five steps:'
+
+holt-winters-method:
+  lead: 'Take 40 days of a price with a seasonal swing. The Holt-Winters forecast carries the level, trend and season forward, shown dashed, for the next five days:'
+  paths:
+    lines:
+    - values:
+      - 100.22
+      - 100.8
+      - 102.01
+      - 100.57
+      - 100.97
+      - 99.81
+      - 101.87
+      - 103.45
+      - 104.47
+      - 102.64
+      - 101.91
+      - 103.73
+      - 104.21
+      - 105.39
+      - 106.73
+      - 105.17
+      - 105.69
+      - 105.49
+      - 106.74
+      - 109.34
+      - 109.85
+      - 109.97
+      - 109.72
+      - 109.21
+      - 112.31
+      - 114.57
+      - 115.69
+      - 115.13
+      - 112.51
+      - 112.18
+      - 114.66
+      - 115.2
+      - 113.8
+      - 112.73
+      - 112.24
+      - 113.8
+      - 116.09
+      - 117.79
+      - 118.76
+      - 118.0
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 118.0
+      - 118.3
+      - 118.6
+      - 118.9
+      - 119.2
+      - 119.5
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A price line over 40 days with a dashed holt-winters forecast continuing it for five days.
+  formula: 3
+  chart: 'The Holt-Winters forecast moves between about 266 and 272 over the next five steps, a wider range than the simpler methods:'
+
+theta-method:
+  lead: 'Take 40 days of a price. The theta forecast blends a trend line with the smoothed level, shown dashed, for the next five days:'
+  paths:
+    lines:
+    - values:
+      - 100.22
+      - 99.5
+      - 100.71
+      - 100.57
+      - 102.27
+      - 101.11
+      - 101.87
+      - 102.15
+      - 103.17
+      - 102.64
+      - 103.21
+      - 105.03
+      - 104.21
+      - 104.09
+      - 105.43
+      - 105.17
+      - 106.99
+      - 106.79
+      - 106.74
+      - 108.04
+      - 108.55
+      - 109.97
+      - 111.02
+      - 110.51
+      - 112.31
+      - 113.27
+      - 114.39
+      - 115.13
+      - 113.81
+      - 113.48
+      - 114.66
+      - 113.9
+      - 112.5
+      - 112.73
+      - 113.54
+      - 115.1
+      - 116.09
+      - 116.49
+      - 117.46
+      - 118.0
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 118.0
+      - 118.0
+      - 118.0
+      - 118.0
+      - 118.0
+      - 118.0
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A price line over 40 days with a dashed theta forecast continuing it for five days.
+  formula: 1
+  chart: 'The theta forecast stays flat at about 271 over five steps ahead, with its lower bound near 258:'
+
+seasonal-decomposition:
+  lead: 'Take 60 months of a series with a trend and a seasonal swing. The decomposition splits it into a trend, the slow path, and a season, the repeating part:'
+  paths:
+    lines:
+    - values:
+      - 14.51
+      - 16.74
+      - 19.09
+      - 19.37
+      - 19.75
+      - 18.91
+      - 17.22
+      - 16.74
+      - 15.63
+      - 15.65
+      - 16.69
+      - 17.4
+      - 20.68
+      - 21.67
+      - 24.03
+      - 24.42
+      - 25.14
+      - 23.37
+      - 22.47
+      - 21.72
+      - 19.77
+      - 21.31
+      - 22.49
+      - 23.81
+      - 25.55
+      - 27.02
+      - 29.26
+      - 29.98
+      - 29.66
+      - 28.79
+      - 27.53
+      - 26.02
+      - 26.57
+      - 24.9
+      - 26.62
+      - 28.41
+      - 30.68
+      - 33.06
+      - 34.2
+      - 34.38
+      - 34.91
+      - 33.24
+      - 33.51
+      - 31.64
+      - 30.71
+      - 30.75
+      - 31.86
+      - 33.22
+      - 36.48
+      - 36.9
+      - 38.8
+      - 39.62
+      - 39.65
+      - 38.99
+      - 37.64
+      - 36.51
+      - 35.7
+      - 35.41
+      - 37.09
+      - 38.99
+      label: Series (trend plus season)
+      color: a
+    - values:
+      - 15.0
+      - 15.42
+      - 15.85
+      - 16.27
+      - 16.69
+      - 17.12
+      - 17.54
+      - 17.97
+      - 18.39
+      - 18.81
+      - 19.24
+      - 19.66
+      - 20.08
+      - 20.51
+      - 20.93
+      - 21.36
+      - 21.78
+      - 22.2
+      - 22.63
+      - 23.05
+      - 23.47
+      - 23.9
+      - 24.32
+      - 24.75
+      - 25.17
+      - 25.59
+      - 26.02
+      - 26.44
+      - 26.86
+      - 27.29
+      - 27.71
+      - 28.14
+      - 28.56
+      - 28.98
+      - 29.41
+      - 29.83
+      - 30.25
+      - 30.68
+      - 31.1
+      - 31.53
+      - 31.95
+      - 32.37
+      - 32.8
+      - 33.22
+      - 33.64
+      - 34.07
+      - 34.49
+      - 34.92
+      - 35.34
+      - 35.76
+      - 36.19
+      - 36.61
+      - 37.03
+      - 37.46
+      - 37.88
+      - 38.31
+      - 38.73
+      - 39.15
+      - 39.58
+      - 40.0
+      label: Trend
+      color: o
+  alt: A jagged series rising over 60 months, with a smooth dashed trend running through it.
+  formula: 0
+  chart: 'Over 2015 to 2025 the trend of the energy fund rises and falls between about 16 and 42:'
+
+multiple-seasonal-trend-decomposition-based-on-loess:
+  formula: 0
+  chart: 'Over 2015 to 2025 the MSTL trend of the energy fund rises from about 15 to about 44, the slow path left once the seasonal swings are removed:'
+
+classical-decomposition:
+  lead: 'Take 60 months of a series with a trend and a seasonal swing. The decomposition splits it into a trend, the slow path, and a season, the repeating part:'
+  paths:
+    lines:
+    - values:
+      - 14.51
+      - 16.74
+      - 19.09
+      - 19.37
+      - 19.75
+      - 18.91
+      - 17.22
+      - 16.74
+      - 15.63
+      - 15.65
+      - 16.69
+      - 17.4
+      - 20.68
+      - 21.67
+      - 24.03
+      - 24.42
+      - 25.14
+      - 23.37
+      - 22.47
+      - 21.72
+      - 19.77
+      - 21.31
+      - 22.49
+      - 23.81
+      - 25.55
+      - 27.02
+      - 29.26
+      - 29.98
+      - 29.66
+      - 28.79
+      - 27.53
+      - 26.02
+      - 26.57
+      - 24.9
+      - 26.62
+      - 28.41
+      - 30.68
+      - 33.06
+      - 34.2
+      - 34.38
+      - 34.91
+      - 33.24
+      - 33.51
+      - 31.64
+      - 30.71
+      - 30.75
+      - 31.86
+      - 33.22
+      - 36.48
+      - 36.9
+      - 38.8
+      - 39.62
+      - 39.65
+      - 38.99
+      - 37.64
+      - 36.51
+      - 35.7
+      - 35.41
+      - 37.09
+      - 38.99
+      label: Series (trend plus season)
+      color: a
+    - values:
+      - 15.0
+      - 15.42
+      - 15.85
+      - 16.27
+      - 16.69
+      - 17.12
+      - 17.54
+      - 17.97
+      - 18.39
+      - 18.81
+      - 19.24
+      - 19.66
+      - 20.08
+      - 20.51
+      - 20.93
+      - 21.36
+      - 21.78
+      - 22.2
+      - 22.63
+      - 23.05
+      - 23.47
+      - 23.9
+      - 24.32
+      - 24.75
+      - 25.17
+      - 25.59
+      - 26.02
+      - 26.44
+      - 26.86
+      - 27.29
+      - 27.71
+      - 28.14
+      - 28.56
+      - 28.98
+      - 29.41
+      - 29.83
+      - 30.25
+      - 30.68
+      - 31.1
+      - 31.53
+      - 31.95
+      - 32.37
+      - 32.8
+      - 33.22
+      - 33.64
+      - 34.07
+      - 34.49
+      - 34.92
+      - 35.34
+      - 35.76
+      - 36.19
+      - 36.61
+      - 37.03
+      - 37.46
+      - 37.88
+      - 38.31
+      - 38.73
+      - 39.15
+      - 39.58
+      - 40.0
+      label: Trend
+      color: o
+  alt: A jagged series rising over 60 months, with a smooth dashed trend running through it.
+  formula: 3
+  chart: 'Over 2015 to 2025 the classical trend of the energy fund runs between about 14 and 43:'
+
+var-forecast:
+  lead: 'Take 40 days of the VIX. The VAR model forecasts it from its own past and that of a related volatility index, shown dashed, for the next steps:'
+  paths:
+    lines:
+    - values:
+      - 16.01
+      - 16.02
+      - 16.3
+      - 16.41
+      - 16.24
+      - 16.31
+      - 16.44
+      - 16.38
+      - 16.38
+      - 16.43
+      - 16.25
+      - 15.98
+      - 16.06
+      - 15.98
+      - 15.94
+      - 15.75
+      - 15.57
+      - 15.43
+      - 15.24
+      - 15.08
+      - 15.12
+      - 15.08
+      - 15.19
+      - 15.29
+      - 15.18
+      - 15.24
+      - 15.21
+      - 15.25
+      - 14.87
+      - 14.76
+      - 14.9
+      - 14.91
+      - 15.01
+      - 15.18
+      - 15.32
+      - 15.31
+      - 15.32
+      - 15.25
+      - 15.28
+      - 15.23
+      -
+      -
+      -
+      -
+      label: Series
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 15.23
+      - 15.33
+      - 15.43
+      - 15.53
+      - 15.63
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A line of 40 days of the VIX, with a dashed forecast continuing it for the next steps.
+  formula: 2
+  chart: 'The three-month VIX forecast stays above the one-month forecast at every step, between about 18 and 20:'
+
+var-lag-order-selection:
+  formula: 0
+  chart: 'Over 2021 to 2025 the AIC for the VIX pair is lowest at two lags, while the BIC is lowest at one lag, so the two criteria pick different lag orders:'
+
+var-diagnostics:
+  formula: 6
+
+vecm-forecast:
+  lead: 'Take 40 days of a share price. The VECM forecast, shown dashed, carries the price forward for the next five days, taking the long-run link with a related share into account:'
+  paths:
+    lines:
+    - values:
+      - 300.04
+      - 298.32
+      - 297.99
+      - 297.74
+      - 298.34
+      - 297.96
+      - 297.71
+      - 296.96
+      - 296.19
+      - 296.79
+      - 297.65
+      - 299.51
+      - 299.84
+      - 299.95
+      - 300.68
+      - 302.09
+      - 301.81
+      - 299.25
+      - 298.82
+      - 298.49
+      - 299.52
+      - 299.05
+      - 299.27
+      - 300.88
+      - 301.72
+      - 301.45
+      - 301.71
+      - 303.51
+      - 303.74
+      - 303.63
+      - 301.54
+      - 300.77
+      - 302.02
+      - 301.3
+      - 300.78
+      - 301.88
+      - 300.72
+      - 302.05
+      - 301.88
+      - 302.1
+      -
+      -
+      -
+      -
+      -
+      label: History
+      color: a
+    - values:
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      -
+      - 302.1
+      - 302.3
+      - 302.5
+      - 302.7
+      - 302.9
+      - 303.1
+      label: Forecast
+      color: o
+      dashed: true
+  alt: A price line of 40 days with a dashed forecast of five days continuing it.
+  formula: 0
+  chart: 'Over 2021 to 2025 the two Alphabet share classes forecast nearly the same path, between 312.6 and 314.1 dollars over the next five steps:'
+
+impulse-response-function-irf:
+  lead: 'Take a shock to the VIX that is one standard deviation in size. Each bar is the response of the VIX that many days later, and the bars fade as the shock dies out:'
+  columns:
+    title: Response of the VIX, by day after the shock
+    values:
+    - 1.8
+    - 1.44
+    - 1.152
+    - 0.922
+    - 0.737
+    - 0.59
+    - 0.472
+    - 0.377
+    - 0.302
+    - 0.242
+    - 0.193
+    - 0.155
+    - 0.124
+    - 0.099
+    - 0.079
+    - 0.063
+    - 0.051
+    - 0.041
+    - 0.032
+    - 0.026
+    - 0.021
+    below:
+    - at: 0.5
+      label: Day 0
+    - at: 20.5
+      label: Day 20
+  alt: Bars of the VIX response by day, starting high and fading towards zero over twenty days.
+  formula: 4
+  chart: 'Over 2021 to 2025 a one standard deviation shock to the VIX raises its response to about 1.8 at the peak, and the oil volatility index''s response peaks at about 1.3:'
+
+variance-decomposition:
+  lead: 'Take the forecast error of the VIX over the horizon. Most of it comes from the VIX''s own shocks, and a smaller part from the gold volatility index:'
+  rows:
+  - title: Forecast error of the VIX
+    parts:
+    - size: 80
+      label: Own shocks
+      value: 80%
+    - size: 20
+      label: Gold
+      value: 20%
+      color: o
+  alt: One bar of 100 split into 80 from the VIX's own shocks and 20 from the gold volatility index.
+  formula: 1
+  chart: 'Over 2021 to 2025 about 99.6% or more of the VIX forecast error variance comes from its own shocks, and the gold volatility index adds at most 0.4%:'
+
+dcc-garch:
+  formula: 5
+  chart: 'Over 2018 to 2025 the daily correlation of Apple and Microsoft reaches 0.84 at its highest, and that of Apple and Exxon peaks at 0.67:'
+
+optimal-trading-rule:
+  lead: 'Take a spread between two prices, measured in standard deviations. A long position exits at a profit when the spread reaches the upper level, or at a loss at the lower one:'
+  paths:
+    lines:
+    - values:
+      - 0.0
+      - -4.2
+      - -3.49
+      - -6.45
+      - -9.5
+      - -4.18
+      - -1.4
+      - -4.19
+      - -9.47
+      - -5.22
+      - -1.33
+      - -1.13
+      - -2.5
+      - 1.26
+      - 9.75
+      - 13.43
+      - 12.03
+      - 12.09
+      - 7.34
+      - -1.87
+      - -0.83
+      - -1.31
+      - 6.13
+      - 5.99
+      - 10.12
+      - 13.1
+      - 7.7
+      - 5.8
+      - 4.46
+      - -0.59
+      - 1.27
+      - 1.3
+      - -1.74
+      - -0.85
+      - -0.92
+      - 0.69
+      - -0.34
+      - -1.02
+      - -0.66
+      - 0.86
+      - 0.65
+      - 5.21
+      - 5.99
+      - 5.22
+      - 2.87
+      - -4.7
+      - -7.15
+      - -5.85
+      - -4.37
+      - -1.15
+      - -2.27
+      - 2.67
+      - -5.31
+      - -3.15
+      - -7.45
+      - -2.44
+      - 0.29
+      - -3.09
+      - -5.33
+      - -1.61
+      - -0.79
+      - -1.02
+      - -3.45
+      - -1.62
+      - -2.91
+      - -4.06
+      - -6.7
+      - -5.45
+      - -5.54
+      - -7.37
+      - -9.44
+      - -9.47
+      - -11.85
+      - -6.68
+      - -4.25
+      - -5.66
+      - 0.35
+      - -4.03
+      - -1.59
+      - -0.63
+      - -2.22
+      - 1.84
+      - 3.69
+      - 4.26
+      - 10.51
+      - 11.33
+      - 12.1
+      - 10.57
+      - 7.3
+      - 8.94
+      - 4.83
+      - 1.21
+      - 1.01
+      - -5.81
+      - -4.66
+      - -3.86
+      - -2.04
+      - -5.86
+      - -7.78
+      - -11.75
+      - -15.05
+      - -10.61
+      - -9.29
+      - -11.7
+      - -14.8
+      - -14.88
+      - -15.85
+      - -15.55
+      - -13.52
+      - -8.77
+      - -6.5
+      - -1.89
+      - 2.52
+      - 3.33
+      - -1.97
+      - -7.9
+      - -7.06
+      - -0.95
+      - 3.0
+      - 5.87
+      label: Spread
+      color: a
+    levels:
+    - at: 6
+      label: 'Profit-taking: 6'
+      color: o
+    - at: -10
+      label: 'Stop-loss: -10'
+      color: o
+      under: true
+  alt: A jagged spread line over 120 days, with a profit-taking level above and a stop-loss level below.
+  formula: 2
+  chart: 'The rule sets Pfizer''s profit-taking level at 6 standard deviations and its stop-loss at 10, against 0.5 for Coca-Cola on both:'
+
+out-of-sample-validation:
+  lead: 'Take 80 days of prices. The first 56 days are used to fit the model, and the last 24 are held back. The forecasts for those held-back days show how well the model works outside the sample it was fitted on:'
+  paths:
+    lines:
+    - label: Price
+      color: a
+      values:
+      - 101.06
+      - 101.02
+      - 101.43
+      - 100.99
+      - 100.44
+      - 99.45
+      - 99.47
+      - 99.26
+      - 98.33
+      - 98.87
+      - 97.4
+      - 96.18
+      - 95.2
+      - 95.54
+      - 95.7
+      - 96.43
+      - 95.95
+      - 94.85
+      - 96.4
+      - 95.43
+      - 95.63
+      - 96.8
+      - 98.2
+      - 97.45
+      - 95.8
+      - 95.69
+      - 96.13
+      - 95.38
+      - 93.64
+      - 93.12
+      - 91.02
+      - 91.63
+      - 93.61
+      - 93.05
+      - 93.6
+      - 92.82
+      - 91.84
+      - 91.61
+      - 91.26
+      - 92.03
+      - 91.73
+      - 93.11
+      - 93.25
+      - 92.37
+      - 93.26
+      - 93.42
+      - 92.41
+      - 91.47
+      - 89.73
+      - 91.31
+      - 91.92
+      - 93.04
+      - 93.73
+      - 92.52
+      - 92.98
+      - 93.08
+      - 92.39
+      - 93.52
+      - 95.54
+      - 97.21
+      - 97.79
+      - 97.83
+      - 95.8
+      - 96.24
+      - 97.28
+      - 98.64
+      - 100.06
+      - 101.61
+      - 102.34
+      - 102.54
+      - 103.11
+      - 104.46
+      - 105.93
+      - 105.31
+      - 104.83
+      - 105.3
+      - 106.01
+      - 106.62
+      - 108.11
+      - 108.07
+    marks:
+    - line: 0
+      at: 56
+      label: Test days start
+      color: o
+  alt: A line of 80 days, with a marked point at day 56 where the held-back test days begin.
+  formula: 2
+
+diebold-mariano-test:
+  lead: 'Take 60 days and the loss of each of two forecasts on each day. Each dot is one day, placed by the loss of the two models. The dashed diagonal is equal loss, and the test asks whether the dots lean away from it:'
+  points:
+    dots:
+    - - 1.13
+      - 1.83
+    - - 1.15
+      - 1.23
+    - - 0.93
+      - 1.82
+    - - 0.48
+      - 0.69
+    - - 2.09
+      - 1.12
+    - - 0.62
+      - 1.1
+    - - 0.78
+      - 0.88
+    - - 0.99
+      - 1.11
+    - - 1.63
+      - 1.31
+    - - 1.7
+      - 1.53
+    - - 1.22
+      - 1.18
+    - - 1.13
+      - 0.98
+    - - 0.2
+      - 0.69
+    - - 1.17
+      - 0.94
+    - - 0.32
+      - 0.79
+    - - 1.48
+      - 1.14
+    - - 0.01
+      - 1.97
+    - - 1.43
+      - 1.29
+    - - 0.97
+      - 1.43
+    - - 1.23
+      - 0.64
+    - - 1.56
+      - 0.84
+    - - 1.38
+      - 0.87
+    - - 0.06
+      - 1.5
+    - - 1.63
+      - 0.65
+    - - 1.47
+      - 1.68
+    - - 0.53
+      - 1.01
+    - - 1.64
+      - 0.78
+    - - 0.93
+      - 0.79
+    - - 0.67
+      - 1.21
+    - - 1.26
+      - 0.4
+    - - 0.79
+      - 0.83
+    - - 0.67
+      - 1.46
+    - - 0.61
+      - 0.73
+    - - 1.26
+      - 1.08
+    - - 1.48
+      - 1.44
+    - - 1.19
+      - 0.94
+    - - 1.62
+      - 1.29
+    - - 0.3
+      - 1.55
+    - - 0.59
+      - 1.0
+    - - 1.42
+      - 1.53
+    - - 0.68
+      - 1.35
+    - - 0.86
+      - 0.84
+    - - 1.56
+      - 1.26
+    - - 1.58
+      - 0.43
+    - - 0.96
+      - 0.44
+    - - 0.84
+      - 0.74
+    - - 0.76
+      - 0.99
+    - - 1.02
+      - 0.97
+    - - 1.16
+      - 0.9
+    - - 1.17
+      - 1.28
+    - - 0.42
+      - 1.29
+    - - 1.36
+      - 0.76
+    - - 0.22
+      - 0.74
+    - - 0.97
+      - 0.85
+    - - 0.34
+      - 0.36
+    - - 1.16
+      - 1.17
+    - - 1.44
+      - 1.18
+    - - 0.79
+      - 0.99
+    - - 1.46
+      - 0.79
+    - - 0.79
+      - 1.48
+    lines:
+    - at:
+      - - 0
+        - 0
+      - - 2.5
+        - 2.5
+      label: Equal loss
+      color: m
+      dashed: true
+    up: Loss of the second model
+    across: Loss of the first model
+  alt: A cloud of dots around a dashed diagonal of equal loss, leaning to one side.
+  formula: 2
+  chart: 'Over 2021 to 2025 the Diebold-Mariano statistics of Exxon and Chevron are -3.90 and -4.94, beyond the -1.96 line, so the EWMA forecast beats the other model for both:'
+
+mincer-zarnowitz-test:
+  lead: 'Take 40 days of a forecast and the outcome. The Mincer-Zarnowitz regression fits a line through the dots; an unbiased forecast would give a slope of 1, the dashed diagonal:'
+  points:
+    dots:
+    - - -0.87
+      - -0.37
+    - - -1.52
+      - -1.99
+    - - -0.27
+      - -0.67
+    - - -0.94
+      - -1.14
+    - - 0.45
+      - 0.5
+    - - 1.02
+      - 1.72
+    - - -0.17
+      - 0.09
+    - - -2.27
+      - -2.09
+    - - -1.71
+      - -1.43
+    - - 0.09
+      - -0.62
+    - - 1.42
+      - 0.83
+    - - 0.01
+      - 0.52
+    - - -0.06
+      - -0.12
+    - - 1.4
+      - 1.43
+    - - 0.46
+      - 1.01
+    - - 0.46
+      - 1.4
+    - - -0.21
+      - -0.96
+    - - 0.94
+      - 0.98
+    - - 1.32
+      - 0.85
+    - - -0.58
+      - -0.3
+    - - 0.56
+      - 0.42
+    - - 0.45
+      - 0.88
+    - - -0.71
+      - -0.92
+    - - -0.91
+      - -1.05
+    - - 0.15
+      - -0.14
+    - - -0.33
+      - -0.32
+    - - -0.11
+      - -0.34
+    - - 0.27
+      - 0.36
+    - - 0.78
+      - 0.27
+    - - -2.62
+      - -1.97
+    - - 0.46
+      - 0.58
+    - - -0.44
+      - -0.19
+    - - -0.2
+      - 0.1
+    - - 0.13
+      - 0.61
+    - - -0.55
+      - -0.81
+    - - 0.59
+      - 0.8
+    - - -0.73
+      - 0.4
+    - - 0.33
+      - 0.3
+    - - 0.19
+      - 0.52
+    - - -1.43
+      - -1.57
+    lines:
+    - at:
+      - - -2.62
+        - -2.394
+      - - 1.42
+        - 1.394
+      label: Fitted slope
+      color: o
+    - at:
+      - - -2.5
+        - -2.5
+      - - 2.5
+        - 2.5
+      label: Slope 1
+      color: m
+      dashed: true
+    up: Outcome
+    across: Forecast
+  alt: A cloud of dots rising from left to right, with a solid fitted line and a dashed diagonal of slope 1.
+  formula: 2
+  chart: 'Over 2021 to 2025 the Mincer-Zarnowitz slopes for Exxon and Chevron are 0.44 and 0.62, below the slope of 1 that unbiased forecasts would show:'
+
+clark-west-test:
+  lead: 'Take 40 days of the forecast errors of a small and a larger model. Where the larger model''s errors are smaller on average, its statistic rises above the line:'
+  paths:
+    lines:
+    - values:
+      - -0.84
+      - -0.73
+      - -0.63
+      - 0.01
+      - -0.57
+      - -1.01
+      - 0.22
+      - -0.68
+      - -1.98
+      - 1.96
+      - 1.62
+      - -1.05
+      - -0.35
+      - -0.04
+      - 0.97
+      - -2.6
+      - -0.84
+      - 0.17
+      - -1.82
+      - -0.64
+      - -0.3
+      - -0.45
+      - -1.04
+      - 1.05
+      - -0.59
+      - 0.78
+      - -0.37
+      - 0.15
+      - -0.45
+      - 1.02
+      - 0.31
+      - -0.95
+      - 0.72
+      - 2.66
+      - -1.74
+      - -0.08
+      - 0.02
+      - -0.2
+      - 0.91
+      - -0.19
+      label: Small model errors
+      color: a
+    - values:
+      - 0.67
+      - 0.51
+      - -0.8
+      - -0.88
+      - 1.43
+      - -0.15
+      - 0.08
+      - 1.24
+      - 0.53
+      - -0.5
+      - -0.27
+      - 0.86
+      - 1.1
+      - -0.27
+      - 1.07
+      - -0.3
+      - 0.15
+      - -1.03
+      - -0.18
+      - 0.4
+      - 0.3
+      - 0.59
+      - -0.58
+      - -0.16
+      - -0.08
+      - 1.36
+      - -0.97
+      - -0.23
+      - -0.1
+      - 2.49
+      - 0.49
+      - -0.05
+      - 0.04
+      - -1.26
+      - 0.08
+      - 1.03
+      - -0.15
+      - -0.39
+      - -0.26
+      - 0.66
+      label: Larger model errors
+      color: o
+  alt: Two lines of forecast errors over 40 days; the larger model's errors are visibly smaller.
+  formula: 3
+  chart: 'Over 2016 to 2025 the Clark-West statistic is 1.71 for Bitcoin, above the 1.645 line, so the larger model forecasts better for Bitcoin only:'
+
+local-projections:
+  lead: 'Take a shock to one series. For each horizon, a regression of the later value on the shock gives one bar; the bars fade as the effect dies out:'
+  columns:
+    title: Response at each horizon
+    values:
+    - 1.2
+    - 0.7
+    - 0.4
+    - 0.2
+    - 0.1
+    below:
+    - at: 0.5
+      label: Day 1
+    - at: 4.5
+      label: Day 5
+  alt: Five bars of the response at horizons 1 to 5, each smaller than the one before.
+  formula: 0
+
+forecast-error:
+  lead: 'Take 40 days of a forecast and what happened. Each dot is one day, placed by its forecast and its outcome. The dashed diagonal is a perfect forecast; the closer the dots lie to it, the smaller the error:'
+  points:
+    dots:
+    - - -0.87
+      - -0.37
+    - - -1.52
+      - -1.99
+    - - -0.27
+      - -0.67
+    - - -0.94
+      - -1.14
+    - - 0.45
+      - 0.5
+    - - 1.02
+      - 1.72
+    - - -0.17
+      - 0.09
+    - - -2.27
+      - -2.09
+    - - -1.71
+      - -1.43
+    - - 0.09
+      - -0.62
+    - - 1.42
+      - 0.83
+    - - 0.01
+      - 0.52
+    - - -0.06
+      - -0.12
+    - - 1.4
+      - 1.43
+    - - 0.46
+      - 1.01
+    - - 0.46
+      - 1.4
+    - - -0.21
+      - -0.96
+    - - 0.94
+      - 0.98
+    - - 1.32
+      - 0.85
+    - - -0.58
+      - -0.3
+    - - 0.56
+      - 0.42
+    - - 0.45
+      - 0.88
+    - - -0.71
+      - -0.92
+    - - -0.91
+      - -1.05
+    - - 0.15
+      - -0.14
+    - - -0.33
+      - -0.32
+    - - -0.11
+      - -0.34
+    - - 0.27
+      - 0.36
+    - - 0.78
+      - 0.27
+    - - -2.62
+      - -1.97
+    - - 0.46
+      - 0.58
+    - - -0.44
+      - -0.19
+    - - -0.2
+      - 0.1
+    - - 0.13
+      - 0.61
+    - - -0.55
+      - -0.81
+    - - 0.59
+      - 0.8
+    - - -0.73
+      - 0.4
+    - - 0.33
+      - 0.3
+    - - 0.19
+      - 0.52
+    - - -1.43
+      - -1.57
+    lines:
+    - at:
+      - - -2.5
+        - -2.5
+      - - 2.5
+        - 2.5
+      label: Perfect forecast
+      color: m
+      dashed: true
+    up: Outcome
+    across: Forecast
+  alt: A cloud of dots along a rising diagonal, with a dashed diagonal of perfect forecasts.
+  formula: 0
+  chart: 'Over 2025 the RMSE between the two S&P 500 trackers is 0.04% a day, close to zero, and the other pairs are a little higher:'
+
+mean-absolute-error:
+  formula: 0
+  chart: 'Over 2025 the mean absolute error between the two S&P 500 trackers is 0.02% a day:'
+
+berkowitz-test:
+  lead: 'Take 60 forecasts of a density and the outcome each day, and turn each outcome into its probability under the forecast. If the forecasts are right, these probabilities are spread evenly over the bands:'
+  columns:
+    title: Outcomes per probability band (solid), even expectation (dashed)
+    title_short: Outcomes (solid), even (dashed)
+    values:
+    - 12
+    - 10
+    - 9
+    - 6
+    - 8
+    - 15
+    outline:
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    below:
+    - at: 0.5
+      label: Low probability
+    - at: 5.5
+      label: High probability
+  alt: Six bars of outcome probabilities, one per band, of roughly equal height, with a dashed outline of the even expectation.
+  formula: 3
+  chart: 'Over 2019 to 2025 the Berkowitz p-values are 0.22 for QQQ, 0.23 for TLT and 0.29 for GLD, all above the 0.05 line, so the density forecasts are not rejected:'
+
+hong-li-test:
+  formula: 4
+  chart: 'Over 2019 to 2025 the Hong-Li statistic at lag one is 7.11 for QQQ, against 4.35 for TLT, and larger values are the ones that reject the density forecasts:'
+
+directional-accuracy-test:
+  lead: 'Take 24 months of a momentum signal. Each bar is 1 when the signal called the direction of the next month right, and 0 when it did not:'
+  columns:
+    title: Right (1) or wrong (0) direction each month
+    values:
+    - 1
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    marked: []
+  alt: Twenty-four bars that are mostly 1 with some 0.
+  formula: 3
+  chart: 'Over 2010 to 2025 the 12-month momentum signal calls the direction right 63% of the time for QQQ and 46% for TLT, against a coin flip at 50%:'
+
+anatolyev-gerko-test:
+  formula: 4
+  chart: 'Over 2010 to 2025 the same hit rates apply here: 63% for QQQ and 46% for TLT, while this test asks whether such rates differ from a coin flip at 50%:'
+
+model-confidence-set:
+  formula: 6
+  chart: 'Over 2019 to 2025 for QQQ the GJR and GARCH models have confidence set p-values from 0.09 for the weakest to 1.00 for the best, with the 0.1 line deciding who stays in:'
+
+data-snooping-test:
+  lead: 'Take 20 random trading strategies, none of which has any edge. Their average excess returns scatter on both sides of zero, and the best one, highlighted, looks good by chance alone:'
+  columns:
+    title: Mean excess return of each strategy (%)
+    values:
+    - -0.26
+    - -0.02
+    - -0.19
+    - -0.61
+    - 0.34
+    - -0.22
+    - -0.75
+    - -0.59
+    - -0.39
+    - -0.41
+    - -0.25
+    - -0.63
+    - 0.55
+    - -0.6
+    - 0.36
+    - -0.84
+    - 0.0
+    - -1.3
+    - -0.48
+    - 0.32
+    marked:
+    - 12
+  alt: Twenty bars scattered above and below zero, with the highest one highlighted.
+  formula: 12
+
+reality-check:
+  lead: 'Take the best of 20 random strategies. The reality check repeats the search on resampled data to see how large the best one looks by chance; the highlighted bar is where the observed best falls:'
+  columns:
+    title: How often the best strategy reaches each size
+    values:
+    - 1
+    - 8
+    - 54
+    - 127
+    - 79
+    - 25
+    - 6
+    - 0
+    marked:
+    - 4
+    below:
+    - at: 0.5
+      label: '0'
+    - at: 7.5
+      label: '4'
+  alt: Eight bars of how often the best of twenty random strategies reached each size, with the bar for the observed best highlighted.
+  formula: 6
+
+stepwise-multiple-testing-procedure:
+  lead: 'Take 20 random strategies, with statistics on both sides of zero. The stepwise procedure goes from the best down and rejects strategies while each one clears a threshold that gets stricter; the highlighted ones are those rejected:'
+  columns:
+    title: 'Strategies sorted by statistic (highlighted: rejected)'
+    title_short: 'Sorted (highlighted: rejected)'
+    values:
+    - 2.34
+    - 2.19
+    - 2.19
+    - 0.56
+    - 0.27
+    - 0.19
+    - 0.14
+    - -0.01
+    - -0.34
+    - -0.68
+    - -0.7
+    - -0.81
+    - -1.03
+    - -1.04
+    - -1.11
+    - -1.22
+    - -1.63
+    - -1.65
+    - -1.84
+    - -2.76
+    marked:
+    - 0
+    - 1
+    - 2
+  alt: Twenty bars sorted from highest to lowest, on both sides of zero, with the three highest highlighted as rejected.
+  formula: 2
+  chart: 'Over 2016 to 2025 the studentized average excess return of the sector funds over the benchmark ranges from -1.92 to 3.00:'
+
+event-study:
+  lead: 'Take a stock over 21 days around an event on day 0. The abnormal return is what the stock did beyond what the market explains; the cumulative abnormal return adds these up from day -10:'
+  paths:
+    lines:
+    - values:
+      - 1.34
+      - 1.27
+      - 0.68
+      - 1.49
+      - 1.11
+      - 0.31
+      - 1.17
+      - 1.84
+      - 2.6
+      - 3.28
+      - 5.3
+      - 7.12
+      - 7.71
+      - 9.88
+      - 12.18
+      - 14.62
+      - 15.6
+      - 17.12
+      - 17.65
+      - 19.19
+      - 19.94
+      label: Cumulative abnormal return
+      color: a
+    marks:
+    - line: 0
+      at: 10
+      label: Event day 0
+      color: o
+  alt: A line of cumulative abnormal return that stays near zero before day 0 and rises after it, with the event day marked.
+  formula: 2
+
+markov-regime-switching:
+  lead: 'Take 80 weeks of returns. Returns swing little in the calm stretch and much more in the turbulent one, and the model switches between the two regimes:'
+  paths:
+    lines:
+    - values:
+      - 0.14
+      - 1.78
+      - 0.85
+      - 3.23
+      - -1.59
+      - -3.97
+      - 1.51
+      - 2.29
+      - 1.42
+      - 1.83
+      - -3.78
+      - -3.79
+      - 1.1
+      - 1.86
+      - -0.07
+      - 0.45
+      - -1.13
+      - -2.68
+      - -0.65
+      - 1.82
+      - -1.91
+      - 0.59
+      - -1.39
+      - 1.31
+      - 1.39
+      - -1.74
+      - -1.77
+      - -1.04
+      - 0.28
+      - 0.65
+      - 2.53
+      - 2.48
+      - 1.84
+      - 1.47
+      - 1.09
+      - 0.38
+      - -0.71
+      - 0.44
+      - 3.57
+      - -2.46
+      - -5.09
+      - -3.92
+      - 3.69
+      - -15.74
+      - 0.01
+      - 0.93
+      - 5.34
+      - 4.04
+      - 5.65
+      - -0.71
+      - -4.27
+      - -10.46
+      - -5.49
+      - -1.5
+      - 11.08
+      - -3.7
+      - -2.22
+      - -3.64
+      - -1.15
+      - -5.9
+      - 0.6
+      - -3.73
+      - -0.04
+      - -1.49
+      - 0.42
+      - -1.19
+      - -0.37
+      - -1.09
+      - 1.17
+      - 4.28
+      - -2.2
+      - 0.87
+      - 1.0
+      - 4.11
+      - -4.11
+      - -3.03
+      - -1.17
+      - 1.49
+      - 1.48
+      - 0.16
+      label: Weekly return (%)
+      color: a
+    marks:
+    - line: 0
+      at: 40
+      label: Turbulent starts
+      color: o
+    - line: 0
+      at: 60
+      label: Calm again
+      color: o
+  alt: A line of weekly returns that moves little for 40 weeks, swings widely for 20, and then calms again.
+  formula: 0
+  chart: 'Over 2015 to 2025 the weekly volatility of Apple is 2.4% in the calm regime and 4.9% in the turbulent one, about twice as high:'
+
+unobserved-components:
+  formula: 0
+  chart: 'Over 2000 to 2025 the smoothed trend of the energy fund''s series rises from about 6 to about 44:'
+
+structural-breaks-bai-perron:
+  lead: 'Take 60 days of a series that is flat for 30 days and then rises steadily. The test finds the date where its level and trend change, and the regimes are the parts between the breaks:'
+  paths:
+    lines:
+    - values:
+      - 99.23
+      - 99.96
+      - 99.37
+      - 100.11
+      - 99.5
+      - 100.33
+      - 99.79
+      - 97.82
+      - 100.21
+      - 100.41
+      - 100.27
+      - 100.13
+      - 100.28
+      - 100.97
+      - 99.63
+      - 99.34
+      - 99.43
+      - 99.69
+      - 99.43
+      - 100.58
+      - 98.99
+      - 100.43
+      - 99.57
+      - 100.5
+      - 100.08
+      - 100.28
+      - 101.04
+      - 100.24
+      - 100.04
+      - 99.39
+      - 100.23
+      - 101.16
+      - 101.47
+      - 103.0
+      - 105.16
+      - 105.61
+      - 106.46
+      - 107.15
+      - 109.28
+      - 110.85
+      - 110.89
+      - 113.59
+      - 112.61
+      - 113.05
+      - 115.51
+      - 114.55
+      - 116.45
+      - 116.7
+      - 118.67
+      - 120.61
+      - 120.23
+      - 121.72
+      - 123.52
+      - 124.25
+      - 124.76
+      - 126.07
+      - 126.83
+      - 128.54
+      - 130.31
+      - 131.02
+      label: Series
+      color: a
+    marks:
+    - line: 0
+      at: 30
+      label: Break in the trend
+      color: o
+  alt: A flat noisy line for 30 days, then a steady rise, with a marked break at day 30.
+  formula: 0
+  chart: 'Over 2005 to 2025 the energy fund''s mean price per regime moves from about 16 to about 39, the last regime the highest:'
+
+change-points:
+  lead: 'Take 60 days of returns, calm for the first 30 and much wilder after. The method finds the day on which the volatility changes:'
+  paths:
+    lines:
+    - values:
+      - -0.26
+      - -0.09
+      - -0.72
+      - 0.32
+      - 0.67
+      - 0.62
+      - -0.5
+      - -0.0
+      - -0.15
+      - -0.19
+      - 0.13
+      - -0.47
+      - -0.66
+      - -0.35
+      - -0.48
+      - 0.38
+      - -0.03
+      - 0.42
+      - 0.24
+      - -0.22
+      - -0.6
+      - -0.28
+      - 0.44
+      - 0.32
+      - -0.09
+      - 0.29
+      - -0.09
+      - -0.61
+      - 0.91
+      - 0.2
+      - -1.87
+      - -3.69
+      - 1.89
+      - 0.43
+      - 1.31
+      - 3.4
+      - 5.12
+      - 0.05
+      - 2.51
+      - 0.45
+      - -2.79
+      - 2.65
+      - 0.56
+      - 0.14
+      - 0.59
+      - -0.85
+      - 3.95
+      - 5.9
+      - 2.88
+      - -0.33
+      - -2.87
+      - 1.7
+      - -1.41
+      - -0.07
+      - 1.78
+      - -0.57
+      - 0.14
+      - -0.5
+      - -1.17
+      - 1.73
+      label: Daily return (%)
+      color: a
+    marks:
+    - line: 0
+      at: 30
+      label: Calm turns wild
+      color: o
+  alt: A line of daily returns that moves little for 30 days, then swings widely, with a marked point at day 30.
+  formula: 6
+  chart: 'Over 2016 to 2025 the monthly volatility of the Nasdaq fund is 3.2% in the first segment, 5.9% in the second and 3.9% in the third:'
+
+level-significance:
+  lead: 'Take a rate over 60 months. The percentile of its latest level is the share of the history below it; the dashed line marks the latest level and the solid line the average:'
+  paths:
+    lines:
+    - values:
+      - 2.15
+      - 2.11
+      - 2.16
+      - 1.95
+      - 2.04
+      - 1.96
+      - 1.93
+      - 1.95
+      - 1.92
+      - 2.06
+      - 2.16
+      - 2.12
+      - 1.95
+      - 2.16
+      - 2.18
+      - 2.27
+      - 2.05
+      - 1.8
+      - 1.94
+      - 1.98
+      - 2.01
+      - 2.16
+      - 2.08
+      - 1.96
+      - 1.76
+      - 1.64
+      - 1.77
+      - 1.86
+      - 1.77
+      - 2.1
+      - 2.21
+      - 2.37
+      - 2.62
+      - 2.54
+      - 2.58
+      - 2.4
+      - 2.43
+      - 2.27
+      - 2.3
+      - 2.38
+      - 2.52
+      - 2.74
+      - 2.64
+      - 2.65
+      - 2.46
+      - 2.28
+      - 2.18
+      - 2.57
+      - 2.49
+      - 2.65
+      - 2.71
+      - 2.61
+      - 2.57
+      - 2.38
+      - 2.28
+      - 2.62
+      - 2.51
+      - 2.45
+      - 2.55
+      - 2.47
+      label: Rate
+      color: a
+    levels:
+    - at: 2.47
+      label: Latest level
+      color: o
+    - at: 2.239666666666667
+      label: Average
+      color: m
+  alt: A rate line over 60 months ending near its highest point, with dashed lines at its latest level and its average.
+  formula: 0
+  chart: 'Over 2005 to 2025 the latest level sits above 99% of its history for QQQ and GLD, and near the bottom for TLT, at 5%:'
+
+move-significance:
+  lead: 'Take 20 days of a price, with each day''s change measured in standard deviations of its usual volatility. Most days stay well within two of them, and one fall of 3.1 goes beyond:'
+  alt: Twenty columns of daily changes in standard deviations, one of them, a fall of 3.1, beyond the dashed line at minus two.
+  formula: 0
+  chart: 'Over 2015 to 2025 the moves of the three funds are about 9 standard deviations for QQQ, 6 for IWM and 5 for XLE, far beyond a normal day:'
+  columns:
+    title: Daily change in standard deviations
+    values:
+    - 0.6
+    - -0.4
+    - 0.9
+    - -1.1
+    - 0.3
+    - 1.2
+    - -0.7
+    - 0.2
+    - -0.5
+    - 1.0
+    - -0.9
+    - 0.4
+    - -1.3
+    - 0.8
+    - 0.1
+    - -3.1
+    - 1.4
+    - -0.6
+    - 0.5
+    - -0.2
+    marked:
+    - 15
+    level:
+      at: -2
+      label: "-2"
+
+streaks:
+  lead: 'Take the sign of 20 daily returns. A streak is a run of days in the same direction, and the longest one is highlighted:'
+  columns:
+    title: 'Sign of each day: up (+1) or down (-1)'
+    values:
+    - 1
+    - 1
+    - -1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - -1
+    - 1
+    - -1
+    - -1
+    - 1
+    - -1
+    - 1
+    - 1
+    - -1
+    - -1
+    - 1
+    - -1
+    marked:
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+  alt: Twenty bars of +1 or -1 in time order, with the longest run of days in the same direction highlighted.
+  formula: 4
+
+window-change-by-year:
+  formula: 0
+  chart: 'Over 2010 to 2025 the change from February to October in US consumer prices ranges from -9.8% to 21.2% across the years:'
