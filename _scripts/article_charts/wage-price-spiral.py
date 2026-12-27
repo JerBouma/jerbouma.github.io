@@ -222,6 +222,15 @@ def main():
               "| next pay miss: by pay", round((y.w1 - y.w).abs().mean(), 4), "by inflation", round((y.w1 - y.p).abs().mean(), 4))
     ex = nxt.drop([2019, 2020, 2021, 2022])
     print("without 2020-2022 1965-2024: by inflation", round((ex.p1 - ex.p).abs().mean(), 4), "by pay", round((ex.p1 - ex.w).abs().mean(), 4))
+    # the regression check in Data and method: a year's inflation (or pay growth) on both of the year before
+    import statsmodels.api as sm
+    for first, last in [(1965, 2025), (1965, 1984), (1985, 2019)]:
+        for target, other in [("prices", "pay"), ("pay", "prices")]:
+            frame = pd.DataFrame({"y": dec[target], "own": dec[target].shift(1), "other": dec[other].shift(1)}).loc[first:last].dropna()
+            fit = sm.OLS(frame["y"], sm.add_constant(frame[["own", "other"]])).fit(cov_type="HC1")
+            print(first, last, f"{target} on last year's {other}: t", round(fit.tvalues["other"], 1))
+    closer = ((nxt.loc[1965:1984, "p1"] - nxt.loc[1965:1984, "w"]).abs() < (nxt.loc[1965:1984, "p1"] - nxt.loc[1965:1984, "p"]).abs()).sum()
+    print("1965-1984 years pay was the closer guess", closer, "of", len(nxt.loc[1965:1984]))
     print("April 2020 pay growth", round(monthly.loc["2020-04", "pay"], 4), "inflation", round(monthly.loc["2020-04", "prices"], 4))
     print("June 2022 pay", round(monthly.loc["2022-06", "pay"], 4), "prices", round(monthly.loc["2022-06", "prices"], 4))
 
