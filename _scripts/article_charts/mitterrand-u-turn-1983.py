@@ -128,20 +128,26 @@ def charts() -> dict:
     # the two parts are shown as separate lines
     frame["older"] = frame["unemployment"].where(frame.index.astype(int) <= 1982)
     frame["newer"] = frame["unemployment"].where(frame.index.astype(int) >= 1983)
-    names = {"inflation": "Inflation", "older": "Unemployment (to 1982)", "newer": "Unemployment"}
+    names = {"inflation": "Inflation", "older": "Unemployment, older series", "newer": "Unemployment"}
+
+    def unemployment_styled(chart):
+        # both parts of the unemployment rate in one colour, the older one dashed
+        chart["series"][1].update({"color": "#f97316", "dashed": True})
+        chart["series"][2].update({"color": "#f97316"})
+        return chart
     out["mit-prices"] = {
         "type": "tabs",
         "title": "Inflation and unemployment in France",
         "subtitle": "Consumer price inflation and unemployment rate, yearly, 1978 to 1988 and 1978 to 2025",
         "note": [
             "Inflation is the yearly change in the average level of consumer prices. The unemployment rate is the share of the workforce without a job and looking for one.",
-            "From 1983 the unemployment rate is the OECD's. The years before come from an older series that runs at a higher level, which is why 1982 shows above 1983 and why the two parts are drawn as separate lines. The OECD's monthly figures rise all through 1983, from 6.7% in January to 8.0% in December.",
+            "From 1983 the unemployment rate is the OECD's. The years before come from an older series that runs at a higher level, which is why 1982 shows above 1983 and why the older part is drawn as a dashed line. The OECD's monthly figures rise all through 1983, from 6.7% in January to 8.0% in December.",
             "In 2025 consumer prices in France rose 0.9% and 7.6% of the workforce was unemployed.",
         ],
         "source": GMD,
         "tabs": [
-            tab("1978 to 1988", line("Inflation and unemployment", frame.loc["1978":"1988"], names, "percent", markers=turn)),
-            tab("1978 to 2025", line("Inflation and unemployment", frame.loc["1978":"2025"], names, "percent", markers=turn)),
+            tab("1978 to 1988", unemployment_styled(line("Inflation and unemployment", frame.loc["1978":"1988"], names, "percent", markers=turn))),
+            tab("1978 to 2025", unemployment_styled(line("Inflation and unemployment", frame.loc["1978":"2025"], names, "percent", markers=turn))),
         ],
     }
 
