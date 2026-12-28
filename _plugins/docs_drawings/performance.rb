@@ -243,11 +243,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/coskewness"] = lambda do |d|
-    d.given(d.signed(["Move of the stock times the squared move of the market, by month", "Stock times market squared"],[6.1, -9.6, 0.8, 0.1, 3.7, -42.0, 0.1, 18.9, 1.2, -14.8],[:n,:n,:n,:n,:n,:m,:n,:n,:n,:n],:labels=>[d.s("Month 1", "1"),"2","3","4","5","6","7","8","9","10"], :xname=>["Month", "Month"]), [["Stock in month 6: -5.5", "Stock: -5.5"],:a], [["Market in month 6: -2.8", "Market: -2.8"],:o], [["Stock volatility: 2.65", "Stock: 2.65"],:v], [["Market volatility: 1.73", "Market: 1.73"],:g])
+    d.given(d.signed(["Move of the stock times the squared move of the market, by month", "Stock times market squared"],[6.1, -9.6, 0.8, 0.1, 3.7, -42.0, 0.1, 18.9, 1.2, -14.8],[:n,:n,:n,:n,:n,:m,:n,:n,:n,:n],:labels=>[d.s("Month 1", "1"),"2","3","4","5","6","7","8","9","10"], :xname=>["Month", "Month"]), [["Month 6, stock below its average by 5.5", "Stock: -5.5"],:a], [["Month 6, market below its average by 2.8", "Market: -2.8"],:o], [["Stock volatility: 2.65", "Stock: 2.65"],:v], [["Market volatility: 1.73", "Market: 1.73"],:g])
   end
 
   DRAWINGS["performance/cokurtosis"] = lambda do |d|
-    d.given(d.plot(["Return of the stock, for each return of the market (%)", "Stock, for the market (%)"],[-3.4, 3.8],[-7.6, 3.6],[[:level,-0.53,:n,"Stock average"],[:at,0.27,:n,"Market average"],[:dots,[[2,1.5],[-1.5,-3.6],[1,1],[-0.5,-0.4],[1.5,1.9],[0.5,0.8],[3,2],[1.2,0.9],[-2,-3.4]],:n],[:gap,-2.8,-5.5,-0.53,:a,["Stock below its average", "Stock"],:right],[:dot,-2.8,-5.5,:m,["Month 6", "6"],:down]],:ticks=>[[-2.5,["-2.5%", "-2.5%"]],[3,["3%", "3%"]]], :xname=>["Market return (%)", "Market (%)"]), [["Stock in month 6: -5.5", "Stock: -5.5"],:a], [["Market in month 6: -2.8", "Market: -2.8"],:o], [["Stock volatility: 2.65", "Stock: 2.65"],:v], [["Market volatility: 1.73", "Market: 1.73"],:g])
+    d.given(d.plot(["Return of the stock, for each return of the market (%)", "Stock, for the market (%)"],[-3.4, 3.8],[-7.6, 3.6],[[:level,-0.53,:n,"Stock average"],[:at,0.27,:n,"Market average"],[:dots,[[2,1.5],[-1.5,-3.6],[1,1],[-0.5,-0.4],[1.5,1.9],[0.5,0.8],[3,2],[1.2,0.9],[-2,-3.4]],:n],[:gap,-2.5,-6,-0.53,:a,nil],[:line,[[-2.5,-6],[0.27,-6]],:o],[:dot,-2.5,-6,:m,["Month 6", "6"],:down]],:ticks=>[[-2.5,["-2.5%", "-2.5%"]],[3,["3%", "3%"]]], :xname=>["Market return (%)", "Market (%)"]), [["Month 6, stock below its average by 5.5", "Stock: -5.5"],:a], [["Month 6, market below its average by 2.8", "Market: -2.8"],:o], [["Stock volatility: 2.65", "Stock: 2.65"],:v], [["Market volatility: 1.73", "Market: 1.73"],:g])
   end
 
   DRAWINGS["performance/stability-of-returns"] = lambda do |d|
