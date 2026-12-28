@@ -144,5 +144,136 @@ module DocsIllustrations
       labels ||= values.each_index.map { |i| i.zero? || i == values.size - 1 ? "Day #{i + 1}" : (i + 1).to_s }
       given(signed(title, values, tones, :labels => labels), *notes)
     end
+
+    # heights of the curves that daily returns can follow, on the scale of a normal curve with a mean of 0.1 and a deviation of 1.5
+    CURVES = {
+      :normal => ->(v) { Math.exp(-0.5 * ((v - 0.1) / 1.5)**2) },
+      :skewed => ->(v) { z = (v - 0.1) / 1.5; Math.exp(-0.5 * z * z) * (1 - (z**3 - 3 * z) / 12.0 + (z**4 - 6 * z * z + 3) / 24.0) },
+      :student => ->(v) { 1.175 * (1 + ((v - 0.1) / 1.2)**2 / 4)**-2.5 },
+      :laplace => ->(v) { 1.7725 * Math.exp(-(v - 0.1).abs / 1.0607) },
+      :logistic => ->(v) { 1.1366 / Math.cosh((v - 0.1) / 1.654)**2 },
+      :wild => ->(v) { Math.exp(-0.5 * ((v - 0.05) / 2.1)**2) / 1.4 }
+    }.freeze
+    SCALED = [-2.4, -1.8, -1.5, -1.2, -1.1, -0.9, -0.7, -0.4, -0.3, -0.1, 0.1, 0.2, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.7, 2.1].freeze
+
+    # a curve of daily returns with its worst days in orange, and the loss that a measure takes from it
+    def loss_curve(kind, edge, loss, name, *notes, dashed: ["Dashed: normal", "Dashed: normal"])
+      curve = CURVES[kind]
+      items = [[:under, curve, -6.5, edge, :o], [:line, (0..65).map { |i| [-6.5 + i * 0.2, curve.(-6.5 + i * 0.2)] }, :m]]
+      items << [:line, CURVES[:normal], :n, true] << [:text, 2.3, 0.72, dashed, :t, :start] unless kind == :normal
+      items << [:line, [[loss, 0], [loss, 0.52]], :t, true] << [:text, loss - 0.12, 0.56, ["#{name}: #{num(loss)}%", "#{name}: #{num(loss)}%"], :t, :end]
+      high = [1.2, curve.(0.1) * 1.06].max
+      given(plot(["Daily returns, with the worst days in orange", "Returns, worst days in orange"], [-6.5, 6.5], [0, high], items,
+                 :ticks => [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"], [4, "4%"]]), *notes)
+    end
+
+    # past days from the worst to the best, with the days in the tail in orange and the loss that follows from them
+    def sorted_days(values, tail, loss, name, *notes, title: ["Twenty daily returns, worst to best (%)", "Twenty returns, worst to best (%)"], rest: :n, unit: "%")
+      given(signed(title, values, [:o] * tail + [rest] * (values.size - tail), :levels => [[loss, :t, ["#{name}: #{num(loss)}#{unit}", "#{name}: #{num(loss)}#{unit}"]]]), *notes)
+    end
+
+    # the share of days that lose more than an amount, from a curve fitted to the losses above 2%
+    def tail_curve(*notes, average: nil)
+      more = ->(v) { 5 * (1 + 0.25 * (v - 2))**-5 }
+      items = [[:line, (0..50).map { |i| [2 + i * 0.1, more.(2 + i * 0.1)] }, :m], [:line, [[2, 1], [3.52, 1], [3.52, 0]], :n, true], [:dot, 3.52, 1, average ? :a : :y, ["1% lose more than 3.52%", "1% lose more"], :upright]]
+      items.unshift([:under, more, 3.52, 7, :b]) << [:line, [[average, 0], [average, 0.62]], :t, true] << [:text, average, 0.75, ["Their average: 4.9%", "Average: 4.9%"], :t, :start] if average
+      items << [:dot, 2, 5, average ? :g : :a, ["5% lose more than 2%", "5% above 2%"], :right]
+      given(plot(["Share of days with a larger loss (%)", "Days with a larger loss (%)"], [1.8, 7], [0, 5.6], items, :ticks => [[2, "2%"], [3.52, "3.52%"], [6, "6%"]]), *notes)
+    end
+
+    # twenty returns as dots under the curve that smooths them, with the worst tenth and a loss
+    def smoothed(curve, returns, loss, tone, name, *notes)
+      items = [[:under, curve, -6.2, -2.56, :o], [:line, curve, :m], [:line, [[loss, -0.1], [loss, 0.9]], tone, tone == :t], [:dots, returns.map { |r| [r, 0.0] }, :g],
+               [:text, loss - 0.14, 0.98, ["#{name}: #{num(loss)}", "#{name}: #{num(loss)}"], tone, :end], [:text, 2.4, 1.2, ["Width of the smoothing: 0.8", "Width: 0.8"], :v, :start]]
+      given(plot(["Twenty daily returns, smoothed (%)", "Twenty returns, smoothed (%)"], [-6.2, 5.4], [-0.1, 1.75], items, :ticks => [[-4, "-4"], [-2, "-2"], [0, "0"], [2, "2"], [4, "4"]]), *notes)
+    end
+
+    # the end of one day and the whole of the next, with the prices that an estimate uses in their colours
+    def two_days(used, *notes, spans: [])
+      before = [[-3.6, 100.2], [-3, 98.9], [-2.3, 99.9], [-1.6, 99]]
+      day = [[0, 98], [0.8, 96.4], [1.4, 97], [2, 95], [3, 97.6], [4, 99.2], [5, 98.6], [6, 102], [7, 105], [8, 102.6], [9, 104], [10, 103]]
+      marks = { :last => [-1.6, 99, ["Last close: 99", "Last: 99"], :up], :open => [0, 98, ["Open: 98", "Open: 98"], :upright], :low => [2, 95, ["Low: 95", "Low: 95"], :downright],
+                :high => [7, 105, ["High: 105", "High: 105"], :up], :close => [10, 103, ["Close: 103", "Close: 103"], :downleft] }
+      items = [[:line, before, :n], [:line, [[-1.6, 99], [0, 98]], :n, true], [:line, day, :m]]
+      items += spans.map { |x, from, to, tone| [:gap, x, from, to, tone, nil] }
+      items += used.map { |k, tone| x, y, label, at = marks[k]; [:dot, x, y, tone, label, at] }
+      from = plot(["Price at the end of one day and during the next", "Price over the end of a day and the next"], [-3.9, 11], [92.6, 107.6], items, :ticks => [[-2.6, "Yesterday"], [5, "Today"]])
+      notes.empty? ? from : given(from, *notes)
+    end
+
+    # what the variance of today is made of: [amount, tone, label, text]
+    def next_variance(total, *parts, notes: [])
+      list = parts.map { |v, tone, label, text| [v, tone, label, nil, text] }
+      from = flow(*list, [nil, :m, ["Today", "Today"], nil, total])
+      notes.empty? ? from : given(from, *notes)
+    end
+
+    # ten days of a stock against the market, with a line through the days that count
+    def beta_days(tones, *notes)
+      days = [[2, 2.9], [1, 1], [1.5, 2.2], [0.5, 1.1], [3, 3.6], [1.2, 1.4], [-1.5, -1.6], [-0.5, -0.8], [-2.5, -3.2], [-2, -2.3]]
+      kept, left = days.partition { |x, _| x.positive? ? tones != :down : tones != :up }
+      mx, my = [0, 1].map { |i| kept.sum { |q| q[i] } / kept.size.to_f }
+      slope = kept.sum { |x, y| (x - mx) * (y - my) } / kept.sum { |x, _| (x - mx)**2 }
+      ends = [kept.map(&:first).min - 0.3, kept.map(&:first).max + 0.3].map { |x| [x, my + slope * (x - mx)] }
+      items = [[:level, 0, :n, nil], [:at, 0, :n, nil], [:dots, left, :n], [:dots, kept, :m], [:line, ends, :m]]
+      items << [:text, tones == :down ? -2.9 : 0.12, tones == :down ? 1.2 : 3.9, ["Slope: #{num(slope.round(2))}", "Slope: #{num(slope.round(2))}"], :m, :start]
+      given(plot(["Return of the stock, for each return of the market (%)", "Stock, for the market (%)"], [-3.2, 3.6], [-4.4, 5], items, :ticks => [[-2.5, "-2.5%"], [0, "0%"], [3, "3%"]]), *notes)
+    end
+
+    # a measured beta that is pulled towards the average of 1
+    def pulled(used, name, *notes, average: :m)
+      from = ruler(["Beta", "Beta"], 0.9, 1.6, [[1, average, ["Average: 1", "1"], :down], [used, :t, ["#{name}: #{num(used)}", num(used)], :down], [1.5, :o, ["Measured: 1.5", "Measured: 1.5"]]],
+                   :spans => [[1, used, :n, nil], [used, 1.5, :p, nil]])
+      notes.empty? ? from : given(from, *notes)
+    end
+
+    # where the true ratio may lie around the measured one, and the part of the curve above a limit
+    def true_ratio(ratio, error, limit, share, name, *notes, line: :o)
+      curve = bell(ratio, error)
+      lo, hi = ratio - 3.6 * error, ratio + 3.6 * error
+      step = error > 0.25 ? 0.5 : 0.2
+      ticks = ((lo / step).ceil..(hi / step).floor).map { |i| [(i * step).round(1), num((i * step).round(1))] }.reject { |v, _| (v - limit).abs < step * 0.4 && v != limit }
+      items = [[:under, curve, limit, hi, :a], [:under, curve, lo, limit, :n], [:line, curve, :m], [:at, limit, line, nil],
+               [:text, ratio, 0.4, ["#{share} above it", share], :a], [:text, ratio - 0.6 * error, 1.06, ["Measured: #{num(ratio)}", "Measured: #{num(ratio)}"], :a, :start], [:text, limit - 0.12 * error, 0.86, name, line, :end]]
+      from = plot(["Where the true ratio may lie", "Where the true ratio may lie"], [lo, hi], [0, 1.16], items, :ticks => ticks)
+      notes.empty? ? from : given(from, *notes)
+    end
+
+    # return against risk, from the risk free rate to the fund, with the return for one unit of risk
+    def per_risk(fund, unit, slope, words, *notes, ticks:)
+      items = [[:line, [[0, 4], [fund, 13]], :m], [:line, [[0, 4], [unit, 4], [unit, 4 + slope]], :m, true], [:at, fund, :v, nil], [:dot, 0, 4, :a, ["Risk free rate: 4%", "Risk free: 4%"], :downright],
+               [:dot, fund, 13, :o, ["Fund: 13%", "Fund: 13%"], :upleft], [:text, unit * 1.03, 6.4, words, :t, :start]]
+      given(plot(["Return, for each level of market risk (%)", "Return, for each market risk (%)"], [0, fund * 1.2], [0, 16], items, :ticks => ticks), *notes)
+    end
+
+    # the return a fund would have had with the risk of the market
+    def matched(fund, market, result, risk, tones, *notes)
+      items = [[:line, [[0, 2], [fund, 12]], :m], [:at, market, tones[:market], nil], [:at, fund, tones[:risk], nil], [:dot, 0, 2, :a, ["Risk free rate: 2%", "Risk free: 2%"], :downright],
+               [:dot, fund, 12, tones[:fund], ["Fund: 12%", "Fund: 12%"], :upleft], [:dot, market, result, :m, ["Matched: #{num(result)}%", "Matched: #{num(result)}%"], :upleft]]
+      from = plot(["Return, for each level of risk (%)", "Return, for each risk (%)"], [0, fund * 1.2], [0, 14.5], items, :ticks => [[0, "0%"], [market, "#{market}%"], [fund, "#{fund}%"]], :xname => risk)
+      given(from, *notes)
+    end
+
+    # the falls of a fund on its way from 100 to 110
+    def falls(tones, *notes)
+      items = [[:line, [100, 95, 104, 80, 92, 101, 96, 110].each_with_index.map { |v, i| [i, v] }, :m]]
+      items += [[[0, 100], [1, 95]], [[2, 104], [3, 80]], [[5, 101], [6, 96]]].map { |l| [:line, l, tones[:fall]] }
+      items += [[:line, [[0, 100], [7, 102]], tones[:free], true], [:text, 0.05, 90, "-5%", tones[:fall], :start], [:text, 2.7, 94, "-23%", tones[:fall], :start], [:text, 5.05, 94, "-5%", tones[:fall], :start],
+                [:text, 6.9, 81, ["Risk free: 102", "Risk free: 102"], tones[:free], :end], [:dot, 7, 110, tones[:fund], "110", :up]]
+      from = plot(["Value of the fund over seven months", "Value of the fund"], [0, 7], [72, 118], items)
+      notes.empty? ? from : given(from, *notes)
+    end
+
+    YEAR = [3, -2, 4, 1, 5, -1, 3, 2, -1, 4, 2, -4].freeze
+    FIVE_YEARS = [-5, 4, -5, 4, -1, 0, 2, -1, -4, -5, -7, 2, -2, -5, 4, -4, -2, -4, 1, 0, 0, -4, -4, -4, -3, -6, -5, 5, 5, -5, -7, -5, 2, 3, -7, 0, -8, -1, 1, 5, -4, 3, 4, 4, -8, -1, 5, -2,
+                  4, 1, 4, 1, -4, -4, -3, -2, 6, 2, 4, 2].freeze
+
+    # monthly returns up to now, with the months that count in blue
+    def months(count, list = YEAR)
+      n = list.size
+      every = n > 18 ? 12 : n > 12 ? 6 : 1
+      labels = list.each_index.map { |i| back = n - i; back == 1 || ((back % every).zero? && back < 60) ? back.to_s : "" }
+      signed(["Return of a stock in each of the last #{n} months, by months ago (%)", "Return, by months ago (%)"], list, list.each_index.map { |i| count.cover?(i) ? :a : :n }, :labels => labels, :show => n <= 12)
+    end
   end
 end

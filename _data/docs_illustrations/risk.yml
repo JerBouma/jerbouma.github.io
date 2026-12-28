@@ -2,8 +2,10 @@
 
 value-at-risk-var:
   lead: >-
-    Take the last 100 trading days of a share, one dot for each day. The 5 worst are in orange. The Value
-    at Risk is where they begin: on 95 of the 100 days the loss was smaller than 1.6%:
+    Take twenty daily returns of a share, sorted from the worst to the best. At a level of 10% the two worst days,
+    in orange, are the tail. The Value at Risk is where that tail begins, between the second and the third day:
+    on nine of ten days the loss was smaller than 1.92%:
+  draw: true
   dotplot:
     from: -2.8
     to: 2.8
@@ -126,16 +128,14 @@ value-at-risk-var:
       label: 1%
     - at: 2
       label: 2%
-  alt: >-
-    A hundred daily returns as dots, with the five worst in orange to the left of the Value at Risk of
-    1.6%.
+  alt: Twenty returns from the worst to the best, with the two worst in orange and the Value at Risk at -1.92%.
   chart: >-
-    On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for
-    the S&P 500:
+    On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for the S&P
+    500:
   color:
     Returns: a
     "\\alpha": o
-  numbers: "\\text{Quantile}([a:\\text{100 days}], [o:0.05]) = -1.6\\%"
+  numbers: "\\text{Quantile}([a:\\text{20 days}], [o:0.10]) = -1.92\\%"
 maximum-drawdown-mdd:
   lead: >-
     Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top
@@ -156,14 +156,11 @@ maximum-drawdown-mdd:
     against about 25% for the S&P 500:
 gaussian-var:
   lead: >-
-    Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume that they follow
-    a normal distribution. Its worst 5% of days begin 1.645 standard deviations below the mean:
+    Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume that they follow a normal
+    distribution. Its worst 5% of days begin 1.645 standard deviations below the mean:
   draw: true
-  alt: >-
-    A bell curve around a mean of 0.1% with its lowest 5% cut off at -2.37%, 1.645 standard deviations
-    below the mean.
-  chart: 'Ether''s Gaussian VaR was deepest in 2021, at about -8.7%, against -1.25% for the S&P 500 that
-    year:'
+  alt: A normal curve around a mean of 0.1% with its lowest 5% in orange, below -2.37%.
+  chart: 'Ether''s Gaussian VaR was deepest in 2021, at about -8.7%, against -1.25% for the S&P 500 that year:'
   numbers: "[a:0.1\\%] + [o:-1.645] \\cdot [v:1.5\\%] = -2.37\\%"
   color:
     Mean: a
@@ -171,16 +168,14 @@ gaussian-var:
     Std: v
 cornish-fisher-var:
   lead: >-
-    Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, a skewness of -0.5 and an
-    excess kurtosis of 1. The falls are larger than a normal distribution expects, so the quantile moves
-    from -1.645 to -1.762:
+    Take the same daily returns, with a mean of 0.1% and a standard deviation of 1.5%, but now with a skewness of
+    -0.5 and an excess kurtosis of 1. Large falls are more likely than the normal curve expects, so the limit moves
+    from -1.645 to -1.762 deviations:
   draw: true
-  alt: >-
-    A scale of returns with the mean at 0.1%, one standard deviation of 1.5 below it, the normal VaR at
-    -2.37% and the Cornish-Fisher VaR at -2.54%.
+  alt: A curve that leans to one side, next to a dashed normal one, with its lowest part in orange, below -2.54%.
   chart: >-
-    Ether's Cornish-Fisher VaR was -8.29% in 2021 and -5.47% in 2025, while the S&P 500's -1.03% in 2025
-    was the smallest loss of the three:
+    Ether's Cornish-Fisher VaR was -8.29% in 2021 and -5.47% in 2025, while the S&P 500's -1.03% in 2025 was the
+    smallest loss of the three:
   numbers: "[a:0.1\\%] + [o:-1.762] \\cdot [v:1.5\\%] = -2.54\\%"
   color:
     Mean: a
@@ -189,31 +184,29 @@ cornish-fisher-var:
 student-t-var:
   lead: >-
     Take a share whose returns have fatter tails than the normal curve, which is dashed. A Student-T distribution
-    with 4 degrees of freedom follows them better, as it leaves more room for large losses. The loss that
-    is passed on 5% of the days is then:
+    with 4 degrees of freedom follows them better, as it leaves more room for large losses. The worst 5% of days
+    then begin at:
   draw: true
-  alt: A curve of daily returns with a wide left tail, shaded beyond the loss of 2.46%.
-  chart: >-
-    Ether's Student-T VaR was the deepest of the three in every year, at -8.23% in 2021 and -6.05% in
-    2025:
-  numbers: "[a:0.1\\%] + [o:1.2\\%] \\cdot \\text{InverseStudentT}([v:0.05], [g:4]) = -2.46\\%"
+  alt: A curve with wider tails than the dashed normal one, with its lowest 5% in orange, below -2.46%.
+  chart: 'Ether''s Student-T VaR was the deepest of the three in every year, at -8.23% in 2021 and -6.05% in 2025:'
+  numbers: "[a:0.1\\%] + [v:1.2\\%] \\cdot \\text{InverseStudentT}([o:0.05], [g:4]) = -2.46\\%"
   color:
     Location: a
-    Scale: o
-    "\\alpha": v
+    Scale: v
+    "\\alpha": o
     v: g
   formula: 0
 evt-var:
   lead: >-
-    Take only the days on which a share lost more than 2%, which is 5% of them. A curve is fitted to those
-    losses alone, so the many quiet days do not count. The curve then tells how large the loss is that
-    only 1% of the days exceed:
+    Take only the days on which a share lost more than 2%, which is 5% of them. A curve is fitted to those losses
+    alone, so the many quiet days do not count. The curve then tells how large the loss is that only 1% of the days
+    exceed:
   draw: true
   alt: A falling curve of the share of days with a larger loss, which reaches 1% at a loss of 3.52%.
   chart: 'Ether''s EVT VaR was the deepest in every year, reaching -8.47% in 2021 and -5.83% in 2025:'
   numbers: >-
-    -\left([a:2\%] + \frac{[o:0.8\%]}{[v:0.2]} \cdot \left(\left(\frac{[y:0.01]}{[g:0.05]}\right)^{-[v:0.2]}
-    - 1\right)\right) = -3.52\%
+    -\left([a:2\%] + \frac{[o:0.8\%]}{[v:0.2]} \cdot \left(\left(\frac{[y:0.01]}{[g:0.05]}\right)^{-[v:0.2]} - 1\right)\right)
+    = -3.52\%
   color:
     u: a
     Scale: o
@@ -223,62 +216,60 @@ evt-var:
   formula: 0
 kernel-var:
   lead: >-
-    Take twenty daily returns, the dots. Each is smoothed into a small bell curve with a width of 0.8
-    points, and together they make one curve. The kernel VaR is the return that has 10% of the area below
-    it, here -2.56%:
+    Take twenty daily returns, the dots. Each is smoothed into a small bell curve with a width of 0.8 points, and
+    together they make one curve. The kernel VaR is the return that has 10% of the area below it, here -2.56%:
   draw: true
   alt: Twenty returns as dots under a smooth curve, with the lowest 10% of the area cut off at -2.56%.
   chart: 'Ether''s kernel VaR was -8.63% in 2021 and -3.95% in 2023, its smallest loss of the five years:'
   numbers: >-
-    \operatorname{mean}\left(\text{NormalCDF}\left(\frac{[a:-2.56\%] - [o:\text{Return}_{i}]}{[v:0.8\%]}\right)\right)
-    = [g:10\%]
+    \operatorname{mean}\left(\text{NormalCDF}\left(\frac{[a:-2.56\%] - [g:\text{Return}_{i}]}{[v:0.8\%]}\right)\right)
+    = [o:10\%]
   color:
     Kernel VaR: a
-    "\\text{Return}_{i}": o
+    "\\text{Return}_{i}": g
     h: v
-    "\\alpha": g
+    "\\alpha": o
   separate: true
 garch-var:
   lead: >-
-    Take a share with a quiet and a wild period. The GARCH model updates the volatility after each day,
-    so the limit in rose moves away from zero once the swings get larger. An ordinary Value at Risk would
-    hardly change. For tomorrow:
+    Take a share after a week of large swings. The GARCH model updates the volatility after each day and expects
+    2.1% for tomorrow, against 1.5% on a usual day, the dashed curve. An ordinary Value at Risk would hardly change.
+    For tomorrow:
   draw: true
-  alt: Daily returns as bars with a line below them that moves away when the bars get longer.
+  alt: A wide curve for tomorrow next to a dashed one for a usual day, with its lowest 5% in orange, below -3.42%.
   chart: 'Bitcoin''s GARCH VaR was -5.04% in 2021 and -2.68% in 2025, the smallest loss of its five years:'
-  numbers: "[a:0.05\\%] + [o:2.1\\%] \\cdot [v:-1.65] = -3.42\\%"
+  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-1.65] = -3.42\\%"
   color:
     Mu: a
-    Volatility: o
-    "\\text{InverseF}(\\alpha)": v
+    Volatility: v
+    "\\text{InverseF}(\\alpha)": o
   formula: 0
 filtered-historical-var:
   lead: >-
-    Take 20 past returns, each divided by the volatility of its own day. A fall in a quiet week and one
-    in a crisis can then be compared. No curve is assumed: the worst 5% is simply the lowest of the 20.
-    Multiplied by the volatility that is expected tomorrow:
+    Take twenty past returns, each divided by the volatility of its own day, so that a fall in a quiet week and
+    one in a crisis can be compared. No curve is assumed: the worst 10% begins at -1.53, between the second and
+    the third day. Multiplied by the volatility that is expected tomorrow:
   draw: true
-  alt: Twenty bars from the lowest to the highest scaled return, of which the lowest is marked.
-  chart: >-
-    Ether's filtered historical VaR was deepest in 2022, at -6.35%, against -2.77% for the S&P 500 that
-    year:
-  numbers: "[a:0.05\\%] + [o:2.1\\%] \\cdot [v:-1.8] = -3.73\\%"
+  alt: >-
+    Twenty scaled returns from the worst to the best, with the two worst in orange and the start of the tail at
+    -1.53.
+  chart: 'Ether''s filtered historical VaR was deepest in 2022, at -6.35%, against -2.77% for the S&P 500 that year:'
+  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-1.53] = -3.16\\%"
   color:
     Mu: a
-    Volatility: o
-    "\\text{Quantile}(z, \\alpha)": v
+    Volatility: v
+    "\\text{Quantile}(z, \\alpha)": o
   formula: 1
 expectile-var:
   lead: >-
-    Take twenty daily returns, sorted from the worst to the best, and an alpha of 10%. The expectile is
-    the level at which the distances above it, counted for 10%, balance the distances below it, counted
-    for 90%. Here that is -1.59%:
+    Take twenty daily returns, sorted from the worst to the best, and an alpha of 10%. The expectile is the level
+    at which the distances above it, counted for 10%, balance the distances below it, counted for 90%. Here that
+    is -1.59%:
   draw: true
   alt: >-
-    The distance of twenty returns from the expectile of -1.59%: three lie below it and the other seventeen
-    above it.
-  chart: 'Bitcoin''s expectile VaR was -4.68% in 2021, and the S&P 500''s -1.83% in 2022 was its deepest
-    year:'
+    Twenty returns from the worst to the best, with the expectile at -1.59%. Three lie below it, in orange, and
+    seventeen above it.
+  chart: 'Bitcoin''s expectile VaR was -4.68% in 2021, and the S&P 500''s -1.83% in 2022 was its deepest year:'
   numbers: "[g:0.1] \\cdot [a:1.81] = (1 - [g:0.1]) \\cdot [o:0.20]"
   color:
     "\\mathbb{E}\\left[\\max\\left(\\text{Return} - \\text{Expectile VaR}, 0\\right)\\right]": a
@@ -287,12 +278,11 @@ expectile-var:
   separate: true
 conditional-value-at-risk-cvar:
   lead: >-
-    Take twenty daily returns, sorted from the worst to the best. At a level of 10% the tail is the two
+    Take the same twenty daily returns, sorted from the worst to the best. At a level of 10% the tail is the two
     worst days, -4% and -3%, and the Conditional Value at Risk is their average:
   draw: true
   alt: >-
-    Twenty returns from the worst to the best, with the two worst, -4 and -3, in orange and their average
-    at -3.5.
+    Twenty returns from the worst to the best, with the two worst, -4 and -3, in orange and their average at -3.5%.
   chart: 'ConocoPhillips lost 5.32% on average on its worst days, against 2.75% for the benchmark:'
   numbers: "\\frac{[o:-4\\%] + [o:-3\\%]}{[v:2]} = -3.5\\%"
   color:
@@ -300,34 +290,28 @@ conditional-value-at-risk-cvar:
     I_{t}: v
 gaussian-cvar:
   lead: >-
-    Take normal daily returns with a mean of 0.1% and a standard deviation of 1.5%. The average return
-    in the worst 5% of days follows from the height of the standard bell curve at the edge of that tail,
-    0.103:
+    Take the same normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return
+    on the worst 5% of days follows from the height of the standard bell curve at the edge of that tail, 0.103:
   draw: true
-  alt: >-
-    A bell curve whose lowest 5% has an average of -2.99%, with a mean of 0.1% and a standard deviation
-    of 1.5%.
+  alt: A normal curve around a mean of 0.1% with its lowest 5% in orange, which averages -2.99%.
   chart: >-
-    ConocoPhillips' Gaussian CVaR was -4.38%, the deepest of the four, while the benchmark's -2.46% was
-    the smallest:
-  numbers: "[a:0.1\\%] - \\frac{[v:1.5\\%] \\cdot [o:0.103]}{[g:0.05]} = -2.99\\%"
+    ConocoPhillips' Gaussian CVaR was -4.38%, the deepest of the four, while the benchmark's -2.46% was the smallest:
+  numbers: "[a:0.1\\%] - \\frac{[v:1.5\\%] \\cdot [g:0.103]}{[o:0.05]} = -2.99\\%"
   color:
     Mean: a
     Std: v
-    "\\text{NormalPDF}(z)": o
-    "\\alpha": g
+    "\\text{NormalPDF}(z)": g
+    "\\alpha": o
 cornish-fisher-cvar:
   lead: >-
-    Take daily returns with a mean of 0.1%, a standard deviation of 1.5%, a skewness of -0.5 and an excess
-    kurtosis of 1. In the worst 5% of days the average return then lies 2.48 standard deviations below
-    the mean, where a normal distribution gives 2.06:
+    Take the same daily returns, with a mean of 0.1%, a standard deviation of 1.5%, a skewness of -0.5 and an excess
+    kurtosis of 1. On the worst 5% of days the average return then lies 2.48 standard deviations below the mean,
+    where a normal distribution gives 2.06:
   draw: true
   alt: >-
-    A standard deviation of 1.5 above a bar of 2.48 times as long, 3.72, and the loss of 3.62 that is
-    left after the mean of 0.1.
-  chart: >-
-    ConocoPhillips' Cornish-Fisher CVaR, at -6.89%, is the deepest of the four, and Exxon's -4.09% the
-    shallowest:
+    A curve that leans to one side, next to a dashed normal one, with its lowest part in orange, which averages
+    -3.62%.
+  chart: 'ConocoPhillips'' Cornish-Fisher CVaR, at -6.89%, is the deepest of the four, and Exxon''s -4.09% the shallowest:'
   numbers: "[a:0.1\\%] - [v:1.5\\%] \\cdot [o:2.48] = -3.62\\%"
   color:
     Mean: a
@@ -335,33 +319,28 @@ cornish-fisher-cvar:
     "\\max\\left(E, -h\\right)": o
 student-t-cvar:
   lead: >-
-    Take a share with a scale of 1.2% a day. The lower the degrees of freedom, the fatter the tails and
-    the larger the average loss on the worst 5% of days. With 30 degrees the curve is almost normal. This
-    share has 4, and the height of the curve at the limit is 0.056:
+    Take the same share, whose returns follow a Student-T distribution with 4 degrees of freedom and a scale of
+    1.2% a day. The lower the degrees of freedom, the fatter the tails and the larger the average loss on the worst
+    5% of days. The height of the curve at the limit is 0.056:
   draw: true
-  alt: Five bars of an average loss that gets smaller as the degrees of freedom go up.
-  chart: >-
-    ConocoPhillips' Student-T CVaR was -4.57%, the deepest of the four, and the benchmark's -2.68% the
-    shallowest:
-  numbers: >-
-    [a:0.1\%] - \frac{\frac{[o:1.2\%] \cdot ([g:4] + [e:2.13]^2)}{[g:4] - 1} \cdot 0.0562}{[v:0.05]} =
-    -3.74\%
+  alt: A curve with wider tails than the dashed normal one, with its lowest 5% in orange, which averages -3.74%.
+  chart: 'ConocoPhillips'' Student-T CVaR was -4.57%, the deepest of the four, and the benchmark''s -2.68% the shallowest:'
+  numbers: "[a:0.1\\%] - \\frac{\\frac{[v:1.2\\%] \\cdot ([g:4] + [e:2.13]^2)}{[g:4] - 1} \\cdot 0.0562}{[o:0.05]}
+    = -3.74\\%"
   color:
     Location: a
-    Scale: o
+    Scale: v
     v: g
     t: e
-    "\\alpha": v
+    "\\alpha": o
   formula: 1
 laplace-cvar:
   lead: >-
     Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume a Laplace distribution,
-    which has a sharper peak and fatter tails than the normal one. Its scale is 1.06%, and its worst 5%
-    of days average:
+    which has a sharper peak and fatter tails than the normal one. Its scale is 1.06%, and its worst 5% of days
+    average:
   draw: true
-  alt: >-
-    A pointed curve around a mean of 0.1%, whose lowest 5% starts at -2.34% and averages one scale of
-    1.06 lower, -3.40%.
+  alt: A pointed curve above a dashed normal one, with its lowest 5% in orange, which averages -3.4%.
   chart: 'ConocoPhillips'' Laplace CVaR was -4.96%, against -2.8% for the benchmark:'
   numbers: "[a:0.1\\%] - [v:1.06\\%] \\cdot (1 - \\ln(2 \\cdot [o:0.05])) = -3.40\\%"
   color:
@@ -371,24 +350,24 @@ laplace-cvar:
 logistic-cvar:
   lead: >-
     Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume a logistic distribution,
-    whose tails are a little fatter than those of the normal one. Its scale is 0.83%, and its worst 5%
-    of days average:
+    whose tails are a little fatter than those of the normal one. Its scale is 0.83%, and its worst 5% of days average:
   draw: true
-  alt: A logistic curve just above a dashed normal curve in the tails, with its lowest 5% averaging -3.18%.
+  alt: A logistic curve next to a dashed normal one, with its lowest 5% in orange, which averages -3.18%.
   chart: 'ConocoPhillips'' Logistic CVaR was -4.65%, against -2.62% for the benchmark:'
-  numbers: >-
-    [a:0.1\%] - [v:0.83\%] \cdot \ln\left(\frac{(1 - [o:0.05])^{1 - 1/[o:0.05]}}{[o:0.05]}\right) = -3.2\%
+  numbers: "[a:0.1\\%] - [v:0.827\\%] \\cdot \\ln\\left(\\frac{(1 - [o:0.05])^{1 - 1/[o:0.05]}}{[o:0.05]}\\right)
+    = -3.18\\%"
   color:
     Mean: a
     s: v
     "\\alpha": o
 evt-cvar:
   lead: >-
-    Take the losses above 2% of a share, with a curve fitted to them. One percent of the days lose more
-    than 3.52%, the Value at Risk. The shaded part shows how large those losses are, and their average
-    follows from the same curve:
+    Take the same losses above 2% of a share, with a curve fitted to them. One percent of the days lose more than
+    3.52%, the Value at Risk. The average of those losses, the shaded part, follows from the same curve:
   draw: true
-  alt: A falling curve of losses above 2%, shaded beyond 3.52%, with the average of that part at 4.9%.
+  alt: >-
+    A falling curve of the share of days with a larger loss, shaded beyond 3.52%, with the average of that part
+    at 4.9%.
   chart: 'ConocoPhillips'' EVT CVaR was -5.47%, against -3.77% for the benchmark:'
   numbers: "-\\frac{[a:3.52\\%] + [o:0.8\\%] - [v:0.2] \\cdot [g:2\\%]}{1 - [v:0.2]} = -4.9\\%"
   color:
@@ -399,56 +378,54 @@ evt-cvar:
   formula: 1
 kernel-cvar:
   lead: >-
-    Take twenty daily returns, the dots, smoothed into one curve with a width of 0.8 points. Its lowest
-    10% begins at -2.56%, the kernel VaR. The two averages in the formula come from the returns and from
-    the smoothing:
+    Take the same twenty daily returns, the dots, smoothed into one curve with a width of 0.8 points. Its lowest
+    10% begins at -2.56%, the kernel VaR. The two averages in the formula come from the returns and from the smoothing:
   draw: true
   alt: Twenty returns as dots under a smooth curve, whose lowest 10% begins at -2.56% and averages -3.64%.
   chart: 'ConocoPhillips'' kernel CVaR was -5.62%, the deepest of the four, against -2.94% for the benchmark:'
-  numbers: "\\frac{[o:-0.325\\%] - [v:0.8\\%] \\cdot [m:0.0494]}{[g:0.10]} = -3.64\\%"
+  numbers: "\\frac{[g:-0.325\\%] - [v:0.8\\%] \\cdot [m:0.0494]}{[o:0.10]} = -3.64\\%"
   color:
-    "\\text{Return}_{i} \\cdot \\text{NormalCDF}(u_{i})": o
+    "\\text{Return}_{i} \\cdot \\text{NormalCDF}(u_{i})": g
     h: v
     "\\text{NormalPDF}(u_{i})": m
-    "\\alpha": g
+    "\\alpha": o
 garch-cvar:
   lead: >-
-    Take a share after a week of large swings. The GARCH model expects a volatility of 2.1% tomorrow,
-    where it was 0.8% in calmer times. The shape stays the same and only the width changes. On a standard
-    day the worst 5% average -2.06, so for tomorrow:
+    Take the same share after a week of large swings. The GARCH model expects a volatility of 2.1% tomorrow, against
+    1.5% on a usual day. The shape stays the same and only the width changes. On a standard day the worst 5% average
+    -2.06, so for tomorrow:
   draw: true
-  alt: A narrow and a wide curve, each with its left tail shaded, and the average loss marked in both.
+  alt: >-
+    A wide curve for tomorrow next to a dashed one for a usual day, with its lowest 5% in orange, which averages
+    -4.28%.
   chart: 'ConocoPhillips'' GARCH CVaR was -3.62%, against -1.39% for the benchmark:'
-  numbers: "[a:0.05\\%] + [o:2.1\\%] \\cdot [v:-2.06] = -4.28\\%"
+  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-2.06] = -4.28\\%"
   color:
     Mu: a
-    Volatility: o
-    "\\text{ES}_{z}": v
+    Volatility: v
+    "\\text{ES}_{z}": o
   formula: 3
 filtered-historical-cvar:
   lead: >-
-    Take 40 past returns, each divided by the volatility of its own day. The worst 5% are two of them,
-    with an average of -2.1. The size of a bad day comes from what happened, and the volatility from the
-    model:
+    Take the same twenty returns, each divided by the volatility of its own day. The worst 10% are the two in orange,
+    with an average of -2.1. The size of a bad day comes from what happened, and the volatility from the model:
   draw: true
-  alt: Forty scaled returns as dots, of which the two lowest are marked with their average.
+  alt: Twenty scaled returns from the worst to the best, with the two worst in orange and their average at -2.1.
   chart: 'ConocoPhillips'' filtered historical CVaR was -4.23%, against -1.74% for the benchmark:'
-  numbers: "[a:0.05\\%] + [o:2.1\\%] \\cdot [v:-2.1] = -4.36\\%"
+  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-2.1] = -4.36\\%"
   color:
     Mu: a
-    Volatility: o
-    "\\text{ES}_{z}": v
+    Volatility: v
+    "\\text{ES}_{z}": o
   formula: 4
 entropic-value-at-risk-evar:
   cut:
-    - "It is an upper bound of the gaussian VaR and CVaR at the same confidence level."
+  - It is an upper bound of the gaussian VaR and CVaR at the same confidence level.
   lead: >-
-    Take normal daily returns with a mean of 0.1% and a standard deviation of 1.5%. For the worst 5% of
-    days, the entropic bound lies below both the Value at Risk and the Conditional Value at Risk:
+    Take the same normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. For the worst 5% of
+    days, the entropic bound lies below both the Value at Risk of -2.37% and the Conditional Value at Risk of -2.99%:
   draw: true
-  alt: >-
-    A scale of returns with the mean at 0.1%, one standard deviation of 1.5 below it, and the VaR, the
-    CVaR and the EVaR at -2.37%, -2.99% and -3.57%.
+  alt: A normal curve around a mean of 0.1% with its lowest 5% in orange, and the entropic bound at -3.57%.
   chart: 'Natural gas''s entropic VaR reached -15.04% in 2022, deeper than crude oil''s in every year:'
   numbers: "[a:0.1\\%] - [v:1.5\\%] \\cdot \\sqrt{-2 \\cdot \\ln([o:0.05])} = -3.57\\%"
   color:
@@ -457,17 +434,17 @@ entropic-value-at-risk-evar:
     "\\alpha": o
 historic-entropic-value-at-risk:
   lead: >-
-    Take twenty daily returns and the worst 10% of days. Every value of z gives a bound on the loss, and
-    the entropic VaR is the lowest of them. At a z of 0.59 the mean of the exponentials is 54.7:
+    Take the same twenty daily returns and a level of 10%. The entropic VaR is a bound on the loss that lies below
+    both the VaR of -1.92% and the CVaR of -3.5%. Every value of z gives such a bound, and the tightest one counts.
+    Here that is at a z of 0.59, where the mean of the exponentials is 54.7:
   draw: true
-  alt: The bound for each value of z, a curve that is lowest at a z of 0.59, with a loss of 3.72%.
-  chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that
-    year:'
-  numbers: "-[a:0.59] \\cdot \\ln\\left(\\frac{[o:54.7]}{[v:0.10]}\\right) = -3.72"
+  alt: Twenty returns from the worst to the best, with the two worst in orange and the entropic bound at -3.72%.
+  chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that year:'
+  numbers: "-[a:0.59] \\cdot \\ln\\left(\\frac{[v:54.7]}{[o:0.10]}\\right) = -3.72"
   color:
     z: a
-    "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": o
-    "\\alpha": v
+    "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": v
+    "\\alpha": o
 conditional-drawdown-at-risk-cdar:
   lead: >-
     Take the value of a fund over twenty days, and on each day its fall below the highest value so far.
@@ -499,11 +476,11 @@ marginal-value-at-risk-mvar:
   formula: 2
 gaussian-marginal-value-at-risk:
   lead: >-
-    Take a stock that moves along with the portfolio, one dot for each day. The steeper the line, the
-    more an extra euro in that stock adds to the risk. With normal returns, the covariance is all that
-    is needed for it:
+    Take the same portfolio with three stocks. With normal returns, all that is needed is how each stock moves along
+    with the portfolio. The higher the covariance, the more an extra euro in that stock adds to the risk. For Stock
+    B:
   draw: true
-  alt: A cloud of dots that rises to the right, with a line through it.
+  alt: Three bars for the risk each stock adds, with a dashed line at the 1.92% of the portfolio.
   chart: 'The US stock market fund''s Gaussian marginal VaR was -1.57%, against -0.47% for the gold fund:'
   numbers: "[a:0.05] + \\frac{[v:-1.645] \\cdot [o:1.8]}{[g:1.2]} = -2.42"
   color:
@@ -593,13 +570,14 @@ tail-ratio:
     "\\text{Quantile}(\\text{Returns}, \\alpha)": o
 hill-estimator:
   lead: >-
-    Take the five largest losses of a share: 6%, 5%, 4%, 3.5% and 3%. The Hill shape is the average log
-    distance of the first four from the fifth, and the tail index is its inverse:
+    Take the seven largest losses of a share and measure how far each of the first six lies above the seventh, as
+    a logarithm. Their average, the dashed line, is the Hill shape, and the tail index is its inverse. The lower
+    it is, the fatter the tail:
   draw: true
-  alt: The log distance of losses of 6%, 5%, 4% and 3.5% from a loss of 3%, with their average at 0.41.
+  alt: Six bars for how far the largest losses lie above the seventh, with their average at 0.5.
   formula: 1
   chart: 'Bitcoin''s Hill tail index is 3.44, the highest of the four, against 2.84 for the S&P 500:'
-  numbers: "\\frac{1}{[a:0.41]} = 2.4"
+  numbers: "\\frac{1}{[a:0.5]} = 2"
   color:
     Hill Shape: a
 pickands-estimator:
@@ -618,9 +596,9 @@ pickands-estimator:
     X_{4k}: v
 moment-estimator:
   lead: >-
-    Take the six largest losses of a share and measure how far each lies above the seventh, as a logarithm.
-    Their average is 0.5, the dashed line. One extreme loss lifts the average of the squares much more.
-    The two together give the shape of the tail, and above zero it is fat:
+    Take the same losses, each measured by how far it lies above the seventh. Their average is 0.5, the dashed line.
+    One extreme loss lifts the average of the squares much more. The two together give the shape of the tail, and
+    above zero it is fat:
   draw: true
   alt: Six bars for how far the largest losses lie above the seventh, the first by far the longest.
   chart: 'Bitcoin''s moment shape is 0.17, the highest of the four:'
@@ -997,13 +975,13 @@ ewma-volatility:
   formula: 0
 parkinson-volatility:
   lead: >-
-    Take a share that trades between 95 and 105 on one day. Parkinson's estimate uses only that range,
-    not where the day opened or closed. The variance of the day is:
+    Take a share that trades between 95 and 105 on one day. Parkinson's estimate uses only that range, not where
+    the day before ended or where this day opened and closed. The variance of the day is:
   draw: true
-  alt: The price of one day between a low of 95 and a high of 105.
+  alt: The price at the end of one day and during the next, with the high of 105 and the low of 95 marked.
   chart: >-
-    Bitcoin's Parkinson volatility was 93.1% in 2021, the highest of the four series, against 10.6% for
-    the S&P 500 that year:
+    Bitcoin's Parkinson volatility was 93.1% in 2021, the highest of the four series, against 10.6% for the S&P
+    500 that year:
   numbers: "\\frac{\\ln\\left(\\frac{[a:105]}{[o:95]}\\right)^{2}}{4 \\cdot \\ln(2)} = 0.0036"
   color:
     H: a
@@ -1011,11 +989,11 @@ parkinson-volatility:
   formula: 0
 garman-klass-volatility:
   lead: >-
-    Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103. Garman-Klass
-    starts from the range and takes off a part for the move from the open to the close. The variance of
-    the day is:
+    Take the same day, on which the share opens at 98, trades between 95 and 105 and closes at 103. Garman-Klass
+    starts from the range and takes off a part for the move from the open to the close. The variance of the day
+    is:
   draw: true
-  alt: The price of one day that opens at 98, falls to 95, rises to 105 and closes at 103.
+  alt: The same day, with the open of 98, the low of 95, the high of 105 and the close of 103 marked.
   above:
   - at: 3
     label: Open
@@ -1024,8 +1002,8 @@ garman-klass-volatility:
     label: Close
     value: '103'
   chart: >-
-    Bitcoin's Garman-Klass volatility was 97.4% in 2021, against 10.5% for the S&P 500, and gold's was
-    19.1% in 2025:
+    Bitcoin's Garman-Klass volatility was 97.4% in 2021, against 10.5% for the S&P 500, and gold's was 19.1% in
+    2025:
   numbers: >-
     0.5 \cdot \ln\left(\frac{[a:105]}{[o:95]}\right)^{2} - (2 \cdot \ln(2) - 1) \cdot \ln\left(\frac{[v:103]}{[g:98]}\right)^{2}
     = 0.0041
@@ -1037,11 +1015,11 @@ garman-klass-volatility:
   formula: 0
 rogers-satchell-volatility:
   lead: >-
-    Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103. Rogers-Satchell
-    sets the high and the low against both the open and the close, so a price that drifts up during the
-    day does not count as volatility. The variance of the day is:
+    Take the same day, on which the share opens at 98, trades between 95 and 105 and closes at 103. Rogers-Satchell
+    sets the high and the low against both the open and the close, so a price that drifts up during the day does
+    not count as volatility. The variance of the day is:
   draw: true
-  alt: A price scale with the low at 95, the open at 98, the close at 103 and the high at 105.
+  alt: The same day, with the open of 98, the low of 95, the high of 105 and the close of 103 marked.
   above:
   - at: 3
     label: Open
@@ -1050,8 +1028,8 @@ rogers-satchell-volatility:
     label: Close
     value: '103'
   chart: >-
-    Bitcoin's Rogers-Satchell volatility was 101.3% in 2021, the highest value in the chart, against 10.6%
-    for the S&P 500:
+    Bitcoin's Rogers-Satchell volatility was 101.3% in 2021, the highest value in the chart, against 10.6% for the
+    S&P 500:
   numbers: >-
     \ln\left(\frac{[a:105]}{[v:103]}\right) \cdot \ln\left(\frac{[a:105]}{[g:98]}\right) + \ln\left(\frac{[o:95]}{[v:103]}\right)
     \cdot \ln\left(\frac{[o:95]}{[g:98]}\right) = 0.0038
@@ -1063,16 +1041,16 @@ rogers-satchell-volatility:
   formula: 0
 yang-zhang-volatility:
   lead: >-
-    Take twenty days on which the variance is 0.50 from the close to the next open, 1.2 from the open
-    to the close, and 1.0 by the Rogers-Satchell estimate of the range. For twenty days k is 0.14, the
-    weight of the second against the third:
+    Take twenty of such days and measure three things: the move from the close to the next open, with a variance
+    of 0.50, that from the open to the close, with 1.2, and the range by the Rogers-Satchell estimate, with 1.0.
+    For twenty days k is 0.14, the weight of the second against the third:
   draw: true
   alt: >-
-    A daily variance of 1.53 in three parts: 0.50 overnight, 0.17 from open to close and 0.86 from the
-    range, with the weights of 14% and 86% below it.
+    The same day, with the gap from the last close to the open, the move from the open to the close and the range
+    from low to high.
   chart: >-
-    Bitcoin's Yang-Zhang volatility was 98.6% in 2021, and the S&P 500's 20.7% in 2022, its highest of
-    the five years:
+    Bitcoin's Yang-Zhang volatility was 98.6% in 2021, and the S&P 500's 20.7% in 2022, its highest of the five
+    years:
   numbers: "[a:0.50] + [v:0.14] \\cdot [o:1.2] + (1 - [v:0.14]) \\cdot [g:1.0] = 1.53"
   color:
     "\\operatorname{var}\\left(\\ln\\left(\\frac{O}{C_{t-1}}\\right)\\right)": a
@@ -1082,17 +1060,14 @@ yang-zhang-volatility:
   formula: 0
 garman-klass-yang-zhang-volatility:
   lead: >-
-    Take a share that closes at 99 and opens at 101 the next day, trades between 98 and 106 and closes
-    at 103. The gap overnight counts as well as the range, and the move from the open to the close takes
-    off a part. The variance of the day is:
+    Take the same day, and also the close of 99 on the day before. The gap overnight now counts as well as the range,
+    and the move from the open to the close takes off a part. The variance of the day is:
   draw: true
-  alt: >-
-    A close of 99, a gap to an open of 101 on the next day, which trades between 98 and 106 and closes
-    at 103.
+  alt: The same day with its open, low, high and close, and the close of 99 on the day before.
   chart: 'Gold''s Garman-Klass Yang-Zhang volatility reached 21.0% in 2025, its highest of the five years:'
   numbers: >-
-    \ln\left(\frac{[g:101]}{[y:99]}\right)^{2} + 0.5 \cdot \ln\left(\frac{[a:106]}{[o:98]}\right)^{2}
-    - (2 \cdot \ln(2) - 1) \cdot \ln\left(\frac{[v:103]}{[g:101]}\right)^{2} = 0.0033
+    \ln\left(\frac{[g:98]}{[y:99]}\right)^{2} + 0.5 \cdot \ln\left(\frac{[a:105]}{[o:95]}\right)^{2} - (2 \cdot
+    \ln(2) - 1) \cdot \ln\left(\frac{[v:103]}{[g:98]}\right)^{2} = 0.0042
   color:
     C_{t-1}: "y"
     H: a
@@ -1200,15 +1175,12 @@ jump-test:
     Bipower Variation: o
 garch-volatility-model:
   lead: >-
-    Take a share whose variance was 1.25 yesterday, a volatility of 1.1%, and that fell by 2%. With a
-    constant of 0.05, an alpha of 0.08 and a beta of 0.88, the variance for today is:
+    Take a share whose variance was 1.25 yesterday, a volatility of 1.1%, and that fell by 2%. With a constant of
+    0.05, an alpha of 0.08 and a beta of 0.88, the variance for today is:
   draw: true
-  alt: >-
-    The variance of a day, 1.47, in three parts: a constant of 0.05, 0.32 from the last shock and 1.10
-    from the last variance.
-  chart: >-
-    Bitcoin's daily volatility peaked at 3.89% in March 2025 and was lowest at 1.81% in September of that
-    year:
+  alt: Steps of 0.05, 0.32 and 1.10 to a variance of 1.47.
+  chart: 'Bitcoin''s daily volatility peaked at 3.89% in March 2025 and was lowest at 1.81% in September of that
+    year:'
   numbers: "[g:0.05] + [o:0.08] \\cdot [o:(-2)^{2}] + [a:0.88] \\cdot [a:1.25] = 1.47"
   color:
     "\\omega": g
@@ -1218,18 +1190,15 @@ garch-volatility-model:
     "\\sigma_{t-1}^{2}": a
 glosten-jagannathan-runkle-garch:
   lead: >-
-    Take a share with a variance of 1.25 yesterday, a constant of 0.05, an alpha of 0.08, a gamma of 0.10
-    and a beta of 0.88. A rise of 2% and a fall of 2% are equal shocks, but gamma only counts after a
-    fall. The variance after the fall is:
+    Take the same share, with a variance of 1.25 yesterday, a constant of 0.05, an alpha of 0.08 and a beta of 0.88.
+    A rise of 2% and a fall of 2% are equal shocks, but a gamma of 0.10 only counts after a fall. After a rise the
+    variance would be 1.47, and after the fall it is:
   draw: true
-  alt: >-
-    The variance after a fall of 2%, 1.87, next to that after a rise of 2%, 1.47. Only the fall gets the
-    extra 0.40.
+  alt: Steps of 0.05, 0.32, 0.40 and 1.10 to a variance of 1.87.
   chart: >-
-    Bitcoin's daily volatility in the GJR-GARCH model peaked at 4.07% in March 2025 and was lowest at
-    1.83% in July of that year:
-  numbers: "[g:0.05] + ([o:0.08] + [v:0.10] \\cdot [v:1]) \\cdot [o:(-2)^{2}] + [a:0.88] \\cdot [a:1.25]
-    = 1.87"
+    Bitcoin's daily volatility in the GJR-GARCH model peaked at 4.07% in March 2025 and was lowest at 1.83% in July
+    of that year:
+  numbers: "[g:0.05] + ([o:0.08] + [v:0.10] \\cdot [v:1]) \\cdot [o:(-2)^{2}] + [a:0.88] \\cdot [a:1.25] = 1.87"
   color:
     "\\omega": g
     "\\alpha": o
@@ -1240,17 +1209,17 @@ glosten-jagannathan-runkle-garch:
     "\\sigma_{t-1}^{2}": a
 exponential-garch:
   lead: >-
-    Take a share with a variance of 1.25 that falls by two standard deviations. The constant is 0.01,
-    alpha 0.15, gamma -0.08 and beta 0.96. The size and the sign of the shock have terms of their own,
-    and the variance rises to the exponential of 0.56, or 1.76:
+    Take a share with a variance of 1.25 that falls by two standard deviations. The constant is 0.01, alpha 0.15,
+    gamma -0.08 and beta 0.96. The size and the sign of the shock have terms of their own, and the variance rises
+    to the exponential of 0.56, or 1.76:
   draw: true
-  alt: 'What each term adds to the log of the variance: 0.01, 0.18, 0.16 and 0.21, which is 0.56 in total.'
+  alt: Steps of 0.01, 0.18, 0.16 and 0.21 to a log variance of 0.56.
   chart: >-
-    Bitcoin's daily volatility in the EGARCH model peaked at 4.09% in March 2025 and was lowest at 1.68%
-    in September of that year:
+    Bitcoin's daily volatility in the EGARCH model peaked at 4.09% in March 2025 and was lowest at 1.68% in September
+    of that year:
   numbers: >-
-    [g:0.01] + [o:0.15] \cdot \left([o:2] - \sqrt{\frac{2}{\pi}}\right) - [v:0.08] \cdot [v:(-2)] + [a:0.96]
-    \cdot [a:\ln(1.25)] = 0.56
+    [g:0.01] + [o:0.15] \cdot \left([o:2] - \sqrt{\frac{2}{\pi}}\right) - [v:0.08] \cdot [v:(-2)] + [a:0.96] \cdot
+    [a:\ln(1.25)] = 0.56
   color:
     "\\omega": g
     "\\alpha": o
@@ -1261,14 +1230,13 @@ exponential-garch:
     "\\ln\\left(\\sigma_{t-1}^{2}\\right)": a
 integrated-garch:
   lead: >-
-    Take a share with a variance of 1.25 yesterday that fell by 2%, with a constant of 0.05 and an alpha
-    of 0.08. The last variance gets the rest of the weight, 0.92, so the two weights add up to 1 and a
-    shock never fades:
+    Take a share with a variance of 1.25 yesterday that fell by 2%, with a constant of 0.05 and an alpha of 0.08.
+    The last variance gets the rest of the weight, 0.92, so the two weights add up to 1 and a shock never fades:
   draw: true
   alt: Steps of 0.05, 0.32 and 1.15 to a variance of 1.52.
   chart: >-
-    Bitcoin's daily volatility in the IGARCH model peaked at 4.22% in March 2025 and was lowest at 1.58%
-    in September of that year:
+    Bitcoin's daily volatility in the IGARCH model peaked at 4.22% in March 2025 and was lowest at 1.58% in September
+    of that year:
   numbers: "[g:0.05] + [o:0.08] \\cdot [o:(-2)^{2}] + (1 - [o:0.08]) \\cdot [a:1.25] = 1.52"
   color:
     "\\omega": g
@@ -1277,16 +1245,15 @@ integrated-garch:
     "\\sigma_{t-1}^{2}": a
 asymmetric-power-arch:
   lead: >-
-    Take a share with a variance of 1.25 that falls by 2%, with a constant of 0.05, an alpha of 0.08,
-    a gamma of 0.3, a beta of 0.88 and a power of 1.5. Gamma makes the fall of 2 count as 2.6. To the
-    power 1.5, yesterday's volatility is 1.182 and today's is:
+    Take a share with a variance of 1.25 that falls by 2%, with a constant of 0.05, an alpha of 0.08, a gamma of
+    0.3, a beta of 0.88 and a power of 1.5. Gamma makes the fall of 2 count as 2.6. To the power 1.5, yesterday's
+    volatility is 1.182 and today's is:
   draw: true
-  alt: Bars for the constant of 0.05, the shock of 0.34 and yesterday's volatility of 1.04, together 1.43.
+  alt: Steps of 0.05, 0.23, 0.11 and 1.04 to 1.43, the volatility to the power 1.5.
   chart: >-
-    Bitcoin's daily volatility in the APARCH model peaked at 4.12% in March 2025 and was lowest at 1.72%
-    in September of that year:
-  numbers: "[g:0.05] + [o:0.08] \\cdot ([o:2] + [v:0.3] \\cdot [o:2])^{1.5} + [a:0.88] \\cdot [a:1.182]
-    = 1.43"
+    Bitcoin's daily volatility in the APARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September
+    of that year:
+  numbers: "[g:0.05] + [o:0.08] \\cdot ([o:2] + [v:0.3] \\cdot [o:2])^{1.5} + [a:0.88] \\cdot [a:1.182] = 1.43"
   color:
     "\\omega": g
     "\\alpha": o
@@ -1297,16 +1264,14 @@ asymmetric-power-arch:
     "\\sigma_{t-1}^{\\delta}": a
 threshold-garch:
   lead: >-
-    Take a share with a volatility of 1.118% that falls by 2%, with a constant of 0.05, an alpha of 0.08,
-    a gamma of 0.3 and a beta of 0.88. The model works on the volatility itself, so its answer to a shock
-    is two straight lines, steeper for a fall:
+    Take the same share, with a volatility of 1.118% that falls by 2%, a constant of 0.05, an alpha of 0.08, a gamma
+    of 0.3 and a beta of 0.88. This model works on the volatility itself instead of the variance, so one extreme
+    day weighs less. A fall adds more than a rise:
   draw: true
-  alt: >-
-    Tomorrow's volatility for each shock, two straight lines that meet at zero, the one for falls steeper
-    than the one for rises.
+  alt: Steps of 0.05, 0.16, 0.05 and 0.98 to a volatility of 1.24.
   chart: >-
-    Bitcoin's daily volatility in the TGARCH model peaked at 4.12% in March 2025 and was lowest at 1.71%
-    in September of that year:
+    Bitcoin's daily volatility in the TGARCH model peaked at 4.12% in March 2025 and was lowest at 1.71% in September
+    of that year:
   numbers: "[g:0.05] + [o:0.08] \\cdot ([o:2] + [v:0.3] \\cdot [o:2]) + [a:0.88] \\cdot [a:1.118] = 1.24"
   color:
     "\\omega": g
@@ -1318,15 +1283,14 @@ threshold-garch:
     "\\sigma_{t-1}": a
 nonlinear-garch:
   lead: >-
-    Take a share with a variance of 1.25 that moves by 2%, with a constant of 0.05, an alpha of 0.08,
-    a beta of 0.88 and a power of 1.5. Up or down makes no difference. To that power the move is 2.83
-    and yesterday's volatility 1.182:
+    Take a share with a variance of 1.25 that moves by 2%, with a constant of 0.05, an alpha of 0.08, a beta of
+    0.88 and a power of 1.5. Up or down makes no difference. To that power the move is 2.83 and yesterday's volatility
+    1.182:
   draw: true
-  alt: >-
-    A column of 1.32 made of 1.04 from yesterday's volatility, 0.23 from the shock and a constant of 0.05.
+  alt: Steps of 0.05, 0.23 and 1.04 to 1.32, the volatility to the power 1.5.
   chart: >-
-    Bitcoin's daily volatility in the NGARCH model peaked at 3.96% in March 2025 and was lowest at 1.70%
-    in September of that year:
+    Bitcoin's daily volatility in the NGARCH model peaked at 3.96% in March 2025 and was lowest at 1.70% in September
+    of that year:
   numbers: "[g:0.05] + [o:0.08] \\cdot [o:2]^{1.5} + [a:0.88] \\cdot [a:1.182] = 1.32"
   color:
     "\\omega": g
@@ -1336,15 +1300,14 @@ nonlinear-garch:
     "\\sigma_{t-1}^{\\delta}": a
 absolute-value-garch:
   lead: >-
-    Take a share with a volatility of 1.118% that falls by two standard deviations, with a constant of
-    0.05, an alpha of 0.08, a gamma of 0.3, a beta of 0.88 and a shift of 0.5. The shift moves the point
-    where a shock matters least to a small rise:
+    Take the same share, with a volatility of 1.118% that falls by two standard deviations, a constant of 0.05,
+    an alpha of 0.08, a gamma of 0.3 and a beta of 0.88. A shift of 0.5 moves the point where a shock matters least
+    to a small rise, so this fall counts as 2.5:
   draw: true
-  alt: >-
-    Tomorrow's volatility for each shock, two straight lines that meet at a shock of 0.5 instead of zero.
+  alt: Steps of 0.05, 0.18, 0.04, 0.07 and 0.98 to a volatility of 1.32.
   chart: >-
-    Bitcoin's daily volatility in the AVGARCH model peaked at 4.12% in March 2025 and was lowest at 1.72%
-    in September of that year:
+    Bitcoin's daily volatility in the AVGARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September
+    of that year:
   color:
     "\\omega": g
     "\\alpha": o
@@ -1353,19 +1316,20 @@ absolute-value-garch:
     Shift: e
     "\\gamma": v
     "\\beta": a
-  numbers: "[g:0.05] + [o:0.08] \\cdot [a:1.118] \\cdot \\left(\\left\\lvert [o:-2] - [e:0.5]\\right\\rvert - [v:0.3] \\cdot ([o:-2] - [e:0.5])\\right) + [a:0.88] \\cdot [a:1.118] = 1.32"
+  numbers: >-
+    [g:0.05] + [o:0.08] \cdot [a:1.118] \cdot \left(\left\lvert [o:-2] - [e:0.5]\right\rvert - [v:0.3] \cdot ([o:-2]
+    - [e:0.5])\right) + [a:0.88] \cdot [a:1.118] = 1.32
 nonlinear-asymmetric-garch:
   lead: >-
-    Take a share with a variance of 1.25 that falls by two standard deviations, with a constant of 0.05,
-    an alpha of 0.08, a beta of 0.88 and a shift of 0.5. The shift is taken off the shock before it is
-    squared, so a fall counts for more than an equal rise:
+    Take a share with a variance of 1.25 that falls by two standard deviations, with a constant of 0.05, an alpha
+    of 0.08, a beta of 0.88 and a shift of 0.5. The shift is taken off the shock before it is squared, so a fall
+    counts for more than an equal rise:
   draw: true
-  alt: Tomorrow's variance for each shock, a curve that is lowest at a shock of 0.5.
+  alt: Steps of 0.05, 0.40, 0.23 and 1.10 to a variance of 1.78.
   chart: >-
-    Bitcoin's daily volatility in the NAGARCH model peaked at 4.07% in March 2025 and was lowest at 1.82%
-    in September of that year:
-  numbers: "[g:0.05] + [o:0.08] \\cdot [a:1.25] \\cdot ([o:-2] - [v:0.5])^{2} + [a:0.88] \\cdot [a:1.25]
-    = 1.78"
+    Bitcoin's daily volatility in the NAGARCH model peaked at 4.07% in March 2025 and was lowest at 1.82% in September
+    of that year:
+  numbers: "[g:0.05] + [o:0.08] \\cdot [a:1.25] \\cdot ([o:-2] - [v:0.5])^{2} + [a:0.88] \\cdot [a:1.25] = 1.78"
   color:
     "\\omega": g
     "\\alpha": o
@@ -1375,16 +1339,15 @@ nonlinear-asymmetric-garch:
     "\\beta": a
 component-garch:
   lead: >-
-    Take a share with a variance of 1.25 that falls by 2%, and a slow part of the variance of 1.20 on
-    both days. With an alpha of 0.08 and a beta of 0.80, the squared shock and yesterday's variance only
-    count for what they are above that slow part:
+    Take a share with a variance of 1.25 that falls by 2%, and a slow part of the variance of 1.20 on both days.
+    With an alpha of 0.08 and a beta of 0.80, the squared shock and yesterday's variance only count for what they
+    are above that slow part:
   draw: true
-  alt: >-
-    A variance of 1.46: a slow part of 1.20, with 0.22 from the shock and 0.04 from yesterday's variance
-    on top.
+  alt: 'A variance of 1.46: a slow part of 1.20, with 0.22 from the shock and 0.04 from yesterday''s variance on
+    top.'
   chart: >-
-    Bitcoin's daily volatility in the component GARCH model peaked at 4.18% in March 2025 and was lowest
-    at 1.87% in September of that year:
+    Bitcoin's daily volatility in the component GARCH model peaked at 4.18% in March 2025 and was lowest at 1.87%
+    in September of that year:
   numbers: "[v:1.20] + [o:0.08] \\cdot ([o:4] - [v:1.20]) + [a:0.80] \\cdot ([a:1.25] - [v:1.20]) = 1.46"
   color:
     q_{t}: v
@@ -1395,14 +1358,14 @@ component-garch:
     "\\sigma_{t-1}^{2}": a
 fractionally-integrated-garch:
   lead: >-
-    Take a share with a squared return of 4 yesterday and 1 on all days before. Each past day gets a weight.
-    In an ordinary GARCH model these fade quickly, the dashed line. Here they fade slowly, so a crisis
-    from months ago still counts a little:
+    Take the same kind of share, with a squared return of 4 yesterday and 1 on all days before. Each past day gets
+    a weight. In an ordinary GARCH model these fade quickly, but here they fade slowly, so a crisis from months
+    ago still counts a little. Yesterday has a weight of 0.20 and the 999 days before it 0.74 together:
   draw: true
-  alt: Bars for the weight of each past day, which fall more slowly than the dashed line.
+  alt: Steps of 0.17, 0.80 and 0.74 to a variance of 1.71.
   chart: >-
-    Bitcoin's daily volatility in the FIGARCH model peaked at 4.37% in November 2024 and was lowest at
-    1.66% in September 2025:
+    Bitcoin's daily volatility in the FIGARCH model peaked at 4.37% in November 2024 and was lowest at 1.66% in
+    September 2025:
   numbers: "\\frac{[a:0.1]}{1 - [o:0.4]} + [v:0.20] \\cdot [g:4] + [v:0.74] \\cdot [g:1] = 1.71"
   color:
     "\\omega": a
@@ -1412,14 +1375,14 @@ fractionally-integrated-garch:
   formula: 4
 realized-garch:
   lead: >-
-    Take the variance that follows from the high and the low of each day. An ordinary GARCH model only
-    knows the closing price, so it misses a wild day that ends where it began. This model adjusts to the
-    measured variance and responds sooner. For tomorrow, as a logarithm:
+    Take the variance that follows from the high and the low of each day. An ordinary GARCH model only knows the
+    closing price, so it misses a wild day that ends where it began. This model adjusts to the measured variance
+    and responds sooner. For today, as a logarithm:
   draw: true
-  alt: Bars for the measured variance of each day, with a line that follows them.
+  alt: Steps of 0.1, 0.4 and 0.56 to a log variance of 1.06.
   chart: >-
-    Bitcoin's daily volatility in the realized GARCH model peaked at 4.19% in March 2025 and was lowest
-    at 1.36% in September of that year:
+    Bitcoin's daily volatility in the realized GARCH model peaked at 4.19% in March 2025 and was lowest at 1.36%
+    in September of that year:
   numbers: "[a:0.1] + [o:0.5] \\cdot [v:0.8] + [g:0.4] \\cdot [y:1.39] = 1.06"
   color:
     "\\omega": a
@@ -2215,14 +2178,13 @@ volume-synchronized-probability-of-informed-trading-vpin:
   formula: 3
 zero-trading-days:
   lead: >-
-    Take 20 days of a small stock. On six of them the price did not change, the dots. That happens when
-    nobody trades, or when a trade would cost more than the news is worth. A large company has almost
-    no such days:
+    Take 20 days of a small stock. On six of them the price did not change, the dots. That happens when nobody trades,
+    or when a trade would cost more than the news is worth. A large company has almost no such days:
   draw: true
-  alt: Twenty daily returns as bars, with a dot on the six days without a change.
+  alt: Twenty trading days, of which six without a change of the price.
   chart: >-
-    Etsy's zero trading days reached 5.26% in February 2025, and Lyft's 5.0% in June 2025, while Snap
-    and the benchmark had none:
+    Etsy's zero trading days reached 5.26% in February 2025, and Lyft's 5.0% in June 2025, while Snap and the benchmark
+    had none:
   numbers: "\\frac{[a:6]}{[o:20]} = 0.3"
   color:
     N_{R}: a
@@ -2275,14 +2237,13 @@ volatility:
     Trading Days per Period: o
 zero-volume-days:
   lead: >-
-    Take a thinly traded share in a month of 20 trading days. On 5 of those days nobody trades it, which
-    is a quarter of the month:
+    Take a thinly traded share in a month of 20 trading days. On 5 of those days nobody trades it, which is a quarter
+    of the month:
   draw: true
   alt: Twenty trading days, of which five without a trade.
   numbers: "\\frac{[o:5]}{[a:20]} = 25\\%"
   chart: >-
-    Snap, Etsy and Lyft are traded so often that no month from January to June 2025 has a single day without
-    trades:
+    Snap, Etsy and Lyft are traded so often that no month from January to June 2025 has a single day without trades:
   color:
     N_{V}: o
     N: a
