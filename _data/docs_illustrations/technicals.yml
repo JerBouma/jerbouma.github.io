@@ -33,13 +33,7 @@ advancers-decliners-ratio:
     Close: a
   formula: 0
 on-balance-volume-obv:
-  title: "On balance volume rises to 70, as the price rose and 25 is added"
-  lead: >-
-    Take a stock and its volume over five days. On a day up the whole volume is added to a running total,
-    and on a day down, such as day 3, it is taken off. On day 5 the price rises from 100 to 102 on a volume
-    of 25:
   draw: true
-  alt: Five columns with the running total of the volume, of which the last adds 25 to 45.
   color:
     "\\text{OBV}_{t-1}": a
     "\\text{Close}_{t-1}": g
@@ -50,6 +44,10 @@ on-balance-volume-obv:
     The On-Balance Volume of BTC/USD bottomed in September 2023 and peaked in July 2025, and it ended
     2025 below zero:
   formula: 0
+  title: "On balance volume follows the price: it rises to 70, as the price rose and 25 is added"
+  lead: "Take a stock and its volume. On a day up the whole volume is added to a running total, and on a day down it is taken off. Today the price rises from 100 to 102 on a volume of 25:"
+  alt: "A price with the on balance volume below it. The two rise and fall together, and today the total goes from 45 to 70."
+
 accumulation-distribution-line-adl:
   title: "Money flow added up: today takes off 21.8, which leaves 19.2 million"
   lead: >-
@@ -541,12 +539,7 @@ relative-vigor-index:
   formula: 2
 force-index:
   title: "Today the price rose 3 on a volume of 15: a force of 45"
-  lead: >-
-    Take three days up. The area of each rectangle is the price change times the volume. Day 1 moves twice
-    as far as day 2 on half the volume, so both have the same force. Today the price rises from 101 to
-    104 on a volume of 15:
   draw: true
-  alt: Three rectangles with the price change as height and the volume as width.
   formula: 0
   numbers: "([a:104] - [o:101]) \\cdot [v:15] = 45"
   chart: >-
@@ -556,6 +549,9 @@ force-index:
     "\\text{Close}_{t-1}": o
     Close: a
     Volume: v
+  lead: "Take the price change of each day times the volume. A large move on a small volume can have the same force as a small move on a large volume, and a day down has a negative force. Today the price rises from 101 to 104 on a volume of 15:"
+  alt: "A price with the force index below it as bars around zero. The last bar, for a rise from 101 to 104 on a volume of 15, is 45."
+
 cumulative-force-index:
   title: "The force of each day added up: today adds 3, to 378"
   lead: >-
@@ -826,7 +822,6 @@ relative-momentum-index:
   alt: "A price with the relative momentum index below it, which moves between shaded zones above 70 and below 30 and ends at 60."
 
 balance-of-power-bop:
-  title: "Buyers won the day: 0.33 on a scale from -1 (sellers) to 1 (buyers)"
   lead: >-
     Take one day on which a stock opens at 100, moves between 96 and 108 and closes at 104. Buyers pushed
     the price up 4 over the day, out of a range of 12. At 1 it opens at the low and closes at the high,
@@ -850,6 +845,8 @@ balance-of-power-bop:
     Open: o
     High: v
     Low: g
+  title: "The price rose 4 in a daily range of 12: buyers won, with a balance of 0.33"
+
 awesome-oscillator-ao:
   title: "The 5-day average is 2.5 below the 34-day one: momentum is down"
   lead: >-
@@ -857,7 +854,6 @@ awesome-oscillator-ao:
     The oscillator is the gap between the two. Above zero the recent weeks are stronger than the past
     months:
   draw: true
-  alt: The middle price of each day with a fast and a slow average.
   chart: >-
     The Awesome Oscillator of Solana peaked at 84.4 in September 2021 and fell to -53.1 in January 2022,
     ending 2025 at -5.6:
@@ -866,6 +862,8 @@ awesome-oscillator-ao:
     "\\text{SMA}(\\text{Median Price}, m)": a
     "\\text{SMA}(\\text{Median Price}, n)": o
   formula: -1
+  alt: "The middle price of each day with a fast and a slow average, and below it the gap between the two as bars around zero, which ends at -2.5."
+
 accelerator-oscillator:
   title: "The oscillator is 0.58 above its average: the fall is slowing down"
   lead: >-
@@ -888,13 +886,14 @@ rate-of-change-roc:
     Take a stock at 50 today that stood at 53 ten days ago. The rate of change is simply the return over that period.
     As a percentage it can be compared between stocks and across time:
   draw: true
-  alt: A price that was 53 ten days ago and is 50 today.
   numbers: "\\frac{[a:50]}{[o:53]} - 1 = -0.06"
   chart: 'Gold''s rate of change reached 0.13 in October 2025 and fell to -0.08 in November 2025:'
   color:
     "\\text{Close}_{t-n}": o
     Close: a
   formula: -1
+  alt: "A price that was 53 ten days ago and is 50 today, with the rate of change below it, which moves around zero and ends at -6%."
+
 momentum:
   title: "The price fell from 53 to 50 in ten days: a momentum of -3"
   lead: >-
@@ -902,13 +901,14 @@ momentum:
     currency of the price. That makes it easy to read for one stock, but a stock of 500 makes larger moves than
     one of 5, so it can't be compared between them:
   draw: true
-  alt: A price that was 53 ten days ago and is 50 today, 3 lower.
   numbers: "[a:50] - [o:53] = -3"
   chart: 'The momentum of gold reached 445.8 in April 2025 and fell to -345.4 in November 2025, ending 2025 at -46.2:'
   color:
     "\\text{Close}_{t-n}": o
     Close: a
   formula: -1
+  alt: "A price that was 53 ten days ago and is 50 today, with the momentum below it, which moves around zero and ends at -3."
+
 know-sure-thing-kst:
   title: "Returns over four periods, each times its weight, add up to 20"
   lead: >-
@@ -1358,7 +1358,6 @@ bollinger-b-and-bandwidth:
     every day, so this number tells where the price stands between them: 0 at the lower band, 1 at the
     upper one, and above 1 when it breaks out:
   draw: true
-  alt: A scale from the lower band at 90 to the upper band at 110, with the close at 105.
   above:
   - at: 15
     label: Close
@@ -1372,6 +1371,8 @@ bollinger-b-and-bandwidth:
     Lower Band: o
     Close: a
     Upper Band: v
+  alt: "A price between its Bollinger Bands, with %B below it. It is 1 at the upper band, 0 at the lower one, and ends at 0.75."
+
 mass-index:
   title: "The gap between two smoothed ranges peaks: a mass index of 10.31"
   lead: >-
@@ -2706,7 +2707,6 @@ trend-intensity-index:
     below it to 15. The index is the part that lies above, so it goes from 0 to 100. It tells a strong
     trend from a market that swings around its average:
   draw: true
-  alt: Daily distances to the average, mostly above it.
   numbers: "\\frac{100 \\cdot [a:47]}{[a:47] + [o:15]} = 75.81"
   formula: 3
   chart: 'The Trend Intensity Index of Microsoft reached 100 in September 2025 and fell to 0 in February
@@ -2714,6 +2714,8 @@ trend-intensity-index:
   color:
     Positive Sum: a
     Negative Sum: o
+  alt: "A price around its average, with the trend intensity index below it. It ends at 75.8, as most distances of the last 18 days are above the average."
+
 wilder-moving-average:
   title: "After a jump of 10 the average moves only 0.71 on the first day"
   lead: >-
@@ -3050,20 +3052,21 @@ moving-average:
     Take the closing prices of five days. Each day counts equally, whatever its price. Tomorrow the first day drops
     out and a new one comes in, so the average moves along with the price:
   draw: true
-  alt: Five columns with the same weight.
   chart: 'The 50-day Moving Average of the S&P 500 rose from 3,591 in January 2021 to 6,803 at the end of 2025:'
   numbers: "\\frac{[o:100] + [o:102] + [o:101] + [o:104] + [o:106]}{[a:5]} = 102.6"
   color:
     "\\text{Close}_{t-i}": o
     "n": a
   formula: 0
+  title: "The average of the last five closes, 102.6, is a smooth line through the price"
+  alt: "A price with a smoother line through it, the average of five days. The last five closes are marked."
+
 exponential-moving-average:
   lead: >-
     Take an average in which today counts for 25%. The other 75% goes to the average of yesterday, in which older
     days are already included. So the weight of a day shrinks by a quarter with every day that passes, and no day
     ever drops out at once:
   draw: true
-  alt: Columns with the weight of each day, which rise to 25% for today, and one of 24% for all days before.
   chart: 'The Exponential Moving Average of the S&P 500 rose from 3,612 in January 2021 to 6,788 at the end of 2025:'
   numbers: "[v:0.25] \\cdot [o:104] + (1 - [v:0.25]) \\cdot [a:100] = 101"
   color:
@@ -3071,6 +3074,9 @@ exponential-moving-average:
     Close: o
     "\\text{EMA}_{t-1}": a
   formula: 1
+  title: "The average moves a quarter of the way to the price each day: from 100 to 101"
+  alt: "A price with a smoother line through it. Today the price is 104 and the line moves from 100 to 101."
+
 triangular-moving-average:
   lead: >-
     Take nine days. First the average is taken of each five days in a row, which gives five averages, and then the

@@ -204,14 +204,17 @@ module DocsIllustrations
     def under_price(from, price, lines, range, levels, *notes, name:, top: [], more: [], zones: false, zero: false, last: nil, dashed: true, priced: "Price")
       xs = [from - 0.6, from + price.size - 0.4]
       days = ->(list) { list.each_with_index.filter_map { |v, i| [from + i, v] if v } }
-      tall = price.compact.max - price.compact.min
+      shown = price.compact + top.select { |q| q[0] == :line }.flat_map { |q| q[1].map(&:last) }
+      least, most = shown.minmax
+      tall = most - least
       up = panel(0) do
-        plot(nil, xs, [price.compact.min - tall * 0.08, price.compact.max + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top + [[:text, from, price.compact.max + tall * 0.14, [priced, priced], :m, :start]], :high => s(116, 100), :right => 34)
+        plot(nil, xs, [least - tall * 0.08, most + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top + [[:text, from, most + tall * 0.14, [priced, priced], :m, :start]], :high => s(116, 100), :right => 34)
       end
       items = zones ? [[:fill, [[xs[0], levels.max], [xs[1], levels.max], [xs[1], range[1]], [xs[0], range[1]]], :n], [:fill, [[xs[0], levels.min], [xs[1], levels.min], [xs[1], range[0]], [xs[0], range[0]]], :n]] : []
       items += levels.flat_map { |v| [[:level, v, :m, nil], [:text, xs[1] + (xs[1] - xs[0]) * 0.02, v - (range[1] - range[0]) * 0.035, num(v), :m, :start]] }
       items += more + lines.map { |list, tone| [:line, days.(list), tone] }
-      items << [:dot, from + price.size - 1, lines[0][0].last, lines[0][1], last, :upleft] if last
+      items << [:dot, from + price.size - 1, lines[0][0].last, lines[0][1]] if last
+      name = name.map { |l| "#{l}: #{last}" } if last
       items << [:text, from, range[1] + (range[1] - range[0]) * 0.08, name, lines[0] ? lines[0][1] : :m, :start]
       far = from + price.size - 1
       down = panel(up + 10) do
