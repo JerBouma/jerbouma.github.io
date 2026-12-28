@@ -2102,6 +2102,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_zero_trading_days--liu
       - title: "Price Delay"
         url: /projects/financetoolkit/docs/risk#get_price_delay
+      - title: "Trading Cost"
+        url: /projects/financetoolkit/docs/risk#get_trading_cost
+      - title: "Execution Schedule"
+        url: /projects/financetoolkit/docs/risk#get_execution_schedule
   - title: Factor Analysis
     children:
       - title: Factor Analysis
@@ -2592,6 +2596,10 @@ financetoolkit-docs-fixedincome:
     children:
       - title: "Swap Rates"
         url: /projects/financetoolkit/docs/fixedincome#get_swap_rate
+      - title: "Constant Maturity Swap (CMS)"
+        url: /projects/financetoolkit/docs/fixedincome#get_constant_maturity_swap
+      - title: "Traded Swap Rates"
+        url: /projects/financetoolkit/docs/fixedincome#get_traded_swap_rates
       - title: "Forward Rate Agreements (FRAs)"
         url: /projects/financetoolkit/docs/fixedincome#get_forward_rate_agreement
       - title: "Asset Swap Spread"

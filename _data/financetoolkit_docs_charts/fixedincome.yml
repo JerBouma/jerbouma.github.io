@@ -656,3 +656,19 @@ get_convexity:
 get_bond_analytics:
   chart: none
   reason: Fourteen measures of four bonds on different scales
+
+get_constant_maturity_swap:
+  chart: line
+  columns: [CMS Rate, Unadjusted Rate]
+  format: percent
+  xname: Years to maturity
+  title: Constant Maturity Swap Rate
+  subtitle: With and without the convexity adjustment
+
+get_traded_swap_rates:
+  chart: line
+  columns: [Traded Rate]
+  format: percent
+  xname: Years to maturity
+  title: Traded Swap Rate Curve
+  subtitle: Median fixed rate of the swaps traded on the day

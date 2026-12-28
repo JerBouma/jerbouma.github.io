@@ -96,9 +96,9 @@ Which returns:
 ## get_beta
 Calculate the Beta: how strongly an asset's returns move with those of the benchmark, the systematic risk that diversification cannot remove.
 
-Beta is the slope of an asset's returns on those of the market: the part of its risk that comes from moving with the market as a whole. In the Capital Asset Pricing Model (CAPM) of Sharpe, Lintner and Mossin this is the only risk that earns a premium, because the rest disappears in a diversified portfolio, so Beta sets the return investors require and enters the cost of equity. The market is the benchmark, a broad index such as the S&P 500.
+Beta is how strongly an asset tends to move with the market: the slope of its returns on those of a benchmark such as the S&P 500. It answers how much market risk the asset carries, the risk that diversification cannot remove.
 
-Every estimate rests on a sample of returns and moves from one window to the next, which is why the estimators differ in how they deal with estimation noise, late reactions to the market and asymmetry between rising and falling markets.
+In the Capital Asset Pricing Model (CAPM) of Sharpe, Lintner and Mossin this is the only risk that earns a premium, so Beta sets the return investors require and enters the cost of equity. Every estimate rests on a sample of returns and moves from one window to the next, which is why the estimators differ in how they deal with estimation noise, late reactions to the market and asymmetry between rising and falling markets.
 
 The Ordinary Least Squares Beta (OLS Beta) is the textbook Beta: the slope of the least squares regression of the asset returns on the benchmark returns.
 
@@ -744,7 +744,11 @@ Ken French publishes the factors of the United States and of six international r
 
 Ken French builds every factor per frequency from the returns of its portfolios at that frequency: the monthly HML is the monthly return of the value portfolios minus that of the growth portfolios. That is not the daily HML compounded over the month, which is the return of a long-short position rebalanced every day, and the two differ most when the legs move far apart: the U.S. momentum factor of August 1932 is -52.6% in the monthly file and -26.8% compounded from the daily one, that of April 2009 -34.4% and -26.8%, and the U.S. HML of the 1930s averages 4.0% a year in the monthly file and 1.3% compounded from the daily one. The monthly, quarterly, yearly and whole-range returns therefore come from the monthly files, compounded into quarters, years or the whole range, and the daily and weekly returns from the daily files.
 
-The formula for the return of a period and the cumulative return is as follows:
+The formulas for a factor return, the return of a period and the cumulative return are as follows:
+
+$$
+\text{Factor Return} = \text{Return of Long Side} - \text{Return of Short Side}
+$$
 
 $$
 \text{Period Return} = \prod_{i=1}^{N} (1 + \text{Return}_{i}) - 1
@@ -754,7 +758,7 @@ $$
 \text{Cumulative Return} = \prod_{j=1}^{M} (1 + \text{Period Return}_{j})
 $$
 
-Where N is the number of monthly returns in the quarter, year or whole range (or of daily returns in the week) and M the number of periods so far.
+Where each side of a factor is a portfolio, or an average of portfolios, that Ken French forms, the short side of the market factor being the one-month Treasury bill, N is the number of monthly returns in the quarter, year or whole range (or of daily returns in the week) and M the number of periods so far.
 
 A positive factor return means the stocks with much of the characteristic did better than those with little of it over that period, and a negative one that the premium ran the other way. A single month or year says little about whether a premium exists, so compare long periods and regions, and note that the returns are before trading costs.
 
@@ -1623,7 +1627,7 @@ Where the Portfolio Return is the daily returns within each period compounded, s
 
 A higher Treynor Ratio means more excess return per unit of market risk. Because it divides by the market risk only, it suits a holding within a larger, diversified portfolio. Compare it with the benchmark's own Treynor Ratio, its return above the risk free rate, as the benchmark has a Beta of 1. The main trap is a Beta close to zero or below it, which makes the ratio very large or turns its sign around, so it no longer ranks investments.
 
-The Modified Treynor Ratio of Bacon (2008) divides by the systematic risk instead, Beta times the volatility of the benchmark, which expresses the excess return per unit of market-driven volatility like a Sharpe ratio.
+The Modified Treynor Ratio of Bacon (2008) is the return above the risk-free rate per unit of systematic risk, Beta times the volatility of the benchmark, which expresses the excess return per unit of market-driven volatility like a Sharpe ratio.
 
 The formula for the Modified Treynor Ratio is as follows:
 
@@ -1631,9 +1635,9 @@ $$
 \text{Modified Treynor Ratio} = \frac{\text{Portfolio Return} - \text{Risk Free Rate}}{\text{Portfolio Beta} \cdot \text{Benchmark Volatility}}
 $$
 
-Where the benchmark volatility is the standard deviation of its daily returns within the period scaled to the period ($$\sqrt{252}$$ for a year), or the standard deviation of its returns over the rolling window.
+Where the Portfolio Return is the daily returns within each period compounded and the benchmark volatility is the standard deviation of its daily returns within the period scaled to the period ($$\sqrt{252}$$ for a year), or the standard deviation of its returns over the rolling window.
 
-A higher Modified Treynor Ratio means more excess return per unit of market-driven volatility. Compare it with the benchmark's own value, which is its Sharpe ratio, as the benchmark's Beta is 1. A Beta close to zero or below it distorts it as it does the Treynor Ratio.
+A higher Modified Treynor Ratio means more excess return per unit of market-driven volatility. Compare it with the benchmark's own value, which is its Sharpe ratio, as the benchmark's Beta is 1. A Beta close to zero or below it makes the ratio very large or turns its sign around.
 
 **Also known as:** Treynor's measure, reward-to-volatility ratio.
 
@@ -1721,9 +1725,7 @@ Which returns:
 ## get_sharpe_ratio
 Calculate the Sharpe ratio: the excess return an asset earns per unit of volatility, the risk-adjusted return that makes assets with different risks comparable.
 
-The Sharpe Ratio is the average excess return of an asset over the risk free rate divided by the standard deviation of that excess return: the excess return per unit of total volatility. Sharpe called it the reward-to-variability ratio. As a risk-adjusted return, it puts the return of an investment next to the risk taken to earn it, so that a calm and a volatile asset can be compared; a higher return is only worth more if it does not come with more than proportionally more risk. Sharpe (1966) first ranked mutual funds this way, with the standard deviation as the measure of risk.
-
-The standard deviation treats every return as drawn from the same normal distribution, independent of the one before. Returns can be skewed, fat-tailed and serially correlated, and a ratio estimated from a few years of data is uncertain, so the variants correct the ratio for the shape of the returns, for their serial correlation or for the uncertainty of the estimate.
+The Sharpe Ratio is the return an asset earns above the risk free rate for each unit of its volatility. It answers whether a higher return is worth the extra risk, so that a calm and a volatile asset can be compared.
 
 The formula for the Sharpe Ratio is as follows:
 
@@ -1732,6 +1734,8 @@ $$
 $$
 
 Where R is the return of the asset and $$R_{f}$$ the risk free rate over the same period, and the mean and the standard deviation run over the returns of the sample, for example the daily returns within a year. A higher Sharpe Ratio is a better risk-adjusted return; a negative one means the asset earned less than the risk free rate. The ratio of daily returns is much smaller than the annualized figures usually quoted, by about the square root of the number of returns in a year, so compare ratios on the same frequency. It penalizes upside and downside volatility alike, and it can be raised by strategies that sell tail risk, whose rare large losses barely show in the standard deviation of a short sample.
+
+Sharpe (1966) first ranked mutual funds this way and called the measure the reward-to-variability ratio. The standard deviation treats every return as drawn from the same normal distribution, independent of the one before. Returns can be skewed, fat-tailed and serially correlated, and a ratio estimated from a few years of data is uncertain, so the variants correct the ratio for the shape of the returns, for their serial correlation or for the uncertainty of the estimate.
 
 The Smart Sharpe Ratio of quantstats divides the Sharpe Ratio by an autocorrelation penalty, so that serially correlated returns no longer flatter it. When returns are positively autocorrelated, as for the smoothed prices of illiquid assets, the standard deviation of one return understates the risk of holding the asset over several periods.
 
@@ -2717,7 +2721,7 @@ Where $$\text{Drawdown}_{d}$$ is the drawdown from the running peak at every one
 
 Read the Burke Ratio as excess return per unit of drawdown risk: a higher value means the asset earned more above the risk free rate for the drawdowns it suffered. The sum grows with every day spent under water, so the ratio falls as an asset stays below its peak longer, and it is only comparable across assets measured over the same period and frequency.
 
-The Modified Burke Ratio of Bacon (2008) divides by the root mean square drawdown instead, so that it does not shrink as the number of observations grows.
+The Modified Burke Ratio of Bacon (2008) is the return above the risk-free rate divided by the root mean square of the drawdowns from the running peak, so that it does not shrink as the number of observations grows.
 
 The formula for the Modified Burke Ratio is as follows:
 
@@ -2725,9 +2729,9 @@ $$
 \text{Modified Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\frac{\sum_{d=1}^{D} \text{Drawdown}_{d}^{2}}{N}}}
 $$
 
-Where N is the number of observations the drawdowns are measured over, so the Modified Burke Ratio equals the Burke Ratio times $$\sqrt{N}$$.
+Where $$\text{Drawdown}_{d}$$ is the drawdown from the running peak at every observation on which the asset is below that peak and N is the number of observations the drawdowns are measured over, so the Modified Burke Ratio equals the Burke Ratio times $$\sqrt{N}$$.
 
-Read the Modified Burke Ratio like the Burke Ratio, on the scale of a root mean square drawdown: a higher value means more excess return per unit of typical drawdown depth, and it does not shrink with the length of the sample. Since it equals the Burke Ratio times the square root of N, the two rank assets the same way only over the same number of observations.
+A higher Modified Burke Ratio means more excess return per unit of typical drawdown depth, and it does not shrink with the length of the sample. Since it equals the Burke Ratio times the square root of N, the two rank assets the same way only over the same number of observations.
 
 **References:**
 
@@ -2934,7 +2938,7 @@ Where M Squared is the M2 Ratio. The benchmark's standard deviation is part of t
 
 Read the M2 Ratio in the units of the benchmark's return: above that return the portfolio earned more for each unit of risk, below it less, and the difference is read in the same percentage points as the returns. A portfolio more volatile than the benchmark is scaled down and a less volatile one is scaled up, so the M2 Ratio only compares portfolios measured against the same benchmark.
 
-The M2 for Sortino of Bacon (2008) matches the downside risk of the benchmark instead of its total risk.
+The M2 for Sortino of Bacon (2008) is the return the portfolio would have earned had it been leveraged or de-leveraged, via risk-free borrowing or lending, until its downside risk matched that of the benchmark.
 
 The formula for the M2 for Sortino is as follows:
 
@@ -2958,7 +2962,7 @@ $$
 \text{Geometric M Squared Excess Return} = \frac{1 + \text{M Squared}}{1 + \text{Benchmark Return}} - 1
 $$
 
-Read the M2 for Sortino against the benchmark's return, as for the M2 Ratio: above it the portfolio earned more per unit of downside risk than the benchmark did. The two can disagree when the total and the downside risk of a portfolio move apart, as the M2 Ratio scales by volatility and this one by downside deviation.
+Read the M2 for Sortino against the benchmark's return: above it the portfolio earned more per unit of downside risk than the benchmark did. The M2 Ratio and the M2 for Sortino can disagree when the total and the downside risk of a portfolio move apart, as the M2 Ratio scales by volatility and the M2 for Sortino by downside deviation.
 
 **Also known as:** M-squared, Modigliani-Modigliani measure, RAP.
 
@@ -4847,7 +4851,7 @@ Where the sums run over the N returns, by default the daily returns within each 
 
 A higher ratio means more return for the losses endured on the way, a ratio of 1 that the net return equals the sum of the losses, and a negative one that the losses outweighed the gains. Since the losses enter with their size and not squared, it penalizes many small losses as much as one large loss of the same total, which makes it read differently from the Sortino ratio and from drawdown measures such as the Calmar ratio, where one deep loss dominates. It ignores the order of the returns: the same losses spread out or in a row give the same ratio, while the drawdown an investor lives through is very different.
 
-The Omega-Sharpe Ratio of Kazemi, Schneeweis and Gupta (2004) measures the same against a minimum acceptable return (MAR), and equals the Omega Ratio minus 1: the sum of the returns above the MAR per unit of the shortfalls below it.
+The Omega-Sharpe Ratio of Kazemi, Schneeweis and Gupta (2004) is the sum of all returns in excess of a minimum acceptable return (MAR) per unit of the shortfalls below it: the net return earned above the MAR for each unit of return missed. It equals the Omega Ratio minus 1.
 
 The formula for the Omega-Sharpe Ratio is as follows:
 

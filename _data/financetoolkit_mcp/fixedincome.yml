@@ -638,3 +638,15 @@ get_bond_analytics:
     years_to_maturity: 10
     yield_to_maturity: [0.045, 0.04, 0.045, 0.045]
     yield_change: 0.01
+get_constant_maturity_swap:
+  question: What was the fair rate of constant maturity swaps on the 10-year US swap rate on 20 November 2026, for swaps of 1 to 10 years, and how large was the convexity adjustment?
+  tool: fixed_income
+  arguments:
+    start_date: "2025-11-20"
+    end_date: "2026-11-20"
+    swap_tenor: 10Y
+get_traded_swap_rates:
+  question: At which fixed rates did dollar SOFR swaps of 1 to 30 years trade on 23 December 2026, and on how many trades does each rate rest?
+  tool: fixed_income
+  arguments:
+    date: "2026-12-23"

@@ -2333,9 +2333,9 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(
     ["BYND", "RIVN"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
     start_date="2022-01-01",
     end_date="2025-12-31",
-    enforce_source="YahooFinance",
 )
 
 toolkit.models.get_cash_runway()
@@ -2343,14 +2343,14 @@ toolkit.models.get_cash_runway()
 
 Which returns:
 
-|      |                                 |        2022 |        2023 |        2024 |        2025 |
-|:-----|:--------------------------------|------------:|------------:|------------:|------------:|
-| BYND | Cash and Short Term Investments | 3.09922e+08 | 1.90505e+08 | 1.31913e+08 | 2.0389e+08  |
-| BYND | Monthly Cash Burn               | 2.6687e+07  | 8.98542e+06 | 8.23442e+06 | 1.20776e+07 |
-| BYND | Cash Runway                     |     11.6132 |     21.2016 |     16.0197 |     16.8817 |
-| RIVN | Cash and Short Term Investments | 1.1568e+10  | 9.368e+09   | 7.7e+09     | 6.082e+09   |
-| RIVN | Monthly Cash Burn               | 4.21e+08    | 4.055e+08   | 1.43e+08    | 6.49167e+07 |
-| RIVN | Cash Runway                     |     27.4774 |     23.1023 |     53.8462 |     93.6893 |
+|      |                                 |         2022 |         2023 |         2024 |         2025 |
+|:-----|:--------------------------------|-------------:|-------------:|-------------:|-------------:|
+| BYND | Cash and Short Term Investments |  3.09922e+08 |  1.90505e+08 |  1.31913e+08 |  2.0824e+08  |
+| BYND | Monthly Cash Burn               |  2.6687e+07  |  8.98542e+06 |  8.23442e+06 |  1.20776e+07 |
+| BYND | Cash Runway                     | 11.6132      | 21.2016      | 16.0197      | 17.2419      |
+| RIVN | Cash and Short Term Investments |  1.1568e+10  |  9.368e+09   |  7.7e+09     |  6.082e+09   |
+| RIVN | Monthly Cash Burn               |  4.21e+08    |  4.055e+08   |  1.43e+08    |  6.49167e+07 |
+| RIVN | Cash Runway                     | 27.4774      | 23.1023      | 53.8462      | 93.6893      |
 
 ---
 
@@ -3324,9 +3324,9 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(
     ["CRM", "DDOG", "HUBS"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
     start_date="2022-01-01",
     end_date="2025-12-31",
-    enforce_source="YahooFinance",
 )
 
 toolkit.models.get_sales_efficiency()
@@ -3334,17 +3334,17 @@ toolkit.models.get_sales_efficiency()
 
 Which returns:
 
-|      |                |   2022 |    2023 |    2024 |    2025 |
-|:-----|:---------------|-------:|--------:|--------:|--------:|
-| CRM  | Gross Margin   | 0.7334 |   0.755 |  0.7719 |         |
-| CRM  | Magic Number   |        |  0.2591 |  0.2535 |         |
-| CRM  | Payback Period |        | 61.3384 |  61.333 |         |
-| DDOG | Gross Margin   |  0.793 |  0.8074 |  0.8079 |  0.7996 |
-| DDOG | Magic Number   |        |  0.9151 |  0.9124 |  0.9819 |
-| DDOG | Payback Period |        | 16.2405 | 16.2781 | 15.2856 |
-| HUBS | Gross Margin   | 0.8221 |  0.8441 |  0.8503 |  0.8376 |
-| HUBS | Magic Number   |        |  0.4957 |   0.428 |  0.4133 |
-| HUBS | Payback Period |        | 28.6773 | 32.9746 | 34.6654 |
+|      |                |    2022 |    2023 |    2024 |    2025 |
+|:-----|:---------------|--------:|--------:|--------:|--------:|
+| CRM  | Gross Margin   |  0.7334 |  0.755  |  0.7719 |         |
+| CRM  | Magic Number   |  0.41   |  0.2591 |  0.2359 |         |
+| CRM  | Payback Period | 39.9149 | 61.3384 | 65.8923 |         |
+| DDOG | Gross Margin   |  0.793  |  0.8074 |  0.8079 |  0.7996 |
+| DDOG | Magic Number   |  2.158  |  0.9151 |  0.9124 |  0.9819 |
+| DDOG | Payback Period |  7.0122 | 16.2405 | 16.2781 | 15.2856 |
+| HUBS | Gross Margin   |  0.8221 |  0.8441 |  0.8503 |  0.8376 |
+| HUBS | Magic Number   |  0.6623 |  0.4957 |  0.428  |  0.4133 |
+| HUBS | Payback Period | 22.0394 | 28.6773 | 32.9746 | 34.6669 |
 
 ---
 
@@ -3470,6 +3470,10 @@ Following Piotroski (2000), the Return on Assets (ROA) and the Asset Turnover di
 The formula for the Piotroski Score is as follows:
 
 $$
+\text{Piotroski Score} = \text{Profitability} + \text{Leverage and Liquidity} + \text{Operating Efficiency}
+$$
+
+$$
 \text{Return on Assets Criteria} = 1 \quad \text{if } \text{ROA} > 0
 $$
 
@@ -3505,7 +3509,7 @@ $$
 \text{Asset Turnover Criteria} = 1 \quad \text{if } \text{Asset Turnover} > \text{Asset Turnover}_{t-1}
 $$
 
-Where (t-1) is the same period a year earlier and Beginning Total Assets are the total assets at the end of the previous period. Every criterion is 1 when the condition of its line holds and 0 otherwise, and the Piotroski Score is the sum of the nine criteria.
+Where (t-1) is the same period a year earlier and Beginning Total Assets are the total assets at the end of the previous period. Every criterion is 1 when the condition of its line holds and 0 otherwise. Profitability, Leverage and Liquidity (with the source of funds) and Operating Efficiency are the points of the three groups above, so the score is the sum of the nine criteria.
 
 A firm that issues shares each year scores lower on the share issuance criterion, so compare scores within a sector.
 
@@ -5671,13 +5675,7 @@ $$
 \text{WACC} = \left(\frac{\text{Market Value of Equity}}{\text{Total Market Value}}\right) \cdot \text{Cost of Equity} + \left(\frac{\text{Total Debt}}{\text{Total Market Value}}\right) \cdot \text{Cost of Debt} \cdot (1 - \text{Corporate Tax Rate})
 $$
 
-The cost of equity (Re) is the return required by the company's shareholders or equity investors, the cost of raising funds by selling equity (such as common stock). It is often estimated with methods like the Capital Asset Pricing Model (CAPM) or the Dividend Discount Model (DDM).
-
-The cost of debt (Rd) is the interest rate the company pays on its outstanding debt, the cost of raising funds through borrowing, such as issuing bonds or taking loans. It is typically based on the prevailing interest rates in the market and the company's creditworthiness.
-
-The corporate tax rate (Tc) is the percentage of a company's profits that is paid in taxes. Interest expenses on debt reduce taxable income, and the tax shield represents the tax savings resulting from these deductions.
-
-The market value of equity (E) is the total value of the company's outstanding shares of common stock, the current stock price times the number of shares outstanding. The market value of debt (D) is the total value of the company's outstanding debt obligations, such as bonds and loans, at the current market price of the debt instruments. The total market value of capital (V) is their sum ($$V = E + D$$), the total value of the company's financing through equity and debt.
+The Cost of Equity is the return shareholders require, here from the Capital Asset Pricing Model (CAPM), and the Cost of Debt the interest rate the company pays on its debt. Interest is deductible, so the debt counts after the Corporate Tax Rate. The weights are the market values of equity and debt in their sum.
 
 Most debt is not traded, so by default the book value of the debt stands in for its market value and the Cost of Debt is the Interest Expense over the Total Debt. With the value of the debt set to its market value, the debt is instead valued as Damodaran (2012, chapter 8) does: as one coupon bond, with the interest expense as its coupon, the book debt as its face value and the average maturity of the debt as its life (five years unless set otherwise), discounted at the pre-tax cost of debt of the company's synthetic rating. Debt taken on when rates were lower is then worth less than its book value, and the Cost of Debt is the rate the company would pay today:
 
@@ -5689,7 +5687,7 @@ $$
 \text{Cost of Debt} = k_{d} = \text{Risk Free Rate} + \text{Default Spread of the synthetic rating}
 $$
 
-A higher WACC means investors require more to fund the company, so its future cash flows are worth less today. It is read as the hurdle rate for new investments and the discount rate for the free cash flow to the firm: compare it with the Return on Invested Capital, as a return above the WACC creates value and a return below it destroys value (Damodaran, 2012). Analysts usually build it from forward-looking inputs: a long-term government bond yield, an equity risk premium, a beta measured over several years and the yield on the company's debt. Small changes matter: in a DCF with 2.5% perpetual growth, moving the WACC from 8% to 9% lowers the terminal value by about 15%, so test a range.
+A higher WACC means future cash flows are worth less today. It is the hurdle rate for new investments: a Return on Invested Capital above it creates value and one below it destroys value (Damodaran, 2012). Small changes matter: in a DCF with 2.5% perpetual growth, moving it from 8% to 9% lowers the terminal value by about 15%, so test a range.
 
 **Also known as:** WACC, blended cost of capital, discount rate.
 
@@ -7206,9 +7204,11 @@ every fourth quarter back from the latest one, so the years do not overlap.
 - The fit needs at least four years with a dividend change and earnings, and gives a stable
 estimate only with ten or more, so a `start_date` well before today is needed. A company
 that pays no dividend gives a speed of zero and no target payout.
+- There is no Target Payout Ratio when the speed of adjustment is zero or less or the earnings
+coefficient negative, since the ratio of the two would not be a payout the company aims for.
 - A dividend that grows by a steady amount each year, whatever the earnings do, ends up in the
-Intercept with a speed of adjustment near zero, and then the Target Payout Ratio ($$\frac{b}{c}$$) has
-no meaning, as for JNJ and KO below; a low R Squared says the model does not describe the
+Intercept with a speed of adjustment near zero and no Target Payout Ratio, as for JNJ and KO
+below; a low R Squared says the model does not describe the
 company's dividend policy.
 
 **As an example:**
@@ -7230,8 +7230,8 @@ Which returns:
 
 |     |   Intercept |   Earnings Coefficient |   Speed of Adjustment |   Target Payout Ratio |   R Squared |   Observations |
 |:----|------------:|-----------------------:|----------------------:|----------------------:|------------:|---------------:|
-| JNJ | 4.99995e+08 |                -0.0008 |                0.007  |               -0.1091 |      0.0214 |             21 |
-| KO  | 2.2009e+08  |                 0.0044 |               -0.009  |               -0.4907 |      0.1177 |             21 |
+| JNJ | 4.99995e+08 |                -0.0008 |                0.007  |                       |      0.0214 |             21 |
+| KO  | 2.2009e+08  |                 0.0044 |               -0.009  |                       |      0.1177 |             21 |
 | PG  | 4.97458e+08 |                 0.0137 |                0.0482 |                0.2843 |      0.138  |             21 |
 
 ---
@@ -8507,9 +8507,9 @@ Which returns:
 ## get_gordon_growth_model
 The Gordon Growth Model shows the intrinsic value of a stock from its expected future dividends.
 
-The intrinsic value of a stock in a dividend discount model is the present value of the cash the stock pays its owners. Compared with the market price, an intrinsic value above the price may indicate that the stock is undervalued.
+The Gordon Growth Model values a share whose dividend grows at a constant rate forever: next year's dividend divided by the required rate of return minus that growth rate. A value above the market price may indicate that the share is undervalued.
 
-The Gordon Growth Model, the dividend discount model with constant growth, values a share by its dividends alone. It is named after Gordon (1959), who used it to study how dividends and earnings drive share prices. When the dividends grow at a constant rate forever, the infinite sum of discounted dividends has a closed form: next year's dividend divided by the required rate of return minus the growth rate. The value reacts strongly to both rates when they lie close together, so the model suits mature companies whose payouts grow steadily, and is best used together with other valuation methods.
+It is named after Gordon (1959), who used it to study how dividends and earnings drive share prices. The value reacts strongly to both rates when they lie close together, so the model suits mature companies whose payouts grow steadily, and is best used together with other valuation methods.
 
 The formula for the Gordon Growth Model discounts next year's dividend, this year's Dividends Per Share grown once at the Growth Rate, at the Rate of Return (the return investors require) minus the Growth Rate (the rate at which the dividends grow forever):
 
@@ -8871,7 +8871,7 @@ Which returns:
 
 |      |       KO |     PEP |
 |:-----|---------:|--------:|
-| 2021 | 116.3    | 386.963 |
+| 2021 | 116.299  | 386.963 |
 | 2022 |  72.1123 | 207.075 |
 | 2023 |  63.4256 | 197.859 |
 | 2024 | 111.802  | 373.575 |

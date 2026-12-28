@@ -672,3 +672,17 @@ get_lyapunov_exponent--eckmann:
   sort: null
   levels: [0]
   subtitle: The spectrum of exponents, from the largest; a positive largest exponent is chaotic
+
+get_trading_cost:
+  chart: bar
+  columns: [Cost, Timing Risk]
+  format: percent
+  title: Trading Cost and Timing Risk
+  subtitle: As a share of the order value
+
+get_execution_schedule:
+  chart: line
+  format: percent
+  xname: Trading day
+  title: Execution Schedule
+  subtitle: Part of the order left at the end of each day

@@ -1,0 +1,1 @@
+{"charts":{"get_trading_cost":{"title":"Trading Cost and Timing Risk","type":"bar","x":["SNAP","ETSY","LYFT"],"series":[{"name":"Cost","data":[0.0007,0.0012,0.001]},{"name":"Timing Risk","data":[0.0167,0.018,0.0184]}],"format":"percent","subtitle":"As a share of the order value"}}}

@@ -721,3 +721,12 @@ get_american_option--bjerksund-stensland-1993--variant:
     expiration_time_range: 91
     show_columns: 2026-01-30,2026-03-01,2026-03-31
     method: bjerksund_stensland_1993
+get_autocallable_note:
+  question: What was the fair coupon at the end of 2025 of a three-year autocallable note on Tesla and on Coca-Cola, with a protection barrier at 60% and a coupon barrier at 70% of the starting price, and how likely was a loss?
+  tool: options
+  arguments:
+    tickers: TSLA,KO
+    start_date: "2024-01-01"
+    end_date: "2025-12-31"
+    protection_barrier: 0.6
+    coupon_barrier: 0.7

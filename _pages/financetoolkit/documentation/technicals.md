@@ -469,7 +469,7 @@ Which returns:
 ## get_advancers_decliners
 Calculate the advance/decline signal: whether each ticker closed higher (1) or lower (-1) than the period before, the building block of the market breadth measures.
 
-Advancers and decliners are the stocks that closed higher and lower than the period before. Counted across a market, they show how many stocks take part in a move; applied to a single ticker they become a directional signal, which feeds the McClellan Oscillator.
+Advancers and decliners count the stocks that closed higher and lower than the period before, and their ratio, the number of advancers for each decliner, shows how many stocks take part in a move. Counted across a market this measures breadth; applied to a single ticker they become a directional signal, which feeds the McClellan Oscillator.
 
 The formula for the advance/decline signal is as follows:
 
@@ -1148,6 +1148,8 @@ Which returns:
 
 ## get_volume_index
 Calculate the Negative or the Positive Volume Index (NVI or PVI), which separates the trades of informed investors from those of the crowd.
+
+The Negative and Positive Volume Index are two running indices of the price: the first moves only on periods when the volume falls, the second only when it rises.
 
 The Negative Volume Index (NVI) is a running index of the price that only moves on periods when the volume falls. It rests on the premise that informed investors, the smart money, trade on quiet days while the crowd trades on busy ones, so the price changes on days of lower volume show what informed investors do. Paul Dysart first tracked the market on days of falling volume, and Norman Fosback developed the index into its common form, which compounds the price change of each quiet period onto the index and keeps the index unchanged on all other periods.
 
@@ -2620,7 +2622,19 @@ $$
 \text{Bin Edge}_{k} = \text{Min}(\text{Close}) + \frac{k \cdot (\text{Max}(\text{Close}) - \text{Min}(\text{Close}))}{\text{Bins}}
 $$
 
-Where the closes are split into B bins between the lowest and highest close, with edges $$\text{Bin Edge}_{k}$$ for k from 0 to B. Per bin, the Up Volume sums the volume of the periods whose close lies in the bin and rose (Close > Close(t-1)), the Down Volume that of the periods whose close lies in the bin and fell (Close < Close(t-1)), and the Total Volume that of all periods whose close lies in the bin. Here Bins is the `bins`.
+$$
+\text{Price Bin}_{t} = \max\left(1, \left\lceil \frac{\text{Bins} \cdot (\text{Close}_{t} - \text{Min}(\text{Close}))}{\text{Max}(\text{Close}) - \text{Min}(\text{Close})}\right\rceil\right)
+$$
+
+$$
+\text{Total Volume}_{k} = \sum_{t=1}^{n} \text{Volume}_{t} \cdot I_{t,k}
+$$
+
+$$
+I_{t,k} = 1 \quad \text{if } \text{Price Bin}_{t} = k
+$$
+
+Where the closes are split into B bins between the lowest and highest close, with edges $$\text{Bin Edge}_{k}$$ for k from 0 to B. Per bin, the Up Volume sums the volume of the periods whose close lies in the bin and rose (Close > Close(t-1)), the Down Volume that of the periods whose close lies in the bin and fell (Close < Close(t-1)), and the Total Volume that of all periods whose close lies in the bin. $$\text{Price Bin}_{t}$$ is the bin of the close of period t, so a close on an inner edge belongs to the lower bin and the lowest close to the first one, $$I_{t,k}$$ is 0 for the other bins and Bins is the `bins`.
 
 Bins with a lot of volume are prices at which many positions were opened, which tend to act as support or resistance when price returns to them; the bin with the most volume is the point of control. More up than down volume in a bin suggests the positions opened there were mostly purchases.
 
@@ -2968,7 +2982,7 @@ Which returns:
 ## get_hilbert_dominant_cycle_period
 Calculate the Hilbert Transform Dominant Cycle Period (`HT_DCPERIOD`): the length, in periods, of the main cycle in the prices.
 
-The dominant cycle period is the length, in periods, of the cycle that dominates the price, measured with Ehlers' homodyne discriminator. The smoothed and detrended price is split by the Hilbert transform into an in-phase and a quadrature component, the two sides of an analytic signal whose angle advances 360 degrees per cycle. Multiplying the signal with that of the period before gives the change of the angle per period, and 360 degrees divided by that change is the period of the cycle. A short period means the price swings quickly, a long one that it moves in slow waves or trends.
+The dominant cycle period is the length, in periods, of the cycle that dominates the price, measured with Ehlers' homodyne discriminator. The smoothed and detrended price is split by the Hilbert transform into an in-phase and a quadrature component, the two sides of an analytic signal whose angle advances 360 degrees per cycle. Multiplying the signal with that of the period before gives the change of the angle per period, and 360 degrees divided by that change is the period of the cycle.
 
 The formula for the Hilbert Transform Dominant Cycle Period is as follows:
 
@@ -3647,7 +3661,7 @@ Which returns:
 ## get_mesa_adaptive_moving_average
 Calculate the MESA Adaptive Moving Average (MAMA) and the Following Adaptive Moving Average (FAMA): averages that adapt to the speed of the prices' cycle, so they follow fast moves and stay flat in a range.
 
-MAMA is an exponential moving average whose smoothing factor follows the rate at which the phase of the price cycle changes, measured with the Hilbert transform. When the phase jumps, as at the start of a move, the smoothing factor is the fast limit and MAMA follows the price closely; when the phase advances slowly, the factor falls towards the slow limit and MAMA flattens. FAMA applies half the smoothing factor to MAMA, so that it follows MAMA, and Ehlers reads the crossings of the two lines as changes of direction.
+MAMA is an exponential moving average whose smoothing factor falls as the phase of the price cycle, measured with the Hilbert transform, changes faster. FAMA applies half the smoothing factor to MAMA, so that it follows MAMA, and Ehlers reads the crossings of the two lines as changes of direction.
 
 The formula for the MESA Adaptive Moving Average is as follows:
 
@@ -3765,7 +3779,7 @@ Which returns:
 ## get_swiss_army_knife_filter
 Calculate Ehlers' Swiss Army Knife filter, decycler or roofing filter: filters that remove the trend (high-pass), the noise (low-pass, decycler) or both (band-pass, roofing filter) from the prices.
 
-A filter in the sense of digital signal processing separates the movements of the price by their length: a high-pass filter keeps the short cycles and removes the trend, a low-pass filter keeps the trend and removes the short cycles (the noise), and a band-pass filter keeps only the cycles around one length. John Ehlers' Swiss Army Knife indicator (2006) writes them all as one second-order recursive filter, a weighted sum of the latest prices and the filter's own last two values, whose coefficients select its response; his decycler and roofing filter (2013) combine such filters. Each takes a cutoff period n: the cycle length that separates what the filter keeps from what it removes. Unlike a moving average, these filters remove what they are designed to remove with little lag, which is why Ehlers builds his cycle indicators on them.
+John Ehlers' Swiss Army Knife indicator (2006) is one recursive filter of the price that can act as a band-pass, high-pass, low-pass and other filters, depending on its coefficients. A filter in the sense of digital signal processing separates the movements of the price by their length: a high-pass filter keeps the short cycles and removes the trend, a low-pass filter keeps the trend and removes the short cycles (the noise), and a band-pass filter keeps only the cycles around one length. The Swiss Army Knife writes them all as one second-order recursive filter, a weighted sum of the latest prices and the filter's own last two values; his decycler and roofing filter (2013) combine such filters. Each takes a cutoff period n: the cycle length that separates what the filter keeps from what it removes. Unlike a moving average, these filters remove what they are designed to remove with little lag, which is why Ehlers builds his cycle indicators on them.
 
 The Band-Pass Filter keeps only the cycles around a centre period n and removes both the trend and the shorter cycles, so it shows how strongly that cycle is present and where it turns.
 
@@ -4230,7 +4244,7 @@ Which returns:
 ## get_center_of_gravity_oscillator
 Calculate Ehlers' Center of Gravity (CG) Oscillator: the weighted position of the prices within a window, which marks the turning points of the cycle with little lag.
 
-The Center of Gravity Oscillator of Ehlers (2002) is the balance point of the prices in the window, with the latest price at position 1, turned negative. When prices rise, the weight shifts to the latest prices and the balance point moves towards them, so the oscillator rises with the price, smoothed and with almost no lag. The trigger is the previous value, and a crossing of the two marks a turn. Ehlers sets the window to half the dominant cycle.
+The Center of Gravity Oscillator of Ehlers (2002) is the balance point of the prices in the window, with the latest price at position 1, turned negative. When prices rise, the weight shifts to the latest prices and the balance point moves towards them, so the oscillator rises with the price, smoothed and with almost no lag.
 
 The formula for the Center of Gravity Oscillator is as follows:
 
@@ -8716,7 +8730,7 @@ Which returns:
 ## get_vertical_horizontal_filter
 Calculate the Vertical Horizontal Filter (VHF): the range of a window as a share of the path travelled, which shows whether prices trend or move sideways.
 
-The Vertical Horizontal Filter of Adam White (1991) tells a trending market from a congested one by dividing the range of the closes over the window (the vertical move) by the sum of the absolute changes from period to period (the path, horizontal in a range). A high or rising VHF says the price moves in one direction, which suits trend-following indicators; a low or falling VHF says it moves back and forth, which suits oscillators.
+The Vertical Horizontal Filter of Adam White (1991) tells a trending market from a congested one by dividing the range of the closes over the window (the vertical move) by the sum of the absolute changes from period to period (the path, horizontal in a range).
 
 The formula for the Vertical Horizontal Filter is as follows:
 
@@ -11310,7 +11324,7 @@ Which returns:
 ## get_trend_detection_index
 Calculate M.H. Pee's Trend Detection Index (TDI) and its Direction Indicator: how strongly the momentum keeps one sign over a window, which shows whether the prices trend and in which direction.
 
-The Trend Detection Index of M.H. Pee (2001) tells a trending market from a consolidating one. It compares the net momentum over the window with how much the momentum moved over a longer window: when the momentum keeps one sign, its sum outweighs the absolute momentum of the earlier periods and the TDI is positive (a trend); when it changes sign, the sum cancels out and the TDI is negative (a consolidation). The Direction Indicator, the sum of the momentum, says which way the trend goes.
+The Trend Detection Index (TDI) of M.H. Pee (2001) is a momentum indicator that tells a trending market from a consolidating one. It compares the net momentum over the window with how much the momentum moved over a longer window: when the momentum keeps one sign, its sum outweighs the absolute momentum of the earlier periods and the TDI is positive (a trend); when it changes sign, the sum cancels out and the TDI is negative (a consolidation). The Direction Indicator, the sum of the momentum, says which way the trend goes.
 
 The formula for the Trend Detection Index is as follows:
 
@@ -12887,7 +12901,7 @@ Which returns:
 ## get_price_transform
 Calculate a Price Transform: the average, median, typical or weighted close price of each period.
 
-A price transform condenses the open, high, low and close of a period into one price. The close alone says where a period ended, not where it traded; averaging it with the high and low, or the open, gives a price that reflects the whole range of the period. Indicators that should reflect the whole bar rather than only the close are built on these prices, and a moving average or oscillator of one of them reacts less to a close at the edge of the range than one of the close.
+A price transform is one price that stands for a whole period, by default the Typical Price, the average of its high, low and close. The close alone says where a period ended, not where it traded; averaging it with the high and low, or the open, gives a price that reflects the whole range of the period. Indicators that should reflect the whole bar rather than only the close are built on these prices, and a moving average or oscillator of one of them reacts less to a close at the edge of the range than one of the close.
 
 The Typical Price is the average of the high, low and close of a period. Donald Lambert (1980) built the Commodity Channel Index on it, and the Money Flow Index and the volume weighted average price use it too.
 
@@ -14810,7 +14824,7 @@ Which returns:
 ## get_td_sequential
 Count Tom DeMark's TD Sequential for every ticker: the TD Setup of nine closes in a row beyond the close four bars earlier, and the TD Countdown to 13 that follows it.
 
-The TD Sequential is Tom DeMark's count of where a trend exhausts itself. It has two phases: a setup of nine closes in a row beyond the close four bars earlier, and a countdown to 13 that follows it. A completed buy setup (nine lower closes) and above all a completed buy countdown (13) point to a low, a completed sell setup and countdown to a high.
+The TD Sequential is Tom DeMark's count of where a trend exhausts itself. It has two phases: a setup of nine closes in a row beyond the close four bars earlier, and a countdown to 13 that follows it.
 
 The rules are DeMark's:
 
@@ -14819,7 +14833,7 @@ The rules are DeMark's:
 - TD Buy Countdown: starts on the bar that completes a buy setup and counts every bar, not necessarily in a row, that closes at or below the low two bars earlier, up to 13. The 13th bar also needs a low at or below the close of the eighth countdown bar, else the countdown waits at 12. The TD Sell Countdown counts closes at or above the high two bars earlier, its 13th bar a high at or above the close of the eighth.
 - Cancellation: a buy countdown ends when a sell setup completes (which starts the sell countdown) or when a close rises above the TDST level of its setup, the highest true high (the high, or the previous close when higher) of its nine bars; a sell countdown ends on a completed buy setup or a close below the lowest true low of its setup.
 
-A completed count is a possible turn, not a certain one: DeMark reads a completed buy countdown as a low and a completed sell countdown as a high. The cancellation rules decide whether a count still stands when the other side completes, so check them before reading a completed count as a turn.
+A completed count is a possible turn, not a certain one: DeMark reads a completed buy setup (nine lower closes), and above all a completed buy countdown (13), as a low, and a completed sell setup and countdown as a high. The cancellation rules decide whether a count still stands when the other side completes, so check them before reading a completed count as a turn.
 
 **Also known as:** TD Sequential, DeMark Sequential, TD Setup, TD Countdown, TDST, TD9, TD13.
 
@@ -16316,7 +16330,7 @@ Which returns:
 ## get_supertrend
 Calculate the Supertrend, the Profit Maximizer or the ATR Trailing Stop: a trailing stop that shows the direction of the trend and flips when it is crossed.
 
-The Supertrend, the ATR Trailing Stop and the Profit Maximizer are volatility trailing stops: they follow the price at a distance of a multiple of the Average True Range, so that they sit further away when the market swings more. The distance is measured from the median price for the Supertrend, from the close for the ATR Trailing Stop and from a moving average for the Profit Maximizer.
+Supertrend is a volatility trailing stop: a line that follows the price at a multiple of the Average True Range and changes sides when the trend turns. The ATR Trailing Stop and the Profit Maximizer are built the same way, each sitting further away when the market swings more. The distance is measured from the median price for Supertrend, from the close for the ATR Trailing Stop and from a moving average for the Profit Maximizer.
 
 The Supertrend is a trailing stop that also marks the direction of the trend: a single line that sits below the price in an uptrend and above it in a downtrend, and flips to the other side when the close crosses it. It is built from two bands a multiple of the Average True Range above and below the median price, which are ratcheted from period to period: each band can only move in the direction that tightens around the price, so the active band never gives back ground while the trend lasts. That makes the Supertrend both a trend filter and a stop-loss level that widens with volatility.
 
@@ -17713,7 +17727,7 @@ Which returns:
 ## get_market_thermometer
 Calculate Elder's Market Thermometer: how far each period's range pushes outside that of the previous period, which shows how hot or quiet the market is.
 
-The Market Thermometer of Alexander Elder measures how far each period's range pushes outside the previous one: the larger of the rise of the high above the previous high and the fall of the low below the previous low, or 0 for an inside period. Elder compares it with its Exponential Moving Average: a temperature far above the average (Elder uses three times) marks a burst of volatility in which to take profits, and several periods below the average a quiet market that often precedes an explosive move.
+The Market Thermometer of Alexander Elder measures how far each period's range pushes outside the previous one: the larger of the rise of the high above the previous high and the fall of the low below the previous low, or 0 for an inside period.
 
 The formula for the Market Thermometer is as follows:
 
