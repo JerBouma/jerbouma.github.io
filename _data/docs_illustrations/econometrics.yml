@@ -2103,19 +2103,24 @@ variance-decomposition:
     "\\sum_{m=1}^{k} \\sum_{n=0}^{h - 1} \\Theta_{n,i,m}^{2}": o
 dcc-garch:
   lead: >-
-    Take two stocks whose correlation changes over time and jumps in a stressed market. The model picks
-    the path that makes the actual returns most likely. On day 40, with a correlation of 0.5 and both
-    stocks up one standard deviation, that day adds to the likelihood:
+    Take two stocks with a correlation of 0.33 on day 26. That day both fall far more than usual, and such a joint
+    shock pulls the correlation up. The rest comes from the day before and from the long run, which slowly draws
+    it back. Scaled to a correlation, the result below is the 0.48 of day 27:
   draw: true
-  alt: The correlation between two stocks over 60 days, which jumps around day 30 and slowly falls back.
-  formula: 5
+  alt: >-
+    The correlation between two stocks over 60 days, which jumps from 0.33 to 0.48 after day 26 and slowly falls
+    back.
+  formula: 3
   chart: >-
-    Over 2018 to 2025 the daily correlation of Apple and Microsoft reaches 0.84 at its highest, and that
-    of Apple and Exxon peaks at 0.67:
-  numbers: "-0.5 \\cdot \\left(\\ln\\left([a:0.75]\\right) + [o:1.33]\\right) = -0.52"
+    Over 2018 to 2025 the daily correlation of Apple and Microsoft reaches 0.84 at its highest, and that of Apple
+    and Exxon peaks at 0.67:
+  numbers: "(1 - [g:0.05] - [y:0.9]) \\cdot [o:0.4] + [g:0.05] \\cdot [a:5.1] + [y:0.9] \\cdot [v:0.33] = 0.57"
   color:
-    "\\text{Det}(R_{t})": a
-    z'_{t} \cdot R_{t}^{-1} \cdot z_{t}: o
+    a: g
+    b: "y"
+    "\\bar{Q}": o
+    z_{t-1} \cdot z'_{t-1}: a
+    Q_{t-1}: v
 optimal-trading-rule:
   lead: >-
     Take a price that lies 10 away from its average, where 90% of the gap is left after each day. How

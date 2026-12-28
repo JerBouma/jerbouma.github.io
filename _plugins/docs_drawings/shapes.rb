@@ -319,18 +319,19 @@ module DocsIllustrations
       t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold)
     end
 
-    # columns above and below zero. tones is one tone or one for each value, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
-    def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11))
+    # columns above and below zero. tones is one tone or one for each value, nil leaves a gap, under is the tone of the labels, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
+    def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11), under: nil)
       tones = [tones] * values.size if tones.is_a?(Symbol)
-      lo, hi = [0, *values, *levels.map(&:first)].minmax
+      lo, hi = [0, *values.compact, *levels.map(&:first)].minmax
       room = 20
-      top = (title ? 26 : 4) + (hi.positive? || values.any?(&:zero?) ? room : 6)
+      top = (title ? 26 : 4) + (hi.positive? || values.compact.any?(&:zero?) ? room : 6)
       u = high / (hi - lo).to_f
       y = ->(v) { top + (hi - v) * u }
       slot = w / values.size.to_f
       bottom = y.(lo) + (lo.negative? ? room : 0)
       lab(0, 14, title, :t, :start) if title
       values.each_with_index do |v, i|
+        next if v.nil?
         x, h = i * slot + slot * 0.1, v.abs * u
         bar(x, v.positive? ? y.(v) : y.(0), slot * 0.8, h, TONES[tones[i]]) unless v.zero?
         label = "#{num(v)}#{unit}"
@@ -340,7 +341,7 @@ module DocsIllustrations
         at = v.negative? ? y.(v) - 7 : y.(v) + size + 4 if inside
         t(x + slot * 0.4, at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if show && width_of(label, size) < slot * 1.05
         l = labels && labels[i] or next
-        t((i + 0.5) * slot, bottom + 18, l, ink(tones[i]), :mid, :bold => labels.size < 8)
+        t((i + 0.5) * slot, bottom + 18, l, ink(under || tones[i]), :mid, :bold => labels.size < 8)
       end
       line(0, y.(0), w, y.(0), "l")
       levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash"); lab(at == :start ? 0 : w, y.(v) + (v.negative? ? 17 : -6), l, tone, at || :end) if l }

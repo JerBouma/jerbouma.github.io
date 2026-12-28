@@ -276,17 +276,21 @@ factor-correlations:
   formula: 0
 factor-returns:
   lead: >-
-    Take the value factor, which buys cheap stocks and sells expensive ones. It earns 4% in the first
-    year, loses 3% in the second and earns 6% in the third. One euro grows to:
+    Take the value factor, which buys cheap stocks and sells expensive ones. What the whole market does drops out,
+    as it moves both sides, so the difference between them is left. In the second year the expensive stocks did
+    better, and the factor lost money. In the first year it earned:
   draw: true
-  alt: A line from 1 that steps up, down and up again over three years.
+  alt: 'Columns for cheap stocks, expensive stocks and their difference in three years: 4%, -3% and 6%.'
   formula: 1
   chart: >-
-    The market factor fell most in March 2025, by 6.4%, and rose most in May, by 6.2%, while the size
-    factor was negative in every month shown:
-  numbers: "(1 + [a:0.04]) \\cdot (1 + [a:(-0.03)]) \\cdot (1 + [a:0.06]) = 1.07"
+    The market factor fell most in March 2025, by 6.4%, and rose most in May, by 6.2%, while the size factor was
+    negative in every month shown:
+  numbers: "[a:9\\%] - [o:5\\%] = [v:4\\%]"
   color:
-    Period Return: a
+    Factor Return: v
+    Return of Long Side: a
+    Return of Short Side: o
+  own: "\\text{Factor Return} = \\text{Return of Long Side} - \\text{Return of Short Side}"
 fama-and-french-portfolios:
   lead: >-
     Take all stocks and sort them by size and by how cheap they are. The two cheap portfolios earn 12%
@@ -406,20 +410,18 @@ style-analysis:
     while Berkshire's mix was 88% large value and 12% cash:
 beta-implied-return:
   lead: >-
-    Take a day on which the market falls 4% and a stock with a Beta of 1.8 falls 9%. The Beta explains
-    part of that fall:
+    Take a day on which the market falls 4% and a stock with a Beta of 1.8 falls 9%. The other 1.8 points are the
+    stock's own. The part that the market explains is:
   draw: true
-  alt: >-
-    Four falls below zero: the market 4%, the part the Beta explains 7.2%, the rest 1.8% and the stock
-    9%.
-  formula: 1
-  numbers: "[o:-9\\%] - ([a:-7.2\\%]) = -1.8\\%"
+  alt: 'Four falls below zero: the market 4%, the part the Beta explains 7.2%, the rest 1.8% and the stock 9%.'
+  formula: 0
+  numbers: "[v:1.8] \\cdot ([o:-4\\%]) = -7.2\\%"
   chart: >-
-    On the day in the chart, Nvidia's implied return was -8.3% and its residual -1.0%, while AMD's residual
-    of -2.8% was the most negative of the four:
+    On the day in the chart, Nvidia's implied return was -8.3% and its residual -1.0%, while AMD's residual of -2.8%
+    was the most negative of the four:
   color:
-    Actual Return: o
-    Implied Return: a
+    Beta: v
+    Benchmark Return: o
 bull-and-bear-beta:
   lead: >-
     Take ten days on which the fund and the market both moved. The two straight lines show the fund's
@@ -1779,20 +1781,19 @@ return-concentration:
     N: o
 factor-analysis:
   lead: >-
-    Take a portfolio that buys stocks with a high score on a measure of performance and sells those with
-    a low one. After the part of the market is removed it earns 0.5% a month, the dashed line. For a whole
-    year:
+    Take six stocks, ranked by a measure of performance, such as the Sharpe Ratio, and again by what they returned
+    afterwards. Every dot is a stock. When the score says something about returns, the dots lie close to the dashed
+    line. Here only neighbours changed places. With real stocks the correlation is mostly close to zero:
   draw: true
-  alt: A line that rises to 6.2% over twelve months.
-  formula: 4
+  alt: Six dots for six stocks, close to a rising line, with their rank by score and by later return.
+  formula: 0
   chart: >-
-    The information coefficient was 0.02 over one month, with an interval that includes zero, and 0.11
-    over twelve months:
-  numbers: "(1 + [a:0.5\\%])^{[o:12]/[v:1]} - 1 = 6.2\\%"
+    The information coefficient was 0.02 over one month, with an interval that includes zero, and 0.11 over twelve
+    months:
+  numbers: "\\text{Spearman}\\left([a:1, 2, 3, 4, 5, 6],\\; [o:2, 1, 3, 5, 4, 6]\\right) = 0.89"
   color:
-    "\\alpha": a
-    P: o
-    h: v
+    f_{i,t}: a
+    R_{i,t}: o
 probability-of-backtest-overfitting-pbo:
   lead: >-
     Take many strategies that are tested on the same history. The history is split in two in ten ways,

@@ -2205,20 +2205,18 @@ price-delay:
   formula: 2
 factor-analysis:
   lead: >-
-    Take five stocks and a measure of risk, such as volatility. The portfolio buys the calm ones and sells
-    the volatile ones, with larger weights at the ends. If the measure says something about returns, this
-    portfolio earns money whatever the market does:
+    Take six stocks, ranked by a measure of risk, such as volatility, and again by what they returned afterwards.
+    Every dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here
+    only neighbours changed places. With real stocks the correlation is mostly close to zero:
   draw: true
-  alt: Five stocks with a bar for their weight, from 0.4 down to -0.3.
+  alt: Six dots for six stocks, close to a rising line, with their rank by score and by later return.
   chart: >-
-    Volatility's one-month rank correlation is 0.10, the highest of the four metrics, while Amihud's -0.03
-    is the lowest:
-  formula: 2
-  numbers: >-
-    [a:0.4] \cdot [o:3\%] + [a:0.1] \cdot [o:1\%] + [a:0] \cdot [o:0\%] + [a:(-0.2)] \cdot [o:(-1\%)]
-    + [a:(-0.3)] \cdot [o:(-2\%)] = 2.1\%
+    Volatility's one-month rank correlation is 0.10, the highest of the four metrics, while Amihud's -0.03 is the
+    lowest:
+  formula: 0
+  numbers: "\\text{Spearman}\\left([a:1, 2, 3, 4, 5, 6],\\; [o:2, 1, 3, 5, 4, 6]\\right) = 0.89"
   color:
-    w_{i,t}: a
+    f_{i,t}: a
     R_{i,t}: o
 volatility:
   lead: >-

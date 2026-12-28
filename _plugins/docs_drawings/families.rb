@@ -393,5 +393,13 @@ module DocsIllustrations
                  ticks: [[0, "Year 1"], [12, "Year 2"], [24, "Year 3"]]),
             [["Trend in that month: 100", "Trend: 100"], :a], [["Season: 4", "Season: 4"], :o], *notes)
     end
+
+    # six stocks ranked by a score and by what they returned afterwards
+    def rank_by_rank
+      given(plot(["Rank of six stocks by their return afterwards, for each rank by score", "Rank by return and by score"], [0.4, 6.6], [0.3, 6.7],
+                 [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a]],
+                 ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]]),
+            [["Rank by score: 1 to 6", "By score: 1 to 6"], :a], [["Rank by return: 2, 1, 3, 5, 4, 6", "By return: 2, 1, 3, 5, 4, 6"], :o])
+    end
   end
 end

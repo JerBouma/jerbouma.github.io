@@ -395,16 +395,7 @@ module DocsIllustrations
 
   # nervous bars and a calm line
   DRAWINGS["economics/national-activity-index"] = lambda do |d|
-    v = [0.1, -0.5, 0.4, -0.2, -0.7, 0.2, 0.5, -0.1, 0.3, 0.6, 0.3]
-    mid, u, slot = d.s(128, 116), d.s(130, 116), (d.w - d.s(190, 0)) / 11.0
-    v.each_with_index { |a, i| h = a.abs * u; d.rect(i * slot + slot * 0.18, a.positive? ? mid - h : mid, slot * 0.64, h, i > 7 ? "u-a" : "off", 3); d.t((i + 0.5) * slot, mid - 8, a.to_s, "t", :mid) if i > 7 }
-    avg = (2..10).map { |i| [(i + 0.5) * slot, mid - (v[i - 2] + v[i - 1] + v[i]) / 3.0 * u] }
-    d.curve(avg, "p-o", :width => 4)
-    d.circle(*avg.last, 7, "o-t")
-    d.big? ? d.t(11 * slot + 10, avg.last[1] + 5, "Average of three|months: 0.4", "o-t") : d.t(d.w, 14, "Average of three months: 0.4", "o-t", :end)
-    d.line(0, mid, 11 * slot, mid, "s-m")
-    d.t(d.s(11 * slot + 10, 0), d.s(mid + 5, mid + u * 0.7 + 20), ["0: growth at trend", "The line is growth at trend"], "m", :start, :bold => false)
-    mid + u * 0.7 + d.s(6, 28)
+    d.signed(["Weight times indicator, added up for each of the four groups", "Weight times indicator, by group"], [0.30, 0.15, -0.10, -0.05, 0.30], %i[a a a a m], labels: [d.s("Production", "Output"), d.s("Employment", "Jobs"), d.s("Consumption", "Spending"), d.s("Sales", "Sales"), d.s("Index", "Index")])
   end
 
   # what could be made and what is made

@@ -1120,8 +1120,9 @@ module DocsMetricPages
       opening = top.first.to_s.start_with?("$$") ? opening.sub(/:\z/, ".") : [opening, top.shift].compact.join("\n\n")
     end
     maths = top.each_index.select { |i| top[i].start_with?("$$") }
-    chosen = (maths.empty? ? [] : Array(ill["formula"] || -1)).map { |i| maths[i] or raise "docs_illustrations: #{page_key} has no formula #{i}" }
-    formulas = chosen.map { |i| top[i] }
+    chosen = (maths.empty? || ill["own"] ? [] : Array(ill["formula"] || -1)).map { |i| maths[i] or raise "docs_illustrations: #{page_key} has no formula #{i}" }
+    # an entry can bring the formula of the idea itself when the docstring only has the steps around it
+    formulas = ill["own"] ? ["$$\n#{ill['own'].strip}\n$$"] : chosen.map { |i| top[i] }
     steps = chosen.empty? ? [] : formula_steps(maths.select { |i| i < chosen.max }.map { |i| top[i] } - formulas, formulas)
     rest = top + symbols + reading
     others = (rest.select { |b| b.start_with?("$$") } - formulas).uniq

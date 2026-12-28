@@ -334,7 +334,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/factor-analysis"] = lambda do |d|
-    d.given(d.signed(["Weight of five stocks, from low to high volatility", "Weight of five stocks"],[0.4, 0.1, 0.0, -0.2, -0.3],:a,:labels=>[d.s("Stock A", "A"),d.s("Stock B", "B"),d.s("Stock C", "C"),d.s("Stock D", "D"),d.s("Stock E", "E")]), [["Returns: 3%, 1%, 0%, -1%, -2%", "Returns: 3, 1, 0, -1, -2%"],:o])
+    d.rank_by_rank
   end
 
   DRAWINGS["risk/fong-holden-trzcinka-spread"] = lambda do |d|

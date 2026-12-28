@@ -411,21 +411,23 @@ archer-on-balance-volume-aobv:
   formula: 5
 volume-profile:
   lead: >-
-    Take a stock that closed between 100 and 110. The range is cut into five bands, and each bar shows
-    how much of the volume was traded in it. Most changed hands between 104 and 106. That band starts
-    at the second edge:
+    Take a stock that closed between 100 and 110. The range is cut into five bands, and the volume of each day goes
+    to the band in which it closed. Three days closed between 104 and 106, which makes that the band with the most
+    trading:
   draw: true
-  alt: Five bars with the volume traded in each price band between 100 and 110.
+  alt: >-
+    Five bars with the volume traded in each price band between 100 and 110. The one from 104 to 106 is the longest.
   chart: >-
-    Most of the volume sits in one price range, where up closes had 1.54 billion and down closes 1.26
-    billion, more than in any other range:
-  numbers: "[a:100] + \\frac{[v:2] \\cdot ([o:110] - [a:100])}{[g:5]} = 104"
+    Most of the volume sits in one price range, where up closes had 1.54 billion and down closes 1.26 billion, more
+    than in any other range:
+  numbers: "[a:10] + [a:15] + [a:9] = 34"
   color:
-    "\\text{Min}(\\text{Close})": a
-    "\\text{Max}(\\text{Close})": o
-    k: v
-    Bins: g
+    "\\text{Volume}_{t}": a
+    "\\text{Bin Edge}_{k}": o
+    "\\text{Bin Edge}_{k+1}": v
   formula: 0
+  own: >-
+    \text{Total Volume}_{k} = \sum_{\text{Bin Edge}_{k} \leq \text{Close}_{t} < \text{Bin Edge}_{k+1}} \text{Volume}_{t}
 money-flow-index:
   lead: >-
     Take the price times the volume of eight days. On days up the money flow adds to 1,800 and on days
@@ -1836,19 +1838,20 @@ seasonality:
     weakest at -2.52%:
 calendar-effects:
   lead: >-
-    Take the daily returns of an index and mark the days around the turn of the month. On all other days
-    it earned 0.03% on average and on the marked ones 0.04% more. The regression gives both numbers at
-    once, and also says whether the difference could be chance:
+    Take the daily returns of an index and mark the days around the turn of the month with a 1. On all other days
+    it earned 0.03% on average and on the marked ones 0.04% more. The regression gives both numbers at once, and
+    also says whether the difference could be chance. The average marked day:
   draw: true
   alt: Average return of ordinary days, 0.03%, and of the marked days, 0.07%.
-  formula: 4
+  formula: 2
   chart: >-
-    Apple's average daily return was 0.11% on the turn-of-the-month days and 0.12% on the other days,
-    a gap of -0.01%:
-  numbers: "[a:0.03\\%] + [o:0.04\\%] = 0.07\\%"
+    Apple's average daily return was 0.11% on the turn-of-the-month days and 0.12% on the other days, a gap of -0.01%:
+  numbers: "[a:0.03\\%] + [o:0.04\\%] \\cdot [v:1] + [g:0] = 0.07\\%"
   color:
     a: a
     b: o
+    D_{t}: v
+    e_{t}: g
 indicator-summary:
   lead: >-
     Take all earlier values of an indicator and count how many were at or below the value of today. That
@@ -1863,22 +1866,19 @@ indicator-summary:
     N_{t}: o
 factor-analysis:
   lead: >-
-    Take five stocks with a score, for example for momentum. A portfolio buys those above the average
-    and sells those below it, in proportion to the distance. All weights together are 1 in size. How that
-    portfolio does shows whether the score predicts returns. The weight of the first stock:
+    Take six stocks, ranked by an indicator, such as momentum, and again by what they returned afterwards. Every
+    dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here only
+    neighbours changed places. With real stocks the correlation is mostly close to zero:
   draw: true
-  alt: Five stocks with the distance of their score to the average of 8.
-  formula: 1
+  alt: Six dots for six stocks, close to a rising line, with their rank by score and by later return.
+  formula: 0
   chart: >-
-    The information coefficient is highest for the Rate of Change over 12 months ahead, at 0.12, and lowest
-    for the Distance from Average over one month, at 0.04:
-  numbers: >-
-    \frac{[a:12] - [o:8]}{\lvert [v:12] - [o:8]\rvert + \lvert [v:9] - [o:8]\rvert + \lvert [v:8] - [o:8]\rvert
-    + \lvert [v:6] - [o:8]\rvert + \lvert [v:5] - [o:8]\rvert} = 0.4
+    The information coefficient is highest for the Rate of Change over 12 months ahead, at 0.12, and lowest for
+    the Distance from Average over one month, at 0.04:
+  numbers: "\\text{Spearman}\\left([a:1, 2, 3, 4, 5, 6],\\; [o:2, 1, 3, 5, 4, 6]\\right) = 0.89"
   color:
     f_{i,t}: a
-    f_{j,t}: v
-    "\\operatorname{mean}\\left(f_{t}\\right)": o
+    R_{i,t}: o
 heikin-ashi-candles:
   lead: >-
     Take the candles of 18 days, with the ordinary close as the dashed line. Each new candle starts halfway

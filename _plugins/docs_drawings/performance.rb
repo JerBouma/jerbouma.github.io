@@ -65,7 +65,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/beta-implied-return"] = lambda do |d|
-    d.signed(nil, [-4, -9, -7.2, -1.8], [:n, :o, :a, :m], :labels => [["The market", "Market"], ["The stock", "Stock"], ["1.8 times the market", "By Beta"], ["Its own fall", "Its own"]], :unit => "%", :size => d.s(18, 14))
+    d.given(d.signed(nil, [-4, -7.2, -1.8, -9], %i[o m n n], labels: [["The market", "Market"], ["1.8 times the market", "By Beta"], ["Its own fall", "Its own"], ["The stock", "Stock"]].map { |l| d.s(*l) }, unit: "%", size: d.s(18, 14)), [["Beta: 1.8", "Beta: 1.8"], :v])
   end
 
   DRAWINGS["performance/bull-and-bear-beta"] = lambda do |d|
@@ -321,7 +321,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/factor-analysis"] = lambda do |d|
-    d.given(d.plot(["Return of the factor that the market does not explain (%)", "Return beyond the market (%)"],[-0.3, 12.6],[-0.6, 7.4],[[:line,[[0,0],[1,0.7],[2,0.9],[3,1.8],[4,1.7],[5,2.6],[6,3.5],[7,3.2],[8,4.1],[9,4.8],[10,4.7],[11,5.6],[12,6.17]],:m],[:line,[[0,0],[1,0.5],[2,1.002],[3,1.508],[4,2.015],[5,2.525],[6,3.038],[7,3.553],[8,4.071],[9,4.591],[10,5.114],[11,5.64],[12,6.168]],:a,true],[:dot,12,6.17,:m,["6.2%", "6.2%"],:upleft]],:ticks=>[[0,["Start", "Start"]],[6,["Month 6", "6"]],[12,["Month 12", "12"]]]), [["Alpha: 0.5%", "Alpha: 0.5%"],:a], [["Months in a year: 12", "In a year: 12"],:o], [["Months held: 1", "Months held: 1"],:v])
+    d.rank_by_rank
   end
 
   DRAWINGS["performance/factor-asset-correlations"] = lambda do |d|
@@ -333,7 +333,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/factor-returns"] = lambda do |d|
-    d.plot(["Growth of 1 euro in the value factor", "1 euro in the value factor"],[-0.25, 3.35],[0.97, 1.09],[[:line,[[0,1],[1,1.04],[2,1.009],[3,1.069]],:m],[:dot,1,1.04,:a,["+4%", "+4%"],:up],[:dot,2,1.0088,:a,["-3%", "-3%"],:down],[:dot,3,1.06933,:a,["+6%", "+6%"],:up]],:ticks=>[[0,["Start", "Start"]],[1,["Year 1", "1"]],[2,["Year 2", "2"]],[3,["Year 3", "3"]]])
+    d.given(d.signed(["Return of cheap and of expensive stocks in three years (%)", "Cheap and expensive stocks (%)"], [9, 5, 4, nil, 2, 5, -3, nil, 14, 8, 6], %i[a o v n] * 3,
+                 labels: ["", "Year 1", "", "", "", "Year 2", "", "", "", "Year 3", ""], under: :m),
+            [["Cheap stocks", "Cheap"], :a], [["Expensive stocks", "Expensive"], :o], [["The value factor, their difference", "The factor"], :v])
   end
 
   DRAWINGS["performance/fama-and-french-portfolios"] = lambda do |d|

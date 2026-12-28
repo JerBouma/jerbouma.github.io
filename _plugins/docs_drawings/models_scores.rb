@@ -9,7 +9,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/piotroski-score"] = lambda do |d|
-    d.given(d.signed(["Tests that are passed, 1, or failed, 0", "Tests: passed is 1, failed is 0"],[1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0],[:n,:n,:n,:n,:n,:n,:n,:n,:m],:labels=>[d.s("Return", "1"),d.s("Cash", "2"),d.s("Return up", "3"),d.s("Accruals", "4"),d.s("Leverage", "5"),d.s("Current", "6"),d.s("Shares", "7"),d.s("Margin", "8"),d.s("Turnover", "9")]), [["Asset turnover: 0.9", "Turnover: 0.9"],:a], [["A year ago: 0.8", "A year ago: 0.8"],:o])
+    d.given(d.signed(["Tests that are passed, 1, or failed, 0", "Tests: passed is 1, failed is 0"], [1, 1, 1, 0, 1, 1, 1, 0, 1], %i[a a a a o o o v v],
+                     labels: [d.s("Return", "1"), d.s("Cash", "2"), d.s("Return up", "3"), d.s("Accruals", "4"), d.s("Leverage", "5"), d.s("Current", "6"), d.s("Shares", "7"), d.s("Margin", "8"), d.s("Turnover", "9")]),
+            [["Profitability: 3", "Profitability: 3"], :a], [["Leverage and liquidity: 3", "Leverage: 3"], :o], [["Operating efficiency: 1", "Efficiency: 1"], :v])
   end
 
   DRAWINGS["models/beneish-m-score"] = lambda do |d|
@@ -149,7 +151,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/lintner-dividend-model"] = lambda do |d|
-    d.given(d.signed(["Dividend by year, after profits rise from 20 to 28", "Dividend by year"],[10.0, 12.0, 13.0, 13.5, 13.75, 13.88],[:n,:n,:n,:n,:n,:n],:labels=>[d.s("Before", "Before"),d.s("Year 1", "1"),"2","3","4","5"],:levels=>[[14,:m,nil]]), [["Target of 14, the dashed line", "Target: 14"],:m], [["b, for the profit: 0.25", "b: 0.25"],:a], [["c, for the old dividend: 0.5", "c: 0.5"],:o])
+    d.given(d.signed(["Dividend by year, after profits rise from 20 to 28", "Dividend by year"], [10.0, 12.0, 13.0, 13.5, 13.75, 13.88], %i[v n n n n n], labels: [d.s("Before", "Before"), d.s("Year 1", "1"), "2", "3", "4", "5"], levels: [[14, :m, nil]]),
+            [["Target of 14, the dashed line", "Target: 14"], :m], [["Profit: 28", "Profit: 28"], :g], [["b: 0.25", "b: 0.25"], :a], [["c: 0.5", "c: 0.5"], :o], [["Constant: 0", "Constant: 0"], :y], [["Chance: 0", "Chance: 0"], :e])
   end
 
   # the multiple that is explained and the one that is paid
