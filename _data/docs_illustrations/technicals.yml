@@ -666,14 +666,14 @@ stochastic-rsi:
   formula: 1
 moving-average-convergence-divergence-macd:
   lead: >-
-    Take the MACD line, the gap between a fast and a slow average of the price, and the signal line, an
-    average of that gap. When the MACD line crosses the signal line, the momentum turns. The bars show
-    the distance between the two. On the last day it is:
+    Take the MACD line, the gap between a fast and a slow average of the price, and the signal line, an average
+    of that gap. When the MACD line crosses the signal line, the momentum turns. The bars show the distance between
+    the two. On the last day it is:
   draw: true
   alt: The MACD line and its signal line, with the gap between them as bars.
   chart: >-
-    The MACD line of Microsoft peaked at 18.5 in May 2025 and fell to -10.1 in November 2025, ending the
-    year at -1.8:
+    The MACD line of Microsoft peaked at 18.5 in May 2025 and fell to -10.1 in November 2025, ending the year at
+    -1.8:
   numbers: "[a:3.57] - [o:2.74] = 0.83"
   color:
     MACD Line: a
@@ -681,14 +681,13 @@ moving-average-convergence-divergence-macd:
   formula: -1
 percentage-price-oscillator:
   lead: >-
-    Take the gap between a 12-day and a 26-day average of a price, as a percentage of the slow one. Because
-    it is a percentage, a stock of $60 can be compared with one of $600. The histogram is the distance
-    to the signal line, and its sign says whether the momentum grows or fades:
+    Take the gap between a 12-day and a 26-day average of a price, as a percentage of the slow one. Because it is
+    a percentage, a stock of $60 can be compared with one of $600. The histogram is the distance to the signal line,
+    and its sign says whether the momentum grows or fades:
   draw: true
-  alt: The percentage gap between two averages, shaded, with its signal line.
-  chart: >-
-    The Percentage Price Oscillator of Microsoft peaked at 0.04 in May 2025 and bottomed at -0.02 in April
-    2025:
+  alt: The oscillator and its signal line, with the gap between them as bars.
+  chart: 'The Percentage Price Oscillator of Microsoft peaked at 0.04 in May 2025 and bottomed at -0.02 in April
+    2025:'
   numbers: "[a:0.8] - [o:1.27] = -0.47"
   color:
     PPO Signal Line: o
@@ -696,15 +695,14 @@ percentage-price-oscillator:
   formula: -1
 relative-strength-index-rsi:
   lead: >-
-    Take the price changes of eight days. The rises add up to 7 and the falls to 4, so the rises are 1.75
-    times as large. The index turns that ratio into a number between 0 and 100. Above 70 a stock is often
-    called overbought and below 30 oversold:
+    Take the price changes of eight days. The rises add up to 7 and the falls to 4, so the rises are 1.75 times
+    as large. The index turns that ratio into a number between 0 and 100. Above 70 a stock is often called overbought
+    and below 30 oversold:
   draw: true
   alt: Eight daily changes, in which the rises add up to 1.75 times the falls.
   numbers: 100 - \frac{100}{1 + [a:1.75]} = 63.6
   chart: >-
-    The RSI of Bitcoin peaked at 89.3 in January 2021 and fell to 19.0 in August 2023, its lowest point
-    of the period:
+    The RSI of Bitcoin peaked at 89.3 in January 2021 and fell to 19.0 in August 2023, its lowest point of the period:
   color:
     RS: a
   formula: -1
@@ -724,14 +722,14 @@ connorsrsi:
   formula: -1
 laguerre-rsi:
   lead: >-
-    Take a price that runs through four filters, each slower than the one before. In a rise the fast ones
-    stand above the slow ones. The steps from a faster to a lower, slower filter count as strength, and
-    steps the other way as weakness. With 7 against 1 the price is strong:
+    Take a price that runs through four filters, each slower than the one before, and stands at 110, 107, 108 and
+    104 in them. In a rise the fast ones stand above the slow ones. A faster filter above a slower one counts as
+    strength, the other way round as weakness. With 7 against 1 the price is strong:
   draw: true
-  alt: Four filters of the price, from fast to slow, at 110, 107, 108 and 104.
+  alt: Three bars for the distances between the four filters, 3 up, 1 down and 4 up.
   chart: >-
-    The Laguerre RSI of Bitcoin fell to 0 in January 2021 and reached 100 in November 2025, and it ended
-    2025 at 36.1:
+    The Laguerre RSI of Bitcoin fell to 0 in January 2021 and reached 100 in November 2025, and it ended 2025 at
+    36.1:
   numbers: "\\frac{100 \\cdot [a:7]}{[a:7] + [o:1]} = 87.5"
   color:
     CU: a
@@ -739,14 +737,12 @@ laguerre-rsi:
   formula: 6
 dynamic-momentum-index:
   lead: >-
-    Take the daily changes of a stock that has become more volatile. An ordinary relative strength index
-    always looks back 14 days. This one shortens its window when the price moves more, here to five days,
-    so it reacts faster when it matters:
+    Take the daily changes of a stock that has become more volatile. An ordinary relative strength index always
+    looks back 14 days. This one shortens its window when the price moves more, here to five days, so it reacts
+    faster when it matters:
   draw: true
   alt: Daily changes of which only the last five count, 6 up and 3 down.
-  chart: >-
-    The Dynamic Momentum Index of Bitcoin hit 100 in April 2025 and 0 in June 2022, and it ended 2025
-    at 54.3:
+  chart: 'The Dynamic Momentum Index of Bitcoin hit 100 in April 2025 and 0 in June 2022, and it ended 2025 at 54.3:'
   numbers: "\\frac{100 \\cdot [a:6]}{[a:6] + [o:3]} = 66.7"
   color:
     "\\text{Sum}(\\text{Gain}, P)": a
@@ -754,23 +750,22 @@ dynamic-momentum-index:
   formula: 4
 intraday-momentum-index:
   lead: >-
-    Take six days. The body of each candle runs from the open to the close, blue when the price rose during
-    the day and orange when it fell. The index gives the part of the rises in all movement within the
-    day. What happens overnight does not count:
+    Take six days, each with its change from the open to the close, blue when the price rose during the day and
+    orange when it fell. The index gives the part of the rises in all movement within the day. What happens overnight
+    does not count:
   draw: true
-  alt: Six candles, three that close higher than they open and three that close lower.
+  alt: Changes within six days, three up that add up to 4 and three down that add up to 6.
   numbers: "\\frac{100 \\cdot [a:4]}{[a:4] + [o:6]} = 40"
-  chart: 'The Intraday Momentum Index of Bitcoin reached 99.5 in January 2023 and fell to 6.7 in August
-    2023:'
+  chart: 'The Intraday Momentum Index of Bitcoin reached 99.5 in January 2023 and fell to 6.7 in August 2023:'
   color:
     "\\text{Sum}(\\text{Intraday Gain}, n)": a
     "\\text{Sum}(\\text{Intraday Loss}, n)": o
   formula: 2
 relative-momentum-index:
   lead: >-
-    Take the change of a price over five days, measured again each day. An ordinary relative strength
-    index looks at changes from one day to the next. Five days give a smoother picture. The average rise
-    is 1.5 times the average fall, which on a scale of 0 to 100 is:
+    Take the change of a price over five days, measured again each day. An ordinary relative strength index looks
+    at changes from one day to the next. Five days give a smoother picture. The average rise is 1.5 times the average
+    fall, which on a scale of 0 to 100 is:
   draw: true
   alt: Price changes over five days as bars, with an average rise 1.5 times the average fall.
   chart: 'The Relative Momentum Index of Bitcoin reached 98.9 in January 2021 and fell to 5.6 in May 2022:'
@@ -834,8 +829,8 @@ accelerator-oscillator:
   formula: -1
 rate-of-change-roc:
   lead: >-
-    Take a stock at 50 today that stood at 53 ten days ago. The rate of change is simply the return over
-    that period. As a percentage it can be compared between stocks and across time:
+    Take a stock at 50 today that stood at 53 ten days ago. The rate of change is simply the return over that period.
+    As a percentage it can be compared between stocks and across time:
   draw: true
   alt: A price that was 53 ten days ago and is 50 today.
   numbers: "\\frac{[a:50]}{[o:53]} - 1 = -0.06"
@@ -846,15 +841,13 @@ rate-of-change-roc:
   formula: -1
 momentum:
   lead: >-
-    Take a price, and each day the close of ten days before. The bars show the difference. They shrink
-    while the price still rises, which is a first sign that the trend loses strength, and then drop below
-    zero. Today:
+    Take the same stock, at 50 today and at 53 ten days ago. Momentum is the plain difference, in the currency of
+    the price. That makes it easy to read for one stock, but a stock of 500 makes larger moves than one of 5, so
+    it can't be compared between them:
   draw: true
-  alt: Daily momentum as bars that turn from above to below zero.
+  alt: A price that was 53 ten days ago and is 50 today, 3 lower.
   numbers: "[a:50] - [o:53] = -3"
-  chart: >-
-    The momentum of gold reached 445.8 in April 2025 and fell to -345.4 in November 2025, ending 2025
-    at -46.2:
+  chart: 'The momentum of gold reached 445.8 in April 2025 and fell to -345.4 in November 2025, ending 2025 at -46.2:'
   color:
     "\\text{Close}_{t-n}": o
     Close: a
@@ -953,17 +946,16 @@ relative-strength:
     lowest, with 80 as the cut-off for leaders:
 midpoint-price:
   lead: >-
-    Take the daily ranges of a stock over 15 days. Only the highest and the lowest price in the window
-    count, whatever happens in between. The midpoint lies halfway, so it moves in steps when a new high
-    or low appears or an old one drops out:
+    Take the same 20 days with their daily ranges. This version takes the highest high and the lowest low instead
+    of the closes, so it also counts prices that did not last until the end of the day. It moves in steps, when
+    a new high or low appears or an old one drops out:
   draw: true
-  alt: Daily ranges between 54 and 63, with a line at 58.5 halfway.
+  alt: Daily ranges over 20 days, with lines at the highest high, the lowest low and halfway.
   color:
     "\\text{Max}(\\text{High}, n)": a
     "\\text{Min}(\\text{Low}, n)": o
-  numbers: "\\frac{[a:63] + [o:54]}{2} = 58.5"
-  chart: >-
-    The Midpoint Price of Amazon bottomed at 85.39 in January 2023 and peaked at 240.68 in November 2025:
+  numbers: "\\frac{[a:116.1] + [o:107.2]}{2} = 111.65"
+  chart: 'The Midpoint Price of Amazon bottomed at 85.39 in January 2023 and peaked at 240.68 in November 2025:'
   formula: -1
 holt-winters-channel:
   lead: >-
@@ -1063,45 +1055,44 @@ true-range-tr:
     Low: o
 average-true-range-atr:
   lead: >-
-    Take the true range of a stock on 40 days, with much wilder days after day 23. The average follows
-    more slowly, as each day counts for one part in 14. It says how much a stock usually moves in a day,
-    and is often used to decide how far away to set a stop:
+    Take the true range of a stock on 40 days, with much wilder days after day 23. The average follows more slowly,
+    as each day counts for one part in 14. It says how much a stock usually moves in a day, and is often used to
+    decide how far away to set a stop:
   draw: true
   alt: The true range of each day as bars, with a smooth line that rises when the days get wilder.
   formula: 1
   chart: >-
-    The Average True Range of crude oil peaked at 8.11 in March 2022 and reached its lowest, 1.12, in
-    late December 2025:
+    The Average True Range of crude oil peaked at 8.11 in March 2022 and reached its lowest, 1.12, in late December
+    2025:
   numbers: "\\frac{[a:4.4] + ([o:14] - 1) \\cdot [m:3.91]}{[o:14]} = 3.94"
   color:
     TR: a
     "n": o
 normalized-average-true-range:
   lead: >-
-    Take a stock of $50 that moves $2 on a usual day, and one of $400 that moves $4. In dollars the second
-    moves more, but as a share of the price the first is four times as volatile. Dividing by the price
-    makes them comparable:
+    Take the same stock, whose average true range is 3.94 today, with a price of $98.50. In dollars a stock of $400
+    that moves $4 a day looks just as wild, but as a share of the price it moves four times less. Dividing by the
+    price makes the two comparable:
   draw: true
-  alt: 'Two stocks with their average true range on top of the price: 2 on 50 and 4 on 400.'
+  alt: The true range of each day as bars, with the average as a line that ends at 3.94.
   color:
     ATR: a
     Close: o
-  numbers: "\\frac{[a:2]}{[o:50]} = 4\\%"
+  numbers: "\\frac{[a:3.94]}{[o:98.5]} = 4\\%"
   chart: >-
-    The Normalized Average True Range of crude oil peaked at 8.4% in March 2022 and fell to 1.9% in July
-    2024, its lowest point:
+    The Normalized Average True Range of crude oil peaked at 8.4% in March 2022 and fell to 1.9% in July 2024, its
+    lowest point:
   formula: -1
 average-day-range:
   lead: >-
-    Take five days with their high and low. The range of a day is the distance between them, and the average
-    says how much the price usually moves from low to high. Jumps between the days do not count:
+    Take five days with their high and low. The range of a day is the distance between them, and the average says
+    how much the price usually moves from low to high. Jumps between the days do not count:
   draw: true
-  alt: Five daily ranges of 6, 4, 8, 5 and 7.
+  alt: Bars for five daily ranges of 6, 4, 8, 5 and 7, with a line at their average of 6.
   numbers: >-
-    \frac{([a:104] - [o:98]) + ([a:104] - [o:100]) + ([a:107] - [o:99]) + ([a:108] - [o:103]) + ([a:109]
-    - [o:102])}{[v:5]} = 6
-  chart: >-
-    The Average Day Range of crude oil peaked at 10.13 in March 2022, against 1.07 in late December 2025:
+    \frac{([a:104] - [o:98]) + ([a:104] - [o:100]) + ([a:107] - [o:99]) + ([a:108] - [o:103]) + ([a:109] - [o:102])}{[v:5]}
+    = 6
+  chart: 'The Average Day Range of crude oil peaked at 10.13 in March 2022, against 1.07 in late December 2025:'
   color:
     High: a
     Low: o
@@ -1109,100 +1100,100 @@ average-day-range:
   formula: -1
 keltner-channels:
   lead: >-
-    Take a price with a 20-day average. The channel lies two average true ranges above and below it. In
-    a strong trend the price rides along the edge of the channel, and a close outside it often marks the
-    start of one. The upper line today:
+    Take a price with a 20-day average. The channel lies two average true ranges above and below it. In a strong
+    trend the price rides along the edge of the channel, and a close outside it often marks the start of one. The
+    upper line today:
   draw: true
   alt: A price within a channel around its average.
   formula: 1
   chart: >-
-    The upper line of the Keltner Channels for the DAX fell to 12,945.5 in October 2022 and climbed to
-    24,745.2 in October 2025:
-  numbers: "[a:97.6] + [v:2] \\cdot [o:1.95] = 101.5"
+    The upper line of the Keltner Channels for the DAX fell to 12,945.5 in October 2022 and climbed to 24,745.2
+    in October 2025:
+  numbers: "[a:111.2] + [v:2] \\cdot [o:2.02] = 115.2"
   color:
     Middle Line: a
     "\\text{ATR}(a)": o
     k: v
 original-keltner-channels:
   cut:
-    - "A close above the upper line is a breakout the rule would buy, and a close below the lower line one it would sell."
+  - >-
+    A close above the upper line is a breakout the rule would buy, and a close below the lower line one it would
+    sell.
   lead: >-
-    Take the daily ranges of a stock with the 10-day average of its typical price. In this first version
-    from 1960 the channel is as wide as the average range of the last ten days, on both sides. A jump
-    between two days does not make it wider. The upper line today:
+    Take the same stock with the 10-day average of its typical price. In this first version from 1960 the channel
+    is as wide as the average range of the last ten days, on both sides. A jump between two days does not make it
+    wider. The upper line today:
   draw: true
-  alt: Daily ranges within a channel around their average.
+  alt: The same price within a channel around a shorter average.
   formula: 1
   chart: >-
-    The upper line of the original Keltner Channels for the DAX ranged from 12,862.3 in October 2022 to
-    24,731.2 in October 2025:
-  numbers: "[a:104.6] + [v:1] \\cdot [o:2.04] = 106.64"
+    The upper line of the original Keltner Channels for the DAX ranged from 12,862.3 in October 2022 to 24,731.2
+    in October 2025:
+  numbers: "[a:112.75] + [v:1] \\cdot [o:2.14] = 114.9"
   color:
     Middle Line: a
     "\\text{SMA}(\\text{High} - \\text{Low}, n)": o
     k: v
 aberration-bands:
   lead: >-
-    Take the typical price of a stock, averaged over only five days, so the middle band stays close to
-    the price. The bands lie one average true range away. A close outside them is an unusual move, since
-    the bands follow so quickly. The upper band today:
+    Take the same stock, with its typical price averaged over only five days, so the middle band stays close to
+    the price. The bands lie one average true range away. A close outside them is an unusual move, since the bands
+    follow so quickly. The upper band today:
   draw: true
   alt: A price that rarely leaves the bands around its fast average.
   formula: 1
   chart: >-
-    The upper band of the Aberration Bands for the DAX ranged from 12,364.0 in October 2022 to 24,722.9
-    in October 2025:
-  numbers: "[a:100.1] + [o:2.29] = 102.39"
+    The upper band of the Aberration Bands for the DAX ranged from 12,364.0 in October 2022 to 24,722.9 in October
+    2025:
+  numbers: "[a:114.0] + [o:1.9] = 115.9"
   color:
     Middle Band: a
     "\\text{ATR}(a)": o
 bollinger-bands:
   lead: >-
-    Take a price with its 20-day average. The bands lie two standard deviations away. In calm weeks they
-    come together, and after a large move they spread out, so what counts as far depends on how much the
-    stock has been moving. The upper band today:
+    Take a price with its 20-day average. The bands lie two standard deviations away. In calm weeks they come together,
+    and after a large move they spread out, so what counts as far depends on how much the stock has been moving.
+    The upper band today:
   draw: true
   alt: A price between bands that narrow in calm weeks and widen after a large move.
   formula: 1
-  chart: >-
-    The middle band of USD/JPY rose from 103.43 in January 2021 to 160.43 in July 2024 and ended 2025
-    at 156.17:
-  numbers: "[a:110] + [v:2] \\cdot [o:2.15] = 114.3"
+  chart: 'The middle band of USD/JPY rose from 103.43 in January 2021 to 160.43 in July 2024 and ended 2025 at 156.17:'
+  numbers: "[a:111.5] + [v:2] \\cdot [o:1.63] = 114.8"
   color:
     Middle Band: a
     "\\text{StdDev}(\\text{Close}, n)": o
     k: v
 price-bands:
   lead: >-
-    Take a price with a slow average in blue and a fast one in green. The width of the bands is not taken
-    from the price itself, but from how far the fast average usually lies from the slow one. Single wild
-    days hardly count, so the bands stay smooth:
+    Take the same stock with the same 20-day average. The width of the bands is not taken from the price itself,
+    but from how far a fast average of five days usually lies from the slow one. Single wild days hardly count,
+    so the bands are a little narrower and smoother:
   draw: true
-  alt: A price, its average and bands based on how far a fast average strays from it.
+  alt: The same price and average, with bands based on how far a fast average strays from the slow one.
   formula: 3
   chart: >-
-    The upper band of the Price Bands for USD/JPY reached 164.09 in July 2024, while its lower band bottomed
-    at 102.61 in January 2021:
-  numbers: "[a:106.8] + [v:2] \\cdot [o:2.02] = 110.84"
+    The upper band of the Price Bands for USD/JPY reached 164.09 in July 2024, while its lower band bottomed at
+    102.61 in January 2021:
+  numbers: "[a:111.5] + [v:2] \\cdot [o:1.33] = 114.2"
   color:
     Middle Band: a
     k: v
     Width: o
 moving-average-envelope:
   lead: >-
-    Take a price with its 20-day average. The envelope lies a fixed 2.5% above and below it. Unlike Bollinger
-    Bands its width does not change with the market, so in wild weeks the price leaves it often and in
+    Take the same stock with the same 20-day average. The envelope lies a fixed 2.5% above and below it. Unlike
+    Bollinger Bands its width does not change with the market, so in wild weeks the price leaves it often and in
     calm weeks hardly ever:
   draw: true
-  alt: A price with an average and two lines at a fixed 2.5% above and below it.
+  alt: The same price and average, with two lines at a fixed 2.5% above and below it.
   color:
     Middle Band: a
     p: o
-  numbers: "[a:100] \\cdot (1 + [o:0.025]) = 102.5"
+  numbers: "[a:111.5] \\cdot (1 + [o:0.025]) = 114.3"
   formula: 1
   chart: >-
-    The upper band of the moving average envelope for USD/JPY peaked at 164.44 in July 2024 and was at
-    160.08 at the end of 2025:
+    The upper band of the moving average envelope for USD/JPY peaked at 164.44 in July 2024 and was at 160.08 at
+    the end of 2025:
 donchian-channels:
   lead: >-
     Take a price with the highest and the lowest price of the twelve days before. The channel moves in
@@ -1615,15 +1606,15 @@ mesa-adaptive-moving-average-mama:
   formula: 4
 swiss-army-knife-filter:
   lead: >-
-    Take a price with a trend, waves of 20 days and daily noise. One formula with other constants can
-    keep each of these. Set as a band pass it keeps the waves of 20 days and drops the rest. It uses the
-    prices of today and two days ago and its own last two outputs:
+    Take a price with a trend, waves of 20 days and daily noise. One formula with other constants can keep each
+    of these. Set as a band pass it keeps the waves of 20 days and drops the rest. It uses the prices of today and
+    two days ago and its own last two outputs:
   draw: true
   alt: A price that rises in waves, with only the waves below it.
   chart: 'Apple''s Swiss Army Knife Filter swung between -9.44 and 7.91, both extremes in April 2025:'
   numbers: >-
-    \frac{1 - [v:0.94]}{2} \cdot ([a:106.7] - [o:106.4]) + [g:0.95] \cdot (1 + [v:0.94]) \cdot [y:1.19]
-    - [v:0.94] \cdot [e:1.67] = 0.63
+    \frac{1 - [v:0.94]}{2} \cdot ([a:105.3] - [o:104.1]) + [g:0.95] \cdot (1 + [v:0.94]) \cdot [y:(-1.06)] - [v:0.94]
+    \cdot [e:(-1.57)] = -0.44
   color:
     "\\alpha": v
     "\\beta": g
@@ -1634,16 +1625,15 @@ swiss-army-knife-filter:
   formula: 3
 high-pass-filter:
   lead: >-
-    Take a price that rises with small swings. The filter keeps what changes from day to day and slowly
-    forgets the rest, so everything that takes longer than 40 days drops out. The swings then lie around
-    zero and can be compared over the years:
+    Take the same price, which rises in waves. This filter keeps what changes from day to day and slowly forgets
+    the rest, so everything that takes longer than 40 days drops out. What is left swings around zero and can be
+    compared over the years:
   draw: true
-  alt: A rising price, with bars below for what is left without the trend.
+  alt: The same rising price, with below it what is left without the trend.
   formula: 1
   chart: 'The High-Pass Filter of Apple swung from 14.95 in June 2024 to -22.34 in April 2025:'
-  numbers: >-
-    \left(1 - \frac{[g:0.15]}{2}\right) \cdot ([o:110.3] - [v:108.6]) + (1 - [g:0.15]) \cdot [a:(-1.02)]
-    = 0.71
+  numbers: "\\left(1 - \\frac{[g:0.15]}{2}\\right) \\cdot ([o:105.3] - [v:104.8]) + (1 - [g:0.15]) \\cdot [a:0.99]
+    = 1.3"
   color:
     "\\alpha": g
     "\\text{Price}_{t-1}": v
@@ -1651,20 +1641,21 @@ high-pass-filter:
     "\\text{High Pass}_{t-1}": a
 two-pole-high-pass-filter:
   cut:
-    - "Its steeper cut keeps fewer of the longer cycles than the one-pole High-Pass Filter, so the two differ at the same cutoff period."
+  - >-
+    Its steeper cut keeps fewer of the longer cycles than the one-pole High-Pass Filter, so the two differ at the
+    same cutoff period.
   lead: >-
-    Take a filter that should keep the waves shorter than 20 days. No filter can cut exactly there. With
-    one pole, the dashed curve, a good part of the longer waves still gets through. With two poles much
-    less does. The price for that are two prices and two outputs from the past:
+    Take the same price and the same limit of 40 days. No filter can cut exactly there, and with one pole a part
+    of the trend still gets through. With two poles much less does, so the swings lie more evenly around zero. The
+    price for that are three prices and two outputs from the past:
   draw: true
-  alt: Two curves for the part of a wave that passes, of which that of two poles drops faster.
+  alt: The same rising price, with below it what is left, more evenly around zero.
   formula: 2
-  chart: >-
-    The Two-Pole High-Pass Filter of Apple peaked at 12.96 in April 2025 and bottomed at -12.13 in the
-    same month:
+  chart: 'The Two-Pole High-Pass Filter of Apple peaked at 12.96 in April 2025 and bottomed at -12.13 in the same
+    month:'
   numbers: >-
-    \left(1 - \frac{[v:0.38]}{2}\right)^2 \cdot ([a:110.3] - 2 \cdot [o:108.6] + [g:108.5]) + 2 \cdot
-    (1 - [v:0.38]) \cdot [y:(-0.24)] - (1 - [v:0.38])^2 \cdot [e:(-1.3)] = 1.25
+    \left(1 - \frac{[v:0.22]}{2}\right)^2 \cdot ([a:105.3] - 2 \cdot [o:104.8] + [g:104.1]) + 2 \cdot (1 - [v:0.22])
+    \cdot [y:1.34] - (1 - [v:0.22])^2 \cdot [e:1.15] = 1.23
   color:
     "\\alpha": v
     "\\text{Price}_{t-1}": o
@@ -1674,16 +1665,16 @@ two-pole-high-pass-filter:
     "\\text{Two Pole High Pass}_{t-2}": e
 butterworth-filter:
   lead: >-
-    Take waves of different lengths and see how much of each one passes. The filter lets slow waves through
-    and stops those shorter than about 12 days. The dashed curve is an exponential average, which still
-    lets a part of the shortest waves pass. The filter weighs three prices and two earlier outputs:
+    Take the same price. This filter does the opposite: it lets the slow waves through and stops those shorter than
+    about 12 days. The line therefore follows the trend and the waves of 20 days without the daily noise. It weighs
+    three prices and its own last two values:
   draw: true
-  alt: A curve for the part of a wave that passes, which rises steeply around 12 days.
+  alt: The same rising price, with a smooth line that follows its waves.
   formula: 2
   chart: 'The Butterworth Filter of Apple rose from 117.75 in March 2021 to 279.63 in December 2025:'
   numbers: >-
-    \frac{[v:0.54]^2}{4} \cdot ([a:106.7] + 2 \cdot [o:106.2] + [g:106.4]) + 2 \cdot (1 - [v:0.54]) \cdot
-    [y:106.9] - (1 - [v:0.54])^2 \cdot [e:107] = 106.73
+    \frac{[v:0.54]^2}{4} \cdot ([a:105.3] + 2 \cdot [o:104.8] + [g:104.1]) + 2 \cdot (1 - [v:0.54]) \cdot [y:103.3]
+    - (1 - [v:0.54])^2 \cdot [e:102.98] = 103.8
   color:
     "\\alpha": v
     "\\text{Price}_{t-1}": o
@@ -1693,17 +1684,15 @@ butterworth-filter:
     "\\text{Butterworth}_{t-2}": e
 gaussian-filter:
   lead: >-
-    Take a price that jumps from 100 to 110. The filter is an exponential average of an exponential average,
-    written in one step. It goes up in a smooth curve without overshooting, and it responds a little sooner
-    than other filters that remove as much noise. On the marked day:
+    Take the same price and the same limit of 12 days. The filter is an exponential average of an exponential average,
+    written in one step. It uses only the price of today, so it responds a little sooner than the Butterworth filter
+    and does not overshoot, but it lets a bit more noise through:
   draw: true
-  alt: A price that jumps, with a filtered line that moves up in a smooth curve.
+  alt: The same rising price, with a smooth line that follows its waves a little sooner.
   formula: 2
-  chart: 'The Gaussian Filter of Apple bottomed at 117.66 in March 2021 and reached 279.78 in December
-    2025:'
+  chart: 'The Gaussian Filter of Apple bottomed at 117.66 in March 2021 and reached 279.78 in December 2025:'
   numbers: >-
-    [v:0.54]^2 \cdot [o:110] + 2 \cdot (1 - [v:0.54]) \cdot [a:107.5] - (1 - [v:0.54])^2 \cdot [g:105.7]
-    = 108.61
+    [v:0.54]^2 \cdot [o:105.3] + 2 \cdot (1 - [v:0.54]) \cdot [a:103.79] - (1 - [v:0.54])^2 \cdot [g:103.26] = 104.3
   color:
     "\\alpha": v
     "\\text{Gaussian}_{t-1}": a
@@ -1711,32 +1700,30 @@ gaussian-filter:
     Price: o
 decycler:
   lead: >-
-    Take a price and filter out its short waves, everything faster than about 60 days. Those waves are
-    the shaded area. Subtracting them from the price leaves the trend. That hardly lags, since only the
-    fast part is taken off and nothing is averaged over the past:
+    Take the same price and filter out everything faster than about 60 days, which here includes the waves. Subtracting
+    them from the price leaves the trend. That hardly lags, since only the fast part is taken off and nothing is
+    averaged over the past:
   draw: true
-  alt: A price with a smooth line, and the area between the two shaded.
+  alt: The same rising price, with a line that follows only its trend.
   formula: 2
   chart: 'The Decycler of Apple bottomed at 118.83 in March 2021 and climbed to 275.64 in December 2025:'
-  numbers: "[a:110.3] - [o:1] = 109.3"
+  numbers: "[a:105.3] - [o:1.38] = 103.92"
   color:
     Price: a
     High Pass: o
 roofing-filter:
   lead: >-
-    Take waves of all lengths. First a high pass filter removes the long ones, everything above 48 days,
-    and then a smoother removes those below 10. What passes has the shape of a roof. An oscillator fed
-    with the result reacts to the swings and not to the trend. The second step for today:
+    Take the same price. First a high pass filter removes everything slower than 48 days, and then a smoother removes
+    what is faster than 10. The waves in between are left, without the trend and without the noise, so an oscillator
+    fed with the result reacts to the swings only. The second step for today:
   draw: true
-  alt: 'A curve in the shape of a roof: waves between 10 and 48 days pass, shorter and longer ones do
-    not.'
+  alt: The same rising price, with below it smooth waves around zero.
   formula: 4
   chart: >-
-    The Roofing Filter of Apple swung from -19.27 in April 2025 to 11.95 later that month, and ended 2025
-    at -1.98:
+    The Roofing Filter of Apple swung from -19.27 in April 2025 to 11.95 later that month, and ended 2025 at -1.98:
   numbers: >-
-    \frac{(1 - [e:1.16] + [y:0.64]^2) \cdot ([a:0.14] + [o:(-0.24)])}{2} + [e:1.16] \cdot [v:1.02] - [y:0.64]^2
-    \cdot [g:1.59] = 0.52
+    \frac{(1 - [e:1.16] + [y:0.64]^2) \cdot ([a:0.93] + [o:0.62])}{2} + [e:1.16] \cdot [v:(-0.96)] - [y:0.64]^2
+    \cdot [g:(-1.62)] = -0.26
   color:
     "\\text{High Pass}_{t-1}": o
     High Pass: a
@@ -2720,14 +2707,14 @@ variable-index-dynamic-average:
   formula: 4
 elastic-volume-weighted-moving-average:
   lead: >-
-    Take the shares traded in the last days, 100 million, of which 20 million today. The average treats
-    them as the shares that people hold: one fifth was bought at the price of today and the rest still
-    counts at the old average. On a quiet day the line hardly moves:
+    Take the shares traded in the last days, 100 million, of which 20 million today. The average treats them as
+    the shares that people hold: one fifth was bought at the price of today and the rest still counts at the old
+    average. On a quiet day the line hardly moves:
   draw: true
-  alt: A bar with the volume of the window, of which one fifth is traded today.
+  alt: A column of 80 for the volume before today and one of 20 for today.
   chart: >-
-    The Elastic Volume Weighted Moving Average of the S&P 500 rose from 3,500 in January 2021 to 6,647
-    at the end of 2025:
+    The Elastic Volume Weighted Moving Average of the S&P 500 rose from 3,500 in January 2021 to 6,647 at the end
+    of 2025:
   numbers: "\\frac{([a:100] - [v:20]) \\cdot [o:100] + [v:20] \\cdot [g:105]}{[a:100]} = 101"
   color:
     Volume Sum: a
@@ -2737,17 +2724,15 @@ elastic-volume-weighted-moving-average:
   formula: 1
 volume-adjusted-moving-average:
   lead: >-
-    Take three days. The weight of a day is its close times its volume against the average volume: 100
-    on half the usual volume, 104 on one and a half times and 102 on the usual volume. A busy day pulls
-    the average towards its close:
+    Take three days. The weight of a day is its close times its volume against the average volume: 100 on half the
+    usual volume, 104 on one and a half times and 102 on the usual volume. A busy day pulls the average towards
+    its close:
   draw: true
   alt: Three columns with the weights 50, 156 and 102.
-  chart: >-
-    The Volume Adjusted Moving Average of the S&P 500 rose from 3,587 in January 2021 to 6,798 at the
-    end of 2025:
+  chart: 'The Volume Adjusted Moving Average of the S&P 500 rose from 3,587 in January 2021 to 6,798 at the end
+    of 2025:'
   numbers: >-
-    \frac{[a:50] \cdot [o:100] + [a:156] \cdot [o:104] + [a:102] \cdot [o:102]}{[a:50] + [a:156] + [a:102]}
-    = 102.69
+    \frac{[a:50] \cdot [o:100] + [a:156] \cdot [o:104] + [a:102] \cdot [o:102]}{[a:50] + [a:156] + [a:102]} = 102.69
   color:
     "\\text{Weight}_{t-i}": a
     "\\text{Close}_{t-i}": o
@@ -2785,13 +2770,12 @@ volume-weighted-average-price-vwap:
     Volume: o
 pivot-points:
   lead: >-
-    Take a day with a high of 110, a low of 100 and a close of 108. Their average is the pivot for the
-    next day. The first resistance and support follow from it, by mirroring the low and the high. Many
-    traders watch the same levels, so the price often pauses there:
+    Take a day with a high of 110, a low of 100 and a close of 108. Their average is the pivot for the next day.
+    The first resistance and support follow from it, by mirroring the low and the high. Many traders watch the same
+    levels, so the price often pauses there:
   draw: true
-  alt: The range of yesterday, with today's price moving between a support, a pivot and a resistance.
-  chart: >-
-    The Pivot Point of EUR/USD peaked at 1.2313 in January 2021 and bottomed at 0.9611 in September 2022:
+  alt: The range of yesterday, with a support at 102, the pivot at 106 and a resistance at 112 for today.
+  chart: 'The Pivot Point of EUR/USD peaked at 1.2313 in January 2021 and bottomed at 0.9611 in September 2022:'
   formula: 2
   numbers: "\\frac{[a:110] + [o:100] + [v:108]}{3} = 106"
   color:
@@ -2800,14 +2784,12 @@ pivot-points:
     C: v
 fibonacci-pivot-points:
   lead: >-
-    Take a pivot of 106 from a day that moved between 100 and 110. The levels lie at fixed parts of that
-    range above it, 0.382, 0.618 and 1, the ratios that follow from the Fibonacci numbers. The supports
-    lie at the same distances below. For the first resistance:
+    Take the same day, which moved between 100 and 110 and has its pivot at 106. The levels lie at fixed parts of
+    that range above and below it, 0.382, 0.618 and 1, the ratios that follow from the Fibonacci numbers. For the
+    first resistance:
   draw: true
-  alt: A scale with the pivot at 106 and resistances at 109.8, 112.2 and 116.
-  chart: >-
-    The outer resistance of EUR/USD peaked at 1.2365 in January 2021 and bottomed at 0.9674 in September
-    2022:
+  alt: The range of yesterday, with the pivot at 106 and three resistances and three supports around it for today.
+  chart: 'The outer resistance of EUR/USD peaked at 1.2365 in January 2021 and bottomed at 0.9674 in September 2022:'
   formula: 1
   numbers: "[a:106] + [v:0.382] \\cdot ([o:110] - [g:100]) = 109.82"
   color:
@@ -2817,14 +2799,12 @@ fibonacci-pivot-points:
     L: g
 camarilla-pivot-points:
   lead: >-
-    Take a close of 108 on a day that moved between 100 and 110. The levels lie around the close instead
-    of the pivot, much closer together than ordinary ones. At the third, traders expect the price to turn
-    back, and past the fourth to run on. For the third resistance:
+    Take the same day, which closed at 108 and moved between 100 and 110. The levels lie around the close instead
+    of the pivot, much closer together than ordinary ones. At the third, traders expect the price to turn back,
+    and past the fourth to run on. For the third resistance:
   draw: true
-  alt: Eight levels around the close of 108, close together at first and further apart outside.
-  chart: >-
-    The outer resistance of EUR/USD peaked at 1.2339 in January 2021 and bottomed at 0.9611 in September
-    2022:
+  alt: The range of yesterday, with four levels on each side of the close of 108 for today.
+  chart: 'The outer resistance of EUR/USD peaked at 1.2339 in January 2021 and bottomed at 0.9611 in September 2022:'
   formula: 1
   numbers: "[a:108] + \\frac{([o:110] - [v:100]) \\cdot 1.1}{[g:4]} = 110.75"
   color:
@@ -2834,14 +2814,12 @@ camarilla-pivot-points:
     "\\text{Divisor}_{n}": g
 woodie-pivot-points:
   lead: >-
-    Take five days with their range. The grey dot is the ordinary pivot, in which the high, low and close
-    count equally. In the version of Woodie, the violet dot, the close counts twice, since it is the price
-    at which most people settle their day. So it lies closer to the close. On day 5:
+    Take the same day, with a high of 110, a low of 100 and a close of 108. Woodie counts the close twice, since
+    it is the price at which most people settle their day. So the pivot lies closer to the close than the ordinary
+    one of 106, and the levels around it move along:
   draw: true
-  alt: Two scales from the low to the high, with the ordinary pivot at 106 and that of Woodie at 106.5.
-  chart: >-
-    The outer resistance of EUR/USD peaked at 1.24 in January 2021 and bottomed at 0.9708 in September
-    2022:
+  alt: The range of yesterday, with a support at 103, the pivot at 106.5 and a resistance at 113 for today.
+  chart: 'The outer resistance of EUR/USD peaked at 1.24 in January 2021 and bottomed at 0.9708 in September 2022:'
   formula: 0
   numbers: "\\frac{[a:110] + [o:100] + 2 \\cdot [v:108]}{4} = 106.5"
   color:
@@ -2850,14 +2828,12 @@ woodie-pivot-points:
     C: v
 demark-pivot-points:
   lead: >-
-    Take the day in the middle, which opened at 104 and closed at 108. After a rise the high counts twice,
-    after a fall the low, and when the day ends where it began the close. A quarter of the sum is the
-    pivot, and half of it less the low the first resistance:
+    Take the same day, which opened at 104 and closed at 108. After a rise the high counts twice, after a fall the
+    low, and when the day ends where it began the close. A quarter of the sum is the pivot, 107, and half of it
+    less the low the resistance:
   draw: true
-  alt: 'Three days: one that fell, one that rose and one that closed where it opened.'
-  chart: >-
-    The Pivot Point line of EUR/USD peaked at 1.2322 in January 2021 and bottomed at 0.96 in September
-    2022:
+  alt: The range of yesterday, with a support at 104, the pivot at 107 and a resistance at 114 for today.
+  chart: 'The Pivot Point line of EUR/USD peaked at 1.2322 in January 2021 and bottomed at 0.96 in September 2022:'
   formula: 1
   numbers: 2 \cdot [a:110] + [o:100] + [v:108] = 428 \quad \text{as } [v:108] > [g:104]
   color:
@@ -2895,28 +2871,24 @@ fibonacci-retracement-levels:
     Ratio: v
 moving-average:
   lead: >-
-    Take the closing prices of five days. Each day counts equally, and the distances above and below the
-    average cancel out. Tomorrow the first day drops out and a new one comes in, so the line moves along
-    with the price:
+    Take the closing prices of five days. Each day counts equally, whatever its price. Tomorrow the first day drops
+    out and a new one comes in, so the average moves along with the price:
   draw: true
-  alt: Five closing prices with a line at their average of 102.
-  chart: >-
-    The 50-day Moving Average of the S&P 500 rose from 3,591 in January 2021 to 6,803 at the end of 2025:
-  numbers: "\\frac{[a:100] + [a:102] + [a:101] + [a:104] + [a:103]}{[o:5]} = 102"
+  alt: Five columns with the same weight.
+  chart: 'The 50-day Moving Average of the S&P 500 rose from 3,591 in January 2021 to 6,803 at the end of 2025:'
+  numbers: "\\frac{[o:100] + [o:102] + [o:101] + [o:104] + [o:106]}{[a:5]} = 102.6"
   color:
-    "\\text{Close}_{t-i}": a
-    "n": o
+    "\\text{Close}_{t-i}": o
+    "n": a
   formula: 0
 exponential-moving-average:
   lead: >-
-    Take an average in which today counts for 25%. The other 75% goes to the average of yesterday, in
-    which older days are already included. So the weight of a day shrinks by a quarter with every day
-    that passes, and no day ever drops out at once:
+    Take an average in which today counts for 25%. The other 75% goes to the average of yesterday, in which older
+    days are already included. So the weight of a day shrinks by a quarter with every day that passes, and no day
+    ever drops out at once:
   draw: true
-  alt: Twelve bars with the weight of each day, which rise towards today.
-  chart: >-
-    The Exponential Moving Average of the S&P 500 rose from 3,612 in January 2021 to 6,788 at the end
-    of 2025:
+  alt: Columns with the weight of each day, which rise to 25% for today, and one of 24% for all days before.
+  chart: 'The Exponential Moving Average of the S&P 500 rose from 3,612 in January 2021 to 6,788 at the end of 2025:'
   numbers: "[v:0.25] \\cdot [o:104] + (1 - [v:0.25]) \\cdot [a:100] = 101"
   color:
     "\\alpha": v
@@ -2925,14 +2897,12 @@ exponential-moving-average:
   formula: 1
 triangular-moving-average:
   lead: >-
-    Take nine days. First the average is taken of each five days in a row, which gives five averages,
-    and then the average of those. The days in the middle are part of all five and the outer ones of only
-    one, so the weights form a triangle:
+    Take nine days. First the average is taken of each five days in a row, which gives five averages, and then the
+    average of those. The days in the middle are part of all five and the outer ones of only one, so the weights
+    form a triangle:
   draw: true
   alt: Nine bars with weights that rise to the middle day and fall again.
-  chart: >-
-    The Triangular Moving Average of the S&P 500 rose from 3,609 in January 2021 to 6,782 at the end of
-    2025:
+  chart: 'The Triangular Moving Average of the S&P 500 rose from 3,609 in January 2021 to 6,782 at the end of 2025:'
   numbers: "\\frac{[a:101] + [a:102] + [a:103] + [a:102] + [a:104]}{[o:5]} = 102.4"
   color:
     "\\text{SMA}(\\text{Close}, n_{1})": a
@@ -2940,105 +2910,100 @@ triangular-moving-average:
   formula: 0
 weighted-moving-average:
   lead: >-
-    Take five closing prices. The oldest day counts once, the next twice and today five times. So the
-    average follows a turn in the price sooner than an ordinary one, and every day that ages loses the
-    same amount of weight:
+    Take five closing prices. The oldest day counts once, the next twice and today five times. So the average follows
+    a turn in the price sooner than an ordinary one, and every day that ages loses the same amount of weight:
   draw: true
   alt: Five columns that rise evenly from 1 to 5.
-  chart: >-
-    The Weighted Moving Average of the S&P 500 rose from 3,656 in January 2021 to 6,820 at the end of
-    2025:
+  chart: 'The Weighted Moving Average of the S&P 500 rose from 3,656 in January 2021 to 6,820 at the end of 2025:'
   numbers: >-
-    \frac{[a:1] \cdot [o:100] + [a:2] \cdot [o:102] + [a:3] \cdot [o:101] + [a:4] \cdot [o:104] + [a:5]
-    \cdot [o:106]}{[a:1] + [a:2] + [a:3] + [a:4] + [a:5]} = 103.53
+    \frac{[a:1] \cdot [o:100] + [a:2] \cdot [o:102] + [a:3] \cdot [o:101] + [a:4] \cdot [o:104] + [a:5] \cdot [o:106]}{[a:1]
+    + [a:2] + [a:3] + [a:4] + [a:5]} = 103.53
   color:
     i: a
     "\\text{Close}_{i}": o
   formula: 0
 sine-weighted-moving-average:
   lead: >-
-    Take five closing prices. Their weights follow the arch of a sine wave: the day in the middle counts
-    most, and the first and last day half as much. No single day entering or leaving the window can move
-    the average much, but it does lag the price:
+    Take five closing prices. Their weights follow the arch of a sine wave: the day in the middle counts most, and
+    the first and last day half as much. No single day entering or leaving the window can move the average much,
+    but it does lag the price:
   draw: true
-  alt: Five bars under an arch, the highest in the middle.
-  chart: >-
-    The Sine Weighted Moving Average of the S&P 500 rose from 3,606 in January 2021 to 6,788 at the end
-    of 2025:
+  alt: Five columns with the highest in the middle.
+  chart: 'The Sine Weighted Moving Average of the S&P 500 rose from 3,606 in January 2021 to 6,788 at the end of
+    2025:'
   numbers: >-
-    \frac{[a:0.5] \cdot [o:100] + [a:0.87] \cdot [o:102] + [a:1] \cdot [o:101] + [a:0.87] \cdot [o:104]
-    + [a:0.5] \cdot [o:106]}{[a:0.5] + [a:0.87] + [a:1] + [a:0.87] + [a:0.5]} = 102.47
+    \frac{[a:0.5] \cdot [o:100] + [a:0.87] \cdot [o:102] + [a:1] \cdot [o:101] + [a:0.87] \cdot [o:104] + [a:0.5]
+    \cdot [o:106]}{[a:0.5] + [a:0.87] + [a:1] + [a:0.87] + [a:0.5]} = 102.47
   color:
     w_{i}: a
     "\\text{Close}_{i}": o
   formula: 1
 fibonacci-weighted-moving-average:
   lead: >-
-    Take five closing prices and give them the Fibonacci numbers as weights: 1, 1, 2, 3 and 5, where each
-    number is the sum of the two before it. Today counts for five of the twelve blocks. With longer windows,
-    the last few days get almost all of the weight:
+    Take five closing prices and give them the Fibonacci numbers as weights: 1, 1, 2, 3 and 5, where each number
+    is the sum of the two before it. Today counts for 5 of the 12. With longer windows, the last few days get almost
+    all of the weight:
   draw: true
-  alt: Rows of 5, 3, 2, 1 and 1 blocks for five days.
+  alt: Five columns with weights of 1, 1, 2, 3 and 5.
   chart: >-
-    The Fibonacci Weighted Moving Average of the S&P 500 bottomed at 3,614 in October 2022 and peaked
-    at 6,905 in late December 2025:
+    The Fibonacci Weighted Moving Average of the S&P 500 bottomed at 3,614 in October 2022 and peaked at 6,905 in
+    late December 2025:
   numbers: >-
-    \frac{[a:1] \cdot [o:100] + [a:1] \cdot [o:102] + [a:2] \cdot [o:101] + [a:3] \cdot [o:104] + [a:5]
-    \cdot [o:106]}{[a:1] + [a:1] + [a:2] + [a:3] + [a:5]} = 103.83
+    \frac{[a:1] \cdot [o:100] + [a:1] \cdot [o:102] + [a:2] \cdot [o:101] + [a:3] \cdot [o:104] + [a:5] \cdot [o:106]}{[a:1]
+    + [a:1] + [a:2] + [a:3] + [a:5]} = 103.83
   color:
     F_{i}: a
     "\\text{Close}_{i}": o
   formula: 0
 pascal-weighted-moving-average:
   lead: >-
-    Take five closing prices and give them the fifth row of the triangle of Pascal as weights, in which
-    each number is the sum of the two above it. The middle day counts six times and the outer days once.
-    It is a very smooth average, centred on the middle of the window:
+    Take five closing prices and give them the fifth row of the triangle of Pascal as weights, in which each number
+    is the sum of the two above it. The middle day counts six times and the outer days once. It is a very smooth
+    average, centred on the middle of the window:
   draw: true
-  alt: The first five rows of the triangle of Pascal, with 1, 4, 6, 4 and 1 at the bottom.
+  alt: Five columns with weights of 1, 4, 6, 4 and 1.
   chart: >-
-    The Pascal Weighted Moving Average of the S&P 500 rose from 3,628 in January 2021 to 6,821 in early
-    December 2025:
+    The Pascal Weighted Moving Average of the S&P 500 rose from 3,628 in January 2021 to 6,821 in early December
+    2025:
   numbers: >-
-    \frac{[a:1] \cdot [o:100] + [a:4] \cdot [o:102] + [a:6] \cdot [o:101] + [a:4] \cdot [o:104] + [a:1]
-    \cdot [o:106]}{[a:1] + [a:4] + [a:6] + [a:4] + [a:1]} = 102.25
+    \frac{[a:1] \cdot [o:100] + [a:4] \cdot [o:102] + [a:6] \cdot [o:101] + [a:4] \cdot [o:104] + [a:1] \cdot [o:106]}{[a:1]
+    + [a:4] + [a:6] + [a:4] + [a:1]} = 102.25
   color:
     B_{i}: a
     "\\text{Close}_{i}": o
   formula: 0
 arnaud-legoux-moving-average:
   lead: >-
-    Take five closing prices with weights from a bell curve. Its top does not lie in the middle but towards
-    the end of the window, here on day 4. So the average is nearly as smooth as one with the top in the
-    middle, and follows the price more closely:
+    Take five closing prices with weights from a bell curve. Its top does not lie in the middle but towards the
+    end of the window, here on day 4. So the average is nearly as smooth as one with the top in the middle, and
+    follows the price more closely:
   draw: true
-  alt: Five bars under a bell curve with its top at day 4.
+  alt: Five columns in the shape of a bell with its top at day 4.
   chart: >-
-    The Arnaud Legoux Moving Average of the S&P 500 bottomed at 3,685 in October 2022 and reached 6,845
-    at the end of 2025:
+    The Arnaud Legoux Moving Average of the S&P 500 bottomed at 3,685 in October 2022 and reached 6,845 at the end
+    of 2025:
   numbers: >-
-    \frac{[a:0] \cdot [o:100] + [a:0.06] \cdot [o:102] + [a:0.49] \cdot [o:101] + [a:1] \cdot [o:104]
-    + [a:0.49] \cdot [o:106]}{[a:0] + [a:0.06] + [a:0.49] + [a:1] + [a:0.49]} = 103.7
+    \frac{[a:0] \cdot [o:100] + [a:0.06] \cdot [o:102] + [a:0.49] \cdot [o:101] + [a:1] \cdot [o:104] + [a:0.49]
+    \cdot [o:106]}{[a:0] + [a:0.06] + [a:0.49] + [a:1] + [a:0.49]} = 103.7
   color:
     w_{i}: a
     "\\text{Close}_{i}": o
   formula: 3
 volume-weighted-moving-average:
   lead: >-
-    Take four closing prices with their volume in millions of shares. A day with four times the volume
-    counts four times as much. The dashed line is the ordinary average, 102.75. The busy days were the
-    expensive ones, so weighted by volume the average is higher:
+    Take four closing prices with their volume in millions of shares, which is the weight of each day. A day with
+    four times the volume counts four times as much. The ordinary average is 102.75. The busy days were the expensive
+    ones, so weighted by volume the average is higher:
   draw: true
-  alt: Closes of four days as dots above their volume, with two averages.
-  chart: >-
-    The Volume Weighted Moving Average of the S&P 500 rose from 3,588 in January 2021 to 6,795 at the
-    end of 2025:
+  alt: Four columns with the volume of each day, 10, 10, 40 and 20.
+  chart: 'The Volume Weighted Moving Average of the S&P 500 rose from 3,588 in January 2021 to 6,795 at the end
+    of 2025:'
   numbers: >-
-    \frac{[a:101] \cdot [o:10] + [a:102] \cdot [o:10] + [a:104] \cdot [o:40] + [a:104] \cdot [o:20]}{[o:10]
-    + [o:10] + [o:40] + [o:20]} = 103.38
+    \frac{[o:101] \cdot [a:10] + [o:102] \cdot [a:10] + [o:104] \cdot [a:40] + [o:104] \cdot [a:20]}{[a:10] + [a:10]
+    + [a:40] + [a:20]} = 103.38
   color:
-    "\\text{Close}_{t-i}": a
-    "\\text{Volume}_{t-i}": o
+    "\\text{Close}_{t-i}": o
+    "\\text{Volume}_{t-i}": a
   formula: 0
 random-walk-index:
   lead: >-
@@ -3059,15 +3024,15 @@ random-walk-index:
     k: g
 price-transform:
   lead: >-
-    Take a day that moved between 100 and 110 and closed at 108. The close is only the price of the last
-    moment. The typical price also counts the extremes, so it says better where the stock was traded during
-    the day. Many indicators start from it:
+    Take a day that moved between 100 and 110 and closed at 108. The close is only the price of the last moment.
+    The typical price also counts the extremes, so it says better where the stock was traded during the day. Many
+    indicators start from it:
   draw: true
   alt: One day from 100 to 110 that closes at 108, with a line at the typical price of 106.
   numbers: "\\frac{[a:110] + [o:100] + [v:108]}{3} = 106"
   chart: >-
-    The Weighted Close Price of Nvidia, which counts the close twice, rose from 11.40 in October 2022
-    to 207.27 in October 2025:
+    The Weighted Close Price of Nvidia, which counts the close twice, rose from 11.40 in October 2022 to 207.27
+    in October 2025:
   above:
   - at: 7.3
     label: Typical price
@@ -3079,11 +3044,11 @@ price-transform:
   formula: 0
 average-price:
   lead: >-
-    Take the four prices that are recorded for each day: the open at 102, the high at 110, the low at
-    100 and the close at 108. The average gives all four the same weight, so one last trade at an odd
-    price moves it by only a quarter:
+    Take the same day, with the four prices that are recorded for it: the open at 102, the high at 110, the low
+    at 100 and the close at 108. The average gives all four the same weight, so one last trade at an odd price moves
+    it by only a quarter:
   draw: true
-  alt: A scale from 100 to 110 with the open at 102, the close at 108 and the average at 105.
+  alt: One day that opens at 102, moves between 100 and 110 and closes at 108, with a line at the average of 105.
   numbers: "\\frac{[g:102] + [a:110] + [o:100] + [v:108]}{4} = 105"
   chart: 'The Average Price of Nvidia rose from 11.41 in October 2022 to 207.50 in October 2025:'
   above:
@@ -3098,12 +3063,12 @@ average-price:
   formula: 0
 median-price:
   lead: >-
-    Take the range of twelve days. The median price is the middle of each range, whatever the open and
-    the close are. A day that ends with a sudden jump counts the same as one that ends quietly, as long
-    as the high and the low are the same. On the last day:
+    Take the same day, which moved between 100 and 110. The median price is the middle of that range, whatever the
+    open and the close are. A day that ends with a sudden jump counts the same as one that ends quietly, as long
+    as the high and the low are the same:
   draw: true
-  alt: Twelve daily ranges with a line through their middles.
-  numbers: "\\frac{[a:105.2] + [o:101.2]}{2} = 103.2"
+  alt: One day from 100 to 110, with a line at the median price of 105.
+  numbers: "\\frac{[a:110] + [o:100]}{2} = 105"
   chart: 'The Median Price of Nvidia rose from 11.40 in October 2022 to 207.99 in October 2025:'
   above:
   - at: 7
@@ -3115,11 +3080,11 @@ median-price:
   formula: 0
 weighted-close-price:
   lead: >-
-    Take a day between 100 and 110 with a close at 108. The high and the low each count for a quarter
-    and the close for half, since it is the price that people use to value what they own. The result lies
-    closer to the close than the typical price:
+    Take the same day, between 100 and 110 with a close at 108. The high and the low each count for a quarter and
+    the close for half, since it is the price that people use to value what they own. The result lies closer to
+    the close than the typical price of 106:
   draw: true
-  alt: A ring of four equal parts, two of them for the close.
+  alt: One day from 100 to 110 that closes at 108, with a line at the weighted close of 106.5.
   numbers: "\\frac{[a:110] + [o:100] + 2 \\cdot [v:108]}{4} = 106.5"
   chart: 'The Weighted Close Price of Nvidia rose from 11.40 in October 2022 to 207.27 in October 2025:'
   above:
@@ -3133,11 +3098,11 @@ weighted-close-price:
   formula: 0
 midpoint:
   lead: >-
-    Take the closing prices of 20 days. The midpoint lies halfway between the highest and the lowest close,
-    and all other days play no part. A price above it is in the upper half of its recent range:
+    Take the closing prices of 20 days. The midpoint lies halfway between the highest and the lowest close, and
+    all other days play no part. A price above it is in the upper half of its recent range:
   draw: true
-  alt: A closing price between 100 and 110 with a line at 105.
-  numbers: "\\frac{[a:110] + [o:100]}{2} = 105"
+  alt: A closing price over 20 days, with lines at its highest, its lowest and halfway.
+  numbers: "\\frac{[a:114.8] + [o:108.5]}{2} = 111.65"
   chart: 'The Midpoint of Amazon rose from 85.39 in January 2023 to 240.68 in November 2025:'
   color:
     "\\text{Max}(\\text{Close}, n)": a
