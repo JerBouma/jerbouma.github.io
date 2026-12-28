@@ -1,748 +1,1492 @@
 # See ratios.yml for how an entry works.
 
 sharpe-ratio:
-  lead: "Take two funds that both earn 6% a year more than the risk free rate. The returns of one swing by 6% a year and those of the other by 12%, so the second has half the Sharpe Ratio:"
+  lead: >-
+    Take two funds that both earn 6% a year more than the risk free rate. The returns of one swing by
+    6% a year and those of the other by 12%, so the second has half the Sharpe Ratio:
   paths:
     lines:
-      - { label: "Volatility 12%: Sharpe Ratio 0.5", label_short: "12%: Sharpe 0.5", color: o, values: [100, 108, 101, 95, 104, 113, 105, 98, 110, 119, 109, 103, 114, 122, 112] }
-      - { label: "Volatility 6%: Sharpe Ratio 1", label_short: "6%: Sharpe 1", color: a, values: [100, 103, 101, 100, 103, 107, 105, 103, 107, 111, 108, 107, 110, 114, 112] }
-  alt: "Two lines that start and end at the same value, one swinging twice as much as the other on the way."
-  numbers: '\frac{6\%}{[a:6\%]} = 1 \quad \text{and} \quad \frac{6\%}{[o:12\%]} = 0.5'
+    - label: 'Volatility 12%: Sharpe Ratio 0.5'
+      label_short: '12%: Sharpe 0.5'
+      color: o
+      values:
+      - 100
+      - 108
+      - 101
+      - 95
+      - 104
+      - 113
+      - 105
+      - 98
+      - 110
+      - 119
+      - 109
+      - 103
+      - 114
+      - 122
+      - 112
+    - label: 'Volatility 6%: Sharpe Ratio 1'
+      label_short: '6%: Sharpe 1'
+      color: a
+      values:
+      - 100
+      - 103
+      - 101
+      - 100
+      - 103
+      - 107
+      - 105
+      - 103
+      - 107
+      - 111
+      - 108
+      - 107
+      - 110
+      - 114
+      - 112
+  alt: Two lines that start and end at the same value, one swinging twice as much as the other on the
+    way.
+  numbers: "\\frac{6\\%}{[a:6\\%]} = 1 \\quad \\text{and} \\quad \\frac{6\\%}{[o:12\\%]} = 0.5"
   separate: true
-  chart: "In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500, while Bitcoin earned slightly less than the risk free rate:"
-
+  chart: >-
+    In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500,
+    while Bitcoin earned slightly less than the risk free rate:
 beta:
-  lead: "Take a day on which the market rises by 2%. A stock with a Beta of 1.5 tends to rise by 3% and one with a Beta of 0.5 by 1%, and the same holds when the market falls:"
+  lead: >-
+    Take a day on which the market rises by 2%. A stock with a Beta of 1.5 tends to rise by 3% and one
+    with a Beta of 0.5 by 1%, and the same holds when the market falls:
   rows:
-    - { title: "The market", parts: [{ size: 2, value: "2%" }] }
-    - { title: "A stock with a Beta of 1.5", parts: [{ size: 3, value: "3%", color: o }] }
-    - { title: "A stock with a Beta of 0.5", parts: [{ size: 1, value: "1%", color: o }] }
-  alt: "Three bars: the market moves 2%, a stock with a Beta of 1.5 moves 3% and one with a Beta of 0.5 moves 1%."
-  chart: "NVIDIA moved about twice as much as the market in every year from 2021 to 2025, or more, while JPMorgan stayed just below 1:"
-
-# See ratios.yml for how an entry works.
-
+  - title: The market
+    parts:
+    - size: 2
+      value: 2%
+  - title: A stock with a Beta of 1.5
+    parts:
+    - size: 3
+      value: 3%
+      color: o
+  - title: A stock with a Beta of 0.5
+    parts:
+    - size: 1
+      value: 1%
+      color: o
+  alt: >-
+    Three bars: the market moves 2%, a stock with a Beta of 1.5 moves 3% and one with a Beta of 0.5 moves
+    1%.
+  chart: >-
+    NVIDIA moved about twice as much as the market in every year from 2021 to 2025, or more, while JPMorgan
+    stayed just below 1:
 blume-adjusted-beta:
-  lead: "Take a stock with an Ordinary Least Squares Beta of 1.5. Blume's adjustment pulls the Beta about a third of the way towards 1:"
-  rows: [{"parts": [{"size": 1.5, "label": "Ordinary Beta", "value": "1.5", "color": "o"}]}, {"parts": [{"size": 1.335, "label": "Blume Adjusted Beta", "value": "1.335", "color": "a"}]}]
-  alt: "A bar of 1.5 for the Ordinary Least Squares Beta, and under it a slightly shorter bar of 1.335 for the Blume Adjusted Beta."
-  numbers: "0.67 \\cdot [o:1.5] + 0.33 = 1.335"
-  chart: "Nvidia's adjusted Beta peaked at 2.11 in 2024, while JPMorgan's stayed below 1 in every year:"
-
+  lead: >-
+    Take a stock with an Ordinary Least Squares Beta of 1.5. Blume's adjustment pulls the Beta about a
+    third of the way towards 1:
+  draw: true
+  alt: A scale of Betas on which 1.5 moves to 1.335, about a third of the way towards 1.
+  numbers: 0.67 \cdot [o:1.5] + 0.33 = 1.335
+  chart: 'Nvidia''s adjusted Beta peaked at 2.11 in 2024, while JPMorgan''s stayed below 1 in every year:'
+  color:
+    "\\text{Beta}_{\\text{OLS}}": o
 vasicek-beta:
-  lead: "Take a stock whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0. The estimate is noisy, so the Vasicek Beta gives the average most of the weight:"
-  rows: [{"parts": [{"size": 1.5, "label": "Ordinary Beta", "value": "1.5", "color": "o"}]}, {"parts": [{"size": 1.0, "label": "Average Beta", "value": "1.0", "color": "a"}]}, {"parts": [{"size": 1.125, "label": "Vasicek Beta", "value": "1.125"}]}]
-  alt: "Three bars on one scale: 1.5 for the Ordinary Least Squares Beta, 1.0 for the average Beta, and 1.125 for the Vasicek Beta between them."
-  numbers: "\\frac{0.25 \\cdot [o:1.5] + 0.75 \\cdot [a:1.0]}{0.25 + 0.75} = 1.125"
-  chart: "Nvidia's Vasicek Beta peaked at 2.63 in 2024, while JPMorgan's stayed below 1 in every year:"
-
+  lead: >-
+    Take a stock whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0.
+    The estimate is noisy, with a variance of 0.75 against 0.25 between stocks, so the Vasicek Beta gives
+    the average most of the weight:
+  draw: true
+  alt: Two blocks. The measured Beta of 1.5 has a weight of 0.25, the average Beta of 1.0 a weight of
+    0.75.
+  numbers: "\\frac{[v:0.25] \\cdot [o:1.5] + [g:0.75] \\cdot [a:1.0]}{[v:0.25] + [g:0.75]} = 1.125"
+  chart: 'Nvidia''s Vasicek Beta peaked at 2.63 in 2024, while JPMorgan''s stayed below 1 in every year:'
+  color:
+    "\\text{Beta}_{\\text{OLS}}": o
+    "\\text{Beta}_{\\text{prior}}": a
+    "\\sigma_{\\text{prior}}": v
+    SE: g
 dimson-beta:
-  lead: "Take a share that reacts to the market a day late. Its slope on the market is 0.3 on the day before, 0.6 on the same day and 0.3 on the day after, so its Dimson Beta is:"
-  rows: [{"parts": [{"size": 0.3, "label": "Day before", "label_short": "Before", "value": "0.3", "color": "a"}, {"size": 0.6, "label": "Same day", "value": "0.6", "color": "o"}, {"size": 0.3, "label": "Day after", "label_short": "After", "value": "0.3", "color": "a"}]}, {"parts": [{"size": 0.6, "label": "Same day only", "value": "0.6", "color": "g"}]}]
-  alt: "A bar of 1.2 split into 0.3 for the day before, 0.6 for the same day and 0.3 for the day after, and under it a bar of 0.6 for the same day alone."
-  numbers: "0.3 + 0.6 + 0.3 = 1.2"
-  chart: "Nvidia's Dimson Beta peaked at 2.27 in 2024, while JPMorgan's rose to 1.16 in 2025:"
-
+  lead: >-
+    Take a share that reacts to the market a day late. Its slope on the market is 0.3 on the day before,
+    0.6 on the same day and 0.3 on the day after, so its Dimson Beta is:
+  draw: true
+  alt: Steps of 0.3, 0.6 and 0.3 that add up to a Dimson Beta of 1.2.
+  numbers: 0.3 + 0.6 + 0.3 = 1.2
+  chart: 'Nvidia''s Dimson Beta peaked at 2.27 in 2024, while JPMorgan''s rose to 1.16 in 2025:'
 scholes-williams-beta:
-  lead: "Take a share whose slopes on the market are 0.3 on the day before, 0.6 on the same day and 0.3 on the day after. The market's returns have an autocorrelation of 0.1:"
-  rows: [{"parts": [{"size": 0.3, "label": "Day before", "label_short": "Before", "value": "0.3", "color": "a"}, {"size": 0.6, "label": "Same day", "value": "0.6", "color": "o"}, {"size": 0.3, "label": "Day after", "label_short": "After", "value": "0.3", "color": "a"}]}, {"parts": [{"size": 0.6, "label": "Same day only", "value": "0.6", "color": "g"}]}]
-  alt: "A bar of 1.2 split into 0.3 for the day before, 0.6 for the same day and 0.3 for the day after, and under it a bar of 0.6 for the same day alone."
-  numbers: "\\frac{0.3 + 0.6 + 0.3}{1 + 2 \\cdot 0.1} = 1"
-  chart: "Nvidia's Scholes-Williams Beta peaked at 2.30 in 2024, while JPMorgan's reached 1.24 in 2025:"
-
+  lead: >-
+    Take a share whose slopes on the market are 0.3 on the day before, 0.6 on the same day and 0.3 on
+    the day after. The market's returns have an autocorrelation of 0.1:
+  draw: true
+  alt: Three slopes of 0.3, 0.6 and 0.3 above a divisor of the same length, 1 and twice 0.1.
+  numbers: "\\frac{[a:0.3] + [o:0.6] + [v:0.3]}{1 + 2 \\cdot [g:0.1]} = 1"
+  chart: 'Nvidia''s Scholes-Williams Beta peaked at 2.30 in 2024, while JPMorgan''s reached 1.24 in 2025:'
+  color:
+    "\\text{Beta}_{\\text{lag}}": a
+    "\\text{Beta}_{0}": o
+    "\\text{Beta}_{\\text{lead}}": v
+    "\\rho_{m}": g
 upside-beta:
-  lead: "Take ten days on which the fund and the market both moved. On the 6 days the market rose (orange), the fund's returns line up with a slope of 1.2:"
-  points: {"dots": [[2.0, 2.8], [-1.5, -2.25], [1.0, 1.4], [-2.5, -2.85], [3.0, 3.7], [0.5, 0.65], [-0.5, -0.35], [1.5, 1.85], [-1.0, -1.1], [2.5, 2.85]], "marked": [0, 2, 4, 5, 7, 9], "line": [[0.5, 0.74], [3.0, 3.68]], "up": "Fund return (%)", "across": "Market return (%)", "line_label": "Line on rising days"}
-  alt: "Ten dots of fund return against market return, rising from the lower left to the upper right, with the rising days in orange on a line."
-  chart: "Nvidia's upside Beta peaked at 3.57 in 2024, while JPMorgan's stayed below 1.2 in every year:"
-
+  lead: >-
+    Take ten days on which the fund and the market both moved. On the 6 days the market rose (orange),
+    the fund's returns line up with a slope of 1.2:
+  draw: true
+  alt: >-
+    Ten days of fund return against market return, with a line of slope 1.2 through the six days the market
+    rose.
+  chart: 'Nvidia''s upside Beta peaked at 3.57 in 2024, while JPMorgan''s stayed below 1.2 in every year:'
 downside-beta:
-  lead: "Take ten days on which the fund and the market both moved. On the 4 days the market fell (orange), the fund's returns line up with a slope of 1.3:"
-  points: {"dots": [[2.0, 2.8], [-1.5, -2.25], [1.0, 1.4], [-2.5, -2.85], [3.0, 3.7], [0.5, 0.65], [-0.5, -0.35], [1.5, 1.85], [-1.0, -1.1], [2.5, 2.85]], "marked": [1, 3, 6, 8], "line": [[-2.5, -3.06], [-0.5, -0.53]], "up": "Fund return (%)", "across": "Market return (%)", "line_label": "Line on falling days"}
-  alt: "Ten dots of fund return against market return, with the falling days in orange on a line through them."
-  chart: "Tesla's downside Beta reached 2.68 in 2024, while JPMorgan's stayed below 1.1 in every year:"
-
+  lead: >-
+    Take ten days on which the fund and the market both moved. On the 4 days the market fell (orange),
+    the fund's returns line up with a slope of 1.3:
+  draw: true
+  alt: >-
+    Ten days of fund return against market return, with a line of slope 1.3 through the four days the
+    market fell.
+  chart: 'Tesla''s downside Beta reached 2.68 in 2024, while JPMorgan''s stayed below 1.1 in every year:'
 frazzini-pedersen-beta:
-  chart: "Nvidia's Frazzini-Pedersen Beta peaked at 2.17 in 2024, while JPMorgan's stayed below 1.1:"
-
+  chart: 'Nvidia''s Frazzini-Pedersen Beta peaked at 2.17 in 2024, while JPMorgan''s stayed below 1.1:'
 fama-beta:
-  lead: "Take a share that swings by 30% a year, in a market that swings by 20%. Its Fama Beta is:"
-  rows: [{"parts": [{"size": 30, "label": "Share volatility", "value": "30%", "color": "o"}]}, {"parts": [{"size": 20, "label": "Market volatility", "value": "20%", "color": "a"}]}]
-  alt: "A bar of 30% for the volatility of the share, and under it a shorter bar of 20% for the volatility of the market."
+  lead: 'Take a share that swings by 30% a year, in a market that swings by 20%. Its Fama Beta is:'
+  draw: true
+  alt: A market that swings 20% next to a share that swings 30%, half as much again.
   numbers: "\\frac{[o:30\\%]}{[a:20\\%]} = 1.5"
-  chart: "Nvidia's Fama Beta peaked at 4.18 in 2024, while JPMorgan's stayed below 1.9:"
-
+  chart: 'Nvidia''s Fama Beta peaked at 4.18 in 2024, while JPMorgan''s stayed below 1.9:'
 capital-asset-pricing-model-capm:
-  lead: "Take a stock with a Beta of 1.2 in a year when the market returns 10% and the risk free rate is 4%. The model expects the stock to return:"
-  rows: [{"parts": [{"size": 4, "label": "Risk free rate", "value": "4%", "color": "a"}, {"size": 7.2, "label": "Beta times the premium", "label_short": "Premium", "value": "7.2%", "color": "o"}]}]
-  alt: "A bar of 11.2% split into 4% for the risk free rate and 7.2% for the Beta times the market premium."
-  color: {"Risk Free Rate": "a", "Beta": "o"}
-  numbers: "[a:4\\%] + [o:1.2] \\cdot (10\\% - 4\\%) = 11.2\\%"
-  chart: "Morgan Stanley's expected return peaked at 32% in 2021 and fell to -19% in 2022, when JPMorgan's was -16%:"
-
+  lead: >-
+    Take a stock with a Beta of 1.2 in a year when the market returns 10% and the risk free rate is 4%.
+    The model expects the stock to return:
+  draw: true
+  alt: >-
+    Expected return rising with Beta from the risk free rate of 4%, through the market at 10%, to 11.2%
+    at a Beta of 1.2.
+  color:
+    Risk Free Rate: a
+    Beta: o
+    Benchmark Returns: v
+  numbers: "[a:4\\%] + [o:1.2] \\cdot ([v:10\\%] - [a:4\\%]) = 11.2\\%"
+  chart: >-
+    Morgan Stanley's expected return peaked at 32% in 2021 and fell to -19% in 2022, when JPMorgan's was
+    -16%:
 fama-and-french-model-ff:
+  lead: >-
+    Take a fund whose excess return is 6.5% in a year. Its loadings are 1.0 on the market premium of 5%,
+    0.8 on size, 0.2 on value, 0.3 on profitability and -0.2 on investment, each of the other premiums
+    being 1%. An intercept of 0.5% and a residual of -0.1% complete it:
+  draw: true
+  alt: >-
+    Bars for what each part adds: 0.5 for the intercept, 5 for the market, 0.8 for size, 0.2 for value,
+    0.3 for profitability, -0.2 for investment and -0.1 that is left, together 6.5%.
   formula: 0
-  lead: "Take a fund whose excess return is 6% in a year. Its loadings are 1.0 on the market premium of 5%, 0.8 on the size premium of 1% and 0.2 on the value premium of 1%, and the three parts add up to the excess return:"
-  rows: [{"parts": [{"size": 5, "label": "Market: 1.0 times 5%", "value": "5%", "color": "a"}]}, {"parts": [{"size": 0.8, "label": "Size: 0.8 times 1%", "value": "0.8%", "color": "o"}]}, {"parts": [{"size": 0.2, "label": "Value: 0.2 times 1%", "value": "0.2%", "color": "g"}]}, {"parts": [{"size": 6, "label": "Excess return", "value": "6%", "color": "r"}]}]
-  alt: "Four bars: 5% from the market, 0.8% from size, 0.2% from value, and the 6% excess return they add up to."
-  numbers: "1.0 \\cdot 5\\% + 0.8 \\cdot 1\\% + 0.2 \\cdot 1\\% = 6\\%"
-  chart: "The market loading stayed near 1.04 in each year, and the profitability loading was negative in every year:"
-
+  numbers: >-
+    [e:0.5\%] + [a:1.0] \cdot [a:5\%] + [o:0.8] \cdot [o:1\%] + [v:0.2] \cdot [v:1\%] + [g:0.3] \cdot
+    [g:1\%] - [y:0.2] \cdot [y:1\%] - [m:0.1\%] = 6.5\%
+  chart: >-
+    The market loading stayed near 1.04 in each year, and the profitability loading was negative in every
+    year:
+  color:
+    Intercept: e
+    "\\text{Beta}_{1}": a
+    Mkt: a
+    RF: a
+    "\\text{Beta}_{2}": o
+    SMB: o
+    "\\text{Beta}_{3}": v
+    HML: v
+    "\\text{Beta}_{4}": g
+    RMW: g
+    "\\text{Beta}_{5}": "y"
+    CMA: "y"
+    Residuals: m
 q5-model:
+  lead: >-
+    Take a fund whose excess return is 6.3% in a year, with loadings of 1.0 on the market premium of 5%,
+    0.6 on size, 0.2 on investment, 0.1 on profitability and 0.1 on expected growth, each of the other
+    premiums being 1%. The intercept is 0.2% and the residual 0.1%:
+  draw: true
+  alt: >-
+    An excess return of 6.3%, 5 of it from the market. The other 1.3 is enlarged: 0.6 size, 0.2 investment,
+    0.1 profitability, 0.1 expected growth, 0.2 intercept and 0.1 residual.
   formula: 0
-  lead: "Take a fund whose excess return is 6% in a year, with loadings of 1.0 on the market premium of 5%, 0.6 on size, 0.2 on investment, 0.1 on profitability and 0.1 on expected growth, each of the other premiums being 1%:"
-  rows: [{"parts": [{"size": 5, "label": "Market: 1.0 times 5%", "value": "5%", "color": "a"}]}, {"parts": [{"size": 0.6, "label": "Size: 0.6 times 1%", "value": "0.6%", "color": "o"}]}, {"parts": [{"size": 0.2, "label": "Investment: 0.2 times 1%", "value": "0.2%", "color": "g"}]}, {"parts": [{"size": 0.1, "label": "Profitability: 0.1 times 1%", "value": "0.1%", "color": "r"}]}, {"parts": [{"size": 0.1, "label": "Expected growth: 0.1 times 1%", "value": "0.1%", "color": "r"}]}, {"parts": [{"size": 6, "label": "Excess return", "value": "6%", "color": "a"}]}]
-  alt: "Six bars: 5% from the market, 0.6% from size, 0.2% from investment, 0.1% from profitability, 0.1% from expected growth, and the 6% they add up to."
-  numbers: "1.0 \\cdot 5\\% + 0.6 \\cdot 1\\% + 0.2 \\cdot 1\\% + 0.1 \\cdot 1\\% + 0.1 \\cdot 1\\% = 6\\%"
-  chart: "The market loading stayed near 1.04 in each year, while the expected growth loading reached -0.16 in 2024:"
-
+  numbers: >-
+    [e:0.2\%] + [a:1.0] \cdot [a:5\%] + [o:0.6] \cdot [o:1\%] + [v:0.2] \cdot [v:1\%] + [g:0.1] \cdot
+    [g:1\%] + [y:0.1] \cdot [y:1\%] + [m:0.1\%] = 6.3\%
+  chart: >-
+    The market loading stayed near 1.04 in each year, while the expected growth loading reached -0.16
+    in 2024:
+  color:
+    Intercept: e
+    "\\text{Beta}_{1}": a
+    MKT: a
+    "\\text{Beta}_{2}": o
+    ME: o
+    "\\text{Beta}_{3}": v
+    IA: v
+    "\\text{Beta}_{4}": g
+    ROE: g
+    "\\text{Beta}_{5}": "y"
+    EG: "y"
+    Residuals: m
 grs-test-gibbons-ross-shanken:
   formula: 4
-
 carhart-four-factor-model:
-  lead: "Take a fund whose excess return is 6% in a year, with loadings of 1.0 on the market premium of 5%, 0.5 on size, 0.4 on value and 0.1 on momentum, each of the other premiums being 1%:"
-  rows: [{"parts": [{"size": 5, "label": "Market: 1.0 times 5%", "value": "5%", "color": "a"}]}, {"parts": [{"size": 0.5, "label": "Size: 0.5 times 1%", "value": "0.5%", "color": "o"}]}, {"parts": [{"size": 0.4, "label": "Value: 0.4 times 1%", "value": "0.4%", "color": "g"}]}, {"parts": [{"size": 0.1, "label": "Momentum: 0.1 times 1%", "value": "0.1%", "color": "r"}]}, {"parts": [{"size": 6, "label": "Excess return", "value": "6%", "color": "r"}]}]
-  alt: "Five bars: 5% from the market, 0.5% from size, 0.4% from value, 0.1% from momentum, and the 6% they add up to."
-  numbers: "1.0 \\cdot 5\\% + 0.5 \\cdot 1\\% + 0.4 \\cdot 1\\% + 0.1 \\cdot 1\\% = 6\\%"
-  chart: "The momentum loading was -0.72 in the first quarter of 2025 and -0.09 in the last, and negative in every quarter:"
-
+  lead: >-
+    Take a fund whose excess return is 6.3% in a year, with loadings of 1.0 on the market premium of 5%,
+    0.5 on size, 0.4 on value and 0.1 on momentum, each of the other premiums being 1%. The intercept
+    is 0.2% and the residual 0.1%:
+  draw: true
+  alt: >-
+    Bars for the parts of an excess return of 6.3%: market 5, size 0.5, value 0.4, momentum 0.1, intercept
+    0.2 and residual 0.1.
+  numbers: >-
+    [e:0.2\%] + [a:1.0] \cdot [a:5\%] + [o:0.5] \cdot [o:1\%] + [v:0.4] \cdot [v:1\%] + [g:0.1] \cdot
+    [g:1\%] + [m:0.1\%] = 6.3\%
+  chart: >-
+    The momentum loading was -0.72 in the first quarter of 2025 and -0.09 in the last, and negative in
+    every quarter:
+  color:
+    Intercept: e
+    "\\text{Beta}_{1}": a
+    Mkt: a
+    RF: a
+    "\\text{Beta}_{2}": o
+    SMB: o
+    "\\text{Beta}_{3}": v
+    HML: v
+    "\\text{Beta}_{4}": g
+    MOM: g
+    Residuals: m
 factor-asset-correlations:
-  chart: "In 2025 the stock's daily returns moved most with the market, at 0.70, and least with the investment factor, at -0.02, while the value and profitability correlations were negative:"
-
+  chart: >-
+    In 2025 the stock's daily returns moved most with the market, at 0.70, and least with the investment
+    factor, at -0.02, while the value and profitability correlations were negative:
 factor-correlations:
-  chart: "The market and profitability factors were the most negatively correlated, at -0.43, while profitability and value were the most positively correlated, at 0.36:"
-
+  chart: >-
+    The market and profitability factors were the most negatively correlated, at -0.43, while profitability
+    and value were the most positively correlated, at 0.36:
 factor-returns:
   formula: 0
-  chart: "The market factor fell most in March 2025, by 6.4%, and rose most in May, by 6.2%, while the size factor was negative in every month shown:"
-
+  chart: >-
+    The market factor fell most in March 2025, by 6.4%, and rose most in May, by 6.2%, while the size
+    factor was negative in every month shown:
 fama-and-french-portfolios:
   formula: 0
-  chart: "Software fell 37% in 2022, then rose 61% in 2023, while Oil's best year was 65%:"
-
+  chart: 'Software fell 37% in 2022, then rose 61% in 2023, while Oil''s best year was 65%:'
 alpha:
-  lead: "Take a fund that returns 14% in a year while its benchmark returns 10%. Its Alpha is 4 percentage points:"
-  rows: [{"parts": [{"size": 10, "label": "Benchmark return", "value": "10%"}, {"size": 4, "label": "Alpha", "value": "4%", "color": "o"}]}]
-  alt: "A bar of 14% split into 10% for the benchmark return and 4% for the Alpha."
-  color: {"Alpha": "o"}
-  numbers: "14\\% - 10\\% = 4\\%"
-  chart: "Walmart's Alpha peaked at 49%, the highest value in the chart, while Target's fell to -42%:"
-
+  lead: >-
+    Take a fund that returns 14% in a year while its benchmark returns 10%. Its Alpha is 4 percentage
+    points:
+  draw: true
+  alt: A benchmark return of 10% next to a fund return of 14%, with the extra 4% marked as alpha.
+  color:
+    Alpha: o
+  numbers: 14\% - 10\% = 4\%
+  chart: 'Walmart''s Alpha peaked at 49%, the highest value in the chart, while Target''s fell to -42%:'
 active-premium:
-  lead: "Take a fund that grew 12% a year and a benchmark that grew 9% a year over the whole range. The Active Premium is:"
-  rows: [{"parts": [{"size": 12, "label": "Fund a year", "value": "12%", "color": "o"}]}, {"parts": [{"size": 9, "label": "Benchmark a year", "value": "9%", "color": "a"}]}]
-  alt: "A bar of 12% for the fund, and under it a shorter bar of 9% for the benchmark."
-  numbers: "12\\% - 9\\% = 3\\%"
-  chart: "Costco beat its benchmark by 6.3 percentage points a year and Walmart by 5.7, while Target trailed it by 16.5 points a year over the whole range:"
-
+  lead: >-
+    Take a fund that grew 12% a year and a benchmark that grew 9% a year over the whole range. The Active
+    Premium is:
+  draw: true
+  alt: 'Two growth lines over five years: a fund at 12% a year pulls away from a benchmark at 9% a year.'
+  numbers: "[o:12\\%] - [a:9\\%] = 3\\%"
+  chart: >-
+    Costco beat its benchmark by 6.3 percentage points a year and Walmart by 5.7, while Target trailed
+    it by 16.5 points a year over the whole range:
+  color:
+    "\\text{Annualized Return}_{a}": o
+    "\\text{Annualized Return}_{m}": a
 jensen-alpha:
-  lead: "Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 2% and the benchmark returns 8%. The Capital Asset Pricing Model expects 11% for its Beta:"
-  rows: [{"parts": [{"size": 2, "label": "Jensen Alpha", "label_short": "Alpha", "value": "2%", "color": "o"}, {"size": 11, "label": "Expected for a Beta of 1.5", "label_short": "Expected", "value": "11%"}]}]
-  alt: "A bar of 13% split into 2% of Jensen Alpha and 11% that the model expects for the Beta."
-  numbers: "13\\% - (2\\% + [o:1.5] \\cdot (8\\% - 2\\%)) = 2\\%"
-  chart: "Walmart's Jensen Alpha peaked at 64%, while Target's fell to -41%:"
-
+  lead: >-
+    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 2% and the benchmark
+    returns 8%. The Capital Asset Pricing Model expects 11% for its Beta:
+  draw: true
+  alt: A line of expected return against Beta, with the fund at a Beta of 1.5 lying 2 points above it.
+  numbers: "[o:13\\%] - ([a:2\\%] + [v:1.5] \\cdot ([g:8\\%] - [a:2\\%])) = 2\\%"
+  chart: 'Walmart''s Jensen Alpha peaked at 64%, while Target''s fell to -41%:'
+  color:
+    R_{a}: o
+    R_{f}: a
+    Beta: v
+    R_{m}: g
 market-timing-model:
-  lead: "Take a fund that holds more market risk before the market rises than before it falls. Its returns against the market's bend upward, and a straight line misses the bend:"
-  paths: {"lines": [{"label": "Fund", "color": "o", "values": [-2.4, -2.1, -1.6, -0.9, 0.0, 1.1, 2.4, 3.9, 5.6]}, {"label": "Straight line", "color": "m", "values": [-4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0]}]}
-  alt: "A curved line over market returns from -4 to 4, bending upwards, with a straight grey line through the same points."
-  chart: "The ARK Innovation fund's Gamma was 12.36 in 2021 and -15.01 in 2023, its highest and lowest values:"
-
+  lead: >-
+    Take a fund that holds more market risk before the market rises than before it falls, so its returns
+    against the market's bend upward. In a month in which the market gains 2%, an alpha of 0.5, a Beta
+    of 0.8 and a Gamma of 0.1 give 2.5%. The fund returned 2.7%, so the residual is 0.2:
+  draw: true
+  alt: >-
+    A straight line and a curve that bends upward from it. At a market return of 2% the bend adds 0.4,
+    and the month itself lies at 2.7.
+  chart: 'The ARK Innovation fund''s Gamma was 12.36 in 2021 and -15.01 in 2023, its highest and lowest
+    values:'
+  numbers: "[e:0.5] + [a:0.8] \\cdot [o:2] + [v:0.1] \\cdot [o:2]^{2} + [g:0.2] = 2.7"
+  color:
+    Alpha: e
+    Beta: a
+    Benchmark Excess Return: o
+    "\\Gamma": v
+    Residuals: g
 henriksson-merton-model:
-  lead: "Take a fund that moves half as much as the market when the market falls, and as much as the market when it rises. Its line bends at zero, which a straight line misses:"
-  paths: {"lines": [{"label": "Fund", "color": "o", "values": [-2.0, -1.5, -1.0, -0.5, 0.0, 1.0, 2.0, 3.0, 4.0]}, {"label": "Straight line, slope 0.75", "color": "m", "values": [-3.0, -2.25, -1.5, -0.75, 0.0, 0.75, 1.5, 2.25, 3.0]}]}
-  alt: "Two lines over market returns from -4 to 4: the fund bends at zero, steeper on the rising side, and a straight grey line through the middle misses the bend."
-  chart: "The ARK Innovation fund's Up Market Beta was 0.44 in 2022 and -0.61 in 2023, its highest and lowest values:"
-
+  lead: >-
+    Take a fund that moves half as much as the market when the market falls, and as much as the market
+    when it rises. In a month in which the market gains 2%, an alpha of 0.2, a Beta of 0.5 and an up market
+    Beta of 0.5 give 2.2%. The fund returned 2.5%, so the residual is 0.3:
+  draw: true
+  alt: >-
+    A line with a slope of 0.5 below zero and 1.0 above it. At a market return of 2% the steeper part
+    adds 1, and the month itself lies at 2.5.
+  chart: >-
+    The ARK Innovation fund's Up Market Beta was 0.44 in 2022 and -0.61 in 2023, its highest and lowest
+    values:
+  numbers: "[e:0.2] + [a:0.5] \\cdot [o:2] + [v:0.5] \\cdot \\max([o:2], 0) + [g:0.3] = 2.5"
+  color:
+    Alpha: e
+    Beta: a
+    Up Market Beta: v
+    Benchmark Excess Return: o
+    Residuals: g
 fama-decomposition:
+  lead: >-
+    Take a fund that returns 13%, with a risk free rate of 2% and a market that returns 10%. The fund's
+    total risk is 24% and the market's 20%, so the fund should have earned 1.2 times the market's 8% above
+    the risk free rate. It earned 1.4% more than that:
+  draw: true
+  alt: >-
+    Columns for the fund's return of 13%, the risk free rate of 2%, the benchmark's return of 10%, the
+    fund's risk of 24%, the market's risk of 20% and the selectivity of 1.4%.
   formula: 0
-  lead: "Take a fund with an excess return of 11% over a risk free rate of 2%, in a market that returns 10%. The fund's total risk is 1.2 times the market's, and its Beta is 1.0. The excess return splits into three parts:"
-  rows: [{"parts": [{"size": 8, "label": "Beta times the market premium", "value": "8%", "color": "a"}]}, {"parts": [{"size": 1.6, "label": "Diversification", "value": "1.6%", "color": "o"}]}, {"parts": [{"size": 1.4, "label": "Selectivity", "value": "1.4%", "color": "g"}]}, {"parts": [{"size": 11, "label": "Excess return", "value": "11%", "color": "r"}]}]
-  alt: "Four bars: 8% for the market part, 1.6% for diversification and 1.4% for selectivity, and the 11% they add up to."
-  numbers: "1.0 \\cdot 8\\% + (1.2 - 1.0) \\cdot 8\\% + 1.4\\% = 11\\%"
-  chart: "The energy fund's selectivity return reached 94% in 2022 and fell to -44% in 2023:"
-
+  numbers: "[o:13\\%] - [a:2\\%] - \\frac{[v:24\\%]}{[g:20\\%]} \\cdot ([y:10\\%] - [a:2\\%]) = 1.4\\%"
+  chart: 'The energy fund''s selectivity return reached 94% in 2022 and fell to -44% in 2023:'
+  color:
+    Asset Return: o
+    Risk Free Rate: a
+    "\\Sigma_{\\text{Portfolio}}": v
+    "\\Sigma_{\\text{Market}}": g
+    Benchmark Return: "y"
 style-analysis:
-  lead: "Take a fund whose returns are matched by two style indices: 60% in large growth stocks, which return 12% a year, and 40% in bonds, which return 7%:"
-  rows: [{"parts": [{"size": 7.2, "label": "Large growth: 60% at 12%", "label_short": "Growth", "color": "o"}, {"size": 2.8, "label": "Bonds: 40% at 7%", "label_short": "Bonds", "color": "a"}]}]
-  alt: "One bar of 10% split into 7.2% from large growth stocks and 2.8% from bonds."
-  numbers: "0.6 \\cdot 12\\% + 0.4 \\cdot 7\\% = 10\\%"
-  chart: "The ARK Innovation fund's returns are explained almost wholly by small growth, at 99% of the mix, while Berkshire's mix was 88% large value and 12% cash:"
-
+  lead: >-
+    Take a fund whose returns are matched by two style indices: 60% in large growth stocks, which return
+    12% a year, and 40% in bonds, which return 7%:
+  draw: true
+  alt: Two rectangles as wide as the weights of 60% and 40% and as high as the returns of 12% and 7%.
+  numbers: 0.6 \cdot 12\% + 0.4 \cdot 7\% = 10\%
+  chart: >-
+    The ARK Innovation fund's returns are explained almost wholly by small growth, at 99% of the mix,
+    while Berkshire's mix was 88% large value and 12% cash:
 beta-implied-return:
+  lead: >-
+    Take a day on which the market falls 4% and a stock with a Beta of 1.8 falls 9%. The Beta explains
+    part of that fall:
+  draw: true
+  alt: >-
+    Four falls below zero: the market 4%, the part the Beta explains 7.2%, the rest 1.8% and the stock
+    9%.
   formula: 1
-  lead: "Take a day on which the market falls 4% and a stock with a Beta of 1.8 falls 9%. The Beta explains part of that fall:"
-  rows: [{"parts": [{"size": 7.2, "label": "Explained by the Beta", "label_short": "Beta", "value": "7.2%", "color": "a"}, {"size": 1.8, "label": "Specific to the stock", "label_short": "Stock", "value": "1.8%", "color": "o"}]}]
-  alt: "A bar of a 9% fall split into 7.2% that the Beta explains and 1.8% specific to the stock."
-  numbers: "-9\\% - (1.8 \\cdot (-4\\%)) = -1.8\\%"
-  chart: "On the day in the chart, Nvidia's implied return was -8.3% and its residual -1.0%, while AMD's residual of -2.8% was the most negative of the four:"
-
+  numbers: "[o:-9\\%] - ([a:-7.2\\%]) = -1.8\\%"
+  chart: >-
+    On the day in the chart, Nvidia's implied return was -8.3% and its residual -1.0%, while AMD's residual
+    of -2.8% was the most negative of the four:
+  color:
+    Actual Return: o
+    Implied Return: a
 bull-and-bear-beta:
+  lead: >-
+    Take ten days on which the fund and the market both moved. The two straight lines show the fund's
+    return against the market's: a slope of 1.17 on the days the market rose (Bull Beta) and 1.27 on the
+    days it fell (Bear Beta):
+  draw: true
+  alt: 'Two lines that meet at zero: a slope of 1.27 where the market falls and 1.17 where it rises.'
   formula: 2
-  lead: "Take ten days on which the fund and the market both moved. The two straight lines show the fund's return against the market's: a slope of 1.17 on the days the market rose (Bull Beta) and 1.27 on the days it fell (Bear Beta):"
-  paths: {"lines": [{"label": "Bull Beta 1.17 (rising days)", "label_short": "Bull 1.17", "color": "a", "values": [-3.523, -2.349, -1.174, 0.0, 1.174, 2.349, 3.523]}, {"label": "Bear Beta 1.27 (falling days)", "label_short": "Bear 1.27", "color": "o", "values": [-3.797, -2.531, -1.266, 0.0, 1.266, 2.531, 3.797]}]}
-  alt: "Two straight lines through zero over market returns from -3 to 3: the bear line is the steeper of the two."
-  chart: "Bull Beta was above Bear Beta until 2024; in the last year shown, Bear Beta was higher, at 1.32 against 1.25:"
-
+  chart: >-
+    Bull Beta was above Bear Beta until 2024; in the last year shown, Bear Beta was higher, at 1.32 against
+    1.25:
+  numbers: "\\frac{[a:1.17]}{[o:1.27]} = 0.92"
+  color:
+    Bull Beta: a
+    Bear Beta: o
 beta-fragility:
   formula: 0
-  chart: "JPMorgan's fragility reached 0.042 in 2024, the highest value in the chart, while Coca-Cola's was -0.026 in 2025:"
-
+  chart: >-
+    JPMorgan's fragility reached 0.042 in 2024, the highest value in the chart, while Coca-Cola's was
+    -0.026 in 2025:
 r-squared:
-  lead: "Take a fund and its market over six months, with one dot per month: the market's return across and the fund's return up. The dots lie close to a straight line:"
-  points: {"dots": [[-4, -5], [-2, -2.5], [0, 1], [2, 1.5], [4, 6], [6, 7]], "line": [[-4, -4.81], [6, 7.48]], "up": "Fund return (%)", "across": "Market return (%)", "line_label": "Fitted line"}
-  alt: "Six dots that rise from the lower left to the upper right, close to a straight line through them."
-  chart: "The Nasdaq 100 fund had an R-squared of 0.76 or more in every year, peaking at 0.94, while the gold fund's never went above 0.07:"
-
+  lead: >-
+    Take a fund and its market over six months, with one dot per month: the market's return across and
+    the fund's return up. The dots lie close to a straight line:
+  draw: true
+  alt: >-
+    Six months of fund return against market return, with a fitted line and the short distances from each
+    month to that line.
+  chart: >-
+    The Nasdaq 100 fund had an R-squared of 0.76 or more in every year, peaking at 0.94, while the gold
+    fund's never went above 0.07:
+  numbers: "\\frac{17.2^{2}}{[o:21.8] \\cdot [a:14.0]} = 0.97"
+  color:
+    Returns: o
+    Benchmark Returns: a
 risk-decomposition:
+  lead: >-
+    Take an asset with a systematic risk of 30% and a specific risk of 40%. Its total risk is 50%, the
+    square root of the two squares added together:
+  draw: true
+  alt: A right-angled triangle with sides of 30% and 40% and a long side of 50%.
   formula: 2
-  lead: "Take an asset with a systematic risk of 30% and a specific risk of 40%. Its total risk is 50%, the square root of the two squares added together:"
-  rows: [{"parts": [{"size": 30, "label": "Systematic risk", "value": "30%", "color": "o"}]}, {"parts": [{"size": 40, "label": "Specific risk", "value": "40%", "color": "a"}]}, {"parts": [{"size": 50, "label": "Total risk", "value": "50%"}]}]
-  alt: "Three bars on one scale: 30% for the systematic risk, 40% for the specific risk and 50% for the total risk."
   numbers: "\\sqrt{[o:30\\%]^{2} + [a:40\\%]^{2}} = 50\\%"
-  chart: "Specific risk was the larger part of the total in every year, peaking at 33%, while systematic risk was lowest at 2%:"
-
+  chart: >-
+    Specific risk was the larger part of the total in every year, peaking at 33%, while systematic risk
+    was lowest at 2%:
+  color:
+    Systematic Risk: o
+    Specific Risk: a
 capital-market-line:
+  lead: >-
+    Take a market that returns 8% at 16% volatility, with a risk free rate of 2%. The line from the risk
+    free rate through the market is the Capital Market Line. It rises by 6 points over those 16 points
+    of volatility:
+  draw: true
+  alt: >-
+    A line that starts at a risk free rate of 2% and rises 6 points over 16 points of volatility to the
+    market at 8%.
   formula: 0
-  lead: "Take a market that returns 8% at 16% volatility, with a risk free rate of 2%. The line from the risk free rate through the market is the Capital Market Line. Each dot is a fund, and the orange one sits above the line:"
-  points: {"dots": [[10, 6], [22, 7], [12, 9], [16, 8]], "marked": [2], "line": [[0, 2], [24, 11.0]], "up": "Return (%)", "across": "Volatility (%)", "line_label": "Capital Market Line"}
-  alt: "Four dots of return against volatility, with a straight line from the risk free rate through the market dot; one orange dot lies above the line."
-  chart: "The Capital Market Line slope was -0.05 in 2022, the only negative value in the chart, and 0.13 in 2021:"
-
+  chart: >-
+    The Capital Market Line slope was -0.05 in 2022, the only negative value in the chart, and 0.13 in
+    2021:
+  numbers: "\\frac{[a:6\\%]}{[o:16\\%]} = 0.375"
+  color:
+    Benchmark Excess Return: a
+    Benchmark Return: o
 smart-sharpe-ratio:
-  lead: "Take a Sharpe Ratio of 1.0 on returns whose autocorrelation adds 25% to the risk. The Smart Sharpe Ratio is:"
-  rows: [{"parts": [{"size": 1.0, "label": "Sharpe Ratio", "value": "1.0", "color": "a"}]}, {"parts": [{"size": 0.8, "label": "Smart Sharpe Ratio", "value": "0.8", "color": "o"}]}]
-  alt: "A bar of 1.0 for the Sharpe Ratio, and under it a shorter bar of 0.8 for the Smart Sharpe Ratio."
-  numbers: "\\frac{1.0}{1.25} = 0.8"
-  chart: "Bitcoin's Smart Sharpe Ratio was the highest at 2.24 in 2023, and the long Treasury bond fund's the lowest at -1.81 in 2022:"
-
+  lead: >-
+    Take a Sharpe Ratio of 1.0 on returns whose autocorrelation adds 25% to the risk. The Smart Sharpe
+    Ratio is:
+  draw: true
+  alt: Steps from a Sharpe Ratio of 1.0, down 0.2, to 0.8.
+  numbers: "\\frac{[a:1.0]}{[o:1.25]} = 0.8"
+  chart: >-
+    Bitcoin's Smart Sharpe Ratio was the highest at 2.24 in 2023, and the long Treasury bond fund's the
+    lowest at -1.81 in 2022:
+  color:
+    SR: a
+    "\\rho": o
 lo-annualized-sharpe-ratio:
-  lead: "Take a quarterly Sharpe Ratio of 0.5 on returns that are autocorrelated, with 0.3 for one quarter and 0.09 for two. Lo's factor that annualizes it is shorter than the square root of 4:"
-  rows: [{"parts": [{"size": 2.0, "label": "Square root of 4 quarters", "label_short": "Square root", "value": "2.00", "color": "o"}]}, {"parts": [{"size": 1.6, "label": "Lo factor for autocorrelated returns", "label_short": "Lo", "value": "1.60", "color": "a"}]}]
-  alt: "A bar of 2.00 for the square root of four quarters, and under it a shorter bar of 1.60 for Lo's factor."
-  numbers: "\\eta(4) \\cdot 0.5 = 0.8"
-  chart: "Gold's Lo Adjusted Sharpe Ratio reached 3.07 in 2025, the highest value in the chart, and the long Treasury bond fund's fell to -2.27:"
-
+  lead: >-
+    Take a quarterly Sharpe Ratio of 0.5 on returns that are autocorrelated, with 0.3 for one quarter
+    and 0.09 for two. Lo's factor that annualizes it is 1.6, less than the 2 that the square root of 4
+    gives:
+  draw: true
+  alt: A quarterly ratio of 0.5, Lo's yearly ratio of 0.8 and the 1.0 that the square root of 4 would
+    give.
+  numbers: "[o:1.6] \\cdot [a:0.5] = 0.8"
+  chart: >-
+    Gold's Lo Adjusted Sharpe Ratio reached 3.07 in 2025, the highest value in the chart, and the long
+    Treasury bond fund's fell to -2.27:
+  color:
+    "\\eta(q)": o
+    SR: a
 adjusted-sharpe-ratio:
-  lead: "Take a Sharpe Ratio of 0.5 on returns with a skewness of -1 and a kurtosis of 6, where a normal distribution has 3. The adjustment lowers the ratio to:"
-  rows: [{"parts": [{"size": 0.5, "label": "Sharpe Ratio", "value": "0.5", "color": "a"}]}, {"parts": [{"size": 0.44, "label": "Adjusted Sharpe Ratio", "value": "0.44", "color": "o"}]}]
-  alt: "A bar of 0.5 for the Sharpe Ratio, and under it a shorter bar of 0.44 for the adjusted ratio."
-  numbers: "0.5 \\cdot \\left(1 + \\frac{-1}{6} \\cdot 0.5 - \\frac{6 - 3}{24} \\cdot 0.5^{2}\\right) = 0.44"
-  chart: "Gold's Adjusted Sharpe Ratio reached 2.35 in 2025, the highest value in the chart, and the long Treasury bond fund's fell to -1.88:"
-
+  lead: >-
+    Take a Sharpe Ratio of 0.5 on returns with a skewness of -1 and a kurtosis of 6, where a normal distribution
+    has 3. The adjustment lowers the ratio to:
+  draw: true
+  alt: Steps from a Sharpe Ratio of 0.5, down 0.04 and 0.02, to 0.44.
+  numbers: >-
+    [a:0.5] \cdot \left(1 + \frac{[o:-1]}{6} \cdot [a:0.5] - \frac{[v:6] - 3}{24} \cdot [a:0.5]^{2}\right)
+    = 0.44
+  chart: >-
+    Gold's Adjusted Sharpe Ratio reached 2.35 in 2025, the highest value in the chart, and the long Treasury
+    bond fund's fell to -1.88:
+  color:
+    SR: a
+    S: o
+    K: v
 probabilistic-sharpe-ratio-psr:
-  lead: "Take a Sharpe Ratio of 0.5 measured with a standard error of 0.3. The bell curve shows where the true ratio may lie, and the probability that it is above 0 is the share of the curve to the right of 0:"
-  paths: {"lines": [{"label": "Where the true ratio may lie", "color": "a", "values": [0.0, 0.0, 0.0, 0.0, 0.1, 0.4, 1.1, 2.9, 6.6, 13.5, 24.9, 41.1, 60.7, 80.1, 94.6, 100.0, 94.6, 80.1, 60.7, 41.1, 24.9, 13.5, 6.6, 2.9, 1.1, 0.4, 0.1, 0.0, 0.0, 0.0, 0.0]}], "marks": [{"line": 0, "at": 10, "label": "Benchmark 0", "under": true}, {"line": 0, "at": 15, "label": "Observed 0.5", "under": true}]}
-  alt: "A bell curve centred on 0.5, with the share to the right of 0 that is almost all of it."
-  numbers: "\\Phi\\left(\\frac{0.5 - 0}{0.3}\\right) = 0.95"
-  chart: "Gold's probability reached 0.99, and Bitcoin's 0.99, while the long Treasury bond fund's fell to 0.03 in 2022:"
-
+  lead: >-
+    Take a Sharpe Ratio of 0.5 measured on 20 returns with a skewness of -1 and a kurtosis of 5, which
+    gives a standard error of 0.3. The bell curve shows where the true ratio may lie, and the probability
+    that it is above 0 is the share of the curve to the right of 0:
+  draw: true
+  alt: >-
+    A bell curve around the measured ratio of 0.5, with 95% of it to the right of the benchmark of 0,
+    and the number of returns, the skewness and the kurtosis beside it.
+  numbers: >-
+    \Phi\left(\frac{([a:0.5] - [o:0]) \cdot \sqrt{[v:20] - 1}}{\sqrt{1 - ([g:-1]) \cdot [a:0.5] + \frac{[y:5]
+    - 1}{4} \cdot [a:0.5]^{2}}}\right) = 0.95
+  chart: >-
+    Gold's probability reached 0.99, and Bitcoin's 0.99, while the long Treasury bond fund's fell to 0.03
+    in 2022:
+  color:
+    "\\widehat{\\text{SR}}": a
+    "\\text{SR}^{*}": o
+    "n": v
+    "\\gamma_{3}": g
+    "\\gamma_{4}": "y"
 deflated-sharpe-ratio-dsr:
-  lead: "Take a Sharpe Ratio of 0.5 with a standard error of 0.3, found after 20 strategies were tried. The best one would have reached 0.25 by luck alone, and the probability that the true ratio beats that is:"
-  paths: {"lines": [{"label": "Where the true ratio may lie", "color": "a", "values": [0.0, 0.0, 0.0, 0.0, 0.1, 0.4, 1.1, 2.9, 6.6, 13.5, 24.9, 41.1, 60.7, 80.1, 94.6, 100.0, 94.6, 80.1, 60.7, 41.1, 24.9, 13.5, 6.6, 2.9, 1.1, 0.4, 0.1, 0.0, 0.0, 0.0, 0.0]}], "marks": [{"line": 0, "at": 12, "label": "Best luck 0.25", "under": true}, {"line": 0, "at": 15, "label": "Observed 0.5", "under": true}]}
-  alt: "A bell curve centred on 0.5, with a mark at 0.25 for the best result luck alone gives."
-  numbers: "\\Phi\\left(\\frac{0.5 - 0.25}{0.3}\\right) = 0.80"
-  chart: "Gold's Deflated Sharpe Ratio rose to 0.91 in 2025, the highest of the four, while the long Treasury bond fund's fell to 0.01:"
-
+  lead: >-
+    Take a Sharpe Ratio of 0.5 with a standard error of 0.3, found after 20 strategies were tried. The
+    best one would have reached 0.25 by luck alone, and the probability that the true ratio beats that
+    is:
+  draw: true
+  alt: A bell curve around 0.5, with the 80% of it above the best result of luck, 0.25, filled in.
+  numbers: "\\Phi\\left(\\frac{[a:0.5] - [o:0.25]}{0.3}\\right) = 0.80"
+  chart: >-
+    Gold's Deflated Sharpe Ratio rose to 0.91 in 2025, the highest of the four, while the long Treasury
+    bond fund's fell to 0.01:
+  color:
+    PSR: a
+    "\\text{SR}^{*}": o
 sharpe-ratio-standard-error:
-  lead: "Take a daily Sharpe Ratio of 0.05 measured on 252 daily returns. The bell curve shows how far the true ratio may lie from it:"
-  paths: {"lines": [{"label": "Where the true ratio may lie", "color": "a", "values": [0.0, 0.1, 0.1, 0.2, 0.4, 0.6, 1.1, 1.7, 2.6, 4.0, 5.9, 8.5, 11.9, 16.3, 21.8, 28.4, 36.0, 44.7, 53.9, 63.5, 73.0, 81.7, 89.3, 95.1, 98.7, 100.0, 98.7, 95.1, 89.3, 81.7, 73.0, 63.5, 53.9, 44.7, 36.0, 28.4, 21.8, 16.3, 11.9, 8.5, 5.9, 4.0, 2.6, 1.7, 1.1, 0.6, 0.4, 0.2, 0.1, 0.1, 0.0]}], "marks": [{"line": 0, "at": 25, "label": "Estimate 0.05", "under": true}]}
-  alt: "A bell curve centred on 0.05, narrow, with a mark on its centre."
+  lead: >-
+    Take a daily Sharpe Ratio of 0.05 measured on 252 daily returns. The bell curve shows how far the
+    true ratio may lie from it:
+  draw: true
+  alt: A narrow bell curve around 0.05, with one standard error of 0.063 marked on each side.
   numbers: "\\sqrt{\\frac{1 + 0.05^{2}/2}{252}} = 0.063"
-  chart: "The standard error of each Sharpe Ratio stayed between 0.047 and 0.065, the highest for the S&P 500 fund at 0.0645:"
-
+  chart: >-
+    The standard error of each Sharpe Ratio stayed between 0.047 and 0.065, the highest for the S&P 500
+    fund at 0.0645:
 minimum-track-record-length:
-  lead: "Take a Sharpe Ratio of 0.1 per return on normal returns, and 95% confidence. The track record needs about 272 returns before the ratio is clearly above zero, more than a trading year:"
-  rows: [{"parts": [{"size": 272, "label": "Returns needed", "label_short": "Needed", "value": "272", "color": "o"}]}, {"parts": [{"size": 252, "label": "One trading year", "value": "252", "color": "a"}]}]
-  alt: "A bar of 272 returns needed, and under it a shorter bar of 252 for one trading year."
-  numbers: "1 + \\left(\\frac{1.645}{0.1}\\right)^{2} = 272"
-  chart: "The long Treasury bond fund needed 756,450 observations in 2023, while the S&P 500 fund needed 177 in 2021:"
-
+  lead: >-
+    Take a Sharpe Ratio of 0.1 per return on normal returns, which have a skewness of 0 and a kurtosis
+    of 3, and 95% confidence. The track record needs about 273 returns before the ratio is clearly above
+    zero, more than a trading year:
+  draw: true
+  alt: The lowest plausible Sharpe Ratio rises with the number of returns and passes zero at 273.
+  numbers: >-
+    1 + \left(1 - [g:0] \cdot [a:0.1] + \frac{[y:3] - 1}{4} \cdot [a:0.1]^{2}\right) \cdot \left(\frac{[v:1.645]}{[a:0.1]
+    - [o:0]}\right)^{2} = 273
+  chart: >-
+    The long Treasury bond fund needed 756,450 observations in 2023, while the S&P 500 fund needed 177
+    in 2021:
+  color:
+    "\\text{SR}^{*}": o
+    SR: a
+    "\\gamma_{3}": g
+    "\\gamma_{4}": "y"
+    Z_{\alpha}: v
 sortino-ratio:
-  lead: "Take a fund with an average excess return of 6% a year and a downside deviation of 10%. Its Sortino Ratio is:"
-  rows: [{"parts": [{"size": 6, "label": "Average excess return", "value": "6%", "color": "a"}]}, {"parts": [{"size": 10, "label": "Downside deviation", "value": "10%", "color": "o"}]}]
-  alt: "A bar of 6% for the average excess return, and under it a longer bar of 10% for the downside deviation."
-  color: {"Downside Deviation": "o"}
+  lead: >-
+    Take a fund with these excess returns over eight years. They average 6%, the dashed line, and only
+    the two losses in orange count towards the downside deviation of 10%:
+  draw: true
+  alt: Eight years of excess return with an average of 6% and the two losses of 20% in orange.
+  color:
+    Downside Deviation: o
   numbers: "\\frac{[a:6\\%]}{[o:10\\%]} = 0.6"
-  chart: "American Express's Sortino Ratio reached 0.19 in 2024, while Visa stayed between -0.01 and 0.13:"
-
+  chart: 'American Express''s Sortino Ratio reached 0.19 in 2024, while Visa stayed between -0.01 and
+    0.13:'
 smart-sortino-ratio:
-  chart: "American Express's Smart Sortino Ratio peaked at 0.19, and Visa's at 0.13:"
-
+  chart: 'American Express''s Smart Sortino Ratio peaked at 0.19, and Visa''s at 0.13:'
 adjusted-sortino-ratio:
-  chart: "American Express's Adjusted Sortino Ratio was highest at 0.13, and Visa's at 0.09:"
-
+  chart: 'American Express''s Adjusted Sortino Ratio was highest at 0.13, and Visa''s at 0.09:'
 probabilistic-sortino-ratio:
-  chart: "Visa's probability was 0.47 in 2022 and 0.98 in 2023, while American Express's was 0.9988 in 2024:"
-
+  chart: 'Visa''s probability was 0.47 in 2022 and 0.98 in 2023, while American Express''s was 0.9988
+    in 2024:'
 probabilistic-adjusted-sortino-ratio:
-  chart: "American Express's probability reached 0.98 in 2024, while all three were lowest in 2022, at 0.44 for American Express:"
-
+  chart: >-
+    American Express's probability reached 0.98 in 2024, while all three were lowest in 2022, at 0.44
+    for American Express:
 treynor-ratio:
-  lead: "Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 4%. The line from the risk free rate to the fund has a slope of 6%, which is the Treynor Ratio:"
-  points: {"dots": [[1, 10], [1.5, 13], [0.5, 6]], "marked": [1], "line": [[0, 4], [2, 16.0]], "up": "Fund return (%)", "across": "Beta", "line_label": "Line from the risk free rate"}
-  alt: "Three dots of return against Beta: the market, a fund at Beta 1.5 (orange) and a fund at Beta 0.5, with a line from the risk free rate through the orange fund."
-  numbers: "\\frac{13\\% - 4\\%}{[o:1.5]} = 6\\%"
-  chart: "FedEx's Treynor Ratio swung from -34% in 2022 to 43% in 2023, while UPS's was negative in most years:"
-
+  lead: >-
+    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 4%. The line
+    from the risk free rate to the fund has a slope of 6%, which is the Treynor Ratio:
+  draw: true
+  alt: >-
+    A line of return against Beta from the risk free rate of 4% to the fund at a Beta of 1.5 and 13%,
+    rising 6% for each unit.
+  numbers: "\\frac{[o:13\\%] - [a:4\\%]}{[v:1.5]} = 6\\%"
+  chart: >-
+    FedEx's Treynor Ratio swung from -34% in 2022 to 43% in 2023, while UPS's was negative in most years:
+  color:
+    Portfolio Return: o
+    Risk Free Rate: a
+    Portfolio Beta: v
 modified-treynor-ratio:
   formula: 0
-  chart: "FedEx's Modified Treynor Ratio reached 3.27 in 2023, the highest value in the chart, while UPS's fell to -2.70:"
-
+  chart: >-
+    FedEx's Modified Treynor Ratio reached 3.27 in 2023, the highest value in the chart, while UPS's fell
+    to -2.70:
 m2-ratio:
-  lead: "Take a fund with a return of 12% at 20% volatility, against a risk free rate of 2% and a market with 15% volatility. Scaled to the market's volatility, the fund would have returned:"
-  rows: [{"parts": [{"size": 12, "label": "Fund return", "value": "12%", "color": "o"}]}, {"parts": [{"size": 2, "label": "Risk free rate", "value": "2%", "color": "g"}]}, {"parts": [{"size": 7.5, "label": "Scaled to 15% volatility", "value": "7.5%", "color": "a"}]}, {"parts": [{"size": 9.5, "label": "M2 Ratio return", "value": "9.5%", "color": "r"}]}]
-  alt: "Four bars: the fund's 12%, the 2% risk free rate, the 7.5% excess return scaled to 15% volatility, and the 9.5% they add up to."
-  numbers: "2\\% + \\frac{12\\% - 2\\%}{[o:20\\%]} \\cdot 15\\% = 9.5\\%"
-  chart: "Home Depot's M2 return was 39% in 2021, the highest value in the chart, and Lowe's came close to it in the middle years:"
-
+  lead: >-
+    Take a fund with a return of 12% at 20% volatility, against a risk free rate of 2% and a market with
+    15% volatility. Scaled to the market's volatility, the fund would have returned:
+  draw: true
+  alt: >-
+    A line of return against volatility from 2% to the fund at 20% and 12%; at the market's volatility
+    of 15% it stands at 9.5%.
+  numbers: "[a:2\\%] + \\frac{[o:12\\%] - [a:2\\%]}{[v:20\\%]} \\cdot [g:15\\%] = 9.5\\%"
+  chart: >-
+    Home Depot's M2 return was 39% in 2021, the highest value in the chart, and Lowe's came close to it
+    in the middle years:
+  color:
+    Risk Free Rate: a
+    Portfolio Return: o
+    Portfolio Standard Deviation: v
+    Benchmark Standard Deviation: g
 m2-for-sortino:
+  lead: >-
+    Take a fund with a return of 12%, a risk free rate of 2% and a downside deviation of 10%, so its Sortino
+    Ratio is 1. The benchmark's downside deviation is 6%. Matched to the benchmark's downside risk, the
+    fund would have returned:
+  draw: true
+  alt: >-
+    A fund return of 12%, 2 risk free and 10 above it, the benchmark's downside deviation of 6% and the
+    matched return of 8%.
   formula: 0
-  lead: "Take a fund with a return of 12%, a risk free rate of 2% and a downside deviation of 10%, while the benchmark's downside deviation is 6%. Matched to the benchmark's downside risk, the fund would have returned:"
-  rows: [{"parts": [{"size": 12, "label": "Fund return", "value": "12%", "color": "o"}]}, {"parts": [{"size": 2, "label": "Risk free rate", "value": "2%", "color": "g"}]}, {"parts": [{"size": 6, "label": "Scaled", "value": "6%", "color": "a"}]}, {"parts": [{"size": 8, "label": "M2 for Sortino return", "value": "8%", "color": "r"}]}]
-  alt: "Four bars: the fund's 12%, the 2% risk free rate, the 6% scaled excess return, and the 8% they add up to."
-  numbers: "2\\% + \\frac{12\\% - 2\\%}{10\\%} \\cdot 6\\% = 8\\%"
-  chart: "Home Depot's M2 for Sortino was 39% in 2021 and -16% in 2022, the same pattern as Lowe's:"
-
+  numbers: "[a:2\\%] + [o:1] \\cdot [v:6\\%] = 8\\%"
+  chart: 'Home Depot''s M2 for Sortino was 39% in 2021 and -16% in 2022, the same pattern as Lowe''s:'
+  color:
+    Risk Free Rate: a
+    Sortino Ratio: o
+    Benchmark Downside Deviation: v
 appraisal-ratio:
-  lead: "Take a stock whose Jensen Alpha is 3% a year, and whose returns the market does not explain swing by 6% a year:"
-  rows: [{"parts": [{"size": 3, "label": "Alpha a year", "value": "3%", "color": "a"}]}, {"parts": [{"size": 6, "label": "Residual volatility a year", "label_short": "Residual", "value": "6%", "color": "o"}]}]
-  alt: "A bar of 3% for the alpha, and under it a bar of 6% for the residual volatility."
+  lead: >-
+    Take a stock whose Jensen Alpha is 3% a year, and whose returns the market does not explain swing
+    by 6% a year:
+  draw: true
+  alt: A scale with the alpha of 3% and a band of 6% on each side of it.
   numbers: "\\frac{[a:3\\%]}{[o:6\\%]} = 0.5"
-  chart: "Salesforce's Appraisal Ratio reached 2.72 in 2023, the highest value in the chart, while Adobe's fell to -1.69:"
-
+  chart: >-
+    Salesforce's Appraisal Ratio reached 2.72 in 2023, the highest value in the chart, while Adobe's fell
+    to -1.69:
+  color:
+    Jensen Alpha: a
+    CAPM Residual: o
 modified-jensen-alpha:
-  chart: "Salesforce's Modified Jensen Alpha reached 0.56 in 2023, and Adobe's fell to -0.44 in 2024:"
-
+  chart: 'Salesforce''s Modified Jensen Alpha reached 0.56 in 2023, and Adobe''s fell to -0.44 in 2024:'
 alternative-jensen-alpha:
-  chart: "Salesforce's Alternative Jensen Alpha reached 4.25 in 2023, the highest value in the chart, while Adobe's fell to -3.51:"
-
+  chart: >-
+    Salesforce's Alternative Jensen Alpha reached 4.25 in 2023, the highest value in the chart, while
+    Adobe's fell to -3.51:
 kappa-ratio:
-  lead: "Take twelve monthly returns, sorted from worst to best, with a total of 15.5 points over the year. The Kappa Ratio counts the losses below zero, in orange, with the cube of each loss; the four losses are 6, 4, 3 and 1 points:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 2, 3]}
-  alt: "Twelve columns sorted from -6 to 8, with the four negative ones in orange."
-  numbers: "\\frac{15.5 / 12}{(308 / 12)^{1/3}} = 0.44"
-  chart: "Eli Lilly's Kappa Ratio was positive in every year and highest at 0.135, while Merck's was lowest at -0.019 in 2024:"
-
+  lead: >-
+    Take twelve monthly returns with a total of 15.5 points over the year, and four losses of 6, 4, 3
+    and 1 points among them. The Kappa Ratio cubes each loss, which adds up to 308. The largest loss makes
+    216 of that, so it counts for most of the risk:
+  draw: true
+  alt: An average return of 1.29 above a loss measure of 2.95.
+  numbers: "\\frac{[a:15.5] / 12}{([o:308] / 12)^{1/3}} = 0.44"
+  chart: >-
+    Eli Lilly's Kappa Ratio was positive in every year and highest at 0.135, while Merck's was lowest
+    at -0.019 in 2024:
+  color:
+    Excess Return: a
+    LPM: o
 omega-ratio:
-  lead: "Take a month whose daily returns add up to gains of 6% above the threshold and losses of 4% below it:"
-  rows: [{"parts": [{"size": 6, "label": "Gains above the threshold", "label_short": "Gains", "value": "6%", "color": "a"}]}, {"parts": [{"size": 4, "label": "Losses below the threshold", "label_short": "Losses", "value": "4%", "color": "o"}]}]
-  alt: "A bar of 6% for the gains above the threshold, and under it a shorter bar of 4% for the losses below it."
-  numbers: "\\frac{[a:6\\%]}{[o:4\\%]} = 1.5"
-  chart: "Blackstone's Omega Ratio was highest at 1.60 in 2021, and fell to 0.89 in 2022:"
-
+  lead: >-
+    Take twelve monthly returns and a threshold of 1%. Six returns are above it, 22 points in total. Five
+    are below it, 18.5 points in total:
+  draw: true
+  alt: Twelve monthly returns from worst to best, six above the threshold of 1% and five below it.
+  numbers: "\\frac{[a:28] - 6 \\cdot [v:1]}{5 \\cdot [v:1] - ([o:-13.5])} = 1.19"
+  chart: 'Blackstone''s Omega Ratio was highest at 1.60 in 2021, and fell to 0.89 in 2022:'
+  color:
+    Return: a
+    MAR: v
 rachev-ratio:
-  lead: "Take twelve monthly returns, sorted from worst to best. The Rachev Ratio compares the best sixth of the months with the worst sixth, in orange:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 10, 11]}
-  alt: "Twelve columns sorted from -6 to 8, with the two worst and the two best in orange."
-  chart: "Palantir's Rachev Ratio reached 2.02 in 2024, the highest value in the chart, while AMD's fell to 0.89:"
-
+  lead: >-
+    Take twelve monthly returns, sorted from worst to best. The Rachev Ratio compares the average of the
+    best sixth, in blue, with that of the worst sixth, in orange:
+  draw: true
+  alt: >-
+    Twelve sorted returns with the best two, 6% and 8%, in blue and the worst two, -6% and -4%, in orange.
+  chart: >-
+    Palantir's Rachev Ratio reached 2.02 in 2024, the highest value in the chart, while AMD's fell to
+    0.89:
+  numbers: "\\frac{[a:7]}{[o:5]} = 1.4"
+  color:
+    "\\text{ES}_{\\text{right}}": a
+    "\\text{ES}_{\\text{left}}": o
 starr-ratio:
-  lead: "Take twelve monthly returns, sorted from worst to best. The STARR Ratio looks at the worst sixth, in orange, and the return above zero:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1]}
-  alt: "Twelve columns sorted from -6 to 8, with the two worst in orange."
-  chart: "Caterpillar's STARR Ratio rose to 0.83 in 2025, the highest value in the chart, while Honeywell's fell to -0.19:"
-
+  lead: >-
+    Take twelve monthly returns, sorted from worst to best. The STARR Ratio sets the average return, the
+    blue line, against the average of the worst sixth, the orange one:
+  draw: true
+  alt: >-
+    Twelve sorted returns with the average of all, 1.3%, and the average of the worst two, -5%, as levels.
+  chart: >-
+    Caterpillar's STARR Ratio rose to 0.83 in 2025, the highest value in the chart, while Honeywell's
+    fell to -0.19:
+  numbers: "\\frac{[a:1.29]}{|[o:-5]|} = 0.26"
+  color:
+    Excess Return: a
+    CVaR: o
 morningstar-risk-adjusted-return-mrar:
-  chart: "The Nasdaq 100 fund reached 43% in 2023, the highest value in the chart, and fell to -38% in 2022:"
-
+  chart: 'The Nasdaq 100 fund reached 43% in 2023, the highest value in the chart, and fell to -38% in
+    2022:'
 morningstar-risk:
-  chart: "The penalty for volatility was highest for the Nasdaq 100 fund at 4.5 points in 2022, and lowest for the S&P 500 fund at 1.2 points in 2024:"
-
+  chart: >-
+    The penalty for volatility was highest for the Nasdaq 100 fund at 4.5 points in 2022, and lowest for
+    the S&P 500 fund at 1.2 points in 2024:
 roy-s-safety-first-ratio:
+  lead: >-
+    Take twelve monthly returns with an average of 1.29% and a standard deviation of 4.23%. The average
+    is below the threshold of 2%, so Roy's ratio is negative:
+  draw: true
+  alt: >-
+    Twelve monthly returns from worst to best, with their average of 1.29, the threshold of 2 and a line
+    one standard deviation of 4.23 above the average.
   formula: 0
-  lead: "Take twelve monthly returns, sorted from worst to best. Roy's ratio counts the months below the threshold of 2%, in orange:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 2, 3, 4, 5], "level": {"at": 2, "label": "Threshold 2%"}}
-  alt: "Twelve columns sorted from -6 to 8, with the six months below 2 in orange and a dashed line at 2."
-  chart: "Pepsi's Safety-First Ratio was highest at 0.09 in 2021, and Mondelez's lowest at -0.06 in 2024:"
-
+  chart: 'Pepsi''s Safety-First Ratio was highest at 0.09 in 2021, and Mondelez''s lowest at -0.06 in
+    2024:'
+  numbers: "\\frac{[a:1.29] - [o:2]}{[g:4.23]} = -0.17"
+  color:
+    Mean: a
+    MAR per Observation: o
+    Standard Deviation: g
 upside-potential-ratio:
-  lead: "Take twelve monthly returns, sorted from worst to best. The gains above zero add up to 29.5 points, in orange, and the losses to 14 points, with squares adding up to 62:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [4, 5, 6, 7, 8, 9, 10, 11]}
-  alt: "Twelve columns sorted from -6 to 8, with the eight positive ones in orange."
-  numbers: "\\frac{29.5 / 12}{\\sqrt{62 / 12}} = 1.08"
-  chart: "Lululemon's Upside Potential Ratio peaked at 0.64 in 2023 and was lowest at 0.35 in 2025:"
-
+  lead: >-
+    Take twelve monthly returns. The gains above zero add up to 29.5 points, and the squares of the losses
+    to 62:
+  draw: true
+  alt: An average gain of 2.46 above a downside deviation of 2.27.
+  formula: 0
+  numbers: "\\frac{[a:29.5] / 12}{\\sqrt{[o:62] / 12}} = 1.08"
+  chart: 'Lululemon''s Upside Potential Ratio peaked at 0.64 in 2023 and was lowest at 0.35 in 2025:'
+  color:
+    Upside Potential: a
+    Downside Deviation: o
 farinelli-tibiletti-ratio:
+  lead: >-
+    Take twelve monthly returns. With orders 1 for the gains and 2 for the losses, the gains add up to
+    29.5 points, and the losses to 62 in squares:
+  draw: true
+  alt: Eight gains that add up to 29.5 above four squared losses that add up to 62.
   formula: 0
-  lead: "Take twelve monthly returns, sorted from worst to best. With orders 1 for the gains and 2 for the losses, the gains above zero (in orange) add up to 29.5 points, and the losses to 62 in squares. The ratio is:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [4, 5, 6, 7, 8, 9, 10, 11]}
-  alt: "Twelve columns sorted from -6 to 8, with the positive ones in orange."
-  numbers: "\\frac{29.5 / 12}{\\sqrt{62 / 12}} = 1.08"
-  chart: "Nike's Farinelli-Tibiletti Ratio was highest at 0.96 in 2021, and lowest at 0.32 in 2024:"
-
+  numbers: "\\frac{[a:29.5] / 12}{\\sqrt{[o:62] / 12}} = 1.08"
+  chart: 'Nike''s Farinelli-Tibiletti Ratio was highest at 0.96 in 2021, and lowest at 0.32 in 2024:'
+  color:
+    "\\text{MAX}(\\text{Excess Return}, 0)": a
+    "\\text{MAX}(-\\text{Excess Return}, 0)": o
 risk-return-ratio:
-  lead: "Take an asset with a mean return of 10% a year and a standard deviation of 20%. Its risk-return ratio is:"
-  rows: [{"parts": [{"size": 10, "label": "Mean return", "value": "10%", "color": "a"}]}, {"parts": [{"size": 20, "label": "Standard deviation", "value": "20%", "color": "o"}]}]
-  alt: "A bar of 10% for the mean return, and under it a bar twice as long, 20%, for the standard deviation."
-  color: {"Standard Deviation": "o"}
+  lead: >-
+    Take an asset with a mean return of 10% a year and a standard deviation of 20%. Its risk-return ratio
+    is:
+  draw: true
+  alt: A bell curve around a mean of 10%, with a standard deviation of 20% marked beside it.
+  color:
+    Mean: a
+    Standard Deviation: o
   numbers: "\\frac{[a:10\\%]}{[o:20\\%]} = 0.5"
-  chart: "Microsoft's ratio was highest at 2.23 in 2021 and lowest at -0.76 in 2022:"
-
+  chart: 'Microsoft''s ratio was highest at 2.23 in 2021 and lowest at -0.76 in 2022:'
 d-ratio:
-  lead: "Take twelve monthly returns, sorted from worst to best. There are 4 losses in orange, adding up to 14 points, and 8 gains, adding up to 29.5 points. The d Ratio weighs each side by its count:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 2, 3]}
-  alt: "Twelve columns sorted from -6 to 8, with the four losses in orange."
-  numbers: "\\frac{4 \\cdot 14}{8 \\cdot 29.5} = 0.24"
-  chart: "Mondelez's d Ratio reached 1.37 in 2024, the highest value in the chart, while Coca-Cola's stayed below 1:"
-
+  lead: >-
+    Take twelve monthly returns: 4 losses that add up to 14 points, and 8 gains that add up to 29.5 points.
+    The d Ratio weighs each side by its count:
+  draw: true
+  alt: 'Two rectangles: 4 losses wide and 14 high, 8 gains wide and 29.5 high.'
+  numbers: "\\frac{[v:4] \\cdot [o:14]}{[g:8] \\cdot [a:29.5]} = 0.24"
+  chart: >-
+    Mondelez's d Ratio reached 1.37 in 2024, the highest value in the chart, while Coca-Cola's stayed
+    below 1:
+  color:
+    n_{d}: v
+    n_{u}: g
+    "\\min\\left(\\text{Return}_{i}, 0\\right)": o
+    "\\max\\left(\\text{Return}_{i}, 0\\right)": a
 prospect-ratio:
+  lead: >-
+    Take twelve monthly returns, with gains of 29.5 points, losses of 14 and a downside deviation of 2.27,
+    against a threshold of 0. The losses count 2.25 times as much as gains, so the two net to a negative
+    sum:
+  draw: true
+  alt: >-
+    Columns for gains of 29.5, losses of 14, those losses times 2.25, a net of -2, a threshold of 0 and
+    a downside deviation of 2.27.
   formula: 0
-  lead: "Take twelve monthly returns, sorted from worst to best. The four losses in orange count 2.25 times as much as gains, so the 29.5 points of gains and the 14 points of losses net to a negative sum:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 2, 3]}
-  alt: "Twelve columns sorted from -6 to 8, with the four losses in orange."
-  numbers: "\\frac{\\frac{29.5 - 2.25 \\cdot 14}{12}}{\\sqrt{62 / 12}} = -0.07"
-  chart: "All three banks had negative Prospect Ratios in every year, with Bank of America at -0.80 in 2022:"
-
+  numbers: "\\frac{\\frac{[a:29.5] - [v:2.25] \\cdot [o:14]}{12} - [g:0]}{[y:2.27]} = -0.07"
+  chart: 'All three banks had negative Prospect Ratios in every year, with Bank of America at -0.80 in
+    2022:'
+  color:
+    "\\max\\left(\\text{Return}_{i}, 0\\right)": a
+    "\\min\\left(\\text{Return}_{i}, 0\\right)": o
+    "\\lambda": v
+    MAR: g
+    Downside Deviation: "y"
 omega-excess-return:
+  lead: >-
+    Take a fund that returns 10%, with a downside Beta of 1.2 against a benchmark whose downside risk
+    is 10%. The charge for that risk is 3.6%, so 6.4% is left:
+  draw: true
+  alt: >-
+    A return of 10%, a downside risk of the benchmark of 10%, a charge of 3.6% and the 6.4% that is left.
   formula: 0
-  lead: "Take twelve monthly returns, sorted from worst to best. The Omega Excess Return charges for the losses in orange at the benchmark's downside risk:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 2, 3]}
-  alt: "Twelve columns sorted from -6 to 8, with the four losses in orange."
-  chart: "ConocoPhillips had the highest Omega Excess Return at 83% in 2021, and the lowest at -16% in 2024:"
-
+  chart: 'ConocoPhillips had the highest Omega Excess Return at 83% in 2021, and the lowest at -16% in
+    2024:'
+  numbers: "[a:10\\%] - 3 \\cdot [o:1.2] \\cdot ([v:10\\%])^{2} = 6.4\\%"
+  color:
+    Return: a
+    "\\beta_{S}": o
+    "\\sigma_{\\text{DB}}": v
 risk-measure-ratio:
-  chart: "Microsoft's ratio peaked at 0.025 in 2021, and Coca-Cola's went below zero to -0.0019 in 2023:"
-
+  chart: 'Microsoft''s ratio peaked at 0.025 in 2021, and Coca-Cola''s went below zero to -0.0019 in 2023:'
 probabilistic-momentum:
-  chart: "Coca-Cola's confidence reached 93% in 2022 and fell to 3% in 2023, while Microsoft's was 90% in 2021:"
-
+  chart: >-
+    Coca-Cola's confidence reached 93% in 2022 and fell to 3% in 2023, while Microsoft's was 90% in 2021:
 maximum-daily-return:
-  lead: "Take twenty trading days of a stock's returns. The largest daily return, 6%, in orange, is its MAX for the month:"
-  columns: {"title": "Twenty daily returns of a month (%)", "values": [0.4, -1.2, 0.8, 2.1, -0.6, 0.3, 6.0, -0.9, 1.1, -2.0, 0.5, -0.3, 1.4, -0.7, 0.6, -1.5, 0.9, -0.2, 1.3, -0.8], "marked": [6]}
-  alt: "Twenty columns of daily returns, mostly small, with one tall column at 6 in orange."
-  chart: "Tesla's largest one-day gain of 23% in April 2025 was the biggest in the chart, while Apple's was 15%:"
-
+  lead: >-
+    Take twenty trading days of a stock's returns. The largest daily return, 6%, in orange, is its MAX
+    for the month:
+  draw: true
+  alt: Twenty daily returns with the largest, 6%, in orange.
+  chart: >-
+    Tesla's largest one-day gain of 23% in April 2025 was the biggest in the chart, while Apple's was
+    15%:
 52-week-high-ratio:
-  lead: "Take a stock that rises from 80 to 120 over the year and then falls back to 100. Its 52-week high ratio is the last close over the highest close:"
-  paths: {"lines": [{"color": "a", "values": [80, 95, 110, 120, 110, 100]}], "levels": [{"at": 120, "label": "Highest close: 120", "left": true}]}
-  alt: "A price line that rises from 80 to a peak of 120 and falls back to 100, with a level drawn at 120 for the highest close."
+  lead: >-
+    Take a stock that rises from 80 to 120 over the year and then falls back to 100. Its 52-week high
+    ratio is the last close over the highest close:
+  draw: true
+  alt: A price that rises to 120 and ends the year at 100, with a dashed line at its highest close.
   numbers: "\\frac{[a:100]}{[o:120]} = 0.83"
-  chart: "Tesla fell to 54% of its 52-week high in March 2025, the lowest value in the chart, while Coca-Cola stayed above 85%:"
-
+  chart: >-
+    Tesla fell to 54% of its 52-week high in March 2025, the lowest value in the chart, while Coca-Cola
+    stayed above 85%:
+  color:
+    "\\text{Close}_{t}": a
+    "\\text{Max}(\\text{Close}, 252)": o
 information-discreteness:
-  lead: "Take twenty days of a stock's returns with a positive total. Nine days are up, in orange, and eleven are down:"
-  columns: {"title": "Twenty daily returns (%)", "values": [0.5, -0.8, 1.1, -0.4, 0.9, -0.4, 0.6, -0.3, 1.4, -0.9, 0.7, -1.0, 0.8, -0.6, 0.4, -1.1, -0.3, -0.5, 1.2, -0.7], "marked": [0, 2, 4, 6, 8, 10, 12, 14, 18]}
-  alt: "Twenty columns of daily returns, alternating up and down, with the nine up days in orange."
-  numbers: "\\frac{11}{20} - \\frac{9}{20} = 0.1"
-  chart: "Apple's was negative in five of the six months, between -0.19 and -0.17, and 0.11 in June 2025:"
-
+  lead: >-
+    Take a stock with a return of 3% over twenty days. It rose on nine of them and fell on eleven, so
+    the gain came in a few large steps:
+  draw: true
+  alt: Twenty days, nine of them up in orange and eleven down in blue.
+  numbers: "\\operatorname{sign}([v:3\\%]) \\cdot \\left([a:\\frac{11}{20}] - [o:\\frac{9}{20}]\\right)
+    = 0.1"
+  chart: 'Apple''s was negative in five of the six months, between -0.19 and -0.17, and 0.11 in June 2025:'
+  color:
+    PRET: v
+    Negative Share: a
+    Positive Share: o
 time-series-momentum:
-  lead: "Take a year of monthly excess returns that add up to 7.5%. The signal is long, scaled to a target volatility, because the sum is positive:"
-  columns: {"title": "Monthly excess returns over the last year (%)", "values": [1, -0.5, 2, 0.5, 1.5, -1, 2, 0.5, 1, -0.5, 0.5, 0.5], "level": {"at": 0, "label": "Zero"}}
-  alt: "Twelve columns of monthly excess returns, mostly above zero."
-  chart: "The long Treasury bond fund's signal was -3.02 in January 2025 and 2.61 in April 2025, when it turned long, while Gold's stayed long:"
-
+  lead: >-
+    Take a year of monthly excess returns that add up to 7.5%, on an asset with a volatility of 20% a
+    year. The sum is positive, so the signal is long, and it takes twice the asset to reach the target
+    volatility of 40%:
+  draw: true
+  alt: The sum of a year of monthly excess returns, which climbs to 7.5%.
+  chart: >-
+    The long Treasury bond fund's signal was -3.02 in January 2025 and 2.61 in April 2025, when it turned
+    long, while Gold's stayed long:
+  numbers: "\\frac{\\operatorname{sign}([a:7.5\\%]) \\cdot 0.4}{[o:20\\%]} = 2"
+  color:
+    Excess Return: a
+    "\\sigma_{t}": o
 residual-momentum:
-  lead: "Take twelve monthly residual returns, the part of a stock's returns that the three factors do not explain, oldest first. The momentum sums the orange months and scales them by their volatility:"
-  columns: {"title": "Monthly residual returns, oldest first (%)", "values": [0.5, -0.8, 1.2, 0.3, -0.4, 0.9, 1.5, -0.6, 0.7, 1.1, -1.3, 0.8], "marked": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
-  alt: "Twelve columns of residual returns, the first eleven in orange and the last in blue."
-  chart: "Microsoft's residual momentum was negative in every month shown and reached -7.22 in March 2025, while Apple's peaked at 3.81 in the same month:"
-
+  lead: >-
+    Take twelve monthly residual returns, the part of a stock's returns that the three factors do not
+    explain, oldest first. The momentum sums the orange months and scales them by their volatility:
+  draw: true
+  alt: Twelve residual returns, the first eleven in orange and the last left out.
+  chart: >-
+    Microsoft's residual momentum was negative in every month shown and reached -7.22 in March 2025, while
+    Apple's peaked at 3.81 in the same month:
 liquidity-beta:
-  chart: "Coca-Cola's liquidity beta was between -0.16 and -0.18 from July to December 2025, while Microsoft's peaked at 0.06 in August:"
-
+  chart: >-
+    Coca-Cola's liquidity beta was between -0.16 and -0.18 from July to December 2025, while Microsoft's
+    peaked at 0.06 in August:
 intermediary-beta:
-  chart: "Apple's intermediary beta fell from -0.45 in the first quarter of 2024 to -0.82 in the last quarter of 2025:"
-
+  chart: >-
+    Apple's intermediary beta fell from -0.45 in the first quarter of 2024 to -0.82 in the last quarter
+    of 2025:
 momentum:
-  lead: "Take a stock's monthly returns over the last year, oldest first. Momentum compounds the orange months and leaves out the most recent one:"
-  columns: {"title": "Monthly returns, oldest first (%)", "values": [2, -3, 4, 1, -2, 5, 3, -1, 2, 4, -6, 1], "marked": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
-  alt: "Twelve columns of monthly returns between -6 and 5, with the first eleven in orange and the last one in blue."
-  chart: "Nvidia's momentum was 187% in December 2024 and 32% in December 2025, while Coca-Cola's was 20% in December 2025:"
-
+  lead: >-
+    Take the price of a stock over the last year. Momentum is the return over the orange months and leaves
+    out the most recent one:
+  draw: true
+  alt: A share price over twelve months, with the first eleven in orange and the last month left out.
+  chart: >-
+    Nvidia's momentum was 187% in December 2024 and 32% in December 2025, while Coca-Cola's was 20% in
+    December 2025:
 six-minus-one-momentum:
-  lead: "Take a stock's last six monthly returns, oldest first. The six-minus-one momentum compounds the orange months and leaves out the most recent one:"
-  columns: {"title": "Last six monthly returns, oldest first (%)", "values": [1, 4, -2, 3, -5, 2], "marked": [0, 1, 2, 3, 4]}
-  alt: "Six columns of monthly returns, the first five in orange and the last one in blue."
-  chart: "Nvidia's six-minus-one momentum was 128% in June 2024 and 12% in December 2025, while Microsoft's was -1% then:"
-
+  lead: >-
+    Take a stock's last six monthly returns, oldest first. The six-minus-one momentum compounds the orange
+    months and leaves out the most recent one:
+  draw: true
+  alt: Six monthly returns, the first five in orange and the last left out.
+  chart: >-
+    Nvidia's six-minus-one momentum was 128% in June 2024 and 12% in December 2025, while Microsoft's
+    was -1% then:
 intermediate-momentum:
-  lead: "Take a stock's monthly returns over the last year, oldest first. The intermediate momentum uses only the first half of the year, in orange:"
-  columns: {"title": "Monthly returns, oldest first (%)", "values": [3, -1, 2, 5, -2, 4, 1, -3, 2, 1, -4, 2], "marked": [0, 1, 2, 3, 4, 5]}
-  alt: "Twelve columns of monthly returns, the first six in orange and the last six in blue."
-  chart: "Nvidia's intermediate momentum was 157% in December 2024 and 18% in December 2025, while Apple's was -18% then:"
-
+  lead: >-
+    Take the price of a stock over the last year. The intermediate momentum uses only the return over
+    the first half, in orange:
+  draw: true
+  alt: A share price over twelve months, with the first half in orange and the second in grey.
+  chart: >-
+    Nvidia's intermediate momentum was 157% in December 2024 and 18% in December 2025, while Apple's was
+    -18% then:
 short-term-reversal:
-  lead: "Take a stock's monthly returns over the last year, oldest first. The short-term reversal is the most recent month alone, in orange:"
-  columns: {"title": "Monthly returns, oldest first (%)", "values": [2, -3, 4, 1, -2, 5, 3, -1, 2, 4, -6, 1], "marked": [11]}
-  alt: "Twelve columns of monthly returns, with the most recent one in orange."
-  chart: "Nvidia's reversal signal was 28% in January 2024 and 5% in December 2025, the highest of the four in both months:"
-
+  lead: >-
+    Take a stock's monthly returns over the last year, oldest first. The short-term reversal is the most
+    recent month alone, in orange:
+  draw: true
+  alt: Twelve monthly returns with only the last one in orange.
+  chart: >-
+    Nvidia's reversal signal was 28% in January 2024 and 5% in December 2025, the highest of the four
+    in both months:
 medium-term-reversal:
-  lead: "Take eighteen monthly returns of a stock, oldest first. The medium-term reversal uses the six months from month 18 to month 13 back, in orange:"
-  columns: {"title": "Monthly returns, oldest first (%)", "values": [1, -2, 3, 2, -1, 4, -3, 2, 1, -2, 3, -1, 2, -4, 1, 3, -2, 2], "marked": [0, 1, 2, 3, 4, 5]}
-  alt: "Eighteen columns of monthly returns, the first six in orange."
-  chart: "Nvidia's medium-term reversal was 157% in June 2025 and 9% in December 2025, while Microsoft's was -5% at the end:"
-
+  lead: >-
+    Take eighteen monthly returns of a stock, oldest first. The medium-term reversal uses the six months
+    from month 18 to month 13 back, in orange:
+  draw: true
+  alt: Eighteen monthly returns, the first six in orange.
+  chart: >-
+    Nvidia's medium-term reversal was 157% in June 2025 and 9% in December 2025, while Microsoft's was
+    -5% at the end:
 long-term-reversal:
-  lead: "Take a stock's yearly returns over the last five years, oldest first. The long-term reversal uses the four years before the last one, in orange:"
-  columns: {"title": "Yearly returns, oldest first (%)", "values": [20, -10, 35, 15, 8], "marked": [0, 1, 2, 3], "below": [{"at": 0.5, "label": "5 years back"}, {"at": 4.5, "label": "Last year"}]}
-  alt: "Five columns of yearly returns, the first four in orange and the last one in blue."
-  chart: "Nvidia's long-term reversal rose to 931% in December 2025, the highest of the four, while Coca-Cola's was 28%:"
-
+  lead: >-
+    Take a stock's yearly returns over the last five years, oldest first. The long-term reversal uses
+    the four years before the last one, in orange:
+  draw: true
+  alt: Five yearly returns, the first four in orange and the last left out.
+  chart: >-
+    Nvidia's long-term reversal rose to 931% in December 2025, the highest of the four, while Coca-Cola's
+    was 28%:
 return-seasonality:
-  lead: "Take a stock's return in the same calendar month of each of the last five years, oldest first. Seasonality averages the orange years, two to five years back:"
-  columns: {"title": "Same calendar month in past years (%)", "values": [2, -6, 3, 5, 4], "marked": [0, 1, 2, 3], "below": [{"at": 0.5, "label": "5 years back"}, {"at": 4.5, "label": "1 year back"}]}
-  alt: "Five columns of yearly returns for one calendar month, the first four in orange and the last in blue."
+  lead: >-
+    Take a stock's return in the same calendar month of each of the last five years. Seasonality averages
+    the orange years, two to five years back, which gives the dashed line:
+  draw: true
+  alt: The return in the same month of five years, with the average of the first four at 1%.
   numbers: "\\frac{2\\% - 6\\% + 3\\% + 5\\%}{4} = 1\\%"
-  chart: "Nvidia's seasonal return was -3% in December 2023 and 19% in October 2025, its highest value:"
-
+  chart: 'Nvidia''s seasonal return was -3% in December 2023 and 19% in October 2025, its highest value:'
 off-season-return:
-  lead: "Take the average return of each calendar month over four years, with the current month last. The off-season return averages the eleven other months, in orange:"
-  columns: {"title": "Average return of each calendar month (%)", "values": [1.2, 0.4, -0.6, 1.5, 0.8, -0.2, 1.0, 0.3, 0.9, -0.4, 1.1, 0.6], "marked": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "below": [{"at": 0.5, "label": "Jan"}, {"at": 11.5, "label": "Dec"}]}
-  alt: "Twelve columns of average monthly returns, the first eleven in orange and the last in blue."
-  chart: "Apple's off-season return stayed between 1.4% and 3.9%, peaking at 3.9% in August 2024:"
-
+  lead: >-
+    Take the average return of each calendar month over four years, in a December. The 48 months add up
+    to 26.4%. The off-season return leaves out the Decembers, with their average of 0.6%, and averages
+    the eleven other months, in orange:
+  draw: true
+  alt: Average return of each calendar month, with the current month left out.
+  chart: 'Apple''s off-season return stayed between 1.4% and 3.9%, peaking at 3.9% in August 2024:'
+  numbers: "\\frac{[o:26.4\\%] - [a:0.6\\%] \\cdot (4 - 1 + 1)}{11 \\cdot (4 - 1 + 1)} = 0.55\\%"
+  color:
+    R_{t-m}: o
+    Seasonal: a
 bootstrap-statistics:
   formula: 1
-  chart: "Across the simulated histories, the median annualized return was 17%, and the lowest and highest percentiles shown ran from -4% to 41%:"
-
+  chart: >-
+    Across the simulated histories, the median annualized return was 17%, and the lowest and highest percentiles
+    shown ran from -4% to 41%:
 variability-weighted-return-vwr:
-  lead: "Take two assets that both end a year at 1.2 times their start. The dashed line is the steady growth path, and the fund that swings further from it keeps less of its return:"
-  paths: {"lines": [{"label": "Steady growth to 1.2", "color": "m", "dashed": true, "values": [1.0, 1.0153, 1.0309, 1.0466, 1.0627, 1.0789, 1.0954, 1.1122, 1.1292, 1.1465, 1.1641, 1.1819, 1.2]}, {"label": "Fund", "color": "o", "values": [1.0, 1.0221, 1.0171, 1.0676, 1.0343, 1.1149, 1.0516, 1.1493, 1.0991, 1.1695, 1.1486, 1.1898, 1.2]}]}
-  alt: "A dashed steady line rising to 1.2, and a swinging line that ends at the same point but strays further from the dashed one."
-  chart: "Microsoft's variability-weighted return was 54% in 2021 and -26% in 2022, the lowest of the three:"
-
+  lead: >-
+    Take a fund that ends a year at 1.2 times its start. The dashed line is the steady growth path, and
+    the fund deviates from it with a standard deviation of 2.3%. That is little against the maximum of
+    20%, so it keeps almost all of its return:
+  draw: true
+  alt: A steady dashed path and a swinging fund that both end at 1.2.
+  chart: 'Microsoft''s variability-weighted return was 54% in 2021 and -26% in 2022, the lowest of the
+    three:'
+  numbers: "[a:20\\%] \\cdot \\left(1 - \\left(\\frac{[o:2.3\\%]}{[v:20\\%]}\\right)^{[g:2]}\\right) =
+    19.7\\%"
+  color:
+    Annualized Return: a
+    Deviation: o
+    "\\texttt{maximum\\_deviation}": v
+    "\\texttt{tau}": g
 strategy-risk:
-  chart: "Apple wins on 53% of days but would need 56% to reach the target, which gives a probability of failure of 99%:"
-
+  chart: >-
+    Apple wins on 53% of days but would need 56% to reach the target, which gives a probability of failure
+    of 99%:
 calmar-ratio:
-  lead: "Take a fund that rises from 100 to a peak of 121, falls to 90 and recovers to 120. The Calmar Ratio divides its return by the largest fall from a peak, here about 26%:"
-  paths: {"lines": [{"color": "a", "values": [100, 108, 121, 103, 90, 99, 112, 120]}], "fall": {"from": 2, "to": 4, "high": "121", "low": "90", "label": "-26%"}}
-  alt: "A line that rises to 121, falls to 90 and climbs back to 120, with the fall from the peak marked."
-  numbers: "\\frac{20\\%}{|-25.6\\%|} = 0.78"
-  chart: "The US stock market fund's Calmar Ratio peaked at 4.93, the highest value in the chart, and fell to -0.77:"
-
+  lead: >-
+    Take a fund that rises from 100 to a peak of 121, falls to 90 and recovers to 120. The Calmar Ratio
+    divides its return by the largest fall from a peak, here about 26%:
+  draw: true
+  alt: A fund that rises to 121, falls to 90 and ends at 120, with the fall of 26% marked.
+  numbers: "\\frac{[a:20\\%]}{|[o:-25.6\\%]|} = 0.78"
+  chart: >-
+    The US stock market fund's Calmar Ratio peaked at 4.93, the highest value in the chart, and fell to
+    -0.77:
+  color:
+    Return: a
+    Maximum Drawdown: o
 sterling-ratio:
+  lead: >-
+    Take a fund that returns 22%, while its deepest falls average 23.2%. The Sterling Ratio divides the
+    return by that average plus 10 points:
+  draw: true
+  alt: A return of 22% above the falls of 23.2% and the 10 points added to them.
   formula: 2
-  lead: "Take a fund that rises from 100 to 125, falls to 96 and recovers to 122. The Sterling Ratio divides its return by the average of its deepest falls plus 10 points, shown here by the largest fall:"
-  paths: {"lines": [{"color": "a", "values": [100, 112, 125, 110, 96, 104, 115, 122]}], "fall": {"from": 2, "to": 4, "high": "125", "low": "96", "label": "-23%"}}
-  alt: "A line that rises to 125, falls to 96 and climbs back to 122, with the largest fall from the peak marked."
-  numbers: "\\frac{22\\%}{|-23.2\\%| + 10\\%} = 0.66"
-  chart: "Southern's Sterling Ratio peaked at 1.17 in 2024, while NextEra's fell to -1.03:"
-
+  numbers: "\\frac{[a:22\\%]}{|[o:-23.2\\%]| + [v:10\\%]} = 0.66"
+  chart: 'Southern''s Sterling Ratio peaked at 1.17 in 2024, while NextEra''s fell to -1.03:'
+  color:
+    Annualized Return: a
+    D_{\text{Lar}}: o
+    Adjustment: v
 burke-ratio:
+  lead: >-
+    Take a fund that falls three times on its way from 100 to 110, by 5%, 23% and 5%, while the risk free
+    rate gives 2%. The Burke Ratio counts every fall, squared, so the largest weighs most:
+  draw: true
+  alt: A fund that goes from 100 to 110 with three falls marked in orange.
   formula: 0
-  lead: "Take a fund that falls several times on its way from 100 to 110. The Burke Ratio counts every fall, and the one marked here is the largest:"
-  paths: {"lines": [{"color": "a", "values": [100, 95, 104, 80, 92, 101, 96, 110]}], "fall": {"from": 2, "to": 3, "high": "104", "low": "80", "label": "-23%"}}
-  alt: "A line with several falls, the largest from 104 to 80 marked."
-  chart: "RTX's Burke Ratio rose to 1.05 in 2025, the highest value in the chart, while Boeing's peaked at 0.21:"
-
+  chart: >-
+    RTX's Burke Ratio rose to 1.05 in 2025, the highest value in the chart, while Boeing's peaked at 0.21:
+  numbers: "\\frac{[a:10\\%] - [v:2\\%]}{\\sqrt{([o:5\\%])^{2} + ([o:23\\%])^{2} + ([o:5\\%])^{2}}} =
+    0.33"
+  color:
+    Return: a
+    Risk Free Rate: v
+    Drawdown: o
 modified-burke-ratio:
   formula: 0
-  chart: "RTX's Modified Burke Ratio reached 16.62 in 2025, the highest value in the chart, while Lockheed Martin peaked at 5.15:"
-
+  chart: >-
+    RTX's Modified Burke Ratio reached 16.62 in 2025, the highest value in the chart, while Lockheed Martin
+    peaked at 5.15:
 ulcer-performance-index-upi:
+  lead: >-
+    Take a fund that returns 8% over eight dates, when the risk free rate is 2%. On four of the dates
+    it is below its highest value, by up to 9.4%. The Ulcer Index is the root of the average squared fall
+    over all eight dates, 4.4%:
+  draw: true
+  alt: >-
+    A return of 8% and a risk free rate of 2% next to the falls below the highest value on four dates:
+    5.8, 1.9, 9.4 and 5.7%. The Ulcer Index lies at 4.4%.
   formula: 0
-  lead: "Take a fund that rises to 106 and then falls to 96. The Ulcer Index measures how deep and how long the fund sat below its peak, and the fall marked here is the deepest one:"
-  paths: {"lines": [{"color": "a", "values": [100, 104, 98, 102, 106, 96, 100, 108]}], "fall": {"from": 4, "to": 5, "high": "106", "low": "96", "label": "-9%"}}
-  alt: "A line that rises to 106 and falls to 96 before recovering, with the fall marked."
-  chart: "AT&T's Ulcer Performance Index jumped to 11.62 in 2024, just above T-Mobile's 11.53:"
-
+  chart: 'AT&T''s Ulcer Performance Index jumped to 11.62 in 2024, just above T-Mobile''s 11.53:'
+  numbers: "\\frac{[a:8\\%] - [v:2\\%]}{[o:4.4\\%]} = 1.36"
+  color:
+    Period Return: a
+    Risk Free Rate: v
+    Ulcer Index: o
 gain-to-pain-ratio:
+  lead: >-
+    Take a stock whose daily gains add up to 6% over a year and whose daily losses add up to 4%. Its net
+    return is 2%, which it earned for each unit of loss:
+  draw: true
+  alt: Steps from gains of 6%, down 4% of losses, to 2%.
   formula: 0
-  lead: "Take a stock whose daily gains add up to 6% over a year and whose daily losses add up to 4%. Its net return is 2%, which it earned for each unit of loss:"
-  rows: [{"parts": [{"size": 6, "label": "Gains", "value": "6%", "color": "a"}]}, {"parts": [{"size": 4, "label": "Losses", "value": "4%", "color": "o"}]}]
-  alt: "A bar of 6% for the gains, and under it a shorter bar of 4% for the losses."
   numbers: "\\frac{[a:6\\%] - [o:4\\%]}{[o:4\\%]} = 0.5"
-  chart: "Silver's ratio rose to 0.57 in 2025, the highest value in the chart, while copper's peaked at 0.26:"
-
+  chart: 'Silver''s ratio rose to 0.57 in 2025, the highest value in the chart, while copper''s peaked
+    at 0.26:'
+  color:
+    "\\min\\left(\\text{Return}_{i}, 0\\right)": o
+    Return: a
 omega-sharpe-ratio:
+  lead: >-
+    Take twelve monthly returns that add up to 15.5 points, and a threshold of 1 a month, so 12 in total.
+    The five months below the threshold fall short of it by 18.5 points:
+  draw: true
+  alt: Steps from returns of 15.5, down 12 for the threshold, to 3.5, next to shortfalls of 18.5.
   formula: 0
-  lead: "Take twelve monthly returns, sorted from worst to best. The gains add up to 29.5 points, and the shortfalls below zero, in orange, to 14 points:"
-  columns: {"title": "Twelve monthly returns, worst to best (%)", "values": [-6, -4, -3, -1, 0.5, 1, 2, 3, 4, 5, 6, 8], "marked": [0, 1, 2, 3]}
-  alt: "Twelve columns sorted from -6 to 8, with the shortfalls below zero in orange."
-  numbers: "\\frac{29.5 - 14}{14} = 1.11"
-  chart: "All three commodities had negative Omega-Sharpe Ratios in every year, with silver's closest to zero at -0.55:"
-
+  numbers: "\\frac{[a:15.5] - 12 \\cdot [v:1]}{[o:18.5]} = 0.19"
+  chart: >-
+    All three commodities had negative Omega-Sharpe Ratios in every year, with silver's closest to zero
+    at -0.55:
+  color:
+    "\\max\\left(\\text{MAR} - \\text{Return}_{i}, 0\\right)": o
+    Return: a
+    MAR: v
 pain-ratio:
+  lead: >-
+    Take a fund that ends 4% higher, when the risk free rate is 1%, and falls below its highest value
+    three times. The Pain Index is the average gap between the two, the orange area, here 2.7%:
+  draw: true
+  alt: A fund and its highest value so far, with the gap between them filled in.
   formula: 0
-  lead: "Take a fund that peaks at 110 and falls to 101. The Pain Index averages every day spent below the peak, and the fall marked here is the largest:"
-  paths: {"lines": [{"color": "a", "values": [100, 108, 103, 110, 101, 107, 111, 104]}], "fall": {"from": 3, "to": 4, "high": "110", "low": "101", "label": "-8%"}}
-  alt: "A line that peaks at 110 and falls to 101, with the fall marked."
-  chart: "Home Depot's Pain Ratio peaked at 1.70 and was lowest at -1.34, while Target's was negative in all four years:"
-
+  chart: >-
+    Home Depot's Pain Ratio peaked at 1.70 and was lowest at -1.34, while Target's was negative in all
+    four years:
+  numbers: "\\frac{[a:4\\%] - [v:1\\%]}{[o:2.7\\%]} = 1.1"
+  color:
+    Period Return: a
+    Risk Free Rate: v
+    Pain Index: o
 serenity-index:
-  lead: "Take a fund that peaks at 120 and falls to 96 before rising to 124. The Serenity Index penalizes the deepest drawdowns, and the one marked here is the largest:"
-  paths: {"lines": [{"color": "a", "values": [100, 114, 93, 108, 101, 120, 96, 124]}], "fall": {"from": 5, "to": 6, "high": "120", "low": "96", "label": "-20%"}}
-  alt: "A line that peaks at 120 and falls to 96 before rising to 124, with the fall marked."
-  chart: "Microsoft's Serenity Index reached 52.83 in 2021, the highest value in the chart, while Apple's peaked at 12.94:"
-
+  lead: >-
+    Take a fund that rises 24% when the risk free rate is 4%, and falls 18% and later 20% on its way.
+    Its Ulcer Index is 10.6%. Its deepest fall is as large as its volatility, which gives a Pitfall Indicator
+    of 1.0:
+  draw: true
+  alt: A fund that ends higher, with its two deep falls of 18% and 20% marked.
+  chart: >-
+    Microsoft's Serenity Index reached 52.83 in 2021, the highest value in the chart, while Apple's peaked
+    at 12.94:
+  numbers: "\\frac{[a:24\\%] - [v:4\\%]}{[o:10.6\\%] \\cdot [g:1.0]} = 1.89"
+  color:
+    Period Return: a
+    Risk Free Rate: v
+    Ulcer Index: o
+    Pitfall Indicator: g
 tracking-error:
-  lead: "Take a fund's monthly return minus its benchmark's over a year, in percentage points. The tracking error is how far these monthly bars spread around zero:"
-  columns: {"title": "Fund minus benchmark each month (points)", "values": [1, -2, 3, -1, 0, 2, -3, 1, 2, -2, 1, 0]}
-  alt: "Twelve columns of monthly differences between -3 and 3, above and below zero."
-  chart: "The S&P 500 fund's tracking error stayed the lowest of the three, at 0.10% at most, while the Nasdaq 100 fund's peaked at 0.67%:"
-
+  lead: >-
+    Take the monthly returns of a fund and its benchmark over a year. The fund returned 2% when the benchmark
+    returned 1%, then 0% against 2%, and so on. The tracking error is the standard deviation of these
+    differences, 1.85 points:
+  draw: true
+  alt: The monthly returns of a fund and its benchmark over a year as two lines that cross each other.
+  chart: >-
+    The S&P 500 fund's tracking error stayed the lowest of the three, at 0.10% at most, while the Nasdaq
+    100 fund's peaked at 0.67%:
+  numbers: "\\operatorname{std}([o:2] - [a:1],\\; [o:0] - [a:2],\\; \\ldots) = 1.85"
+  color:
+    Portfolio Returns: o
+    Benchmark Returns: a
 information-ratio:
-  lead: "Take a fund that beats its benchmark by 0.5% a month on average, with a tracking error of 2%. The Information Ratio is:"
-  rows: [{"parts": [{"size": 0.5, "label": "Mean active return", "value": "0.5%", "color": "a"}]}, {"parts": [{"size": 2, "label": "Tracking error", "value": "2%", "color": "o"}]}]
-  alt: "A bar of 0.5% for the mean active return, and under it a bar four times as long, 2%, for the tracking error."
-  numbers: "\\frac{[a:0.5\\%]}{[o:2\\%]} = 0.25"
-  chart: "The technology fund's information ratio peaked at 0.15 in 2023, while the health care fund's fell to -0.13 in the same year:"
-
+  lead: >-
+    Take a fund that returns 1.5% a month on average, against 1% for its benchmark, with a tracking error
+    of 2%. The Information Ratio is:
+  draw: true
+  alt: Columns for the fund's 1.5%, the benchmark's 1% and the tracking error of 2%.
+  numbers: "\\frac{[a:1.5\\%] - [v:1\\%]}{[o:2\\%]} = 0.25"
+  chart: >-
+    The technology fund's information ratio peaked at 0.15 in 2023, while the health care fund's fell
+    to -0.13 in the same year:
+  color:
+    Portfolio Return: a
+    Benchmark Return: v
+    Tracking Error: o
 upside-capture-ratio:
+  lead: >-
+    Take a fund that gains 10% over the days its benchmark rose, while the benchmark gains 8% on those
+    days:
+  draw: true
+  alt: A benchmark gain of 8% next to a fund gain of 10%, with the extra 2% marked.
   formula: 0
-  lead: "Take a fund that gains 10% over the days its benchmark rose, while the benchmark gains 8% on those days:"
-  rows: [{"parts": [{"size": 10, "label": "Fund", "value": "10%", "color": "o"}]}, {"parts": [{"size": 8, "label": "Benchmark", "value": "8%", "color": "a"}]}]
-  alt: "A bar of 10% for the fund, and under it a shorter bar of 8% for the benchmark, on the days the benchmark rose."
   numbers: "\\frac{[o:10\\%]}{[a:8\\%]} = 1.25"
-  chart: "The Nasdaq 100 fund captured more of the benchmark's gains in every year, peaking at 1.34, while the Schwab dividend fund's fell to 0.50:"
-
+  chart: >-
+    The Nasdaq 100 fund captured more of the benchmark's gains in every year, peaking at 1.34, while the
+    Schwab dividend fund's fell to 0.50:
+  color:
+    Geometric Average Return in Up Periods: o
+    Geometric Average Benchmark Return in Up Periods: a
 downside-capture-ratio:
+  lead: >-
+    Take a fund that falls 8% over the days its benchmark fell, when the benchmark falls 10% on those
+    days:
+  draw: true
+  alt: 'Two falls below zero: the benchmark 10% and the fund 8%.'
   formula: 0
-  lead: "Take a fund that falls 8% over the days its benchmark fell, when the benchmark falls 10% on those days:"
-  rows: [{"parts": [{"size": 8, "label": "Fund", "value": "8%", "color": "o"}]}, {"parts": [{"size": 10, "label": "Benchmark", "value": "10%", "color": "a"}]}]
-  alt: "A bar of 8% for the fund, and under it a longer bar of 10% for the benchmark, on the days the benchmark fell."
   numbers: "\\frac{[o:8\\%]}{[a:10\\%]} = 0.8"
-  chart: "The ARK Innovation fund's downside capture stayed the highest of the three, at 2.05 to 2.53, while the utilities fund's fell to 0.21:"
-
+  chart: >-
+    The ARK Innovation fund's downside capture stayed the highest of the three, at 2.05 to 2.53, while
+    the utilities fund's fell to 0.21:
+  color:
+    Geometric Average Return in Down Periods: o
+    Geometric Average Benchmark Return in Down Periods: a
 win-rate:
+  lead: 'Take an asset that beats its benchmark on 6 of 10 trading days:'
+  draw: true
+  alt: Ten trading days, six of them won in blue and four not.
   formula: 0
-  lead: "Take an asset that beats its benchmark on 6 of 10 trading days:"
-  rows: [{"parts": [{"size": 6, "label": "Days the asset beat the benchmark", "label_short": "Beat", "value": "6", "color": "a"}, {"size": 4, "label": "Other days", "value": "4", "color": "g"}]}]
-  alt: "A bar of 10 days, 6 of them won by the asset and 4 of them not."
-  numbers: "\\frac{[a:6]}{10} = 0.6"
-  chart: "Apple beat the benchmark on 59% of trading days in 2023, the highest rate in the chart, and on 47% in 2025:"
-
+  numbers: "\\frac{[a:6]}{[o:10]} = 0.6"
+  chart: >-
+    Apple beat the benchmark on 59% of trading days in 2023, the highest rate in the chart, and on 47%
+    in 2025:
+  color:
+    N_{\text{Win}}: a
+    N: o
 capture-ratios:
+  lead: >-
+    Take a fund that rises 6% on the days its benchmark rises 10%. Over the rising days the fund captures
+    this share of the benchmark's gain:
+  draw: true
+  alt: A benchmark that rises 10% above a fund that rises 6%.
   formula: 1
-  lead: "Take a fund that falls 6% on the days its benchmark falls 10%. Over the falling days the fund captures this share of the benchmark's loss:"
-  rows: [{"parts": [{"size": 6, "label": "Fund on falling days", "label_short": "Fund", "value": "6%", "color": "o"}]}, {"parts": [{"size": 10, "label": "Benchmark on falling days", "label_short": "Benchmark", "value": "10%", "color": "a"}]}]
-  alt: "A bar of 6% for the fund, and under it a longer bar of 10% for the benchmark, on the days it fell."
   numbers: "\\frac{[o:6\\%]}{[a:10\\%]} = 0.6"
-  chart: "The low-volatility fund's up/down capture ratio was 1.09 in 2024, the highest value, and 0.89 in 2023:"
-
+  chart: >-
+    The low-volatility fund's up/down capture ratio was 1.09 in 2024, the highest value, and 0.89 in 2023:
+  color:
+    "\\text{Average Return}_{\\text{Up}}": o
+    "\\text{Average Benchmark Return}_{\\text{Up}}": a
 outperformance-probability:
-  lead: "Take ten rolling windows of a year. The asset returns more than its benchmark in six of them:"
-  rows: [{"parts": [{"size": 6, "label": "Windows the asset won", "label_short": "Won", "value": "6", "color": "a"}, {"size": 4, "label": "Other windows", "label_short": "Other", "value": "4", "color": "g"}]}]
-  alt: "A bar of ten windows, six of them won by the asset and four not."
-  numbers: "\\frac{6}{10} = 60\\%"
-  chart: "Apple beat the benchmark in 57% of one-month windows and 89% of three-year windows, while Coca-Cola's share fell to 8%:"
-
+  lead: >-
+    Take ten rolling windows of a year, and the return of an asset minus that of its benchmark in each
+    of them. The asset does better in six:
+  draw: true
+  alt: The difference with the benchmark in ten windows, six above zero and four below.
+  numbers: "\\frac{[a:6]}{[m:10]} = 60\\%"
+  chart: >-
+    Apple beat the benchmark in 57% of one-month windows and 89% of three-year windows, while Coca-Cola's
+    share fell to 8%:
+  color:
+    N_{\text{Above}}: a
+    N_{\text{Differ}}: m
 sharpe-ratio-difference-test:
+  lead: >-
+    Take two funds with Sharpe Ratios of 0.3 and 0.1 over 46 months, whose returns have a correlation
+    of 0.5. That gives the difference of 0.2 a standard error of 0.15. If the true difference were zero,
+    the curve would be centred on zero, so 0.2 sits in its tail:
+  draw: true
+  alt: >-
+    A bell curve around zero with a difference of 0.2 in its tail, and the two ratios, their correlation
+    and the number of months beside it.
   formula: 0
-  lead: "Take two Sharpe Ratios that differ by 0.2, with a standard error of 0.15 for the difference. If the true difference were zero, the curve would be centred on zero, so 0.2 sits in its tail:"
-  paths: {"lines": [{"label": "Differences that chance gives", "color": "a", "values": [0.0, 0.1, 0.1, 0.2, 0.2, 0.4, 0.6, 0.9, 1.4, 2.0, 2.9, 4.0, 5.6, 7.7, 10.3, 13.5, 17.5, 22.3, 27.8, 34.1, 41.1, 48.7, 56.6, 64.7, 72.6, 80.1, 86.7, 92.3, 96.5, 99.1, 100.0, 99.1, 96.5, 92.3, 86.7, 80.1, 72.6, 64.7, 56.6, 48.7, 41.1, 34.1, 27.8, 22.3, 17.5, 13.5, 10.3, 7.7, 5.6, 4.0, 2.9, 2.0, 1.4, 0.9, 0.6, 0.4, 0.2, 0.2, 0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}], "marks": [{"line": 0, "at": 40, "label": "Observed difference 0.2", "under": true}, {"line": 0, "at": 30, "label": "No difference", "under": true}]}
-  alt: "A bell curve centred on zero, with a mark at 0.2 in its right tail."
-  numbers: "2 \\left(1 - \\Phi\\left(\\frac{0.2}{0.15}\\right)\\right) = 0.18"
-  chart: "The difference from the benchmark's Sharpe Ratio was -0.06 in 2024, the largest gap, with a p-value of 0.17:"
-
+  numbers: >-
+    \frac{[o:0.3] - [a:0.1]}{\sqrt{\frac{2 - 2 \cdot [v:0.5] + \frac{[o:0.3]^{2} + [a:0.1]^{2} - 2 \cdot
+    [o:0.3] \cdot [a:0.1] \cdot [v:0.5]^{2}}{2}}{[g:46]}}} = 1.33
+  chart: >-
+    The difference from the benchmark's Sharpe Ratio was -0.06 in 2024, the largest gap, with a p-value
+    of 0.17:
+  color:
+    "\\text{SR}_{a}": o
+    "\\text{SR}_{b}": a
+    "\\rho": v
+    "n": g
 ledoit-wolf-test:
-  chart: "The difference from the benchmark's Sharpe Ratio was -0.06 in 2024, the largest gap, with a p-value of 0.17:"
-
+  chart: >-
+    The difference from the benchmark's Sharpe Ratio was -0.06 in 2024, the largest gap, with a p-value
+    of 0.17:
 returns:
+  lead: >-
+    Take a stock that gains 10% in one month and loses 5% in the next. The compounded return of the two
+    months is:
+  draw: true
+  alt: Steps from 100, up 10 and down 5.5, to 104.5.
   formula: 0
-  lead: "Take a stock that gains 10% in one month and loses 5% in the next. The compounded return of the two months is:"
-  rows: [{"parts": [{"size": 10, "label": "Gain in month 1", "value": "10%", "color": "a"}]}, {"parts": [{"size": 4.5, "label": "Total after month 2", "label_short": "Total", "value": "4.5%", "color": "o"}]}]
-  alt: "A bar of 10% for the first month's gain, and under it a shorter bar of 4.5% for the total after the second month."
-  numbers: "(1 + 10\\%) \\cdot (1 - 5\\%) - 1 = 4.5\\%"
-  chart: "ASML returned 75% in 2021, the highest of the four, and -28% in 2022, the lowest:"
-
+  numbers: "(1 + [a:10\\%]) \\cdot (1 - [o:5\\%]) - 1 = 4.5\\%"
+  chart: 'ASML returned 75% in 2021, the highest of the four, and -28% in 2022, the lowest:'
+  color:
+    Daily Return: a
 excess-return:
+  lead: >-
+    Take an asset that returns 10% over a year when the risk free rate over the same year is 4%. Its excess
+    return is:
+  draw: true
+  alt: 'A column of 10%: 4% that was free of risk and 6% on top.'
   formula: 4
-  lead: "Take an asset that returns 10% over a year when the risk free rate over the same year is 4%. Its excess return is:"
-  rows: [{"parts": [{"size": 4, "label": "Risk free rate", "value": "4%", "color": "a"}, {"size": 6, "label": "Excess return", "value": "6%", "color": "o"}]}]
-  alt: "A bar of 10% split into 4% for the risk free rate and 6% for the excess return."
-  color: {"Excess Return": "o"}
-  numbers: "10\\% - 4\\% = 6\\%"
-  chart: "Chipotle's excess return was 31% in 2021 and -43% in 2025, the widest swing of the four:"
-
+  color:
+    Period Return: o
+    Period Risk Free Rate: a
+  numbers: "[o:10\\%] - [a:4\\%] = 6\\%"
+  chart: 'Chipotle''s excess return was 31% in 2021 and -43% in 2025, the widest swing of the four:'
 currency-contribution:
-  lead: "Take a share that rises 10% in its own currency, while that currency falls 5% against the investor's. The return in the investor's currency is:"
-  rows: [{"parts": [{"size": 10, "label": "Local return", "value": "10%", "color": "a"}]}, {"parts": [{"size": 4.5, "label": "Return in the investor currency", "label_short": "Return", "value": "4.5%", "color": "o"}]}]
-  alt: "A bar of 10% for the local return, and under it a shorter bar of 4.5% for the return in the investor's currency."
-  numbers: "(1 + 10\\%) \\cdot (1 - 5\\%) - 1 = 4.5\\%"
-  chart: "For a euro investor, the currency added 10% to Apple's return in 2021 and took 13% off in 2025:"
-
+  lead: >-
+    Take a share that rises 10% in its own currency, while that currency falls 5% against the investor's.
+    The investor earns 1.10 times 0.95 minus 1, or 4.5%, so the currency took away:
+  draw: true
+  alt: Steps from a local return of 10%, down 5.5 points for the currency, to 4.5%.
+  numbers: "[o:4.5\\%] - [a:10\\%] = -5.5\\%"
+  chart: 'For a euro investor, the currency added 10% to Apple''s return in 2021 and took 13% off in 2025:'
+  color:
+    Local Return: a
+    Return: o
 compound-growth-rate:
+  lead: 'Take an investment worth 100 at the start and 200 after five years. It grows at a constant rate
+    of:'
+  draw: true
+  alt: Six columns that grow 14.9% a year from 100 to 200.
   formula: 1
-  lead: "Take an investment worth 100 at the start and 200 after five years. It grows at a constant rate of:"
-  rows: [{"parts": [{"size": 100, "label": "First value", "value": "100", "color": "a"}]}, {"parts": [{"size": 200, "label": "Last value", "value": "200", "color": "o"}]}]
-  alt: "A bar of 200 for the last value, and under it a bar of 100 for the first value, half as long."
-  color: {"Final Value": "o", "Initial Value": "a"}
-  numbers: "\\left(\\frac{[o:200]}{[a:100]}\\right)^{\\frac{1}{5}} - 1 = 14.9\\%"
-  chart: "Ethereum grew at 32% a year, ahead of Bitcoin at 24% and the benchmark at 15%:"
-
+  color:
+    Final Value: o
+    Initial Value: a
+    Years: v
+  numbers: "\\left(\\frac{[o:200]}{[a:100]}\\right)^{\\frac{1}{[v:5]}} - 1 = 14.9\\%"
+  chart: 'Ethereum grew at 32% a year, ahead of Bitcoin at 24% and the benchmark at 15%:'
 correlation-matrix:
-  lead: "Take two assets' monthly returns over a year. Each dot is a month, with asset A across and asset B up. The dots lie close to the line, with a correlation of 0.9:"
-  points: {"dots": [[1.2, 1.26], [-0.8, -1.04], [2.0, 2.2], [0.5, -0.1], [-1.5, -1.0], [1.8, 1.14], [0.2, 0.66], [-0.6, -0.68], [1.1, 0.98], [-1.0, -1.4], [0.9, 1.12], [0.3, 0.44]], "line": [[-1.5, -1.44], [2.0, 1.87]], "up": "Asset B return (%)", "across": "Asset A return (%)", "line_label": "Fitted line"}
-  alt: "Twelve dots of asset B return against asset A return, close to a rising straight line."
-  chart: "Real estate and the benchmark moved together most, at 0.83, while gold and the benchmark moved together least, at 0.13:"
-
+  lead: >-
+    Take two assets' monthly returns over a year. Each dot is a month, with asset A across and asset B
+    up. The dots lie close to the line, with a correlation of 0.9:
+  draw: true
+  alt: Twelve months of asset B against asset A, close to a rising line.
+  chart: >-
+    Real estate and the benchmark moved together most, at 0.83, while gold and the benchmark moved together
+    least, at 0.13:
+  numbers: "\\frac{1.2}{[a:1.13] \\cdot [o:1.13]} = 0.94"
+  color:
+    "\\text{Return}_{A}": a
+    "\\text{Return}_{B}": o
+    "\\sigma_{A}": a
+    "\\sigma_{B}": o
 covariance-matrix:
   formula: 0
-  chart: "Crude oil's variance, at 0.0067, was the largest of the five, while its covariance with gold was -0.0007:"
-
+  chart: >-
+    Crude oil's variance, at 0.0067, was the largest of the five, while its covariance with gold was -0.0007:
 return-statistics:
   formula: 0
-  chart: "Coca-Cola had positive returns on 53% of days, the highest of the three, and Microsoft on 52%, the lowest:"
-
+  chart: >-
+    Coca-Cola had positive returns on 53% of days, the highest of the three, and Microsoft on 52%, the
+    lowest:
 kelly-criterion:
+  lead: >-
+    Take a strategy that wins 60% of its trades and gains as much on a win as it loses on a loss. The
+    Kelly share of capital to put at risk is:
+  draw: true
+  alt: Wins of 60 out of 100 trades, losses of 40 and the difference of 20.
   formula: 0
-  lead: "Take a strategy that wins 60% of its trades and gains as much on a win as it loses on a loss. The Kelly share of capital to put at risk is:"
-  rows: [{"parts": [{"size": 20, "label": "At risk", "value": "20%", "color": "o"}, {"size": 80, "label": "Kept back", "value": "80%", "color": "g"}]}]
-  alt: "A bar of 100% of capital split into 20% put at risk and 80% kept back."
-  numbers: "0.6 - \\frac{1 - 0.6}{1} = 0.2"
-  chart: "Apple's Kelly share peaked at 16% in 2023, while Coca-Cola's stayed between -2% and 9%:"
-
+  numbers: "[a:0.6] - \\frac{1 - [a:0.6]}{[o:1]} = 0.2"
+  chart: 'Apple''s Kelly share peaked at 16% in 2023, while Coca-Cola''s stayed between -2% and 9%:'
+  color:
+    Win Rate: a
+    Payoff Ratio: o
 coskewness:
+  lead: >-
+    Take ten months of a stock and the market. The orange dots are the months when the market moved most,
+    in either direction, and the stock's coskewness is how it moves on those:
+  draw: true
+  alt: Ten months of stock return against market return, with the three largest market moves in orange.
   formula: 0
-  lead: "Take ten months of a stock and the market. The orange dots are the months when the market moved most, in either direction, and the stock's coskewness is how it moves on those:"
-  points: {"dots": [[2.1, 1.5], [-3.2, -4.5], [1.0, 0.8], [-0.5, -0.2], [4.0, 5.0], [-1.5, -2.0], [0.8, 0.5], [-4.1, -6.0], [1.6, 1.0], [-0.2, 0.1]], "marked": [1, 4, 7], "up": "Stock return (%)", "across": "Market return (%)"}
-  alt: "Ten dots of stock return against market return, with the two largest market moves in orange at the far left and far right."
-  chart: "Microsoft's coskewness was 1.42 in 2025, the highest of the four, and -0.60 in 2024:"
-
+  chart: 'Microsoft''s coskewness was 1.42 in 2025, the highest of the four, and -0.60 in 2024:'
 cokurtosis:
+  lead: >-
+    Take ten months of the market with these returns. Cokurtosis multiplies the stock's return by the
+    cube of the market's, so only the months with the largest moves, in orange, carry weight:
+  draw: true
+  alt: The size of the market move cubed for ten months, so that three months weigh almost everything.
   formula: 0
-  lead: "Take ten months of a stock and the market. The orange dots are the months with the largest market moves, and cokurtosis is how far the stock moves with the cubed size of these:"
-  points: {"dots": [[-3.5, -4.0], [1.2, 1.0], [2.4, 3.0], [-0.6, -0.9], [3.8, 5.2], [-2.2, -2.5], [0.4, 0.2], [-4.2, -5.5], [1.1, 0.4], [-1.0, -1.6]], "marked": [0, 4, 7], "up": "Stock return (%)", "across": "Market return (%)"}
-  alt: "Ten dots of stock return against market return, with the largest market moves in orange."
-  chart: "Apple's cokurtosis reached 22.53 in 2025, the highest value in the chart, while the long Treasury bond fund stayed below 2:"
-
+  chart: >-
+    Apple's cokurtosis reached 22.53 in 2025, the highest value in the chart, while the long Treasury
+    bond fund stayed below 2:
 stability-of-returns:
-  lead: "Take ten months of a fund with a steady growth of about 1% a month. Each dot is its cumulative log return, and the line is the straight fit through them:"
-  points: {"dots": [[0, 0.02], [1, 0.01], [2, 0.039], [3, 0.049], [4, 0.029], [5, 0.054], [6, 0.069], [7, 0.059], [8, 0.078], [9, 0.088]], "line": [[0, 0.015], [9, 0.084]], "up": "Cumulative log return", "across": "Months", "line_label": "Straight line"}
-  alt: "Ten dots rising from the lower left to the upper right, close to a straight line."
-  chart: "Microsoft's stability reached 0.94 in 2021, the highest in the chart, while Coca-Cola's was 0.01 in 2022:"
-
+  lead: >-
+    Take ten months of a fund with a steady growth of about 1% a month. Each dot is its cumulative log
+    return, and the line is the straight fit through them:
+  draw: true
+  alt: Ten months of cumulative log return close to a straight rising line.
+  chart: >-
+    Microsoft's stability reached 0.94 in 2021, the highest in the chart, while Coca-Cola's was 0.01 in
+    2022:
+  color:
+    "\\text{Cumulative Log Return}_{t}": a
 trailing-returns:
+  lead: >-
+    Take a fund that closes at 108.5. It closed at 111.3 a month ago, at 104.3 three months ago and at
+    100 a year ago, so it is down 2.5% over the month, up 4% over the quarter and up 8.5% over the year.
+    For the year:
+  draw: true
+  alt: >-
+    Closes of 100 a year ago, 104.3 three months ago and 111.3 a month ago, next to the latest close of
+    108.5.
   formula: 0
-  lead: "Take a fund's trailing returns over five windows that all end at its latest close. Longer windows are annualized:"
-  columns: {"title": "Trailing return of a fund (%)", "values": [-2.5, 4, 8.5, 18, 27], "below": [{"at": 0.5, "label": "Month"}, {"at": 1.5, "label": "3 months"}, {"at": 2.5, "label": "1 year"}, {"at": 3.5, "label": "3 years"}, {"at": 4.5, "label": "5 years"}]}
-  alt: "Five columns of trailing returns, from -2.5 for the month to 27 for five years."
-  chart: "Microsoft's three-year return was 27% a year, the highest of its windows, and its three-month return -6%, the lowest:"
-
+  chart: >-
+    Microsoft's three-year return was 27% a year, the highest of its windows, and its three-month return
+    -6%, the lowest:
+  numbers: "\\frac{[a:108.5]}{[o:100]} - 1 = 8.5\\%"
+  color:
+    Last Close: a
+    Start Close: o
 calendar-returns:
+  lead: >-
+    Take a fund's monthly returns in one year. The year's return compounds the twelve months rather than
+    adding them up:
+  draw: true
+  alt: Twelve monthly returns, one for each month of the year.
   formula: 0
-  lead: "Take a fund's monthly returns in one year. The year's return compounds the twelve months rather than adding them up:"
-  columns: {"title": "Monthly returns of one year (%)", "values": [1, -2, 3, 2, -1, 4, 0, -3, 2, 1, -1, 2], "below": [{"at": 0.5, "label": "Jan", "label_short": "J"}, {"at": 1.5, "label": "Feb", "label_short": "F"}, {"at": 2.5, "label": "Mar", "label_short": "M"}, {"at": 3.5, "label": "Apr", "label_short": "A"}, {"at": 4.5, "label": "May", "label_short": "M"}, {"at": 5.5, "label": "Jun", "label_short": "J"}, {"at": 6.5, "label": "Jul", "label_short": "J"}, {"at": 7.5, "label": "Aug", "label_short": "A"}, {"at": 8.5, "label": "Sep", "label_short": "S"}, {"at": 9.5, "label": "Oct", "label_short": "O"}, {"at": 10.5, "label": "Nov", "label_short": "N"}, {"at": 11.5, "label": "Dec", "label_short": "D"}]}
-  alt: "Twelve columns of monthly returns, each small and positive or negative, one per month."
-  chart: "Apple's best month was 19% in July 2022, and its worst -12% in December 2022:"
-
+  chart: 'Apple''s best month was 19% in July 2022, and its worst -12% in December 2022:'
+  color:
+    Daily Return: a
 forecast-cone:
+  lead: >-
+    Take growth of 1 simulated over 20 trading days. The middle line is the average path, and the outer
+    lines lie one standard deviation above and below it:
+  draw: true
+  alt: An average path that rises to 1.08 with a band around it that widens over 20 days.
   formula: 0
-  lead: "Take growth of 1 simulated over 20 trading days. The middle line is the average path, and the outer lines lie one standard deviation above and below it:"
-  paths: {"lines": [{"label": "Upper", "color": "o", "values": [1.0, 1.016, 1.025, 1.0328, 1.04, 1.0468, 1.0534, 1.0597, 1.0659, 1.072, 1.0779, 1.0838, 1.0896, 1.0953, 1.1009, 1.1065, 1.112, 1.1175, 1.1229, 1.1283, 1.1337]}, {"label": "Mean", "color": "a", "values": [1.0, 1.004, 1.008, 1.012, 1.016, 1.02, 1.024, 1.028, 1.032, 1.036, 1.04, 1.044, 1.048, 1.052, 1.056, 1.06, 1.064, 1.068, 1.072, 1.076, 1.08]}, {"label": "Lower", "color": "m", "values": [1.0, 0.992, 0.991, 0.9912, 0.992, 0.9932, 0.9946, 0.9963, 0.9981, 1.0, 1.0021, 1.0042, 1.0064, 1.0087, 1.0111, 1.0135, 1.016, 1.0185, 1.0211, 1.0237, 1.0263]}]}
-  alt: "Three lines fanning out from 1: the average path rising gently, with an upper and a lower line one standard deviation away."
-  chart: "The mean path of this simulation ends at 1.20, while the upper bound of two standard deviations reaches 1.87:"
-
+  chart: >-
+    The mean path of this simulation ends at 1.20, while the upper bound of two standard deviations reaches
+    1.87:
+  color:
+    Simulated Return: o
 smoothing-index:
-  lead: "Take ten months of a fund's true returns. Its reported returns carry 30% of the previous month's return, so they swing less:"
-  paths: {"lines": [{"label": "True return", "color": "a", "values": [3, -4, 5, -2, 6, -5, 4, -3, 2, 1]}, {"label": "Reported return", "color": "o", "values": [2.1, -1.9, 2.3, 0.1, 3.6, -1.7, 1.3, -0.9, 0.5, 1.3]}]}
-  alt: "Two lines of monthly returns: the true returns swing widely, and the reported line follows them more smoothly."
-  numbers: "0.7^{2} + 0.3^{2} = 0.58"
-  chart: "Apple's reported return carries 0.96 of its own true return and 0.04 of the previous period's, while the real estate and private equity funds report their true returns unsmoothed:"
-
+  lead: >-
+    Take ten months of a fund's true returns. Its reported returns carry 30% of the previous month's return,
+    so they swing less:
+  draw: true
+  alt: Ten true monthly returns as a line that swings widely, and the reported returns as a calmer one.
+  numbers: 0.7^{2} + 0.3^{2} = 0.58
+  chart: >-
+    Apple's reported return carries 0.96 of its own true return and 0.04 of the previous period's, while
+    the real estate and private equity funds report their true returns unsmoothed:
 return-concentration:
+  lead: >-
+    Take four days of gains of 1, 1, 1 and 5 units. The biggest day holds five eighths of the total, and
+    the measure is 0 only when every day counts the same:
+  draw: true
+  alt: Gains of 1, 1, 1 and 5 on one line of 8.
   formula: 0
-  lead: "Take four days of gains of 1, 1, 1 and 5 units. The biggest day holds five eighths of the total, and the measure is 0 only when every day counts the same:"
-  columns: {"title": "Gains on four days (units)", "values": [1, 1, 1, 5], "marked": [3]}
-  alt: "Four columns of 1, 1, 1 and 5, with the largest one in orange."
   numbers: "\\frac{0.4375 - 0.25}{1 - 0.25} = 0.25"
-  chart: "Gains and losses are spread evenly across the days, with a concentration of 0.0015 or less for all three, and the time concentration is 0.0001 in every case:"
-
+  chart: >-
+    Gains and losses are spread evenly across the days, with a concentration of 0.0015 or less for all
+    three, and the time concentration is 0.0001 in every case:
 factor-analysis:
   formula: 0
-  chart: "The information coefficient was 0.02 over one month, with an interval that includes zero, and 0.11 over twelve months:"
+  chart: >-
+    The information coefficient was 0.02 over one month, with an interval that includes zero, and 0.11
+    over twelve months:
+probability-of-backtest-overfitting-pbo:
+  lead: >-
+    Take a set of strategies tested on ten different splits of the same history. Each time the best one
+    in the first part is checked in the second part, and in 3 of the 10 splits it ends in the worse half
+    there:
+  draw: true
+  alt: The rank of the winner in the second part of ten splits, three of them below the middle.
+  numbers: "\\frac{3}{10} = 30\\%"
+risk-free-rate:
+  lead: >-
+    Take a fund that returns 10% in a year in which Treasury bills pay 4%. Those 4 points could be had
+    without risk, so only the other 6 are a reward for it. For daily returns, 4% a year is about 0.016%
+    per trading day:
+  draw: true
+  alt: A return of 10%, 4% of it without risk and 6% as the reward for risk.
+  numbers: "(1 + [a:4\\%])^{1/252} - 1 = 0.016\\%"
+  chart: >-
+    The 13-week Treasury bill paid 0.03% at the end of 2021 and 5.18% two years later, more than the 30-year
+    bond at that time:
+  color:
+    Annual Risk-Free Rate: a
+risk-premium:
+  lead: >-
+    Take a share with a beta of 1.2, in a market that is expected to return 8% while the risk-free rate
+    is 3%. The market premium is 5%, the share asks 1.2 times that, and its expected return is 9%:
+  draw: true
+  alt: The market with 3% and 5% next to the share with 3% and 6%.
+  numbers: "[a:3\\%] + [o:1.2] \\cdot ([v:8\\%] - [a:3\\%]) = 9\\%"
+  chart: >-
+    The implied premium of the stock market was 5.96% in 2018 and 4.23% in 2025, when it was hardly above
+    the Treasury bond rate of 4.18%:
+  color:
+    Risk Free Rate: a
+    Beta: o
+    Expected Market Return: v
+annualization:
+  lead: >-
+    Take a fund that returns 10% in six months. If it does so again, the second 10% is earned on 110 instead
+    of 100, so the year ends 21% higher:
+  draw: true
+  alt: >-
+    A year of 12 months above the 6 months that were measured, and the two gains of 10 and 11 that a year
+    holds.
+  formula: 0
+  numbers: "(1 + [a:10\\%])^{\\frac{[o:12]}{[v:6]}} - 1 = 21\\%"
+  chart: >-
+    The annualized Sharpe ratio of the S&P 500 fund was 2.02 in 2021 and -0.83 in 2022, and stayed above
+    zero in the three years after:
+  color:
+    Total Return: a
+    Periods per Year: o
+    Number of Periods: v
+benchmark:
+  lead: >-
+    Take a fund that returns 12% in a year in which the index it is compared with returns 9%. Most of
+    the result came with the market, and 3 points are its own:
+  draw: true
+  alt: A fund return of 12% above an index return of 9%.
+  chart: >-
+    Measured against the S&P 500 fund, Nvidia did best in 2023, with an information ratio of 0.15, and
+    fell behind only in 2022:
+factor-models:
+  lead: >-
+    Take a fund with an excess return of 8% in a year. The market adds 5%, size 2%, value and profitability
+    0.5% each, and investment takes off 0.5%. An alpha of 1% and a residual of -0.5% are what the factors
+    do not explain:
+  draw: true
+  alt: >-
+    Steps of 5 for the market, 2 for size, 0.5 for value, 0.5 for profitability, -0.5 for investment,
+    1 for alpha and -0.5 that is left, to 8%.
+  numbers: >-
+    [e:1\%] + [a:1.0] \cdot [a:5\%] + [o:1.0] \cdot [o:2\%] + [v:0.5] \cdot [v:1\%] + [g:0.5] \cdot [g:1\%]
+    - [y:0.5] \cdot [y:1\%] - [m:0.5\%] = 8\%
+  separate: true
+  chart: >-
+    The fund moves almost one for one with the market, 0.97 in 2025, and leans towards small companies,
+    with a loading of 0.86:
+  color:
+    Alpha: e
+    "\\text{Beta}_{1}": a
+    Mkt: a
+    RF: a
+    "\\text{Beta}_{2}": o
+    SMB: o
+    "\\text{Beta}_{3}": v
+    HML: v
+    "\\text{Beta}_{4}": g
+    RMW: g
+    "\\text{Beta}_{5}": "y"
+    CMA: "y"
+    Residual: m

@@ -1655,8 +1655,8 @@ asset-coverage-ratio:
     total debt of 100 twice:
   draw: true
   alt: >-
-    Steps from 350 of assets, down 30 of goodwill, 20 of intangibles and 100 of other current liabilities,
-    to 200, next to a debt of 100.
+    Steps from 350 of assets, down 30 of goodwill, 20 of intangibles and 140 of current liabilities, up
+    40 of short-term debt, to 200, next to a debt of 100.
   numbers: "\\frac{([a:350] - [v:30] - [g:20]) - ([y:140] - [e:40])}{[o:100]} = 2"
   chart: >-
     Williams' tangible assets covered its debt between 1.57 and 1.63 times from 2021 to 2025, while Kinder

@@ -376,7 +376,7 @@ module DocsIllustrations
         when :text then lab(x.(q[0]), y.(q[1]), q[2], q[3] || :t, q[4] || :mid)
         end
       end
-      ticks.each { |v, l| lab(x.(v), base + 20, l, :m, :mid, :bold => false) }
+      ticks.each { |v, l| lab(x.(v), base + 20, l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
       lab(from + wide, base + (ticks.any? ? 38 : 20), xname, :m, :end, :bold => false) if xname
       base + (ticks.any? && xname ? 46 : ticks.any? || xname || items.any? { |q| q[0] == :at && q[3] } ? 28 : 6)
     end

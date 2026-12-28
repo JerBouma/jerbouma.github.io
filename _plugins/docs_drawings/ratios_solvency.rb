@@ -69,7 +69,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/asset-coverage-ratio"] = lambda do |d|
-    d.flow([350, :a, ["Total assets", "Assets"]], [-30, :v, ["Goodwill", "Goodw."]], [-20, :g, ["Intangibles", "Other"]], [-100, :y, ["Suppliers", "Owed"]], [nil, :m, ["Left for debt", "Left"]], [100, :o, ["Total debt", "Debt"], :new])
+    d.flow([350, :a, ["Total assets", "Assets"]], [-30, :v, ["Goodwill", "Goodw."]], [-20, :g, ["Intangibles", "Other"]], [-140, :y, ["Due within a year", "Due"]], [40, :e, ["Short-term debt", "Short"]], [nil, :m, ["Left for debt", "Left"]], [100, :o, ["Total debt", "Debt"], :new])
   end
 
   DRAWINGS["ratios/gross-debt-to-ebitda-ratio"] = lambda do |d|
