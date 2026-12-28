@@ -564,7 +564,9 @@ module DocsMetricPages
   ARGUMENT = %r{\A- <u>(\w+) \(([^)]*)\):</u>\s*(.*)\z}m
 
   def parameters_for(block)
-    arguments_for(block).split(/\n(?=- <u>)/).filter_map do |item|
+    arguments_for(block).split(/\n(?=- <u>|\*\*kwargs:)/).filter_map do |item|
+      # what is passed on to other methods has no type of its own
+      next ["**kwargs", "keyword arguments", Regexp.last_match(1).gsub(/\s*\n\s*/, " ").strip] if item.strip =~ /\A\*\*kwargs:\s*(.+)/m
       match = ARGUMENT.match(item.strip)
       next unless match
       type = match[2].gsub("&#124;", "|").sub(/,\s*optional\z/, "").strip
@@ -641,6 +643,8 @@ module DocsMetricPages
     decimals = (1...(data["columns"].size + 1)).map do |i|
       rows.map { |r| r[i].is_a?(Float) ? (r[i].to_s[/\.(\d+)\z/, 1] || "").sub(/\A0\z/, "").size : 0 }.max.to_i.clamp(0, 4)
     end
+    # one column holds a different measure per row, so a count or a yes/no gets no decimals
+    single = data["columns"].size == 1 && !rows.first.to_a[0].to_s.match?(/\A\d/)
     cell = lambda do |v, d|
       return "" if v.nil?
       return CGI.escapeHTML(v.to_s) unless v.is_a?(Numeric)
@@ -648,11 +652,11 @@ module DocsMetricPages
       whole = whole.reverse.scan(/\d{1,3}/).join(",").reverse.then { |w| v.negative? ? "-#{w}" : w }
       frac ? "#{whole}.#{frac}" : whole
     end
-    head = "<th>#{CGI.escapeHTML(data['index'].to_s)}</th>" + data["columns"].map { |c| "<th>#{CGI.escapeHTML(c)}</th>" }.join
-    body = rows.map { |r| "<tr><th scope=\"row\">#{CGI.escapeHTML(r[0].to_s)}</th>" + r[1..].each_with_index.map { |v, i| "<td>#{cell.(v, decimals[i])}</td>" }.join + "</tr>" }
+    head = "<th>#{CGI.escapeHTML(data['index'].to_s)}</th>" + data["columns"].map { |c| "<th>#{c == '0' ? 'Value' : CGI.escapeHTML(c)}</th>" }.join
+    body = rows.map { |r| "<tr><th scope=\"row\">#{CGI.escapeHTML(r[0].to_s)}</th>" + r[1..].each_with_index.map { |v, i| "<td>#{cell.(v, single && v.is_a?(Float) && v == v.round ? 0 : decimals[i])}</td>" }.join + "</tr>" }
     total = data["total"] || rows.size
     count = total > rows.size ? "The first #{commas(rows.size)} of #{commas(total)} rows" : "#{commas(total)} rows"
-    %(<div class="docs-output"><table><thead><tr>#{head}</tr></thead><tbody>\n#{body.join("\n")}\n</tbody></table></div>\n<p class="docs-output__count">#{count}</p>)
+    %(<div class="docs-output"><table><thead><tr>#{head}</tr></thead><tbody>\n#{body.join("\n")}\n</tbody></table></div>#{%(\n<p class="docs-output__count">#{count}</p>) if total > 10})
   end
 
   def commas(n)
@@ -851,6 +855,8 @@ module DocsMetricPages
     end
     parameters = parameters_for(parts[:arguments])
     notes = parts.key?(:notes) ? parts[:notes].to_s : notes_for(parts[:arguments].to_s)
+    # "<event> Estimate" names a column, it is no tag
+    notes = notes.gsub(/<(?!(?:a|b|i|u|p|br|em|sub|sup|code|span|div|strong|li|ul|ol)>)([a-z_]+)>/, '&lt;\1&gt;')
     # the text where terms link to their own pages (link_terms, once every page exists)
     page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
     text, data = with_headings(description, name, page_key, site.data["docs_sections"])
@@ -1150,7 +1156,8 @@ module DocsMetricPages
     code, _, printed = parts[:example].partition(/^Which returns:/)
     full = full_output(site, page[:key], page[:chart])
     # data without a chart shows the table itself in the same card; an example that returns nothing its code
-    table = charted ? "" : (full || printed.strip)
+    # a single result has no column name of its own in pandas, which prints 0
+    table = charted ? "" : (full || printed.strip.sub(/\A(\|\s*\|\s*)0(\s*\|)$/, '\1Value\2'))
     shown = charted || !table.empty?
     if full
       code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')

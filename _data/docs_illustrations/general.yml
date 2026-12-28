@@ -183,3 +183,5 @@ cache-contents:
   chart: 'What is in the cache after the price history of Apple and Microsoft has been collected:'
 clear-cache:
   chart: 'A cache can be cleared for one ticker, for one source or as a whole:'
+look-ahead-bias:
+  chart: 'Apple''s price-to-earnings ratio falls from 45 to 36 on 31 October 2025, the day its annual report was filed. Before that day nobody could have used the new earnings:'
