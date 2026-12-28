@@ -7,7 +7,7 @@
    "source": "Kenneth French Data Library, US portfolios formed on dividend yield, data to 31 December 2025",
    "note": [
     "At the end of every June Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on their dividend yield: the dividends of the past year over the market value. Shares without a dividend form a group of their own. The payers are split into the 30% with the highest yield, the middle 40% and the 30% with the lowest yield, with breakpoints from NYSE shares. Utilities and financials are included. The groups are weighted by market value, so large companies dominate. Returns include dividends and are before costs and taxes.",
-    "The highest-yield 30% earned 1.2% a year more than the lowest-yield 30% from July 1927 to December 2025. A plain t-value on the monthly differences is 0.8, so a gap of that size could simply be chance. To December 2006 the gap was 2.0% a year, from January 2007 -2.3%."
+    "The highest-yield 30% earned 1.2% a year more than the lowest-yield 30% from July 1927 to December 2025. A plain t-value on the monthly differences is 0.8, so a gap of that size could simply be chance. To December 2006 the gap was 2.0% a year, from January 2007 -2.3%. From 1927 to 1979, before Litzenberger and Ramaswamy published, it was 1.6% a year, and from 1980 to 2025 0.8%."
    ],
    "tabs": [
     {
@@ -682,7 +682,8 @@
    "source": "Kenneth French Data Library, US portfolios formed on dividend yield, with and without dividends, data to 31 December 2025",
    "note": [
     "French publishes the same portfolios once with dividends and once without. The price gain is the compound return per year without dividends, the dividend part is the total return per year minus the price gain.",
-    "Over the whole period the highest-yield 30% returned 11.3% a year and the lowest-yield 30% 10.1%. Shares without a dividend have a dividend part close to zero; what is left comes from shares that started paying during the year."
+    "Over the whole period the highest-yield 30% returned 11.3% a year and the lowest-yield 30% 10.1%. Shares without a dividend have a dividend part close to zero; what is left comes from shares that started paying during the year.",
+    "From 2007 to 2025 the price of the lowest-yield 30% rose by about 10% a year, twice as fast as that of the highest-yield 30%."
    ]
   },
   "hdy-value": {
@@ -1039,7 +1040,8 @@
    "source": "Kenneth French Data Library, US portfolios formed on dividend yield; market returns from the Fama/French factors; data to 31 December 2025",
    "note": [
     "A fall is every drop of the US market (French's value-weighted market, with dividends) of 20% or more from a month-end high to the lowest month-end before the next high. The bars are the returns of the two groups over the same months.",
-    "The highest-yield 30% fell less than the lowest-yield 30% in 7 of the 10 falls."
+    "The highest-yield 30% fell less than the lowest-yield 30% in 7 of the 10 falls.",
+    "Over the whole period both groups swung about 20% a year. Before 1980 they moved about as much with the market; since 1980 the highest-yield 30% moved clearly less with it."
    ]
   },
   "hdy-payers": {
@@ -1050,7 +1052,7 @@
    "note": [
     "The share of companies counts the companies French puts in the group without a dividend in each December among all companies in the sort. The share of market value multiplies each group's number of companies by their average size.",
     "The line starts in 1974. Before that the data holds NYSE shares only (with AMEX shares from 1962), and NASDAQ shares, which entered at the end of 1972, were almost all counted without a dividend in the first sort after that.",
-    "The gap is the compound return per year of the highest-yield 30% minus the lowest-yield 30%. Weighted by market value, large companies carry it; with every company the same, the many small ones do."
+    "The gap is the compound return per year of the highest-yield 30% minus the lowest-yield 30%. Weighted by market value, large companies carry it; with every company the same, the many small ones do. Shares without a dividend earned 12.0% a year from 2007 to 2025 weighted by market value, the best of all groups, and 5.6% with every company the same, the worst."
    ],
    "tabs": [
     {
