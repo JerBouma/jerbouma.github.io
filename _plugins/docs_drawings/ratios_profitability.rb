@@ -110,23 +110,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/return-on-capital-employed-roce"] = lambda do |d|
-    d.flow([200, :a, ["Total assets", "Assets"]], [-50, :b, ["Owed within a year", "Due soon"]], [nil, :a, ["Capital employed", "Capital"]], [30, :o, ["EBIT", "EBIT"], :new])
+    d.given(d.flow([200,:a,["Total assets", "Assets"]],[-50,:v,["Due within a year", "Short debts"]],[nil,:m,["Capital employed", "Capital"]]), [["Operating profit: 30", "EBIT: 30"],:o])
   end
 
-  # a ring road: most of the lap is free, the rest is roadworks
   DRAWINGS["ratios/free-cash-flow-operating-cash-flow-ratio"] = lambda do |d|
-    r = d.s(112, 92)
-    cx, cy = d.s(330, 112), r + 14
-    d.slice(cx, cy, r, 0, 0.7, "u-o", :inner => r * 0.66)
-    d.slice(cx, cy, r, 0.705, 0.995, "u-a", :inner => r * 0.66)
-    d.t(cx, cy + 2, "100", "t", :mid, :size => d.s(28, 22))
-    d.t(cx, cy + 22, ["of cash earned", "of cash"], "m", :mid, :bold => false)
-    lx = d.s(500, 222)
-    d.t(lx, cy - d.s(30, 30), ["Free cash flow: 70", "Free: 70"], "o-t", :start, :size => d.s(18, 14))
-    d.t(lx, cy - d.s(10, 12), ["for debt, dividends or new plans", "to spend"], "m", :start, :bold => false)
-    d.t(lx, cy + d.s(34, 28), ["Capital expenditure: 30", "Capex: 30"], "a-t", :start, :size => d.s(18, 14))
-    d.t(lx, cy + d.s(54, 46), ["goes back into machines and buildings", "reinvested"], "m", :start, :bold => false)
-    2 * r + 28
+    d.rows(100,[["Cash from operations: 100", "Cash from operations: 100"],:a,[[100,:a,nil,["100", "100"]]]],[["Free cash flow: 70", "Free cash flow: 70"],:o,[[70,:o,nil,["70", "70"]],[30,:n,nil,["Investments: 30", "30"]]]])
   end
 
   DRAWINGS["ratios/tax-burden-ratio"] = lambda do |d|
@@ -182,28 +170,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/cash-return-on-invested-capital-croic"] = lambda do |d|
-    d.pillars([["Invested capital: 200", "Capital: 200"], :a, [[120, :a, nil, ["Equity: 120", "Equity: 120"]], [80, :b, nil, ["Debt: 80", "Debt: 80"]]]], [["Free cash flow", "Free cash"], :o, [[30, :o]]], :note => ["15% of the capital", "15%"], :note_at => 15)
+    d.rows(200,[["Capital: 200", "Capital: 200"],:t,[[120,:a,nil,["Equity: 120", "Equity: 120"]],[80,:v,nil,["Debt: 80", "Debt: 80"]]]],[["Free cash flow: 30", "Free cash flow: 30"],:o,[[30,:o,nil,["30", "30"]]]])
   end
 
   DRAWINGS["ratios/free-cash-flow-conversion"] = lambda do |d|
     d.share(["Net income: 100", "Net income: 100"], [80, :o, ["Free cash flow", "Free cash flow"]], [20, :b, ["Invested or not received", "The rest"]])
   end
 
-  # centred bars that narrow step by step
   DRAWINGS["ratios/free-cash-flow-to-ebitda"] = lambda do |d|
-    cx, h = d.s(d.w / 2.0, d.w / 2.0), d.s(48, 42)
-    rows = [[100, "EBITDA: 100", "u-a"], [75, ["After interest and tax: 75", "After tax: 75"], "f-a f-more"], [40, ["Free cash flow: 40", "Free cash: 40"], "u-o"]]
-    k = d.s(5.6, 3.3)
-    rows.each_with_index do |(v, label, cls), i|
-      y = 6 + i * (h + d.s(26, 24))
-      d.rect(cx - v * k / 2, y, v * k, h, cls, h / 2)
-      d.t(cx, y + h / 2 + 5, label, "t", :mid)
-      next if i == 2
-      n = rows[i + 1][0]
-      [-1, 1].each { |s| d.path("M#{cx + s * v * k / 2 - s * h / 2} #{y + h}L#{cx + s * n * k / 2 - s * h / 2} #{y + h + d.s(26, 24)}", "p-m p-dash") }
-      d.t(cx, y + h + d.s(18, 16), [["interest and tax: 25", "tax: 25"], ["machines and buildings: 35", "capex: 35"]][i], "m", :mid, :bold => false)
-    end
-    6 + 3 * h + 2 * d.s(26, 24) + 6
+    d.pillars([["EBITDA: 100", "EBITDA: 100"],:m,[[60,:a,nil,["Income: 60", "Income: 60"]],[40,:v,nil,["Deprec.: 40", "Deprec.: 40"]]]],[["Free cash flow: 40", "Free cash: 40"],:o,[[40,:o,nil,["40", "40"]]]])
   end
 
   DRAWINGS["ratios/percent-accruals"] = lambda do |d|
@@ -214,25 +189,8 @@ module DocsIllustrations
     d.rows(100, [["Income reported to the shareholders", "Reported to shareholders"], :a, [[100, :a]]], [["Income reported to the tax authority", "Reported to the tax office"], :o, [[90, :o]], 100])
   end
 
-  # each quarter against the same quarter a year before
   DRAWINGS["ratios/tax-expense-surprise"] = lambda do |d|
-    v = [7, 9, 8, 10, 8, 9, 10, 12]
-    top, h, slot = d.s(60, 56), d.s(170, 146), d.w / 8.0
-    y = ->(a) { top + h - a * h / 12.0 }
-    v.each_with_index do |a, i|
-      d.rect(i * slot + d.s(16, 5), y.(a), slot - d.s(32, 10), top + h - y.(a), [3, 7].include?(i) ? "u-a" : "off", 4)
-      d.t((i + 0.5) * slot, top + h + 20, "Q#{i % 4 + 1}", "m", :mid, :bold => [3, 7].include?(i))
-      d.t((i + 0.5) * slot, y.(a) + d.s(24, 18), a.to_s, [3, 7].include?(i) ? "t" : "m", :mid)
-    end
-    d.rect(7 * slot + d.s(16, 5), y.(12), slot - d.s(32, 10), y.(10) - y.(12), "o-t", 3)
-    a, b = 3.5 * slot, 7.5 * slot
-    d.path("M#{a} #{y.(10) - 6}C#{a} #{top - d.s(62, 56)} #{b} #{top - d.s(62, 56)} #{b} #{y.(12) - 10}", "p-o", :width => 2.5)
-    d.head(b, y.(12) - 3, 90, "o-t", d.s(7, 5))
-    d.t((a + b) / 2, d.s(38, 36), ["2 more than a year ago", "2 more"], "o-t", :mid)
-    d.t(0, 16, ["Income tax per quarter", "Tax per quarter"])
-    d.line(4 * slot, top + 20, 4 * slot, top + h + 24, "s-m thin")
-    d.line(0, top + h, d.w, top + h, "l")
-    top + h + 26
+    d.given(d.signed(["Income tax by quarter, over two years (million)", "Income tax by quarter (million)"],[7.0, 9.0, 8.0, 10.0, 8.0, 9.0, 10.0, 12.0],[:n,:n,:n,:v,:n,:n,:n,:o],:labels=>["Q1","Q2","Q3","Q4","Q1","Q2","Q3","Q4"]), [["Assets a year ago: 200", "Assets a year ago: 200"],:a])
   end
 
   DRAWINGS["ratios/return-on-net-operating-assets-rnoa"] = lambda do |d|

@@ -52,21 +52,8 @@ module DocsIllustrations
     d.rows(280, [["Property, plant and equipment", "Plant"], :a, [[200, :a]]], [["Revenue of the year: 280", "Revenue: 280"], :o, [[200, :o], [80, :o]]])
   end
 
-  # a hundred seats
   DRAWINGS["ratios/operating-ratio"] = lambda do |d|
-    rows = [11, 14, 16, 18, 20, 21]
-    r0, step = d.s(74, 50), d.s(27, 20)
-    cx, cy = d.s(430, 170), r0 + 5 * step + 18
-    seats = rows.each_with_index.flat_map { |n, i| (0...n).map { |j| [j / (n - 1.0), r0 + i * step] } }.sort_by { |a, r| [a, r] }
-    seats.each_with_index do |(a, r), i|
-      t = Math::PI * (1 - a)
-      d.circle(cx + r * Math.cos(t), cy - r * Math.sin(t), d.s(9.5, 6.6), i < 60 ? "u-o" : i < 85 ? "f-o f-more" : "f-m f-more")
-    end
-    d.t(cx, cy, "85", "t", :mid, :size => d.s(34, 24))
-    d.t(cx, cy + 20, ["of 100 seats taken by costs", "of 100 go to costs"], "m", :mid, :bold => false)
-    y = cy + 48
-    [[d.s(200, 0), ["Goods sold: 60", "Goods: 60"], "o-t", :start], [d.s(430, 178), ["Operating expenses: 25", "Expenses: 25"], "o-t", :mid], [d.s(700, 340), ["Left: 15", "Left: 15"], "m", :end]].each { |x, l, c, a| d.t(x, y, l, c, a) }
-    y + 8
+    d.rows(100,[["Revenue: 100", "Revenue: 100"],:a,[[100,:a,nil,["100", "100"]]]],[["Costs: 85", "Costs: 85"],:t,[[60,:o,nil,["Goods sold: 60", "Goods: 60"]],[25,:g,nil,["Other costs: 25", "25"]]]])
   end
 
   DRAWINGS["ratios/research-and-development-ratio"] = lambda do |d|

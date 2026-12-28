@@ -549,18 +549,20 @@ fixed-asset-turnover:
     Delta and Southwest stayed between 1.3 and 1.4 from 2023 on:
 operating-ratio:
   lead: >-
-    Take a company with 100 of revenue that pays 60 for the goods it sold and 25 for its operating expenses.
-    Those costs take 85 of every 100 in revenue:
+    Take a railway with 100 in revenue. It pays 60 for what it takes to run the trains and 25 for offices
+    and staff, so 85 of every 100 is gone before interest and tax. A lower ratio leaves more room when
+    traffic falls:
   draw: true
-  alt: 'A hall of 100 seats: 60 for the goods sold, 25 for operating expenses and 15 left.'
+  alt: A bar of 100 for revenue above one of 60 and 25 for the costs.
   color:
     Operating Expenses: g
     Cost of Goods Sold: o
     Revenue: a
-  numbers: "\\frac{[o:60] + 25}{[a:100]} = 85\\%"
+  numbers: "\\frac{[g:25] + [o:60]}{[a:100]} = 85\\%"
   chart: >-
     Norfolk Southern's operating ratio peaked at 77% in 2023, while Union Pacific stayed between 57% and
     62%:
+  formula: 0
 research-and-development-ratio:
   lead: 'Take a company with 100 of revenue that spends 20 of it on research and development:'
   draw: true
@@ -620,6 +622,7 @@ research-and-development-surprise:
     RD to Assets: o
     RD Growth: v
     RD to Assets Growth: g
+  numbers: 1 \quad \text{since } \min\left([a:12\%], [o:6\%], [v:30\%], [g:8\%]\right) > 5\%
 selling-and-marketing-ratio:
   lead: 'Take a company with 100 of revenue that spends 25 of it on selling and marketing:'
   draw: true
@@ -890,7 +893,7 @@ fundamental-signals:
     Change Net Receivables: o
     Change Revenue: a
   formula: 3
-  numbers: 30\% - 10\% = 20\%
+  numbers: "[o:30\\%] - [a:10\\%] = 20\\%"
 net-capital-expenditure:
   lead: >-
     Take a company that spends 120 on capital expenditure in a year, while its depreciation and amortization
@@ -1206,31 +1209,35 @@ return-on-tangible-assets-rota:
     while Reliance's dropped from 24% to 10%:
 return-on-capital-employed-roce:
   lead: >-
-    Take a company with 200 of total assets, of which 50 is owed within the year. The other 150 is the
-    capital employed, and an operating profit (EBIT) of 30 is 20% of it:
+    Take a company with 200 in assets. Suppliers and others who are paid within the year provide 50 of
+    that for free. The other 150 comes from shareholders and lenders who want a return. The company earns
+    30 on it before interest and tax:
   draw: true
-  alt: Steps from 200 of assets, down 50, to 150 of capital employed, next to an EBIT of 30.
+  alt: Steps from total assets of 200, less 50 of short debts, to capital of 150, and a profit of 30.
   color:
     EBIT: o
     Total Assets: a
-    Current Liabilities: a
-  numbers: "\\frac{[o:30]}{200 - 50} = 20\\%"
+    Current Liabilities: v
+  numbers: "\\frac{[o:30]}{[a:200] - [v:50]} = 20\\%"
   chart: >-
     All four oil companies peaked in 2022, when Exxon reached 21% and BP 22%, and fell back to between
     6% and 10% in 2025:
+  formula: 0
 free-cash-flow-operating-cash-flow-ratio:
   lead: >-
-    Take a company whose operations bring in 100 of cash in a year, and which spends 30 of it on capital
-    expenditure. The 70 left is its free cash flow:
+    Take a company whose operations bring in 100 in cash. It puts 30 into new machines, just to keep up
+    and to grow. The 70 that is left can go to shareholders and lenders. A factory keeps far less of its
+    cash than a software company:
   draw: true
-  alt: 'A ring for 100 of cash earned: 70 of it is free cash flow, 30 goes to capital expenditure.'
+  alt: A bar of 100 for the cash from operations above one with 70 left and 30 invested.
   color:
     Free Cash Flow: o
     Cash Flow from Operations: a
-  numbers: "\\frac{[o:70]}{100} = 70\\%"
+  numbers: "\\frac{[o:70]}{[a:100]} = 70\\%"
   chart: >-
     Amazon's free cash flow was negative in 2021 and 2022, at about -32% and -36% of its operating cash
     flow, while Alphabet's fell from 73% in 2021 to 44% in 2025:
+  formula: 0
 tax-burden-ratio:
   lead: >-
     Take a company with 100 of income before tax, which pays 25 in income tax and keeps 75 as net income:
@@ -1263,10 +1270,10 @@ tax-rate-divergence:
   color:
     Cash Tax Rate: o
     Effective Tax Rate: a
-  numbers: 25\% - 20\% = 5\%
   chart: >-
     Apple's cash tax rate ran 17 points above its effective rate in 2025, after 10 points above in 2021
     and 3 points below in 2024:
+  numbers: "[o:25\\%] - [a:20\\%] = 5\\%"
 ebitda-margin:
   lead: >-
     Take a company with 100 of revenue, 20 of operating income and 10 of depreciation and amortization.
@@ -1354,23 +1361,45 @@ ball-operating-profitability:
     SGA Expenses: v
     Total Assets: g
 cash-based-operating-profitability:
+  lead: >-
+    Take a company with 100 in revenue and 75 in costs. Its customers still have to pay more than a year
+    ago, and more is in stock, together 6. On the other side it pays its own bills later, which leaves
+    4 more in cash. What came in as cash, set against its assets:
+  draw: true
+  alt: A bar of 100 for the revenue that goes down by the costs and the unpaid bills to 23.
   chart: >-
     Apple's cash-based operating profitability rose from 39% of its assets in 2021 to 47% in 2025, while
     Coca-Cola's swung between 9% and 22%:
+  numbers: "\\frac{[a:100] - [o:50] - [o:25] - [v:3] - [v:2] - [v:1] + [g:1] + [g:2] + [g:1]}{[y:115]}
+    = 20\\%"
+  color:
+    Revenue: a
+    Cost of Goods Sold: o
+    SGA Expenses: o
+    "\\Delta\\text{Receivables}": v
+    "\\Delta\\text{Inventory}": v
+    "\\Delta\\text{Prepaids}": v
+    "\\Delta\\text{Deferred Revenue}": g
+    "\\Delta\\text{Accounts Payable}": g
+    "\\Delta\\text{Accrued Expenses}": g
+    Beginning Total Assets: "y"
+  formula: 0
 cash-return-on-invested-capital-croic:
   lead: >-
-    Take a company with 120 of equity and 80 of debt on average, so 200 of capital in all. It generates
-    30 of free cash flow on it, which is 15%:
+    Take a company that runs on 120 from its shareholders and 80 from lenders. After all its investments
+    it has 30 in cash left in a year. Profit can be shifted between years with estimates, but cash is
+    much harder to dress up. For each euro of capital:
   draw: true
-  alt: Capital of 120 in equity and 80 in debt next to a free cash flow of 30.
+  alt: A bar of 120 and 80 for the capital above a bar of 30 for the free cash flow.
   color:
     Free Cash Flow: o
     Average Total Equity: a
-    Average Total Debt: a
-  numbers: "\\frac{[o:30]}{120 + 80} = 15\\%"
+    Average Total Debt: v
+  numbers: "\\frac{[o:30]}{[a:120] + [v:80]} = 15\\%"
   chart: >-
     Caterpillar's cash return on invested capital peaked at 18% in 2023, while Deere's fell from 8% in
     2021 to 4% in 2025:
+  formula: 0
 free-cash-flow-conversion:
   lead: >-
     Take a company with 100 of net income in a year that keeps 80 of free cash flow after its investments:
@@ -1385,20 +1414,20 @@ free-cash-flow-conversion:
     was -44% in 2021 and 106% in 2023:
 free-cash-flow-to-ebitda:
   lead: >-
-    Take a company with an EBITDA of 100, made of 60 of operating income and 40 of depreciation and amortization.
-    It keeps 40 as free cash flow:
+    Take a company with an EBITDA of 100: an operating income of 60, and 40 of depreciation that costs
+    no cash. From this it still has to pay taxes, interest and new machines. Only 40 is left as cash,
+    so a price set against EBITDA looks lower than it is:
   draw: true
-  alt: >-
-    Three centred bars that narrow from EBITDA of 100 to 75 after interest and tax and 40 of free cash
-    flow.
+  alt: 'Two stacked bars: an EBITDA of 60 and 40, and a free cash flow of 40.'
   color:
     Free Cash Flow: o
     Operating Income: a
-    Depreciation and Amortization: a
-  numbers: "\\frac{[o:40]}{60 + 40} = 40\\%"
+    Depreciation and Amortization: v
+  numbers: "\\frac{[o:40]}{[a:60] + [v:40]} = 40\\%"
   chart: >-
     AT&T's free cash flow was 92% of its EBITDA in 2022, the highest of the three, while Microsoft's fell
     from 69% in 2021 to 44% in 2025:
+  formula: 0
 percent-accruals:
   lead: >-
     Take a company with 100 of net income, of which only 80 came in as cash from its operations. The other
@@ -1408,10 +1437,10 @@ percent-accruals:
   color:
     Net Income: a
     Cash Flow from Operations: o
-  numbers: "\\frac{100 - 80}{100} = 20\\%"
   chart: >-
     Coca-Cola's accruals went from -29% of its net income in 2021 to 43% in 2025, while Exxon's stayed
     negative, from -109% in 2021 to -80% in 2025:
+  numbers: "\\frac{[a:100] - [o:80]}{[a:100]} = 20\\%"
 tax-to-book-income-ratio:
   lead: >-
     Take a company that reports 100 of net income to its shareholders, but whose income for the tax authority
@@ -1425,23 +1454,39 @@ tax-to-book-income-ratio:
   chart: 'Exxon reported more taxable income than book income in every year, between 1.4 and 2.1 times:'
 tax-expense-surprise:
   lead: >-
-    Take a company with 200 of total assets a year ago. Its income tax expense rose by 2 from the year
-    before, which is 1% of those assets:
+    Take a company that pays 12 in tax this quarter and paid 10 in the same quarter a year ago. More tax
+    sounds bad, but it often means that the profit for the tax office went up. That says something about
+    the results to come, which prices take in slowly:
   draw: true
-  alt: >-
-    Income tax per quarter over two years, with an arrow from the fourth quarter of last year, 10, to
-    this one, 12.
+  alt: Eight quarters of income tax. The last one is 12, against 10 in the same quarter a year ago.
   color:
+    "\\text{Income Tax Expense}_{t-1}": v
     Income Tax Expense: o
-    Total Assets: a
-  numbers: "\\frac{2}{200} = 1\\%"
+    "\\text{Total Assets}_{t-1}": a
+  numbers: "\\frac{[o:12] - [v:10]}{[a:200]} = 1\\%"
   chart: >-
     Exxon's tax expense surprise was 4% of its prior-year assets in 2021 and 3.7% in 2022, then turned
     negative from 2023:
+  formula: 0
 dirty-surplus:
+  lead: >-
+    Take a company whose equity grew by 30. The profit, the dividends and the shares it issued and bought
+    back only explain 20. The other 10, such as a currency gain, went straight to the equity and never
+    passed the income statement:
+  draw: true
+  alt: Bars from a profit of 40 to a change in equity of 30, with 10 that no other step explains.
   chart: >-
     Apple's dirty surplus was 19% of its starting equity in 2025 and -13% in 2022, while Exxon's jumped
     to 30% in 2024:
+  numbers: "\\frac{[a:30] - ([o:40] - [v:10] + [g:5] - [y:15])}{[e:200]} = 5\\%"
+  color:
+    "\\Delta\\text{Total Shareholder Equity}": a
+    Net Income: o
+    Dividends Paid: v
+    Common Stock Issued: g
+    Common Stock Repurchased: "y"
+    "\\text{Total Shareholder Equity}_{t-1}": e
+  formula: 0
 return-on-net-operating-assets-rnoa:
   lead: >-
     Take a company with 100 of net operating assets on average over the year, which earns 15 of operating
@@ -1920,10 +1965,10 @@ price-to-earnings-growth-ratio-peg:
   color:
     Price to Earnings Ratio: a
     EPS Growth Rate: o
-  numbers: "\\frac{30}{15} = 2"
   chart: >-
     Costco's PEG ratio rose from 1.6 in 2021 to 5.2 in 2025, the highest of the three that year, while
     Mastercard's stayed between 1.1 and 2.3:
+  numbers: "\\frac{[a:30]}{[o:15]} = 2"
 forward-price-to-earnings-ratio-forward-pe:
   lead: >-
     Take a share that costs 200 and earned 8 last year, 25 times its earnings. Analysts expect 10 in the
@@ -1948,10 +1993,10 @@ forward-price-to-earnings-growth-ratio-forward-peg:
   color:
     Forward Price to Earnings Ratio: a
     Estimated EPS Growth Rate: o
-  numbers: "\\frac{20}{10} = 2"
   chart: >-
     Mastercard's forward PEG was 1.3 in 2026 and 1.0 in 2030, while American Express's peaked at 1.3 in
     2027 and fell to 0.9 in 2029:
+  numbers: "\\frac{[a:20]}{[o:10]} = 2"
 book-value-per-share:
   lead: >-
     Take a company with 35 of equity, 5 of it from preferred shares. The other 30 belongs to 10 ordinary
@@ -2019,9 +2064,20 @@ dividend-growth:
     Johnson & Johnson, Coca-Cola and Procter & Gamble each reached 14 consecutive years of higher dividends
     by 2025, counting from 2012:
 dividend-streak:
+  lead: >-
+    Take a company that cut its dividend in year 2, which set the count back to zero. Since then it paid
+    more each year. In year 7 it paid 1.30 after 1.20 the year before, so the streak goes on:
+  draw: true
+  alt: 'Seven dividends as bars: a cut in the second year and a rise in each of the five years after it.'
   chart: >-
     The dividend streaks of Johnson & Johnson, Coca-Cola and Procter & Gamble each reached 14 years by
     2025, starting from 1 in 2012:
+  numbers: "[a:4] + 1 = 5 \\quad \\text{since } [o:1.30] > [v:1.20]"
+  color:
+    "\\text{Dividend Streak}_{t-1}": a
+    "\\text{Dividends per Share}_{t-1}": v
+    Dividends per Share: o
+  formula: 0
 price-to-cash-flow-ratio-p-cf:
   lead: 'Take a share that costs 30, while the company earns 10 of cash flow from its operations per share:'
   draw: true
@@ -2058,9 +2114,20 @@ market-capitalization:
     Microsoft's from 2.1 trillion to 3.7 trillion:
   numbers: "[o:50] \\cdot [a:10] = 500"
 market-cap-to-gdp:
+  lead: >-
+    Take the companies of a country with a market value of 30 trillion together, in an economy of 40 trillion
+    a year. When share prices rise much faster than the economy, the ratio goes up. A high value has often
+    come before weak years, but it can stay high for long:
+  draw: true
+  alt: 'Two bars: three companies of 12, 10 and 8 trillion, and a GDP of 40 trillion.'
   chart: >-
     China's market capitalization was 79% of its nominal GDP in January 2025, fell to 61% in April 2025
     and reached 118% at its highest:
+  numbers: "\\frac{[a:30]}{[o:40]} = 75\\%"
+  color:
+    Basket Market Capitalization: a
+    Nominal GDP: o
+  formula: 0
 ev-to-sales-ratio:
   lead: >-
     Take a company with 100 of revenue and an enterprise value of 500, which is what the whole company
@@ -2200,10 +2267,10 @@ sbc-adjusted-free-cash-flow:
   color:
     Stock Based Compensation: o
     Free Cash Flow: a
-  numbers: 500 - [o:120] = 380
   chart: >-
     Salesforce's free cash flow after stock-based compensation rose from 2.5 billion dollars in 2021 to
     9.3 billion in 2024, while ServiceNow's went from 0.7 billion to 2.6 billion:
+  numbers: "[a:500] - [o:120] = 380"
 price-to-sales-ratio-ps:
   lead: >-
     Take a company with 100 of revenue and a market capitalization of 400. Investors pay 4 for each unit
@@ -2255,21 +2322,69 @@ price-to-tangible-book:
     JPMorgan traded at 3.2 times its tangible book value in 2025, up from 2.4 in 2021, while Citigroup
     stayed below 1.3 and Wells Fargo rose from 1.5 to 2.3:
 net-share-issuance:
+  lead: >-
+    Take a company that buys back its own shares each year, so that every share left stands for a larger
+    part of the profit. Last year their number went from 100 to 96 million. A result below zero means
+    fewer shares, and companies that issue many tend to do worse afterwards:
+  draw: true
+  alt: Five bars for the number of shares, each a little lower than the one before.
   chart: >-
     Tesla's share count rose by about 5.6% a year in 2021 and 2022, the most of the four, while Meta's
     fell by 4.7% in 2022:
+  numbers: "\\ln\\left(\\frac{[a:96]}{[o:100]}\\right) = -4.1\\%"
+  color:
+    "\\text{Shares}_{t-1}": o
+    Shares: a
+  formula: 0
 composite-equity-issuance:
+  lead: >-
+    Take a company whose market value grew from 100 to 180 in five years, while a shareholder who put
+    all dividends back only got to 150. The rest of the growth, the grey area, came from new shares and
+    not from a higher price:
+  draw: true
+  alt: 'Two lines from 100: the market value ends at 180 and the return of a shareholder at 150.'
   chart: >-
     Apple's composite equity issuance rose every year from -36% in 2019 to -18% in 2025, while Meta's
     fell from 7% in 2019 to -13% in 2025:
+  numbers: "\\ln\\left(\\frac{[a:180]}{[o:100]}\\right) - \\ln\\left(\\frac{[v:150]}{[g:100]}\\right)
+    = 0.18"
+  color:
+    Market Cap: a
+    Beginning Market Cap: o
+    Total Return Price: v
+    Beginning Total Return Price: g
+  formula: 0
 composite-debt-issuance:
+  lead: >-
+    Take a company whose debt went from 100 to 150 million in five years. One year says little, since
+    loans are repaid and renewed at odd moments. Over five years it shows whether the company really leans
+    more on lenders. As a logarithm:
+  draw: true
+  alt: Six bars for the debt of a company, which rises from 100 to 150 over five years.
   chart: >-
     Microsoft's log growth of total debt over five years fell from 1.34 in 2019 to -0.20 in 2022, then
     rose to 0.31 in 2025, while Exxon's dropped to -0.44 in 2025:
+  numbers: "\\ln\\left(\\frac{[a:150]}{[o:100]}\\right) = 0.41"
+  color:
+    Total Debt: a
+    Beginning Total Debt: o
+  formula: 0
 net-external-financing:
+  lead: >-
+    Take a company that issued shares for 20, bought back 50 and paid 30 in dividends, so 60 went to its
+    shareholders. It also borrowed 10 more than it repaid. In total it returned money instead of asking
+    for it. Companies that raise a lot tend to do worse in the years after:
+  draw: true
+  alt: Bars for 20 of shares issued, 80 paid out to shareholders and 10 borrowed.
   chart: >-
     Apple's net external financing was between -26% and -32% of its average assets from 2021 to 2025,
     while Exxon's stayed between -8% and -11%:
+  numbers: "\\frac{[a:-60] + [o:10]}{[v:200]} = -25\\%"
+  color:
+    Net Equity Financing: a
+    Net Debt Financing: o
+    Average Total Assets: v
+  formula: 2
 net-equity-financing:
   lead: >-
     Take a company with 200 of average total assets. It raises 20 from shareholders but pays out 80 in
@@ -2313,24 +2428,36 @@ cash-productivity:
     10 in 2025:
 enterprise-book-to-price:
   lead: >-
-    Take a company with a market capitalization of 400, equity of 100 and net debt of 100. Adding the
-    net debt to both gives 200 over 500, which is 0.4:
+    Take a company with an equity of 100 that costs 400 on the stock exchange, so the ordinary book to
+    price is 0.25. It also has a net debt of 100. With that debt counted on both sides, the ratio shows
+    how the whole business is priced and not only the shares:
   draw: true
-  alt: >-
-    Bars to the left for the books, 100 of equity and 100 of net debt, and to the right for the market,
-    400 and 100.
+  alt: 'Two bars: a book value of 100 and a market value of 400, each with a net debt of 100.'
   color:
     Total Shareholder Equity: a
-    Market Cap: a
+    Market Cap: v
     Net Debt: o
-  numbers: "\\frac{100 + 100}{400 + 100} = 0.4"
+  numbers: "\\frac{[a:100] + [o:100]}{[v:400] + [o:100]} = 0.4"
   chart: >-
     Exxon's enterprise book-to-price was 0.69 in 2021 and 0.53 in 2025, while Microsoft's rose from 0.05
     to 0.10 and Coca-Cola's stayed near 0.19:
+  formula: 1
 leverage-component-of-book-to-price:
+  lead: >-
+    Take a company with an equity of 40, a market value of 100 and a net debt of 50. Its book to price
+    is 0.4. If the debt is counted on both sides, it is 90 out of 150, or 0.6. The difference is what
+    the debt does to the ratio, apart from how the business itself is priced:
+  draw: true
+  alt: 'Two bars: equity of 40 in a market value of 100, and with a debt of 50 a book value of 90 in 150.'
   chart: >-
     Coca-Cola's leverage component was between -0.10 and -0.09 in every year, while Microsoft's fell from
     0.02 in 2021 to below zero from 2024 on:
+  numbers: "\\frac{[a:40]}{[o:100]} - [v:0.6] = -0.2"
+  color:
+    Total Shareholder Equity: a
+    Market Cap: o
+    Enterprise Book to Price: v
+  formula: 2
 net-debt-to-price:
   lead: >-
     Take a company with a market capitalization of 200 and net debt of 50, which is its debt less its
@@ -2358,36 +2485,130 @@ assets-to-market:
     Exxon's assets were 1.3 times its market value in 2021, falling to 0.9 in 2025, while Apple's stayed
     between 0.09 and 0.14:
 revenue-growth-rank:
+  lead: >-
+    Take a company that grew faster than 90% of all others this year, and faster than 50% five years ago.
+    The latest year gets a weight of 5 and the oldest one of 1. One good year then does not make a growth
+    company, but a recent trend does count:
+  draw: true
+  alt: Five bars for the rank of a company, from 0.5 five years ago to 0.9 now.
   chart: >-
     Microsoft's revenue growth rank was 0.92 in 2025, the highest of the three that year, and Nvidia's
     was 0.86 in 2024:
+  numbers: >-
+    \frac{[o:5] \cdot [a:0.9] + [o:4] \cdot [a:0.8] + [o:3] \cdot [a:0.6] + [o:2] \cdot [a:0.7] + [o:1]
+    \cdot [a:0.5]}{[v:15]} = 0.76
+  color:
+    "(n - k)": o
+    "\\text{Rank}_{t-k}": a
+    "\\sum_{k=1}^{n} k": v
+  formula: 0
 firm-age:
+  lead: >-
+    Take a company whose shares were first traded on 31 December 2005. At the end of 2025 that is 7,305
+    days ago. The days are divided by 365.25 because of the leap years. It is the age on the exchange,
+    and the company itself can be much older:
+  draw: true
+  alt: A time line from the first trading day at the end of 2005 to the end of 2025.
   chart: >-
     Snowflake was 1.4 years old in 2021 and 5.7 years in 2025, while Airbnb's age went from 1.1 to 5.1
     years and Apple's from 41 to 45 years:
+  numbers: "\\frac{[a:\\text{31 Dec 2025}] - [o:\\text{31 Dec 2005}]}{365.25} = 20"
+  color:
+    Period End: a
+    IPO Date: o
+  formula: 0
 recent-ipo-indicator:
+  lead: >-
+    Take a company that went to the stock exchange two and a half years ago. The indicator marks companies
+    between half a year and three years after their first trade, since those have often done worse than
+    others. The middle of that period is 1.75 years, and it reaches 1.25 to both sides:
+  draw: true
+  alt: >-
+    A time line of five years since the first trade, with the part between half a year and three years
+    marked.
   chart: >-
     Airbnb and Snowflake were flagged as recent IPOs in 2021 and 2022 only, while Apple and Microsoft
     never were:
+  numbers: 1 \quad \text{since } \lvert [a:2.5] - 1.75\rvert = 0.75 \leq 1.25
+  color:
+    Firm Age: a
+  formula: 1
 dividend-events:
+  lead: >-
+    Take a company that has never paid a dividend and now pays its first one. The indicator looks back
+    over 24 months. If nothing was paid in all of them, this payment is a start and not just the next
+    one. The share price often jumps on that news:
+  draw: true
+  alt: Three years by month without a dividend, until a first payment in the last month.
   chart: >-
     Coca-Cola's expected dividend yield peaked at 0.79% in December 2023 and ended at 0.7% in 2025, while
     Apple's stayed below 0.2% in every month:
+  numbers: 1 \quad \text{since } [a:1] > [o:0]
+  color:
+    Paid Before: o
+    Paid: a
+  formula: 1
 expected-dividend-month:
+  lead: >-
+    Take a company that pays every three months. After the dividend of January the months are counted,
+    and when the count reaches three, in April, the next one is expected. In those months the share tends
+    to do better, as buyers come in for the dividend:
+  draw: true
+  alt: 'Seven bars for the months since the last dividend: 0, 1, 2 and 3, and then again from 0.'
   chart: >-
     Coca-Cola's expected dividend month is flagged in June 2023 and December 2025, while Apple and Microsoft
     are both flagged in February 2023:
+  numbers: 1 \quad \text{since } [a:3] = [o:3]
+  color:
+    Months Since: a
+    k: o
+  formula: 0
 dividend-omission:
+  lead: >-
+    Take a company that paid a dividend every three months. In month 10 the next one should come, but
+    nothing is paid. In a month in which no dividend was due, the first term is zero and nothing is marked.
+    Skipping one is a strong signal, as companies avoid it as long as they can:
+  draw: true
+  alt: Dividends in every third month, except for the last one, which is missing.
   chart: >-
     Coca-Cola's dividend omission is flagged in December 2023, while Apple's and Microsoft's are not flagged
     at any point:
+  numbers: "[a:1] \\cdot (1 - [o:0]) = 1"
+  color:
+    Expected Month: a
+    Paid: o
+  formula: 2
 expected-dividend-yield:
+  lead: >-
+    Take a share of 100 that pays 0.50 every quarter, the orange dots. This month the next payment is
+    due, and the last one is the best guess of its size. In the months in between the expected yield is
+    zero:
+  draw: true
+  alt: A price of 100 with three earlier dividends of 0.50 marked on it.
   chart: 'Microsoft''s highest month was 0.27% in February 2023, against 0.79% for Coca-Cola in December
     2023:'
+  numbers: "\\frac{[a:1] \\cdot [o:0.50]}{[v:100]} = 0.5\\%"
+  color:
+    Expected Month: a
+    Last Dividend: o
+    "\\text{Close}_{t-1}": v
+  formula: 2
 cyclically-adjusted-p-e-ratio-cape:
+  lead: >-
+    Take a share of 60. The profit was 3 last year and only 0.60 in the recession of year 4, so an ordinary
+    price-to-earnings ratio jumps from 20 to 100. The average of ten years, corrected for inflation, is
+    2, and does not depend on where the economy stands:
+  draw: true
+  alt: Ten bars for the real earnings per share, with two weak years and an average of 2.
   chart: >-
     Apple's CAPE was between 42 and 52 times from 2021 to 2025, while Johnson & Johnson's ranged from
     20 to 30 and Coca-Cola's from 29 to 33:
+  numbers: "\\frac{[a:60]}{\\frac{[o:20]}{[v:10]}} = 30"
+  color:
+    Share Price: a
+    "\\sum_{k=0}^{n - 1} \\text{Real EPS}_{t-k}": o
+    "n": v
+  formula: 1
 dividend-adjusted-peg-ratio-pegy:
   lead: >-
     Take a share with a price earnings ratio of 36, whose earnings grow 10% a year and which pays a dividend
@@ -2454,28 +2675,65 @@ tangible-book-value-per-share:
   numbers: "\\frac{[a:50]}{[o:10]} = 5"
 retention-ratio:
   lead: >-
-    Take a company with 100 of net income in a year, which pays 40 of it in dividends and keeps 60 to
-    reinvest:
+    Take a company that pays 40% of its profit as a dividend and keeps the rest to grow. A young company
+    often keeps everything. An old one with few new plans had better pay it out, since money that is kept
+    only helps if it is invested well:
   draw: true
-  alt: A column of 100 in net income, 40 paid in dividends and 60 kept.
-  numbers: 1 - \frac{[o:40]}{[a:100]} = 60\%
+  alt: Three bars for the profit in a year, the part paid out and the part that is kept.
+  numbers: 1 - [o:40\%] = 60\%
   chart: >-
     Visa kept between 77% and 79% of its net income in every year from 2021 to 2025, while Nike's fell
     from 70% in 2021 to 29% in 2024:
   color:
     Dividend Payout Ratio: o
+  formula: 0
 net-net-working-capital-per-share:
+  lead: >-
+    Take a company that has to close tomorrow. Its cash of 100 is worth 100, but of the unpaid invoices
+    of 80 only three quarters come in and the stock of 60 brings half. After all debts, 120 is left. If
+    the share trades below this, the buildings and the business come for free:
+  draw: true
+  alt: Bars from cash of 100, with a part of the invoices and the stock, less all debts, to 120.
   chart: >-
     GameStop's net-net working capital per share went from -0.21 dollars in 2021 to 10.43 in 2024, while
     Intel's stayed negative and Walgreens' fell from -55 to -66 dollars:
+  numbers: "\\frac{[a:120]}{[o:10]} = 12"
+  color:
+    Net Net Working Capital: a
+    Weighted Average Shares: o
+  formula: 1
 factor-analysis:
+  lead: >-
+    Take a portfolio that buys stocks with a good ratio, such as a low price for their earnings, and sells
+    those with a bad one. The line is almost flat, so the portfolio hardly depends on the market. It lies
+    above zero, and that part is the alpha. For the marked month:
+  draw: true
+  alt: A cloud of dots around a line that is almost flat and lies just above zero.
   chart: >-
     Price to book predicted the next 12 months' return best, with a mean rank correlation of 0.12, while
     price to earnings reached 0.05 and return on equity 0.04:
+  numbers: "[a:0.4] + [o:0.1] \\cdot [v:4] + [g:(-0.4)] = 0.4"
+  color:
+    "\\alpha": a
+    "\\beta": o
+    R_{U,t}: v
+    "\\epsilon_{t}": g
+  formula: 3
 factor-portfolios:
+  lead: >-
+    Take all stocks, sort them on a ratio and split them into five groups. If each group earns more than
+    the one before, the ratio says something about returns. Within a group, large companies get a larger
+    weight. The highest fifth holds three stocks here:
+  draw: true
+  alt: Five bars for the return of five portfolios, which goes up from the first to the last.
   chart: >-
     The highest price-to-book quartile earned 29% a year, against 19% to 20% for the three below it, so
     the spread between top and bottom was 10%:
+  numbers: "[a:0.5] \\cdot [o:4\\%] + [a:0.3] \\cdot [o:1\\%] + [a:0.2] \\cdot [o:(-2\\%)] = 1.9\\%"
+  color:
+    w_{i,t}: a
+    R_{i,t}: o
+  formula: 1
 leverage:
   lead: >-
     Take a company with 100 of revenue, whose fixed costs and interest stay the same when it grows. Revenue

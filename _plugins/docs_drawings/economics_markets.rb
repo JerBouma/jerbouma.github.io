@@ -56,26 +56,12 @@ module DocsIllustrations
     top + h + 28
   end
 
-  # the balance sheet without what is parked
   DRAWINGS["economics/net-liquidity"] = lambda do |d|
-    r = d.s(110, 94)
-    cx, cy = d.s(400, 106), r + 8
-    d.ring(cx, cy, r, [[20, "u-o"], [10, "u-m"], [70, "u-a"]])
-    d.t(cx, cy - 2, ["Assets|100", "Assets|100"], "t", :mid, :size => d.s(18, 15))
-    lx = cx + r + d.s(36, 18)
-    d.t(lx, cy - r * 0.6, ["The Treasury's cash account: 20", "Treasury:|20"], "o-t")
-    d.t(lx, cy + r * 0.06, ["Overnight reverse repos: 10", "Repos:|10"], "m")
-    d.t(d.s(cx - r - 24, lx), d.s(cy + 4, cy + r * 0.7), ["Net liquidity: 70", "Net: 70"], "a-t", d.s(:end, :start))
-    2 * r + 16
+    d.flow([100,:a,["Assets of the central bank", "Assets"]],[-20,:o,["Account of the Treasury", "Treasury"]],[-10,:g,["Overnight reverse repo", "Repo"]],[nil,:m,["Net liquidity", "Left"]])
   end
 
-  # the rate at which saving meets investment
   DRAWINGS["economics/natural-rate-of-interest"] = lambda do |d|
-    h, y = d.s(74, 64), 38
-    d.brace(1, d.w - 1, 30, :up => true)
-    d.mid(d.w / 2, 16, ["Natural rate: 2%", "Natural rate: 2%"])
-    d.strip(y, h, [[1.5, "u-a", "1.5%", ["Trend growth of the economy", "Trend growth"], "a-t"], [0.5, "u-o", "0.5%", ["Other determinants", "Other"], "o-t"]], :size => d.s(22, 18))
-    y + h + 30
+    d.flow([1.5,:a,["Trend growth", "Growth"]],[0.5,:o,["Other causes", "Other"]],[nil,:m,["Natural rate", "Rate"]])
   end
 
   # countries by their credit rating

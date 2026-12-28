@@ -343,7 +343,7 @@ module DocsIllustrations
         t((i + 0.5) * slot, bottom + 18, l, ink(tones[i]), :mid, :bold => labels.size < 8)
       end
       line(0, y.(0), w, y.(0), "l")
-      levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{tone} dash"); lab(at == :start ? 0 : w, y.(v) + (v.negative? ? 17 : -6), l, tone, at || :end) if l }
+      levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash"); lab(at == :start ? 0 : w, y.(v) + (v.negative? ? 17 : -6), l, tone, at || :end) if l }
       notes.each { |fx, v, l, tone, at| lab(fx * w, y.(v), l, tone, at || :mid) }
       bottom + (labels ? 26 : 6)
     end

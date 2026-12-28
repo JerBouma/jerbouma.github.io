@@ -382,8 +382,23 @@ escrowed-dividend-model:
     D_{i}: o
     t_{i}: g
 haug-haug-lewis-model:
+  lead: >-
+    Take a share of 100 that pays a dividend of 4 in half a year. On that day the price falls by those
+    4. For every price the share can have, the model works out what the option is worth right after the
+    drop. The average of all those values is brought back to today:
+  draw: true
+  alt: Paths of a share price from 100 that all drop by 4 on the day of the dividend.
   formula: 0
   chart: 'Nvidia''s Haug-Haug-Lewis call fell from 33.07 at a strike of 155 to 2.48 at 215:'
+  numbers: >-
+    \exp\left(-[a:0.05] \cdot [o:0.5]\right) \cdot \mathbb{E}\left[[y:V]([v:100] - [g:4]), \ldots\right]
+    = 0.975 \cdot [y:8.2] = 8.0
+  color:
+    "(t_{i+1} - t_{i})": o
+    V_{i+1}: "y"
+    S(t_{i+1}): v
+    D_{i+1}: g
+    r: a
 implied-volatility:
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with one year to expiry, that costs 10.45 in the
@@ -1362,21 +1377,82 @@ heston-model-calibration:
     "\\theta": o
     "\\sigma": v
 model-free-implied-volatility:
-  formula: 1
+  lead: >-
+    Take all options of a share that run for three months. Together they show how far the market expects
+    the price to move, without a model such as Black-Scholes. The puts below 100 cost more than the calls
+    above it, which adds to the outcome. The square root of 0.044 is a volatility of 21%:
+  draw: true
+  alt: Bars for the prices of nine options, highest at the strike of 100.
+  formula: 0
   chart: 'The model-free implied volatility of the S&P 500 was 18.1%:'
+  numbers: >-
+    \frac{2}{[a:0.25]} \cdot \left(\frac{[o:5]}{[v:80]^{2}} \cdot \exp\left([e:0.04] \cdot [a:0.25]\right)
+    \cdot [g:0.22] + \ldots\right) - \frac{1}{[a:0.25]} \cdot \left(\frac{[y:100]}{[v:100]} - 1\right)^{2}
+    = 0.044
+  color:
+    "\\Delta K_{i}": o
+    Q(K_{i}): g
+    K_{i}: v
+    K_{0}: v
+    T: a
+    R: e
+    F: "y"
 risk-neutral-moments:
-  formula: 6
+  lead: >-
+    Take a share whose cheap puts cost more than its calls. Buyers fear a large fall more than they hope
+    for a large rise, so the curve has a long tail on the left. V adds up the option prices for the size
+    of the moves, and W for their direction. Below zero the falls weigh more:
+  draw: true
+  alt: A lopsided curve with a long left tail next to a dashed normal curve.
+  formula: 4
   chart: >-
     The volatility implied by S&P 500 options rose from 21% to 24% over three expiries, with skewness
     below -2:
+  numbers: >-
+    \frac{\exp\left([a:0.04] \cdot [o:0.25]\right) \cdot [v:(-0.00144)] - 3 \cdot [y:(-0.0055)] \cdot
+    \exp\left([a:0.04] \cdot [o:0.25]\right) \cdot [g:0.0113] + 2 \cdot [y:(-0.0055)]^{3}}{\left(\exp\left([a:0.04]
+    \cdot [o:0.25]\right) \cdot [g:0.0113] - [y:(-0.0055)]^{2}\right)^{3/2}} = -1.04
+  color:
+    "\\mu": "y"
+    r: a
+    T: o
+    W: v
+    V: g
 local-volatility-surface:
+  lead: >-
+    Take options that run for one year and for two years. The variance that the market expects goes up
+    by 0.05 in the second year. The slope and the bend of the curve correct that for this one price of
+    the share, which gives 0.8. The square root of the outcome is a volatility of 25%:
+  draw: true
+  alt: Two curves for the total variance of one and two years, with a gap of 0.05 between them.
   formula: 1
   chart: >-
     JPMorgan's local volatility for one December 2026 expiry was 91% at a strike of 237.56 and 22% at
     316.74:
+  numbers: "\\frac{[a:0.05]}{[o:0.8]} = 0.0625"
+  color:
+    w_{T}(k, T): a
+    g(k): o
 heston-nandi-garch-model:
+  lead: >-
+    Take a share with a variance of 1 today that falls by two standard deviations. Tomorrow its variance
+    is 1.01, and after an equally large rise it would be 0.81. Share prices do become more restless after
+    a fall. Options with a low strike cost more because of it:
+  draw: true
+  alt: 'A curve with its lowest point right of zero: a fall raises the variance more than a rise.'
   chart: 'The Heston-Nandi put rose from 0.33 at a strike of 230 to 47.10 at 320, for the January 2026
     expiry:'
+  numbers: >-
+    [a:0.1] + [o:0.6] \cdot [v:1] + [g:0.05] \cdot \left([y:-2] - [e:0.5] \cdot \sqrt{[v:1]}\right)^{2}
+    = 1.01
+  color:
+    "\\omega": a
+    "\\beta": o
+    h_{t}: v
+    "\\alpha": g
+    z_{t}: "y"
+    "\\gamma": e
+  formula: 1
 partial-derivative:
   lead: >-
     Take calls on a stock at 100 that expire in one year, one for each strike. The second derivative measures

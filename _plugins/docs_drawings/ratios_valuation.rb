@@ -132,24 +132,8 @@ module DocsIllustrations
     d.flow([500, :o, ["Market value", "Market"]], [100, :v, ["Long-term debt", "Debt"]], [-400, :g, ["Total assets", "Assets"]], [nil, :m, ["Above the assets", "Above"]], [50, :a, ["Cash", "Cash"], :new])
   end
 
-  # book on the left, market on the right
   DRAWINGS["ratios/enterprise-book-to-price"] = lambda do |d|
-    cx, u = d.s(330, 118), d.s(1.05, 0.5)
-    h, gap = d.s(62, 52), 8
-    rows = [[["Shares", "Shares"], 100, 400, "u-a", "u-o"], [["Net debt", "Net debt"], 100, 100, "f-a f-more", "f-o f-more"]]
-    rows.each_with_index do |(name, l, r, a, b), i|
-      y = 40 + i * (h + gap + 20)
-      d.t(cx, y - 7, name, "m", :mid)
-      d.rect(cx - 3 - l * u, y, l * u, h, a, 3)
-      d.rect(cx + 3, y, r * u, h, b, 3)
-      d.t(cx - 3 - l * u / 2, y + h / 2 + 6, l.to_s, "t", :mid, :size => d.s(18, 14))
-      d.t(cx + 3 + r * u / 2, y + h / 2 + 6, r.to_s, "t", :mid, :size => d.s(18, 14))
-    end
-    b = 40 + 2 * h + gap + 20
-    d.line(cx, 40, cx, b + 6, "s-m")
-    d.t(cx - 10, b + 24, ["In the books: 200", "Books: 200"], "a-t", :end)
-    d.t(cx + 10, b + 24, ["On the market: 500", "Market: 500"], "o-t")
-    b + 32
+    d.rows(500,[["Book value with the debt: 200", "Book value: 200"],:t,[[100,:a,nil,["Equity: 100", "100"]],[100,:o,nil,["Net debt: 100", "100"]]]],[["Market value with the debt: 500", "Market value: 500"],:t,[[400,:v,nil,["Market value: 400", "Market: 400"]],[100,:o,nil,["Net debt: 100", "100"]]]])
   end
 
   DRAWINGS["ratios/net-debt-to-price"] = lambda do |d|
@@ -195,7 +179,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/retention-ratio"] = lambda do |d|
-    d.stack(["Net income: 100", "Net income: 100"], [60, :a, ["Kept to reinvest", "Kept"]], [40, :o, ["Paid in dividends", "Dividends"]])
+    d.rows(100,[["Net income", "Net income"],:t,[[40,:o,nil,["Paid out: 40%", "Paid: 40%"]],[60,:n,nil,["Kept: 60%", "Kept: 60%"]]]])
   end
 
   # three rays from one point
