@@ -203,7 +203,7 @@ module DocsIllustrations
     end
 
     # columns next to each other, each built from parts: [label, tone, parts]
-    def pillars(*list, line_at: nil, note: nil, note_at: nil, high: s(190, 170))
+    def pillars(*list, line_at: nil, note: nil, note_at: nil, note_tone: :o, high: s(190, 170))
       base, wide = high + 22, s(170, list.size > 2 ? 74 : 100)
       gap = s(100, list.size > 2 ? 18 : 30)
       top = list.map { |q| q[2].sum { |v, _, _, _, n| v * (n || 1) } }.max.to_f
@@ -215,7 +215,7 @@ module DocsIllustrations
         t(x0 + wide / 2, base + 22, label, INKS[tone], :mid)
       end
       line(x, base - line_at * unit - 1, x + list.size * (wide + gap) - gap, base - line_at * unit - 1, "s-m dash") if line_at
-      t(x + list.size * (wide + gap) - gap + s(22, 10), base - note_at * unit + 5, note, "o-t") if note
+      t(x + list.size * (wide + gap) - gap + s(22, 10), base - note_at * unit + 5, note, INKS[note_tone]) if note
       line(0, base, w, base, "l")
       base + 30
     end
@@ -318,12 +318,12 @@ module DocsIllustrations
       t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold)
     end
 
-    # columns above and below zero. tones is one tone or one for each value, levels are [value, tone, label]
-    def signed(title, values, tones, labels: nil, levels: [], unit: "", show: true, high: s(176, 156), size: s(15, 11))
+    # columns above and below zero. tones is one tone or one for each value, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
+    def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11))
       tones = [tones] * values.size if tones.is_a?(Symbol)
       lo, hi = [0, *values, *levels.map(&:first)].minmax
       room = 20
-      top = (title ? 26 : 4) + (hi.positive? ? room : 6)
+      top = (title ? 26 : 4) + (hi.positive? || values.any?(&:zero?) ? room : 6)
       u = high / (hi - lo).to_f
       y = ->(v) { top + (hi - v) * u }
       slot = w / values.size.to_f
@@ -333,13 +333,67 @@ module DocsIllustrations
         x, h = i * slot + slot * 0.1, v.abs * u
         bar(x, v.positive? ? y.(v) : y.(0), slot * 0.8, h, TONES[tones[i]]) unless v.zero?
         label = "#{num(v)}#{unit}"
-        t(x + slot * 0.4, v.negative? ? y.(v) + size + 1 : y.(v) - 5, label, ink(tones[i]), :mid, :size => size) if show && width_of(label, size) < slot * 1.05
+        at = v.negative? ? y.(v) + size + 1 : y.(v) - 5
+        # a level that would run through the number moves it inside its column
+        inside = h > size + 10 && levels.any? { |l| (at - size / 2 - y.(l[0])).abs < size * 0.8 }
+        at = v.negative? ? y.(v) - 7 : y.(v) + size + 4 if inside
+        t(x + slot * 0.4, at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if show && width_of(label, size) < slot * 1.05
         l = labels && labels[i] or next
         t((i + 0.5) * slot, bottom + 18, l, ink(tones[i]), :mid, :bold => labels.size < 8)
       end
       line(0, y.(0), w, y.(0), "l")
       levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{tone} dash"); lab(at == :start ? 0 : w, y.(v) + (v.negative? ? 17 : -6), l, tone, at || :end) if l }
+      notes.each { |fx, v, l, tone, at| lab(fx * w, y.(v), l, tone, at || :mid) }
       bottom + (labels ? 26 : 6)
+    end
+
+    # columns of two parts, one per period: list is [first, second, counts?, label]. Periods that do not count are grey
+    def stacked(title, list, tones: %i[a o], names: nil, high: s(168, 150))
+      sums = list.map { |a, b, *| [[a, 0].min + [b, 0].min, [a, 0].max + [b, 0].max] }
+      lo, hi = [sums.map(&:first).min, 0].min, [sums.map(&:last).max, 0].max
+      u = high / (hi - lo).to_f
+      y = ->(v) { 28 + (hi - v) * u }
+      slot = w / list.size.to_f
+      lab(0, 14, title, :t, :start)
+      list.each_with_index do |(a, b, counts, label), i|
+        up = down = 0
+        [[a, tones[0]], [b, tones[1]]].each_with_index do |(v, tone), k|
+          next if v.zero?
+          from = v.positive? ? up : down
+          shown = counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), 14)
+          bar(i * slot + slot * 0.12, y.([from, from + v].max), slot * 0.76, v.abs * u - (k.zero? ? 1.5 : 0), TONES[counts ? tone : :n], shown ? num(v.round(1)) : nil, :size => s(15, 11))
+          v.positive? ? up += v : down += v
+        end
+        t((i + 0.5) * slot, y.(lo) + 18, label, counts ? "t" : "m", :mid, :bold => counts) if label
+      end
+      line(0, y.(0), w, y.(0), "l")
+      y.(lo) + (list.any? { |x| x[3] } ? 24 : 6)
+    end
+
+    # the values of an example in their own colours, in a line under the picture. items are [label, tone]
+    def given(from, *items)
+      x, y = 0, from + 22
+      items.each do |label, tone|
+        label = s(*label) if label.is_a?(Array)
+        wide = width_of(label) * 1.06
+        x, y = 0, y + s(22, 18) if x.positive? && x + wide > w
+        lab(x, y, label, tone, :start)
+        x += wide + s(26, 14)
+      end
+      y + 8
+    end
+
+    # a curve with its slope at one point
+    def slope_at(title, xs, function, at, label, tone, place: :upleft, run: 0.32, room: 0.14, **rest)
+      values = (0..60).map { |i| function.(xs[0] + (xs[1] - xs[0]) * i / 60.0) }
+      lo, hi = values.minmax
+      pad = (hi - lo) * room
+      step = (xs[1] - xs[0]) / 2000.0
+      near = [at, xs[0] + step].max
+      slope = (function.(near + step) - function.(near - step)) / (2 * step)
+      line = [-1, 1].map { |side| v = (at + side * run * (xs[1] - xs[0])).clamp(*xs); [v, function.(at) + slope * (v - at)] }
+      line = line.map { |v, height| inside = height.clamp(lo - pad, hi + pad); [slope.zero? ? v : at + (inside - function.(at)) / slope, inside] }
+      plot(title, xs, [lo - pad, hi + pad], [[:line, line, :m, true], [:line, function, tone], [:dot, at, function.(at), tone, label, place]], **rest)
     end
 
     # a plot. xs and ys are the ranges, items are drawn in order:
@@ -411,6 +465,15 @@ module DocsIllustrations
       end
       line(0, top + high, w, top + high, "l")
       top + high + 29
+    end
+
+    # the slope and the hump of a fitted yield curve, at a maturity in years
+    def slope(tau)
+      ->(m) { m < 0.01 ? 1.0 : (1 - Math.exp(-m / tau.to_f)) / (m / tau.to_f) }
+    end
+
+    def hump(tau)
+      ->(m) { slope(tau).(m) - Math.exp(-m / tau.to_f) }
     end
 
     # the height of a bell curve
