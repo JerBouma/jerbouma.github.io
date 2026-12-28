@@ -204,7 +204,7 @@ module DocsIllustrations
 
   DRAWINGS["ratios/ebitda-interest-coverage"] = lambda do |d|
     y = d.rows(90, [["EBITDA, income plus depreciation: 90", "EBITDA: 90"], :t, [[70, :a, nil, ["Operating income: 70", "Income: 70"]], [20, :v, nil, ["Depreciation: 20", "Depr."]]]], [["Interest paid: 10", "Interest: 10"], :o, [[10, :o, nil, ["Interest: 10", "Interest"]]], 90])
-    d.given(y, ["Depreciation, 20", :v, :bar], ["Interest, 10", :o, :bar], ["Dashed box: the rest of the 90, 8 more interests", :m, nil])
+    d.given(y, ["Depreciation, 20", :v, :bar], ["Dashed box: the rest of the 90, 8 more interests", :m, nil])
   end
 
   DRAWINGS["ratios/ebitda-margin"] = lambda do |d|
@@ -314,7 +314,7 @@ module DocsIllustrations
 
   DRAWINGS["ratios/operating-leverage"] = lambda do |d|
     y = d.rows(100, [["Total assets: 100", "Total assets: 100"], :a, [[100, :a]]], [["Operating costs: 80", "Operating costs: 80"], :t, [[60, :o, nil, ["Cost of goods: 60", "Goods: 60"]], [20, :v, nil, ["Overhead: 20", "Overhead: 20"]]], 100])
-    d.given(y, ["Overhead, 20", :v, :bar], ["Dashed box: 20 of the assets, not used by costs", :m, nil])
+    d.given(y, ["Dashed box: 20 of the assets, not used by costs", :m, nil])
   end
 
   DRAWINGS["ratios/operating-profitability"] = lambda do |d|

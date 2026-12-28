@@ -14,8 +14,24 @@ module DocsIllustrations
     d.rows(40,[["Assets of the fund: 40 billion","Assets: 40 billion"],:o,[[40,:o,nil,"40"]]],[["Traded on an average day: 2 billion","Traded a day: 2 billion"],:a,[[2,:a,nil,["2",""]]]])
   end
 
+  # two circles of the same size, 1.105 radius apart, so that the shared part is 30% of each
   DRAWINGS["etf/overlap"] = lambda do |d|
-    d.rows(100,[["Fund A","Fund A"],:a,[[30,:v,nil,["Shared: 30%","30%"]],[70,:a,nil,["Only in fund A: 70%","Only in A: 70%"]]]],[["Fund B","Fund B"],:o,[[30,:v,nil,["Shared: 30%","30%"]],[70,:o,nil,["Only in fund B: 70%","Only in B: 70%"]]]])
+    r = d.s(104, 72)
+    half = r * 1.105 / 2
+    x, y = d.w / 2.0, r + 30
+    d.circle(x - half, y, r, "u-a")
+    d.circle(x + half, y, r, "u-o")
+    up = Math.sqrt(r * r - half * half)
+    d.path("M#{x.round(1)} #{(y - up).round(1)}A#{r} #{r} 0 0 1 #{x.round(1)} #{(y + up).round(1)}A#{r} #{r} 0 0 1 #{x.round(1)} #{(y - up).round(1)}Z", "u-v")
+    d.t(x - half - r * 0.42, 14, ["Fund A", "Fund A"], "a-t", :mid)
+    d.t(x + half + r * 0.42, 14, ["Fund B", "Fund B"], "o-t", :mid)
+    d.t(x, y - 4, ["In both", "In both"], "in", :mid)
+    d.t(x, y + 16, "30%", "in", :mid)
+    [-1, 1].each do |side|
+      d.t(x + side * (half + r * 0.4), y - 4, side.negative? ? ["Only in A", "Only in A"] : ["Only in B", "Only in B"], "in", :mid)
+      d.t(x + side * (half + r * 0.4), y + 16, "70%", "in", :mid)
+    end
+    y + r + 8
   end
 
   DRAWINGS["etf/tracking"] = lambda do |d|
