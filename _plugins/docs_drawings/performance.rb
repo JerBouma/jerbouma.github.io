@@ -24,30 +24,6 @@ module DocsIllustrations
     y + 32
   end
 
-  DRAWINGS["performance/blume-adjusted-beta"] = lambda do |d|
-    d.ruler(["Beta", "Beta"], 0.9, 1.6, [[1.0, :m, ["Market: 1", "Market: 1"], :down], [1.335, :a, ["Blume: 1.335", "Blume: 1.335"], :down], [1.5, :o, ["Measured: 1.5", "Measured: 1.5"]]], :spans => [[1.0, 1.335, :b, nil], [1.335, 1.5, :p, nil]])
-  end
-
-  DRAWINGS["performance/vasicek-beta"] = lambda do |d|
-    d.areas(["The width is the weight, the height the Beta", "Width: weight, height: Beta"], [0.25, 1.5, :o, ["Measured: 1.5", "1.5"], ["Variance of the betas: 0.25", "Betas: 0.25"], :v], [0.75, 1.0, :a, ["Average: 1.0", "Average: 1.0"], ["Variance of the estimate: 0.75", "Estimate: 0.75"], :g])
-  end
-
-  DRAWINGS["performance/dimson-beta"] = lambda do |d|
-    d.signed(["Reaction of the share to the market of three days", "Reaction to three days"],[0.3, 0.6, 0.3],:a,:labels=>[d.s("Market the day before", "Before"),d.s("Same day", "Same day"),d.s("Day after", "After")])
-  end
-
-  DRAWINGS["performance/scholes-williams-beta"] = lambda do |d|
-    d.rows(1.2, [["Slopes on the market: 1.2", "Slopes: 1.2"], :t, [[0.3, :a, nil, ["Day before: 0.3", "0.3"]], [0.6, :o, nil, ["Same day: 0.6", "0.6"]], [0.3, :v, nil, ["Day after: 0.3", "0.3"]]]], [["Divided by 1 and twice the autocorrelation of 0.1", "Divided by 1 and twice 0.1"], :g, [[1.0, :n, nil, "1"], [0.1, :g, nil, "0.1", 2]]])
-  end
-
-  DRAWINGS["performance/upside-beta"] = lambda do |d|
-    d.given(d.signed(["The six days on which the market rose: fund and market (%)", "Days the market rose (%)"],[2.9, 2.0, 1.0, 1.0, 2.2, 1.5, 1.1, 0.5, 3.6, 3.0, 1.4, 1.2],[:b,:p,:b,:p,:b,:p,:b,:p,:b,:p,:b,:p],:labels=>[d.s("Day 1", "1"),"","3","","5","","7","","8","","9",""]), [["Blue: fund. Orange: market", "Blue: fund, orange: market"],:m], [["How the two move together: 0.88", "Together: 0.88"],:a], [["How the market moves: 0.77", "Market: 0.77"],:o])
-  end
-
-  DRAWINGS["performance/downside-beta"] = lambda do |d|
-    d.given(d.plot(["Return of the fund, for each return of the market (%)", "Fund, for the market (%)"],[-3.2, 3.6],[-4.4, 5.0],[[:fill,[[-3.2,-4.4],[0,-4.4],[0,5],[-3.2,5]],:n],[:dots,[[2,2.9],[1,1],[1.5,2.2],[0.5,1.1],[3,3.6],[1.2,1.4]],:n],[:dots,[[-1.5,-1.6],[-0.5,-0.8],[-2.5,-3.2],[-2,-2.3]],:a],[:line,[[-2.8,-3.351],[-0.3,-0.423]],:m],[:text,-1.6,3.9,["Market falls", "Falls"],:t,:mid],[:text,-0.55,-3.4,["Slope: 1.17", "1.17"],:m,:start]],:ticks=>[[-2.5,["-2.5%", "-2.5%"]],[0,["0%", "0%"]],[3,["3%", "3%"]]]), [["How the two move together: 0.85", "Together: 0.85"],:a], [["How the market moves: 0.73", "Market: 0.73"],:o])
-  end
-
   DRAWINGS["performance/fama-beta"] = lambda do |d|
     d.pillars([["Market", "Market"], :a, [[20, :a, nil, "20%"]]], [["Share: 30%", "Share: 30%"], :o, [[20, :o, nil, "20%"], [10, :o, nil, "10%"]]], :line_at => 20, :note => ["1.5 times the market", "1.5x"], :note_at => 25)
   end
@@ -60,20 +36,12 @@ module DocsIllustrations
     d.terms(["What each part adds to the excess return (%)", "What each part adds (%)"], [0.5, :e, ["Intercept", "Intercept"]], [5, :a, ["Market", "Market"]], [0.8, :o, ["Size", "Size"]], [0.2, :v, ["Value", "Value"]], [0.3, :g, ["Profitability", "Profit"]], [-0.2, :y, ["Investment", "Investment"]], [-0.1, :m, ["Residual", "Residual"]], [6.5, :m, ["Excess return", "Together"]])
   end
 
-  DRAWINGS["performance/q5-model"] = lambda do |d|
-    d.zoom(["Excess return: 6.3%", "Excess return: 6.3%"], :t, [1.3, :m, nil, "1.3%"], [5, :a, nil, ["Market: 1.0 times 5%", "Market: 5%"]], [[0.6, :o, ["Size", "Size"], "0.6%"], [0.2, :v, ["Investment", "Invest."], "0.2%"], [0.1, :g, ["Profit", "ROE"], "0.1%"], [0.1, :y, ["Growth", "Gr."], "0.1%"], [0.2, :e, ["Intercept", "Alpha"], "0.2%"], [0.1, :m, ["Rest", "Rest"], "0.1%"]])
-  end
-
   DRAWINGS["performance/carhart-four-factor-model"] = lambda do |d|
     d.ranking([[5, :a, ["Market", "Market"]], [0.5, :o, ["Size", "Size"]], [0.4, :v, ["Value", "Value"]], [0.1, :g, ["Momentum", "Momentum"]], [0.2, :e, ["Intercept", "Intercept"]], [0.1, :m, ["Residual", "Residual"]]], ["Excess return: 6.3%", "Excess return: 6.3%"])
   end
 
   DRAWINGS["performance/alpha"] = lambda do |d|
     d.signed(["Return in a year (%)", "Return in a year (%)"],[14.0, 10.0, 4.0],[:a,:o,:m],:labels=>[d.s("Fund", "Fund"),d.s("Benchmark", "Benchmark"),d.s("Alpha", "Alpha")])
-  end
-
-  DRAWINGS["performance/active-premium"] = lambda do |d|
-    d.plot(["Growth of 100", "Growth of 100"], [0, 5], [90, 182], [[:fill, (0..5).map { |i| [i, 100 * 1.12**i] } + (0..5).map { |i| [5 - i, 100 * 1.09**(5 - i)] }, :o], [:line, ->(v) { 100 * 1.12**v }, :o], [:line, ->(v) { 100 * 1.09**v }, :a], [:text, 5.1, 174, ["Fund: 12% a year", "12%"], :o, :start], [:text, 5.1, 150, ["Benchmark: 9% a year", "9%"], :a, :start]], :ticks => (0..5).map { |i| [i, i.zero? ? "Start" : d.big? ? "Year #{i}" : i.to_s] }, :right => [190, 44])
   end
 
   DRAWINGS["performance/jensen-alpha"] = lambda do |d|
@@ -112,24 +80,8 @@ module DocsIllustrations
     d.plot(["Return", "Return"], [0, 25], [0, 12.5], [[:line, [[0, 2], [25, 11.375]], :m], [:line, [[0, 2], [16, 2]], :o], [:text, 16, 0.75, ["Volatility: 16%", "Volatility: 16%"], :o, :end], [:gap, 16, 2, 8, :a, ["6% above the risk free rate", "6% above"], :right], [:dot, 16, 8, :a, ["Market: 8%", "Market: 8%"], :upleft], [:dot, 0, 2, :m, ["Risk free rate: 2%", "Risk free: 2%"], :downright]], :xname => ["Volatility", "Volatility"], :ticks => [[0, "0%"], [8, "8%"], [16, "16%"], [24, "24%"]])
   end
 
-  DRAWINGS["performance/smart-sharpe-ratio"] = lambda do |d|
-    d.flow([1.0, :a, ["Sharpe Ratio", "Sharpe"]], [-0.2, :o, ["Autocorrelation", "Autocorr."]], [nil, :m, ["Smart Sharpe Ratio", "Smart"]])
-  end
-
-  DRAWINGS["performance/lo-annualized-sharpe-ratio"] = lambda do |d|
-    d.rows(1.0, [["Sharpe Ratio of a quarter", "Sharpe Ratio of a quarter"], :a, [[0.5, :a]]], [["Of a year with Lo's factor: 1.6 times", "Of a year, by Lo: 1.6 times"], :o, [[0.8, :o]], 1.0], [["Of a year with the square root of 4: 2 times", "By the square root of 4: 2 times"], :m, [[1.0, :n]]], :high => d.s(46, 42))
-  end
-
   DRAWINGS["performance/adjusted-sharpe-ratio"] = lambda do |d|
     d.flow([0.5, :a, ["Sharpe Ratio", "Sharpe"]], [-0.04, :o, ["Skewness of -1", "Skew"]], [-0.02, :v, ["Kurtosis of 6", "Kurtosis"]], [nil, :m, ["Adjusted", "Adjusted"]])
-  end
-
-  DRAWINGS["performance/probabilistic-sharpe-ratio-psr"] = lambda do |d|
-    d.plot(["Where the true ratio may lie", "Where the true ratio may lie"], [-0.6, 1.9], [0, 1.16], [[:under, d.bell(0.5, 0.3), 0, 1.9, :a], [:under, d.bell(0.5, 0.3), -0.6, 0, :m], [:line, d.bell(0.5, 0.3), :a], [:at, 0, :o, ["Benchmark: 0", "0"]], [:text, 0.5, 0.4, ["95% above it", "95%"], :a], [:text, 0.5, 1.06, ["Measured: 0.5", "Ratio: 0.5"], :a], [:text, 1.9, 0.9, ["20 returns", "20 returns"], :v, :end], [:text, 1.9, 0.72, ["Skewness: -1", "Skew: -1"], :g, :end], [:text, 1.9, 0.54, ["Kurtosis: 5", "Kurtosis: 5"], :y, :end]], :ticks => [[-0.5, "-0.5"], [0.5, "0.5"], [1, "1.0"], [1.5, "1.5"]])
-  end
-
-  DRAWINGS["performance/deflated-sharpe-ratio-dsr"] = lambda do |d|
-    d.plot(["Where the true ratio may lie", "Where the true ratio may lie"], [-0.5, 1.5], [0, 1.08], [[:under, d.bell(0.5, 0.3), 0.25, 1.5, :a], [:under, d.bell(0.5, 0.3), -0.5, 0.25, :o], [:line, d.bell(0.5, 0.3), :a], [:at, 0.25, :o], [:text, 0.6, 0.4, ["80% better than luck", "80%"], :a], [:text, 0.21, 0.92, ["Best of 20 by luck: 0.25", "Luck: 0.25"], :o, :end]], :ticks => [[-0.5, "-0.5"], [0, "0"], [0.5, "0.5"], [1, "1.0"], [1.5, "1.5"]])
   end
 
   DRAWINGS["performance/sharpe-ratio-standard-error"] = lambda do |d|
@@ -142,22 +94,6 @@ module DocsIllustrations
 
   DRAWINGS["performance/sortino-ratio"] = lambda do |d|
     d.signed(["Excess return of eight years", "Excess return of eight years"], [10, -20, 22, 8, 18, -20, 14, 16], [:b, :o, :b, :b, :b, :o, :b, :b], :unit => "%", :levels => [[6, :a, nil]])
-  end
-
-  DRAWINGS["performance/treynor-ratio"] = lambda do |d|
-    d.plot(["Return", "Return"], [0, 1.8], [0, 16], [[:line, [[0, 4], [1.5, 13]], :m], [:line, [[0, 4], [1, 4], [1, 10]], :m, true], [:at, 1.5, :v, ["Beta: 1.5", "Beta: 1.5"]], [:dot, 0, 4, :a, ["Risk free rate: 4%", "Risk free: 4%"], :down], [:dot, 1.5, 13, :o, ["Fund: 13%", "Fund: 13%"], :upleft], [:text, 1.03, 6.6, ["6% for a Beta of 1", "6% for|Beta 1"], :t, :start]], :ticks => [[0, "0"], [0.5, "0.5"], [1, "1"]])
-  end
-
-  DRAWINGS["performance/m2-ratio"] = lambda do |d|
-    d.plot(["Return", "Return"], [0, 24], [0, 14.5], [[:line, [[0, 2], [20, 12]], :m], [:at, 15, :g, ["Market: 15%", "15%"]], [:at, 20, :v, ["Fund: 20%", "20%"]], [:dot, 0, 2, :a, ["Risk free rate: 2%", "Risk free: 2%"], :downright], [:dot, 20, 12, :o, ["Fund: 12%", "Fund: 12%"], :up], [:dot, 15, 9.5, :m, ["M2: 9.5%", "M2: 9.5%"], :upleft]], :ticks => [[0, "0%"], [5, "5%"], [10, "10%"]], :xname => ["Volatility", "Volatility"])
-  end
-
-  DRAWINGS["performance/m2-for-sortino"] = lambda do |d|
-    d.rows(12, [["The fund: 10% above the risk free rate, a Sortino Ratio of 1", "The fund, with a ratio of 1: 12%"], :o, [[2, :a, nil, "2%"], [10, :o, nil, "10%"]]], [["Downside deviation of the benchmark", "Benchmark's downside deviation"], :v, [[6, :v, nil, "6%"]]], [["The fund at that downside risk: 8%", "Matched to that: 8%"], :m, [[2, :a, nil, "2%"], [6, :m, nil, "6%"]], 12], :high => d.s(46, 42))
-  end
-
-  DRAWINGS["performance/appraisal-ratio"] = lambda do |d|
-    d.ruler(["Return beyond the market", "Return beyond the market"], -8, 14, [[0, :m, "0%", :down], [3, :a, ["Alpha: 3%", "Alpha: 3%"]], [9, :o, ["Swings of 6%", "6% swing"], :down], [-3, :o, "-3%", :down]], :spans => [[-3, 9, :p, nil]])
   end
 
   DRAWINGS["performance/kappa-ratio"] = lambda do |d|
@@ -182,10 +118,6 @@ module DocsIllustrations
 
   DRAWINGS["performance/upside-potential-ratio"] = lambda do |d|
     d.rows(2.46, [["Average gain: 29.5 over twelve months", "Average gain"], :a, [[2.46, :a]]], [["Downside deviation: the root of 62 over twelve", "Downside deviation"], :o, [[2.27, :o]], 2.46])
-  end
-
-  DRAWINGS["performance/farinelli-tibiletti-ratio"] = lambda do |d|
-    d.rows(62, [["Gains: 29.5", "Gains: 29.5"], :a, [8, 6, 5, 4, 3, 2, 1, 0.5].map { |v| [v, :a] }], [["Losses of 6, 4, 3 and 1, squared: 62", "Losses squared: 62"], :o, [36, 16, 9, 1].map { |v| [v, :o] }])
   end
 
   DRAWINGS["performance/risk-return-ratio"] = lambda do |d|
@@ -224,30 +156,6 @@ module DocsIllustrations
     d.given(d.signed(["Return that the three factors do not explain, by month (%)", "Return not explained (%)"],[2.0, -1.0, 1.5, 0.5, 2.5, -0.5, 1.0, 3.0, -1.5, 1.0, 1.5, -2.0],[:a,:a,:a,:a,:a,:a,:a,:a,:a,:a,:a,:n],:labels=>[d.s("12 back", "12"),"11","10","9","8","7","6","5","4","3","2",d.s("Last month", "1")]), [["Sum of eleven months: 10%", "Sum: 10%"],:a], [["Their volatility: 1.43%", "Volatility: 1.43%"],:o])
   end
 
-  DRAWINGS["performance/momentum"] = lambda do |d|
-    d.plot(["Price of a stock over a year, start = 100", "Price over a year, start = 100"],[-0.3, 12.5],[94.0, 130.0],[[:fill,[[0,100],[1,103],[2,100.94],[3,104.978],[4,107.077],[5,112.431],[6,111.307],[7,114.646],[8,116.939],[9,121.616],[10,117.968],[11,122.687],[11,94],[0,94]],:a],[:line,[[0,100],[1,103],[2,100.94],[3,104.978],[4,107.077],[5,112.431],[6,111.307],[7,114.646],[8,116.939],[9,121.616],[10,117.968],[11,122.687]],:a],[:line,[[11,122.687],[12,117.779]],:m],[:dot,11,122.687,:a,["A month ago: 122.7", "122.7"],:upleft],[:dot,12,117.779,:m]],:ticks=>[[0,["A year ago", "Start"]],[6,["6 months ago", "6 ago"]],[12,["Now", "Now"]]])
-  end
-
-  DRAWINGS["performance/six-minus-one-momentum"] = lambda do |d|
-    d.signed(["Return of a stock in each of the last six months (%)", "Return in the last six months (%)"],[2.0, 3.0, -1.0, 4.0, 2.0, -3.0],[:a,:a,:a,:a,:a,:n],:labels=>[d.s("6 months ago", "6 ago"),"5","4","3","2",d.s("Last month", "Last")])
-  end
-
-  DRAWINGS["performance/intermediate-momentum"] = lambda do |d|
-    d.signed(["Gain since the start of the year, by month (%)", "Gain since the start (%)"],[3.0, 5.1, 4.0, 8.2, 9.3, 12.5, 11.4, 12.5, 12.5, 11.4, 13.6, 12.5],[:a,:a,:a,:a,:a,:a,:n,:n,:n,:n,:n,:n],:labels=>[d.s("Month 1", "1"),"2","3","4","5","6","7","8","9","10","11",d.s("Month 12", "12")])
-  end
-
-  DRAWINGS["performance/short-term-reversal"] = lambda do |d|
-    d.signed(["Return of a stock in each of the last twelve months (%)", "Return by month (%)"],[2.0, 1.0, -1.0, 3.0, 2.0, -2.0, 1.0, 4.0, 0.0, 2.0, 1.0, -6.0],[:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:a],:labels=>[d.s("12 back", "12"),"11","10","9","8","7","6","5","4","3","2",d.s("Last month", "1")])
-  end
-
-  DRAWINGS["performance/medium-term-reversal"] = lambda do |d|
-    d.signed(["Return of a stock in each of the last eighteen months (%)", "Return in the last 18 months (%)"],[4.0, -2.0, 5.0, 3.0, -1.0, 4.0, 2.0, -1.0, 1.0, 3.0, 0.0, -2.0, 1.0, 2.0, -1.0, 1.0, -3.0, 2.0],[:a,:a,:a,:a,:a,:a,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n],:labels=>[d.s("18 back", "18"),"","","","","13","","","","","","","6","","","","",d.s("Last", "1")],:show=>false)
-  end
-
-  DRAWINGS["performance/long-term-reversal"] = lambda do |d|
-    d.plot(["Price of a stock over five years, start = 100", "Price over five years, start = 100"],[-1.0, 62.0],[48.0, 112.0],[[:line,[[0,100],[1,97.89],[2,96.672],[3,95.734],[4,94.774],[5,93.554],[6,91.928],[7,89.849],[8,87.799],[9,85.946],[10,84.428],[11,83.324],[12,82.644],[13,82.324],[14,82.241],[15,82.238],[16,82.148],[17,81.829],[18,81.189],[19,80.197],[20,78.895],[21,77.38],[22,75.793],[23,74.285],[24,72.995],[25,72.019],[26,71.399],[27,71.11],[28,71.071],[29,71.156],[30,71.224],[31,71.138],[32,70.797],[33,70.15],[34,69.206],[35,68.031],[36,66.735],[37,65.452],[38,64.312],[39,63.417],[40,62.821],[41,62.515],[42,62.429],[43,62.444],[44,62.414],[45,62.201],[46,61.713],[47,60.943],[48,60]],:a],[:line,[[48,60],[49,60.997],[50,61.644],[51,62.021],[52,62.279],[53,62.588],[54,63.09],[55,63.874],[56,64.96],[57,66.298],[58,67.788],[59,69.294],[60,70.68]],:m],[:dot,48,60,:a,["A year ago: 60", "60"],:down],[:dot,0,100,:a]],:ticks=>[[0,["Five years ago", "Start"]],[24,["Three years ago", "3 years"]],[48,["One year ago", "1 year"]]])
-  end
-
   DRAWINGS["performance/return-seasonality"] = lambda do |d|
     d.given(d.signed(["Return of a stock in January, for each of five years (%)", "Return in January, five years (%)"],[2.0, -6.0, 3.0, 5.0, -1.0],[:a,:a,:a,:a,:n],:labels=>[d.s("5 years ago", "5 ago"),"4","3","2",d.s("Last year", "Last")]), [["First year that counts: 2", "First year: 2"],:o], [["Last year that counts: 5", "Last year: 5"],:v])
   end
@@ -266,10 +174,6 @@ module DocsIllustrations
 
   DRAWINGS["performance/sterling-ratio"] = lambda do |d|
     d.rows(33.2, [["Return: 22%", "Return: 22%"], :a, [[22, :a, nil, "22%"]]], [["Average of the deepest falls, and 10 points", "Deepest falls, and 10 points"], :o, [[23.2, :o, nil, "23.2%"], [10, :v, nil, "10%"]]])
-  end
-
-  DRAWINGS["performance/burke-ratio"] = lambda do |d|
-    d.plot(["Value of the fund", "Value of the fund"], [0, 7], [72, 118], [[:line, [100, 95, 104, 80, 92, 101, 96, 110].each_with_index.map { |v, i| [i, v] }, :a], [:line, [[0, 100], [1, 95]], :o], [:line, [[2, 104], [3, 80]], :o], [:line, [[5, 101], [6, 96]], :o], [:line, [[0, 100], [7, 102]], :v, true], [:text, 0.05, 90, "-5%", :o, :start], [:text, 2.7, 94, "-23%", :o, :start], [:text, 5.05, 94, "-5%", :o, :start], [:text, 6.9, 81, ["Risk free: 102", "Risk free: 102"], :v, :end], [:dot, 7, 110, :a, "110", :up]])
   end
 
   DRAWINGS["performance/ulcer-performance-index-upi"] = lambda do |d|
@@ -404,14 +308,6 @@ module DocsIllustrations
     d.flow([5, :a, ["Market", "Mkt"]], [2, :o, ["Size", "Size"]], [0.5, :v, ["Value", "Val."]], [0.5, :g, ["Profit", "Prof."]], [-0.5, :y, ["Investing", "Inv."]], [1, :e, ["Alpha", "Alpha"]], [-0.5, :m, ["Residual", "Rest"]], [nil, :m, ["Together", "All"]])
   end
 
-  DRAWINGS["performance/adjusted-sortino-ratio"] = lambda do |d|
-    d.signed(["Three ratios of a fund with even gains and losses", "Three ratios of one fund"],[0.85, 1.2, 0.85],[:n,:a,:m],:labels=>[d.s("Sharpe Ratio", "Sharpe"),d.s("Sortino Ratio", "Sortino"),d.s("Adjusted Sortino", "Adjusted")])
-  end
-
-  DRAWINGS["performance/alternative-jensen-alpha"] = lambda do |d|
-    d.given(d.plot(["Return, for each level of market risk (%)", "Return, for each market risk (%)"],[-0.5, 25.0],[0.0, 14.5],[[:line,[[0,2],[25,10.25]],:m],[:gap,18,7.94,10.94,:a,["Alpha: 3%", "3%"],:right],[:dot,18,10.94,:n,["The fund", "Fund"],:upleft],[:text,4,1.2,["Line: what the model predicts", "Line: the model"],:t,:start]],:ticks=>[[0,["0", "0"]],[18,["18", "18"]],[24,["24", "24"]]]), [["Beta: 1.2", "Beta: 1.2"],:o], [["Volatility of the market: 15%", "Market: 15%"],:v])
-  end
-
   DRAWINGS["performance/beta-fragility"] = lambda do |d|
     d.given(d.plot(["Return of the fund, for each return of the market (%)", "Fund, for each market return"],[-11.5, 11.5],[-17.0, 11.0],[[:line,[[-11,-13.63],[-10.5,-12.808],[-10,-12],[-9.5,-11.207],[-9,-10.43],[-8.5,-9.668],[-8,-8.92],[-7.5,-8.188],[-7,-7.47],[-6.5,-6.768],[-6,-6.08],[-5.5,-5.407],[-5,-4.75],[-4.5,-4.107],[-4,-3.48],[-3.5,-2.868],[-3,-2.27],[-2.5,-1.688],[-2,-1.12],[-1.5,-0.568],[-1,-0.03],[-0.5,0.492],[0,1],[0.5,1.492],[1,1.97],[1.5,2.433],[2,2.88],[2.5,3.312],[3,3.73],[3.5,4.133],[4,4.52],[4.5,4.893],[5,5.25],[5.5,5.593],[6,5.92],[6.5,6.232],[7,6.53],[7.5,6.812],[8,7.08],[8.5,7.332],[9,7.57],[9.5,7.793],[10,8],[10.5,8.192],[11,8.37]],:m],[:line,[[-10,-12],[10,8]],:v,true],[:dot,-10,-12,:a,["-12%", "-12%"],:down],[:dot,10,8,:o,["8%", "8%"],:up],[:dot,0,1,:g,["1%", "1%"],:up],[:gap,0,1,-2,:e,nil]],:ticks=>[[-10,["-10%", "-10%"]],[0,["0%", "0%"]],[10,["10%", "10%"]]]), [["Weights: 0.5 and 0.5", "Weights: 0.5, 0.5"],:v])
   end
@@ -444,10 +340,6 @@ module DocsIllustrations
     d.given(d.signed(["Return of four portfolios in a year (%)", "Return of four portfolios (%)"],[14.0, 10.0, 7.0, 9.0],[:a,:a,:o,:o],:labels=>[d.s("Small and cheap", "Small"),d.s("Large and cheap", "Large"),d.s("Small and expensive", "Small"),d.s("Large and expensive", "Large")]), [["Value, the average: 12%", "Value: 12%"],:a], [["Growth, the average: 8%", "Growth: 8%"],:o])
   end
 
-  DRAWINGS["performance/frazzini-pedersen-beta"] = lambda do |d|
-    d.plot(["Beta that is used, for each beta that is measured", "Beta used, for each measured"],[-0.05, 2.55],[-0.1, 2.7],[[:line,[[0,0],[2.5,2.5]],:n,true],[:line,[[0,0.4],[2.5,1.9]],:m],[:gap,1.4,1.4,1.24,:e,nil],[:dot,1.4,1.4,:a,["Measured: 1.4", "1.4"],:upleft],[:dot,1.4,1.24,:m,["Used: 1.24", "1.24"],:downright]],:ticks=>[[0,["0", "0"]],[1,["1", "1"]],[2,["2", "2"]]])
-  end
-
   DRAWINGS["performance/grs-test-gibbons-ross-shanken"] = lambda do |d|
     d.given(d.signed(["Return a month that the model does not explain, for ten portfolios (%)", "Unexplained, ten portfolios (%)"],[0.3, -0.1, 0.2, 0.1, -0.2, 0.1, 0.0, 0.2, -0.1, 0.3],:g,:labels=>["1","2","3","4","5","6","7","8","9","10"]), [["Months: 63", "Months: 63"],:a], [["Portfolios: 10", "Portfolios: 10"],:o], [["Factors: 3", "Factors: 3"],:v], [["Alphas together: 0.25", "Alphas together: 0.25"],:g], [["Squared Sharpe of the factors: 0.1", "Squared Sharpe: 0.1"],:y])
   end
@@ -464,18 +356,6 @@ module DocsIllustrations
     d.signed(["Where the return of a stock in one month comes from (%)", "Sources of one month (%)"],[0.1, 0.8, 1.65, -0.3, 0.1, 0.05],[:g,:a,:o,:v,:y,:n],:labels=>[d.s("Constant", "Const."),d.s("Liquidity", "Liquid."),d.s("Market", "Market"),d.s("Size", "Size"),d.s("Value", "Value"),d.s("The rest", "Rest")])
   end
 
-  DRAWINGS["performance/modified-burke-ratio"] = lambda do |d|
-    d.given(d.signed(["Drawdowns of a fund (%)", "Drawdowns of a fund (%)"],[-10.0, -5.0, -8.0],:v,:labels=>[d.s("First", "First"),d.s("Second", "Second"),d.s("Third", "Third")],:high=>d.s(150, 132)), [["Return: 9%", "Return: 9%"],:a], [["Risk free rate: 3%", "Risk free: 3%"],:o], [["Months: 21", "Months: 21"],:g])
-  end
-
-  DRAWINGS["performance/modified-jensen-alpha"] = lambda do |d|
-    d.signed(["Alpha (%) and beta of two funds", "Alpha and beta, two funds"],[2.4, 1.2, 1.5, 0.5],[:a,:o,:b,:p],:labels=>[d.s("Fund A: alpha", "A: alpha"),d.s("Its beta", "Beta"),d.s("Fund B: alpha", "B: alpha"),d.s("Its beta", "Beta")])
-  end
-
-  DRAWINGS["performance/modified-treynor-ratio"] = lambda do |d|
-    d.given(d.plot(["Return, for each level of market risk (%)", "Return, for each market risk (%)"],[-0.5, 22.0],[0.0, 11.5],[[:line,[[0,3],[22,10.333]],:m],[:line,[[0,9],[18,9]],:n,true],[:dot,0,3,:o,["Risk free: 3%", "3%"],:downright],[:dot,18,9,:a,["Portfolio: 9%", "9%"],:upleft]],:ticks=>[[0,["0", "0"]],[18,["18: beta times volatility", "18"]]]), [["Beta: 1.2", "Beta: 1.2"],:v], [["Volatility of the market: 15%", "Market: 15%"],:g])
-  end
-
   DRAWINGS["performance/morningstar-risk"] = lambda do |d|
     d.given(d.pillars([["Calm fund", "Calm"],:t,[[8.2,:b,nil,["8.2%", "8.2%"]],[0.8,:n,nil,["0.8%", "0.8%"]]]],[["Volatile fund", "Volatile"],:t,[[6.5,:o,nil,["6.5%", "6.5%"]],[2.5,:n,nil,["Risk: 2.5%", "2.5%"]]]]), [["Return without risk aversion: 9%", "Without aversion: 9%"],:a], [["With risk aversion: 6.5%", "With aversion: 6.5%"],:o])
   end
@@ -484,16 +364,8 @@ module DocsIllustrations
     d.given(d.signed(["Return above the risk free rate, by month (%)", "Excess return, by month (%)"],[3.0, -6.0, 5.0, 2.0],:a,:labels=>[d.s("Month 1", "1"),"2","3","4"]), [["Risk aversion: 2", "Risk aversion: 2"],:o], [["Months: 4", "Months: 4"],:v])
   end
 
-  DRAWINGS["performance/probabilistic-adjusted-sortino-ratio"] = lambda do |d|
-    d.given(d.plot(["Chance that the true ratio is above zero, by months of data (%)", "Chance, by months of data (%)"],[0.0, 122.0],[55.0, 101.0],[[:level,95,:n,["95%", "95%"]],[:line,[[6,61.813],[9,64.81],[12,67.214],[15,69.251],[18,71.029],[21,72.613],[24,74.043],[27,75.346],[30,76.543],[33,77.65],[36,78.677],[39,79.635],[42,80.531],[45,81.371],[48,82.162],[51,82.907],[54,83.611],[57,84.278],[60,84.909],[63,85.507],[66,86.076],[69,86.617],[72,87.132],[75,87.623],[78,88.091],[81,88.538],[84,88.965],[87,89.373],[90,89.763],[93,90.136],[96,90.493],[99,90.836],[102,91.164],[105,91.479],[108,91.781],[111,92.071],[114,92.349],[117,92.616],[120,92.873]],:m],[:dot,37,79.0033,:o,["37 months: 79%", "79%"],:downright]],:ticks=>[[6,["6", "6"]],[37,["37", "37"]],[120,["120 months", "120"]]]), [["Adjusted ratio: 0.14", "Adjusted: 0.14"],:a], [["Skewness: -0.5", "Skewness: -0.5"],:v], [["Kurtosis: 4", "Kurtosis: 4"],:g])
-  end
-
   DRAWINGS["performance/probabilistic-momentum"] = lambda do |d|
     d.given(d.plot(["Return since the start, against the benchmark (%)", "Against the benchmark (%)"],[-1.0, 61.0],[-7.81, 9.53],[[:fill,[[0,0],[1,-0.974],[2,-1.988],[3,-3.577],[4,-5.466],[5,-5.004],[6,-4.265],[7,-3.296],[8,-2.871],[9,-3.722],[10,-2.419],[11,-1.313],[12,-1.435],[13,-1.902],[14,-2.981],[15,-1.187],[16,-1.769],[17,-2.025],[18,-2.2],[19,-3.359],[20,-3.517],[21,-2.559],[22,-4.425],[23,-5.205],[24,-4.658],[25,-5.441],[26,-5.6],[27,-6.653],[28,-6.417],[29,-6.423],[30,-5.026],[31,-4.673],[32,-4.285],[33,-4.102],[34,-3.817],[35,-3.903],[36,-3.915],[37,-2.386],[38,-1.644],[39,-2.397],[40,-2.02],[41,-0.273],[42,0.72],[43,1.486],[44,2.308],[45,2.248],[46,2.597],[47,2.786],[48,2.984],[49,2.965],[50,4],[51,3.701],[52,4.442],[53,3.175],[54,4.185],[55,4.278],[56,5.167],[57,6.461],[58,6.894],[59,7.793],[60,7.674],[60,2.274],[59,3.387],[58,2.678],[57,3.056],[56,2.546],[55,2.057],[54,1.925],[53,0.91],[52,2.133],[51,1.536],[50,1.425],[49,1.023],[48,0.544],[47,0.27],[46,0.618],[45,0.171],[44,0.937],[43,0.349],[42,0.497],[41,0.177],[40,-0.715],[39,-0.552],[38,0.189],[37,-0.486],[36,-1.598],[35,-1.384],[34,-1.303],[33,-1.687],[32,-1.52],[31,-1.157],[30,-0.74],[29,-2.148],[28,-1.96],[27,-1.867],[26,-1.49],[25,-1.736],[24,-2.101],[23,-2.528],[22,-1.902],[21,-1.615],[20,-2.062],[19,-1.99],[18,-0.9],[17,-1.146],[16,-1.372],[15,-1.072],[14,-2.063],[13,-1.909],[12,-2.436],[11,-1.525],[10,-1.36],[9,-2.279],[8,-1.927],[7,-3.22],[6,-3.102],[5,-3.725],[4,-3.63],[3,-2.191],[2,-1.277],[1,-0.407],[0,0]],:b],[:line,[[0,0],[1,-0.407],[2,-1.277],[3,-2.191],[4,-3.63],[5,-3.725],[6,-3.102],[7,-3.22],[8,-1.927],[9,-2.279],[10,-1.36],[11,-1.525],[12,-2.436],[13,-1.909],[14,-2.063],[15,-1.072],[16,-1.372],[17,-1.146],[18,-0.9],[19,-1.99],[20,-2.062],[21,-1.615],[22,-1.902],[23,-2.528],[24,-2.101],[25,-1.736],[26,-1.49],[27,-1.867],[28,-1.96],[29,-2.148],[30,-0.74],[31,-1.157],[32,-1.52],[33,-1.687],[34,-1.303],[35,-1.384],[36,-1.598],[37,-0.486],[38,0.189],[39,-0.552],[40,-0.715],[41,0.177],[42,0.497],[43,0.349],[44,0.937],[45,0.171],[46,0.618],[47,0.27],[48,0.544],[49,1.023],[50,1.425],[51,1.536],[52,2.133],[53,0.91],[54,1.925],[55,2.057],[56,2.546],[57,3.056],[58,2.678],[59,3.387],[60,2.274]],:n,true],[:line,[[0,0],[1,-0.974],[2,-1.988],[3,-3.577],[4,-5.466],[5,-5.004],[6,-4.265],[7,-3.296],[8,-2.871],[9,-3.722],[10,-2.419],[11,-1.313],[12,-1.435],[13,-1.902],[14,-2.981],[15,-1.187],[16,-1.769],[17,-2.025],[18,-2.2],[19,-3.359],[20,-3.517],[21,-2.559],[22,-4.425],[23,-5.205],[24,-4.658],[25,-5.441],[26,-5.6],[27,-6.653],[28,-6.417],[29,-6.423],[30,-5.026],[31,-4.673],[32,-4.285],[33,-4.102],[34,-3.817],[35,-3.903],[36,-3.915],[37,-2.386],[38,-1.644],[39,-2.397],[40,-2.02],[41,-0.273],[42,0.72],[43,1.486],[44,2.308],[45,2.248],[46,2.597],[47,2.786],[48,2.984],[49,2.965],[50,4],[51,3.701],[52,4.442],[53,3.175],[54,4.185],[55,4.278],[56,5.167],[57,6.461],[58,6.894],[59,7.793],[60,7.674]],:m]],:ticks=>[[0,["Start", "Start"]],[30,["30", "30"]],[60,["Day 61", "61"]]]), [["Lead over its swings: 0.15 a day", "Lead: 0.15 a day"],:a], [["Days: 61", "Days: 61"],:o])
-  end
-
-  DRAWINGS["performance/probabilistic-sortino-ratio"] = lambda do |d|
-    d.given(d.plot(["Normal curve, with the area that is the probability", "Normal curve, with the area"],[-3.4, 3.4],[0.0, 0.46],[[:fill,[[-3.4,0],[-3.4,0.001],[-3.323,0.002],[-3.246,0.002],[-3.17,0.003],[-3.093,0.003],[-3.016,0.004],[-2.939,0.005],[-2.863,0.007],[-2.786,0.008],[-2.709,0.01],[-2.632,0.012],[-2.556,0.015],[-2.479,0.018],[-2.402,0.022],[-2.325,0.027],[-2.249,0.032],[-2.172,0.038],[-2.095,0.044],[-2.018,0.052],[-1.942,0.061],[-1.865,0.07],[-1.788,0.081],[-1.711,0.092],[-1.635,0.105],[-1.558,0.119],[-1.481,0.133],[-1.404,0.149],[-1.327,0.165],[-1.251,0.182],[-1.174,0.2],[-1.097,0.219],[-1.02,0.237],[-0.944,0.256],[-0.867,0.274],[-0.79,0.292],[-0.713,0.309],[-0.637,0.326],[-0.56,0.341],[-0.483,0.355],[-0.406,0.367],[-0.33,0.378],[-0.253,0.386],[-0.176,0.393],[-0.099,0.397],[-0.023,0.399],[0.054,0.398],[0.131,0.396],[0.208,0.39],[0.285,0.383],[0.361,0.374],[0.438,0.362],[0.515,0.349],[0.592,0.335],[0.668,0.319],[0.745,0.302],[0.822,0.285],[0.899,0.266],[0.975,0.248],[1.052,0.229],[1.129,0.211],[1.129,0]],:n],[:line,[[-3.4,0.001],[-3.315,0.002],[-3.23,0.002],[-3.145,0.003],[-3.06,0.004],[-2.975,0.005],[-2.89,0.006],[-2.805,0.008],[-2.72,0.01],[-2.635,0.012],[-2.55,0.015],[-2.465,0.019],[-2.38,0.023],[-2.295,0.029],[-2.21,0.035],[-2.125,0.042],[-2.04,0.05],[-1.955,0.059],[-1.87,0.069],[-1.785,0.081],[-1.7,0.094],[-1.615,0.108],[-1.53,0.124],[-1.445,0.14],[-1.36,0.158],[-1.275,0.177],[-1.19,0.197],[-1.105,0.217],[-1.02,0.237],[-0.935,0.258],[-0.85,0.278],[-0.765,0.298],[-0.68,0.317],[-0.595,0.334],[-0.51,0.35],[-0.425,0.364],[-0.34,0.377],[-0.255,0.386],[-0.17,0.393],[-0.085,0.398],[-0,0.399],[0.085,0.398],[0.17,0.393],[0.255,0.386],[0.34,0.377],[0.425,0.364],[0.51,0.35],[0.595,0.334],[0.68,0.317],[0.765,0.298],[0.85,0.278],[0.935,0.258],[1.02,0.237],[1.105,0.217],[1.19,0.197],[1.275,0.177],[1.36,0.158],[1.445,0.14],[1.53,0.124],[1.615,0.108],[1.7,0.094],[1.785,0.081],[1.87,0.069],[1.955,0.059],[2.04,0.05],[2.125,0.042],[2.21,0.035],[2.295,0.029],[2.38,0.023],[2.465,0.019],[2.55,0.015],[2.635,0.012],[2.72,0.01],[2.805,0.008],[2.89,0.006],[2.975,0.005],[3.06,0.004],[3.145,0.003],[3.23,0.002],[3.315,0.002],[3.4,0.001]],:m],[:text,-0.1,0.16,["87%", "87%"],:t,:mid]],:ticks=>[[-2,["-2", "-2"]],[0,["0", "0"]],[1.13,["1.13", "1.13"]]]), [["Sortino Ratio: 0.2", "Sortino: 0.2"],:a], [["Months: 37", "Months: 37"],:o], [["Skewness: -0.5", "Skewness: -0.5"],:v], [["Kurtosis: 4", "Kurtosis: 4"],:g])
   end
 
   DRAWINGS["performance/return-statistics"] = lambda do |d|
@@ -504,16 +376,8 @@ module DocsIllustrations
     d.plot(["How often each daily return occurs", "How often each return occurs"],[-4.0, 4.2],[0.0, 0.37],[[:fill,[[-4,0],[-4,0.002],[-3.949,0.002],[-3.897,0.002],[-3.846,0.002],[-3.795,0.003],[-3.744,0.003],[-3.692,0.004],[-3.641,0.004],[-3.59,0.005],[-3.538,0.005],[-3.487,0.006],[-3.436,0.007],[-3.385,0.007],[-3.333,0.008],[-3.282,0.009],[-3.231,0.01],[-3.179,0.011],[-3.128,0.013],[-3.077,0.014],[-3.026,0.015],[-2.974,0.017],[-2.923,0.019],[-2.872,0.021],[-2.821,0.023],[-2.769,0.025],[-2.718,0.027],[-2.667,0.03],[-2.615,0.033],[-2.564,0.036],[-2.513,0.039],[-2.462,0.042],[-2.41,0.046],[-2.359,0.05],[-2.308,0.054],[-2.256,0.058],[-2.205,0.063],[-2.154,0.067],[-2.103,0.072],[-2.051,0.078],[-2,0.083],[-2,0]],:p],[:line,[[-4,0.002],[-3.897,0.002],[-3.795,0.003],[-3.692,0.004],[-3.59,0.005],[-3.487,0.006],[-3.385,0.007],[-3.283,0.009],[-3.18,0.011],[-3.078,0.014],[-2.975,0.017],[-2.873,0.021],[-2.77,0.025],[-2.667,0.03],[-2.565,0.036],[-2.463,0.042],[-2.36,0.05],[-2.258,0.058],[-2.155,0.067],[-2.053,0.078],[-1.95,0.089],[-1.848,0.101],[-1.745,0.114],[-1.643,0.128],[-1.54,0.142],[-1.438,0.157],[-1.335,0.173],[-1.233,0.189],[-1.13,0.204],[-1.028,0.22],[-0.925,0.235],[-0.823,0.25],[-0.72,0.264],[-0.618,0.277],[-0.515,0.288],[-0.413,0.298],[-0.31,0.306],[-0.208,0.312],[-0.105,0.317],[-0.003,0.319],[0.1,0.319],[0.202,0.317],[0.305,0.313],[0.407,0.306],[0.51,0.298],[0.612,0.288],[0.715,0.277],[0.817,0.264],[0.92,0.251],[1.022,0.236],[1.125,0.22],[1.228,0.205],[1.33,0.189],[1.433,0.173],[1.535,0.158],[1.637,0.142],[1.74,0.128],[1.842,0.114],[1.945,0.101],[2.047,0.089],[2.15,0.078],[2.252,0.068],[2.355,0.058],[2.457,0.05],[2.56,0.043],[2.662,0.036],[2.765,0.03],[2.867,0.025],[2.97,0.021],[3.072,0.017],[3.175,0.014],[3.277,0.011],[3.38,0.009],[3.482,0.007],[3.585,0.006],[3.687,0.005],[3.79,0.004],[3.892,0.003],[3.995,0.002],[4.098,0.002],[4.2,0.001]],:m],[:line,[[0.05,0],[0.05,0.319]],:a],[:text,0.2,0.05,["Average: 0.05%", "0.05%"],:a,:start],[:text,-2.2,0.1,["Value at Risk: 2%", "VaR: 2%"],:o,:end]],:ticks=>[[-2,["-2%", "-2%"]],[0,["0%", "0%"]],[3,["3%", "3%"]]])
   end
 
-  DRAWINGS["performance/smart-sortino-ratio"] = lambda do |d|
-    d.given(d.plot(["Value of two funds with the same Sortino Ratio", "Two funds, same Sortino"],[-0.3, 24.3],[96.0, 121.0],[[:line,[[0,100],[1,100.5],[2,101.4],[3,102.6],[4,103.9],[5,105],[6,105.6],[7,105.7],[8,105.5],[9,105.4],[10,105.8],[11,106.7],[12,108],[13,109.5],[14,110.9],[15,111.8],[16,112.1],[17,112],[18,111.9],[19,112.2],[20,113.1],[21,114.4],[22,115.9],[23,117.2],[24,118]],:a],[:line,[[0,100],[1,102],[2,100.3],[3,103.2],[4,102.1],[5,104.8],[6,103.6],[7,106.5],[8,104.4],[9,107.4],[10,105.6],[11,108.4],[12,107.3],[13,110.3],[14,108.6],[15,111.5],[16,109.8],[17,112.6],[18,111.2],[19,114.3],[20,112.4],[21,115.2],[22,114],[23,117],[24,118]],:n,true]],:ticks=>[[0,["Start", "Start"]],[12,["Month 12", "12"]],[24,["Month 24", "24"]]]), [["Sortino Ratio: 1.2", "Sortino: 1.2"],:a], [["Link between months: 0.3", "Link: 0.3"],:o], [["Months: 12", "Months: 12"],:v])
-  end
-
   DRAWINGS["performance/strategy-risk"] = lambda do |d|
     d.given(d.plot(["Share of winning bets in a year of 250 bets", "Winning bets in a year"],[0.44, 0.68],[0.0, 14.5],[[:fill,[[0.44,0],[0.44,0.009],[0.442,0.011],[0.444,0.014],[0.446,0.018],[0.448,0.022],[0.45,0.028],[0.452,0.035],[0.454,0.044],[0.456,0.055],[0.458,0.068],[0.461,0.084],[0.463,0.103],[0.465,0.126],[0.467,0.153],[0.469,0.185],[0.471,0.224],[0.473,0.269],[0.475,0.322],[0.477,0.383],[0.479,0.455],[0.481,0.537],[0.483,0.632],[0.485,0.74],[0.487,0.862],[0.489,1.001],[0.491,1.158],[0.493,1.333],[0.495,1.528],[0.497,1.744],[0.499,1.983],[0.502,2.244],[0.504,2.529],[0.506,2.838],[0.508,3.171],[0.51,3.529],[0.512,3.909],[0.514,4.313],[0.516,4.737],[0.518,5.182],[0.52,5.643],[0.52,0]],:e],[:line,[[0.44,0.009],[0.443,0.012],[0.446,0.017],[0.449,0.025],[0.452,0.034],[0.455,0.047],[0.458,0.065],[0.461,0.088],[0.464,0.118],[0.467,0.158],[0.47,0.209],[0.473,0.273],[0.476,0.354],[0.479,0.456],[0.482,0.58],[0.485,0.732],[0.488,0.916],[0.491,1.135],[0.494,1.394],[0.497,1.697],[0.5,2.046],[0.503,2.445],[0.506,2.895],[0.509,3.396],[0.512,3.949],[0.515,4.549],[0.518,5.193],[0.521,5.874],[0.524,6.585],[0.527,7.314],[0.53,8.05],[0.533,8.779],[0.536,9.488],[0.539,10.16],[0.542,10.781],[0.545,11.337],[0.548,11.812],[0.551,12.196],[0.554,12.478],[0.557,12.65],[0.56,12.707],[0.563,12.65],[0.566,12.478],[0.569,12.196],[0.572,11.812],[0.575,11.337],[0.578,10.781],[0.581,10.16],[0.584,9.488],[0.587,8.779],[0.59,8.05],[0.593,7.314],[0.596,6.585],[0.599,5.874],[0.602,5.193],[0.605,4.549],[0.608,3.949],[0.611,3.396],[0.614,2.895],[0.617,2.445],[0.62,2.046],[0.623,1.697],[0.626,1.394],[0.629,1.135],[0.632,0.916],[0.635,0.732],[0.638,0.58],[0.641,0.456],[0.644,0.354],[0.647,0.273],[0.65,0.209],[0.653,0.158],[0.656,0.118],[0.659,0.088],[0.662,0.065],[0.665,0.047],[0.668,0.034],[0.671,0.025],[0.674,0.017],[0.677,0.012],[0.68,0.009]],:m]],:ticks=>[[0.52,["Needed: 52%", "52%"]],[0.56,["Expected: 56%", "56%"]],[0.65,["65%", "65%"]]]), [["Needed share: 0.52", "Needed: 0.52"],:a], [["Expected share: 0.56", "Expected: 0.56"],:o], [["Bets: 250", "Bets: 250"],:v])
-  end
-
-  DRAWINGS["performance/beta"] = lambda do |d|
-    d.given(d.plot(["Return of the stock, for each return of the market (%)", "Stock, for the market (%)"],[-3.2, 3.6],[-4.4, 5.0],[[:level,0,:n,nil],[:dots,[[2,2.9],[-1.5,-1.6],[1,1],[-0.5,-0.8],[1.5,2.2],[-2.5,-3.2],[0.5,1.1],[3,3.6],[1.2,1.4],[-2,-2.3]],:n],[:line,[[-3,-3.648],[3.4,4.333]],:m],[:text,1.15,3.9,["Slope: 1.25", "1.25"],:m,:end]],:ticks=>[[-2.5,["-2.5%", "-2.5%"]],[0,["0%", "0%"]],[3,["3%", "3%"]]]), [["How the two move together: 4.15", "Together: 4.15"],:a], [["How the market moves: 3.33", "Market: 3.33"],:o])
   end
 
   DRAWINGS["performance/sharpe-ratio"] = lambda do |d|

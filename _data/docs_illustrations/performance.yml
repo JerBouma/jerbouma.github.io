@@ -18,16 +18,16 @@ sharpe-ratio:
   formula: 0
 beta:
   drop:
-    - "The Ordinary Least Squares Beta (OLS Beta) is the textbook"
+  - The Ordinary Least Squares Beta (OLS Beta) is the textbook
   lead: >-
-    Take ten days of a stock and the market. On days when the market rises by 2%, the stock tends to rise
-    by about 2.5%, and it falls further as well. The slope of the line through the days is the Beta. It
-    is the covariance of the two, divided by the variance of the market:
+    Take ten days of a stock and the market. On days when the market rises by 2%, the stock tends to rise by about
+    2.5%, and it falls further as well. The slope of the line through the days is the Beta. It is the covariance
+    of the two, divided by the variance of the market:
   draw: true
   alt: Ten days as dots, the stock against the market, around a line with a slope of 1.25.
   chart: >-
-    NVIDIA moved about twice as much as the market in every year from 2021 to 2025, or more, while JPMorgan
-    stayed just below 1:
+    NVIDIA moved about twice as much as the market in every year from 2021 to 2025, or more, while JPMorgan stayed
+    just below 1:
   numbers: "\\frac{[a:4.15]}{[o:3.33]} = 1.25"
   color:
     "\\operatorname{cov}\\left(R_{a}, R_{m}\\right)": a
@@ -35,8 +35,8 @@ beta:
   formula: 0
 blume-adjusted-beta:
   lead: >-
-    Take a stock with an Ordinary Least Squares Beta of 1.5. Blume's adjustment pulls the Beta about a
-    third of the way towards 1:
+    Take a stock with an Ordinary Least Squares Beta of 1.5. Blume's adjustment pulls the Beta about a third of
+    the way towards 1:
   draw: true
   alt: A scale of Betas on which 1.5 moves to 1.335, about a third of the way towards 1.
   numbers: 0.67 \cdot [o:1.5] + 0.33 = 1.335
@@ -45,12 +45,11 @@ blume-adjusted-beta:
     "\\text{Beta}_{\\text{OLS}}": o
 vasicek-beta:
   lead: >-
-    Take a stock whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0.
-    The estimate is noisy, with a variance of 0.75 against 0.25 between stocks, so the Vasicek Beta gives
-    the average most of the weight:
+    Take the same stock, whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0. How
+    far it is pulled now depends on how noisy the estimate is. With a variance of 0.75, against 0.25 between stocks,
+    the average gets most of the weight:
   draw: true
-  alt: Two blocks. The measured Beta of 1.5 has a weight of 0.25, the average Beta of 1.0 a weight of
-    0.75.
+  alt: A scale of Betas on which 1.5 moves to 1.125, three quarters of the way towards 1.
   numbers: "\\frac{[v:0.25] \\cdot [o:1.5] + [g:0.75] \\cdot [a:1.0]}{[v:0.25] + [g:0.75]} = 1.125"
   chart: 'Nvidia''s Vasicek Beta peaked at 2.63 in 2024, while JPMorgan''s stayed below 1 in every year:'
   color:
@@ -60,11 +59,11 @@ vasicek-beta:
     SE: g
 dimson-beta:
   lead: >-
-    Take a small share that trades only a few times a day. News that moves the market at noon reaches
-    its price the next morning. An ordinary Beta sees only the 0.6 of the same day and makes the share
-    look safe. Adding the days around it gives the whole reaction:
+    Take a small share that trades only a few times a day. News that moves the market at noon reaches its price
+    the next morning. An ordinary Beta sees only the 0.6 of the same day and makes the share look safe. Adding the
+    days around it gives the whole reaction:
   draw: true
-  alt: 'Three bars: a slope of 0.3 on the day before, 0.6 on the same day and 0.3 on the day after.'
+  alt: Steps of 0.3 for the day before, 0.6 for the same day and 0.3 for the day after, to a Beta of 1.2.
   numbers: "[a:0.3] + [a:0.6] + [a:0.3] = 1.2"
   chart: 'Nvidia''s Dimson Beta peaked at 2.27 in 2024, while JPMorgan''s rose to 1.16 in 2025:'
   color:
@@ -72,10 +71,11 @@ dimson-beta:
   formula: 0
 scholes-williams-beta:
   lead: >-
-    Take a share whose slopes on the market are 0.3 on the day before, 0.6 on the same day and 0.3 on
-    the day after. The market's returns have an autocorrelation of 0.1:
+    Take the same share, whose slopes on the market are 0.3 on the day before, 0.6 on the same day and 0.3 on the
+    day after. The market's own returns are linked too, with an autocorrelation of 0.1, so a part would be counted
+    twice. Dividing takes it off again:
   draw: true
-  alt: Three slopes of 0.3, 0.6 and 0.3 above a divisor of the same length, 1 and twice 0.1.
+  alt: Steps of 0.3, 0.6 and 0.3, less 0.2 for the autocorrelation of the market, to a Beta of 1.
   numbers: "\\frac{[a:0.3] + [o:0.6] + [v:0.3]}{1 + 2 \\cdot [g:0.1]} = 1"
   chart: 'Nvidia''s Scholes-Williams Beta peaked at 2.30 in 2024, while JPMorgan''s reached 1.24 in 2025:'
   color:
@@ -85,12 +85,10 @@ scholes-williams-beta:
     "\\rho_{m}": g
 upside-beta:
   lead: >-
-    Take ten days of a fund and the market, and keep only the six on which the market rose. Investors
-    like a Beta above 1 on these days, and dislike it on the others. An ordinary Beta mixes the two. On
-    rising days only:
+    Take the same ten days, and keep only the six on which the market rose, on the right. Investors like a Beta
+    above 1 on these days, and dislike it on the others. An ordinary Beta mixes the two. On rising days only:
   draw: true
-  alt: >-
-    Pairs of bars for the six days on which the market rose. The fund rises a little more on most of them.
+  alt: The same ten days as dots. A line runs only through the six days on which the market rose.
   chart: 'Nvidia''s upside Beta peaked at 3.57 in 2024, while JPMorgan''s stayed below 1.2 in every year:'
   numbers: "\\frac{[a:0.88]}{[o:0.77]} = 1.15"
   color:
@@ -99,11 +97,11 @@ upside-beta:
   formula: 0
 downside-beta:
   lead: >-
-    Take ten days of a fund and the market, and keep only the four on which the market fell, on the left.
-    Losses hurt more than gains please, so this is the Beta that matters for risk. A fund that is calm
-    on good days can still fall hard here:
+    Take the same ten days, and keep only the four on which the market fell, on the left. Losses hurt more than
+    gains please, so this is the Beta that matters for risk. A stock that is calm on good days can still fall hard
+    here:
   draw: true
-  alt: Ten days as dots. A line runs only through the four days on which the market fell.
+  alt: The same ten days as dots. A line runs only through the four days on which the market fell.
   chart: 'Tesla''s downside Beta reached 2.68 in 2024, while JPMorgan''s stayed below 1.1 in every year:'
   numbers: "\\frac{[a:0.85]}{[o:0.73]} = 1.17"
   color:
@@ -112,14 +110,14 @@ downside-beta:
   formula: 0
 frazzini-pedersen-beta:
   lead: >-
-    Take a share with a measured beta of 1.4. A very high or low beta is partly chance, and in the next
-    years it tends to end up closer to 1. So the estimate is moved 40% of the way towards 1 in advance:
+    Take the same stock with a measured beta of 1.5. A very high or low beta is partly chance, and in the next years
+    it tends to end up closer to 1. So the estimate is moved 40% of the way towards 1 in advance:
   draw: true
-  alt: A line that is less steep than the dashed diagonal, with an estimate of 1.4 that becomes 1.24.
+  alt: A scale of Betas on which 1.5 moves to 1.3, 40% of the way towards 1.
   chart: 'Nvidia''s Frazzini-Pedersen Beta peaked at 2.17 in 2024, while JPMorgan''s stayed below 1.1:'
-  numbers: 0.6 \cdot [a:1.4] + 0.4 = 1.24
+  numbers: 0.6 \cdot [o:1.5] + 0.4 = 1.3
   color:
-    "\\text{Beta}_{\\text{TS}}": a
+    "\\text{Beta}_{\\text{TS}}": o
   formula: 1
 fama-beta:
   lead: 'Take a share that swings by 30% a year, in a market that swings by 20%. Its Fama Beta is:'
@@ -178,20 +176,18 @@ fama-and-french-model-ff:
     Residuals: m
 q5-model:
   lead: >-
-    Take a fund whose excess return is 6.3% in a year, with loadings of 1.0 on the market premium of 5%,
-    0.6 on size, 0.2 on investment, 0.1 on profitability and 0.1 on expected growth, each of the other
-    premiums being 1%. The intercept is 0.2% and the residual 0.1%:
+    Take a fund whose excess return is 6.3% in a year, with loadings of 1.0 on the market premium of 5%, 0.6 on
+    size, 0.2 on investment, 0.1 on profitability and 0.1 on expected growth, each of the other premiums being 1%.
+    The intercept is 0.2% and the residual 0.1%:
   draw: true
   alt: >-
-    An excess return of 6.3%, 5 of it from the market. The other 1.3 is enlarged: 0.6 size, 0.2 investment,
-    0.1 profitability, 0.1 expected growth, 0.2 intercept and 0.1 residual.
+    Bars for what each part adds, 0.2 for the intercept, 5 for the market, 0.6 for size, 0.2 for investment, 0.1
+    for profitability, 0.1 for expected growth and 0.1 that is left, together 6.3%.
   formula: 0
   numbers: >-
-    [e:0.2\%] + [a:1.0] \cdot [a:5\%] + [o:0.6] \cdot [o:1\%] + [v:0.2] \cdot [v:1\%] + [g:0.1] \cdot
-    [g:1\%] + [y:0.1] \cdot [y:1\%] + [m:0.1\%] = 6.3\%
-  chart: >-
-    The market loading stayed near 1.04 in each year, while the expected growth loading reached -0.16
-    in 2024:
+    [e:0.2\%] + [a:1.0] \cdot [a:5\%] + [o:0.6] \cdot [o:1\%] + [v:0.2] \cdot [v:1\%] + [g:0.1] \cdot [g:1\%] +
+    [y:0.1] \cdot [y:1\%] + [m:0.1\%] = 6.3\%
+  chart: 'The market loading stayed near 1.04 in each year, while the expected growth loading reached -0.16 in 2024:'
   color:
     Intercept: e
     "\\text{Beta}_{1}": a
@@ -318,17 +314,17 @@ alpha:
   formula: 0
 active-premium:
   lead: >-
-    Take a fund that grew 12% a year and a benchmark that grew 9% a year over the whole range. The Active
-    Premium is:
+    Take a fund that grew 12% a year over five years, while its benchmark grew 9% a year. The Active Premium is
+    the same difference as Alpha, but between the annualized returns over the whole range:
   draw: true
-  alt: 'Two growth lines over five years: a fund at 12% a year pulls away from a benchmark at 9% a year.'
-  numbers: "[o:12\\%] - [a:9\\%] = 3\\%"
+  alt: Two bars, the fund with 12% a year and its benchmark with 9% a year, and a gap of 3%.
+  numbers: "[a:12\\%] - [o:9\\%] = 3\\%"
   chart: >-
-    Costco beat its benchmark by 6.3 percentage points a year and Walmart by 5.7, while Target trailed
-    it by 16.5 points a year over the whole range:
+    Costco beat its benchmark by 6.3 percentage points a year and Walmart by 5.7, while Target trailed it by 16.5
+    points a year over the whole range:
   color:
-    "\\text{Annualized Return}_{a}": o
-    "\\text{Annualized Return}_{m}": a
+    "\\text{Annualized Return}_{a}": a
+    "\\text{Annualized Return}_{m}": o
 jensen-alpha:
   lead: >-
     Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 2% and the benchmark
@@ -503,30 +499,27 @@ capital-market-line:
     Benchmark Excess Return: a
     Benchmark Return: o
 smart-sharpe-ratio:
-  lead: >-
-    Take a Sharpe Ratio of 1.0 on returns whose autocorrelation adds 25% to the risk. The Smart Sharpe
-    Ratio is:
+  lead: 'Take a Sharpe Ratio of 1.0 on returns whose autocorrelation adds 25% to the risk. The Smart Sharpe Ratio
+    is:'
   draw: true
   alt: Steps from a Sharpe Ratio of 1.0, down 0.2, to 0.8.
   numbers: "\\frac{[a:1.0]}{[o:1.25]} = 0.8"
   chart: >-
-    Bitcoin's Smart Sharpe Ratio was the highest at 2.24 in 2023, and the long Treasury bond fund's the
-    lowest at -1.81 in 2022:
+    Bitcoin's Smart Sharpe Ratio was the highest at 2.24 in 2023, and the long Treasury bond fund's the lowest at
+    -1.81 in 2022:
   color:
     SR: a
     "\\rho": o
 lo-annualized-sharpe-ratio:
   lead: >-
-    Take a quarterly Sharpe Ratio of 0.5 on returns that are autocorrelated, with 0.3 for one quarter
-    and 0.09 for two. Lo's factor that annualizes it is 1.6, less than the 2 that the square root of 4
-    gives:
+    Take a quarterly Sharpe Ratio of 0.5 on returns that are autocorrelated, with 0.3 for one quarter and 0.09 for
+    two. Lo's factor that annualizes it is 1.6, less than the 2 that the square root of 4 gives:
   draw: true
-  alt: A quarterly ratio of 0.5, Lo's yearly ratio of 0.8 and the 1.0 that the square root of 4 would
-    give.
+  alt: Steps from a quarterly ratio of 0.5, up 0.3, to a yearly one of 0.8.
   numbers: "[o:1.6] \\cdot [a:0.5] = 0.8"
   chart: >-
-    Gold's Lo Adjusted Sharpe Ratio reached 3.07 in 2025, the highest value in the chart, and the long
-    Treasury bond fund's fell to -2.27:
+    Gold's Lo Adjusted Sharpe Ratio reached 3.07 in 2025, the highest value in the chart, and the long Treasury
+    bond fund's fell to -2.27:
   color:
     "\\eta(q)": o
     SR: a
@@ -548,19 +541,16 @@ adjusted-sharpe-ratio:
     K: v
 probabilistic-sharpe-ratio-psr:
   lead: >-
-    Take a Sharpe Ratio of 0.5 measured on 20 returns with a skewness of -1 and a kurtosis of 5, which
-    gives a standard error of 0.3. The bell curve shows where the true ratio may lie, and the probability
-    that it is above 0 is the share of the curve to the right of 0:
+    Take a Sharpe Ratio of 0.5 measured on 20 returns with a skewness of -1 and a kurtosis of 5, which gives a standard
+    error of 0.3. The bell curve shows where the true ratio may lie, and the probability that it is above 0 is the
+    share of the curve to the right of 0:
   draw: true
-  alt: >-
-    A bell curve around the measured ratio of 0.5, with 95% of it to the right of the benchmark of 0,
-    and the number of returns, the skewness and the kurtosis beside it.
+  alt: A bell curve around the measured ratio of 0.5, with 95% of it to the right of the benchmark of 0.
   numbers: >-
-    \Phi\left(\frac{([a:0.5] - [o:0]) \cdot \sqrt{[v:20] - 1}}{\sqrt{1 - ([g:-1]) \cdot [a:0.5] + \frac{[y:5]
-    - 1}{4} \cdot [a:0.5]^{2}}}\right) = 0.95
-  chart: >-
-    Gold's probability reached 0.99, and Bitcoin's 0.99, while the long Treasury bond fund's fell to 0.03
-    in 2022:
+    \Phi\left(\frac{([a:0.5] - [o:0]) \cdot \sqrt{[v:20] - 1}}{\sqrt{1 - ([g:-1]) \cdot [a:0.5] + \frac{[y:5] -
+    1}{4} \cdot [a:0.5]^{2}}}\right) = 0.95
+  chart: 'Gold''s probability reached 0.99, and Bitcoin''s 0.99, while the long Treasury bond fund''s fell to 0.03
+    in 2022:'
   color:
     "\\widehat{\\text{SR}}": a
     "\\text{SR}^{*}": o
@@ -569,15 +559,14 @@ probabilistic-sharpe-ratio-psr:
     "\\gamma_{4}": "y"
 deflated-sharpe-ratio-dsr:
   lead: >-
-    Take a Sharpe Ratio of 0.5 with a standard error of 0.3, found after 20 strategies were tried. The
-    best one would have reached 0.25 by luck alone, and the probability that the true ratio beats that
-    is:
+    Take the same Sharpe Ratio of 0.5 with a standard error of 0.3, but now found after 20 strategies were tried.
+    The best one would have reached 0.25 by luck alone, and the probability that the true ratio beats that is:
   draw: true
-  alt: A bell curve around 0.5, with the 80% of it above the best result of luck, 0.25, filled in.
+  alt: The same bell curve around 0.5, with 80% of it to the right of the best result of luck, 0.25.
   numbers: "\\Phi\\left(\\frac{[a:0.5] - [o:0.25]}{0.3}\\right) = 0.80"
   chart: >-
-    Gold's Deflated Sharpe Ratio rose to 0.91 in 2025, the highest of the four, while the long Treasury
-    bond fund's fell to 0.01:
+    Gold's Deflated Sharpe Ratio rose to 0.91 in 2025, the highest of the four, while the long Treasury bond fund's
+    fell to 0.01:
   color:
     PSR: a
     "\\text{SR}^{*}": o
@@ -629,15 +618,15 @@ sortino-ratio:
     0.13:'
 smart-sortino-ratio:
   lead: >-
-    Take a fund whose returns follow each other, the smooth blue line. That often means that prices are
-    updated late, as with property or private loans, and it makes the risk look small. The ratio is lowered
-    for it. Over 12 months, with only the first terms of the sum shown:
+    Take a Sortino Ratio of 1.2 on returns that follow each other, with an autocorrelation of 0.3. That often means
+    that prices are updated late, as with property or private loans, and it makes the risk look small. The ratio
+    is lowered for it. Over 12 months, with only the first terms of the sum shown:
   draw: true
-  alt: A smooth line and a jagged one that end at the same height.
+  alt: Steps from a Sortino Ratio of 1.2, down 0.29, to 0.91.
   chart: 'American Express''s Smart Sortino Ratio peaked at 0.19, and Visa''s at 0.13:'
   numbers: >-
-    \frac{[a:1.2]}{\sqrt{1 + 2 \cdot \left(\frac{[v:12] - 1}{[v:12]} \cdot [o:0.3] + \frac{[v:12] - 2}{[v:12]}
-    \cdot [o:0.3]^2 + \cdots\right)}} = 0.91
+    \frac{[a:1.2]}{\sqrt{1 + 2 \cdot \left(\frac{[v:12] - 1}{[v:12]} \cdot [o:0.3] + \frac{[v:12] - 2}{[v:12]} \cdot
+    [o:0.3]^2 + \cdots\right)}} = 0.91
   color:
     Sortino Ratio: a
     "\\left\\lvert \\rho\\right\\rvert": o
@@ -645,11 +634,11 @@ smart-sortino-ratio:
   formula: 0
 adjusted-sortino-ratio:
   lead: >-
-    Take a fund whose gains and losses are equally large. The Sortino Ratio only counts the losses as
-    risk, so it is always higher than the Sharpe Ratio, although nothing is better about the fund. Divided
-    by the square root of two they can be compared:
+    Take a fund whose gains and losses are equally large. The Sortino Ratio only counts the losses as risk, so it
+    is always higher than the Sharpe Ratio, although nothing is better about the fund. Divided by the square root
+    of two they can be compared:
   draw: true
-  alt: 'Three bars: a Sharpe Ratio of 0.85, a Sortino Ratio of 1.2 and an adjusted one of 0.85.'
+  alt: Steps from a Sortino Ratio of 1.2, down 0.35, to 0.85.
   chart: 'American Express''s Adjusted Sortino Ratio was highest at 0.13, and Visa''s at 0.09:'
   numbers: "\\frac{[a:1.2]}{\\sqrt{2}} = 0.85"
   color:
@@ -657,16 +646,15 @@ adjusted-sortino-ratio:
   formula: 0
 probabilistic-sortino-ratio:
   lead: >-
-    Take a fund with a monthly Sortino Ratio of 0.2 over three years. Is that skill or luck? The more
-    months, the surer the answer, and large losses make it less sure. The shaded area is the chance that
-    the true ratio is above zero:
+    Take a fund with a monthly Sortino Ratio of 0.2 over three years. Is that skill or luck? The more months, the
+    narrower the curve and the surer the answer, and large losses make it wider. The part of the curve above zero
+    is the chance that the true ratio is too:
   draw: true
-  alt: A normal curve with the area to the left of 1.13 shaded.
-  chart: 'Visa''s probability was 0.47 in 2022 and 0.98 in 2023, while American Express''s was 0.9988
-    in 2024:'
+  alt: A bell curve around the measured ratio of 0.2, with 87% of it to the right of zero.
+  chart: 'Visa''s probability was 0.47 in 2022 and 0.98 in 2023, while American Express''s was 0.9988 in 2024:'
   numbers: >-
-    \Phi\left(\frac{[a:0.2] \cdot \sqrt{[o:37] - 1}}{\sqrt{1 - [v:(-0.5)] \cdot [a:0.2] + \frac{[g:4]
-    - 1}{4} \cdot [a:0.2]^2}}\right) = 87.1\%
+    \Phi\left(\frac{[a:0.2] \cdot \sqrt{[o:37] - 1}}{\sqrt{1 - [v:(-0.5)] \cdot [a:0.2] + \frac{[g:4] - 1}{4} \cdot
+    [a:0.2]^2}}\right) = 87.1\%
   color:
     "\\text{SoR}": a
     "n": o
@@ -675,17 +663,17 @@ probabilistic-sortino-ratio:
   formula: 0
 probabilistic-adjusted-sortino-ratio:
   lead: >-
-    Take a fund with an adjusted Sortino Ratio of 0.14 a month. The same ratio is worth more when it has
-    lasted longer. After three years it is still not certain that the fund beats cash, and the usual 95%
-    takes more than ten years:
+    Take the same fund, whose Sortino Ratio of 0.2 a month becomes 0.14 after the adjustment that makes it comparable
+    with a Sharpe Ratio. The curve moves closer to zero, so after the same three years it is less certain that the
+    true ratio is above it:
   draw: true
-  alt: A curve for the certainty that rises with the number of months.
+  alt: A bell curve around the adjusted ratio of 0.14, with 79% of it to the right of zero.
   chart: >-
-    American Express's probability reached 0.98 in 2024, while all three were lowest in 2022, at 0.44
-    for American Express:
+    American Express's probability reached 0.98 in 2024, while all three were lowest in 2022, at 0.44 for American
+    Express:
   numbers: >-
-    \Phi\left(\frac{[a:0.14] \cdot \sqrt{[o:37] - 1}}{\sqrt{1 - [v:(-0.5)] \cdot [a:0.14] + \frac{[g:4]
-    - 1}{4} \cdot [a:0.14]^2}}\right) = 79.0\%
+    \Phi\left(\frac{[a:0.14] \cdot \sqrt{[o:37] - 1}}{\sqrt{1 - [v:(-0.5)] \cdot [a:0.14] + \frac{[g:4] - 1}{4}
+    \cdot [a:0.14]^2}}\right) = 79.0\%
   color:
     "\\text{ASoR}": a
     "n": o
@@ -694,48 +682,48 @@ probabilistic-adjusted-sortino-ratio:
   formula: 0
 treynor-ratio:
   lead: >-
-    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 4%. The line
-    from the risk free rate to the fund has a slope of 6%, which is the Treynor Ratio:
+    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 4%. The line from the
+    risk free rate to the fund has a slope of 6%, which is the Treynor Ratio:
   draw: true
   alt: >-
-    A line of return against Beta from the risk free rate of 4% to the fund at a Beta of 1.5 and 13%,
-    rising 6% for each unit.
+    A line of return against Beta from the risk free rate of 4% to the fund at a Beta of 1.5 and 13%, rising 6%
+    for each unit.
   numbers: "\\frac{[o:13\\%] - [a:4\\%]}{[v:1.5]} = 6\\%"
-  chart: >-
-    FedEx's Treynor Ratio swung from -34% in 2022 to 43% in 2023, while UPS's was negative in most years:
+  chart: 'FedEx''s Treynor Ratio swung from -34% in 2022 to 43% in 2023, while UPS''s was negative in most years:'
   color:
     Portfolio Return: o
     Risk Free Rate: a
     Portfolio Beta: v
 modified-treynor-ratio:
   lead: >-
-    Take a portfolio that earns 9% when cash earns 3%. Its beta of 1.2 in a market that swings by 15%
-    gives it 18% of market risk. The slope of the line is the ratio. Because the risk is a volatility
-    here, the result can be read next to a Sharpe Ratio:
+    Take the same fund, with a Beta of 1.5 and a return of 13% when the risk free rate is 4%. The market swings
+    by 15% a year, so the fund carries 22.5% of market risk. Because the risk is a volatility here, the result can
+    be read next to a Sharpe Ratio:
   draw: true
-  alt: A line from the risk free rate of 3% to a portfolio with 9%.
+  alt: >-
+    A line of return against market risk from the risk free rate of 4% to the fund at 22.5% and 13%, rising 4% for
+    each 10%.
   formula: 0
   chart: >-
-    FedEx's Modified Treynor Ratio reached 3.27 in 2023, the highest value in the chart, while UPS's fell
-    to -2.70:
-  numbers: "\\frac{[a:9\\%] - [o:3\\%]}{[v:1.2] \\cdot [g:15\\%]} = 0.33"
+    FedEx's Modified Treynor Ratio reached 3.27 in 2023, the highest value in the chart, while UPS's fell to -2.70:
+  numbers: "\\frac{[o:13\\%] - [a:4\\%]}{[v:1.5] \\cdot [g:15\\%]} = 0.4"
   color:
-    Portfolio Return: a
-    Risk Free Rate: o
+    Portfolio Return: o
+    Risk Free Rate: a
     Portfolio Beta: v
     Benchmark Volatility: g
 m2-ratio:
   lead: >-
-    Take a fund with a return of 12% at 20% volatility, against a risk free rate of 2% and a market with
-    15% volatility. Scaled to the market's volatility, the fund would have returned:
+    Take a fund with a return of 12% at 20% volatility, against a risk free rate of 2% and a market with 15% volatility.
+    Scaled to the market's volatility, the fund would have returned:
   draw: true
   alt: >-
-    A line of return against volatility from 2% to the fund at 20% and 12%; at the market's volatility
-    of 15% it stands at 9.5%.
+    A line of return against volatility from 2% to the fund at 20% and 12%; at the market's volatility of 15% it
+    stands at 9.5%.
   numbers: "[a:2\\%] + \\frac{[o:12\\%] - [a:2\\%]}{[v:20\\%]} \\cdot [g:15\\%] = 9.5\\%"
   chart: >-
-    Home Depot's M2 return was 39% in 2021, the highest value in the chart, and Lowe's came close to it
-    in the middle years:
+    Home Depot's M2 return was 39% in 2021, the highest value in the chart, and Lowe's came close to it in the middle
+    years:
   color:
     Risk Free Rate: a
     Portfolio Return: o
@@ -743,13 +731,13 @@ m2-ratio:
     Benchmark Standard Deviation: g
 m2-for-sortino:
   lead: >-
-    Take a fund with a return of 12%, a risk free rate of 2% and a downside deviation of 10%, so its Sortino
-    Ratio is 1. The benchmark's downside deviation is 6%. Matched to the benchmark's downside risk, the
-    fund would have returned:
+    Take the same fund, with a return of 12% against a risk free rate of 2%, but now measure only the falls. Its
+    downside deviation is 10%, so its Sortino Ratio is 1. The benchmark's downside deviation is 6%. Matched to that
+    risk, the fund would have returned:
   draw: true
   alt: >-
-    A fund return of 12%, 2 risk free and 10 above it, the benchmark's downside deviation of 6% and the
-    matched return of 8%.
+    A line of return against downside deviation from 2% to the fund at 10% and 12%; at the benchmark's 6% it stands
+    at 8%.
   formula: 0
   numbers: "[a:2\\%] + [o:1] \\cdot [v:6\\%] = 8\\%"
   chart: 'Home Depot''s M2 for Sortino was 39% in 2021 and -16% in 2022, the same pattern as Lowe''s:'
@@ -759,42 +747,43 @@ m2-for-sortino:
     Benchmark Downside Deviation: v
 appraisal-ratio:
   lead: >-
-    Take a stock whose Jensen Alpha is 3% a year, and whose returns the market does not explain swing
-    by 6% a year:
+    Take a stock whose Jensen Alpha is 3% a year, and whose returns the market does not explain swing by 6% a year:
   draw: true
-  alt: A scale with the alpha of 3% and a band of 6% on each side of it.
+  alt: Two bars, an alpha of 3% and swings of 6% that the market does not explain.
   numbers: "\\frac{[a:3\\%]}{[o:6\\%]} = 0.5"
   chart: >-
-    Salesforce's Appraisal Ratio reached 2.72 in 2023, the highest value in the chart, while Adobe's fell
-    to -1.69:
+    Salesforce's Appraisal Ratio reached 2.72 in 2023, the highest value in the chart, while Adobe's fell to -1.69:
   color:
     Jensen Alpha: a
     CAPM Residual: o
 modified-jensen-alpha:
   cut:
-    - "Where the Appraisal Ratio divides by the risk the market does not explain, the Modified Jensen Alpha divides by the exposure to the market itself, so it compares the Alpha of managers who take different amounts of market risk."
+  - >-
+    Where the Appraisal Ratio divides by the risk the market does not explain, the Modified Jensen Alpha divides
+    by the exposure to the market itself, so it compares the Alpha of managers who take different amounts of market
+    risk.
   lead: >-
-    Take two funds. Fund A earns 2.4% more than the market model predicts and Fund B 1.5%. But Fund A
-    takes more than twice the market risk. Per unit of beta it earns 2%, against 3% for Fund B. For Fund
-    A:
+    Take the same fund, with a Jensen Alpha of 3% and a Beta of 1.2. This version sets the alpha against the Beta
+    instead of the swings, so a fund that borrows to enlarge its alpha does not score higher. Per unit of Beta it
+    earns:
   draw: true
-  alt: Two funds with a bar for their alpha and one for their beta.
+  alt: Two bars, an alpha of 3% and a Beta of 1.2.
   chart: 'Salesforce''s Modified Jensen Alpha reached 0.56 in 2023, and Adobe''s fell to -0.44 in 2024:'
-  numbers: "\\frac{[a:2.4\\%]}{[o:1.2]} = 2\\%"
+  numbers: "\\frac{[a:3\\%]}{[o:1.2]} = 2.5\\%"
   color:
     Jensen Alpha: a
     Beta: o
   formula: 0
 alternative-jensen-alpha:
   lead: >-
-    Take a fund that earns 3% more than its beta explains. That extra return is set against the market
-    risk that was taken for it, the beta times the volatility of the market. A fund that borrows to enlarge
-    its alpha does not score higher:
+    Take the same fund, with a Jensen Alpha of 3%. Here it is set against the market risk that was taken for it,
+    the Beta of 1.2 times the volatility of the market of 15%, which is 18%. The result can be read next to a Sharpe
+    Ratio:
   draw: true
-  alt: A rising line for the return the market model predicts, with a fund that lies 3% above it.
+  alt: Two bars, an alpha of 3% and a market risk of 18%.
   chart: >-
-    Salesforce's Alternative Jensen Alpha reached 4.25 in 2023, the highest value in the chart, while
-    Adobe's fell to -3.51:
+    Salesforce's Alternative Jensen Alpha reached 4.25 in 2023, the highest value in the chart, while Adobe's fell
+    to -3.51:
   numbers: "\\frac{[a:3\\%]}{[o:1.2] \\cdot [v:15\\%]} = 0.17"
   color:
     Jensen Alpha: a
@@ -915,10 +904,11 @@ upside-potential-ratio:
     Downside Deviation: o
 farinelli-tibiletti-ratio:
   lead: >-
-    Take twelve monthly returns. With orders 1 for the gains and 2 for the losses, the gains add up to
-    29.5 points, and the losses to 62 in squares:
+    Take the same twelve monthly returns. The gains and the losses now each get an order, a power that says how
+    much the large ones weigh. With 1 for the gains and 2 for the losses it is the Upside Potential Ratio again,
+    and with a higher order for the losses the worst months count for more:
   draw: true
-  alt: Eight gains that add up to 29.5 above four squared losses that add up to 62.
+  alt: An average gain of 2.46 above a loss measure of 2.27.
   formula: 0
   numbers: "\\frac{[a:29.5] / 12}{\\sqrt{[o:62] / 12}} = 1.08"
   chart: 'Nike''s Farinelli-Tibiletti Ratio was highest at 0.96 in 2021, and lowest at 0.32 in 2024:'
@@ -1128,90 +1118,79 @@ intermediary-beta:
   formula: 2
 momentum:
   lead: >-
-    Take a stock that went from 100 to 122.7 in eleven months. Winners of the past year often keep winning
-    for a while, as good news works its way into the price. The last month is left out, because over such
-    a short time prices tend to turn around. The first three of the eleven returns:
+    Take the last twelve monthly returns of a stock. The eleven in blue add up to a gain of 21.6%. Winners of the
+    past year often keep winning for a while, as good news works its way into the price. The last month is left
+    out, because over such a short time prices tend to turn around. The first three of the eleven:
   draw: true
-  alt: A price over a year, from 100 to 122.7 a month ago and a little lower today.
+  alt: Twelve monthly returns as bars, of which the first eleven count.
   chart: >-
-    Nvidia's momentum was 187% in December 2024 and 32% in December 2025, while Coca-Cola's was 20% in
-    December 2025:
-  numbers: "(1 + [a:0.03]) \\cdot (1 - [a:0.02]) \\cdot (1 + [a:0.04]) \\cdot \\ldots - 1 = 22.7\\%"
+    Nvidia's momentum was 187% in December 2024 and 32% in December 2025, while Coca-Cola's was 20% in December
+    2025:
+  numbers: "(1 + [a:0.03]) \\cdot (1 - [a:0.02]) \\cdot (1 + [a:0.04]) \\cdot \\ldots - 1 = 21.6\\%"
   color:
     R_{t-m}: a
   formula: 0
 six-minus-one-momentum:
   lead: >-
-    Take a stock with four good months out of the last six. The momentum over half a year reacts faster
-    than the one over a year, and is also wrong more often. The five coloured months count, and the last
-    one, in grey, does not:
+    Take the same twelve months. Now only five count, the last half year without its final month. This reacts faster
+    than the momentum over a year, and is also wrong more often:
   draw: true
-  alt: Six monthly returns as bars, of which the first five count.
+  alt: The same twelve monthly returns as bars, of which the seventh to the eleventh count.
   chart: >-
-    Nvidia's six-minus-one momentum was 128% in June 2024 and 12% in December 2025, while Microsoft's
-    was -1% then:
+    Nvidia's six-minus-one momentum was 128% in June 2024 and 12% in December 2025, while Microsoft's was -1% then:
   numbers: >-
-    (1 + [a:0.02]) \cdot (1 + [a:0.03]) \cdot (1 - [a:0.01]) \cdot (1 + [a:0.04]) \cdot (1 + [a:0.02])
-    - 1 = 10.3\%
+    (1 + [a:0.03]) \cdot (1 + [a:0.02]) \cdot (1 - [a:0.01]) \cdot (1 + [a:0.04]) \cdot (1 + [a:0.02]) - 1 = 10.3\%
   color:
     R_{t-m}: a
   formula: 0
 intermediate-momentum:
   lead: >-
-    Take a stock that rose in the first half of the past year and has not moved since. Ordinary momentum
-    sees a weak winner. Some studies find that this older half tells more about the next month than the
-    recent one. Its six months, of which the first three are shown:
+    Take the same twelve months. Now only the older half counts, the six months from a year to half a year ago.
+    Some studies find that this half tells more about the next month than the recent one. Its first three returns
+    are shown:
   draw: true
-  alt: >-
-    Bars for the gain since the start, by month. It grows to 12.5% in the first half of the year and then
-    stays there.
+  alt: The same twelve monthly returns as bars, of which the first six count.
   chart: >-
-    Nvidia's intermediate momentum was 157% in December 2024 and 18% in December 2025, while Apple's was
-    -18% then:
-  numbers: "(1 + [a:0.03]) \\cdot (1 + [a:0.02]) \\cdot (1 - [a:0.01]) \\cdot \\ldots - 1 = 12.5\\%"
+    Nvidia's intermediate momentum was 157% in December 2024 and 18% in December 2025, while Apple's was -18% then:
+  numbers: "(1 + [a:0.03]) \\cdot (1 - [a:0.02]) \\cdot (1 + [a:0.04]) \\cdot \\ldots - 1 = 10.2\\%"
   color:
     R_{t-m}: a
   formula: 0
 short-term-reversal:
   lead: >-
-    Take a stock that fell 6% last month without much news. Such a fall is often caused by someone who
-    had to sell quickly, and a part of it comes back in the weeks after. That is why only one month counts,
-    the one that momentum leaves out:
+    Take the same twelve months. Now only the last one counts, a fall of 4%, the month that momentum leaves out.
+    Such a fall is often caused by someone who had to sell quickly, and a part of it comes back in the weeks after:
   draw: true
-  alt: Twelve monthly returns, of which only the last one, a fall of 6%, counts.
+  alt: The same twelve monthly returns as bars, of which only the last one, a fall of 4%, counts.
   chart: >-
-    Nvidia's reversal signal was 28% in January 2024 and 5% in December 2025, the highest of the four
-    in both months:
-  numbers: "[a:-6\\%]"
+    Nvidia's reversal signal was 28% in January 2024 and 5% in December 2025, the highest of the four in both months:
+  numbers: "[a:-4\\%]"
   color:
     R_{t-1}: a
   formula: 0
 medium-term-reversal:
   lead: >-
-    Take a stock that did well between a year and a half and a year ago. Around that age momentum has
-    run out and starts to turn around: the winners of then tend to lag. Of the six coloured months, the
-    first three are shown:
+    Take a stock that did well between a year and a half and a year ago. Around that age momentum has run out and
+    starts to turn around: the winners of then tend to lag. Of the six coloured months, the first three are shown:
   draw: true
   alt: Eighteen monthly returns as bars, of which the first six count.
   chart: >-
-    Nvidia's medium-term reversal was 157% in June 2025 and 9% in December 2025, while Microsoft's was
-    -5% at the end:
+    Nvidia's medium-term reversal was 157% in June 2025 and 9% in December 2025, while Microsoft's was -5% at the
+    end:
   numbers: "(1 + [a:0.04]) \\cdot (1 - [a:0.02]) \\cdot (1 + [a:0.05]) \\cdot \\ldots - 1 = 13.5\\%"
   color:
     R_{t-m}: a
   formula: 0
 long-term-reversal:
   lead: >-
-    Take a stock that lost 40% in four years. After such a time investors have often become too gloomy
-    about a company, and the losers of long ago tend to do better than the winners. The last year is left
-    out, as momentum still works there. The first of the 48 months:
+    Take the last sixty monthly returns of a stock that lost half of its value in the first four years. After such
+    a time investors have often become too gloomy about a company, and the losers of long ago tend to do better
+    than the winners. The last year is left out, as momentum still works there. The first three of the 48 months:
   draw: true
-  alt: >-
-    A price over five years. It falls from 100 to 60 in the first four and recovers a little in the last.
-  chart: >-
-    Nvidia's long-term reversal rose to 931% in December 2025, the highest of the four, while Coca-Cola's
-    was 28%:
-  numbers: "(1 - [a:0.03]) \\cdot (1 - [a:0.01]) \\cdot \\ldots - 1 = -40\\%"
+  alt: Sixty monthly returns as bars, of which the first 48 count.
+  chart: 'Nvidia''s long-term reversal rose to 931% in December 2025, the highest of the four, while Coca-Cola''s
+    was 28%:'
+  numbers: "(1 - [a:0.05]) \\cdot (1 + [a:0.04]) \\cdot (1 - [a:0.05]) \\cdot \\ldots - 1 = -50\\%"
   color:
     R_{t-m}: a
   formula: 0
@@ -1319,35 +1298,34 @@ sterling-ratio:
     Adjustment: v
 burke-ratio:
   lead: >-
-    Take a fund that falls three times on its way from 100 to 110, by 5%, 23% and 5%, while the risk free
-    rate gives 2%. The Burke Ratio counts every fall, squared, so the largest weighs most:
+    Take a fund that falls three times on its way from 100 to 110, by 5%, 23% and 5%, while the risk free rate gives
+    2%. The Burke Ratio counts every fall, squared, so the largest weighs most:
   draw: true
   alt: A fund that goes from 100 to 110 with three falls marked in orange.
   formula: 0
-  chart: >-
-    RTX's Burke Ratio rose to 1.05 in 2025, the highest value in the chart, while Boeing's peaked at 0.21:
-  numbers: "\\frac{[a:10\\%] - [v:2\\%]}{\\sqrt{([o:5\\%])^{2} + ([o:23\\%])^{2} + ([o:5\\%])^{2}}} =
-    0.33"
+  chart: 'RTX''s Burke Ratio rose to 1.05 in 2025, the highest value in the chart, while Boeing''s peaked at 0.21:'
+  numbers: "\\frac{[a:10\\%] - [v:2\\%]}{\\sqrt{([o:5\\%])^{2} + ([o:23\\%])^{2} + ([o:5\\%])^{2}}} = 0.33"
   color:
     Return: a
     Risk Free Rate: v
     Drawdown: o
 modified-burke-ratio:
   lead: >-
-    Take a fund that earned 9% while cash earned 3%, with three drawdowns on the way. Squared, the deep
-    ones count most. The ordinary Burke Ratio gets worse with every year of history, as drawdowns are
-    added. Dividing by the number of months makes a long and a short history comparable:
+    Take the same fund, which gained 10% against 2% for the risk free rate, with three falls on the way. The ordinary
+    Burke Ratio gets worse with every year of history, as more falls are added. Dividing by the number of months,
+    seven here, makes a long and a short history comparable:
   draw: true
-  alt: Three drawdowns as bars below zero, of 10%, 5% and 8%.
+  alt: The same fund that goes from 100 to 110 with its three falls marked.
   formula: 0
   chart: >-
-    RTX's Modified Burke Ratio reached 16.62 in 2025, the highest value in the chart, while Lockheed Martin
-    peaked at 5.15:
-  numbers: "\\frac{[a:9] - [o:3]}{\\sqrt{\\frac{[v:(-10)]^2 + [v:(-5)]^2 + [v:(-8)]^2}{[g:21]}}} = 2"
+    RTX's Modified Burke Ratio reached 16.62 in 2025, the highest value in the chart, while Lockheed Martin peaked
+    at 5.15:
+  numbers: "\\frac{[a:10\\%] - [v:2\\%]}{\\sqrt{\\frac{([o:5\\%])^{2} + ([o:23\\%])^{2} + ([o:5\\%])^{2}}{[g:7]}}}
+    = 0.88"
   color:
     Return: a
-    Risk Free Rate: o
-    Drawdown: v
+    Risk Free Rate: v
+    Drawdown: o
     N: g
 ulcer-performance-index-upi:
   lead: >-
