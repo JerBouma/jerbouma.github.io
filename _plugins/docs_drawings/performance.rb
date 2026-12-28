@@ -515,4 +515,8 @@ module DocsIllustrations
   DRAWINGS["performance/beta"] = lambda do |d|
     d.given(d.plot(["Return of the stock, for each return of the market (%)", "Stock, for the market (%)"],[-3.2, 3.6],[-4.4, 5.0],[[:level,0,:n,nil],[:dots,[[2,2.9],[-1.5,-1.6],[1,1],[-0.5,-0.8],[1.5,2.2],[-2.5,-3.2],[0.5,1.1],[3,3.6],[1.2,1.4],[-2,-2.3]],:n],[:line,[[-3,-3.648],[3.4,4.333]],:m],[:text,1.15,3.9,["Slope: 1.25", "1.25"],:m,:end]],:ticks=>[[-2.5,["-2.5%", "-2.5%"]],[0,["0%", "0%"]],[3,["3%", "3%"]]]), [["How the two move together: 4.15", "Together: 4.15"],:a], [["How the market moves: 3.33", "Market: 3.33"],:o])
   end
+
+  DRAWINGS["performance/sharpe-ratio"] = lambda do |d|
+    d.given(d.plot(["Return above the risk free rate, over a year (%)", "Return above the risk free rate (%)"],[-0.3, 14.3],[-8.0, 13.0],[[:line,[[0,0],[1,4],[2,-1.5],[3,-6],[4,1],[5,7.5],[6,2],[7,-4],[8,4],[9,10],[10,3],[11,-1],[12,5],[13,11],[14,6]],:o],[:line,[[0,0],[14,6]],:v]],:ticks=>[[0,["Start of the year", "Start"]],[14,["End", "End"]]]), [["Average: 6%", "Average: 6%"],:v], [["Volatility: 12%", "Volatility: 12%"],:o])
+  end
 end

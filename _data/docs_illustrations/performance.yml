@@ -2,58 +2,20 @@
 
 sharpe-ratio:
   lead: >-
-    Take two funds that both earn 6% a year more than the risk free rate. The returns of one swing by
-    6% a year and those of the other by 12%, so the second has half the Sharpe Ratio:
-  paths:
-    lines:
-    - label: 'Volatility 12%: Sharpe Ratio 0.5'
-      label_short: '12%: Sharpe 0.5'
-      color: o
-      values:
-      - 100
-      - 108
-      - 101
-      - 95
-      - 104
-      - 113
-      - 105
-      - 98
-      - 110
-      - 119
-      - 109
-      - 103
-      - 114
-      - 122
-      - 112
-    - label: 'Volatility 6%: Sharpe Ratio 1'
-      label_short: '6%: Sharpe 1'
-      color: a
-      values:
-      - 100
-      - 103
-      - 101
-      - 100
-      - 103
-      - 107
-      - 105
-      - 103
-      - 107
-      - 111
-      - 108
-      - 107
-      - 110
-      - 114
-      - 112
-  alt: Two lines that start and end at the same value, one swinging twice as much as the other on the
-    way.
+    Take a fund that earns 6% a year more than the risk free rate, with returns that swing by 12% a year.
+    Each point of risk paid half a point of return. A fund that gets to the same 6% with half the swings
+    has a Sharpe Ratio of 1, and is the better one to hold:
+  draw: true
+  alt: A jagged line of a fund that ends 6% higher, around a straight line to the same point.
   color:
     "\\operatorname{mean}\\left(R - R_{f}\\right)": v
     "\\operatorname{std}\\left(R - R_{f}\\right)": o
-  numbers: "\\frac{[v:6\\%]}{[a:6\\%]} = 1 \\quad \\text{and} \\quad \\frac{[v:6\\%]}{[o:12\\%]} = 0.5"
+  numbers: "\\frac{[v:6\\%]}{[o:12\\%]} = 0.5"
   separate: true
   chart: >-
     In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500,
     while Bitcoin earned slightly less than the risk free rate:
+  formula: 0
 beta:
   lead: >-
     Take ten days of a stock and the market. On days when the market rises by 2%, the stock tends to rise
