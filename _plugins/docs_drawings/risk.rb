@@ -14,8 +14,7 @@ module DocsIllustrations
   KERNEL = ->(v) { D20.sum { |r| Math.exp(-((v - r) / 0.8)**2 / 2) } / 5.6 }
 
   DRAWINGS["risk/autocorrelation-acf"] = lambda do |d|
-    lags = [-0.45, -0.35, 0.62, -0.28, -0.1]
-    d.given(d.plot(["Correlation", "Correlation"], [0.4, 5.6], [-1.0, 1.0], [[:fill, [[0.4, 0.69], [5.6, 0.69], [5.6, -0.69], [0.4, -0.69]], :m], *lags.each_with_index.map { |v, i| [:bar, i + 1, [v, 0].max, [v, 0].min, i.zero? ? :a : :b, 0.16] }, *lags.each_with_index.map { |v, i| [:text, i + 1, v.negative? ? v - 0.15 : v + 0.12, v.to_s, :a, :mid] }, [:text, 0.42, 0.78, ["Outside this band: more than chance", "Outside: not chance"], :m, :start]], :zero => true, :ticks => [[1, ["1 day later", "1 day"]], [2, "2"], [3, "3"], [4, "4"], [5, ["5 days", "5 days"]]]), [["Return of a day, against", "Return of a day, against"], :a], [["the return 1 to 5 days later", "the return 1 to 5 days later"], :o], [["Average: 0.2%", "Average: 0.2%"], :v], [["Range of chance, 8 returns", "Range of chance"], :m, :bar])
+    d.correlogram([-0.45, -0.35, 0.62, -0.28, -0.1], 0.69, [:a, :b, :b, :b, :b], [["Return of a day, against", "Return of a day, against"], :a], [["the return 1 to 5 days later", "the return 1 to 5 days later"], :o], [["Average: 0.2%", "Average: 0.2%"], :v])
   end
 
   DRAWINGS["risk/component-value-at-risk"] = lambda do |d|

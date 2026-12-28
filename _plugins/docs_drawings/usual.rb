@@ -159,5 +159,18 @@ module DocsIllustrations
       items = [[:line, [[0, 3], [base * 1.6, line.(base * 1.6)]], :m], [:line, [[risk, 0], [risk, 9]], :o, true], [:gap, risk, 9.2, 11.8, :a, ["Alpha: 3%", "Alpha: 3%"], :left], [:dot, risk, 9, :m, ["Expected for its risk: 9%", "Expected: 9%"], :downright], [:dot, risk, 12, :m, ["Fund: 12%", "Fund: 12%"], :up]]
       given(plot(["Return", "Return"], [0, base * 2], [0, 14.5], items, :ticks => ticks, :xname => xname), *notes)
     end
+
+    # a correlogram: the correlation of a series with itself one, two and more days apart, and the band that chance alone stays in
+    def correlogram(lags, band, tones, *notes)
+      reach = [lags.map(&:abs).max, band].max * 1.45
+      far = lags.size + 0.6
+      items = [[:fill, [[0.4, band], [far, band], [far, -band], [0.4, -band]], :m]]
+      lags.each_with_index do |v, i|
+        items << [:bar, i + 1, [v, 0].max, [v, 0].min, tones[i], 0.16]
+        items << [:text, i + 1, v.negative? ? v - reach * 0.15 : v + reach * 0.07, num(v), tones[i], :mid]
+      end
+      from = plot(["Correlation", "Correlation"], [0.4, far], [-reach, reach], items, :zero => true, :ticks => lags.each_index.map { |i| [i + 1, i.zero? ? ["1 day apart", "1 day"] : "#{i + 1}"] }, :xname => ["Days apart", "Days apart"])
+      given(from, *notes, [["Range that chance alone stays in", "Range that chance stays in"], :m, :bar])
+    end
   end
 end

@@ -53,7 +53,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/box-pierce-test"] = lambda do |d|
-    d.given(d.signed(["Correlation with the return of earlier days", "Correlation with earlier days"], [0.3, 0.1, -0.05], :o, :labels => [d.s("1 day before", "1 day"), d.s("2 days before", "2 days"), d.s("3 days before", "3 days")]), [["120 days", "120 days"], :a])
+    d.correlogram([0.3, 0.1, -0.05], 0.18, [:o, :o, :o], [["120 days", "120 days"], :a])
   end
 
   DRAWINGS["econometrics/brown-forsythe-test"] = lambda do |d|
