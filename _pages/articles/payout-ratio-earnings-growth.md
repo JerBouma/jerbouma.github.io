@@ -4,7 +4,7 @@ seo_title: "Payout Ratio and Future Earnings Growth Since 1871"
 date: 2036-02-19 15:00:00 +0100
 last_modified_at: 2036-02-19
 permalink: /articles/payout-ratio-earnings-growth
-excerpt: "From 1946 to 1991, US earnings per share shrank by 0.4% a year in the decade after the lowest payout ratios and grew 3.8% after the highest. Dividends grew about as fast after both, so earnings mostly caught up with them. After 1991 low payouts still came before the slowest growth, but earnings grew instead of shrinking."
+excerpt: "In the decades after the Second World War, US earnings grew fastest after the years in which companies paid out most of their profit as dividends. Dividends grew about as fast either way, so the faster growth was mostly earnings catching up with them."
 description: "Payout ratio and future earnings growth, tested on US data since 1871: high payouts came before faster growth, mostly as earnings caught up with dividends."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Companies that keep more of their profit should grow faster. In 2003 Robert Arnott and Clifford Asness found that for the US market as a whole it worked the other way round, and the dividends themselves show why."
 key_points:
-  - "From 1946 to 1991, US earnings per share fell by 0.4% a year after inflation in the decade after the lowest payout ratios, and grew 3.8% a year after the highest."
-  - "Dividends grew about as fast after both, 1.5% and 1.9% a year. The faster earnings growth came from earnings catching up with dividends that companies had held up."
-  - "After 1991 low payouts still came before the slowest growth, but earnings grew about 2% a year after them, where the line of 1946 to 1991 had pointed to a fall."
+  - "From 1946 to 1991, US earnings per share grew almost 4% a year after inflation in the decade after the highest payout ratios, and shrank a little after the lowest."
+  - "Dividends grew about as fast after both. A high payout meant that earnings were temporarily low, and the faster growth was earnings catching up with dividends that companies had held up."
+  - "After 1991 low payouts became normal, and earnings grew about 2% a year after them instead of shrinking."
 cover:
   image: /assets/images/articles/payout-ratio-earnings-growth/cover.jpg
   alt: "Engraving of a tall hall with large windows and a statue in an arched niche, crowded with men in tricorn hats and long coats, and a few women, collecting their dividends at the counters."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In March 2009, during the financial crisis, the companies in the S&P 500 paid out almost four times their earnings of the past year as dividends. Earnings had collapsed, and dividends were cut far less. Over the next ten years real earnings per share grew by about 32% a year, from a very low starting point. In August 2000, at the peak of the dot-com bubble, companies paid out less than a third of their earnings, and over the decade that followed real earnings per share hardly grew at all.
+In March 2009, during the financial crisis, the companies in the S&P 500 paid out almost four times their earnings of the past year as dividends. Earnings had collapsed, and dividends were cut far less. Over the next ten years earnings recovered very quickly from that low point. In August 2000, at the peak of the dot-com bubble, companies paid out less than a third of their earnings, and over the decade that followed earnings hardly grew at all.
 
-Does a high payout ratio come before faster earnings growth? The textbook says the opposite: profit that a company keeps and invests should make its earnings grow faster. Robert Arnott and Clifford Asness found in 2003 that for the US market as a whole, high payouts came before faster growth and low payouts before slow growth. Their result holds up in the same years with data to 2025. But dividends grew about as fast after a high payout as after a low one, so the faster growth was mostly earnings catching up with dividends. After 1991 low payouts still came before the slowest growth, but earnings grew instead of shrinking. This is a test of the whole US market, per share, and says nothing about whether a single company should pay more out or what shares return. I use Robert Shiller's monthly US stock market data from 1871 to 2025.
+Does a high payout ratio come before faster earnings growth? The textbook says the opposite: profit that a company keeps and invests should make its earnings grow faster. Robert Arnott and Clifford Asness found in 2003 that for the US market as a whole it worked the other way round. For the years they studied, 1946 to 1991, I find the same with data to 2025. Dividends grew about as fast after a high payout as after a low one, so the faster growth was mostly earnings catching up with dividends. After 1991 earnings grew after low payouts too, instead of shrinking. This is a test of the whole US market, per share, and says nothing about whether a single company should pay more out, or about what shares return. I use Robert Shiller's monthly US stock market data from 1871 to 2025.
 
 ## Retained Profit Should Mean Faster Growth
 
@@ -57,11 +57,11 @@ median_payout = {"1871 to 1945": payout_ratio.loc["1871":"1945"].median(), "1946
 {% endcapture %}
 {% include ft-chart.html id="pye-payout" src="/assets/data/article-charts.json" label="Payout ratio of the S&P Composite index from 1871 to 2025 and the growth of real earnings per share over the next ten years" code=code_payout mcp="Using Robert Shiller's US stock market data, what were the dividend, the earnings and the real earnings of the S&P Composite index in August 2000, March 2009, August 2010 and March 2019?" %}
 
-**Companies typically paid out about two thirds of their earnings before 1946, about half from 1946 to 1991, and about two fifths after that.** The spikes above 100% sit in years when earnings fell away: the slump after the First World War, the Great Depression and the financial crisis of 2008. In those years companies kept paying dividends they couldn't cover.
+**Over time companies paid out less and less of their earnings, from about two thirds before the Second World War to about two fifths since the early 1990s.** The spikes above 100% came when earnings fell away, such as in the Great Depression and the financial crisis of 2008, and companies kept paying dividends their earnings couldn't cover.
 
 ## From 1946 to 1991 Low Payouts Came Before Falling Earnings
 
-Arnott and Asness focused on the years after the Second World War, when the payout ratio moved far less wildly than before. They sorted every month from 1946 to 1991 into four groups of equal size by its payout ratio and looked at how fast real earnings per share grew over the next ten years. With the same data and the same months I get almost exactly their result:
+Arnott and Asness focused on the years after the Second World War, when the payout ratio moved far less wildly than before. They sorted the months from 1946 to 1991 into four groups of equal size, from the lowest payout ratio to the highest, and looked at how fast earnings per share grew over the next ten years. All growth in this article is after inflation. With the same data and the same months I get almost exactly their result:
 
 {% capture code_quarters %}
 ```python
@@ -93,13 +93,11 @@ quarters = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="pye-quarters" src="/assets/data/article-charts.json" label="Growth of real earnings per share over the next ten years for four groups of months sorted by the payout ratio, 1946 to 1991, with the result of Arnott and Asness" code=code_quarters mcp="Using Robert Shiller's US stock market data, what were the dividend, the earnings and the real earnings of the S&P Composite index in December 1962, December 1972, December 1982 and December 1992?" %}
 
-**After the lowest quarter of payout ratios, real earnings per share shrank by 0.4% a year over the next decade. After the highest quarter they grew 3.8% a year.** Even the worst decade after a high payout beat the average decade after a low one. Arnott and Asness found the same pattern, with 4.2% for the highest quarter. The pattern is strong, but as they warned themselves, 46 years of overlapping decades hold only about five that are truly separate.
-
-Over the whole history from 1871 the pattern is weaker, about 1% a year after the lowest quarter against 3% after the highest, with the two middle groups close together.
+**After the months with the lowest payouts earnings shrank a little over the next decade, and after those with the highest they grew almost 4% a year.** The pattern is strong, but as Arnott and Asness themselves warned, these 46 years hold only about five decades that don't overlap, so it rests on few episodes.
 
 ## Earnings Caught Up With Dividends
 
-The growth of earnings per share splits exactly into two parts: the growth of dividends per share, and the change in the payout ratio. If the payout ratio falls back from a high level, earnings grow faster than dividends, and the other way around. That split shows where the faster growth came from:
+The growth of earnings per share splits exactly into two parts: how fast dividends grew, and how far the payout ratio fell back. When the payout ratio falls back from a high level, earnings grow faster than dividends, and the other way around. That split shows where the faster growth came from:
 
 {% capture code_split %}
 ```python
@@ -130,13 +128,13 @@ for label, (start, end) in {"1946 to 1991": ("1946-01", "1991-12"), "1871 to 201
 {% endcapture %}
 {% include ft-chart.html id="pye-split" src="/assets/data/article-charts.json" label="Growth of real earnings per share over the next ten years split into dividend growth and the payout ratio falling back, for four groups of months sorted by the payout ratio, 1946 to 1991 and 1871 to 2015" code=code_split mcp="Using Robert Shiller's US stock market data, what were the dividend, the earnings, the real dividend and the real earnings of the S&P Composite index in December 1974, December 1984, December 1991 and December 2001?" %}
 
-**From 1946 to 1991, dividends grew by about 1.5% a year after the lowest payouts and 1.9% after the highest.** Almost all of the gap in earnings growth came from the payout ratio returning to normal. After a high payout, earnings were low compared with dividends and caught up with them. After a low payout, earnings were high compared with dividends, and dividends didn't follow them up.
+**Dividends grew at about the same pace after low and after high payouts, so almost all of the difference in earnings growth came from the payout ratio returning to normal.** After a high payout, earnings were low compared with dividends and caught up with them. After a low payout, earnings were high compared with dividends, and dividends didn't follow them up.
 
-Over the whole history it is even clearer: dividends grew fastest after the lowest payouts. Owain ap Gwilym, James Seaton, Karyn Suddason and Stephen Thomas found the same in 11 other markets: higher payout ratios "do indeed lead to higher real earnings growth", but "not to higher real dividend growth".[^gwilym] This fits one of the explanations Arnott and Asness gave, that managers know more than the market: they set dividends at what they think earnings can carry, so a high payout says that earnings are below where they will be. My reading is that this is what the payout ratio measures, more than any effect of paying dividends on growth.
+Owain ap Gwilym, James Seaton, Karyn Suddason and Stephen Thomas found the same in 11 other markets: higher payout ratios "do indeed lead to higher real earnings growth", but "not to higher real dividend growth".[^gwilym] This fits one of the explanations Arnott and Asness gave, that managers know more than the market. They set dividends at what they think earnings can carry, so a high payout says that earnings are below where they will be. My reading is that this is what the payout ratio measures, more than any effect of paying dividends on growth.
 
 ## After 1991 Low Payouts No Longer Meant Shrinking Earnings
 
-The test of Arnott and Asness ends with the decades that started in 1991. The years after that make a test the paper couldn't have seen. Low payouts became normal: in 203 of the 288 starting months from 1992 to 2015, the payout ratio was below 45%, the lowest quarter of 1946 to 1991. A straight line fitted on the years 1946 to 1991 said that earnings should fall after those months. They didn't:
+The test of Arnott and Asness ends with the decades that started in 1991, so the years after that are a test the paper couldn't have seen. Low payouts became normal: in most months from 1992 to 2015, companies paid out as little as in the lowest group of 1946 to 1991. A simple forecast fitted on 1946 to 1991, a straight line that turns each payout ratio into an expected growth rate, said that earnings should shrink after those months. They didn't:
 
 {% capture code_after %}
 ```python
@@ -169,13 +167,13 @@ december_2025 = months.loc["2025-12", "Line of 1946 to 1991"]
 {% endcapture %}
 {% include ft-chart.html id="pye-after" src="/assets/data/article-charts.json" label="Growth of real earnings per share over the next ten years against the forecast of a line fitted on 1946 to 1991, starting months 1992 to 2015" code=code_after mcp="Using Robert Shiller's US stock market data, what were the dividend, the earnings and the real earnings of the S&P Composite index in January 2004, January 2011, January 2014 and December 2025?" %}
 
-**After the months with a payout below 45%, real earnings per share grew about 2.2% a year over the next decade, where the line of 1946 to 1991 had pointed to a fall of about 1.6% a year.** That is better than the 1.9% a year that earnings grew in the average decade from 1946 to 1991. The order held: low payouts still came before the slowest growth of those years. What changed was dividends, which grew about 4% a year after the low-payout months, against 1.5% from 1946 to 1991.
+**After those low-payout months earnings grew about 2% a year over the next decade, where the line of 1946 to 1991 had pointed to a fall.** Low payouts still came before the slowest growth of those years. What changed was dividends, which grew more than twice as fast after the low-payout months as they had after low payouts from 1946 to 1991.
 
-One possible reason is buybacks. From the 1980s American companies paid out more and more by buying back their own shares, and Gustavo Grullon and Roni Michaely showed that this was money that would otherwise have gone to dividends.[^gm] A buyback lowers the payout ratio and, with fewer shares, raises earnings per share, so the two moved apart for a reason that has nothing to do with earnings being too high. Shiller's data has no buybacks, so this is my reading and not something the data here proves. How much the payout changes with buybacks counted is in [the article on buyback yields](/articles/buyback-yield-history).
+One possible reason is buybacks. From the 1980s American companies paid out more and more by buying back their own shares, and Gustavo Grullon and Roni Michaely showed that this was money that would otherwise have gone to dividends.[^gm] A buyback lowers the payout ratio and, with fewer shares, raises earnings per share, so a low payout no longer meant that earnings were too high. Shiller's data has no buybacks, so this is my reading and not something the data here proves. How the payout changes with buybacks counted is in [the article on buyback yields](/articles/buyback-yield-history).
 
-## Slumps Carried the Long History
+## Over the Long History, Slumps Explain Much of the Pattern
 
-The first trap in this test is that the same earnings sit on both sides of it. A slump pushes the payout ratio up and puts the start of the next decade at a low point, so the growth that follows is high by arithmetic alone. Call a slump a month in which real earnings were more than a quarter below their average of the past ten years. About one starting month in twelve since 1881 was one, mostly around 1921, the Great Depression, 2002 and 2009, and the payout ratio in those months averaged just over 100%. Without them the long history shows a much flatter picture:
+The first trap in this test is that the same earnings sit on both sides of it. A slump in earnings pushes the payout ratio up and starts the next decade at a low point, so the growth that follows is high by arithmetic alone. I call a month a slump when earnings were more than a quarter below their average of the past ten years. About one month in twelve since 1881 was one, mostly after the First World War, in the Great Depression and after the dot-com bubble and the financial crisis. Without them the long history looks much flatter:
 
 {% capture code_slumps %}
 ```python
@@ -206,19 +204,17 @@ slump_share = months["Slump"].mean()
 {% endcapture %}
 {% include ft-chart.html id="pye-slumps" src="/assets/data/article-charts.json" label="Growth of real earnings per share over the next ten years for four groups of months sorted by the payout ratio, all months and without slump months, 1881 to 2015" code=code_slumps mcp="Using Robert Shiller's US stock market data, what were the earnings and the real earnings of the S&P Composite index in December 1920, December 1932, December 2001 and March 2009?" %}
 
-**Without the slump months, real earnings grew about 1.9% a year after the highest payouts and 0.9% after the lowest, a gap that could simply be chance.** With them the gap is more than twice as large. After a slump month, real earnings grew 7.7% a year over the next decade, against 1.5% in other months.
+**Without the slump months, earnings grew only a little faster after the highest payouts than after the lowest, a gap that could simply be chance.** The result of 1946 to 1991 still stands, because hardly any of those months were slumps. Outside those years, much of what the payout ratio said about later growth came from the recoveries after slumps.
 
-The result of 1946 to 1991 stands. Hardly any of those months were slumps, and with them taken out the pattern stays the same. Arnott and Asness also tested earnings against their 20-year average and found that the payout ratio still added something in those years. But outside them, much of what the payout ratio told you about later growth came from slumps.
-
-The second trap is how few decades the test has. The 1,740 starting months from 1871 to 2015 hold no more than 15 decades that don't overlap, and the years after 1991 fewer than three. A pattern that looks strong across hundreds of months can rest on a handful of episodes. Since 1992, real earnings grew about 10% a year after the months with a payout above 56%, the highest quarter of 1946 to 1991. Without the 17 months from the summer of 2008 to the end of 2009, while the financial crisis ran its course, that halves to about 5%.
+The second trap is how few decades the test has. The history since 1871 holds no more than 15 decades that don't overlap, so a pattern that looks strong across hundreds of months can rest on a handful of episodes. After 1992 a large part of the fast growth after high payouts came from the single recovery after the financial crisis.
 
 ## What This Means for an Earnings Growth Assumption
 
-A company that keeps its profit and invests it well can grow faster, as the textbook says. This test looks at something else: whether the payout of the market as a whole says anything about its earnings growth. In the years Arnott and Asness studied it did: low payouts came before shrinking earnings, high payouts before faster growth. Dividends grew about as fast in both cases, so the signal was in earnings returning to where dividends said they belonged.
+A company that keeps its profit and invests it well can grow faster, as the textbook says. This test asks something else: whether the payout of the market as a whole says anything about its earnings growth. In the years Arnott and Asness studied it did, and the signal was in earnings returning to where dividends said they belonged.
 
-That makes the payout ratio a check on the level of earnings more than a forecast of growth. A very high payout says that earnings are depressed and likely to recover, and a price-to-earnings ratio on those earnings then makes shares look more expensive than they are. A low payout said that earnings were high and at risk. After 1991 the order held but the level didn't: earnings grew after low payouts, because dividends grew faster than before.
+That makes the payout ratio a check on the level of earnings more than a forecast of growth. A very high payout says that earnings are depressed and likely to recover, and a price-to-earnings ratio on those earnings then makes shares look more expensive than they are. A low payout used to say that earnings were high and at risk, but after 1991 earnings still grew after low payouts.
 
-In December 2025, where this data ends, the payout ratio was 33%, close to the lowest in 155 years. The line of 1946 to 1991 would turn that into a fall in real earnings per share of about 2% a year for the next decade. After 1991, months with a payout this low were followed by growth of about 2% a year. Before I used a low payout as a warning, I would look at the payout with buybacks counted and at earnings against their own ten-year average, and I wouldn't plan with the number from the line. All of this covers one market, per share, and says nothing about what shares will return.
+In December 2025, where this data ends, companies paid out a third of their earnings, close to the lowest in 155 years. The line of 1946 to 1991 would turn that into shrinking earnings for the next decade, while after 1991 payouts this low were followed by growth of about 2% a year. Before I used a low payout as a warning, I would look at the payout with buybacks counted and at earnings against their own ten-year average, and I wouldn't plan with that forecast. All of this covers one market, per share, and says nothing about what shares will return.
 
 [^mm]: [Merton H. Miller and Franco Modigliani, Dividend Policy, Growth, and the Valuation of Shares, Journal of Business 34(4), 1961](https://doi.org/10.1086/294442){:target="_blank"}
 [^aa]: [Robert D. Arnott and Clifford S. Asness, Surprise! Higher Dividends = Higher Earnings Growth, Financial Analysts Journal 59(1), 2003](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Surprise-Higher-Dividends-Equal-Higher-Earnings-Growth.pdf){:target="_blank"}
