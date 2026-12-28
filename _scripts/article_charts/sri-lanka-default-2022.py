@@ -75,14 +75,14 @@ def charts() -> dict:
     economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
     reserves = as_text(economics.get_foreign_exchange_reserves(countries=["Sri Lanka"])) / 1000
     cover = as_text(economics.get_reserves_import_cover(countries=["Sri Lanka"]))
-    yearly = markers(("2019", "Tax cuts"), ("2020", "Pandemic"), ("2022", "Default"))
+    yearly = markers(("2020", "Pandemic"), ("2022", "Default"))
     out["sld-reserves"] = {
         "type": "tabs",
         "title": "Sri Lanka's foreign reserves",
         "subtitle": "Total reserves including gold at the end of each year, 2015 to 2024",
         "note": [
             "Total reserves are the foreign currency, gold, special drawing rights and IMF position of the central bank at the end of each year, in billions of US dollars. The data runs to 2024.",
-            "The total includes gold and a swap line with the People's Bank of China worth about $1.5 billion that could not be used to pay debts in dollars. In May 2022 the finance minister told parliament that the reserves Sri Lanka could actually use were below $50 million.",
+            "The total includes gold and a swap line with the People's Bank of China worth more than $1 billion that could not be used to pay debts in dollars. In May 2022 the finance minister told parliament that the reserves Sri Lanka could actually use were below $50 million.",
             "Months of imports is how many months of the year's imports of goods and services the reserves could have paid for.",
         ],
         "source": WORLD_BANK,
@@ -123,8 +123,8 @@ def charts() -> dict:
         "title": "Inflation in Sri Lanka",
         "subtitle": "Change in consumer prices against the same month a year earlier, monthly, 2019 to 2023 and 2019 to 2025",
         "note": [
-            "Inflation here is the change in consumer prices over the last twelve months, as collected by the BIS from the Central Bank of Sri Lanka. A yearly average of the same prices is lower, about 45% for 2022, because the peak came late in the year.",
-            "From September 2024 to August 2025 the BIS series falls to between -6% and -10%, far below the rates Sri Lanka published, which were at their lowest about -4% in early 2025. Those twelve months are left out of the longer tab.",
+            "Inflation here is the change in consumer prices over the last twelve months, in the consumer price series the BIS collects for Sri Lanka. A yearly average of the same prices is lower, about 45% for 2022, because the peak came late in the year.",
+            "From September 2024 to August 2025 the BIS series falls to between -6% and -10%, far below the published rates of the Colombo consumer price index, which were at their lowest -4.2% in February 2025. Those twelve months are left out of the longer tab.",
         ],
         "source": BIS_CPI,
         "tabs": [
