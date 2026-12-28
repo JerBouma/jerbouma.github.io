@@ -301,6 +301,7 @@ module DocsIllustrations
       26 + list.size * row
     end
 
+    STROKES = { :b => "a", :p => "o", :w => "v", :h => "g", :n => "m" }.freeze # thin lines: a light tone takes its dark one
     PENS = { :a => "p-a", :b => "p-a", :o => "p-o", :p => "p-o", :m => "p-m", :n => "p-m", :t => "p-t",
              :v => "p-v", :w => "p-v", :g => "p-g", :h => "p-g", :y => "p-y", :e => "p-e" }.freeze
     FILLS = { :a => "f-a", :b => "f-a", :o => "f-o", :p => "f-o", :m => "f-m", :n => "f-m",
@@ -424,10 +425,18 @@ module DocsIllustrations
         when :under then shape([[x.(q[1]), base], *points.(sample.(q[0], q[1], q[2])), [x.(q[2]), base]], FILLS[q[3]])
         when :dots then points.(q[0]).each { |a, b| circle(a, b, s(6, 4.5), TONES[q[1]]) }
         when :dot then circle(x.(q[0]), y.(q[1]), s(7, 5.5), TONES[q[2]]); place.(x.(q[0]), y.(q[1]), q[3], q[2], q[4]) if q[3]
-        when :level then line(from, y.(q[0]), from + wide, y.(q[0]), "s-#{q[1]} dash"); lab(q[3] == :start ? from : from + wide, y.(q[0]) - 7, q[2], q[1], q[3] || :end) if q[2]
-        when :at then line(x.(q[0]), top, x.(q[0]), base, "s-#{q[1]} dash"); lab(x.(q[0]), base + 20, q[2], q[1]) if q[2]
-        when :gap then line(x.(q[0]), y.(q[1]), x.(q[0]), y.(q[2]), "s-#{q[3]}"); place.(x.(q[0]), (y.(q[1]) + y.(q[2])) / 2, q[4], q[3], q[5] || :right) if q[4]
+        when :level then line(from, y.(q[0]), from + wide, y.(q[0]), "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(q[3] == :start ? from : from + wide, y.(q[0]) - 7, q[2], q[1], q[3] || :end) if q[2]
+        when :at then line(x.(q[0]), top, x.(q[0]), base, "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(x.(q[0]), base + 20, q[2], q[1]) if q[2]
+        when :gap then line(x.(q[0]), y.(q[1]), x.(q[0]), y.(q[2]), "s-#{STROKES.fetch(q[3], q[3])}"); place.(x.(q[0]), (y.(q[1]) + y.(q[2])) / 2, q[4], q[3], q[5] || :right) if q[4]
         when :text then lab(x.(q[0]), y.(q[1]), q[2], q[3] || :t, q[4] || :mid)
+        when :bar then half = wide * (q[4] || 0.36) / (xs[1] - xs[0]); bar(x.(q[0]) - half, y.([q[1], q[2]].max), half * 2, [(y.(q[1]) - y.(q[2])).abs, 1.5].max, TONES[q[3]])
+        when :candle # day, open, high, low, close, tone
+          half = wide * 0.32 / (xs[1] - xs[0])
+          line(x.(q[0]), y.(q[2]), x.(q[0]), y.(q[3]), "s-#{STROKES.fetch(q[5], q[5])}")
+          bar(x.(q[0]) - half, y.([q[1], q[4]].max), half * 2, [(y.(q[1]) - y.(q[4])).abs, 2].max, TONES[q[5]])
+        when :volume # the volume of each day along the bottom, in a quarter of the height: days, values, tones
+          most = q[1].max.to_f
+          q[0].each_with_index { |v, i| h = high * 0.26 * q[1][i] / most; bar(x.(v) - wide * 0.34 / (xs[1] - xs[0]), base - h, wide * 0.68 / (xs[1] - xs[0]), h, TONES[q[2].is_a?(Array) ? q[2][i] : q[2]]) }
         end
       end
       ticks.each { |v, l| lab(x.(v), base + 20, l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }

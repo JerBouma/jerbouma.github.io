@@ -46,7 +46,10 @@ sharpe-ratio:
       - 112
   alt: Two lines that start and end at the same value, one swinging twice as much as the other on the
     way.
-  numbers: "\\frac{6\\%}{[a:6\\%]} = 1 \\quad \\text{and} \\quad \\frac{6\\%}{[o:12\\%]} = 0.5"
+  color:
+    "\\operatorname{mean}\\left(R - R_{f}\\right)": v
+    "\\operatorname{std}\\left(R - R_{f}\\right)": o
+  numbers: "\\frac{[v:6\\%]}{[a:6\\%]} = 1 \\quad \\text{and} \\quad \\frac{[v:6\\%]}{[o:12\\%]} = 0.5"
   separate: true
   chart: >-
     In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500,
@@ -146,6 +149,9 @@ fama-beta:
   lead: 'Take a share that swings by 30% a year, in a market that swings by 20%. Its Fama Beta is:'
   draw: true
   alt: A market that swings 20% next to a share that swings 30%, half as much again.
+  color:
+    "\\sigma_{a}": o
+    "\\sigma_{m}": a
   numbers: "\\frac{[o:30\\%]}{[a:20\\%]} = 1.5"
   chart: 'Nvidia''s Fama Beta peaked at 4.18 in 2024, while JPMorgan''s stayed below 1.9:'
 capital-asset-pricing-model-capm:
@@ -566,6 +572,7 @@ sortino-ratio:
   draw: true
   alt: Eight years of excess return with an average of 6% and the two losses of 20% in orange.
   color:
+    "\\operatorname{mean}\\left(R - R_{f}\\right)": a
     Downside Deviation: o
   numbers: "\\frac{[a:6\\%]}{[o:10\\%]} = 0.6"
   chart: 'American Express''s Sortino Ratio reached 0.19 in 2024, while Visa stayed between -0.01 and

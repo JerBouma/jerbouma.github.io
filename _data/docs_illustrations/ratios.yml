@@ -2012,6 +2012,7 @@ dividend-growth:
   draw: true
   alt: A dividend of 1.00 last year and 1.20 this year, with the extra 0.20 marked.
   color:
+    "\\text{Dividends per Share}_{t-n}": a
     Dividends per Share: o
   numbers: "\\left(\\frac{[o:1.20]}{[a:1.00]}\\right)^{1/1} - 1 = 20\\%"
   chart: >-
