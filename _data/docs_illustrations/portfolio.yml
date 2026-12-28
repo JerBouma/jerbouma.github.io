@@ -1,0 +1,195 @@
+# See ratios.yml for how an entry works.
+
+benchmark-historical-data:
+  chart: >-
+    The benchmark grew to 5.42 times its starting value in October 2026, after falling to 0.47 in March
+    2009, and stood at 4.98 at the end of November 2026:
+from-a-classic-portfolio:
+  chart: >-
+    The gold fund returned 175.3% since its first purchase and the long-term Treasury fund lost 5.3%,
+    with the total US market fund at 166.5% and the short-term Treasury fund at 15.5%:
+gross-leverage:
+  lead: >-
+    Take a portfolio with 150 of long positions and a short position of 50. The gross value adds the two
+    up, the net value takes the short position off:
+  draw: true
+  alt: A gross value of 200, 150 long and 50 short, next to a net value of 100.
+  formula: 0
+  numbers: "\\frac{[a:150] + [a:50]}{[o:150 - 50]} = 2"
+  color:
+    "\\left\\lvert \\text{Value}_{i}\\right\\rvert": a
+    "\\text{Value}_{i}": o
+load-into-the-toolkit:
+  chart: >-
+    The heatmap shows net profit margins by year from 2000 to 2026: Align Technology's margin in 2000
+    was -2110%, and Monolithic Power Systems (MPWR) reached 81% in 2024, while the portfolio as a whole
+    reached 30.0% in 2024:
+money-weighted-return:
+  lead: >-
+    Take an investor who puts in 100 today, receives 10 after a year and sells for 105 after two years.
+    The money-weighted return is the yearly rate at which these cash flows, valued today, add up to zero:
+  draw: true
+  alt: A payment of 100 today and receipts of 10 after 365 days and 105 after 730 days.
+  chart: >-
+    The money-weighted return is 36.35% a year for Broadcom, the highest of the positions, and -4.55%
+    for Kraft Heinz:
+  formula: 0
+  numbers: >-
+    [a:-100] + \frac{[a:10]}{(1 + [o:0.0759])^{\frac{[g:365]}{365}}} + \frac{[a:105]}{(1 + [o:0.0759])^{\frac{[g:730]}{365}}}
+    = 0
+  color:
+    "\\text{CF}_{k}": a
+    MWR: o
+    "\\text{Days}_{k}": g
+portfolio-overview:
+  lead: >-
+    Take a portfolio that returned 12% since the first purchase. The same money put into the benchmark
+    on the same days would have returned 10%. The alpha is the difference:
+  draw: true
+  alt: A portfolio return of 12% next to a benchmark return of 10%, with a gap of 2%.
+  chart: >-
+    Comfort Systems USA has returned 7,309.7% since its first purchase, the highest of the holdings, and
+    Kraft Heinz has lost 20.3%, while ASML's weight is 18.4% of the latest value:
+  formula: 2
+  numbers: "[a:12\\%] - [o:10\\%] = 2\\%"
+  color:
+    Return: a
+    Benchmark Return: o
+portfolio-performance:
+  lead: >-
+    Take a position bought for 100. A part was sold for 15, it paid 5 in dividends, and what is left is
+    worth 90. The return compares all it has given back with what was put in:
+  draw: true
+  alt: >-
+    What a position gave back, 90 of current value, 15 of sales and 5 of dividends, above the 100 invested.
+  formula: 0
+  color:
+    Current Value: a
+    Realized Proceeds: g
+    Dividends: v
+    Invested Amount: o
+  numbers: "\\frac{[a:90] + [g:15] + [v:5] - [o:100]}{[o:100]} = 10\\%"
+position-timing:
+  lead: >-
+    Take a position that was sold in two steps: two units after 10 days and three units after 4 days.
+    The average holding period weighs the days by the number of units, so the larger sale counts for more:
+  draw: true
+  alt: 'Two blocks: two units held for 10 days and three units held for 4 days.'
+  chart: >-
+    The average holding period is 4,550 days for Alphabet, the longest of the positions, and 608 days
+    for Kraft Heinz, the shortest:
+  formula: 4
+  numbers: "\\frac{[a:10] \\cdot [o:2] + [a:4] \\cdot [o:3]}{[o:2] + [o:3]} = 6.4"
+  color:
+    "(t - \\text{Average Entry Time}_{t-1})": a
+    "\\text{Closed}_{t}": o
+positions-overview:
+  lead: >-
+    Take a position that cost 100 and is now worth 120. It has paid 20 in dividends and nothing has been
+    sold yet, so it has gained 40 on the 100 invested:
+  draw: true
+  alt: Steps from a current value of 120, plus 20 of dividends, less the 100 invested, to a gain of 40.
+  formula: 0
+  numbers: "\\frac{[a:120] + [g:0] + [v:20] - [o:100]}{[o:100]} = 40\\%"
+  color:
+    Current Value: a
+    Realized Proceeds: g
+    Dividends: v
+    Invested Amount: o
+  chart: >-
+    The value of the whole portfolio grew from 444.34 dollars in January 2000 to a high of 1,210,560 in
+    June 2026, and stood at 892,993 at the end of November 2026:
+return-contributions:
+  lead: >-
+    Take a holding that made up 30% of a portfolio at the end of last year and returned 7% this year.
+    What it adds to the return of the portfolio is its weight times its own return:
+  draw: true
+  alt: >-
+    Three blocks, as wide as the weight of a holding and as high as its return. The first, 30% wide and
+    7% high, has an area of 2.1.
+  chart: 'ASML''s contribution to the portfolio''s yearly return ranged from -7.93% in 2008 to 16.32%
+    in 2009:'
+  formula: 0
+  numbers: "[o:0.30] \\cdot [a:7\\%] = 2.1\\%"
+  color:
+    w_{i,t-1}: o
+    r_{i,t}: a
+trade-list:
+  lead: >-
+    Take a trade of 10 shares, bought at 100 and sold at 120. It earns 20 on each share, or 200, on the
+    1,000 paid for them:
+  draw: true
+  alt: The price of a share from the purchase at 100 to the sale at 120.
+  formula: 3
+  color:
+    PnL: a
+    Size: v
+    Entry Price: o
+  numbers: "\\frac{[a:200]}{[v:10] \\cdot [o:100]} = 20\\%"
+trade-statistics:
+  lead: >-
+    Take five closed trades: three that made 100, 120 and 80, and two that lost 60 and 40. The profit
+    factor sets all gains against all losses:
+  draw: true
+  alt: 'The result of five trades: gains of 100, 120 and 80, and losses of 60 and 40.'
+  formula: 2
+  numbers: "\\frac{[a:100] + [a:120] + [a:80]}{\\lvert [o:-60] + [o:(-40)]\\rvert} = 3"
+  color:
+    "\\max\\left(\\text{PnL}_{i}, 0\\right)": a
+    "\\min\\left(\\text{PnL}_{i}, 0\\right)": o
+transactions-overview:
+  lead: >-
+    Take a purchase of 80 of shares with 20 of costs, so 100 is invested. The shares are now worth 120,
+    a return of 20. As a percentage of what was invested, that is:
+  draw: true
+  alt: >-
+    An invested amount of 100, 80 of shares and 20 of costs, above a value of 120 that holds a return
+    of 20.
+  formula: 2
+  numbers: "\\frac{[a:20]}{[o:100]} = 20\\%"
+  color:
+    Return: a
+    Invested Amount: o
+transactions-performance:
+  lead: >-
+    Take the purchases of one period, which have returned 8% since. The same amounts put into the benchmark
+    on the same days would have returned 5%, so choosing these shares added:
+  draw: true
+  alt: 'Two lines from zero: the purchases end at 8% and the same purchases in the benchmark at 5%.'
+  formula: 2
+  numbers: "[a:8\\%] - [o:5\\%] = 3\\%"
+  color:
+    Return: a
+    Benchmark Return: o
+turnover:
+  lead: >-
+    Take a portfolio with a gross value of 100 yesterday and 110 today, in which 21 was bought and sold
+    during the day. The turnover compares the trades with the average of the two values:
+  draw: true
+  alt: A gross value of 100 yesterday and 110 today, next to 21 of trades.
+  chart: 'Turnover in 2000 reached 461.65% of the value held, the highest year in the chart:'
+  formula: 2
+  numbers: "\\frac{[a:21]}{\\frac{[o:110] + [v:100]}{2}} = 0.2"
+  color:
+    "\\text{Traded Value}_{t}": a
+    "\\text{Gross Value}_{t}": o
+    "\\text{Gross Value}_{t-1}": v
+diversification:
+  lead: >-
+    Take two shares that both have a volatility of 20% and move independently, with half the money in
+    each. A bad year of one often meets a good year of the other. The variance of the two together is
+    0.02, a volatility of 14.1%:
+  draw: true
+  alt: >-
+    Two waves of the same size that rise and fall at different moments, with a smaller wave for half of
+    each.
+  numbers: >-
+    [v:0.5]^{2} \cdot [a:0.2]^{2} + [v:0.5]^{2} \cdot [a:0.2]^{2} + 2 \cdot [v:0.5] \cdot [v:0.5] \cdot
+    [a:0.2] \cdot [a:0.2] \cdot [g:0] = 0.02
+  color:
+    w_{i}: v
+    w_{j}: v
+    "\\sigma_{i}": a
+    "\\sigma_{j}": a
+    "\\rho_{\\text{ij}}": g
+  formula: 0

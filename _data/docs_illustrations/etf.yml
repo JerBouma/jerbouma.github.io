@@ -1,0 +1,110 @@
+# See ratios.yml for how an entry works.
+
+active-share:
+  lead: >-
+    Take two funds that hold the same three shares. Fund A holds 50%, 30% and 20% of them, fund B 20%,
+    30% and 50%. Half of all the differences is the share of the first fund that differs from the second:
+  draw: true
+  alt: 'The weights of three holdings in two funds: 50 and 20, 30 and 30, and 20 and 50.'
+  chart: >-
+    The S&P 500 fund and the Schwab dividend fund share so little of their holdings that their active
+    share is 91.55%, against 48.25% between the S&P 500 fund and the Nasdaq 100 fund:
+  formula: 0
+  numbers: >-
+    \frac{1}{2} \cdot (\lvert [a:50\%] - [o:20\%]\rvert + \lvert [a:30\%] - [o:30\%]\rvert + \lvert [a:20\%]
+    - [o:50\%]\rvert) = 30\%
+  color:
+    "\\text{Weight Fund}_{i}": a
+    "\\text{Weight Other Fund}_{i}": o
+concentration:
+  lead: >-
+    Take a fund with four holdings of 50%, 25%, 12.5% and 12.5%. The squares of these weights add up to
+    0.34, the Herfindahl-Hirschman Index. One over it is the number of equal holdings that would spread
+    the money as well:
+  draw: true
+  alt: Four blocks, each as wide and as high as the weight of a holding, from 50% down to 12.5%.
+  formula: 1
+  numbers: "\\frac{1}{[a:0.34]} = 2.9"
+  chart: >-
+    The ten largest holdings are 44.15% of the Nasdaq 100 fund and 2.66% of the equal-weight S&P 500 fund
+    (RSP), which has an effective number of 498.97 holdings, against 48.88 for the S&P 500 fund (VOO):
+  color:
+    Herfindahl Hirschman Index: a
+contribution:
+  lead: >-
+    Take a holding that makes up 30% of a fund and returns 10%. On a fund of 100 it gains 3, so it adds
+    3 points to the return of the fund:
+  draw: true
+  alt: A fund of 100 with a holding of 30, which grows by 3 and lifts the fund to 103.
+  chart: >-
+    In the S&P 500 over the period, Technology contributed -2.60% and Healthcare 0.91%, the smallest and
+    the largest contributions:
+  numbers: "[a:0.3] \\cdot [o:10\\%] = 3\\%"
+country-weightings:
+  chart: >-
+    United States stocks make up 97.31% of the Nasdaq 100 fund and 99.83% of the total US market fund,
+    with Canada at 0.97% and the Netherlands at 0.82% of the Nasdaq 100 fund:
+etf-holders:
+  chart: >-
+    The funds that hold the most of this ETF are listed below, each with the share of its own portfolio
+    that the ETF makes up:
+holdings:
+  lead: >-
+    Take a fund whose holdings weigh 40%, 30%, 20% and 10%. The cumulative weight of the third holding
+    adds up the first three, so they cover 90% of the fund:
+  draw: true
+  alt: Steps of 40, 30 and 20 that add up to 90%.
+  chart: >-
+    Apple is the largest of the Nasdaq 100 fund's fifteen holdings at 9.18% of the fund, and Palantir
+    the smallest at 1.84%:
+  formula: 0
+  numbers: "[a:40\\%] + [a:30\\%] + [a:20\\%] = 90\\%"
+  color:
+    "\\text{Weight}_{j}": a
+liquidity:
+  lead: >-
+    Take a fund with 40 billion of assets, of which 2 billion is traded on an average day. A higher share
+    means that its units are easier to buy and sell:
+  draw: true
+  alt: Assets of 40 billion above one block of 2 billion, the amount traded on a day.
+  chart: >-
+    Average daily dollar volume is 4.4 billion for the S&P 500 fund, 26.7 billion for the Nasdaq 100 fund
+    and 0.72 billion for the ARK innovation fund (ARKK):
+  formula: 0
+  numbers: "\\frac{[a:2]}{[o:40]} = 5\\%"
+  color:
+    "\\operatorname{mean}\\left(\\text{Dollar Volume}_{t}\\right)": a
+    Assets Under Management: o
+look-through-valuation:
+  chart: >-
+    The weighted price-to-earnings ratio is 22.39 for the S&P 500 fund and 27.52 for the Nasdaq 100 fund,
+    against 19.45 for the Schwab dividend fund, which yields 3.07% against 0.64% for the S&P 500 fund:
+overlap:
+  lead: >-
+    Take two funds that both have 30% of their money in the same shares, with the same weights. The other
+    70% is in shares the other fund does not hold. The overlap is the part they have in common, 30%:
+  draw: true
+  alt: Two funds that share 30% of their weight, with 70% in holdings of their own.
+  chart: >-
+    The S&P 500 fund and the total US market fund share 88.94% of their weight, against 8.45% for the
+    S&P 500 fund and the Schwab dividend fund:
+return-excluding-holdings:
+  chart: >-
+    Without Nvidia and Microsoft, the return of the S&P 500 fund moves from -0.91% to -0.30% and that
+    of the Nasdaq 100 fund from -6.66% to -6.85%:
+sector-weightings:
+  chart: >-
+    Technology makes up 58.01% of the Nasdaq 100 fund and 35.9% of the total US market fund, the largest
+    sector in each:
+tracking:
+  lead: >-
+    Take a fund and the index it follows. In three of six months the fund did a little better, in the
+    other three a little worse. The gaps add up to 0.1 point. How much they vary from month to month is
+    the tracking error:
+  draw: true
+  alt: >-
+    The return of a fund less that of its index over six months, three times above zero and three times
+    below.
+  chart: >-
+    Against the S&P 500 fund (SPY), the monthly tracking difference of the Vanguard S&P 500 fund is 0.08%
+    and its tracking error 0.11%, while the highest tracking error is 0.18% for the iShares S&P 500 fund:
