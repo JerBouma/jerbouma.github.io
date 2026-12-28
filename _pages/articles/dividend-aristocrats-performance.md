@@ -51,9 +51,9 @@ per_year = (1 + returns).prod() ** (12 / len(returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="dar-fund" src="/assets/data/article-charts.json" label="Value of one dollar in the Dividend Aristocrats fund, the equal-weight S&P 500 fund and the S&P 500 from October 2013 to December 2025" code=code_fund mcp="What was the compound annual growth rate of NOBL, RSP and the S&P 500 total return index (^SP500TR) from 31 October 2013 to 31 December 2025?" %}
 
-**The fund earned 9.9% a year and the S&P 500 13.9%, a gap of four points a year.** Three of those four points came from weighting companies equally: the equal-weight fund earned 10.9% a year, and so it trailed by almost as much. The dividend rule itself cost about one point a year more, a difference that could simply be chance over 12 years.
+**The fund earned 9.9% a year and the S&P 500 13.9%, a gap of four points a year.** Most of that gap came from weighting companies equally. The equal-weight fund of the whole S&P 500 earned 10.9% a year, three points behind the index. The dividend rule cost about one point a year more, a difference that could simply be chance over 12 years.
 
-So the fund's poor run mostly says that the largest US companies did better than the average one in those years. A dividend record says nothing about that, and the lead of the largest companies can turn the other way.
+So the fund's lag mostly says that the largest US companies did better than the average one in those years. A dividend record says nothing about that, and the lead of the largest companies can turn the other way.
 
 ## Over 29 Years the Aristocrats Earned What the Market Earned
 
@@ -129,7 +129,7 @@ companies = pd.Series({year: int(returns.loc[f"{year}-01", streak(year)].notna()
 
 **A dollar in the rebuilt aristocrats in 1997 grew to about $13 by the end of 2025, against about $15 in the S&P 500.** That is 9.3% a year against 9.7%, a difference that could simply be chance. The aristocrats were ahead until 2013 and behind after it, so the timing of the test decides which one looks better. Companies with a record of at least ten years, about 200 of them by 2025, did slightly better than both, at 10.9% a year.
 
-That is what finance theory leads you to expect. Merton Miller and Franco Modigliani showed in 1961 that how a company splits its profit between dividends and reinvestment doesn't change what the company is worth, in a world without taxes and costs.[^mm] A record of raises tells you something about the business behind it. By itself it adds nothing to the return.
+Earning about the market's return is what finance theory leads you to expect. Merton Miller and Franco Modigliani showed in 1961 that how a company splits its profit between dividends and reinvestment doesn't change what the company is worth, in a world without taxes and costs.[^mm] A record of raises tells you something about the business behind it. By itself it adds nothing to the return.
 
 ## They Fell Less in Most Sell-Offs
 
@@ -353,7 +353,7 @@ gap_per_year = calendar_years["Aristocrats"] - calendar_years["S&P 500"]
 {% endcapture %}
 {% include ft-chart.html id="dar-hindsight" src="/assets/data/article-charts.json" label="Value of one dollar in the 2025 Dividend Aristocrats held back to 1997, the rebuilt Dividend Aristocrats and the S&P 500, and the yearly return of the rebuilt group minus the S&P 500" code=code_hindsight mcp="What was the compound annual growth rate of ADP, CAT, GWW, LOW, SHW, ITW, TGT, WMT, ECL and the S&P 500 total return index (^SP500TR) from 31 December 1996 to 31 December 2025?" %}
 
-**The 2025 list earned 13.2% a year from 1997, against 9.3% for the aristocrats an investor could have known about.** A dollar grew to about $37 instead of $13. The companies that later cut their dividend, such as Pfizer in 2009 and 3M in 2024, are missing from the 2025 list, and companies that grew fast enough to start a long run of raises are in it. A backtest of the current list mostly measures that.
+**The 2025 list earned 13.2% a year from 1997, against 9.3% for the aristocrats an investor could have known about.** A dollar grew to about $37 instead of $13. The companies that later cut their dividend, such as Pfizer in the 2009 crisis and 3M in 2024, after it spun off its health care business, are missing from the 2025 list, and companies that grew fast enough to start a long run of raises are in it. A backtest of the current list mostly measures that.
 
 The long-run result also rests on one stretch. Leave out 2000 to 2002 and the aristocrats earned 10.2% a year against 13.0% for the S&P 500. Year by year they beat the index in only 13 of 29 years, and they trailed it by more than ten points in 2020, 2023 and 2024. The small early group adds a third caution. In 2008 the 14 aristocrats of that year lost 30%, but the 90 companies with at least ten years of raises lost 49%, about as much as the index. How much protection a dividend record gave in that crisis depends on a handful of companies.
 
