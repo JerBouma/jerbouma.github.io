@@ -1,134 +1,7 @@
 # See ratios.yml for how an entry works.
 
 value-at-risk-var:
-  lead: >-
-    Take twenty daily returns of a share, sorted from the worst to the best. At a level of 10% the two worst days,
-    in orange, are the tail. The Value at Risk is where that tail begins, between the second and the third day:
-    on nine of ten days the loss was smaller than 1.92%:
   draw: true
-  dotplot:
-    from: -2.8
-    to: 2.8
-    bin: 0.2
-    values:
-    - -2.576
-    - -2.17
-    - -1.96
-    - -1.812
-    - -1.695
-    - -1.598
-    - -1.514
-    - -1.44
-    - -1.372
-    - -1.311
-    - -1.254
-    - -1.2
-    - -1.15
-    - -1.103
-    - -1.058
-    - -1.015
-    - -0.974
-    - -0.935
-    - -0.896
-    - -0.86
-    - -0.824
-    - -0.789
-    - -0.755
-    - -0.722
-    - -0.69
-    - -0.659
-    - -0.628
-    - -0.598
-    - -0.568
-    - -0.539
-    - -0.51
-    - -0.482
-    - -0.454
-    - -0.426
-    - -0.399
-    - -0.372
-    - -0.345
-    - -0.319
-    - -0.292
-    - -0.266
-    - -0.24
-    - -0.215
-    - -0.189
-    - -0.164
-    - -0.138
-    - -0.113
-    - -0.088
-    - -0.063
-    - -0.038
-    - -0.013
-    - 0.013
-    - 0.038
-    - 0.063
-    - 0.088
-    - 0.113
-    - 0.138
-    - 0.164
-    - 0.189
-    - 0.215
-    - 0.24
-    - 0.266
-    - 0.292
-    - 0.319
-    - 0.345
-    - 0.372
-    - 0.399
-    - 0.426
-    - 0.454
-    - 0.482
-    - 0.51
-    - 0.539
-    - 0.568
-    - 0.598
-    - 0.628
-    - 0.659
-    - 0.69
-    - 0.722
-    - 0.755
-    - 0.789
-    - 0.824
-    - 0.86
-    - 0.896
-    - 0.935
-    - 0.974
-    - 1.015
-    - 1.058
-    - 1.103
-    - 1.15
-    - 1.2
-    - 1.254
-    - 1.311
-    - 1.372
-    - 1.44
-    - 1.514
-    - 1.598
-    - 1.695
-    - 1.812
-    - 1.96
-    - 2.17
-    - 2.576
-    marked: 5
-    title: 100 trading days by their return
-    lines:
-    - at: -1.6
-      label:
-      - 'Value at Risk: 1.6%'
-    ticks:
-    - at: -2
-      label: "-2%"
-    - at: -1
-      label: "-1%"
-    - at: 0
-      label: 0%
-    - at: 1
-      label: 1%
-    - at: 2
-      label: 2%
-  alt: Twenty returns from the worst to the best, with the two worst in orange and the Value at Risk at -1.92%.
   chart: >-
     On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for the S&P
     500:
@@ -136,6 +9,9 @@ value-at-risk-var:
     Returns: a
     "\\alpha": o
   numbers: "\\text{Quantile}([a:\\text{20 days}], [o:0.10]) = -1.92\\%"
+  title: "Twenty daily returns: on the worst 10% of days the loss was above 1.92%"
+  lead: "Take twenty daily returns of a share, stacked by size. At a level of 10% the two worst days, in orange, are the tail. The Value at Risk is where that tail begins, between the second and the third day: on nine of ten days the loss was smaller than 1.92%:"
+  alt: "A histogram of twenty daily returns with the two worst in orange and the Value at Risk at -1.92%."
 maximum-drawdown-mdd:
   lead: >-
     Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top
@@ -280,17 +156,15 @@ expectile-var:
   separate: true
   title: Twenty daily returns, worst to best, with the expectile at -1.59%
 conditional-value-at-risk-cvar:
-  lead: >-
-    Take twenty daily returns of a share, sorted from the worst to the best. At a level of 10% the tail is the two
-    worst days, -4% and -3%, and the Conditional Value at Risk is their average:
   draw: true
-  alt: >-
-    Twenty returns from the worst to the best, with the two worst, -4 and -3, in orange and their average at -3.5%.
   chart: 'ConocoPhillips lost 5.32% on average on its worst days, against 2.75% for the benchmark:'
   numbers: "\\frac{[o:-4\\%] + [o:-3\\%]}{[v:2]} = -3.5\\%"
   color:
     "\\text{Return}_{t}": o
     I_{t}: v
+  title: "Twenty daily returns: the worst 10% of days lost 3.5% on average"
+  lead: "Take twenty daily returns of a share, stacked by size. At a level of 10% the tail is the two worst days, -4% and -3%, and the Conditional Value at Risk is their average:"
+  alt: "A histogram of twenty daily returns with the two worst, -4% and -3%, in orange and their average at -3.5%."
 gaussian-cvar:
   lead: >-
     Take normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return on the worst
@@ -1495,44 +1369,31 @@ garch-simulation:
     e_{n+h}: o
   formula: 1
 skewness:
-  lead: >-
-    Take eight daily returns: seven between -0.2% and 1%, and one fall of 3.4%. Their average is 0% and their standard
-    deviation 1.42%. Cubed, the fall outweighs all other days, so the skewness is far below zero:
   draw: true
-  alt: >-
-    The standardized distance of eight returns, cubed: the fall of 3.4% gives -13.7 and every other day less than
-    0.4.
   chart: >-
     Warner Bros. Discovery's skewness was -2.15 in 2021, the lowest value in the chart, and 1.97 in 2025, the highest:
-  numbers: >-
-    \frac{[g:8]}{([g:8] - 1) \cdot ([g:8] - 2)} \cdot \left(\cdots + \left(\frac{[a:-3.4] - [o:0]}{[v:1.42]}\right)^{3}\right)
-    = -2.5
   color:
     "\\text{Return}_{t}": a
     Mean: o
     Std: v
     "n": g
-  title: 'Cubed distances of eight returns: the one 3.4% fall makes the skew negative'
+  title: "Most days are small gains, but the losses reach further: a skewness of -1.3"
+  lead: "Take eight daily returns. Six lie between -0.2% and 1.2%, and two are losses of 1.4% and 2.8%. Those losses stretch the curve to the left and pull the average below the most common return. Such a long left tail is a negative skewness:"
+  alt: "A lopsided curve of daily returns with a long tail of losses on the left. The average of 0% lies left of the middle and the most common return."
+  numbers: "\\frac{[g:8]}{([g:8] - 1) \\cdot ([g:8] - 2)} \\cdot \\left(\\cdots + \\left(\\frac{[a:-2.8] - [o:0]}{[v:1.43]}\\right)^{3}\\right) = -1.3"
 kurtosis:
-  lead: >-
-    Take eight daily returns: seven between -0.2% and 1%, and one fall of 3.4%. To the fourth power, the standardized
-    distances from the average add up to 33.1, of which the fall makes 32.7. A normal distribution has an excess
-    kurtosis of 0, these returns:
   draw: true
-  alt: >-
-    The standardized distance of eight returns to the fourth power: the fall of 3.4% gives 32.7 of the total of
-    33.1.
   chart: >-
     The benchmark's excess kurtosis rose to 23.58 in 2025, against 1.80 in 2024, far above Solana's peak of 6.91
     in 2022:
-  numbers: >-
-    \frac{[o:8] \cdot ([o:8] + 1)}{([o:8] - 1) \cdot ([o:8] - 2) \cdot ([o:8] - 3)} \cdot [a:33.1] - \frac{3 \cdot
-    ([o:8] - 1)^{2}}{([o:8] - 2) \cdot ([o:8] - 3)} = 6.4
   color:
     z_{t}^{4}: a
     "n": o
   formula: 1
-  title: 'Standardized distances of eight returns to the fourth power: 33.1 in all'
+  title: "Fat tails: more extreme days than a normal curve, an excess kurtosis of 2.9"
+  lead: "Take eight daily returns: six within 0.5% of zero, a fall of 3% and a rise of 3%. Returns like these pile up in the middle and in the tails. To the fourth power, their standardized distances from the average add up to 22.7, almost all of it from the two extremes. A normal distribution has an excess kurtosis of 0, these returns:"
+  alt: "A curve of returns with a high peak and fat tails, over a dashed normal curve with the same volatility."
+  numbers: "\\frac{[o:8] \\cdot ([o:8] + 1)}{([o:8] - 1) \\cdot ([o:8] - 2) \\cdot ([o:8] - 3)} \\cdot [a:22.7] - \\frac{3 \\cdot ([o:8] - 1)^{2}}{([o:8] - 2) \\cdot ([o:8] - 3)} = 2.9"
 mean-absolute-deviation-mad:
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, with an average of 0.2%.
@@ -1565,9 +1426,6 @@ autocorrelation-acf:
     The first autocorrelation sets each day against the next. A rise is often followed by a fall here,
     so it is negative:
   draw: true
-  alt: >-
-    Seven days as pairs of columns, the return of a day next to that of the day after, which often has
-    the other sign.
   chart: >-
     The S&P 500 and Nasdaq 100 funds both fall below the dashed lines at -0.06 at the third lag, the only
     one outside them:
@@ -1578,6 +1436,8 @@ autocorrelation-acf:
     r_{t+k}: o
     r_{t}: a
     Mean: v
+  title: "Correlation of daily returns with those of 1 to 5 days later: -0.45 after a day"
+  alt: "Five bars, one for each number of days later: -0.45, -0.35, 0.62, -0.28 and -0.1, all inside the band of chance."
 hurst-exponent:
   lead: >-
     Take a share that typically moves 1% in a day. In a random walk the move grows with the square root of time,

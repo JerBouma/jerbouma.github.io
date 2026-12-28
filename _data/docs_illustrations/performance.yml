@@ -834,16 +834,15 @@ kappa-ratio:
     Excess Return: a
     LPM: o
 omega-ratio:
-  lead: >-
-    Take twelve monthly returns and a threshold of 1%. Six returns are above it, 22 points in total. Five
-    are below it, 18.5 points in total:
   draw: true
-  alt: Twelve monthly returns from worst to best, six above the threshold of 1% and five below it.
   numbers: "\\frac{[a:28] - 6 \\cdot [v:1]}{5 \\cdot [v:1] - ([o:-13.5])} = 1.19"
   chart: 'Blackstone''s Omega Ratio was highest at 1.60 in 2021, and fell to 0.89 in 2022:'
   color:
     Return: a
     MAR: v
+  title: "Gains beyond a 1% threshold are 1.19 times the shortfalls below it"
+  lead: "Take twelve monthly returns and a threshold of 1%. Six returns are above it, 22 points in total. Five are below it, 18.5 points in total. In the drawing those are the areas on both sides of the threshold:"
+  alt: "The share of months at or below each return, with the area below the line left of the threshold and the area above it to the right."
 rachev-ratio:
   title: "Average of the best two of twelve months over the worst two: 1.4"
   lead: >-
@@ -1651,11 +1650,7 @@ compound-growth-rate:
   numbers: "\\left(\\frac{[o:200]}{[a:100]}\\right)^{\\frac{1}{[v:5]}} - 1 = 14.9\\%"
   chart: 'Ethereum grew at 32% a year, ahead of Bitcoin at 24% and the benchmark at 15%:'
 correlation-matrix:
-  lead: >-
-    Take two assets' monthly returns over a year. Each dot is a month, with asset A across and asset B
-    up. The dots lie close to the line, with a correlation of 0.9:
   draw: true
-  alt: Twelve months of asset B against asset A, close to a rising line.
   chart: >-
     Real estate and the benchmark moved together most, at 0.83, while gold and the benchmark moved together
     least, at 0.13:
@@ -1665,6 +1660,9 @@ correlation-matrix:
     "\\text{Return}_{B}": o
     "\\sigma_{A}": a
     "\\sigma_{B}": o
+  title: "Correlation of each pair of assets: stocks A and B move together most, at 0.94"
+  lead: "Take the monthly returns of four assets over a year. Each cell holds the correlation of the asset in its row with the one in its column, from -1 to 1. For stocks A and B, the outlined cell, it is:"
+  alt: "A grid of the correlations of four assets, with 0.94 for stocks A and B, and -0.3 for stock B and bonds."
 covariance-matrix:
   title: "Daily returns of two stocks: mostly the same sign, so the covariance is 3.25"
   lead: >-
@@ -1704,18 +1702,16 @@ return-statistics:
     Average Win: o
     Average Loss: v
 kelly-criterion:
-  title: "Winning 60% of trades with equal gains and losses gives a Kelly share of 20%"
-  lead: >-
-    Take a strategy that wins 60% of its trades and gains as much on a win as it loses on a loss. The
-    Kelly share of capital to put at risk is:
   draw: true
-  alt: Wins of 60 out of 100 trades, losses of 40 and the difference of 20.
   formula: 0
   numbers: "[a:0.6] - \\frac{1 - [a:0.6]}{[o:1]} = 0.2"
   chart: 'Apple''s Kelly share peaked at 16% in 2023, while Coca-Cola''s stayed between -2% and 9%:'
   color:
     Win Rate: a
     Payoff Ratio: o
+  title: "Growth of capital by the share put at risk: highest at 20%, below zero from 39%"
+  lead: "Take a strategy that wins 60% of its trades and gains as much on a win as it loses on a loss. Putting more capital at risk speeds up its growth, but only up to a point. The Kelly share is that point:"
+  alt: "A curve of growth against the share of capital at risk, which peaks at 20% and falls below zero from 39%."
 coskewness:
   title: "Ten monthly products of a stock and the squared market: month 6 is -42"
   lead: >-

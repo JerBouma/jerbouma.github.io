@@ -5,6 +5,40 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   class Pen
+    # the density of a curve with a mean, a standard deviation and a negative skewness (a mirrored gamma curve)
+    def lopsided(mean, sd, skew)
+      k = 4 / skew.to_f**2
+      th = sd / Math.sqrt(k)
+      ->(v) { g = mean + k * th - v; g <= 0 ? 0.0 : (g / th)**(k - 1) * Math.exp(-g / th) }
+    end
+
+    # a histogram of daily returns with a block for each day; the worst ones are in orange
+    def day_blocks(values, tail, marks, *notes, rest: :b)
+      piles = Hash.new(0)
+      blocks = values.sort.each_with_index.map { |v, i| x = v.floor; n = piles[x]; piles[x] += 1; [:bar, x + 0.5, n + 0.95, n + 0.05, i < tail ? :o : rest, 0.47] }
+      lines = marks.flat_map { |v, label| [[:line, [[v, 0], [v, 3.6]], :t, true], [:text, v, 3.8, label, :t, v < -3 ? :start : :end]] }
+      given(plot(["Days", "Days"], [-4.6, 4.6], [0, 5.3], blocks + lines, :ticks => [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"], [4, "4%"]], :xname => ["Return of the day", "Return of the day"]), *notes)
+    end
+
+    # a grid of correlations: blue above zero, orange below, darker when stronger, with one cell outlined
+    def heat(names, values, mark, high: s(46, 44))
+      left = s(96, 74)
+      wide = (w - left) / names.size.to_f
+      names.each_with_index { |(name, tone), i| lab(left + (i + 0.5) * wide, 42, name, tone) }
+      names.each_with_index do |(name, tone), r|
+        y = 52 + r * high
+        lab(0, y + high / 2.0 + 5, name, tone, :start)
+        values[r].each_with_index do |v, c|
+          @out << %(<rect class="#{v.negative? ? 'f-o' : 'f-a'}" style="fill-opacity:#{(0.08 + v.abs * 0.62).round(2)}" x="#{(left + c * wide + 1).round(1)}" y="#{y + 1}" width="#{(wide - 2).round(1)}" height="#{high - 2}" rx="3"/>)
+          t(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, "t", :mid)
+        end
+      end
+      r, c = mark
+      x, y = left + c * wide, 52 + r * high
+      path("M#{(x + 1).round(1)} #{y + 1}h#{(wide - 2).round(1)}v#{high - 2}h-#{(wide - 2).round(1)}z", "p-t", :width => 2.5)
+      52 + names.size * high + 6
+    end
+
     # a forecast built from parts, each added to the one before, with the result as its own column: parts are [value, tone, name, text]
     def build_up(result, *parts)
       list = parts.map { |v, tone, name, text| [v, tone, name, false, text] }
@@ -50,11 +84,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/value-at-risk-var"] = lambda do |d|
-    d.sorted_days(D20, 2, -1.92, "VaR", [["Returns: 20 days", "Returns: 20 days"], :a], [["Tail: 10%", "Tail: 10%"], :o])
+    d.day_blocks(D20, 2, [[-1.92, ["Value at Risk: -1.92%", "VaR: -1.92%"]]], [["A day, 20 in total", "A day, 20 in total"], :a, :bar], [["The worst 10% of days", "The worst 10% of days"], :o, :bar])
   end
 
   DRAWINGS["risk/conditional-value-at-risk-cvar"] = lambda do |d|
-    d.sorted_days(D20, 2, -3.5, "CVaR", [["Worst days: -4% and -3%", "Worst: -4%, -3%"], :o], [["2 days in the tail", "2 days"], :v])
+    d.day_blocks(D20, 2, [[-3.5, ["Average of the worst: -3.5%", "Average: -3.5%"]]], [["The worst 10% of days: -4% and -3%", "The worst days: -4%, -3%"], :o, :bar], [["2 days in that tail", "2 days in that tail"], :v], [["Any other day", "Any other day"], :m, :bar], rest: :n)
   end
 
   DRAWINGS["risk/historic-entropic-value-at-risk"] = lambda do |d|
@@ -312,7 +346,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/kurtosis"] = lambda do |d|
-    d.given(d.day_columns([0.24, 0.03, 0.01, 0.1, 0.0, 0.0, 0.03, 32.7], [:b] * 7 + [:a], labels: F8.map { |v| "#{v}%" }, pad: d.s(200, 64), xname: ["Daily return", "Return"]), [["Each bar: a return's standardized distance, to the fourth power", "Each bar: distance to the 4th"], :b, :bar], [["The 3.4% fall, 32.7 of the 33.1", "The fall, 32.7"], :a, :bar], [["Together: 33.1 over the eight returns", "Together: 33.1"], :a, nil], ["Returns: 8", :o])
+    fat = ->(v) { z = v / 1.63 * Math.sqrt(1.5); 0.4686 * (1 + z * z / 6)**-3.5 }
+    normal = ->(v) { 0.3989 * Math.exp(-0.5 * (v / 1.63)**2) }
+    left, right = [[-7.0, -2.0 * 1.63], [2.0 * 1.63, 7.0]].map { |a, b| (0..30).map { |i| a + (b - a) * i / 30.0 } }
+    tails = [left, right].map { |q| [:fill, q.map { |v| [v, fat.(v)] } + [[q.last, 0], [q.first, 0]], :e] }
+    d.given(d.plot(["Returns", "Returns"], [-7, 7], [-0.02, 0.5], tails + [[:line, normal, :m, true], [:line, fat, :a], [:text, -4.7, 0.07, ["Fat tail", "Fat tail"], :e, :mid], [:text, 4.7, 0.07, ["Fat tail", "Fat tail"], :e, :mid], [:dots, [-3, -0.5, 0.5, 3].map { |v| [v, 0] } + [[-0.1, 0.02], [0.3, 0.035], [-0.3, 0.035], [0.1, 0.05]], :a]], :ticks => [[-6, "-6%"], [-3, "-3%"], [0, "0%"], [3, "3%"], [6, "6%"]], :xname => ["Daily return", "Daily return"]), [["Returns with fat tails", "Returns with fat tails"], :a, :line], [["Normal curve, just as volatile", "Normal curve"], :m, :dash], [["Returns beyond two standard deviations", "Beyond two deviations"], :e, :bar], [["A daily return", "A daily return"], :a, :dot], [["8 returns", "8 returns"], :o])
   end
 
   DRAWINGS["risk/l-moment-risk-measure"] = lambda do |d|

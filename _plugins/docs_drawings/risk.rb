@@ -14,7 +14,8 @@ module DocsIllustrations
   KERNEL = ->(v) { D20.sum { |r| Math.exp(-((v - r) / 0.8)**2 / 2) } / 5.6 }
 
   DRAWINGS["risk/autocorrelation-acf"] = lambda do |d|
-    d.plot(["Return of each day and of the day after (%)", "Each day and the day after (%)"], [1, 7], [-2.1, 2.7], [[:level, 0.2, :v], [:text, 6.95, -1.75, ["Average: 0.2", "Average: 0.2"], :v, :end], [:line, E8[0..6].each_with_index.map { |v, i| [i + 1, v] }, :a], [:line, E8[1..7].each_with_index.map { |v, i| [i + 1, v] }, :o], [:dots, E8[0..6].each_with_index.map { |v, i| [i + 1, v] }, :a], [:dots, E8[1..7].each_with_index.map { |v, i| [i + 1, v] }, :o], [:text, 1.1, 2.35, ["The day", "The day"], :a, :start], [:text, 1.1, -1.75, ["The day after", "The day after"], :o, :start]], :ticks => [[1, ["Day 1", "1"]], [4, "4"], [7, "7"]])
+    lags = [-0.45, -0.35, 0.62, -0.28, -0.1]
+    d.given(d.plot(["Correlation", "Correlation"], [0.4, 5.6], [-1.0, 1.0], [[:fill, [[0.4, 0.69], [5.6, 0.69], [5.6, -0.69], [0.4, -0.69]], :m], *lags.each_with_index.map { |v, i| [:bar, i + 1, [v, 0].max, [v, 0].min, i.zero? ? :a : :b, 0.16] }, *lags.each_with_index.map { |v, i| [:text, i + 1, v.negative? ? v - 0.15 : v + 0.12, v.to_s, :a, :mid] }, [:text, 0.42, 0.78, ["Outside this band: more than chance", "Outside: not chance"], :m, :start]], :zero => true, :ticks => [[1, ["1 day later", "1 day"]], [2, "2"], [3, "3"], [4, "4"], [5, ["5 days", "5 days"]]]), [["Return of a day, against", "Return of a day, against"], :a], [["the return 1 to 5 days later", "the return 1 to 5 days later"], :o], [["Average: 0.2%", "Average: 0.2%"], :v], [["Range of chance, 8 returns", "Range of chance"], :m, :bar])
   end
 
   DRAWINGS["risk/component-value-at-risk"] = lambda do |d|
@@ -130,7 +131,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/skewness"] = lambda do |d|
-    d.signed(["Distance from the average in standard deviations, cubed", "Distance in deviations, cubed"], [0.35, 0.08, 0.02, 0.18, 0.0, 0.0, 0.08, -13.66], :a, :labels => F8.map { |v| "#{v}%" }, :notes => [[0.02, -5, ["Average return: 0%", "Average: 0%"], :o, :start], [0.02, -8, ["Standard deviation: 1.42%", "Std dev: 1.42%"], :v, :start], [0.02, -11, ["Bars: each distance cubed, 8 returns", "Bars: cubed"], :g, :start]])
+    # a curve with a skewness of -1.3, the same as the eight returns under it
+    curve = d.lopsided(0.0, 1.43, -1.31)
+    top = curve.(0.93)
+    d.given(d.plot(["Returns", "Returns"], [-5.2, 3.2], [-0.05, 1.32], [[:fill, [[-5.2, 0], *(0..80).map { |i| v = -5.2 + i * 0.0925; [v, curve.(v) / top] }, [2.2, 0]], :a], [:line, (0..80).map { |i| v = -5.2 + i * 0.0925; [v, curve.(v) / top] }, :a], [:line, [[0.93, 0], [0.93, 1.1]], :m, true], [:line, [[0.31, 0], [0.31, 1.18]], :m, true], [:line, [[0, 0], [0, 1.02]], :o], [:text, 1.02, 1.1, ["Most common", "Most common"], :m, :start], [:text, 0.38, 1.24, ["Middle", "Middle"], :m, :start], [:text, -0.12, 1.02, ["Average: 0%", "Average: 0%"], :o, :end], [:text, -3.1, 0.4, ["Long tail of losses", "Long tail|of losses"], :a, :mid], [:line, [[-1.43, 0.12], [0, 0.12]], :v], [:text, -0.72, 0.17, ["1.43%", "1.43%"], :v, :mid], [:dots, [-2.8, -1.4, -0.2, 0.4, 0.6, 1.0, 1.2].map { |v| [v, 0] } + [[1.2, 0.09]], :a]], :ticks => [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"]], :xname => ["Daily return", "Daily return"]), [["A daily return", "A daily return"], :a, :dot], [["Standard deviation: 1.43%", "Std. deviation: 1.43%"], :v, :line], [["8 returns", "8 returns"], :g])
   end
 
   DRAWINGS["risk/tail-dependence-coefficient"] = lambda do |d|
