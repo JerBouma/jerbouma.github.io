@@ -15,7 +15,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/aroon-indicator"] = lambda do |d|
-    d.given(d.plot(["Price over the last 10 days", "Price, last 10 days"],[-0.6, 10.6],[48.4, 59.4],[[:line,[[0,52],[1,51.18],[2,50.01],[3,50],[4,52.1],[5,54.01],[6,55.48],[7,58],[8,57],[9,54.91],[10,55]],:m],[:dot,7,58,:o,["High, 3 days ago", "High"],:upleft],[:dot,3,50,:n,["Low, 7 days ago", "Low"],:downright]],:ticks=>[[0,["10 days ago", "10 days ago"]],[5,["5 days ago", "5"]],[10,["Today", "Today"]]]), [["Window: 10 days", "Window: 10 days"],:a], [["Days since the high: 3", "Since the high: 3"],:o])
+    price = [51.7, 52.64, 53.98, 56.14, 56.85, 57.82, 58.37, 59.99, 60.21, 60.07, 60.32, 60.69, 59.44, 59.02, 58.66, 58.22, 57.83, 57.78, 56.12, 56.52, 55.99, 53.65, 52.17, 52.6, 52, 51.18, 50.01, 50, 52.1, 54.01, 55.48, 58, 57, 54.91, 55]
+    d.under_price(0, price, [[[0, 0, 0, 100, 100, 100, 100, 100, 100, 90, 100, 100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 100, 90, 80, 70], :e], [[70, 60, 50, 40, 30, 20, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 90, 100, 100, 100, 90, 100, 100, 100, 100, 90, 80, 70, 60, 50, 40, 30], :m]], [0, 100], [50],
+                  [["Aroon up, for the high", "Aroon up, for the high"], :e, :line], [["Aroon down, for the low", "Aroon down, for the low"], :m, :line], [["Window: 10 days", "Window: 10 days"], :a], [["Days since the high: 3", "Days since the high: 3"], :o, :dot], :name => ["Aroon up and down", "Aroon up and down"], :top => [[:dot, 31, 58, :o]], :last => "70")
   end
 
   DRAWINGS["technicals/average-directional-index-adx"] = lambda do |d|
@@ -39,7 +41,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/chande-momentum-oscillator-cmo"] = lambda do |d|
-    d.given(d.signed(["Price change on each day", "Price change"],[1.0, -1.0, 2.0, -0.5, 1.5, -1.5, 1.5, -1.0],[:a,:o,:a,:o,:a,:o,:a,:o],:labels=>["Day 1","2","3","4","5","6","7","8"]), [["Rises together: 6", "Rises: 6"],:a], [["Falls together: 4", "Falls: 4"],:o])
+    price = [54.56, 54.83, 53.59, 52.22, 51.51, 48.57, 46.7, 44.31, 42.19, 40.42, 39.1, 38.83, 39.83, 40.23, 41.96, 42.18, 42.68, 43.96, 44.76, 44.38, 43.16, 41.99, 41.58, 40.25, 39.29, 38.58, 38.79, 39.14, 39.72, 39.33, 38.96, 39.63, 41.64, 42.64, 41.64, 43.64, 43.14, 44.64, 43.14, 44.64, 43.64]
+    d.under_price(0, price, [[[85.3, 85.65, 52.89, 20.18, 3.89, -22.8, -37.2, -65.86, -95.83, -100, -100, -100, -85.43, -74.8, -43.11, -24.15, 6.89, 52.62, 91.21, 88.07, 51.1, 24.05, -6.28, -27.16, -44.99, -76.98, -93.51, -82.47, -60.11, -53.85, -53.45, -14.73, 44.48, 72.72, 44.7, 56.08, 43.01, 58.78, 41.01, 45.49, 20], :e]], [-100, 100], [50, -50],
+                  [["Rises of the last 8 days: 6", "Rises of the last 8 days: 6"], :a, :line], [["Falls of the last 8 days: 4", "Falls of the last 8 days: 4"], :o, :line], [["Shaded: overbought above 50, oversold below -50", "Shaded: overbought above 50, oversold below -50"], :m, :bar], :name => ["CMO", "CMO"], :top => d.last_moves(0, price, 8), :zones => true, :last => "20")
   end
 
   DRAWINGS["technicals/choppiness-index"] = lambda do |d|
@@ -47,7 +51,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/commodity-channel-index"] = lambda do |d|
-    d.given(d.plot(["Typical price of each day, and its distance to the average", "Typical price, and its average"],[-0.6, 9.6],[98.52, 105.72],[[:gap,0,102,100,:v,nil],[:gap,1,102,101.5,:v,nil],[:gap,2,102,99,:v,nil],[:gap,3,102,102,:v,nil],[:gap,4,102,104,:v,nil],[:gap,5,102,100.5,:v,nil],[:gap,6,102,103,:v,nil],[:gap,7,102,101,:v,nil],[:gap,8,102,104,:v,nil],[:gap,9,102,105,:v,nil],[:level,102,:o,nil],[:dots,[[0,100],[1,101.5],[2,99],[3,102],[4,104],[5,100.5],[6,103],[7,101],[8,104]],:n],[:dot,9,105,:a,["Today: 105", "105"],:left]],:ticks=>[[0,["Start", "Start"]],[5,["5", "5"]],[9,["Day 10", "10"]]]), [["Typical price of each day", "Typical price"],:n,:dot], [["Average of the typical prices: 102", "Average: 102"],:o,:dash], [["Distance to the average", "Distance"],:v,:line], [["Mean deviation: 1.6", "Mean deviation: 1.6"],:v], [["Constant: 0.015", "Constant: 0.015"],:g])
+    price = [113.21, 112.09, 111.45, 108.98, 107.3, 105.17, 103.23, 101.58, 100.3, 99.91, 100.61, 100.91, 102.32, 102.57, 103.04, 104.13, 104.87, 104.65, 103.68, 102.69, 102.3, 101.15, 100.27, 99.6, 99.69, 99.93, 100.4, 100, 101.5, 99, 102, 104, 100.5, 103, 101, 104, 105]
+    d.under_price(0, price, [[[77.25, 13.18, -32.87, -152.97, -172.99, -169, -144.75, -130.34, -117.31, -99.81, -75.42, -58.99, -18.72, 7.07, 55.05, 126.26, 139.18, 101.47, 48.06, -15.17, -56.28, -139.16, -155.84, -139.85, -102.43, -74.12, -45.63, -54.61, 53.85, -121.21, 151.09, 200.71, -9.83, 102.59, -7.45, 119.88, 125], :e]], [-220, 220], [100, -100],
+                  [["Typical price today: 105", "Typical price: 105"], :a, :dot], [["Average of 10 days: 102", "Average of 10 days: 102"], :o, :dash], [["Mean distance to it: 1.6", "Mean distance to it: 1.6"], :v, :line], [["Constant: 0.015", "Constant: 0.015"], :g], [["Shaded: unusually far from the average", "Shaded: unusually far away"], :m, :bar], :name => ["Commodity channel index", "Commodity channel index"], :priced => "Typical price", :top => [[:gap, 27, 102, 100, :v, nil], [:gap, 28, 102, 101.5, :v, nil], [:gap, 29, 102, 99, :v, nil], [:gap, 30, 102, 102, :v, nil], [:gap, 31, 102, 104, :v, nil], [:gap, 32, 102, 100.5, :v, nil], [:gap, 33, 102, 103, :v, nil], [:gap, 34, 102, 101, :v, nil], [:gap, 35, 102, 104, :v, nil], [:gap, 36, 102, 105, :v, nil], [:line, [[27, 102], [36, 102]], :o, true], [:dot, 36, 105, :a]], :zones => true, :last => "125")
   end
 
   DRAWINGS["technicals/cumulative-force-index"] = lambda do |d|
@@ -91,7 +97,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/money-flow-index"] = lambda do |d|
-    d.given(d.signed(["Price times volume on each day, below the line on days down", "Money flow on each day"],[300.0, -200.0, 450.0, 250.0, -400.0, 350.0, -300.0, 450.0],[:a,:o,:a,:a,:o,:a,:o,:a],:labels=>["Day 1","2","3","4","5","6","7","8"]), [["Days up together: 1,800", "Days up: 1,800"],:a], [["Days down together: 900", "Days down: 900"],:o])
+    price = [44.64, 45.14, 43.74, 42.39, 41.71, 40.26, 39.78, 38.98, 38.4, 37.46, 36.11, 35.43, 35.89, 36.78, 37.41, 37.92, 39.02, 39.78, 40.98, 40.35, 38.81, 37.98, 37.45, 36.3, 34.78, 33.85, 35.4, 36.4, 37.31, 36.17, 34.57, 36.11, 37.06, 38.37, 37.37, 38.41, 39.75, 38.85, 40.14, 38.88, 40.4]
+    d.under_price(0, price, [[[74.17, 73.9, 68.85, 57.28, 51.07, 50.86, 39.39, 26.14, 12.85, 0, 0, 0, 11.75, 21.08, 30.07, 46.17, 58.43, 74.96, 88.69, 81.84, 65.97, 55.19, 45.37, 33.13, 21.69, 10.21, 13.13, 25.53, 37.69, 38.52, 37.53, 53.1, 63.81, 72.83, 63.09, 64.78, 64.56, 62.59, 77.54, 64.43, 66.67], :e]], [0, 100], [80, 20],
+                  [["Money flow on 8 days, up: 1,800", "Money flow, days up: 1,800"], :a, :line], [["Money flow on days down: 900", "Money flow, days down: 900"], :o, :line], [["Shaded: overbought above 80, oversold below 20", "Shaded: overbought above 80, oversold below 20"], :m, :bar], :name => ["Money flow index", "Money flow index"], :top => d.last_moves(0, price, 8), :zones => true, :last => "66.7")
   end
 
   DRAWINGS["technicals/negative-and-positive-volume-index"] = lambda do |d|
@@ -131,7 +139,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/stochastic-rsi"] = lambda do |d|
-    d.given(d.plot(["Relative strength index over 21 days", "RSI over 21 days"],[-0.6, 20.6],[35.0, 75.0],[[:level,70,:v,nil],[:level,40,:o,nil],[:line,[[0,50],[1,53.11],[2,55.18],[3,59.04],[4,62],[5,63.25],[6,66.2],[7,68],[8,70],[9,64.88],[10,61.01],[11,57.81],[12,52.17],[13,48],[14,46.62],[15,44.58],[16,42.68],[17,40],[18,45.12],[19,50.17],[20,55]],:m],[:dot,20,55,:a]],:ticks=>[[0,["Start", "Start"]],[10,["10", "10"]],[20,["Day 21", "21"]]]), [["RSI over 21 days", "RSI"],:m,:line], [["Highest: 70", "Highest: 70"],:v,:dash], [["Lowest: 40", "Lowest: 40"],:o,:dash], [["RSI today: 55", "Today: 55"],:a,:dot])
+    price = [52.07, 58.25, 54.91, 56.28, 59.69, 59.12, 55.04, 50.74, 48.95, 50.18, 45.96, 45.63, 45.44, 48.11, 48.88, 50, 50, 53.11, 55.18, 59.04, 62, 63.25, 66.2, 68, 70, 64.88, 61.01, 57.81, 52.17, 48, 46.62, 44.58, 42.68, 40, 45.12, 50.17, 55]
+    d.under_price(0, price, [[[39.75, 63.57, 50.69, 55.97, 69.14, 66.94, 51.21, 34.63, 33.45, 46.94, 23.4, 21.56, 20.54, 35.41, 39.72, 45.95, 45.95, 61.48, 68.34, 95.43, 100, 100, 100, 100, 100, 79.15, 63.39, 50.36, 27.39, 10.41, 4.79, 0, 0, 0, 17.07, 33.9, 50], :e]], [0, 100], [80, 20],
+                  [["Highest RSI of 21 days: 70", "Highest of 21 days: 70"], :v, :dash], [["Lowest RSI of 21 days: 40", "Lowest of 21 days: 40"], :o, :dash], [["RSI today: 55", "RSI today: 55"], :a, :dot], [["Shaded: overbought above 80, oversold below 20", "Shaded: overbought above 80, oversold below 20"], :m, :bar], :name => ["Stochastic RSI", "Stochastic RSI"], :priced => "RSI", :top => [[:line, [[16, 70], [36, 70]], :v, true], [:line, [[16, 40], [36, 40]], :o, true], [:dot, 36, 55, :a]], :zones => true, :last => "50")
   end
 
   DRAWINGS["technicals/time-segmented-volume"] = lambda do |d|
@@ -147,7 +157,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/ultimate-oscillator"] = lambda do |d|
-    d.signed(["Buying pressure over three windows", "Buying pressure"],[0.6, 0.5, 0.4],[:a,:o,:v],:labels=>[d.s("7 days, counts 4 times", "7 days"),d.s("14 days, counts twice", "14 days"),d.s("28 days, counts once", "28 days")])
+    price = [58.75, 58.64, 58.68, 59.59, 59.53, 59.34, 60.12, 60.74, 61.3, 61.33, 60.66, 60.42, 60.36, 60.03, 59.87, 59.54, 58.64, 58.51, 58.21, 57.58, 57.33, 57.01, 56.67, 56.23, 55.97, 55.27, 54.76, 54.45, 54.52, 54.39, 54.15, 53.73, 53.5, 53.36, 53.62, 54.44, 55.15, 54.56, 54.25, 54.55, 54.76]
+    d.under_price(0, price, [[[38.92, 39.25, 37.33, 39.45, 42.81, 46.02, 52.85, 58.15, 61.72, 61.2, 53.16, 52.99, 54.32, 50.07, 47.18, 43.3, 38.24, 39.35, 38.83, 35.95, 35.25, 33.58, 32.57, 33.76, 33.44, 31.31, 31.5, 31.33, 33.28, 34.37, 35.76, 34.49, 36.44, 38.46, 41.18, 45.42, 49.96, 48.23, 48.74, 52.06, 54.29], :e]], [10, 90], [70, 30],
+                  [["Buying pressure, 7 days: 0.6", "Buying, 7 days: 0.6"], :a], [["14 days: 0.5", "14 days: 0.5"], :o], [["28 days: 0.4", "28 days: 0.4"], :v], [["Shaded: overbought above 70, oversold below 30", "Shaded: overbought above 70, oversold below 30"], :m, :bar], :name => ["Ultimate oscillator", "Ultimate oscillator"], :zones => true, :last => "54.3")
   end
 
   DRAWINGS["technicals/volume-flow-indicator-vfi"] = lambda do |d|
@@ -167,7 +179,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/williams-r"] = lambda do |d|
-    d.given(d.plot(["Price, with the highest and lowest of the window", "Price, and its range"],[-0.6, 19.6],[48.8, 57.2],[[:level,56,:a,nil],[:level,50,:o,nil],[:line,[[0,53],[1,53.76],[2,55.03],[3,55.45],[4,56],[5,54.42],[6,53.76],[7,53.31],[8,52.41],[9,51.6],[10,51.6],[11,51.05],[12,50],[13,50.72],[14,51.13],[15,52],[16,52.18],[17,51.79],[18,51.24],[19,51]],:m],[:dot,19,51,:v]],:ticks=>[[0,["Start", "Start"]],[10,["10", "10"]],[19,["Day 20", "20"]]]), [["Price", "Price"], :m, :line], [["Highest high: 56", "Highest: 56"], :a, :dash], [["Lowest low: 50", "Lowest: 50"], :o, :dash], [["Close: 51", "Close: 51"],:v,:dot])
+    price = [53.45, 53.02, 52.52, 53.38, 54.81, 53.22, 50.57, 48.82, 47.39, 46.73, 46.53, 48.31, 48.38, 48.08, 49.74, 51.32, 52.86, 53, 53.76, 55.03, 55.45, 56, 54.42, 53.76, 53.31, 52.41, 51.6, 51.6, 51.05, 50, 50.72, 51.13, 52, 52.18, 51.79, 51.24, 51]
+    d.under_price(0, price, [[[-50.38, -72.53, -89.3, -66.72, -33.01, -79.44, -100, -100, -100, -100, -100, -81.04, -79.83, -82.54, -62.73, -44.44, -26.54, -23.36, -12.65, 0, 0, 0, -16.68, -23.64, -28.39, -37.89, -46.44, -46.44, -52.24, -63.33, -66.67, -61.5, -50.51, -61.03, -70.17, -79.33, -83.33], :e]], [-100, 0], [-20, -80],
+                  [["Highest high of 20 days: 56", "Highest of 20 days: 56"], :a, :dash], [["Lowest low of 20 days: 50", "Lowest of 20 days: 50"], :o, :dash], [["Close: 51", "Close: 51"], :v, :dot], [["Shaded: overbought above -20, oversold below -80", "Shaded: overbought above -20, oversold below -80"], :m, :bar], :name => ["Williams %R", "Williams %R"], :top => [[:line, [[17, 56], [36, 56]], :a, true], [:line, [[17, 50], [36, 50]], :o, true], [:dot, 36, 51, :v]], :zones => true, :last => "-83")
   end
 
   DRAWINGS["technicals/acceleration-bands"] = lambda do |d|
@@ -251,7 +265,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/relative-volatility-index-rvi"] = lambda do |d|
-    d.given(d.signed(["Volatility on days up and on days down", "Volatility, up and down"],[1.2, 1.4, -1.6, 1.8, 1.5, -1.3, 1.1, 1.6, -1.8, 1.9],[:a,:a,:o,:a,:a,:o,:a,:a,:o,:a],:show=>false), [["Average of the days up: 1.05", "Days up: 1.05"],:a], [["Average of the days down: 0.47", "Days down: 0.47"],:o])
+    price = [62.53, 63.47, 64.28, 65.4, 64.43, 62.85, 61.61, 60.72, 59.61, 60.93, 61.62, 62.09, 63.81, 64.83, 65.75, 67.55, 68.45, 69.72, 70.73, 71.55, 72.89, 71.88, 70.99, 72.41, 74.13, 74.68, 75.74, 75.12, 74.11, 73.1, 72.11, 72.78, 73.69, 72.5, 74.16, 75.64, 74.53, 75.19, 76.43, 74.89, 75.89]
+    d.under_price(0, price, [[[14.76, 17.19, 27.54, 38.85, 38.83, 36.61, 34.99, 35.57, 34.13, 45.57, 46.37, 44.6, 46.66, 46.08, 55.4, 67.66, 80.55, 88.89, 100, 100, 100, 91.39, 83.95, 84.45, 85.24, 84.36, 84.42, 75.7, 63.21, 53.78, 44.15, 53, 60.98, 49.81, 49.39, 50.95, 41.04, 48.89, 60.44, 59.88, 69.08], :e]], [0, 100], [50],
+                  [["Average volatility, days up: 1.05", "Volatility, days up: 1.05"], :a, :line], [["Average volatility, days down: 0.47", "Volatility, days down: 0.47"], :o, :line], :name => ["Relative volatility index", "Relative volatility index"], :top => d.last_moves(0, price, 10), :last => "69.1")
   end
 
   DRAWINGS["technicals/safezone-stop"] = lambda do |d|
@@ -271,7 +287,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/stochastic-oscillator"] = lambda do |d|
-    d.given(d.plot(["Price, with the highest and lowest of the window", "Price, and its range"],[-0.6, 19.6],[52.8, 62.2],[[:level,61,:v,nil],[:level,54,:o,nil],[:line,[[0,57],[1,57.57],[2,59.54],[3,59.08],[4,61],[5,59.78],[6,59.99],[7,59.47],[8,57.86],[9,57],[10,56.2],[11,55.28],[12,54.87],[13,54],[14,54.75],[15,56.22],[16,57],[17,56.2],[18,56.16],[19,56]],:m],[:gap,19,54,56,:a,nil],[:dot,19,56,:a]],:ticks=>[[0,["Start", "Start"]],[10,["10", "10"]],[19,["Day 20", "20"]]]), [["Price", "Price"], :m, :line], [["Highest high: 61", "Highest: 61"],:v,:dash], [["Lowest low: 54", "Lowest: 54"],:o,:dash], [["Close: 56", "Close: 56"],:a,:dot])
+    price = [57.45, 57.02, 56.52, 57.38, 58.81, 57.22, 54.57, 52.82, 51.39, 50.73, 50.53, 52.31, 52.38, 52.08, 53.74, 55.32, 56.86, 57, 57.57, 59.54, 59.08, 61, 59.78, 59.99, 59.47, 57.86, 57, 56.2, 55.28, 54.87, 54, 54.75, 56.22, 57, 56.2, 56.16, 56]
+    d.under_price(0, price, [[[49.62, 27.47, 10.7, 33.28, 66.99, 20.56, 0, 0, 0, 0, 0, 18.96, 20.17, 17.46, 37.27, 55.56, 73.46, 76.64, 85.05, 100, 94.9, 100, 88.35, 90.36, 85.39, 70.02, 61.81, 54.17, 45.39, 41.48, 21.52, 29.93, 46.41, 44.9, 31.43, 30.86, 28.57], :e]], [0, 100], [80, 20],
+                  [["Highest high of 20 days: 61", "Highest of 20 days: 61"], :v, :dash], [["Lowest low of 20 days: 54", "Lowest of 20 days: 54"], :o, :dash], [["Close: 56", "Close: 56"], :a, :dot], [["Shaded: overbought above 80, oversold below 20", "Shaded: overbought above 80, oversold below 20"], :m, :bar], :name => ["Stochastic oscillator", "Stochastic oscillator"], :top => [[:line, [[17, 61], [36, 61]], :v, true], [:line, [[17, 54], [36, 54]], :o, true], [:dot, 36, 56, :a]], :zones => true, :last => "28.6")
   end
 
   DRAWINGS["technicals/supertrend"] = lambda do |d|
@@ -415,7 +433,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/psychological-line-psl"] = lambda do |d|
-    d.given(d.rows(12,[["Eight days up and four days down", "8 up, 4 down"],:n,[[1,:a,nil,["+", "+"]],[1,:a,nil,["+", "+"]],[1,:n,nil,["-", "-"]],[1,:a,nil,["+", "+"]],[1,:a,nil,["+", "+"]],[1,:a,nil,["+", "+"]],[1,:n,nil,["-", "-"]],[1,:n,nil,["-", "-"]],[1,:a,nil,["+", "+"]],[1,:a,nil,["+", "+"]],[1,:n,nil,["-", "-"]],[1,:a,nil,["+", "+"]]]]), [["Days up: 8", "Days up: 8"],:a], [["All days: 12", "All days: 12"],:o])
+    price = [76.94, 75.74, 74.28, 72.72, 71.02, 70.41, 68.97, 68.38, 66.71, 65.99, 64.4, 63.57, 61.81, 60.68, 59.83, 59.04, 60.29, 61.15, 62.5, 63.12, 62.37, 60.75, 59.51, 58.74, 59.35, 59.94, 60.69, 61.63, 62.94, 64.51, 66, 65.12, 65.73, 66.77, 67.78, 66.58, 65.66, 66.94, 67.5, 66.78, 68.25]
+    d.under_price(0, price, [[[33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 25, 16.67, 8.33, 0, 0, 0, 0, 0, 0, 8.33, 16.67, 25, 33.33, 33.33, 33.33, 33.33, 33.33, 41.67, 50, 58.33, 66.67, 66.67, 66.67, 66.67, 58.33, 66.67, 75, 83.33, 83.33, 75, 75, 75, 66.67, 66.67], :e]], [0, 100], [75, 25],
+                  [["Days up of the last 12: 8", "Days up of the last 12: 8"], :a, :line], [["Days counted: 12, the falls in grey", "Days counted: 12, falls in grey"], :o], [["Shaded: overbought above 75, oversold below 25", "Shaded: overbought above 75, oversold below 25"], :m, :bar], :name => ["Psychological line", "Psychological line"], :top => d.last_moves(0, price, 12, :a, :m), :zones => true, :last => "66.7")
   end
 
   DRAWINGS["technicals/qstick"] = lambda do |d|

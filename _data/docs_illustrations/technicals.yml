@@ -458,7 +458,6 @@ money-flow-index:
     down to 900. The index turns that into a number from 0 to 100, like the relative strength index does
     with prices alone. Above 80 a stock is often called overbought:
   draw: true
-  alt: Eight days of money flow, above the line on days up and below on days down.
   chart: >-
     The Money Flow Index of the Nasdaq Composite went from 12.7 in March 2025 to 92.8 in September 2025
     and ended 2025 at 42.3:
@@ -467,6 +466,9 @@ money-flow-index:
     Positive Money Flow: a
     Negative Money Flow: o
   formula: 0
+  title: "Twice as much money on days up as on days down: a money flow index of 66.7"
+  alt: "A price with the money flow index below it, which moves between shaded zones above 80 and below 20 and ends at 66.7."
+
 williams-r:
   title: "Williams %R of -83: the close of 51 is near the lowest low of 50"
   lead: >-
@@ -474,7 +476,6 @@ williams-r:
     how far the close lies below the high, as a share of the range. At 0 it is at the high and at -100
     at the low. Below -80 it is often called oversold:
   draw: true
-  alt: A price over 20 days between a high of 56 and a low of 50, which closes at 51.
   numbers: "\\frac{[a:56] - [v:51]}{[a:56] - [o:50]} \\cdot -100 = -83.3"
   chart: >-
     Williams %R of EUR/USD reached -0.3 in August 2024, near the top of its range, and -99.9 in January
@@ -488,13 +489,14 @@ williams-r:
     Close: v
     Lowest Low: o
   formula: 0
+  alt: "A price that closes at 51, near the lowest low of 50, with Williams %R below it at -83, in the shaded zone below -80."
+
 aroon-indicator:
   lead: >-
     Take a price over the last ten days. Its high was three days ago and its low seven days ago. The indicator
     does not look at how high the price is, only at how long ago the high was. A recent high means a strong
     trend up. The same is done for the low:
   draw: true
-  alt: A price over ten days, with the high three days ago.
   formula: 0
   numbers: "\\frac{[a:10] - [o:3]}{[a:10]} \\cdot 100 = 70"
   chart: 'Aroon Up and Aroon Down of Gold were both at 0 in January 2021 and both at 100 at the end of
@@ -502,14 +504,12 @@ aroon-indicator:
   color:
     "n": a
     Periods Since High: o
+  title: "The high was only 3 days ago: Aroon up stands at 70, above Aroon down"
+  alt: "A price with its high three days ago, and below it the lines Aroon up, at 70, and Aroon down, at 30."
+
 commodity-channel-index:
   title: "The price stands 3 above its average: a channel index of 125"
-  lead: >-
-    Take the typical price of ten days, which is the average of the high, the low and the close. Today
-    it stands well above its average. That distance is measured in the usual distance, the violet lines.
-    The constant brings most values between -100 and 100:
   draw: true
-  alt: Ten typical prices, each joined to their average, with the last one 3 above it.
   chart: >-
     The CCI of crude oil peaked at 288 in March 2022 and fell to -264 in March 2023, and it ended 2025
     at 38.2:
@@ -520,6 +520,9 @@ commodity-channel-index:
     Constant: g
     Mean Deviation: v
   formula: 0
+  lead: "Take the typical price of ten days, which is the average of the high, the low and the close. Today it stands 3 above its average. That distance is measured in the usual distance, the average length of the ten violet lines. The constant brings most values between -100 and 100:"
+  alt: "Typical prices with the commodity channel index below them, which mostly stays between -100 and 100 and ends above it at 125."
+
 relative-vigor-index:
   title: "Closes sit above the opens by 0.7 of a 2-point daily range: 0.35"
   lead: >-
@@ -575,7 +578,6 @@ ultimate-oscillator:
     window alone gives many false signals. The oscillator combines all three, and the shortest counts
     four times as much as the longest:
   draw: true
-  alt: 'Three columns with the buying pressure over 7, 14 and 28 days: 0.6, 0.5 and 0.4.'
   chart: >-
     The Ultimate Oscillator of the DAX bottomed at 23.3 in June 2022 and peaked at 82.2 in December 2024:
   numbers: "\\frac{100 \\cdot (4 \\cdot [a:0.6] + 2 \\cdot [o:0.5] + [v:0.4])}{7} = 54.3"
@@ -584,6 +586,8 @@ ultimate-oscillator:
     "\\text{Average}_{2}": o
     "\\text{Average}_{3}": v
   formula: 2
+  alt: "A price with the ultimate oscillator below it, between shaded zones above 70 and below 30, which ends at 54.3."
+
 detrended-price-oscillator:
   title: "The price a week ago, 55, was 0.8 below the average of today"
   lead: >-
@@ -635,13 +639,15 @@ chande-momentum-oscillator-cmo:
     the balance against all movement, so it runs from -100, when every day fell, to 100, when every day
     rose:
   draw: true
-  alt: Eight daily changes, 6 up and 4 down in total.
   chart: 'The Chande Momentum Oscillator of silver fell to -94.0 in May 2022 and rose to 91.4 in May 2024:'
   numbers: "\\frac{100 \\cdot ([a:6] - [o:4])}{[a:6] + [o:4]} = 20"
   color:
     "\\text{Sum}(\\text{Upward Change}, n)": a
     "\\text{Sum}(\\text{Downward Change}, n)": o
   formula: 0
+  alt: "A price with its CMO below it, which moves between shaded zones above 50 and below -50 and ends at 20."
+  title: "The oscillator ends at 20: the rises of the last 8 days outweigh the falls"
+
 ichimoku-cloud:
   title: "The price ends above the cloud, a sign of a rising trend"
   lead: >-
@@ -670,7 +676,6 @@ stochastic-oscillator:
     lies above the low, as a share of the range. In a strong market prices tend to close near the top.
     Below 20 the stock is often called oversold:
   draw: true
-  alt: A price over 20 days between 54 and 61, which closes at 56.
   formula: 0
   numbers: "\\frac{100 \\cdot ([a:56] - [o:54])}{[v:61] - [o:54]} = 28.6"
   chart: >-
@@ -684,6 +689,8 @@ stochastic-oscillator:
     Lowest Low: o
     Close: a
     Highest High: v
+  alt: "A price that closes at 56 between a low of 54 and a high of 61, with the stochastic oscillator below it at 28.6."
+
 stochastic-rsi:
   title: "RSI of 55 lies halfway between its lowest and highest of 21 days"
   lead: >-
@@ -691,7 +698,6 @@ stochastic-rsi:
     100. This indicator places it within its own recent range, so it does reach the ends and gives signals
     sooner. Halfway the range it is 50:
   draw: true
-  alt: The RSI over 21 days between 40 and 70, which now stands at 55.
   chart: >-
     The Stochastic RSI of GBP/USD reached 0 in January 2021 and 100 in December 2025, and %K ended 2025
     at 0.0:
@@ -701,6 +707,8 @@ stochastic-rsi:
     Highest RSI: v
     RSI: a
   formula: 1
+  alt: "The RSI of a stock, which stands at 55 between 40 and 70, with the stochastic RSI below it at 50."
+
 moving-average-convergence-divergence-macd:
   title: "MACD is 0.83 above its signal line: momentum is up"
   lead: >-
@@ -739,13 +747,14 @@ relative-strength-index-rsi:
     as large. The index turns that ratio into a number between 0 and 100. Above 70 a stock is often called overbought
     and below 30 oversold:
   draw: true
-  alt: Eight daily changes, in which the rises add up to 1.75 times the falls.
   numbers: 100 - \frac{100}{1 + [a:1.75]} = 63.6
   chart: >-
     The RSI of Bitcoin peaked at 89.3 in January 2021 and fell to 19.0 in August 2023, its lowest point of the period:
   color:
     RS: a
   formula: -1
+  alt: "A price with its RSI below it, which moves between shaded zones above 70 and below 30 and ends at 63.6."
+
 connorsrsi:
   title: "Three momentum scores of 70, 55 and 40 average 55"
   lead: >-
@@ -762,21 +771,19 @@ connorsrsi:
     "\\text{Percent Rank}(\\text{Return}, r)": v
   formula: -1
 laguerre-rsi:
-  title: "Rises of 7 against a fall of 1 give a Laguerre RSI of 87.5"
-  lead: >-
-    Take a price that runs through four filters, each slower than the one before, and stands at 110, 107, 108 and
-    104 in them. In a rise the fast ones stand above the slow ones. A faster filter above a slower one counts as
-    strength, the other way round as weakness. With 7 against 1 the price is strong:
   draw: true
-  alt: Three bars for the distances between the four filters, 3 up, 1 down and 4 up.
   chart: >-
     The Laguerre RSI of Bitcoin fell to 0 in January 2021 and reached 100 in November 2025, and it ended 2025 at
     36.1:
-  numbers: "\\frac{100 \\cdot [a:7]}{[a:7] + [o:1]} = 87.5"
   color:
     CU: a
     CD: o
   formula: 6
+  title: "Rises of 1.9 against a fall of 0.9 give a Laguerre RSI of 67.9"
+  lead: "Take a price that runs through four filters, each slower than the one before, and stands at 90.4, 88.6, 88.5 and 89.4 in them. In a rise the fast ones stand above the slow ones. A faster filter above a slower one counts as strength, the other way round as weakness. With 1.9 against 0.9 there is more strength:"
+  alt: "A price with its Laguerre RSI below it, which jumps between shaded zones above 80 and below 20 and ends at 67.9."
+  numbers: "\\frac{100 \\cdot [a:1.9]}{[a:1.9] + [o:0.9]} = 67.9"
+
 dynamic-momentum-index:
   title: "Over the last five days: rises of 6 against falls of 3, an index of 66.7"
   lead: >-
@@ -784,27 +791,26 @@ dynamic-momentum-index:
     looks back 14 days. This one shortens its window when the price moves more, here to five days, so it reacts
     faster when it matters:
   draw: true
-  alt: Daily changes of which only the last five count, 6 up and 3 down.
   chart: 'The Dynamic Momentum Index of Bitcoin hit 100 in April 2025 and 0 in June 2022, and it ended 2025 at 54.3:'
   numbers: "\\frac{100 \\cdot [a:6]}{[a:6] + [o:3]} = 66.7"
   color:
     "\\text{Sum}(\\text{Gain}, P)": a
     "\\text{Sum}(\\text{Loss}, P)": o
   formula: 4
+  alt: "A price that starts to swing more, with the dynamic momentum index below it. It moves faster towards the end and closes at 66.7."
+
 intraday-momentum-index:
   title: "From open to close: gains of 4 against losses of 6, an index of 40"
-  lead: >-
-    Take six days, each with its change from the open to the close, blue when the price rose during the day and
-    orange when it fell. The index gives the part of the rises in all movement within the day. What happens overnight
-    does not count:
   draw: true
-  alt: Changes within six days, three up that add up to 4 and three down that add up to 6.
   numbers: "\\frac{100 \\cdot [a:4]}{[a:4] + [o:6]} = 40"
   chart: 'The Intraday Momentum Index of Bitcoin reached 99.5 in January 2023 and fell to 6.7 in August 2023:'
   color:
     "\\text{Sum}(\\text{Intraday Gain}, n)": a
     "\\text{Sum}(\\text{Intraday Loss}, n)": o
   formula: 2
+  lead: "Take six days, each with its change from the open to the close, blue when the price rose during the day and orange when it fell. The index gives the part of the rises in all movement within the day. What happens overnight does not count:"
+  alt: "Daily candles with the intraday momentum index below them, which moves between shaded zones above 70 and below 30 and ends at 40."
+
 relative-momentum-index:
   title: "Changes over 5 days: rises are 1.5 times the falls, an index of 60"
   lead: >-
@@ -812,12 +818,13 @@ relative-momentum-index:
     at changes from one day to the next. Five days give a smoother picture. The average rise is 1.5 times the average
     fall, which on a scale of 0 to 100 is:
   draw: true
-  alt: Price changes over five days as bars, with an average rise 1.5 times the average fall.
   chart: 'The Relative Momentum Index of Bitcoin reached 98.9 in January 2021 and fell to 5.6 in May 2022:'
   numbers: 100 - \frac{100}{1 + [a:1.5]} = 60
   color:
     Momentum RS: a
   formula: 2
+  alt: "A price with the relative momentum index below it, which moves between shaded zones above 70 and below 30 and ends at 60."
+
 balance-of-power-bop:
   title: "Buyers won the day: 0.33 on a scale from -1 (sellers) to 1 (buyers)"
   lead: >-
@@ -1435,7 +1442,6 @@ relative-volatility-index-rvi:
     up that day and for the falls when it went down. The index looks like the relative strength index,
     but uses volatility instead of the price change. Above 50 the volatility sits in the rises:
   draw: true
-  alt: The standard deviation of ten days, above the line on days up and below on days down.
   formula: 4
   chart: >-
     The Relative Volatility Index of JPMorgan Chase ranged from 26.10 in March 2025 to 80.86 in September
@@ -1444,6 +1450,9 @@ relative-volatility-index-rvi:
   color:
     "\\text{Wilder MA}(\\text{Up}, n)": a
     "\\text{Wilder MA}(\\text{Down}, n)": o
+  title: "At 69.1, most of the volatility of the last ten days was on days up"
+  alt: "A price with the relative volatility index below it, which moves around 50 and ends at 69.1."
+
 acceleration-bands:
   title: "Bands that widen as daily ranges widen, here to 8% from the price"
   lead: >-
@@ -2588,13 +2597,15 @@ psychological-line-psl:
     matter. Above 75 almost every day was a rise, which people rarely keep believing in for long, and
     below 25 the mood is as gloomy as it gets:
   draw: true
-  alt: Twelve days, of which eight closed higher.
   formula: 2
   numbers: "\\frac{100 \\cdot [a:8]}{[o:12]} = 66.7"
   chart: 'The Psychological Line of Apple peaked at 91.7 in July 2024 and bottomed at 16.7 in March 2025:'
   color:
     "\\text{Sum}(\\text{Up}, n)": a
     "n": o
+  title: "Eight of the last twelve days went up, which puts the line at 66.7"
+  alt: "A price with the psychological line below it, which moves between shaded zones above 75 and below 25 and ends at 66.7."
+
 volatility-based-momentum-vbm:
   title: "A rise of 10 in ten days is 4 times a usual daily range"
   lead: >-
