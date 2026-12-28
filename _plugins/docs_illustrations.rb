@@ -50,6 +50,7 @@ module DocsIllustrations
 
     def text(x, y, value, cls: "t", anchor: "start", bold: false, size: @size)
       return if value.to_s.empty?
+      cls = "t" if cls.to_s.empty? # without a style a label is black, which can't be read on the dark theme
       out << %(<text x="#{x.round(1)}" y="#{y.round(1)}" class="#{cls}" text-anchor="#{anchor}" font-size="#{size}" font-weight="#{bold ? 600 : 400}">#{CGI.escapeHTML(value.to_s)}</text>)
     end
 
