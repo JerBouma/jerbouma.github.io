@@ -198,5 +198,35 @@ module DocsIllustrations
       items = joins.map { |x1, y1, x2, y2, y| [:line, [[x1, y1], [x1, y], [x2, y], [x2, y2]], :m] }
       given(plot(["Distance", "Distance"], [0.4, 4.6], [0, 1.2], items + texts.map { |x, y, l, tone, at| [:text, x, y, l, tone, at || :mid] }, ticks: ticks), *notes)
     end
+
+    # an indicator under the price, the way a trading screen shows it: the days, the price, the lines below it with
+    # their tones, the levels that matter and the shaded zones beyond them
+    def under_price(from, price, lines, range, levels, *notes, name:, top: [], more: [], zones: false, zero: false, last: nil, dashed: true, priced: "Price")
+      xs = [from - 0.6, from + price.size - 0.4]
+      days = ->(list) { list.each_with_index.filter_map { |v, i| [from + i, v] if v } }
+      shown = price.compact + top.select { |q| q[0] == :line }.flat_map { |q| q[1].map(&:last) }
+      least, most = shown.minmax
+      tall = most - least
+      up = panel(0) do
+        plot(nil, xs, [least - tall * 0.08, most + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top + [[:text, from, most + tall * 0.14, [priced, priced], :m, :start]], :high => s(116, 100), :right => 34)
+      end
+      items = zones ? [[:fill, [[xs[0], levels.max], [xs[1], levels.max], [xs[1], range[1]], [xs[0], range[1]]], :n], [:fill, [[xs[0], levels.min], [xs[1], levels.min], [xs[1], range[0]], [xs[0], range[0]]], :n]] : []
+      items += levels.flat_map { |v| [[:level, v, :m, nil], [:text, xs[1] + (xs[1] - xs[0]) * 0.02, v - (range[1] - range[0]) * 0.035, num(v), :m, :start]] }
+      items += more + lines.map { |list, tone| [:line, days.(list), tone] }
+      items << [:dot, from + price.size - 1, lines[0][0].last, lines[0][1]] if last
+      name = name.map { |l| "#{l}: #{last}" } if last
+      items << [:text, from, range[1] + (range[1] - range[0]) * 0.08, name, lines[0] ? lines[0][1] : :m, :start]
+      far = from + price.size - 1
+      down = panel(up + 10) do
+        plot(nil, xs, [range[0], range[1] + (range[1] - range[0]) * 0.2], items, :zero => zero, :high => s(150, 132), :right => 34, :ticks => [[from, ["Start", "Start"]], [(from + far) / 2, ["#{price.size / 2}", "#{price.size / 2}"]], [far, ["Day #{price.size}", price.size.to_s]]])
+      end
+      given(down, *notes)
+    end
+
+    # the moves of the last days in the price line: rises in one tone and falls in another
+    def last_moves(from, price, days, rise = :a, fall = :o)
+      far = price.size - 1
+      ((far - days + 1)..far).map { |i| [:line, [[from + i - 1, price[i - 1]], [from + i, price[i]]], price[i] >= price[i - 1] ? rise : fall] }
+    end
   end
 end
