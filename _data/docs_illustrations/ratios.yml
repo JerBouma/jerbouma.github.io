@@ -1334,9 +1334,9 @@ operating-profitability:
     Book Equity: e
 ball-operating-profitability:
   lead: >-
-    Take the same kind of company, with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and
-    administrative expenses. Its research and development is seen as an investment and is not taken off, and neither
-    is its interest. What is left is 35, and with 100 of total assets that is 35%:
+    Take a company with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and administrative expenses.
+    Its research and development is seen as an investment and is not taken off, and neither is its interest. What
+    is left is 35, and with 100 of total assets that is 35%:
   draw: true
   alt: Steps from a revenue of 100, down 40 and 25, to 35, next to assets of 100.
   numbers: "\\frac{[a:100] - [o:40] - [v:25]}{[e:100]} = 35\\%"

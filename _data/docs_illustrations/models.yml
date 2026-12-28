@@ -52,9 +52,9 @@ gordon-growth-model-ggm:
     it reacts to the two rates:
 extended-dupont-analysis:
   lead: >-
-    Take the same company, with 40 of equity, 80 of assets and 100 of revenue. The net margin is now split into
-    three factors: 30% of the revenue is operating income, 80% of that is left after interest and 75% of the rest
-    after tax. That is 18 again, a return on equity of 45%:
+    Take a company with 40 of equity, 80 of assets and 100 of revenue. The net margin is split into three factors:
+    30% of the revenue is operating income, 80% of that is left after interest and 75% of the rest after tax. That
+    is 18 again, a return on equity of 45%:
   draw: true
   alt: >-
     Columns for equity of 40, assets of 80, revenue of 100, operating income of 30, 24 after interest and 18 after
@@ -141,8 +141,8 @@ free-cash-flow-to-equity-valuation:
     Weighted Average Shares Diluted: o
 total-payout-model:
   lead: >-
-    Take the same share, with a dividend of 4, a growth of 4% a year and a required return of 10%. The company also
-    buys back shares worth 2 per share in a year, which reach the shareholders too, so 6 in total counts:
+    Take a share with a dividend of 4, a growth of 4% a year and a required return of 10%. The company also buys
+    back shares worth 2 per share in a year, which reach the shareholders too, so 6 in total counts:
   draw: true
   alt: A required return of 10% above a growth of 4%, which leaves 6%, and a payout of 6 per share.
   chart: >-
@@ -190,9 +190,9 @@ altman-z-score:
   formula: 5
 altman-z-score-private-firms:
   lead: >-
-    Take the same company, but now not on the stock exchange, so there is no market value. This version uses the
-    book value of the equity, which is 0.9 times the liabilities here, with other weights and other limits. The
-    score of 2.75 falls just below the safe zone:
+    Take a company that is not on the stock exchange, so there is no market value. This version uses the book value
+    of the equity, which is 0.9 times the liabilities here, with other weights and other limits. The score of 2.75
+    falls just below the safe zone:
   draw: true
   alt: Steps of 0.22, 0.34, 0.62, 0.38 and 1.20 that add up to a score of 2.75.
   numbers: >-
@@ -208,9 +208,9 @@ altman-z-score-private-firms:
   formula: 5
 altman-z-score-non-manufacturers:
   lead: >-
-    Take the same company again, now as a shop or a service company. How much such companies sell for each euro
-    of assets differs so much that sales are left out. The other four ratios get larger weights, which gives a higher
-    score, so this version also has limits of its own:
+    Take a shop or a service company. How much such companies sell for each euro of assets differs so much that
+    sales are left out. The other four ratios get larger weights, which gives a higher score, so this version also
+    has limits of its own:
   draw: true
   alt: Steps of 1.97, 1.30, 1.34 and 0.95 that add up to a score of 5.56, without a step for sales.
   numbers: 6.56 \cdot [a:0.3] + 3.26 \cdot [o:0.4] + 6.72 \cdot [v:0.2] + 1.05 \cdot [g:0.9] = 5.56
@@ -223,9 +223,9 @@ altman-z-score-non-manufacturers:
   formula: 4
 altman-emerging-market-score:
   lead: >-
-    Take the same company in an emerging market. The weights are those for companies outside manufacturing, but
-    every score starts at 3.25. That puts it on the scale of bond ratings, where a company with a score of zero
-    would have a D:
+    Take a company in an emerging market. The weights are those for companies outside manufacturing, but every score
+    starts at 3.25. That puts it on the scale of bond ratings, where a company with a score of zero would have a
+    D:
   draw: true
   alt: Steps of 3.25 for the constant and 1.97, 1.30, 1.34 and 0.95 for the ratios, together 8.81.
   formula: 4
@@ -304,8 +304,8 @@ beneish-m-score:
     LVGI: a
 five-variable-beneish-m-score:
   lead: >-
-    Take the same company, whose indices are all 1, meaning no change from the year before. The short version keeps
-    five of the eight indices, with weights and a constant of its own:
+    Take a company whose indices are all 1, meaning no change from the year before. The short version keeps five
+    of the eight indices, with weights and a constant of its own:
   draw: true
   alt: Bars for the constant of -6.065, what each of the five indices adds, and the score of -2.92.
   formula: 9
@@ -606,9 +606,9 @@ merton-distance-to-default:
     T: "y"
 iterative-distance-to-default:
   lead: >-
-    Take the same company, with assets worth 100 and a debt of 80 that is due in a year. This version finds the
-    value, the growth and the volatility of the assets by going back and forth between them and the share price
-    until they agree. With a growth of 8% the distance, counted in volatilities, is:
+    Take a company with assets worth 100 and a debt of 80 that is due in a year. This version finds the value, the
+    growth and the volatility of the assets by going back and forth between them and the share price until they
+    agree. With a growth of 8% the distance, counted in volatilities, is:
   draw: true
   alt: A curve for the value of the assets in a year. The part below the debt of 80 is shaded.
   formula: 5
@@ -624,9 +624,9 @@ iterative-distance-to-default:
     T: "y"
 naive-distance-to-default:
   lead: >-
-    Take the same company, whose shares are worth 20 and whose debt is 80. The Merton model has to work out the
-    value of the assets from the share price, step by step. The naive model takes the sum. That is much simpler,
-    and it predicts defaults about as well:
+    Take a company whose shares are worth 20 and whose debt is 80. The Merton model has to work out the value of
+    the assets from the share price, step by step. The naive model takes the sum. That is much simpler, and it predicts
+    defaults about as well:
   draw: true
   alt: A curve for the value of the assets in a year, around 100 today. The part below the debt of 80 is shaded.
   formula: 0
@@ -1405,9 +1405,9 @@ unlevered-beta:
     Debt to Equity: o
 harris-pringle-unlevered-beta:
   lead: >-
-    Take the same company, with a levered beta of 1.5, debt with a beta of 0.3 and a debt to equity ratio of 1.
-    Harris and Pringle keep the debt at a fixed share of the value and leave out the tax rate, so the risk of 1.8
-    is spread over 1 of equity and 1 of debt, which gives 0.9:
+    Take a company with a levered beta of 1.5, debt with a beta of 0.3 and a debt to equity ratio of 1. Harris and
+    Pringle keep the debt at a fixed share of the value and leave out the tax rate, so the risk of 1.8 is spread
+    over 1 of equity and 1 of debt, which gives 0.9:
   draw: true
   alt: 'The risk of the shares and the debt, 1.8, above the financing it is spread over: 1 of equity and 1 of debt.'
   formula: 1
@@ -1419,9 +1419,9 @@ harris-pringle-unlevered-beta:
     Debt to Equity: o
 miles-ezzell-unlevered-beta:
   lead: >-
-    Take the same company, with a levered beta of 1.5, a debt to equity ratio of 1 and debt with a beta of 0.3.
-    Miles and Ezzell rebalance the debt each year. With a tax rate of 25% and a cost of debt of 5%, that gives a
-    tax factor of 0.988, so the unlevered beta is about 0.90:
+    Take a company with a levered beta of 1.5, a debt to equity ratio of 1 and debt with a beta of 0.3. Miles and
+    Ezzell rebalance the debt each year. With a tax rate of 25% and a cost of debt of 5%, that gives a tax factor
+    of 0.988, so the unlevered beta is about 0.90:
   draw: true
   alt: >-
     The risk of the shares and the debt, 1.80, above the financing it is spread over: 1 of equity and 0.988 of debt.

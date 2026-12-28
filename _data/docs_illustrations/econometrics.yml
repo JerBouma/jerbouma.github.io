@@ -68,15 +68,15 @@ wright-rank-test:
     "\\phi(q)": v
 wright-rank-score-test:
   lead: >-
-    Take ten daily returns, one of which is a fall of 20%. Each rank becomes the value that a normal distribution
-    has at that position, so the fall scores -1.34. The test then compares the variance of these scores
-    over two days with that over one day:
+    Take ten daily returns, one of which is a fall of 20%. The test ranks the days, and each rank becomes the value
+    that a normal distribution has at that position, so the fall scores -1.34. The test then compares the variance
+    of these scores over two days with that over one day:
   draw: true
-  alt: Ten dots that turn the rank of each day into a normal score, along an S-shaped curve.
+  alt: Ten columns with the score of each day, from -1.34 for the worst day to 1.34 for the best.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the energy and financial funds both sit at 1.02 and the technology fund at 0.97,
-    the lowest of the three, so its moves are the most likely to reverse:
+    Over 2021 to 2025 the energy and financial funds both sit at 1.02 and the technology fund at 0.97, the lowest
+    of the three, so its moves are the most likely to reverse:
   numbers: "\\frac{\\frac{[a:0.72]}{[o:0.69]} - 1}{\\sqrt{[v:0.1]}} = 0.14"
   color:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}": a
@@ -84,15 +84,15 @@ wright-rank-score-test:
     "\\phi(q)": v
 wright-sign-test:
   lead: >-
-    Take ten daily returns and keep only whether each lies above or below the median of 0.45%. A fall
-    of 20% then counts as much as a fall of 0.2%. The test compares the variance of these signs over two
-    days with that over one day:
+    Take ten daily returns and keep only whether each lies above or below the median of 0.45%. A fall of 20% then
+    counts as much as a fall of 0.2%. The test compares the variance of these signs over two days with that over
+    one day:
   draw: true
   alt: Ten columns of +1 or -1, for the days above and below the median return.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the sign-based ratio is highest for the energy fund at 1.05 and lowest for technology
-    at 0.99, all close to 1:
+    Over 2021 to 2025 the sign-based ratio is highest for the energy fund at 1.05 and lowest for technology at 0.99,
+    all close to 1:
   numbers: "\\frac{\\frac{[a:1.11]}{[o:1.11]} - 1}{\\sqrt{[v:0.1]}} = 0"
   color:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} s_{t-j}^{2}}{m}": a
@@ -549,38 +549,40 @@ ordinary-least-squares-ols:
     "y": o
 huber-m-estimator:
   lead: >-
-    Take nine days of returns of a fund and the market. On one day the fund fell 3% while the market rose.
-    An ordinary line is pulled down by that day. The Huber estimator gives days far from the line a lower
-    weight, here 0.17, so its slope is 0.45 instead of 0.14:
+    Take nine days of returns of a fund and the market. On one day the fund fell 3% while the market rose. An ordinary
+    line is pulled down by that day. The Huber estimator gives days far from the line a lower weight, here 0.17,
+    so its slope is 0.45 instead of 0.14:
   draw: true
   alt: >-
-    Nine dots of a fund against the market. One lies far below, and only the dashed ordinary line bends
-    towards it.
+    Nine dots of a fund against the market. One lies far below, and only the dashed ordinary line bends towards
+    it.
   formula: 5
   chart: >-
-    In a Huber regression over 2021 to 2025, the oil fund's coefficient is 0.47 and the benchmark's 0.36,
-    so the oil fund still carries the larger weight:
+    In a Huber regression over 2021 to 2025, the oil fund's coefficient is 0.47 and the benchmark's 0.36, so the
+    oil fund still carries the larger weight:
   numbers: >-
-    \frac{[v:1] \cdot [a:(-2)] \cdot [o:(-1.3)] + \dots + [v:0.17] \cdot [a:1.8] \cdot [o:(-3)]}{[v:1]
-    \cdot [a:(-2)]^{2} + \dots + [v:0.17] \cdot [a:1.8]^{2}} = 0.45
+    \frac{[v:1] \cdot [a:(-2)] \cdot [o:(-1.3)] + \dots + [v:0.17] \cdot [a:1.8] \cdot [o:(-3)]}{[v:1] \cdot [a:(-2)]^{2}
+    + \dots + [v:0.17] \cdot [a:1.8]^{2}} = 0.45
   color:
     X: a
     "y": o
     W: v
 tukey-bisquare-m-estimator:
   lead: >-
-    Take nine days of returns of a fund and the market. On one day the fund fell 3% while the market rose.
-    The further a day lies from the line, the lower its weight, and beyond a limit it does not count at
-    all. That day gets a weight of 0, and the slope of the other eight is 0.53:
+    Take nine days of returns of a fund and the market, with one day on which the fund fell 3% while the market
+    rose. The further a day lies from the line, the lower its weight, and beyond a limit it does not count at all.
+    That day gets a weight of 0, and the slope of the other eight is 0.53:
   draw: true
-  alt: The weight of a day for each distance to the line, a hill that falls to zero at about 4.7.
+  alt: >-
+    Nine dots of a fund against the market. One lies far below and has a weight of 0, so the line follows the other
+    eight.
   formula: 5
   chart: >-
-    Under the Tukey bisquare fit over 2021 to 2025, the oil fund's coefficient is 0.47 and the benchmark's
-    0.36, almost the same as with the Huber fit:
+    Under the Tukey bisquare fit over 2021 to 2025, the oil fund's coefficient is 0.47 and the benchmark's 0.36,
+    almost the same as with the Huber fit:
   numbers: >-
-    \frac{[v:0.97] \cdot [a:(-2)] \cdot [o:(-1.3)] + \dots + [v:0] \cdot [a:1.8] \cdot [o:(-3)]}{[v:0.97]
-    \cdot [a:(-2)]^{2} + \dots + [v:0] \cdot [a:1.8]^{2}} = 0.53
+    \frac{[v:0.97] \cdot [a:(-2)] \cdot [o:(-1.3)] + \dots + [v:0] \cdot [a:1.8] \cdot [o:(-3)]}{[v:0.97] \cdot
+    [a:(-2)]^{2} + \dots + [v:0] \cdot [a:1.8]^{2}} = 0.53
   color:
     X: a
     "y": o
@@ -669,29 +671,28 @@ time-varying-beta:
     "\\epsilon_{t}": g
 binary-choice-regression:
   lead: >-
-    Take a model for whether a stock rises or falls on a day. The outcome is yes or no, so a straight
-    line would give chances below 0% and above 100%. The logit curve stays between the two. On a day on
-    which the market rises 2%:
+    Take a model for whether a stock rises or falls on a day. The outcome is yes or no, so a straight line would
+    give chances below 0% and above 100%. The logit curve stays between the two. On a day on which the market rises
+    2%:
   draw: true
   alt: An S-shaped curve of the chance of a rise for each market return, with a dot at 69%.
   formula: 2
   chart: >-
-    Over 2025 the logit coefficient on the benchmark is 164.8, far above zero, so the market return moves
-    the chance of a rise a long way:
+    Over 2025 the logit coefficient on the benchmark is 164.8, far above zero, so the market return moves the chance
+    of a rise a long way:
   numbers: "\\frac{1}{1 + \\exp\\left(-[a:2] \\cdot [o:0.4]\\right)} = 69\\%"
   color:
     x'_{t}: a
     "\\beta": o
 probit-model:
   lead: >-
-    Take a model for whether a stock rises or falls on a day. The probit turns the market return into
-    a place on the normal curve, and the area below it is the chance of a rise. On a day on which the
-    market rises 2% that place is 0.8:
+    Take a model for whether a stock rises or falls on a day. The probit uses the normal distribution instead of
+    the logit curve, so with the same coefficient the chance goes to 0% and 100% faster. On a day on which the market
+    rises 2%:
   draw: true
-  alt: A normal curve with the area below 0.8 filled, 79% of the total.
+  alt: An S-shaped curve of the chance of a rise for each market return, with a dot at 79%.
   formula: 2
-  chart: >-
-    Over 2025 the probit coefficient on the benchmark is 96.9, far above zero and in line with the logit:
+  chart: 'Over 2025 the probit coefficient on the benchmark is 96.9, far above zero and in line with the logit:'
   numbers: "\\Phi([a:2] \\cdot [o:0.4]) = 79\\%"
   color:
     x'_{t}: a
@@ -978,15 +979,16 @@ ljung-box-test:
     k: v
 box-pierce-test:
   lead: >-
-    Take 120 daily returns with correlations of 0.30, 0.10 and -0.05 with the returns of one, two and
-    three days before. The test squares them, so that signs do not cancel out, and adds them up. Almost
-    all comes from the day before. At 12.3, above the limit of 7.81, there is a pattern:
+    Take 120 daily returns, with correlations of 0.30, 0.10 and -0.05 with the returns of one, two and three days
+    before. The test squares them, so that signs do not cancel out, and adds them up, each with the same weight.
+    Almost all comes from the day before. At 12.3, above the limit of 7.81, there is a pattern:
   draw: true
-  alt: One bar for the sum of the squared correlations, almost all of it from one day back.
+  alt: >-
+    Three columns with the correlation of a return with that of one, two and three days before: 0.30, 0.10 and -0.05.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the Box-Pierce statistics for Walmart, Costco and Target are about 12, below the
-    18.3 critical value at 5%, so no autocorrelation is found:
+    Over 2021 to 2025 the Box-Pierce statistics for Walmart, Costco and Target are about 12, below the 18.3 critical
+    value at 5%, so no autocorrelation is found:
   numbers: "[a:120] \\cdot \\left([o:0.30]^{2} + [o:0.10]^{2} + [o:(-0.05)]^{2}\\right) = 12.3"
   color:
     "n": a
@@ -1443,16 +1445,16 @@ levene-test:
     "\\bar{z}": v
 brown-forsythe-test:
   lead: >-
-    Take five daily returns of a calm and of a volatile stock. The test measures how far each return lies
-    from the median of its own stock, the line in the middle. One extreme day hardly moves a median, so
-    it cannot distort the result much. Above 5.32 the two stocks do not have the same spread:
+    Take five daily returns of a calm and of a volatile stock. Like the Levene test, this one compares distances,
+    but it measures how far each return lies from the median of its own stock instead of the average. One extreme
+    day hardly moves a median, so it cannot distort the result much. Above 5.32 the two stocks do not have the same
+    spread:
   draw: true
-  alt: The distance of ten returns to the median of their stock, small for Stock A and large for Stock
-    B.
+  alt: The distance of ten returns to the median of their stock, small for Stock A and large for Stock B.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the Brown-Forsythe p-values are near zero for Microsoft against Oracle and for Oracle
-    against SAP, and 0.23 for Microsoft against SAP:
+    Over 2021 to 2025 the Brown-Forsythe p-values are near zero for Microsoft against Oracle and for Oracle against
+    SAP, and 0.23 for Microsoft against SAP:
   numbers: >-
     \frac{([a:10] - 2) \cdot \left([g:5] \cdot ([o:0.8] - [v:2])^{2} + [g:5] \cdot ([o:3.2] - [v:2])^{2}\right)}{[y:20.1]}
     = 5.7
@@ -1715,29 +1717,27 @@ spectral-entropy:
     K: o
 singular-value-decomposition-entropy:
   lead: >-
-    Take a series and look for the patterns it is built from. The first one alone explains 70% of it.
-    The more one pattern dominates, the simpler the series and the closer the result to 0. If all three
-    were equally strong it would be 1:
+    Take a series and look for the patterns it is built from. The first one alone explains 70% of it. The more one
+    pattern dominates, the simpler the series and the closer the result to 0. If all three were equally strong it
+    would be 1:
   draw: true
-  alt: 'One bar split into the strength of three patterns: 70%, 20% and 10%.'
+  alt: 'Three columns with the strength of each pattern: 70%, 20% and 10%.'
   formula: 2
-  chart: >-
-    Over 2022 to 2025 the SVD entropy of Apple and Microsoft stays at 0.99 or above, close to its maximum
-    of 1:
+  chart: 'Over 2022 to 2025 the SVD entropy of Apple and Microsoft stays at 0.99 or above, close to its maximum
+    of 1:'
   numbers: "\\frac{[a:1.16]}{\\log_{2}\\left([o:3]\\right)} = 0.73"
   color:
     H: a
     "n": o
 shannon-entropy:
   lead: >-
-    Take the direction of a share on two days in a row as a word, such as up, up. There are four words.
-    If each came up equally often, the next day would be a coin toss, and the result would be 1 for each
-    day. Here some words are more common, so the days are a little easier to predict:
+    Take the direction of a share on two days in a row as a word, such as up, up. There are four words. If each
+    came up equally often, the next day would be a coin toss, and the result would be 1 for each day. Here some
+    words are more common, so the days are a little easier to predict:
   draw: true
-  alt: 'A ring with the shares of four words: 40%, 30%, 20% and 10%.'
+  alt: 'Four columns with how often each word occurs: 40%, 30%, 20% and 10%.'
   formula: 0
-  chart: 'Over 2022 to 2025 the Shannon entropy of both stocks stays between 0.97 and 1, close to its
-    maximum:'
+  chart: 'Over 2022 to 2025 the Shannon entropy of both stocks stays between 0.97 and 1, close to its maximum:'
   numbers: >-
     -\frac{[a:0.4] \cdot \log_{2}\left([a:0.4]\right) + \dots + [a:0.1] \cdot \log_{2}\left([a:0.1]\right)}{[o:2]}
     = 0.92
@@ -1779,17 +1779,17 @@ kontoyiannis-entropy:
     L_{i}: o
 share-entropy:
   lead: >-
-    Take the trading volume of three stocks, of which one gets half. If all three had an equal share,
-    the result would be 1. If one had everything, it would be 0. Here trading is a little concentrated:
+    Take the trading volume of three stocks, of which one gets half. If all three had an equal share, the result
+    would be 1. If one had everything, it would be 0. Here trading is a little concentrated:
   draw: true
-  alt: One bar of 100% split into three stocks of 50%, 30% and 20%.
+  alt: 'Three columns with the share of each stock in the trading volume: 50%, 30% and 20%.'
   formula: 2
   chart: >-
-    Over 2022 to 2025 the normalized share entropy of all three stocks stays at 0.998 or above, so their
-    volume is spread almost evenly:
+    Over 2022 to 2025 the normalized share entropy of all three stocks stays at 0.998 or above, so their volume
+    is spread almost evenly:
   numbers: >-
-    -\frac{[a:0.5] \cdot \ln\left([a:0.5]\right) + [a:0.3] \cdot \ln\left([a:0.3]\right) + [a:0.2] \cdot
-    \ln\left([a:0.2]\right)}{\ln\left([o:3]\right)} = 0.94
+    -\frac{[a:0.5] \cdot \ln\left([a:0.5]\right) + [a:0.3] \cdot \ln\left([a:0.3]\right) + [a:0.2] \cdot \ln\left([a:0.2]\right)}{\ln\left([o:3]\right)}
+    = 0.94
   color:
     P_{i}: a
     "n": o
@@ -1913,9 +1913,9 @@ holt-linear-trend-method:
     b_{t}: o
 damped-trend-method:
   lead: >-
-    Take the same start, a level of 104 and a trend of half a point a day. Trends rarely last, so each
-    day only 80% of the trend of the day before is left. The forecast flattens out below the dashed line
-    of an undamped trend. Three days ahead it gives:
+    Take a series with a level of 104 and a trend of half a point a day. Trends rarely last, so each day only 80%
+    of the trend of the day before is left. The forecast flattens out below the dashed line of an undamped trend.
+    Three days ahead it gives:
   draw: true
   alt: A rising series with a forecast that flattens out, below a dashed straight line.
   formula: 2
@@ -2214,15 +2214,15 @@ local-projections:
     "\\epsilon_{t+h}": "y"
 forecast-error:
   lead: >-
-    Take a forecast for four days that is off by 1, 2, 0 and 3. The errors are squared before the average
-    is taken, so the miss of 3 counts nine times as much as the miss of 1. The square root brings the
-    result back to the size of the errors:
+    Take a forecast for four days that is off by 1, 2, 0 and 3. The errors are squared before the average is taken,
+    so the miss of 3 counts nine times as much as the miss of 1. The square root brings the result back to the size
+    of the errors:
   draw: true
-  alt: 'Four squares, one for each squared error: 1, 4, 0 and 9.'
+  alt: The actual value and the forecast on four days as dots, with the errors of 1, 2, 0 and 3 between them.
   formula: 0
   chart: >-
-    Over 2025 the RMSE between the two S&P 500 trackers is 0.04% a day, close to zero, and the other pairs
-    are a little higher:
+    Over 2025 the RMSE between the two S&P 500 trackers is 0.04% a day, close to zero, and the other pairs are a
+    little higher:
   numbers: >-
     \sqrt{\frac{([a:11] - [o:10])^{2} + ([a:10] - [o:12])^{2} + ([a:13] - [o:13])^{2} + ([a:15] - [o:12])^{2}}{[v:4]}}
     = 1.87
@@ -2232,16 +2232,16 @@ forecast-error:
     "n": v
 mean-absolute-error:
   lead: >-
-    Take the inflation in four quarters and what was forecast. The forecast was off by 1.0, 0.5, 0 and
-    1.5 points. The mean absolute error is simply the average of those, whether the forecast was too high
-    or too low:
+    Take a forecast for four days, which is off by 1, 2, 0 and 3. The mean absolute error is simply the average
+    of those, whether the forecast was too high or too low. The miss of 3 counts three times as much as the miss
+    of 1, where the root mean squared error counts it nine times:
   draw: true
-  alt: Paired columns of the actual and forecast inflation in four quarters.
+  alt: The actual value and the forecast on four days as dots, with the errors of 1, 2, 0 and 3 between them.
   formula: 0
   chart: 'Over 2025 the mean absolute error between the two S&P 500 trackers is 0.02% a day:'
   numbers: >-
-    \frac{\lvert [a:5.2] - [o:4.2]\rvert + \lvert [a:4.1] - [o:4.6]\rvert + \lvert [a:3.6] - [o:3.6]\rvert
-    + \lvert [a:4.4] - [o:2.9]\rvert}{[v:4]} = 0.75
+    \frac{\lvert [a:11] - [o:10]\rvert + \lvert [a:10] - [o:12]\rvert + \lvert [a:13] - [o:13]\rvert + \lvert [a:15]
+    - [o:12]\rvert}{[v:4]} = 1.5
   color:
     a_{t}: a
     b_{t}: o

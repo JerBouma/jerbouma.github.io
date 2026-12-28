@@ -275,5 +275,95 @@ module DocsIllustrations
       labels = list.each_index.map { |i| back = n - i; back == 1 || ((back % every).zero? && back < 60) ? back.to_s : "" }
       signed(["Return of a stock in each of the last #{n} months, by months ago (%)", "Return, by months ago (%)"], list, list.each_index.map { |i| count.cover?(i) ? :a : :n }, :labels => labels, :show => n <= 12)
     end
+
+    # nine days of a fund against the market, one of them far off: the ordinary line dashed, and the line with a weight for that day
+    def with_weights(slope, weight)
+      days = [[-2, -1.3], [-1.5, -0.4], [-1, -0.8], [-0.5, 0.1], [0.5, 0.1], [1, 0.8], [1.5, 0.5], [2, 1.2]]
+      line = ->(b) { [[-2.6, -2.6 * b], [2.6, 2.6 * b]] }
+      given(plot(["Return of the fund, for each return of the market (%)", "Fund, for each market return (%)"], [-2.6, 2.6], [-3.6, 1.9],
+                 [[:line, line.(0.1396), :m, true], [:line, line.(slope), :v], [:dots, days, :o],
+                  [:dot, 1.8, -3, :o, ["Weight: #{num(weight)}", "Weight: #{num(weight)}"], :left],
+                  [:text, 2.4, -1.6, ["Dashed: ordinary line", "Dashed: ordinary"], :m, :end]],
+                 ticks: [[-2, "-2"], [0, "0"], [2, "2"]], zero: true),
+            [["Returns of the market", "Market"], :a], [["Returns of the fund", "Fund"], :o],
+            [["Weights: up to 1, and #{num(weight)}", "Weights: 1 and #{num(weight)}"], :v])
+    end
+
+    # the chance of a rise for each return of the market, by one of two curves
+    def chance_of_a_rise(curve, share)
+      given(plot(["Chance that the stock rises, for each market return (%)", "Chance of a rise (%)"], [-6, 6], [0, 112],
+                 [[:line, ->(x) { 100 * curve.(x) }, :m], [:dot, 2, share, :a, ["Market up 2%: #{share}%", "Up 2%: #{share}%"], :upleft]],
+                 ticks: [[-6, "-6%"], [0, "0%"], [2, "2%"], [6, "6%"]]),
+            [["Return of the market: 2", "Market: 2"], :a], [["Coefficient: 0.4", "Coefficient: 0.4"], :o])
+    end
+
+    # ten years of a mix of Stock A and Stock B, every column split by stock. counted are the years that the measure looks at
+    def by_stock(share, what, counted, *notes, tones: %i[a o])
+      titles = { :returns => ["Return of the mix in each year, by stock (points)", "Return of the mix, by stock"],
+                 :distance => ["Distance of the mix from its average, by stock (points)", "Distance from the average"],
+                 :fall => ["Fall of the mix since its highest point, by stock (points)", "Fall since the highest point"] }
+      list = RA.zip(RB).map { |a, b| [share * a, (1 - share) * b] }
+      list = send("#{what}_by_stock", list) unless what == :returns
+      given(stacked(titles.fetch(what), list.each_with_index.map { |(a, b), i| [a, b, counted.include?(i + 1), (i + 1).to_s] }, tones: tones), *notes)
+    end
+
+    # each year against the average, with the sign of the mix
+    def distance_by_stock(list)
+      first, second = list.transpose.map { |x| x.sum / x.size.to_f }
+      list.map { |a, b| sign = a - first + b - second <=> 0; [sign * (a - first), sign * (b - second)] }
+    end
+
+    # how much each stock lost since the last highest point of the two together
+    def fall_by_stock(list)
+      sums = list.each_with_object([[0.0, 0.0]]) { |(a, b), all| all << [all[-1][0] + a, all[-1][1] + b] }
+      top = sums[0]
+      sums.drop(1).map { |now| top = now if now.sum >= top.sum - 1e-9; [top[0] - now[0], top[1] - now[1]] }
+    end
+
+    # what Stock A adds to the risk of a mix of 60% and 40%
+    def contribution(what, counted, adds, *notes)
+      by_stock(0.6, what, counted, [["Weight of Stock A: 0.6", "Weight: 0.6"], :o], [["Stock A adds for its weight: #{adds}", "A, for its weight: #{adds}"], :a],
+               [["Stock B", "Stock B"], :v], *notes, tones: %i[a v])
+    end
+
+    # a mix in which both stocks bring the same risk
+    def same_risk(share, what, counted, name, value)
+      by_stock(share, what, counted, [["Stock A", "Stock A"], :a], [["Stock B", "Stock B"], :o], [["#{name[0]}: #{value}", "#{name[1]}: #{value}"], :v],
+               [["Share of each: 0.5", "Each: 0.5"], :g])
+    end
+
+    # ten yearly returns of a mix, or how far it lies below its highest point, with the years that count in colour
+    def ten_years(marks, fell: false, levels: [])
+      title = fell ? ["Distance below the highest point so far (points)", "Below the highest point"] : ["Return of the mix (%)", "Return of the mix (%)"]
+      signed(title, fell ? FELL : MIXED, (1..10).map { |i| marks.is_a?(Hash) ? marks[i] || :n : marks }, labels: YEARS, levels: levels)
+    end
+
+    # numbers before and after shrinking, two columns each, with the target as a level
+    def shrunk(title, names, pairs, target, *notes)
+      labels = names.flat_map { |x| [s(*x), "After"] }
+      given(signed(title, pairs.flatten, pairs.flat_map { %i[a m] }, labels: labels, levels: [target].compact), *notes)
+    end
+
+    def shrunk_covariance(after, target, *notes)
+      shrunk(["Before and after shrinking", "Before and after"], [["Variance of A", "Var. A"], ["Variance of B", "Var. B"], ["Covariance", "Cov."]],
+             [217.3, 26.8, 73.7].zip(after), target, *notes)
+    end
+
+    # the three patterns in the returns of three stocks, before and after a method that takes out noise or the common one
+    def patterns(after, *notes, noise: true)
+      labels = [["First pattern", "1st"], ["Second", "2nd"], ["Third", "3rd"]].flat_map { |x| [s(*x), "After"] }
+      given(signed(["Strength of the three patterns in the returns, before and after", "Strength of the patterns"], [2.42, 0.54, 0.03].zip(after).flatten,
+                   %i[n m n m n m], labels: labels, levels: noise ? [[2.4, :e, nil]] : [],
+                   notes: noise ? [[1.0, 2.1, ["Noise reaches up to 2.40", "Noise: up to 2.40"], :e, :end]] : []), *notes)
+    end
+
+    # the relation that is left for each correlation, with the same two pairs marked
+    def without_sign(curve, first, second)
+      plot(["Codependence for each correlation", "Codependence"], [-1.05, 1.05], [0, 1.14],
+           [[:line, (-20..20).map { |i| [i / 20.0, curve.(i / 20.0)] }, :m], [:line, [[-0.97, 0], [-0.97, first]], :a, true], [:dot, -0.97, first, :a],
+            [:text, -0.84, 0.97, ["Correlation of -0.97: #{num(first)}", "-0.97: #{num(first)}"], :a, :start], [:dot, 0.3, second, :m],
+            [:text, 0.2, 0.42, ["Correlation of 0.3: #{num(second)}", "0.3: #{num(second)}"], :m, :end]],
+           ticks: [[-0.97, "-0.97"], [0, "0"], [0.3, "0.3"], [1, "1"]])
+    end
   end
 end

@@ -168,9 +168,9 @@ gaussian-var:
     Std: v
 cornish-fisher-var:
   lead: >-
-    Take the same daily returns, with a mean of 0.1% and a standard deviation of 1.5%, but now with a skewness of
-    -0.5 and an excess kurtosis of 1. Large falls are more likely than the normal curve expects, so the limit moves
-    from -1.645 to -1.762 deviations:
+    Take daily returns, with a mean of 0.1% and a standard deviation of 1.5%, but with a skewness of -0.5 and an
+    excess kurtosis of 1. Large falls are more likely than the normal curve expects, so the limit moves from -1.645
+    to -1.762 deviations:
   draw: true
   alt: A curve that leans to one side, next to a dashed normal one, with its lowest part in orange, below -2.54%.
   chart: >-
@@ -278,7 +278,7 @@ expectile-var:
   separate: true
 conditional-value-at-risk-cvar:
   lead: >-
-    Take the same twenty daily returns, sorted from the worst to the best. At a level of 10% the tail is the two
+    Take twenty daily returns of a share, sorted from the worst to the best. At a level of 10% the tail is the two
     worst days, -4% and -3%, and the Conditional Value at Risk is their average:
   draw: true
   alt: >-
@@ -290,8 +290,8 @@ conditional-value-at-risk-cvar:
     I_{t}: v
 gaussian-cvar:
   lead: >-
-    Take the same normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return
-    on the worst 5% of days follows from the height of the standard bell curve at the edge of that tail, 0.103:
+    Take normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return on the worst
+    5% of days follows from the height of the standard bell curve at the edge of that tail, 0.103:
   draw: true
   alt: A normal curve around a mean of 0.1% with its lowest 5% in orange, which averages -2.99%.
   chart: >-
@@ -304,9 +304,9 @@ gaussian-cvar:
     "\\alpha": o
 cornish-fisher-cvar:
   lead: >-
-    Take the same daily returns, with a mean of 0.1%, a standard deviation of 1.5%, a skewness of -0.5 and an excess
-    kurtosis of 1. On the worst 5% of days the average return then lies 2.48 standard deviations below the mean,
-    where a normal distribution gives 2.06:
+    Take daily returns, with a mean of 0.1%, a standard deviation of 1.5%, a skewness of -0.5 and an excess kurtosis
+    of 1. On the worst 5% of days the average return then lies 2.48 standard deviations below the mean, where a
+    normal distribution gives 2.06:
   draw: true
   alt: >-
     A curve that leans to one side, next to a dashed normal one, with its lowest part in orange, which averages
@@ -319,9 +319,9 @@ cornish-fisher-cvar:
     "\\max\\left(E, -h\\right)": o
 student-t-cvar:
   lead: >-
-    Take the same share, whose returns follow a Student-T distribution with 4 degrees of freedom and a scale of
-    1.2% a day. The lower the degrees of freedom, the fatter the tails and the larger the average loss on the worst
-    5% of days. The height of the curve at the limit is 0.056:
+    Take a share whose returns follow a Student-T distribution with 4 degrees of freedom and a scale of 1.2% a day.
+    The lower the degrees of freedom, the fatter the tails and the larger the average loss on the worst 5% of days.
+    The height of the curve at the limit is 0.056:
   draw: true
   alt: A curve with wider tails than the dashed normal one, with its lowest 5% in orange, which averages -3.74%.
   chart: 'ConocoPhillips'' Student-T CVaR was -4.57%, the deepest of the four, and the benchmark''s -2.68% the shallowest:'
@@ -362,8 +362,8 @@ logistic-cvar:
     "\\alpha": o
 evt-cvar:
   lead: >-
-    Take the same losses above 2% of a share, with a curve fitted to them. One percent of the days lose more than
-    3.52%, the Value at Risk. The average of those losses, the shaded part, follows from the same curve:
+    Take the losses above 2% of a share, with a curve fitted to them. One percent of the days lose more than 3.52%,
+    the Value at Risk. The average of those losses, the shaded part, follows from the same curve:
   draw: true
   alt: >-
     A falling curve of the share of days with a larger loss, shaded beyond 3.52%, with the average of that part
@@ -378,8 +378,8 @@ evt-cvar:
   formula: 1
 kernel-cvar:
   lead: >-
-    Take the same twenty daily returns, the dots, smoothed into one curve with a width of 0.8 points. Its lowest
-    10% begins at -2.56%, the kernel VaR. The two averages in the formula come from the returns and from the smoothing:
+    Take twenty daily returns, the dots, smoothed into one curve with a width of 0.8 points. Its lowest 10% begins
+    at -2.56%, the kernel VaR. The two averages in the formula come from the returns and from the smoothing:
   draw: true
   alt: Twenty returns as dots under a smooth curve, whose lowest 10% begins at -2.56% and averages -3.64%.
   chart: 'ConocoPhillips'' kernel CVaR was -5.62%, the deepest of the four, against -2.94% for the benchmark:'
@@ -391,8 +391,8 @@ kernel-cvar:
     "\\alpha": o
 garch-cvar:
   lead: >-
-    Take the same share after a week of large swings. The GARCH model expects a volatility of 2.1% tomorrow, against
-    1.5% on a usual day. The shape stays the same and only the width changes. On a standard day the worst 5% average
+    Take a share after a week of large swings. The GARCH model expects a volatility of 2.1% tomorrow, against 1.5%
+    on a usual day. The shape stays the same and only the width changes. On a standard day the worst 5% average
     -2.06, so for tomorrow:
   draw: true
   alt: >-
@@ -407,8 +407,8 @@ garch-cvar:
   formula: 3
 filtered-historical-cvar:
   lead: >-
-    Take the same twenty returns, each divided by the volatility of its own day. The worst 10% are the two in orange,
-    with an average of -2.1. The size of a bad day comes from what happened, and the volatility from the model:
+    Take twenty returns, each divided by the volatility of its own day. The worst 10% are the two in orange, with
+    an average of -2.1. The size of a bad day comes from what happened, and the volatility from the model:
   draw: true
   alt: Twenty scaled returns from the worst to the best, with the two worst in orange and their average at -2.1.
   chart: 'ConocoPhillips'' filtered historical CVaR was -4.23%, against -1.74% for the benchmark:'
@@ -422,8 +422,8 @@ entropic-value-at-risk-evar:
   cut:
   - It is an upper bound of the gaussian VaR and CVaR at the same confidence level.
   lead: >-
-    Take the same normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. For the worst 5% of
-    days, the entropic bound lies below both the Value at Risk of -2.37% and the Conditional Value at Risk of -2.99%:
+    Take normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. For the worst 5% of days, the
+    entropic bound lies below both the Value at Risk of -2.37% and the Conditional Value at Risk of -2.99%:
   draw: true
   alt: A normal curve around a mean of 0.1% with its lowest 5% in orange, and the entropic bound at -3.57%.
   chart: 'Natural gas''s entropic VaR reached -15.04% in 2022, deeper than crude oil''s in every year:'
@@ -434,9 +434,10 @@ entropic-value-at-risk-evar:
     "\\alpha": o
 historic-entropic-value-at-risk:
   lead: >-
-    Take the same twenty daily returns and a level of 10%. The entropic VaR is a bound on the loss that lies below
-    both the VaR of -1.92% and the CVaR of -3.5%. Every value of z gives such a bound, and the tightest one counts.
-    Here that is at a z of 0.59, where the mean of the exponentials is 54.7:
+    Take twenty daily returns of a share, sorted from the worst to the best, and a level of 10%. The entropic VaR
+    is a bound on the loss that lies below both the VaR of -1.92% and the CVaR of -3.5%. Every value of z gives
+    such a bound, and the tightest one counts. Here that is at a z of 0.59, where the mean of the exponentials is
+    54.7:
   draw: true
   alt: Twenty returns from the worst to the best, with the two worst in orange and the entropic bound at -3.72%.
   chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that year:'
@@ -476,9 +477,8 @@ marginal-value-at-risk-mvar:
   formula: 2
 gaussian-marginal-value-at-risk:
   lead: >-
-    Take the same portfolio with three stocks. With normal returns, all that is needed is how each stock moves along
-    with the portfolio. The higher the covariance, the more an extra euro in that stock adds to the risk. For Stock
-    B:
+    Take a portfolio with three stocks. With normal returns, all that is needed is how each stock moves along with
+    the portfolio. The higher the covariance, the more an extra euro in that stock adds to the risk. For Stock B:
   draw: true
   alt: Three bars for the risk each stock adds, with a dashed line at the 1.92% of the portfolio.
   chart: 'The US stock market fund''s Gaussian marginal VaR was -1.57%, against -0.47% for the gold fund:'
@@ -596,9 +596,9 @@ pickands-estimator:
     X_{4k}: v
 moment-estimator:
   lead: >-
-    Take the same losses, each measured by how far it lies above the seventh. Their average is 0.5, the dashed line.
-    One extreme loss lifts the average of the squares much more. The two together give the shape of the tail, and
-    above zero it is fat:
+    Take the six largest losses of a share, each measured by how far it lies above the seventh. Their average is
+    0.5, the dashed line. One extreme loss lifts the average of the squares much more. The two together give the
+    shape of the tail, and above zero it is fat:
   draw: true
   alt: Six bars for how far the largest losses lie above the seventh, the first by far the longest.
   chart: 'Bitcoin''s moment shape is 0.17, the highest of the four:'
@@ -989,11 +989,10 @@ parkinson-volatility:
   formula: 0
 garman-klass-volatility:
   lead: >-
-    Take the same day, on which the share opens at 98, trades between 95 and 105 and closes at 103. Garman-Klass
-    starts from the range and takes off a part for the move from the open to the close. The variance of the day
-    is:
+    Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103. Garman-Klass starts from
+    the range and takes off a part for the move from the open to the close. The variance of the day is:
   draw: true
-  alt: The same day, with the open of 98, the low of 95, the high of 105 and the close of 103 marked.
+  alt: A trading day, with the open of 98, the low of 95, the high of 105 and the close of 103 marked.
   above:
   - at: 3
     label: Open
@@ -1015,11 +1014,11 @@ garman-klass-volatility:
   formula: 0
 rogers-satchell-volatility:
   lead: >-
-    Take the same day, on which the share opens at 98, trades between 95 and 105 and closes at 103. Rogers-Satchell
-    sets the high and the low against both the open and the close, so a price that drifts up during the day does
-    not count as volatility. The variance of the day is:
+    Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103. Rogers-Satchell sets the
+    high and the low against both the open and the close, so a price that drifts up during the day does not count
+    as volatility. The variance of the day is:
   draw: true
-  alt: The same day, with the open of 98, the low of 95, the high of 105 and the close of 103 marked.
+  alt: A trading day, with the open of 98, the low of 95, the high of 105 and the close of 103 marked.
   above:
   - at: 3
     label: Open
@@ -1041,12 +1040,12 @@ rogers-satchell-volatility:
   formula: 0
 yang-zhang-volatility:
   lead: >-
-    Take twenty of such days and measure three things: the move from the close to the next open, with a variance
-    of 0.50, that from the open to the close, with 1.2, and the range by the Rogers-Satchell estimate, with 1.0.
-    For twenty days k is 0.14, the weight of the second against the third:
+    Take twenty trading days of a share and measure three things: the move from the close to the next open, with
+    a variance of 0.50, that from the open to the close, with 1.2, and the range by the Rogers-Satchell estimate,
+    with 1.0. For twenty days k is 0.14, the weight of the second against the third:
   draw: true
   alt: >-
-    The same day, with the gap from the last close to the open, the move from the open to the close and the range
+    A trading day, with the gap from the last close to the open, the move from the open to the close and the range
     from low to high.
   chart: >-
     Bitcoin's Yang-Zhang volatility was 98.6% in 2021, and the S&P 500's 20.7% in 2022, its highest of the five
@@ -1060,10 +1059,11 @@ yang-zhang-volatility:
   formula: 0
 garman-klass-yang-zhang-volatility:
   lead: >-
-    Take the same day, and also the close of 99 on the day before. The gap overnight now counts as well as the range,
-    and the move from the open to the close takes off a part. The variance of the day is:
+    Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103, after a close of 99 on
+    the day before. The gap overnight counts as well as the range, and the move from the open to the close takes
+    off a part. The variance of the day is:
   draw: true
-  alt: The same day with its open, low, high and close, and the close of 99 on the day before.
+  alt: A trading day with its open, low, high and close, and the close of 99 on the day before.
   chart: 'Gold''s Garman-Klass Yang-Zhang volatility reached 21.0% in 2025, its highest of the five years:'
   numbers: >-
     \ln\left(\frac{[g:98]}{[y:99]}\right)^{2} + 0.5 \cdot \ln\left(\frac{[a:105]}{[o:95]}\right)^{2} - (2 \cdot
@@ -1190,9 +1190,9 @@ garch-volatility-model:
     "\\sigma_{t-1}^{2}": a
 glosten-jagannathan-runkle-garch:
   lead: >-
-    Take the same share, with a variance of 1.25 yesterday, a constant of 0.05, an alpha of 0.08 and a beta of 0.88.
-    A rise of 2% and a fall of 2% are equal shocks, but a gamma of 0.10 only counts after a fall. After a rise the
-    variance would be 1.47, and after the fall it is:
+    Take a share with a variance of 1.25 yesterday, a constant of 0.05, an alpha of 0.08 and a beta of 0.88. A rise
+    of 2% and a fall of 2% are equal shocks, but a gamma of 0.10 only counts after a fall. After a rise the variance
+    would be 1.47, and after the fall it is:
   draw: true
   alt: Steps of 0.05, 0.32, 0.40 and 1.10 to a variance of 1.87.
   chart: >-
@@ -1264,9 +1264,9 @@ asymmetric-power-arch:
     "\\sigma_{t-1}^{\\delta}": a
 threshold-garch:
   lead: >-
-    Take the same share, with a volatility of 1.118% that falls by 2%, a constant of 0.05, an alpha of 0.08, a gamma
-    of 0.3 and a beta of 0.88. This model works on the volatility itself instead of the variance, so one extreme
-    day weighs less. A fall adds more than a rise:
+    Take a share with a volatility of 1.118% that falls by 2%, a constant of 0.05, an alpha of 0.08, a gamma of
+    0.3 and a beta of 0.88. This model works on the volatility itself instead of the variance, so one extreme day
+    weighs less. A fall adds more than a rise:
   draw: true
   alt: Steps of 0.05, 0.16, 0.05 and 0.98 to a volatility of 1.24.
   chart: >-
@@ -1300,9 +1300,9 @@ nonlinear-garch:
     "\\sigma_{t-1}^{\\delta}": a
 absolute-value-garch:
   lead: >-
-    Take the same share, with a volatility of 1.118% that falls by two standard deviations, a constant of 0.05,
-    an alpha of 0.08, a gamma of 0.3 and a beta of 0.88. A shift of 0.5 moves the point where a shock matters least
-    to a small rise, so this fall counts as 2.5:
+    Take a share with a volatility of 1.118% that falls by two standard deviations, a constant of 0.05, an alpha
+    of 0.08, a gamma of 0.3 and a beta of 0.88. A shift of 0.5 moves the point where a shock matters least to a
+    small rise, so this fall counts as 2.5:
   draw: true
   alt: Steps of 0.05, 0.18, 0.04, 0.07 and 0.98 to a volatility of 1.32.
   chart: >-
@@ -1358,9 +1358,9 @@ component-garch:
     "\\sigma_{t-1}^{2}": a
 fractionally-integrated-garch:
   lead: >-
-    Take the same kind of share, with a squared return of 4 yesterday and 1 on all days before. Each past day gets
-    a weight. In an ordinary GARCH model these fade quickly, but here they fade slowly, so a crisis from months
-    ago still counts a little. Yesterday has a weight of 0.20 and the 999 days before it 0.74 together:
+    Take a share with a squared return of 4 yesterday and 1 on all days before. Each past day gets a weight. In
+    an ordinary GARCH model these fade quickly, but here they fade slowly, so a crisis from months ago still counts
+    a little. Yesterday has a weight of 0.20 and the 999 days before it 0.74 together:
   draw: true
   alt: Steps of 0.17, 0.80 and 0.74 to a variance of 1.71.
   chart: >-
@@ -2178,8 +2178,8 @@ volume-synchronized-probability-of-informed-trading-vpin:
   formula: 3
 zero-trading-days:
   lead: >-
-    Take 20 days of a small stock. On six of them the price did not change, the dots. That happens when nobody trades,
-    or when a trade would cost more than the news is worth. A large company has almost no such days:
+    Take 20 days of a small stock. On six of them the price did not change, the blue blocks. That happens when nobody
+    trades, or when a trade would cost more than the news is worth. A large company has almost no such days:
   draw: true
   alt: Twenty trading days, of which six without a change of the price.
   chart: >-

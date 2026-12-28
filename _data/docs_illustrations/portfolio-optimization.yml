@@ -33,15 +33,12 @@ geometric-mean:
   formula: 0
 exponentially-weighted-mean:
   lead: >-
-    Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The last year gets
-    a weight of 40%, the year before 24%, and so on back in time. The two good last years lift the weighted
-    average to 4.9%, against a plain average of 3.1%. With one return a year that is also the yearly figure:
+    Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The last year gets a weight of
+    40%, the year before 24%, and so on back in time. The two good last years lift the weighted average to 4.9%,
+    against a plain average of 3.1%. With one return a year that is also the yearly figure:
   draw: true
-  alt: >-
-    What each year adds to the weighted average: little for the old years and most for the last three,
-    4.1, -1.3 and 1.2 points.
-  chart: 'Johnson & Johnson''s recency-weighted mean is the highest at 41.8%, while Microsoft''s falls
-    to 3.6%:'
+  alt: Ten yearly returns of Stock A, with the last years in blue and a level at their weighted average of 4.9%.
+  chart: 'Johnson & Johnson''s recency-weighted mean is the highest at 41.8%, while Microsoft''s falls to 3.6%:'
   numbers: "[g:1] \\cdot [a:4.9\\%] = 4.9\\%"
   color:
     m_{i}: a
@@ -81,11 +78,11 @@ capm-expected-return:
   formula: 1
 bayes-stein-shrinkage:
   lead: >-
-    Take three stocks that returned 3.1%, 1.6% and 2.2% a year on average. Over ten years these averages
-    are mostly noise, so the method pulls them 89% of the way to 1.16%, the return of the mix with the
-    lowest risk. For Stock A that leaves:
+    Take three stocks that returned 3.1%, 1.6% and 2.2% a year on average. Over ten years these averages are mostly
+    noise, so the method pulls them 89% of the way to 1.16%, the return of the mix with the lowest risk. For Stock
+    A that leaves:
   draw: true
-  alt: The averages of three stocks, 3.1%, 1.6% and 2.2%, each pulled close to a level of 1.16%.
+  alt: 'Two columns for each of three stocks: the average return, and one much closer to a level of 1.16%.'
   chart: 'Bayes-Stein pulls Exxon Mobil down to 19.4% and Johnson & Johnson up to 14.1%:'
   numbers: "[g:1] \\cdot ((1 - [v:0.891]) \\cdot [a:3.1\\%] + [v:0.891] \\cdot [o:1.16\\%]) = 1.37\\%"
   color:
@@ -96,15 +93,12 @@ bayes-stein-shrinkage:
   formula: 4
 james-stein-shrinkage:
   lead: >-
-    Take three stocks that returned 3.1%, 1.6% and 2.2% a year, on average 2.3%. With a pull of one half
-    each moves halfway to that average, so high ones come down and low ones go up. For Stock A:
+    Take three stocks that returned 3.1%, 1.6% and 2.2% a year, on average 2.3%. With a pull of one half each moves
+    halfway to that average, so high ones come down and low ones go up. For Stock A:
   draw: true
-  alt: >-
-    A scale of returns with the averages of three stocks above it and the values halfway to 2.3% below
-    it.
+  alt: 'Two columns for each of three stocks: the average return, and one halfway to a level of 2.3%.'
   numbers: "[g:1] \\cdot ((1 - [v:0.5]) \\cdot [a:3.1\\%] + [v:0.5] \\cdot [o:2.3\\%]) = 2.7\\%"
-  chart: 'James-Stein''s intensity is zero for these four stocks, so all four averages stay at the plain
-    mean:'
+  chart: 'James-Stein''s intensity is zero for these four stocks, so all four averages stay at the plain mean:'
   color:
     "\\beta": v
     m_{i}: a
@@ -113,11 +107,11 @@ james-stein-shrinkage:
   formula: 2
 bodnar-okhrin-parolya-shrinkage:
   lead: >-
-    Take three stocks. The one that did best over a few years was partly lucky, so its average says too
-    much. The method mixes each average with one that is the same for all, and works out both weights
-    from the data. They need not add up to one. For Stock A, over a year:
+    Take three stocks. The one that did best over a few years was partly lucky, so its average says too much. The
+    method mixes each average with one that is the same for all, and works out both weights from the data. They
+    need not add up to one. For Stock A, over a year:
   draw: true
-  alt: 'Two bars for each of three stocks: the measured average, and one closer to the same level of 0.6%.'
+  alt: 'Two columns for each of three stocks: the average return, and one closer to the same level of 0.6%.'
   chart: 'Johnson & Johnson gets the highest estimate, 20.4%, while Exxon Mobil falls to 5.2%:'
   numbers: "[y:12] \\cdot ([v:0.4] \\cdot [a:1.2\\%] + [g:0.55] \\cdot [o:0.6\\%]) = 9.7\\%"
   color:
@@ -147,15 +141,13 @@ covariance-estimate:
   formula: 0
 ledoit-wolf-shrinkage:
   lead: >-
-    Take Stock A and Stock B, whose returns have a covariance of 73.7 over ten years. The target is a
-    matrix in which stocks do not move together at all, with a covariance of 0. The method finds from
-    the data that moving 23% of the way gives the smallest expected error:
+    Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. The target is a matrix
+    in which all stocks have the average variance and do not move together at all. The method finds from the data
+    that moving 23% of the way gives the smallest expected error. For the variance of Stock B:
   draw: true
-  alt: >-
-    A line for the covariance that falls from 73.7 without shrinking to 0 at the target, with a dot at
-    56.7 for 23%.
+  alt: 'The variances of two stocks and their covariance, before and after: 217 to 195, 27 to 49 and 74 to 57.'
   chart: 'Apple and Microsoft still move together most, at 0.044, and no other pair goes above 0.014:'
-  numbers: "(1 - [v:0.231]) \\cdot [a:73.7] + [v:0.231] \\cdot [o:0] = 56.7"
+  numbers: "(1 - [v:0.231]) \\cdot [a:26.8] + [v:0.231] \\cdot [o:122.1] = 48.8"
   color:
     "\\delta": v
     S: a
@@ -163,14 +155,16 @@ ledoit-wolf-shrinkage:
   formula: 6
 ledoit-wolf-constant-correlation-shrinkage:
   lead: >-
-    Take three stocks whose correlations are 0.97, 0.57 and 0.57, on average 0.70. The target gives every
-    pair that average, which makes the covariance of Stock A and Stock B 53.7, against 73.7 in the sample.
-    The result lies 57% of the way:
+    Take three stocks, of which Stock A and Stock B have a covariance of 73.7. The three correlations are 0.97,
+    0.57 and 0.57, on average 0.70. The target gives every pair that average, so the variances stay as they are.
+    It makes the covariance of Stock A and Stock B 53.7, against 73.7 in the sample. The result lies 57% of the
+    way:
   draw: true
-  alt: A scale with the target at 53.7, the sample at 73.7 and the result between them at 62.3.
-  chart: >-
-    Apple and Microsoft still move together most, at 0.044, while Johnson & Johnson and Exxon Mobil move
-    at 0.006:
+  alt: >-
+    The variances of two stocks and their covariance, before and after. Only the covariance changes, from 74 to
+    62.
+  chart: 'Apple and Microsoft still move together most, at 0.044, while Johnson & Johnson and Exxon Mobil move at
+    0.006:'
   numbers: "(1 - [v:0.57]) \\cdot [a:73.7] + [v:0.57] \\cdot [o:53.7] = 62.3"
   color:
     "\\delta": v
@@ -179,14 +173,12 @@ ledoit-wolf-constant-correlation-shrinkage:
   formula: 10
 ledoit-wolf-single-factor-shrinkage:
   lead: >-
-    Take two pairs of stocks. The market model says that stocks move together only because both follow
-    the market. The measured numbers hold more detail and also more noise. The method moves them 30% of
-    the way to the model, up or down. For Stock A and B:
+    Take three pairs of stocks. The market model says that stocks move together only because both follow the market.
+    The measured numbers hold more detail and also more noise. The method moves them 30% of the way to the model,
+    up or down. For Stock A and Stock B:
   draw: true
-  alt: 'Three bars for each of two pairs of stocks: measured, according to the market, and the mix of
-    both.'
-  chart: 'Apple and Microsoft still move together most, at 0.045, while Apple and Exxon Mobil move at
-    0.014:'
+  alt: 'Two columns for each of three pairs of stocks: the measured covariance, and the one after shrinking.'
+  chart: 'Apple and Microsoft still move together most, at 0.045, while Apple and Exxon Mobil move at 0.014:'
   numbers: "(1 - [v:0.3]) \\cdot [a:0.04] + [v:0.3] \\cdot [o:0.03] = 0.037"
   color:
     "\\delta": v
@@ -195,13 +187,11 @@ ledoit-wolf-single-factor-shrinkage:
   formula: 6
 oracle-approximating-shrinkage:
   lead: >-
-    Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. The method moves
-    both variances 37% of the way to their average of 122.1 and the covariance the same part of the way
-    to zero. For the variance of Stock B:
+    Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. The method moves both variances
+    37% of the way to their average of 122.1 and the covariance the same part of the way to zero. For the variance
+    of Stock B:
   draw: true
-  alt: >-
-    The variances of two stocks and their covariance, before and after: 217 to 182, 27 to 62 and 74 to
-    46.
+  alt: 'The variances of two stocks and their covariance, before and after: 217 to 182, 27 to 62 and 74 to 46.'
   chart: 'Apple and Microsoft move together most, at 0.045, while Apple and Exxon Mobil move at 0.014:'
   numbers: "(1 - [v:0.371]) \\cdot [a:26.8] + [v:0.371] \\cdot [o:122.1] \\cdot [g:1] = 62.2"
   color:
@@ -212,17 +202,14 @@ oracle-approximating-shrinkage:
   formula: 4
 fixed-shrinkage:
   lead: >-
-    Take Stock A and Stock B, with variances of 217.3 and 26.8, on average 122.1. With a shrinkage of
-    20%, chosen by hand, each number keeps 80% of its sample value. The variances get 20% of the average
-    on top. For Stock A:
+    Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. With a shrinkage of 20%,
+    chosen by hand, each number keeps 80% of its sample value. The variances get 20% of their average on top, the
+    covariance nothing. For the variance of Stock B:
   draw: true
-  alt: >-
-    Three bars that each keep 80% of the sample: the variances also get 24.4 of the target, the covariance
-    nothing.
-  chart: >-
-    Apple and Microsoft still move together most, at 0.041, while Johnson & Johnson and Exxon Mobil move
-    at 0.005:
-  numbers: "(1 - [v:0.2]) \\cdot [a:217.3] + [v:0.2] \\cdot [o:122] \\cdot [g:1] = 198.2"
+  alt: 'The variances of two stocks and their covariance, before and after: 217 to 198, 27 to 46 and 74 to 59.'
+  chart: 'Apple and Microsoft still move together most, at 0.041, while Johnson & Johnson and Exxon Mobil move at
+    0.005:'
+  numbers: "(1 - [v:0.2]) \\cdot [a:26.8] + [v:0.2] \\cdot [o:122.1] \\cdot [g:1] = 45.9"
   color:
     "\\delta": v
     S: a
@@ -265,15 +252,14 @@ exponentially-weighted-covariance:
   formula: 2
 denoised-covariance:
   lead: >-
-    Take three stocks over ten years. Their correlations hold three patterns, and pure noise could already
-    make one as strong as 2.40. The two weaker ones lie below that and are replaced by their average.
-    The correlation that is left gives Stock A and Stock B a covariance of:
+    Take three stocks over ten years. Their correlations hold three patterns, and pure noise could already make
+    one as strong as 2.40. The two weaker ones lie below that and are replaced by their average. The correlation
+    that is left gives Stock A and Stock B a covariance of:
   draw: true
   alt: >-
-    Three eigenvalues, 2.42, 0.54 and 0.03. The last two lie below a level of 2.40 and are both replaced
-    by 0.29.
-  chart: 'Denoising pulls Apple and Microsoft down to 0.026, and Johnson & Johnson and Exxon Mobil to
-    0.004:'
+    Three patterns of 2.42, 0.54 and 0.03, before and after. The last two lie below a level of 2.40 and both become
+    0.29.
+  chart: 'Denoising pulls Apple and Microsoft down to 0.026, and Johnson & Johnson and Exxon Mobil to 0.004:'
   numbers: "\\frac{[a:0.808] \\cdot [v:15.54] \\cdot [g:5.46]}{\\sqrt{[o:1.096] \\cdot [o:1.096]}} = 62.6"
   color:
     G_{i,j}: a
@@ -284,14 +270,15 @@ denoised-covariance:
   formula: 4
 spectral-denoised-covariance:
   lead: >-
-    Take three stocks over ten years. Their correlations hold three patterns, of which only the first
-    is stronger than noise could make it. The other two are set to zero, so all stocks move on one pattern
-    and their correlation becomes 1. For Stock A and Stock B:
+    Take three stocks over ten years. Their correlations hold three patterns, of which only the first is stronger
+    than noise could make it. The other two are set to zero, so all stocks move on one pattern and their correlation
+    becomes 1. For Stock A and Stock B:
   draw: true
-  alt: A bar of 3 split into a kept pattern of 2.42 and two removed ones of 0.54 and 0.03.
+  alt: Three patterns of 2.42, 0.54 and 0.03, before and after. The last two lie below a level of 2.40 and become
+    0.
   chart: >-
-    Spectral denoising lifts every pair, Apple and Exxon Mobil most at 0.075, since the noise eigenvalues
-    are set to zero:
+    Spectral denoising lifts every pair, Apple and Exxon Mobil most at 0.075, since the noise eigenvalues are set
+    to zero:
   numbers: "\\frac{[a:0.917] \\cdot [v:15.54] \\cdot [g:5.46]}{\\sqrt{[o:0.917] \\cdot [o:0.917]}} = 84.8"
   color:
     G_{i,j}: a
@@ -302,13 +289,14 @@ spectral-denoised-covariance:
   formula: 4
 targeted-shrinkage-covariance:
   lead: >-
-    Take eight stocks. A few patterns, such as the market as a whole, explain most of how they move. Those
-    are kept. The weak ones could also come from chance, so between two stocks only 30% of them stays.
-    The diagonal of the noise is zero for a pair. For the correlation of two stocks:
+    Take three stocks over ten years. The first pattern in their correlations is stronger than noise could make
+    it and is kept. The two weak ones could also come from chance, so only 30% of them stays. The diagonal of the
+    noise is zero for a pair. For the correlation of Stock A and Stock B:
   draw: true
-  alt: Eight bars for the patterns in the returns. Two are above the noise limit, six below it.
+  alt: Three patterns of 2.42, 0.54 and 0.03, before and after. The last two lie below a level of 2.40 and keep
+    30%.
   chart: 'Apple and Microsoft move together at 0.053, against 0.012 for Johnson & Johnson and Microsoft:'
-  numbers: "[a:0.45] + [v:0.3] \\cdot [o:0.10] + (1 - [v:0.3]) \\cdot [o:0] = 0.48"
+  numbers: "[a:0.917] + [v:0.3] \\cdot [o:0.049] + (1 - [v:0.3]) \\cdot [o:0] = 0.932"
   color:
     C_{s}: a
     C_{n}: o
@@ -334,16 +322,15 @@ gerber-covariance:
   formula: 6
 detoned-covariance:
   lead: >-
-    Take Stock A and Stock B, with a correlation of 0.97. Most of it comes from the first pattern, in
-    which all stocks move together. Without it 0.049 is left for the pair and 0.083 for each stock itself,
-    a correlation of 0.59 and a covariance of:
+    Take three stocks. Stock A and Stock B have a correlation of 0.97, and most of it comes from the first pattern,
+    in which all stocks move together. Without it 0.049 is left for the pair and 0.083 for each stock itself, a
+    correlation of 0.59 and a covariance of:
   draw: true
-  alt: Steps from a correlation of 0.966, less 0.917 for the common pattern, to 0.049.
+  alt: Three patterns of 2.42, 0.54 and 0.03, before and after. The first one becomes 0 and the other two stay.
   chart: >-
-    Without the market component, Apple and Microsoft move against each other, at -0.029, while Johnson
-    & Johnson and Exxon Mobil have no co-movement left:
-  numbers: "\\frac{[a:0.0487] \\cdot [v:15.54] \\cdot [g:5.46]}{\\sqrt{[o:0.0833] \\cdot [o:0.083]}} =
-    49.7"
+    Without the market component, Apple and Microsoft move against each other, at -0.029, while Johnson & Johnson
+    and Exxon Mobil have no co-movement left:
+  numbers: "\\frac{[a:0.0487] \\cdot [v:15.54] \\cdot [g:5.46]}{\\sqrt{[o:0.0833] \\cdot [o:0.083]}} = 49.7"
   color:
     G_{i,j}: a
     s_{i}: v
@@ -439,16 +426,15 @@ regime-adjusted-exponentially-weighted-covariance:
   formula: 4
 denoised-and-detoned-covariance:
   lead: >-
-    Take Stock A and Stock B, whose correlation is 0.808 once the noise is averaged out. The pattern that
-    all stocks share accounts for 0.917 of it. Without that pattern the two move against each other, with
-    a correlation of -0.61 and a covariance of:
+    Take three stocks whose correlations hold one strong and two weak patterns. The two weak ones are replaced by
+    their average, and the strong one, which all stocks share, is taken out. Without that pattern Stock A and Stock
+    B move against each other, with a correlation of -0.61 and a covariance of:
   draw: true
-  alt: The cleaned correlation of 0.808, the common pattern of 0.917 and the difference of -0.109.
+  alt: Three patterns of 2.42, 0.54 and 0.03, before and after. The first becomes 0 and the other two 0.29.
   chart: >-
-    Apple and Microsoft move against each other, at -0.029, after both denoising and detoning, while Johnson
-    & Johnson and Exxon Mobil move at -0.010:
-  numbers: "\\frac{[a:-0.109] \\cdot [v:15.54] \\cdot [g:5.46]}{\\sqrt{[o:0.179] \\cdot [o:0.179]}} =
-    -51.7"
+    Apple and Microsoft move against each other, at -0.029, after both denoising and detoning, while Johnson & Johnson
+    and Exxon Mobil move at -0.010:
+  numbers: "\\frac{[a:-0.109] \\cdot [v:15.54] \\cdot [g:5.46]}{\\sqrt{[o:0.179] \\cdot [o:0.179]}} = -51.7"
   color:
     G_{i,j}: a
     s_{i}: v
@@ -619,14 +605,15 @@ gerber-statistic:
     n_{n}: m
 detoned-correlation:
   lead: >-
-    Take Stock A and Stock C, with a correlation of 0.571. The pattern that all stocks share would already
-    explain 0.736, more than there is. Once it is taken out, the two turn out to move against each other:
+    Take three stocks, of which Stock A and Stock C have a correlation of 0.571. The first pattern, which all stocks
+    share, would already explain 0.736, more than there is. Once it is taken out, the two turn out to move against
+    each other:
   draw: true
-  alt: The correlation of 0.571, the common pattern of 0.736 and the difference of -0.164.
+  alt: Three patterns of 2.42, 0.54 and 0.03, before and after. The first one becomes 0 and the other two stay.
   formula: 1
   chart: >-
-    Without the market component, Apple and Microsoft move against each other, at -0.41, and Microsoft
-    and Exxon Mobil at -0.46:
+    Without the market component, Apple and Microsoft move against each other, at -0.41, and Microsoft and Exxon
+    Mobil at -0.46:
   numbers: "\\frac{[a:-0.164]}{\\sqrt{[o:0.083] \\cdot [v:0.410]}} = -0.89"
   color:
     G_{i,j}: a
@@ -686,25 +673,21 @@ lower-tail-dependence:
     "\\sum_{t=1}^{T} L_{i,t}": o
 absolute-angular-codependence:
   lead: >-
-    Take Stock A and Stock D, which rises when Stock A falls, with a correlation of -0.97. For a hedge
-    or for grouping stocks, a strong opposite relation is as useful as a strong common one. So the sign
-    is dropped:
+    Take Stock A and Stock D, which rises when Stock A falls, with a correlation of -0.97. For a hedge or for grouping
+    stocks, a strong opposite relation is as useful as a strong common one. So the sign is dropped:
   draw: true
-  alt: A V-shaped line that gives 1 for a correlation of -1 or 1 and 0 for 0, with a dot at -0.97.
+  alt: A V-shaped line that gives 1 for a correlation of -1 or 1 and 0 for 0, with dots at -0.97 and 0.3.
   formula: 0
-  chart: >-
-    Apple and Microsoft are the most tied, at 0.63, while Microsoft and Exxon Mobil are the least, at
-    0.08:
+  chart: 'Apple and Microsoft are the most tied, at 0.63, while Microsoft and Exxon Mobil are the least, at 0.08:'
   numbers: "\\left\\lvert [a:-0.97]\\right\\rvert = 0.97"
   color:
     "\\rho_{i,j}": a
 squared-angular-codependence:
   lead: >-
-    Take Stock A and Stock D, which rises when Stock A falls, with a correlation of -0.97. Squaring drops
-    the sign and pushes weak relations towards zero: a correlation of 0.3 is left with only 0.09. For
-    this pair:
+    Take Stock A and Stock D, which rises when Stock A falls, with a correlation of -0.97. Squaring drops the sign
+    and pushes weak relations towards zero: a correlation of 0.3 is left with only 0.09. For this pair:
   draw: true
-  alt: A U-shaped curve of the squared correlation, with -0.97 at 0.94 and 0.3 at 0.09.
+  alt: A U-shaped curve of the squared correlation, with dots for -0.97 at 0.94 and 0.3 at 0.09.
   formula: 0
   chart: 'Apple and Microsoft are tied most at 0.40, while Microsoft and Exxon Mobil are tied at 0.007:'
   numbers: "[a:(-0.97)]^{2} = 0.94"
@@ -795,14 +778,14 @@ mean-variance:
     at -25%:
 risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock
-    A. That is little, but Stock A moves almost three times as much, so it still brings half of the volatility
-    of 8.0%. Each stock adds the same risk:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. That is
+    little, but Stock A moves almost three times as much. Each column shows how far the mix was from its average
+    in that year, and which stock caused it. Both bring half of the volatility of 8.0%, so each adds the same risk:
   draw: true
-  alt: 'Two columns: the money, 26% in Stock A and 74% in Stock B, and the risk, half in each.'
+  alt: How far the mix was from its average in each of ten years, split into Stock A and Stock B.
   chart: >-
-    The 30% Healthcare cap in the example holds Johnson & Johnson at 30% of the money, which leaves it
-    16% of the risk:
+    The 30% Healthcare cap in the example holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
+    risk:
   numbers: "[g:0.5] \\cdot [v:8.01\\%] = 4.0\\%"
   color:
     b_{i}: g
@@ -810,16 +793,12 @@ risk-parity:
   formula: 2
 mean-absolute-deviation-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock
-    A. Each column shows how far the mix was from its average in that year, and which stock caused it.
-    On average that is 6.35 points, and over the ten years both stocks cause half:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. Each column
+    shows how far the mix was from its average in that year, and which stock caused it. On average that is 6.35
+    points, and over the ten years both stocks cause half:
   draw: true
-  alt: >-
-    Ten columns with the distance of each year from the average, split into the part of Stock A and that
-    of Stock B.
-  chart: >-
-    The 30% Healthcare cap holds Johnson & Johnson at 30% of the money and at 16% of the mean absolute
-    deviation:
+  alt: How far the mix was from its average in each of ten years, split into Stock A and Stock B.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money and at 16% of the mean absolute deviation:'
   numbers: "[g:0.5] \\cdot [v:6.35\\%] = 3.2\\%"
   color:
     b_{i}: g
@@ -827,15 +806,13 @@ mean-absolute-deviation-risk-parity:
   formula: 2
 semideviation-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock
-    A. Only the three years in which the mix lost money count, and larger losses count more than in proportion.
-    Both stocks then add half of the semideviation of 4.70%:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. Only the
+    three years in which the mix lost money count, and larger losses count more than in proportion. Both stocks
+    then add half of the semideviation of 4.70%:
   draw: true
-  alt: >-
-    Ten columns with the return of each year, split by stock. Only the three years with a loss are coloured.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the three years with a loss are coloured.
   chart: >-
-    The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the downside
-    deviation:
+    The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the downside deviation:
   numbers: "[g:0.5] \\cdot [v:4.70\\%] = 2.35\\%"
   color:
     b_{i}: g
@@ -843,13 +820,11 @@ semideviation-risk-parity:
   formula: 2
 lower-partial-moment-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock
-    A. The mix lost money in three years, 24.5 points in all, or 2.45 a year over ten years. Added up
-    over the three years both stocks cause half of it:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. The mix
+    lost money in three years, 24.5 points in all, or 2.45 a year over ten years. Added up over the three years
+    both stocks cause half of it:
   draw: true
-  alt: >-
-    Three bars for the three losses of the mix, 10.4, 9.7 and 4.4 points, each split into a part of Stock
-    A and a part of Stock B.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the three years with a loss are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money and to 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:2.45\\%] = 1.22\\%"
   color:
@@ -858,13 +833,12 @@ lower-partial-moment-risk-parity:
   formula: 2
 gini-mean-difference-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock
-    A. Compare every year with every other year. The returns of the mix are 9.5 points apart on average,
-    and both stocks cause half of that gap:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock A. Compare
+    every year with every other year. The returns of the mix are 9.5 points apart on average, and both stocks cause
+    half of that gap:
   draw: true
-  alt: The ten returns of the mix from the worst to the best, with the gap between two of them marked.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. All years are coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.50\\%] = 4.75\\%"
   color:
     b_{i}: g
@@ -872,15 +846,13 @@ gini-mean-difference-risk-parity:
   formula: 2
 tail-gini-risk-parity:
   lead: >-
-    Take a mix of 25% in a volatile Stock A and 75% in a calmer Stock B. The tail Gini averages the losses
-    of the worst year, the worst two and the worst three. The light part of each bar comes from Stock
-    B. Over the three bars both stocks cause the same loss, so each carries half:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 25% of the money in Stock A. The tail
+    Gini averages the losses of the worst year, the worst two and the worst three, 10.5%, 10.2% and 8.3%. Stock
+    B caused most of the loss in year 2 and Stock A in year 5. Over all three both stocks cause the same loss, so
+    each carries half:
   draw: true
-  alt: >-
-    Three bars for the average loss of the mix in its worst one, two and three years, each split in two
-    equal parts.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. The three worst years are coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.67\\%] = 4.83\\%"
   color:
     b_{i}: g
@@ -888,15 +860,13 @@ tail-gini-risk-parity:
   formula: 5
 conditional-value-at-risk-range-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock
-    A. Only the two best and the two worst years count. The best two average 11.0% and the worst two -10.4%,
-    a range of 21.4 points, of which both stocks cause half:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. Only the
+    two best and the two worst years count. The best two average 11.0% and the worst two -10.4%, a range of 21.4
+    points, of which both stocks cause half:
   draw: true
   alt: >-
-    Ten columns with the return of each year, split by stock. The two best and the two worst years are
-    coloured.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+    Ten yearly returns of the mix, split into Stock A and Stock B. The two best and the two worst years are coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:21.4\\%] = 10.7\\%"
   color:
     b_{i}: g
@@ -904,15 +874,14 @@ conditional-value-at-risk-range-parity:
   formula: 2
 tail-gini-range-risk-parity:
   lead: >-
-    Take a mix with 27% in a volatile Stock A and 73% in a calmer Stock B. The range counts both ends:
-    the worst three years, 9.9% down on the scale of the tail Gini, and the best three, 11.1% up. With
-    these weights both stocks cause half of it:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock A. The range
+    counts both ends: the worst three years, 9.9% down on the scale of the tail Gini, and the best three, 11.1%
+    up. With these weights both stocks cause half of it:
   draw: true
   alt: >-
-    The ten yearly returns of a mix from the worst to the best, with the three worst and the three best
-    marked.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+    Ten yearly returns of the mix, split into Stock A and Stock B. The three best and the three worst years are
+    coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:21.05\\%] = 10.5\\%"
   color:
     b_{i}: g
@@ -920,13 +889,14 @@ tail-gini-range-risk-parity:
   formula: 5
 ulcer-index-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock
-    A. The Ulcer Index looks at how far the mix lies below its highest point, and how long. It is 5.13%,
-    and both stocks cause half of it:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. The Ulcer
+    Index looks at how far the mix lies below its highest point, and how long. It is 5.13%, and both stocks cause
+    half of it:
   draw: true
-  alt: How far the mix lies below its highest point in each year, as a filled area with two deep dips.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+  alt: >-
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. All years
+    are coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:5.13\\%] = 2.57\\%"
   color:
     b_{i}: g
@@ -934,15 +904,12 @@ ulcer-index-risk-parity:
   formula: 3
 conditional-value-at-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock
-    A. The conditional value at risk is the average loss in the two worst years, here 9.98%. Stock B caused
-    most of the first loss and Stock A most of the second. Over the two together both cause half:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock A. The conditional
+    value at risk is the average loss in the two worst years, here 9.98%. Stock B caused most of the first loss
+    and Stock A most of the second. Over the two together both cause half:
   draw: true
-  alt: >-
-    Two columns for the two worst years, 10.3 and 9.6 points, each split into a part of Stock A and a
-    part of Stock B.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the two worst years are coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.98\\%] = 4.99\\%"
   color:
     b_{i}: g
@@ -950,15 +917,14 @@ conditional-value-at-risk-parity:
   formula: 3
 conditional-drawdown-at-risk-parity:
   lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock
-    A. The measure takes the average of the two deepest falls below the highest point so far, 10.3 and
-    9.6 points. Both stocks cause half of it:
+    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock A. The measure
+    takes the average of the two deepest falls below the highest point so far, 10.3 and 9.6 points. Both stocks
+    cause half of it:
   draw: true
   alt: >-
-    The mix of the two stocks added up over ten years, with its highest point so far dashed and the two
-    deepest falls marked.
-  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
-    risk:'
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. Only the two
+    deepest falls are coloured.
+  chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.98\\%] = 4.99\\%"
   color:
     b_{i}: g
@@ -1103,33 +1069,29 @@ stacking-weights:
   formula: 0
 mean-risk-weights:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The mean absolute deviation is the average length of the lines from each year to that average.
-    The ten lines together are 90.8 points long. The method looks for the mix that keeps this number lowest
-    for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The mean absolute deviation is the average distance of each year to the dashed line at that average. The ten
+    distances together are 90.8 points. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: Ten yearly returns of the mix as dots, each joined to the average of 2.5% by a line.
+  alt: Ten yearly returns of the mix, all coloured, with a level at the average of 2.5%.
   formula: 1
   chart: 'The lowest mean absolute deviation puts 46% in Exxon Mobil and 3% in Apple:'
-  numbers: "\\frac{\\lvert [a:8.8] - [o:2.5]\\rvert + \\lvert [a:-14] - [o:2.5]\\rvert + \\dots}{[g:10]}
-    = 9.1"
+  numbers: "\\frac{\\lvert [a:8.8] - [o:2.5]\\rvert + \\lvert [a:-14] - [o:2.5]\\rvert + \\dots}{[g:10]} = 9.1"
   color:
     X_{t}: a
     "\\mu_{p}": o
     T: g
 mean-semideviation-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The semideviation only counts the four years below that average and squares their distance
-    to it, so large losses weigh most. The method looks for the mix that keeps this number lowest for
-    a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The semideviation only counts the four years below that average and squares their distance to it, so large losses
+    weigh most. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: >-
-    Ten yearly returns of the mix with a level at the average of 2.5%. The four years below it are coloured.
+  alt: Ten yearly returns of the mix with a level at the average of 2.5%. The four years below it are coloured.
   chart: 'The lowest semideviation puts 48% in Exxon Mobil and 0.3% in Apple:'
   numbers: >-
-    \sqrt{\frac{([a:-14] - [o:2.5])^{2} + ([a:-17] - [o:2.5])^{2} + ([a:-6.6] - [o:2.5])^{2} + ([a:2.2]
-    - [o:2.5])^{2}}{[g:10] - 1}} = 9.04
+    \sqrt{\frac{([a:-14] - [o:2.5])^{2} + ([a:-17] - [o:2.5])^{2} + ([a:-6.6] - [o:2.5])^{2} + ([a:2.2] - [o:2.5])^{2}}{[g:10]
+    - 1}} = 9.04
   color:
     X_{t}: a
     "\\mu_{p}": o
@@ -1137,12 +1099,11 @@ mean-semideviation-optimization:
   formula: 2
 mean-lower-partial-moment-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. It lost money in three years, by 14%, 17% and 6.6%. The lower partial moment spreads those
-    losses over all ten years. The method looks for the mix that keeps this number lowest for a given
-    return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    It lost money in three years, by 14%, 17% and 6.6%. The lower partial moment spreads those losses over all ten
+    years. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: Steps of 14, 17 and 6.6 for the three losses, which add up to 37.6.
+  alt: Ten yearly returns of the mix with a level at zero. The three years below it are coloured.
   numbers: "\\frac{([o:0] - [a:(-14)]) + ([o:0] - [a:(-17)]) + ([o:0] - [a:(-6.6)])}{[g:10]} = 3.76"
   chart: 'The lowest lower partial moment puts 45% in Exxon Mobil and 4% in Apple:'
   color:
@@ -1152,11 +1113,11 @@ mean-lower-partial-moment-optimization:
   formula: 1
 mean-worst-realization-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The worst realization only looks at the single worst year, a loss of 17% in year 5. The
-    method looks for the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The worst realization only looks at the single worst year, a loss of 17% in year 5. The method looks for the
+    mix that keeps this number lowest for a given return:
   draw: true
-  alt: Ten yearly returns of the mix as a line, with a dot at the lowest point of -17%.
+  alt: Ten yearly returns of the mix. Only the worst year, with -17%, is coloured.
   chart: 'The lowest worst realization puts 65% in Microsoft and nothing in Apple:'
   numbers: "-\\min\\left([a:8.8, -14, \\dots, 2.2]\\right) = 17"
   color:
@@ -1164,14 +1125,12 @@ mean-worst-realization-optimization:
   formula: 1
 mean-gini-mean-difference-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The Gini mean difference compares every year with every other year. The best and the worst
-    year lie 33.8 points apart, and all pairs together lie 13.4 points apart on average. The method looks
-    for the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The Gini mean difference compares every year with every other year. The best and the worst year lie 33.8 points
+    apart, and all pairs together lie 13.4 points apart on average. The method looks for the mix that keeps this
+    number lowest for a given return:
   draw: true
-  alt: >-
-    The ten returns of the mix from the worst to the best as columns, with a bracket between the first
-    and the last.
+  alt: Ten yearly returns of the mix. The worst year of -17% and the best of 16.8% are coloured as one of the pairs.
   chart: 'The lowest Gini mean difference puts 45% in Exxon Mobil and 6% in Apple:'
   numbers: "\\frac{\\lvert [a:-17] - [o:16.8]\\rvert + \\dots}{[g:10] \\cdot ([g:10] - 1)} = 13.4"
   color:
@@ -1181,12 +1140,12 @@ mean-gini-mean-difference-optimization:
   formula: 1
 mean-tail-gini-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The Tail Gini averages the loss in the tail at several depths, so the very worst year counts
-    in each of them. With two depths, one year and two years, both weigh one half. The method looks for
-    the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The Tail Gini averages the loss in the tail at several depths, so the very worst year counts in each of them.
+    With two depths, one year and two years, both weigh one half. The method looks for the mix that keeps this number
+    lowest for a given return:
   draw: true
-  alt: 'Two columns: the average loss in the worst year, 17%, and in the two worst years, 15.5%.'
+  alt: Ten yearly returns of the mix. The two worst years, -14% and -17%, are coloured.
   formula: 1
   chart: 'The lowest Tail Gini puts 54% in Exxon Mobil and nothing in Apple:'
   numbers: "[o:0.5] \\cdot [a:17\\%] + [o:0.5] \\cdot [a:15.5\\%] = 16.25\\%"
@@ -1195,13 +1154,11 @@ mean-tail-gini-optimization:
     "\\text{CVaR}(\\alpha_{j})": a
 mean-range-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The range is the distance between its best and its worst year, the height of the band.
-    The method looks for the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The range is the distance between its best and its worst year, and the years in between do not count. The method
+    looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: >-
-    Ten yearly returns of the mix as a line between a level at the best year, 16.8%, and one at the worst,
-    -17%.
+  alt: Ten yearly returns of the mix. The best year of 16.8% and the worst of -17% are coloured.
   chart: 'The lowest range puts 74% in Exxon Mobil and leaves Apple out:'
   numbers: "[a:16.8\\%] - [o:(-17\\%)] = 33.8\\%"
   color:
@@ -1210,12 +1167,11 @@ mean-range-optimization:
   formula: 1
 mean-conditional-value-at-risk-range-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. This range runs from the average of the two worst years to the average of the two best,
-    so it depends less on one extreme year. The method looks for the mix that keeps this number lowest
-    for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    This range runs from the average of the two worst years to the average of the two best, so it depends less on
+    one extreme year. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: Ten yearly returns of the mix. The two best years average 14.9% and the two worst -15.5%.
+  alt: Ten yearly returns of the mix. The two best years, 14.9% on average, and the two worst, -15.5%, are coloured.
   numbers: "\\frac{[a:16.8\\%] + [a:13\\%]}{2} - \\frac{[o:(-14\\%)] + [o:(-17\\%)]}{2} = 30.4\\%"
   chart: 'The lowest CVaR range puts 49% in Exxon Mobil and nothing in Apple:'
   color:
@@ -1224,14 +1180,12 @@ mean-conditional-value-at-risk-range-optimization:
   formula: 1
 mean-tail-gini-range-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. This range looks at both ends at several depths, here one year and two years. At each depth
-    it adds the average loss of the worst years and the average gain of the best. The method looks for
-    the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    This range looks at both ends at several depths, here one year and two years. At each depth it adds the average
+    loss of the worst years and the average gain of the best. The method looks for the mix that keeps this number
+    lowest for a given return:
   draw: true
-  alt: >-
-    Four columns: the best year at 16.8% and the two best at 14.9%, the worst at -17% and the two worst
-    at -15.5%.
+  alt: Ten yearly returns of the mix. The two best and the two worst years are coloured.
   formula: 1
   chart: 'The lowest Tail Gini range puts 52% in Exxon Mobil and nothing in Apple:'
   numbers: "[o:0.5] \\cdot ([v:17\\%] + [a:16.8\\%]) + [o:0.5] \\cdot ([v:15.5\\%] + [a:14.9\\%]) = 32.1\\%"
@@ -1241,30 +1195,28 @@ mean-tail-gini-range-optimization:
     "\\text{CVaR}(-X, \\alpha_{j})": a
 mean-ulcer-index-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The Ulcer Index squares the distance below the highest point in each year, takes the average
-    and then the root. Deep and long falls both raise it. The method looks for the mix that keeps this
-    number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The Ulcer Index squares the distance below the highest point in each year, takes the average and then the root.
+    Deep and long falls both raise it. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: >-
-    The distance of the mix below its highest point in each year, as a filled area that reaches 14 and
-    17 points.
+  alt: The distance of the mix below its highest point as ten columns, of which the highest are 14 and 17 points.
   chart: 'The lowest Ulcer Index puts 40% in Exxon Mobil and 14% in Apple:'
-  numbers: >-
-    \sqrt{\frac{[a:14]^{2} + [a:7.4]^{2} + [a:17]^{2} + [a:6.2]^{2} + [a:1.8]^{2} + [a:8.4]^{2}}{[g:10]}}
-    = 8.07
+  numbers: "\\sqrt{\\frac{[a:14]^{2} + [a:7.4]^{2} + [a:17]^{2} + [a:6.2]^{2} + [a:1.8]^{2} + [a:8.4]^{2}}{[g:10]}}
+    = 8.07"
   color:
     D_{t}: a
     T: g
   formula: 2
 mean-conditional-value-at-risk-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The tail is the worst 20%, so two of the ten years. It starts at a loss of 14%, and the
-    worst year lies 3 points beyond that. The formula gives the average loss of the two years, 15.5%.
-    The method looks for the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The tail is the worst 20%, so two of the ten years. It starts at a loss of 14%, and the worst year lies 3 points
+    beyond that. The formula gives the average loss of the two years, 15.5%. The method looks for the mix that keeps
+    this number lowest for a given return:
   draw: true
-  alt: The losses of the two worst years, 17% and 14%. The first lies 3 points above a level at 14%.
+  alt: >-
+    Ten yearly returns of the mix with a level at -14%, the second-worst year. The worst year lies 3 points beyond
+    it.
   numbers: "[o:14] + \\frac{[a:(17 - 14)]}{[v:0.2] \\cdot [g:10]} = 15.5"
   chart: 'The lowest conditional value at risk puts 53% in Exxon Mobil and nothing in Apple:'
   color:
@@ -1275,12 +1227,12 @@ mean-conditional-value-at-risk-optimization:
   formula: 1
 mean-conditional-drawdown-at-risk-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. Each year has a distance to the highest point so far. The tail holds the two largest, 14
-    and 17 points, and the formula gives their average. The method looks for the mix that keeps this number
-    lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    Each year has a distance to the highest point so far. The tail holds the two largest, 14 and 17 points, and
+    the formula gives their average. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: The mix added up over ten years, with its highest point dashed and falls of 14 and 17 points marked.
+  alt: The distance below the highest point as ten columns, with a level at 14. The largest lies 3 points above
+    it.
   chart: 'The lowest conditional drawdown at risk puts 38% in Exxon Mobil and 6% in Apple:'
   numbers: "[o:14] + \\frac{[a:(17 - 14)]}{[v:0.2] \\cdot [g:10]} = 15.5"
   color:
@@ -1291,11 +1243,11 @@ mean-conditional-drawdown-at-risk-optimization:
   formula: 2
 mean-maximum-drawdown-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The maximum drawdown only looks at the largest fall below the highest point so far, from
-    18.2 to 1.2 in year 5. The method looks for the mix that keeps this number lowest for a given return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The maximum drawdown only looks at the largest distance below the highest point so far, 17 points in year 5.
+    The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: The mix added up over ten years, with one marked fall of 17 points from 18.2 to 1.2.
+  alt: The distance below the highest point as ten columns. Only the largest, 17 points, is coloured.
   chart: 'The lowest maximum drawdown puts 60% in Exxon Mobil and 32% in Johnson & Johnson:'
   numbers: "\\max\\left([a:0, 14, 7.4, 0, 17, \\dots]\\right) = 17"
   color:
@@ -1303,10 +1255,9 @@ mean-maximum-drawdown-optimization:
   formula: 2
 mean-average-drawdown-optimization:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. The average drawdown is the average distance below the highest point so far, with a zero
-    for each year at a new high. The method looks for the mix that keeps this number lowest for a given
-    return:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
+    The average drawdown is the average distance below the highest point so far, with a zero for each year at a
+    new high. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
   alt: The distance below the highest point as ten columns, with a level at their average of 5.5 points.
   numbers: "\\frac{[a:14] + [a:7.4] + [a:17] + [a:6.2] + [a:1.8] + [a:8.4]}{[g:10]} = 5.48"
@@ -1370,11 +1321,12 @@ critical-line-weights:
   numbers: "1 - [o:0.6] = [a:0.4]"
 risk-contributions:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The mix has a volatility of 11.4%.
-    The contribution of a stock is its weight times the risk that each unit of it adds, the area of its
-    block. Stock A brings 81% of the risk with 60% of the money:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The mix has a volatility of 11.4%. Each
+    column shows how far it was from its average in that year, and which stock caused it. The contribution of a
+    stock is its weight times the risk that each unit of it adds. Stock A brings 81% of the risk with 60% of the
+    money:
   draw: true
-  alt: 'Two blocks: Stock A, 60% wide and 15.5 high, and Stock B, 40% wide and 5.3 high.'
+  alt: How far the mix was from its average in each of ten years, split into Stock A and Stock B.
   chart: 'Apple carries 54% of the volatility from 40% of the capital, the largest share of the four:'
   numbers: "[o:0.6] \\cdot [a:15.52] = 9.3"
   color:
@@ -1383,14 +1335,12 @@ risk-contributions:
   formula: 3
 conditional-value-at-risk-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The two worst years of the mix,
-    year 2 and year 5, cost it 15.5% on average. In those years Stock A lost 18% and 25%, on average 21.5%.
-    Times its weight that is its part, 83% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The two worst years of the mix, year 2
+    and year 5, cost it 15.5% on average. In those years Stock A lost 18% and 25%, on average 21.5%. Times its weight
+    that is its part, 83% of the total:
   draw: true
-  alt: >-
-    Ten yearly returns of Stock A, with the two years in which the mix lost most coloured: -18% and -25%.
-  chart: >-
-    Apple again carries 54% of the risk from 40% of the capital, the same split as in the volatility contribution:
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the two worst years are coloured.
+  chart: 'Apple again carries 54% of the risk from 40% of the capital, the same split as in the volatility contribution:'
   numbers: "[o:0.6] \\cdot [a:21.5] = 12.9"
   color:
     w_{i}: o
@@ -1398,13 +1348,11 @@ conditional-value-at-risk-contribution:
   formula: 3
 semideviation-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its semideviation is 7.27%. Only
-    the three years with a loss count, and each counts as much as the area of its block: the loss of the
-    mix times that of Stock A. This gives Stock A 84% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its semideviation is 7.27%. Only the three
+    years with a loss count, and a large loss counts more than in proportion. In each of them most of the loss came
+    from Stock A, which gives it 84% of the total:
   draw: true
-  alt: >-
-    Three blocks for the years with a loss, as wide as the loss of the mix and as high as that of Stock
-    A.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the three years with a loss are coloured.
   chart: 'Apple carries 55% of the downside risk from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:10.13] = 6.1"
   color:
@@ -1413,13 +1361,11 @@ semideviation-contribution:
   formula: 3
 mean-absolute-deviation-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. It lies 9.08 points from its
-    average in a typical year. Stock A itself was 12.28 points from its own average, always on the same
-    side as the mix. Times its weight that is 81% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. It lies 9.08 points from its average in
+    a typical year. Stock A itself was 12.28 points from its own average, always on the same side as the mix. Times
+    its weight that is 81% of the total:
   draw: true
-  alt: >-
-    How far Stock A was from its average in each year, on the same side as the mix, with an average of
-    12.3 points.
+  alt: How far the mix was from its average in each of ten years, split into Stock A and Stock B.
   chart: 'Apple carries 55% of the risk from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:12.28] = 7.4"
   color:
@@ -1428,16 +1374,15 @@ mean-absolute-deviation-contribution:
   formula: 3
 conditional-drawdown-at-risk-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The two deepest falls below its
-    highest point, in year 2 and year 5, are 15.5 points on average. In the same stretches Stock A fell
-    18 and 25 points, on average 21.5. Times its weight that is 83% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The two deepest falls below its highest
+    point, in year 2 and year 5, are 15.5 points on average. In the same stretches Stock A fell 18 and 25 points,
+    on average 21.5. Times its weight that is 83% of the total:
   draw: true
   alt: >-
-    The return of Stock A added up over ten years, with falls of 18 and 25 points in the two years that
-    count.
-  chart: >-
-    Apple carries 64% of the drawdown risk from 40% of the capital, while Exxon Mobil offsets part of
-    it at -13%:
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. Only the two
+    deepest falls are coloured.
+  chart: 'Apple carries 64% of the drawdown risk from 40% of the capital, while Exxon Mobil offsets part of it at
+    -13%:'
   numbers: "[o:0.6] \\cdot [a:21.5] = 12.9"
   color:
     w_{i}: o
@@ -1445,11 +1390,10 @@ conditional-drawdown-at-risk-contribution:
   formula: 6
 worst-realization-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its worst year was year 5, with
-    a loss of 17%. Stock A lost 25% in that year and Stock B 5%. Times its weight, Stock A caused 15 of
-    the 17 points:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its worst year was year 5, with a loss
+    of 17%. Stock A lost 25% in that year and Stock B 5%. Times its weight, Stock A caused 15 of the 17 points:
   draw: true
-  alt: The loss of 17% in the worst year as a bar of 15 for Stock A and 2 for Stock B.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the worst year is coloured.
   chart: 'Apple carries 53% of the worst realization from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:25] = 15"
   color:
@@ -1458,13 +1402,11 @@ worst-realization-contribution:
   formula: 3
 gini-mean-difference-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Two of its years lie 13.4 points
-    apart on average. When a little more Stock A is added, that gap grows by 18.07 for each unit of weight,
-    the slope of the line. Times its weight that is 81% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Two of its years lie 13.4 points apart
+    on average. When a little more Stock A is added, that gap grows by 18.07 for each unit of weight, as Stock A
+    makes up most of every good and every bad year. Times its weight that is 81% of the total:
   draw: true
-  alt: >-
-    The average gap between two years for each weight of Stock A, a rising line with a slope of 18.1 at
-    0.6.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. All years are coloured.
   chart: 'Apple carries 55% of the risk from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:18.07] = 10.8"
   color:
@@ -1473,12 +1415,11 @@ gini-mean-difference-contribution:
   formula: 3
 lower-partial-moment-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. It lost money in three years,
-    on average 3.76 points a year over all ten. Stock A lost 18, 25 and 9% in those years, 52 in all,
-    or 5.2 a year. Times its weight that is 83% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. It lost money in three years, on average
+    3.76 points a year over all ten. Stock A lost 18, 25 and 9% in those years, 52 in all, or 5.2 a year. Times
+    its weight that is 83% of the total:
   draw: true
-  alt: >-
-    Steps of 18, 25 and 9 for the losses of Stock A in the three years in which the mix lost, 52 together.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the three years with a loss are coloured.
   chart: 'Apple carries 56% of the shortfall from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:5.2] = 3.1"
   color:
@@ -1487,14 +1428,15 @@ lower-partial-moment-contribution:
   formula: 3
 maximum-drawdown-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its largest fall runs from its
-    highest point in year 4 to year 5 and is 17 points deep. Stock A fell 25 points in that time. Times
-    its weight, it caused 88% of the fall:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its largest fall runs from its highest
+    point in year 4 to year 5 and is 17 points deep. Stock A fell 25 points in that time. Times its weight, it caused
+    88% of the fall:
   draw: true
-  alt: 'The falls from year 4 to year 5: Stock A by 25 points, the mix by 17 and Stock B by 5.'
-  chart: >-
-    Apple carries 68% of the maximum drawdown from 40% of the capital, while Johnson & Johnson reduces
-    it by 4%:
+  alt: >-
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. Only the deepest
+    fall is coloured.
+  chart: 'Apple carries 68% of the maximum drawdown from 40% of the capital, while Johnson & Johnson reduces it
+    by 4%:'
   numbers: "[o:0.6] \\cdot [a:25] = 15"
   color:
     w_{i}: o
@@ -1502,13 +1444,14 @@ maximum-drawdown-contribution:
   formula: 4
 average-drawdown-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. On average it lies 5.48 points
-    below its highest point. Stock A lies 8.2 points below its own value at that moment, on average over
-    the ten years. Times its weight that is 90% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. On average it lies 5.48 points below its
+    highest point. Stock A lies 8.2 points below its own value at that moment, on average over the ten years. Times
+    its weight that is 90% of the total:
   draw: true
-  alt: 'How far Stock A fell in each year since the last high of the mix: 18, 9, 25, 11, 5 and 14 points.'
-  chart: 'Apple carries 74% of the average drawdown from 40% of the capital, while Exxon Mobil offsets
-    21%:'
+  alt: >-
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. All years
+    are coloured.
+  chart: 'Apple carries 74% of the average drawdown from 40% of the capital, while Exxon Mobil offsets 21%:'
   numbers: "[o:0.6] \\cdot [a:8.2] = 4.9"
   color:
     w_{i}: o
@@ -1516,11 +1459,13 @@ average-drawdown-contribution:
   formula: 4
 ulcer-index-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its Ulcer Index is 8.07. Each
-    year below the highest point counts as much as the area of its block, so the years in which both the
-    mix and Stock A were far down count most. That gives Stock A 86% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its Ulcer Index is 8.07. Each year below
+    the highest point counts more than in proportion, so the years in which both the mix and Stock A were far down
+    count most. That gives Stock A 86% of the total:
   draw: true
-  alt: Six blocks, as wide as the fall of the mix in a year and as high as the fall of Stock A.
+  alt: >-
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. All years
+    are coloured.
   chart: 'Apple carries 69% of the Ulcer Index from 40% of the capital, while Exxon Mobil offsets 18%:'
   numbers: "[o:0.6] \\cdot [a:11.62] = 7.0"
   color:
@@ -1529,16 +1474,13 @@ ulcer-index-contribution:
   formula: 4
 value-at-risk-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its value at risk is the loss
-    in the second-worst year of ten, 14% in year 2. Stock A lost 18% in that year. Times its weight, it
-    caused 77% of the loss:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its value at risk is the loss in the second-worst
+    year of ten, 14% in year 2. Stock A lost 18% in that year. Times its weight, it caused 77% of the loss:
   draw: true
-  alt: >-
-    The loss of 14% in the second-worst year as columns: Stock A lost 18% and Stock B 8%, which add 10.8
-    and 3.2.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the second-worst year is coloured.
   chart: >-
-    Microsoft carries 82% of the Value at Risk with 30% of the capital, while Johnson & Johnson and Exxon
-    Mobil offset some of it:
+    Microsoft carries 82% of the Value at Risk with 30% of the capital, while Johnson & Johnson and Exxon Mobil
+    offset some of it:
   numbers: "[o:0.6] \\cdot [a:18] = 10.8"
   color:
     w_{i}: o
@@ -1546,12 +1488,13 @@ value-at-risk-contribution:
   formula: 3
 entropic-value-at-risk-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B over ten years. The entropic Value
-    at Risk counts every year, but the bad ones far more heavily. Stock A lost 25% in year 5 and 18% in
-    year 2, which gives 22.7%. Times its weight that is 86% of the whole risk:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B over ten years. The entropic Value at Risk
+    counts every year, but the bad ones far more heavily. Stock A lost 25% in year 5 and 18% in year 2, which gives
+    22.7%. Times its weight that is 86% of the whole risk:
   draw: true
-  alt: 'Bars for how much each year counts: 71% for year 5, 26% for year 2 and almost nothing for the
-    rest.'
+  alt: >-
+    Ten yearly returns of the mix, split into Stock A and Stock B. The two worst years, which count for almost everything,
+    are coloured.
   chart: 'Apple carries 55% of the Entropic Value at Risk from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:22.7\\%] = 13.6\\%"
   color:
@@ -1560,11 +1503,11 @@ entropic-value-at-risk-contribution:
   formula: 3
 tail-gini-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The tail Gini looks at the worst
-    year, the worst two and the worst three, instead of at one limit. The middle one counts most here.
-    Times its weight, Stock A causes 84% of the risk:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The tail Gini looks at the worst year,
+    the worst two and the worst three, instead of at one limit. The middle one counts most here. Times its weight,
+    Stock A causes 84% of the risk:
   draw: true
-  alt: Three bars for the loss of Stock A in the worst one, two and three years of the mix.
+  alt: Ten yearly returns of the mix, split into Stock A and Stock B. The three worst years are coloured.
   chart: 'Apple carries 53% of the Tail Gini from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:20.9\\%] = 12.5\\%"
   color:
@@ -1573,13 +1516,14 @@ tail-gini-contribution:
   formula: 6
 kurtosis-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. This measure raises the distance
-    from the average to the fourth power, so three extreme years make up almost all of it. It comes to
-    169 for the mix, and each unit of Stock A adds 464. As it is a squared number, the part of Stock A
-    is half of the product, 82% of the total:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. This measure raises the distance from the
+    average to the fourth power, so three extreme years make up almost all of it. It comes to 169 for the mix, and
+    each unit of Stock A adds 464. As it is a squared number, the part of Stock A is half of the product, 82% of
+    the total:
   draw: true
   alt: >-
-    The distance of each year from the average to the fourth power. Year 5 and year 2 are by far the largest.
+    How far the mix was from its average in each of ten years, split into Stock A and Stock B. Years 2, 4 and 5
+    are the largest.
   chart: 'Apple carries 59% of the kurtosis from 40% of the capital:'
   numbers: "\\frac{[o:0.6] \\cdot [a:464]}{2} = 139.2"
   color:
@@ -1588,13 +1532,13 @@ kurtosis-contribution:
   formula: 3
 drawdown-at-risk-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. In nine out of ten years its
-    drawdown was 14% or less, so that is the Drawdown at Risk. It belongs to year 2, in which Stock A
-    lost 18%. Times its weight that is 77% of the drawdown:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. In nine out of ten years its drawdown was
+    14% or less, so that is the Drawdown at Risk. It belongs to year 2, in which Stock A lost 18%. Times its weight
+    that is 77% of the drawdown:
   draw: true
   alt: >-
-    The total return of a mix over ten years, with its two deepest falls: 14% in year 2 and 17% in year
-    5.
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. Only the second-deepest
+    fall is coloured.
   chart: 'Apple carries 74% of the drawdown at risk from 40% of the capital, and Exxon Mobil offsets 28%:'
   numbers: "[o:0.6] \\cdot [a:18\\%] = 10.8\\%"
   color:
@@ -1603,13 +1547,13 @@ drawdown-at-risk-contribution:
   formula: 4
 entropic-drawdown-at-risk-contribution:
   lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Every drawdown counts here, but
-    the deepest far more than the others. In those same years Stock A stood 23.1% lower. Times its weight
-    that is 86% of the total risk of 16%:
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Every drawdown counts here, but the deepest
+    far more than the others. In those same years Stock A stood 23.1% lower. Times its weight that is 86% of the
+    total risk of 16%:
   draw: true
   alt: >-
-    Bars that hang down for the drawdown in each of ten years. Year 5 with 17% and year 2 with 14% are
-    the deepest.
+    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. The two deepest
+    falls, which count for almost everything, are coloured.
   chart: 'Apple carries 65% of the entropic drawdown at risk from 40% of the capital:'
   numbers: "[o:0.6] \\cdot [a:23.1\\%] = 13.9\\%"
   color:

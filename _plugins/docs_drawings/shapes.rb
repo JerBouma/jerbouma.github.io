@@ -361,7 +361,7 @@ module DocsIllustrations
         [[a, tones[0]], [b, tones[1]]].each_with_index do |(v, tone), k|
           next if v.zero?
           from = v.positive? ? up : down
-          shown = counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), 14)
+          shown = counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), s(15, 11))
           bar(i * slot + slot * 0.12, y.([from, from + v].max), slot * 0.76, v.abs * u - (k.zero? ? 1.5 : 0), TONES[counts ? tone : :n], shown ? num(v.round(1)) : nil, :size => s(15, 11))
           v.positive? ? up += v : down += v
         end
