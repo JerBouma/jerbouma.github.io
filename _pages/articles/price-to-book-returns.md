@@ -187,7 +187,7 @@ gaps = pd.DataFrame(gaps)
 {% endcapture %}
 {% include ft-chart.html id="ptb-rd" src="/assets/data/article-charts.json" label="Return per year of the cheapest minus the most expensive fifth of the S&P 500 on price to book, with book value as reported and with R&D counted as an asset, 1991 to 2025" code=code_rd mcp="What were the price-to-book ratio, the total equity and the research and development expenses of the five fiscal years 2020 to 2024 of Apple, Microsoft, Alphabet, Merck and Intel?" %}
 
-**With R&D counted as an asset, the cheapest fifth trailed the most expensive by about 2% a year after 2007, where it trailed by about 3% with book value as reported.** That is a small improvement, and like the losses themselves it could simply be chance. Before 2007 the adjusted version also did a little better. In the sort of May 2025, research capital added about 15% to the book value of the members, and about a sixth of the companies moved to another fifth.
+**With R&D counted as an asset, the cheapest fifth trailed the most expensive by about 2% a year after 2007, where it trailed by about 3% with book value as reported.** That is a small improvement, and like the losses themselves it could simply be chance. In the sort of May 2025, research capital added about 15% to the book value of the members, and about a sixth of the companies moved to another fifth.
 
 My version is simpler than theirs. It counts only research, not part of overhead spending as a stand-in for brands and organisation, and it doesn't sort within industries. Their result and mine can both hold. Mine says that adding research alone to book value doesn't bring back what price to book earned before 2007.
 

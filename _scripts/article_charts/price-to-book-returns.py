@@ -313,7 +313,7 @@ def sp500_chart(out: dict, facts: dict) -> None:
             "missing ones are often companies that disappeared later: the first sort, of May 1991, has about 150 companies, the one of May 2006 about 330.",
             "With R&D counted as an asset, the R&D of the past five years is added to book equity, written off in straight "
             "lines over five years. In the sort of May 2025 that moved about a sixth of the companies into another fifth.",
-            "None of the gaps after 2007 can be told apart from chance. From 1991 to 2006 the gaps are larger than chance would easily give, with the caveat of the missing companies.",
+            "None of the gaps after 2007 can be told apart from chance. The gaps of 1991 to 2006 rest on few companies in the early years and move with how the members are collected, so read them as rough.",
         ],
     }
     facts["sp500 gaps"] = (frame * 100).round(1).to_dict()
