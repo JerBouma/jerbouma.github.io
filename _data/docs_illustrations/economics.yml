@@ -538,12 +538,12 @@ commodity-prices:
   chart: 'Brent crude rose from 55.6 euros a barrel in October 2025 to 111.6 in October 2026:'
 taylor-rule:
   lead: >-
-    Take a neutral policy rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential.
-    The rule adds half of the 2 points above the target and half of the output gap, and calls for 7.5%:
+    Take a neutral policy rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential. The
+    rule adds half of the 2 points above the target and half of the output gap, and calls for 7.5%:
   draw: true
   alt: >-
-    Steps of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and 0.5 for the output
-    gap, together 7.5%.
+    Steps of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and 0.5 for the output gap, together
+    7.5%.
   color:
     Neutral Rate: a
     Inflation Rate: o
@@ -553,12 +553,12 @@ taylor-rule:
   chart: 'The policy rate was 0.1% in 2021, while the Taylor rule called for 7.7%:'
 balanced-approach-rule:
   lead: >-
-    Take a neutral rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential.
-    The rule weighs the output gap fully and calls for 8%:
+    Take the same economy, with a neutral rate of 2%, inflation of 4% against a target of 2%, and output 1% above
+    potential. This rule weighs the output gap fully instead of by half, and calls for 8%:
   draw: true
   alt: >-
-    A column of 8%, made of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and
-    1 for the output gap.
+    Steps of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and 1 for the output gap, together
+    8%.
   color:
     Neutral Rate: a
     Inflation Rate: o
@@ -568,14 +568,14 @@ balanced-approach-rule:
   chart: 'The balanced approach rule peaked at 12.3% in 2022 and fell to -1.3% in 2020:'
 inertial-taylor-rule:
   lead: >-
-    Take a central bank with a rate of 5%, while the ordinary rule says 3%. It does not go there at once,
-    as large steps upset markets and the data can still change. Each quarter keeps 85% of the old rate,
-    so after a year a little over half of the distance is left:
+    Take a central bank with a rate of 5%, while the ordinary rule says 3%. It does not go there at once, as large
+    steps upset markets and the data can still change. Each quarter keeps 85% of the old rate, so after a year the
+    old rate counts for 52% and the rule for the other 48%:
   draw: true
-  alt: Bars that go down from 5% in smaller and smaller steps to the 3% of the rule.
+  alt: Steps of 2.61 for the old rate and 1.43 for the rule, together 4.04%.
   chart: >-
-    The inertial Taylor rule was 0.5% in 2020 and peaked at 6.0% in 2022, while the policy rate stood
-    at 1.7% that year:
+    The inertial Taylor rule was 0.5% in 2020 and peaked at 6.0% in 2022, while the policy rate stood at 1.7% that
+    year:
   numbers: "[a:0.85]^{4} \\cdot [o:5\\%] + \\left(1 - [a:0.85]^{4}\\right) \\cdot [v:3\\%] = 4.0\\%"
   color:
     "\\rho": a

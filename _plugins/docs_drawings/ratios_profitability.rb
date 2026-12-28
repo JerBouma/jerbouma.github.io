@@ -165,10 +165,6 @@ module DocsIllustrations
     d.flow([100, :a, ["Revenue", "Sales"]], [-40, :o, ["Goods", "Goods"]], [-15, :v, ["Overhead", "Staff"]], [-10, :g, ["Research", "R&D"]], [-5, :y, ["Interest", "Int."]], [nil, :m, ["Profit", "Profit"]], [100, :e, ["Book equity", "Equity"], :new])
   end
 
-  DRAWINGS["ratios/ball-operating-profitability"] = lambda do |d|
-    d.pillars([["Revenue: 100", "Revenue"], :a, [[40, :o, nil, ["Goods: 40", "40"]], [25, :v, nil, ["Overhead: 25", "25"]], [35, :a, nil, ["Left: 35", "35"]]]], [["Total assets", "Assets"], :g, [[100, :g]]])
-  end
-
   DRAWINGS["ratios/cash-return-on-invested-capital-croic"] = lambda do |d|
     d.rows(200,[["Capital: 200", "Capital: 200"],:t,[[120,:a,nil,["Equity: 120", "Equity: 120"]],[80,:v,nil,["Debt: 80", "Debt: 80"]]]],[["Free cash flow: 30", "Free cash flow: 30"],:o,[[30,:o,nil,["30", "30"]]]])
   end

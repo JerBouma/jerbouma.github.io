@@ -90,10 +90,6 @@ module DocsIllustrations
     d.rows(4.08, [["Compounded continuously", "Compounded continuously"], :a, [[4, :a, nil, "4.00%"]], 4.08], [["The same return as a yearly rate", "The same return, yearly"], :m, [[4.08, :m, nil, "4.08%"]]])
   end
 
-  DRAWINGS["fixedincome/fitted-bond-curve"] = lambda do |d|
-    d.terms(["What each term adds to the rate at seven years (%)", "Rate at seven years (%)"], [4.5, :a, ["Level", "Level"]], [-0.33, :o, ["Slope", "Slope"]], [0.2, :v, ["First hump", "Hump 1"]], [0.14, :g, ["Second hump", "Hump 2"]], [4.51, :m, ["Fitted rate", "Fitted"]])
-  end
-
   DRAWINGS["fixedincome/forward-inflation-index"] = lambda do |d|
     d.plot(["Price index", "Price index"], [0, 12], [298, 311.5], [[:at, 12, :v, nil], [:line, [[0, 300], [12, 306]], :o], [:dot, 0, 300, :a], [:text, 0.05, 303.4, ["Today: 300", "Today: 300"], :a, :start], [:gap, 12, 306, 309.06, :g, nil, :left], [:text, 6.3, 302, ["Expected inflation: 2% a year", "2% a year"], :o, :start], [:dot, 12, 309.06, :m, ["Expected: 309.1", "309.1"], :left], [:text, 11.7, 307.2, ["Seasonal factor of the month: 1.01", "Season: 1.01"], :g, :end], [:text, 0.1, 298.6, ["Seasonal factor of the base month: 1.00", "Base month: 1.00"], :y, :start]], :ticks => [[0, "0"], [6, "6"], [12, ["12 months", "12"]]])
   end
@@ -134,10 +130,6 @@ module DocsIllustrations
     d.plot(["Price of the bond", "Price of the bond"], [-1.5, 1.5], [88, 113], [[:line, [[-1.5, 111.7], [-1, 107.62], [0, 100], [1, 93.1], [1.5, 89.9]], :m], [:dot, -1, 107.62, :a, ["One point lower: 107.62", "Lower: 107.62"], :upright], [:dot, 0, 100, :v, ["Today: 100", "Today: 100"], :upright], [:dot, 1, 93.1, :o, ["One point higher: 93.10", "Higher: 93.10"], :downleft], [:line, [[-1, 89.5], [0, 89.5]], :g], [:text, -0.5, 90.6, ["Step: 1 point", "Step: 1 point"], :g]], :ticks => [[-1, "-1"], [0, "0"], [1, "+1"]], :xname => ["Change in the ten-year rate", "Ten-year rate"])
   end
 
-  DRAWINGS["fixedincome/kim-wright-term-premium"] = lambda do |d|
-    d.plot(["Rate over the next two years (%)", "Rate, next two years (%)"], [0, 2], [3.3, 5.1], [[:line, [[0, 4.8], [2, 3.6]], :p], [:level, 4.6, :a, ["Fitted yield: 4.6%", "Fitted: 4.6%"], :end], [:level, 4.2, :o, ["Expected on average: 4.2%", "Expected: 4.2%"], :start]], :ticks => [[0, "Today"], [1, ["1 year", "1 year"]], [2, ["2 years", "2"]]])
-  end
-
   DRAWINGS["fixedincome/loan-payment"] = lambda do |d|
     d.share(["360 payments of 1,432: 515,610", "360 payments: 515,610"], [300, :a, ["The loan", "The loan"], "300,000"], [215.6, :o, ["Interest at 4% a year", "Interest at 4%"], "215,610"], :tone => :v)
   end
@@ -152,14 +144,6 @@ module DocsIllustrations
 
   DRAWINGS["fixedincome/moody-s-corporate-bond-yields"] = lambda do |d|
     d.pillars([["Aaa bonds: 5.1%", "Aaa: 5.1%"], :o, [[5.1, :o, nil, "5.1%"]]], [["Baa bonds: 6.0%", "Baa: 6.0%"], :a, [[5.1, :a, nil, "5.1%"], [0.9, :b, nil, "0.9%"]]], :line_at => 5.1, :note => ["For the weaker credit", "Weaker"], :note_at => 5.55, :note_tone => :a)
-  end
-
-  DRAWINGS["fixedincome/nelson-siegel-fitted-bond-curve"] = lambda do |d|
-    d.plot(["Yield by maturity (%)", "Yield by maturity (%)"], [0, 20], [3.1, 4.75], [[:fill, (0..80).map { |i| [i / 4.0, 4.3] } + (0..80).map { |i| [i / 4.0, 4.3 - d.slope(2).(i / 4.0)] }.reverse, :o], [:fill, (0..80).map { |i| [i / 4.0, 4.3 - d.slope(2).(i / 4.0)] } + (0..80).map { |i| [i / 4.0, 4.3 - d.slope(2).(i / 4.0) + d.hump(2).(i / 4.0)] }.reverse, :v], [:line, ->(m) { 4.3 }, :a], [:line, ->(m) { 4.3 - d.slope(2).(m) }, :o], [:line, ->(m) { 4.3 - d.slope(2).(m) + d.hump(2).(m) }, :v], [:text, 19.8, 4.45, ["Level: 4.3", "Level: 4.3"], :a, :end], [:text, 6.2, 3.68, ["The slope takes off 0.37 at five years", "Slope: -0.37"], :o, :start], [:text, 2.6, 3.95, ["", ""], :v], [:dot, 5, 4.22, :v], [:text, 5, 4.44, ["Hump adds 0.29: 4.22", "Hump: +0.29"], :v]], :ticks => [[0, "0"], [5, ["5 years", "5"]], [10, "10"], [20, "20"]])
-  end
-
-  DRAWINGS["fixedincome/nelson-siegel-model"] = lambda do |d|
-    d.plot(["Zero rate by maturity (%)", "Zero rate by maturity (%)"], [0, 15], [-1.0, 5.0], [[:line, ->(m) { 3.5 }, :a, true], [:line, d.slope(1.5), :o], [:line, ->(m) { -d.hump(1.5).(m) }, :v], [:line, ->(m) { 3.5 + d.slope(1.5).(m) - d.hump(1.5).(m) }, :m], [:dot, 5, 3.54, :m, ["Zero rate at five years: 3.54%", "3.54%"], :up], [:text, 14.8, 2.95, ["Level: 3.5", "Level"], :a, :end], [:text, 3, 0.75, ["Slope", "Slope"], :o, :start], [:text, 3, -0.78, ["Trough", "Trough"], :v, :mid]], :ticks => [[0, "0"], [5, ["5 years", "5"]], [10, "10"], [15, "15"]], :zero => true)
   end
 
   DRAWINGS["fixedincome/nelson-siegel-svensson"] = lambda do |d|

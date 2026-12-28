@@ -276,29 +276,17 @@ dividend-yield:
     Coca-Cola's dividend yield stayed close to 3% from 2021 to 2025, while PepsiCo's rose from 2.5% to
     3.9%:
 dividend-payout-ratio:
-  lead: >-
-    Take a company that makes a profit of 100, pays 40 of it to its shareholders and keeps the other 60
-    to invest:
-  flow:
-    value: '100'
-    parts:
-    - size: 40
-      label: Dividends to shareholders
-      value: '40'
-      label_short: Dividends
-      color: o
-    - size: 60
-      label: Kept in the company
-      value: '60'
-    title: Net income
-  alt: Net income of 100 that flows to dividends to shareholders (40), with 60 left as kept in the company.
+  lead: 'Take a company that makes a profit of 100, pays 40 of it to its shareholders and keeps the other 60 to
+    invest:'
+  draw: true
+  alt: A net income of 100, of which 40 is paid in dividends and 60 is kept.
   color:
     Dividends Paid: o
     Net Income: a
   numbers: "\\frac{[o:40]}{[a:100]} = 40\\%"
   chart: >-
-    McDonald's paid out between 52% and 67% of its profit in each year from 2021 to 2025. Texas Instruments
-    paid out slightly more than it earned in 2024 and 2025:
+    McDonald's paid out between 52% and 67% of its profit in each year from 2021 to 2025. Texas Instruments paid
+    out slightly more than it earned in 2024 and 2025:
 enterprise-value:
   lead: >-
     Take a company whose shares are worth 100 together, with 40 of debt and 20 of cash, and no minority
@@ -1346,20 +1334,19 @@ operating-profitability:
     Book Equity: e
 ball-operating-profitability:
   lead: >-
-    Take a company with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and administrative
-    expenses. Its research and development, 12, is seen as an investment and is not taken off. What is
-    left is 35, and with 100 of total assets that is 35%:
+    Take the same kind of company, with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and
+    administrative expenses. Its research and development is seen as an investment and is not taken off, and neither
+    is its interest. What is left is 35, and with 100 of total assets that is 35%:
   draw: true
-  alt: A column of 100 in revenue, 40 for goods, 25 for overhead and 35 left, next to assets of 100.
-  numbers: "\\frac{[a:100] - [o:40] - [v:25]}{[g:100]} = 35\\%"
+  alt: Steps from a revenue of 100, down 40 and 25, to 35, next to assets of 100.
+  numbers: "\\frac{[a:100] - [o:40] - [v:25]}{[e:100]} = 35\\%"
   chart: >-
-    Merck's Ball operating profitability peaked at 33% of its assets in 2024, while Pfizer's dropped to
-    9% in 2023:
+    Merck's Ball operating profitability peaked at 33% of its assets in 2024, while Pfizer's dropped to 9% in 2023:
   color:
     Revenue: a
     Cost of Goods Sold: o
     SGA Expenses: v
-    Total Assets: g
+    Total Assets: e
 cash-based-operating-profitability:
   lead: >-
     Take a company with 100 in revenue and 75 in costs. Its customers still have to pay more than a year
@@ -2167,19 +2154,19 @@ earnings-yield:
     in 2023 and fell to 4% in 2025:
 total-payout-ratio:
   lead: >-
-    Take a company with 100 of net income in a year, which pays 40 in dividends and buys back shares for
-    60:
+    Take a company that makes a profit of 100, pays 40 of it in dividends and buys back its own shares for 30. Both
+    reach the shareholders, so 70 counts, and the other 30 is kept to invest:
   draw: true
-  alt: Net income of 100, 40 paid in dividends and 60 spent on buybacks.
+  alt: A net income of 100, of which 40 is paid in dividends, 30 is spent on buybacks and 30 is kept.
   color:
     Dividends Paid: o
     Common Stock Repurchased: v
     Net Income: a
   formula: 0
-  numbers: "\\frac{[o:40] + [v:60]}{[a:100]} = 100\\%"
+  numbers: "\\frac{[o:40] + [v:30]}{[a:100]} = 70\\%"
   chart: >-
-    Texas Instruments paid out 130% of its net income in 2025, up from 57% in 2021, while Johnson & Johnson's
-    stayed between 48% and 101%:
+    Texas Instruments paid out 130% of its net income in 2025, up from 57% in 2021, while Johnson & Johnson's stayed
+    between 48% and 101%:
 tangible-asset-value:
   lead: >-
     Take a company with 300 of total assets, 200 of total liabilities and 20 of goodwill. What is left
@@ -2371,14 +2358,14 @@ composite-debt-issuance:
   formula: 0
 net-external-financing:
   lead: >-
-    Take a company that issued shares for 20, bought back 50 and paid 30 in dividends, so 60 went to its
-    shareholders. It also borrowed 10 more than it repaid. In total it returned money instead of asking
-    for it. Companies that raise a lot tend to do worse in the years after:
+    Take a company that issued shares for 20, bought back 50 and paid 30 in dividends, so 60 went to its shareholders.
+    It also borrowed 10 more than it repaid. In total it returned money instead of asking for it. Companies that
+    raise a lot tend to do worse in the years after:
   draw: true
   alt: Bars for 20 of shares issued, 80 paid out to shareholders and 10 borrowed.
   chart: >-
-    Apple's net external financing was between -26% and -32% of its average assets from 2021 to 2025,
-    while Exxon's stayed between -8% and -11%:
+    Apple's net external financing was between -26% and -32% of its average assets from 2021 to 2025, while Exxon's
+    stayed between -8% and -11%:
   numbers: "\\frac{[a:-60] + [o:10]}{[v:200]} = -25\\%"
   color:
     Net Equity Financing: a
@@ -2387,30 +2374,32 @@ net-external-financing:
   formula: 2
 net-equity-financing:
   lead: >-
-    Take a company with 200 of average total assets. It raises 20 from shareholders but pays out 80 in
-    buybacks and dividends. Its net equity financing is -60, which is -30% of its assets:
+    Take a company that issued shares for 20, bought back 50 and paid 30 in dividends. Its net equity financing
+    is -60, which is -30% of its average assets of 200. The money it borrowed does not count here:
   draw: true
-  alt: A column of 20 raised above zero and 80 paid out below it, a net of -60.
-  numbers: "\\frac{[a:20] - [o:80]}{[g:200]} = \\frac{[v:-60]}{[g:200]} = -30\\%"
+  alt: >-
+    Bars for 20 of shares issued, 50 bought back and 30 of dividends, next to grey bars for what it borrowed and
+    repaid.
+  numbers: "\\frac{[a:-60]}{[v:200]} = -30\\%"
   chart: >-
-    Microsoft's net equity financing shrank from -13% of its assets in 2021 to -7% in 2025, while Apple's
-    stayed near -29% in every year:
+    Microsoft's net equity financing shrank from -13% of its assets in 2021 to -7% in 2025, while Apple's stayed
+    near -29% in every year:
   color:
-    Net Equity Financing: v
-    Average Total Assets: g
+    Net Equity Financing: a
+    Average Total Assets: v
 net-debt-financing:
   lead: >-
-    Take a company with 200 of average total assets that borrows 50 in a year and repays 40 of its debt.
-    Its net debt financing is 10, which is 5% of its assets:
+    Take a company that borrowed 40 and repaid 30. Its net debt financing is 10, which is 5% of its average assets
+    of 200. What it raised from its shareholders or paid to them does not count here:
   draw: true
-  alt: Steps from 50 borrowed, down 40 repaid, to 10 of new debt, next to assets of 200.
-  numbers: "\\frac{[a:50] - [o:40]}{[g:200]} = \\frac{[v:10]}{[g:200]} = 5\\%"
+  alt: Bars for 40 borrowed and 30 repaid, next to grey bars for shares issued, bought back and dividends.
+  numbers: "\\frac{[o:10]}{[v:200]} = 5\\%"
   chart: >-
-    Apple's net debt financing was 4% of its assets in 2021 and -2% in 2025, while Exxon's was -6% in
-    2021 and close to zero in 2025:
+    Apple's net debt financing was 4% of its assets in 2021 and -2% in 2025, while Exxon's was -6% in 2021 and close
+    to zero in 2025:
   color:
-    Net Debt Financing: v
-    Average Total Assets: g
+    Net Debt Financing: o
+    Average Total Assets: v
 cash-productivity:
   lead: >-
     Take a company with a market capitalization of 500, 100 of long-term debt and total assets of 400.
