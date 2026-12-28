@@ -2,20 +2,22 @@
 
 kpss-test:
   lead: >-
-    Take a price that wanders for 60 days. The test adds up its distances from the average, day after
-    day. For a series that keeps returning to its average they cancel out and the total stays small. Here
-    it drifts far away from zero, so the statistic is high and the series is not stationary:
+    Take a price that wanders for 60 days. The test adds up its distances from the average, day after day. For a
+    series that keeps returning to its average they cancel out and the total stays small. Here it drifts away for
+    weeks. The statistic comes to 0.40, just under the 5% critical value of 0.46, so 60 days are not quite enough
+    to call the series non-stationary:
   draw: true
   alt: The running total of the distances of a price from its average, a deep valley over 60 days.
   formula: 3
   chart: >-
-    Over 2021 to 2025 the S&P 500 and the Nikkei both come out at about ten times the 5% critical value
-    of 0.46, so neither keeps returning to a fixed level:
+    Over 2021 to 2025 the S&P 500 and the Nikkei both come out at about ten times the 5% critical value of 0.46,
+    so neither keeps returning to a fixed level:
   numbers: "\\frac{[a:12115]}{[o:60]^{2} \\cdot [v:8.49]} = 0.4"
   color:
     "\\sum_{t=1}^{n} S_{t}^{2}": a
     "n": o
     "\\lambda^{2}": v
+  title: "Distances from the average pile up for weeks: 0.40, just under the limit of 0.46"
 variance-ratio-test:
   cut:
     - "A ratio above 1 means that moves tend to continue (momentum, trending), a ratio below 1 that they tend to reverse (mean reversion)."
@@ -35,14 +37,14 @@ variance-ratio-test:
     "\\sigma_{1}^{2}": a
 chow-denning-test:
   lead: >-
-    Take daily returns of a fund, tested for a random walk at four horizons. Each horizon gives its own
-    statistic, and the largest one decides. At 1.9 it stays below the limit of 2.49 for four tests at
-    once, so the returns look like a random walk:
+    Take daily returns of a fund, tested for a random walk at four horizons. Each horizon gives its own statistic,
+    and the largest one decides. At 1.9 it stays below the limit of 2.49 for four tests at once, so the returns
+    look like a random walk:
   draw: true
   alt: Four columns with the test statistics 0.8, 1.3, 1.9 and 1.1, all below a limit of 2.49.
   chart: >-
-    Over 2021 to 2025 none of the three sector funds rejects a random walk at the 5% level; the energy
-    fund's p-value is the highest, at 0.95:
+    Over 2021 to 2025 none of the three sector funds rejects a random walk at the 5% level; the energy fund's p-value
+    is the highest, at 0.95:
   numbers: "\\max\\left([a:0.8], [o:1.3], [v:1.9], [g:1.1]\\right) = 1.9"
   color:
     "\\left\\lvert z_{\\text{het}}(2)\\right\\rvert": a
@@ -50,22 +52,24 @@ chow-denning-test:
     "\\left\\lvert z_{\\text{het}}(8)\\right\\rvert": v
     "\\left\\lvert z_{\\text{het}}(16)\\right\\rvert": g
   formula: 0
+  title: The largest of four statistics stays below the limit of 2.49
 wright-rank-test:
   lead: >-
-    Take ten daily returns, one of which is a fall of 20%. The test ranks the days and gives each a score
-    by its rank, so the fall gets -1.57, close to the score of a fall of 0.8%. It then compares the variance
-    of the scores over two days with that over one day:
+    Take ten daily returns, one of which is a fall of 20%. The test ranks the days and gives each a score by its
+    rank, so the fall gets -1.57, close to the score of a fall of 0.8%. It then compares the variance of the scores
+    over two days with that over one day:
   draw: true
   alt: Ten columns with the score of each day, from -1.57 for the worst day to 1.57 for the best.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the energy and financial funds have ratios of 1.03, so their moves tend to carry
-    on, while the technology fund's ratio of 0.98 means its moves tend to reverse:
+    Over 2021 to 2025 the energy and financial funds have ratios of 1.03, so their moves tend to carry on, while
+    the technology fund's ratio of 0.98 means its moves tend to reverse:
   numbers: "\\frac{\\frac{[a:1.14]}{[o:1.11]} - 1}{\\sqrt{[v:0.1]}} = 0.09"
   color:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}": a
     "\\frac{\\sum_{t=1}^{n} x_{t}^{2}}{n - 1}": o
     "\\phi(q)": v
+  title: "Ten days scored by rank: one crash hardly moves the test, at 0.09"
 wright-rank-score-test:
   lead: >-
     Take ten daily returns, one of which is a fall of 20%. The test ranks the days, and each rank becomes the value
@@ -82,6 +86,7 @@ wright-rank-score-test:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}": a
     "\\frac{\\sum_{t=1}^{n} x_{t}^{2}}{n - 1}": o
     "\\phi(q)": v
+  title: 'Rank scores of ten days: a two-day spread hardly differs from one day'
 wright-sign-test:
   lead: >-
     Take ten daily returns and keep only whether each lies above or below the median of 0.45%. A fall of 20% then
@@ -98,6 +103,7 @@ wright-sign-test:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} s_{t-j}^{2}}{m}": a
     "\\frac{\\sum_{t=1}^{n} s_{t}^{2}}{n - 1}": o
     "\\phi(q)": v
+  title: 'Signs of ten days: a two-day spread of 1.11, equal to one day'
 unit-root-test:
   lead: >-
     Take a spread that is pulled back after each move, so it tends to fall when it is high and rise when
@@ -115,20 +121,19 @@ unit-root-test:
     "\\hat{\\gamma}": a
 phillips-perron-test:
   lead: >-
-    Take a price that wanders over 60 days. In a random walk the line through the days would run along
-    the dashed diagonal, with a slope of 1. The test takes the t-value of the gap to that slope and corrects
-    it for errors that are linked from day to day:
+    Take a price that wanders over 60 days. In a random walk the line through the days would run along the dashed
+    diagonal, with a slope of 1. The test takes the t-value of the gap to that slope and corrects it for errors
+    that are linked from day to day:
   draw: true
   alt: >-
-    Sixty dots of a price against the day before, with a line that is slightly less steep than the dashed
-    diagonal.
+    Sixty dots of a price against the day before, with a line that is slightly less steep than the dashed diagonal.
   formula: 7
   chart: >-
-    Over 2021 to 2025 the test cannot rule out that the three exchange rates keep wandering: all statistics
-    stay above the 5% critical value of -2.86:
+    Over 2021 to 2025 the test cannot rule out that the three exchange rates keep wandering: all statistics stay
+    above the 5% critical value of -2.86:
   numbers: >-
-    \sqrt{\frac{[a:1.19]}{[o:1.26]^{2}}} \cdot [v:(-1.81)] - \frac{[o:1.26]^{2} - [a:1.19]}{2 \cdot [o:1.26]
-    \cdot [y:1.11]} \cdot [e:60] \cdot [g:0.051] = -2
+    \sqrt{\frac{[a:1.19]}{[o:1.26]^{2}}} \cdot [v:(-1.81)] - \frac{[o:1.26]^{2} - [a:1.19]}{2 \cdot [o:1.26] \cdot
+    [y:1.11]} \cdot [e:60] \cdot [g:0.051] = -2
   color:
     "\\gamma_{0}": a
     "\\lambda": o
@@ -136,6 +141,7 @@ phillips-perron-test:
     "\\text{SE}(\\hat{\\rho})": g
     s: "y"
     "n": e
+  title: The slope against yesterday's level is close to the dashed random-walk line
 zivot-andrews-test:
   lead: >-
     Take a series that stays around 100 and moves to a level of 90 on day 30. An ordinary test sees no
@@ -185,19 +191,20 @@ ers-point-optimal-test:
     "\\hat{\\omega}^{2}": g
 ng-perron-test:
   lead: >-
-    Take a quote that jumps between the bid and the ask, around a price that wanders. Each jump is undone
-    the next day, so an ordinary test takes it for a return to the average. This test corrects the pull
-    for the bouncing and multiplies it by a measure of how precise it is:
+    Take a quote that jumps between the bid and the ask, around a price that wanders. Each jump is undone the next
+    day, so an ordinary test takes it for a return to the average. This test corrects the pull for the bouncing
+    and multiplies it by a measure of how precise it is:
   draw: true
   alt: A quote that jumps up and down around the price underneath it.
   formula: 9
   chart: >-
-    Over 2021 to 2025 none of the three rates shows a pull back to an average under this test, since every
-    statistic is above the 5% critical value of -1.98:
+    Over 2021 to 2025 none of the three rates shows a pull back to an average under this test, since every statistic
+    is above the 5% critical value of -1.98:
   numbers: "[a:-12.4] \\cdot [o:0.20] = -2.48"
   color:
     "\\text{MZ}_{\\alpha}": a
     "\\text{MSB}": o
+  title: "A quote bounces around its price, and the test corrects for that bounce"
 fractional-difference:
   lead: >-
     Take a price of 102 today, 101 yesterday and 100 the day before. A first difference only subtracts
@@ -215,20 +222,20 @@ fractional-difference:
     X_{t-k}: o
 minimum-fractional-difference:
   lead: >-
-    Take the log price of a stock. The higher the order of differencing, the less is left of its memory,
-    until at 1 only the daily returns remain. The method stops at the first order at which the series
-    becomes stationary, here 0.3, where it still follows the price with a correlation of 0.92:
+    Take the log price of a stock. The higher the order of differencing, the less is left of its memory, until at
+    1 only the daily returns remain. The method stops at the first order at which the series becomes stationary,
+    here 0.3, where it still follows the price with a correlation of 0.92:
   draw: true
-  alt: >-
-    The correlation with the price for each order of differencing, falling from 1 to almost 0, with a
-    dot at 0.3.
+  alt: The correlation with the price for each order of differencing, falling from 1 to almost 0, with a dot at
+    0.3.
   formula: 0
   chart: >-
-    Over 2016 to 2025 Microsoft's price needs a slightly larger step than Apple's to become stationary,
-    0.56 against 0.53:
+    Over 2016 to 2025 Microsoft's price needs a slightly larger step than Apple's to become stationary, 0.56 against
+    0.53:
   color:
     X: a
     d: o
+  title: 'Differencing to order 0.3 keeps the price''s memory: correlation 0.92'
 bubble-test-gsadf:
   lead: >-
     Take a price that moves like a random walk for 200 weeks, except for a stretch from week 120 in which
@@ -245,50 +252,52 @@ bubble-test-gsadf:
     "\\text{BSADF}(r_{2})": a
 bubble-episodes:
   lead: >-
-    Take a price over 200 weeks. Each week has its own test statistic and its own critical value. A bubble
-    runs from the week in which the statistic rises above that value to the week in which it falls below
-    it, here from week 136 to week 177. In week 149 the statistic is far above it:
+    Take a price over 200 weeks. Each week has its own test statistic and its own critical value. A bubble runs
+    from the week in which the statistic rises above that value to the week in which it falls below it, here from
+    week 136 to week 177. In week 149 the statistic is far above it:
   draw: true
   alt: The test statistic for each week, with a shaded stretch in which it lies above its critical value.
   formula: 1
   chart: >-
-    Over 2016 to 2025 Nvidia's explosive episodes differ a lot in length: the last one lasts 52 weeks,
-    against 6 to 11 weeks for the first three:
+    Over 2016 to 2025 Nvidia's explosive episodes differ a lot in length: the last one lasts 52 weeks, against 6
+    to 11 weeks for the first three:
   color:
     "\\text{BSADF}(r_{2})": a
     "\\text{CV}(r_{2})": o
+  title: 'A bubble: the statistic climbs far above its dashed critical value'
 chow-dickey-fuller-test:
   lead: >-
-    Take a price that moves like a random walk until week 100 and then grows faster and faster. The test
-    takes each week as the possible start of that growth and calculates a statistic for it. The largest
-    one belongs to week 99:
+    Take a price that moves like a random walk until week 100 and then grows faster and faster. The test takes each
+    week as the possible start of that growth and calculates a statistic for it. The largest one belongs to week
+    99:
   draw: true
-  alt: >-
-    A price that starts to grow faster and faster, with the week marked at which the statistic is highest.
+  alt: A price that starts to grow faster and faster, with the week marked at which the statistic is highest.
   formula: 4
   chart: >-
-    Over 2016 to 2025 the test finds an explosive stretch for Nvidia, a statistic of 2.71 against a 5%
-    critical value of 1.81, and none for Coca-Cola, at 1.03:
+    Over 2016 to 2025 the test finds an explosive stretch for Nvidia, a statistic of 2.71 against a 5% critical
+    value of 1.81, and none for Coca-Cola, at 1.03:
   numbers: "\\max\\left([a:4, \\dots, 4.26, \\dots]\\right) = 4.26"
   color:
     "\\text{DFC}(\\tau)": a
+  title: The best break in a price that starts growing ever faster
 long-memory-test:
   lead: >-
-    Take a series that remembers its past for a long time. Split into fast and slow swings, the slow ones
-    are the strongest. The slope of the line through them is the memory, here 0.39, where 0 would mean
-    no memory and 1 a random walk. For the violet dot the line gives:
+    Take a series that remembers its past for a long time. Split into fast and slow swings, the slow ones are the
+    strongest. The slope of the line through them is the memory, here 0.39, where 0 would mean no memory and 1 a
+    random walk. For the violet dot the line gives:
   draw: true
   alt: Dots of the strength of the slow swings of a series, with a rising line.
   formula: 3
   chart: >-
-    Over 2016 to 2025 both estimates fall below zero, so the two series mean-revert slightly rather than
-    keep long memory; Apple's is the more negative, at -0.07:
+    Over 2016 to 2025 both estimates fall below zero, so the two series mean-revert slightly rather than keep long
+    memory; Apple's is the more negative, at -0.07:
   numbers: "[a:-2.34] + [o:0.39] \\cdot [v:5.22] - [g:0.69] = -1"
   color:
     c: a
     d: o
     "\\left(-\\ln\\left(4 \\cdot \\sin\\left(\\frac{\\lambda_{j}}{2}\\right)^{2}\\right)\\right)": v
     u_{j}: g
+  title: "Long memory: the slower the swing, the stronger it is"
 local-whittle-estimator:
   lead: >-
     Take a series that remembers its past for a long time. The estimator tries every amount of memory
@@ -321,31 +330,31 @@ modified-rescaled-range-test:
     "n": g
 engle-granger-cointegration:
   lead: >-
-    Take two prices that each wander without a fixed level, while the gap between them, the grey band,
-    keeps returning to its average. The test measures how strongly the gap is pulled back after a move.
-    The further below zero, the surer it is that the two belong together:
+    Take two prices that each wander without a fixed level, while the gap between them, the grey band, keeps returning
+    to its average. The test measures how strongly the gap is pulled back after a move. The further below zero,
+    the surer it is that the two belong together:
   draw: true
   alt: Two prices that wander together over 60 days with a gap that stays about the same.
   formula: 2
   chart: >-
-    Over 2021 to 2025 the pair does not pass the Engle-Granger test in either direction: the statistics
-    of -1.03 and -2.06 sit above the 5% critical value of -3.34:
+    Over 2021 to 2025 the pair does not pass the Engle-Granger test in either direction: the statistics of -1.03
+    and -2.06 sit above the 5% critical value of -3.34:
   numbers: "\\frac{[a:-0.57]}{[o:0.12]} = -4.75"
   color:
     "\\text{SE}(\\hat{\\gamma})": o
     "\\hat{\\gamma}": a
+  title: Two prices that wander, yet their gap keeps returning to its average
 phillips-ouliaris-test:
   lead: >-
-    Take the gap between two prices over 60 days. From one day to the next only about half of it is left,
-    the slope of the line. If the two prices had no link, the gap would stay and the slope would be 1.
-    The test measures the distance to 1, corrected for errors that are linked from day to day:
+    Take the gap between two prices over 60 days. From one day to the next only about half of it is left, the slope
+    of the line. If the two prices had no link, the gap would stay and the slope would be 1. The test measures the
+    distance to 1, corrected for errors that are linked from day to day:
   draw: true
-  alt: >-
-    Sixty dots of the gap between two prices against the gap of the day before, with a line of slope 0.47.
+  alt: Sixty dots of the gap between two prices against the gap of the day before, with a line of slope 0.47.
   formula: 2
   chart: >-
-    Over 2021 to 2025 neither direction shows the two prices tied together: the statistics of -0.71 and
-    -1.91 stay above the 5% critical value of -3.34:
+    Over 2021 to 2025 neither direction shows the two prices tied together: the statistics of -0.71 and -1.91 stay
+    above the 5% critical value of -3.34:
   numbers: >-
     \frac{([a:0.47] - 1) \cdot \sqrt{[o:73.5]}}{[v:1.01]} - \frac{0.5 \cdot \left([v:1.01]^{2} - [g:0.98]^{2}\right)}{[v:1.01]
     \cdot \sqrt{\frac{[o:73.5]}{[y:60]^{2}}}} = -4.71
@@ -355,6 +364,7 @@ phillips-ouliaris-test:
     s_{l}: v
     s_{k}: g
     T: "y"
+  title: About half of a price gap is left from one day to the next
 gregory-hansen-test:
   lead: >-
     Take the gap between two prices that settles around 0 for 30 days and around 5 after that. A test
@@ -388,12 +398,11 @@ johansen-cointegration:
     "\\lambda_{i}": a
 cointegrating-regression:
   lead: >-
-    Take two prices that move together. The slope of the line says how much of B hedges one share of A,
-    here 1.2. The recent moves of B are added to the regression, so that they do not distort that slope.
-    For the violet day it gives:
+    Take two prices that move together. The slope of the line says how much of B hedges one share of A, here 1.2.
+    The recent moves of B are added to the regression, so that they do not distort that slope. For the violet day
+    it gives:
   draw: true
-  alt: A line through two prices that starts at 8 and rises 1.2 for each point, with one day at 40 and
-    55.
+  alt: A line through two prices that starts at 8 and rises 1.2 for each point, with one day at 40 and 55.
   formula: 0
   numbers: "[a:8] + [o:1.2] \\cdot [v:40] + [g:0.5] - [y:1.5] = 55"
   color:
@@ -402,34 +411,35 @@ cointegrating-regression:
     B_{t}: v
     "\\sum_{j=-p}^{p} \\gamma_{j} \\cdot \\Delta B_{t-j}": g
     e_{t}: "y"
+  title: "A rises 1.2 for each 1 of B: so 1.2 of B hedges one of A"
 fully-modified-ols:
   lead: >-
-    Take two prices over 100 days that move together, while their daily shocks are linked as well. That
-    link pushes the ordinary slope up to 1.2. The method takes the part that comes from the linked shocks
-    out of the products of A and B, and what is left gives a slope of 1.1:
+    Take two prices over 100 days that move together, while their daily shocks are linked as well. That link pushes
+    the ordinary slope up to 1.2. The method takes the part that comes from the linked shocks out of the products
+    of A and B, and what is left gives a slope of 1.1:
   draw: true
   alt: 'Two lines through the origin: the ordinary slope of 1.2 dashed and the corrected slope of 1.1.'
   formula: 7
   chart: >-
-    Over 2021 to 2025 the slope is 0.14 when Coca-Cola is the dependent price and 0.49 the other way round,
-    though that estimate's interval runs from almost zero to nearly one:
+    Over 2021 to 2025 the slope is 0.14 when Coca-Cola is the dependent price and 0.49 the other way round, though
+    that estimate's interval runs from almost zero to nearly one:
   numbers: "\\frac{[a:2{,}400] - [g:100] \\cdot [o:2]}{[v:2{,}000]} = 1.1"
   color:
     Z: v
     A^{+}: a
     "n": g
     e_{2} \cdot \hat{\delta}^{+}: o
+  title: Taking out the link between shocks lowers the slope from 1.2 to 1.1
 canonical-cointegrating-regression:
   lead: >-
-    Take two prices that move together, while their daily shocks are linked as well. The method first
-    moves the prices so that this link disappears, and then draws an ordinary line through them. Its slope
-    is the hedge ratio:
+    Take two prices that move together, while their daily shocks are linked as well. The method first moves the
+    prices so that this link disappears, and then draws an ordinary line through them. Its slope is the hedge ratio:
   draw: true
   alt: Three dots in grey that are moved down to three blue ones, with a line through the blue dots.
   formula: 9
   chart: >-
-    Over 2021 to 2025 the canonical slopes are 0.14 and 0.49 in the two directions, close to the fully
-    modified ones, with the second interval running from almost zero to nearly one:
+    Over 2021 to 2025 the canonical slopes are 0.14 and 0.49 in the two directions, close to the fully modified
+    ones, with the second interval running from almost zero to nearly one:
   numbers: >-
     \frac{[v:10] \cdot [a:11] + [v:20] \cdot [a:22] + [v:30] \cdot [a:33]}{[v:10]^{2} + [v:20]^{2} + [v:30]^{2}}
     = 1.1
@@ -437,11 +447,12 @@ canonical-cointegrating-regression:
     Z'^{*}: v
     Z^{*}: v
     A^{*}: a
+  title: Corrected for shared shocks, A rises 1.1 for each unit of B
 ardl-bounds-test:
   lead: >-
-    Take a price that may be tied to a second one in the long run. The test fits its daily changes twice,
-    with and without that tie. The tie removes a fifth of the squared errors. Set against the noise that
-    is left, the statistic is above the upper bound of about 5.7, so there is a link:
+    Take a price that may be tied to a second one in the long run. The test fits its daily changes twice, with and
+    without that tie. The tie removes a fifth of the squared errors. Set against the noise that is left, the statistic
+    is above the upper bound of about 5.7, so there is a link:
   draw: true
   alt: 'Two bars: squared errors of 100 without the long-run link and 80 with it.'
   formula: 1
@@ -451,41 +462,42 @@ ardl-bounds-test:
     "\\text{SSR}": o
     "n": v
     k: g
+  title: A long-run link cuts the squared errors from 100 to 80
 johansen-restriction-test:
   lead: >-
-    Take two prices with a link of strength 0.30 when the hedge ratio is chosen freely. A trader would
-    like to use a ratio of exactly 1, which weakens the link to 0.25. The test asks whether that loss
-    is more than chance. At 6.9, above the limit of 3.84, it is:
+    Take two prices with a link of strength 0.30 when the hedge ratio is chosen freely. A trader would like to use
+    a ratio of exactly 1, which weakens the link to 0.25. The test asks whether that loss is more than chance. At
+    6.9, above the limit of 3.84, it is:
   draw: true
   alt: Two columns with the strength of a link, 0.30 when it is free and 0.25 with a restriction.
   formula: 3
   chart: >-
-    Over 2021 to 2025 only PepsiCo's price fails the restriction at the 5% level, on both tests with p-values
-    of 0.049 and 0.011, while Coca-Cola's do not:
+    Over 2021 to 2025 only PepsiCo's price fails the restriction at the 5% level, on both tests with p-values of
+    0.049 and 0.011, while Coca-Cola's do not:
   numbers: "[g:100] \\cdot \\ln\\left(\\frac{1 - [a:0.25]}{1 - [o:0.30]}\\right) = 6.9"
   color:
     "\\lambda_{R,j}": a
     "\\lambda_{U,j}": o
     T: g
+  title: "Forcing a hedge ratio of 1 weakens the link from 0.30 to 0.25"
 granger-causality:
   lead: >-
-    Take a price that follows another one with a delay of a day. Forecast from its own past alone, its
-    squared errors add up to 120. With the past of the other price they fall to 90. The test asks whether
-    that improvement is more than chance. It says that one helps to predict the other, not that it causes
-    it:
+    Take a price that follows another one with a delay of a day. Forecast from its own past alone, its squared errors
+    add up to 120. With the past of the other price they fall to 90. The test asks whether that improvement is more
+    than chance. It says that one helps to predict the other, not that it causes it:
   draw: true
-  alt: 'Two columns: squared errors of 120 from its own past alone and 90 with the past of the second
-    price.'
+  alt: 'Two columns: squared errors of 120 from its own past alone and 90 with the past of the second price.'
   formula: 2
   chart: >-
-    Over 2021 to 2025 the past of crude oil helps predict the energy fund, with a p-value of 0.002, but
-    the past of the fund does not help predict oil, with a p-value of 0.16:
+    Over 2021 to 2025 the past of crude oil helps predict the energy fund, with a p-value of 0.002, but the past
+    of the fund does not help predict oil, with a p-value of 0.16:
   numbers: "\\frac{\\frac{[a:120] - [o:90]}{[v:1]}}{\\frac{[o:90]}{[g:63] - 2 \\cdot [v:1] - 1}} = 20"
   color:
     "\\text{RSS}_{r}": a
     "\\text{RSS}_{u}": o
     p: v
     T: g
+  title: Adding the other price's past cuts the squared errors from 120 to 90
 pairs-trading:
   lead: >-
     Take the spread between two prices that belong together. It moves around 5 with a standard deviation
@@ -501,52 +513,55 @@ pairs-trading:
     "\\operatorname{std}\\left(s\\right)": v
 connectedness-diebold-yilmaz:
   lead: >-
-    Take a stock whose forecast errors have a variance of 1.20. Of that, 0.30 comes from shocks to Stock
-    B. The share says how strongly the first stock depends on the second:
+    Take a stock whose forecast errors have a variance of 1.20. Of that, 0.30 comes from shocks to Stock B. The
+    share says how strongly the first stock depends on the second:
   draw: true
-  alt: One bar for the forecast errors of Stock A, made up of its own shocks and those of two other stocks.
+  alt: >-
+    Three columns for the forecast error of Stock A: its own shocks (0.72), those from Stock B (0.30) and from Stock
+    C (0.18), under a dashed total of 1.20.
   formula: 1
   chart: >-
-    Over 2021 to 2025 Exxon's own shocks explain the most of its forecast error variance, 85%, while Apple's
-    own shocks explain the least of the four, 64%:
+    Over 2021 to 2025 Exxon's own shocks explain the most of its forecast error variance, 85%, while Apple's own
+    shocks explain the least of the four, 64%:
   numbers: "\\frac{[a:0.30]}{[o:1.20]} = 25\\%"
   color:
     "\\sum_{j=1}^{N} \\theta_{i,j}(H)": o
     "\\theta_{i,j}(H)": a
+  title: A quarter of Stock A's forecast error comes from shocks to Stock B
 rolling-connectedness:
   lead: >-
-    Take three stocks, and split the forecast errors of each into its own shocks and those of the others.
-    The average share from the others is the total connectedness. Calculated again for each day over a
-    moving window, it shows when markets move as one:
+    Take three stocks, and split the forecast errors of each into its own shocks and those of the others. The average
+    share from the others is the total connectedness. Calculated again for each day over a moving window, it shows
+    when markets move as one:
   draw: true
   alt: Three bars of 100% with the own share of each stock, 60%, 70% and 80%, and the rest from the others.
   formula: 0
   chart: >-
-    From October 2021 to 2025 total connectedness is at its highest in January 2023, at 47%, and at its
-    lowest in June 2024, at 14%, so the mix of shocks changes a lot:
-  numbers: "\\frac{([a:100\\%] - [o:60\\%]) + ([a:100\\%] - [o:70\\%]) + ([a:100\\%] - [o:80\\%])}{[g:3]}
-    = 30\\%"
+    From October 2021 to 2025 total connectedness is at its highest in January 2023, at 47%, and at its lowest in
+    June 2024, at 14%, so the mix of shocks changes a lot:
+  numbers: "\\frac{([a:100\\%] - [o:60\\%]) + ([a:100\\%] - [o:70\\%]) + ([a:100\\%] - [o:80\\%])}{[g:3]} = 30\\%"
   color:
     "\\sum_{j=1}^{N} S_{i,j,t}(H)": a
     S_{i,i,t}(H): o
     N: g
+  title: Most of each stock's forecast error comes from its own shocks
 ordinary-least-squares-ols:
   lead: >-
-    Take four days of returns of a fund and the market. The line is drawn so that the squared distances
-    of the dots to it are as small as possible. Its slope says that the fund moves about half as much
-    as the market:
+    Take four days of returns of a fund and the market. The line is drawn so that the squared distances of the dots
+    to it are as small as possible. Its slope says that the fund moves about half as much as the market:
   draw: true
   alt: Four dots of the return of a fund against the market, with a line of slope 0.47 through them.
   formula: 0
   chart: >-
-    In a regression of Exxon's returns over 2021 to 2025, the coefficient on the oil fund is 0.49 and
-    on the benchmark 0.37, so the oil fund moves more with Exxon:
+    In a regression of Exxon's returns over 2021 to 2025, the coefficient on the oil fund is 0.49 and on the benchmark
+    0.37, so the oil fund moves more with Exxon:
   numbers: >-
     \frac{[a:-2] \cdot [o:(-1.1)] + [a:(-1)] \cdot [o:(-0.3)] + [a:1] \cdot [o:0.6] + [a:2] \cdot [o:0.8]}{[a:(-2)]^{2}
     + [a:(-1)]^{2} + [a:1]^{2} + [a:2]^{2}} = 0.47
   color:
     X: a
     "y": o
+  title: A line through four days shows the fund moves about half the market
 huber-m-estimator:
   lead: >-
     Take nine days of returns of a fund and the market. On one day the fund fell 3% while the market rose. An ordinary
@@ -567,6 +582,7 @@ huber-m-estimator:
     X: a
     "y": o
     W: v
+  title: One outlying day gets less weight, so the slope moves from 0.14 to 0.45
 tukey-bisquare-m-estimator:
   lead: >-
     Take nine days of returns of a fund and the market, with one day on which the fund fell 3% while the market
@@ -587,88 +603,92 @@ tukey-bisquare-m-estimator:
     X: a
     "y": o
     W: v
+  title: Dropping the outlying day entirely moves the slope to 0.53
 weighted-least-squares-wls:
   lead: >-
-    Take four days of returns of a fund and the market. On the two volatile days the returns say less
-    about the link between them, so they get a quarter of the weight of a calm day. The slope becomes
-    0.625 instead of 0.7:
+    Take four days of returns of a fund and the market. On the two volatile days the returns say less about the
+    link between them, so they get a quarter of the weight of a calm day. The slope becomes 0.625 instead of 0.7:
   draw: true
   alt: Four dots of a fund against the market. The two volatile days have wide bars and count less.
   formula: 0
   chart: >-
-    With weekly returns over 2021 to 2025 the weighted coefficient for Microsoft is 0.64, and its interval
-    runs from 0.52 to 0.75:
+    With weekly returns over 2021 to 2025 the weighted coefficient for Microsoft is 0.64, and its interval runs
+    from 0.52 to 0.75:
   numbers: >-
-    \frac{[v:0.25] \cdot [a:(-2)] \cdot [o:(-1.6)] + [v:1] \cdot [a:(-1)] \cdot [o:(-0.4)] + [v:1] \cdot
-    [a:1] \cdot [o:0.6] + [v:0.25] \cdot [a:2] \cdot [o:1.4]}{[v:0.25] \cdot [a:(-2)]^{2} + [v:1] \cdot
-    [a:(-1)]^{2} + [v:1] \cdot [a:1]^{2} + [v:0.25] \cdot [a:2]^{2}} = 0.625
+    \frac{[v:0.25] \cdot [a:(-2)] \cdot [o:(-1.6)] + [v:1] \cdot [a:(-1)] \cdot [o:(-0.4)] + [v:1] \cdot [a:1] \cdot
+    [o:0.6] + [v:0.25] \cdot [a:2] \cdot [o:1.4]}{[v:0.25] \cdot [a:(-2)]^{2} + [v:1] \cdot [a:(-1)]^{2} + [v:1]
+    \cdot [a:1]^{2} + [v:0.25] \cdot [a:2]^{2}} = 0.625
   color:
     X: a
     "y": o
     W: v
+  title: Giving volatile days a quarter of the weight moves the slope to 0.625
 generalised-least-squares-gls:
   lead: >-
-    Take the returns of two banks and a brewer, and estimate the average return of a stock. The plain
-    average is 3.1%. The two banks almost tell the same story, as their errors have a correlation of 0.8,
-    so together they count for little more than one stock. That moves the estimate towards the brewer:
+    Take the returns of two banks and a brewer, and estimate the average return of a stock. The plain average is
+    3.1%. The two banks almost tell the same story, as their errors have a correlation of 0.8, so together they
+    count for little more than one stock. That moves the estimate towards the brewer:
   draw: true
   alt: Three returns, 4.0, 4.4 and 1.0, with the plain average at 3.1 and the generalised one at 2.7.
   formula: 0
   chart: >-
-    With weekly returns over 2021 to 2025 the GLS coefficient for Microsoft is 0.63, with an interval
-    from 0.52 to 0.74:
+    With weekly returns over 2021 to 2025 the GLS coefficient for Microsoft is 0.63, with an interval from 0.52
+    to 0.74:
   numbers: >-
-    \frac{\frac{[a:1] \cdot [o:4.0] + [a:1] \cdot [o:4.4]}{1 + [v:0.8]} + [a:1] \cdot [o:1.0]}{\frac{[a:1]
-    + [a:1]}{1 + [v:0.8]} + [a:1]} = 2.68
+    \frac{\frac{[a:1] \cdot [o:4.0] + [a:1] \cdot [o:4.4]}{1 + [v:0.8]} + [a:1] \cdot [o:1.0]}{\frac{[a:1] + [a:1]}{1
+    + [v:0.8]} + [a:1]} = 2.68
   color:
     X: a
     "y": o
     "\\Omega": v
+  title: "Two banks tell one story, so the average return drops from 3.1% to 2.7%"
 quantile-regression:
   lead: >-
-    Take a line that should have 5% of the returns below it, to describe the worst days. A return below
-    the line costs 19 times as much as one above it. That pushes the line down until only 5% is left below.
-    For one return 2 above and one 2 below the line, the penalty is:
+    Take a line that should have 5% of the returns below it, to describe the worst days. A return below the line
+    costs 19 times as much as one above it. That pushes the line down until only 5% is left below. For one return
+    2 above and one 2 below the line, the penalty is:
   draw: true
   alt: 'The penalty for each distance to the line: steep below the line and almost flat above it.'
   formula: 0
   chart: >-
-    At the worst 5% of days over 2021 to 2025, the bank fund's coefficient on the benchmark is 0.53 and
-    the benchmark's own is 0.39, with a much wider interval:
+    At the worst 5% of days over 2021 to 2025, the bank fund's coefficient on the benchmark is 0.53 and the benchmark's
+    own is 0.39, with a much wider interval:
   numbers: "[a:0.05] \\cdot [o:2] + (1 - [a:0.05]) \\cdot [o:2] = 2"
   color:
     "\\tau": a
     u_{t}: o
+  title: A return below the line costs 19 times as much as one above it
 fama-macbeth-regression:
   lead: >-
-    Take a group of stocks with different betas. For each month a line through their returns gives the
-    extra return for one unit of beta. That differs a lot from month to month, and the method takes the
-    average:
+    Take a group of stocks with different betas. For each month a line through their returns gives the extra return
+    for one unit of beta. That differs a lot from month to month, and the method takes the average:
   draw: true
   alt: Six columns with the reward for beta in each month, and a level at their average of 0.6.
   formula: 2
   chart: >-
-    Over 2021 to 2025, with monthly returns, the benchmark earns a premium of 1.0% a month, while the
-    pricing error, the intercept, is 0.7% and its interval includes zero:
+    Over 2021 to 2025, with monthly returns, the benchmark earns a premium of 1.0% a month, while the pricing error,
+    the intercept, is 0.7% and its interval includes zero:
   numbers: "\\frac{[a:1.4] - [a:0.9] + [a:1.1] + [a:0.6] - [a:0.2] + [a:1.6]}{6} = 0.6"
   color:
     "\\gamma_{t}": a
+  title: Extra return per unit of beta swings by month, averaging 0.6 (%)
 time-varying-beta:
   lead: >-
-    Take a stock that has become more sensitive to the market. Instead of one beta for the whole period,
-    the model updates it a little every week. In the last week the market rose 2%:
+    Take a stock that has become more sensitive to the market. Instead of one beta for the whole period, the model
+    updates it a little every week. In the last week the market rose 2%:
   draw: true
   alt: The beta of a stock over 60 weeks, which rises from about 0.9 to 1.3.
   formula: 0
   chart: >-
-    Over 2015 to 2025 with monthly returns, Microsoft's rolling beta falls from 2.31 in March 2015 to
-    about 1 by the end, while Apple's falls from 1.84 to 1.20:
+    Over 2015 to 2025 with monthly returns, Microsoft's rolling beta falls from 2.31 in March 2015 to about 1 by
+    the end, while Apple's falls from 1.84 to 1.20:
   numbers: "[a:0.1\\%] + [o:1.3] \\cdot [v:2\\%] - [g:0.2\\%] = 2.5\\%"
   color:
     "\\alpha_{t}": a
     "\\beta_{t}": o
     x_{t}: v
     "\\epsilon_{t}": g
+  title: A stock's beta drifts up week by week, now at 1.3
 binary-choice-regression:
   lead: >-
     Take a model for whether a stock rises or falls on a day. The outcome is yes or no, so a straight line would
@@ -684,6 +704,7 @@ binary-choice-regression:
   color:
     x'_{t}: a
     "\\beta": o
+  title: The chance of a rise (%) climbs in an S-curve with the market's return
 probit-model:
   lead: >-
     Take a model for whether a stock rises or falls on a day. The probit uses the normal distribution instead of
@@ -697,45 +718,47 @@ probit-model:
   color:
     x'_{t}: a
     "\\beta": o
+  title: The chance of a rise (%) climbs with the market, on a normal curve
 fixed-effects:
   lead: >-
-    Take three companies over two years. Company C has the highest margin and the highest growth, but
-    that says little about growth itself, as the companies differ in many ways. The estimator compares
-    each company only with its own average, and finds one slope for all three:
+    Take three companies over two years. Company C has the highest margin and the highest growth, but that says
+    little about growth itself, as the companies differ in many ways. The estimator compares each company only with
+    its own average, and finds one slope for all three:
   draw: true
   alt: Three short parallel lines at different heights, one for each company, each through two dots.
   formula: 2
   chart: >-
-    Over 2021 to 2025 the benchmark coefficient is 0.58, the same slope for each of the five oil companies
-    in this model:
+    Over 2021 to 2025 the benchmark coefficient is 0.58, the same slope for each of the five oil companies in this
+    model:
   numbers: >-
-    \frac{2 \cdot [a:1] \cdot [o:0.3] + 2 \cdot [a:1] \cdot [o:0.6] + 2 \cdot [a:1] \cdot [o:0.6]}{6 \cdot
-    [a:1]^{2}} = 0.5
+    \frac{2 \cdot [a:1] \cdot [o:0.3] + 2 \cdot [a:1] \cdot [o:0.6] + 2 \cdot [a:1] \cdot [o:0.6]}{6 \cdot [a:1]^{2}}
+    = 0.5
   color:
     X: a
     Y: o
+  title: "Within each company, 1 point more growth goes with 0.5 more margin"
 random-effects:
   lead: >-
-    Take companies with 12 years of data each. The noise from year to year has a variance of 4 and the
-    lasting differences between companies one of 1. Fixed effects would remove the whole average of each
-    company. Random effects removes only a part, more when the companies differ more or the years are
-    many. Here that part is half:
+    Take companies with 12 years of data each. The noise from year to year has a variance of 4 and the lasting differences
+    between companies one of 1. Fixed effects would remove the whole average of each company. Random effects removes
+    only a part, more when the companies differ more or the years are many. Here that part is half:
   draw: true
   alt: A bar of 16 with a part of 4 for the noise and 12 for the differences between companies.
   formula: 0
   chart: >-
-    Over 2021 to 2025 the random effects coefficient on the benchmark is 0.98, close to 1, so the benchmark
-    moves the four banks about one for one:
+    Over 2021 to 2025 the random effects coefficient on the benchmark is 0.98, close to 1, so the benchmark moves
+    the four banks about one for one:
   numbers: 1 - \sqrt{\frac{[a:4]}{[a:4] + [o:12] \cdot [v:1]}} = 0.5
   color:
     "\\sigma_{\\epsilon}^{2}": a
     T_{i}: o
     "\\sigma_{u}^{2}": v
+  title: "Half of each company's average is taken out, as noise is 4 of 16"
 hausman-test:
   lead: >-
-    Take one slope that is estimated twice on the same companies. If random effects were right, the two
-    would be close. The test sets the squared gap against the difference of the two variances. At 9 it
-    is above the limit of 3.84, so fixed effects is the safe choice:
+    Take one slope that is estimated twice on the same companies. If random effects were right, the two would be
+    close. The test sets the squared gap against the difference of the two variances. At 9 it is above the limit
+    of 3.84, so fixed effects is the safe choice:
   draw: true
   alt: A scale with the slope of 0.90 from random effects and 0.60 from fixed effects, 0.30 apart.
   formula: 0
@@ -744,17 +767,18 @@ hausman-test:
     "\\operatorname{var}\\left(\\hat{\\beta}_{\\text{FE}}\\right)": o
     "\\operatorname{var}\\left(\\hat{\\beta}_{\\text{RE}}\\right)": v
     D: a
+  title: Two estimates of one slope differ too much, so fixed effects is safer
 instrumental-variables-2sls:
   lead: >-
-    Take the effect of trading volume on the return of a stock. The two influence each other, so a plain
-    regression mixes them up. Index inflows change the volume but not the return directly. The method
-    keeps only the part of the volume that the inflows explain, the line, and uses that for the slope:
+    Take the effect of trading volume on the return of a stock. The two influence each other, so a plain regression
+    mixes them up. Index inflows change the volume but not the return directly. The method keeps only the part of
+    the volume that the inflows explain, the line, and uses that for the slope:
   draw: true
   alt: The trading volume of four days as dots, and the part of it that index inflows explain as a line.
   formula: 1
   chart: >-
-    Over 2025 the instrumented coefficient for Nvidia is 1.25, and its interval runs from 1.04 to 1.47,
-    above 1 throughout:
+    Over 2025 the instrumented coefficient for Nvidia is 1.25, and its interval runs from 1.04 to 1.47, above 1
+    throughout:
   numbers: >-
     \frac{[a:-2] \cdot [v:(-1)] + [a:(-1)] \cdot [v:(-0.8)] + [a:1] \cdot [v:0.4] + [a:2] \cdot [v:1.2]}{[a:-2]
     \cdot [o:(-2.4)] + [a:(-1)] \cdot [o:(-0.6)] + [a:1] \cdot [o:0.8] + [a:2] \cdot [o:2.2]} = 0.53
@@ -762,46 +786,55 @@ instrumental-variables-2sls:
     "\\hat{X}'": a
     X: o
     "y": v
+  title: Only the part of trading volume that index inflows explain is used
 difference-in-differences-did:
   cut:
-    - "$$\\beta_{0}$$ is the average of the control tickers before the event, $$\\beta_{1}$$ the normal gap of the treated tickers, $$\\beta_{2}$$ the change the control tickers went through, and $$\\delta$$ the extra change of the treated tickers beyond it."
+  - >-
+    $$\beta_{0}$$ is the average of the control tickers before the event, $$\beta_{1}$$ the normal gap of the treated
+    tickers, $$\beta_{2}$$ the change the control tickers went through, and $$\delta$$ the extra change of the treated
+    tickers beyond it.
   reword:
-    "The coefficient $$\\delta$$ of": "Where $$\\beta_{0}$$ is the average of the control tickers before the event, $$\\beta_{1}$$ the normal gap of the treated tickers, $$\\beta_{2}$$ the change the control tickers went through, and $$\\delta$$ the extra change of the treated tickers beyond it: the treatment effect, equal to the difference of the four group means above."
+    The coefficient $$\delta$$ of: >-
+      Where $$\beta_{0}$$ is the average of the control tickers before the event, $$\beta_{1}$$ the normal gap of
+      the treated tickers, $$\beta_{2}$$ the change the control tickers went through, and $$\delta$$ the extra change
+      of the treated tickers beyond it: the treatment effect, equal to the difference of the four group means above.
   lead: >-
-    Take two groups of stocks, of which an event hits only one. That group rises from 10 to 15. But the
-    other group rose as well, from 8 to 10, without the event. Along the dashed line the first group would
-    have done the same. The rest is the effect of the event:
+    Take two groups of stocks, of which an event hits only one. That group rises from 10 to 15. But the other group
+    rose as well, from 8 to 10, without the event. Along the dashed line the first group would have done the same.
+    The rest is the effect of the event:
   draw: true
   alt: 'Two lines before and after an event: one rises from 10 to 15 and the other from 8 to 10.'
   formula: 1
   chart: >-
-    Over 2021 to 2025 the Treated times Post effect is -0.025, close to zero, and its interval runs from
-    -0.12 to 0.08, so the data cannot tell it apart from no effect:
+    Over 2021 to 2025 the Treated times Post effect is -0.025, close to zero, and its interval runs from -0.12 to
+    0.08, so the data cannot tell it apart from no effect:
   numbers: "([a:15] - [o:10]) - ([v:10] - [g:8]) = 3"
   color:
     "\\operatorname{mean}\\left(y_{\\text{treated},\\text{post}}\\right)": a
     "\\operatorname{mean}\\left(y_{\\text{treated},\\text{pre}}\\right)": o
     "\\operatorname{mean}\\left(y_{\\text{control},\\text{post}}\\right)": v
     "\\operatorname{mean}\\left(y_{\\text{control},\\text{pre}}\\right)": g
+  title: Hit by an event, a group gains 3 more than a group that was not
 regression-discontinuity-rdd:
   lead: >-
-    Take a bank that grants a loan only from a credit score of 70. People with a score of 69 and 70 hardly
-    differ, except that only the second group gets the loan. The jump between the two lines at that limit
-    is the effect of the loan:
+    Take a bank that grants a loan only from a credit score of 70. People with a score of 69 and 70 hardly differ,
+    except that only the second group gets the loan. The jump between the two lines at that limit is the effect
+    of the loan:
   draw: true
   alt: >-
-    Dots of the outcome for each score, with a line up to 2.6 at a score of 70 and a second line that
-    starts at 3.4.
+    Dots of the outcome for each score, with a line up to 2.6 at a score of 70 and a second line that starts at
+    3.4.
   formula: 3
   numbers: "[a:3.4] - [o:2.6] = 0.8"
   color:
     a_{\text{right}}: a
     a_{\text{left}}: o
+  title: Just above the credit limit of 70, outcomes jump from 2.6 to 3.4
 propensity-score-matching-psm:
   lead: >-
-    Take people who followed a training course. Those who choose a course may differ from those who do
-    not, so a plain comparison misleads. Each is matched with someone who had the same chance of taking
-    it but did not. The average difference within the pairs is the effect:
+    Take people who followed a training course. Those who choose a course may differ from those who do not, so a
+    plain comparison misleads. Each is matched with someone who had the same chance of taking it but did not. The
+    average difference within the pairs is the effect:
   draw: true
   alt: 'Three pairs of columns: 12 against 9, 8 against 7 and 15 against 10.'
   formula: 5
@@ -810,6 +843,7 @@ propensity-score-matching-psm:
     y_{\text{treated},j}: a
     y_{\text{control},j}: o
     m: g
+  title: Within matched pairs, those on the course earn 3 thousand more on average
 synthetic-control:
   lead: >-
     Take a company that is hit by an event on day 40. A mix of other companies, chosen to follow it closely
@@ -823,121 +857,130 @@ synthetic-control:
     "\\text{Gap}_{\\text{post}}": a
 arch-lm-test:
   lead: >-
-    Take 500 daily returns, squared, of which 40 are shown. Large moves come in clusters, so the size
-    of yesterday says something about today. The test regresses each squared return on the four before
-    it. That explains 4% of the differences, and at 19.8 the statistic is well above the limit of 9.49:
+    Take 500 daily returns, squared, of which 40 are shown. Large moves come in clusters, so the size of yesterday
+    says something about today. The test regresses each squared return on the four before it. That explains 4% of
+    the differences, and at 19.8 the statistic is well above the limit of 9.49:
   draw: true
   alt: Forty columns of squared returns, small for most days and large on days 15 to 25.
   formula: 1
   chart: >-
-    Over 2021 to 2025 all three series show volatility that comes in clusters: the S&P 500 is highest
-    at 143.6, and all three are far above the 5% critical value of 11.07:
+    Over 2021 to 2025 all three series show volatility that comes in clusters: the S&P 500 is highest at 143.6,
+    and all three are far above the 5% critical value of 11.07:
   numbers: "([a:500] - [o:4]) \\cdot [v:0.04] = 19.8"
   color:
     T: a
     q: o
     R^{2}: v
+  title: 'Squared returns come in bunches: big days follow big days'
 jarque-bera-test:
   lead: >-
-    Take 60 monthly returns. A normal distribution has a skewness of 0 and a kurtosis of 3. These returns
-    lean to the side of the losses and have more extreme months. The test adds up both departures. At
-    7.2, above the limit of 5.99, the returns are not normal:
+    Take 60 monthly returns. A normal distribution has a skewness of 0 and a kurtosis of 3. These returns lean to
+    the side of the losses and have more extreme months. The test adds up both departures. At 7.2, above the limit
+    of 5.99, the returns are not normal:
   draw: true
   alt: A normal curve, dashed, and a curve of returns that is higher in the middle and longer on the left.
   formula: 0
   chart: >-
-    Over 2021 to 2025, on monthly returns, none of the three series is rejected as normal: all statistics
-    sit below the 5% critical value of 5.99, the S&P 500 highest at 2.72:
+    Over 2021 to 2025, on monthly returns, none of the three series is rejected as normal: all statistics sit below
+    the 5% critical value of 5.99, the S&P 500 highest at 2.72:
   numbers: "\\frac{[a:60]}{6} \\cdot \\left([o:(-0.6)]^{2} + \\frac{([v:4.2] - 3)^{2}}{4}\\right) = 7.2"
   color:
     "n": a
     S: o
     K: v
+  title: Monthly returns lean to losses and have more extreme months than normal
 normality-test:
   lead: >-
-    Take 20 monthly returns, sorted, and set each against the value that a normal distribution has at
-    that place. Normal returns would lie on the line. Here the worst months fall below it. The statistic
-    is the part of the spread that fits a normal shape, and close to 1 the returns are normal:
+    Take 20 monthly returns, sorted, and set each against the value that a normal distribution has at that place.
+    Normal returns would lie on the line. Here the worst months fall below it. The statistic is the part of the
+    spread that fits a normal shape, and close to 1 the returns are normal:
   draw: true
   alt: >-
-    Twenty dots of monthly returns against normal values. They follow a line, except the lowest three,
-    which lie below it.
+    Twenty dots of monthly returns against normal values. They follow a line, except the lowest three, which lie
+    below it.
   formula: 0
   chart: >-
-    Over 2021 to 2025, on monthly returns, none of the three is rejected as normal: the long-dated Treasury
-    fund's p-value is 0.82, far above the 5% line:
+    Over 2021 to 2025, on monthly returns, none of the three is rejected as normal: the long-dated Treasury fund's
+    p-value is 0.82, far above the 5% line:
   numbers: "\\frac{[a:87]}{[o:100]} = 0.87"
   color:
     "\\sum_{i=1}^{n} a_{i} \\cdot y_{i}^{2}": a
     "\\sum_{i=1}^{n} \\left(r_{i} - \\operatorname{mean}\\left(r\\right)\\right)^{2}": o
+  title: Sorted monthly returns fall below the normal line in the worst months
 anderson-darling-test:
   lead: >-
-    Take five returns in standard deviations from their average. Each gets its chance on the normal curve.
-    The test pairs the lowest return with the highest, and so on, and takes logarithms, which makes the
-    tails count most. A higher result means a worse fit to a normal distribution:
+    Take five returns in standard deviations from their average. Each gets its chance on the normal curve. The test
+    pairs the lowest return with the highest, and so on, and takes logarithms, which makes the tails count most.
+    A higher result means a worse fit to a normal distribution:
   draw: true
   alt: Five dots on the rising curve of a normal distribution, from the lowest return to the highest.
   formula: 1
   chart: >-
-    Over 2021 to 2025, on monthly returns, the three p-values sit at 0.11, 0.12 and 0.82, all above the
-    5% line, so normality is not rejected for any of them:
+    Over 2021 to 2025, on monthly returns, the three p-values sit at 0.11, 0.12 and 0.82, all above the 5% line,
+    so normality is not rejected for any of them:
   numbers: >-
-    -[g:5] - \frac{[v:1] \cdot \left(\ln\left([a:0.045]\right) + \ln\left(1 - [o:0.903]\right)\right)
-    + \dots}{[g:5]} = 0.22
+    -[g:5] - \frac{[v:1] \cdot \left(\ln\left([a:0.045]\right) + \ln\left(1 - [o:0.903]\right)\right) + \dots}{[g:5]}
+    = 0.22
   color:
     "(2 \\cdot i - 1)": v
     "\\Phi(z_{i})": a
     "\\Phi(z_{n+1-i})": o
     "n": g
+  title: "Five returns, each at its chance on the normal curve: a good fit"
 lilliefors-test:
   lead: >-
-    Take ten returns in standard deviations from their average. The staircase is the share of the returns
-    below each value. Normal returns would stay close to the smooth curve. The test looks for the largest
-    gap between the two, just after and just before each step:
+    Take ten returns in standard deviations from their average. The staircase is the share of the returns below
+    each value. Normal returns would stay close to the smooth curve. The test looks for the largest gap between
+    the two, just after and just before each step:
   draw: true
   alt: >-
-    A staircase of the share of returns below each value, next to the smooth normal curve, with the largest
-    gap marked.
+    A staircase of the share of returns below each value, next to the smooth normal curve, with the largest gap
+    marked.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the Lilliefors p-values are 0.06 for the S&P 500, 0.43 for Bitcoin and 0.87 for
-    the long-dated Treasury fund; only the S&P 500 comes near the 5% line:
+    Over 2021 to 2025 the Lilliefors p-values are 0.06 for the S&P 500, 0.43 for Bitcoin and 0.87 for the long-dated
+    Treasury fund; only the S&P 500 comes near the 5% line:
   numbers: "\\max\\left([a:0.6] - [o:0.42], [o:0.9] - [v:0.8]\\right) = 0.18"
   color:
     "\\frac{i}{n}": a
     "\\Phi(z_{i})": o
     "\\frac{i - 1}{n}": v
+  title: The largest jump of the share from the normal curve is 0.18
 d-agostino-pearson-test:
   lead: >-
-    Take 80 daily returns. One statistic measures whether they lean to one side, and a second whether
-    extremes are too common. Each is about as large as chance gives now and then. The test adds up their
-    squares. At 7.65, above the limit of 5.99, the two together rule out a normal distribution:
+    Take 80 daily returns. One statistic measures whether they lean to one side, and a second whether extremes are
+    too common. Each is about as large as chance gives now and then. The test adds up their squares. At 7.65, above
+    the limit of 5.99, the two together rule out a normal distribution:
   draw: true
-  alt: Two columns, 4.41 for the skewness and 3.24 for the kurtosis.
+  alt: >-
+    Two columns: 4.41 for the lean (-2.1 squared) and 3.24 for the extremes (1.8 squared), under a dashed limit
+    of 5.99.
   formula: 2
   chart: >-
-    Over 2021 to 2025 the D'Agostino-Pearson p-values are 0.24, 0.45 and 0.70 for the S&P 500, Bitcoin
-    and the Treasury fund, all above the 5% line, so none is rejected as normal:
+    Over 2021 to 2025 the D'Agostino-Pearson p-values are 0.24, 0.45 and 0.70 for the S&P 500, Bitcoin and the Treasury
+    fund, all above the 5% line, so none is rejected as normal:
   numbers: "[a:(-2.1)]^{2} + [o:1.8]^{2} = 7.65"
   color:
     Z_{1}: a
     Z_{2}: o
+  title: Squared lean and extremes add up to 7.65, past the limit of 5.99
 runs-test:
   lead: >-
-    Take 20 days, ten up and ten down. A run is a stretch of days in the same direction. In a random order
-    there would be about 11 runs, but here there are only 7, so days tend to follow the one before. At
-    -1.84 the gap is just not large enough to rule out chance:
+    Take 20 days, ten up and ten down. A run is a stretch of days in the same direction. In a random order there
+    would be about 11 runs, but here there are only 7, so days tend to follow the one before. At -1.84 the gap is
+    just not large enough to rule out chance:
   draw: true
   alt: Twenty days up or down that form seven runs, alternately dark and light blue.
   formula: 3
   chart: >-
-    Over 2021 to 2025 Bitcoin's runs statistic is 2.83, beyond the 1.96 line, so its returns switch sides
-    more often than a random order would give, while the S&P 500's 0.44 is close to zero:
+    Over 2021 to 2025 Bitcoin's runs statistic is 2.83, beyond the 1.96 line, so its returns switch sides more often
+    than a random order would give, while the S&P 500's 0.44 is close to zero:
   numbers: "\\frac{[a:7] - [o:11]}{\\sqrt{[v:4.74]}} = -1.84"
   color:
     R: a
     "\\mathbb{E}\\left[R\\right]": o
     "\\operatorname{var}\\left(R\\right)": v
+  title: Seven runs of up and down days, where 11 would be expected by chance
 bds-test:
   lead: >-
     Take 400 daily returns. Of all pairs of days, half look alike, with returns close to each other. Without
@@ -1011,22 +1054,23 @@ cusum-test:
     "n": v
 recursive-cusum-test:
   lead: >-
-    Take a model that is estimated again every day on the days so far, and forecasts the next one. When
-    its link changes after day 30, the forecasts miss on the same side day after day, and the errors add
-    up. The limit widens with time. Above 0.948 the model was not stable:
+    Take a model that is estimated again every day on the days so far, and forecasts the next one. When its link
+    changes after day 30, the forecasts miss on the same side day after day, and the errors add up. The limit widens
+    with time. Above 0.948 the model was not stable:
   draw: true
   alt: The running total of the forecast errors, which crosses a widening limit after day 30.
   formula: 3
   chart: >-
-    Over 2021 to 2025 the recursive CUSUM is 0.71 for Boeing and 0.36 for Airbus, against 0.95 at 5%,
-    so the parameters stay within the bounds for both:
+    Over 2021 to 2025 the recursive CUSUM is 0.71 for Boeing and 0.36 for Airbus, against 0.95 at 5%, so the parameters
+    stay within the bounds for both:
   numbers: >-
-    \frac{\left\lvert [a:27.9]\right\rvert}{\sqrt{[o:60] - 1} + \frac{2 \cdot ([v:57] - 1)}{\sqrt{[o:60]
-    - 1}}} = 1.25
+    \frac{\left\lvert [a:27.9]\right\rvert}{\sqrt{[o:60] - 1} + \frac{2 \cdot ([v:57] - 1)}{\sqrt{[o:60] - 1}}}
+    = 1.25
   color:
     W_{j}: a
     "n": o
     j: v
+  title: After day 30 the forecast errors add up one way and cross the limits
 chu-stinchcombe-white-test:
   lead: >-
     Take a price over 60 days that starts to climb after day 35. For each day the test measures how far
@@ -1043,45 +1087,47 @@ chu-stinchcombe-white-test:
     S_{n,t}: a
 cusum-of-squares-test:
   lead: >-
-    Take the squared errors of a model over 60 days, which become larger halfway. With a constant variance
-    the running total would follow the straight line. Here it lags behind at first and catches up later.
-    Above 1.36 the variance was not stable:
+    Take the squared errors of a model over 60 days, which become larger halfway. With a constant variance the running
+    total would follow the straight line. Here it lags behind at first and catches up later. Above 1.36 the variance
+    was not stable:
   draw: true
   alt: >-
-    The running total of the squared errors stays below a straight dashed line, with the largest gap around
-    day 30.
+    The running total of the squared errors stays below a straight dashed line, with the largest gap around day
+    30.
   formula: 2
   chart: >-
-    Over 2021 to 2025 the CUSUM of squares statistic is 1.75 for Boeing and 2.74 for Airbus; only Airbus
-    is above the 1.36 critical value at 5%, so its variance is not stable:
+    Over 2021 to 2025 the CUSUM of squares statistic is 1.75 for Boeing and 2.74 for Airbus; only Airbus is above
+    the 1.36 critical value at 5%, so its variance is not stable:
   numbers: >-
-    \frac{\left\lvert [a:11.6] - \frac{[v:32]}{[v:60]} \cdot [o:84.7]\right\rvert}{\sqrt{[v:60] \cdot
-    [y:4.5]}} = 2.04
+    \frac{\left\lvert [a:11.6] - \frac{[v:32]}{[v:60]} \cdot [o:84.7]\right\rvert}{\sqrt{[v:60] \cdot [y:4.5]}}
+    = 2.04
   color:
     "\\sum_{i=2}^{j + 1} w_{i}^{2}": a
     "\\sum_{i=2}^{n} w_{i}^{2}": o
     "\\left(\\frac{j}{m}\\right)": v
     "\\hat{\\eta}^{2}": "y"
     m: v
+  title: The running total of squared errors strays from a straight line
 durbin-watson-test:
   lead: >-
-    Take the errors of a model on six days. Each error is close to the one before it, so the steps between
-    them are small compared to the errors themselves. Unrelated errors would give a value around 2, and
-    near 0 each error carries over into the next day:
+    Take the errors of a model on six days. Each error is close to the one before it, so the steps between them
+    are small compared to the errors themselves. Unrelated errors would give a value around 2, and near 0 each error
+    carries over into the next day:
   draw: true
   alt: 'Six errors in a row: 1, 2, 1, -1, -2 and -1, which change slowly from day to day.'
   formula: 0
   numbers: >-
-    \frac{([a:2] - [o:1])^{2} + ([a:1] - [o:2])^{2} + \dots + ([a:-1] - [o:(-2)])^{2}}{[a:1]^{2} + [a:2]^{2}
-    + \dots + [a:(-1)]^{2}} = \frac{8}{12} = 0.67
+    \frac{([a:2] - [o:1])^{2} + ([a:1] - [o:2])^{2} + \dots + ([a:-1] - [o:(-2)])^{2}}{[a:1]^{2} + [a:2]^{2} + \dots
+    + [a:(-1)]^{2}} = \frac{8}{12} = 0.67
   color:
     e_{t}: a
     e_{t-1}: o
+  title: Each day's error sits close to the day before, so the steps are small
 breusch-godfrey-test:
   lead: >-
-    Take the errors of a model over 120 days. The test regresses each error on the one before it and on
-    the variables of the model. If the errors were unrelated, that would explain nothing. Here it explains
-    10% of the differences, and the statistic is above the limit of 3.84:
+    Take the errors of a model over 120 days. The test regresses each error on the one before it and on the variables
+    of the model. If the errors were unrelated, that would explain nothing. Here it explains 10% of the differences,
+    and the statistic is above the limit of 3.84:
   draw: true
   alt: Dots of the error of each day against the day before, with a slightly rising line.
   formula: 2
@@ -1089,11 +1135,12 @@ breusch-godfrey-test:
   color:
     "n": a
     R^{2}: o
+  title: Model errors tend to repeat from one day to the next
 non-nested-test:
   lead: >-
-    Take two models of the same returns, one built on interest rates and one on earnings. The test adds
-    the forecast of model B to model A. If A already held everything, that would add nothing and get a
-    weight of 0. Here it gets 0.6, and the range of two standard errors around it does not reach 0:
+    Take two models of the same returns, one built on interest rates and one on earnings. The test adds the forecast
+    of model B to model A. If A already held everything, that would add nothing and get a weight of 0. Here it gets
+    0.6, and the range of two standard errors around it does not reach 0:
   draw: true
   alt: A scale with the weight of the forecast of model B at 0.6 and a range from 0.2 to 1.0 around it.
   formula: 1
@@ -1101,6 +1148,7 @@ non-nested-test:
   color:
     "\\text{SE}(\\hat{\\delta})": o
     "\\hat{\\delta}": a
+  title: 'Model B adds to model A: its weight of 0.6 sits well away from zero'
 encompassing-test:
   lead: >-
     Take two models of the same returns with different variables. Model A has squared errors of 100. Adding
@@ -1121,48 +1169,48 @@ encompassing-test:
     k: "y"
 cox-test:
   lead: >-
-    Take two models of the same returns. If model A were true, it would beat model B by a certain amount.
-    The test compares that with the amount by which it really does. A gap of -4.2 means that B fits better
-    than it should, and beyond 1.96 on either side model A is rejected:
+    Take two models of the same returns. If model A were true, it would beat model B by a certain amount. The test
+    compares that with the amount by which it really does. A gap of -4.2 means that B fits better than it should,
+    and beyond 1.96 on either side model A is rejected:
   draw: true
   alt: A normal curve with the result of -2.1 marked in its left tail.
   formula: 6
   chart: >-
-    Over 2025 both models are rejected in the Cox test: the statistics are 5.32 and -62.91, beyond the
-    1.96 lines in both directions:
+    Over 2025 both models are rejected in the Cox test: the statistics are 5.32 and -62.91, beyond the 1.96 lines
+    in both directions:
   numbers: "\\frac{[a:-4.2]}{\\sqrt{[o:4]}} = -2.1"
   color:
     c: a
     v: o
+  title: "A test value of -2.1 lies beyond -1.96: model A is rejected"
 variance-inflation-factor-vif:
   lead: >-
-    Take a regression on the returns of the market and of a bank index, which mostly move together. The
-    other variable explains 80% of the bank index. Too little is left to tell their effects apart, and
-    the variance of the coefficient is five times as high as without that overlap:
+    Take a regression on the returns of the market and of a bank index, which mostly move together. The other variable
+    explains 80% of the bank index. Too little is left to tell their effects apart, and the variance of the coefficient
+    is five times as high as without that overlap:
   draw: true
   alt: A curve that stays low until about 0.6 and then rises steeply, with a dot at 0.8 and 5.
   formula: 0
   chart: >-
-    In 2025 the variance inflation factors of the three large technology stocks are 2.08, 1.82 and 1.44,
-    all below the usual threshold of five:
+    In 2025 the variance inflation factors of the three large technology stocks are 2.08, 1.82 and 1.44, all below
+    the usual threshold of five:
   numbers: "\\frac{1}{1 - [a:0.8]} = 5"
   color:
     R_{i}^{2}: a
+  title: Overlap of 80% between two variables multiplies the uncertainty by 5
 sign-bias-test:
   lead: >-
-    Take the errors of a volatility model that treats rises and falls the same. The squared error of the
-    next day should then not depend on the sign of today. Here a fall is followed by larger errors than
-    a rise. After a fall of 2 the test expects:
+    Take the errors of a volatility model that treats rises and falls the same. The squared error of the next day
+    should then not depend on the sign of today. Here a fall is followed by larger errors than a rise. After a fall
+    of 2 the test expects:
   draw: true
-  alt: >-
-    The squared error of the next day for each return, a V that is much steeper on the side of the losses.
+  alt: The squared error of the next day for each return, a V that is much steeper on the side of the losses.
   formula: 1
   chart: >-
-    Over 2016 to 2025 the sign bias t-statistic is 3.94 for the S&P 500, beyond the 1.96 line, while gold's
-    is 0.61, so only the S&P 500 reacts differently to good and bad news:
-  numbers: >-
-    [a:0.8] + [o:0.3] \cdot [m:1] - [v:0.5] \cdot [m:1] \cdot [g:(-2)] + [y:0.1] \cdot [m:0] \cdot [g:(-2)]
-    = 2.1
+    Over 2016 to 2025 the sign bias t-statistic is 3.94 for the S&P 500, beyond the 1.96 line, while gold's is 0.61,
+    so only the S&P 500 reacts differently to good and bad news:
+  numbers: "[a:0.8] + [o:0.3] \\cdot [m:1] - [v:0.5] \\cdot [m:1] \\cdot [g:(-2)] + [y:0.1] \\cdot [m:0] \\cdot
+    [g:(-2)] = 2.1"
   color:
     c_{0}: a
     c_{1}: o
@@ -1171,56 +1219,59 @@ sign-bias-test:
     e_{t-1}: g
     S_{\text{neg},t-1}: m
     S_{\text{pos},t-1}: m
+  title: After a fall, the next squared error is larger than after a rise
 pearson-goodness-of-fit-test:
   lead: >-
-    Take 80 daily returns and a model that says how likely each return is. Cut into five equally likely
-    bands, each should hold 16 days, the dashed level. The test squares the differences. At 2.9, below
-    the limit of 9.49, the model fits well enough:
+    Take 80 daily returns and a model that says how likely each return is. Cut into five equally likely bands, each
+    should hold 16 days, the dashed level. The test squares the differences. At 2.9, below the limit of 9.49, the
+    model fits well enough:
   draw: true
   alt: Five columns with the number of days in each band, 20, 14, 12, 15 and 19, around a level of 16.
   formula: 1
   chart: >-
-    Over 2016 to 2025 the Pearson statistic is 82.15 for the S&P 500 and 44.30 for gold, both above the
-    30.14 critical value at 5%, so neither fits the assumed distribution:
+    Over 2016 to 2025 the Pearson statistic is 82.15 for the S&P 500 and 44.30 for gold, both above the 30.14 critical
+    value at 5%, so neither fits the assumed distribution:
   numbers: >-
-    \frac{([a:20] - [o:16])^{2} + ([a:14] - [o:16])^{2} + ([a:12] - [o:16])^{2} + ([a:15] - [o:16])^{2}
-    + ([a:19] - [o:16])^{2}}{[o:16]} = 2.88
+    \frac{([a:20] - [o:16])^{2} + ([a:14] - [o:16])^{2} + ([a:12] - [o:16])^{2} + ([a:15] - [o:16])^{2} + ([a:19]
+    - [o:16])^{2}}{[o:16]} = 2.88
   color:
     n_{i}: a
     "\\frac{n}{g}": o
+  title: Days in each fifth of the model's distribution are near the 16 expected
 nyblom-test:
   lead: >-
-    Take a regression over ten days. Each day pulls its coefficient a little up or down. When the coefficient
-    is stable, those pulls cancel out along the way. Here the first five days all pull it down and the
-    last five up. Above 0.47 the coefficient was not constant:
+    Take a regression over ten days. Each day pulls its coefficient a little up or down. When the coefficient is
+    stable, those pulls cancel out along the way. Here the first five days all pull it down and the last five up.
+    Above 0.47 the coefficient was not constant:
   draw: true
   alt: The running total of ten scores, which falls for five days and then returns to zero.
   formula: 3
   chart: >-
-    Over 2016 to 2025 the joint statistics are 1.25 for the S&P 500 and 1.29 for gold, both above the
-    5% critical value of 1.00, so the GARCH parameters are not stable:
+    Over 2016 to 2025 the joint statistics are 1.25 for the S&P 500 and 1.29 for gold, both above the 5% critical
+    value of 1.00, so the GARCH parameters are not stable:
   numbers: "\\frac{\\frac{[a:54.8]}{[o:7.94]}}{[v:10]} = 0.69"
   color:
     S'_{t}: a
     S_{t}: a
     V^{-1}: o
     T: v
+  title: 'Pulls on the coefficient add up one way, then the other: it is not stable'
 gmm-moment-test:
   lead: >-
-    Take a model that should price a stock right on average. Over 100 months its errors average 0.03%,
-    where the model says 0. The range of two standard errors around that average still holds 0, so the
-    errors can be chance:
+    Take a model that should price a stock right on average. Over 100 months its errors average 0.03%, where the
+    model says 0. The range of two standard errors around that average still holds 0, so the errors can be chance:
   draw: true
   alt: A scale with an average pricing error of 0.03 and a range from -0.01 to 0.07 around it.
   formula: 3
   chart: >-
-    The mean condition is missed for both series, with p-values of 0.004 and 0.001 below the 0.05 line,
-    while the variance condition holds for both:
+    The mean condition is missed for both series, with p-values of 0.004 and 0.001 below the 0.05 line, while the
+    variance condition holds for both:
   numbers: "\\frac{[a:0.03]}{\\sqrt{\\frac{[o:0.04]}{[v:100]}}} = 1.5"
   color:
     "\\bar{g}_{i}": a
     S_{i,i}: o
     T: v
+  title: Pricing errors average 0.03%, close enough to zero to be chance
 heteroskedasticity-test:
   lead: >-
     Take the errors of a regression over 60 days, squared. With an even spread they would be about the
@@ -1236,9 +1287,9 @@ heteroskedasticity-test:
     R_{\text{aux}}^{2}: o
 white-test:
   lead: >-
-    Take the errors of a regression over 60 days, squared. They are large when the market rises or falls
-    a lot, and small in between. A straight line would miss that. The White test also uses the square
-    of the market return, so it finds a curve. Above 5.99 the spread is uneven:
+    Take the errors of a regression over 60 days, squared. They are large when the market rises or falls a lot,
+    and small in between. A straight line would miss that. The White test also uses the square of the market return,
+    so it finds a curve. Above 5.99 the spread is uneven:
   draw: true
   alt: Sixty dots of the squared error for each market return, with a U-shaped curve through them.
   formula: 1
@@ -1246,11 +1297,12 @@ white-test:
   color:
     "n": a
     R_{\text{aux}}^{2}: o
+  title: Squared errors rise at both ends of the market return, so a line misses
 goldfeld-quandt-test:
   lead: >-
-    Take a regression on 60 companies, sorted by size. The errors for the small ones on the left stay
-    close to zero, and those for the large ones spread out. The test compares the variance of the two
-    halves. Above 1.88 the spread is uneven:
+    Take a regression on 60 companies, sorted by size. The errors for the small ones on the left stay close to zero,
+    and those for the large ones spread out. The test compares the variance of the two halves. Above 1.88 the spread
+    is uneven:
   draw: true
   alt: Sixty errors that stay in a narrow band on the left and spread out on the right.
   formula: 2
@@ -1261,15 +1313,14 @@ goldfeld-quandt-test:
     n_{2}: v
     n_{1}: v
     k: g
+  title: Errors spread out for the largest companies, not for the smallest
 ramsey-reset-test:
   lead: >-
-    Take a relation that is curved, fitted with a straight line. The test adds the square of the fitted
-    values, so that the line can bend, and looks how much the squared errors fall. Above 4.21 the straight
-    line was the wrong shape:
+    Take a relation that is curved, fitted with a straight line. The test adds the square of the fitted values,
+    so that the line can bend, and looks how much the squared errors fall. Above 4.21 the straight line was the
+    wrong shape:
   draw: true
-  alt: >-
-    Thirty dots along a curve, with a straight dashed line that misses it and a curved line that follows
-    it.
+  alt: Thirty dots along a curve, with a straight dashed line that misses it and a curved line that follows it.
   formula: 1
   numbers: "\\frac{\\frac{[a:37.7] - [o:12.5]}{[v:1]}}{\\frac{[o:12.5]}{[g:30] - [y:3]}} = 54.4"
   color:
@@ -1278,11 +1329,12 @@ ramsey-reset-test:
     q: v
     "n": g
     k_{u}: "y"
+  title: 'A straight line misses a curve: squared errors fall when a bend is added'
 rainbow-test:
   lead: >-
-    Take a relation that is curved. Over a short stretch even a curve looks straight. So the test fits
-    a line to the middle half, and compares its errors with those of a line through all dots. If the errors
-    grow much faster than the number of dots, the relation is not a straight line:
+    Take a relation that is curved. Over a short stretch even a curve looks straight. So the test fits a line to
+    the middle half, and compares its errors with those of a line through all dots. If the errors grow much faster
+    than the number of dots, the relation is not a straight line:
   draw: true
   alt: Thirty dots along a curve. A line through the middle half fits well there but misses both ends.
   formula: 2
@@ -1293,11 +1345,12 @@ rainbow-test:
     "n": v
     n_{c}: g
     k: "y"
+  title: "A straight line fits the middle half well and misses the ends"
 harvey-collier-test:
   lead: >-
-    Take a relation that bends upwards. A straight line through the dots so far forecasts the next one,
-    again and again. Because the relation bends, the next dot keeps ending up above the line, and the
-    errors do not average out to zero. Above about 2 a straight line is the wrong shape:
+    Take a relation that bends upwards. A straight line through the dots so far forecasts the next one, again and
+    again. Because the relation bends, the next dot keeps ending up above the line, and the errors do not average
+    out to zero. Above about 2 a straight line is the wrong shape:
   draw: true
   alt: Twenty-eight forecast errors, of which almost all in the second half are positive.
   formula: 2
@@ -1306,24 +1359,25 @@ harvey-collier-test:
     m: v
     "\\bar{w}": a
     s_{w}: o
+  title: 'Forecast errors lean positive: a straight line misses a bent relation'
 chow-test:
   lead: >-
-    Take a series whose level may have changed on day 20. The test fits it with one average for all days,
-    and again with an average for each half. Two averages always fit a little better. Above 4.1 the gain
-    is too large for chance, and the level did change on that day:
+    Take a series whose level may have changed on day 20. The test fits it with one average for all days, and again
+    with an average for each half. Two averages always fit a little better. Above 4.1 the gain is too large for
+    chance, and the level did change on that day:
   draw: true
-  alt: A series that steps up on day 20, with one dashed average for all days and an average for each
-    half.
+  alt: A series that steps up on day 20, with one dashed average for all days and an average for each half.
   formula: 0
   numbers: >-
-    \frac{\frac{[a:144.7] - ([o:27.4] + [v:27.4])}{[g:1]}}{\frac{[o:27.4] + [v:27.4]}{[y:40] - 2 \cdot
-    [g:1]}} = 62.3
+    \frac{\frac{[a:144.7] - ([o:27.4] + [v:27.4])}{[g:1]}}{\frac{[o:27.4] + [v:27.4]}{[y:40] - 2 \cdot [g:1]}} =
+    62.3
   color:
     "\\text{RSS}_{\\text{pooled}}": a
     "\\text{RSS}_{1}": o
     "\\text{RSS}_{2}": v
     k: g
     "n": "y"
+  title: The average jumps on day 20, so one average for all days fits worse
 quandt-andrews-test:
   lead: >-
     Take a series over 40 days whose level may have changed, without knowing when. The test tries every
@@ -1356,16 +1410,15 @@ hausman-wu-test:
     "\\hat{\\rho}": a
 two-sample-t-test:
   lead: >-
-    Take five daily returns of two stocks, with averages of 3% and 1%. Averages of so few days are uncertain,
-    and more so when the returns are spread out. The test sets the gap of 2 points against that uncertainty.
-    Above 2.31 it is more than chance:
+    Take five daily returns of two stocks, with averages of 3% and 1%. Averages of so few days are uncertain, and
+    more so when the returns are spread out. The test sets the gap of 2 points against that uncertainty. Above 2.31
+    it is more than chance:
   draw: true
   alt: Five returns of Stock A around 3% and five of Stock B around 1%, with a level at each average.
   formula: 3
   chart: >-
-    Over 2021 to 2025 the t-statistics for Microsoft against Oracle, Microsoft against SAP and Oracle
-    against SAP are -0.53, 0.15 and 0.64, all inside the dashed lines, so none of the three pairs differs
-    in average daily return:
+    Over 2021 to 2025 the t-statistics for Microsoft against Oracle, Microsoft against SAP and Oracle against SAP
+    are -0.53, 0.15 and 0.64, all inside the dashed lines, so none of the three pairs differs in average daily return:
   numbers: "\\frac{[a:3] - [o:1]}{[v:1.22] \\cdot \\sqrt{\\frac{1}{[g:5]} + \\frac{1}{[y:5]}}} = 2.59"
   color:
     "\\bar{x}_{a}": a
@@ -1373,40 +1426,42 @@ two-sample-t-test:
     s_{p}: v
     n_{a}: g
     n_{b}: "y"
+  title: Stock A's 3% average beats Stock B's 1% by more than chance allows
 mann-whitney-u-test:
   lead: >-
-    Take six daily returns of two stocks, blue for A and orange for B, ranked together. Compare each day
-    of A with each day of B. Of the 36 pairs A has the higher return in 32, where chance would give 18.
-    The sizes of the returns do not matter. Above 1.96 the gap is more than chance:
+    Take six daily returns of two stocks, blue for A and orange for B, ranked together. Compare each day of A with
+    each day of B. Of the 36 pairs A has the higher return in 32, where chance would give 18. The sizes of the returns
+    do not matter. Above 1.96 the gap is more than chance:
   draw: true
-  alt: Twelve returns ranked from 1 to 12, coloured by stock. The highest ranks mostly belong to Stock
-    A.
+  alt: Twelve returns ranked from 1 to 12, coloured by stock. The highest ranks mostly belong to Stock A.
   formula: 2
   chart: >-
-    Over 2021 to 2025 the Mann-Whitney p-values are 0.73, 0.68 and 0.49 for the three pairs, all above
-    the 5% line, so no pair differs in its typical returns:
+    Over 2021 to 2025 the Mann-Whitney p-values are 0.73, 0.68 and 0.49 for the three pairs, all above the 5% line,
+    so no pair differs in its typical returns:
   numbers: "\\frac{[a:32] - \\frac{[v:6] \\cdot [y:6]}{2} - 0.5}{[g:6.24]} = 2.16"
   color:
     U: a
     n_{a}: v
     n_{b}: "y"
     "\\sigma_{U}": g
+  title: "Stock A takes most of the high ranks: it wins 32 of 36 pairs"
 wilcoxon-signed-rank-test:
   lead: >-
-    Take the difference between two stocks on ten days. The test ranks the differences by size and keeps
-    their sign. Without a real difference, the ranks above and below zero would both add up to about 27.5.
-    Here those above zero reach 46. Below 1.96 that can still be chance:
+    Take the difference between two stocks on ten days. The test ranks the differences by size and keeps their sign.
+    Without a real difference, the ranks above and below zero would both add up to about 27.5. Here those above
+    zero reach 46. Below 1.96 that can still be chance:
   draw: true
   alt: Ten differences as columns, each with its rank by size. Seven are positive and three negative.
   formula: 3
   chart: >-
-    Over 2021 to 2025 the Wilcoxon p-values are 0.63, 0.96 and 0.63 for the three pairs, all above the
-    5% line, so the paired returns do not differ:
+    Over 2021 to 2025 the Wilcoxon p-values are 0.63, 0.96 and 0.63 for the three pairs, all above the 5% line,
+    so the paired returns do not differ:
   numbers: "\\frac{[a:46] - \\frac{[o:10] \\cdot ([o:10] + 1)}{4}}{[v:9.81]} = 1.89"
   color:
     W_{\text{pos}}: a
     m: o
     "\\sigma_{W}": v
+  title: "Ranks above zero add up to 46, where chance gives 27.5: not quite proof"
 kolmogorov-smirnov-test:
   lead: >-
     Take ten daily returns of two stocks. Each staircase shows the share of the days with a return below
@@ -1424,16 +1479,15 @@ kolmogorov-smirnov-test:
     F_{b}(x): o
 levene-test:
   lead: >-
-    Take five daily returns of a calm and of a volatile stock. The test does not compare the returns,
-    but how far each lies from the average of its own stock. For Stock B those distances are much larger.
-    Above 5.32 the two stocks do not have the same spread:
+    Take five daily returns of a calm and of a volatile stock. The test does not compare the returns, but how far
+    each lies from the average of its own stock. For Stock B those distances are much larger. Above 5.32 the two
+    stocks do not have the same spread:
   draw: true
-  alt: The distance of ten returns to the average of their stock, small for Stock A and large for Stock
-    B.
+  alt: The distance of ten returns to the average of their stock, small for Stock A and large for Stock B.
   formula: 1
   chart: >-
-    Over 2021 to 2025 Microsoft and Oracle have p-values near zero in the variance test, as do Oracle
-    and SAP, while Microsoft and SAP stay at 0.23:
+    Over 2021 to 2025 Microsoft and Oracle have p-values near zero in the variance test, as do Oracle and SAP, while
+    Microsoft and SAP stay at 0.23:
   numbers: >-
     \frac{([a:10] - 2) \cdot \left([g:5] \cdot ([o:0.6] - [v:1.7])^{2} + [g:5] \cdot ([o:2.8] - [v:1.7])^{2}\right)}{[y:3.5]}
     = 27.7
@@ -1443,6 +1497,7 @@ levene-test:
     "(z_{i,j} - \\bar{z}_{i})^{2}": "y"
     "\\bar{z}_{i}": o
     "\\bar{z}": v
+  title: Distances from the average are larger for the volatile stock
 brown-forsythe-test:
   lead: >-
     Take five daily returns of a calm and of a volatile stock. Like the Levene test, this one compares distances,
@@ -1464,31 +1519,33 @@ brown-forsythe-test:
     "(z_{i,j} - \\bar{z}_{i})^{2}": "y"
     "\\bar{z}_{i}": o
     "\\bar{z}": v
+  title: "Stock B's returns lie 3.2 from their median, Stock A's only 0.8"
 bartlett-test:
   lead: >-
-    Take 20 daily returns each of a calm and a volatile stock. The test compares the logarithm of the
-    variance of both together with that of each stock. With equal variances the two would be the same.
-    Above 3.84 they differ, although the test only works well for normal returns:
+    Take 20 daily returns each of a calm and a volatile stock. The test compares the logarithm of the variance of
+    both together with that of each stock. With equal variances the two would be the same. Above 3.84 they differ,
+    although the test only works well for normal returns:
   draw: true
   alt: Two bell curves around the same average, a narrow one for Stock A and a wide one for Stock B.
   formula: 1
   chart: >-
-    Over 2021 to 2025 the Bartlett p-values are near zero for Microsoft against Oracle and for Oracle
-    against SAP, and 0.34 for Microsoft against SAP:
+    Over 2021 to 2025 the Bartlett p-values are near zero for Microsoft against Oracle and for Oracle against SAP,
+    and 0.34 for Microsoft against SAP:
   numbers: >-
-    \frac{([a:40] - 2) \cdot \ln\left([o:2.5]\right) - \left(([g:20] - 1) \cdot \ln\left([v:1]\right)
-    + ([g:20] - 1) \cdot \ln\left([v:4]\right)\right)}{[y:1.026]} = 8.26
+    \frac{([a:40] - 2) \cdot \ln\left([o:2.5]\right) - \left(([g:20] - 1) \cdot \ln\left([v:1]\right) + ([g:20]
+    - 1) \cdot \ln\left([v:4]\right)\right)}{[y:1.026]} = 8.26
   color:
     n_{i}: g
     "n": a
     s_{p}^{2}: o
     s_{i}^{2}: v
     C: "y"
+  title: A calm stock's returns bunch tightly, a volatile one's spread wide
 f-test:
   lead: >-
-    Take a model of returns, and a larger one with two more variables. The larger model always fits a
-    little better. The test sets the fall in the squared errors, for each extra variable, against the
-    noise that is left. Above 3.15 the two variables add something real:
+    Take a model of returns, and a larger one with two more variables. The larger model always fits a little better.
+    The test sets the fall in the squared errors, for each extra variable, against the noise that is left. Above
+    3.15 the two variables add something real:
   draw: true
   alt: Two bars with squared errors of 100 for the small model, and 70 for the large one.
   formula: 0
@@ -1499,11 +1556,12 @@ f-test:
     q: v
     "n": g
     k_{\text{unrestricted}}: "y"
+  title: Adding two variables cuts the squared errors from 100 to 70
 likelihood-ratio-test:
   lead: >-
-    Take a model of returns with squared errors of 100, and a larger one that brings them down to 70.
-    If the extra variables added nothing, the ratio would be close to 1 and its logarithm close to 0.
-    Times the number of days that is the statistic. Above 5.99, for two extra variables, the gain is real:
+    Take a model of returns with squared errors of 100, and a larger one that brings them down to 70. If the extra
+    variables added nothing, the ratio would be close to 1 and its logarithm close to 0. Times the number of days
+    that is the statistic. Above 5.99, for two extra variables, the gain is real:
   draw: true
   alt: A logarithm curve with a dot at a ratio of 1.43, where it is 0.36.
   formula: 1
@@ -1512,11 +1570,12 @@ likelihood-ratio-test:
     "\\text{RSS}_{\\text{restricted}}": a
     "\\text{RSS}_{\\text{unrestricted}}": o
     "n": v
+  title: The extra variables cut squared errors from 100 to 70, a clear gain
 wald-test:
   lead: >-
-    Take a regression and two claims about it, that its alpha is 0 and its beta is 1. The test measures
-    how far the estimates lie from both claims, in units of their uncertainty. The more claims, the larger
-    that distance is by chance, so it is divided by their number. Above about 3 the claims do not hold:
+    Take a regression and two claims about it, that its alpha is 0 and its beta is 1. The test measures how far
+    the estimates lie from both claims, in units of their uncertainty. The more claims, the larger that distance
+    is by chance, so it is divided by their number. Above about 3 the claims do not hold:
   draw: true
   alt: A bar of 12 cut into two parts of 6, one for each claim.
   formula: 2
@@ -1524,25 +1583,25 @@ wald-test:
   color:
     W: a
     q: o
+  title: "Two claims about the estimates, each far off: a test value of 6"
 linear-regression:
   lead: >-
-    Take five closing prices of 10, 12, 11, 14 and 13. The line is the one that lies closest to all of
-    them. Its slope compares the days with the prices, each from its own average, and says how much the
-    price rises a day:
+    Take five closing prices of 10, 12, 11, 14 and 13. The line is the one that lies closest to all of them. Its
+    slope compares the days with the prices, each from its own average, and says how much the price rises a day:
   draw: true
   alt: Five closing prices, 10, 12, 11, 14 and 13, with a line through them that rises 0.8 a day.
   formula: 0
-  chart: >-
-    The regression line of Apple's price bottomed at 115.42 in March 2021 and peaked at 284.12 in December
-    2025:
+  chart: 'The regression line of Apple''s price bottomed at 115.42 in March 2021 and peaked at 284.12 in December
+    2025:'
   numbers: >-
-    \frac{([a:1] - [v:3]) \cdot ([o:10] - [g:12]) + ([a:2] - [v:3]) \cdot ([o:12] - [g:12]) + \dots}{([a:1]
-    - [v:3])^{2} + ([a:2] - [v:3])^{2} + \dots} = \frac{8}{10} = 0.8
+    \frac{([a:1] - [v:3]) \cdot ([o:10] - [g:12]) + ([a:2] - [v:3]) \cdot ([o:12] - [g:12]) + \dots}{([a:1] - [v:3])^{2}
+    + ([a:2] - [v:3])^{2} + \dots} = \frac{8}{10} = 0.8
   color:
     "\\operatorname{mean}\\left(x\\right)": v
     x: a
     "\\operatorname{mean}\\left(\\text{Close}\\right)": g
     Close: o
+  title: The best straight line through five prices rises 0.8 a day
 slope:
   lead: >-
     Take a share that closed at 100 five days ago and at 108 today. The slope only looks at the two ends
@@ -1560,52 +1619,54 @@ slope:
     "\\texttt{window}": v
 correlation:
   lead: >-
-    Take the daily returns of two stocks, one dot for each day. They tend to move together, which gives
-    a covariance of 1.2. That number also depends on how much each stock moves. Divided by both standard
-    deviations it always lies between -1 and 1:
+    Take the daily returns of two stocks, one dot for each day. They tend to move together, which gives a covariance
+    of 1.2. That number also depends on how much each stock moves. Divided by both standard deviations it always
+    lies between -1 and 1:
   draw: true
   alt: Sixty dots of the returns of two stocks that tend to rise and fall together.
   formula: 0
   chart: >-
-    Over 2021 to 2025 the 30-day correlation of Apple with the benchmark reaches 0.95 at its highest and
-    falls to 0.05 at its lowest, so the link changes a lot:
+    Over 2021 to 2025 the 30-day correlation of Apple with the benchmark reaches 0.95 at its highest and falls to
+    0.05 at its lowest, so the link changes a lot:
   numbers: "\\frac{[a:1.2]}{[o:2] \\cdot [v:1]} = 0.6"
   color:
     "\\text{Covariance}(X, Y)": a
     "\\text{StdDev}(X)": o
     "\\text{StdDev}(Y)": v
+  title: Two stocks that tend to move together, with a correlation of 0.6
 percentile:
   lead: >-
-    Take five closing prices, sorted and numbered from 0 to 4. The 80th percentile lies at 80% of the
-    way, which is place 3.2. There is no price at that place, so the result lies a fifth of the way from
-    the price at place 3 to that at place 4:
+    Take five closing prices, sorted and numbered from 0 to 4. The 80th percentile lies at 80% of the way, which
+    is place 3.2. There is no price at that place, so the result lies a fifth of the way from the price at place
+    3 to that at place 4:
   draw: true
   alt: Five prices from low to high, 10, 12, 15, 19 and 20, with the 80th percentile at 19.2.
   formula: 1
   chart: >-
-    Over 2021 to 2025 Microsoft's rolling median price stays between about 220 and 512 dollars, a wider
-    range than Apple's:
+    Over 2021 to 2025 Microsoft's rolling median price stays between about 220 and 512 dollars, a wider range than
+    Apple's:
   numbers: "[a:19] + ([v:3.2] - [g:3]) \\cdot ([o:20] - [a:19]) = 19.2"
   color:
     y_{j+1}: o
     y_{j}: a
     Position: v
     j: g
+  title: The 80th percentile sits a fifth of the way from place 3 to place 4
 percent-rank:
   lead: >-
-    Take a price that closes at 107 today, and the ten closing prices before it. Seven of them were lower
-    than today and three were higher. The percent rank is the share that was lower, so 100% would be a
-    new high:
+    Take a price that closes at 107 today, and the ten closing prices before it. Seven of them were lower than today
+    and three were higher. The percent rank is the share that was lower, so 100% would be a new high:
   draw: true
   alt: Ten earlier prices from low to high, of which seven lie below the latest price of 107.
   formula: 0
   chart: >-
-    Over 2021 to 2025 the percent rank of both Apple and Microsoft runs across the full range from 0%
-    to 100%, showing where the latest price sits among the previous 100:
+    Over 2021 to 2025 the percent rank of both Apple and Microsoft runs across the full range from 0% to 100%, showing
+    where the latest price sits among the previous 100:
   numbers: "\\frac{[a:7]}{[o:10]} = 70\\%"
   color:
     "\\sum_{i=1}^{\\texttt{window}} I_{i}": a
     "\\texttt{window}": o
+  title: Seven of the ten earlier closes were below today's price
 z-score:
   lead: >-
     Take a price that closes at 108. Over the past weeks it averaged 100, with a standard deviation of
@@ -1624,21 +1685,22 @@ z-score:
     Close: a
 mean-absolute-deviation:
   lead: >-
-    Take five closing prices of 10, 12, 11, 14 and 13, with an average of 12. The mean absolute deviation
-    is the average distance to that average, whether a price lies above or below it:
+    Take five closing prices of 10, 12, 11, 14 and 13, with an average of 12. The mean absolute deviation is the
+    average distance to that average, whether a price lies above or below it:
   draw: true
   alt: Five closing prices, each joined to their average of 12 by a line of length 2, 0, 1, 2 and 1.
   formula: 0
   chart: >-
-    Over 2021 to 2025 Microsoft's mean absolute deviation is the larger of the two, reaching 24.70 dollars
-    at its highest, against 16.05 for Apple:
+    Over 2021 to 2025 Microsoft's mean absolute deviation is the larger of the two, reaching 24.70 dollars at its
+    highest, against 16.05 for Apple:
   numbers: >-
-    \frac{\lvert [a:10] - [o:12]\rvert + \lvert [a:12] - [o:12]\rvert + \lvert [a:11] - [o:12]\rvert +
-    \lvert [a:14] - [o:12]\rvert + \lvert [a:13] - [o:12]\rvert}{[v:5]} = 1.2
+    \frac{\lvert [a:10] - [o:12]\rvert + \lvert [a:12] - [o:12]\rvert + \lvert [a:11] - [o:12]\rvert + \lvert [a:14]
+    - [o:12]\rvert + \lvert [a:13] - [o:12]\rvert}{[v:5]} = 1.2
   color:
     "\\operatorname{mean}\\left(\\text{Close}\\right)": o
     "\\text{Close}_{t-i}": a
     "n": v
+  title: A price's typical distance from the average of 12 is 1.2
 standard-error:
   lead: >-
     Take a price with a standard deviation of 4 around its average. The average of 16 days is much steadier
@@ -1656,35 +1718,34 @@ standard-error:
     "n": o
 entropy:
   lead: >-
-    Take a series of returns and look for stretches of two days that resemble each other. There are 30
-    such pairs. In a regular series they would also resemble each other on the next day. Here only 12
-    do. The fewer do, the harder the series is to predict and the higher the entropy:
+    Take a series of returns and look for stretches of two days that resemble each other. There are 30 such pairs.
+    In a regular series they would also resemble each other on the next day. Here only 12 do. The fewer do, the
+    harder the series is to predict and the higher the entropy:
   draw: true
   alt: Thirty blocks for the pairs of stretches that look alike, of which twelve still do a day later.
   formula: 2
   chart: >-
-    Over 2022 to 2025 the permutation entropy of Apple and Microsoft stays close to 1 at all times, so
-    their price patterns look almost fully random:
+    Over 2022 to 2025 the permutation entropy of Apple and Microsoft stays close to 1 at all times, so their price
+    patterns look almost fully random:
   numbers: "-\\ln\\left(\\frac{[a:12]}{[o:30]}\\right) = 0.92"
   color:
     A: a
     B: o
+  title: Of 30 pairs of stretches that look alike, only 12 still do a day later
 approximate-entropy:
   lead: >-
-    Take a series, cut into stretches of two days. For each one, count the share of all stretches that
-    look like it, and do the same for three days. In a regular series, stretches that are alike stay alike
-    a day longer. Here the shares fall, and the drop in their average logarithm is the entropy:
+    Take a series, cut into stretches of two days. For each one, count the share of all stretches that look like
+    it, and do the same for three days. In a regular series, stretches that are alike stay alike a day longer. Here
+    the shares fall, and the drop in their average logarithm is the entropy:
   draw: true
-  alt: >-
-    Paired columns for four stretches. The share that looks alike falls when the stretches become a day
-    longer.
+  alt: Paired columns for four stretches. The share that looks alike falls when the stretches become a day longer.
   formula: 4
-  chart: >-
-    Over 2022 to 2025 Apple's approximate entropy stays between 0.96 and 1.17, a little above Microsoft's:
+  chart: 'Over 2022 to 2025 Apple''s approximate entropy stays between 0.96 and 1.17, a little above Microsoft''s:'
   numbers: "[a:-0.83] - ([o:-1.28]) = 0.45"
   color:
     "\\Phi(m + 1)": o
     "\\Phi(m)": a
+  title: "Fewer stretches look alike when they grow from two to three days"
 permutation-entropy:
   lead: >-
     Take the closing prices of three days in a row, and only look at their order, such as low, middle,
@@ -1746,37 +1807,38 @@ shannon-entropy:
     L: o
 lempel-ziv-entropy:
   lead: >-
-    Take 13 days, with a 1 for a day up and a 0 for a day down. Read from the left and cut each time a
-    phrase appears that was not there before. A series that repeats itself soon needs long phrases, so
-    there are few of them. This one takes 7:
+    Take 13 days, with a 1 for a day up and a 0 for a day down. Read from the left and cut each time a phrase appears
+    that was not there before. A series that repeats itself soon needs long phrases, so there are few of them. This
+    one takes 7:
   draw: true
   alt: Thirteen days cut into seven phrases of one, one, two, two, two, two and three days.
   formula: 0
   chart: >-
-    Over 2022 to 2025 the Lempel-Ziv entropy of Apple and Microsoft stays between 0.22 and 0.24, and low
-    values mean the sequence repeats its patterns:
+    Over 2022 to 2025 the Lempel-Ziv entropy of Apple and Microsoft stays between 0.22 and 0.24, and low values
+    mean the sequence repeats its patterns:
   numbers: "\\frac{[a:7]}{[o:13]} = 0.54"
   color:
     N_{\text{phrases}}: a
     N: o
+  title: A series of 13 up and down days splits into 7 new phrases
 kontoyiannis-entropy:
   lead: >-
-    Take a series of days up and down. From each day, look how many days it takes until a stretch appears
-    that was not there before. In a series that repeats itself that takes long. The estimator sets the
-    number of days seen so far against that length and takes the average:
+    Take a series of days up and down. From each day, look how many days it takes until a stretch appears that was
+    not there before. In a series that repeats itself that takes long. The estimator sets the number of days seen
+    so far against that length and takes the average:
   draw: true
   alt: 'Four columns with the length of the shortest new stretch from each day: 1, 2, 2 and 3 days.'
   formula: 0
   chart: >-
-    Over 2022 to 2025 Apple's Kontoyiannis entropy stays between 0.80 and 0.94; the lower it falls, the
-    more its moves follow a pattern that can be predicted:
+    Over 2022 to 2025 Apple's Kontoyiannis entropy stays between 0.80 and 0.94; the lower it falls, the more its
+    moves follow a pattern that can be predicted:
   numbers: >-
-    \frac{1}{4} \cdot \left(\frac{\log_{2}\left([a:1] + 1\right)}{[o:1]} + \frac{\log_{2}\left([a:2] +
-    1\right)}{[o:2]} + \frac{\log_{2}\left([a:3] + 1\right)}{[o:2]} + \frac{\log_{2}\left([a:4] + 1\right)}{[o:3]}\right)
-    = 0.89
+    \frac{1}{4} \cdot \left(\frac{\log_{2}\left([a:1] + 1\right)}{[o:1]} + \frac{\log_{2}\left([a:2] + 1\right)}{[o:2]}
+    + \frac{\log_{2}\left([a:3] + 1\right)}{[o:2]} + \frac{\log_{2}\left([a:4] + 1\right)}{[o:3]}\right) = 0.89
   color:
     i: a
     L_{i}: o
+  title: Days until a new pattern appears, from each of four starting days
 share-entropy:
   lead: >-
     Take the trading volume of three stocks, of which one gets half. If all three had an equal share, the result
@@ -1844,9 +1906,9 @@ spectral-density:
     "n": o
 welch-method:
   lead: >-
-    Take 104 weeks of a noisy series. The method cuts it into stretches of 52 weeks that overlap, measures
-    the swings in each and takes the average, so that the noise cancels out. A cycle that fits 13 times
-    in a stretch has a frequency of a quarter, so it takes four weeks:
+    Take 104 weeks of a noisy series. The method cuts it into stretches of 52 weeks that overlap, measures the swings
+    in each and takes the average, so that the noise cancels out. A cycle that fits 13 times in a stretch has a
+    frequency of a quarter, so it takes four weeks:
   draw: true
   alt: Three overlapping stretches of 52 weeks in a series of 104 weeks.
   formula: 2
@@ -1855,22 +1917,24 @@ welch-method:
   color:
     k: a
     L: o
+  title: "13 swings in each 52-week stretch: one swing every four weeks"
 coherence:
   lead: >-
-    Take two series that swing at the same speed, one a little later than the other. An ordinary correlation
-    is lowered by that delay. Coherence compares the strength of the cycle they share with the strength
-    of the cycle in each. At 1 the two follow each other perfectly at that speed:
+    Take two series that swing at the same speed, one a little later than the other. An ordinary correlation is
+    lowered by that delay. Coherence compares the strength of the cycle they share with the strength of the cycle
+    in each. At 1 the two follow each other perfectly at that speed:
   draw: true
   alt: Two lines that swing up and down at the same speed, one a little later than the other.
   formula: 1
   chart: >-
-    Over 2016 to 2025 the coherence between Apple and Microsoft ranges from 0.10 to 0.70, so they move
-    together more at some cycle lengths than at others:
+    Over 2016 to 2025 the coherence between Apple and Microsoft ranges from 0.10 to 0.70, so they move together
+    more at some cycle lengths than at others:
   numbers: "\\frac{[a:1.2]^{2}}{[o:2.0] \\cdot [v:0.9]} = 0.8"
   color:
     S_{\text{xy}}(f): a
     S_{\text{xx}}(f): o
     S_{\text{yy}}(f): v
+  title: 'Two series that swing at one speed: their shared cycle against each one''s'
 arima-forecast:
   lead: >-
     Take a series that stands at 104 today and tends to return to its average of 100. Each day about a
@@ -1947,15 +2011,13 @@ holt-winters-method:
     s_{t+h-m}: v
 theta-method:
   lead: >-
-    Take a series with a level of 104 and an average rise of half a point a day over the whole period.
-    The method takes the middle between a flat forecast and that trend, so it rises at half the speed
-    of the dashed line. Three days ahead it gives:
+    Take a series with a level of 104 and an average rise of half a point a day over the whole period. The method
+    takes the middle between a flat forecast and that trend, so it rises at half the speed of the dashed line. Three
+    days ahead it gives:
   draw: true
-  alt: >-
-    A rising series with its level at 104 and a forecast that rises at half the slope of the whole series.
+  alt: A rising series with its level at 104 and a forecast that rises at half the slope of the whole series.
   formula: 1
-  chart: 'The theta forecast stays flat at about 271 over five steps ahead, with its lower bound near
-    258:'
+  chart: 'The theta forecast stays flat at about 271 over five steps ahead, with its lower bound near 258:'
   numbers: >-
     [a:104] + \frac{[o:0.5] \cdot \left([v:3] - 1 + \frac{1}{[g:0.5]} - \frac{(1 - [g:0.5])^{[y:40]}}{[g:0.5]}\right)}{2}
     = 105
@@ -1965,14 +2027,14 @@ theta-method:
     h: v
     "\\alpha": g
     "^{t}": "y"
+  title: The forecast rises at half the trend's speed, between flat and trend
 seasonal-decomposition:
   lead: >-
-    Take a monthly series with a high every summer. It can be split into three parts: a trend, a season
-    that repeats each year, and what is left. In the marked month the trend stands at 100, the season
-    adds 4 and something else took off 1:
+    Take a monthly series with a high every summer. It can be split into three parts: a trend, a season that repeats
+    each year, and what is left. In the marked month the trend stands at 100, the season adds 4 and something else
+    took off 1:
   draw: true
-  alt: >-
-    A series with yearly waves, and its rising trend. In one month the season lifts it 4 above the trend.
+  alt: A series with yearly waves, and its rising trend. In one month the season lifts it 4 above the trend.
   formula: 0
   chart: 'Over 2015 to 2025 the trend of the energy fund rises and falls between about 16 and 42:'
   numbers: "[a:100] + [o:4] - [v:1] = 103"
@@ -1980,22 +2042,24 @@ seasonal-decomposition:
     T_{t}: a
     S_{t}: o
     R_{t}: v
+  title: A month's value split into its trend, its usual season and a rest
 multiple-seasonal-trend-decomposition-based-on-loess:
   lead: >-
-    Take the daily use of electricity, which has two seasons at once: more in winter than in summer, and
-    less at the weekend. An ordinary decomposition handles only one of them. Here both get their own part,
-    next to the trend and what is left. For the marked day:
+    Take the daily use of electricity, which has two seasons at once: more in winter than in summer, and less at
+    the weekend. An ordinary decomposition handles only one of them. Here both get their own part, next to the trend
+    and what is left. For the marked day:
   draw: true
   alt: Daily use of electricity over six weeks, with a trend, a slow yearly season and a weekly pattern.
   formula: 0
   chart: >-
-    Over 2015 to 2025 the MSTL trend of the energy fund rises from about 15 to about 44, the slow path
-    left once the seasonal swings are removed:
+    Over 2015 to 2025 the MSTL trend of the energy fund rises from about 15 to about 44, the slow path left once
+    the seasonal swings are removed:
   numbers: "[a:100] + [o:4] + [o:2] - [v:1] = 105"
   color:
     T_{t}: a
     "\\sum_{i=1}^{k} S_{i,t}": o
     R_{t}: v
+  title: Daily electricity use is split into a trend, two seasons and a rest
 classical-decomposition:
   lead: >-
     Take a monthly series that stood at 103 in the marked month. The trend, the average over the twelve months around
@@ -2010,43 +2074,43 @@ classical-decomposition:
     x_{t}: g
     T_{t}: a
     S_{t}: o
+  title: 'A month at 103: its trend is 100, and its usual season adds 4'
 var-forecast:
   lead: >-
-    Take growth of 3% and inflation of 4%. The model forecasts each of them from the last values of both.
-    High inflation slows growth a little, so its weight is negative. The forecast for growth next month
-    is:
+    Take growth of 3% and inflation of 4%. The model forecasts each of them from the last values of both. High inflation
+    slows growth a little, so its weight is negative. The forecast for growth next month is:
   draw: true
   alt: Growth and inflation, each with a forecast that depends on the last value of both.
   formula: 1
-  chart: >-
-    The three-month VIX forecast stays above the one-month forecast at every step, between about 18 and
-    20:
+  chart: 'The three-month VIX forecast stays above the one-month forecast at every step, between about 18 and 20:'
   numbers: "[a:0.5] + [g:0.6] \\cdot [o:3] - [g:0.1] \\cdot [v:4] = 1.9"
   color:
     c: a
     "\\Phi_{l}": g
     "\\hat{Y}_{T+h-l}": o
+  title: Growth and inflation, and their forecast from the latest data
 var-lag-order-selection:
   lead: >-
-    Take a model of growth and inflation over 100 months. Each extra lag makes the errors smaller, the
-    dashed line, but adds four coefficients that have to be estimated. The criterion adds a penalty for
-    them, and is lowest with two lags:
+    Take a model of growth and inflation over 100 months. Each extra lag makes the errors smaller, the dashed line,
+    but adds four coefficients that have to be estimated. The criterion adds a penalty for them, and is lowest with
+    two lags:
   draw: true
   alt: The criterion for one to five lags, a curve with its lowest point at two lags.
   formula: 0
   chart: >-
-    Over 2021 to 2025 the AIC for the VIX pair is lowest at two lags, while the BIC is lowest at one lag,
-    so the two criteria pick different lag orders:
+    Over 2021 to 2025 the AIC for the VIX pair is lowest at two lags, while the BIC is lowest at one lag, so the
+    two criteria pick different lag orders:
   numbers: "\\ln\\left([a:0.5]\\right) + \\frac{2 \\cdot [o:10]}{[v:100]} = -0.49"
   color:
     "\\text{Det}(\\hat{\\Sigma}_{p})": a
     m: o
     T: v
+  title: Errors fall with more lags, but the criterion stops at two
 var-diagnostics:
   lead: >-
-    Take a model of growth and inflation, with the squared errors of 40 of its 200 months. A good model
-    leaves errors without a pattern. This test looks whether large errors follow large errors. Those of
-    the month before explain only 1.5%, and 9 is below the limit of 16.9:
+    Take a model of growth and inflation, with the squared errors of 40 of its 200 months. A good model leaves errors
+    without a pattern. This test looks whether large errors follow large errors. Those of the month before explain
+    only 1.5%, and 9 is below the limit of 16.9:
   draw: true
   alt: The squared errors of two variables over 40 months, without clear clusters.
   formula: 6
@@ -2055,17 +2119,18 @@ var-diagnostics:
     T_{a}: a
     k: o
     R_{m}^{2}: v
+  title: Squared errors of the model show little link to the month before
 vecm-forecast:
   lead: >-
-    Take two prices that belong together, where the first is now 5 too high. The model expects a fifth
-    of that gap to close each day. The change of today also carries over some of the move of yesterday,
-    a small constant and chance:
+    Take two prices that belong together, where the first is now 5 too high. The model expects a fifth of that gap
+    to close each day. The change of today also carries over some of the move of yesterday, a small constant and
+    chance:
   draw: true
   alt: The gap between two prices, which stands at 5 today and is expected to close.
   formula: 0
   chart: >-
-    Over 2021 to 2025 the two Alphabet share classes forecast nearly the same path, between 312.6 and
-    314.1 dollars over the next five steps:
+    Over 2021 to 2025 the two Alphabet share classes forecast nearly the same path, between 312.6 and 314.1 dollars
+    over the next five steps:
   numbers: "[a:-0.2] \\cdot [o:5] + [v:0.3] + [g:0.1] + [y:0.2] = -0.4"
   color:
     "\\beta' \\cdot Y_{t-1}": o
@@ -2073,6 +2138,7 @@ vecm-forecast:
     "\\sum_{i=1}^{k} \\Gamma_{i} \\cdot \\Delta Y_{t-i}": v
     c: g
     "\\epsilon_{t}": "y"
+  title: "A price gap of 5 closes by a fifth each day"
 impulse-response-function-irf:
   lead: >-
     Take a surprise rise in the interest rate, of the size that is usual for such surprises. The curve
@@ -2090,19 +2156,20 @@ impulse-response-function-irf:
     "\\Theta_{n,i,j}": a
 variance-decomposition:
   lead: >-
-    Take the forecast of growth, which misses because of surprises in growth itself and in the interest
-    rate. Add up the squared response to each kind of surprise over the forecast period. The share of
-    the interest rate says how much of the uncertainty about growth comes from there:
+    Take the forecast of growth, which misses because of surprises in growth itself and in the interest rate. Add
+    up the squared response to each kind of surprise over the forecast period. The share of the interest rate says
+    how much of the uncertainty about growth comes from there:
   draw: true
   alt: A bar of 2.08 with 0.34 for surprises in the interest rate and the rest for growth itself.
   formula: 1
   chart: >-
-    Over 2021 to 2025 about 99.6% or more of the VIX forecast error variance comes from its own shocks,
-    and the gold volatility index adds at most 0.4%:
+    Over 2021 to 2025 about 99.6% or more of the VIX forecast error variance comes from its own shocks, and the
+    gold volatility index adds at most 0.4%:
   numbers: "\\frac{[a:0.34]}{[o:2.08]} = 16\\%"
   color:
     "\\sum_{n=0}^{h - 1} \\Theta_{n,i,j}^{2}": a
     "\\sum_{m=1}^{k} \\sum_{n=0}^{h - 1} \\Theta_{n,i,m}^{2}": o
+  title: "Interest rate surprises cause 0.34 of the 2.08: 16% of the uncertainty"
 dcc-garch:
   lead: >-
     Take two stocks with a correlation of 0.33 on day 26. That day both fall far more than usual, and such a joint
@@ -2123,35 +2190,36 @@ dcc-garch:
     "\\bar{Q}": o
     z_{t-1} \cdot z'_{t-1}: a
     Q_{t-1}: v
+  title: Correlation of two stocks jumps on a day of joint falls, then drifts back
 optimal-trading-rule:
   lead: >-
-    Take a price that lies 10 away from its average, where 90% of the gap is left after each day. How
-    fast it returns decides how long to hold the trade and where to take profit or loss. The time in which
-    half the gap closes is:
+    Take a price that lies 10 away from its average, where 90% of the gap is left after each day. How fast it returns
+    decides how long to hold the trade and where to take profit or loss. The time in which half the gap closes is:
   draw: true
   alt: A gap of 10 that closes by 10% a day and has halved after 6.6 days.
   formula: 2
   chart: >-
-    The rule sets Pfizer's profit-taking level at 6 standard deviations and its stop-loss at 10, against
-    0.5 for Coca-Cola on both:
+    The rule sets Pfizer's profit-taking level at 6 standard deviations and its stop-loss at 10, against 0.5 for
+    Coca-Cola on both:
   numbers: "-\\frac{\\ln\\left(2\\right)}{\\ln\\left([a:0.9]\\right)} = 6.6"
   color:
     "\\phi": a
+  title: A price gap that keeps 0.9 of itself each day halves in 6.6 days
 out-of-sample-validation:
   lead: >-
-    Take 20 days of data. The model only sees the first 16, and its forecasts are compared with the last
-    four. A model always looks good on the days it was fitted to, so only days it has not seen show how
-    well it forecasts:
+    Take 20 days of data. The model only sees the first 16, and its forecasts are compared with the last four. A
+    model always looks good on the days it was fitted to, so only days it has not seen show how well it forecasts:
   draw: true
   alt: Twenty days of data, of which the last four are compared with a forecast made before them.
   formula: 2
   numbers: >-
-    \frac{\lvert [a:21] - [o:19]\rvert + \lvert [a:18] - [o:21]\rvert + \lvert [a:23] - [o:22]\rvert +
-    \lvert [a:20] - [o:22]\rvert}{[v:4]} = 2
+    \frac{\lvert [a:21] - [o:19]\rvert + \lvert [a:18] - [o:21]\rvert + \lvert [a:23] - [o:22]\rvert + \lvert [a:20]
+    - [o:22]\rvert}{[v:4]} = 2
   color:
     "\\hat{Y}_{t}": o
     Y_{t}: a
     H: v
+  title: Forecasts for the last four days, which the model never saw
 diebold-mariano-test:
   lead: >-
     Take two forecasts of the volatility for 60 days, of which 40 are shown. Forecast A is off by more
@@ -2171,47 +2239,49 @@ diebold-mariano-test:
     "n": v
 mincer-zarnowitz-test:
   lead: >-
-    Take the forecast of the variance for 40 days, set against what it turned out to be. For a forecast
-    that is right on average, the dots lie around the diagonal, with a start of 0 and a slope of 1. Here
-    high forecasts are a little too high. For the green dot:
+    Take the forecast of the variance for 40 days, set against what it turned out to be. For a forecast that is
+    right on average, the dots lie around the diagonal, with a start of 0 and a slope of 1. Here high forecasts
+    are a little too high. For the green dot:
   draw: true
   alt: Dots of the actual against the forecast variance, with a fitted line just below the diagonal.
   formula: 2
   chart: >-
-    Over 2021 to 2025 the Mincer-Zarnowitz slopes for Exxon and Chevron are 0.44 and 0.62, below the slope
-    of 1 that unbiased forecasts would show:
+    Over 2021 to 2025 the Mincer-Zarnowitz slopes for Exxon and Chevron are 0.44 and 0.62, below the slope of 1
+    that unbiased forecasts would show:
   numbers: "[a:0.2] + [v:0.8] \\cdot [o:1.5] + [g:0.3] = 1.7"
   color:
     a: a
     b: v
     "\\hat{\\sigma}_{t}^{2}": o
     e_{t}: g
+  title: Forecast variances come out a little too high for the largest forecasts
 clark-west-test:
   lead: >-
-    Take two forecasts of returns, a plain average and a model that adds one variable. Estimating that
-    variable adds noise, so the larger model looks worse than it is. The test corrects for that. Only
-    a gain counts, so it looks at one side, and above 1.64 the variable helps:
+    Take two forecasts of returns, a plain average and a model that adds one variable. Estimating that variable
+    adds noise, so the larger model looks worse than it is. The test corrects for that. Only a gain counts, so it
+    looks at one side, and above 1.64 the variable helps:
   draw: true
   alt: A bell curve of values that chance would give, with the result of 2 in the right tail.
   formula: 3
   chart: >-
-    Over 2016 to 2025 the Clark-West statistic is 1.71 for Bitcoin, above the 1.645 line, so the larger
-    model forecasts better for Bitcoin only:
+    Over 2016 to 2025 the Clark-West statistic is 1.71 for Bitcoin, above the 1.645 line, so the larger model forecasts
+    better for Bitcoin only:
   numbers: "\\frac{[a:0.4]}{[o:0.2]} = 2"
   color:
     "\\text{SE}\\left(\\operatorname{mean}\\left(f\\right)\\right)": o
     "\\operatorname{mean}\\left(f\\right)": a
+  title: The test value of 2 falls in the shaded tail beyond 1.64
 local-projections:
   lead: >-
-    Take a shock to the economy. For each number of quarters ahead there is a separate regression, and
-    each dot is the effect that it finds. Together they draw the response, without assuming its shape.
-    Two quarters ahead, after a shock of 1:
+    Take a shock to the economy. For each number of quarters ahead there is a separate regression, and each dot
+    is the effect that it finds. Together they draw the response, without assuming its shape. Two quarters ahead,
+    after a shock of 1:
   draw: true
   alt: The effect of a shock over eight quarters, one dot for each horizon, with a band around it.
   formula: 0
   chart: >-
-    The long Treasury bond fund's response stays within 0.05 of zero over the four weeks after the shock,
-    and every interval holds zero:
+    The long Treasury bond fund's response stays within 0.05 of zero over the four weeks after the shock, and every
+    interval holds zero:
   numbers: "[a:0.1] + [o:0.6] \\cdot [v:1] + [g:0.2] - [y:0.1] = 0.8"
   color:
     "\\alpha_{h}": a
@@ -2219,6 +2289,7 @@ local-projections:
     s_{t}: v
     "\\sum_{l=1}^{p} (\\gamma_{h,l} \\cdot y_{t-l} + \\delta_{h,l} \\cdot s_{t-l})": g
     "\\epsilon_{t+h}": "y"
+  title: The effect of one shock after each quarter, with the range it could take
 forecast-error:
   lead: >-
     Take a forecast for four days that is off by 1, 2, 0 and 3. The errors are squared before the average is taken,
@@ -2237,6 +2308,7 @@ forecast-error:
     a_{t}: a
     b_{t}: o
     "n": v
+  title: 'Forecast errors of 1, 2, 0 and 3: squaring makes the big miss count most'
 mean-absolute-error:
   lead: >-
     Take a forecast for four days, which is off by 1, 2, 0 and 3. The mean absolute error is simply the average
@@ -2253,35 +2325,35 @@ mean-absolute-error:
     a_{t}: a
     b_{t}: o
     "n": v
+  title: 'Forecast errors of 1, 2, 0 and 3: their average size is the measure'
 berkowitz-test:
   lead: >-
-    Take the forecasts of a risk model for 60 days, turned into values that should follow a standard normal
-    curve. The returns turn out wider than that. The test compares how likely they are under the model
-    and under the curve that fits best. Above 7.81 the model is wrong:
+    Take the forecasts of a risk model for 60 days, turned into values that should follow a standard normal curve.
+    The returns turn out wider than that. The test compares how likely they are under the model and under the curve
+    that fits best. Above 7.81 the model is wrong:
   draw: true
-  alt: >-
-    Two curves of returns in standard deviations: the one the model expects and a wider one that was found.
+  alt: 'Two curves of returns in standard deviations: the one the model expects and a wider one that was found.'
   formula: 3
   chart: >-
-    Over 2019 to 2025 the Berkowitz p-values are 0.22 for QQQ, 0.23 for TLT and 0.29 for GLD, all above
-    the 0.05 line, so the density forecasts are not rejected:
+    Over 2019 to 2025 the Berkowitz p-values are 0.22 for QQQ, 0.23 for TLT and 0.29 for GLD, all above the 0.05
+    line, so the density forecasts are not rejected:
   numbers: "-2 \\cdot \\left([a:-85] - ([o:-81])\\right) = 8"
   color:
     "\\ln\\left(L(0, 1, 0)\\right)": a
     "\\ln\\left(L(\\hat{\\mu}, \\hat{\\sigma}, \\hat{\\rho})\\right)": o
+  title: Found returns are wider than the model expects
 hong-li-test:
   lead: >-
-    Take the place of each return within the range the model forecast, from the lowest to the highest,
-    set against that of the day before. With a good model the dots fill the square evenly. Clusters would
-    mean a wrong shape or a pattern in time. Above 1.64 the model is rejected:
+    Take the place of each return within the range the model forecast, from the lowest to the highest, set against
+    that of the day before. With a good model the dots fill the square evenly. Clusters would mean a wrong shape
+    or a pattern in time. Above 1.64 the model is rejected:
   draw: true
-  alt: Seventy dots spread evenly over a square, the forecast rank of each day against the day before.
+  alt: Dots spread over a square with a grid of 25 cells, each day's place in its forecast against the day before.
   formula: 4
   chart: >-
-    Over 2019 to 2025 the Hong-Li statistic at lag one is 7.11 for QQQ, against 4.35 for TLT, and larger
-    values are the ones that reject the density forecasts:
-  numbers: "\\frac{[g:0.3] \\cdot \\left(([o:200] - [v:1]) \\cdot [a:0.1] - [y:8]\\right)}{\\sqrt{[e:4]}}
-    = 1.8"
+    Over 2019 to 2025 the Hong-Li statistic at lag one is 7.11 for QQQ, against 4.35 for TLT, and larger values
+    are the ones that reject the density forecasts:
+  numbers: "\\frac{[g:0.3] \\cdot \\left(([o:200] - [v:1]) \\cdot [a:0.1] - [y:8]\\right)}{\\sqrt{[e:4]}} = 1.8"
   color:
     A_{h}: "y"
     M(j): a
@@ -2289,59 +2361,61 @@ hong-li-test:
     h: g
     "n": o
     j: v
+  title: "Places of returns in their forecast: not even enough, at 1.8 over 1.64"
 directional-accuracy-test:
   lead: >-
-    Take the forecast and the actual return on 24 days. The blue dots lie where both were up or both were
-    down, so the direction was right. How large the move was does not count. The test then asks whether
-    such a share is more than luck would give:
+    Take the forecast and the actual return on 24 days. The blue dots lie where both were up or both were down,
+    so the direction was right. How large the move was does not count. The test then asks whether such a share is
+    more than luck would give:
   draw: true
   alt: Twenty-four days, of which fifteen are marked as a correct direction.
   formula: 3
   chart: >-
-    Over 2010 to 2025 the 12-month momentum signal calls the direction right 63% of the time for QQQ and
-    46% for TLT, against a coin flip at 50%:
+    Over 2010 to 2025 the 12-month momentum signal calls the direction right 63% of the time for QQQ and 46% for
+    TLT, against a coin flip at 50%:
   numbers: "\\frac{[a:15]}{[o:24]} = 62.5\\%"
   color:
     "\\sum_{t=1}^{n} I_{t}": a
     "n": o
+  title: Right on the direction of 15 of 24 days; the size of the move is ignored
 anatolyev-gerko-test:
   lead: >-
-    Take a rule that buys when the forecast is up and sells when it is down. It gains 0.9 basis points
-    a day. A rule with as many buy days, but at random moments, would gain 0.5. The grey range is one
-    standard deviation around it. Above 1.64 the forecast has real value:
+    Take a rule that buys when the forecast is up and sells when it is down. It gains 0.9 basis points a day. A
+    rule with as many buy days, but at random moments, would gain 0.5. The grey range is one standard deviation
+    around it. Above 1.64 the forecast has real value:
   draw: true
   alt: 'A scale of daily gains: 0.5% for a fixed position, 0.9% for following the forecast.'
   formula: 4
   chart: >-
-    Over 2010 to 2025 the same hit rates apply here: 63% for QQQ and 46% for TLT, while this test asks
-    whether such rates differ from a coin flip at 50%:
+    Over 2010 to 2025 the same hit rates apply here: 63% for QQQ and 46% for TLT, while this test asks whether such
+    rates differ from a coin flip at 50%:
   numbers: "\\frac{[a:0.9] - [o:0.5]}{\\sqrt{[v:0.04]}} = 2"
   color:
     A: a
     B: o
     V: v
+  title: Following the forecast gains 0.9 basis points a day, chance 0.5
 model-confidence-set:
   lead: >-
-    Take a few volatility models, and ask whether the worst of them is really worse than the rest. The
-    test shuffles the data 1,000 times, so that no model is better by design. In 120 of those samples
-    the gap is as large as in the real data. That is too often to drop the model:
+    Take a few volatility models, and ask whether the worst of them is really worse than the rest. The test shuffles
+    the data 1,000 times, so that no model is better by design. In 120 of those samples the gap is as large as in
+    the real data. That is too often to drop the model:
   draw: true
-  alt: >-
-    Columns with how often each value occurs in 1,000 random samples. Those above the measured value are
-    blue.
+  alt: Columns with how often each value occurs in 1,000 random samples. Those above the measured value are blue.
   formula: 6
   chart: >-
-    Over 2019 to 2025 for QQQ the GJR and GARCH models have confidence set p-values from 0.09 for the
-    weakest to 1.00 for the best, with the 0.1 line deciding who stays in:
+    Over 2019 to 2025 for QQQ the GJR and GARCH models have confidence set p-values from 0.09 for the weakest to
+    1.00 for the best, with the 0.1 line deciding who stays in:
   numbers: "\\frac{[a:120]}{[o:1,000]} = 0.12"
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
+  title: The real gap between the models appears in 120 of 1,000 shuffles
 data-snooping-test:
   lead: >-
-    Take a hundred trading rules, of which the best looks very good. With so many tries one of them always
-    does. The test shuffles the data 1,000 times and notes the best rule each time. Only 30 samples give
-    a better one, so the best rule is probably more than luck:
+    Take a hundred trading rules, of which the best looks very good. With so many tries one of them always does.
+    The test shuffles the data 1,000 times and notes the best rule each time. Only 30 samples give a better one,
+    so the best rule is probably more than luck:
   draw: true
   alt: A falling curve with the share of random samples above each value, which is 3% at the best rule.
   formula: 12
@@ -2349,6 +2423,7 @@ data-snooping-test:
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
+  title: Only 30 of 1,000 shuffled samples beat the best rule's score
 reality-check:
   lead: >-
     Take many trading rules, of which the best looks good. The test shuffles the data 1,000 times, so that no rule
@@ -2361,22 +2436,24 @@ reality-check:
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
+  title: Only 160 of 1,000 shuffled samples beat the best rule's score
 stepwise-multiple-testing-procedure:
   lead: >-
-    Take five trading rules tested over 100 days. The more rules, the higher the best one ends up by luck,
-    so the dashed limit is set for all of them together. Rules above it are kept. The limit is then set
-    again for the rest, until no new rule passes. For the first rule:
+    Take five trading rules tested over 100 days. The more rules, the higher the best one ends up by luck, so the
+    dashed limit is set for all of them together. Rules above it are kept. The limit is then set again for the rest,
+    until no new rule passes. For the first rule:
   draw: true
   alt: 'Five rules with their statistic: 3.0, 2.6, 1.9, 1.1 and 0.4. The first two lie above the limit.'
   formula: 2
   chart: >-
-    Over 2016 to 2025 the studentized average excess return of the sector funds over the benchmark ranges
-    from -1.92 to 3.00:
+    Over 2016 to 2025 the studentized average excess return of the sector funds over the benchmark ranges from -1.92
+    to 3.00:
   numbers: "\\frac{\\sqrt{[o:100]} \\cdot [a:0.3]}{[v:1]} = 3"
   color:
     "\\hat{\\omega}_{k}": v
     "\\bar{d}_{k}": a
     "n": o
+  title: Of five rules, the first two clear the limit that applies to all of them
 event-study:
   lead: >-
     Take a company that announces better results than expected. For each day around it, subtract what
@@ -2390,103 +2467,107 @@ event-study:
     "\\text{AR}_{t}": a
 markov-regime-switching:
   lead: >-
-    Take daily returns that switch between a calm and a volatile regime. Nobody sees the regime itself,
-    and the model estimates for each day how likely each one is. In the volatile regime the average is
-    slightly negative and the swings are large. On day 34 that gives:
+    Take daily returns that switch between a calm and a volatile regime. Nobody sees the regime itself, and the
+    model estimates for each day how likely each one is. In the volatile regime the average is slightly negative
+    and the swings are large. On day 34 that gives:
   draw: true
   alt: Sixty daily returns, calm at first, wild from day 25 to 40 and calm again.
   formula: 0
   chart: >-
-    Over 2015 to 2025 the weekly volatility of Apple is 2.4% in the calm regime and 4.9% in the turbulent
-    one, about twice as high:
+    Over 2015 to 2025 the weekly volatility of Apple is 2.4% in the calm regime and 4.9% in the turbulent one, about
+    twice as high:
   numbers: "[a:-0.5] + [o:4] \\cdot [v:(-1.2)] = -5.3"
   color:
     "\\mu(S_{t})": a
     "\\sigma(S_{t})": o
     "\\epsilon_{t}": v
+  title: Daily returns swing far more in the volatile stretch of days 25 to 40
 unobserved-components:
   lead: >-
-    Take a quarterly series such as the output of an economy. The model splits it into parts that cannot
-    be measured directly: a level that slowly rises, a business cycle around it, and chance. In the marked
-    quarter the economy is near the top of the cycle:
+    Take a quarterly series such as the output of an economy. The model splits it into parts that cannot be measured
+    directly: a level that slowly rises, a business cycle around it, and chance. In the marked quarter the economy
+    is near the top of the cycle:
   draw: true
   alt: A series with its slowly rising level and a long cycle around it.
   formula: 0
-  chart: 'Over 2000 to 2025 the smoothed trend of the energy fund''s series rises from about 6 to about
-    44:'
+  chart: 'Over 2000 to 2025 the smoothed trend of the energy fund''s series rises from about 6 to about 44:'
   numbers: "[a:100] + [o:3] - [v:0.5] = 102.5"
   color:
     "\\mu_{t}": a
     "\\psi_{t}": o
     "\\epsilon_{t}": v
+  title: "A series split up: a level of 100, a cycle of 3 and a rest of -0.5"
 structural-breaks-bai-perron:
   lead: >-
-    Take a series whose level jumped twice. The method tries every pair of days and picks the breaks that
-    leave the smallest errors, and a penalty keeps it from adding more. In between, each value is the
-    level of its period plus chance. For the marked day:
+    Take a series whose level jumped twice. The method tries every pair of days and picks the breaks that leave
+    the smallest errors, and a penalty keeps it from adding more. In between, each value is the level of its period
+    plus chance. For the marked day:
   draw: true
   alt: A series with three levels, 100, 104 and 98, and breaks on day 19 and day 41.
   formula: 0
   chart: >-
-    Over 2005 to 2025 the energy fund's mean price per regime moves from about 16 to about 39, the last
-    regime the highest:
+    Over 2005 to 2025 the energy fund's mean price per regime moves from about 16 to about 39, the last regime the
+    highest:
   numbers: "[a:104] + [o:0.6] = 104.6"
   color:
     "\\mu_{j}": a
     "\\epsilon_{t}": o
+  title: The series steps up and down at two breaks, with each period's level
 change-points:
   lead: >-
-    Take 60 days of returns whose volatility may have changed along the way. Splitting them into more
-    periods always improves the fit, but after the first change by very little. A penalty for each change
-    weighs against that, and the total is lowest with one change:
+    Take 60 days of returns whose volatility may have changed along the way. Splitting them into more periods always
+    improves the fit, but after the first change by very little. A penalty for each change weighs against that,
+    and the total is lowest with one change:
   draw: true
-  alt: >-
-    The cost of the fit falls with each extra change, and the total with the penalty is lowest at one
-    change.
+  alt: The cost of the fit falls with each extra change, and the total with the penalty is lowest at one change.
   formula: 5
   chart: >-
-    Over 2016 to 2025 the monthly volatility of the Nasdaq fund is 3.2% in the first segment, 5.9% in
-    the second and 3.9% in the third:
+    Over 2016 to 2025 the monthly volatility of the Nasdaq fund is 3.2% in the first segment, 5.9% in the second
+    and 3.9% in the third:
   numbers: "[a:150] + [o:8.2] \\cdot [v:1] = 158.2"
   color:
     "\\sum C(s)": a
     "\\beta": o
     N_{\text{changes}}: v
+  title: The total cost is lowest with one change, once the penalty is added
 level-significance:
   lead: >-
-    Take an interest rate of 4.2% today and its value in 60 earlier months. In 48 of them it was lower,
-    in 2 it was the same, which counts for half, and in 10 it was higher. So today is higher than in most
-    of the past five years:
+    Take an interest rate of 4.2% today and its value in 60 earlier months. In 48 of them it was lower, in 2 it
+    was the same, which counts for half, and in 10 it was higher. So today is higher than in most of the past five
+    years:
   draw: true
-  alt: Sixty earlier values as dots around the level of today. 48 lie below it.
+  alt: 'Three columns: 48 earlier months with a lower rate than today, 2 with an equal rate and 10 with a higher
+    one.'
   formula: 0
   chart: >-
-    Over 2005 to 2025 the latest level sits above 99% of its history for QQQ and GLD, and near the bottom
-    for TLT, at 5%:
+    Over 2005 to 2025 the latest level sits above 99% of its history for QQQ and GLD, and near the bottom for TLT,
+    at 5%:
   numbers: "\\frac{[a:48] + 0.5 \\cdot [o:2]}{[v:60]} = 82\\%"
   color:
     N_{\text{below}}: a
     N_{\text{equal}}: o
     N: v
+  title: "Today's rate is higher than in 82% of the past 60 months"
 move-significance:
   lead: >-
-    Take a stock that falls 4.65% in a day. The orange band is its volatility before that day, 1.5%, and
-    most moves lie in it. Whether a fall is remarkable depends on how much the stock usually moves. This
-    one is about three times as large:
+    Take a stock that falls 4.65% in a day. The orange band is its volatility before that day, 1.5%, and most moves
+    lie in it. Whether a fall is remarkable depends on how much the stock usually moves. This one is about three
+    times as large:
   draw: true
   alt: Forty daily moves, of which one of -4.65% lies far outside the band of the usual moves.
   formula: 0
   chart: >-
-    Over 2015 to 2025 the moves of the three funds are about 9 standard deviations for QQQ, 6 for IWM
-    and 5 for XLE, far beyond a normal day:
+    Over 2015 to 2025 the moves of the three funds are about 9 standard deviations for QQQ, 6 for IWM and 5 for
+    XLE, far beyond a normal day:
   numbers: "\\frac{[a:-4.65]}{[o:1.5]} = -3.1"
   color:
     "\\text{Change}_{t}": a
     "\\sigma_{t}": o
+  title: A 4.65% fall is about three times the stock's usual daily move
 streaks:
   lead: >-
-    Take the direction of a share over 16 days. The longest streak runs from day 9 to day 14, six days
-    up in a row. The first and the last day both belong to it, so 1 is added to the difference:
+    Take the direction of a share over 16 days. The longest streak runs from day 9 to day 14, six days up in a row.
+    The first and the last day both belong to it, so 1 is added to the difference:
   draw: true
   alt: Sixteen days up or down, with six days up in a row from day 9 to day 14.
   formula: 4
@@ -2494,21 +2575,23 @@ streaks:
   color:
     End: a
     Start: o
+  title: The longest streak of up days runs six days, from day 9 to day 14
 window-change-by-year:
   lead: >-
-    Take a share that rose from 100 in April to 110 in October. The grey lines show the same months in
-    earlier years, each starting at 100, and the blue line this year. Comparing the same window year by
-    year shows whether a rise in this season is usual or not. For this year:
+    Take a share that rose from 100 in April to 110 in October. The grey lines show the same months in earlier years,
+    each starting at 100, and the blue line this year. Comparing the same window year by year shows whether a rise
+    in this season is usual or not. For this year:
   draw: true
   alt: A price in five earlier years, dashed, and this year, from 100 in April to 110 in October.
   formula: 0
   chart: >-
-    Over 2010 to 2025 the change from February to October in US consumer prices ranges from -9.8% to 21.2%
-    across the years:
+    Over 2010 to 2025 the change from February to October in US consumer prices ranges from -9.8% to 21.2% across
+    the years:
   numbers: "\\frac{[a:110] - [o:100]}{[o:100]} = 10\\%"
   color:
     x(\texttt{to\_month}, y): a
     x(\texttt{from\_month}, y): o
+  title: This year's rise from April to October of 10% against earlier years
 mean-reversion:
   lead: >-
     Take a value that is 16 above its average and loses about 13% of the gap each day. After five days
@@ -2524,19 +2607,18 @@ mean-reversion:
     a: a
 random-walk:
   lead: >-
-    Take three prices that each day start from where they ended the day before, and then move by chance.
-    Every step is unpredictable, yet the steps add up, so the paths seem to have trends. For the blue
-    line on day 30:
+    Take three prices that each day start from where they ended the day before, and then move by chance. Every step
+    is unpredictable, yet the steps add up, so the paths seem to have trends. For the blue line on day 30:
   draw: true
   alt: Three prices that wander from the same start, each step by chance.
-  chart: >-
-    The ratios are close to 1, the value of a random walk: 0.88 for the S&P 500 fund and 0.97 for Bitcoin:
+  chart: 'The ratios are close to 1, the value of a random walk: 0.88 for the S&P 500 fund and 0.97 for Bitcoin:'
   numbers: "[a:0.05] + [o:100] - [v:0.8] = 99.25"
   color:
     "\\mu": a
     P_{t-1}: o
     "\\epsilon_{t}": v
   formula: 0
+  title: "Prices that move by chance alone still look like trends"
 market-efficiency:
   lead: >-
     Take two shares that are both worth 5% more after good news. In an efficient market the price jumps
