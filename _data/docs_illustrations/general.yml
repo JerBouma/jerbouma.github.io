@@ -13,6 +13,7 @@ earnings-surprise:
     reported: a
     estimate: o
   formula: 0
+  chart: 'Nvidia beat the estimates on each of six report dates in 2024 and 2025, yet its shares did worse than expected after four of them:'
 analyst-consensus:
   title: "Recommendations of 20 analysts: 2.3 on average, between buy and hold"
   lead: >-
@@ -30,6 +31,7 @@ analyst-consensus:
     Strong Sell: e
     Analysts: m
   formula: 2
+  chart: 'How analysts rate Apple, Nvidia and Microsoft, from strong buy to strong sell:'
 balance-sheet-statements:
   title: "Inventory of 50 is 25% of all assets"
   lead: >-
@@ -42,6 +44,7 @@ balance-sheet-statements:
     Total Assets: a
   numbers: "\\frac{[o:50]}{[a:200]} = 25\\%"
   formula: 0
+  chart: 'The total debt of three American utilities rose every year from 2021 to 2025:'
 income-statements:
   title: "Of 100 in revenue, 15 is left as net income: 15%"
   lead: >-
@@ -54,6 +57,7 @@ income-statements:
     Revenue: a
   numbers: "\\frac{[o:15]}{[a:100]} = 15\\%"
   formula: 0
+  chart: 'Nike''s revenue was about the same in 2025 as in 2021, but its net income halved:'
 cash-flow-statements:
   title: "Operations turn 100 of revenue into 30 of cash: 30%"
   cut:
@@ -70,6 +74,7 @@ cash-flow-statements:
     Revenue: a
   numbers: "\\frac{[o:30]}{[a:100]} = 30\\%"
   formula: 0
+  chart: 'Chevron paid its dividend from its free cash flow in every year from 2021 to 2025:'
 commitment-of-traders:
   title: "Speculators are 40 contracts net long, 20% of all open contracts"
   cut:
@@ -86,6 +91,7 @@ commitment-of-traders:
     Non Commercial Net: o
     Open Interest: a
   numbers: "\\frac{[o:40]}{[a:200]} = 20\\%"
+  chart: 'The positions of speculators in gold futures in 2025. They held far more long contracts than short ones:'
 short-interest:
   title: "Buying back all shares sold short takes 4 days of trading"
   lead: >-
@@ -98,3 +104,84 @@ short-interest:
     Short Interest: a
     Average Daily Volume: o
   numbers: "\\frac{[a:12]}{[o:3]} = 4"
+  chart: 'The short interest in GameStop from August to October 2026, as reported twice a month:'
+company-profiles:
+  chart: 'The industry, exchange, currency, ISIN and beta from the profiles of ASML, SAP and LVMH:'
+current-quotes:
+  chart: 'The latest price of Visa, Mastercard and American Express, next to the highest and lowest price of the past year:'
+ratings-and-recommendations:
+  chart: 'Visa''s latest rating, with a score from 1 to 5 for each of the measures behind it:'
+analyst-estimates:
+  chart: 'The average estimate of the earnings per share of Nvidia, AMD and Broadcom for the coming years, with the number of analysts behind it:'
+analyst-grades:
+  chart: 'The grades that analysts gave Nike in the last quarter of 2025, with the grade each of them had before:'
+earnings-calendar:
+  chart: 'Costco''s earnings per share on each report date in 2024 and 2025, next to what analysts expected:'
+earnings-call-transcripts:
+  chart: 'The opening words of Nvidia''s earnings call for the fourth quarter of fiscal 2025. The full transcript is one long text:'
+dividend-calendar:
+  chart: 'Every dividend per share that Johnson & Johnson paid from 2021 to 2025, by its ex-dividend date:'
+stock-splits:
+  chart: 'The stock splits of five large American companies since 2020. A numerator of 4 and a denominator of 1 is a four-for-one split:'
+stock-news:
+  chart: 'Five recent news items on Apple and Microsoft, with their publisher:'
+press-releases:
+  chart: 'Five recent press releases of Apple and Microsoft:'
+mergers-and-acquisitions:
+  chart: 'The deals of Chevron from 2021 to 2025, with its role in each of them:'
+revenue-geographic-segmentation:
+  chart: 'Apple''s revenue by region for each fiscal year from 2021 to 2025:'
+revenue-product-segmentation:
+  chart: 'Nvidia''s revenue by product line. The data center overtook gaming in 2022:'
+esg-scores:
+  chart: 'The yearly ESG scores of ExxonMobil, Shell and BP from 2021 to 2025:'
+esg-ratings:
+  chart: 'The yearly ESG risk ratings of Apple and Microsoft:'
+employee-count:
+  chart: 'The number of people who worked at Walmart and Amazon in each year from 2021 to 2025:'
+listed-notes:
+  chart: 'The notes of Coca-Cola that are listed on an exchange:'
+price-targets:
+  chart: 'What analysts expect of the share prices of Apple, Nvidia and Microsoft, from the lowest target to the highest:'
+price-target-history:
+  chart: 'The price targets that analysts set for Nvidia in November 2025, with their previous target where there was one:'
+analyst-recommendations:
+  chart: 'How many analysts rated Apple and Nvidia a buy, a hold or a sell in each month of the second half of 2025:'
+key-executives:
+  chart: 'The executives of JPMorgan Chase with their role and year of birth:'
+executive-compensation:
+  chart: 'The salary and the incentive pay of JPMorgan Chase''s top executives in 2025, in dollars:'
+insider-trade-statistics:
+  chart: 'How many times insiders of Meta acquired and disposed of shares in each quarter of 2024 and 2025:'
+free-float:
+  chart: 'The part of the shares of Meta, Alphabet and Berkshire Hathaway that trades freely:'
+institutional-ownership:
+  chart: 'The institutions that held Apple in each quarter of 2025, and how their number and their share of the company changed:'
+congressional-trades:
+  chart: 'The trades in Apple that members of the American Congress reported from July to November 2026:'
+beneficial-ownership:
+  chart: 'The stakes in Apple that its large holders have reported since 2025:'
+mutual-fund-holders:
+  chart: 'The mutual funds with the largest holdings of Apple, and how those holdings changed:'
+statistics-statements:
+  chart: 'The date and time at which the SEC accepted the annual reports of Coca-Cola and PepsiCo, which is when the figures became public:'
+historical-data:
+  chart: 'The daily closing prices of Caterpillar, Deere and United Rentals in 2025, next to the S&P 500 as the benchmark:'
+intraday-data:
+  chart: 'The hourly prices of Nvidia on the last trading days of 2025, next to the S&P 500 as the benchmark:'
+historical-statistics:
+  chart: 'The two listings of ASML, in Amsterdam and in New York, differ in currency, exchange and time zone:'
+treasury-rates:
+  chart: 'The American Treasury yields for four maturities at the end of each month of 2025:'
+exchange-rates:
+  chart: 'ASML reports in euros and its American listing trades in dollars, so the monthly rate between the two comes with it:'
+market-risk-premium:
+  chart: 'The premiums of six countries, from the United States to South Africa:'
+short-volume:
+  chart: 'The daily short volume of GameStop in September and October 2026, as a number of shares and as a part of all trading:'
+cache-contents:
+  chart: 'What is in the cache after the price history of Apple and Microsoft has been collected:'
+clear-cache:
+  chart: 'A cache can be cleared for one ticker, for one source or as a whole:'
+look-ahead-bias:
+  chart: 'Apple''s price-to-earnings ratio falls from 45 to 36 on 31 October 2025, the day its annual report was filed. Before that day nobody could have used the new earnings:'

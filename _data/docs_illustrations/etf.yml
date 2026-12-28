@@ -113,3 +113,7 @@ tracking:
   chart: >-
     Against the S&P 500 fund (SPY), the monthly tracking difference of the Vanguard S&P 500 fund is 0.08%
     and its tracking error 0.11%, while the highest tracking error is 0.18% for the iShares S&P 500 fund:
+fund-information:
+  chart: 'The facts of two funds next to each other, the Nasdaq-100 (QQQ) and the whole American stock market (VTI):'
+fund-profile:
+  chart: 'The profiles of a fund on the S&P 500 (VOO), one on the Nasdaq-100 (QQQ) and one on American bonds (AGG):'

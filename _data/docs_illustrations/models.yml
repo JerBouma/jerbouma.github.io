@@ -1185,6 +1185,7 @@ adjusted-present-value:
   color:
     Unlevered Firm Value: a
     Present Value of Tax Shields: o
+  chart: 'The adjusted present value of Coca-Cola, PepsiCo and AT&T, with the part that comes from the tax shield of their debt:'
 shumway-hazard-model:
   lead: >-
     Take a company with a score of -4. Its chance of going bankrupt within a year is 1.8%. The score goes up when
@@ -1406,6 +1407,7 @@ relative-valuation:
     "\\text{Predicted Multiple}_{i}": a
     "\\text{Multiple}_{i}": o
   title: Trades 25% above the P/E of 20 that growth, payout and risk explain
+  chart: 'The price-to-earnings ratios of eight food and drink companies in 2024, next to what their growth, payout and beta predict:'
 unlevered-beta:
   lead: >-
     Take a company with a levered beta of 1.5, a debt to equity ratio of 1, a tax rate of 50% and debt with a beta

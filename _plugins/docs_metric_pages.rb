@@ -564,7 +564,9 @@ module DocsMetricPages
   ARGUMENT = %r{\A- <u>(\w+) \(([^)]*)\):</u>\s*(.*)\z}m
 
   def parameters_for(block)
-    arguments_for(block).split(/\n(?=- <u>)/).filter_map do |item|
+    arguments_for(block).split(/\n(?=- <u>|\*\*kwargs:)/).filter_map do |item|
+      # what is passed on to other methods has no type of its own
+      next ["**kwargs", "keyword arguments", Regexp.last_match(1).gsub(/\s*\n\s*/, " ").strip] if item.strip =~ /\A\*\*kwargs:\s*(.+)/m
       match = ARGUMENT.match(item.strip)
       next unless match
       type = match[2].gsub("&#124;", "|").sub(/,\s*optional\z/, "").strip
@@ -641,6 +643,8 @@ module DocsMetricPages
     decimals = (1...(data["columns"].size + 1)).map do |i|
       rows.map { |r| r[i].is_a?(Float) ? (r[i].to_s[/\.(\d+)\z/, 1] || "").sub(/\A0\z/, "").size : 0 }.max.to_i.clamp(0, 4)
     end
+    # one column holds a different measure per row, so a count or a yes/no gets no decimals
+    single = data["columns"].size == 1 && !rows.first.to_a[0].to_s.match?(/\A\d/)
     cell = lambda do |v, d|
       return "" if v.nil?
       return CGI.escapeHTML(v.to_s) unless v.is_a?(Numeric)
@@ -648,27 +652,15 @@ module DocsMetricPages
       whole = whole.reverse.scan(/\d{1,3}/).join(",").reverse.then { |w| v.negative? ? "-#{w}" : w }
       frac ? "#{whole}.#{frac}" : whole
     end
-    head = "<th>#{CGI.escapeHTML(data['index'].to_s)}</th>" + data["columns"].map { |c| "<th>#{CGI.escapeHTML(c)}</th>" }.join
-    body = rows.map { |r| "<tr><th scope=\"row\">#{CGI.escapeHTML(r[0].to_s)}</th>" + r[1..].each_with_index.map { |v, i| "<td>#{cell.(v, decimals[i])}</td>" }.join + "</tr>" }
+    head = "<th>#{CGI.escapeHTML(data['index'].to_s)}</th>" + data["columns"].map { |c| "<th>#{c == '0' ? 'Value' : CGI.escapeHTML(c)}</th>" }.join
+    body = rows.map { |r| "<tr><th scope=\"row\">#{CGI.escapeHTML(r[0].to_s)}</th>" + r[1..].each_with_index.map { |v, i| "<td>#{cell.(v, single && v.is_a?(Float) && v == v.round ? 0 : decimals[i])}</td>" }.join + "</tr>" }
     total = data["total"] || rows.size
     count = total > rows.size ? "The first #{commas(rows.size)} of #{commas(total)} rows" : "#{commas(total)} rows"
-    %(<div class="docs-output"><table><thead><tr>#{head}</tr></thead><tbody>\n#{body.join("\n")}\n</tbody></table></div>\n<p class="docs-output__count">#{count}</p>)
+    %(<div class="docs-output"><table><thead><tr>#{head}</tr></thead><tbody>\n#{body.join("\n")}\n</tbody></table></div>#{%(\n<p class="docs-output__count">#{count}</p>) if total > 10})
   end
 
   def commas(n)
     n.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
-  end
-
-  # "Example · AAPL, MSFT · 2021 to 2025": the tickers or countries and the
-  # years of the docstring example, read from its code
-  def example_label(code)
-    names = code[/(?:(?:tickers|countries)\s*=\s*|\b[A-Z]\w*\(\s*)\[([^\]]*)\]/m, 1].to_s.scan(/["']([^"']+)["']/).flatten
-    names = names.first(4) + ["#{names.size - 4} more"] if names.size > 5
-    years = %w[start_date end_date].map { |k| code[/#{k}\s*=\s*["'](\d{4})/, 1] }
-    period = if years.all? then years.uniq.join(" to ")
-             elsif years[0] then "since #{years[0]}"
-             end
-    ["Example", names.join(", "), period].reject { |x| x.nil? || x.empty? }.map { |x| CGI.escapeHTML(x) }.join(" · ")
   end
 
   # The headings of a method's text. The docstrings share one order: what the metric is, "The
@@ -748,93 +740,8 @@ module DocsMetricPages
     text.gsub(/\bZ(?:''|’‘|’’)/, "Z″").gsub(/\bZ['’](?=-)/, "Z′")
   end
 
-  def data_section(name, data)
-    return "" if data.empty?
-    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
-    heading = short.match?(NOT_A_THING) || short.match?(/\bData\z/) ? "About the Data" : "#{short} Data"
-    "## #{heading}\n{: #data}\n\n<!--terms-->\n\n#{data}\n\n<!--/terms-->\n\n"
-  end
-
   # Names that are an instruction or a file, which "in Python" doesn't fit
   NOT_A_THING = /\A(?:Search|Read|Load|Clear|Cache|From|Normalization)\b/
-
-  def example_heading(name)
-    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
-    "## #{short.match?(NOT_A_THING) ? 'Example' : "#{short} in Python"}\n{: #example}\n\n"
-  end
-
-  # The install line over an example; an example that takes an API key says where it comes from
-  def install_line(code, module_key = nil)
-    package = module_key == "econometrics" ? '"financetoolkit[econometrics]"' : "financetoolkit"
-    key = code.include?("api_key=") ? ", get a [Financial Modeling Prep API key](/fmp) (the free plan covers 87 tickers)" : ""
-    "Install with `pip install #{package} -U`#{key}, then:\n{: .docs-example__install}\n\n"
-  end
-
-  # Functions the MCP server has no counterpart for
-  NO_MCP = %w[clear_cache get_cache_contents get_normalization_files].freeze
-
-  def on_mcp?(site, key, fn_name, mcp_key = fn_name)
-    return true if site.data.dig("financetoolkit_mcp", key, mcp_key)
-    key != "portfolio" && !NO_MCP.include?(fn_name)
-  end
-
-  # What to do after the example, one box under its result: most readers arrive from a search
-  # on this very page, so it says what the Finance Toolkit is and how to use the metric on their
-  # own companies. The links are tracked as "Docs Next Step" (assets/js/plausible-events.js).
-  NEXT_TITLES = {
-    "economics" => "Use It for Other Countries", "econometrics" => "Run It on Your Own Data",
-    "portfolio" => "Use It on Your Own Portfolio", "portfolio-optimization" => "Use It on Your Own Portfolio",
-    "fixedincome" => "Use It for Other Bonds and Rates", "options" => "Use It for Other Stocks and Options",
-    "etf" => "Use It for Other ETFs", "technicals" => "Calculate It for Other Tickers",
-    "risk" => "Calculate It for Other Tickers", "performance" => "Calculate It for Other Tickers",
-    "discovery" => "Look It Up Yourself", "toolkit" => "Get It for Other Companies"
-  }.freeze
-
-  def next_step(name, key, mcp)
-    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
-    url = CLASSES[key][:url]
-    ways = mcp ? "Use it in ChatGPT or Claude with nothing to install, or run it in Python." : "Install it with pip and run the example above on your own data."
-    out = +%(<div class="docs-next">\n<p class="docs-next__title">#{NEXT_TITLES[key] || 'Calculate It for Other Companies'}</p>\n)
-    out << %(<p class="docs-next__text">The <a href="/projects/financetoolkit">Finance Toolkit</a>, my free and open-source Python library with 1400+ metrics, includes <b>#{CGI.escapeHTML(short)}</b>. #{ways}</p>\n)
-    out << %(<div class="docs-next__links">)
-    out << %(<a class="docs-next__button docs-next__button--main" href="/projects/financetoolkit/mcp"><i class="fas fa-comments" aria-hidden="true"></i> Use It in ChatGPT or Claude</a>) if mcp
-    out << %(<a class="docs-next__button#{' docs-next__button--main' unless mcp}" href="#{url}#getting-started"><i class="fab fa-python" aria-hidden="true"></i> Get Started in Python</a>)
-    out << %(<a class="docs-next__more" href="/projects/mcp-chat?server=ft">See example conversations</a>) if mcp
-    out << "</div>\n</div>\n\n"
-  end
-
-  # The example card: a tab bar (Python, then the same question for ChatGPT or Claude)
-  # with what the example runs on at its right, and one panel per tab, the first
-  # one open (assets/js/docs-tabs.js). The label is for search and the Markdown copy;
-  # the bar shows its text.
-  def example_card(label, panels)
-    meta = label.sub(/\AExample(?: · )?/, "")
-    out = +%(<div class="docs-example docs-tabs" markdown="1">\n<p class="docs-example__label">#{label}</p>\n)
-    out << %(<div class="docs-tabs__bar docs-example__bar" role="tablist">)
-    panels.each_with_index do |(tab, icon, _), i|
-      out << %(<button type="button" role="tab" class="docs-tabs__tab#{' is-active' if i.zero?}" aria-selected="#{i.zero?}"><i class="#{icon}" aria-hidden="true"></i>#{tab}</button>)
-    end
-    out << %(<span class="docs-example__meta">#{meta}</span>) unless meta.empty?
-    out << "</div>\n"
-    panels.each_with_index do |(_, _, body), i|
-      out << %(<div class="docs-tabs__panel" role="tabpanel" markdown="1"#{' hidden' unless i.zero?}>\n\n#{body.strip}\n\n</div>\n)
-    end
-    out << "</div>\n\n"
-  end
-
-  # Tabs (Chart and Table, Python and the MCP question): the first panel shows,
-  # the buttons switch (assets/js/docs-tabs.js). Panels hold Markdown.
-  def tabs(id, panels)
-    out = +%(<div class="docs-tabs" id="#{id}-tabs">\n<div class="docs-tabs__bar" role="tablist">)
-    panels.each_with_index do |(label, _), i|
-      out << %(<button type="button" role="tab" class="docs-tabs__tab#{' is-active' if i.zero?}" aria-selected="#{i.zero?}">#{CGI.escapeHTML(label)}</button>)
-    end
-    out << "</div>\n"
-    panels.each_with_index do |(_, body), i|
-      out << %(<div class="docs-tabs__panel" role="tabpanel" markdown="1"#{' hidden' unless i.zero?}>\n\n#{body.strip}\n\n</div>\n)
-    end
-    out << "</div>\n\n"
-  end
 
   # The same through the Finance Toolkit MCP: a question an analyst might ask,
   # from _data/financetoolkit_mcp/<module>.yml (with the tool call that
@@ -843,18 +750,6 @@ module DocsMetricPages
   # step, and in a browser it opens a page with every way to install it
   MCP_URL = "https://financetoolkit.jeroenbouma.com/mcp"
   MCP_LINK = "[#{MCP_URL}](#{MCP_URL})"
-
-  # A page without a question of its own still says how to use it through the server
-  def mcp_pointer(name)
-    "To use #{name.start_with?('The ') ? name.sub('The ', 'the ') : "the #{name}"} in ChatGPT or Claude, add the Finance Toolkit MCP server at #{MCP_LINK} and ask for it in plain English.\n{: .docs-boilerplate}\n\n"
-  end
-
-  def mcp_question(site, key, fn_name)
-    spec = site.data.dig("financetoolkit_mcp", key, fn_name)
-    return "" unless spec
-    out = +"To ask this in ChatGPT or Claude, add the Finance Toolkit MCP server at #{MCP_LINK}, then ask:\n{: .docs-boilerplate}\n\n"
-    out << %(<div class="ca-q docs-mcp-question" id="mcp-question"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>#{CGI.escapeHTML(spec['question'].to_s.strip)}</p></div>\n\n)
-  end
 
   # The econometrics functions run on any data, not only prices: Econometrics(data=...)
   # takes a DataFrame, Series or dict of them, each column becoming an asset, with
@@ -960,77 +855,20 @@ module DocsMetricPages
     end
     parameters = parameters_for(parts[:arguments])
     notes = parts.key?(:notes) ? parts[:notes].to_s : notes_for(parts[:arguments].to_s)
-    mcp = mcp_question(site, key, mcp_key)
-    has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
+    # "<event> Estimate" names a column, it is no tag
+    notes = notes.gsub(/<(?!(?:a|b|i|u|p|br|em|sub|sup|code|span|div|strong|li|ul|ol)>)([a-z_]+)>/, '&lt;\1&gt;')
     # the text where terms link to their own pages (link_terms, once every page exists)
     page_key = "#{cls[:url].delete_prefix(DOCS_ROOT).delete_prefix('/')}/#{slugify(name)}".delete_prefix("/")
     text, data = with_headings(description, name, page_key, site.data["docs_sections"])
-    if (ill = illustration(site, page_key))
-      charted = chart_data?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"), chart_id)
+    ill = illustration(site, page_key) || {}
+    unless parts[:example].empty?
       page = { :key => key, :fn => fn_name, :chart => chart_id, :mcp => mcp_key, :parameters => parameters, :notes => notes }
-      return illustrated_content(site, name, page_key, ill, text, data, parts, related, page) if charted
-      # without a chart the example keeps its card, under the explanation
-      opening, noted, pages = illustrated_opening(name, page_key, ill, text, data)
-      out << opening
-      notes = [notes, noted].reject(&:empty?).join("\n\n")
-      data = ""
-    else
-      out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
+      return illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
     end
-    # Python, or the same question through the Finance Toolkit MCP: the
-    # question asks for exactly what the example's first table shows, so it
-    # sits between the code and "Which returns:"
-    if has_example
-      code, returns, rest = parts[:example].partition(/^Which returns:/)
-      result = returns.empty? ? "" : rest.strip
-      # the docstring shows the end of a long result; the page shows all of it
-      # (_scripts/financetoolkit_docs_charts.py runs the example in full)
-      # a method's own page has its chart and table under its anchor (get_value_at_risk--gaussian)
-      charted = mcp_key == fn_name || chart_id != fn_name
-      full = full_output(site, key, chart_id) if charted
-      if full
-        code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
-        result = full
-      end
-      # the example sits in a card under the description: the code in one tab, the
-      # same question for ChatGPT or Claude in the other, then what it returns
-      python = +""
-      unless code.strip.empty?
-        python << install_line(code, key)
-        python << code.rstrip << "\n\n"
-        # the parameters matter to whoever runs the code, so they fold away under
-        # it, behind a Parameters button in the code's header (assets/js/copyCode.js)
-        unless parameters.empty?
-          python << parameters_table(site, fn_name, parameters)
-                      .sub('<div class="docs-params">', %(<div class="docs-params docs-params--panel" id="parameters" aria-label="Parameters of #{fn_name}" hidden>)) << "\n"
-        end
-        # the docstring's Notes fold away the same way, behind a Notes button
-        unless notes.empty?
-          python << %(<div class="docs-notes docs-notes--panel" id="notes" aria-label="Notes on #{fn_name}" hidden markdown="1">\n\n#{notes}\n\n</div>\n\n)
-        end
-      end
-      panels = []
-      panels << ["Python", "fab fa-python", python] unless python.empty?
-      with_mcp = on_mcp?(site, key, fn_name, mcp_key)
-      panels << ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(name) : mcp] if with_mcp
-      out << example_heading(name) << example_card(example_label(code), panels)
-      unless result.empty?
-        out << "Which returns:\n{: .docs-example__returns}\n\n"
-        # the chart (_data/financetoolkit_docs_charts/<module>.yml) with a Table button in its
-        # top right that lays the full table over it; ft-charts.js adds a Data (CSV) button
-        own = "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"
-        if charted && File.exist?(File.join(site.source, own))
-          out << %(<div class="ft-chart-box docs-result">\n<div class="ft-chart-actions" role="group" aria-label="This result">)
-          out << %(<button type="button" class="ft-chart-action" data-panel="table" aria-expanded="false" title="Every row of the result as a table"><i class="fas fa-table" aria-hidden="true"></i><span>Table</span></button></div>\n)
-          out << %(<div class="ft-chart" data-chart="#{chart_id}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
-          out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{result}\n\n</div>\n</div>\n\n)
-        else
-          out << result << "\n\n"
-        end
-      end
-      out << next_step(name, key, with_mcp)
-      out << own_data(fn_name, parameters) if key == "econometrics"
-    end
+    # without an example there is only the explanation, with the parameters and notes under it
+    opening, noted, pages = illustrated_opening(name, page_key, ill, text, data)
+    out << opening
+    notes = [notes, noted].reject(&:empty?).join("\n\n")
     if !parameters.empty? && !out.include?('id="parameters"')
       out << "## Parameters\n{: #parameters}\n\n"
       out << "`#{fn_name}` accepts the following parameters.\n{: .docs-boilerplate}\n\n"
@@ -1039,13 +877,8 @@ module DocsMetricPages
     if !notes.empty? && !out.include?('id="notes"')
       out << "## Notes\n{: #notes}\n\n" << notes << "\n\n"
     end
-    out << data_section(name, data)
     out << references_section(parts[:references])
-    out << related_section(key, related, pages.to_s)
-    version = site.time.to_i
-    out << %(<script src="/assets/js/docs-tabs.js?v=#{version}" defer></script>\n) if out.include?("docs-tabs")
-    out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?('class="ft-chart"')
-    out
+    out << related_section(key, related, pages)
   end
 
   # A page with an illustration (_data/docs_illustrations/<module>.yml) reads as one explanation without
@@ -1222,7 +1055,7 @@ module DocsMetricPages
 
   def illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
     out, noted, pages = illustrated_opening(name, page_key, ill, text, data)
-    raise "docs_illustrations: #{page_key} has a chart but no sentence that introduces it" if ill["chart"].to_s.empty?
+    raise "docs_illustrations: #{page_key} has an example but no sentence that introduces it" if ill["chart"].to_s.empty?
     own = page[:key] == "econometrics" ? own_data(page[:fn], page[:parameters]).sub(/\A## .*\n(?:\{:.*\}\n)?/, "").strip : ""
     page = page.merge(:notes => [page[:notes], noted, own].reject(&:empty?).join("\n\n"))
     out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page)
@@ -1319,9 +1152,14 @@ module DocsMetricPages
   # (the pattern of _includes/ft-chart.html; ft-charts.js adds Data and Embed)
   def illustrated_chart(site, name, page_key, parts, page)
     own = "/assets/data/financetoolkit-docs-charts/#{page[:key]}/#{page[:chart]}.json"
-    raise "docs_illustrations: #{page_key} has no chart" unless File.exist?(File.join(site.source, own))
-    code = parts[:example].partition(/^Which returns:/).first
-    if full_output(site, page[:key], page[:chart])
+    charted = chart_data?(File.join(site.source, own), page[:chart])
+    code, _, printed = parts[:example].partition(/^Which returns:/)
+    full = full_output(site, page[:key], page[:chart])
+    # data without a chart shows the table itself in the same card; an example that returns nothing its code
+    # a single result has no column name of its own in pandas, which prints 0
+    table = charted ? "" : (full || printed.strip.sub(/\A(\|\s*\|\s*)0(\s*\|)$/, '\1Value\2'))
+    shown = charted || !table.empty?
+    if full
       code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
     end
     code = code.strip.sub(/\A```python\n/, "```python\n# pip install financetoolkit\n")
@@ -1329,14 +1167,19 @@ module DocsMetricPages
     action = lambda do |panel, icon, label, title|
       %(<button type="button" class="ft-chart-action" data-panel="#{panel}" aria-expanded="false" title="#{title}"><i class="fas #{icon}" aria-hidden="true"></i><span>#{label}</span></button>)
     end
-    out = +%(<div class="ft-chart-box docs-result docs-ill-chart">\n<div class="ft-chart-actions" role="group" aria-label="Behind this chart">)
-    out << action.("python", "fa-code", "Python", "The Python code that returns this chart's data")
+    thing = charted ? "chart" : "table"
+    out = +%(<div class="ft-chart-box docs-result docs-ill-chart#{' docs-ill-table' unless charted}">\n<div class="ft-chart-actions" role="group" aria-label="Behind this #{shown ? thing : 'example'}">)
+    out << action.("python", "fa-code", "Python", "The Python code that returns this #{thing}'s data") if shown
     out << action.("mcp", "fa-comment-dots", "MCP", "The question to ask an AI assistant through the MCP server") unless question.empty?
     out << action.("parameters", "fa-sliders", "Parameters", "What the function in the Python code accepts") if page[:parameters].to_a.any?
     out << action.("notes", "fa-circle-info", "Notes", "What to know about the data and the calculation") unless page[:notes].to_s.empty?
     out << "</div>\n"
-    out << %(<div class="ft-chart" data-chart="#{page[:chart]}" data-docs="#{page_key}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
-    out << %(<div class="ft-chart-panel" data-panel="python" hidden markdown="1">\n\n#{code}\n\n</div>\n)
+    out << %(<div class="ft-chart" data-chart="#{page[:chart]}" data-docs="#{page_key}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n) if charted
+    unless charted
+      out << %(<p class="ft-chart__title">#{CGI.escapeHTML(name)}</p>\n)
+      out << %(<div class="docs-ill-table__result" markdown="1">\n\n#{shown ? table : code}\n\n</div>\n)
+    end
+    out << %(<div class="ft-chart-panel" data-panel="python" hidden markdown="1">\n\n#{code}\n\n</div>\n) if shown
     unless question.empty?
       out << <<~HTML
         <div class="ft-chart-panel" data-panel="mcp" hidden>
@@ -1361,7 +1204,8 @@ module DocsMetricPages
       out << %(<p class="ft-chart-panel__label"><i class="fas fa-circle-info" aria-hidden="true"></i> Notes</p>\n\n<!--terms-->\n\n#{page[:notes]}\n\n<!--/terms-->\n\n</div>\n</div>\n)
     end
     out << "</div>\n\n"
-    out << "The figures come from the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, and the chart's buttons show how to get them yourself.\n{: .docs-boilerplate .docs-ill-source}\n\n"
+    out << "The figures come from the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, and the #{thing}'s buttons show how to get them yourself.\n{: .docs-boilerplate .docs-ill-source}\n\n" if shown
+    out
   end
 
   # The docs sidebar is how readers move through the documentation, so it says
@@ -2018,47 +1862,19 @@ module DocsMetricPages
       text, data = with_headings(c["description"].to_s.strip, c["title"], url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
       page_key = url.delete_prefix("#{DOCS_ROOT}/")
       ill = illustration(site, page_key)
-      charted = ill && chart_data?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/concepts/#{id}.json"), id)
-      raise "docs_illustrations: #{page_key} has a chart but no sentence that introduces it" if charted && ill["chart"].to_s.empty?
-      noted, pages = "", ""
-      if ill
-        opening, noted, pages = illustrated_opening(c["title"], page_key, ill, text, data, :concept => true)
-        out << opening
-        data = ""
+      ill ||= {}
+      example = c["example"].to_s
+      raise "docs_illustrations: #{page_key} has an example but no sentence that introduces it" if !example.empty? && ill["chart"].to_s.empty?
+      opening, noted, pages = illustrated_opening(c["title"], page_key, ill, text, data, :concept => true)
+      out << opening
+      if example.empty?
+        out << "<!--terms-->\n\n#{noted}\n\n<!--/terms-->\n\n" unless noted.empty?
       else
-        out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
-      end
-      code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
-      if charted
         page = { :key => "concepts", :fn => id, :chart => id, :mcp => id, :notes => noted }
-        out << "#{ill['chart']}\n\n" << illustrated_chart(site, c["title"], page_key, { :example => c["example"].to_s }, page)
-        noted = ""
-      elsif !code.strip.empty?
-        python = "#{install_line(code, key)}#{code.strip}\n"
-        # the same question for ChatGPT or Claude (_data/financetoolkit_mcp/concepts.yml)
-        mcp = mcp_question(site, "concepts", id)
-        out << example_heading(c["title"]) << example_card(example_label(code), [["Python", "fab fa-python", python],
-                                                  ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(c["title"]) : mcp]])
-        unless result.strip.empty?
-          out << "Which returns:\n{: .docs-example__returns}\n\n"
-          # the chart (_data/financetoolkit_docs_charts/concepts.yml), with the table behind
-          # its Table button, as on the metric pages
-          own = "/assets/data/financetoolkit-docs-charts/concepts/#{id}.json"
-          if File.exist?(File.join(site.source, own))
-            out << %(<div class="ft-chart-box docs-result">\n<div class="ft-chart-actions" role="group" aria-label="This result">)
-            out << %(<button type="button" class="ft-chart-action" data-panel="table" aria-expanded="false" title="Every row of the result as a table"><i class="fas fa-table" aria-hidden="true"></i><span>Table</span></button></div>\n)
-            out << %(<div class="ft-chart" data-chart="#{id}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(c['title'].to_s)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
-            out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{result.strip}\n\n</div>\n</div>\n\n)
-          else
-            out << result.strip << "\n\n"
-          end
-        end
-        out << next_step(c["title"], key, true)
+        out << "#{ill['chart']}\n\n" << illustrated_chart(site, c["title"], page_key, { :example => example }, page)
       end
-      out << "<!--terms-->\n\n#{noted}\n\n<!--/terms-->\n\n" unless noted.empty?
-      out << data_section(c["title"], data)
       references = references_section(c["references"].to_s)
-      out << (ill ? references.sub("{: #references}", "{: #references .docs-quiet}") : references)
+      out << references.sub("{: #references}", "{: #references .docs-quiet}")
       metrics, related = [], []
       Array(c["related"]).each do |name|
         if name.start_with?("concept:")
@@ -2078,8 +1894,7 @@ module DocsMetricPages
         out << "<!--terms-->\n\n#{pages}\n\n<!--/terms-->\n\n" unless pages.empty?
       end
       version = site.time.to_i
-      out << %(<script src="/assets/js/docs-tabs.js?v=#{version}" defer></script>\n) if out.include?("docs-tabs")
-      out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?('class="ft-chart"')
+      out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?("ft-chart-box")
       page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
       page.content = out
       reads = reads?(text, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])

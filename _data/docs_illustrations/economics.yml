@@ -1424,3 +1424,5 @@ real-and-nominal-interest-rates:
   color:
     Nominal Rate: a
     Inflation Rate: o
+economic-calendar:
+  chart: 'The releases with a high impact for the United States and the euro area in September 2026, with the estimate and the outcome:'

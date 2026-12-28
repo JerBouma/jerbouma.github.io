@@ -412,6 +412,7 @@ cointegrating-regression:
     "\\sum_{j=-p}^{p} \\gamma_{j} \\cdot \\Delta B_{t-j}": g
     e_{t}: "y"
   title: "A rises 1.2 for each 1 of B: so 1.2 of B hedges one of A"
+  chart: 'The long-run relation between the prices of Coca-Cola and PepsiCo from 2021 to 2025, estimated in both directions:'
 fully-modified-ols:
   lead: >-
     Take two prices over 100 days that move together, while their daily shocks are linked as well. That link pushes
@@ -463,6 +464,7 @@ ardl-bounds-test:
     "n": v
     k: g
   title: A long-run link cuts the squared errors from 100 to 80
+  chart: 'Coca-Cola and PepsiCo tested in both directions from 2021 to 2025. The statistic stays far below the upper bound, so there is no sign of a long-run relation:'
 johansen-restriction-test:
   lead: >-
     Take two prices with a link of strength 0.30 when the hedge ratio is chosen freely. A trader would like to use
@@ -511,6 +513,7 @@ pairs-trading:
     s_{t}: a
     "\\operatorname{mean}\\left(s\\right)": o
     "\\operatorname{std}\\left(s\\right)": v
+  chart: 'Coca-Cola against PepsiCo from 2015 to 2025. The two are not cointegrated and take more than a year to close half a gap, which makes them a poor pair:'
 connectedness-diebold-yilmaz:
   lead: >-
     Take a stock whose forecast errors have a variance of 1.20. Of that, 0.30 comes from shocks to Stock B. The
@@ -768,6 +771,7 @@ hausman-test:
     "\\operatorname{var}\\left(\\hat{\\beta}_{\\text{RE}}\\right)": v
     D: a
   title: Two estimates of one slope differ too much, so fixed effects is safer
+  chart: 'The weekly returns of Apple, Microsoft and Amazon against their volume, from 2021 to 2025. The p-value is above 5%, so random effects will do:'
 instrumental-variables-2sls:
   lead: >-
     Take the effect of trading volume on the return of a stock. The two influence each other, so a plain regression
@@ -830,6 +834,7 @@ regression-discontinuity-rdd:
     a_{\text{right}}: a
     a_{\text{left}}: o
   title: Just above the credit limit of 70, outcomes jump from 2.6 to 3.4
+  chart: 'Coinbase''s return on days on which Bitcoin rose against days on which it fell, from 2022 to 2025:'
 propensity-score-matching-psm:
   lead: >-
     Take people who followed a training course. Those who choose a course may differ from those who do not, so a
@@ -844,6 +849,7 @@ propensity-score-matching-psm:
     y_{\text{control},j}: o
     m: g
   title: Within matched pairs, those on the course earn 3 thousand more on average
+  chart: 'ExxonMobil''s return on days on which oil rose more than 2%, against similar market days without such a rise:'
 synthetic-control:
   lead: >-
     Take a company that is hit by an event on day 40. A mix of other companies, chosen to follow it closely
@@ -855,6 +861,7 @@ synthetic-control:
   numbers: "\\frac{[a:4] + [a:5] + [a:6]}{3} = 5"
   color:
     "\\text{Gap}_{\\text{post}}": a
+  chart: 'Boeing after the grounding of the 737 MAX 9 in January 2024, against a mix of five other aerospace companies:'
 arch-lm-test:
   lead: >-
     Take 500 daily returns, squared, of which 40 are shown. Large moves come in clusters, so the size of yesterday
@@ -1124,6 +1131,7 @@ durbin-watson-test:
     e_{t}: a
     e_{t-1}: o
   title: Each day's error sits close to the day before, so the steps are small
+  chart: 'Home Depot''s daily returns explained by those of Lowe''s in 2025. The statistic is close to 2, so the residuals hardly follow each other:'
 breusch-godfrey-test:
   lead: >-
     Take the errors of a model over 120 days. The test regresses each error on the one before it and on the variables
@@ -1137,6 +1145,7 @@ breusch-godfrey-test:
     "n": a
     R^{2}: o
   title: Model errors tend to repeat from one day to the next
+  chart: 'Home Depot''s daily returns explained by those of Lowe''s in 2025. The p-value is above 5%, so there is no sign of serial correlation:'
 non-nested-test:
   lead: >-
     Take two models of the same returns, one built on interest rates and one on earnings. The test adds the forecast
@@ -1150,6 +1159,7 @@ non-nested-test:
     "\\text{SE}(\\hat{\\delta})": o
     "\\hat{\\delta}": a
   title: 'Model B adds to model A: its weight of 0.6 sits well away from zero'
+  chart: 'ExxonMobil''s returns in 2025 explained by the energy sector (model A) or by the S&P 500 (model B). Both are rejected, so each adds something to the other:'
 encompassing-test:
   lead: >-
     Take two models of the same returns with different variables. Model A has squared errors of 100. Adding
@@ -1282,6 +1292,7 @@ heteroskedasticity-test:
   color:
     "n": a
     R_{\text{aux}}^{2}: o
+  chart: 'Caterpillar''s daily returns explained by those of Deere in 2025. The p-value is far above 5%, so the test finds no change in the spread of the residuals:'
 white-test:
   lead: >-
     Take the errors of a regression over 60 days, squared. They are large when the market rises or falls a lot,
@@ -1295,6 +1306,7 @@ white-test:
     "n": a
     R_{\text{aux}}^{2}: o
   title: Squared errors rise at both ends of the market return, so a line misses
+  chart: 'Caterpillar''s daily returns explained by those of Deere in 2025. The p-value is below 5%, so the spread of the residuals is not constant:'
 goldfeld-quandt-test:
   lead: >-
     Take a regression on 60 companies, sorted by size. The errors for the small ones on the left stay close to zero,
@@ -1311,6 +1323,7 @@ goldfeld-quandt-test:
     n_{1}: v
     k: g
   title: Errors spread out for the largest companies, not for the smallest
+  chart: 'Caterpillar''s daily returns explained by those of Deere in 2025. The p-value is below 5%, so the residuals vary more in one part of the data than in the other:'
 ramsey-reset-test:
   lead: >-
     Take a relation that is curved, fitted with a straight line. The test adds the square of the fitted values,
@@ -1327,6 +1340,7 @@ ramsey-reset-test:
     "n": g
     k_{u}: "y"
   title: 'A straight line misses a curve: squared errors fall when a bend is added'
+  chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is above 5%, so a straight line will do:'
 rainbow-test:
   lead: >-
     Take a relation that is curved. Over a short stretch even a curve looks straight. So the test fits a line to
@@ -1343,6 +1357,7 @@ rainbow-test:
     n_{c}: g
     k: "y"
   title: "A straight line fits the middle half well and misses the ends"
+  chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is close to 1, so nothing points to a curve:'
 harvey-collier-test:
   lead: >-
     Take a relation that bends upwards. A straight line through the dots so far forecasts the next one, again and
@@ -1357,6 +1372,7 @@ harvey-collier-test:
     "\\bar{w}": a
     s_{w}: o
   title: 'Forecast errors lean positive: a straight line misses a bent relation'
+  chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is close to 1, so nothing points to a curve:'
 chow-test:
   lead: >-
     Take a series whose level may have changed on day 20. The test fits it with one average for all days, and again
@@ -1375,6 +1391,7 @@ chow-test:
     k: g
     "n": "y"
   title: The average jumps on day 20, so one average for all days fits worse
+  chart: 'Nvidia''s returns against the S&P 500 before and after the launch of ChatGPT in November 2022. The p-value is above 5%, so the test finds no break:'
 quandt-andrews-test:
   lead: >-
     Take a series over 40 days whose level may have changed, without knowing when. The test tries every
@@ -1391,6 +1408,7 @@ quandt-andrews-test:
     c: a
     k: o
     "\\lambda": v
+  chart: 'Nvidia''s returns against the S&P 500 from 2021 to 2025, with the date of the break left open. The test finds one in March 2025:'
 hausman-wu-test:
   lead: >-
     Take the effect of trading volume on returns. The two may drive each other. An instrument explains
@@ -1405,6 +1423,7 @@ hausman-wu-test:
   color:
     "\\text{SE}(\\hat{\\rho})": o
     "\\hat{\\rho}": a
+  chart: 'Super Micro''s returns explained by those of Nvidia in 2025, with TSMC as the instrument. The p-value is below 5%, so Nvidia''s returns are endogenous here:'
 two-sample-t-test:
   lead: >-
     Take five daily returns of two stocks, with averages of 3% and 1%. Averages of so few days are uncertain, and
@@ -1554,6 +1573,7 @@ f-test:
     "n": g
     k_{\text{unrestricted}}: "y"
   title: Adding two variables cuts the squared errors from 100 to 70
+  chart: 'Apple''s weekly returns explained by Microsoft alone, and by Microsoft with the S&P 500. The p-value is close to zero, so the index adds something:'
 likelihood-ratio-test:
   lead: >-
     Take a model of returns with squared errors of 100, and a larger one that brings them down to 70. If the extra
@@ -1568,6 +1588,7 @@ likelihood-ratio-test:
     "\\text{RSS}_{\\text{unrestricted}}": o
     "n": v
   title: The extra variables cut squared errors from 100 to 70, a clear gain
+  chart: 'Apple''s weekly returns explained by Microsoft alone, and by Microsoft with the S&P 500. The p-value is close to zero, so the index adds something:'
 wald-test:
   lead: >-
     Take a regression and two claims about it, that its alpha is 0 and its beta is 1. The test measures how far
@@ -1581,6 +1602,7 @@ wald-test:
     W: a
     q: o
   title: "Two claims about the estimates, each far off: a test value of 6"
+  chart: 'Apple''s weekly returns explained by Microsoft and the S&P 500. The p-value is close to zero, so the two coefficients are not both zero:'
 linear-regression:
   lead: >-
     Take five closing prices of 10, 12, 11, 14 and 13. The line is the one that lies closest to all of them. Its
@@ -2117,6 +2139,7 @@ var-diagnostics:
     k: o
     R_{m}^{2}: v
   title: Squared errors of the model show little link to the month before
+  chart: 'A vector autoregression of two volatility indices, the VIX and its three-month version, from 2021 to 2025:'
 vecm-forecast:
   lead: >-
     Take two prices that belong together, where the first is now 5 too high. The model expects a fifth of that gap
@@ -2217,6 +2240,7 @@ out-of-sample-validation:
     Y_{t}: a
     H: v
   title: Forecasts for the last four days, which the model never saw
+  chart: 'The forecast errors for Bitcoin and Ethereum over the last year of the data, which the model had not seen, in dollars:'
 diebold-mariano-test:
   lead: >-
     Take two forecasts of the volatility for 60 days, of which 40 are shown. Forecast A is off by more
@@ -2422,6 +2446,7 @@ data-snooping-test:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
   title: Only 30 of 1,000 shuffled samples beat the best rule's score
+  chart: 'The best of nine American sector funds from 2016 to 2025 is technology (XLK). Its p-value is below 5%, so luck alone does not explain it:'
 reality-check:
   lead: >-
     Take many trading rules, of which the best looks good. The test shuffles the data 1,000 times, so that no rule
@@ -2435,6 +2460,7 @@ reality-check:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
   title: Only 160 of 1,000 shuffled samples beat the best rule's score
+  chart: 'The best of nine American sector funds from 2016 to 2025 is technology (XLK). By this stricter test it could simply be the best of nine by chance:'
 stepwise-multiple-testing-procedure:
   lead: >-
     Take five trading rules tested over 100 days. The more rules, the higher the best one ends up by luck, so the
@@ -2464,6 +2490,7 @@ event-study:
     "\\text{AR}_{t}": a
   title: "Return beyond the market around an announcement, added up over five days: 3.9%"
   alt: "Bars for the abnormal return of each day from two days before to two days after an announcement, and a line that adds them up to 3.9%."
+  chart: 'Nvidia''s return around its earnings release of May 2023, beyond what its beta to the market explains:'
 
 markov-regime-switching:
   lead: >-
@@ -2576,6 +2603,7 @@ streaks:
     End: a
     Start: o
   title: The longest streak of up days runs six days, from day 9 to day 14
+  chart: 'Runs of days up or down in the Nasdaq-100 (QQQ), gold (GLD) and long Treasury bonds (TLT) from 2005 to 2025:'
 window-change-by-year:
   lead: >-
     Take a share that rose from 100 in April to 110 in October. The grey lines show the same months in earlier years,
@@ -2785,3 +2813,4 @@ heteroskedasticity:
     "n": a
     R^{2}: o
   formula: 0
+  chart: 'Apple''s daily returns explained by those of the S&P 500 fund SPY from 2021 to 2025. The p-value is just below 5%, so the spread of the residuals is not constant:'

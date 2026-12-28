@@ -1781,6 +1781,7 @@ portfolio-risk-metrics:
     "\\operatorname{mean}\\left(\\text{Excess}_{t}\\right)": a
     "\\operatorname{std}\\left(\\text{Excess}_{t}\\right)": o
     P: g
+  chart: 'A portfolio of Apple, Microsoft, Johnson & Johnson and ExxonMobil next to the S&P 500, from 2021 to 2025:'
 centroid-expected-return:
   title: "Where each stock ranks on a normal curve, from best to worst"
   lead: >-
@@ -1798,3 +1799,13 @@ centroid-expected-return:
     c_{j}: a
     "\\sigma_{i}": o
   formula: 2
+asset-clusters:
+  chart: 'Four American stocks, each with the number of the cluster it belongs to:'
+fast-threshold-clustering-algorithm:
+  chart: 'Four American stocks, each with the number of the cluster that this algorithm puts it in:'
+optimal-number-of-clusters:
+  chart: 'Four American stocks, each with the number of the cluster that this algorithm puts it in:'
+weight-limit-check:
+  chart: 'A portfolio of four stocks tested against a limit of 30% per stock and 60% for technology:'
+diversification-metrics:
+  chart: 'How well a portfolio of Apple, Microsoft, Johnson & Johnson and ExxonMobil is spread:'
