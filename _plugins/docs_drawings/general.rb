@@ -15,7 +15,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["commitment-of-traders"] = lambda do |d|
-    d.rows(200,[["Open interest: 200 contracts","Open interest: 200"],:a,[[200,:a,nil,"200"]]],[["Speculators long: 90, so 40 more than short","Speculators long: 90, 40 more"],:o,[[50,:n,nil,"50"],[40,:o,nil,["Net long: 40","Net 40"]]]],[["Speculators short: 50","Speculators short: 50"],:m,[[50,:n,nil,"50"]]],:high=>d.s(46,42))
+    d.rows(200,[["Open interest: 200 contracts","Open interest: 200"],:a,[[200,:a,nil,"200"]]],[["Speculators long: 90 contracts, 50 of them offset by the short ones","Speculators long: 90, 50 offset"],:o,[[50,:n,nil,"50"],[40,:o,nil,["Net long: 40","Net 40"]]]],[["Speculators short: 50","Speculators short: 50"],:m,[[50,:n,nil,"50"]]],:high=>d.s(46,42))
   end
 
   DRAWINGS["earnings-surprise"] = lambda do |d|
