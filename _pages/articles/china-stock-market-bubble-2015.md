@@ -1,5 +1,5 @@
 ---
-title: "China's 2015 Stock Market Crash: When the Borrowed Money Ran Out"
+title: "China's 2015 Stock Market Crash: The Borrowed Money Ran Out"
 seo_title: "China Stock Market Crash 2015: What Caused It?"
 date: 2036-02-12 15:00:00 +0100
 last_modified_at: 2036-02-12
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In 2015 millions of Chinese savers opened their first share accounts, and many bought with borrowed money. Then the regulator decided the borrowing had gone too far, and the government found out how hard it is to hold up a falling market."
+standfirst: "Chinese savers opened share accounts by the million, many of them buying on credit. Then the regulator moved against the lending, and the government found out how hard it is to hold up a falling market."
 cover:
   image: /assets/images/articles/china-stock-market-bubble-2015/cover.jpg
   alt: "A large bronze bull's head with long curved horns on a stone plinth, surrounded by red flowers and a low wooden fence, under green trees outside the Shenzhen Stock Exchange."
@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-On 12 June 2015 the Shanghai Composite Index closed at 5,166, about two and a half times its level of a year earlier. Tens of millions of people had opened their first share accounts in that year, many of them buying with money borrowed from their broker or from lenders outside the rules. Within four weeks the index had lost a third of its value, and the government was asking brokers, state funds and its own central bank to buy shares.
+On 12 June 2015 the Shanghai Composite Index closed at 5,166, about two and a half times its level of a year earlier. Savers had opened share accounts by the million that year, and many of them bought with money borrowed from their broker or from lenders outside the rules. Within four weeks the index had lost a third of its value, and the government was asking brokers and state funds, with money from the central bank, to buy shares.
 
-How did borrowed money lift Chinese shares so far in a year, and why could the state not stop the fall? Interest rate cuts and easy credit for share buyers drove the rise, and once the regulator moved against the lending, investors near their limits had to sell, and every sale pushed more of them to their limits. The state's rescue slowed the fall for a few weeks, but it could not end it. I follow the episode in the daily closes of the Shanghai and Shenzhen share indices from 2014 to 2016, the policy rate of the People's Bank of China and the yearly output series of the Global Macro Database, and set it next to the rally that followed the central bank's package of September 2024.
+How did borrowed money lift Chinese shares so far in a year, and why could the state not stop the fall? The rise came with interest rate cuts and a boom in lending to share buyers, and once the regulator moved against the lending, investors near their limits had to sell. The state's rescue slowed the fall for a few weeks, but it could not end it. I follow the episode in the daily closes of the Shanghai and Shenzhen share indices from 2014 to 2016, the policy rate of the People's Bank of China and the yearly output series of the Global Macro Database, and set it next to the rally that followed the central bank's package of September 2024.
 
 ## Shares Rose Two and a Half Times in a Year
 
@@ -53,9 +53,9 @@ month_end = closes.resample("ME").last()
 
 **From the end of June 2014 to 12 June 2015 the Shanghai Composite rose about two and a half times.**
 
-Most of the buyers were individuals, and many of them had never owned a share before. Individual investors did most of the trading in China, so prices moved with their mood far more than in markets where pension funds and insurers set the tone. Shares of smaller companies and technology firms, many of them listed in Shenzhen, rose even faster.
+Most of the buyers were individuals, many of them inexperienced. Individual investors did most of the trading in China, so prices moved with their mood far more than in markets where pension funds and insurers set the tone.
 
-The peak of 2015 was not reached again. The index did not close above 4,000 until October 2025, and in December 2025 it closed at about 3,970, almost a quarter below its level of June 2015.
+That peak was not reached again. After the summer of 2015 the index did not close above 4,000 until October 2025, and in December 2025 it closed at about 3,970, almost a quarter below its level of June 2015.
 
 ## Cheap Money Met Borrowed Money
 
@@ -81,13 +81,13 @@ growth = economics.get_gross_domestic_product(inflation_adjusted=True, countries
 
 **Between November 2014 and October 2015 the benchmark lending rate came down from 6% to 4.35%, while the economy kept slowing.**
 
-The borrowed money came from two places. Brokers lent to their clients against their shares, which the regulator allowed and limited. Next to that, a grey market had grown up outside its rules: trust companies and online lenders lent to share buyers through trading software, often several times what a broker would lend. In April 2015 the China Securities Regulatory Commission announced new rules to limit leveraged trading, after the market had risen about 80% in six months.[^cendrowski] The rally went on for another two months.
+The borrowed money came from two places. Brokers lent to their clients against their shares, which the regulator allowed and limited. Their loans grew more than five times in a year, to about 2.2 trillion yuan by June 2015. Next to that, a grey market had grown up outside the rules: trust companies and online lenders lent to share buyers through trading software, and their clients held on average more than six times their own money in shares, against less than one and a half times in broker accounts.[^bian] In April 2015 the China Securities Regulatory Commission announced new rules to limit leveraged trading, after the market had risen about 80% in six months.[^cendrowski] The rally went on for another two months.
 
-Share prices rising while the economy slows is not unusual, since a stock market looks ahead and lower rates raise what future profits are worth. But a doubling in a year asks for a reason in the companies themselves, and profits had not doubled. My reading is that the money explains most of the rise: cheap credit, the party newspaper's encouragement and a flood of new accounts. The data shows the timing, not the cause.
+Share prices rising while the economy slows is not unusual, since a stock market looks ahead and lower rates raise what future profits are worth. But a rise of two and a half times in a year asks for more than that. My reading is that the money explains most of it: cheap credit, the party newspaper's encouragement and a flood of new accounts. The data shows the timing, not the cause.
 
 ## A Third Gone in Under Four Weeks
 
-In mid-June the regulator moved against the grey-market lenders and told brokers to stop giving them access to their systems. For an investor who had borrowed several times their own money, a fall of a few percent could wipe out their stake, and the lender would then sell their shares to get its money back. Each sale pushed prices lower and brought other accounts to their limits. Jiangze Bian, Zhiguo He, Kelly Shue and Hao Zhou followed the trades of individual margin accounts through the crash and found exactly that: investors sold heavily as their borrowing reached its limit, and the grey-market accounts, though smaller, did more to drive the crash than the brokers' accounts.[^bian] The fall was much faster than the rise:
+On 12 June, the day of the peak, the regulator published draft rules to rein in the grey-market lending, and the fall began on the next trading day. For an investor holding six times their own money in shares, a fall of about 15% wipes out their stake, and long before that the lender sells their shares to get its money back. Each sale pushed prices lower and brought other accounts to their limits. Jiangze Bian, Zhiguo He, Kelly Shue and Hao Zhou followed the trades of individual margin accounts through the crash and found exactly that: investors sold heavily as their borrowing reached its limit, and the grey-market accounts, though smaller, did more to drive the crash than the brokers' accounts. The daily price limit of 10% on single shares made it worse, since investors who could not sell a share that had hit its limit sold other shares instead. The fall was much faster than the rise:
 
 {% capture code_crash %}
 ```python
@@ -137,7 +137,7 @@ rebased = closes / closes.loc["2015-08-10"] * 100
 
 **From the eve of the devaluation to the low of 28 January 2016 both indices lost about a third, which left Shanghai almost half below its peak.**
 
-On Monday 24 August the Shanghai index fell 8.5%, its worst day of the whole episode, and share prices fell around the world with it. In January 2016 a new rule made things worse. From the first trading day of the year a circuit breaker halted trading for 15 minutes when the market fell 5% and closed it for the day at 7%. On 4 January it closed the market for the day, and on 7 January it did so less than half an hour after the open. Investors had rushed to sell before the halt could lock them in, so the rule sped up the falls it was meant to stop, and the regulator suspended it that same evening, after four trading days.[^breaker]
+On Monday 24 August it fell by as much again, its worst day of the whole episode, and share prices fell around the world with it. In January 2016 a new rule made things worse. From the first trading day of the year a circuit breaker halted trading for 15 minutes when the market fell 5% and closed it for the day at 7%. On 4 January it closed the market for the day, and on 7 January it did so less than half an hour after the open. Investors had rushed to sell before the halt could lock them in, so the rule sped up the falls it was meant to stop, and the regulator suspended it that same evening, after four trading days.[^breaker]
 
 ## Then and Now: The 2024 Rally Held Up
 
@@ -172,9 +172,9 @@ recent = closes.loc["2024-07-01":"2025-12-31"]
 
 **At the end of 2025 the index was about two fifths above its level before the 2024 package, while the same number of trading days after the 2014 rate cut it was only a tenth above.**
 
-The borrowers did come back. On 1 September 2025 margin loans passed their record of 2015, at about 2.29 trillion yuan. But the market had grown so much that this was about 2.3% of the value of the shares that could be traded, against a peak of 4.7% a decade earlier.[^margin] The central bank's money also went to institutions and to companies buying back their own shares, rather than to savers buying on credit. In my reading that matters most: a fund or a company that owns its shares outright does not have to sell when prices fall, and an investor who has borrowed several times their own money does.
+The borrowers did come back. On 1 September 2025 margin loans passed their record of 2015, at about 2.29 trillion yuan. But the market had grown so much that this was about 2.3% of the value of the shares that could be traded, against a peak of 4.7% a decade earlier.[^margin] The central bank's money was borrowed too, but it went to brokers, funds, insurers and companies buying back their own shares, rather than to savers holding six times their own money in shares. In my reading that is what made the difference, because the borrowers of 2024 could sit through a fall in prices without being forced to sell.
 
-The 2015 crash showed how fast a market built on borrowed money falls once the lending stops, and how little a buyer of last resort can do about it once millions of accounts must sell. Whether a rally lasts depends on who holds the shares and with whose money. The figures I would watch are margin loans against the value of the market, the number of new share accounts each month, and the gap between share prices and company profits.
+The 2015 crash showed how fast a market built on borrowed money falls once the lending stops, and how little a buyer of last resort can do about it once millions of accounts must sell. To see who holds the shares and with whose money, the figures I would watch are margin loans against the value of the market, the number of new share accounts each month, and the gap between share prices and company profits.
 
 [^laskai]: [Lorand Laskai, "The Stock Market Crash", The China Story Yearbook 2015, Australian Centre on China in the World](https://www.thechinastory.org/yearbooks/yearbook-2015/forum-the-well-%e4%ba%95/the-stock-market-crash/){:target="_blank"}
 [^cendrowski]: [Scott Cendrowski, "China really wants a rising stock market", Fortune, 20 April 2015](https://fortune.com/2015/04/20/china-really-wants-a-rising-stock-market/){:target="_blank"}
@@ -193,7 +193,7 @@ The 2015 crash showed how fast a market built on borrowed money falls once the l
 
 **What I did to it:** I left out the days on which the index series repeats the previous close, which are Chinese holidays, so that the charts count trading days. The long tab of the first chart takes the last close of each month. The crash charts set both indices to 100 at the peak of 12 June 2015 and at 10 August 2015, the last close before the devaluation. In Then and Now each rally starts at 100 on the last close before the policy announcement, 21 November 2014 and 23 September 2024, and both run for the 310 trading days from 23 September 2024 to 31 December 2025.
 
-**Limits:** while about half of the listed shares were suspended in July 2015, they kept their last price in the indices, so the indices understate how much an owner who wanted to sell could have lost. The data holds no margin loans, so the role of borrowing rests on the sources and the paper by Bian and his co-authors, not on my own figures. Index levels say nothing about the profits of the companies behind them.
+**Limits:** while about half of the listed shares were suspended in July 2015, their owners could not sell at any price, which the index closes do not show. The data holds no margin loans, so the role of borrowing rests on the sources and the paper by Bian and his co-authors, not on my own figures. Index levels say nothing about the profits of the companies behind them.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

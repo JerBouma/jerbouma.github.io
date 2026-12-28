@@ -94,7 +94,7 @@ def charts() -> dict:
         ],
         "source": PRICES,
         "tabs": [
-            tab("2014 to 2016", line("Shanghai Composite Index", short, names, "number", 1, area=True, markers=markers(("2014-11-21", "First rate cut"), ("2015-06-12", "Peak"), ("2015-07-06", "Rescue"), ("2016-01-04", "Circuit breaker")))),
+            tab("2014 to 2016", line("Shanghai Composite Index", short, names, "number", 1, area=True, markers=markers(("2014-11-21", "First rate cut"), ("2015-06-12", "Peak"), ("2016-01-04", "Circuit breaker")))),
             tab("2014 to 2025", line("Shanghai Composite Index, month end", longer, names, "number", 1, area=True, markers=markers(("2015-06", "Peak"), ("2024-09", "Stimulus")))),
         ],
     }
@@ -128,7 +128,7 @@ def charts() -> dict:
     first = days(first / closes.loc["2015-06-12"] * 100)
     both = {"000001.SS": "Shanghai Composite", "399001.SZ": "Shenzhen Component"}
     out["csb-crash"] = {
-        **line("Shanghai and Shenzhen share indices, 12 June 2015 = 100", first, both, "number", 1, markers=markers(("2015-06-12", "Peak"), ("2015-07-06", "Rescue"))),
+        **line("Shanghai and Shenzhen share indices", first, both, "number", 1, markers=markers(("2015-06-12", "Peak"), ("2015-07-06", "Rescue"))),
         "subtitle": "Daily closes, June and July 2015, 12 June 2015 = 100",
         "note": [
             "From the peak on 12 June to 8 July 2015 the Shanghai Composite lost 32% and the Shenzhen Component, with more small and technology companies, 39%. The rescue measures came over the weekend of 4 and 5 July; 6 July was the first trading day after them.",
@@ -141,7 +141,7 @@ def charts() -> dict:
     second = closes.loc["2015-08-03":"2016-02-29"]
     second = days(second / closes.loc["2015-08-10"] * 100)
     out["csb-second"] = {
-        **line("Shanghai and Shenzhen share indices, 10 August 2015 = 100", second, both, "number", 1, markers=markers(("2015-08-11", "Devaluation"), ("2015-08-24", "24 August"), ("2016-01-04", "Circuit breaker"), ("2016-01-28", "Low"))),
+        **line("Shanghai and Shenzhen share indices after the devaluation", second, both, "number", 1, markers=markers(("2015-08-11", "Devaluation"), ("2015-08-24", "24 August"), ("2016-01-04", "Circuit breaker"), ("2016-01-28", "Low"))),
         "subtitle": "Daily closes, August 2015 to February 2016, 10 August 2015 = 100",
         "note": [
             "The yuan was devalued on 11 August 2015. On 24 August the Shanghai Composite fell 8.5%, its largest one-day fall of the episode. The circuit breaker stopped trading for the day on 4 and 7 January 2016 and was suspended on the evening of 7 January.",

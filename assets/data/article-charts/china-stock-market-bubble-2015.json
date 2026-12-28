@@ -1500,10 +1500,6 @@
        "label": "Peak"
       },
       {
-       "x": "2015-07-06",
-       "label": "Rescue"
-      },
-      {
        "x": "2016-01-04",
        "label": "Circuit breaker"
       }
@@ -1969,7 +1965,7 @@
   },
   "csb-crash": {
    "type": "line",
-   "title": "Shanghai and Shenzhen share indices, 12 June 2015 = 100",
+   "title": "Shanghai and Shenzhen share indices",
    "x": [
     "2015-06-01",
     "2015-06-02",
@@ -2136,7 +2132,7 @@
   },
   "csb-second": {
    "type": "line",
-   "title": "Shanghai and Shenzhen share indices, 10 August 2015 = 100",
+   "title": "Shanghai and Shenzhen share indices after the devaluation",
    "x": [
     "2015-08-03",
     "2015-08-04",
