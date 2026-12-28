@@ -188,29 +188,29 @@
   keywords: portfolio diversify diversification diversifier correlation hedge nvidia nvda microsoft msft jpmorgan jpm exxonmobil exxon xom johnson jnj tech heavy concentrated quarterly returns volatility worst quarter
 - id: ex-semiconductors
   server: fd
-  asof: 12 October 2026
+  asof: 27 December 2026
   question: Which large European semiconductor companies are there, and on which European exchanges do they trade?
   intro: "The Finance Database classifies every company by sector, industry group and industry, and records where it is headquartered and on which exchanges it is listed. A large European chipmaker is then a filter on four of those fields:"
   filters:
   - "industry = Semiconductors & Chip Equipment"
   - "market_cap = Large Cap, Mega Cap"
   - "country = 14 European countries"
-  - "exchange = 13 European exchanges"
+  - "exchange = 14 European exchanges"
   tools:
   - tool: show_options
     detail: 'The exchanges where large European chipmakers are listed: 23, from Amsterdam and Xetra to US over-the-counter markets'
   - tool: equities
-    detail: Semiconductors &amp; Chip Equipment, Large and Mega Cap, headquartered in 14 European countries, listed on 13 European exchanges
+    detail: Semiconductors &amp; Chip Equipment, Large and Mega Cap, headquartered in 14 European countries, listed on 14 European exchanges
   charts: []
   table: '| Company | Headquarters | Market cap | European listings |
 
     |:---|:---|:---|:---|
 
-    | ASML Holding | Netherlands | Mega Cap | ASML.AS, ASME.DE, ASMF.DE, ASML.MI, ASML.VI |
+    | ASML Holding | Netherlands | Mega Cap | ASML.AS, ASME.DE, 1ASML.MI, ASML.VI, ASML.WA |
 
-    | ASM International | Netherlands | Large Cap | ASM.AS |
+    | ASM International | Netherlands | Large Cap | ASM.AS, AVS.DE |
 
-    | BE Semiconductor Industries | Netherlands | Large Cap | BESI.AS |
+    | BE Semiconductor Industries | Netherlands | Large Cap | BESI.AS, BSI.DE |
 
     | Infineon Technologies | Germany | Large Cap | IFX.DE, IFX.SW, IFX.VI |
 
@@ -218,12 +218,12 @@
 
     | STMicroelectronics | Switzerland | Large Cap | STMPA.PA, STMMI.MI, SGM.DE, STMI.VI |
 
-    | Technoprobe | Italy | Large Cap | TPRO.MI |'
-  answer: 'Seven companies, and four of them are Dutch: ASML, ASM International, BE Semiconductor Industries and NXP. ASML is the only Mega Cap and trades on five European venues, from Amsterdam (ASML.AS, its home listing) to Xetra, Milan and Vienna. Without the exchange filter the same search also returns US listings such as ASML and NXPI on Nasdaq and over-the-counter lines such as IFNNY, which is why the assistant first checked where these companies trade.'
+    | Technoprobe | Italy | Large Cap | TPRO.MI, K8B.DE |'
+  answer: 'Seven companies, and four of them are Dutch: ASML, ASM International, BE Semiconductor Industries and NXP. ASML is the only Mega Cap and trades on five European venues, from Amsterdam (ASML.AS, its home listing) to Xetra, Milan, Vienna and Warsaw. Without the exchange filter the same search also returns US listings such as ASML and NXPI on Nasdaq and over-the-counter lines such as IFNNY, which is why the assistant first checked where these companies trade.'
   nums:
   - value: '7'
     label: large European chipmakers
-  - value: '18'
+  - value: '21'
     label: listings on European exchanges
   - value: '5'
     label: European venues for ASML
@@ -232,7 +232,7 @@
   keywords: europe european semiconductor semiconductors chip chips chipmaker chipmakers asml infineon stmicroelectronics nxp asm besi large mega cap exchange exchanges listing listings trade where
 - id: ex-isin
   server: fd
-  asof: 12 October 2026
+  asof: 27 December 2026
   question: Which ticker belongs to ISIN US0378331005, and where else does it trade?
   intro: "An ISIN identifies a security wherever it trades. A ticker identifies one listing of it, on one exchange and in one currency. The search looks up the ISIN in every asset class at once:"
   filters:
@@ -255,7 +255,7 @@
 
     | Brazil (B3) | AAPL34.SA | BRL |
 
-    | Mexico, Italy, Austria | AAPL.MX, AAPL.MI, AAPL.VI | MXN, EUR |'
+    | Mexico, Italy, Austria | AAPL.MX, 1AAPL.MI, AAPL.VI | MXN, EUR |'
   answer: 'US0378331005 is Apple Inc., ticker AAPL on Nasdaq. The same share trades on 15 exchanges in 6 currencies: eight German exchanges in euros, four lines in Buenos Aires, two in Santiago, a depositary receipt in São Paulo, and Mexico, Milan and Vienna. The ISIN identifies the security; the ticker you use depends on where and in which currency you want to trade it.'
   nums:
   - value: '19'
@@ -269,52 +269,56 @@
   keywords: isin us0378331005 ticker symbol identifier cusip figi apple aapl listing listings exchange exchanges currency currencies where trade lookup find
 - id: ex-vanguard
   server: fd
-  asof: 12 October 2026
+  asof: 27 December 2026
   question: Which bond ETFs does Vanguard list in the US, by category?
   intro: "Every ETF in the database has a family (its issuer), a category group such as Fixed Income and a category within it, such as Treasury Bonds. Listing Vanguard's bond ETFs by category takes three filters:"
   filters:
   - "family = Vanguard"
   - "category_group = Fixed Income"
-  - "exchange = NYSE Arca, Nasdaq, NYSE"
+  - "exchange = NYSE Arca, Nasdaq, NYSE, Cboe"
   tools:
   - tool: show_options
-    detail: 'The categories of Vanguard''s Fixed Income ETFs: 10, from Corporate Bonds to Treasury Bonds'
+    detail: 'The categories of Vanguard''s US-listed Fixed Income ETFs: 9, from Corporate Bonds to Treasury Bonds'
   - tool: etfs
-    detail: Vanguard, Fixed Income, listed on NYSE Arca, Nasdaq and the NYSE
+    detail: Vanguard, Fixed Income, listed on NYSE Arca, Nasdaq, the NYSE and Cboe
   charts: []
   table: '| Category | ETFs | Examples |
 
     |:---|---:|:---|
 
-    | Corporate Bonds | 15 | VCSH, VCIT, VCLT, VTC, and ten target maturity ETFs for 2027 to 2036 |
+    | Corporate Bonds | 18 | VCSH, VCIT, VCLT, VTC, and ten target maturity ETFs for 2027 to 2036 |
+
+    | Municipal Bonds | 8 | VTEB, VTES, VTEC, VTEI, VTEL, VCRM, VSDM, MUNY |
 
     | Investment Grade Bonds | 7 | BND, BNDX, BNDW, BIV, BLV, VCRB, VMBS |
 
-    | Treasury Bonds | 5 | VGSH, VGIT, VGLT, EDV, VTG |
+    | Treasury Bonds | 6 | VGSH, VGIT, VGLT, VGUS, EDV, VTG |
 
-    | Blend | 2 | BNDP, VPLS |
-
-    | Municipal Bonds | 2 | VTEB, VTES |
+    | Blend | 4 | BNDP, VPLS, VGMS, VSDB |
 
     | Inflation-Protected Securities | 2 | VTIP, VTP |
 
     | Government Bonds | 1 | VGVT |
 
-    | Emerging Markets | 1 | VWOB |'
-  answer: Vanguard lists 35 bond ETFs on US exchanges. Corporate bonds make up the largest group, 15, and ten of those are the target maturity ETFs that each hold bonds maturing in one year from 2027 to 2036. The broad core is BND for US bonds, BNDX for international bonds and BNDW for both. Without the exchange filter the count rises to 325, because many of these ETFs are also listed in Europe.
+    | High Yield Bonds | 1 | VGHY |
+
+    | Emerging Markets | 1 | VWOB |
+
+    | No category yet | 1 | VEMB |'
+  answer: Vanguard lists 49 bond ETFs on US exchanges. Corporate bonds make up the largest group, 18, and ten of those are the target maturity ETFs that each hold bonds maturing in one year from 2027 to 2036. The broad core is BND for US bonds, BNDX for international bonds and BNDW for both. Without the exchange filter the count rises to 332, because many of these ETFs are also listed in Europe.
   nums:
-  - value: '35'
+  - value: '49'
     label: US-listed bond ETFs
   - value: '10'
     label: target maturity ETFs
-  - value: '8'
+  - value: '9'
     label: categories
   title: Vanguard's bond ETFs
   icon: fa-layer-group
   keywords: vanguard etf etfs fund funds bond bonds fixed income treasury corporate municipal inflation bnd bndx category categories issuer family us list
 - id: ex-dutch-tech
   server: fd
-  asof: 12 October 2026
+  asof: 27 December 2026
   question: Which Dutch technology and communication companies on Euronext Amsterdam are Large or Mega Cap?
   intro: "Technology and communication are two of the database's 11 sectors, and every company has a market cap tier: Mega Cap is $200 billion or more, Large Cap $10 billion to $200 billion. The question comes down to four filters:"
   filters:
