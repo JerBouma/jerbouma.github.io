@@ -187,7 +187,9 @@ def main() -> None:
             f"The highest-yield 30% earned {facts['gap']['1927 to 2025']:.1%} a year more than the lowest-yield 30% from July 1927 "
             f"to December 2025. A plain t-value on the monthly differences is {facts['gap_t']['1927 to 2025']:.1f}, so a gap of that "
             "size could simply be chance. To December 2006 the gap was "
-            f"{facts['gap']['1927 to 2006']:.1%} a year, from January 2007 {facts['gap']['2007 to 2025']:.1%}.",
+            f"{facts['gap']['1927 to 2006']:.1%} a year, from January 2007 {facts['gap']['2007 to 2025']:.1%}. From 1927 to 1979, before "
+            f"Litzenberger and Ramaswamy published, it was {facts['gap']['1927 to 1979']:.1%} a year, and from 1980 to 2025 "
+            f"{facts['gap']['1980 to 2025']:.1%}.",
         ],
         "tabs": [
             {**chart("line", "Value of $1", kept, fmt="usd", digits=2, log=True, markers=markers), "label": "Value of $1",
@@ -224,6 +226,7 @@ def main() -> None:
             f"Over the whole period the highest-yield 30% returned {split['Highest-yield 30%']['Total']:.1%} a year and the "
             f"lowest-yield 30% {split['Lowest-yield 30%']['Total']:.1%}. Shares without a dividend have a dividend part close to zero; "
             "what is left comes from shares that started paying during the year.",
+            "From 2007 to 2025 the price of the lowest-yield 30% rose by about 10% a year, twice as fast as that of the highest-yield 30%.",
         ],
     }
 
@@ -292,6 +295,8 @@ def main() -> None:
             "A fall is every drop of the US market (French's value-weighted market, with dividends) of 20% or more from a month-end "
             "high to the lowest month-end before the next high. The bars are the returns of the two groups over the same months.",
             f"The highest-yield 30% fell less than the lowest-yield 30% in {facts['falls_high_better']} of the {len(falls)} falls.",
+            "Over the whole period both groups swung about 20% a year. Before 1980 they moved about as much with the market; since "
+            "1980 the highest-yield 30% moved clearly less with it.",
         ],
     }
 
@@ -330,7 +335,9 @@ def main() -> None:
             "The line starts in 1974. Before that the data holds NYSE shares only (with AMEX shares from 1962), and NASDAQ shares, "
             "which entered at the end of 1972, were almost all counted without a dividend in the first sort after that.",
             "The gap is the compound return per year of the highest-yield 30% minus the lowest-yield 30%. Weighted by market value, "
-            "large companies carry it; with every company the same, the many small ones do.",
+            "large companies carry it; with every company the same, the many small ones do. Shares without a dividend earned "
+            f"{facts['per_year']['2007 to 2025']['No dividend']:.1%} a year from 2007 to 2025 weighted by market value, the best of all "
+            f"groups, and {facts['no_dividend_equal']['2007 to 2025']:.1%} with every company the same, the worst.",
         ],
         "tabs": [
             {**chart("line", "US shares without a dividend", payers), "label": "No dividend",
