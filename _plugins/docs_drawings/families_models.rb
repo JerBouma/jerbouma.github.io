@@ -341,11 +341,18 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/two-stage-dividend-discount-model"] = lambda do |d|
-    d.rows(46.1, [["Dividends of the first three years: 6", "Dividends: 6"], :a, [[6, :a]]], [["Terminal value in year three: 46.1", "Terminal value: 46.1"], :o, [[46.1, :o]]], [["Terminal value worth today at 10%: 34.6", "Worth today: 34.6"], :v, [[34.6, :v]], 46.1, ["Discount: 11.5", "Less: 11.5"]], [["Total worth today: 6 + 34.6 = 40.6", "Total: 40.6"], :t, [[6, :a], [34.6, :v]]], :high => d.s(46, 42))
+    paid = [2.2, 2.42, 2.66]
+    now = [2.0, 2.0, 2.0]
+    items = paid.each_with_index.flat_map { |v, i| [[:bar, i + 1, v, 0, :a, 0.26], [:text, i + 1, v + 1.6, ["2 today", "2"], :a, :mid]] }
+    items += [[:bar, 4, 46.1, 34.6, :o, 0.3], [:bar, 4, 34.6, 0, :v, 0.3], [:text, 3.6, 44.5, ["Terminal value: 46.1", "Terminal: 46.1"], :o, :end], [:text, 3.6, 33, ["Worth today: 34.6", "Today: 34.6"], :v, :end], [:text, 2, 9.5, ["Three dividends: 6 together", "Dividends: 6"], :a, :mid]]
+    d.given(d.plot(["Payments of the share", "Payments of the share"], [0.4, 4.6], [0, 50], items, :ticks => [[1, "Year 1"], [2, "2"], [3, "3"], [4, ["After year 3", "After"]]]), [["Discounted at 10% a year", "Discounted at 10%"], :v])
   end
 
   DRAWINGS["models/monte-carlo-intrinsic-valuation"] = lambda do |d|
-    d.rows(1400, [["Low run: 550 plus 50 of cash", "Low: 550 + 50 cash"], :t, [[550, :a, nil, "550"], [50, :o, nil, "50"]]], [["Middle run: 900 plus 50 of cash, which is 950", "Middle: 900 + 50 = 950"], :t, [[900, :a, nil, "900"], [50, :o, nil, "50"]]], [["High run: 1,350 plus 50 of cash", "High: 1,350 + 50 cash"], :t, [[1350, :a, nil, "1,350"], [50, :o, nil, "50"]]], [["Ten shares, 95 each in the middle run", "Ten shares: 95 each"], :v, [[95, :v, nil, "95", 10]]], :high => d.s(34, 32))
+    counts = [0, 1, 5, 10, 20, 34, 45, 62, 75, 85, 77, 88, 72, 76, 66, 50, 51, 42, 33, 26, 19, 14, 13, 9, 7, 5, 4, 3, 2, 2, 1, 1, 1, 1]
+    bars = counts.each_with_index.map { |n, i| [:bar, 325 + i * 50, n, 0, :b, 21] }
+    items = bars + [[:line, [[900, 0], [900, 96]], :a, true], [:text, 900, 101, ["Middle run: 900", "Middle: 900"], :a, :mid], [:text, 310, 84, ["575 or less", "575 or less"], :m, :start], [:text, 1480, 40, ["1,410 or more", "1,410 or more"], :m, :start], [:text, 310, 74, ["in 5% of runs", "in 5%"], :m, :start], [:text, 1480, 30, ["in 5% of runs", "in 5%"], :m, :start]]
+    d.given(d.plot(["Runs", "Runs"], [280, 2020], [0, 112], items, :ticks => [[500, "500"], [1000, "1,000"], [1500, "1,500"], [2000, "2,000"]], :xname => ["Enterprise value", "Enterprise value"]), [["1,000 runs", "1,000 runs"], :m], [["Net cash: 50", "Net cash: 50"], :o], [["Shares: 10", "Shares: 10"], :v])
   end
 
   DRAWINGS["models/black-cox-model"] = lambda do |d|

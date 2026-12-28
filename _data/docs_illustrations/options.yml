@@ -55,8 +55,6 @@ theta:
     is 5% and there is no dividend. The two losses add up to 6.41 a year, which the formula divides by 365 to get
     the loss of one day:
   draw: true
-  alt: >-
-    What a call loses in a year: 3.75 as its time value decays and 2.66 through interest on the strike, 6.41 together.
   formula: 2
   chart: 'Broadcom''s theta for the earliest expiry was -0.06 per day at a strike of 290 and -0.74 at 350:'
   numbers: >-
@@ -72,7 +70,9 @@ theta:
     N(d_{1}): e
     N(d_{2}): e
     "\\phi(d_{1})": e
-  title: "A call at the money loses 6.41 in a year of waiting: 0.018 a day"
+  alt: "The value of a call falls from 10.45 today to zero at expiry while the stock stands still, slowly at first and fastest at the end. A straight line shows the pace of today."
+  title: "Waiting costs a call at the money 0.018 a day, and more towards expiry"
+
 rho:
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The rho
@@ -1073,7 +1073,6 @@ put-call-parity:
     Owning the call, having sold the put and holding the strike in cash gives the stock at expiry, so both sides
     cost the same and the gap is zero:
   draw: true
-  alt: A stock of 100 next to a strike worth 95.12 today and a call less a put of 4.88.
   numbers: "([v:10.45] - [e:5.57]) - ([a:100] \\cdot e^{-[m:0] \\cdot [g:1]} - [o:100] \\cdot e^{-[y:0.05] \\cdot
     [g:1]}) = 0"
   color:
@@ -1085,7 +1084,9 @@ put-call-parity:
     C: v
     P: e
   formula: 0
-  title: Call less put, 4.88, equals the stock less the discounted strike
+  alt: "The results of a bought call and a sold put with the same strike of 100. Together they form the straight line of the stock less 100."
+  title: "A bought call and a sold put together move like the stock"
+
 put-call-ratio:
   lead: >-
     Take an expiry date on which 60 put contracts and 40 call contracts are traded. For each call there
@@ -1169,7 +1170,6 @@ implied-move:
     both earns money once the stock moves by more than 8 in either direction, so that is the move the
     options expect:
   draw: true
-  alt: A scale of prices with the stock at 100 and a range from 92 to 108.
   formula: 0
   numbers: "\\frac{[a:4] + [o:4]}{[v:100]} = 8\\%"
   chart: 'The implied move was 26% for Nvidia''s March 2027 expiry, against 11% for Apple''s February
@@ -1178,18 +1178,23 @@ implied-move:
     Call Price: a
     Put Price: o
     Stock Price: v
+  alt: "A stock at 100 with a range ahead of it that widens to 92 and 108 at expiry."
+  title: "A call and a put of 4 each price a move of 8%"
+
 volatility-risk-premium:
   lead: >-
     Take a stock whose options priced a volatility of 20% for the coming month, after which the stock
     moved with a volatility of 15%. Whoever sold the options was paid for more risk than there turned
     out to be:
   draw: true
-  alt: An implied volatility of 20% next to a realized volatility of 15%, with a gap of 5 points.
   formula: 1
   numbers: "[a:20\\%] - [o:15\\%] = 5\\%"
   color:
     Implied Volatility: a
     Realized Volatility: o
+  alt: "Implied volatility over fourteen months, above realized volatility in all but one of them. Now they are 20% and 15%."
+  title: "Options priced a volatility of 20%, the stock did 15%"
+
 skew-index:
   lead: >-
     Take options on an index that price large falls as more likely than large rises, which gives the returns a skewness
@@ -1246,7 +1251,6 @@ delta-hedging-simulation:
     Take a call with a strike of 100 and a year to expiry that is sold and hedged with shares once a week. Between
     two adjustments the hedge is a little off, so the results spread around zero, with a standard deviation of about:
   draw: true
-  alt: Columns of hedging results around zero, most of them within 0.92 on either side.
   formula: 2
   chart: 'The hedging error had a standard deviation of 4.10 per option for Apple and 5.45 for Microsoft:'
   numbers: "\\frac{\\sqrt{\\frac{\\pi}{4}} \\cdot [a:37.5] \\cdot [v:0.2]}{\\sqrt{[o:52]}} = 0.92"
@@ -1255,6 +1259,8 @@ delta-hedging-simulation:
     "\\sigma": v
     N: o
   title: 'Simulated hedging results: a standard deviation of 0.92 around zero'
+  alt: "A histogram of a thousand hedging results around zero, most of them within 0.92 on either side."
+
 lookback-options:
   lead: >-
     Take a call on the highest price a stock reaches in a year, with the stock and the strike at 100 and a volatility
@@ -1446,7 +1452,6 @@ moneyness:
     Take a call with a strike of 110 on a stock with a forward price of 100, the price expected at expiry.
     The strike lies above it, so the call would pay nothing there and is out of the money:
   draw: true
-  alt: A scale of prices with the forward price at 100 and the strike at 110.
   formula: 1
   numbers: "\\ln\\left(\\frac{[o:110]}{[a:100]}\\right) = 9.5\\%"
   chart: >-
@@ -1455,3 +1460,5 @@ moneyness:
   color:
     K: o
     Forward Price: a
+  alt: "What a call with a strike of 110 pays: nothing below 110 and more above it. The forward price of 100 lies 9.5% below the strike."
+  title: "The strike lies 9.5% above the forward price: out of the money"

@@ -413,7 +413,6 @@ two-stage-dividend-discount-model:
     required return of 10%. The three dividends are worth 6 today, and everything after them is worth 46.1 in year
     three:
   draw: true
-  alt: Dividends worth 6, a terminal value of 46.1 in year three and the 34.6 it is worth today.
   formula: 3
   chart: >-
     Johnson & Johnson's two-stage value came to about 296 per share, against 290 for PepsiCo and 208 for Procter
@@ -424,6 +423,8 @@ two-stage-dividend-discount-model:
     Terminal Value: o
     Rate of Return: v
   title: 'Share worth 40.6 today: 6 of dividends plus 34.6 of the terminal value'
+  alt: "Three small dividends, worth 2 each today, and a large terminal value of 46.1, of which 34.6 is left today."
+
 residual-income:
   lead: >-
     Take a company that earns 10 in a year, on shareholders' equity of 100 at the start of the year. At
@@ -581,21 +582,17 @@ earnings-power-value:
     NOPAT: a
     WACC: o
 monte-carlo-intrinsic-valuation:
-  lead: >-
-    Take a company with 10 shares and 50 of net cash, whose future is uncertain. Simulating many possible inputs
-    gives an enterprise value that mostly lies between 550 and 1,350, with 900 in the middle. The middle run is
-    worth 95 per share:
   draw: true
-  alt: >-
-    A low, a middle and a high run with an enterprise value of 550, 900 and 1,350, each with net cash of 50, above
-    ten shares.
   chart: 'Apple''s simulated median value was 95 per share, against a share price of 272:'
   numbers: "\\frac{[a:900] + [o:50]}{[v:10]} = 95"
   color:
     Enterprise Value: a
     Net Cash: o
     Shares Outstanding: v
-  title: 'Equity value of 950 in the middle run: 95 a share over ten shares'
+  lead: "Take a company with 10 shares and 50 of net cash, whose future is uncertain. A thousand runs with different inputs each give an enterprise value. Nine in ten lie between 575 and 1,410, and the middle one is 900, which is worth 95 per share:"
+  alt: "A histogram of a thousand simulated enterprise values, highest around 850 and with a longer tail to the right. The middle run is 900."
+  title: "A thousand runs, with 900 in the middle: 95 a share"
+
 merton-distance-to-default:
   lead: >-
     Take a company with assets worth 100 and a debt of 80 that is due in a year. If the assets are worth less than
@@ -1206,13 +1203,15 @@ cash-runway:
     Take a company with 120 of cash and short-term investments, which uses 10 of cash a month. The cash
     lasts 12 months:
   draw: true
-  alt: A cash balance of 120 above twelve months of 10.
   formula: 1
   numbers: "\\frac{[a:120]}{[o:10]} = 12"
   chart: 'Rivian''s cash runway rose from 23 months in 2023 to 94 in 2025:'
   color:
     Cash and Short Term Investments: a
     Monthly Cash Burn: o
+  alt: "Cash falls in a straight line from 120 now to zero after twelve months."
+  title: "Cash of 120 lasts 12 months at 10 a month"
+
 fundamental-growth-rate:
   lead: >-
     Take a company whose operating profit after tax (NOPAT) is 100. It reinvests 40 of it, and the new
@@ -1231,13 +1230,15 @@ rule-of-40:
     Take a company whose revenue grows by 30% a year and whose free cash flow is 15% of its revenue. Together
     they make 45%, above the line of 40%:
   draw: true
-  alt: A score of 45%, made of 30 in growth and 15 in margin, above the line of 40%.
   formula: 3
   numbers: "[a:30\\%] + [o:15\\%] = 45\\%"
   chart: 'ServiceNow''s score stayed near 55%, while Adobe''s fell from 66% in 2021 to 46% in 2023:'
   color:
     Revenue Growth: a
     Free Cash Flow Margin: o
+  alt: "Companies by revenue growth and cash flow margin, with a line where the two add up to 40%. This one, at 30% and 15%, lies above it."
+  title: "Growth of 30% and a margin of 15% pass the line of 40%"
+
 sales-efficiency:
   lead: >-
     Take a company that spent 100 on selling and marketing last period. This period it added 90 of new revenue,

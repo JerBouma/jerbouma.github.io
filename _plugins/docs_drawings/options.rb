@@ -66,7 +66,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/implied-move"] = lambda do |d|
-    d.given(d.ruler(["Price at expiry","Price at expiry"],86,114,[[100,:v,["Stock: 100","Stock: 100"]],[92,:m,["8% lower: 92","92"],:down],[108,:m,["8% higher: 108","108"],:down]],:spans=>[[92,108,:n,nil]]), [["Call: 4","Call: 4"],:a],[["Put: 4","Put: 4"],:o],[["The two together: 8","Together: 8"],:m])
+    past = [97, 98.5, 97.6, 99, 101, 100.2, 101.5, 99.4, 98.8, 100].each_with_index.map { |v, i| [i - 9, v] }
+    edge = ->(side) { (0..20).map { |i| [i / 2.0, 100 + side * 8 * Math.sqrt(i / 20.0)] } }
+    items = [[:fill, edge.(1) + edge.(-1).reverse, :n], [:line, edge.(1), :m], [:line, edge.(-1), :m], [:line, past, :m], [:line, [[0, 100], [10, 100]], :v, true], [:dot, 0, 100, :v, ["Stock: 100", "Stock: 100"], :upleft],
+             [:text, 9.8, 109.3, ["8% higher: 108", "108"], :m, :end], [:text, 9.8, 89.6, ["8% lower: 92", "92"], :m, :end]]
+    d.given(d.plot(["Price of the stock", "Price of the stock"], [-9, 10], [87, 112], items, :ticks => [[0, "Today"], [10, "Expiry"]]), [["Call: 4", "Call: 4"], :a], [["Put: 4", "Put: 4"], :o], [["Shaded: the move that both together pay for", "Shaded: the move they price"], :m, :bar])
   end
 
   DRAWINGS["options/implied-volatility"] = lambda do |d|
@@ -86,7 +90,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/moneyness"] = lambda do |d|
-    d.ruler(["Price at expiry","Price at expiry"],90,120,[[100,:a,["Forward price: 100","Forward: 100"]],[110,:o,["Strike: 110","Strike: 110"]]],:spans=>[[100,110,:n,["9.5% apart","9.5%"]]])
+    items = [[:fill, [[110, 0], [130, 20], [130, 0]], :b], [:line, [[85, 0], [110, 0], [130, 20]], :m], [:line, [[100, 0], [100, 9]], :a, true], [:line, [[110, 0], [110, 9]], :o, true], [:dot, 100, 0, :a], [:dot, 110, 0, :o], [:text, 100, 10, ["Forward: 100", "Forward: 100"], :a, :end], [:text, 110, 10, ["Strike: 110", "Strike: 110"], :o, :mid],
+             [:text, 96, 3, ["Out of the money", "Out of the money"], :m, :end], [:text, 128, 3, ["In the money", "In the money"], :m, :end], [:line, [[100, 5.5], [110, 5.5]], :g], [:text, 105, 6.4, ["9.5%", "9.5%"], :g, :mid]]
+    d.plot(["What the call pays at expiry", "What the call pays at expiry"], [85, 130], [-1.5, 21], items, :zero => true, :ticks => [[90, "90"], [100, "100"], [110, "110"], [120, "120"]], :xname => ["Stock price", "Stock price"])
   end
 
   DRAWINGS["options/monte-carlo-asian-option"] = lambda do |d|
@@ -142,7 +148,13 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/theta"] = lambda do |d|
-    d.given(d.terms(["What the call loses over a year","Lost over a year"], [3.75,:v,["Time value","Time value"]], [2.66,:y,["Interest on the strike","Interest"]], [0.0,:m,["Dividend","Dividend"]], [6.41,:m,["Total for a year","Total"]]), [["Stock: 100","Stock: 100"],:a], [["Strike: 100","Strike: 100"],:o], [["1 year","1 year"],:g], [["Density: 0.375","Density: 0.375"],:e], [["N(d2): 0.560","N(d2): 0.560"],:e], ["In a year 6.41 is lost, divided by 365: 0.018 a day", :m])
+    cdf = ->(x) { 0.5 * (1 + Math.erf(x / Math.sqrt(2))) }
+    call = ->(t) { u = [t, 0.0001].max; a = (0.07 * u) / (0.2 * Math.sqrt(u)); 100 * cdf.(a) - 100 * Math.exp(-0.05 * u) * cdf.(a - 0.2 * Math.sqrt(u)) }
+    slope = ->(v) { call.(1) - 6.41 * v }
+    line = (0..80).map { |i| [i / 80.0, call.(1 - i / 80.0)] }
+    items = [[:line, [[0, slope.(0)], [0.62, slope.(0.62)]], :v, true], [:line, line, :m], [:dot, 0, call.(1), :m, ["Today: 10.45", "Today: 10.45"], :upright], [:text, 0.6, 3.6, ["Pace of today: 6.41 a year", "Pace: 6.41 a year"], :v, :end], [:text, 0.98, 6.6, ["Falls fastest at the end", "Fastest at the end"], :m, :end]]
+    d.given(d.plot(["Value of the call", "Value of the call"], [0, 1], [0, 12.6], items, :left => 8, :ticks => [[0, "Today"], [0.5, "Half a year"], [1, "Expiry"]]),
+            [["Stock: 100", "Stock: 100"], :a], [["Strike: 100", "Strike: 100"], :o], [["Volatility: 20%", "Vol.: 20%"], :v], [["1 year left", "1 year left"], :g], [["Rate: 5%", "Rate: 5%"], :y], [["Density 0.375, N(d2) 0.560", "Density 0.375, N(d2) 0.560"], :e], [["No dividend", "No dividend"], :m])
   end
 
   DRAWINGS["options/tian-tree"] = lambda do |d|
@@ -162,7 +174,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/volatility-risk-premium"] = lambda do |d|
-    d.pillars([["Implied volatility: 20%","Implied: 20%"],:a,[[20,:a,nil,"20%"]]],[["Realized volatility: 15%","Realized: 15%"],:o,[[15,:o,nil,"15%"],[5,:n,nil,"5%"]]],:note=>["The premium","Premium"],:note_at=>17.5,:note_tone=>:m)
+    implied, realized = [18.5, 18.0, 18.8, 19.6, 19.0, 18.4, 18.9, 20.4, 21.2, 20.1, 19.2, 18.7, 19.0, 19.5, 20.0], [15.2, 14.6, 15.0, 16.1, 16.4, 15.3, 14.8, 17.2, 22.4, 19.0, 15.6, 14.2, 14.0, 14.6, 15.0]
+    line = ->(q) { q.each_with_index.map { |v, i| [i - 14, v] } }
+    items = [[:fill, line.(implied) + line.(realized).reverse, :n], [:line, line.(realized), :o], [:line, line.(implied), :a], [:dot, 0, 20, :a, ["Implied: 20%", "Implied: 20%"], :right], [:dot, 0, 15, :o, ["Realized: 15%", "Realized: 15%"], :right], [:gap, 0, 15, 20, :m, ["5 points", "5 points"], :right]]
+    d.given(d.plot(["Volatility", "Volatility"], [-14, 0], [12.5, 23.5], items, :right => [150, 104], :ticks => [[-12, "A year ago"], [0, "Now"]]), [["Priced in the options beforehand", "Priced in the options"], :a, :line], [["What the stock did afterwards", "What the stock did"], :o, :line])
   end
 
   DRAWINGS["options/volatility-skew"] = lambda do |d|

@@ -86,7 +86,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/cash-runway"] = lambda do |d|
-    d.rows(120, [["Cash and short-term investments", "Cash and investments"], :a, [[120, :a]]], [["Twelve months of 10", "Twelve months of 10"], :o, [[10, :o, nil, nil, 12]]])
+    items = (0..11).map { |i| [:bar, i, 120 - i * 10, 0, :b, 0.36] } + [[:line, [[0, 120], [12, 0]], :o], [:dot, 0, 120, :a, ["Cash: 120", "Cash: 120"], :upright], [:dot, 12, 0, :m], [:text, 12.3, 38, ["Out of cash after 12 months", "Out of cash"], :m, :end], [:text, 6.4, 66, ["10 less each month", "10 less each month"], :o, :start]]
+    d.plot(["Cash that is left", "Cash that is left"], [-0.6, 12.4], [0, 144], items, :ticks => [[0, "Now"], [3, "3"], [6, "6"], [9, "9"], [12, "12 months"]])
   end
 
   DRAWINGS["models/fundamental-growth-rate"] = lambda do |d|
@@ -94,7 +95,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/rule-of-40"] = lambda do |d|
-    d.rows(45, [["Score: 45%", "Score: 45%"], :t, [[30, :a, nil, ["Revenue growth: 30%", "Growth: 30%"]], [15, :o, nil, ["Cash flow margin: 15%", "Margin: 15%"]]]], [["The rule", "The rule"], :m, [[40, :n, nil, "40%"]], 45])
+    others = [[8, 22], [12, 12], [18, 8], [22, 24], [38, -6], [48, -12], [5, 28], [14, 34], [42, 8], [26, 4]]
+    items = [[:fill, [[0, 40], [55, -15], [55, 45], [0, 45]], :n], [:line, [[0, 40], [55, -15]], :m, true], [:dots, others, :n], [:line, [[30, -20], [30, 15]], :a, true], [:line, [[0, 15], [30, 15]], :o, true], [:dot, 30, 15, :v, ["30% + 15% = 45%", "30 + 15 = 45%"], :upright],
+             [:text, 53, 40, ["Above 40% together", "Above 40%"], :m, :end], [:text, 2, -15, ["Below 40%", "Below 40%"], :m, :start], [:text, 1, 17, ["Margin: 15%", "15%"], :o, :start], [:text, 31, -17, ["Growth: 30%", "Growth: 30%"], :a, :start]]
+    d.given(d.plot(["Free cash flow margin", "Free cash flow margin"], [0, 55], [-20, 45], items, :ticks => [[10, "10%"], [30, "30%"], [50, "50%"]], :xname => ["Growth of revenue", "Growth of revenue"]), [["Other companies", "Other companies"], :n, :dot])
   end
 
   # spent and earned on one scale
