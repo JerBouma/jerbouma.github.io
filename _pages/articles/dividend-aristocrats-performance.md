@@ -4,7 +4,7 @@ seo_title: "S&P 500 Dividend Aristocrats Performance Tested Since 1997"
 date: 2036-04-15 15:00:00 +0200
 last_modified_at: 2036-04-15
 permalink: /articles/dividend-aristocrats-performance
-excerpt: "S&P 500 companies that raised their dividend for 25 years in a row earned about what the S&P 500 earned from 1997 to 2025, 9.3% a year against 9.9%, and fell less in most sell-offs. The fund that tracks them trailed the index by four points a year from 2013."
+excerpt: "S&P 500 companies that raised their dividend for 25 years in a row earned about what the S&P 500 earned from 1997 to 2025 and fell less in most sell-offs. The fund that holds them trailed the index from 2013, mostly because it weights every company equally."
 description: "The S&P 500 Dividend Aristocrats tested from 1997 to 2025: market-like returns with smaller falls, a fund that trailed the S&P 500 from 2013, and the hindsight trap."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Companies that raise their dividend every year for a quarter of a century sound like the safest shares there are. Were they also the best investment, or only the calmest?"
 key_points:
-  - "Rebuilt each January from what was known then, the S&P 500 companies with 25 years of dividend raises earned 9.3% a year from 1997 to 2025, against 9.9% for the S&P 500, with less risk."
-  - "They lost far less in the dot-com bust, the 2008 crisis and 2022, but fell slightly more than the index in the 2020 pandemic sell-off."
-  - "The fund that holds them trailed the S&P 500 by about four points a year from 2013 to 2025, and the list as it stood in 2025 looks far better in a backtest than any investor could have done."
+  - "Picked each January from what was known then, the S&P 500 companies with 25 years of dividend raises earned about what the S&P 500 earned from 1997 to 2025."
+  - "They lost far less in the dot-com bust, the 2008 crisis and 2022, but not in the 2020 pandemic sell-off."
+  - "The fund that holds them trailed the S&P 500 from 2013, mostly because it weights every company equally, and today's list looks far better in a backtest than any investor could have done."
 cover:
   image: /assets/images/articles/dividend-aristocrats-performance/cover.jpg
   alt: "Painting from about 1750 of a young English couple, the man standing with a gun and the woman seated on a bench under an oak tree, with their wheat fields and pastures stretching out behind them."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From the end of October 2013 to the end of 2025, a dollar in the fund that holds the S&P 500 Dividend Aristocrats grew to $3.14. A dollar in the S&P 500 itself grew to $4.85. The aristocrats are the members of the S&P 500 that raised their dividend every year for at least 25 years, companies that, in the fund manager's words, "have not only paid but grown dividends for 25+ years".[^nobl]
+From the end of October 2013 to the end of 2025, a dollar in the fund that holds the S&P 500 Dividend Aristocrats grew to about $3. A dollar in the S&P 500 itself grew to almost $5. The aristocrats are the members of the S&P 500 that raised their dividend every year for at least 25 years, companies that, in the fund manager's words, "have not only paid but grown dividends for 25+ years".[^nobl]
 
-Did a long record of dividend raises lead to better returns? Over the long run it did not. Rebuilt each January from what was known at the time, the aristocrats earned about what the S&P 500 earned from 1997 to 2025, with less risk and smaller losses in most sell-offs. That fits the textbook: a dividend record doesn't make a company worth more, and shares with less risk shouldn't be expected to earn more. I test this on the members of the S&P 500 and their dividends since 1970, and on the aristocrat fund from its start in 2013, all to the end of 2025. This tests one rule for picking large US companies, not whether dividends are a good source of income.
+Did a long record of dividend raises lead to better returns? Over the long run it did not. When I rebuild the list each January from what was known at the time, the aristocrats earned about what the S&P 500 earned from 1997 to 2025, and they lost less in most sell-offs. That fits the textbook: a dividend record doesn't make a company worth more, and shares with less risk shouldn't be expected to earn more. I use the members of the S&P 500 and their dividends since 1970, and the aristocrat fund from its start in 2013, all to the end of 2025. This tests one rule for picking large US companies, not whether dividends are a good source of income.
 
-## The Fund Trailed the S&P 500 by Four Points a Year
+## The Fund Trailed the S&P 500, Mostly Because of Equal Weights
 
-The fund holds each aristocrat with about the same weight, so a small industrial company counts as much as Walmart or Exxon Mobil. The S&P 500 weights its members by their market value, so its largest companies, mostly technology firms in those years, carry the most weight. An equal-weight fund of the whole S&P 500 shows how much of the gap comes from that choice alone:
+The fund holds each aristocrat with about the same weight, so a small industrial company counts as much as Walmart or Exxon Mobil. The S&P 500 weights its members by their market value, so its largest companies, mostly technology firms in those years, carry the most weight. A fund that holds the whole S&P 500 with equal weights shows how much of the gap comes from that choice alone:
 
 {% capture code_fund %}
 ```python
@@ -51,13 +51,13 @@ per_year = (1 + returns).prod() ** (12 / len(returns)) - 1
 {% endcapture %}
 {% include ft-chart.html id="dar-fund" src="/assets/data/article-charts.json" label="Value of one dollar in the Dividend Aristocrats fund, the equal-weight S&P 500 fund and the S&P 500 from October 2013 to December 2025" code=code_fund mcp="What was the compound annual growth rate of NOBL, RSP and the S&P 500 total return index (^SP500TR) from 31 October 2013 to 31 December 2025?" %}
 
-**The fund earned 9.9% a year and the S&P 500 13.9%, a gap of four points a year.** Most of that gap came from weighting companies equally. The equal-weight fund of the whole S&P 500 earned 10.9% a year, three points behind the index. The dividend rule cost about one point a year more, a difference that could simply be chance over 12 years.
+**The aristocrat fund trailed the S&P 500 by about four points a year, and three of those four came from weighting companies equally.** The equal-weight fund of the whole S&P 500 lagged the index by about three points a year. The dividend rule cost about one point a year on top of that, a difference that could simply be chance over 12 years.
 
 So the fund's lag mostly says that the largest US companies did better than the average one in those years. A dividend record says nothing about that, and the lead of the largest companies can turn the other way.
 
-## Over 29 Years the Aristocrats Earned What the Market Earned
+## Over the Long Run the Aristocrats Earned What the Market Earned
 
-Twelve years of a fund is a short test. To go back further, I rebuilt the list myself: every January from 1997 I took the members of the S&P 500 that had raised their dividend in each of the 25 years before, held them with equal weights for the year and repeated it. From 2013 this rebuilt group earned 9.8% a year, almost exactly what the fund did. The dividend data starts in 1970, so the group holds only six to 14 companies until 2008, against 56 in 2025, and its early years rest on a handful of names. Over the whole stretch it kept up with the index:
+Twelve years of a fund is a short test. To go back further, I rebuilt the list myself: every January from 1997 I took the members of the S&P 500 that had raised their dividend in each of the 25 years before, and held them with equal weights for the year. From 2013 this rebuilt group did almost exactly what the fund did. The dividend data starts in 1970, so until 2008 the group holds only a handful of companies. Over almost three decades it kept up with the index:
 
 {% capture code_long %}
 ```python
@@ -127,13 +127,13 @@ companies = pd.Series({year: int(returns.loc[f"{year}-01", streak(year)].notna()
 {% endcapture %}
 {% include ft-chart.html id="dar-long" src="/assets/data/article-charts.json" label="Value of one dollar in the rebuilt Dividend Aristocrats, the ten-year dividend raisers and the S&P 500 from 1997 to 2025, the return per year by period and the number of companies in the group" code=code_long mcp="What were the dividends per share of Coca-Cola, Procter & Gamble, Johnson & Johnson, Emerson Electric and Colgate-Palmolive in every year from 1970 to 2025, and did each of them raise its dividend in every year?" %}
 
-**A dollar in the rebuilt aristocrats in 1997 grew to about $13 by the end of 2025, against about $16 in the S&P 500.** That is 9.3% a year against 9.9%, a difference that could simply be chance. The aristocrats were ahead until 2013 and behind after it, so the timing of the test decides which one looks better. Companies with a record of at least ten years, about 200 of them by 2025, did better than both, at 10.9% a year.
+**A dollar in the rebuilt aristocrats in 1997 grew to about $13 by the end of 2025, against about $16 in the S&P 500.** That is about half a point a year less, a difference that could simply be chance. The aristocrats were ahead until 2013 and behind after it, so where the test starts decides which one looks better.
 
 Earning about the market's return is what finance theory leads you to expect. Merton Miller and Franco Modigliani showed in 1961 that how a company splits its profit between dividends and reinvestment doesn't change what the company is worth, in a world without taxes and costs.[^mm] A record of raises tells you something about the business behind it. By itself it adds nothing to the return.
 
 ## They Fell Less in Most Sell-Offs
 
-Where the aristocrats did stand out is in the bad years. In three of the four large US sell-offs since 1997 they lost far less than the index:
+Where the aristocrats did stand out is in the bad years. The United States had four large sell-offs since 1997, and in three of them the aristocrats lost far less than the index:
 
 {% capture code_falls %}
 ```python
@@ -201,13 +201,15 @@ fall_from_peak = (1 + groups).cumprod().pipe(lambda v: v / v.cummax() - 1)
 {% endcapture %}
 {% include ft-chart.html id="dar-falls" src="/assets/data/article-charts.json" label="Total return of the rebuilt Dividend Aristocrats, the ten-year dividend raisers and the S&P 500 in four sell-offs from 2000 to 2022, and their fall from the previous peak" code=code_falls mcp="What was the total return of CL, ED, EMR, JNJ, KO, LLY, MDT, MMM, PBI, PEP, PFE, PG, WMT, XOM and the S&P 500 total return index (^SP500TR) from 31 October 2007 to 27 February 2009?" %}
 
-**In the 2008 financial crisis the aristocrats lost about 30%, against about 51% for the S&P 500.** In the dot-com bust of 2000 to 2002, when technology shares collapsed, they even gained 7% while the index lost 38%. In 2022, when the Federal Reserve raised rates quickly to fight inflation, they lost 6% against 18%. Their worst fall from a peak was about a third, where the index lost half.
+**In the 2008 financial crisis the aristocrats lost about 30%, against about half for the S&P 500.** In the dot-com bust of 2000 to 2002, when technology shares collapsed, they even made a small gain. In 2022, when the Federal Reserve raised rates quickly to fight inflation, they lost about a third as much as the index.
 
-The exception is the pandemic sell-off of early 2020, when the aristocrats fell 23% and the index 20%. Many of them are industrial companies, which the lockdowns hit hard, while the large technology companies held up. That is my reading. The data shows when the group fell, not why. A long dividend record helped most when expensive growth shares fell, and it didn't help when the economy shut down.
+The exception is the pandemic sell-off of early 2020, when the aristocrats fell slightly more than the index. Many of them are industrial companies, which the lockdowns hit hard, while the large technology companies held up. That is my reading, as the data shows when the group fell and not why. A long dividend record helped most when expensive growth shares fell, and it didn't help when the economy shut down.
+
+A note of caution is due for 2008. The group held only 14 companies then, and the much larger group of companies with at least ten years of raises lost about as much as the index. How much protection a dividend record gave in that crisis rests on a handful of names.
 
 ## A Long Dividend Record Picks Steady, Profitable Companies
 
-If the aristocrats earned the market's return with less risk, what kind of companies are they? A regression on the Fama-French factors answers that. It sets the group's returns against those of the US market and of five long-short portfolios: small against large companies, cheap against expensive ones, profitable against unprofitable ones, companies that invest little against those that invest a lot, and recent winners against losers. Eugene Fama and Kenneth French showed in 2015 that profitable companies that invest little earned more than their risk alone explains:[^ff5]
+If the aristocrats earned the market's return with less risk, what kind of companies are they? A factor model answers that. It checks how much of a group's return follows the market as a whole and how much follows well-known traits, such as being small, cheap, profitable, careful with investment or a recent winner. Eugene Fama and Kenneth French showed in 2015 that profitable companies that invest little earned more than their risk alone explains:[^ff5]
 
 {% capture code_factors %}
 ```python
@@ -277,7 +279,7 @@ exposures = pd.DataFrame({"Coefficient": model.params, "Low": model.conf_int()[0
 {% endcapture %}
 {% include ft-chart.html id="dar-factors" src="/assets/data/article-charts.json" label="Exposure of the rebuilt Dividend Aristocrats to the market, size, value, profitability, investment and momentum factors from 1997 to 2025" code=code_factors mcp="Using the Fama-French five-factor model, what were the market, size, value, profitability and investment exposures and the alpha of NOBL from 31 October 2013 to 31 December 2025, over the whole period?" %}
 
-**The aristocrats moved about 0.8 for 1 with the market and leaned strongly towards profitable companies that invest little.** They were not cheap or expensive as a group, and they didn't follow recent winners. Once those traits are counted, the return beyond the factors is slightly negative, an amount that could simply be chance.
+**The aristocrats rose and fell about four fifths as much as the market and leaned strongly towards profitable companies that invest little.** They were neither cheap nor expensive as a group, and they didn't follow recent winners. Once those traits are counted, what is left of their return is slightly negative, an amount that could simply be chance.
 
 So 25 years of raises is a way to find a well-known kind of company: mature, profitable, careful with its money and less sensitive to the market than average. Those traits explain both the smaller falls and the ordinary return. Anyone who wants them can also get them directly, by screening on profitability and investment, without waiting 25 years for a company to qualify.
 
@@ -353,13 +355,13 @@ gap_per_year = calendar_years["Aristocrats"] - calendar_years["S&P 500"]
 {% endcapture %}
 {% include ft-chart.html id="dar-hindsight" src="/assets/data/article-charts.json" label="Value of one dollar in the 2025 Dividend Aristocrats held back to 1997, the rebuilt Dividend Aristocrats and the S&P 500, and the yearly return of the rebuilt group minus the S&P 500" code=code_hindsight mcp="What was the compound annual growth rate of ADP, CAT, GWW, LOW, SHW, ITW, TGT, WMT, ECL and the S&P 500 total return index (^SP500TR) from 31 December 1996 to 31 December 2025?" %}
 
-**The 2025 list earned 13.2% a year from 1997, against 9.3% for the aristocrats an investor could have known about.** A dollar grew to about $37 instead of $13. The companies that later cut their dividend, such as Pfizer in the 2009 crisis and 3M in 2024, after it spun off its health care business, are missing from the 2025 list, and companies that grew fast enough to start a long run of raises are in it. A backtest of the current list mostly measures that.
+**A dollar in the 2025 list grew to about $37 from 1997, almost three times the $13 of the aristocrats an investor could have known about.** The companies that later cut their dividend, such as Pfizer in the 2009 crisis and 3M in 2024, after it spun off its health care business, are missing from the 2025 list. Companies that grew fast enough to start a long run of raises are in it. A backtest of the current list mostly measures that.
 
-The long-run result also rests on one stretch. Leave out 2000 to 2002 and the aristocrats earned 10.2% a year against 13.2% for the S&P 500. Year by year they beat the index in only 12 of 29 years, and they trailed it by more than ten points in 2020, 2023 and 2024. The small early group adds a third caution. In 2008 the 14 aristocrats of that year lost 30%, but the 90 companies with at least ten years of raises lost 49%, about as much as the index. How much protection a dividend record gave in that crisis depends on a handful of companies.
+The real group's result also rests on one stretch, the dot-com bust of 2000 to 2002. Leave those years out and the aristocrats trailed the index by about three points a year. They beat it in fewer than half of the calendar years, and in 2023 and 2024 they trailed it by more than ten points.
 
 ## What This Means for an Income Portfolio
 
-Over the 29 years to 2025, the S&P 500 companies with 25 years of dividend raises earned about what the index earned, with less risk and much smaller losses in three of the four big sell-offs. That fits standard theory. Lower risk came with about the market's return, and the dividend record itself added nothing once the companies' profitability and investment are counted. The fund's lag of four points a year from 2013 says more about equal weighting and the largest technology companies than about dividends.
+Over the 29 years to 2025, the S&P 500 companies with 25 years of dividend raises earned about what the index earned, and lost much less in three of the four big sell-offs. That fits standard theory. Lower risk came with about the market's return, and the dividend record added nothing once the companies' profitability and investment are counted. The fund's lag since 2013 says more about equal weighting and the largest technology companies than about dividends.
 
 For a professional, the aristocrats are a reasonable defensive holding for a client who values steadier results and a rising income, as long as the client expects to trail the index in strong markets, sometimes by ten points in a year, and accepts that they don't protect against every fall. Judge them against an equal-weighted index and a defensive factor portfolio, not the S&P 500 alone, and never against a backtest of the current list.
 

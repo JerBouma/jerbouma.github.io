@@ -615,7 +615,8 @@
    ],
    "note": [
     "The fund started trading on 9 October 2013, so its first full month is November 2013. The two funds' returns are after their fees, 0.35% a year for the Dividend Aristocrats fund; the S&P 500 is the index itself, with no fee.",
-    "The fund holds the S&P 500 Dividend Aristocrats, members of the S&P 500 that raised their dividend every year for at least 25 years, each with about the same weight. The equal-weight fund holds every member of the S&P 500 the same way, so it shows what equal weighting alone did."
+    "The fund holds the S&P 500 Dividend Aristocrats, members of the S&P 500 that raised their dividend every year for at least 25 years, each with about the same weight. The equal-weight fund holds every member of the S&P 500 the same way, so it shows what equal weighting alone did.",
+    "From November 2013 to December 2025 the Dividend Aristocrats fund earned 9.9% a year, the equal-weight S&P 500 fund 10.9% and the S&P 500 13.9%."
    ]
   },
   "dar-long": {
@@ -624,7 +625,8 @@
    "source": "S&P 500 members, dividends and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "Every January the members of the S&P 500 at the end of December that raised their dividend in each of the 25 calendar years before, split-adjusted and without special dividends, held with equal weights for the year. The ten-year raisers are the members with a streak of at least ten years. The S&P 500 is the total return index, weighted by market value.",
-    "The dividend history in the data starts in 1970 for the oldest companies and in the 1980s for many others, so the rebuilt group holds only six to 14 companies until 2008, against about 56 in 2025. The early years rest on a handful of names."
+    "The dividend history in the data starts in 1970 for the oldest companies and in the 1980s for many others, so the rebuilt group holds only six to 14 companies until 2008, against about 56 in 2025. The early years rest on a handful of names.",
+    "From 1997 to 2025 the rebuilt group earned 9.3% a year and the S&P 500 9.9%. From 2013 the rebuilt group earned 9.8% a year, against 9.9% for the fund. The ten-year raisers, about 200 companies by 2025, earned 10.9% a year."
    ],
    "tabs": [
     {
@@ -2182,7 +2184,8 @@
    "source": "S&P 500 members, dividends and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "Total return over each period, before costs and taxes, from the last month-end before it to the last month-end in it: the dot-com bust from January 2000 to December 2002, the financial crisis from November 2007 to February 2009 (the S&P 500's peak month to its low month, by month-end prices), the pandemic from January to March 2020 and the rate rises from January to December 2022.",
-    "In the financial crisis the 25-year group held 14 companies, so one or two of them move its result by several points."
+    "In the financial crisis the 25-year group held 14 companies, so one or two of them move its result by several points.",
+    "In the financial crisis the ten-year raisers were about 90 companies."
    ],
    "tabs": [
     {
@@ -3713,6 +3716,7 @@
    "source": "S&P 500 members, dividends and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "The 2025 list held back is the 56 companies of the rebuilt group of January 2025, with equal weights, in every year from 1997 that they have a price; it uses knowledge nobody had in 1997. The rebuilt group is chosen each January from what was known then.",
+    "From 1997 to 2025 the 2025 list held back earned 13.2% a year, against 9.3% for the rebuilt group. The rebuilt group beat the S&P 500 in 12 of the 29 calendar years.",
     "Leaving out 2000 to 2002, the years of the dot-com bust, the rebuilt group earned 10.2% a year against 13.2% for the S&P 500."
    ],
    "tabs": [
