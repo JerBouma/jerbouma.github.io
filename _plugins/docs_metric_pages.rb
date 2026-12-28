@@ -1080,7 +1080,8 @@ module DocsMetricPages
   # The docstring's paragraphs each go to one place: the formulas the shown one doesn't repeat, with
   # the text on their letters, into the fold under it; remarks on the data into Notes; the rest
   # follows the interpretation. An entry can say otherwise with the start of a paragraph under
-  # drop (it repeats the text above), fold or notes, or give it other words under reword.
+  # drop (it repeats the text above), fold or notes, give it other words under
+  # reword, or leave out one sentence under cut.
   def illustrated_opening(name, page_key, ill, text, data, concept: false)
     blocks = text.split(/\n\s*\n/).map(&:strip).reject(&:empty?)
     aka, blocks = blocks.partition { |b| b.start_with?("**Also known as:**") }
@@ -1091,12 +1092,25 @@ module DocsMetricPages
       raise "docs_illustrations: #{page_key} has #{hits} paragraphs that start with \"#{start}\"" unless hits == 1
       blocks = blocks.map { |b| b.start_with?(start) ? words.strip : b }
     end
+    # a sentence that says again what stands above it
+    Array(ill["cut"]).each do |sentence|
+      hits = blocks.count { |b| b.include?(sentence) }
+      raise "docs_illustrations: #{page_key} has #{hits} paragraphs with the sentence \"#{sentence}\"" unless hits == 1
+      blocks = blocks.map { |b| b.include?(sentence) ? b.sub(sentence) { "" }.gsub(/ {2,}/, " ").strip : b }.reject(&:empty?)
+    end
     moved = placed(page_key, ill, blocks + data.split(/\n\s*\n/).map(&:strip).reject(&:empty?))
     blocks = blocks.reject { |b| moved[b] == "drop" }
     cut = blocks.index { |b| b.end_with?("{: #interpretation}") } || blocks.size
-    reading = blocks[(cut + 1)..].to_a
+    # "Here n is the `window`" belongs to the formula, not to the reading of the figure around it
+    reading = blocks[(cut + 1)..].to_a.flat_map do |b|
+      letters = b.start_with?("$$", "-", "|", "Here") ? [] : b.scan(/(?<=\.)\s+(Here [^.]*`[a-z_]+`[^.]*\.)/m).flatten
+      letters.empty? ? [b] : [letters.reduce(b) { |text, l| text.sub(l) { "" } }.gsub(/ {2,}/, " ").strip, *letters]
+    end
     top = blocks[0...cut].reject { |b| b.end_with?("{: #formula}") }
     opening = top.shift
+    # a paragraph full of symbols explains the folded formulas, the reading starts after it
+    symbols = []
+    symbols << reading.shift while !concept && reading.size > 1 && !moved[reading.first] && blocks.count { |b| b.start_with?("$$") } > 1 && !reading.first.start_with?("$$") && reading.first.scan(/\$\$.+?\$\$/m).size > 5
     # what the Toolkit has on a concept comes last; the next part of the explanation is read first
     if reading.first.to_s.match?(/\A(?:The|In the) Finance Toolkit/) && (i = top.index { |b| !b.start_with?("$$", "Where") && !b.end_with?(":") })
       reading.unshift(top.delete_at(i))
@@ -1109,7 +1123,7 @@ module DocsMetricPages
     chosen = (maths.empty? ? [] : Array(ill["formula"] || -1)).map { |i| maths[i] or raise "docs_illustrations: #{page_key} has no formula #{i}" }
     formulas = chosen.map { |i| top[i] }
     steps = chosen.empty? ? [] : formula_steps(maths.select { |i| i < chosen.max }.map { |i| top[i] } - formulas, formulas)
-    rest = top + reading
+    rest = top + symbols + reading
     others = (rest.select { |b| b.start_with?("$$") } - formulas).uniq
     remarks = (concept ? [] : rest).reject { |b| b.equal?(reading.first) || moved[b] || others.include?(b) }.select { |b| b.match?(REMARK) }
     rest -= remarks
@@ -1132,7 +1146,7 @@ module DocsMetricPages
         next
       elsif others.include?(block)
         folded << block unless folded.include?(block)
-      elsif block.start_with?("Where") || block.match?(LETTERS) || moved[block] == "fold" || between.include?(block) ||
+      elsif block.start_with?("Where") || block.match?(LETTERS) || symbols.include?(block) || moved[block] == "fold" || between.include?(block) ||
             (others.any? && top.include?(block) && !block.start_with?("- ") && !block.end_with?(":") && block.scan(/\$\$.+?\$\$/).size > 2)
         (others.empty? ? where : folded) << block
       elsif block.end_with?(":") && following.start_with?("$$")
@@ -1143,16 +1157,20 @@ module DocsMetricPages
         prose << block
       end
     end
-    # a long page keeps what fits before the chart; the finer points move to its Notes
-    kept = 0
-    length = 0
-    until kept == prose.size
-      group = kept + (prose[kept].end_with?(":") && prose[kept + 1] ? 2 : 1)
-      length += prose[kept...group].sum { |b| b.split.size }
-      break if kept.positive? && length > PROSE_WORDS && !concept
-      kept = group
+    # a long page keeps what fits before the chart, the interpretation always; the finer points move
+    # to its Notes
+    groups = prose.slice_when { |before, _| !before.end_with?(":") }.to_a
+    first = groups.find { |g| g.any? { |b| b.equal?(reading.first) } } || groups.first
+    length = first.to_a.sum { |b| b.split.size }
+    full = concept
+    kept, finer = groups.partition do |g|
+      next true if g.equal?(first) || concept
+      length += g.sum { |b| b.split.size }
+      full ||= length > PROSE_WORDS
+      !full
     end
-    remarks = prose.slice!(kept..) + remarks
+    prose = kept.flatten(1)
+    remarks = finer.flatten(1) + remarks
     # how the balances of a trailing window or a quarter are taken is a setting as well
     where = where.map do |block|
       block.gsub(/\s+((?:With a trailing|On quarterly data)[^$]*?\.)(?=\s+[A-Z]|\z)/m) { remarks.unshift(Regexp.last_match(1)) && "" }

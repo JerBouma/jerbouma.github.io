@@ -2,7 +2,7 @@
 
 active-share:
   reword:
-    "The formula for the active share is as follows": "The sum runs over the N holdings of either fund."
+    "The formula for the active share is as follows": "Where the sum runs over the N holdings of either fund."
   lead: >-
     Take two funds that hold the same three shares. Fund A holds 50%, 30% and 20% of them, fund B 20%,
     30% and 50%. Half of all the differences is the share of the first fund that differs from the second:

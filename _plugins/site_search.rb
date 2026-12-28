@@ -65,7 +65,6 @@ module SiteSearch
   end
 
   def text(html)
-    html = html.gsub(/<ul class="docs-ill-params">(.*?)<\/ul>/m) { " #{listed_params(Regexp.last_match(1))} " }
     t = html.gsub(/<div class="docs-params__table">(.*?)<\/table>/m) { " #{params(Regexp.last_match(1))} " }
     t = t.gsub(/<(script|style|svg|pre|table|figure)\b.*?<\/\1>/m, " ")
             .gsub(/<(p|div|li)\b[^>]*class="[^"]*docs-(boilerplate|mcp-note)[^"]*"[^>]*>.*?<\/\1>/m, " ")
@@ -76,13 +75,24 @@ module SiteSearch
 
   # [[anchor, heading, text], ...] for a page's converted HTML, the intro first
   def split(html)
+    # the parameters and notes behind a chart's buttons are sections of their own; the address of
+    # each opens its panel
+    behind = []
+    html = html.gsub(/<ul class="docs-ill-params">(.*?)<\/ul>/m) do
+      behind << ["parameters", "Parameters", listed_params(Regexp.last_match(1))]
+      ""
+    end
+    html = html.gsub(/<div class="[^"]*\bdocs-ill-notes"[^>]*>(.*?)(?=<p\b[^>]*docs-ill-source)/m) do
+      behind << ["notes", "Notes", text(Regexp.last_match(1).sub(/<p class="ft-chart-panel__label">.*?<\/p>/m, ""))]
+      ""
+    end
     parts = html.split(/(<h[23]\b[^>]*>.*?<\/h[23]>)/m)
     out = [["", "", text(parts.shift.to_s)]]
     parts.each_slice(2) do |head, body|
       id = head[/\bid="([^"]+)"/, 1]
       out << [id.to_s, text(head), text(body.to_s)]
     end
-    out
+    out + behind
   end
 
   def listed?(page)

@@ -17,6 +17,8 @@ kpss-test:
     "n": o
     "\\lambda^{2}": v
 variance-ratio-test:
+  cut:
+    - "A ratio above 1 means that moves tend to continue (momentum, trending), a ratio below 1 that they tend to reverse (mean reversion)."
   lead: >-
     Take a fund whose daily returns have a variance of 2, in squared percent. Over five days the variance
     comes to 2.4 for each day, because its moves tend to carry on. In a random walk the two would be the
@@ -760,6 +762,10 @@ instrumental-variables-2sls:
     X: o
     "y": v
 difference-in-differences-did:
+  cut:
+    - "$$\\beta_{0}$$ is the average of the control tickers before the event, $$\\beta_{1}$$ the normal gap of the treated tickers, $$\\beta_{2}$$ the change the control tickers went through, and $$\\delta$$ the extra change of the treated tickers beyond it."
+  reword:
+    "The coefficient $$\\delta$$ of": "Where $$\\beta_{0}$$ is the average of the control tickers before the event, $$\\beta_{1}$$ the normal gap of the treated tickers, $$\\beta_{2}$$ the change the control tickers went through, and $$\\delta$$ the extra change of the treated tickers beyond it: the treatment effect, equal to the difference of the four group means above."
   lead: >-
     Take two groups of stocks, of which an event hits only one. That group rises from 10 to 15. But the
     other group rose as well, from 8 to 10, without the event. Along the dashed line the first group would
@@ -949,6 +955,8 @@ bds-test:
     C_{1,m}^{m}: v
     "\\sigma_{m}": "y"
 ljung-box-test:
+  cut:
+    - "A large Q, with a p-value below the significance level, means the returns are autocorrelated."
   lead: >-
     Take 120 daily returns and their correlation with the returns of the last three days. One small correlation
     can be chance. The test adds up the squares of all three, and lets those further back count a little

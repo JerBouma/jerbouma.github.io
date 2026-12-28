@@ -51,6 +51,8 @@ income-statements:
   numbers: "\\frac{[o:15]}{[a:100]} = 15\\%"
   formula: 0
 cash-flow-statements:
+  cut:
+    - "The cash flow statement covers a period, so its lines are flows and trailing results add them up."
   lead: >-
     Take a company with 100 of revenue. Its operations bring in 30 of cash, it invests 12 and pays 10
     to lenders and shareholders, so its cash grows by 8. The operating cash flow as a share of revenue
@@ -64,6 +66,8 @@ cash-flow-statements:
   numbers: "\\frac{[o:30]}{[a:100]} = 30\\%"
   formula: 0
 commitment-of-traders:
+  cut:
+    - "The CFTC classifies as commercial the traders who use futures to hedge their business, so a large commercial net short in a commodity reflects the hedging of physical supply rather than a bearish view."
   lead: >-
     Take a futures market with 200 open contracts. The large speculators hold 90 long and 50 short contracts,
     so on balance they are 40 contracts long. As a share of all open contracts that is:

@@ -440,6 +440,8 @@ filtered-historical-cvar:
     "\\text{ES}_{z}": v
   formula: 4
 entropic-value-at-risk-evar:
+  cut:
+    - "It is an upper bound of the gaussian VaR and CVaR at the same confidence level."
   lead: >-
     Take normal daily returns with a mean of 0.1% and a standard deviation of 1.5%. For the worst 5% of
     days, the entropic bound lies below both the Value at Risk and the Conditional Value at Risk:
