@@ -65,8 +65,8 @@ module DocsIllustrations
       given(plot(["Days", "Days"], [from, to], [0, high], blocks + lines, :ticks => ticks, :xname => xname), *notes)
     end
 
-    # a grid of correlations: green above zero, pink below, darker when stronger, with one cell outlined
-    def heat(names, values, mark, high: s(46, 44))
+    # a grid of correlations or covariances: green above zero, pink below, darker when stronger, with one cell outlined
+    def heat(names, values, mark, high: s(46, 44), most: 1.0, plus: "g")
       left = s(96, 74)
       wide = (w - left) / names.size.to_f
       names.each_with_index { |(name, tone), i| lab(left + (i + 0.5) * wide, 42, name, tone) }
@@ -74,7 +74,7 @@ module DocsIllustrations
         y = 52 + r * high
         lab(0, y + high / 2.0 + 5, name, tone, :start)
         values[r].each_with_index do |v, c|
-          @out << %(<rect class="#{v.negative? ? 'f-e' : 'f-g'}" style="fill-opacity:#{(0.08 + v.abs * 0.62).round(2)}" x="#{(left + c * wide + 1).round(1)}" y="#{y + 1}" width="#{(wide - 2).round(1)}" height="#{high - 2}" rx="3"/>)
+          @out << %(<rect class="#{v.negative? ? 'f-e' : "f-#{plus}"}" style="fill-opacity:#{(0.08 + v.abs / most * 0.62).round(2)}" x="#{(left + c * wide + 1).round(1)}" y="#{y + 1}" width="#{(wide - 2).round(1)}" height="#{high - 2}" rx="3"/>)
           t(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, "t", :mid)
         end
       end
@@ -104,6 +104,54 @@ module DocsIllustrations
       items += [[:line, [[x0, y0], [x1, y0]], :o], [:line, [[x1, y0], [x1, y1]], :a], [:line, [[x0, y0], [x1, y1]], :m], [:dots, points, :m]]
       items << [:text, (x0 + x1) / 2.0, y0 - py * 0.75, run, :o, :mid] << [:text, x1 - px * 0.25, y0 + (y1 - y0) * 0.22, rise, :a, :end]
       given(plot(["Range", "Range"], [x0 - px, x1 + px], [y0 - py * 1.3, y1 + py], items, :ticks => ticks, :xname => xname), *notes)
+    end
+
+    # a table of monthly returns with a row for each year, green above zero and pink below; the first row is outlined
+    def calendar(years)
+      left, high = s(52, 32), s(34, 28)
+      wide = (w - left) / 13.0
+      most = years.values.flatten.map(&:abs).max.to_f
+      months = s(%w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Year], %w[J F M A M J J A S O N D Yr])
+      months.each_with_index { |m, i| lab(left + (i + 0.5) * wide, 16, m, i == 12 ? :t : :m) }
+      years.each_with_index do |(year, values), r|
+        y = 24 + r * high
+        lab(0, y + high / 2.0 + 5, year, :m, :start)
+        total = ((values.inject(1.0) { |a, v| a * (1 + v / 100.0) } - 1) * 100).round
+        [*values, total].each_with_index do |v, c|
+          @out << %(<rect class="#{v.zero? ? 'f-m' : v.negative? ? 'f-e' : 'f-g'}" style="fill-opacity:#{(0.12 + [v.abs / most, 1].min * 0.6).round(2)}" x="#{(left + c * wide + 1).round(1)}" y="#{y + 1}" width="#{(wide - 2).round(1)}" height="#{high - 2}" rx="2"/>)
+          lab(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, r.zero? && c < 12 ? :a : :t, :mid, :bold => c == 12 || r.zero?)
+        end
+      end
+      path("M#{(left + 1).round(1)} 25h#{(12 * wide - 2).round(1)}v#{high - 2}h-#{(12 * wide - 2).round(1)}z", "p-a", :width => 2.5)
+      24 + years.size * high + 6
+    end
+
+    # returns of two things on the same days as dots, with the line that fits them best: xs along the base in orange, ys up in blue
+    def against(xs, ys, xname, yname, limit, *notes)
+      mx, my = xs.sum / xs.size, ys.sum / ys.size
+      slope = xs.zip(ys).sum { |x, y| (x - mx) * (y - my) } / xs.sum { |x| (x - mx)**2 }
+      side = slope.negative? ? -1 : 1
+      ends = [-limit, limit].map { |x| [x, my + slope * (x - mx)] }
+      cut = ends.map { |x, y| v = y.clamp(-limit, limit); [mx + (v - my) / slope, v] }
+      items = [[:line, cut, :n, true], [:dots, xs.zip(ys), :m], [:text, -limit * 0.98 * side, limit * 0.86, yname, :a, side.positive? ? :start : :end], [:text, limit * 0.98 * side, -limit * 0.93, xname, :o, side.positive? ? :end : :start]]
+      half = (limit / 2.0).ceil
+      given(plot(["Returns", "Returns"], [-limit, limit], [-limit, limit], items, :zero => :both, :ticks => [[-half, "-#{half}%"], [0, "0%"], [half, "#{half}%"]]), *notes)
+    end
+
+    # ten months of a stock against the market, with the month in which both fell furthest; a curve through them when it is given
+    def far_month(*notes, curve: nil)
+      items = [[:level, -0.53, :n, "Stock average"], [:at, 0.27, :n, "Market average"]]
+      items << [:line, (0..40).map { |i| v = -3.0 + i * 0.16; [v, curve.(v)] }, :m] if curve
+      items += [[:dots, [[2, 1.5], [-1.5, -3.6], [1, 1], [-0.5, -0.4], [1.5, 1.9], [0.5, 0.8], [3, 2], [1.2, 0.9], [-2, -3.4]], :n], [:gap, -2.5, -6, -0.53, :a, nil], [:line, [[-2.5, -6], [0.27, -6]], :o], [:dot, -2.5, -6, :m, ["Month 6", "6"], :down]]
+      given(plot(["Stock against the market", "Stock against the market"], [-3.4, 3.8], [-7.6, 3.6], items, :ticks => [[-2.5, "-2.5%"], [3, "3%"]], :xname => ["Market return (%)", "Market (%)"]), *notes)
+    end
+
+    # a fund above the line of expected returns, with its alpha and the market risk it took
+    def above_line(risk, *notes, xname:, ticks:)
+      base = risk / 1.2
+      line = ->(v) { 3 + 5 * v / base }
+      items = [[:line, [[0, 3], [base * 1.6, line.(base * 1.6)]], :m], [:line, [[risk, 0], [risk, 9]], :o, true], [:gap, risk, 9.2, 11.8, :a, ["Alpha: 3%", "Alpha: 3%"], :left], [:dot, risk, 9, :m, ["Expected for its risk: 9%", "Expected: 9%"], :downright], [:dot, risk, 12, :m, ["Fund: 12%", "Fund: 12%"], :up]]
+      given(plot(["Return", "Return"], [0, base * 2], [0, 14.5], items, :ticks => ticks, :xname => xname), *notes)
     end
   end
 end
