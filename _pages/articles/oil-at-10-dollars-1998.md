@@ -53,7 +53,7 @@ fall = brent.loc["1998-12", "Crude oil Brent"] / brent.loc["1997-11", "Crude oil
 
 **Brent averaged $19 a barrel in the month of the Jakarta meeting and $9.80 in December 1998, about half as much.**
 
-OPEC tried to stop the fall during 1998. In June its members and several producers outside the group, Mexico, Norway, Russia and Oman among them, agreed to cut their output together. Not every member kept to its share, and the price kept going down.[^cuts] Oil producers outside the cartel felt it as well. Russia, which depended on oil for much of its export income, [stopped paying its debts in August 1998](/articles/russia-1998-default), and in December Exxon and Mobil [agreed to merge](/articles/exxon-mobil-merger-1999) to cut their costs.
+OPEC tried to stop the fall during 1998. In June its members and several producers outside the group, Mexico, Norway, Russia and Oman among them, agreed to cut their output together. Not every member kept to its share, and the price kept going down.[^march] Oil producers outside the cartel felt it as well. Russia, which depended on oil for much of its export income, [stopped paying its debts in August 1998](/articles/russia-1998-default), and in December Exxon and Mobil [agreed to merge](/articles/exxon-mobil-merger-1999) to cut their costs.
 
 ## Copper and Aluminium Fell With It
 
@@ -80,11 +80,11 @@ december_1998 = data.loc["1998-12"]
 
 **By December 1998 oil had lost half of its price from the first half of 1997, copper about two fifths and aluminium about a fifth.**
 
-That the metals fell hard without any Jakarta meeting points to weaker demand from Asia as one of the forces behind the fall. Oil fell further than both, which fits a market that got extra supply on top of that weaker demand. My reading is that the crisis started the fall and OPEC made it deeper. The data shows the timing, not the size of each cause.
+Copper began to slide as soon as the baht was let go, while oil held up until the Jakarta meeting and only fell after it. By the end of 1998 oil had lost more than both metals, which fits a market that got extra supply on top of weaker demand. My reading is that OPEC's decision set off the fall in oil and the crisis in Asia kept it going. The data shows the timing, not the size of each cause.
 
 ## The Economist Expected $5 Oil, and Oil Came Back
 
-In early March 1999 the price had hardly moved from its low, and The Economist ran a cover story called "Drowning in oil". Finding and pumping oil had become so cheap, it argued, that $5 a barrel might be around the corner.[^verleger] That same month the oil ministers of Saudi Arabia, Venezuela, Algeria and Iran met their Mexican counterpart and agreed on a further cut, on top of the one of 1998. On 23 March OPEC confirmed it in Vienna: from 1 April its members would pump about 1.7 million barrels a day less, and Mexico, Norway, Oman and Russia promised a smaller cut of their own.[^cuts] OPEC did not quite reach its target, but its output fell sharply in the first month,[^april] and by then East Asia was recovering:
+In early March 1999 the price had hardly moved from its low, and The Economist ran a cover story called "Drowning in oil". Finding and pumping oil had become so cheap, it argued, that $5 a barrel might be around the corner.[^verleger] That same month the oil ministers of Saudi Arabia, Venezuela, Algeria and Iran met their Mexican counterpart and agreed on a further cut, on top of the one of 1998.[^march] On 23 March OPEC confirmed it in Vienna: from 1 April its members would pump about 1.7 million barrels a day less, and Mexico, Norway, Oman and Russia promised a smaller cut of their own.[^cuts] OPEC did not quite reach its target, but its output fell sharply in the first month,[^april] and by then East Asia was recovering:
 
 {% capture code_cut %}
 ```python
@@ -181,6 +181,7 @@ The difference is in what brought the price back. In 1999 the producers' cut met
 
 [^jakarta]: ["OPEC quota hike triggers oil price drop", Oil & Gas Journal, 8 December 1997](https://www.ogj.com/home/article/17241517/opec-quota-hike-triggers-oil-price-drop){:target="_blank"}
 [^verleger]: [Philip K. Verleger, Jr., "Third Oil Shock: Real or Imaginary? Consequences and Policy Alternatives", Peterson Institute for International Economics, Policy Brief 00-4, April 2000](https://www.piie.com/sites/default/files/publications/pb/pb00-4.pdf){:target="_blank"}
+[^march]: [David Knott, "Crude oil price rises as OPEC pledges cuts", Oil & Gas Journal, 22 March 1999](https://www.ogj.com/home/article/17229908/crude-oil-price-rises-as-opec-pledges-cuts){:target="_blank"}
 [^cuts]: ["Production cuts affirmed at OPEC meeting", Oil & Gas Journal, 29 March 1999](https://www.ogj.com/home/article/17230755/production-cuts-affirmed-at-opec-meeting){:target="_blank"}
 [^april]: [David Knott, "OPEC slashes output but falls short of target", Oil & Gas Journal, 24 May 1999](https://www.ogj.com/home/article/17230357/opec-slashes-output-but-falls-short-of-target){:target="_blank"}
 
@@ -192,7 +193,7 @@ The difference is in what brought the price back. In 1999 the producers' cut met
 
 **What I did to it:** the real prices are the monthly Brent prices corrected with US consumer prices, in dollars of December 2025. For the comparison with copper and aluminium I set each price to 100 at its own average of January to June 1997, before the crisis, and again to 100 in December 1998 for the recovery. For the two falls I counted the months from November 1997 and November 2014 and set those months to 100. Brent averaged $24.20 a barrel in October 1996, $19.00 in November 1997, $9.80 in December 1998 and $25.60 in December 1999, 48% less in the 13 months after the Jakarta meeting and 2.6 times as much in the year after the low. Against the first half of 1997, Brent stood at 50, copper at 60 and aluminium at 78 in December 1998, and against December 1998 Brent stood at 261, copper at 120 and aluminium at 124 in December 1999. In dollars of December 2025 Brent cost $38.10 in November 1997, $28.10 in July 1986, $19.40 in December 1998, $29.40 in April 2020 and $62.70 in December 2025. After November 2014 the real price reached its low of 39 in January 2016 and stood at 76 in November 2017.
 
-**Limits:** monthly averages hide the lows of single trading days, which can lie below the December average of $9.80. No US consumer price index was published for October 2025, so the real price of that month uses the middle of the index of September and November. In the early 1970s most crude was sold at prices posted by the oil companies, so the comparison of 1998 with 1973 is a rough one. How much of the fall of 1998 came from OPEC and how much from the Asian crisis is my reading of the timing, not something the data proves.
+**Limits:** monthly averages hide the lows of single trading days, which can lie below the December average of $9.80. No US consumer price index was published for October 2025, so the real price of that month uses the middle of the index of September and November. In the early 1970s most crude was sold at prices posted by the oil companies, so the comparison of 1998 with 1973 is a rough one. That OPEC's decision set off the fall in oil and the Asian crisis kept it going is my reading of the timing, not something the data proves.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Pink Sheet directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
