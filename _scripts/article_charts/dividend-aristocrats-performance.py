@@ -83,8 +83,12 @@ stale = same & (same.shift(1, fill_value=False) | same.shift(-1, fill_value=Fals
 returns = prices.pct_change(fill_method=None).mask(stale | stale.shift(1, fill_value=False)).mask(lambda r: (r > 3) | (r < -0.95))
 
 index = {}
-for name, file in [("S&P 500", EW / "idx_SP500TR.pkl"), ("RSP", EW / "idx_RSP.pkl"), ("NOBL", CACHE / "etf_NOBL.pkl")]:
+for name, file in [("RSP", EW / "idx_RSP.pkl"), ("NOBL", CACHE / "etf_NOBL.pkl")]:
     index[name] = monthly(pd.read_pickle(file)["Adj Close"]).pct_change(fill_method=None)
+# the S&P 500 total return index at month-ends from December 1996, as the Toolkit gives it
+sp500 = pd.read_pickle(CACHE / "idx_SP500TR_monthly.pkl")["Adj Close"]
+sp500.index = pd.PeriodIndex(sp500.index, freq="M")
+index["S&P 500"] = sp500.astype("float64").pct_change(fill_method=None)
 index = pd.DataFrame(index)
 
 factors = pd.read_pickle(CACHE / "factors.pkl")

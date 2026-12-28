@@ -4,7 +4,7 @@ seo_title: "S&P 500 Dividend Aristocrats Performance Tested Since 1997"
 date: 2036-04-15 15:00:00 +0200
 last_modified_at: 2036-04-15
 permalink: /articles/dividend-aristocrats-performance
-excerpt: "S&P 500 companies that raised their dividend for 25 years in a row earned about what the S&P 500 earned from 1997 to 2025, 9.3% a year against 9.7%, and fell less in most sell-offs. The fund that tracks them trailed the index by four points a year from 2013."
+excerpt: "S&P 500 companies that raised their dividend for 25 years in a row earned about what the S&P 500 earned from 1997 to 2025, 9.3% a year against 9.9%, and fell less in most sell-offs. The fund that tracks them trailed the index by four points a year from 2013."
 description: "The S&P 500 Dividend Aristocrats tested from 1997 to 2025: market-like returns with smaller falls, a fund that trailed the S&P 500 from 2013, and the hindsight trap."
 layout: single
 classes: wide-sidebar article-document
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Companies that raise their dividend every year for a quarter of a century sound like the safest shares there are. Were they also the best investment, or only the calmest?"
 key_points:
-  - "Rebuilt each January from what was known then, the S&P 500 companies with 25 years of dividend raises earned 9.3% a year from 1997 to 2025, against 9.7% for the S&P 500, with less risk."
+  - "Rebuilt each January from what was known then, the S&P 500 companies with 25 years of dividend raises earned 9.3% a year from 1997 to 2025, against 9.9% for the S&P 500, with less risk."
   - "They lost far less in the dot-com bust, the 2008 crisis and 2022, but fell slightly more than the index in the 2020 pandemic sell-off."
   - "The fund that holds them trailed the S&P 500 by about four points a year from 2013 to 2025, and the list as it stood in 2025 looks far better in a backtest than any investor could have done."
 cover:
@@ -115,7 +115,7 @@ def streak(year, years=25):
 aristocrats = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year)].mean(axis=1) for year in range(1997, 2026)])
 ten_year = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year, 10)].mean(axis=1) for year in range(1997, 2026)])
 index = Toolkit(["^SP500TR"], api_key=API_KEY, start_date="1996-12-01", end_date="2025-12-31", benchmark_ticker=None)
-sp500 = index.get_historical_data(period="monthly")["Return"]["^SP500TR"].loc["1997-01":"2025-12"]
+sp500 = index.get_historical_data(period="monthly")["Return"].loc["1997-01":"2025-12"]
 
 groups = pd.DataFrame({"Aristocrats": aristocrats, "Ten-year raisers": ten_year, "S&P 500": sp500})
 value_of_one_dollar = (1 + groups).cumprod()
@@ -127,7 +127,7 @@ companies = pd.Series({year: int(returns.loc[f"{year}-01", streak(year)].notna()
 {% endcapture %}
 {% include ft-chart.html id="dar-long" src="/assets/data/article-charts.json" label="Value of one dollar in the rebuilt Dividend Aristocrats, the ten-year dividend raisers and the S&P 500 from 1997 to 2025, the return per year by period and the number of companies in the group" code=code_long mcp="What were the dividends per share of Coca-Cola, Procter & Gamble, Johnson & Johnson, Emerson Electric and Colgate-Palmolive in every year from 1970 to 2025, and did each of them raise its dividend in every year?" %}
 
-**A dollar in the rebuilt aristocrats in 1997 grew to about $13 by the end of 2025, against about $15 in the S&P 500.** That is 9.3% a year against 9.7%, a difference that could simply be chance. The aristocrats were ahead until 2013 and behind after it, so the timing of the test decides which one looks better. Companies with a record of at least ten years, about 200 of them by 2025, did slightly better than both, at 10.9% a year.
+**A dollar in the rebuilt aristocrats in 1997 grew to about $13 by the end of 2025, against about $16 in the S&P 500.** That is 9.3% a year against 9.9%, a difference that could simply be chance. The aristocrats were ahead until 2013 and behind after it, so the timing of the test decides which one looks better. Companies with a record of at least ten years, about 200 of them by 2025, did better than both, at 10.9% a year.
 
 Earning about the market's return is what finance theory leads you to expect. Merton Miller and Franco Modigliani showed in 1961 that how a company splits its profit between dividends and reinvestment doesn't change what the company is worth, in a world without taxes and costs.[^mm] A record of raises tells you something about the business behind it. By itself it adds nothing to the return.
 
@@ -191,7 +191,7 @@ def streak(year, years=25):
 aristocrats = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year)].mean(axis=1) for year in range(1997, 2026)])
 ten_year = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year, 10)].mean(axis=1) for year in range(1997, 2026)])
 index = Toolkit(["^SP500TR"], api_key=API_KEY, start_date="1996-12-01", end_date="2025-12-31", benchmark_ticker=None)
-sp500 = index.get_historical_data(period="monthly")["Return"]["^SP500TR"].loc["1997-01":"2025-12"]
+sp500 = index.get_historical_data(period="monthly")["Return"].loc["1997-01":"2025-12"]
 
 groups = pd.DataFrame({"Aristocrats": aristocrats, "Ten-year raisers": ten_year, "S&P 500": sp500})
 sell_offs = {"Dot-com bust": ("2000-01", "2002-12"), "Financial crisis": ("2007-11", "2009-02"), "Pandemic": ("2020-01", "2020-03"), "Rate rises": ("2022-01", "2022-12")}
@@ -266,7 +266,7 @@ def streak(year, years=25):
 aristocrats = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year)].mean(axis=1) for year in range(1997, 2026)])
 ten_year = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year, 10)].mean(axis=1) for year in range(1997, 2026)])
 index = Toolkit(["^SP500TR"], api_key=API_KEY, start_date="1996-12-01", end_date="2025-12-31", benchmark_ticker=None)
-sp500 = index.get_historical_data(period="monthly")["Return"]["^SP500TR"].loc["1997-01":"2025-12"]
+sp500 = index.get_historical_data(period="monthly")["Return"].loc["1997-01":"2025-12"]
 
 # the US research factors of Kenneth French and a regression of the aristocrats' return above the T-bill rate on them
 factors = index.performance.get_factor_returns(period="monthly").loc["1997-01":"2025-12"]
@@ -341,7 +341,7 @@ def streak(year, years=25):
 aristocrats = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year)].mean(axis=1) for year in range(1997, 2026)])
 ten_year = pd.concat([returns.loc[f"{year}-01":f"{year}-12", streak(year, 10)].mean(axis=1) for year in range(1997, 2026)])
 index = Toolkit(["^SP500TR"], api_key=API_KEY, start_date="1996-12-01", end_date="2025-12-31", benchmark_ticker=None)
-sp500 = index.get_historical_data(period="monthly")["Return"]["^SP500TR"].loc["1997-01":"2025-12"]
+sp500 = index.get_historical_data(period="monthly")["Return"].loc["1997-01":"2025-12"]
 
 # the list of January 2025 held back to 1997, against the list known in each year
 held_back = returns.loc["1997-01":"2025-12", streak(2025)].mean(axis=1)
@@ -355,7 +355,7 @@ gap_per_year = calendar_years["Aristocrats"] - calendar_years["S&P 500"]
 
 **The 2025 list earned 13.2% a year from 1997, against 9.3% for the aristocrats an investor could have known about.** A dollar grew to about $37 instead of $13. The companies that later cut their dividend, such as Pfizer in the 2009 crisis and 3M in 2024, after it spun off its health care business, are missing from the 2025 list, and companies that grew fast enough to start a long run of raises are in it. A backtest of the current list mostly measures that.
 
-The long-run result also rests on one stretch. Leave out 2000 to 2002 and the aristocrats earned 10.2% a year against 13.0% for the S&P 500. Year by year they beat the index in only 13 of 29 years, and they trailed it by more than ten points in 2020, 2023 and 2024. The small early group adds a third caution. In 2008 the 14 aristocrats of that year lost 30%, but the 90 companies with at least ten years of raises lost 49%, about as much as the index. How much protection a dividend record gave in that crisis depends on a handful of companies.
+The long-run result also rests on one stretch. Leave out 2000 to 2002 and the aristocrats earned 10.2% a year against 13.2% for the S&P 500. Year by year they beat the index in only 12 of 29 years, and they trailed it by more than ten points in 2020, 2023 and 2024. The small early group adds a third caution. In 2008 the 14 aristocrats of that year lost 30%, but the 90 companies with at least ten years of raises lost 49%, about as much as the index. How much protection a dividend record gave in that crisis depends on a handful of companies.
 
 ## What This Means for an Income Portfolio
 
