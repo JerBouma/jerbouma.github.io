@@ -6,7 +6,7 @@
    "subtitle": "value of $1, value-weighted, July 1963 to December 2025, log scale",
    "source": "Kenneth French Data Library, 25 US portfolios formed on book-to-market and operating profitability, and the US market return, data to 31 December 2025",
    "note": [
-    "Every June Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ into fifths on book-to-market and, independently, into fifths on operating profitability: revenue minus cost of goods sold, selling, general and administrative expenses and interest, over book equity. The cheap and profitable group is the fifth with the highest book-to-market that is also in the fifth with the highest profitability, weighted by market value, with breakpoints from NYSE shares. Returns include dividends and are before costs.",
+    "Every June Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ into fifths on book-to-market and, independently, into fifths on operating profitability: revenue minus cost of goods sold, selling, general and administrative expenses and interest, over book equity, with breakpoints from NYSE shares. The cheap and profitable group is the simple average of the four portfolios in the two cheapest and the two most profitable fifths, each weighted by market value: about 200 companies in a typical December. Returns include dividends and are before costs.",
     "This is the nearest long-run match to the Magic Formula in French's library. It measures cheapness against book value and profitability against equity, where Greenblatt uses operating income against enterprise value and against working capital plus fixed assets, and it keeps banks and utilities in."
    ],
    "tabs": [
@@ -83,69 +83,69 @@
       {
        "name": "Cheap and profitable",
        "data": [
-        1.09,
-        1.35,
-        1.55,
-        1.31,
-        1.57,
-        2.21,
-        1.15,
-        0.88,
-        0.84,
-        0.58,
-        0.33,
-        0.26,
-        0.41,
-        0.74,
-        0.83,
-        1.16,
-        1.31,
-        1.85,
-        2.14,
-        2.56,
-        3.7,
-        4.99,
+        1.14,
+        1.43,
+        1.84,
+        1.52,
+        2.27,
+        3.12,
+        2.13,
+        2.27,
+        2.72,
+        2.84,
+        1.89,
+        1.48,
+        2.23,
+        3.73,
+        4.3,
+        5.19,
         6.41,
-        8.59,
-        9.1,
-        13.07,
-        13.14,
-        8.32,
-        10.97,
-        18.41,
-        25.16,
-        25.17,
-        42.69,
-        50.06,
-        68.73,
-        91.0,
-        90.53,
-        116.57,
-        150.34,
-        171.95,
-        270.21,
-        344.77,
-        268.44,
-        393.98,
-        446.07,
-        398.2,
-        969.35,
-        1300.07,
-        1106.18,
-        1413.25,
-        1948.17,
-        1539.25,
-        669.2,
-        1005.08,
-        1045.42,
-        980.11,
-        1368.11,
-        1068.49,
-        1419.03,
-        1092.71,
-        1085.67,
-        1212.89,
-        1326.02
+        7.64,
+        9.01,
+        10.92,
+        15.18,
+        19.07,
+        24.74,
+        30.88,
+        33.1,
+        42.68,
+        49.36,
+        36.21,
+        53.11,
+        75.39,
+        92.71,
+        92.16,
+        142.32,
+        182.62,
+        273.19,
+        326.46,
+        322.75,
+        385.77,
+        424.92,
+        408.27,
+        609.05,
+        755.99,
+        814.66,
+        1021.46,
+        1117.22,
+        745.94,
+        1273.7,
+        1456.92,
+        1314.25,
+        1686.65,
+        2353.64,
+        2471.76,
+        1627.37,
+        1946.92,
+        2075.36,
+        1784.87,
+        2266.69,
+        2283.83,
+        3258.35,
+        2903.72,
+        3317.62,
+        4076.48,
+        4994.57
        ]
       },
       {
@@ -226,10 +226,6 @@
       {
        "x": "2005",
        "label": "Book published"
-      },
-      {
-       "x": "2013",
-       "label": "2013"
       }
      ],
      "label": "Value of $1",
@@ -298,59 +294,59 @@
       {
        "name": "Gap per year over the past ten years",
        "data": [
-        -0.1681,
-        -0.1592,
-        -0.1528,
-        -0.1175,
-        -0.0935,
-        -0.0884,
-        -0.0474,
-        -0.014,
-        0.0271,
-        0.0854,
-        0.1502,
-        0.1802,
-        0.1598,
-        0.1305,
-        0.1168,
-        0.1098,
-        0.0909,
-        0.0339,
-        0.0106,
-        0.0629,
-        0.0676,
-        0.0364,
-        0.0659,
-        0.0453,
+        -0.0054,
+        -0.0044,
+        -0.0078,
+        0.0322,
+        0.0341,
+        0.0256,
+        0.0559,
+        0.0377,
+        0.0556,
+        0.0687,
+        0.1104,
+        0.1282,
+        0.1138,
+        0.0872,
+        0.0726,
+        0.0709,
+        0.0577,
+        0.0398,
+        0.0274,
+        0.0582,
+        0.0546,
+        0.0313,
+        0.0483,
         0.047,
-        0.0309,
-        0.033,
-        0.1293,
-        0.1744,
-        0.1621,
-        0.1612,
-        0.1797,
-        0.1105,
-        0.1431,
-        0.1429,
-        0.1655,
-        0.2714,
-        0.2479,
-        0.1832,
-        0.1557,
-        0.1368,
-        0.08,
-        0.0204,
-        0.0246,
-        -0.0004,
-        -0.0401,
-        -0.101,
-        -0.1617,
-        -0.1413,
-        -0.1492,
-        -0.1734,
-        -0.1528,
-        -0.0767
+        0.0578,
+        0.0423,
+        0.0266,
+        0.0942,
+        0.1064,
+        0.0958,
+        0.1003,
+        0.1147,
+        0.0993,
+        0.1019,
+        0.0884,
+        0.0926,
+        0.151,
+        0.1172,
+        0.0819,
+        0.0736,
+        0.0632,
+        0.0444,
+        -0.0036,
+        -0.0069,
+        -0.0254,
+        -0.0432,
+        -0.0767,
+        -0.0963,
+        -0.0715,
+        -0.068,
+        -0.0817,
+        -0.078,
+        -0.0288
        ]
       }
      ],
@@ -363,10 +359,6 @@
       {
        "x": "2005",
        "label": "Book published"
-      },
-      {
-       "x": "2013",
-       "label": "2013"
       }
      ],
      "label": "Ten-year gap",
@@ -378,41 +370,35 @@
    "type": "bar",
    "title": "Cheap and profitable US shares minus the market",
    "x": [
-    "1963\nto 1972",
-    "1973\nto 1987",
+    "1963\nto 1987",
     "1988\nto 2004",
-    "2005\nto 2012",
-    "2013\nto 2025"
+    "2005\nto 2025"
    ],
    "format": "percent",
    "series": [
     {
      "name": "By market value",
      "data": [
-      -0.1497,
-      0.1026,
-      0.1147,
-      0.1455,
-      -0.1525
+      0.0565,
+      0.0784,
+      -0.0143
      ]
     },
     {
      "name": "Equally weighted",
      "data": [
-      -0.0777,
-      0.0858,
-      0.0424,
-      0.0714,
-      -0.0966
+      0.0758,
+      0.0552,
+      -0.0093
      ]
     }
    ],
    "cards": false,
-   "subtitle": "return per year, five stretches from July 1963 to December 2025",
+   "subtitle": "return per year, before, during and after the book's test, July 1963 to December 2025",
    "source": "Kenneth French Data Library, 25 US portfolios formed on book-to-market and operating profitability, and the US market return, data to 31 December 2025",
    "note": [
-    "By market value: the cheap and profitable group, value-weighted, minus the US market. Equally weighted: the group with every company weighted the same, minus the average of French's 25 equally weighted portfolios, so that small companies carry both sides.",
-    "Greenblatt's test in The Little Book That Beats the Market runs from 1988 to 2004, and the book came out in November 2005. Month by month, the gaps by market value have t-values of -1.6, 2.2, 2.6, 2.0, -1.2 in the five stretches, 2.0 from 1963 to 2004 and 0.1 from 2005 to 2025."
+    "By market value: the cheap and profitable group, value-weighted, minus the US market. Equally weighted: the same four portfolios with every company weighted the same, minus the average of French's 25 equally weighted portfolios, so that small companies carry both sides.",
+    "Greenblatt's test in The Little Book That Beats the Market runs from 1988 to 2004, and the book came out in November 2005. Month by month, the gaps by market value have t-values of 2.6, 2.6, 0.1, and equally weighted 5.6, 2.9, 0.4."
    ]
   },
   "mgf-sp500": {
@@ -421,8 +407,8 @@
    "subtitle": "equally weighted, members without financials, utilities and real estate, May 1991 to December 2025",
    "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
-    "Every 1 May the members of the S&P 500 at the end of April, without financial companies, utilities and real estate, are ranked on the earnings yield and on the return on capital of their last fiscal year, and the two ranks are added. The best fifth and the 30 best are held for twelve months, every company with the same weight. The average member is the equally weighted return of every member that was ranked or could have been. Returns include dividends and are before costs.",
-    "Members that later left the index are included where their statements reach back. They don't for every member: the first ranking, of May 1991, has about 130 companies, the one of May 2005 about 210 and the one of May 2025 about 330. The early companies are mostly those that survived, which is why the average member earned far more in the first period than the S&P 500 did."
+    "Every 1 May the members of the S&P 500 at the end of April, without financial companies, utilities and real estate, are ranked on the earnings yield and on the return on capital of their last fiscal year, and the two ranks are added. The best fifth and the 30 best are held for twelve months, every company with the same weight. The average member is the equally weighted return of every member left after the exclusions that had a price at the end of April, ranked or not. Returns include dividends and are before costs.",
+    "Members that later left the index are included where their price history reaches back. It doesn't for every member: at the end of April 1991 there are prices for 171 of the 490 members, in 2005 for 315 of 498 and in 2025 for all of them, which leaves about 140, 220 and 370 companies after the exclusions. The early companies with a price history are mostly those that survived, which is why the average member earned far more in the first period than the S&P 500 did."
    ],
    "tabs": [
     {
@@ -517,37 +503,37 @@
         1.41,
         1.53,
         1.77,
-        2.39,
-        2.89,
-        4.04,
-        4.48,
-        4.5,
-        5.15,
-        5.59,
-        4.82,
-        6.79,
-        7.57,
-        9.6,
-        10.91,
-        10.62,
-        7.58,
-        11.64,
-        14.32,
-        14.5,
-        17.36,
-        21.77,
-        24.87,
-        24.66,
-        28.69,
-        31.9,
-        35.36,
-        32.36,
-        52.21,
-        52.77,
-        54.9,
-        62.39,
-        63.75,
-        74.4
+        2.38,
+        2.88,
+        4.03,
+        4.47,
+        4.49,
+        5.13,
+        5.58,
+        4.81,
+        6.76,
+        7.55,
+        9.57,
+        10.87,
+        10.58,
+        7.56,
+        11.6,
+        14.28,
+        14.45,
+        17.32,
+        21.72,
+        24.81,
+        24.6,
+        28.62,
+        31.82,
+        35.28,
+        32.28,
+        52.09,
+        52.64,
+        54.77,
+        62.24,
+        63.6,
+        74.22
        ]
       }
      ],
@@ -555,7 +541,7 @@
      "markers": [
       {
        "x": "2005-04",
-       "label": "Book published"
+       "label": "Book's test ends"
       }
      ],
      "label": "Value of $1",
@@ -587,8 +573,8 @@
       {
        "name": "Average member",
        "data": [
-        0.1556,
-        0.1169
+        0.1553,
+        0.117
        ]
       }
      ],
@@ -610,22 +596,22 @@
     {
      "name": "Both ranks",
      "data": [
-      0.0028,
-      0.0044
+      0.0034,
+      0.0041
      ]
     },
     {
      "name": "Earnings yield",
      "data": [
-      0.018,
-      -0.0206
+      0.02,
+      -0.0209
      ]
     },
     {
      "name": "Return on capital",
      "data": [
-      0.0039,
-      0.0037
+      0.0058,
+      0.0034
      ]
     }
    ],
@@ -643,7 +629,7 @@
    "subtitle": "return of the 30 best minus the average member, equally weighted, each year from May to April",
    "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
-    "Each bar is the return of the 30 best companies on the Magic Formula over the twelve months from 1 May minus that of the average ranked member, equally weighted; the year is the one in which the twelve months begin (2025 runs to December 2025).",
+    "Each bar is the return of the 30 best companies on the Magic Formula over the twelve months from 1 May minus that of the average member, every member left after the exclusions that had a price at the end of April, ranked or not, equally weighted. The year is the one in which the twelve months begin; 2025 is the eight months from May to December 2025.",
     "The checks rerun May 2005 to December 2025: with 0.5% of costs for every sale and purchase, on the companies replaced each May; with companies that have operating profits but no or negative capital ranked first on return on capital instead of left out; and with earnings yields above 50%, which point to errors in the statements, left out."
    ],
    "tabs": [
@@ -692,7 +678,7 @@
       {
        "name": "30 best minus the average member",
        "data": [
-        -0.0665,
+        -0.063,
         -0.0104,
         -0.0269,
         0.012,
@@ -704,8 +690,8 @@
         0.0737,
         0.1039,
         0.0082,
-        -0.0513,
-        0.0194,
+        -0.0487,
+        0.0179,
         -0.0692,
         0.0426,
         0.115,
@@ -713,7 +699,7 @@
         0.0106,
         -0.0734,
         0.0339,
-        -0.017,
+        -0.0181,
         0.0451,
         0.005,
         -0.0543,
@@ -726,7 +712,7 @@
         -0.0088,
         -0.0123,
         0.0956,
-        -0.0857
+        -0.0535
        ]
       }
      ],
@@ -748,9 +734,9 @@
        "name": "30 best minus the average member",
        "data": [
         -0.0038,
-        -0.009,
-        0.0042,
-        -0.0011
+        -0.0091,
+        0.0041,
+        -0.0012
        ]
       }
      ],

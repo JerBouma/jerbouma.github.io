@@ -46,7 +46,7 @@ END = "data to 31 December 2025"
 LIBRARY = "Kenneth French Data Library, 25 US portfolios formed on book-to-market and operating profitability, and the US market return"
 SP500 = f"S&P 500 members, financial statements and daily prices via FinancialModelingPrep; {END}"
 EXCLUDED = {"Financial Services", "Utilities", "Real Estate"}
-CORNER = "HiBM HiOP"
+GROUP = ["BM4 OP4", "BM4 OP5", "BM5 OP4", "HiBM HiOP"]  # the two cheapest fifths that are also in the two most profitable fifths
 
 
 def values(series, digits: int = 4) -> list:
@@ -114,9 +114,11 @@ def french_charts(out: dict, facts: dict) -> None:
     equal = french_table(file, "Average Equal Weighted Returns -- Monthly") / 100
     firms = french_table(file, "Number of Firms in Portfolios")
     market = french_market().loc[value.index[0] :]
+    group = value[GROUP].mean(axis=1)
+    group_equal, average_equal = equal[GROUP].mean(axis=1), equal.mean(axis=1)
 
-    # 1. the value of $1 in the cheap and profitable corner and in the market, and the gap over ten years
-    frame = pd.DataFrame({"Cheap and profitable": value[CORNER], "US market": market})
+    # 1. the value of $1 in the cheap and profitable group and in the market, and the gap over ten years
+    frame = pd.DataFrame({"Cheap and profitable": group, "US market": market})
     wealth = (1 + frame).cumprod()
     first = pd.DataFrame(1.0, index=[wealth.index[0] - 1], columns=wealth.columns)
     wealth = pd.concat([first, wealth])
@@ -128,13 +130,15 @@ def french_charts(out: dict, facts: dict) -> None:
         part = frame.loc[f"{year - 9}-01":f"{year}-12"]
         ten[str(year)] = per_year(part["Cheap and profitable"]) - per_year(part["US market"])
     ten = pd.DataFrame({"Gap per year over the past ten years": pd.Series(ten)})
-    markers = [{"x": "1988", "label": "Book's test begins"}, {"x": "2005", "label": "Book published"}, {"x": "2013", "label": "2013"}]
+    markers = [{"x": "1988", "label": "Book's test begins"}, {"x": "2005", "label": "Book published"}]
+    december = firms[firms.index.month == 12]
+    counts = december[GROUP].sum(axis=1)
     note = [
         "Every June Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ into fifths on book-to-market and, "
         "independently, into fifths on operating profitability: revenue minus cost of goods sold, selling, general and "
-        "administrative expenses and interest, over book equity. The cheap and profitable group is the fifth with the "
-        "highest book-to-market that is also in the fifth with the highest profitability, weighted by market value, with "
-        "breakpoints from NYSE shares. Returns include dividends and are before costs.",
+        "administrative expenses and interest, over book equity, with breakpoints from NYSE shares. The cheap and "
+        "profitable group is the simple average of the four portfolios in the two cheapest and the two most profitable "
+        f"fifths, each weighted by market value: about {int(round(counts.median(), -1))} companies in a typical December. Returns include dividends and are before costs.",
         "This is the nearest long-run match to the Magic Formula in French's library. It measures cheapness against book "
         "value and profitability against equity, where Greenblatt uses operating income against enterprise value and "
         "against working capital plus fixed assets, and it keeps banks and utilities in.",
@@ -152,45 +156,36 @@ def french_charts(out: dict, facts: dict) -> None:
              "subtitle": "return per year of the cheap and profitable group minus the US market, ten calendar years to each December, 1973 to 2025"},
         ],
     }
-    facts["value of $1 corner / market"] = [round(float(kept.iloc[-1, 0])), round(float(kept.iloc[-1, 1]))]
-    periods = {"1963 to 1987": ("1963-07", "1987-12"), "1988 to 2004": ("1988-01", "2004-12"), "2005 to 2025": ("2005-01", "2025-12"),
-               "1963 to 2025": ("1963-07", "2025-12")}
-    for label, (a, b) in periods.items():
-        facts[f"corner / market {label}"] = [round(per_year(value.loc[a:b, CORNER]) * 100, 1), round(per_year(market.loc[a:b]) * 100, 1),
-                                             round(t_value((value[CORNER] - market).loc[a:b]), 1)]
-        facts[f"equal corner / average of 25 {label}"] = [round(per_year(equal.loc[a:b, CORNER]) * 100, 1),
-                                                          round(per_year(equal.loc[a:b].mean(axis=1)) * 100, 1),
-                                                          round(t_value((equal[CORNER] - equal.loc[:, :].mean(axis=1)).loc[a:b]), 1)]
-    facts["ten-year gap max / min"] = [ten.idxmax().iloc[0], round(float(ten.max().iloc[0]) * 100, 1), ten.idxmin().iloc[0], round(float(ten.min().iloc[0]) * 100, 1)]
-    facts["ten-year gap 2004 / 2025"] = [round(float(ten.loc["2004"].iloc[0]) * 100, 1), round(float(ten.loc["2025"].iloc[0]) * 100, 1)]
-    december = firms[firms.index.month == 12]
-    facts["corner firms Dec 1963/1990/2004/2025"] = [int(december.loc[f"{y}-12", CORNER]) for y in (1963, 1990, 2004, 2025)]
-    facts["all firms Dec 2025"] = int(december.iloc[-1].sum())
+    facts["value of $1 group / market"] = [round(float(kept.iloc[-1, 0])), round(float(kept.iloc[-1, 1]))]
+    facts["group firms median / Dec 2025 / all Dec 2025"] = [int(counts.median()), int(counts.iloc[-1]), int(december.iloc[-1].sum())]
+    t = ten.iloc[:, 0]
+    facts["ten-year gap above zero"] = [str(k) for k in t.index if t[k] > 0][:1] + [str(k) for k in t.index if t[k] > 0][-1:]
+    facts["ten-year gap below zero from"] = [str(k) for k in t.index if t[k] < 0]
 
-    # 2. the gap per stretch of years, weighted by market value and equally
-    stretches = {"1963 to 1972": ("1963-07", "1972-12"), "1973 to 1987": ("1973-01", "1987-12"), "1988 to 2004": ("1988-01", "2004-12"),
-                 "2005 to 2012": ("2005-01", "2012-12"), "2013 to 2025": ("2013-01", "2025-12")}
+    # 2. before, during and after the book's test, weighted by market value and equally
+    periods = {"1963 to 1987": ("1963-07", "1987-12"), "1988 to 2004": ("1988-01", "2004-12"), "2005 to 2025": ("2005-01", "2025-12")}
+    for label, (a, b) in {**periods, "1963 to 2004": ("1963-07", "2004-12"), "1963 to 2025": ("1963-07", "2025-12")}.items():
+        facts[f"group / market {label}"] = [round(per_year(group.loc[a:b]) * 100, 1), round(per_year(market.loc[a:b]) * 100, 1),
+                                            round(t_value((group - market).loc[a:b]), 1)]
+        facts[f"equal group gap {label}"] = [round((per_year(group_equal.loc[a:b]) - per_year(average_equal.loc[a:b])) * 100, 1),
+                                             round(t_value((group_equal - average_equal).loc[a:b]), 1)]
     gaps = pd.DataFrame({
-        "By market value": [per_year(value.loc[a:b, CORNER]) - per_year(market.loc[a:b]) for a, b in stretches.values()],
-        "Equally weighted": [per_year(equal.loc[a:b, CORNER]) - per_year(equal.loc[a:b].mean(axis=1)) for a, b in stretches.values()],
-    }, index=list(stretches))
-    for label, (a, b) in {**stretches, "1963 to 2004": ("1963-07", "2004-12")}.items():
-        facts[f"stretch {label}"] = [round(per_year(value.loc[a:b, CORNER]) * 100, 1), round(per_year(market.loc[a:b]) * 100, 1),
-                                     round(t_value((value[CORNER] - market).loc[a:b]), 1)]
+        "By market value": [per_year(group.loc[a:b]) - per_year(market.loc[a:b]) for a, b in periods.values()],
+        "Equally weighted": [per_year(group_equal.loc[a:b]) - per_year(average_equal.loc[a:b]) for a, b in periods.values()],
+    }, index=list(periods))
     out["mgf-periods"] = {
         **chart("bar", "Cheap and profitable US shares minus the market", gaps.rename(index=lambda k: k.replace(" to ", "\nto "))),
         "cards": False,
-        "subtitle": "return per year, five stretches from July 1963 to December 2025",
+        "subtitle": "return per year, before, during and after the book's test, July 1963 to December 2025",
         "source": f"{LIBRARY}, {END}",
         "note": [
             "By market value: the cheap and profitable group, value-weighted, minus the US market. Equally weighted: the "
-            "group with every company weighted the same, minus the average of French's 25 equally weighted portfolios, "
-            "so that small companies carry both sides.",
+            "same four portfolios with every company weighted the same, minus the average of French's 25 equally weighted "
+            "portfolios, so that small companies carry both sides.",
             "Greenblatt's test in The Little Book That Beats the Market runs from 1988 to 2004, and the book came out in "
             "November 2005. Month by month, the gaps by market value have t-values of "
-            + ", ".join(f"{facts[f'stretch {k}'][2]}" for k in stretches)
-            + f" in the five stretches, {facts['stretch 1963 to 2004'][2]} from 1963 to 2004 and "
-            f"{facts['corner / market 2005 to 2025'][2]} from 2005 to 2025.",
+            + ", ".join(f"{facts[f'group / market {k}'][2]}" for k in periods)
+            + f", and equally weighted " + ", ".join(f"{facts[f'equal group gap {k}'][1]}" for k in periods) + ".",
         ],
     }
     facts["period gaps"] = (gaps * 100).round(1).to_dict()
@@ -223,7 +218,7 @@ def sp500_data():
     # a price that stays exactly the same from one month-end to the next, two or more times in a row, is a gap in the data
     same = month_end.diff() == 0
     stale = same & (same.shift(1, fill_value=False) | same.shift(-1, fill_value=False))
-    returns = month_end.pct_change(fill_method=None).mask(stale)
+    returns = month_end.pct_change(fill_method=None).mask(stale | stale.shift(1, fill_value=False))
     returns = returns.mask((returns > 3) | (returns < -0.95))
     returns.index = returns.index.to_period("M")
     close = price.resample("ME").last().mask(stale)
@@ -264,20 +259,22 @@ def scores(data, year, capital="drop", cap_yield=None):
         frame.loc[frame["roc"].isna() & frame["ey"].notna() & data["ebit"].reindex(eligible)[year].gt(0), "roc"] = np.inf
     frame = frame.dropna()
     frame["rank"] = (frame["ey"].rank(ascending=False) + frame["roc"].rank(ascending=False)).rank(method="first")
-    return frame, eligible, names, start
+    coverage = {"members": len(names), "priced": len(priced), "with sector": sum(pd.notna(sector.get(t)) for t in priced),
+                "financials, utilities, real estate": sum(sector.get(t) in EXCLUDED for t in priced), "eligible": len(eligible), "scored": len(frame)}
+    return frame, eligible, names, start, coverage
 
 
 def backtest(data, signal="rank", top=None, cost=0.0, **options):
     rows, info, previous = {}, {}, set()
     for year in range(1990, 2025):
-        frame, eligible, names, start = scores(data, year, **options)
+        frame, eligible, names, start, coverage = scores(data, year, **options)
         score = -frame["rank"] if signal == "rank" else frame[signal]
         fifth = pd.qcut(score.rank(method="first"), 5, labels=False)
         best = list(score.sort_values(ascending=False).index[:top]) if top else list(fifth[fifth == 4].index)
         worst = list(fifth[fifth == 0].index)
         turnover = len(set(best) - previous) / len(best)
         previous = set(best)
-        info[year + 1] = {"members": len(names), "eligible": len(eligible), "scored": len(frame), "turnover": turnover}
+        info[year + 1] = {**coverage, "turnover": turnover}
         months = [m for m in pd.period_range(start, start + 11, freq="M") if m in data["returns"].index and m <= pd.Period("2025-12", "M")]
         for i, month in enumerate(months):
             r = data["returns"].loc[month]
@@ -321,15 +318,16 @@ def sp500_charts(out: dict, facts: dict) -> None:
             "Every 1 May the members of the S&P 500 at the end of April, without financial companies, utilities and real "
             "estate, are ranked on the earnings yield and on the return on capital of their last fiscal year, and the two "
             "ranks are added. The best fifth and the 30 best are held for twelve months, every company with the same "
-            "weight. The average member is the equally weighted return of every member that was ranked or could have "
-            "been. Returns include dividends and are before costs.",
-            "Members that later left the index are included where their statements reach back. They don't for every "
-            "member: the first ranking, of May 1991, has about 130 companies, the one of May 2005 about 210 and the one "
-            "of May 2025 about 330. The early companies are mostly those that survived, which is why the average member "
-            "earned far more in the first period than the S&P 500 did.",
+            "weight. The average member is the equally weighted return of every member left after the exclusions that had "
+            "a price at the end of April, ranked or not. Returns include dividends and are before costs.",
+            "Members that later left the index are included where their price history reaches back. It doesn't for every "
+            "member: at the end of April 1991 there are prices for 171 of the 490 members, in 2005 for 315 of 498 and in 2025 "
+            "for all of them, which leaves about 140, 220 and 370 companies after the exclusions. The early companies with a "
+            "price history are mostly those that survived, which is why the average member earned far more in the first "
+            "period than the S&P 500 did.",
         ],
         "tabs": [
-            {**chart("line", "Value of $1", kept, fmt="usd", digits=2, log=True, markers=[{"x": "2005-04", "label": "Book published"}]),
+            {**chart("line", "Value of $1", kept, fmt="usd", digits=2, log=True, markers=[{"x": "2005-04", "label": "Book's test ends"}]),
              "label": "Value of $1", "subtitle": "value of $1 invested on 1 May 1991, equally weighted, at the end of every April, log scale"},
             {**chart("bar", "Return per year", per_period.rename(index=SHORT)), "cards": False, "label": "Per year",
              "subtitle": "return per year, equally weighted, May 1991 to April 2005 and May 2005 to December 2025"},
@@ -342,7 +340,7 @@ def sp500_charts(out: dict, facts: dict) -> None:
         facts[f"t 30-average {name}"] = round(t_value((thirty.Best - thirty.Average).loc[a:b]), 1)
         facts[f"best/30/worst/average/scored {name}"] = [round(per_year(fifths.loc[a:b, c]) * 100, 1) for c in ["Best"]] + \
             [round(per_year(thirty.loc[a:b, "Best"]) * 100, 1)] + [round(per_year(fifths.loc[a:b, c]) * 100, 1) for c in ["Worst", "Average", "Scored"]]
-    facts["counts"] = {str(y): [int(info.loc[y, "members"]), int(info.loc[y, "eligible"]), int(info.loc[y, "scored"])] for y in (1991, 2005, 2025)}
+    facts["coverage"] = {str(y): {k: int(info.loc[y, k]) for k in ["members", "priced", "with sector", "financials, utilities, real estate", "eligible", "scored"]} for y in (1991, 2005, 2025)}
     facts["turnover 30 best (mean)"] = round(float(backtest(data, top=30)[1]["turnover"].iloc[1:].mean()) * 100)
 
     # 4. which half did the work: best minus worst fifth on the combined rank and on each measure alone
@@ -373,7 +371,8 @@ def sp500_charts(out: dict, facts: dict) -> None:
     yearly = {}
     for year in range(1991, 2026):
         a, b = pd.Period(f"{year}-05", "M"), min(pd.Period(f"{year + 1}-04", "M"), pd.Period("2025-12", "M"))
-        yearly[str(year)] = per_year(thirty.loc[a:b, "Best"]) - per_year(thirty.loc[a:b, "Average"])
+        total = lambda r: float((1 + r.dropna()).prod() - 1)
+        yearly[str(year)] = total(thirty.loc[a:b, "Best"]) - total(thirty.loc[a:b, "Average"])
     yearly = pd.DataFrame({"30 best minus the average member": pd.Series(yearly)})
     checks = {
         "As tested": thirty,
@@ -389,8 +388,9 @@ def sp500_charts(out: dict, facts: dict) -> None:
         "source": SP500,
         "note": [
             "Each bar is the return of the 30 best companies on the Magic Formula over the twelve months from 1 May minus "
-            "that of the average ranked member, equally weighted; the year is the one in which the twelve months begin "
-            "(2025 runs to December 2025).",
+            "that of the average member, every member left after the exclusions that had a price at the end of April, "
+            "ranked or not, equally weighted. The year is the one in which the twelve months begin; 2025 is the eight "
+            "months from May to December 2025.",
             "The checks rerun May 2005 to December 2025: with 0.5% of costs for every sale and purchase, on the companies "
             "replaced each May; with companies that have operating profits but no or negative capital ranked first on "
             "return on capital instead of left out; and with earnings yields above 50%, which point to errors in the "
