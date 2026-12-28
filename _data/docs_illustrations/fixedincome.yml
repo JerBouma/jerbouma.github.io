@@ -452,6 +452,8 @@ fx-forward-rates:
 government-bond-yield-curve:
   chart: 'The German curve on the last day shown rises from 3.02% at one year to 4.03% at thirty years:'
 hqm-corporate-bond-spread:
+  reword:
+    "The formula for the HQM spread is as follows": "Where the maturities T are 2, 5, 10 and 30 years, and both yields are monthly averages."
   lead: >-
     Take a high quality corporate par yield of 4.9% at ten years, against a Treasury constant maturity
     yield of 4.4% at the same maturity. The HQM spread is the difference:
@@ -770,6 +772,8 @@ short-rate-model:
     r: v
     "\\sigma": g
 short-rate-simulation:
+  reword:
+    "Where f is the instantaneous": "Here f is the instantaneous forward rate."
   chart: >-
     The median simulated short rate rises from 4.25% at the start to 5.02% after five years, with the
     fifth and ninety-fifth percentiles at 3.22% and 6.88% at that point:
@@ -1019,6 +1023,8 @@ yield-curve-spread:
     Long-Term Yield: a
     Short-Term Yield: o
 yield-to-maturity:
+  reword:
+    "The formula for the yield to maturity is as follows": "Where the yield to maturity is the YTM that solves this equation for the price in the market."
   lead: >-
     Take a three-year bond that pays 2 every half year and repays 100, and costs 98.61 in the market.
     The yield to maturity is the rate at which its payments are worth exactly that price, here 4.5%:
@@ -1050,6 +1056,8 @@ yield-to-worst:
     Yield to Maturity: a
     Yield to Call: o
 z-spread:
+  reword:
+    "The formula for the Z-spread is as follows": "Where the Z-Spread is the one number that makes the equation match the price; it is found step by step with the secant method."
   lead: >-
     Take a bond with two payments left, 3 after half a year and 103 after a year. The government zero
     rates for those dates are 3.0% and 3.4%. With 1 point added to both, the payments are worth the market

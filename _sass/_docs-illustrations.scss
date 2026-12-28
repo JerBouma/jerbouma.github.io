@@ -115,23 +115,18 @@
 }
 .page__content .docs-ill-chart { margin: 1.4em 0 0; }
 
-.page__content details.docs-fold {
-  margin: 1.6em 0 0;
-  border-top: 1px solid var(--card-border);
-  border-bottom: 1px solid var(--card-border);
-  + details.docs-fold { margin-top: 0; border-top: 0; }
-
-  > summary {
-    padding: 12px 0;
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    &:hover { color: var(--accent-color); }
-  }
+// Parameters and Notes, laid over the chart by their buttons
+.page__content ul.docs-ill-params {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  li { margin: 0 0 12px !important; padding: 0; color: var(--text-muted); font-size: 0.84rem !important; line-height: 1.5; }
+  li::marker { content: none; }
+  li:last-child { margin-bottom: 0 !important; }
 }
+.docs-ill-params__text { display: block; margin-top: 2px; color: var(--text-secondary); }
+.page__content .docs-ill-notes > :is(p:not(.ft-chart-panel__label), ul, ol) { margin: 0 0 10px !important; color: var(--text-secondary); font-size: 0.88rem !important; line-height: 1.55; }
+
 .page__content p.docs-ill-source { margin: 0.8em 0 0; color: var(--text-muted); font-size: 0.85em; }
 
 // "Built up from N steps" under the formula: one quiet line until it is opened

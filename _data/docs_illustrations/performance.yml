@@ -17,6 +17,8 @@ sharpe-ratio:
     while Bitcoin earned slightly less than the risk free rate:
   formula: 0
 beta:
+  drop:
+    - "The Ordinary Least Squares Beta (OLS Beta) is the textbook"
   lead: >-
     Take ten days of a stock and the market. On days when the market rises by 2%, the stock tends to rise
     by about 2.5%, and it falls further as well. The slope of the line through the days is the Beta. It
@@ -769,6 +771,8 @@ appraisal-ratio:
     Jensen Alpha: a
     CAPM Residual: o
 modified-jensen-alpha:
+  cut:
+    - "Where the Appraisal Ratio divides by the risk the market does not explain, the Modified Jensen Alpha divides by the exposure to the market itself, so it compares the Alpha of managers who take different amounts of market risk."
   lead: >-
     Take two funds. Fund A earns 2.4% more than the market model predicts and Fund B 1.5%. But Fund A
     takes more than twice the market risk. Per unit of beta it earns 2%, against 3% for Fund B. For Fund
@@ -1502,6 +1506,8 @@ capture-ratios:
     "\\text{Average Return}_{\\text{Up}}": o
     "\\text{Average Benchmark Return}_{\\text{Up}}": a
 outperformance-probability:
+  cut:
+    - "Compare windows of different lengths, as an asset can lag over a month and still come out ahead over three years."
   lead: >-
     Take ten rolling windows of a year, and the return of an asset minus that of its benchmark in each
     of them. The asset does better in six:

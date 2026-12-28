@@ -360,6 +360,9 @@
   overflow: auto;
   animation: ft-panel-in 0.18s ease;
   &[hidden] { display: none; }
+  // opened from its address (#parameters): the chart's title stays in view under the site's header
+  scroll-margin-top: 150px;
+  &:target { outline: none; }
 
   // centred over the chart, scrolling inside when it is taller than the chart
   > * { width: 100%; margin: auto !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }

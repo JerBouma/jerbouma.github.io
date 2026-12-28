@@ -619,6 +619,16 @@ module DocsMetricPages
     HTML
   end
 
+  # The parameters as a list, for the panel over the chart: a table is too wide for it on a phone
+  def parameters_list(site, fn_name, rows)
+    items = rows.map do |name, type, description|
+      example = parameter_example(site, fn_name, name, description)
+      more = example.empty? ? "" : " For example <code>#{CGI.escapeHTML(example)}</code>."
+      "<li><code>#{name}</code> <span>#{CGI.escapeHTML(type)}</span> <span class=\"docs-ill-params__text\">#{inline_markdown(description)}#{more}</span></li>"
+    end
+    %(<ul class="docs-ill-params">\n#{items.join("\n")}\n</ul>\n)
+  end
+
   # The example's full result as a scrollable table with a fixed header.
   def full_output(site, key, fn_name)
     path = File.join(site.source, "_financetoolkit_docs_outputs", key, "#{fn_name}.json")
@@ -960,7 +970,9 @@ module DocsMetricPages
       page = { :key => key, :fn => fn_name, :chart => chart_id, :mcp => mcp_key, :parameters => parameters, :notes => notes }
       return illustrated_content(site, name, page_key, ill, text, data, parts, related, page) if charted
       # without a chart the example keeps its card, under the explanation
-      out << illustrated_opening(name, page_key, ill, text, data).join
+      opening, noted, pages = illustrated_opening(name, page_key, ill, text, data)
+      out << opening
+      notes = [notes, noted].reject(&:empty?).join("\n\n")
       data = ""
     else
       out << "<!--terms-->\n\n" << text << "\n\n<!--/terms-->\n\n"
@@ -1029,14 +1041,7 @@ module DocsMetricPages
     end
     out << data_section(name, data)
     out << references_section(parts[:references])
-    unless related.empty?
-      # same pill buttons as the module switcher on the docs pages
-      pills = related.map do |r|
-        %(<a href="#{r[:url]}" class="ft-module-pill">#{CGI.escapeHTML(r[:title])}</a>)
-      end
-      out << "## #{related_heading(key, related.first[:group])}\n\n"
-      out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
-    end
+    out << related_section(key, related, pages.to_s)
     version = site.time.to_i
     out << %(<script src="/assets/js/docs-tabs.js?v=#{version}" defer></script>\n) if out.include?("docs-tabs")
     out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?('class="ft-chart"')
@@ -1049,6 +1054,11 @@ module DocsMetricPages
   # the MCP question, as in the articles. The text is the docstring's; what it says beyond the
   # first paragraph of each part (definitions of the inputs, limits, literature) follows in full
   # under the chart.
+  # Remarks on the units, the source or the settings of the function: for the Notes, not the explanation
+  REMARK = /\A(?!Where|\$\$|[-*|] )(?!.*:\z)(?:.*(?:is a decimal|are decimal|decimal fraction|subscription|Yahoo Finance|Financial Modeling Prep|\bFMP\b|Finance Toolkit|\bthe Toolkit|FRED republishes)|(?:The data|The series|The figures|The history) (?:comes?|starts?|is published|are published|is updated|begins?))/m
+  PROSE_WORDS = 260
+  # what a letter of the formula is in the function ("Here n is the `window`")
+  LETTERS = /\A(?!\$\$|[-*|] ).*`[a-z_]+`/m
   LISTS_PAGES = /\A(?:Related m|A related m|Close relatives|- \[|The \[[^\]]*\]\([^)]*\) page explains)/
 
   # A chart file whose series are all empty (the source lacks the item) is no chart
@@ -1066,15 +1076,41 @@ module DocsMetricPages
     site.data.dig("docs_illustrations", mod.empty? ? "general" : mod, slug)
   end
 
-  # [the explanation up to the chart, what follows under it]
+  # [the explanation up to the chart, remarks for its Notes button, lines that list related pages].
+  # The docstring's paragraphs each go to one place: the formulas the shown one doesn't repeat, with
+  # the text on their letters, into the fold under it; remarks on the data into Notes; the rest
+  # follows the interpretation. An entry can say otherwise with the start of a paragraph under
+  # drop (it repeats the text above), fold or notes, give it other words under
+  # reword, or leave out one sentence under cut.
   def illustrated_opening(name, page_key, ill, text, data, concept: false)
     blocks = text.split(/\n\s*\n/).map(&:strip).reject(&:empty?)
     aka, blocks = blocks.partition { |b| b.start_with?("**Also known as:**") }
     pages, blocks = blocks.partition { |b| b.match?(LISTS_PAGES) }
+    # a sentence that introduced a formula from above, worded for its place under it
+    ill["reword"].to_h.each do |start, words|
+      hits = blocks.count { |b| b.start_with?(start) }
+      raise "docs_illustrations: #{page_key} has #{hits} paragraphs that start with \"#{start}\"" unless hits == 1
+      blocks = blocks.map { |b| b.start_with?(start) ? words.strip : b }
+    end
+    # a sentence that says again what stands above it
+    Array(ill["cut"]).each do |sentence|
+      hits = blocks.count { |b| b.include?(sentence) }
+      raise "docs_illustrations: #{page_key} has #{hits} paragraphs with the sentence \"#{sentence}\"" unless hits == 1
+      blocks = blocks.map { |b| b.include?(sentence) ? b.sub(sentence) { "" }.gsub(/ {2,}/, " ").strip : b }.reject(&:empty?)
+    end
+    moved = placed(page_key, ill, blocks + data.split(/\n\s*\n/).map(&:strip).reject(&:empty?))
+    blocks = blocks.reject { |b| moved[b] == "drop" }
     cut = blocks.index { |b| b.end_with?("{: #interpretation}") } || blocks.size
-    reading = blocks[(cut + 1)..].to_a
+    # "Here n is the `window`" belongs to the formula, not to the reading of the figure around it
+    reading = blocks[(cut + 1)..].to_a.flat_map do |b|
+      letters = b.start_with?("$$", "-", "|", "Here") ? [] : b.scan(/(?<=\.)\s+(Here [^.]*`[a-z_]+`[^.]*\.)/m).flatten
+      letters.empty? ? [b] : [letters.reduce(b) { |text, l| text.sub(l) { "" } }.gsub(/ {2,}/, " ").strip, *letters]
+    end
     top = blocks[0...cut].reject { |b| b.end_with?("{: #formula}") }
     opening = top.shift
+    # a paragraph full of symbols explains the folded formulas, the reading starts after it
+    symbols = []
+    symbols << reading.shift while !concept && reading.size > 1 && !moved[reading.first] && blocks.count { |b| b.start_with?("$$") } > 1 && !reading.first.start_with?("$$") && reading.first.scan(/\$\$.+?\$\$/m).size > 5
     # what the Toolkit has on a concept comes last; the next part of the explanation is read first
     if reading.first.to_s.match?(/\A(?:The|In the) Finance Toolkit/) && (i = top.index { |b| !b.start_with?("$$", "Where") && !b.end_with?(":") })
       reading.unshift(top.delete_at(i))
@@ -1086,57 +1122,122 @@ module DocsMetricPages
     maths = top.each_index.select { |i| top[i].start_with?("$$") }
     chosen = (maths.empty? ? [] : Array(ill["formula"] || -1)).map { |i| maths[i] or raise "docs_illustrations: #{page_key} has no formula #{i}" }
     formulas = chosen.map { |i| top[i] }
-    # the formulas the shown one is built from fold under it, with the sentences that lead from
-    # one to the next and the text on their letters; a formula after it is another version of it
-    steps = formula_steps(maths.select { |i| i < chosen.max }.map { |i| top[i] } - formulas, formulas)
-    folded = steps.empty? ? [] : top.each_index.select do |i|
-      steps.include?(top[i]) || top[i].start_with?("Where") ||
-        (top[i].end_with?(":") && (steps.include?(top[i + 1]) || chosen.include?(i + 1)))
+    steps = chosen.empty? ? [] : formula_steps(maths.select { |i| i < chosen.max }.map { |i| top[i] } - formulas, formulas)
+    rest = top + symbols + reading
+    others = (rest.select { |b| b.start_with?("$$") } - formulas).uniq
+    remarks = (concept ? [] : rest).reject { |b| b.equal?(reading.first) || moved[b] || others.include?(b) }.select { |b| b.match?(REMARK) }
+    rest -= remarks
+    # text between two extra formulas leads from one to the next, so it folds with them
+    between = [top, reading].flat_map do |part|
+      at = part.each_index.select { |i| others.include?(part[i]) }
+      at.empty? ? [] : part[at.first..at.last]
     end
-    details = top.each_with_index.filter_map do |block, i|
-      next if chosen.include?(i) || folded.include?(i)
-      next block unless block.end_with?(":") && chosen.include?(i + 1)
-      # "The formula for X is as follows:" has done its work; one that explains the formula stays
-      block.match?(/ is as follows:\z/) ? nil : block.sub(/:\z/, ".")
+    # a closing paragraph that sets the metric beside others goes with the links to them
+    if page_key.start_with?("ratios/") && rest.size > 1 && !rest.last.start_with?("$$", "Where") && !moved[rest.last] && !rest.last.equal?(reading.first) && names_others?(rest.last)
+      pages = [rest.last, *pages]
+      rest = rest[0..-2]
     end
-    # a reading that announces a list keeps that list with it
-    kept = reading.first.to_s.end_with?(":") ? 2 : 1
-    details += reading.drop(kept)
+    folded = []
+    where = []
+    prose = []
+    rest.each_with_index do |block, i|
+      following = rest[i + 1].to_s
+      if formulas.include?(block) || moved[block] == "notes"
+        next
+      elsif others.include?(block)
+        folded << block unless folded.include?(block)
+      elsif block.start_with?("Where") || block.match?(LETTERS) || symbols.include?(block) || moved[block] == "fold" || between.include?(block) ||
+            (others.any? && top.include?(block) && !block.start_with?("- ") && !block.end_with?(":") && block.scan(/\$\$.+?\$\$/).size > 2)
+        (others.empty? ? where : folded) << block
+      elsif block.end_with?(":") && following.start_with?("$$")
+        # "The formula for X is as follows:" has done its work; one that explains the formula stays
+        next if formulas.include?(following) && block.match?(/ (?:is|are) as follows:\z/)
+        (others.empty? ? where : folded) << (formulas.include?(following) ? block.sub(/:\z/, ".") : block)
+      else
+        prose << block
+      end
+    end
+    # a long page keeps what fits before the chart, the interpretation always; the finer points move
+    # to its Notes
+    groups = prose.slice_when { |before, _| !before.end_with?(":") }.to_a
+    first = groups.find { |g| g.any? { |b| b.equal?(reading.first) } } || groups.first
+    length = first.to_a.sum { |b| b.split.size }
+    full = concept
+    kept, finer = groups.partition do |g|
+      next true if g.equal?(first) || concept
+      length += g.sum { |b| b.split.size }
+      full ||= length > PROSE_WORDS
+      !full
+    end
+    prose = kept.flatten(1)
+    remarks = finer.flatten(1) + remarks
+    # how the balances of a trailing window or a quarter are taken is a setting as well
+    where = where.map do |block|
+      block.gsub(/\s+((?:With a trailing|On quarterly data)[^$]*?\.)(?=\s+[A-Z]|\z)/m) { remarks.unshift(Regexp.last_match(1)) && "" }
+    end
+    noted = remarks + blocks.select { |b| moved[b] == "notes" }
 
     out = +""
     out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
     out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n"
     out << "#{ill['lead']}\n\n" << DocsIllustrations.figure(ill, page_key) << "\n\n" if DocsIllustrations.kind(ill)
     out << illustrated_formula(formulas, ill) << "\n\n" if formulas.any?
-    out << folded_steps(folded.map { |i| top[i] }, steps)
-    out << "<!--terms-->\n\n#{["#{reading.first}\n{: #interpretation}", *reading[1...kept]].join("\n\n")}\n\n<!--/terms-->\n\n" if reading.any?
-    details << data unless data.empty?
-    details = (details + pages).join("\n\n")
-    return [out, ""] if details.empty?
-    # a formula's pages speak of "the" metric; a name that is a plural or a list reads better without
-    [out, "## #{ill['more'] || "More on #{"the " unless concept}#{name.sub(/\s*\([^()]*\)\s*\z/, "")}"}\n{: #details .docs-quiet}\n\n<!--terms-->\n\n#{details}\n\n<!--/terms-->\n\n"]
+    out << "<!--terms-->\n\n#{where.join("\n\n")}\n\n<!--/terms-->\n\n" if where.any?
+    out << folded_steps(folded, steps, others)
+    if prose.any?
+      read = prose.index(reading.first)
+      prose[read] = "#{prose[read]}\n{: #interpretation}" if read
+      out << "<!--terms-->\n\n#{prose.join("\n\n")}\n\n<!--/terms-->\n\n"
+    end
+    data = data.split(/\n\s*\n/).map(&:strip).reject { |b| b.empty? || moved[b] == "drop" }
+    [out, (noted + data).join("\n\n"), pages.join("\n\n")]
+  end
+
+  # Does a paragraph name three or more other metrics? Their names are the addresses of their pages
+  def names_others?(block)
+    @page_names ||= YAML_NAMES.call
+    return false if block.split.size > 90
+    words = " #{plain(block).downcase.gsub(/[^a-z0-9]+/, ' ')} "
+    named = @page_names.select { |n| words.include?(" #{n} ") }
+    named.size >= 3 || (named.size == 2 && named.any? { |n| words.start_with?(" the #{n} ") })
+  end
+  YAML_NAMES = lambda do
+    Dir[File.join(__dir__, "..", "_data", "docs_illustrations", "*.yml")].flat_map { |f| File.readlines(f).filter_map { |l| l[/\A([a-z0-9][a-z0-9-]*):\s*$/, 1] } }
+      .map { |n| n.tr("-", " ") }.select { |n| n.include?(" ") }.uniq
+  end
+
+  # { paragraph => "drop", "fold" or "notes" }; an entry that finds no paragraph stops the build,
+  # as the docstring has then changed
+  def placed(page_key, ill, blocks)
+    %w[drop fold notes].each_with_object({}) do |place, found|
+      Array(ill[place]).each do |start|
+        hits = blocks.select { |b| b.start_with?(start) }
+        raise "docs_illustrations: #{page_key} has #{hits.size} paragraphs that start with \"#{start}\"" unless hits.size == 1
+        found[hits.first] = place
+      end
+    end
   end
 
   def illustrated_content(site, name, page_key, ill, text, data, parts, related, page)
-    out, details = illustrated_opening(name, page_key, ill, text, data)
+    out, noted, pages = illustrated_opening(name, page_key, ill, text, data)
     raise "docs_illustrations: #{page_key} has a chart but no sentence that introduces it" if ill["chart"].to_s.empty?
-    out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page) << details
-    out << own_data(page[:fn], page[:parameters]).sub("## Using Your Own Data\n", "## Using Your Own Data\n{: .docs-quiet}\n") if page[:key] == "econometrics"
-    unless page[:parameters].empty?
-      table = parameters_table(site, page[:fn], page[:parameters]).sub('<div class="docs-params">', '<div class="docs-params" id="parameters">')
-      out << %(<details class="docs-fold" markdown="1">\n<summary>Parameters</summary>\n\n#{table}\n\n</details>\n\n)
-    end
-    unless page[:notes].empty?
-      out << %(<details class="docs-fold" markdown="1">\n<summary>Notes</summary>\n\n<div id="notes" markdown="1">\n\n#{page[:notes]}\n\n</div>\n\n</details>\n\n)
-    end
+    own = page[:key] == "econometrics" ? own_data(page[:fn], page[:parameters]).sub(/\A## .*\n(?:\{:.*\}\n)?/, "").strip : ""
+    page = page.merge(:notes => [page[:notes], noted, own].reject(&:empty?).join("\n\n"))
+    out << "#{ill['chart']}\n\n" << illustrated_chart(site, name, page_key, parts, page)
     out << references_section(parts[:references]).sub("{: #references}", "{: #references .docs-quiet}")
-    unless related.empty?
-      pills = related.map { |r| %(<a href="#{r[:url]}" class="ft-module-pill">#{CGI.escapeHTML(r[:title])}</a>) }
-      # link_terms finds this block by its shape, so the heading's style comes from the stylesheet
-      out << "## #{related_heading(page[:key], related.first[:group])}\n\n"
-      out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
-    end
+    out << related_section(page[:key], related, pages)
     out << %(<script src="/assets/js/ft-charts.js?v=#{site.time.to_i}" defer></script>\n)
+  end
+
+  # Links to related pages, then what the text says about them
+  def related_section(key, related, pages = "")
+    return "" if related.empty? && pages.empty?
+    # link_terms finds this block by its shape, so the heading's style comes from the stylesheet
+    out = +"## #{related_heading(key, related.empty? ? CLASSES[key][:name] : related.first[:group])}\n\n"
+    after = pages.empty? ? "" : "<!--terms-->\n\n#{pages}\n\n<!--/terms-->\n\n"
+    return out << after if related.empty?
+    pills = related.map { |r| %(<a href="#{r[:url]}" class="ft-module-pill">#{CGI.escapeHTML(r[:title])}</a>) }
+    out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n) << after
   end
 
   # The formulas that the shown ones use, directly or through another step
@@ -1154,19 +1255,23 @@ module DocsMetricPages
     others & found
   end
 
-  # "Built up from N steps", closed until asked for (the markup of docs_formula_blocks.rb)
-  def folded_steps(blocks, steps)
-    return "" if steps.empty?
-    out = +%(<details class="docs-formula__build docs-ill-steps" markdown="1">\n<summary>Built up from #{steps.size} #{steps.size == 1 ? "step" : "steps"}</summary>\n\n)
+  # The formulas behind or next to the shown one, closed until asked for (the markup of
+  # docs_formula_blocks.rb): "Built up from N steps", or "N more formulas" when some are versions of it
+  def folded_steps(blocks, steps, others)
+    return "" if others.empty?
+    n = others.size
+    label = others.size == steps.size ? "Built up from #{n} #{n == 1 ? 'step' : 'steps'}" : "#{n} more #{n == 1 ? 'formula' : 'formulas'}"
+    out = +%(<details class="docs-formula__build docs-ill-steps" markdown="1">\n<summary>#{label}</summary>\n\n)
     n = 0
     blocks.each do |block|
-      if steps.include?(block)
+      if others.include?(block)
         n += 1
         tex = block.gsub(/\A\$\$\s*|\s*\$\$\z/, "").strip
-        name = DocsFormulaBlocks.name_of(tex) || "Step #{n}"
-        out << %(<div class="docs-formula__step"><span class="docs-formula__num">#{n}</span><div><p class="docs-formula__name">#{CGI.escapeHTML(name)}</p>\\[#{CGI.escapeHTML(tex.gsub(/\s*\n\s*/, " "))}\\]</div></div>\n\n)
-      elsif !block.match?(/ is as follows:\z/)
-        out << block.sub(/:\z/, steps.include?(blocks[blocks.index(block) + 1]) ? ":" : ".") << "\n\n"
+        title = DocsFormulaBlocks.name_of(tex)
+        title = title ? %(<p class="docs-formula__name">#{CGI.escapeHTML(title)}</p>) : ""
+        out << %(<div class="docs-formula__step"><span class="docs-formula__num">#{n}</span><div>#{title}\\[#{CGI.escapeHTML(tex.gsub(/\s*\n\s*/, " "))}\\]</div></div>\n\n)
+      elsif !block.match?(/ (?:is|are) as follows:\z/)
+        out << block << "\n\n"
       end
     end
     out << "</details>\n\n"
@@ -1213,10 +1318,9 @@ module DocsMetricPages
   def illustrated_chart(site, name, page_key, parts, page)
     own = "/assets/data/financetoolkit-docs-charts/#{page[:key]}/#{page[:chart]}.json"
     raise "docs_illustrations: #{page_key} has no chart" unless File.exist?(File.join(site.source, own))
-    code, _, rest = parts[:example].partition(/^Which returns:/)
-    if (full = full_output(site, page[:key], page[:chart]))
+    code = parts[:example].partition(/^Which returns:/).first
+    if full_output(site, page[:key], page[:chart])
       code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
-      rest = full
     end
     code = code.strip.sub(/\A```python\n/, "```python\n# pip install financetoolkit\n")
     question = (site.data.dig("financetoolkit_mcp", page[:key], page[:mcp]) || site.data.dig("financetoolkit_mcp", page[:key], page[:fn]) || {})["question"].to_s.strip
@@ -1226,7 +1330,9 @@ module DocsMetricPages
     out = +%(<div class="ft-chart-box docs-result docs-ill-chart">\n<div class="ft-chart-actions" role="group" aria-label="Behind this chart">)
     out << action.("python", "fa-code", "Python", "The Python code that returns this chart's data")
     out << action.("mcp", "fa-comment-dots", "MCP", "The question to ask an AI assistant through the MCP server") unless question.empty?
-    out << action.("table", "fa-table", "Table", "Every row of the result as a table") << "</div>\n"
+    out << action.("parameters", "fa-sliders", "Parameters", "What the function in the Python code accepts") if page[:parameters].to_a.any?
+    out << action.("notes", "fa-circle-info", "Notes", "What to know about the data and the calculation") unless page[:notes].to_s.empty?
+    out << "</div>\n"
     out << %(<div class="ft-chart" data-chart="#{page[:chart]}" data-docs="#{page_key}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
     out << %(<div class="ft-chart-panel" data-panel="python" hidden markdown="1">\n\n#{code}\n\n</div>\n)
     unless question.empty?
@@ -1243,9 +1349,17 @@ module DocsMetricPages
         </div>
       HTML
     end
-    out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{rest.strip}\n\n</div>\n</div>\n\n)
-    key = code.include?("api_key=") ? " The code needs a [Financial Modeling Prep API key](/fmp), and the free plan covers 87 tickers." : ""
-    out << "The figures come from the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, and the chart's buttons show how to get them yourself.#{key}\n{: .docs-boilerplate .docs-ill-source}\n\n"
+    if page[:parameters].to_a.any?
+      out << %(<div class="ft-chart-panel" data-panel="parameters" id="parameters" hidden>\n<div class="ft-chart-panel__card">\n)
+      out << %(<p class="ft-chart-panel__label"><i class="fas fa-sliders" aria-hidden="true"></i> Parameters</p>\n)
+      out << parameters_list(site, page[:fn], page[:parameters]) << "</div>\n</div>\n"
+    end
+    unless page[:notes].to_s.empty?
+      out << %(<div class="ft-chart-panel" data-panel="notes" id="notes" hidden markdown="1">\n<div class="ft-chart-panel__card docs-ill-notes" markdown="1">\n)
+      out << %(<p class="ft-chart-panel__label"><i class="fas fa-circle-info" aria-hidden="true"></i> Notes</p>\n\n<!--terms-->\n\n#{page[:notes]}\n\n<!--/terms-->\n\n</div>\n</div>\n)
+    end
+    out << "</div>\n\n"
+    out << "The figures come from the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, and the chart's buttons show how to get them yourself.\n{: .docs-boilerplate .docs-ill-source}\n\n"
   end
 
   # The docs sidebar is how readers move through the documentation, so it says
@@ -1904,9 +2018,9 @@ module DocsMetricPages
       ill = illustration(site, page_key)
       charted = ill && chart_data?(File.join(site.source, "/assets/data/financetoolkit-docs-charts/concepts/#{id}.json"), id)
       raise "docs_illustrations: #{page_key} has a chart but no sentence that introduces it" if charted && ill["chart"].to_s.empty?
-      more = ""
+      noted, pages = "", ""
       if ill
-        opening, more = illustrated_opening(c["title"], page_key, ill, text, data, :concept => true)
+        opening, noted, pages = illustrated_opening(c["title"], page_key, ill, text, data, :concept => true)
         out << opening
         data = ""
       else
@@ -1914,9 +2028,9 @@ module DocsMetricPages
       end
       code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
       if charted
-        page = { :key => "concepts", :fn => id, :chart => id, :mcp => id }
-        out << "#{ill['chart']}\n\n" << illustrated_chart(site, c["title"], page_key, { :example => c["example"].to_s }, page) << more
-        more = ""
+        page = { :key => "concepts", :fn => id, :chart => id, :mcp => id, :notes => noted }
+        out << "#{ill['chart']}\n\n" << illustrated_chart(site, c["title"], page_key, { :example => c["example"].to_s }, page)
+        noted = ""
       elsif !code.strip.empty?
         python = "#{install_line(code, key)}#{code.strip}\n"
         # the same question for ChatGPT or Claude (_data/financetoolkit_mcp/concepts.yml)
@@ -1939,7 +2053,8 @@ module DocsMetricPages
         end
         out << next_step(c["title"], key, true)
       end
-      out << more << data_section(c["title"], data)
+      out << "<!--terms-->\n\n#{noted}\n\n<!--/terms-->\n\n" unless noted.empty?
+      out << data_section(c["title"], data)
       references = references_section(c["references"].to_s)
       out << (ill ? references.sub("{: #references}", "{: #references .docs-quiet}") : references)
       metrics, related = [], []
@@ -1956,7 +2071,9 @@ module DocsMetricPages
       pills = metrics + related
       unless pills.empty?
         heading = metrics.empty? ? "Related Concepts" : related.empty? ? "Related Metrics" : "Related Concepts and Metrics"
-        out << "## #{heading}\n\n" << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
+        out << "## #{heading}\n\n"
+        out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
+        out << "<!--terms-->\n\n#{pages}\n\n<!--/terms-->\n\n" unless pages.empty?
       end
       version = site.time.to_i
       out << %(<script src="/assets/js/docs-tabs.js?v=#{version}" defer></script>\n) if out.include?("docs-tabs")

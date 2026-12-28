@@ -1064,6 +1064,8 @@ spread-options:
     N(e_{2}): e
     N(e_{3}): e
 kirk-approximation:
+  cut:
+    - "At a strike of zero b is 1 and the price is Margrabe's exact value."
   lead: >-
     Take a call that pays what a first stock is worth above a second one plus 10, with both stocks at
     100, a year to expiry, volatilities of 20% and a correlation of 0.5. Kirk adds the strike to the second
@@ -1526,6 +1528,8 @@ the-greeks:
     "\\partial V": a
     "\\partial S": o
 moneyness:
+  drop:
+    - "Moneyness is measured as a ratio or a log ratio"
   lead: >-
     Take a call with a strike of 110 on a stock with a forward price of 100, the price expected at expiry.
     The strike lies above it, so the call would pay nothing there and is out of the money:

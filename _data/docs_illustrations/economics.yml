@@ -221,6 +221,8 @@ interest-expenditure-to-revenue:
 expenditure-by-function-cofog:
   chart: 'Health spending reached 3.01 trillion US dollars in 2024, up from 1.92 trillion in 2018:'
 expenditure-by-function-to-gdp:
+  reword:
+    "The formula is as follows": "Where Function Expenditure is what the government spends on that function."
   lead: >-
     Take a country with a GDP of 100 in which the government spends 45. Most goes to pensions and support,
     and 8 to health care. Set against GDP instead of the budget, countries with a large and a small government
@@ -262,6 +264,8 @@ real-gdp-per-capita:
     In constant national currency, real GDP per person in the Netherlands peaked at 46,652 in 2022 and
     was 46,647 in 2025, while Germany's peaked at 40,642 that year:
 output-gap:
+  reword:
+    "The formula is as follows": "Where both GDP measures are in real terms."
   lead: >-
     Take an economy whose potential output is 100 in a year. Actual output is 97, so the gap is -3% of
     potential:
@@ -300,6 +304,9 @@ trade-balance:
     The US trade deficit was largest in 2022, at 938 billion, while Germany's surplus fell to 96 billion
     that year:
 net-international-investment-position:
+  cut:
+    - "A positive value makes the country a net creditor and a negative value a net debtor, and a country with years of current account deficits drifts towards the negative side."
+    - "The net international investment position is a stock: what the country's residents own abroad less what they owe to the rest of the world, in millions of US dollars at each period's end."
   lead: >-
     Take a country whose residents own 120 of foreign assets and owe 150 to the rest of the world. Its
     investment position is -30:
@@ -311,6 +318,10 @@ net-international-investment-position:
   numbers: "[a:120] - [o:150] = -30"
   chart: 'The US position fell from -7.59 trillion in 2015 to a low of -22.13 trillion in 2024:'
 net-international-investment-position-to-gdp:
+  cut:
+    - "A negative ratio marks dependence on foreign financing, which leaves a country exposed when capital inflows stop, while a positive one means the country is owed income from abroad."
+  reword:
+    "The formula is as follows": "Where the assets and liabilities are in US dollars, the Exchange Rate is the national currency per US dollar at the end of the period and the Nominal GDP is in national currency."
   lead: >-
     Take a country whose people and companies own 500 billion dollars abroad, while foreigners own 300
     billion here. On balance it is a lender to the rest of the world. In euros, as its GDP is in euros
@@ -423,6 +434,8 @@ import-price-index:
     Japan's import prices peaked at 30.4% above a year earlier in June 2026, while the US rate reached
     8.1% in September 2026:
 terms-of-trade:
+  cut:
+    - "The terms of trade show in the current account and, for commodity exporters, in the exchange rate, so read a fall beside those."
   lead: >-
     Take a country whose export prices rise to 110 while its import prices stay at 100. Its terms of trade
     are 110, so each unit it sells buys 10% more imports:
@@ -467,6 +480,8 @@ misery-index:
     Germany's misery index peaked at 11.8% in 2022, while the United States' peaked at 11.6% that year
     and Japan's rose to 5.8% in 2023:
 retail-sales:
+  reword:
+    "The formula is as follows": "Where $$\\text{CPI}_{\\text{Latest}}$$ is the index of the latest month."
   lead: >-
     Take shop sales of 200 a year ago, when prices stood at 100. Prices now stand at 110, so the same
     goods would sell for 220 today:
@@ -1070,6 +1085,8 @@ initial-jobless-claims:
   color:
     Claims: a
 job-vacancy-rate:
+  cut:
+    - "The job vacancy rate is the share of posts, occupied or not, that employers are trying to fill, so it measures unmet labour demand."
   lead: >-
     Take a firm with 100 posts, of which 90 are filled and 10 are open vacancies that employers are trying
     to fill:
@@ -1138,6 +1155,8 @@ labour-force-participation:
   numbers: "\\frac{[o:55] + [a:15]}{[v:100]} = 70\\%"
   chart: 'US labour force participation peaked at 62.85% in 2019 and was 61.7% in 2025:'
 labour-share:
+  reword:
+    "The formula is as follows": "Where Self Employed Labour Income is the labour income of the self-employed."
   lead: >-
     Take an economy whose income is 100 in a year, of which workers receive 50 in wages and the self-employed
     20:
@@ -1167,6 +1186,8 @@ unit-labour-costs:
     Real GDP: a
     Total Employment: g
 continuing-jobless-claims:
+  cut:
+    - "Rising continued claims with steady initial claims means that people who lose their jobs take longer to find new ones, since the level is a stock of insured unemployed and not a flow of new claims."
   lead: >-
     Take four weeks in which 1.8, 1.9, 2.0 and 2.1 million people claim benefits. Their monthly average
     is 1.95 million:
@@ -1254,6 +1275,8 @@ sahm-rule:
   numbers: "[a:5.0\\%] - [o:4.0\\%] = 1.0\\%"
   chart: 'The Sahm rule indicator rose from 0.23 percentage points in January 2024 to 0.57 in August:'
 millennium-of-uk-macro-data:
+  reword:
+    "The formula is as follows": "Where $$\\text{CPI}_{\\text{Latest}}$$ is the index of the latest year."
   lead: >-
     Take 100 of money in a year when prices stood at 50. If prices now stand at 100, the same money is
     worth 200 in current prices:

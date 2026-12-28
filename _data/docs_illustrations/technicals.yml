@@ -982,6 +982,8 @@ holt-winters-channel:
     Multiplier: v
     "\\text{Var}_{t-1}": o
 gann-hilo-activator:
+  cut:
+    - "A close above the activator means the trend is up and the line is the stop beneath the price, and a close below it means the trend is down and the line is the stop above it."
   lead: >-
     Take a price with the average of the highs and that of the lows over the last three days. When the
     close rises above the average of the highs, the trend turns up, and it stays up until the close drops
@@ -1012,6 +1014,8 @@ zig-zag:
     The Zig Zag line for silver ran from a swing low of 17.40 in September 2022 to a swing high of 82.67
     in December 2025:
 guppy-multiple-moving-averages-gmma:
+  cut:
+    - "The Group Spread is positive when the short group lies above the long group, and its sign changes where the groups cross."
   lead: >-
     Take a price with twelve averages, six fast and six slow. The fast group shows what traders do and
     the slow group what investors do. When a group fans out its members agree on a trend, and when it
@@ -1120,6 +1124,8 @@ keltner-channels:
     "\\text{ATR}(a)": o
     k: v
 original-keltner-channels:
+  cut:
+    - "A close above the upper line is a breakout the rule would buy, and a close below the lower line one it would sell."
   lead: >-
     Take the daily ranges of a stock with the 10-day average of its typical price. In this first version
     from 1960 the channel is as wide as the average range of the last ten days, on both sides. A jump
@@ -1435,6 +1441,8 @@ price-distance:
     Close: v
     Open: g
 market-thermometer:
+  cut:
+    - "Elder (2002) uses it to manage trades: a temperature far above its average, he uses three times, is a burst of volatility in which to take profits, and several quiet periods below the average a calm that often precedes an explosive move."
   lead: >-
     Take a stock that trades between 102 and 109, after 100 to 106 the day before. The thermometer measures
     how far today sticks out of the range of yesterday, on the side where it sticks out most. In a sleepy
@@ -1498,6 +1506,8 @@ signal-to-noise-ratio-snr:
   formula: 2
   chart: 'The Signal-to-Noise Ratio of Apple peaked at 7.22 in May 2024 and touched zero in April 2023:'
 hilbert-transform-dominant-cycle-period-ht-dcperiod:
+  cut:
+    - "A short Dominant Cycle Period means the price swings quickly and a long one that it moves in slow waves or trends."
   lead: >-
     Take a price that swings up and down. At first its peaks lie 20 days apart, later 24. The indicator
     estimates that length each day, without waiting for the next peak. As a single estimate is rough,
@@ -1586,6 +1596,8 @@ hilbert-transform-trend-vs-cycle-mode-ht-trendmode:
     Trendline: o
   formula: 2
 mesa-adaptive-moving-average-mama:
+  cut:
+    - "MAMA is read against the price and against FAMA, whose crossings Ehlers takes as changes of direction."
   lead: >-
     Take a price that jumps. The average measures how fast the phase of its cycle changes. After a jump
     the alpha is large and the line covers half of the gap in one day. Then it drops to a minimum and
@@ -1638,6 +1650,8 @@ high-pass-filter:
     Price: o
     "\\text{High Pass}_{t-1}": a
 two-pole-high-pass-filter:
+  cut:
+    - "Its steeper cut keeps fewer of the longer cycles than the one-pole High-Pass Filter, so the two differ at the same cutoff period."
   lead: >-
     Take a filter that should keep the waves shorter than 20 days. No filter can cut exactly there. With
     one pole, the dashed curve, a good part of the longer waves still gets through. With two poles much
@@ -1746,6 +1760,8 @@ even-better-sinewave:
     Power: o
   formula: 5
 detrended-synthetic-price:
+  cut:
+    - "Above zero the price is in the rising half of the cycle and below zero in the falling half."
   lead: >-
     Take a price that swings in a cycle of about 24 days, averaged over a quarter and over half of that
     cycle. The trend is in both, so it drops out of the difference. What is left rises and falls along
@@ -1761,6 +1777,8 @@ detrended-synthetic-price:
     "\\text{EMA}\\left(\\text{Price}, \\frac{\\text{Window}}{2}\\right)": o
   formula: 0
 center-of-gravity-oscillator-cg:
+  reword:
+    "The oscillator is minus the average": "The oscillator is minus the average position of the prices in the window, weighted by the prices themselves, counting back from the latest one. For flat prices it is -(Window + 1) / 2, -5.5 with the default window; when the latest prices are higher, they pull the balance point towards position 1 and the oscillator rises above that level. Ehlers (2002) designed it as a smoothed oscillator with essentially no lag, and its turns, the oscillator crossing its trigger, mark the turns of the cycle."
   lead: >-
     Take the prices of five days as weights on a beam. The point where it balances shifts towards the
     days with the highest prices, so it moves to the right as soon as the price rises. The minus sign
@@ -1905,6 +1923,8 @@ williams-fractals:
     "\\text{High}_{t-\\text{Right Bars}}": a
     Other High: o
 td-sequential:
+  cut:
+    - "DeMark reads a completed buy countdown as a low and a completed sell countdown as a high."
   chart: >-
     Apple's buy setup reached 9 only once, in January 2025, and its sell setup reached 9 in February 2025
     and again in later months, the last in December 2025:
@@ -2017,6 +2037,8 @@ tail-set-labels:
     p_{t}: o
     "\\sigma_{t}": v
 matrix-flag-labels:
+  cut:
+    - "The Label is 1 when the Score reaches the threshold, else 0."
   lead: >-
     Take ten days of a price and lay it over a grid of ten by ten cells. The pattern of a flag, a steep
     rise and then a slight fall, gives each cell a weight, highest in the blue ones. The score adds the
@@ -2212,6 +2234,8 @@ polarized-fractal-efficiency:
     m: v
   formula: 2
 vertical-horizontal-filter-vhf:
+  cut:
+    - "White (1991) used it to choose between indicators: trend-following ones when the VHF is high or rising, oscillators when it is low or falling."
   lead: >-
     Take ten closes. The distance between the highest and the lowest is 10, and the steps from day to
     day add up to 17. In a trend the steps all go the same way and the two are close. In a market that
@@ -2355,6 +2379,8 @@ derivative-oscillator:
     Double Smoothed RSI: a
   formula: 1
 swing-index:
+  cut:
+    - "Read the Accumulative Swing Index for the direction of the price: a breakout of the ASI through a previous high or low swing point confirms a breakout of the price, as Wilder (1978) describes."
   lead: >-
     Take two days. The move weighs three changes: from close to close, 4, half of that within the day,
     3, and a quarter of that of yesterday, 1. That is set against the range of the day and the largest
@@ -2657,6 +2683,8 @@ tillson-t3-moving-average:
     E_{3}: g
   formula: 6
 mcginley-dynamic:
+  cut:
+    - "The McGinley Dynamic slows down when the price moves above it and speeds up when the price falls below it, so it follows falls more closely than rises."
   lead: >-
     Take a price that suddenly falls. The step of the line depends on how far the price is away from it,
     to the fourth power. When the price drops well below the line the divisor becomes small and the line
@@ -2725,6 +2753,8 @@ volume-adjusted-moving-average:
     "\\text{Close}_{t-i}": o
   formula: 1
 triple-exponential-moving-average-trix:
+  cut:
+    - "Hutson (1983) read the crossings of its signal line as signals."
   lead: >-
     Take a price that is smoothed three times over, until only the slow waves are left. The TRIX is the
     daily change of that line. It crosses zero at each top and bottom of the smooth line, and small moves
