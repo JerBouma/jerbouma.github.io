@@ -14,7 +14,8 @@ module DocsIllustrations
   KERNEL = ->(v) { D20.sum { |r| Math.exp(-((v - r) / 0.8)**2 / 2) } / 5.6 }
 
   DRAWINGS["risk/autocorrelation-acf"] = lambda do |d|
-    d.plot(["Return of each day and of the day after (%)", "Each day and the day after (%)"], [1, 7], [-2.1, 2.7], [[:level, 0.2, :v], [:text, 6.95, -1.75, ["Average: 0.2", "Average: 0.2"], :v, :end], [:line, E8[0..6].each_with_index.map { |v, i| [i + 1, v] }, :a], [:line, E8[1..7].each_with_index.map { |v, i| [i + 1, v] }, :o], [:dots, E8[0..6].each_with_index.map { |v, i| [i + 1, v] }, :a], [:dots, E8[1..7].each_with_index.map { |v, i| [i + 1, v] }, :o], [:text, 1.1, 2.35, ["The day", "The day"], :a, :start], [:text, 1.1, -1.75, ["The day after", "The day after"], :o, :start]], :ticks => [[1, ["Day 1", "1"]], [4, "4"], [7, "7"]])
+    lags = [-0.45, -0.35, 0.62, -0.28, -0.1]
+    d.given(d.plot(["Correlation", "Correlation"], [0.4, 5.6], [-1.0, 1.0], [[:fill, [[0.4, 0.69], [5.6, 0.69], [5.6, -0.69], [0.4, -0.69]], :m], *lags.each_with_index.map { |v, i| [:bar, i + 1, [v, 0].max, [v, 0].min, i.zero? ? :a : :b, 0.16] }, *lags.each_with_index.map { |v, i| [:text, i + 1, v.negative? ? v - 0.15 : v + 0.12, v.to_s, :a, :mid] }, [:text, 0.42, 0.78, ["Outside this band: more than chance", "Outside: not chance"], :m, :start]], :zero => true, :ticks => [[1, ["1 day later", "1 day"]], [2, "2"], [3, "3"], [4, "4"], [5, ["5 days", "5 days"]]]), [["Return of a day, against", "Return of a day, against"], :a], [["the return 1 to 5 days later", "the return 1 to 5 days later"], :o], [["Average: 0.2%", "Average: 0.2%"], :v], [["Range of chance, 8 returns", "Range of chance"], :m, :bar])
   end
 
   DRAWINGS["risk/component-value-at-risk"] = lambda do |d|
@@ -42,7 +43,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/fat-tails"] = lambda do |d|
-    d.plot(["Returns in standard deviations", "Returns in deviations"], [-5, 5], [0, 1.3], [[:line, d.bell(0, 1), :m, true], [:line, ->(v) { 1.149 * (1 + (v * v * 1.4) / 7)**-4 }, :a], [:text, 0.9, 1.12, ["Fat tails, a kurtosis of 5", "Kurtosis: 5"], :a, :start], [:text, 1.5, 0.55, ["Normal, a kurtosis of 3", "Normal: 3"], :m, :start], [:text, -4.9, 0.16, ["More large falls", "More falls"], :a, :start]], :ticks => [[-4, "-4"], [-2, "-2"], [0, "0"], [2, "2"], [4, "4"]])
+    d.tails(5, 1.0, ["Standard deviations", "Standard deviations"], [[-4, "-4"], [-2, "-2"], [0, "0"], [2, "2"], [4, "4"]], [[-4, "-4"], [-3, "-3"]], [["Fat tails, a kurtosis of 5", "Fat tails, a kurtosis of 5"], :a, :line], [["Normal, a kurtosis of 3", "Normal, a kurtosis of 3"], :m, :dash], [["More extreme days than normal", "More extreme days than normal"], :e, :bar])
   end
 
   DRAWINGS["risk/garch-parameters"] = lambda do |d|
@@ -86,7 +87,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/mean-excess-function"] = lambda do |d|
-    d.given(d.areas(["Losses above the threshold of 1% (%)", "Losses above a threshold of 1%"], *[[4.0, 3.0], [3.0, 2.0], [1.8, 0.8], [1.5, 0.5], [1.1, 0.1]].each_with_index.map { |(l, e), i| [1, l, :n, nil, ["Loss #{i + 1}", "#{i + 1}"], :o, [e, :a, e > 0.4 || d.big? ? e.to_s : nil]] }), [["Each loss, its size on the scale", "Each loss"], :n, :bar], [["The part of each loss beyond 1%", "Part beyond 1%"], :a, :bar], ["Average: 3 + 2 + 0.8 + 0.5 + 0.1 = 6.4, over 5", :m])
+    dots = [[0, 0.905], [0.25, 0.925], [0.5, 0.995], [0.75, 1.12], [1.25, 1.325], [1.5, 1.433], [1.75, 1.183], [2, 1.5]]
+    d.given(d.plot(["Excess", "Excess"], [-0.15, 2.3], [0, 1.85], [[:line, [[0, 0.88], [2.1, 1.53]], :n, true], [:line, [[1, 0], [1, 1.28]], :a, true], [:dots, dots, :m], [:dot, 1, 1.28, :a], [:text, 1, 1.62, ["At 1%: 1.28% further on average", "At 1%: 1.28%"], :a], [:text, 2.25, 0.3, ["A rising line: a fat tail", "Rising: a fat tail"], :m, :end]], :ticks => [[0, "0%"], [0.5, "0.5%"], [1, "1%"], [1.5, "1.5%"], [2, "2%"]], :xname => ["Threshold", "Threshold"]), [["Average loss beyond each threshold", "Average loss beyond a threshold"], :m, :dot], [["Beyond 1%: 6.4 points in total", "Beyond 1%: 6.4 points"], :a], [["5 losses", "5 losses"], :o])
   end
 
   DRAWINGS["risk/news-impact-curve"] = lambda do |d|
@@ -110,7 +112,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/return-distribution"] = lambda do |d|
-    d.signed(["Number of days in each bin", "Days in each bin"], [1, 1, 1, 4, 4, 5, 3, 1], [:n] * 6 + [:a, :n], :labels => %w[-4 -3 -2 -1 0 1 2 3], :notes => [[0.02, 4.6, ["Bars: days in each bin of 1 point", "Bars: days per bin"], :o, :start], [0.99, 4.6, ["The bin that 1.9% falls in", "Bin of 1.9%"], :a, :end]])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 0, [[1.2, ["Bin of 1.25%: 43 days", "Bin 6: 43 days"], :a]], [["Number of days in each bin", "Number of days in each bin"], :m, :bar], [["Each bin is 0.2 points wide", "Each bin is 0.2 points wide"], :o], rest: :n, pick: 6)
   end
 
   DRAWINGS["risk/return-to-turnover-ratio"] = lambda do |d|
@@ -130,7 +132,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/skewness"] = lambda do |d|
-    d.signed(["Distance from the average in standard deviations, cubed", "Distance in deviations, cubed"], [0.35, 0.08, 0.02, 0.18, 0.0, 0.0, 0.08, -13.66], :a, :labels => F8.map { |v| "#{v}%" }, :notes => [[0.02, -5, ["Average return: 0%", "Average: 0%"], :o, :start], [0.02, -8, ["Standard deviation: 1.42%", "Std dev: 1.42%"], :v, :start], [0.02, -11, ["Bars: each distance cubed, 8 returns", "Bars: cubed"], :g, :start]])
+    d.leaning([-2.8, -1.4, -0.2, 0.4, 0.6, 1.0, 1.2, 1.2], 1.43, -1.31, [-5.2, 3.2], [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"]], [-3.1, 0.4, ["Long tail of losses", "Long tail|of losses"]], [["A daily return", "A daily return"], :a, :dot], [["Standard deviation: 1.43%", "Std. deviation: 1.43%"], :v, :line], [["8 returns", "8 returns"], :g], spread: ["1.43%", "1.43%"])
   end
 
   DRAWINGS["risk/tail-dependence-coefficient"] = lambda do |d|
@@ -138,7 +140,12 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/tail-ratio"] = lambda do |d|
-    d.ruler(["Daily return (%)", "Daily return (%)"], -3.4, 3.4, [[-2.72, :o, ["5th percentile: -2.72", "5th: -2.72"]], [2.22, :a, ["95th percentile: 2.22", "95th: 2.22"]], [0, :m, "0", :down]], :spans => [[-2.72, 0, :p, nil], [0, 2.22, :b, nil]])
+    curve = d.lopsided(-0.04, 1.515, -0.5)
+    line = (0..80).map { |i| [-5.5 + i * 0.125, curve.(-5.5 + i * 0.125)] }
+    top = line.map(&:last).max
+    line = line.map { |v, y| [v, y / top] }
+    cut = ->(a, b) { q = (0..40).map { |i| v = a + (b - a) * i / 40.0; [v, curve.(v) / top] }; [[a, 0], *q, [b, 0]] }
+    d.plot(["Returns", "Returns"], [-5.5, 4.5], [0, 1.1], [[:fill, cut.(-5.5, -2.72), :o], [:fill, cut.(2.22, 4.5), :a], [:line, line, :m], [:line, [[-2.72, 0], [-2.72, 0.42]], :o, true], [:line, [[2.22, 0], [2.22, 0.42]], :a, true], [:text, -2.8, 0.46, ["Worst 5%: below -2.72%", "Worst 5%:|below -2.72%"], :o, :end], [:text, 2.3, 0.46, ["Best 5%: above 2.22%", "Best 5%:|above 2.22%"], :a, :start]], :ticks => [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"], [4, "4%"]], :xname => ["Daily return", "Daily return"])
   end
 
   DRAWINGS["risk/ulcer-index-ui"] = lambda do |d|
@@ -150,7 +157,24 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/variance"] = lambda do |d|
-    d.signed(["Squared distance of each day from the average", "Squared distance from the average"], E8.map { |v| ((v - 0.2)**2).round(2) }, :b, :levels => [[1.326, :a, ["Variance of a day: 1.33", "A day: 1.33"], :start]], :notes => [[0.99, 2.7, ["Times 252 trading days: 334 a year", "Times 252: 334"], :o, :end]])
+    u = [(d.w - 30) / 5.3, d.s(92, 60)].min
+    mid = 8 + 1.8 * u
+    base = 40 + 1.8 * u
+    [-1.8, -1.0, -0.6, -0.2, 1.8, 1.0, 0.6, 0.2].each do |v|
+      size = v.abs * u
+      d.shape([[mid, base], [mid + v * u, base], [mid + v * u, base - size], [mid, base - size]], "f-m")
+      d.path("M#{(mid + v * u).round(1)} #{base.round(1)}V#{(base - size).round(1)}H#{mid.round(1)}", "p-m", :width => 1.5)
+      d.circle(mid + v * u, base, d.s(6, 4.5), "u-m")
+    end
+    d.line(0, base, mid + 1.8 * u + 8, base, "l")
+    d.line(mid, 30, mid, base + 8, "s-t dash")
+    d.lab(mid, 22, ["Average return: 0.2%", "Average: 0.2%"], :t)
+    [[-1.8, "-1.6%"], [1.8, "2%"]].each { |v, l| d.lab(mid + v * u, base + 24, l, :m, v.negative? ? :start : :mid) }
+    side = 1.1515 * u
+    x = mid + 1.8 * u + 0.45 * u
+    d.bar(x, base - side, side, side, "u-a")
+    d.lab(x + side / 2, base + 24, ["Their average: 1.33", "Average: 1.33"], :a)
+    d.given(base + 36, [["Dot: a daily return", "Dot: a daily return"], :m, :dot], [["Square: its distance from the average, squared", "Square: its distance, squared"], :m, :bar], [["252 trading days in a year", "252 trading days"], :o])
   end
 
   DRAWINGS["risk/volatility"] = lambda do |d|
@@ -166,7 +190,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/worst-realization"] = lambda do |d|
-    d.signed(["Twenty daily returns, worst to best (%)", "Twenty returns, worst to best (%)"], D20, [:a] + [:b] * 19, :notes => [[0.17, -3.8, ["The worst: -4", "The worst: -4"], :a, :start]])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 1, [[-4.97, ["The worst day: -4.97%", "The worst day: -4.97%"], :a]], [["Number of days, 1,000 in total", "Number of days, 1,000 in total"], :m, :bar], rest: :n, tone: :a)
   end
 
   DRAWINGS["risk/coefficient-of-variation-cv"] = lambda do |d|
@@ -194,7 +218,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/financial-turbulence"] = lambda do |d|
-    d.given(d.plot(["Return of Stock B, for each return of Stock A (%)", "Stock B, for each return of A"],[-3.4, 3.4],[-3.2, 3.2],[[:dots,[[-0.432,-0.105],[-1.13,-1.571],[0.674,0.214],[-1.108,-1.544],[2.014,1.252],[0.924,0.754],[-0.359,-1.059],[1.612,0.524],[-0.923,-0.754],[1.065,1.225],[0.518,0.541],[-0.28,-0.205],[1.092,1.165],[0.507,0.622],[1.076,0.273],[-0.526,-0.08],[-0.002,-0.402],[0.395,-0.385],[0.02,-0.054],[0.017,-0.303],[-0.768,-0.485],[0.126,0.26],[0.188,-0.231],[-0.061,0.121],[-0.015,-0.069],[0.696,-0.44],[-0.659,0.379],[0.697,0.531],[-0.153,-0.238],[0.056,0.533],[-0.191,-1.019],[0.899,0.281],[0.761,1.142],[0.006,-1.171],[-0.439,-0.893],[0.539,0.761],[-1.146,-1.535],[-0.004,-0.001],[-0.112,0.327],[0.722,0.075],[-0.227,-0.197],[-0.739,-0.409],[1.338,1.07],[-1.993,-0.702],[-1.414,-1.087],[-0.523,-0.534],[-0.514,-0.299],[-0.127,-0.352],[-0.011,-0.516],[0.998,0.636],[-1.52,-1.623],[-0.773,-0.861],[-0.571,-2.148],[-0.483,-0.618],[-2.232,-1.396]],:n],[:dot,2,2,:m,["Both up 2%: 2.2", "2.2"],:upleft],[:dot,2,-2,:a,["One up, one down: 20", "20"],:left]],:ticks=>[[-2,["-2%", "-2%"]],[0,["0%", "0%"]],[2,["2%", "2%"]]]), [["Up 2% and down 2%, turbulence 20", "Turbulence 20"],:a,:dot], [["The other days", "Other days"],:n,:dot], ["Distance: 40", :a], ["Stocks: 2", :o])
+    d.given(d.plot(["Return of Stock B, for each return of Stock A (%)", "Stock B, for each return of A"],[-3.4, 3.4],[-3.2, 3.2],[[:line, (0..60).map { |i| a, b = 3.303 * Math.cos(i * Math::PI / 30), 1.095 * Math.sin(i * Math::PI / 30); [(a + b) / Math.sqrt(2), (a - b) / Math.sqrt(2)] }, :m, true], [:text, -3.3, 1.9, ["Usual range of days", "Usual range|of days"], :m, :start], [:dots,[[-0.432,-0.105],[-1.13,-1.571],[0.674,0.214],[-1.108,-1.544],[2.014,1.252],[0.924,0.754],[-0.359,-1.059],[1.612,0.524],[-0.923,-0.754],[1.065,1.225],[0.518,0.541],[-0.28,-0.205],[1.092,1.165],[0.507,0.622],[1.076,0.273],[-0.526,-0.08],[-0.002,-0.402],[0.395,-0.385],[0.02,-0.054],[0.017,-0.303],[-0.768,-0.485],[0.126,0.26],[0.188,-0.231],[-0.061,0.121],[-0.015,-0.069],[0.696,-0.44],[-0.659,0.379],[0.697,0.531],[-0.153,-0.238],[0.056,0.533],[-0.191,-1.019],[0.899,0.281],[0.761,1.142],[0.006,-1.171],[-0.439,-0.893],[0.539,0.761],[-1.146,-1.535],[-0.004,-0.001],[-0.112,0.327],[0.722,0.075],[-0.227,-0.197],[-0.739,-0.409],[1.338,1.07],[-1.993,-0.702],[-1.414,-1.087],[-0.523,-0.534],[-0.514,-0.299],[-0.127,-0.352],[-0.011,-0.516],[0.998,0.636],[-1.52,-1.623],[-0.773,-0.861],[-0.571,-2.148],[-0.483,-0.618],[-2.232,-1.396]],:n],[:dot,2,2,:m,["Both up 2%: 2.2", "2.2"],:right],[:dot,2,-2,:a,["One up, one down: 20", "20"],:left]],:ticks=>[[-2,["-2%", "-2%"]],[0,["0%", "0%"]],[2,["2%", "2%"]]]), [["Up 2% and down 2%, turbulence 20", "Turbulence 20"],:a,:dot], [["The other days", "Other days"],:n,:dot], [["19 of 20 days lie inside this line", "19 of 20 days lie inside"],:m,:dash], ["Distance: 40", :a], ["Stocks: 2", :o])
   end
 
   DRAWINGS["risk/garch-simulation"] = lambda do |d|
@@ -202,7 +226,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/generalized-pareto-fit-evt"] = lambda do |d|
-    d.given(d.plot(["How often each loss above the threshold occurs", "Losses above the threshold"],[-0.05, 4.05],[0.0, 1.35],[[:bar,0.25,0,1.02,:n,0.23],[:bar,0.75,0,0.55,:n,0.23],[:bar,1.25,0,0.36,:n,0.23],[:bar,1.75,0,0.2,:n,0.23],[:bar,2.25,0,0.09,:n,0.23],[:bar,2.75,0,0.08,:n,0.23],[:bar,3.75,0,0.05,:n,0.23],[:line,[[0,1.25],[0.05,1.16],[0.1,1.078],[0.15,1.002],[0.2,0.933],[0.25,0.869],[0.3,0.81],[0.35,0.756],[0.4,0.706],[0.45,0.659],[0.5,0.617],[0.55,0.577],[0.6,0.54],[0.65,0.506],[0.7,0.475],[0.75,0.446],[0.8,0.419],[0.85,0.393],[0.9,0.37],[0.95,0.348],[1,0.328],[1.05,0.309],[1.1,0.291],[1.15,0.274],[1.2,0.259],[1.25,0.245],[1.3,0.231],[1.35,0.218],[1.4,0.206],[1.45,0.195],[1.5,0.185],[1.55,0.175],[1.6,0.166],[1.65,0.157],[1.7,0.149],[1.75,0.142],[1.8,0.134],[1.85,0.128],[1.9,0.121],[1.95,0.115],[2,0.11],[2.05,0.104],[2.1,0.099],[2.15,0.095],[2.2,0.09],[2.25,0.086],[2.3,0.082],[2.35,0.078],[2.4,0.075],[2.45,0.071],[2.5,0.068],[2.55,0.065],[2.6,0.062],[2.65,0.059],[2.7,0.057],[2.75,0.054],[2.8,0.052],[2.85,0.05],[2.9,0.047],[2.95,0.045],[3,0.044],[3.05,0.042],[3.1,0.04],[3.15,0.038],[3.2,0.037],[3.25,0.035],[3.3,0.034],[3.35,0.032],[3.4,0.031],[3.45,0.03],[3.5,0.029],[3.55,0.028],[3.6,0.027],[3.65,0.026],[3.7,0.025],[3.75,0.024],[3.8,0.023],[3.85,0.022],[3.9,0.021],[3.95,0.02],[4,0.02]],:m],[:dot,1,0.32768,:g]],:ticks=>[[0,["At the threshold", "Threshold"]],[1,["1% above", "1%"]],[2,["2%", "2%"]],[3.9,["4%", "4%"]]]), [["Grey bars and curve: the losses above the threshold and their fitted tail", "Grey: losses and fit"],:n,:bar], [["Scale 0.8, the spread of the tail", "Scale: 0.8"],:a,nil], [["Shape 0.2, how fat the tail is", "Shape: 0.2"],:o,nil], [["A loss of 1% above the threshold", "1% above"],:g,nil])
+    d.given(d.plot(["How often each loss above the threshold occurs", "Losses above the threshold"],[-0.05, 4.05],[0.0, 1.35],[[:bar,0.1,0,1.13,:n,0.09],[:bar,0.3,0,0.84,:n,0.09],[:bar,0.5,0,0.54,:n,0.09],[:bar,0.7,0,0.48,:n,0.09],[:bar,0.9,0,0.36,:n,0.09],[:bar,1.1,0,0.27,:n,0.09],[:bar,1.3,0,0.26,:n,0.09],[:bar,1.5,0,0.2,:n,0.09],[:bar,1.7,0,0.13,:n,0.09],[:bar,1.9,0,0.09,:n,0.09],[:bar,2.1,0,0.12,:n,0.09],[:bar,2.3,0,0.1,:n,0.09],[:bar,2.5,0,0.08,:n,0.09],[:bar,2.7,0,0.07,:n,0.09],[:bar,2.9,0,0.06,:n,0.09],[:bar,3.1,0,0.02,:n,0.09],[:bar,3.5,0,0.02,:n,0.09],[:bar,3.7,0,0.02,:n,0.09],[:bar,3.9,0,0.03,:n,0.09],[:line,[[0,1.25],[0.05,1.16],[0.1,1.078],[0.15,1.002],[0.2,0.933],[0.25,0.869],[0.3,0.81],[0.35,0.756],[0.4,0.706],[0.45,0.659],[0.5,0.617],[0.55,0.577],[0.6,0.54],[0.65,0.506],[0.7,0.475],[0.75,0.446],[0.8,0.419],[0.85,0.393],[0.9,0.37],[0.95,0.348],[1,0.328],[1.05,0.309],[1.1,0.291],[1.15,0.274],[1.2,0.259],[1.25,0.245],[1.3,0.231],[1.35,0.218],[1.4,0.206],[1.45,0.195],[1.5,0.185],[1.55,0.175],[1.6,0.166],[1.65,0.157],[1.7,0.149],[1.75,0.142],[1.8,0.134],[1.85,0.128],[1.9,0.121],[1.95,0.115],[2,0.11],[2.05,0.104],[2.1,0.099],[2.15,0.095],[2.2,0.09],[2.25,0.086],[2.3,0.082],[2.35,0.078],[2.4,0.075],[2.45,0.071],[2.5,0.068],[2.55,0.065],[2.6,0.062],[2.65,0.059],[2.7,0.057],[2.75,0.054],[2.8,0.052],[2.85,0.05],[2.9,0.047],[2.95,0.045],[3,0.044],[3.05,0.042],[3.1,0.04],[3.15,0.038],[3.2,0.037],[3.25,0.035],[3.3,0.034],[3.35,0.032],[3.4,0.031],[3.45,0.03],[3.5,0.029],[3.55,0.028],[3.6,0.027],[3.65,0.026],[3.7,0.025],[3.75,0.024],[3.8,0.023],[3.85,0.022],[3.9,0.021],[3.95,0.02],[4,0.02]],:m],[:dot,1,0.32768,:g]],:ticks=>[[0,["At the threshold", "Threshold"]],[1,["1% above", "1%"]],[2,["2%", "2%"]],[3.9,["4%", "4%"]]]), [["Grey bars and curve: the losses above the threshold and their fitted tail", "Grey: losses and fit"],:n,:bar], [["Scale 0.8, the spread of the tail", "Scale: 0.8"],:a,nil], [["Shape 0.2, how fat the tail is", "Shape: 0.2"],:o,nil], [["A loss of 1% above the threshold", "1% above"],:g,nil])
   end
 
   DRAWINGS["risk/har-rv-forecast"] = lambda do |d|
@@ -210,7 +234,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/idiosyncratic-skewness"] = lambda do |d|
-    d.given(d.signed(["Return that the market does not explain, on five days (%)", "Own return on five days (%)"],[-1.0, -1.0, 4.0, -1.0, -1.0],:a,:labels=>[d.s("Day 1", "1"),"2","3","4",d.s("Day 5", "5")]), [["Bars: each day's own return, after the market (%)", "Bars: each day (%)"],:a,:bar], [["Five days, so the skew is tested on 5 days", "5 days"],:o,nil], [["Standard deviation: 2.24", "Std. deviation: 2.24"],:v,nil])
+    d.leaning([-1.2, -0.8, -0.4, 0.0, 2.4], 1.41, 1.7, [-3.4, 5.2], [[-2, "-2%"], [0, "0%"], [2, "2%"], [4, "4%"]], [3.0, 0.4, ["Long tail of gains", "Long tail|of gains"]], [["A day's own return, after the market", "Own return of a day"], :a, :dot], [["Standard deviation: 1.41%", "Std. deviation: 1.41%"], :v, :line], [["5 days", "5 days"], :o], spread: ["1.41%", "1.41%"])
   end
 
   DRAWINGS["risk/idiosyncratic-volatility"] = lambda do |d|
@@ -222,7 +246,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/moment-estimator"] = lambda do |d|
-    d.given(d.signed(["Log distance of the six largest losses to the seventh", "Log distance to the 7th loss"],[1.6, 0.7, 0.4, 0.2, 0.1, 0.0],:n,:labels=>["1","2","3","4","5","6"],:levels=>[[0.5,:a,["Average: 0.5","Average: 0.5"],:end]]), [["Bars: log distance of each of the six losses", "Bars: log distance"],:n,:bar], [["The average distance, 0.5", "Average 0.5"],:a,:dash], [["The average of the squared distances, 0.54", "Average square 0.54"],:o,nil])
+    d.given(d.plot(["Shape", "Shape"], [1.6, 6.4], [-0.25, 0.75], [[:line, [[2, -0.14], [3, 0.26], [4, 0.44], [5, 0.48], [6, 0.57]], :m], [:dots, [[2, -0.14], [3, 0.26], [4, 0.44], [5, 0.48]], :m], [:line, [[6, -0.25], [6, 0.57]], :m, true], [:dot, 6, 0.57, :m, ["Six losses: 0.57", "Six losses: 0.57"], :upleft], [:text, 5.85, 0.04, ["Above zero: a fat tail", "Above zero: a fat tail"], :m, :end]], :zero => true, :ticks => (2..6).map { |i| [i, i.to_s] }, :xname => ["Number of largest losses used", "Largest losses used"]), [["Estimate for each number of losses", "Estimate per number of losses"], :m, :line], [["Average log distance: 0.5", "Average log distance: 0.5"], :a], [["Average of the squared distances: 0.54", "Average squared distance: 0.54"], :o])
   end
 
   DRAWINGS["risk/pickands-estimator"] = lambda do |d|
@@ -230,7 +254,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/value-at-risk-backtest"] = lambda do |d|
-    d.given(d.signed(["Chance of each number of breaches in 250 days (%)", "Chance of each number (%)"],[8.1, 20.5, 25.7, 21.5, 13.4, 6.7, 2.7, 1.0, 0.3],[:n,:n,:n,:n,:n,:n,:a,:n,:n],:labels=>["0","1","2","3","4","5","6","7","8"]), [["Bars: how often each count of breaches occurs, in %", "Bars: chance of each count"],:n,:bar], [["The 6 breaches observed", "6 breaches"],:a,nil], [["The 250 days of a year", "250 days"],:o,nil], [["The expected share, 1%, so 2.5 breaches", "Expected 2.5"],:v,nil])
+    days = [-0.16, 0.41, -0.14, -0.21, -0.67, -0.13, 0.88, 0.36, 0.84, 0.23, 0.34, 0.18, -1.32, 0.73, 0.45, 0.45, -1.41, -1.48, -0.75, -0.39, 0.3, -0.01, 0.51, -0.57, 0.32, 0.41, -0.61, 1.72, 0.59, 1.24, -0.6, -0.73, -0.33, -0.08, 0.7, 0.29, -0.45, -1.0, -2.9, 1.36, -0.85, 0.3, 0.5, -1.61, 0.08, 1.47, -2.18, -0.32, -0.09, -0.86, 0.57, -0.04, -1.54, 0.91, 0.74, 1.02, 1.53, 0.4, 0.15, -1.28, 0.64, -0.57, -0.41, -1.19, -0.89, -0.47, 1.22, -1.82, -1.28, 0.24, 1.29, 0.53, -1.59, -2.09, 0.33, -0.57, -0.88, 0.81, 0.9, 0.15, 0.22, 0.36, 1.25, 0.5, 0.42, 0.44, -1.15, 0.99, 0.75, 0.43, -1.45, -0.45, 0.67, -1.35, -0.11, 0.82, -0.99, 1.29, 0.47, -0.09, 0.29, 0.56, 0.13, 0.99, -0.53, -0.33, 0.94, 0.05, -0.76, 0.89, 1.39, -0.39, -2.7, -0.1, -0.12, -0.26, 1.43, -1.01, 1.32, -1.28, -0.79, 0.69, 1.22, 0.95, 0.4, 0.18, 0.2, 0.66, -0.16, 0.33, 0.66, 0.03, 0.87, 0.65, 2.24, 0.39, -0.44, -0.38, 0.02, 1.03, -0.33, 0.44, 1.97, -2.2, -1.14, 0.28, 0.44, 0.27, -0.4, 0.68, 0.3, -0.76, 2.9, 0.56, -0.79, -0.12, -3.6, -0.06, -2.2, -0.66, 1.44, -2.9, -0.06, 1.34, 1.19, 2.04, -2.2, -0.44, -0.42, 0.85, 1.47, -2.2, 1.45, -1.86, -3.9, -1.91, 0.26, 1.58, -0.16, 0.28, 1.07, 0.22, -0.09, 2.06, 1.42, -0.2, 2.21, -0.89, 0.77, -0.19, 0.14, 0.62, 0.22, 0.58, -1.31, -1.31, 0.58, -0.85, -0.92, -1.35, 1.23, 0.75, 1.47, -0.9, 0.03, -1.12, 0.81, 1.67, -0.9, 1.67, 1.08, -0.16, -2.09, 1.55, -0.07, -0.63, 0.47, 0.48, 1.68, -1.09, 1.28, -2.8, 1.62, -0.17, -0.78, 1.14, 0.15, 0.16, 1.56, -0.25, -2.2, -0.38, -1.9, 0.87, 0.35, -0.59, 0.02, 0.85, 0.11, 1.3, -0.03, 1.0, 1.41, 1.5, -0.57, 0.81, -1.61, -0.9, -1.64, 0.93]
+    d.given(d.plot(["Returns", "Returns"], [-3, 252], [-4.4, 3.2], days.each_with_index.map { |v, i| [:bar, i, [v, 0].max, [v, 0].min, v < -2.5 ? :a : :n, 0.4] } + [[:level, -2.5, :v, nil], [:text, 44, -3.15, ["Value at Risk: -2.5%", "VaR: -2.5%"], :v, :start], [:dots, days.each_with_index.select { |v, _| v < -2.5 }.map { |v, i| [i, v] }, :a]], :ticks => [[0, ["Day 1", "Day 1"]], [125, "125"], [249, ["Day 250", "Day 250"]]]), [["6 breaches", "6 breaches"], :a, :dot], [["250 days", "250 days"], :o], [["Expected on 1% of days", "Expected on 1% of days"], :v])
   end
 
   DRAWINGS["risk/copula-simulation"] = lambda do |d|
@@ -250,7 +275,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/hurst-exponent"] = lambda do |d|
-    d.given(d.plot(["Typical move over a number of days (%)", "Typical move over days (%)"],[0.0, 20.6],[0.0, 7.0],[[:line,[[1,1],[2,1.414],[3,1.732],[4,2],[5,2.236],[6,2.449],[7,2.646],[8,2.828],[9,3],[10,3.162],[11,3.317],[12,3.464],[13,3.606],[14,3.742],[15,3.873],[16,4],[17,4.123],[18,4.243],[19,4.359],[20,4.472]],:n,true],[:line,[[1,1],[2,1.516],[3,1.933],[4,2.297],[5,2.627],[6,2.93],[7,3.214],[8,3.482],[9,3.737],[10,3.981],[11,4.215],[12,4.441],[13,4.66],[14,4.872],[15,5.078],[16,5.278],[17,5.474],[18,5.665],[19,5.851],[20,6.034]],:m],[:dot,10,3.98107,:g,["10 days: 4%", "4%"],:upleft],[:text,13,2.9,["Random walk", "Random"],:t,:start]],:ticks=>[[1,["1 day", "1"]],[10,["10", "10"]],[20,["20 days", "20"]]]), [["The spread of the price over time, in logs", "Spread over time"],:m,:line], [["Pure random chance", "Random"],:m,:dash], [["Constant: 0", "Constant: 0"],:a,nil], [["Power: 1", "Power: 1"],:o,nil], [["Exponent: 0.6, the slope of the line", "Exponent: 0.6"],:v,nil], [["Log of 10 days: 2.3", "Log of 10: 2.3"],:g,nil])
+    d.given(d.plot(["Move", "Move"], [-0.15, 3.15], [0, 1.95], [[:line, [[0, 0], [2.996, 1.498]], :n, true], [:line, [[0, 0], [2.996, 1.797]], :v], [:line, [[2.303, 0], [2.303, 1.38]], :g, true], [:dot, 2.303, 1.382, :g, ["10 days: 4%", "10 days: 4%"], :upleft], [:text, 2.36, 0.6, ["Random walk: slope 0.5", "Random:|slope 0.5"], :m, :start], [:text, 1.0, 0.9, ["This share: slope 0.6", "Slope 0.6"], :v, :end]], :ticks => [[0, ["1 day", "1 day"]], [0.693, "2"], [1.609, "5"], [2.303, "10"], [2.996, ["20 days", "20 days"]]], :xname => ["Number of days, both scales in logs", "Days, both scales in logs"]), [["Log of 10 days: 2.3", "Log of 10 days: 2.3"], :g], [["Power: 1", "Power: 1"], :o], [["Constant: 0", "Constant: 0"], :a])
   end
 
   DRAWINGS["risk/invariance-illiquidity"] = lambda do |d|
@@ -282,7 +307,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/rescaled-range-analysis"] = lambda do |d|
-    d.given(d.signed(["Average range, in standard deviations, by window", "Average range, by window"],[2.5, 3.8, 5.7, 8.7, 13.2],[:a,:n,:n,:n,:a],:labels=>[d.s("10 days", "10"),"20","40","80",d.s("160 days", "160")]), [["Bars: the average range of each window length", "Bars: average range"],:n,:bar], [["The log of the range, rising 1.66", "Log of range"],:a,nil], [["The log of the days, rising 2.77", "Log of days"],:o,nil])
+    d.loglog([[2.303, 0.916], [2.996, 1.335], [3.689, 1.74], [4.382, 2.163], [5.075, 2.58]], [[2.303, ["10 days", "10 days"]], [2.996, "20"], [3.689, "40"], [4.382, "80"], [5.075, "160"]], ["Log of the days: 2.77 further", "Days: 2.77 further"], ["Log of the range: 1.66 higher", "Range: 1.66 higher"], [["Average range of each window", "Average range of each window"], :m, :dot], [["Random walk, a slope of 0.5", "Random walk, a slope of 0.5"], :m, :dash], dashed: 0.5, xname: ["Length of the window, both scales in logs", "Window, both scales in logs"])
   end
 
   DRAWINGS["risk/risk-range"] = lambda do |d|

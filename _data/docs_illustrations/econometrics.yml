@@ -1414,7 +1414,6 @@ two-sample-t-test:
     more so when the returns are spread out. The test sets the gap of 2 points against that uncertainty. Above 2.31
     it is more than chance:
   draw: true
-  alt: Five returns of Stock A around 3% and five of Stock B around 1%, with a level at each average.
   formula: 3
   chart: >-
     Over 2021 to 2025 the t-statistics for Microsoft against Oracle, Microsoft against SAP and Oracle against SAP
@@ -1426,7 +1425,8 @@ two-sample-t-test:
     s_{p}: v
     n_{a}: g
     n_{b}: "y"
-  title: Stock A's 3% average beats Stock B's 1% by more than chance allows
+  title: "Two stocks' returns overlap, yet their averages of 1% and 3% differ clearly"
+  alt: "Two overlapping curves of daily returns, Stock B around 1% and Stock A around 3%, each with a spread of 1.22."
 mann-whitney-u-test:
   lead: >-
     Take six daily returns of two stocks, blue for A and orange for B, ranked together. Compare each day of A with

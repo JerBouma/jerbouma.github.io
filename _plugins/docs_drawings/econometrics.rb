@@ -387,7 +387,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/two-sample-t-test"] = lambda do |d|
-    d.given(d.plot(["Return of each day (%)", "Return of each day (%)"],[-0.5, 11.5],[-0.8, 6.0],[[:line,[[0.5,3],[5.5,3]],:a],[:line,[[5.5,1],[10.5,1]],:o],[:text,5.7,3.4,["Average: 3", "3"],:a,:start],[:text,10.7,1.05,["1", "1"],:o,:start],[:dots,[[1,1],[2,3],[3,2],[4,4],[5,5]],:a],[:dots,[[6,0],[7,1],[8,2],[9,1],[10,1]],:o]],:ticks=>[[3,["Stock A", "Stock A"]],[8,["Stock B", "Stock B"]]],:zero=>true), [["Typical distance to the average: 1.22", "Typical distance: 1.22"],:v], [["5 days of A", "5 days of A"],:g], [["5 days of B", "5 days of B"],:y], [["Line at 3%: the average of Stock A", "Average A: 3"],:a,:line], [["Line at 1%: the average of Stock B", "Average B: 1"],:o,:line])
+    a, b = d.bell(3, 1.22), d.bell(1, 1.22)
+    d.given(d.plot(["Returns", "Returns"], [-3, 7], [-0.05, 1.42], [[:under, b, -3, 7, :o], [:under, a, -3, 7, :a], [:line, b, :o], [:line, a, :a], [:line, [[1, 0], [1, 1.13]], :o, true], [:line, [[3, 0], [3, 1.13]], :a, true], [:line, [[1, 1.13], [3, 1.13]], :m], [:text, 2, 1.3, ["Gap: 2 points", "Gap: 2 points"], :m, :mid], [:text, 0.85, 1.13, ["Stock B: 1%", "Stock B: 1%"], :o, :end], [:text, 3.15, 1.13, ["Stock A: 3%", "Stock A: 3%"], :a, :start], [:line, [[3, 0.6], [4.22, 0.6]], :v], [:text, 4.5, 0.6, ["Spread: 1.22", "Spread: 1.22"], :v, :start]], :ticks => [[-2, "-2%"], [0, "0%"], [2, "2%"], [4, "4%"], [6, "6%"]], :xname => ["Daily return", "Daily return"]), [["5 days of A", "5 days of A"], :g], [["5 days of B", "5 days of B"], :y])
   end
 
   DRAWINGS["econometrics/wald-test"] = lambda do |d|

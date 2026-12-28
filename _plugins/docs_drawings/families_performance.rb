@@ -147,11 +147,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/modified-jensen-alpha"] = lambda do |d|
-    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 1.2], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Beta", "Beta")]), [["Ratio: 3 / 1.2 = 2.5", "3 / 1.2 = 2.5"], :m])
+    d.above_line(1.2, [["Beta: 1.2", "Beta: 1.2"], :o, :dash], [["Line: the return that each Beta calls for", "Line: return for each Beta"], :m, :line], xname: ["Beta", "Beta"], ticks: [[0, "0"], [0.5, "0.5"], [1.2, "1.2"], [2, "2"]])
   end
 
   DRAWINGS["performance/alternative-jensen-alpha"] = lambda do |d|
-    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 18], [:a, :n], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Market risk (%)", "Market risk (%)")]), [["Beta of 1.2, times the market swings of 15%", "Beta: 1.2"], :o], [["Market risk: 1.2 x 15% = 18%", "1.2 x 15% = 18%"], :v])
+    d.above_line(18.0, [["Beta: 1.2", "Beta: 1.2"], :o], [["times market swings of 15%", "times market swings of 15%"], :v], [["= 18% market risk", "= 18% market risk"], :o, :dash], [["Line: the return that each risk calls for", "Line: return for each risk"], :m, :line], xname: ["Market risk of the fund", "Market risk"], ticks: [[0, "0%"], [9, "9%"], [18, "18%"], [27, "27%"]])
   end
 
   DRAWINGS["performance/farinelli-tibiletti-ratio"] = lambda do |d|

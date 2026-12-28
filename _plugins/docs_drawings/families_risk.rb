@@ -50,15 +50,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/value-at-risk-var"] = lambda do |d|
-    d.sorted_days(D20, 2, -1.92, "VaR", [["Returns: 20 days", "Returns: 20 days"], :a], [["Tail: 10%", "Tail: 10%"], :o])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 50, [[-1.73, ["Value at Risk: -1.73%", "VaR: -1.73%"]]], [["Number of days, 1,000 in total", "Number of days, 1,000 in total"], :a, :bar], [["The worst 5% of days", "The worst 5% of days"], :o, :bar])
   end
 
   DRAWINGS["risk/conditional-value-at-risk-cvar"] = lambda do |d|
-    d.sorted_days(D20, 2, -3.5, "CVaR", [["Worst days: -4% and -3%", "Worst: -4%, -3%"], :o], [["2 days in the tail", "2 days"], :v])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 50, [[-2.48, ["Average of the worst: -2.48%", "Average: -2.48%"]]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["50 days in that tail", "50 days in that tail"], :v], [["Any other day", "Any other day"], :m, :bar], rest: :n)
   end
 
   DRAWINGS["risk/historic-entropic-value-at-risk"] = lambda do |d|
-    d.sorted_days(D20, 2, -3.72, "EVaR", [["z: 0.59", "z: 0.59"], :a], [["Mean of the exponentials: 54.7", "Mean: 54.7"], :v], [["Tail: 10%", "Tail: 10%"], :o])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 50, [[-3.39, ["Entropic Value at Risk: -3.39%", "EVaR: -3.39%"]]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["z: 0.68", "z: 0.68"], :a], [["Average of the exponentials: 7.35", "Average exponential: 7.35"], :v], rest: :n)
   end
 
   DRAWINGS["risk/gaussian-var"] = lambda do |d|
@@ -106,7 +106,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/hill-estimator"] = lambda do |d|
-    d.given(d.signed(["Log distance of the six largest losses to the seventh", "Log distance to the 7th loss"], [1.6, 0.7, 0.4, 0.2, 0.1, 0.0], :n, :labels => %w[1 2 3 4 5 6], :levels => [[0.5, :a, ["Average: 0.5", "Average: 0.5"], :end]]), [["Bars: how far each of the 6 largest losses lies beyond the 7th", "Bars: distance to 7th"], :n, :bar], [["The average, 0.5, the Hill shape", "Hill shape 0.5"], :a, :dash])
+    d.given(d.plot(["Shape", "Shape"], [0.6, 6.4], [0, 1.08], [[:line, [[1, 0.9], [2, 0.75], [3, 0.7], [4, 0.625], [5, 0.6], [6, 0.5]], :m], [:dots, [[1, 0.9], [2, 0.75], [3, 0.7], [4, 0.625], [5, 0.6]], :m], [:line, [[6, 0], [6, 0.5]], :a, true], [:dot, 6, 0.5, :a, ["Six losses: 0.5", "Six losses: 0.5"], :downleft]], :ticks => (1..6).map { |i| [i, i.to_s] }, :xname => ["Number of largest losses used", "Largest losses used"]), [["Hill shape for each number of losses", "Hill shape per number of losses"], :m, :line])
   end
 
   DRAWINGS["risk/parkinson-volatility"] = lambda do |d|
@@ -130,39 +130,39 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/garch-volatility-model"] = lambda do |d|
-    d.next_variance("1.47", [0.05, :g, ["Constant", "Constant"]], [0.32, :o, ["Squared shock", "Shock"]], [1.1, :a, ["Yesterday's variance", "Yesterday"], "1.10"])
+    d.news(->(e) { 1.15 + 0.08 * e * e }, "1.47", 2.2, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [1.1, :a, ["Yesterday's variance: 1.10", "Yesterday: 1.10"]], [0.32, :o, ["Squared shock: 0.32", "Squared shock: 0.32"]]])
   end
 
   DRAWINGS["risk/glosten-jagannathan-runkle-garch"] = lambda do |d|
-    d.next_variance("1.87", [0.05, :g, ["Constant", "Constant"]], [0.32, :o, ["Squared shock", "Shock"]], [0.4, :v, ["Extra after a fall", "Fall"], "0.40"], [1.1, :a, ["Yesterday's variance", "Yesterday"], "1.10"])
+    d.news(->(e) { 1.15 + (0.08 + (e.negative? ? 0.1 : 0)) * e * e }, "1.87", 3.0, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [1.1, :a, ["Yesterday's variance: 1.10", "Yesterday: 1.10"]], [0.32, :o, ["Squared shock: 0.32", "Squared shock: 0.32"]], [0.4, :v, ["Extra after a fall: 0.40", "Extra after a fall: 0.40"]]], rise: "1.47")
   end
 
   DRAWINGS["risk/exponential-garch"] = lambda do |d|
-    d.next_variance("0.56", [0.01, :g, ["Constant", "Constant"]], [0.18, :o, ["Size of the shock", "Size"]], [0.16, :v, ["Sign of the shock", "Sign"]], [0.21, :a, ["Yesterday's variance", "Yesterday"]])
+    d.news(->(z) { 0.224 + 0.15 * (z.abs - 0.798) - 0.08 * z }, "0.56", 0.95, [[0.01, :g, ["Constant: 0.01", "Constant: 0.01"]], [0.214, :a, ["Yesterday's variance: 0.21", "Yesterday: 0.21"]], [0.18, :o, ["Size of the shock: 0.18", "Size of the shock: 0.18"]], [0.16, :v, ["Sign of the shock: 0.16", "Sign of the shock: 0.16"]]], rise: "0.24", unit: ["Yesterday's return, in standard deviations", "Yesterday's return, in deviations"], sign: "")
   end
 
   DRAWINGS["risk/integrated-garch"] = lambda do |d|
-    d.next_variance("1.52", [0.05, :g, ["Constant", "Constant"]], [0.32, :o, ["Squared shock", "Shock"]], [1.15, :a, ["Yesterday's variance", "Yesterday"]])
+    d.news(->(e) { 1.2 + 0.08 * e * e }, "1.52", 2.2, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [1.15, :a, ["Yesterday's variance: 1.15", "Yesterday: 1.15"]], [0.32, :o, ["Squared shock: 0.32", "Squared shock: 0.32"]]])
   end
 
   DRAWINGS["risk/asymmetric-power-arch"] = lambda do |d|
-    d.next_variance("1.43", [0.05, :g, ["Constant", "Constant"]], [0.23, :o, ["The shock", "Shock"]], [0.11, :v, ["Extra after a fall", "Fall"]], [1.04, :a, ["Yesterday's volatility", "Yesterday"]])
+    d.news(->(e) { 1.09 + 0.08 * (e.abs - 0.3 * e)**1.5 }, "1.43", 2.1, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [1.04, :a, ["Yesterday's volatility: 1.04", "Yesterday: 1.04"]], [0.226, :o, ["The shock: 0.23", "The shock: 0.23"]], [0.109, :v, ["Extra after a fall: 0.11", "Extra after a fall: 0.11"]]], rise: "1.22")
   end
 
   DRAWINGS["risk/threshold-garch"] = lambda do |d|
-    d.next_variance("1.24", [0.05, :g, ["Constant", "Constant"]], [0.16, :o, ["The shock", "Shock"]], [0.048, :v, ["Extra after a fall", "Fall"], "0.05"], [0.984, :a, ["Yesterday's volatility", "Yesterday"], "0.98"])
+    d.news(->(e) { 1.034 + 0.08 * (e.abs - 0.3 * e) }, "1.24", 1.8, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [0.984, :a, ["Yesterday's volatility: 0.98", "Yesterday: 0.98"]], [0.16, :o, ["The shock: 0.16", "The shock: 0.16"]], [0.048, :v, ["Extra after a fall: 0.05", "Extra after a fall: 0.05"]]], rise: "1.15")
   end
 
   DRAWINGS["risk/nonlinear-garch"] = lambda do |d|
-    d.next_variance("1.32", [0.05, :g, ["Constant", "Constant"]], [0.23, :o, ["The shock", "Shock"]], [1.04, :a, ["Yesterday's volatility", "Yesterday"]])
+    d.news(->(e) { 1.09 + 0.08 * e.abs**1.5 }, "1.32", 2.0, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [1.04, :a, ["Yesterday's volatility: 1.04", "Yesterday: 1.04"]], [0.226, :o, ["The shock: 0.23", "The shock: 0.23"]]])
   end
 
   DRAWINGS["risk/nonlinear-asymmetric-garch"] = lambda do |d|
-    d.next_variance("1.78", [0.05, :g, ["Constant", "Constant"]], [0.4, :o, ["Squared shock", "Shock"], "0.40"], [0.225, :v, ["The shift", "Shift"], "0.23"], [1.1, :a, ["Yesterday's variance", "Yesterday"], "1.10"])
+    d.news(->(z) { 1.15 + 0.1 * (z - 0.5)**2 }, "1.78", 2.6, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [1.1, :a, ["Yesterday's variance: 1.10", "Yesterday: 1.10"]], [0.4, :o, ["Squared shock: 0.40", "Squared shock: 0.40"]], [0.225, :v, ["The shift: 0.23", "The shift: 0.23"]]], rise: "1.38", unit: ["Yesterday's return, in standard deviations", "Yesterday's return, in deviations"], sign: "")
   end
 
   DRAWINGS["risk/component-garch"] = lambda do |d|
-    d.next_variance("1.46", [1.2, :v, ["The slow part", "Slow part"], "1.20"], [0.224, :o, ["Shock above it", "Shock"], "0.22"], [0.04, :a, ["Yesterday above it", "Yesterday"]])
+    d.news(->(e) { 1.24 + 0.08 * (e * e - 1.2) }, "1.46", 2.2, [[1.2, :v, ["The slow part: 1.20", "The slow part: 1.20"]], [0.04, :a, ["Yesterday's variance above it: 0.04", "Yesterday above it: 0.04"]], [0.224, :o, ["Shock above it: 0.22", "Shock above it: 0.22"]]])
   end
 
   DRAWINGS["risk/realized-garch"] = lambda do |d|
@@ -190,7 +190,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/absolute-value-garch"] = lambda do |d|
-    d.build_up([1.32, :n, ["Tomorrow", "Tomorrow"], "1.32"], [0.05, :g, ["Constant", "Constant"], "0.05"], [0.179, :o, ["Shock: 2 deviations", "Shock"], "0.18"], [0.0447, :e, ["Shift: 0.5 more", "Shift"], "0.04"], [0.0671, :v, ["Extra after a fall", "Fall"], "0.07"], [0.984, :a, ["Yesterday's volatility", "Yesterday"], "0.98"])
+    d.news(->(z) { 1.034 + 0.0894 * ((z - 0.5).abs - 0.3 * (z - 0.5)) }, "1.32", 1.9, [[0.05, :g, ["Constant: 0.05", "Constant: 0.05"]], [0.984, :a, ["Yesterday's volatility: 0.98", "Yesterday: 0.98"]], [0.179, :o, ["The shock: 0.18", "The shock: 0.18"]], [0.045, :e, ["The shift: 0.04", "The shift: 0.04"]], [0.067, :v, ["Extra after a fall: 0.07", "Extra after a fall: 0.07"]]], rise: "1.13", unit: ["Yesterday's return, in standard deviations", "Yesterday's return, in deviations"], sign: "")
   end
 
   DRAWINGS["risk/absorption-ratio"] = lambda do |d|
@@ -242,7 +242,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/correlation-dimension"] = lambda do |d|
-    d.given(d.day_columns([1.0, 4.0, 16.0, 64.0], [:n, :n, :a, :n], labels: [d.s("Distance 1", "1"), "2", "4", "8"], xname: ["Distance that counts as alike", "Distance"]), [["Pairs within distance 4, 16 of them", "16 pairs at 4"], :a, :bar], [["The other distances", "Other distances"], :n, :bar], ["Log of 16 pairs: 2.77", :a], ["Log of distance 4: 1.39", :o])
+    d.loglog([[0, 0], [0.693, 1.386], [1.386, 2.773]], [[0, ["Distance 1", "Distance 1"]], [0.693, "2"], [1.386, "4"]], ["Log of the distance: 1.39 further", "Distance: 1.39 further"], ["Log of the pairs: 2.77 higher", "Pairs: 2.77 higher"], [["Pairs of moments within each distance: 1, 4 and 16", "Pairs within it: 1, 4 and 16"], :m, :dot], xname: ["Distance that counts as alike, both scales in logs", "Distance, both scales in logs"])
   end
 
   DRAWINGS["risk/detrended-fluctuation-analysis"] = lambda do |d|
@@ -266,7 +266,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/ewma-volatility"] = lambda do |d|
-    d.given(d.share(["Variance: 1.72, so the volatility is 1.3% a day", "Variance 1.72: volatility 1.3%"], [1.175, :o, ["94% of yesterday: 1.18", "94%: 1.18"], "1.18"], [0.54, :v, ["6% of the squared return: 0.54", "6%: 0.54"], "0.54"]), ["Weight of the day before: 0.94", :a])
+    weights = (0..24).map { |i| 6 * 0.94**i }
+    d.given(d.plot(["Weight", "Weight"], [0.2, 25.8], [0, 7.2], weights.each_with_index.map { |v, i| [:bar, i + 1, v, 0, i.zero? ? :v : :p, 0.38] } + [[:text, 0.6, 6.4, ["Yesterday: 6%", "Yesterday: 6%"], :v, :start], [:text, 25.4, 3.7, ["All days before: 94%", "All days before: 94%"], :o, :end]], :ticks => [[1, "1"], [10, "10"], [20, "20"]], :xname => ["Days ago", "Days ago"]), [["Each day weighs 0.94 times the day after it", "Each day: 0.94 times the next"], :a], [["Squared return of yesterday: 9", "Squared return: 9"], :v, :bar], [["Variance of the days before: 1.25", "Variance before: 1.25"], :o, :bar])
   end
 
   DRAWINGS["risk/evt-cvar"] = lambda do |d|
@@ -284,7 +285,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/expectile-var"] = lambda do |d|
-    d.given(d.day_columns(D20, [:o, :o, :o] + [:a] * 17, levels: [[-1.59, :g, ["Expectile: -1.59%", "Expectile|-1.59%"], :end, :above]], pad: d.s(200, 64), xname: ["Return, worst to best", "Return"]), [["The three returns below it", "Three below"], :o, :bar], [["The seventeen above it", "Seventeen above"], :a, :bar], [["The expectile, -1.59%", "Expectile"], :g, :dash], [["Alpha 0.1: weight 0.1 below, 0.9 above", "Alpha 0.1"], :g, nil], ["Average gap above it: 1.81", :a], ["Average gap below it: 0.20", :o])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 100, [[-1.26, ["Expectile: -1.26%", "Expectile: -1.26%"], :g]], [["Days below it, average gap 0.072", "Below, average gap 0.072"], :o, :bar], [["Days above it, average gap 1.36", "Above, average gap 1.36"], :a, :bar], [["Alpha 0.05: weight 0.05 above, 0.95 below", "Weight 0.05 above, 0.95 below"], :g])
   end
 
   DRAWINGS["risk/factor-analysis"] = lambda do |d|
@@ -292,11 +293,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/filtered-historical-cvar"] = lambda do |d|
-    d.given(d.day_columns(DocsIllustrations::Pen::SCALED.sort, [:p, :p] + [:n] * 18, levels: [[-2.1, :o, ["Average of the|worst two: -2.1", "Average|-2.1"], :end, :below]], pad: d.s(200, 64), xname: ["Day, worst to best", "Day"]), [["The two worst, in volatilities", "Two worst"], :p, :bar], [["The other returns", "Other returns"], :n, :bar], [["Their average, -2.1", "Average -2.1"], :o, :dash], ["Volatility today: 2.1%", :v], ["Average return: 0.05%", :a])
+    d.histogram(-17, [1, 0, 0, 3, 3, 4, 6, 10, 16, 20, 29, 36, 51, 62, 64, 76, 77, 82, 81, 79, 77, 61, 40, 28, 31, 21, 14, 7, 7, 1, 2, 2, 3, 3, 1, 1, 1], 50, [[-2.05, ["Average of the worst: -2.05", "Average: -2.05"], :o]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["Volatility tomorrow: 2.1%", "Volatility tomorrow: 2.1%"], :v], [["Average return: 0.05%", "Average return: 0.05%"], :a], rest: :n, unit: "", xname: ["Return, in volatilities of its day", "Return, in volatilities"])
   end
 
   DRAWINGS["risk/filtered-historical-var"] = lambda do |d|
-    d.given(d.day_columns(DocsIllustrations::Pen::SCALED.sort, [:p, :p] + [:n] * 18, levels: [[-1.53, :o, ["10% cut-off: -1.53", "10%|-1.53"], :end, :above]], pad: d.s(200, 64), xname: ["Day, worst to best", "Day"]), [["The two worst, below the cut-off", "Below cut-off"], :p, :bar], [["The other returns", "Other returns"], :n, :bar], [["The cut-off, -1.53 volatilities", "Cut-off -1.53"], :o, :dash], ["Volatility today: 2.1%", :v], ["Average return: 0.05%", :a])
+    d.histogram(-17, [1, 0, 0, 3, 3, 4, 6, 10, 16, 20, 29, 36, 51, 62, 64, 76, 77, 82, 81, 79, 77, 61, 40, 28, 31, 21, 14, 7, 7, 1, 2, 2, 3, 3, 1, 1, 1], 50, [[-1.62, ["5% cut-off: -1.62", "5%: -1.62"], :o]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["Volatility tomorrow: 2.1%", "Volatility tomorrow: 2.1%"], :v], [["Average return: 0.05%", "Average return: 0.05%"], :a], rest: :n, unit: "", xname: ["Return, in volatilities of its day", "Return, in volatilities"])
   end
 
   DRAWINGS["risk/fractionally-integrated-garch"] = lambda do |d|
@@ -308,11 +309,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/central-moments"] = lambda do |d|
-    d.given(d.day_columns(F8.map { |v| (v**3).round(2) }, [:b] * 7 + [:a], labels: F8.map { |v| "#{v}%" }, levels: [[-4.66, :m, ["Average of the eight: -4.7", "Average|-4.7"], :end, :below]], pad: d.s(200, 64), xname: ["Daily return", "Return"]), [["Each bar: a return's distance from 0%, cubed", "Each bar: distance cubed"], :b, :bar], [["The fall of 3.4%, which decides the sum", "The fall"], :a, :bar], [["The average of the eight, -4.7", "Average -4.7"], :m, :dash], [["Order 3: cubed, so the sign stays", "Order: 3, cubed"], :v, nil], ["Returns: 8", :g], ["Average return: 0%", :o])
+    d.leaning([-2.8, -1.4, -0.2, 0.4, 0.6, 1.0, 1.2, 1.2], 1.43, -1.31, [-5.2, 3.2], [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"]], [-3.1, 0.4, ["Long tail of losses", "Long tail|of losses"]], [["A daily return", "A daily return"], :a, :dot], [["Order 3: each distance from the average is cubed", "Order 3: distances cubed"], :v], [["8 returns", "8 returns"], :g])
   end
 
   DRAWINGS["risk/kurtosis"] = lambda do |d|
-    d.given(d.day_columns([0.24, 0.03, 0.01, 0.1, 0.0, 0.0, 0.03, 32.7], [:b] * 7 + [:a], labels: F8.map { |v| "#{v}%" }, pad: d.s(200, 64), xname: ["Daily return", "Return"]), [["Each bar: a return's standardized distance, to the fourth power", "Each bar: distance to the 4th"], :b, :bar], [["The 3.4% fall, 32.7 of the 33.1", "The fall, 32.7"], :a, :bar], [["Together: 33.1 over the eight returns", "Together: 33.1"], :a, nil], ["Returns: 8", :o])
+    d.tails(7.93, 1.45, ["Daily return", "Daily return"], [[-4, "-4%"], [-2, "-2%"], [0, "0%"], [2, "2%"], [4, "4%"]], [[-6, "-6%"], [-5, "-5%"], [-4, "-4%"]], [["Returns with fat tails", "Returns with fat tails"], :a, :line], [["Normal curve, just as volatile", "Normal curve, just as volatile"], :m, :dash], [["More extreme days than normal", "More extreme days than normal"], :e, :bar], [["A daily return", "A daily return"], :a, :dot], [["20 returns", "20 returns"], :o], dots: [-4.0, 4.0] + [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.2].flat_map { |v| [v, -v] })
   end
 
   DRAWINGS["risk/l-moment-risk-measure"] = lambda do |d|
