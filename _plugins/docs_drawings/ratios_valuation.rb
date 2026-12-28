@@ -72,10 +72,6 @@ module DocsIllustrations
     top + h + d.s(26, 46)
   end
 
-  DRAWINGS["ratios/total-payout-ratio"] = lambda do |d|
-    d.share(["Net income: 100", "Net income: 100"], [40, :o, ["Dividends", "Dividends"]], [60, :v, ["Share buybacks", "Buybacks"]], :tone => :a)
-  end
-
   DRAWINGS["ratios/tangible-asset-value"] = lambda do |d|
     d.flow([300, :a, ["Total assets", "Assets"]], [-200, :o, ["Total liabilities", "Liabilities"]], [-20, :v, ["Goodwill", "Goodwill"]], [nil, :m, ["Tangible value", "Tangible"]])
   end
@@ -118,14 +114,6 @@ module DocsIllustrations
 
   DRAWINGS["ratios/price-to-tangible-book"] = lambda do |d|
     d.stack(["Market value: 300", "Market value: 300"], [100, :a, ["Tangible book value", "Tangible"]], [200, :o, ["Paid on top of it", "On top"]])
-  end
-
-  DRAWINGS["ratios/net-equity-financing"] = lambda do |d|
-    d.signed(nil, [20, -80, -60, 200], [:a, :o, :v, :g], :labels => [["Raised", "Raised"], ["Buybacks and dividends", "Paid out"], ["Net financing", "Net"], ["Average assets", "Assets"]], :size => d.s(18, 15))
-  end
-
-  DRAWINGS["ratios/net-debt-financing"] = lambda do |d|
-    d.flow([50, :a, ["Borrowed", "Borrowed"]], [-40, :o, ["Repaid", "Repaid"]], [nil, :v, ["Net financing", "Net"]], [200, :g, ["Average assets", "Assets"], :new])
   end
 
   DRAWINGS["ratios/cash-productivity"] = lambda do |d|

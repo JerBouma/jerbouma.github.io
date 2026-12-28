@@ -360,15 +360,15 @@ financial-stress-index-ciss:
     area peaked at 0.0205 in August:
 fitted-bond-curve:
   lead: >-
-    Take a curve fitted to the prices of a group of bonds, with a level of 4.5%, a slope of -1.2 points
-    and humps of 0.8 and 0.6 points. At a maturity of seven years the slope still counts for 0.277, the
-    first hump for 0.247 and the second for 0.236:
+    Take a curve fitted to the prices of a group of bonds, with a level of 4.5%, a slope of -1.2 points and humps
+    of 0.8 and 0.6 points. At a maturity of seven years the slope still counts for 0.277, the first hump for 0.247
+    and the second for 0.236:
   draw: true
   alt: Steps from a level of 4.5, down 0.33 for the slope and up 0.20 and 0.14 for the two humps, to 4.51.
   formula: 6
   chart: >-
-    The fitted zero rate rises from 4.28% at half a year to 5.46% at thirty years, with its peak of 5.49%
-    at twenty years:
+    The fitted zero rate rises from 4.28% at half a year to 5.46% at thirty years, with its peak of 5.49% at twenty
+    years:
   numbers: "[a:4.5] - [o:1.2 \\cdot 0.277] + [v:0.8 \\cdot 0.247] + [g:0.6 \\cdot 0.236] = 4.51"
   color:
     "\\beta_{0}": a
@@ -556,15 +556,13 @@ key-rate-duration:
     "\\Delta y": g
 kim-wright-term-premium:
   lead: >-
-    Take a fitted two-year yield of 4.6%, while the short rate is expected to fall from 4.8% to 3.6% in
-    those two years, 4.2% on average. The 0.4 points in between are the term premium:
+    Take a ten-year Treasury yield of 4.3% again. Kim and Wright also use surveys of what economists expect, and
+    here those put the average short rate at 3.6%. That leaves 0.7 points for the term premium:
   draw: true
-  alt: >-
-    A short rate expected to fall from 4.8% to 3.6% over two years, 4.2% on average, below a fitted yield
-    of 4.6%.
+  alt: A yield of 4.3% above the 3.6% that is expected from the short rate.
   chart: 'The ten-year Kim-Wright term premium peaked at 1.08% in September 2026, after 0.75% in May:'
   formula: 0
-  numbers: "[a:4.6\\%] - [o:4.2\\%] = 0.4\\%"
+  numbers: "[a:4.3\\%] - [o:3.6\\%] = 0.7\\%"
   color:
     Fitted Yield: a
     Expected Short Rate: o
@@ -619,12 +617,10 @@ moody-s-corporate-bond-yields:
     Aaa Yield: o
 nelson-siegel-fitted-bond-curve:
   lead: >-
-    Take a curve fitted to bond prices with a level of 4.3%, a slope of -1 point and a hump of 1 point,
-    with its decay at 2 years. At five years the slope still counts for 0.367 and the hump for 0.285:
+    Take a curve fitted to bond prices with a level of 4.3%, a slope of -1 point and a hump of 1 point, with its
+    decay at 2 years. At five years the slope still counts for 0.367 and the hump for 0.285:
   draw: true
-  alt: >-
-    The level as a flat line, the level with the slope below it, and the fitted curve with the hump added
-    on top.
+  alt: Steps from a level of 4.3, down 0.37 for the slope and up 0.29 for the hump, to 4.22.
   formula: 2
   chart: >-
     The Nelson-Siegel zero rate rises from 4.46% at half a year to 5.64% at thirty years, and the instantaneous
@@ -638,15 +634,12 @@ nelson-siegel-fitted-bond-curve:
     C_{1}: v
 nelson-siegel-model:
   lead: >-
-    Take a curve with a level of 3.5%, a slope of 1 point and a trough of -1 point, with its decay at
-    1.5 years. At five years the slope still counts for 0.289 and the trough for 0.254:
+    Take a curve with a level of 3.5%, a slope of 1 point and a trough of -1 point, with its decay at 1.5 years.
+    At five years the slope still counts for 0.289 and the trough for 0.254:
   draw: true
-  alt: >-
-    Three lines by maturity: a flat level of 3.5, a slope that fades from 1 and a trough, with the zero
-    rate as their sum.
+  alt: Steps from a level of 3.5, up 0.29 for the slope and down 0.25 for the trough, to 3.54.
   chart: >-
-    The level factor is 4.13% on the first day shown and 3.99% on the last, with the slope at -1.15% and
-    then -1.07%:
+    The level factor is 4.13% on the first day shown and 3.99% on the last, with the slope at -1.15% and then -1.07%:
   formula: 2
   numbers: "[a:3.5] + [o:1 \\cdot 0.289] - [v:1 \\cdot 0.254] = 3.54"
   color:

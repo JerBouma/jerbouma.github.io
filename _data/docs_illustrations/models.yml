@@ -2,41 +2,18 @@
 
 dupont-analysis:
   lead: >-
-    Take a company with 40 of equity. It has 100 of assets, sells for 80 a year and keeps 8 of that as
-    profit. Each step to the next bar is one of the three factors:
-  rows:
-  - title: Equity
-    parts:
-    - size: 40
-      value: '40'
-      color: o
-  - title: 'Assets are 2.5 times the equity: equity multiplier'
-    title_short: Assets, 2.5 times the equity
-    parts:
-    - size: 100
-      value: '100'
-  - title: 'Revenue is 0.8 times the assets: asset turnover'
-    title_short: Revenue, 0.8 times the assets
-    parts:
-    - size: 80
-      value: '80'
-  - title: 'Net income is 10% of the revenue: net profit margin'
-    title_short: Net income, 10% of the revenue
-    parts:
-    - size: 8
-      value: '8'
-      color: o
-  alt: >-
-    Four bars on one scale: equity of 40, assets of 100 (2.5 times the equity), revenue of 80 (0.8 times
-    the assets) and net income of 8 (10% of the revenue).
+    Take a company with 40 of equity, which finances 80 of assets, on which it makes 100 of revenue. Of that revenue
+    18 is left as net income, a return on equity of 45%. Each step to the next column is one of the three factors:
+  draw: true
+  alt: Columns for equity of 40, assets of 80, revenue of 100 and net income of 18.
   color:
-    Net Profit Margin: a
-    Asset Turnover: a
-    Equity Multiplier: a
-  numbers: "[a:10\\%] \\cdot [a:0.8] \\cdot [a:2.5] = 20\\%"
+    Net Profit Margin: v
+    Asset Turnover: g
+    Equity Multiplier: "y"
+  numbers: "[v:18\\%] \\cdot [g:1.25] \\cdot [y:2] = 45\\%"
   chart: >-
-    Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show
-    that the margin made the difference, as the turnover and the multiplier barely moved:
+    Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show that the
+    margin made the difference, as the turnover and the multiplier barely moved:
 weighted-average-cost-of-capital-wacc:
   lead: >-
     Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt
@@ -60,64 +37,28 @@ weighted-average-cost-of-capital-wacc:
     2022 to 2025:
 gordon-growth-model-ggm:
   lead: >-
-    Take a share that pays a dividend of 5, which grows by 2% a year, while investors require a return
-    of 7%. Each later dividend is a bit higher but worth less today, and all of them together are the
-    value of the share:
-  columns:
-    title: Each year's dividend (dashed) and what it is worth today
-    title_short: Dividend (dashed) and its worth today
-    values:
-    - 4.77
-    - 4.54
-    - 4.33
-    - 4.13
-    - 3.94
-    - 3.75
-    - 3.58
-    - 3.41
-    - 3.25
-    - 3.1
-    - 2.95
-    - 2.82
-    outline:
-    - 5.1
-    - 5.2
-    - 5.31
-    - 5.41
-    - 5.52
-    - 5.63
-    - 5.74
-    - 5.86
-    - 5.98
-    - 6.09
-    - 6.22
-    - 6.34
-    below:
-    - at: 0.5
-      label: Year 1
-    - at: 11.5
-      label: Year 12, and so on
-      label_short: Year 12, etc.
-  alt: >-
-    Twelve yearly dividends that grow from 5.10 to 6.34, each with its value today, which shrinks from
-    4.77 to 2.82.
+    Take a share that pays a dividend of 4, which grows by 4% a year, while investors require a return of 10%. Growth
+    makes up for part of that return, so the dividend has to cover the other 6%. The share is worth the price at
+    which it does:
+  draw: true
+  alt: A required return of 10% above a growth of 4%, which leaves 6%, and a dividend of 4 per share.
   color:
     Dividends Per Share: a
     Growth Rate: o
-    Rate of Return: a
-  numbers: "\\frac{[a:5] \\cdot (1 + [o:2\\%])}{[a:7\\%] - [o:2\\%]} = 102"
+    Rate of Return: v
+  numbers: "\\frac{[a:4] \\cdot (1 + [o:4\\%])}{[v:10\\%] - [o:4\\%]} = 69"
   chart: >-
-    For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows
-    how strongly it reacts to the two rates:
+    For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows how strongly
+    it reacts to the two rates:
 extended-dupont-analysis:
   lead: >-
-    Take a company with 40 of equity, which finances 80 of assets, on which it makes 100 of revenue. Of
-    that revenue 30% is operating income. It keeps 80% of this after interest and 75% of the rest after
-    tax, so 18 is left, a return on equity of 45%:
+    Take the same company, with 40 of equity, 80 of assets and 100 of revenue. The net margin is now split into
+    three factors: 30% of the revenue is operating income, 80% of that is left after interest and 75% of the rest
+    after tax. That is 18 again, a return on equity of 45%:
   draw: true
   alt: >-
-    Columns for equity of 40, assets of 80, revenue of 100, operating income of 30, 24 after interest
-    and 18 after tax.
+    Columns for equity of 40, assets of 80, revenue of 100, operating income of 30, 24 after interest and 18 after
+    tax.
   formula: 5
   chart: 'Alphabet''s return on equity fell from 32% in 2021 to 24% in 2022, then rose to 36% in 2025:'
   numbers: "[a:0.8] \\cdot [o:0.75] \\cdot [v:30\\%] \\cdot [g:1.25] \\cdot [y:2] = 45\\%"
@@ -189,10 +130,10 @@ intrinsic-valuation:
     Weighted Average Shares Diluted: o
 free-cash-flow-to-equity-valuation:
   lead: >-
-    Take a company whose cash to its shareholders is 8 next year and grows by 5% a year for good, discounted
-    at a cost of equity of 10%. That cash is worth 160 today, which is 16 for each of its 10 shares:
+    Take a company whose cash to its shareholders is 8 next year and grows by 5% a year for good, discounted at
+    a cost of equity of 10%. That cash is worth 160 today, which is 16 for each of its 10 shares:
   draw: true
-  alt: An equity value of 160 in ten parts of 16, one for each share.
+  alt: An equity value of 160, of which 60 from the first ten years, above ten shares of 16.
   chart: 'Adobe came to about 221 per share in this model, against 61 for Salesforce and 170 for Intuit:'
   numbers: "\\frac{[a:160]}{[o:10]} = 16"
   color:
@@ -200,13 +141,13 @@ free-cash-flow-to-equity-valuation:
     Weighted Average Shares Diluted: o
 total-payout-model:
   lead: >-
-    Take a company that pays 4 per share in dividends and buys back shares worth 2 per share in a year,
-    so 6 in total. The payout grows by 4% a year and investors require 10%:
+    Take the same share, with a dividend of 4, a growth of 4% a year and a required return of 10%. The company also
+    buys back shares worth 2 per share in a year, which reach the shareholders too, so 6 in total counts:
   draw: true
   alt: A required return of 10% above a growth of 4%, which leaves 6%, and a payout of 6 per share.
   chart: >-
-    Coca-Cola's total payout value fell from 107 per share in 2021 to 72 in 2023, and with the forecasts
-    it reaches 124 in 2030:
+    Coca-Cola's total payout value fell from 107 per share in 2021 to 72 in 2023, and with the forecasts it reaches
+    124 in 2030:
   numbers: "\\frac{[a:6] \\cdot (1 + [o:4\\%])}{[v:10\\%] - [o:4\\%]} = 104"
   color:
     Total Payout per Share: a
@@ -231,15 +172,15 @@ walter-model:
     k: g
 altman-z-score:
   lead: >-
-    Take a company whose five ratios are 0.3, 0.4, 0.2, 0.9 and 1.2. Each has its own weight. Sales add
-    most here, but the operating profit has the largest weight, so a loss there pulls the score down fastest.
-    Above 2.99 a company is in the safe zone:
+    Take a company whose five ratios are 0.3, 0.4, 0.2, 0.9 and 1.2. Each has its own weight. Sales add most here,
+    but the operating profit has the largest weight, so a loss there pulls the score down fastest. Above 2.99 a
+    company is in the safe zone:
   draw: true
-  alt: Five steps of 0.36, 0.56, 0.66, 0.54 and 1.20 that add up to 3.32.
-  numbers: >-
-    1.2 \cdot [a:0.3] + 1.4 \cdot [o:0.4] + 3.3 \cdot [v:0.2] + 0.6 \cdot [g:0.9] + 1.0 \cdot [y:1.2]
-    = 3.32
-  chart: 'Uber''s score rose from -2.04 in 2021 to 1.06 in 2025, and Netflix''s reached 5.29 by 2025:'
+  alt: Steps of 0.36, 0.56, 0.66, 0.54 and 1.20 that add up to a score of 3.32.
+  numbers: 1.2 \cdot [a:0.3] + 1.4 \cdot [o:0.4] + 3.3 \cdot [v:0.2] + 0.6 \cdot [g:0.9] + 1.0 \cdot [y:1.2] = 3.32
+  chart: >-
+    With the weights for companies outside manufacturing, Uber's score rose from -2.04 in 2021 to 1.06 in 2025,
+    and Netflix's reached 5.29:
   color:
     X_{1}: a
     X_{2}: o
@@ -249,14 +190,14 @@ altman-z-score:
   formula: 5
 altman-z-score-private-firms:
   lead: >-
-    Take a company that is not on the stock exchange, so it has no market value. This version uses the
-    book value of its equity instead, with other weights and other limits. The five parts end just inside
-    the safe zone:
+    Take the same company, but now not on the stock exchange, so there is no market value. This version uses the
+    book value of the equity, which is 0.9 times the liabilities here, with other weights and other limits. The
+    score of 2.75 falls just below the safe zone:
   draw: true
-  alt: A bar for the score of 3.05 in five parts, above a bar with the zones for distress, grey and safe.
+  alt: Steps of 0.22, 0.34, 0.62, 0.38 and 1.20 that add up to a score of 2.75.
   numbers: >-
-    0.717 \cdot [a:0.6] + 0.847 \cdot [o:0.5] + 3.107 \cdot [v:0.2] + 0.420 \cdot [g:0.9] + 0.998 \cdot
-    [y:1.2] = 3.05
+    0.717 \cdot [a:0.3] + 0.847 \cdot [o:0.4] + 3.107 \cdot [v:0.2] + 0.420 \cdot [g:0.9] + 0.998 \cdot [y:1.2]
+    = 2.75
   chart: 'Uber''s score rose from -0.12 in 2021 to 1.33 in 2025, while Netflix''s reached 2.61:'
   color:
     X_{1}: a
@@ -267,12 +208,12 @@ altman-z-score-private-firms:
   formula: 5
 altman-z-score-non-manufacturers:
   lead: >-
-    Take a shop or a service company. How much it sells for each euro of assets differs so much between
-    such companies that sales are left out. Four ratios remain, and working capital counts most here.
-    Above 2.60 a company is safe, below 1.10 it is in distress. For the safe one:
+    Take the same company again, now as a shop or a service company. How much such companies sell for each euro
+    of assets differs so much that sales are left out. The other four ratios get larger weights, which gives a higher
+    score, so this version also has limits of its own:
   draw: true
-  alt: 'Two stacked bars: a safe company with 3.59 and a weak one with 0.82.'
-  numbers: 6.56 \cdot [a:0.2] + 3.26 \cdot [o:0.3] + 6.72 \cdot [v:0.1] + 1.05 \cdot [g:0.6] = 3.59
+  alt: Steps of 1.97, 1.30, 1.34 and 0.95 that add up to a score of 5.56, without a step for sales.
+  numbers: 6.56 \cdot [a:0.3] + 3.26 \cdot [o:0.4] + 6.72 \cdot [v:0.2] + 1.05 \cdot [g:0.9] = 5.56
   chart: 'Netflix''s score reached 5.29 in 2025, while Uber''s rose from -2.04 to 1.06 over the same years:'
   color:
     X_{1}: a
@@ -282,14 +223,13 @@ altman-z-score-non-manufacturers:
   formula: 4
 altman-emerging-market-score:
   lead: >-
-    Take a company in an emerging market. The weights are those for companies without factories, but every
-    score starts at 3.25. That puts it on the scale of bond ratings, where a company with a score of zero
-    would have a D. This one ends high on that scale:
+    Take the same company in an emerging market. The weights are those for companies outside manufacturing, but
+    every score starts at 3.25. That puts it on the scale of bond ratings, where a company with a score of zero
+    would have a D:
   draw: true
-  alt: 'Five bars: a constant of 3.25 and four smaller terms.'
+  alt: Steps of 3.25 for the constant and 1.97, 1.30, 1.34 and 0.95 for the ratios, together 8.81.
   formula: 4
-  numbers: 3.25 + 6.56 \cdot [a:0.2] + 3.26 \cdot [o:0.3] + 6.72 \cdot [v:0.1] + 1.05 \cdot [g:0.6] =
-    6.84
+  numbers: 3.25 + 6.56 \cdot [a:0.3] + 3.26 \cdot [o:0.4] + 6.72 \cdot [v:0.2] + 1.05 \cdot [g:0.9] = 8.81
   chart: 'Netflix''s score rose from 5.63 in 2021 to 8.54 in 2025, while Uber''s reached 4.31:'
   color:
     X_{1}: a
@@ -364,10 +304,10 @@ beneish-m-score:
     LVGI: a
 five-variable-beneish-m-score:
   lead: >-
-    Take a company whose five indices are all 1, meaning no change from the year before. Its M-score is
-    then the constant of minus 6.065 plus the five weights:
+    Take the same company, whose indices are all 1, meaning no change from the year before. The short version keeps
+    five of the eight indices, with weights and a constant of its own:
   draw: true
-  alt: 'Bars for what the five indices add: 0.823, 0.906, 0.593, 0.717 and 0.107.'
+  alt: Bars for the constant of -6.065, what each of the five indices adds, and the score of -2.92.
   formula: 9
   numbers: "-6.065 + [a:0.823] + [o:0.906] + [v:0.593] + [g:0.717] + [y:0.107] = -2.92"
   chart: 'Netflix''s score was -2.13 in 2022, its highest in the period, and -2.75 in 2025:'
@@ -647,18 +587,17 @@ monte-carlo-intrinsic-valuation:
     Shares Outstanding: v
 merton-distance-to-default:
   lead: >-
-    Take a company with assets worth 100 and a debt of 80 that is due in a year. If the assets are worth
-    less than 80 by then, the shareholders walk away and the lenders get what is left. That is the shaded
-    part. Counted in volatilities, the distance to that point is:
+    Take a company with assets worth 100 and a debt of 80 that is due in a year. If the assets are worth less than
+    80 by then, the shareholders walk away and the lenders get what is left. That is the shaded part. Counted in
+    volatilities, the distance to that point is:
   draw: true
   alt: A curve for the value of the assets in a year. The part below the debt of 80 is shaded.
   formula: 4
-  chart: >-
-    Ford's distance to default fell from 3.2 standard deviations in 2021 to 2.4 in 2022, then rose to
-    3.6 in 2025:
+  chart: 'Ford''s distance to default fell from 3.2 standard deviations in 2021 to 2.4 in 2022, then rose to 3.6
+    in 2025:'
   numbers: >-
-    \frac{\ln\left(\frac{[a:100]}{[o:80]}\right) + \left([v:0.05] - \frac{[g:0.25]^{2}}{2}\right) \cdot
-    [y:1]}{[g:0.25] \cdot \sqrt{[y:1]}} = 0.97
+    \frac{\ln\left(\frac{[a:100]}{[o:80]}\right) + \left([v:0.05] - \frac{[g:0.25]^{2}}{2}\right) \cdot [y:1]}{[g:0.25]
+    \cdot \sqrt{[y:1]}} = 0.97
   color:
     V: a
     D: o
@@ -667,18 +606,16 @@ merton-distance-to-default:
     T: "y"
 iterative-distance-to-default:
   lead: >-
-    Take a company with assets worth 150 and a debt of 100. It fails if the assets are worth less than
-    the debt in a year. The model finds the value and the volatility of the assets by going back and forth
-    between them and the share price until they agree. The distance, counted in volatilities:
+    Take the same company, with assets worth 100 and a debt of 80 that is due in a year. This version finds the
+    value, the growth and the volatility of the assets by going back and forth between them and the share price
+    until they agree. With a growth of 8% the distance, counted in volatilities, is:
   draw: true
-  alt: The value of the assets over a year, its expected path for the next one, and the debt far below
-    it.
+  alt: A curve for the value of the assets in a year. The part below the debt of 80 is shaded.
   formula: 5
-  chart: >-
-    Distance to default was 6.1 standard deviations in 2021, fell to 0.6 in 2022, and reached 4.7 in 2025:
+  chart: 'Distance to default was 6.1 standard deviations in 2021, fell to 0.6 in 2022, and reached 4.7 in 2025:'
   numbers: >-
-    \frac{\ln\left(\frac{[a:150]}{[o:100]}\right) + \left([v:0.08] - \frac{[g:0.20]^{2}}{2}\right) \cdot
-    [y:1]}{[g:0.20] \cdot \sqrt{[y:1]}} = 2.3
+    \frac{\ln\left(\frac{[a:100]}{[o:80]}\right) + \left([v:0.08] - \frac{[g:0.25]^{2}}{2}\right) \cdot [y:1]}{[g:0.25]
+    \cdot \sqrt{[y:1]}} = 1.09
   color:
     V: a
     D: o
@@ -687,13 +624,13 @@ iterative-distance-to-default:
     T: "y"
 naive-distance-to-default:
   lead: >-
-    Take a company whose shares are worth 60 and whose debt is 40. The Merton model has to work out the
-    value of the assets from the share price, step by step. The naive model takes the sum. That is much
-    simpler, and it predicts defaults about as well:
+    Take the same company, whose shares are worth 20 and whose debt is 80. The Merton model has to work out the
+    value of the assets from the share price, step by step. The naive model takes the sum. That is much simpler,
+    and it predicts defaults about as well:
   draw: true
-  alt: One bar of 100 for the assets, made up of shares of 60 and a debt of 40.
+  alt: A curve for the value of the assets in a year, around 100 today. The part below the debt of 80 is shaded.
   formula: 0
-  numbers: "[a:60] + [o:40] = 100"
+  numbers: "[a:20] + [o:80] = 100"
   chart: 'Ford''s distance to default was -0.2 in 2022, the only negative year, and 3.9 in 2025:'
   color:
     E: a
@@ -1454,14 +1391,12 @@ relative-valuation:
     "\\text{Multiple}_{i}": o
 unlevered-beta:
   lead: >-
-    Take a company with a levered beta of 1.5, a debt to equity ratio of 1, a tax rate of 50% and debt
-    with a beta of 0.3. Taking out the effect of the debt leaves a beta of 1.1:
+    Take a company with a levered beta of 1.5, a debt to equity ratio of 1, a tax rate of 50% and debt with a beta
+    of 0.3. Taking out the effect of the debt leaves a beta of 1.1:
   draw: true
-  alt: >-
-    The risk of the shares and the debt, 1.65, above the financing it is spread over: 1 of equity, 0.5
-    of debt and 0.5 that tax takes off.
-  numbers: "\\frac{[a:1.5] + [v:0.3] \\cdot (1 - [g:50\\%]) \\cdot [o:1]}{1 + (1 - [g:50\\%]) \\cdot [o:1]}
-    = 1.1"
+  alt: 'The risk of the shares and the debt, 1.65, above the financing it is spread over: 1 of equity and 0.5 of
+    debt.'
+  numbers: "\\frac{[a:1.5] + [v:0.3] \\cdot (1 - [g:50\\%]) \\cdot [o:1]}{1 + (1 - [g:50\\%]) \\cdot [o:1]} = 1.1"
   chart: 'Tesla''s unlevered beta was 2.2 in 2025, against 0.2 for Ford, with the market at 1:'
   color:
     Levered Beta: a
@@ -1470,13 +1405,11 @@ unlevered-beta:
     Debt to Equity: o
 harris-pringle-unlevered-beta:
   lead: >-
-    Take a company with a levered beta of 1.5, debt with a beta of 0.3 and a debt to equity ratio of 1.
-    Harris and Pringle keep the debt at a fixed share of the value and leave out the tax rate, so the
-    risk of 1.8 is spread over 1 of equity and 1 of debt, which gives 0.9:
+    Take the same company, with a levered beta of 1.5, debt with a beta of 0.3 and a debt to equity ratio of 1.
+    Harris and Pringle keep the debt at a fixed share of the value and leave out the tax rate, so the risk of 1.8
+    is spread over 1 of equity and 1 of debt, which gives 0.9:
   draw: true
-  alt: >-
-    A levered beta of 1.5 and a debt beta of 0.3 stacked to 1.8, next to 1 of equity and 1 of debt with
-    0.9 each.
+  alt: 'The risk of the shares and the debt, 1.8, above the financing it is spread over: 1 of equity and 1 of debt.'
   formula: 1
   numbers: "\\frac{[a:1.5] + [v:0.3] \\cdot [o:1]}{1 + [o:1]} = 0.9"
   chart: 'Tesla''s unlevered beta was 1.94 in 2021 and 2.22 in 2025, while Ford''s fell to 0.20:'
@@ -1486,13 +1419,12 @@ harris-pringle-unlevered-beta:
     Debt to Equity: o
 miles-ezzell-unlevered-beta:
   lead: >-
-    Take a company with a levered beta of 1.5, a debt to equity ratio of 1 and debt with a beta of 0.3.
-    Miles and Ezzell rebalance the debt each year. With a tax rate of 25% and a cost of debt of 5%, that
-    gives a tax factor of 0.988, so the unlevered beta is about 0.90:
+    Take the same company, with a levered beta of 1.5, a debt to equity ratio of 1 and debt with a beta of 0.3.
+    Miles and Ezzell rebalance the debt each year. With a tax rate of 25% and a cost of debt of 5%, that gives a
+    tax factor of 0.988, so the unlevered beta is about 0.90:
   draw: true
   alt: >-
-    Columns for the levered beta of 1.5, the debt beta of 0.3, the debt to equity ratio of 1, the tax
-    factor of 0.988 and the unlevered beta of 0.9.
+    The risk of the shares and the debt, 1.80, above the financing it is spread over: 1 of equity and 0.988 of debt.
   formula: 2
   numbers: "\\frac{[a:1.5] + [v:0.3] \\cdot [g:0.988] \\cdot [o:1]}{1 + [g:0.988] \\cdot [o:1]} = 0.90"
   chart: 'Tesla''s unlevered beta was 1.94 in 2021 and 2.22 in 2025, while Ford''s fell to 0.20:'

@@ -4,18 +4,6 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
-  DRAWINGS["models/altman-z-score-private-firms"] = lambda do |d|
-    d.given(d.rows(4,[["Score: 3.05", "Score: 3.05"],:t,[[0.43,:a,nil,["0.43", "0.43"]],[0.42,:o,nil,["0.42", "0.42"]],[0.62,:v,nil,["0.62", "0.62"]],[0.38,:g,nil,["0.38", "0.38"]],[1.2,:y,nil,["Sales: 1.20", "1.20"]]]],[["Zones: distress up to 1.23, safe from 2.90", "Distress to 1.23, safe from 2.90"],:t,[[1.23,:n,nil,["Distress", "Distress"]],[1.67,:n,nil,["Grey zone", "Grey"]],[1.1,:n,nil,["Safe", "Safe"]]]]), [["Working capital", "Capital"],:a], [["Retained earnings", "Retained"],:o], [["Operating profit", "EBIT"],:v], [["Book value", "Book"],:g], [["Sales", "Sales"],:y])
-  end
-
-  DRAWINGS["models/altman-z-score-non-manufacturers"] = lambda do |d|
-    d.given(d.pillars([["Safe company: 3.59", "Safe: 3.59"],:m,[[1.31,:a,nil,["1.31", "1.31"]],[0.98,:o,nil,["0.98", "0.98"]],[0.67,:v,nil,["0.67", "0.67"]],[0.63,:g,nil,["0.63", "0.63"]]]],[["Weak company: 0.82", "Weak: 0.82"],:m,[[0.33,:b,nil,""],[0.16,:p,nil,""],[0.13,:w,nil,""],[0.2,:h,nil,""]]]), [["Working capital", "Capital"],:a], [["Retained earnings", "Retained"],:o], [["Operating profit", "EBIT"],:v], [["Book value", "Book"],:g])
-  end
-
-  DRAWINGS["models/altman-emerging-market-score"] = lambda do |d|
-    d.signed(["What each part adds to the score", "What each part adds"],[3.25, 1.31, 0.98, 0.67, 0.63],[:m,:a,:o,:v,:g],:labels=>[d.s("Constant", "Start"),d.s("Working capital", "Capital"),d.s("Retained earnings", "Retained"),d.s("Operating profit", "EBIT"),d.s("Book value", "Book")])
-  end
-
   DRAWINGS["models/taffler-z-score"] = lambda do |d|
     d.flow([3.2,:n,["Constant", "Start"]],[1.22,:a,["Profit", "Profit"]],[1.25,:o,["Current assets", "Assets"]],[-2.67,:v,["Current debts", "Debts"]],[2.9,:g,["Days without credit", "Days"]],[nil,:m,["Score", "Score"]])
   end
@@ -26,10 +14,6 @@ module DocsIllustrations
 
   DRAWINGS["models/beneish-m-score"] = lambda do |d|
     d.terms(["What each index adds to the score", "What each index adds"], [-4.84, :n, ["Constant", "Constant"]], [0.92, :a, ["Receivables", "Receivables"]], [0.528, :o, ["Gross margin", "Margin"]], [0.404, :v, ["Asset quality", "Assets"]], [0.892, :g, ["Sales growth", "Sales"]], [0.115, :y, ["Depreciation", "Depreciation"]], [-0.172, :e, ["Overhead", "Overhead"]], [0.094, :m, ["Accruals", "Accruals"]], [-0.327, :a, ["Leverage", "Leverage"]], [-2.39, :m, ["Score", "Score"]])
-  end
-
-  DRAWINGS["models/five-variable-beneish-m-score"] = lambda do |d|
-    d.ranking([[0.82, :a, ["Receivables", "Receivables"]], [0.91, :o, ["Gross margin", "Margin"]], [0.59, :v, ["Asset quality", "Assets"]], [0.72, :g, ["Sales growth", "Sales"]], [0.11, :y, ["Depreciation", "Depreciation"]]], ["What each index adds to the -6.065", "Added to the -6.065"])
   end
 
   DRAWINGS["models/ohlson-o-score"] = lambda do |d|
@@ -50,14 +34,6 @@ module DocsIllustrations
 
   DRAWINGS["models/fulmer-h-score"] = lambda do |d|
     d.given(d.signed(["What each of the nine ratios adds to the score", "What each ratio adds"],[1.11, 0.32, 0.01, 0.25, -0.04, 0.82, 2.88, 0.11, 0.89],[:a,:o,:v,:g,:y,:e,:a,:o,:v],:labels=>["V1","V2","V3","V4","V5","V6","V7","V8","V9"]), [["Constant: -6.075", "Constant: -6.075"],:m])
-  end
-
-  DRAWINGS["models/merton-distance-to-default"] = lambda do |d|
-    d.given(d.plot(["How likely each value of the assets is in a year", "Value of the assets in a year"],[45.0, 190.0],[0.0, 0.46],[[:fill,[[45,0],[45,0.004],[46.812,0.007],[48.625,0.01],[50.438,0.015],[52.25,0.022],[54.062,0.03],[55.875,0.04],[57.688,0.052],[59.5,0.066],[61.312,0.083],[63.125,0.101],[64.938,0.121],[66.75,0.143],[68.562,0.166],[70.375,0.19],[72.188,0.214],[74,0.238],[75.812,0.261],[77.625,0.284],[79.438,0.306],[80,0]],:o],[:line,[[45,0.004],[46.812,0.007],[48.625,0.01],[50.438,0.015],[52.25,0.022],[54.062,0.03],[55.875,0.04],[57.688,0.052],[59.5,0.066],[61.312,0.083],[63.125,0.101],[64.938,0.121],[66.75,0.143],[68.562,0.166],[70.375,0.19],[72.188,0.214],[74,0.238],[75.812,0.261],[77.625,0.284],[79.438,0.306],[81.25,0.326],[83.062,0.344],[84.875,0.36],[86.688,0.373],[88.5,0.385],[90.312,0.393],[92.125,0.399],[93.938,0.403],[95.75,0.404],[97.562,0.403],[99.375,0.399],[101.188,0.394],[103,0.387],[104.812,0.378],[106.625,0.368],[108.438,0.357],[110.25,0.344],[112.062,0.331],[113.875,0.317],[115.688,0.303],[117.5,0.289],[119.312,0.274],[121.125,0.259],[122.938,0.245],[124.75,0.23],[126.562,0.216],[128.375,0.203],[130.188,0.19],[132,0.177],[133.812,0.165],[135.625,0.153],[137.438,0.142],[139.25,0.131],[141.062,0.121],[142.875,0.112],[144.688,0.103],[146.5,0.095],[148.312,0.087],[150.125,0.08],[151.938,0.073],[153.75,0.067],[155.562,0.061],[157.375,0.056],[159.188,0.051],[161,0.046],[162.812,0.042],[164.625,0.038],[166.438,0.035],[168.25,0.032],[170.062,0.029],[171.875,0.026],[173.688,0.024],[175.5,0.021],[177.312,0.019],[179.125,0.017],[180.938,0.016],[182.75,0.014],[184.562,0.013],[186.375,0.012],[188.188,0.01],[190,0.009]],:m],[:at,100,:a,nil],[:text,66,0.169663,["Default: 17%", "17%"],:t,:end]],:ticks=>[[80,["Debt: 80", "80"]],[100,["Today: 100", "100"]],[170,["170", "170"]]]), [["Assets: 100", "Assets: 100"],:a], [["Debt: 80", "Debt: 80"],:o], [["Interest rate: 0.05", "Interest: 0.05"],:v], [["Volatility: 0.25", "Volatility: 0.25"],:g], [["Years: 1", "Years: 1"],:y])
-  end
-
-  DRAWINGS["models/naive-distance-to-default"] = lambda do |d|
-    d.rows(100,[["Asset value: 100", "Asset value: 100"],:m,[[60,:a,nil,["Shares: 60", "Shares: 60"]],[40,:o,nil,["Debt: 40", "Debt: 40"]]]])
   end
 
   DRAWINGS["models/synthetic-credit-rating"] = lambda do |d|
@@ -188,18 +164,6 @@ module DocsIllustrations
     d.t(20 * u - 10, y + h + 24, "P/E of 20", "a-t", :end)
     d.t(d.w, y + h + 24, "25", "o-t", :end)
     y + h + 32
-  end
-
-  DRAWINGS["models/unlevered-beta"] = lambda do |d|
-    d.rows(2.2, [["Risk of the shares, and of the debt after tax: 1.65", "Shares, and debt after tax: 1.65"], :t, [[1.5, :a, nil, ["Levered beta: 1.5", "Levered: 1.5"]], [0.15, :v]], nil, ["Debt: 0.15", "0.15"]], [["Spread over 1.5 of financing: 1 of equity and 0.5 of debt after tax", "Over 1.5: equity and debt after tax"], :t, [[1.1, :m, nil, ["Equity: 1", "Equity: 1"]], [0.55, :o, nil, ["Debt: 0.5", "Debt: 0.5"]], [0.55, :h, nil, ["Tax: 0.5", "Tax: 0.5"]]]])
-  end
-
-  DRAWINGS["models/harris-pringle-unlevered-beta"] = lambda do |d|
-    d.pillars([["Risk of both: 1.8", "Risk: 1.8"], :t, [[1.5, :a, nil, ["Shares: 1.5", "Shares: 1.5"]], [0.3, :v, nil, ["Debt: 0.3", "Debt: 0.3"]]]], [["Spread over both", "Over both"], :t, [[0.9, :m, nil, ["1 of equity: 0.9", "Equity: 0.9"]], [0.9, :o, nil, ["1 of debt: 0.9", "Debt: 0.9"]]]])
-  end
-
-  DRAWINGS["models/miles-ezzell-unlevered-beta"] = lambda do |d|
-    d.signed(nil, [1.5, 0.3, 1, 0.988, 0.9], [:a, :v, :o, :g, :m], :labels => [["Levered beta", "Levered"], ["Debt beta", "Debt"], ["Debt to equity", "Ratio"], ["Tax factor", "Tax"], ["Unlevered beta", "Result"]], :size => d.s(18, 15))
   end
 
   DRAWINGS["models/bottom-up-beta"] = lambda do |d|

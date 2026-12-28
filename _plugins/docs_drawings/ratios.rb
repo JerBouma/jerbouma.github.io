@@ -254,10 +254,6 @@ module DocsIllustrations
     d.rows(40,[["Market value of the companies: 30 trillion", "Market value: 30 trillion"],:a,[[12,:a,nil,["Company A: 12", "A: 12"]],[10,:a,nil,["Company B: 10", "B: 10"]],[8,:a,nil,["C: 8", "C: 8"]]]],[["GDP of the country: 40 trillion", "GDP: 40 trillion"],:o,[[40,:o,nil,["40", "40"]]]])
   end
 
-  DRAWINGS["ratios/net-external-financing"] = lambda do |d|
-    d.given(d.signed(["Money raised and paid back in a year (million)", "Raised and paid back (million)"],[20.0, -50.0, -30.0, 40.0, -30.0],[:a,:a,:a,:o,:o],:labels=>[d.s("Shares issued", "Issued"),d.s("Bought back", "Bought"),d.s("Dividends", "Divid."),d.s("Borrowed", "Loans"),d.s("Repaid", "Repaid")]), [["Average assets: 200", "Average assets: 200"],:v])
-  end
-
   DRAWINGS["ratios/net-net-working-capital-per-share"] = lambda do |d|
     d.given(d.flow([100,:b,["Cash", "Cash"]],[60,:b,["75% of the unpaid invoices", "Invoices"]],[30,:b,["Half of the stock", "Stock"]],[-70,:n,["All debts", "Debts"]],[nil,:a,["What is left", "Left"]]), [["Shares: 10 million", "Shares: 10 million"],:o])
   end

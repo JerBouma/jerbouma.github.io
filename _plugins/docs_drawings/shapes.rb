@@ -221,14 +221,14 @@ module DocsIllustrations
     end
 
     # an amount that goes up and down: [change, tone, label], without a change for what is left,
-    # and with :new for a separate column from zero
+    # with :new for a separate column from zero, and a text of its own where the number is rounded
     def flow(*list, high: s(196, 178))
       at = 0
       tops = [0]
-      bars = list.map do |v, tone, label, fresh|
-        if v.nil? then [0, at, tone, num(at), label]
-        elsif fresh || at.zero? then tops << v; at = v unless fresh; [0, v, tone, num(v), label]
-        else from = at; at = (at + v).round(4); tops << at; [from, at, tone, v.positive? ? "+#{num(v)}" : num(v), label]
+      bars = list.map do |v, tone, label, fresh, text|
+        if v.nil? then [0, at, tone, text || num(at), label]
+        elsif fresh || at.zero? then tops << v; at = v unless fresh; [0, v, tone, text || num(v), label]
+        else from = at; at = (at + v).round(4); tops << at; [from, at, tone, v.positive? ? "+#{text || num(v)}" : text || num(v), label]
         end
       end
       base, unit, slot = high + 22, high / tops.max.to_f, w / bars.size.to_f

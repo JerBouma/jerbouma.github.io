@@ -4,10 +4,6 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
-  DRAWINGS["models/extended-dupont-analysis"] = lambda do |d|
-    d.signed(["Each column is the one before it times one factor", "Each column is a factor times the last"], [40, 80, 100, 30, 24, 18], [:m, :y, :g, :v, :a, :o], :labels => [["Equity", "Equity"], ["Assets: 2x", "2x"], ["Revenue: 1.25x", "1.25x"], ["Income: 30%", "30%"], ["Interest: 80%", "80%"], ["Tax: 75%", "75%"]], :size => d.s(18, 15))
-  end
-
   DRAWINGS["models/enterprise-value-breakdown"] = lambda do |d|
     d.flow([100, :a, ["Shares", "Shares"]], [60, :o, ["Debt", "Debt"]], [20, :v, ["Preferred equity", "Pref."]], [15, :g, ["Minority interest", "Minor."]],
            [-25, :y, ["Cash", "Cash"]], [-10, :e, ["Short-term", "Short"]], [nil, :m, ["Enterprise value", "EV"]])
@@ -19,14 +15,6 @@ module DocsIllustrations
 
   DRAWINGS["models/intrinsic-valuation"] = lambda do |d|
     d.rows(200, [["All cash flows, worth today: 200", "All cash flows, today: 200"], :a, [[74, :a, nil, ["First ten years: 74", "Years 1-10: 74"]], [126, :b, nil, ["Every year after that: 126", "Later: 126"]]]], [["Ten shares with 20 each", "Ten shares with 20 each"], :o, [[20, :o, nil, nil, 10]]])
-  end
-
-  DRAWINGS["models/free-cash-flow-to-equity-valuation"] = lambda do |d|
-    d.share(["What the shareholders' cash is worth: 160", "Equity value: 160"], [16, :a, nil, nil, 10], :tone => :a, :under => [["Ten shares with 16 each", "Ten shares, 16 each"], :o])
-  end
-
-  DRAWINGS["models/total-payout-model"] = lambda do |d|
-    d.rows(10, [["Required return: 10%", "Required return: 10%"], :v, [[10, :v, nil, "10%"]]], [["Growth: 4%, which leaves 6%", "Growth: 4%, which leaves 6%"], :o, [[4, :o, nil, "4%"]], 10], [["Paid out per share", "Paid out per share"], :a, [[4, :a, nil, ["Dividends: 4", "Div.: 4"]], [2, :a, nil, ["Buybacks: 2", "Buy: 2"]]]], :high => d.s(46, 42))
   end
 
   DRAWINGS["models/walter-model"] = lambda do |d|
@@ -222,10 +210,6 @@ module DocsIllustrations
     d.given(d.flow([0.5,:a,["Alpha", "Alpha"]],[0.6,:o,["Beta times the stocks", "Beta"]],[0.1,:g,["The rest", "Rest"]],[nil,:m,["Return of the factor", "Factor"]]), [["Beta: -0.2", "Beta: -0.2"],:o], [["All stocks: -3%", "Stocks: -3%"],:v])
   end
 
-  DRAWINGS["models/iterative-distance-to-default"] = lambda do |d|
-    d.given(d.plot(["Value of the company: last year and the expected path", "Value of the company"],[-1.0, 122.0],[85.0, 175.0],[[:line,[[0,138],[1,140.653],[2,142.801],[3,144.094],[4,144.451],[5,144.069],[6,143.351],[7,142.765],[8,142.68],[9,143.235],[10,144.298],[11,145.508],[12,146.4],[13,146.569],[14,145.813],[15,144.21],[16,142.104],[17,139.998],[18,138.401],[19,137.663],[20,137.874],[21,138.839],[22,140.157],[23,141.356],[24,142.064],[25,142.129],[26,141.678],[27,141.065],[28,140.752],[29,141.146],[30,142.452],[31,144.598],[32,147.244],[33,149.89],[34,152.025],[35,153.294],[36,153.604],[37,153.145],[38,152.318],[39,151.595],[40,151.356],[41,151.761],[42,152.692],[43,153.8],[44,154.627],[45,154.765],[46,154.003],[47,152.408],[48,150.316],[49,148.225],[50,146.646],[51,145.938],[52,146.201],[53,147.247],[54,148.676],[55,150.013],[56,150.873],[57,151.088],[58,150.767],[59,150.252],[60,150]],:a],[:line,[[60,150],[61,150.15],[62,150.3],[63,150.451],[64,150.601],[65,150.752],[66,150.903],[67,151.054],[68,151.205],[69,151.356],[70,151.508],[71,151.659],[72,151.811],[73,151.963],[74,152.115],[75,152.267],[76,152.419],[77,152.572],[78,152.724],[79,152.877],[80,153.03],[81,153.183],[82,153.337],[83,153.49],[84,153.644],[85,153.797],[86,153.951],[87,154.105],[88,154.259],[89,154.414],[90,154.568],[91,154.723],[92,154.878],[93,155.033],[94,155.188],[95,155.343],[96,155.498],[97,155.654],[98,155.81],[99,155.966],[100,156.122],[101,156.278],[102,156.434],[103,156.591],[104,156.747],[105,156.904],[106,157.061],[107,157.218],[108,157.376],[109,157.533],[110,157.691],[111,157.848],[112,158.006],[113,158.164],[114,158.323],[115,158.481],[116,158.64],[117,158.798],[118,158.957],[119,159.116],[120,159.275]],:v,true],[:dot,60,150,:a,["Assets today: 150", "150"],:up],[:level,100,:o,["Debt: 100", "Debt: 100"],:start],[:gap,120,100,159.275,:n,nil]],:ticks=>[[0,["A year ago", "Last year"]],[60,["Today", "Today"]],[116,["In a year", "Next year"]]]), [["Growth of the assets: 8%", "Growth: 8%"],:v], [["Their volatility: 20%", "Volatility: 20%"],:g], [["Years: 1", "Years: 1"],:y])
-  end
-
   DRAWINGS["models/leuz-earnings-management-measures"] = lambda do |d|
     d.given(d.signed(["Operating income and cash flow, by year (million)", "Income and cash flow (million)"],[9.0, 4.0, 10.0, 10.0, 11.0, 16.0],[:a,:o,:a,:o,:a,:o],:labels=>[d.s("Year 1", "1"),"",d.s("Year 2", "2"),"",d.s("Year 3", "3"),""]), [["Operating income", "Income"],:a], [["Cash flow", "Cash"],:o], [["Assets in each year: 100", "Assets: 100"],:v])
   end
@@ -248,10 +232,6 @@ module DocsIllustrations
 
   DRAWINGS["models/value-score"] = lambda do |d|
     d.given(d.flow([100,:o,["Market value", "Market"]],[30,:v,["Debt", "Debt"]],[10,:g,["Minorities", "Minority"]],[5,:y,["Preferred stock", "Pref."]],[-25,:e,["Cash", "Cash"]],[nil,:m,["Enterprise value", "Value"]]), [["EBITDA: 12", "EBITDA: 12"],:a])
-  end
-
-  DRAWINGS["models/altman-z-score"] = lambda do |d|
-    d.given(d.flow([0.36,:a,["Working capital", "Capital"]],[0.56,:o,["Retained earnings", "Retained"]],[0.66,:v,["Operating profit", "EBIT"]],[0.54,:g,["Market value", "Value"]],[1.2,:y,["Sales", "Sales"]],[nil,:m,["Z-Score", "Score"]]), [["Safe above 2.99, distress below 1.81", "Safe: above 2.99"],:m])
   end
 
   DRAWINGS["models/black-cox-model"] = lambda do |d|
