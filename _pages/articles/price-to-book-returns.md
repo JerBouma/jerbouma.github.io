@@ -1,5 +1,5 @@
 ---
-title: "Price-to-Book Tested: Every Value Ratio Lost After 2007"
+title: "Price-to-Book Tested: Three Value Ratios Fell Together"
 seo_title: "Price-to-Book and Stock Returns, Tested Since 1926"
 date: 2036-03-04 15:00:00 +0100
 last_modified_at: 2036-03-04
@@ -15,15 +15,15 @@ share: true
 series: ideas
 standfirst: "Book value leaves out research, brands and software, which is where many of the largest companies put their money. If that is why cheap shares on price to book stopped beating expensive ones, other value ratios should have held up."
 key_points:
-  - "From 1926 to 2025 the cheapest 30% of US shares on price to book earned 2.8% a year more than the most expensive 30%, weighted by market value. From 2007 to 2025 they earned 4.2% a year less."
-  - "The cheapest shares on earnings and on cash flow lost about as much after 2007, 3.1% and 3.9% a year. In the S&P 500, counting R&D as an asset cut the loss from about 3% to 2% a year."
+  - "From 1926 to 2025 the cheapest 30% of US shares on price to book earned 2.8% a year more than the most expensive 30%, weighted by market value. From 2007 to 2025 they earned about 9% a year against 13%, 4.2% a year less."
+  - "The cheapest shares on earnings and on cash flow fell about as far behind the most expensive after 2007, by 3.1% and 3.9% a year. In the S&P 500, counting R&D as an asset narrowed the gap from about 3% to 2% a year."
   - "At the end of 2025 the most expensive 30% were valued at about ten times the price to book of the cheapest 30%, against about five times in a typical year since 1926. A ratio like that can stay wide for years."
 cover:
   image: /assets/images/articles/price-to-book-returns/cover.jpg
   alt: "Black-and-white photograph of a small office around 1915, with a young woman typing at a desk and a man in a suit writing in a ledger at a standing desk next to an adding machine."
   credit: "Accountant's Office, National Photo Company Collection, between 1910 and 1920, Library of Congress, public domain (Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Accountant%27s_Office_LCCN2016824374.jpg"
-  position: "50% 45%"
+  position: "50% 15%"
   creator: "National Photo Company"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
@@ -34,9 +34,9 @@ Do shares that are cheap on price to book earn more? Over the long run they did,
 
 ## Cheap Shares on Book Value Won for Eight Decades
 
-Price to book is the market value of a company divided by its book value: what shareholders would have left, according to the accounts, if all assets were sold and all debts paid. Benjamin Graham and David Dodd already compared share prices with book value in Security Analysis in 1934. Barr Rosenberg, Kenneth Reid and Ronald Lanstein showed in 1985 that buying shares with a high book value against their price and selling those with a low one earned a return the market model couldn't explain.[^rrl] Eugene Fama and Kenneth French made it standard in 1992: "two easily measured variables, size and book-to-market equity, combine to capture the cross-sectional variation in average stock returns".[^ff]
+Price to book is the market value of a company divided by its book value: what shareholders would have left, according to the accounts, if all assets were sold and all debts paid. Investors compared share prices with book value long before, but Eugene Fama and Kenneth French made it the standard measure of cheapness in 1992. In their words, "two easily measured variables, size and book-to-market equity, combine to capture the cross-sectional variation in average stock returns".[^ff]
 
-Weighted by market value, so that the large companies count most, the cheap group kept pulling ahead until 2006:
+Weighted by market value, so that the large companies count most, the cheap group came out far ahead over the eight decades to 2006:
 
 {% capture code_growth %}
 ```python
@@ -60,7 +60,7 @@ gap = {period: per_year(book.loc[a:b, "Hi 30"]) - per_year(book.loc[a:b, "Lo 30"
 {% endcapture %}
 {% include ft-chart.html id="ptb-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the cheapest and most expensive 30 percent of US shares on price to book from 1926 to 2025, and the gap per year over ten-year windows" code=code_growth mcp="Using Kenneth French's US portfolios formed on book-to-market, value-weighted, what was the compound return per year of the Hi 30 and Lo 30 portfolios from July 1926 to December 2025, from July 1963 to December 1991, from January 1992 to December 2006 and from January 2007 to December 2025?" %}
 
-**A dollar in the cheapest 30% at the end of June 1926 grew to about $190,000 by the end of 2025, against about $15,000 in the most expensive 30%.** The premium also held up after it became famous. In the years Fama and French studied, from 1963 to 1991, the cheap group won by 5.4% a year, and in the fifteen years after their paper by 7.5%.
+**A dollar in the cheapest 30% at the end of June 1926 grew to about $190,000 by the end of 2025, against about $15,000 in the most expensive 30%.** The premium also held up after it became famous. In the years up to their paper, from 1963 to 1991, the cheap group won by 5.4% a year, and in the fifteen years after their paper by 7.5%.
 
 After that it turned: from 2007, the year the financial crisis began, to 2025 the cheap group earned 4.2% a year less than the expensive one. Every ten-year stretch ending in 2011 or later shows a loss, the worst one, to 2020, of about 7% a year. Over the whole century the gap is still large enough not to be chance. The years after 2007 on their own are too short to tell a real reversal from a long bad run.
 
@@ -116,18 +116,18 @@ times_more_expensive = price_to_book["Lo 30"] / price_to_book["Hi 30"]
 # what cheap shares earned over expensive ones after the two earlier wide gaps
 returns = toolkit.performance.get_fama_and_french_portfolios("book_to_market_10", period="monthly")
 per_year = lambda r: (1 + r).prod() ** (12 / len(r)) - 1
-after = {period: per_year(returns.loc[a:b, "Hi 30"]) - per_year(returns.loc[a:b, "Lo 30"]) for period, (a, b) in {"1941 to 1950": ("1941-01", "1950-12"), "2000 to 2006": ("2000-01", "2006-12")}.items()}
+after = {period: per_year(returns.loc[a:b, "Hi 30"]) - per_year(returns.loc[a:b, "Lo 30"]) for period, (a, b) in {"1935 to 1944": ("1935-01", "1944-12"), "2000 to 2009": ("2000-01", "2009-12")}.items()}
 ```
 {% endcapture %}
 {% include ft-chart.html id="ptb-gap" src="/assets/data/article-charts.json" label="Price to book of the cheapest and most expensive 30 percent of US shares at the end of each year from 1926 to 2025, and how many times more expensive the expensive group was" code=code_gap mcp="Using Kenneth French's US portfolios formed on book-to-market, what was the sum of book equity over the sum of market value of the Lo 30 and Hi 30 portfolios for the sorts of June 1999, 2000, 2007, 2008, 2020 and 2026?" %}
 
-**The expensive group was valued at about 3.5 times the price to book of the cheap group at the end of 2006, and at about ten times at the end of 2025.** Gaps that wide had come twice before: in the 1930s, during the Great Depression, when the cheapest companies traded far below their book value, and in 1999, at the height of the dot-com bubble. Both times cheap shares beat expensive ones by about 13% to 15% a year over the following years. This time the gap stayed around five times until 2013 and then widened, to 11 times at the end of 2019.
+**The expensive group was valued at about 3.5 times the price to book of the cheap group at the end of 2006, and at about ten times at the end of 2025.** Gaps that wide had come twice before: in the 1930s, during the Great Depression, when the cheapest companies traded far below their book value, and in 1999, at the height of the dot-com bubble. Both times cheap shares beat expensive ones by about 7% a year over the next ten years. This time the gap stayed around five times until 2013 and then widened, to 11 times at the end of 2019.
 
 Most of the loss after 2007 fits that picture: the expensive shares became more expensive still, compared with the cheap ones. Shares move between the groups every June, so this is no exact split of the returns. Part of the higher price may reflect higher profits of the expensive companies, and the data here can't say how much.
 
 ## Counting Research as an Asset Changed Little
 
-Baruch Lev and Anup Srivastava argued that value investing failed because the accounts treat research, software and brands as costs, so book value misses a growing part of what companies own.[^ls] Andrea Eisfeldt, Edward Kim and Dimitris Papanikolaou added such investment to book value and found a value factor that "yields substantially higher returns", also in the recent decades when the standard one lost.[^ekp]
+Baruch Lev and Anup Srivastava gave two reasons why value investing failed. The first is the accounts, which treat research, software and brands as costs, so that book value misses a growing part of what companies own and picks the wrong companies as cheap. The second is that cheap and expensive companies swapped places more slowly than before.[^ls] Andrea Eisfeldt, Edward Kim and Dimitris Papanikolaou added such investment to book value and found a value factor that "yields substantially higher returns", also in the recent decades when the standard one lost.[^ekp]
 
 I tried a simple version in the S&P 500. Every May I sorted the members into fifths on price to book, once with book value as reported and once with the research and development of the past five years added to it, written off over five years. Both are held for a year, every company with the same weight:
 
@@ -162,7 +162,7 @@ returns = returns.loc[:, ~returns.columns.duplicated()].mask(lambda r: (r > 3) |
 
 # book-to-market as reported, and with the R&D of the past five years as an asset, written off in straight lines
 market_value = price_to_book * equity
-research_capital = sum(rd.shift(k, axis=1) * (1 - k / 5) for k in range(5)).reindex_like(equity)
+research_capital = sum(rd.shift(k, axis=1) * (1 - k / 5) for k in range(5)).reindex_like(equity).fillna(0)
 signals = {"Book value as reported": (1 / price_to_book).where(price_to_book > 0),
            "With R&D as an asset": ((equity + research_capital) / market_value).where(price_to_book > 0)}
 
@@ -185,11 +185,11 @@ for name, signal in signals.items():
 gaps = pd.DataFrame(gaps)
 ```
 {% endcapture %}
-{% include ft-chart.html id="ptb-rd" src="/assets/data/article-charts.json" label="Return per year of the cheapest minus the most expensive fifth of the S&P 500 on price to book, with book value as reported and with R&D counted as an asset, 1991 to 2025" code=code_rd mcp="For the S&P 500 members of 2024, what were the price-to-book ratio, the total equity and the research and development expenses of the five fiscal years 2020 to 2024 of Apple, Microsoft, Alphabet, Merck and Intel?" %}
+{% include ft-chart.html id="ptb-rd" src="/assets/data/article-charts.json" label="Return per year of the cheapest minus the most expensive fifth of the S&P 500 on price to book, with book value as reported and with R&D counted as an asset, 1991 to 2025" code=code_rd mcp="What were the price-to-book ratio, the total equity and the research and development expenses of the five fiscal years 2020 to 2024 of Apple, Microsoft, Alphabet, Merck and Intel?" %}
 
 **With R&D counted as an asset, the cheapest fifth trailed the most expensive by about 2% a year after 2007, where it trailed by about 3% with book value as reported.** That is a small improvement, and like the losses themselves it could simply be chance. Before 2007 the adjusted version also did a little better. In the sort of May 2025, research capital added about 15% to the book value of the members, and about a sixth of the companies moved to another fifth.
 
-My version is simpler than that of Eisfeldt and his co-authors. It counts only research, not part of overhead spending as a stand-in for brands and organisation, and it doesn't sort within industries. Their result and mine can both hold. Mine says that adding research alone to book value doesn't bring back what price to book earned before 2007.
+My version is simpler than theirs. It counts only research, not part of overhead spending as a stand-in for brands and organisation, and it doesn't sort within industries. Their result and mine can both hold. Mine says that adding research alone to book value doesn't bring back what price to book earned before 2007.
 
 ## Negative Book Values and Small Companies Change the Answer
 
@@ -222,19 +222,18 @@ by_weighting = pd.DataFrame({name: [per_year(table.loc[a:b, "Hi 30"]) - per_year
 {% endcapture %}
 {% include ft-chart.html id="ptb-traps" src="/assets/data/article-charts.json" label="Share of US listed companies with negative book value from 1926 to 2025, and the gap between cheap and expensive shares weighted by market value and equally" code=code_traps mcp="Using Kenneth French's US portfolios formed on book-to-market, how many companies were in the portfolio with a book value of zero or less and in the Lo 30, Med 40 and Hi 30 portfolios in December 1963, 1990, 2010 and 2025?" %}
 
-**In December 2025, 289 of about 3,300 US listed companies, almost 9%, had a book value of zero or less, against fewer than 1 in 200 in the 1960s.** Some of them are large, profitable companies like these three, and none of them shows up in either group, so price to book leaves out a growing part of the market.
+**In December 2025, 289 of about 3,300 US listed companies, almost 9%, had a book value of zero or less, against fewer than 1 in 100 in the 1960s.** Some of them are large, profitable companies like these three, and none of them shows up in either group, so price to book leaves out a growing part of the market.
 
-The second is how the companies are weighted. All numbers so far weigh them by market value, so the largest companies decide the result. With every company weighted the same, the gap was 8.9% a year from 1926 to 2025 instead of 2.8%, and after 2007 the cheap shares still came out ahead, by 1.6% a year. Most of the long-run premium sat in small companies, where trading costs are highest. That is also why the value premium in my article on [the value premium and its long drought](/articles/value-premium-drawdown), which gives small and large companies the same weight, comes out higher than the numbers here.
+The second is how the companies are weighted. All of French's numbers so far weigh them by market value, so the largest companies decide the result. With every company weighted the same, the gap was 8.9% a year from 1926 to 2025 instead of 2.8%, and after 2007 the cheap shares still came out ahead, by 1.6% a year. Most of the long-run premium sat in small companies, where trading costs are highest. That is also why the value premium in my article on [the value premium and its long drought](/articles/value-premium-drawdown), which gives small and large companies the same weight, comes out higher than the numbers here.
 
 ## What This Means for a Value Screen
 
-Cheap shares on price to book did earn more over the long run, and the century of data says so clearly. The loss after 2007 was real and long, but it hit the cheapest shares on earnings and on cash flow almost as hard, and in a simple test counting research as an asset recovered only a small part of it. My reading is that price to book didn't break on its own. All value ratios lost while the market paid more and more for the most expensive companies, and these returns can't separate that from a change in what the ratios measure.
+Cheap shares on price to book did earn more over the long run, and the century of data says so clearly. The loss after 2007 was long, but it hit the cheapest shares on earnings and on cash flow almost as hard, and in a simple test counting research as an asset recovered only a small part of it. My reading is that price to book didn't break on its own. All three ratios lost while the market paid more and more for the most expensive companies, and these returns can't separate that from a change in what the ratios measure.
 
 For a screen that means a few practical things. Price to book is one of several cheapness measures that tend to move together, and using it next to earnings and cash flow ratios lowers the risk of one accounting quirk deciding the result. Companies with negative book value need a rule of their own, because they fall out of the sort. And the distance in price to book between the expensive and the cheap group, which stood at about ten times at the end of 2025 against about five in a typical year, says more about the bet a value investor is making than the ratio of any single company. It was as wide in 1999, and it took the gap a few years to close then, but nothing in the data says when a gap will close.
 
-[^rrl]: [Barr Rosenberg, Kenneth Reid and Ronald Lanstein, Persuasive Evidence of Market Inefficiency, Journal of Portfolio Management 11(3), 1985](https://doi.org/10.3905/jpm.1985.409007){:target="_blank"}
 [^ff]: [Eugene F. Fama and Kenneth R. French, The Cross-Section of Expected Stock Returns, Journal of Finance 47(2), 1992](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"}
-[^ls]: [Baruch Lev and Anup Srivastava, Explaining the Recent Failure of Value Investing, Critical Finance Review, 2022](https://doi.org/10.1561/104.00000115){:target="_blank"}
+[^ls]: [Baruch Lev and Anup Srivastava, Explaining the Recent Failure of Value Investing, Critical Finance Review 11(2), 2022](https://doi.org/10.1561/104.00000115){:target="_blank"}
 [^ekp]: [Andrea L. Eisfeldt, Edward Kim and Dimitris Papanikolaou, Intangible Value, NBER Working Paper 28056, 2020](https://doi.org/10.3386/w28056){:target="_blank"}
 
 ### Data and method
@@ -249,6 +248,6 @@ For a screen that means a few practical things. Price to book is one of several 
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads French's files and the company statements directly ([performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Eugene Fama and Kenneth French, [The Value Premium](https://doi.org/10.1093/rapstu/raaa021){:target="_blank"} (Review of Asset Pricing Studies, 2021), on what the weaker second half can and can't prove. Robert Arnott, Campbell Harvey, Vitali Kalesnik and Juhani Linnainmaa, [Reports of Value's Death May Be Greatly Exaggerated](https://doi.org/10.1080/0015198X.2020.1842704){:target="_blank"} (Financial Analysts Journal, 2021), which splits value's losses into the widening valuation gap and the rest. Baruch Lev and Anup Srivastava, [Explaining the Recent Failure of Value Investing](https://doi.org/10.1561/104.00000115){:target="_blank"} (Critical Finance Review, 2022).
+**Further reading:** Eugene Fama and Kenneth French, [The Value Premium](https://doi.org/10.1093/rapstu/raaa021){:target="_blank"} (Review of Asset Pricing Studies, 2021), on what the weaker second half can and can't prove. Robert Arnott, Campbell Harvey, Vitali Kalesnik and Juhani Linnainmaa, [Reports of Value's Death May Be Greatly Exaggerated](https://doi.org/10.1080/0015198X.2020.1842704){:target="_blank"} (Financial Analysts Journal, 2021), which splits value's losses into the widening valuation gap and the rest. Eugene Fama and Kenneth French, [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X%2893%2990023-5){:target="_blank"} (Journal of Financial Economics, 1993), where the value factor HML was defined.
 
 {% include ft-charts-script.html %}

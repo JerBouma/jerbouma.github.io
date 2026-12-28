@@ -193,7 +193,7 @@ def french_charts(out: dict, facts: dict) -> None:
             "The groups are the cheapest and most expensive 30% of US shares on book-to-market.",
             "Shares move between the groups every June, so a wider gap is not the same as the return of the two groups, "
             "but it shows how far apart the market priced them. After the wide gaps of the 1930s and of 1999, the cheapest 30% "
-            "beat the most expensive 30% by 12.9% a year from 1941 to 1950 and by 14.7% a year from 2000 to 2006.",
+            "beat the most expensive 30% by 6.5% a year from 1935 to 1944 and by 7.2% a year from 2000 to 2009.",
         ],
         "tabs": [
             {**chart("line", "Price to book", price_to_book, fmt="multiple", digits=2, log=True, markers=gap_markers), "label": "Price to book",
@@ -221,7 +221,7 @@ def french_charts(out: dict, facts: dict) -> None:
     }, index=list(weights))
     out["ptb-traps"] = {
         "type": "tabs",
-        "title": "Two things the price-to-book sort leaves out",
+        "title": "Negative book value and the weighting of US shares",
         "subtitle": "US shares, 1926 to 2025",
         "source": f"{LIBRARY}, {END}",
         "note": [
@@ -303,16 +303,17 @@ def sp500_chart(out: dict, facts: dict) -> None:
     frame = pd.DataFrame({"Book value as reported": gaps(plain), "With R&D as an asset": gaps(adjusted)}, index=list(periods))
     out["ptb-rd"] = {
         **chart("bar", "Cheapest minus most expensive fifth of the S&P 500 on price to book", frame),
+        "cards": False,
         "subtitle": "return per year, equally weighted, May 1991 to December 2025",
         "source": f"S&P 500 members, financial statements and daily prices via FinancialModelingPrep; {END}",
         "note": [
             "Every 1 May the members of the S&P 500 at the end of April with a positive book value are sorted into fifths on "
             "book-to-market of their last fiscal year and held for twelve months, equally weighted. Members that later left "
-            "the index are included. The statements don't reach back for every member: the first sort, of May 1991, has about 150 companies, "
-            "the one of May 2006 about 330.",
+            "the index are included where their statements are available. They don't reach back for every member, and the "
+            "missing ones are often companies that disappeared later: the first sort, of May 1991, has about 150 companies, the one of May 2006 about 330.",
             "With R&D counted as an asset, the R&D of the past five years is added to book equity, written off in straight "
             "lines over five years. In the sort of May 2025 that moved about a sixth of the companies into another fifth.",
-            "None of the gaps after 2007 can be told apart from chance; from 1991 to 2006 the gaps are large enough not to be.",
+            "None of the gaps after 2007 can be told apart from chance. From 1991 to 2006 the gaps are larger than chance would easily give, with the caveat of the missing companies.",
         ],
     }
     facts["sp500 gaps"] = (frame * 100).round(1).to_dict()
