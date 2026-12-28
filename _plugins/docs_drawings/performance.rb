@@ -240,12 +240,12 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/correlation-matrix"] = lambda do |d|
-    d.given(d.heat([["Stock A", :a], ["Stock B", :o], ["Bonds", :m], ["Gold", :m]], [[1.0, 0.94, -0.2, 0.1], [0.94, 1.0, -0.3, 0.2], [-0.2, -0.3, 1.0, 0.4], [0.1, 0.2, 0.4, 1.0]], [0, 1]), [["Move together", "Move together"], :a, :bar], [["Move in opposite directions", "Move oppositely"], :o, :bar], [["Usual move of A: 1.13", "Usual move of A: 1.13"], :a], [["of B: 1.13", "of B: 1.13"], :o])
+    d.given(d.heat([["Stock A", :a], ["Stock B", :o], ["Bonds", :m], ["Gold", :m]], [[1.0, 0.94, -0.2, 0.1], [0.94, 1.0, -0.3, 0.2], [-0.2, -0.3, 1.0, 0.4], [0.1, 0.2, 0.4, 1.0]], [0, 1]), [["Move together", "Move together"], :g, :bar], [["Move in opposite directions", "Move oppositely"], :e, :bar], [["Usual move of A: 1.13", "Usual move of A: 1.13"], :a], [["of B: 1.13", "of B: 1.13"], :o])
   end
 
   DRAWINGS["performance/kelly-criterion"] = lambda do |d|
     grow = ->(f) { 100 * (0.6 * Math.log(1 + f) + 0.4 * Math.log(1 - f)) }
-    d.given(d.plot(["Growth", "Growth"], [0, 0.5], [-3.6, 3.0], [[:fill, [[0, 0], *(0..40).map { |i| [i * 0.00973, grow.(i * 0.00973)] }, [0.389, 0]], :g], [:fill, [[0.389, 0], *(0..20).map { |i| v = 0.389 + i * 0.00555; [v, grow.(v)] }, [0.5, 0]], :o], [:line, grow, :t], [:line, [[0.2, 0], [0.2, grow.(0.2)]], :m, true], [:dot, 0.2, grow.(0.2), :m, ["Kelly: 20%", "Kelly: 20%"], :up], [:text, 0.13, 0.55, ["Capital grows", "Grows"], :g, :mid], [:text, 0.415, -2.6, ["Too much:|capital shrinks", "Too much:|shrinks"], :o, :end]], :zero => true, :ticks => [[0, "0%"], [0.1, "10%"], [0.2, "20%"], [0.3, "30%"], [0.4, "40%"], [0.5, "50%"]], :xname => ["Share of capital at risk in each trade", "Capital at risk in each trade"]), [["Win rate: 60%", "Win rate: 60%"], :a], [["A win gains 1 times what a loss costs", "Payoff ratio: 1"], :o])
+    d.given(d.plot(["Growth", "Growth"], [0, 0.5], [-3.6, 3.0], [[:fill, [[0, 0], *(0..40).map { |i| [i * 0.00973, grow.(i * 0.00973)] }, [0.389, 0]], :g], [:fill, [[0.389, 0], *(0..20).map { |i| v = 0.389 + i * 0.00555; [v, grow.(v)] }, [0.5, 0]], :e], [:line, grow, :t], [:line, [[0.2, 0], [0.2, grow.(0.2)]], :m, true], [:dot, 0.2, grow.(0.2), :m, ["Kelly: 20%", "Kelly: 20%"], :up], [:text, 0.13, 0.55, ["Capital grows", "Grows"], :g, :mid], [:text, 0.415, -2.6, ["Too much:|capital shrinks", "Too much:|shrinks"], :e, :end]], :zero => true, :ticks => [[0, "0%"], [0.1, "10%"], [0.2, "20%"], [0.3, "30%"], [0.4, "40%"], [0.5, "50%"]], :xname => ["Share of capital at risk in each trade", "Capital at risk in each trade"]), [["Win rate: 60%", "Win rate: 60%"], :a], [["A win gains 1 times what a loss costs", "Payoff ratio: 1"], :o])
   end
 
   DRAWINGS["performance/coskewness"] = lambda do |d|

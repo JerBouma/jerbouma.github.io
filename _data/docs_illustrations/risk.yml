@@ -127,9 +127,6 @@ filtered-historical-var:
     one in a crisis can be compared. No curve is assumed: the worst 10% begins at -1.53, between the second and
     the third day. Multiplied by the volatility that is expected tomorrow:
   draw: true
-  alt: >-
-    Twenty scaled returns from the worst to the best, with the two worst in orange and the start of the tail at
-    -1.53.
   chart: 'Ether''s filtered historical VaR was deepest in 2022, at -6.35%, against -2.77% for the S&P 500 that year:'
   numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-1.53] = -3.16\\%"
   color:
@@ -137,16 +134,11 @@ filtered-historical-var:
     Volatility: v
     "\\text{Quantile}(z, \\alpha)": o
   formula: 1
-  title: 'Returns divided by their day''s volatility: the 10% cut-off is -1.53'
+  title: "Returns divided by their day's volatility: the worst 10% begin at -1.53"
+  alt: "A histogram of twenty scaled returns with the two worst in orange and the start of the tail at -1.53."
+
 expectile-var:
-  lead: >-
-    Take twenty daily returns, sorted from the worst to the best, and an alpha of 10%. The expectile is the level
-    at which the distances above it, counted for 10%, balance the distances below it, counted for 90%. Here that
-    is -1.59%:
   draw: true
-  alt: >-
-    Twenty returns from the worst to the best, with the expectile at -1.59%. Three lie below it, in orange, and
-    seventeen above it.
   chart: 'Bitcoin''s expectile VaR was -4.68% in 2021, and the S&P 500''s -1.83% in 2022 was its deepest year:'
   numbers: "[g:0.1] \\cdot [a:1.81] = (1 - [g:0.1]) \\cdot [o:0.20]"
   color:
@@ -154,7 +146,10 @@ expectile-var:
     "\\mathbb{E}\\left[\\max\\left(\\text{Expectile VaR} - \\text{Return}, 0\\right)\\right]": o
     "\\alpha": g
   separate: true
-  title: Twenty daily returns, worst to best, with the expectile at -1.59%
+  title: "Twenty daily returns: gaps above and below balance at an expectile of -1.59%"
+  lead: "Take twenty daily returns, stacked by size, and an alpha of 10%. The expectile is the level at which the distances above it, counted for 10%, balance the distances below it, counted for 90%. Here that is -1.59%:"
+  alt: "A histogram of twenty returns with the expectile at -1.59%. Three lie below it, in orange, and seventeen above it."
+
 conditional-value-at-risk-cvar:
   draw: true
   chart: 'ConocoPhillips lost 5.32% on average on its worst days, against 2.75% for the benchmark:'
@@ -289,7 +284,6 @@ filtered-historical-cvar:
     Take twenty returns, each divided by the volatility of its own day. The worst 10% are the two in orange, with
     an average of -2.1. The size of a bad day comes from what happened, and the volatility from the model:
   draw: true
-  alt: Twenty scaled returns from the worst to the best, with the two worst in orange and their average at -2.1.
   chart: 'ConocoPhillips'' filtered historical CVaR was -4.23%, against -1.74% for the benchmark:'
   numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-2.1] = -4.36\\%"
   color:
@@ -297,7 +291,9 @@ filtered-historical-cvar:
     Volatility: v
     "\\text{ES}_{z}": o
   formula: 4
-  title: 'Returns divided by their day''s volatility: the worst two average -2.1'
+  title: "Returns divided by their day's volatility: the worst 10% average -2.1"
+  alt: "A histogram of twenty scaled returns with the two worst in orange and their average at -2.1."
+
 entropic-value-at-risk-evar:
   cut:
   - It is an upper bound of the gaussian VaR and CVaR at the same confidence level.
@@ -313,19 +309,17 @@ entropic-value-at-risk-evar:
     Std: v
     "\\alpha": o
 historic-entropic-value-at-risk:
-  lead: >-
-    Take twenty daily returns of a share, sorted from the worst to the best, and a level of 10%. The entropic VaR
-    is a bound on the loss that lies below both the VaR of -1.92% and the CVaR of -3.5%. Every value of z gives
-    such a bound, and the tightest one counts. Here that is at a z of 0.59, where the mean of the exponentials is
-    54.7:
   draw: true
-  alt: Twenty returns from the worst to the best, with the two worst in orange and the entropic bound at -3.72%.
   chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that year:'
   numbers: "-[a:0.59] \\cdot \\ln\\left(\\frac{[v:54.7]}{[o:0.10]}\\right) = -3.72"
   color:
     z: a
     "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": v
     "\\alpha": o
+  title: "Twenty daily returns: a bound of 3.72% on the loss of the worst 10% of days"
+  alt: "A histogram of twenty daily returns with the two worst in orange and the entropic bound at -3.72%."
+  lead: "Take twenty daily returns of a share, stacked by size, and a level of 10%. The entropic VaR is a bound on the loss that lies below both the VaR of -1.92% and the CVaR of -3.5%. Every value of z gives such a bound, and the tightest one counts. Here that is at a z of 0.59, where the mean of the exponentials is 54.7:"
+
 conditional-drawdown-at-risk-cdar:
   lead: >-
     Take the value of a fund over twenty days, and on each day its fall below the highest value so far. At a level
@@ -402,7 +396,6 @@ value-at-risk-backtest:
     Take a Value at Risk that should be passed on 1% of the days. In a year of 250 days, two or three breaches are
     normal. This model had 6, which is rare if it is right. Above 3.84 the test rejects the model:
   draw: true
-  alt: Bars for the chance of each number of breaches, highest at two, with six marked.
   chart: 'All four p-values stay above the 0.05 line: the lowest, for EURUSD, is 0.15 and the highest, for GBPUSD,
     0.84:'
   formula: 0
@@ -413,7 +406,9 @@ value-at-risk-backtest:
     "\\alpha": v
     "n": o
     x: a
-  title: 'Six breaches in 250 days: rare for a 1% Value at Risk'
+  title: "Daily returns against the Value at Risk: 6 breaches in 250 days"
+  alt: "A year of daily returns with a dashed line at the Value at Risk of -2.5% and six days below it."
+
 acerbi-szekely-test:
   lead: >-
     Take 100 days in which a fund fell below its Value at Risk five times, as often as expected. The model says
@@ -437,26 +432,26 @@ tail-ratio:
     Take a share that loses more than 2.72% on 5% of its days and gains more than 2.22% on its best 5%.
     The tail ratio sets the size of the large gains against that of the large losses:
   draw: true
-  alt: A scale of returns with the 5th percentile at -2.72 and the 95th at 2.22.
   numbers: "\\frac{[a:2.22]}{[o:2.72]} = 0.82"
   chart: 'Gold''s tail ratio was below 1 in 2021 and above it in each year from 2022, reaching 1.25 in
     2025:'
   color:
     "\\text{Quantile}(\\text{Returns}, 1 - \\alpha)": a
     "\\text{Quantile}(\\text{Returns}, \\alpha)": o
+  title: "The best 5% of days start at 2.22%, the worst 5% at -2.72%: a ratio of 0.82"
+  alt: "A curve of daily returns with the worst 5% shaded below -2.72% and the best 5% above 2.22%."
+
 hill-estimator:
-  lead: >-
-    Take the seven largest losses of a share and measure how far each of the first six lies above the seventh, as
-    a logarithm. Their average, the dashed line, is the Hill shape, and the tail index is its inverse. The lower
-    it is, the fatter the tail:
   draw: true
-  alt: Six bars for how far the largest losses lie above the seventh, with their average at 0.5.
   formula: 1
   chart: 'Bitcoin''s Hill tail index is 3.44, the highest of the four, against 2.84 for the S&P 500:'
   numbers: "\\frac{1}{[a:0.5]} = 2"
   color:
     Hill Shape: a
-  title: Log distance of the six largest losses to the seventh, and their average
+  title: "Shape of the tail by the number of largest losses used: 0.5 with six"
+  lead: "Take the seven largest losses of a share and measure how far each of the first six lies above the seventh, as a logarithm. The average is the Hill shape, and the tail index is its inverse. The lower it is, the fatter the tail. The estimate depends on how many losses are used, and with six of them:"
+  alt: "The Hill shape for one to six of the largest losses, falling from 0.9 to 0.5."
+
 pickands-estimator:
   lead: >-
     Take the largest losses of a share in order. The estimator only looks at three of them, each twice as far down
@@ -473,12 +468,7 @@ pickands-estimator:
     X_{4k}: v
   title: 'The 4th, 8th and 16th largest losses set the tail: 8%, 5% and 3%'
 moment-estimator:
-  lead: >-
-    Take the six largest losses of a share, each measured by how far it lies above the seventh. Their average is
-    0.5, the dashed line. One extreme loss lifts the average of the squares much more. The two together give the
-    shape of the tail, and above zero it is fat:
   draw: true
-  alt: Six bars for how far the largest losses lie above the seventh, the first by far the longest.
   chart: 'Bitcoin''s moment shape is 0.17, the highest of the four:'
   formula: 1
   numbers: "[a:0.5] + 1 - \\frac{0.5}{1 - \\frac{[a:0.5]^2}{[o:0.54]}} = 0.57"
@@ -486,7 +476,10 @@ moment-estimator:
     M_{1}^{2}: a
     M_{1}: a
     M_{2}: o
-  title: 'Log distances of the six largest losses: their average is 0.5'
+  title: "Shape of the tail by the number of largest losses used: 0.57 with six"
+  lead: "Take the six largest losses of a share, each measured by how far it lies above the seventh, as a logarithm. Those distances average 0.5 and their squares 0.54. The two together give the shape of the tail, and above zero it is fat. With six losses:"
+  alt: "The moment estimate for two to six of the largest losses, rising from below zero to 0.57."
+
 generalized-pareto-fit-evt:
   lead: >-
     Take the losses of a share above a threshold of 2%, counted from there. The bars are the losses that occurred,
@@ -505,18 +498,17 @@ generalized-pareto-fit-evt:
     "y": g
   title: Losses above a 2% threshold, and the curve fitted through them
 mean-excess-function:
-  lead: >-
-    Take a threshold of 1% and the five days on which a share lost more than that: 4%, 3%, 1.8%, 1.5% and 1.1%.
-    The part of each loss beyond the threshold, in blue, adds up to 6.4 points:
   draw: true
-  alt: Five losses of 4, 3, 1.8, 1.5 and 1.1, each cut at a threshold of 1, with the part above it in blue.
   formula: 1
   chart: 'Bitcoin''s mean excess loss rises from 2.27% at the lowest threshold to 2.52% at the highest:'
   numbers: "\\frac{[a:6.4]}{[o:5]} = 1.28"
   color:
     "\\max\\left(\\text{Loss}_{i} - u, 0\\right)": a
     N_{u}: o
-  title: 'Losses above a 1% threshold: the part beyond it averages 1.28%'
+  title: "Average loss beyond each threshold: 1.28% beyond a threshold of 1%"
+  lead: "Take the losing days of a share. Five of them lost more than a threshold of 1%: 4%, 3%, 1.8%, 1.5% and 1.1%. The part beyond the threshold adds up to 6.4 points. The same average at other thresholds gives the other dots, and with fat tails it tends to rise with the threshold:"
+  alt: "The average loss beyond thresholds from 0% to 2%, which rises with the threshold and is 1.28% at 1%."
+
 marginal-expected-shortfall-mes:
   lead: >-
     Take twenty days with the return of the market and that of a firm. On the two worst days of the market,
@@ -786,14 +778,15 @@ variance:
     the average of 0.2% add up to 9.28. Divided by seven, one less than the number of days, that is a variance of
     1.326 a day:
   draw: true
-  alt: The squared distance of eight daily returns from their average, with the variance of a day at 1.33.
   chart: >-
     Target's variance peaked at 0.2131 in 2022, against 0.0714 for Walmart in that year and 0.0588 for the benchmark:
   numbers: "[a:1.326] \\cdot [o:252] = 334"
   color:
     "\\operatorname{var}\\left(\\text{Daily Return}\\right)": a
     Trading Days per Period: o
-  title: 'Squared distances from the average, divided by seven: a variance of 1.33'
+  title: "Squared distances of eight returns from their average: a variance of 1.33"
+  alt: "A line with eight returns and a square on the distance of each from the average of 0.2%, next to the average square of 1.33."
+
 excess-volatility:
   lead: >-
     Take the daily returns of a share and subtract what cash earned that day. What is left swings by 1.2%, between
@@ -839,9 +832,6 @@ ewma-volatility:
     94% of its weight and the squared return gets 6%, which lifts the variance to 1.72 and the volatility from 1.1%
     to 1.3% a day:
   draw: true
-  alt: >-
-    Yesterday's variance of 1.25 and a squared return of 9, above the new variance of 1.72: 94% of the first and
-    6% of the second.
   chart: >-
     The daily volatility of the euro against the dollar peaked at 0.87% in April 2025, and the dollar against the
     yen at 0.98% in that month:
@@ -851,7 +841,9 @@ ewma-volatility:
     "\\text{EWMA Variance}_{t-1}": o
     "\\text{Return}_{t-1}^{2}": v
   formula: 0
-  title: 'Tomorrow''s variance: 94% of yesterday''s plus 6% of the squared return'
+  title: "Weight of each past day in the variance: 6% for yesterday, then 6% less a day"
+  alt: "Bars for the weight of each of the past 25 days, starting at 6% for yesterday and falling by 6% a day."
+
 parkinson-volatility:
   lead: >-
     Take a share that trades between 95 and 105 on one day. Parkinson's estimate uses only that range, not where
@@ -986,22 +978,18 @@ idiosyncratic-volatility:
     Trading Days per Period: o
   title: 'Each day''s move against the market: the distance up to the line, 1.1%'
 idiosyncratic-skewness:
-  lead: >-
-    Take what is left of the return of a stock after the part of the market is removed. On four days it lost 1%
-    and on one it gained 4%. The average is zero, but the third power makes the large gain count most. The result
-    is above zero, as with a lottery ticket:
   draw: true
-  alt: Five bars of which one is 4 and the others are -1.
   chart: 'Apple''s idiosyncratic skewness fell to -1.32 in May 2025, the lowest value in the chart:'
   formula: 1
-  numbers: >-
-    \frac{[o:5]}{([o:5] - 1) \cdot ([o:5] - 2)} \cdot \left(\left(\frac{[a:4]}{[v:2.24]}\right)^3 + 4 \cdot \left(\frac{[a:-1]}{[v:2.24]}\right)^3\right)
-    = 2.22
   color:
     "\\epsilon_{t}": a
     "\\operatorname{std}\\left(\\epsilon\\right)": v
     "n": o
-  title: 'Five days of own returns: one day of +4% among four of -1%'
+  title: "A stock's own returns with a long tail of gains: a skewness of 1.7"
+  lead: "Take what is left of the return of a stock after the part of the market is removed. On five days that is -1.2%, -0.8%, -0.4%, 0% and 2.4%. The average is zero, but the third power makes the large gain count most. The result is above zero, as with a lottery ticket:"
+  alt: "A lopsided curve of a stock's own returns with a long tail of gains on the right."
+  numbers: "\\frac{[o:5]}{([o:5] - 1) \\cdot ([o:5] - 2)} \\cdot \\left(\\left(\\frac{[a:2.4]}{[v:1.41]}\\right)^3 + \\cdots + \\left(\\frac{[a:-1.2]}{[v:1.41]}\\right)^3\\right) = 1.7"
+
 upside-deviation:
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, and a minimum acceptable
@@ -1061,7 +1049,6 @@ garch-volatility-model:
     Take a share whose variance was 1.25 yesterday, a volatility of 1.1%, and that fell by 2%. With a constant of
     0.05, an alpha of 0.08 and a beta of 0.88, the variance for today is:
   draw: true
-  alt: Steps of 0.05, 0.32 and 1.10 to a variance of 1.47.
   chart: 'Bitcoin''s daily volatility peaked at 3.89% in March 2025 and was lowest at 1.81% in September of that
     year:'
   numbers: "[g:0.05] + [o:0.08] \\cdot [o:(-2)^{2}] + [a:0.88] \\cdot [a:1.25] = 1.47"
@@ -1071,13 +1058,15 @@ garch-volatility-model:
     e_{t-1}^{2}: o
     "\\beta": a
     "\\sigma_{t-1}^{2}": a
+  title: "The next variance for each shock: 1.47 after a move of 2%"
+  alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.47."
+
 glosten-jagannathan-runkle-garch:
   lead: >-
     Take a share with a variance of 1.25 yesterday, a constant of 0.05, an alpha of 0.08 and a beta of 0.88. A rise
     of 2% and a fall of 2% are equal shocks, but a gamma of 0.10 only counts after a fall. After a rise the variance
     would be 1.47, and after the fall it is:
   draw: true
-  alt: Steps of 0.05, 0.32, 0.40 and 1.10 to a variance of 1.87.
   chart: >-
     Bitcoin's daily volatility in the GJR-GARCH model peaked at 4.07% in March 2025 and was lowest at 1.83% in July
     of that year:
@@ -1090,13 +1079,15 @@ glosten-jagannathan-runkle-garch:
     e_{t-1}^{2}: o
     "\\beta": a
     "\\sigma_{t-1}^{2}": a
+  title: "The next variance for each shock: 1.87 after a fall, 1.47 after a rise"
+  alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.87."
+
 exponential-garch:
   lead: >-
     Take a share with a variance of 1.25 that falls by two standard deviations. The constant is 0.01, alpha 0.15,
     gamma -0.08 and beta 0.96. The size and the sign of the shock have terms of their own, and the variance rises
     to the exponential of 0.56, or 1.76:
   draw: true
-  alt: Steps of 0.01, 0.18, 0.16 and 0.21 to a log variance of 0.56.
   chart: >-
     Bitcoin's daily volatility in the EGARCH model peaked at 4.09% in March 2025 and was lowest at 1.68% in September
     of that year:
@@ -1111,12 +1102,14 @@ exponential-garch:
     z_{t-1}: v
     "\\beta": a
     "\\ln\\left(\\sigma_{t-1}^{2}\\right)": a
+  title: "The next log variance for each shock: 0.56 after a fall, 0.24 after a rise"
+  alt: "A curve of the next log variance for each shock, with its parts stacked at a fall of two standard deviations, adding up to 0.56."
+
 integrated-garch:
   lead: >-
     Take a share with a variance of 1.25 yesterday that fell by 2%, with a constant of 0.05 and an alpha of 0.08.
     The last variance gets the rest of the weight, 0.92, so the two weights add up to 1 and a shock never fades:
   draw: true
-  alt: Steps of 0.05, 0.32 and 1.15 to a variance of 1.52.
   chart: >-
     Bitcoin's daily volatility in the IGARCH model peaked at 4.22% in March 2025 and was lowest at 1.58% in September
     of that year:
@@ -1126,13 +1119,15 @@ integrated-garch:
     "\\alpha": o
     e_{t-1}^{2}: o
     "\\sigma_{t-1}^{2}": a
+  title: "The next variance for each shock: 1.52 after a move of 2%"
+  alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.52."
+
 asymmetric-power-arch:
   lead: >-
     Take a share with a variance of 1.25 that falls by 2%, with a constant of 0.05, an alpha of 0.08, a gamma of
     0.3, a beta of 0.88 and a power of 1.5. Gamma makes the fall of 2 count as 2.6. To the power 1.5, yesterday's
     volatility is 1.182 and today's is:
   draw: true
-  alt: Steps of 0.05, 0.23, 0.11 and 1.04 to 1.43, the volatility to the power 1.5.
   chart: >-
     Bitcoin's daily volatility in the APARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September
     of that year:
@@ -1145,13 +1140,15 @@ asymmetric-power-arch:
     "\\gamma": v
     "\\beta": a
     "\\sigma_{t-1}^{\\delta}": a
+  title: "The next volatility to the power 1.5 for each shock: 1.43 after a fall, 1.22 after a rise"
+  alt: "A curve of the next volatility to the power 1.5 for each shock, with its parts stacked at a fall of 2%, adding up to 1.43."
+
 threshold-garch:
   lead: >-
     Take a share with a volatility of 1.118% that falls by 2%, a constant of 0.05, an alpha of 0.08, a gamma of
     0.3 and a beta of 0.88. This model works on the volatility itself instead of the variance, so one extreme day
     weighs less. A fall adds more than a rise:
   draw: true
-  alt: Steps of 0.05, 0.16, 0.05 and 0.98 to a volatility of 1.24.
   chart: >-
     Bitcoin's daily volatility in the TGARCH model peaked at 4.12% in March 2025 and was lowest at 1.71% in September
     of that year:
@@ -1164,13 +1161,15 @@ threshold-garch:
     "\\gamma": v
     "\\beta": a
     "\\sigma_{t-1}": a
+  title: "The next volatility for each shock: 1.24 after a fall, 1.15 after a rise"
+  alt: "A curve of the next volatility for each shock, with its parts stacked at a fall of 2%, adding up to 1.24."
+
 nonlinear-garch:
   lead: >-
     Take a share with a variance of 1.25 that moves by 2%, with a constant of 0.05, an alpha of 0.08, a beta of
     0.88 and a power of 1.5. Up or down makes no difference. To that power the move is 2.83 and yesterday's volatility
     1.182:
   draw: true
-  alt: Steps of 0.05, 0.23 and 1.04 to 1.32, the volatility to the power 1.5.
   chart: >-
     Bitcoin's daily volatility in the NGARCH model peaked at 3.96% in March 2025 and was lowest at 1.70% in September
     of that year:
@@ -1181,13 +1180,15 @@ nonlinear-garch:
     "\\left\\lvert e_{t-1}\\right\\rvert": o
     "\\beta": a
     "\\sigma_{t-1}^{\\delta}": a
+  title: "The next volatility to the power 1.5 for each shock: 1.32 after a move of 2%"
+  alt: "A curve of the next volatility to the power 1.5 for each shock, with its parts stacked at a fall of 2%, adding up to 1.32."
+
 absolute-value-garch:
   lead: >-
     Take a share with a volatility of 1.118% that falls by two standard deviations, a constant of 0.05, an alpha
     of 0.08, a gamma of 0.3 and a beta of 0.88. A shift of 0.5 moves the point where a shock matters least to a
     small rise, so this fall counts as 2.5:
   draw: true
-  alt: Steps of 0.05, 0.18, 0.04, 0.07 and 0.98 to a volatility of 1.32.
   chart: >-
     Bitcoin's daily volatility in the AVGARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September
     of that year:
@@ -1202,14 +1203,15 @@ absolute-value-garch:
   numbers: >-
     [g:0.05] + [o:0.08] \cdot [a:1.118] \cdot \left(\left\lvert [o:-2] - [e:0.5]\right\rvert - [v:0.3] \cdot ([o:-2]
     - [e:0.5])\right) + [a:0.88] \cdot [a:1.118] = 1.32
-  title: Tomorrow's volatility built up from its parts, in percent
+  title: "The next volatility for each shock: 1.32 after a fall, 1.13 after a rise"
+  alt: "A curve of the next volatility for each shock, with its parts stacked at a fall of two standard deviations, adding up to 1.32."
+
 nonlinear-asymmetric-garch:
   lead: >-
     Take a share with a variance of 1.25 that falls by two standard deviations, with a constant of 0.05, an alpha
     of 0.08, a beta of 0.88 and a shift of 0.5. The shift is taken off the shock before it is squared, so a fall
     counts for more than an equal rise:
   draw: true
-  alt: Steps of 0.05, 0.40, 0.23 and 1.10 to a variance of 1.78.
   chart: >-
     Bitcoin's daily volatility in the NAGARCH model peaked at 4.07% in March 2025 and was lowest at 1.82% in September
     of that year:
@@ -1221,14 +1223,15 @@ nonlinear-asymmetric-garch:
     z_{t-1}: o
     Shift: v
     "\\beta": a
+  title: "The next variance for each shock: 1.78 after a fall, 1.38 after a rise"
+  alt: "A curve of the next variance for each shock, with its parts stacked at a fall of two standard deviations, adding up to 1.78."
+
 component-garch:
   lead: >-
     Take a share with a variance of 1.25 that falls by 2%, and a slow part of the variance of 1.20 on both days.
     With an alpha of 0.08 and a beta of 0.80, the squared shock and yesterday's variance only count for what they
     are above that slow part:
   draw: true
-  alt: 'A variance of 1.46: a slow part of 1.20, with 0.22 from the shock and 0.04 from yesterday''s variance on
-    top.'
   chart: >-
     Bitcoin's daily volatility in the component GARCH model peaked at 4.18% in March 2025 and was lowest at 1.87%
     in September of that year:
@@ -1240,6 +1243,9 @@ component-garch:
     e_{t-1}^{2}: o
     "\\beta": a
     "\\sigma_{t-1}^{2}": a
+  title: "The next variance for each shock: 1.46 after a move of 2%"
+  alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.46."
+
 fractionally-integrated-garch:
   lead: >-
     Take a share with a squared return of 4 yesterday and 1 on all days before. Each past day gets a weight. In
@@ -1390,10 +1396,11 @@ kurtosis:
     z_{t}^{4}: a
     "n": o
   formula: 1
-  title: "Fat tails: more extreme days than a normal curve, an excess kurtosis of 2.9"
-  lead: "Take eight daily returns: six within 0.5% of zero, a fall of 3% and a rise of 3%. Returns like these pile up in the middle and in the tails. To the fourth power, their standardized distances from the average add up to 22.7, almost all of it from the two extremes. A normal distribution has an excess kurtosis of 0, these returns:"
-  alt: "A curve of returns with a high peak and fat tails, over a dashed normal curve with the same volatility."
-  numbers: "\\frac{[o:8] \\cdot ([o:8] + 1)}{([o:8] - 1) \\cdot ([o:8] - 2) \\cdot ([o:8] - 3)} \\cdot [a:22.7] - \\frac{3 \\cdot ([o:8] - 1)^{2}}{([o:8] - 2) \\cdot ([o:8] - 3)} = 2.9"
+  title: "Fat tails: more extreme days than a normal curve, an excess kurtosis of 4.9"
+  lead: "Take twenty daily returns: eighteen within 1.2% of zero, a fall of 4% and a rise of 4%. Returns like these pile up in the middle and in the tails. To the fourth power, their standardized distances from the average add up to 117.3, almost all of it from the two extremes. A normal distribution has an excess kurtosis of 0, these returns:"
+  alt: "A curve of returns with a high peak and fat tails over a dashed normal curve, with the left tail enlarged below it."
+  numbers: "\\frac{[o:20] \\cdot ([o:20] + 1)}{([o:20] - 1) \\cdot ([o:20] - 2) \\cdot ([o:20] - 3)} \\cdot [a:117.3] - \\frac{3 \\cdot ([o:20] - 1)^{2}}{([o:20] - 2) \\cdot ([o:20] - 3)} = 4.9"
+
 mean-absolute-deviation-mad:
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, with an average of 0.2%.
@@ -1444,7 +1451,6 @@ hurst-exponent:
     an exponent of 0.5 and the dashed line. This share tends to go on in the same direction, so its moves grow faster,
     with 0.6. The logarithm of the move over ten days:
   draw: true
-  alt: Two rising curves for the size of a move, of which that of the trending share is higher than the dashed one.
   chart: 'Bitcoin''s Hurst exponent of 0.51 is the only one above 0.5, the value of a random walk:'
   numbers: "[a:0] + [o:1] \\cdot [v:0.6] \\cdot [g:2.3] = 1.38"
   color:
@@ -1453,21 +1459,24 @@ hurst-exponent:
     q: o
     "\\ln\\left(\\tau\\right)": g
   formula: 2
-  title: 'Spread of a price over 1 to 20 days: a slope of 0.6 in logs'
+  title: "Typical move over 1 to 20 days, in logs: a slope of 0.6, steeper than random"
+  alt: "Two straight lines on logarithmic scales: the move of a share with a slope of 0.6 and a dashed random walk with 0.5."
+
 rescaled-range-analysis:
   lead: >-
     Take a share and measure how far its running total wanders in windows of 10 to 160 days, scaled by the standard
     deviation. Each time the window doubles, the range grows by about half. With a random walk that would be 41%,
     which is a slope of 0.5. From the first window to the last:
   draw: true
-  alt: Five bars for the average range, which grow by half each time the window doubles.
   chart: 'Bitcoin''s rescaled range exponent, 0.49, is the highest of the four, and the benchmark''s 0.45 the lowest:'
   numbers: "\\frac{[a:1.66]}{[o:2.77]} = 0.60"
   color:
     "\\ln\\left(\\text{Average RS}(n)\\right)": a
     "\\ln\\left(n\\right)": o
   formula: 2
-  title: 'Average range of windows from 10 to 160 days: slope 0.60 in logs'
+  title: "Average range by length of the window, in logs: a slope of 0.60"
+  alt: "Five dots along a straight line on logarithmic scales, above the dashed line of a random walk."
+
 detrended-fluctuation-analysis:
   lead: >-
     Take the returns of a share, less their average, added up day by day. The series is cut into windows, and each
@@ -1591,15 +1600,15 @@ correlation-dimension:
     as alike doubles, four times as many pairs qualify. On a line it would be twice as many and in a room eight
     times. So two forces seem to drive this market:
   draw: true
-  alt: >-
-    Four bars for the share of pairs that lie close together, four times as high for each doubling of the distance.
   chart: 'EURUSD''s correlation dimension is 4.06, the highest of the four, and gold''s 3.66 the lowest:'
   numbers: "\\frac{[a:2.77]}{[o:1.39]} = 1.99"
   color:
     "\\ln\\left(C(r)\\right)": a
     "\\ln\\left(r\\right)": o
   formula: 1
-  title: 'Pairs of moments within each distance: four times as many per doubling'
+  title: "Pairs of moments that look alike, in logs: a slope of about 2"
+  alt: "Dots along a straight line on logarithmic scales: 1, 4 and 16 pairs within a distance of 1, 2 and 4."
+
 lyapunov-exponent:
   lead: >-
     Take two moments at which a price moved in almost the same way, and follow both. The small difference grows
@@ -1645,32 +1654,31 @@ partial-moments:
     "n": g
   title: 'Shortfalls of eight returns below 0%, squared: 0.42 on average'
 central-moments:
-  lead: >-
-    Take eight daily returns: seven between -0.2% and 1%, and one fall of 3.4%, with an average of 0%. An order
-    of 3 cubes each distance from that average and keeps its sign, so the one fall decides the result:
   draw: true
-  alt: 'Eight returns cubed: the fall of 3.4% gives -39.3 and the largest gain 1.'
   chart: 'ConocoPhillips'' fourth central moment peaked in 2022 at 0.0000021, against 0.00000086 for Exxon that
     year:'
-  numbers: "\\frac{\\cdots + ([a:-3.4] - [o:0])^{[v:3]}}{[g:8]} = -4.7"
   color:
     "\\text{Return}_{t}": a
     Mean: o
     "\\texttt{order}": v
     "n": g
-  title: 'Cubed distances from the average return: one fall of 3.4% sets the sum'
+  title: "Losses reach further than gains, so the third moment is below zero: -2.5"
+  lead: "Take eight daily returns with an average of 0%: six between -0.2% and 1.2%, and two losses of 1.4% and 2.8%. An order of 3 cubes each distance from the average and keeps its sign, so the largest loss counts most:"
+  alt: "A lopsided curve of daily returns with a long tail of losses on the left and the average, the middle and the most common return marked."
+  numbers: "\\frac{\\cdots + ([a:-2.8] - [o:0])^{[v:3]}}{[g:8]} = -2.5"
+
 worst-realization:
-  lead: >-
-    Take twenty daily returns, sorted from the worst to the best. The worst realization is simply the
-    lowest of them:
   draw: true
-  alt: Twenty daily returns from the worst, -4, to the best, 3.2.
   chart: >-
     Intel's worst daily return in 2024 was -26.06%, the lowest in the chart, against -2.98% for the benchmark
     that year:
   numbers: "\\min([a:-4\\%], [a:-3\\%], \\ldots, [a:3.2\\%]) = -4\\%"
   color:
     "\\text{Return}_{t}": a
+  title: "Twenty daily returns: the worst day lost 4%"
+  lead: "Take twenty daily returns, stacked by size. The worst realization is simply the lowest of them:"
+  alt: "A histogram of twenty daily returns with the lowest, -4%, marked."
+
 gini-mean-difference-gmd:
   lead: >-
     Take four daily returns: 2.0, 0.8, -0.4 and -1.6%. They make six pairs, whose differences add up to 12. Counted
@@ -2160,6 +2168,8 @@ fat-tails:
   numbers: "[a:5] - 3 = 2"
   color:
     Kurtosis: a
+  title: "Fat tails: more extreme days than a normal curve that is just as volatile"
+
 volatility-clustering:
   lead: >-
     Take the daily moves of a share over 40 days. Large moves come together: a calm stretch, then twelve wild days,
