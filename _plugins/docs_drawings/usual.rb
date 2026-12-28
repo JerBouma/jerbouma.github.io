@@ -54,15 +54,21 @@ module DocsIllustrations
       given(y, *notes)
     end
 
-    # a histogram with a block for each day; the tail has its own tone
-    def day_blocks(values, tail, marks, *notes, rest: :b, tone: :o, unit: "%", xname: ["Return of the day", "Return of the day"])
-      piles = Hash.new(0)
-      blocks = values.sort.each_with_index.map { |v, i| x = v.floor; n = piles[x]; piles[x] += 1; [:bar, x + 0.5, n + 0.95, n + 0.05, i < tail ? tone : rest, 0.47] }
-      from, to = values.min.floor - 0.6, values.max.floor + 1.6
-      high = piles.values.max + 0.3
-      lines = marks.flat_map { |v, label, ink| [[:line, [[v, 0], [v, high * 0.68]], ink || :t, true], [:text, v, high * 0.72, label, ink || :t, v < from + (to - from) * 0.2 ? :start : :end]] }
-      ticks = (from.ceil..to.floor).select(&:even?).map { |v| [v, "#{v}#{unit}"] }
-      given(plot(["Days", "Days"], [from, to], [0, high], blocks + lines, :ticks => ticks, :xname => xname), *notes)
+    # a histogram in bins of 0.2: from is the number of the first bin, counts the days in each. The worst days, as many as tail, have their own tone,
+    # as has the bin in pick. marks are [value, label, tone]
+    def histogram(from, counts, tail, marks, *notes, rest: :b, tone: :o, unit: "%", xname: ["Return of the day", "Return of the day"], pick: nil)
+      left = tail
+      bars = counts.each_with_index.flat_map do |n, i|
+        worst = [left, n].min
+        left -= worst
+        at = (from + i) * 0.2
+        [([:bar, at, worst, 0, tone, 0.088] if worst.positive?), ([:bar, at, n, worst, from + i == pick ? :a : rest, 0.088] if n > worst)].compact
+      end
+      low, high = (from - 1.5) * 0.2, (from + counts.size + 0.5) * 0.2
+      top = counts.max * 1.06
+      lines = marks.flat_map { |v, label, ink| [[:line, [[v, 0], [v, top * 0.74]], ink || :t, true], [:text, v, top * 0.79, label, ink || :t, pick || v < low + (high - low) * 0.2 ? :start : :end]] }
+      ticks = (low.ceil..high.floor).select(&:even?).map { |v| [v, "#{v}#{unit}"] }
+      given(plot(["Days", "Days"], [low, high], [0, top], bars + lines, :ticks => ticks, :xname => xname), *notes)
     end
 
     # a grid of correlations or covariances: green above zero, pink below, darker when stronger, with one cell outlined

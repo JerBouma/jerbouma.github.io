@@ -311,7 +311,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/bootstrap-statistics"] = lambda do |d|
-    d.given(d.plot(["Return a year in 1,000 shuffled histories", "Return in 1,000 histories"],[-21.0, 39.0],[0.0, 201.6],[[:bar,-18,0,1,:n,1.8],[:bar,-14,0,3,:n,1.8],[:bar,-10,0,17,:n,1.8],[:bar,-6,0,35,:n,1.8],[:bar,-2,0,58,:n,1.8],[:bar,2,0,117,:n,1.8],[:bar,6,0,156,:n,1.8],[:bar,10,0,180,:n,1.8],[:bar,14,0,169,:n,1.8],[:bar,18,0,128,:n,1.8],[:bar,22,0,83,:n,1.8],[:bar,26,0,38,:n,1.8],[:bar,30,0,9,:n,1.8],[:bar,34,0,1,:n,1.8],[:bar,38,0,4,:n,1.8],[:at,10,:m,nil]],:ticks=>[[-10,["-10%", "-10%"]],[10,["Real history: 10%", "Real: 10%"]],[30,["30%", "30%"]]], :xname=>["Return a year (%)", "Return (%)"]), [["Total return over the 36 months: 33%", "Total: 33%"],:a], [["Months in a year: 12", "12 a year"],:o], [["Months of history: 36", "36 months"],:v])
+    bars = [2, 1, 1, 0, 2, 2, 1, 2, 1, 8, 7, 8, 10, 9, 19, 12, 22, 22, 21, 24, 17, 26, 24, 31, 33, 28, 31, 34, 32, 43, 26, 33, 47, 35, 45, 32, 23, 20, 28, 24, 28, 25, 19, 18, 17, 15, 11, 11, 8, 6, 9, 6, 7, 9, 1, 3, 2, 7, 1, 3, 3, 2, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1].each_with_index.map { |n, i| [:bar, i - 20, n, 0, :n, 0.44] }.reject { |q| q[2].zero? }
+    d.given(d.plot(["Returns", "Returns"], [-22, 55], [0, 54], bars + [[:line, [[10, 0], [10, 50]], :t, true], [:text, 11, 50.5, ["Real history: 10%", "Real history: 10%"], :t, :start]], :ticks => [[-20, "-20%"], [0, "0%"], [20, "20%"], [40, "40%"]], :xname => ["Return a year", "Return a year"]), [["Number of histories, 1,000 in total", "Number of histories, 1,000 in total"], :m, :bar], [["Total return over the 36 months: 33%", "Total: 33%"], :a], [["Months in a year: 12", "12 a year"], :o], [["Months of history: 36", "36 months"], :v])
   end
 
   DRAWINGS["performance/covariance-matrix"] = lambda do |d|

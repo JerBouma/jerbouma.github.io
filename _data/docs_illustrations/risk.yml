@@ -8,10 +8,11 @@ value-at-risk-var:
   color:
     Returns: a
     "\\alpha": o
-  numbers: "\\text{Quantile}([a:\\text{20 days}], [o:0.10]) = -1.92\\%"
-  title: "Twenty daily returns: on the worst 10% of days the loss was above 1.92%"
-  lead: "Take twenty daily returns of a share, stacked by size. At a level of 10% the two worst days, in orange, are the tail. The Value at Risk is where that tail begins, between the second and the third day: on nine of ten days the loss was smaller than 1.92%:"
-  alt: "A histogram of twenty daily returns with the two worst in orange and the Value at Risk at -1.92%."
+  title: "A thousand daily returns: on the worst 5% of days the loss was above 1.73%"
+  lead: "Take a thousand daily returns of a share, about four years. At a level of 5% the fifty worst days, in orange, are the tail. The Value at Risk is where that tail begins: on 95 of 100 days the share did better than -1.73%:"
+  alt: "A histogram of a thousand daily returns with the worst 5% in orange and the Value at Risk at -1.73%."
+  numbers: "\\text{Quantile}([a:\\text{1,000 days}], [o:0.05]) = -1.73\\%"
+
 maximum-drawdown-mdd:
   lead: >-
     Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top
@@ -122,44 +123,42 @@ garch-var:
     "\\text{InverseF}(\\alpha)": o
   formula: 0
 filtered-historical-var:
-  lead: >-
-    Take twenty past returns, each divided by the volatility of its own day, so that a fall in a quiet week and
-    one in a crisis can be compared. No curve is assumed: the worst 10% begins at -1.53, between the second and
-    the third day. Multiplied by the volatility that is expected tomorrow:
   draw: true
   chart: 'Ether''s filtered historical VaR was deepest in 2022, at -6.35%, against -2.77% for the S&P 500 that year:'
-  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-1.53] = -3.16\\%"
   color:
     Mu: a
     Volatility: v
     "\\text{Quantile}(z, \\alpha)": o
   formula: 1
-  title: "Returns divided by their day's volatility: the worst 10% begin at -1.53"
-  alt: "A histogram of twenty scaled returns with the two worst in orange and the start of the tail at -1.53."
+  title: "Returns divided by their day's volatility: the worst 5% begin at -1.62"
+  lead: "Take a thousand past returns, each divided by the volatility of its own day, so that a fall in a quiet week and one in a crisis can be compared. No curve is assumed: the worst 5% begins at -1.62. Multiplied by the volatility that is expected tomorrow:"
+  alt: "A histogram of a thousand scaled returns with the worst 5% in orange and the start of that tail at -1.62."
+  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-1.62] = -3.35\\%"
 
 expectile-var:
   draw: true
   chart: 'Bitcoin''s expectile VaR was -4.68% in 2021, and the S&P 500''s -1.83% in 2022 was its deepest year:'
-  numbers: "[g:0.1] \\cdot [a:1.81] = (1 - [g:0.1]) \\cdot [o:0.20]"
   color:
     "\\mathbb{E}\\left[\\max\\left(\\text{Return} - \\text{Expectile VaR}, 0\\right)\\right]": a
     "\\mathbb{E}\\left[\\max\\left(\\text{Expectile VaR} - \\text{Return}, 0\\right)\\right]": o
     "\\alpha": g
   separate: true
-  title: "Twenty daily returns: gaps above and below balance at an expectile of -1.59%"
-  lead: "Take twenty daily returns, stacked by size, and an alpha of 10%. The expectile is the level at which the distances above it, counted for 10%, balance the distances below it, counted for 90%. Here that is -1.59%:"
-  alt: "A histogram of twenty returns with the expectile at -1.59%. Three lie below it, in orange, and seventeen above it."
+  title: "A thousand daily returns: gaps above and below balance at an expectile of -1.26%"
+  lead: "Take a thousand daily returns and an alpha of 5%. The expectile is the level at which the distances above it, counted for 5%, balance the distances below it, counted for 95%. Both are averages over all days. Here that is at -1.26%:"
+  alt: "A histogram of a thousand returns with the expectile at -1.26%. A hundred lie below it, in orange, and the others above it."
+  numbers: "[g:0.05] \\cdot [a:1.36] = (1 - [g:0.05]) \\cdot [o:0.072]"
 
 conditional-value-at-risk-cvar:
   draw: true
   chart: 'ConocoPhillips lost 5.32% on average on its worst days, against 2.75% for the benchmark:'
-  numbers: "\\frac{[o:-4\\%] + [o:-3\\%]}{[v:2]} = -3.5\\%"
   color:
     "\\text{Return}_{t}": o
     I_{t}: v
-  title: "Twenty daily returns: the worst 10% of days lost 3.5% on average"
-  lead: "Take twenty daily returns of a share, stacked by size. At a level of 10% the tail is the two worst days, -4% and -3%, and the Conditional Value at Risk is their average:"
-  alt: "A histogram of twenty daily returns with the two worst, -4% and -3%, in orange and their average at -3.5%."
+  title: "A thousand daily returns: the worst 5% of days lost 2.48% on average"
+  lead: "Take a thousand daily returns of a share, about four years. At a level of 5% the tail is the fifty worst days, from -4.97% up to the Value at Risk of -1.73%. The Conditional Value at Risk is their average:"
+  alt: "A histogram of a thousand daily returns with the worst 5% in orange and their average at -2.48%."
+  numbers: "\\frac{[o:-4.97\\%] + [o:-4.81\\%] + \\cdots}{[v:50]} = -2.48\\%"
+
 gaussian-cvar:
   lead: >-
     Take normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return on the worst
@@ -280,19 +279,17 @@ garch-cvar:
     "\\text{ES}_{z}": o
   formula: 3
 filtered-historical-cvar:
-  lead: >-
-    Take twenty returns, each divided by the volatility of its own day. The worst 10% are the two in orange, with
-    an average of -2.1. The size of a bad day comes from what happened, and the volatility from the model:
   draw: true
   chart: 'ConocoPhillips'' filtered historical CVaR was -4.23%, against -1.74% for the benchmark:'
-  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-2.1] = -4.36\\%"
   color:
     Mu: a
     Volatility: v
     "\\text{ES}_{z}": o
   formula: 4
-  title: "Returns divided by their day's volatility: the worst 10% average -2.1"
-  alt: "A histogram of twenty scaled returns with the two worst in orange and their average at -2.1."
+  title: "Returns divided by their day's volatility: the worst 5% average -2.05"
+  lead: "Take a thousand returns, each divided by the volatility of its own day. The worst 5% are the fifty in orange, with an average of -2.05. The size of a bad day comes from what happened, and the volatility from the model:"
+  alt: "A histogram of a thousand scaled returns with the worst 5% in orange and their average at -2.05."
+  numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-2.05] = -4.26\\%"
 
 entropic-value-at-risk-evar:
   cut:
@@ -311,14 +308,14 @@ entropic-value-at-risk-evar:
 historic-entropic-value-at-risk:
   draw: true
   chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that year:'
-  numbers: "-[a:0.59] \\cdot \\ln\\left(\\frac{[v:54.7]}{[o:0.10]}\\right) = -3.72"
   color:
     z: a
     "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": v
     "\\alpha": o
-  title: "Twenty daily returns: a bound of 3.72% on the loss of the worst 10% of days"
-  alt: "A histogram of twenty daily returns with the two worst in orange and the entropic bound at -3.72%."
-  lead: "Take twenty daily returns of a share, stacked by size, and a level of 10%. The entropic VaR is a bound on the loss that lies below both the VaR of -1.92% and the CVaR of -3.5%. Every value of z gives such a bound, and the tightest one counts. Here that is at a z of 0.59, where the mean of the exponentials is 54.7:"
+  title: "A thousand daily returns: a bound of 3.39% on the loss of the worst 5% of days"
+  lead: "Take a thousand daily returns of a share and a level of 5%. The entropic VaR is a bound on the loss that lies below both the VaR of -1.73% and the CVaR of -2.48%. Every value of z gives such a bound, and the tightest one counts. Here that is at a z of 0.68, where the mean of the exponentials is 7.35:"
+  alt: "A histogram of a thousand daily returns with the worst 5% in orange and the entropic bound at -3.39%."
+  numbers: "-[a:0.68] \\cdot \\ln\\left(\\frac{[v:7.35]}{[o:0.05]}\\right) = -3.39"
 
 conditional-drawdown-at-risk-cdar:
   lead: >-
@@ -1672,12 +1669,12 @@ worst-realization:
   chart: >-
     Intel's worst daily return in 2024 was -26.06%, the lowest in the chart, against -2.98% for the benchmark
     that year:
-  numbers: "\\min([a:-4\\%], [a:-3\\%], \\ldots, [a:3.2\\%]) = -4\\%"
   color:
     "\\text{Return}_{t}": a
-  title: "Twenty daily returns: the worst day lost 4%"
-  lead: "Take twenty daily returns, stacked by size. The worst realization is simply the lowest of them:"
-  alt: "A histogram of twenty daily returns with the lowest, -4%, marked."
+  title: "A thousand daily returns: the worst day lost 4.97%"
+  lead: "Take a thousand daily returns, about four years. The worst realization is simply the lowest of them:"
+  alt: "A histogram of a thousand daily returns with the lowest, -4.97%, marked."
+  numbers: "\\min([a:-4.97\\%], [a:-4.81\\%], \\ldots) = -4.97\\%"
 
 gini-mean-difference-gmd:
   lead: >-
@@ -1770,18 +1767,17 @@ skewness-kurtosis-ratio:
     Kurtosis: o
   formula: 0
 return-distribution:
-  lead: >-
-    Take twenty daily returns and bins of 1 point wide. A return of 1.9% falls in bin 2, which holds the returns
-    from 1.5% up to 2.5%, three of the twenty:
   draw: true
-  alt: Twenty returns counted in bins of one point, from one day around -4% to one around 3%.
   formula: 0
   chart: 'Most weeks fall in the bin at 0%: 210 weeks for the bond fund against 90 for the stock fund:'
-  numbers: "\\left\\lfloor \\frac{[a:1.9]}{[o:1.0]} + 0.5\\right\\rfloor = 2"
   color:
     Return: a
     Bin Width: o
-  title: 'Days of 20 returns in bins one point wide: 1.9% falls in bin 2'
+  title: "A thousand daily returns in bins of 0.2 points: 1.25% falls in bin 6"
+  lead: "Take a thousand daily returns and bins of 0.2 points wide. A return of 1.25% falls in bin 6, which holds the returns from 1.1% up to 1.3%, 43 of the thousand:"
+  alt: "A thousand returns counted in bins of 0.2 points, highest around zero, with the bin of 1.25% in blue."
+  numbers: "\\left\\lfloor \\frac{[a:1.25]}{[o:0.2]} + 0.5\\right\\rfloor = 6"
+
 amihud-illiquidity:
   lead: >-
     Take a day on which a share moves by 1.2% and one million shares change hands at a price of 50, so 50 million

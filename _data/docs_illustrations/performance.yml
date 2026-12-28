@@ -1278,7 +1278,6 @@ bootstrap-statistics:
     thousand times, and each time the return is calculated anew. The bars show how much of the result
     could have been luck. The return a year of the real history:
   draw: true
-  alt: A histogram of a thousand simulated returns around 10%, from about -15% to 35%.
   formula: 1
   chart: >-
     Across the simulated histories, the median annualized return was 17%, and the lowest and highest percentiles
@@ -1288,6 +1287,8 @@ bootstrap-statistics:
     Cumulative Return: a
     P: o
     N: v
+  alt: "A histogram of a thousand simulated returns around 10%, from about -20% to 53%."
+
 variability-weighted-return-vwr:
   title: "A 20% return counts as 19.7% after a penalty for its swings"
   lead: >-

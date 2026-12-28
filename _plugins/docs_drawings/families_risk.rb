@@ -50,15 +50,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/value-at-risk-var"] = lambda do |d|
-    d.day_blocks(D20, 2, [[-1.92, ["Value at Risk: -1.92%", "VaR: -1.92%"]]], [["A day, 20 in total", "A day, 20 in total"], :a, :bar], [["The worst 10% of days", "The worst 10% of days"], :o, :bar])
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 50, [[-1.73, ["Value at Risk: -1.73%", "VaR: -1.73%"]]], [["Number of days, 1,000 in total", "Number of days, 1,000 in total"], :a, :bar], [["The worst 5% of days", "The worst 5% of days"], :o, :bar])
   end
 
   DRAWINGS["risk/conditional-value-at-risk-cvar"] = lambda do |d|
-    d.day_blocks(D20, 2, [[-3.5, ["Average of the worst: -3.5%", "Average: -3.5%"]]], [["The worst 10% of days: -4% and -3%", "The worst days: -4%, -3%"], :o, :bar], [["2 days in that tail", "2 days in that tail"], :v], [["Any other day", "Any other day"], :m, :bar], rest: :n)
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 50, [[-2.48, ["Average of the worst: -2.48%", "Average: -2.48%"]]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["50 days in that tail", "50 days in that tail"], :v], [["Any other day", "Any other day"], :m, :bar], rest: :n)
   end
 
   DRAWINGS["risk/historic-entropic-value-at-risk"] = lambda do |d|
-    d.day_blocks(D20, 2, [[-3.72, ["Entropic Value at Risk: -3.72%", "EVaR: -3.72%"]]], [["The worst 10% of days", "The worst 10% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["z: 0.59", "z: 0.59"], :a], [["Average of the exponentials: 54.7", "Average exponential: 54.7"], :v], rest: :n)
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 50, [[-3.39, ["Entropic Value at Risk: -3.39%", "EVaR: -3.39%"]]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["z: 0.68", "z: 0.68"], :a], [["Average of the exponentials: 7.35", "Average exponential: 7.35"], :v], rest: :n)
   end
 
   DRAWINGS["risk/gaussian-var"] = lambda do |d|
@@ -285,7 +285,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/expectile-var"] = lambda do |d|
-    d.day_blocks(D20, 3, [[-1.59, ["Expectile: -1.59%", "Expectile: -1.59%"], :g]], [["3 returns below it, average gap 0.20", "3 below, average gap 0.20"], :o, :bar], [["17 above it, average gap 1.81", "17 above, average gap 1.81"], :a, :bar], [["Alpha 0.1: weight 0.1 above, 0.9 below", "Weight 0.1 above, 0.9 below"], :g], rest: :b)
+    d.histogram(-25, [1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 4, 3, 4, 3, 6, 10, 15, 18, 19, 39, 47, 44, 63, 82, 80, 78, 74, 76, 52, 71, 54, 43, 29, 20, 17, 13, 9, 8, 4, 3, 0, 3, 0, 0, 0, 0, 1], 100, [[-1.26, ["Expectile: -1.26%", "Expectile: -1.26%"], :g]], [["Days below it, average gap 0.072", "Below, average gap 0.072"], :o, :bar], [["Days above it, average gap 1.36", "Above, average gap 1.36"], :a, :bar], [["Alpha 0.05: weight 0.05 above, 0.95 below", "Weight 0.05 above, 0.95 below"], :g])
   end
 
   DRAWINGS["risk/factor-analysis"] = lambda do |d|
@@ -293,11 +293,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/filtered-historical-cvar"] = lambda do |d|
-    d.day_blocks(DocsIllustrations::Pen::SCALED, 2, [[-2.1, ["Average of the worst: -2.1", "Average: -2.1"], :o]], [["The worst 10% of days", "The worst 10% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["Volatility tomorrow: 2.1%", "Volatility tomorrow: 2.1%"], :v], [["Average return: 0.05%", "Average return: 0.05%"], :a], rest: :n, unit: "", xname: ["Return, in volatilities of its day", "Return, in volatilities"])
+    d.histogram(-17, [1, 0, 0, 3, 3, 4, 6, 10, 16, 20, 29, 36, 51, 62, 64, 76, 77, 82, 81, 79, 77, 61, 40, 28, 31, 21, 14, 7, 7, 1, 2, 2, 3, 3, 1, 1, 1], 50, [[-2.05, ["Average of the worst: -2.05", "Average: -2.05"], :o]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["Volatility tomorrow: 2.1%", "Volatility tomorrow: 2.1%"], :v], [["Average return: 0.05%", "Average return: 0.05%"], :a], rest: :n, unit: "", xname: ["Return, in volatilities of its day", "Return, in volatilities"])
   end
 
   DRAWINGS["risk/filtered-historical-var"] = lambda do |d|
-    d.day_blocks(DocsIllustrations::Pen::SCALED, 2, [[-1.53, ["10% cut-off: -1.53", "10%: -1.53"], :o]], [["The worst 10% of days", "The worst 10% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["Volatility tomorrow: 2.1%", "Volatility tomorrow: 2.1%"], :v], [["Average return: 0.05%", "Average return: 0.05%"], :a], rest: :n, unit: "", xname: ["Return, in volatilities of its day", "Return, in volatilities"])
+    d.histogram(-17, [1, 0, 0, 3, 3, 4, 6, 10, 16, 20, 29, 36, 51, 62, 64, 76, 77, 82, 81, 79, 77, 61, 40, 28, 31, 21, 14, 7, 7, 1, 2, 2, 3, 3, 1, 1, 1], 50, [[-1.62, ["5% cut-off: -1.62", "5%: -1.62"], :o]], [["The worst 5% of days", "The worst 5% of days"], :o, :bar], [["Any other day", "Any other day"], :m, :bar], [["Volatility tomorrow: 2.1%", "Volatility tomorrow: 2.1%"], :v], [["Average return: 0.05%", "Average return: 0.05%"], :a], rest: :n, unit: "", xname: ["Return, in volatilities of its day", "Return, in volatilities"])
   end
 
   DRAWINGS["risk/fractionally-integrated-garch"] = lambda do |d|
