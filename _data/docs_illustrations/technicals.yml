@@ -423,11 +423,11 @@ volume-profile:
   numbers: "[a:10] + [a:15] + [a:9] = 34"
   color:
     "\\text{Volume}_{t}": a
-    "\\text{Bin Edge}_{k}": o
-    "\\text{Bin Edge}_{k+1}": v
+    "\\text{Bin Edge}_{k-1}": o
+    "\\text{Bin Edge}_{k}": v
   formula: 0
   own: >-
-    \text{Total Volume}_{k} = \sum_{\text{Bin Edge}_{k} \leq \text{Close}_{t} < \text{Bin Edge}_{k+1}} \text{Volume}_{t}
+    \text{Total Volume}_{k} = \sum_{\text{Bin Edge}_{k-1} < \text{Close}_{t} \leq \text{Bin Edge}_{k}} \text{Volume}_{t}
 money-flow-index:
   lead: >-
     Take the price times the volume of eight days. On days up the money flow adds to 1,800 and on days
