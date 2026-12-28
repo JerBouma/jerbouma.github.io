@@ -602,15 +602,16 @@ global-supply-chain-pressure-index:
     in July, before rising to 1.4 in September:
 national-activity-index:
   lead: >-
-    Take an index that jumps from month to month. Its last three readings are 0.3, 0.6 and 0.3, and their
-    average of 0.4 shows growth above trend without the jumps:
+    Take a month in which production adds 0.30 to the index and employment 0.15, while consumption and housing take
+    off 0.10 and sales 0.05. Each of these four groups holds a part of the 85 indicators. Zero is growth at the
+    usual pace, so this economy grows a little faster:
   draw: true
-  alt: Monthly readings that jump above and below zero with a smooth three-month average that ends at
-    0.4.
-  numbers: "\\frac{[a:0.3] + [a:0.6] + [a:0.3]}{3} = 0.4"
+  alt: Columns for the four groups of indicators and for the index, their sum of 0.3.
+  numbers: "[a:0.30] + [a:0.15] - [a:0.10] - [a:0.05] = 0.30"
   chart: 'The three-month average stayed between -0.05 and 0.02 from May to October 2026:'
   color:
-    CFNAI: a
+    "\\text{Weight}_{i} \\cdot \\text{Indicator}_{i}": a
+  formula: 0
 gdp-nowcast:
   chart: >-
     GDPNow put growth at 4.2% annualized in the fourth quarter of 2025 and 1.2% in the first quarter of

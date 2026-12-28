@@ -155,7 +155,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/volume-profile"] = lambda do |d|
-    d.given(d.rows(40,[["From 108 to 110", "108 to 110"],:m,[[12,:n,nil,["12%", "12%"]]]],[["From 106 to 108", "106 to 108"],:m,[[21,:n,nil,["21%", "21%"]]]],[["From 104 to 106", "104 to 106"],:m,[[34,:b,nil,["34%", "34%"]]]],[["From 102 to 104", "102 to 104"],:m,[[24,:n,nil,["24%", "24%"]]]],[["From 100 to 102", "100 to 102"],:m,[[9,:n,nil,["9%", "9%"]]]],:high=>d.s(22,20)), [["Lowest close: 100", "Lowest: 100"],:a], [["Highest close: 110", "Highest: 110"],:o], [["Second edge: 2", "Edge: 2"],:v], [["5 bands", "5 bands"],:g])
+    d.given(d.rows(40, [["From 108 to 110", "108 to 110"], :m, [[12, :n, nil, ["12", "12"]]]], [["From 106 to 108", "106 to 108"], :m, [[21, :n, nil, ["21", "21"]]]],
+                   [["From 104 to 106", "104 to 106"], :m, [[10, :a, nil, ["10", "10"]], [15, :a, nil, ["15", "15"]], [9, :a, nil, ["9", "9"]]]],
+                   [["From 102 to 104", "102 to 104"], :m, [[24, :n, nil, ["24", "24"]]]], [["From 100 to 102", "100 to 102"], :m, [[9, :n, nil, ["9", "9"]]]], high: d.s(22, 20)),
+            [["Volume of three days, in millions", "Volume of three days"], :a], [["Lower edge: 104", "From: 104"], :o], [["Upper edge: 106", "To: 106"], :v])
   end
 
   DRAWINGS["technicals/volume-zone-oscillator-vzo"] = lambda do |d|
@@ -523,7 +526,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/calendar-effects"] = lambda do |d|
-    d.rows(0.08,[["Other days: 0.03%", "Other: 0.03%"],:a,[[0.03,:a,nil,["0.03", "0.03"]]]],[["First and last days of the month: 0.07%", "Turn of the month: 0.07%"],:t,[[0.03,:a,nil,["0.03", "0.03"]],[0.04,:o,nil,["0.04", "0.04"]]]])
+    d.given(d.rows(0.08,[["Other days: 0.03%", "Other: 0.03%"],:a,[[0.03,:a,nil,["0.03", "0.03"]]]],[["First and last days of the month: 0.07%", "Turn of the month: 0.07%"],:t,[[0.03,:a,nil,["0.03", "0.03"]],[0.04,:o,nil,["0.04", "0.04"]]]]), [["Marked day: 1", "Marked day: 1"], :v], [["Chance, on average: 0", "Chance: 0"], :g])
   end
 
   DRAWINGS["technicals/center-of-gravity-oscillator-cg"] = lambda do |d|
@@ -547,7 +550,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/factor-analysis"] = lambda do |d|
-    d.given(d.signed(["Score of five stocks, less the average", "Score less the average"],[4.0, 1.0, 0.0, -2.0, -3.0],[:a,:n,:n,:n,:n],:labels=>["Stock 1","2","3","4","Stock 5"]), [["Score of stock 1: 12", "Stock 1: 12"],:a], [["Average score: 8", "Average: 8"],:o], [["All scores: 12, 9, 8, 6, 5", "All: 12, 9, 8, 6, 5"],:v])
+    d.rank_by_rank
   end
 
   DRAWINGS["technicals/fair-value-gaps"] = lambda do |d|

@@ -211,7 +211,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/treasury-forward-prices"] = lambda do |d|
-    d.ruler(["Price of the note", "Price of the note"], 98.8, 100.6, [[99.5, :o, ["Forward price: 99.5", "Forward: 99.5"], :down], [100, :a, ["Price today: 100", "Today: 100"]]], :spans => [[99.5, 100, :m, ["Carry: 0.5", "0.5"]]])
+    d.given(d.ruler(["Price of the note", "Price of the note"], 98.8, 100.6, [[99.5, :m, ["Forward price: 99.5", "Forward: 99.5"], :down], [100, :a, ["Price today: 100", "Today: 100"]]], spans: [[99.5, 100, :m, ["Carry: 0.5", "0.5"]]]),
+            [["Repo rate: 4%", "Repo rate: 4%"], :v], [["180 days", "180 days"], :g], [["Coupon: 2.5", "Coupon: 2.5"], :o], [["Accrued today: 0", "Accrued today: 0"], :y], [["Accrued then: 0", "Accrued then: 0"], :e])
   end
 
   DRAWINGS["fixedincome/treasury-futures-basis"] = lambda do |d|

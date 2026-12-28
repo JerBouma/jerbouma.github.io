@@ -2693,21 +2693,19 @@ net-net-working-capital-per-share:
   formula: 1
 factor-analysis:
   lead: >-
-    Take a portfolio that buys stocks with a good ratio, such as a low price for their earnings, and sells
-    those with a bad one. The line is almost flat, so the portfolio hardly depends on the market. It lies
-    above zero, and that part is the alpha. For the marked month:
+    Take six stocks, ranked by a ratio, such as earnings against the price, and again by what they returned afterwards.
+    Every dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here
+    only neighbours changed places. With real stocks the correlation is mostly close to zero:
   draw: true
-  alt: A cloud of dots around a line that is almost flat and lies just above zero.
+  alt: Six dots for six stocks, close to a rising line, with their rank by score and by later return.
   chart: >-
-    Price to book predicted the next 12 months' return best, with a mean rank correlation of 0.12, while
-    price to earnings reached 0.05 and return on equity 0.04:
-  numbers: "[a:0.4] + [o:0.1] \\cdot [v:4] + [g:(-0.4)] = 0.4"
+    Price to book predicted the next 12 months' return best, with a mean rank correlation of 0.12, while price to
+    earnings reached 0.05 and return on equity 0.04:
+  numbers: "\\text{Spearman}\\left([a:1, 2, 3, 4, 5, 6],\\; [o:2, 1, 3, 5, 4, 6]\\right) = 0.89"
   color:
-    "\\alpha": a
-    "\\beta": o
-    R_{U,t}: v
-    "\\epsilon_{t}": g
-  formula: 3
+    f_{i,t}: a
+    R_{i,t}: o
+  formula: 0
 factor-portfolios:
   lead: >-
     Take all stocks, sort them on a ratio and split them into five groups. If each group earns more than

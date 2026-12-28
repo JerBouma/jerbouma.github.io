@@ -269,17 +269,19 @@ campbell-hilscher-szilagyi-score:
     LPFD: a
 piotroski-score:
   lead: >-
-    Take a company that passes seven of the nine tests on profit, debt and efficiency. Its profit runs
-    ahead of its cash and its margin went down, so those two give nothing. Each test is a simple yes or
-    no. The last one asks whether it sells more for each euro of assets than a year ago:
+    Take a company that passes seven of the nine tests. Each is a simple yes or no and gives one point. Its profit
+    runs ahead of its cash and its margin went down, so those two give nothing. The points of the three groups together
+    are the score:
   draw: true
-  alt: Nine bars for nine tests. Seven are passed and two are not.
+  alt: Nine tests in three groups. Seven are passed and two are not.
   chart: 'Tesla''s score fell from 8 in 2022 to 3 in 2023, while Ford''s stayed at 6 or below:'
   color:
-    "\\text{Asset Turnover}_{t-1}": o
-    Asset Turnover: a
-  numbers: 1 \quad \text{since } [a:0.9] > [o:0.8]
+    Profitability: a
+    Leverage and Liquidity: o
+    Operating Efficiency: v
+  numbers: "[a:3] + [o:3] + [v:1] = 7"
   formula: 8
+  own: "\\text{Piotroski Score} = \\text{Profitability} + \\text{Leverage and Liquidity} + \\text{Operating Efficiency}"
 beneish-m-score:
   lead: >-
     Take a company whose indices are all 1 and whose total accruals are 2% of its assets. Its M-score
@@ -821,21 +823,17 @@ value-score:
   formula: 3
 factor-analysis:
   lead: >-
-    Take a portfolio that buys companies with a high score and sells those with a low one. In a month
-    in which stocks lose 3% it earns 1.2%. Half of that comes from the falling market, as its beta is
-    below zero. The alpha is what the score itself adds:
+    Take six stocks, ranked by a model score, such as the Piotroski Score, and again by what they returned afterwards.
+    Every dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here
+    only neighbours changed places. With real stocks the correlation is mostly close to zero:
   draw: true
-  alt: Bars for the alpha, the part of the market and the rest, which add up to 1.2%.
-  formula: 3
-  chart: >-
-    The mean information coefficient of the Piotroski Score was -0.13, and that of the Altman Z-Score
-    0.12:
-  numbers: "[a:0.5\\%] + [o:(-0.2)] \\cdot [v:(-3\\%)] + [g:0.1\\%] = 1.2\\%"
+  alt: Six dots for six stocks, close to a rising line, with their rank by score and by later return.
+  formula: 0
+  chart: 'The mean information coefficient of the Piotroski Score was -0.13, and that of the Altman Z-Score 0.12:'
+  numbers: "\\text{Spearman}\\left([a:1, 2, 3, 4, 5, 6],\\; [o:2, 1, 3, 5, 4, 6]\\right) = 0.89"
   color:
-    "\\alpha": a
-    "\\beta": o
-    R_{U,t}: v
-    "\\epsilon_{t}": g
+    f_{i,t}: a
+    R_{i,t}: o
 kaplan-zingales-index:
   lead: >-
     Take a firm with cash flow of 0.1 of its lagged net PPE, Q of 1.5, a debt share of 0.3, dividends
@@ -985,19 +983,21 @@ implied-cost-of-capital:
     P: v
 gebhardt-lee-swaminathan-model:
   lead: >-
-    Take a company whose return on equity is 17% in the first year and 14% in the third, as analysts forecast.
-    After that it fades in a straight line to a target of 8% by year twelve, so in year six it is 12%:
+    Take a share with a book value of 20 and a price of 40.30. The company earns 20% on its equity at first, and
+    that fades to 12% by year twelve. All it earns above the cost of equity adds to the value. The model looks for
+    the cost of equity at which book value and those extra earnings are together worth the price, and here that
+    is 9%:
   draw: true
   alt: >-
-    A return on equity that falls to 14% in year three and then in a straight line to 8% in year twelve.
-    In year six it is 12%.
-  formula: 1
+    Blocks for the book value of 20, the extra earnings of years 1 to 11 of 14.25 and those after of 6.05, which
+    add up to the price of 40.30.
+  formula: 3
   chart: 'Coca-Cola''s return from this model rose from 8.1% in 2024 to 10.3% in 2025:'
-  numbers: "[a:14\\%] + \\frac{[v:6] - 3}{9} \\cdot ([o:8\\%] - [a:14\\%]) = 12\\%"
+  numbers: "[a:20] + [o:14.25] + [v:6.05] = 40.30"
   color:
-    "\\text{FROE}_{3}": a
-    Target ROE: o
-    t: v
+    B_{0}: a
+    "\\sum_{t=1}^{11} \\frac{(\\text{FROE}_{t} - r) \\cdot B_{t-1}}{(1 + r)^{t}}": o
+    "\\frac{(\\text{FROE}_{12} - r) \\cdot B_{11}}{r \\cdot (1 + r)^{11}}": v
 claus-thomas-model:
   lead: >-
     Take a company with a book value of 20 per share. Its abnormal earnings, the earnings above the required
@@ -1365,19 +1365,21 @@ normalized-earnings:
     Operating Income: a
 lintner-dividend-model:
   lead: >-
-    Take a company whose profit rises from 20 to 28 and stays there. It does not raise the dividend at
-    once, since a cut later would be worse. Each year it goes half of the way to its target, which is
-    what c says. The part of the profit it wants to pay out in the end:
+    Take a company whose profit rises from 20 to 28 and stays there. It wants to pay out half of that, 14, but does
+    not raise the dividend at once, since a cut later would be worse. Each year it goes half of the way to its target,
+    which is what c says. In the first year the dividend rises by:
   draw: true
   alt: Six bars for the dividend, which steps from 10 towards a target of 14.
-  formula: 2
-  chart: >-
-    Procter & Gamble's target payout ratio was 28%, against -49% for Coca-Cola and -11% for Johnson &
-    Johnson:
-  numbers: "\\frac{[a:0.25]}{[o:0.5]} = 50\\%"
+  formula: 0
+  chart: 'Procter & Gamble''s target payout ratio was 28%, against -49% for Coca-Cola and -11% for Johnson & Johnson:'
+  numbers: "[y:0] + [a:0.25] \\cdot [g:28] - [o:0.5] \\cdot [v:10] + [e:0] = 2"
   color:
+    a: "y"
     b: a
+    Net Income: g
     c: o
+    "\\text{Dividends}_{t-1}": v
+    e_{t}: e
 relative-valuation:
   lead: >-
     Take a company whose regression predicts a P/E of 20 from its growth, payout and risk. It trades at

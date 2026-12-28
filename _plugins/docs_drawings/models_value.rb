@@ -99,7 +99,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/gebhardt-lee-swaminathan-model"] = lambda do |d|
-    d.plot(["Return on equity (%)", "Return on equity (%)"], [1, 15], [5, 19], [[:line, [[1, 17], [2, 15.5], [3, 14]], :a], [:line, [[3, 14], [12, 8]], :m], [:line, [[12, 8], [15, 8]], :o], [:at, 6, :v, ["Year 6: 12%", "Year 6: 12%"]], [:dot, 6, 12, :v], [:dot, 3, 14, :a, ["Year 3: 14%", "Year 3: 14%"], :downleft], [:dot, 12, 8, :o, ["Target: 8%", "Target: 8%"], :up]], :ticks => [[1, "1"], [3, "3"], [12, "12"]], :xname => ["Year", "Year"])
+    d.flow([20, :a, ["Book value", "Book value"]], [14.25, :o, ["Years 1 to 11", "Years 1-11"]], [6.05, :v, ["Year 12 and after", "After"]], [nil, :m, ["Share price", "Price"]])
   end
 
   DRAWINGS["models/claus-thomas-model"] = lambda do |d|
@@ -207,7 +207,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/factor-analysis"] = lambda do |d|
-    d.given(d.flow([0.5,:a,["Alpha", "Alpha"]],[0.6,:o,["Beta times the stocks", "Beta"]],[0.1,:g,["The rest", "Rest"]],[nil,:m,["Return of the factor", "Factor"]]), [["Beta: -0.2", "Beta: -0.2"],:o], [["All stocks: -3%", "Stocks: -3%"],:v])
+    d.rank_by_rank
   end
 
   DRAWINGS["models/leuz-earnings-management-measures"] = lambda do |d|

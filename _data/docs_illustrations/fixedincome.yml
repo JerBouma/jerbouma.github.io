@@ -904,19 +904,24 @@ treasury-floating-rate-notes-frns:
     T_{k} - T_{k-1}: m
 treasury-forward-prices:
   lead: >-
-    Take a Treasury note that costs 100 today and pays a coupon of 2.5 before its forward date, while
-    the money to buy it costs 2.0 of interest. The forward price is therefore 99.5, and the gap to today's
-    price is the carry:
+    Take a Treasury note that costs 100 today and is delivered in 180 days. The money to buy it is borrowed at 4%,
+    which costs 2 of interest, and on the last day the note pays a coupon of 2.5. The coupon brings in more than
+    the loan costs, so the forward price lies below the price of today:
   draw: true
   alt: A price scale with the forward price at 99.5 and the price today at 100.
   chart: >-
-    The carry to the forward date rises from 0.10 for the note due in February 2036 to 0.28 for the one
-    due in November 2036:
-  formula: 1
-  numbers: "[a:100] - [o:99.5] = 0.5"
+    The carry to the forward date rises from 0.10 for the note due in February 2036 to 0.28 for the one due in November
+    2036:
+  formula: 0
+  numbers: "([a:100] + [y:0]) \\cdot \\left(1 + \\frac{[v:4\\%] \\cdot [g:180]}{360}\\right) - [o:2.5] - [e:0] =
+    99.5"
   color:
     P: a
-    Forward Price: o
+    "\\text{AI}_{0}": "y"
+    r: v
+    d: g
+    c_{k}: o
+    "\\text{AI}_{T}": e
 treasury-futures-basis:
   lead: >-
     Take a note bought today for 99.5 and 0.8 of accrued interest, and delivered into a futures contract
