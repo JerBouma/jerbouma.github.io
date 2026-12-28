@@ -1,0 +1,383 @@
+{
+ "charts": {
+  "cpx-days": {
+   "type": "tabs",
+   "title": "Average daily market move on CPI days and other days",
+   "source": "US Bureau of Labor Statistics, CPI as first published, via FRED (ALFRED); S&P 500 daily prices via FinancialModelingPrep; US Treasury daily par yields; data to 31 December 2025",
+   "note": [
+    "A CPI day is a trading day on which the Bureau of Labor Statistics published the consumer price index, at 8:30 in the morning New York time, before the stock market opens. The release dates are those of FRED's real-time archive: 784 releases on trading days from 1960 to 2025.",
+    "The move is the absolute change from the previous close: the S&P 500 price index without dividends, and the 2-year Treasury par yield in basis points. Daily Treasury yields start in 1990."
+   ],
+   "tabs": [
+    {
+     "label": "2-year Treasury yield",
+     "type": "bar",
+     "title": "Average daily move of the 2-year Treasury yield on CPI days and other days",
+     "subtitle": "Average size of the daily change in basis points, up or down, 1990 to 2025",
+     "x": [
+      "1990s",
+      "2000s",
+      "2010s",
+      "2020 to 2025"
+     ],
+     "series": [
+      {
+       "name": "CPI release days",
+       "data": [
+        5.83,
+        4.87,
+        2.36,
+        6.67
+       ]
+      },
+      {
+       "name": "Other days",
+       "data": [
+        4.21,
+        4.77,
+        2.15,
+        3.99
+       ]
+      }
+     ],
+     "format": "number"
+    },
+    {
+     "label": "S&P 500",
+     "type": "bar",
+     "title": "Average daily move of the S&P 500 on CPI days and other days",
+     "subtitle": "Average size of the daily price change, up or down, 1960 to 2025",
+     "x": [
+      "1960s",
+      "1970s",
+      "1980s",
+      "1990s",
+      "2000s",
+      "2010s",
+      "2020 to 2025"
+     ],
+     "series": [
+      {
+       "name": "CPI release days",
+       "data": [
+        0.00437,
+        0.00605,
+        0.00657,
+        0.007,
+        0.00976,
+        0.00633,
+        0.00997
+       ]
+      },
+      {
+       "name": "Other days",
+       "data": [
+        0.00451,
+        0.00637,
+        0.00725,
+        0.00634,
+        0.0094,
+        0.00641,
+        0.00853
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ]
+  },
+  "cpx-yields": {
+   "type": "tabs",
+   "title": "Change in Treasury yields on CPI days",
+   "source": "Economists' consensus for core CPI via FinancialModelingPrep's economic calendar; US Bureau of Labor Statistics, CPI as first published, via FRED (ALFRED); US Treasury daily par yields; data to 31 December 2025",
+   "note": [
+    "A release is hotter (cooler) than expected when the monthly change in core CPI, which leaves out food and energy, came in above (below) the economists' consensus. Both are rounded to a tenth of a point, so about a third of the releases were as expected.",
+    "The split uses the yearly inflation rate last published before the release, so it was known that morning. It was above 3% for the 37 releases from June 2021 to July 2024 and at or below 3% for the 103 others.",
+    "The gap between hotter and cooler releases is too large to be chance in both periods for the 2-year and the 10-year yield (t-values of 2.0 and 6.3 for the 2-year). The December 2025 release has no monthly change: the October 2025 prices were not collected during the government shutdown."
+   ],
+   "tabs": [
+    {
+     "label": "2-year yield",
+     "type": "bar",
+     "title": "Change in the 2-year Treasury yield on CPI days",
+     "subtitle": "Average change on the day, basis points, by core CPI against the consensus, April 2013 to October 2025",
+     "x": [
+      "Cooler than expected",
+      "As expected",
+      "Hotter than expected"
+     ],
+     "series": [
+      {
+       "name": "Inflation 3% or lower",
+       "data": [
+        -0.6,
+        -0.2,
+        1.4
+       ]
+      },
+      {
+       "name": "Inflation above 3%",
+       "data": [
+        -11.7,
+        -1.2,
+        11.6
+       ]
+      }
+     ],
+     "format": "number"
+    },
+    {
+     "label": "10-year yield",
+     "type": "bar",
+     "title": "Change in the 10-year Treasury yield on CPI days",
+     "subtitle": "Average change on the day, basis points, by core CPI against the consensus, April 2013 to October 2025",
+     "x": [
+      "Cooler than expected",
+      "As expected",
+      "Hotter than expected"
+     ],
+     "series": [
+      {
+       "name": "Inflation 3% or lower",
+       "data": [
+        -1.1,
+        -0.1,
+        1.6
+       ]
+      },
+      {
+       "name": "Inflation above 3%",
+       "data": [
+        -10.3,
+        -1.1,
+        4.8
+       ]
+      }
+     ],
+     "format": "number"
+    }
+   ]
+  },
+  "cpx-stocks": {
+   "type": "bar",
+   "title": "Change in the S&P 500 on CPI days",
+   "subtitle": "Average price change on the day, by core CPI against the consensus, April 2013 to October 2025",
+   "x": [
+    "Cooler than expected",
+    "As expected",
+    "Hotter than expected"
+   ],
+   "series": [
+    {
+     "name": "Inflation 3% or lower",
+     "data": [
+      -0.00017,
+      3e-05,
+      0.00276
+     ]
+    },
+    {
+     "name": "Inflation above 3%",
+     "data": [
+      0.01024,
+      0.00234,
+      -0.00559
+     ]
+    }
+   ],
+   "format": "percent",
+   "source": "Economists' consensus for core CPI via FinancialModelingPrep's economic calendar; US Bureau of Labor Statistics, CPI as first published, via FRED (ALFRED); S&P 500 daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "The S&P 500 change is the price change from the previous close to the close of the release day, without dividends.",
+    "With inflation at or below 3%, the gap between hotter and cooler releases could simply be chance (t-value 1.3). With inflation above 3% it is at the edge of chance (t-value -2.1) and rests on a few days of 2022: without that year the gap is 0.4 percentage points."
+   ]
+  },
+  "cpx-releases": {
+   "type": "bar",
+   "stack": true,
+   "title": "Change in the S&P 500 on each CPI day",
+   "subtitle": "Price change on the release day, June 2021 to July 2024, the releases with inflation above 3%",
+   "x": [
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07"
+   ],
+   "series": [
+    {
+     "name": "Hotter",
+     "data": [
+      0.00465,
+      -0.00352,
+      null,
+      null,
+      null,
+      -0.00823,
+      null,
+      0.00282,
+      -0.01812,
+      null,
+      null,
+      -0.01646,
+      -0.02911,
+      -0.00446,
+      null,
+      -0.04324,
+      0.02597,
+      null,
+      null,
+      null,
+      null,
+      0.01648,
+      null,
+      null,
+      null,
+      null,
+      0.00124,
+      null,
+      null,
+      null,
+      null,
+      -0.01367,
+      0.0112,
+      -0.00946,
+      null,
+      null,
+      null
+     ],
+     "color": "#ef4444"
+    },
+    {
+     "name": "As expected",
+     "data": [
+      null,
+      null,
+      null,
+      null,
+      0.00302,
+      null,
+      0.00955,
+      null,
+      null,
+      -0.00429,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.00342,
+      -0.00028,
+      null,
+      -0.00413,
+      0.00448,
+      0.00693,
+      null,
+      null,
+      -0.00625,
+      null,
+      0.0046,
+      -0.00067,
+      null,
+      null,
+      null,
+      0.01172,
+      null,
+      null
+     ],
+     "color": "#94a3b8"
+    },
+    {
+     "name": "Cooler",
+     "data": [
+      null,
+      null,
+      0.00128,
+      -0.00575,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -0.00342,
+      null,
+      null,
+      null,
+      0.02129,
+      null,
+      null,
+      0.05543,
+      0.00729,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.00741,
+      null,
+      null,
+      0.01908,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.0085,
+      -0.00876
+     ],
+     "color": "#38bdf8"
+    }
+   ],
+   "format": "percent",
+   "markers": [
+    {
+     "x": "2022-09",
+     "label": "September 2022"
+    }
+   ],
+   "source": "Economists' consensus for core CPI via FinancialModelingPrep's economic calendar; S&P 500 daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "Colours follow core CPI against the consensus. On 13 September 2022 core prices rose 0.6% in August against 0.3% expected; on 10 November 2022 they rose 0.3% in October against 0.5% expected."
+   ]
+  }
+ }
+}
