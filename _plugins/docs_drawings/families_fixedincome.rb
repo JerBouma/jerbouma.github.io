@@ -9,15 +9,34 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/fitted-bond-curve"] = lambda do |d|
-    d.given(d.flow([4.5, :a, ["Level, the long-run rate", "Level"]], [-0.33, :o, ["Slope, falling with term", "Slope"]], [0.2, :v, ["First bulge in the middle", "First bulge"]], [0.14, :g, ["Second bulge, further out", "Second bulge"]], [nil, :m, ["Rate at seven years", "Rate"]]), [["Bulges: humps in the curve at some terms", "Bulges: humps"], :v])
+    first = ->(t, l) { x = [t, 0.001].max / l; (1 - Math.exp(-x)) / x }
+    hump = ->(t, l) { first.(t, l) - Math.exp(-t / l) }
+    level, slope, bulge = ->(_) { 4.5 }, ->(t) { -1.2 * first.(t, 2.0) }, ->(t) { 0.8 * hump.(t, 2.0) }
+    second = ->(t) { 0.6 * hump.(t, 9.0) }
+    rate = ->(t) { level.(t) + slope.(t) + bulge.(t) + second.(t) }
+    items = [[:at, 7, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:line, second, :g], [:dots, [[0.6, 0.12], [1.5, -0.1], [2.4, 0.1], [3.5, -0.12], [4.6, 0.1], [5.8, -0.1], [8.4, 0.13], [9.6, -0.11], [11, 0.1], [12.6, -0.12], [14.2, 0.09]].map { |t, gap| [t, rate.(t) + gap] }, :n], [:line, rate, :m], [:dot, 7, rate.(7), :m]]
+    items += [[:text, 0.2, 4.72, ["Level: 4.5", "Level: 4.5"], :a, :start], [:text, 7.3, -0.95, ["Slope at seven years: -0.33", "Slope: -0.33"], :o, :start], [:text, 3.2, 0.62, ["First bulge: +0.20", "Bulge 1: +0.20"], :v, :mid], [:text, 15, 0.62, ["Second bulge: +0.14", "Bulge 2: +0.14"], :g, :end], [:text, 7.3, 3.75, ["Rate at seven years: 4.51", "Rate: 4.51"], :m, :start]]
+    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-1.4, 5.2], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Yield of one bond", "Yield of one bond"], :n, :dot], [["Fitted curve: the four added up", "Curve: the four added up"], :m, :line])
   end
 
   DRAWINGS["fixedincome/nelson-siegel-fitted-bond-curve"] = lambda do |d|
-    d.given(d.flow([4.3, :a, ["Level, the long-run rate", "Level"]], [-0.37, :o, ["Slope, falling with term", "Slope"]], [0.29, :v, ["Bulge in the middle", "Bulge"]], [nil, :m, ["Rate at five years", "Rate"]]), [["Bulge: a hump in the curve at some term", "Bulge: a hump"], :v])
+    first = ->(t, l) { x = [t, 0.001].max / l; (1 - Math.exp(-x)) / x }
+    hump = ->(t, l) { first.(t, l) - Math.exp(-t / l) }
+    level, slope, bulge = ->(_) { 4.3 }, ->(t) { -1.0 * first.(t, 2.0) }, ->(t) { 1.0 * hump.(t, 2.0) }
+    rate = ->(t) { level.(t) + slope.(t) + bulge.(t) }
+    items = [[:at, 5, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:dots, [[0.6, 0.12], [1.5, -0.1], [2.4, 0.1], [3.5, -0.12], [6.3, 0.12], [7.4, -0.11], [8.8, 0.1], [10.4, -0.12], [12, 0.1], [13.8, -0.09]].map { |t, gap| [t, rate.(t) + gap] }, :n], [:line, rate, :m], [:dot, 5, rate.(5), :m]]
+    items += [[:text, 0.2, 4.52, ["Level: 4.3", "Level: 4.3"], :a, :start], [:text, 5.3, -0.95, ["Slope at five years: -0.37", "Slope: -0.37"], :o, :start], [:text, 5.3, 0.55, ["Bulge at five years: +0.29", "Bulge: +0.29"], :v, :start], [:text, 5.3, 3.45, ["Rate at five years: 4.22", "Rate: 4.22"], :m, :start]]
+    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-1.2, 5.0], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Yield of one bond", "Yield of one bond"], :n, :dot], [["Fitted curve: the three added up", "Curve: the three added up"], :m, :line])
   end
 
   DRAWINGS["fixedincome/nelson-siegel-model"] = lambda do |d|
-    d.given(d.flow([3.5, :a, ["Level, the long-run rate", "Level"]], [0.29, :o, ["Slope, rising with term", "Slope"]], [-0.25, :v, ["Trough: a dip at some term", "Trough"]], [nil, :m, ["Rate at five years", "Rate"]]), [["Trough: a dip in the curve at some term", "Trough: a dip"], :v])
+    first = ->(t, l) { x = [t, 0.001].max / l; (1 - Math.exp(-x)) / x }
+    hump = ->(t, l) { first.(t, l) - Math.exp(-t / l) }
+    level, slope, bulge = ->(_) { 3.5 }, ->(t) { 1.0 * first.(t, 1.5) }, ->(t) { -1.0 * hump.(t, 1.5) }
+    rate = ->(t) { level.(t) + slope.(t) + bulge.(t) }
+    items = [[:at, 5, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:line, rate, :m], [:dot, 5, rate.(5), :m]]
+    items += [[:text, 15, 3.72, ["Level: 3.5", "Level: 3.5"], :a, :end], [:text, 5.3, 0.62, ["Slope at five years: +0.29", "Slope: +0.29"], :o, :start], [:text, 5.3, -0.74, ["Trough at five years: -0.25", "Trough: -0.25"], :v, :start], [:text, 5.3, 2.95, ["Rate at five years: 3.54", "Rate: 3.54"], :m, :start]]
+    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-0.95, 4.7], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Curve: the three added up", "Curve: the three added up"], :m, :line])
   end
 
   DRAWINGS["fixedincome/affordable-loan"] = lambda do |d|
@@ -37,11 +56,14 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/bucketed-delta"] = lambda do |d|
-    d.given(d.rows(112, [["Paid after one year: 6, and after two: 106", "Paid: 6, then 106"], :t, [[6, :a], [106, :a]]], [["Worth today at 3%: 5.83 + 99.91 = 105.74", "At 3%: 5.8 + 99.9 = 105.74"], :o, [[5.83, :o, nil, "5.8"], [99.91, :o, nil, "99.9"]], 112], [["Two-year rate at 4%: 5.83 + 98.00 = 103.83", "At 4%: 5.8 + 98.0 = 103.83"], :m, [[5.83, :m, nil, "5.8"], [98.0, :m, nil, "98.0"]], 112]), ["Payments: 6 and 106", :a], ["Paid after 1 and 2 years", :v])
+    items = [[:bar, 1, 0, -0.06, :m, 0.3], [:bar, 2, 0, -1.91, :m, 0.3], [:text, 1, -0.32, ["-0.06", "-0.06"], :t, :mid], [:text, 2, -2.17, ["-1.91", "-1.91"], :t, :mid], [:text, 1, 0.16, ["1-year rate", "1-year rate"], :v, :mid], [:text, 2, 0.16, ["2-year rate", "2-year rate"], :v, :mid]]
+    d.given(d.plot(["Change of the price", "Change of the price"], [0.4, 2.6], [-2.4, 0.5], items, :zero => true), [["Pays 6 after a year and 106 after two", "Pays 6, then 106"], :a], [["Both rates are 3% now, and one rises by a point", "Rates: 3%, one rises a point"], :o])
   end
 
   DRAWINGS["fixedincome/carry-and-roll-down"] = lambda do |d|
-    d.share(["Total over a year: 2.71", "Total: 2.71"], [1.5, :a, ["Carry: 4.5% yield less 3.0% financing", "Carry"], "1.50"], [1.21, :o, ["Roll-down: the bond ages onto a lower rate", "Roll-down"], "1.21"])
+    curve = ->(t) { 2.4 + 0.57 * t - 0.03 * t * t }
+    items = [[:line, curve, :m], [:level, 3.0, :m, nil], [:text, 7, 2.78, ["Cost of borrowing: 3.0%", "Borrowing: 3.0%"], :m, :end], [:gap, 5, 3.0, 4.5, :a, ["Carry: 1.50", "Carry: 1.50"], :right], [:line, [[5, 4.5], [4, 4.5]], :o, true], [:gap, 4, 4.5, 4.2, :o, nil], [:dot, 4, 4.2, :o], [:text, 3.85, 4.34, ["In a year: 4.2%", "In a year: 4.2%"], :o, :end], [:dot, 5, 4.5, :a, ["Today: 4.5%", "Today: 4.5%"], :up]]
+    d.given(d.plot(["Yield of the bond", "Yield of the bond"], [1, 7], [2.5, 5.0], items, :ticks => [[1, "1 year"], [4, "4"], [5, "5"], [7, "7 years"]]), [["Roll-down: 0.3 less yield, worth 1.21 of price", "Roll-down: 1.21 of price"], :o])
   end
 
   DRAWINGS["fixedincome/compounding"] = lambda do |d|
@@ -57,11 +79,20 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/duration-metrics"] = lambda do |d|
-    d.given(d.rows(4.558, [["Macaulay duration: the average years to the payments, 4.558", "Macaulay: 4.558 years"], :a, [[4.558, :a, nil, "4.558"]]], [["Modified: Macaulay divided by 1.03, which is 4.425", "Modified: 4.425"], :o, [[4.425, :m, nil, "4.425"]], 4.558]), [["Yield to maturity: 6%", "Yield: 6%"], :o], [["Each point more yield costs about 4.4% of the price", "A point costs 4.4%"], :m])
+    price = ->(y, c, n) { (1..n).sum { |i| c / (1 + y / 200.0)**i } + 100 / (1 + y / 200.0)**n }
+    at = price.(6, 2.0, 10)
+    line = ->(y) { at * (1 - 0.04425 * (y - 6)) }
+    items = [[:line, [[6, 72], [6, at]], :o, true], [:line, [[6, at], [7, at]], :n], [:line, ->(y) { price.(y, 2.0, 10) }, :m], [:line, line, :a, true], [:gap, 7, at, line.(7), :v, ["4.4% lower", "4.4% lower"], :right], [:dot, 6, at, :o, ["Yield: 6%", "Yield: 6%"], :downleft]]
+    d.given(d.plot(["Price of the bond", "Price of the bond"], [2, 10], [72, 112], items, :ticks => [[2, "2%"], [4, "4%"], [6, "6%"], [8, "8%"], [10, "10%"]], :xname => ["Yield", "Yield"]),
+            [["Macaulay duration: 4.558 years", "Macaulay duration: 4.558"], :a], [["Straight line: the modified duration of 4.425", "Straight line: slope of 4.425"], :a, :dash], [["Price of the bond", "Price"], :m, :line])
   end
 
   DRAWINGS["fixedincome/effective-duration"] = lambda do |d|
-    d.given(d.ruler(["Price of the bond at three yields", "Price of the bond"], 91, 98, [[91.87, :o, ["Price at 6%: 91.87", "6%: 91.87"]], [94.49, :v, ["Price at 5%: 94.49", "5%: 94.49"], :down], [97.2, :a, ["Price at 4%: 97.20", "4%: 97.20"]]], :spans => [[91.87, 94.49, :p, nil], [94.49, 97.2, :b, nil]]), [["Duration = (price at 4% less price at 6%) over (2 times 1% times price)", "Duration: gap over 2 x 1% x price"], :v])
+    price = ->(y, c, n) { (1..n).sum { |i| c / (1 + y / 200.0)**i } + 100 / (1 + y / 200.0)**n }
+    curve = ->(y) { price.(y, 1.5, 6) }
+    items = [[:line, curve, :m], [:line, [[3.4, 97.2], [4, 97.2]], :a, true], [:line, [[3.4, 91.87], [6, 91.87]], :o, true], [:gap, 3.5, 91.87, 97.2, :m, ["Gap: 5.33", "Gap: 5.33"], :right],
+             [:dot, 4, 97.2, :a, ["At 4%: 97.20", "At 4%: 97.20"], :upright], [:dot, 5, 94.49, :v, ["At 5%: 94.49", "At 5%: 94.49"], :upright], [:dot, 6, 91.87, :o, ["At 6%: 91.87", "At 6%: 91.87"], :upright]]
+    d.given(d.plot(["Price of the bond", "Price of the bond"], [3.4, 7.2], [88, 99.6], items, :ticks => [[4, "4%"], [5, "5%"], [6, "6%"], [7, "7%"]], :xname => ["Yield", "Yield"]), [["5.33 / (2 points x 94.49) = 2.82% for each point", "5.33 / (2 x 94.49) = 2.82%"], :m])
   end
 
   DRAWINGS["fixedincome/effective-yield"] = lambda do |d|
