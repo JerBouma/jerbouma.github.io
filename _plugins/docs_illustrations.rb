@@ -25,14 +25,17 @@ module DocsIllustrations
     raise "docs_illustrations: #{name} has no figure" if kind.nil? || (kind == "draw" && own.nil?)
     svgs = [[WIDE, "wide"], [NARROW, "narrow"]].map do |width, cls|
       pen = Pen.new(width)
+      heading, down = pen.heading(spec["title"])
       height = own ? own.call(pen) : send(kind, pen, spec)
-      %(<svg class="docs-ill__#{cls}" viewBox="0 0 #{width} #{height.round}" aria-hidden="true" focusable="false">#{pen.out}</svg>)
+      down -= 20 if pen.untitled
+      body = down.zero? ? pen.out : %(#{heading}<g transform="translate(0 #{down})">#{pen.out}</g>)
+      %(<svg class="docs-ill__#{cls}" viewBox="0 0 #{width} #{(height + down).round}" aria-hidden="true" focusable="false">#{body}</svg>)
     end
     %(<figure class="docs-ill" role="img" aria-label="#{CGI.escapeHTML(spec['alt'].to_s.strip)}">#{svgs.join}</figure>)
   end
 
   class Pen
-    attr_reader :out, :w, :size
+    attr_reader :out, :w, :size, :untitled
 
     def initialize(width)
       @w = width
@@ -42,6 +45,18 @@ module DocsIllustrations
 
     def big?
       w == WIDE
+    end
+
+    # The heading of the page's entry (title), over as many lines as it needs. It replaces the
+    # drawing's own short title. Returns the text and the room it takes.
+    def heading(title)
+      return ["", 0] unless title
+      @headed = true
+      lines = title.strip.split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") * 1.04 > w && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
+      t(0, 14, lines.join("|"))
+      text = @out
+      @out = +""
+      [text, lines.size * (size + 4) + s(16, 14)]
     end
 
     def pick(item, key)

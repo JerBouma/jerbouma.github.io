@@ -402,8 +402,9 @@ asset-turnover-ratio:
     Average Total Assets: a
   numbers: "\\frac{[o:300]}{[a:200]} = 1.5"
   chart: >-
-    Best Buy turned its assets over the most, at about 2.8 times a year in each year from 2021 to 2024,
-    while Dollar General stayed near 1.3 times:
+    Best Buy turned its assets over the most, at about 2.8 times a year in each year from 2021 to 2024, while Dollar
+    General stayed near 1.3 times:
+  title: Sales of a year are 1.5 times the assets
 cash-turnover-ratio:
   lead: >-
     Take a company that keeps 20 of cash and short-term investments on average over the year and makes
@@ -462,17 +463,18 @@ operating-cycle:
     from 2021 to 2025:
 accounts-payables-turnover-ratio:
   lead: >-
-    Take a company that buys goods worth 300 in a year and owes its suppliers 60 on average. It pays them
-    off five times a year:
+    Take a company that buys goods worth 300 in a year and owes its suppliers 60 on average. It pays them off five
+    times a year:
   draw: true
-  alt: Five payments of 60 that add up to purchases of 300.
+  alt: Purchases of 300 in a year, five times the 60 that is owed to suppliers.
   color:
     Cost of Goods Sold: o
     Average Accounts Payable: a
   numbers: "\\frac{[o:300]}{[a:60]} = 5"
   chart: >-
-    Colgate-Palmolive paid its suppliers fastest, about 5 times a year in 2021, and that pace fell to
-    4.2 by 2025, while Procter & Gamble stayed the slowest, between 2.7 and 2.9 times:
+    Colgate-Palmolive paid its suppliers fastest, about 5 times a year in 2021, and that pace fell to 4.2 by 2025,
+    while Procter & Gamble stayed the slowest, between 2.7 and 2.9 times:
+  title: Purchases of a year are 5 times what is owed to suppliers
 days-of-accounts-payable-outstanding:
   lead: >-
     Take a company that buys goods for 365 in a year, which comes to 1 a day, and owes its suppliers 60
@@ -1682,17 +1684,17 @@ interest-paid-to-interest-expense-ratio:
     ratio stayed between 0.81 and 0.93:
 asset-coverage-ratio:
   lead: >-
-    Take a company with 350 of assets, of which 30 is goodwill and 20 other intangibles. It owes 140 within
-    the year, 40 of that to lenders, so 100 goes to suppliers and others first. The 200 left covers the
-    total debt of 100 twice:
+    Take a company with 350 of assets, of which 30 is goodwill and 20 other intangibles. It owes 140 within the
+    year, 40 of that to lenders, so 100 goes to suppliers and others first. The 200 left covers the total debt of
+    100 twice:
   draw: true
   alt: >-
-    Steps from 350 of assets, down 30 of goodwill, 20 of intangibles and 140 of current liabilities, up
-    40 of short-term debt, to 200, next to a debt of 100.
+    Steps from 350 of assets, down 30 of goodwill, 20 of intangibles and 140 of current liabilities, up 40 of short-term
+    debt, to 200, next to a debt of 100.
   numbers: "\\frac{([a:350] - [v:30] - [g:20]) - ([y:140] - [e:40])}{[o:100]} = 2"
   chart: >-
-    Williams' tangible assets covered its debt between 1.57 and 1.63 times from 2021 to 2025, while Kinder
-    Morgan's rose from 1.41 to 1.48:
+    Williams' tangible assets covered its debt between 1.57 and 1.63 times from 2021 to 2025, while Kinder Morgan's
+    rose from 1.41 to 1.48:
   color:
     Total Assets: a
     Goodwill: v
@@ -1700,6 +1702,7 @@ asset-coverage-ratio:
     Total Current Liabilities: "y"
     Short Term Debt: e
     Total Debt: o
+  title: What is left of the assets covers the debt 2 times
 gross-debt-to-ebitda-ratio:
   lead: 'Take a company with 100 of EBITDA in a year and 300 of total debt. Its debt is 3 times its EBITDA:'
   draw: true
@@ -2014,17 +2017,18 @@ interest-debt-per-share:
     rose from 22 to 31 and AT&T's stayed between 21 and 27:
 capex-per-share:
   lead: >-
-    Take a company with 10 shares that spends 20 on capital expenditure in a year, which is 2 for each
-    share. The cash flow statement reports it as money going out, so the chart shows it below zero:
+    Take a company with 10 shares that spends 20 on capital expenditure in a year, which is 2 for each share. The
+    cash flow statement reports it as money going out, so the chart below shows it as a negative number:
   draw: true
-  alt: Ten columns of -2 below zero, one for each share.
+  alt: Capital expenditure of 20 above ten equal parts of 2, one for each share.
   color:
     Capital Expenditure: a
     Weighted Average Shares: o
   chart: >-
-    Norfolk Southern's capital spending per share reached -10.5 dollars in 2024, Union Pacific's went
-    from -4.5 to -6.4 dollars, and CSX's from -0.8 to -1.6:
+    Norfolk Southern's capital spending per share reached -10.5 dollars in 2024, Union Pacific's went from -4.5
+    to -6.4 dollars, and CSX's from -0.8 to -1.6:
   numbers: "\\frac{[a:20]}{[o:10]} = 2"
+  title: Capital expenditure of 20, divided over 10 shares
 weighted-dividend-yield:
   lead: >-
     Take a company with 10 shares that pays 4 of dividends in a year, so 0.40 per share. With a share

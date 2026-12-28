@@ -1795,36 +1795,38 @@ share-entropy:
     "n": o
 lempel-ziv-complexity:
   lead: >-
-    Take 16 days, with a 1 for a day up and a 0 for a day down. Cut the row each time a new pattern is
-    complete. A regular series needs only a few patterns, and a random one about 4 for this length. Set
-    against that number the result is around 1 or higher for a series without order:
+    Take 16 days, with a 1 for a day up and a 0 for a day down. Cut the row each time a new pattern is complete.
+    A regular series needs only a few patterns, and a random one about 4 for this length. Set against that number
+    the result is around 1 or higher for a series without order:
   draw: true
   alt: Sixteen days up or down, cut into six new patterns.
   formula: 0
   chart: >-
-    Over 2022 to 2025 the normalized Lempel-Ziv complexity of Apple and Microsoft runs from about 0.92
-    to 1.21, around the level of a random series:
+    Over 2022 to 2025 the normalized Lempel-Ziv complexity of Apple and Microsoft runs from about 0.92 to 1.21,
+    around the level of a random series:
   numbers: "\\frac{[a:6] \\cdot \\log_{[v:2]}\\left([o:16]\\right)}{[o:16]} = 1.5"
   color:
     c(N): a
     N: o
     k: v
+  title: 16 days up (1) or down (0), cut each time a new pattern appears
 hjorth-parameters:
   lead: >-
-    Take a slow wave with fast noise on top. Its steps from day to day have a variance of 0.25, and the
-    changes from step to step one of 0.64. For a pure wave those would keep the same proportion as the
-    wave and its steps, and the result would be 1. Above 1 the shape is more irregular:
+    Take a slow wave with fast noise on top. Its steps from day to day have a variance of 0.25, and the changes
+    from step to step one of 0.64. For a pure wave those would keep the same proportion as the wave and its steps,
+    and the result would be 1. Above 1 the shape is more irregular:
   draw: true
-  alt: A jagged line that swings slowly up and down.
+  alt: A smooth wave with a complexity of 1 above a jagged one with a complexity of 2.
   formula: 2
   chart: >-
-    Over 2021 to 2025 Apple and Microsoft have a mobility of about 1.4 and a complexity of about 1.2,
-    so their shapes depart a little from a sine wave:
+    Over 2021 to 2025 Apple and Microsoft have a mobility of about 1.4 and a complexity of about 1.2, so their shapes
+    depart a little from a sine wave:
   numbers: "\\frac{\\sqrt{\\frac{[a:0.64]}{[o:0.25]}}}{[v:0.8]} = 2"
   color:
     "\\operatorname{var}\\left(D_{2}\\right)": a
     "\\operatorname{var}\\left(D_{1}\\right)": o
     Mobility: v
+  title: The more jagged a line, the higher its complexity
 spectral-density:
   lead: >-
     Take 52 weeks of a series that goes up and down about every four weeks, hidden in noise. The spectral

@@ -334,20 +334,12 @@ module DocsIllustrations
     d.given(d.rows(100,[["Squared errors of the small model: 100", "Small model: 100"],:a,[[100,:a,nil,["100", "100"]]]],[["Squared errors of the large model: 70", "Large model: 70"],:o,[[70,:o,nil,["70", "70"]]]]), [["2 extra variables", "2 extra variables"],:v], [["65 days", "65 days"],:g], [["5 coefficients", "5 coefficients"],:y])
   end
 
-  DRAWINGS["econometrics/hjorth-parameters"] = lambda do |d|
-    d.given(d.plot(["A slow wave with fast noise on top", "A slow wave with fast noise"],[0.0, 59.0],[-2.0, 2.0],[[:line,[[0,0.119],[1,0.438],[2,0.476],[3,0.907],[4,0.756],[5,0.743],[6,1.37],[7,0.778],[8,1.11],[9,1.105],[10,0.531],[11,0.927],[12,0.082],[13,-0.193],[14,-0.365],[15,-0.331],[16,-0.629],[17,-1.257],[18,-0.833],[19,-0.834],[20,-1.293],[21,-1.11],[22,-0.576],[23,-0.657],[24,-0.527],[25,0.271],[26,-0.187],[27,0.13],[28,0.098],[29,0.789],[30,1.311],[31,0.952],[32,1.021],[33,0.899],[34,1.091],[35,0.896],[36,1.04],[37,0.497],[38,0.215],[39,-0.079],[40,-0.036],[41,-0.504],[42,-0.46],[43,-0.7],[44,-0.706],[45,-0.611],[46,-1.188],[47,-0.811],[48,-0.897],[49,-0.944],[50,-0.857],[51,-0.668],[52,-0.264],[53,0.338],[54,0.459],[55,1.169],[56,0.198],[57,1.538],[58,1.069],[59,0.97]],:m]],:ticks=>[[0,["Start", "Start"]],[30,["30", "30"]],[59,["Day 60", "60"]]],:zero=>true), [["Variance of the steps: 0.25", "Of the steps: 0.25"],:o], [["Variance of the change in the steps: 0.64", "Change in the steps: 0.64"],:a], [["Mobility: 0.8", "Mobility: 0.8"],:v])
-  end
-
   DRAWINGS["econometrics/kolmogorov-smirnov-test"] = lambda do |d|
     d.given(d.plot(["Share of the days below each return", "Share of days below"],[-2.6, 3.8],[0.0, 1.12],[[:line,[[-2.6,0],[-1.9,0],[-1.9,0.1],[-1.1,0.1],[-1.1,0.2],[-0.6,0.2],[-0.6,0.3],[-0.2,0.3],[-0.2,0.4],[0.1,0.4],[0.1,0.5],[0.3,0.5],[0.3,0.6],[0.8,0.6],[0.8,0.7],[1.2,0.7],[1.2,0.8],[1.6,0.8],[1.6,0.9],[2.3,0.9],[2.3,1],[3.8,1]],:a],[:line,[[-2.6,0],[-1,0],[-1,0.1],[-0.1,0.1],[-0.1,0.2],[0.5,0.2],[0.5,0.3],[0.9,0.3],[0.9,0.4],[1.1,0.4],[1.1,0.5],[1.5,0.5],[1.5,0.6],[1.8,0.6],[1.8,0.7],[2.1,0.7],[2.1,0.8],[2.6,0.8],[2.6,0.9],[3.2,0.9],[3.2,1],[3.8,1]],:o],[:gap,0.3,0.2,0.6,:e,["0.4", "0.4"],:right]],:ticks=>[[-2,["-2%", "-2%"]],[0,["0%", "0%"]],[2,["2%", "2%"]]]), [["Stock A: 0.6", "Stock A: 0.6"],:a], [["Stock B: 0.2", "Stock B: 0.2"],:o])
   end
 
   DRAWINGS["econometrics/kontoyiannis-entropy"] = lambda do |d|
     d.given(d.signed(["Days until something new appears, from each day", "Days until something new"],[1.0, 2.0, 2.0, 3.0],[:o,:o,:o,:o],:labels=>[d.s("Day 1", "Day 1"),d.s("Day 2", "Day 2"),d.s("Day 3", "Day 3"),d.s("Day 4", "Day 4")],:high=>d.s(130,120)), [["Days seen so far: 1, 2, 3, 4", "Days so far: 1, 2, 3, 4"],:a])
-  end
-
-  DRAWINGS["econometrics/lempel-ziv-complexity"] = lambda do |d|
-    d.given(d.rows(16,[["16 days, 1 for up and 0 for down", "16 days, 1 is up"],:o,[[1,:a,nil,["0", "0"]],[2,:b,nil,["01", "01"]],[3,:a,nil,["011", "011"]],[3,:b,nil,["100", "100"]],[4,:a,nil,["1010", "1010"]],[3,:b,nil,["111", "111"]]]]), [["New patterns: 6", "New patterns: 6"],:a], [["Two directions: 2", "Directions: 2"],:v])
   end
 
   DRAWINGS["econometrics/lempel-ziv-entropy"] = lambda do |d|

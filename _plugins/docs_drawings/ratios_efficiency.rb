@@ -8,10 +8,6 @@ module DocsIllustrations
     d.rows(120, [["Average stock", "Average stock"], :o, [[20, :o]]], [["Cost of the goods sold in the year: 120", "Goods sold: 120"], :a, [[20, :a, nil, nil, 6]]])
   end
 
-  DRAWINGS["ratios/asset-turnover-ratio"] = lambda do |d|
-    d.rows(300, [["Assets", "Assets"], :a, [[200, :a]]], [["Sales in the year: 300", "Sales: 300"], :o, [[200, :o, nil, ["Once the assets: 200", "200"]], [100, :o, nil, ["and half: 100", "100"]]]])
-  end
-
   DRAWINGS["ratios/cash-turnover-ratio"] = lambda do |d|
     d.rows(100, [["Average cash", "Average cash"], :a, [[20, :a]]], [["Revenue of the year: 100", "Revenue: 100"], :o, [[20, :o, nil, nil, 5]]])
   end
@@ -26,10 +22,6 @@ module DocsIllustrations
 
   DRAWINGS["ratios/operating-cycle"] = lambda do |d|
     d.share(["From purchase to payment: 90 days", "90 days"], [50, :a, ["Days in stock", "Days in stock"]], [40, :o, ["Days until customers pay", "Until paid"]])
-  end
-
-  DRAWINGS["ratios/accounts-payables-turnover-ratio"] = lambda do |d|
-    d.flow([60, :o, ["Paid once", "1x"]], [60, :o, ["Twice", "2x"]], [60, :o, ["Three times", "3x"]], [60, :o, ["Four times", "4x"]], [60, :o, ["Five times", "5x"]], [60, :a, ["Owed", "Owed"], :new])
   end
 
   DRAWINGS["ratios/days-of-accounts-payable-outstanding"] = lambda do |d|

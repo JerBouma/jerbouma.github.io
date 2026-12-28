@@ -179,17 +179,6 @@ module DocsIllustrations
     d.share(["Debt and interest: 210", "Debt and interest: 210"], [180, :a, nil, ["Total debt: 180", "Debt: 180"]], [30, :o, nil, ["Interest: 30", "30"]], :under => [["100 shares with 2.1 each", "100 shares, 2.1 each"], :v])
   end
 
-  DRAWINGS["ratios/capex-per-share"] = lambda do |d|
-    y, u, slot = 40, d.s(62, 56), d.w / 10.0
-    10.times do |i|
-      d.bar(i * slot + 3, y, slot - 6, 2 * u, i.zero? ? "u-o" : "u-a", "-2", :size => d.s(19, 14))
-      d.t((i + 0.5) * slot, y - 10, d.big? && i.zero? ? "Share 1" : (i + 1).to_s, "m", :mid, :bold => false)
-    end
-    d.line(0, y, d.w, y, "s-t")
-    d.t(0, y + 2 * u + 22, ["Capital expenditure of 20 over ten shares, shown below zero", "20 over ten shares, below zero"], "t")
-    y + 2 * u + 30
-  end
-
   DRAWINGS["ratios/dividend-yield"] = lambda do |d|
     d.grid([4, :o, ["Dividends: 4", "Paid 4"]], [96, :a, ["Price: 100", "Price|100"]])
   end

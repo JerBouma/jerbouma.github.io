@@ -411,12 +411,13 @@ archer-on-balance-volume-aobv:
   formula: 5
 volume-profile:
   lead: >-
-    Take a stock that closed between 100 and 110. The range is cut into five bands, and the volume of each day goes
-    to the band in which it closed. Three days closed between 104 and 106, which makes that the band with the most
-    trading:
+    Take ten days in which a stock closed between 100 and 110. The range is cut into five bands, and the volume
+    of each day goes to the band in which it closed. Three days closed between 104 and 106, which makes that the
+    band with the most trading:
   draw: true
   alt: >-
-    Five bars with the volume traded in each price band between 100 and 110. The one from 104 to 106 is the longest.
+    The volume of ten days, stacked by the price at which each day closed. The band from 104 to 106 has the most,
+    34 million.
   chart: >-
     Most of the volume sits in one price range, where up closes had 1.54 billion and down closes 1.26 billion, more
     than in any other range:
@@ -428,6 +429,7 @@ volume-profile:
   formula: 0
   own: >-
     \text{Total Volume}_{k} = \sum_{\text{Bin Edge}_{k-1} < \text{Close}_{t} \leq \text{Bin Edge}_{k}} \text{Volume}_{t}
+  title: Shares traded at each price in ten days, in millions
 money-flow-index:
   lead: >-
     Take the price times the volume of eight days. On days up the money flow adds to 1,800 and on days
@@ -1026,9 +1028,9 @@ guppy-multiple-moving-averages-gmma:
   formula: 4
 williams-alligator:
   lead: >-
-    Take a price with three averages: the slow jaw, the teeth in rose and the fast lips in green. When
-    the lines lie on top of each other the alligator sleeps and there is no trend. When they open up,
-    there is. The jaw takes one part in 13 of each new price:
+    Take a price with three averages: the slow jaw, the teeth in rose and the fast lips in green. When the lines
+    lie on top of each other the alligator sleeps and there is no trend. When they open up, there is. The jaw takes
+    one part in 13 of each new price:
   draw: true
   alt: A price with three smoothed averages that spread out in a trend and meet when it ends.
   formula: 1
@@ -1037,6 +1039,7 @@ williams-alligator:
   color:
     Median Price: a
     n_{\text{jaw}}: o
+  title: A price and three averages of it, which spread apart when the price trends
 true-range-tr:
   lead: >-
     Take a stock that closed at 100 and trades between 104 and 110 the next day. The range of the day
@@ -2605,20 +2608,21 @@ triple-exponential-moving-average:
   formula: 3
 zero-lag-exponential-moving-average:
   lead: >-
-    Take a rising price. An average over 9 days runs about four days behind. So before averaging, the
-    price is raised by what it gained in the last four days, the dashed line. What the average loses in
-    lag was added beforehand. Today it takes in:
+    Take a rising price. An average over 9 days runs about four days behind. So before averaging, the price is raised
+    by what it gained in the last four days, the dashed line. What the average loses in lag was added beforehand.
+    Today it takes in:
   draw: true
   alt: A rising price with the values that are fed into the average above it.
   chart: >-
-    The Zero Lag Exponential Moving Average of the S&P 500 bottomed at 3,601 in October 2022 and reached
-    6,898 at the end of 2025:
+    The Zero Lag Exponential Moving Average of the S&P 500 bottomed at 3,601 in October 2022 and reached 6,898 at
+    the end of 2025:
   numbers: 2 \cdot [a:112] - [o:110] = 114 \quad \text{over } [v:9] \text{ days}
   color:
     "\\text{Close}_{t-\\text{Lag}}": o
     Close: a
     "n": v
   formula: 1
+  title: A rising price, and the same price raised by its gain of the last 4 days
 hull-moving-average:
   lead: >-
     Take a price with a fast average of 8 days, doubled, less a slow one of 16. That blue line hardly

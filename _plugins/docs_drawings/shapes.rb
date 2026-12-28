@@ -223,6 +223,7 @@ module DocsIllustrations
     # an amount that goes up and down: [change, tone, label], without a change for what is left,
     # with :new for a separate column from zero, and a text of its own where the number is rounded
     def flow(*list, high: s(196, 178))
+      return across(*list) if !big? && list.any? { |_, _, label, _| label.is_a?(Array) && label[0] != label[1] }
       at = 0
       tops = [0]
       bars = list.map do |v, tone, label, fresh, text|
@@ -243,6 +244,34 @@ module DocsIllustrations
       end
       line(0, base, w, base, "l")
       base + 30
+    end
+
+    # the same steps on a phone, from top to bottom, so that each keeps its full label
+    def across(*list)
+      at, seen = 0, []
+      steps = list.map do |v, tone, label, fresh, text|
+        if v.nil? then [0, at, tone, text || num(at), label]
+        elsif fresh || at.zero? then at = v unless fresh; [0, v, tone, text || num(v), label]
+        else from = at; at = (at + v).round(4); [from, at, tone, v.positive? ? "+#{text || num(v)}" : text || num(v), label]
+        end.tap { |q| seen.push(q[0], q[1]) }
+      end
+      lo, hi = [0, *seen].minmax
+      names = steps.map { |q| Array(q[4]).first.to_s }
+      left = [names.map { |l| width_of(l) }.max * 1.06 + 10, w * 0.46].min
+      unit, row = (w - left) / (hi - lo).to_f, 34
+      zero = left - lo * unit
+      steps.each_with_index do |(a, b, tone, inside, _), i|
+        y, from, to = 4 + i * row, *[a, b].minmax.map { |v| zero + v * unit }
+        lines = names[i].split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") * 1.06 > left - 6 && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
+        t(0, y + 18 - (lines.size - 1) * 8, lines.join("|"), INKS[tone])
+        fits = width_of(inside, 14) + 6 < to - from
+        bar(from, y, [to - from, 1.5].max, row - 8, TONES[tone], fits ? inside : nil, :size => 14)
+        room = to + 6 + width_of(inside) < w
+        t(room ? to + 6 : from - 6, y + 18, inside, INKS[tone], room ? :start : :end) unless fits
+        line(zero + b * unit, y + row - 8, zero + b * unit, y + row, "s-m thin") if steps[i + 1] && !list[i + 1][3]
+      end
+      line(zero, 0, zero, 4 + steps.size * row - 4, "l")
+      4 + steps.size * row
     end
 
     # bars to the left and right of zero, one for each term: [value, tone, label]
@@ -313,6 +342,7 @@ module DocsIllustrations
 
     # a label that stays inside the drawing
     def lab(x, y, label, tone = :t, at = :mid, bold: true)
+      return @untitled = true if @headed && x.zero? && y == 14 && tone == :t && at == :start
       label = s(*label) if label.is_a?(Array)
       wide = label.to_s.split("|").map { |l| width_of(l) * 1.06 }.max.to_f
       left = { :start => x, :mid => x - wide / 2, :end => x - wide }[at].clamp(0, [w - wide, 0].max)
@@ -372,14 +402,21 @@ module DocsIllustrations
       y.(lo) + (list.any? { |x| x[3] } ? 24 : 6)
     end
 
-    # the values of an example in their own colours, in a line under the picture. items are [label, tone]
+    # the values of an example in their own colours, in a line under the picture. items are [label, tone],
+    # with :line, :dash, :bar or :dot for a sample of the shape that the label names
     def given(from, *items)
       x, y = 0, from + 22
-      items.each do |label, tone|
+      items.each do |label, tone, sample|
         label = s(*label) if label.is_a?(Array)
-        wide = width_of(label) * 1.06
+        mark = { nil => 0, :line => 30, :dash => 30, :bar => 20, :dot => 18 }.fetch(sample)
+        wide = width_of(label) * 1.06 + mark
         x, y = 0, y + s(22, 18) if x.positive? && x + wide > w
-        lab(x, y, label, tone, :start)
+        case sample
+        when :line, :dash then path("M#{x.round(1)} #{y - 5}h22", "#{PENS[tone]}#{' p-dash' if sample == :dash}", :width => sample == :dash ? 2 : 3)
+        when :bar then rect(x, y - 11, 13, 13, TONES[tone], 2)
+        when :dot then circle(x + 6, y - 5, 5.5, TONES[tone])
+        end
+        lab(x + mark, y, label, tone, :start)
         x += wide + s(26, 14)
       end
       y + 8
@@ -443,6 +480,16 @@ module DocsIllustrations
       ticks.each { |v, l| lab(x.(v), base + 20, l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
       lab(from + wide, base + (ticks.any? ? 38 : 20), xname, :m, :end, :bold => false) if xname
       base + (ticks.any? && xname ? 46 : ticks.any? || xname || items.any? { |q| q[0] == :at && q[3] } ? 28 : 6)
+    end
+
+    # one of several drawings under each other, y is where it starts. Returns where it ends
+    def panel(y)
+      before, headed, untitled = @out, @headed, @untitled
+      @out, @headed = +"", true
+      high = yield
+      @out = before << %(<g transform="translate(0 #{y.round(1)})">#{@out}</g>)
+      @headed, @untitled = headed, untitled
+      y + high
     end
 
     # a scale with marks: [value, tone, label, :up or :down], and spans in colour: [from, to, tone, label]
