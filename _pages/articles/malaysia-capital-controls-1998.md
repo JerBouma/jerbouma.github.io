@@ -4,7 +4,7 @@ seo_title: "Malaysia Capital Controls 1998: Did They Work?"
 date: 2036-01-29 15:00:00 +0100
 last_modified_at: 2036-01-29
 permalink: /articles/malaysia-capital-controls-1998
-excerpt: "In September 1998 Malaysia turned down the IMF's route, fixed the ringgit at 3.80 to the dollar and kept foreign money from leaving. Interest rates halved within a year, but South Korea, which took the IMF's loan, recovered faster."
+excerpt: "In September 1998 Malaysia turned down the IMF's route, fixed the ringgit at 3.80 to the dollar and kept foreign money from leaving. Its policy rate came down from 9.5% to 5.5% within a year, but South Korea, which took the IMF's loan, recovered faster."
 description: "Malaysia's capital controls of 1998: why Mahathir fixed the ringgit and locked in foreign money, what happened to rates, shares and growth, and whether the controls worked."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "A year into the Asian financial crisis, Malaysia's prime minister decided that the markets had done enough damage. He shut the door on money leaving the country, while the IMF and most economists warned that investors would not come back."
+standfirst: "A year into the Asian financial crisis, Malaysia's prime minister decided that the markets had done enough damage. He shut the door on money leaving the country, while the IMF and many economists warned that investors would not come back."
 cover:
   image: /assets/images/articles/malaysia-capital-controls-1998/cover.jpg
   alt: "Kuala Lumpur seen from a tower in August 1998: white office and apartment blocks, a highway running through green parkland, a half-built tower with red cranes in front and hills under a grey sky behind."
@@ -24,13 +24,13 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-On the evening of 1 September 1998 Malaysia's central bank, Bank Negara Malaysia, announced that ringgit held abroad had to come home within a month or would no longer be accepted, and that foreign investors who sold Malaysian shares had to leave the money in the country for a year.[^controls] The next morning the ringgit was fixed at 3.80 to the US dollar. That same day Prime Minister Mahathir Mohamad dismissed his deputy and finance minister, Anwar Ibrahim, who had spent the previous year running the economy the way the IMF would have wanted.
+On the evening of 1 September 1998 Malaysia's central bank, Bank Negara Malaysia, announced that ringgit held abroad had to come home within a month, after which it needed the central bank's approval, and that foreign investors who sold Malaysian shares had to leave the money in the country for a year.[^controls] The next morning the ringgit was fixed at 3.80 to the US dollar. That same day Prime Minister Mahathir Mohamad dismissed his deputy and finance minister, Anwar Ibrahim, who had spent the previous year running the economy the way the IMF would have wanted.
 
-Why would a country that had grown rich on foreign investment shut the door on foreign money? Mahathir blamed speculators for the crisis, and he wanted to cut interest rates without the ringgit falling further. The controls did give him that: interest rates halved within a year while the ringgit stayed fixed, and the economy grew again in 1999. But South Korea, which went to the IMF, recovered faster, so the data can't tell whether the controls made the difference. I follow the episode in the daily exchange rates and policy rates of the Bank for International Settlements, share prices of the Kuala Lumpur exchange and the yearly output series of the Global Macro Database, from 1996 to 2004, and set it next to Argentina, which brought in its own controls on 1 September 2019.
+Why would a country that had grown rich on foreign investment shut the door on foreign money? Mahathir blamed speculators for the crisis, and he wanted to cut interest rates without the ringgit falling further. The controls did give him that: the policy rate came down from 9.5% to 5.5% within a year while the ringgit stayed fixed, and the economy grew again in 1999. But South Korea, which went to the IMF, recovered faster, so the data can't tell whether the controls made the difference. I follow the episode in the daily exchange rates and policy rates of the Bank for International Settlements, share prices of the Kuala Lumpur exchange and the yearly output series of the Global Macro Database, from 1996 to 2004, and set it next to Argentina, which brought in its own controls on 1 September 2019.
 
 ## The Ringgit Lost Almost Half Its Value
 
-The crisis started in Thailand. On 2 July 1997 the Thai central bank stopped defending the baht, and within weeks investors were pulling money out of every economy in the region that looked like it, a story told in more detail in [the Asian financial crisis of 1997](/articles/asian-financial-crisis-1997). Malaysia had borrowed less abroad than Thailand, but its banks had lent heavily for property and shares, and foreign investors owned a large part of its stock market. Mahathir saw it as an attack on the country. At the IMF and World Bank meetings in Hong Kong in September 1997 he called currency trading "unnecessary, unproductive and totally immoral", and he named George Soros as one of the speculators he held responsible.[^soros] The ringgit kept falling through the autumn:
+The crisis started in Thailand. On 2 July 1997 the Thai central bank stopped defending the baht, and within weeks investors were pulling money out of every economy in the region that looked like it, a story told in more detail in [the Asian financial crisis of 1997](/articles/asian-financial-crisis-1997). Malaysia had borrowed less abroad than Thailand, but its banks had lent heavily for property and shares, and foreign investors owned a large part of its stock market. Mahathir saw it as an attack on the country. At the IMF and World Bank meetings in Hong Kong in September 1997 he called currency traders immoral and said their trade should be made illegal, and George Soros, whom he had blamed for the fall of the ringgit, answered him from the same stage.[^soros] The ringgit kept falling through the autumn:
 
 {% capture code_ringgit %}
 ```python
@@ -46,7 +46,7 @@ ringgit = economics.get_exchange_rates(countries=["Malaysia"], period="daily")
 
 **From the summer of 1997 to January 1998 the ringgit lost almost half of its value against the dollar.**
 
-For a company that had borrowed in dollars, that meant its debt had almost doubled in ringgit. The ringgit then recovered part of the way, and by late August 1998 a dollar cost about 4.20. The rate of 3.80 that Mahathir chose was therefore about a tenth stronger than the market rate of the day before, which told everyone that the government meant to defend it.
+For a company that had borrowed in dollars, that meant its debt had almost doubled in ringgit. The ringgit then recovered part of the way, and by late August 1998 a dollar cost about 4.20. The rate of 3.80 that Mahathir chose was therefore about a tenth stronger than the market rate on the eve of the controls, which told everyone that the government meant to defend it.
 
 It held it for almost seven years. On 21 July 2005, the day China loosened the yuan's tie to the dollar, Malaysia let the ringgit float again. It was at its strongest in 2011, at about three to the dollar, and in early 2024 it was weaker than at any point in the crisis. In December 2025 a dollar cost about 4.09 ringgit on average.
 
@@ -100,7 +100,7 @@ rates = rates.resample("ME").last()
 
 **Malaysia's policy rate came down from 11% in the summer of 1998 to 5.5% a year later.**
 
-The first cut came in August, a few weeks before the controls, so the controls did not start the cuts. What they did was let them continue without a run on the currency. Investors paid for it in another way. The index provider MSCI dropped Malaysia from its indices that autumn, so funds that followed them had to sell, and Malaysia only came back into its emerging markets index in June 2000.[^msci] In February 1999 the government replaced the one-year lock with a tax on the profits that foreign investors took out of the country, which was lower the longer they had stayed.[^levy]
+The first cut came in August, a few weeks before the controls, so the controls did not start the cuts. What they did was let them continue without a run on the currency. Investors paid for it in another way. Within days the index provider MSCI announced that Malaysia would leave its developed market indices, so funds that followed them had to sell.[^msci] In February 1999 the government replaced the one-year lock with an exit tax on money that foreign investors took out of the country, which was lower the longer the money had stayed.[^controls]
 
 ## Malaysia Recovered, but So Did Its Neighbours
 
@@ -167,19 +167,17 @@ prices = pd.DataFrame(
 
 **Two years after its controls, a dollar cost Argentines almost twice as many pesos at the official rate, while the ringgit stayed at its fixed rate.**
 
-The controls were much alike, but the two countries were not. Malaysia earned more abroad than it spent, its inflation was about 6% at its highest, and the rate it fixed was stronger than the market's. Argentina had inflation of about 50% when it started, and as long as prices kept rising that fast the central bank had to keep letting the peso slide. A dollar on the street soon cost far more than at the official rate. Argentina's government lifted most of the controls for individuals in April 2025.[^cepo]
+The controls were much alike, but the two countries were not. By 1998 Malaysia earned far more abroad than it spent, its inflation was about 6% at its highest, and the rate it fixed was stronger than the market's. Argentina had inflation of about 50% when it started, and as long as prices kept rising that fast the central bank had to keep letting the peso slide. A dollar on the street cost more than at the official rate, and Argentines who could bought dollars there.
 
 Both cases suggest that controls buy a government time, and that the time only helps when the rest of its policy can keep the currency at its rate. The figures I would watch are inflation against the country's trading partners, the current account, and the gap between the official exchange rate and the one in the street, which widens as soon as money finds a way around the controls.
 
-[^controls]: [Bank Negara Malaysia, "Clarification on the new ECM notices", September 1998](https://www.bnm.gov.my/news-publications/all-news/clarification-on-the-new-ecm-notices-1/){:target="_blank"}
-[^soros]: [The Christian Science Monitor, "Malaysia's Mahathir vs. Soros", 24 September 1997](https://www.csmonitor.com/1997/0924/092497.econ.econ.1.html){:target="_blank"}
+[^controls]: [IMF, "Capital Controls: Country Experiences with Their Use and Liberalization", Occasional Paper 190, 2000, appendix on Malaysia](https://www.imf.org/external/pubs/ft/op/op190/index.htm){:target="_blank"}
+[^soros]: [Business Standard, "Soros, Malaysia Slug It Out Over Currencies", 22 September 1997](https://www.business-standard.com/article/specials/soros-malaysia-slug-it-out-over-currencies-197092201039_1.html){:target="_blank"}
 [^anwar]: [Human Rights Watch, "Malaysia: Former Deputy Prime Minister Ibrahim Arrested", 23 October 1998](https://www.hrw.org/news/1998/10/23/malaysia-former-deputy-prime-minister-ibrahim-arrested){:target="_blank"}
-[^msci]: [MSCI, press release on Malaysia in the MSCI indices, September 1998](https://www.msci.com/eqb/pressreleases/archive/pr199809a.html){:target="_blank"}
-[^levy]: [Bank Negara Malaysia, "Repatriation of portfolio capital", February 1999](https://www.bnm.gov.my/news-publications/all-news/repatriation-of-portfolio-capital/){:target="_blank"}
+[^msci]: [MSCI, "Malaysia to be removed from MSCI EAFE", 4 September 1998](https://www.msci.com/eqb/pressreleases/archive/pr199809a.html){:target="_blank"}
 [^kaplan]: [Ethan Kaplan and Dani Rodrik, "Did the Malaysian Capital Controls Work?", NBER Working Paper 8142, 2001](https://ideas.repec.org/p/nbr/nberwo/8142.html){:target="_blank"}
 [^imf]: [Natalia Tamirisa, Simon Johnson, Kalpana Kochhar and Todd Mitton, "Malaysian Capital Controls: Macroeconomics and Institutions", IMF Working Paper 06/51, 2006](https://www.imf.org/en/publications/wp/issues/2016/12/31/malaysian-capital-controls-macroeconomics-and-institutions-18922){:target="_blank"}
 [^argentina]: [Al Jazeera, "Argentina imposes currency controls to stem sharp drop in peso", 2 September 2019](https://www.aljazeera.com/economy/2019/09/02/argentina-imposes-currency-controls-to-stem-sharp-drop-in-peso/){:target="_blank"}, and [Buenos Aires Times, "US$200 limit: Central Bank tightens currency controls in wake of election", 28 October 2019](https://www.batimes.com.ar/news/economy/us200-limit-central-bank-tightens-currency-controls-in-wake-of-election.phtml){:target="_blank"}
-[^cepo]: [PBS NewsHour, "Argentina secures IMF loan and ends most capital controls in key milestones for President Milei", April 2025](https://www.pbs.org/newshour/world/argentina-secures-imf-loan-and-ends-most-capital-controls-in-key-milestones-for-president-milei){:target="_blank"}
 
 ### Data and method
 
@@ -193,6 +191,6 @@ Both cases suggest that controls buy a government time, and that the time only h
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Ethan Kaplan and Dani Rodrik, "[Did the Malaysian Capital Controls Work?](https://ideas.repec.org/p/nbr/nberwo/8142.html){:target="_blank"}" (NBER Working Paper 8142, 2001), the case that they did. Simon Johnson and Todd Mitton, "[Cronyism and Capital Controls: Evidence from Malaysia](https://www.nber.org/papers/w8521){:target="_blank"}" (Journal of Financial Economics, 2003), on who gained from them.
+**Further reading:** Ethan Kaplan and Dani Rodrik, "[Did the Malaysian Capital Controls Work?](https://ideas.repec.org/p/nbr/nberwo/8142.html){:target="_blank"}" (NBER Working Paper 8142, 2001), the case that they did. Simon Johnson and Todd Mitton, "[Cronyism and Capital Controls: Evidence from Malaysia](https://doi.org/10.1016/S0304-405X%2802%2900255-6){:target="_blank"}" (Journal of Financial Economics, 2003), on who gained from them.
 
 {% include ft-charts-script.html %}
