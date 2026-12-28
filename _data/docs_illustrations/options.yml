@@ -2,73 +2,66 @@
 
 delta:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The delta is the slope of its value: for each dollar the stock gains, the call gains 0.64:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The delta
+    is the slope of its value: for each dollar the stock gains, the call gains 0.64:
   draw: true
   alt: The value of a call against the stock price, with its slope of 0.64 at a price of 100.
   formula: 1
-  chart: 'Amazon''s call delta for the January 2026 expiry fell from 0.96 at a strike of 195 to 0.07 at
-    270:'
+  chart: 'Amazon''s call delta for the January 2026 expiry fell from 0.96 at a strike of 195 to 0.07 at 270:'
   numbers: "\\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.637] = 0.637"
   color:
     t: g
     q: m
     N(d_{1}): e
+  title: 'A call''s value against the stock price: slope of 0.64 at 100'
 gamma:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The gamma is the slope of its delta: when the stock rises by one dollar, the delta rises by 0.019:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The gamma
+    is the slope of its delta: when the stock rises by one dollar, the delta rises by 0.019:
   draw: true
-  alt: >-
-    The delta of a call against the stock price, an S-shaped curve with a slope of 0.019 at a price of
-    100.
+  alt: The delta of a call against the stock price, an S-shaped curve with a slope of 0.019 at a price of 100.
   formula: 1
   chart: >-
-    Pfizer's gamma for the earliest expiry peaked at 0.44 at a strike of 25, and was close to zero at
-    the other strikes:
-  numbers: >-
-    \frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.375]}{[a:100] \cdot [v:0.2] \cdot \sqrt{[g:1]}}
-    = 0.019
+    Pfizer's gamma for the earliest expiry peaked at 0.44 at a strike of 25, and was close to zero at the other
+    strikes:
+  numbers: "\\frac{\\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.375]}{[a:100] \\cdot [v:0.2] \\cdot \\sqrt{[g:1]}}
+    = 0.019"
   color:
     S: a
     "\\sigma": v
     t: g
     q: m
     "\\phi(d_{1})": e
+  title: 'Delta of a call against the stock price: slope of 0.019 at 100'
 vega:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The vega is what its value gains when the volatility rises by one point, from 20% to 21%:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The vega
+    is what its value gains when the volatility rises by one point, from 20% to 21%:
   draw: true
   alt: The value of a call against the volatility, rising almost in a straight line.
   formula: 1
-  numbers: >-
-    \frac{[a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.375] \cdot \sqrt{[g:1]}}{100} =
-    0.375
-  chart: >-
-    Netflix's vega for the January 2026 expiry was highest at 0.11 at a strike of 94, against 0.02 at
-    78:
+  numbers: "\\frac{[a:100] \\cdot \\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.375] \\cdot \\sqrt{[g:1]}}{100}
+    = 0.375"
+  chart: 'Netflix''s vega for the January 2026 expiry was highest at 0.11 at a strike of 94, against 0.02 at 78:'
   color:
     S: a
     t: g
     q: m
     "\\phi(d_{1})": e
+  title: 'A call''s value against volatility: gains 0.375 for each point'
 theta:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The rate is 5% and there is no dividend. The two losses add up to 6.41 a year, which the formula divides
-    by 365 to get the loss of one day:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The rate
+    is 5% and there is no dividend. The two losses add up to 6.41 a year, which the formula divides by 365 to get
+    the loss of one day:
   draw: true
   alt: >-
-    What a call loses in a year: 3.75 as its time value decays and 2.66 through interest on the strike,
-    6.41 together.
+    What a call loses in a year: 3.75 as its time value decays and 2.66 through interest on the strike, 6.41 together.
   formula: 2
-  chart: 'Broadcom''s theta for the earliest expiry was -0.06 per day at a strike of 290 and -0.74 at
-    350:'
+  chart: 'Broadcom''s theta for the earliest expiry was -0.06 per day at a strike of 290 and -0.74 at 350:'
   numbers: >-
-    \frac{-\frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot ([a:100] \cdot [e:0.375] \cdot [v:0.2])}{2
-    \cdot \sqrt{[g:1]}} - [y:0.05] \cdot [o:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.560]
-    + 0}{365} = -0.018
+    \frac{-\frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot ([a:100] \cdot [e:0.375] \cdot [v:0.2])}{2 \cdot \sqrt{[g:1]}}
+    - [y:0.05] \cdot [o:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.560] + 0}{365} = -0.018
   color:
     S: a
     K: o
@@ -79,28 +72,28 @@ theta:
     N(d_{1}): e
     N(d_{2}): e
     "\\phi(d_{1})": e
+  title: "A call at the money loses 6.41 in a year of waiting: 0.018 a day"
 rho:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The rho is the slope of its value against the interest rate, 53.2, so the call gains 0.53 when the
-    rate rises by one point:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The rho
+    is the slope of its value against the interest rate, 53.2, so the call gains 0.53 when the rate rises by one
+    point:
   draw: true
   alt: The value of a call against the interest rate, rising from 5% on with a slope of 0.53 a point.
   formula: 2
-  numbers: "[o:100] \\cdot [g:1] \\cdot \\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot [e:0.560] =
-    53.2"
-  chart: 'Procter & Gamble''s rho for the January 2026 expiry was 9.82 at a strike of 120 and 0.06 at
-    165:'
+  numbers: "[o:100] \\cdot [g:1] \\cdot \\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot [e:0.560] = 53.2"
+  chart: 'Procter & Gamble''s rho for the January 2026 expiry was 9.82 at a strike of 120 and 0.06 at 165:'
   color:
     K: o
     t: g
     r: "y"
     N(d_{2}): e
+  title: 'A call''s value against the interest rate: gains 0.53 a point at 5%'
 epsilon:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The epsilon is the slope of its value against the dividend yield, -63.7, so the call loses 0.64 when
-    the yield rises by one point:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The epsilon
+    is the slope of its value against the dividend yield, -63.7, so the call loses 0.64 when the yield rises by
+    one point:
   draw: true
   alt: The value of a call against the dividend yield, falling from 10.45 without a dividend.
   formula: 1
@@ -111,15 +104,15 @@ epsilon:
     t: g
     q: m
     N(d_{1}): e
+  title: 'A call''s value against the dividend yield: loses 0.64 a point'
 lambda:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    It costs 10.45 and moves like 0.637 of a stock, so a rise of 1% in the stock lifts the call by 6.09%:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. It costs
+    10.45 and moves like 0.637 of a stock, so a rise of 1% in the stock lifts the call by 6.09%:
   draw: true
   alt: The call moves like 63.7 of stock but costs 10.45, which fits into it 6.09 times.
   formula: 4
-  numbers: "\\frac{\\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.637] \\cdot [a:100]}{[o:10.45]}
-    = 6.09"
+  numbers: "\\frac{\\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.637] \\cdot [a:100]}{[o:10.45]} = 6.09"
   chart: 'Visa''s lambda for the January 2026 expiry rose from 9.09 at a strike of 315 to 36.90 at 390:'
   color:
     S: a
@@ -127,55 +120,51 @@ lambda:
     q: m
     N(d_{1}): e
     Call Option Price: o
+  title: "A call of 10.45 moves like 63.7 of stock, which is 6.09 times its price"
 dual-delta:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The dual delta is the slope of its value against the strike: a call with a strike one dollar higher
-    is worth 0.53 less:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The dual
+    delta is the slope of its value against the strike: a call with a strike one dollar higher is worth 0.53 less:
   draw: true
   alt: The value of a call against its strike, falling with a slope of -0.53 at a strike of 100.
   formula: 2
-  chart: >-
-    JPMorgan's dual delta for the January 2026 expiry went from -0.99 at a strike of 270 to -0.02 at 375:
+  chart: 'JPMorgan''s dual delta for the January 2026 expiry went from -0.99 at a strike of 270 to -0.02 at 375:'
   numbers: "-\\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot [e:0.560] = -0.53"
   color:
     t: g
     r: "y"
     N(d_{2}): e
+  title: A call loses 0.53 in value for each dollar its strike rises
 dual-gamma:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The dual gamma is the slope of its dual delta against the strike:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The dual
+    gamma is the slope of its dual delta against the strike:
   draw: true
-  alt: >-
-    The dual delta against the strike, rising from -0.95 towards zero, with a slope of 0.019 at a strike
-    of 100.
+  alt: The dual delta against the strike, rising from -0.95 towards zero, with a slope of 0.019 at a strike of 100.
   formula: 2
-  chart: 'AT&T''s dual gamma for the earliest expiry peaked at 0.51 at a strike of 25, and was zero at
-    19:'
+  chart: 'AT&T''s dual gamma for the earliest expiry peaked at 0.51 at a strike of 25, and was zero at 19:'
   numbers: >-
-    \frac{\exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.394]}{[o:100] \cdot [v:0.2] \cdot \sqrt{[g:1]}}
-    = 0.019
+    \frac{\exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.394]}{[o:100] \cdot [v:0.2] \cdot \sqrt{[g:1]}} = 0.019
   color:
     K: o
     "\\sigma": v
     t: g
     r: "y"
     "\\phi(d_{2})": e
+  title: 'Dual gamma: the slope of the dual delta, 0.019 a dollar at a strike of 100'
 speed:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The gamma is highest a little below the strike. The speed is its slope, so at 100 a rise in the stock
-    makes the gamma smaller:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The gamma
+    is highest a little below the strike. The speed is its slope, so at 100 a rise in the stock makes the gamma
+    smaller:
   draw: true
   alt: The gamma of a call against the stock price, a hump that already falls at 100.
   formula: 1
   chart: >-
-    Ford's speed for the earliest expiry peaked at 0.56 at a strike of 14, and was close to zero at the
-    other strikes:
+    Ford's speed for the earliest expiry peaked at 0.56 at a strike of 14, and was close to zero at the other strikes:
   numbers: >-
-    -\exp\left(-[m:0] \cdot [g:1]\right) \cdot \frac{[e:0.375]}{[a:100]^{2} \cdot [v:0.2] \cdot \sqrt{[g:1]}}
-    \cdot \left(\frac{[o:0.35]}{[v:0.2] \cdot \sqrt{[g:1]}} + 1\right) = -0.0005
+    -\exp\left(-[m:0] \cdot [g:1]\right) \cdot \frac{[e:0.375]}{[a:100]^{2} \cdot [v:0.2] \cdot \sqrt{[g:1]}} \cdot
+    \left(\frac{[o:0.35]}{[v:0.2] \cdot \sqrt{[g:1]}} + 1\right) = -0.0005
   color:
     S: a
     "\\sigma": v
@@ -183,18 +172,19 @@ speed:
     q: m
     "\\phi(d_{1})": e
     d_{1}: o
+  title: 'Speed of a call: gamma falls 0.0005 for each dollar the stock rises'
 color:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    At the money the gamma grows as expiry comes closer. The color is the pace at which it grows today:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. At the
+    money the gamma grows as expiry comes closer. The color is the pace at which it grows today:
   draw: true
   alt: The gamma of a call as time passes, rising slowly at first and steeply towards expiry.
   formula: 2
   chart: 'PepsiCo''s color for one January 2026 expiry ran from -0.38 at a strike of 155 to 0.76 at 145:'
   numbers: >-
-    \exp\left(-[m:0] \cdot [g:1]\right) \cdot \frac{[e:0.375]}{2 \cdot [a:100] \cdot [g:1] \cdot [v:0.2]
-    \cdot \sqrt{[g:1]}} \cdot \left(0 + 1 + \frac{2 \cdot ([y:0.05] - [m:0]) \cdot [g:1] - [o:0.15] \cdot
-    [v:0.2] \cdot \sqrt{[g:1]}}{[v:0.2] \cdot \sqrt{[g:1]}} \cdot [o:0.35]\right) = 0.0105
+    \exp\left(-[m:0] \cdot [g:1]\right) \cdot \frac{[e:0.375]}{2 \cdot [a:100] \cdot [g:1] \cdot [v:0.2] \cdot \sqrt{[g:1]}}
+    \cdot \left(0 + 1 + \frac{2 \cdot ([y:0.05] - [m:0]) \cdot [g:1] - [o:0.15] \cdot [v:0.2] \cdot \sqrt{[g:1]}}{[v:0.2]
+    \cdot \sqrt{[g:1]}} \cdot [o:0.35]\right) = 0.0105
   color:
     S: a
     "\\sigma": v
@@ -204,19 +194,19 @@ color:
     "\\phi(d_{1})": e
     d_{1}: o
     d_{2}: o
+  title: Gamma of a call rises as expiry nears, by 0.0105 a year today
 zomma:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The zomma is the slope of its gamma against the volatility. A higher volatility spreads the gamma
-    over more prices, so at the money it falls:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The zomma
+    is the slope of its gamma against the volatility. A higher volatility spreads the gamma over more prices, so
+    at the money it falls:
   draw: true
   alt: The gamma of a call against the volatility, falling with a slope of -0.089 at 20%.
   formula: 2
-  chart: 'Cisco''s zomma for the late January 2026 expiry ran from -0.32 at a strike of 78 to 0.15 at
-    86:'
+  chart: 'Cisco''s zomma for the late January 2026 expiry ran from -0.32 at a strike of 78 to 0.15 at 86:'
   numbers: >-
-    \frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot ([e:0.375] \cdot ([o:0.35] \cdot [o:0.15] - 1))}{[a:100]
-    \cdot [v:0.2]^{2} \cdot \sqrt{[g:1]}} = -0.089
+    \frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot ([e:0.375] \cdot ([o:0.35] \cdot [o:0.15] - 1))}{[a:100] \cdot
+    [v:0.2]^{2} \cdot \sqrt{[g:1]}} = -0.089
   color:
     S: a
     "\\sigma": v
@@ -225,19 +215,19 @@ zomma:
     "\\phi(d_{1})": e
     d_{1}: o
     d_{2}: o
+  title: 'Zomma: gamma of a call falls 0.0009 for each point of volatility'
 vomma:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The vomma is the slope of its vega against the volatility. At the money the vega hardly moves, so
-    the slope is small next to the vega of 37.5:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The vomma
+    is the slope of its vega against the volatility. At the money the vega hardly moves, so the slope is small next
+    to the vega of 37.5:
   draw: true
   alt: The vega of a call against the volatility, rising with a slope of 9.85 at 20%.
   formula: 2
-  chart: 'UnitedHealth''s vomma for the January 2026 expiry was 51.21 at a strike of 280 and 52.33 at
-    380:'
+  chart: 'UnitedHealth''s vomma for the January 2026 expiry was 51.21 at a strike of 280 and 52.33 at 380:'
   numbers: >-
-    \frac{[a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.3752] \cdot \sqrt{[g:1]} \cdot
-    ([o:0.35] \cdot [o:0.15])}{[v:0.2]} = 9.85
+    \frac{[a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.3752] \cdot \sqrt{[g:1]} \cdot ([o:0.35]
+    \cdot [o:0.15])}{[v:0.2]} = 9.85
   color:
     S: a
     "\\sigma": v
@@ -246,50 +236,49 @@ vomma:
     "\\phi(d_{1})": e
     d_{1}: o
     d_{2}: o
+  title: 'Vomma: vega of a call rises by 0.10 for each point of volatility'
 ultima:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The ultima is the slope of its vomma against the volatility, the third step after the vega and the
-    vomma:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The ultima
+    is the slope of its vomma against the volatility, the third step after the vega and the vomma:
   draw: true
   alt: The vomma of a call against the volatility, falling steeply from its top near 13%.
   formula: 2
   chart: 'Nike''s ultima for the March 2026 expiry was -73.05 at a strike of 54 and -74.07 at 74:'
   numbers: >-
-    -\frac{[a:37.5]}{[v:0.2]^{2}} \cdot \left([o:0.35] \cdot [o:0.15] \cdot (1 - [o:0.35] \cdot [o:0.15])
-    + [o:0.35]^{2} + [o:0.15]^{2}\right) = -183
+    -\frac{[a:37.5]}{[v:0.2]^{2}} \cdot \left([o:0.35] \cdot [o:0.15] \cdot (1 - [o:0.35] \cdot [o:0.15]) + [o:0.35]^{2}
+    + [o:0.15]^{2}\right) = -183
   color:
     "\\sigma": v
     Vega: a
     d_{1}: o
     d_{2}: o
+  title: "Ultima: vomma of a call falls steeply as volatility rises, 1.83 for each point"
 vanna:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The vanna is the slope of its delta against the volatility. One point more volatility takes 0.0028
-    off the delta of 0.64:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The vanna
+    is the slope of its delta against the volatility. One point more volatility takes 0.0028 off the delta of 0.64:
   draw: true
   alt: The delta of a call against the volatility, falling with a slope of -0.28 at 20%.
   formula: 2
   chart: 'Disney''s vanna for the January 2026 expiry ran from -0.32 at a strike of 96 to 0.58 at 124:'
-  numbers: "-\\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.375] \\cdot \\frac{[o:0.15]}{[v:0.2]}
-    = -0.28"
+  numbers: "-\\exp\\left(-[m:0] \\cdot [g:1]\\right) \\cdot [e:0.375] \\cdot \\frac{[o:0.15]}{[v:0.2]} = -0.28"
   color:
     "\\sigma": v
     t: g
     q: m
     "\\phi(d_{1})": e
     d_{2}: o
+  title: 'Vanna: delta of a call falls 0.0028 for each point of volatility'
 vera:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The vera is the slope of its rho against the volatility. The more volatile the stock, the less the
-    call reacts to the interest rate:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The vera
+    is the slope of its rho against the volatility. The more volatile the stock, the less the call reacts to the
+    interest rate:
   draw: true
   alt: The rho of a call against the volatility, falling with a slope of -65.7 at 20%.
   formula: 2
-  chart: 'Eli Lilly''s vera for the January 2026 expiry ran from -38.25 at a strike of 900 to 51.68 at
-    1240:'
+  chart: 'Eli Lilly''s vera for the January 2026 expiry ran from -38.25 at a strike of 900 to 51.68 at 1240:'
   numbers: >-
     -[o:100] \cdot [g:1] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.3945] \cdot \frac{[m:0.35]}{[v:0.2]}
     = -65.7
@@ -300,19 +289,20 @@ vera:
     r: "y"
     "\\phi(d_{2})": e
     d_{1}: m
+  title: 'Vera: rho of a call falls by 0.66 for each point of volatility'
 veta:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The less time is left, the less the volatility matters. The veta is what the vega, per point of volatility,
-    loses in one day:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The less
+    time is left, the less the volatility matters. The veta is what the vega, per point of volatility, loses in
+    one day:
   draw: true
   alt: The vega of a call as time passes, falling slowly at first and to zero at expiry.
   formula: 2
   chart: 'AutoZone''s veta for the earliest expiry was -0.0051 at a strike of 3050 and -0.0107 at 3750:'
   numbers: >-
     \frac{[a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.375] \cdot \sqrt{[g:1]} \cdot \left([m:0]
-    + \frac{([y:0.05] - [m:0]) \cdot [o:0.35]}{[v:0.2] \cdot \sqrt{[g:1]}} - \frac{1 + [o:0.35] \cdot
-    [o:0.15]}{2 \cdot [g:1]}\right)}{100 \cdot 365} = -0.00045
+    + \frac{([y:0.05] - [m:0]) \cdot [o:0.35]}{[v:0.2] \cdot \sqrt{[g:1]}} - \frac{1 + [o:0.35] \cdot [o:0.15]}{2
+    \cdot [g:1]}\right)}{100 \cdot 365} = -0.00045
   color:
     S: a
     "\\sigma": v
@@ -322,19 +312,18 @@ veta:
     "\\phi(d_{1})": e
     d_{1}: o
     d_{2}: o
+  title: 'Veta: vega of a call loses 0.00045 a day at the money'
 charm:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The charm is the pace at which its delta changes as time passes, while the stock stays at 100:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The charm
+    is the pace at which its delta changes as time passes, while the stock stays at 100:
   draw: true
   alt: The delta of a call as time passes, falling from 0.64 towards 0.5 at expiry.
   formula: 2
-  chart: 'Home Depot''s charm for the January 2026 expiry moved from 0.20 at a strike of 290 to -0.45
-    at 400:'
+  chart: 'Home Depot''s charm for the January 2026 expiry moved from 0.20 at a strike of 290 to -0.45 at 400:'
   numbers: >-
-    0 - \frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.375] \cdot (2 \cdot ([y:0.05] - [m:0]) \cdot
-    [g:1] - [o:0.15] \cdot [v:0.2] \cdot \sqrt{[g:1]})}{2 \cdot [g:1] \cdot [v:0.2] \cdot \sqrt{[g:1]}}
-    = -0.066
+    0 - \frac{\exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.375] \cdot (2 \cdot ([y:0.05] - [m:0]) \cdot [g:1]
+    - [o:0.15] \cdot [v:0.2] \cdot \sqrt{[g:1]})}{2 \cdot [g:1] \cdot [v:0.2] \cdot \sqrt{[g:1]}} = -0.066
   color:
     "\\sigma": v
     t: g
@@ -343,19 +332,19 @@ charm:
     N(d_{1}): e
     "\\phi(d_{1})": e
     d_{2}: o
+  title: Delta of a call falls 0.066 a year as time passes, at the money
 black-scholes-model:
   lead: >-
-    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
-    The model sets what the holder gets, the stock, against what the holder pays, the strike, each times
-    a chance from the normal distribution:
+    Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The model
+    sets what the holder gets, the stock, against what the holder pays, the strike, each times a chance from the
+    normal distribution:
   draw: true
-  alt: The value of a call today as a curve above its payoff at expiry, with 10.45 at a stock price of
-    100.
+  alt: The value of a call today as a curve above its payoff at expiry, with 10.45 at a stock price of 100.
   formula: 2
   chart: 'Nvidia''s call for the earliest expiry fell from 33.06 at a strike of 155 to 2.48 at 215:'
   numbers: >-
-    [a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.6368] - [o:100] \cdot \exp\left(-[y:0.05]
-    \cdot [g:1]\right) \cdot [e:0.5596] = 10.45
+    [a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.6368] - [o:100] \cdot \exp\left(-[y:0.05] \cdot
+    [g:1]\right) \cdot [e:0.5596] = 10.45
   color:
     S: a
     K: o
@@ -364,16 +353,15 @@ black-scholes-model:
     q: m
     N(d_{1}): e
     N(d_{2}): e
+  title: Call value today, 10.45 at a stock price of 100, above its payoff
 escrowed-dividend-model:
   lead: >-
-    Take a stock at 100 that pays a dividend of 10.25 in half a year, with a rate of 5%. The holder of
-    an option misses that dividend, so its value today is taken off the stock price before the option
-    is valued:
+    Take a stock at 100 that pays a dividend of 10.25 in half a year, with a rate of 5%. The holder of an option
+    misses that dividend, so its value today is taken off the stock price before the option is valued:
   draw: true
   alt: A stock of 100 with a dividend of 10.25 in half a year, worth 10 today, which leaves 90.
   formula: 0
-  chart: 'Nvidia''s escrowed call for the earliest expiry fell from 33.07 at a strike of 155 to 2.48 at
-    215:'
+  chart: 'Nvidia''s escrowed call for the earliest expiry fell from 33.07 at a strike of 155 to 2.48 at 215:'
   numbers: "[a:100] - [o:10.25] \\cdot \\exp\\left(-[y:0.05] \\cdot [g:0.5]\\right) = 90"
   color:
     S: a
@@ -381,24 +369,26 @@ escrowed-dividend-model:
     r: "y"
     D_{i}: o
     t_{i}: g
+  title: Stock of 100 less a dividend worth 10 today leaves 90 for the option
 haug-haug-lewis-model:
   lead: >-
-    Take a share of 100 that pays a dividend of 4 in half a year. On that day the price falls by those
-    4. For every price the share can have, the model works out what the option is worth right after the
-    drop. The average of all those values is brought back to today:
+    Take a share of 100 that pays a dividend of 4 in half a year. On that day the price falls by those 4. For every
+    price the share can have, the model works out what the option is worth right after the drop. The average of
+    all those values is brought back to today:
   draw: true
-  alt: Paths of a share price from 100 that all drop by 4 on the day of the dividend.
+  alt: A share price that rises from 100 to 109, falls by the dividend of 4 to 105 on the day and ends near 114.
   formula: 0
   chart: 'Nvidia''s Haug-Haug-Lewis call fell from 33.07 at a strike of 155 to 2.48 at 215:'
   numbers: >-
-    \exp\left(-[a:0.05] \cdot [o:0.5]\right) \cdot \mathbb{E}\left[[y:V]([v:100] - [g:4]), \ldots\right]
-    = 0.975 \cdot [y:8.2] = 8.0
+    \exp\left(-[a:0.05] \cdot [o:0.5]\right) \cdot \mathbb{E}\left[[y:V]([v:100] - [g:4]), \ldots\right] = 0.975
+    \cdot [y:8.2] = 8.0
   color:
     "(t_{i+1} - t_{i})": o
     V_{i+1}: "y"
     S(t_{i+1}): v
     D_{i+1}: g
     r: a
+  title: A dividend of 4 at half a year drops the share price by 4 that day
 implied-volatility:
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with one year to expiry, that costs 10.45 in the
@@ -466,15 +456,14 @@ trigeorgis-tree:
     "\\Delta x": v
 leisen-reimer-tree:
   lead: >-
-    Take a stock at 100 with a volatility of 20% and a rate of 5%, and one step of a year. The chance
-    of the up move, 0.558, comes from the normal distribution at the strike, through an approximation
-    that suits a tree. The factor of the up move follows from it:
+    Take a stock at 100 with a volatility of 20% and a rate of 5%, and one step of a year. The chance of the up
+    move, 0.558, comes from the normal distribution at the strike, through an approximation that suits a tree. The
+    factor of the up move follows from it:
   draw: true
   alt: One step of a tree from 100 to 119.4 or 87.1, with chances of 56% and 44%.
   formula: 8
   chart: 'Coca-Cola''s top node rose from 5.10 at the start to 31.74 at expiry:'
-  numbers: "\\frac{\\exp\\left(([y:0.05] - [m:0]) \\cdot [g:1]\\right) \\cdot [v:0.634]}{[e:0.558]} =
-    1.19"
+  numbers: "\\frac{\\exp\\left(([y:0.05] - [m:0]) \\cdot [g:1]\\right) \\cdot [v:0.634]}{[e:0.558]} = 1.19"
   color:
     t: g
     r: "y"
@@ -482,17 +471,17 @@ leisen-reimer-tree:
     h(d_{1}): v
     h(d_{2}): e
     "\\Delta t": g
+  title: Tree step from 100 to 119.4 or 87.1, with a 56% chance of the up move
 exact-inversion-tree:
   lead: >-
-    Take a stock at 100 with a volatility of 20% and a rate of 5%, and one step of a year. The chance
-    of the up move is set so that the tree ends above the strike exactly as often as the normal distribution
-    says, 0.560. The factor of the up move is then:
+    Take a stock at 100 with a volatility of 20% and a rate of 5%, and one step of a year. The chance of the up
+    move is set so that the tree ends above the strike exactly as often as the normal distribution says, 0.560.
+    The factor of the up move is then:
   draw: true
   alt: One step of a tree from 100 to 119.6 or 86.7, with chances of 56% and 44%.
   formula: 7
   chart: 'Coca-Cola''s top node rose from 5.11 at the start to 31.79 at expiry:'
-  numbers: "\\frac{\\exp\\left(([y:0.05] - [m:0]) \\cdot [g:1]\\right) \\cdot [v:0.637]}{[e:0.560]} =
-    1.20"
+  numbers: "\\frac{\\exp\\left(([y:0.05] - [m:0]) \\cdot [g:1]\\right) \\cdot [v:0.637]}{[e:0.560]} = 1.20"
   color:
     t: g
     r: "y"
@@ -500,15 +489,15 @@ exact-inversion-tree:
     h(d_{1}): v
     h(d_{2}): e
     "\\Delta t": g
+  title: Tree step from 100 to 119.6 or 86.7, with a 56% chance of the up move
 stock-price-simulation:
   lead: >-
-    Take a stock at 100 that rises by a factor of 1.2 or falls by 1 over 1.2 at each step. After two steps
-    up and one down it stands at 120, in whatever order the steps came:
+    Take a stock at 100 that rises by a factor of 1.2 or falls by 1 over 1.2 at each step. After two steps up and
+    one down it stands at 120, in whatever order the steps came:
   draw: true
   alt: A tree of three steps from 100, with one path that rises to 120 and 144 and then falls to 120.
   formula: 2
-  chart: >-
-    AMD's highest of the four simulated paths shown ended at 833 by December 2026, and the lowest at 163:
+  chart: 'AMD''s highest of the four simulated paths shown ended at 833 by December 2026, and the lowest at 163:'
   numbers: "[a:100] \\cdot [g:1.2]^{[e:2]} \\cdot [o:0.833]^{[v:3] - [e:2]} = 120"
   color:
     u: g
@@ -516,19 +505,20 @@ stock-price-simulation:
     j: e
     "n": v
     S: a
+  title: Two rises of 20% and one fall of 17% leave the stock at 120
 garman-kohlhagen-model:
   lead: >-
-    Take a call on a currency with a strike and an exchange rate of 100, one year to expiry and a volatility
-    of 20%. The currency earns the foreign rate of 3%, which the holder of the option misses, like a dividend:
+    Take a call on a currency with a strike and an exchange rate of 100, one year to expiry and a volatility of
+    20%. The currency earns the foreign rate of 3%, which the holder of the option misses, like a dividend:
   draw: true
   alt: >-
-    The value of a call on a currency for each exchange rate, 8.65 at 100, below a dashed line without
-    a foreign rate.
+    The value of a call on a currency for each exchange rate, 8.65 at 100, below a dashed line without a foreign
+    rate.
   formula: 2
   chart: 'The call on USD/JPY for the earliest expiry fell from 8.49 at a strike of 148 to 0.02 at 166:'
   numbers: >-
-    [a:100] \cdot \exp\left(-[v:0.03] \cdot [g:1]\right) \cdot [e:0.5793] - [o:100] \cdot \exp\left(-[y:0.05]
-    \cdot [g:1]\right) \cdot [e:0.5] = 8.65
+    [a:100] \cdot \exp\left(-[v:0.03] \cdot [g:1]\right) \cdot [e:0.5793] - [o:100] \cdot \exp\left(-[y:0.05] \cdot
+    [g:1]\right) \cdot [e:0.5] = 8.65
   color:
     S: a
     K: o
@@ -537,6 +527,7 @@ garman-kohlhagen-model:
     N(d_{1}): e
     N(d_{2}): e
     r_{f}: v
+  title: 'A currency call worth 8.65: the foreign rate lowers its value'
 monte-carlo-option-price:
   lead: >-
     Take a call with a strike of 100 and five simulated prices of the stock at expiry: 130, 118, 104,
@@ -557,19 +548,16 @@ monte-carlo-option-price:
     S(T): a
 black-76-model:
   lead: >-
-    Take a call on a futures contract, with a futures price and a strike of 100, one year to expiry and
-    a volatility of 20%. The futures price already holds the cost of carry, so the rate only discounts
-    the result:
+    Take a call on a futures contract, with a futures price and a strike of 100, one year to expiry and a volatility
+    of 20%. The futures price already holds the cost of carry, so the rate only discounts the result:
   draw: true
   alt: >-
-    The futures price times its chance, 53.98, against the strike times its chance, 46.02, which leaves
-    7.97 and 7.58 after discounting.
+    The futures price times its chance, 53.98, against the strike times its chance, 46.02, which leaves 7.97 and
+    7.58 after discounting.
   formula: 2
-  chart: 'Gold''s Black-76 call for the January 2026 expiry fell from 442.9 at a strike of 3900 to 4.8
-    at 4800:'
-  numbers: >-
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot ([a:100] \cdot [e:0.5398] - [o:100] \cdot [e:0.4602])
-    = 7.57
+  chart: 'Gold''s Black-76 call for the January 2026 expiry fell from 442.9 at a strike of 3900 to 4.8 at 4800:'
+  numbers: "\\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot ([a:100] \\cdot [e:0.53983] - [o:100] \\cdot [e:0.46017])
+    = 7.58"
   color:
     K: o
     t: g
@@ -577,23 +565,22 @@ black-76-model:
     N(d_{1}): e
     N(d_{2}): e
     F: a
+  title: 'Futures call worth 7.58: a 7.97 gap, discounted for a year'
 binary-option:
   lead: >-
-    Take an option that pays 1 when a stock at 100 ends the year above 100, and nothing otherwise, with
-    a volatility of 20%. Its value is the payout times the chance, discounted at 5%:
+    Take an option that pays 1 when a stock at 100 ends the year above 100, and nothing otherwise, with a volatility
+    of 20%. Its value is the payout times the chance, discounted at 5%:
   draw: true
-  alt: >-
-    The payoff of a binary call, a step from 0 to 1 at 100, with its value today as a smooth curve through
-    0.53.
+  alt: The payoff of a binary call, a step from 0 to 1 at 100, with its value today as a smooth curve through 0.53.
   formula: 2
-  chart: 'Alphabet''s binary call for the January 2026 expiry fell from 0.88 at a strike of 280 to 0.14
-    at 345:'
+  chart: 'Alphabet''s binary call for the January 2026 expiry fell from 0.88 at a strike of 280 to 0.14 at 345:'
   numbers: "[a:1] \\cdot \\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot [e:0.560] = 0.53"
   color:
     t: g
     r: "y"
     N(d_{2}): e
     "\\texttt{cash\\_payout}": a
+  title: Pays 1 if the stock ends above 100, worth 0.53 today at a 56% chance
 barrier-option:
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with a barrier at 130. The knock-out version ends
@@ -610,74 +597,14 @@ barrier-option:
   formula: 17
 touch-options:
   lead: >-
-    Take a one-touch option on a stock at 100 with a barrier at 110. It pays a fixed cash amount as soon
-    as the price touches 110, which the path does at step 11:
-  paths:
-    lines:
-    - values:
-      - 100.0
-      - 101.08
-      - 102.14
-      - 103.19
-      - 104.22
-      - 105.21
-      - 106.15
-      - 107.05
-      - 107.9
-      - 108.67
-      - 109.38
-      - 110.01
-      - 110.57
-      - 111.03
-      - 111.41
-      - 111.7
-      - 111.89
-      - 111.99
-      - 111.99
-      - 111.89
-      - 111.7
-      - 111.41
-      - 111.03
-      - 110.57
-      - 110.01
-      - 109.38
-      - 108.67
-      - 107.9
-      - 107.05
-      - 106.15
-      - 105.21
-      - 104.22
-      - 103.19
-      - 102.14
-      - 101.08
-      - 100.0
-      - 98.92
-      - 97.86
-      - 96.81
-      - 95.78
-      - 94.79
-      label: Stock price
-      color: a
-    levels:
-    - at: 110
-      label: 'Barrier: 110'
-      left: true
-    marks:
-    - line: 0
-      at: 11
-      label: 'Touched: cash paid'
-      under: true
-    below:
-    - at: 0
-      label: Start
-    - at: 20
-      label: Middle
-    - at: 40
-      label: Expiry
+    Take a one-touch option on a stock at 100 with a barrier at 110. It pays a fixed cash amount as soon as the
+    price touches 110, which the path does at step 11:
+  draw: true
   alt: >-
-    A stock price path that rises from 100 to a peak of about 112, touching the dashed barrier at 110
-    once, and falls back to about 95 at expiry.
+    A stock price path that rises from 100 to a peak of about 112, touching the dashed barrier at 110 once, and
+    falls back to about 95 at expiry.
   chart: 'Coca-Cola''s double no-touch price fell from 1.00 in early January to 0.50 at the end of March:'
+  title: A one-touch option pays cash when the stock first reaches 110
 double-barrier-touch-option:
   lead: >-
     Take an option that pays 100 when a stock at 100 stays between 80 and 120 for a whole year, with a
@@ -694,17 +621,16 @@ double-barrier-touch-option:
     P_{\text{Stay}}: o
 asian-option:
   lead: >-
-    Take a call on the average price of a stock at 100 over a year, with a strike of 100 and a volatility
-    of 20%. An average moves less than the price itself, so its variance is only a third of 0.04, and
-    the option costs less than an ordinary call:
+    Take a call on the average price of a stock at 100 over a year, with a strike of 100 and a volatility of 20%.
+    An average moves less than the price itself, so its variance is only a third of 0.04, and the option costs less
+    than an ordinary call:
   draw: true
   alt: A stock price over a year as a line with its running average, which moves much less.
   formula: 6
-  chart: 'Exxon''s Asian call for the January 2026 expiry fell from 12.35 at a strike of 108 to 0.01 at
-    134:'
+  chart: 'Exxon''s Asian call for the January 2026 expiry fell from 12.35 at a strike of 108 to 0.01 at 134:'
   numbers: >-
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot \left(\exp\left([a:4.62017] + \frac{[v:0.0133]}{2}\right)
-    \cdot [e:0.5969] - [o:100] \cdot [e:0.5517]\right) = 5.55
+    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot \left(\exp\left([a:4.62017] + \frac{[v:0.0133]}{2}\right) \cdot
+    [e:0.5969] - [o:100] \cdot [e:0.5517]\right) = 5.55
   color:
     K: o
     T: g
@@ -713,22 +639,21 @@ asian-option:
     N(d_{2}): e
     "\\mathbb{E}\\left[\\ln G\\right]": a
     "\\text{Var}(\\ln G)": v
+  title: A stock price and its running average, which swings much less
 turnbull-wakeman-approximation:
   lead: >-
-    Take a call on the average price of a stock at 100 over a year, with a strike of 100 and a volatility
-    of 20%. The approximation gives the average a lognormal curve with the right mean and variance, and
-    then prices the option as if the average were one stock:
+    Take a call on the average price of a stock at 100 over a year, with a strike of 100 and a volatility of 20%.
+    The approximation gives the average a lognormal curve with the right mean and variance, and then prices the
+    option as if the average were one stock:
   draw: true
   alt: >-
-    Two curves of prices at expiry: a narrow one for the average, around 102.5, and a wide dashed one
-    for the price itself.
+    Two curves of prices at expiry: a narrow one for the average, around 102.5, and a wide dashed one for the price
+    itself.
   formula: 8
-  chart: >-
-    Exxon's Turnbull-Wakeman price fell from 12.35 at a strike of 108 to 0.01 at 134 for the January 2026
-    expiry:
-  numbers: >-
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot ([a:102.54] \cdot [e:0.6079] - [o:100] \cdot [e:0.5626])
-    = 5.78
+  chart: 'Exxon''s Turnbull-Wakeman price fell from 12.35 at a strike of 108 to 0.01 at 134 for the January 2026
+    expiry:'
+  numbers: "\\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot ([a:102.54] \\cdot [e:0.6079] - [o:100] \\cdot [e:0.5626])
+    = 5.78"
   color:
     K: o
     T: g
@@ -736,38 +661,35 @@ turnbull-wakeman-approximation:
     N(d_{1}): e
     N(d_{2}): e
     F_{A}: a
+  title: 'Turnbull-Wakeman: an average price of 102.5 gives a call worth 5.78'
 curran-approximation:
   lead: >-
-    Take a call with a strike of 100 on the average of two prices of a stock at 100, after half a year
-    and after a year, with a volatility of 20%. Curran works from the geometric average, which has an
-    exact formula, and corrects for the small gap to the ordinary average:
+    Take a call with a strike of 100 on the average of two prices of a stock at 100, after half a year and after
+    a year, with a volatility of 20%. Curran works from the geometric average, which has an exact formula, and corrects
+    for the small gap to the ordinary average:
   draw: true
-  alt: >-
-    Steps from 64.69 for the average price, less 56.16 for the strike and 0.42 of interest, to a price
-    of 8.11.
+  alt: Steps from 64.69 for the average price, less 56.16 for the strike and 0.42 of interest, to a price of 8.11.
   formula: 6
   chart: 'Exxon''s Curran price fell from 12.35 at a strike of 108 to 0.01 at 134:'
-  numbers: "\\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot ([a:64.69] - [o:100] \\cdot [e:0.5616])
-    = 8.11"
+  numbers: "\\exp\\left(-[y:0.05] \\cdot [g:1]\\right) \\cdot ([a:64.69] - [o:100] \\cdot [e:0.5616]) = 8.11"
   color:
     K: o
     "\\sigma": v
     T: g
     r: "y"
     ? >-
-      \frac{\sum_{i=1}^{n} \exp\left(\mu_{i} + \frac{\sigma_{i}^{2}}{2}\right) \cdot N\left(\frac{\mu_{G}
-      - \ln\left(K_{\text{hat}}\right)}{\sigma_{G}} + \frac{\sigma_{i,G}}{\sigma_{G}}\right)}{n}
+      \frac{\sum_{i=1}^{n} \exp\left(\mu_{i} + \frac{\sigma_{i}^{2}}{2}\right) \cdot N\left(\frac{\mu_{G} - \ln\left(K_{\text{hat}}\right)}{\sigma_{G}}
+      + \frac{\sigma_{i,G}}{\sigma_{G}}\right)}{n}
     : a
     N\left(\frac{\mu_{G} - \ln\left(K_{\text{hat}}\right)}{\sigma_{G}}\right): e
+  title: 'Curran call: 64.69 average less 56.16 strike and 0.42 interest gives 8.11'
 monte-carlo-asian-option:
   lead: >-
-    Take a simulation in which a call on the average price comes out at 5.90 and the same call on the
-    geometric average at 5.66. The exact price of the second is 5.55, so this run was 0.11 too high, and
-    the first price is corrected for it:
+    Take a simulation in which a call on the average price comes out at 5.90 and the same call on the geometric
+    average at 5.66. The exact price of the second is 5.55, so this run was 0.11 too high, and the first price is
+    corrected for it:
   draw: true
-  alt: >-
-    Dots of simulated payoffs, on the geometric average across and on the ordinary average up, close to
-    a line.
+  alt: Dots of simulated payoffs, on the geometric average across and on the ordinary average up, close to a line.
   formula: 4
   chart: 'Exxon''s Monte Carlo Asian call fell from 12.35 at a strike of 108 to 0.01 at 134:'
   numbers: "[a:5.90] - [v:1.03] \\cdot ([o:5.66] - [g:5.55]) = 5.79"
@@ -776,6 +698,7 @@ monte-carlo-asian-option:
     "\\beta": v
     "\\operatorname{mean}\\left(X\\right)": o
     Geometric Call: g
+  title: "Two averages move together, so a known error corrects the price to 5.79"
 american-options:
   lead: >-
     Take an American put with a strike of 100 on a stock at 100, with one year to expiry, a volatility
@@ -798,13 +721,11 @@ american-options:
     : o
 barone-adesi-whaley-approximation:
   lead: >-
-    Take an American put with a strike of 100 on a stock at 100, with one year to expiry, a volatility
-    of 20% and a rate of 5%. The approximation adds a premium to the European put that is largest at the
-    critical price, below which it is best to exercise, and fades as the stock rises:
+    Take an American put with a strike of 100 on a stock at 100, with one year to expiry, a volatility of 20% and
+    a rate of 5%. The approximation adds a premium to the European put that is largest at the critical price, below
+    which it is best to exercise, and fades as the stock rises:
   draw: true
-  alt: >-
-    The premium for early exercise against the stock price, 2.61 at the critical price of 81.7 and 0.52
-    at 100.
+  alt: The premium for early exercise against the stock price, 2.61 at the critical price of 81.7 and 0.52 at 100.
   formula: 7
   chart: 'Verizon''s Barone-Adesi-Whaley put rose from 0.00 at a strike of 34 to 6.33 at 47:'
   numbers: "[v:5.574] + [o:2.614] \\cdot \\left(\\frac{[a:100]}{[e:81.7]}\\right)^{[g:-7.95]} = 6.10"
@@ -814,20 +735,20 @@ barone-adesi-whaley-approximation:
     "\\lambda": g
     S: a
     A: o
+  title: 'Early-exercise premium of an American put: 2.61 at the critical price'
 ju-zhong-approximation:
   lead: >-
-    Take an American put with a strike of 100 on a stock at 100, with one year to expiry, a volatility
-    of 20% and a rate of 5%. Ju and Zhong start from the premium of the Barone-Adesi and Whaley approximation,
-    0.52, and divide it by a correction. That brings the price to 6.07, where the exact value is 6.09:
+    Take an American put with a strike of 100 on a stock at 100, with one year to expiry, a volatility of 20% and
+    a rate of 5%. Ju and Zhong start from the premium of the Barone-Adesi and Whaley approximation, 0.52, and divide
+    it by a correction. That brings the price to 6.07, where the exact value is 6.09:
   draw: true
   alt: >-
-    Bars for the European put, 5.57, the premium of 0.52, the premium after the correction, 0.50, and
-    the total, 6.07.
+    Bars for the European put, 5.57, the premium of 0.52, the premium after the correction, 0.50, and the total,
+    6.07.
   formula: 12
   chart: 'Verizon''s Ju-Zhong put rose from 0.00 at a strike of 34 to 6.33 at 47:'
-  numbers: >-
-    [v:5.574] + \frac{[o:2.61] \cdot \left(\frac{[a:100]}{[e:81.7]}\right)^{[g:-7.95]}}{1 - [y:(-0.056)]}
-    = 6.07
+  numbers: "[v:5.574] + \\frac{[o:2.61] \\cdot \\left(\\frac{[a:100]}{[e:81.7]}\\right)^{[g:-7.95]}}{1 - [y:(-0.056)]}
+    = 6.07"
   color:
     V_{E}(S): v
     S^{*}: e
@@ -835,19 +756,20 @@ ju-zhong-approximation:
     S: a
     A_{h}: o
     "\\chi(S)": "y"
+  title: 'American put of 6.07: a European put of 5.57 plus a corrected premium'
 qd-fixed-point-method:
   lead: >-
-    Take an American put with a strike of 100, a volatility of 20% and a rate of 5%. Below the critical
-    price it is best to exercise. The method guesses that line, puts it into the formula and repeats until
-    it no longer moves. A year before expiry it ends at:
+    Take an American put with a strike of 100, a volatility of 20% and a rate of 5%. Below the critical price it
+    is best to exercise. The method guesses that line, puts it into the formula and repeats until it no longer moves.
+    A year before expiry it ends at:
   draw: true
   alt: >-
-    The critical price of an American put against the time to expiry, falling from 100 at expiry to 81
-    a year before it.
+    The critical price of an American put against the time to expiry, falling from 100 at expiry to 81 a year before
+    it.
   formula: 4
   chart: 'Verizon''s fixed point put reached 6.33 at a strike of 47, from 0.00 at 34:'
-  numbers: >-
-    \frac{[o:100] \cdot \exp\left(-([y:0.05] - [m:0]) \cdot [g:1]\right) \cdot [a:1.54]}{[v:1.81]} = 80.9
+  numbers: "\\frac{[o:100] \\cdot \\exp\\left(-([y:0.05] - [m:0]) \\cdot [g:1]\\right) \\cdot [a:1.54]}{[v:1.81]}
+    = 80.9"
   color:
     K: o
     r: "y"
@@ -855,20 +777,21 @@ qd-fixed-point-method:
     N_{\text{FP}}(\tau, B): a
     D_{\text{FP}}(\tau, B): v
     "\\tau": g
+  title: 'Critical price of an American put: 80.9 a year before expiry'
 finite-difference-method:
   lead: >-
-    Take a put with a strike of 100 on a stock at 100, worth 5.57 with a year to expiry. The method lays
-    a grid over prices and times and works out at each point how the value changes with time, from its
-    slope and curvature in the logarithm of the price:
+    Take a put with a strike of 100 on a stock at 100, worth 5.57 with a year to expiry. The method lays a grid
+    over prices and times and works out at each point how the value changes with time, from its slope and curvature
+    in the logarithm of the price:
   draw: true
   alt: >-
-    Three parts of the change in the value of a put: 3.03 from its curvature, -1.09 from its slope and
-    -0.28 from interest, 1.66 together.
+    Three parts of the change in the value of a put: 3.03 from its curvature, -1.09 from its slope and -0.28 from
+    interest, 1.66 together.
   formula: 1
   chart: 'Verizon''s finite difference put rose from 0.00 at a strike of 34 to 6.33 at 47:'
   numbers: >-
-    \frac{[v:0.2]^{2}}{2} \cdot [a:151.3] + \left([y:0.05] - [m:0] - \frac{[v:0.2]^{2}}{2}\right) \cdot
-    ([o:-36.3]) - [y:0.05] \cdot [g:5.57] = 1.66
+    \frac{[v:0.2]^{2}}{2} \cdot [a:151.3] + \left([y:0.05] - [m:0] - \frac{[v:0.2]^{2}}{2}\right) \cdot ([o:-36.3])
+    - [y:0.05] \cdot [g:5.57] = 1.66
   color:
     "\\sigma": v
     r: "y"
@@ -876,40 +799,40 @@ finite-difference-method:
     V_{\text{xx}}: a
     V_{x}: o
     V: g
+  title: Put's value change per year, 1.66, from three parts
 bjerksund-stensland-2002-approximation:
   lead: >-
-    Take an American call with a strike of 100 and one year to expiry, on a stock with a volatility of
-    20% and a dividend yield of 8%, with a rate of 5%. The approximation splits the year at 62% and exercises
-    when the stock reaches the trigger of that part. The second trigger lies between the lowest and the
-    highest possible one:
+    Take an American call with a strike of 100 and one year to expiry, on a stock with a volatility of 20% and a
+    dividend yield of 8%, with a rate of 5%. The approximation splits the year at 62% and exercises when the stock
+    reaches the trigger of that part. The second trigger lies between the lowest and the highest possible one:
   draw: true
   alt: >-
-    A trigger price of 125.1 for the first 62% of the year and 121.6 for the rest, with a stock path that
-    reaches the second.
+    A trigger price of 125.1 for the first 62% of the year and 121.6 for the rest, with a stock path that reaches
+    the second.
   formula: 4
   chart: 'Verizon''s Bjerksund-Stensland 2002 price rose from 0.00 at a strike of 34 to 6.33 at 47:'
-  numbers: "[a:100] + ([o:144.1] - [a:100]) \\cdot \\left(1 - \\exp\\left([v:-0.670]\\right)\\right) =
-    121.6"
+  numbers: "[a:100] + ([o:144.1] - [a:100]) \\cdot \\left(1 - \\exp\\left([v:-0.670]\\right)\\right) = 121.6"
   color:
     B_{0}: a
     B_{\text{Infinity}}: o
     h_{t}: v
+  title: Exercise trigger of 125.1 for 62% of the year, then 121.6
 bjerksund-stensland-1993-approximation:
   lead: >-
-    Take an American call with a strike of 100 and one year to expiry, on a stock with a volatility of
-    20% and a dividend yield of 8%, with a rate of 5%. The approximation exercises as soon as the stock
-    reaches one trigger price, the same for the whole year. The longer the option runs, the closer that
-    trigger lies to the highest one:
+    Take an American call with a strike of 100 and one year to expiry, on a stock with a volatility of 20% and a
+    dividend yield of 8%, with a rate of 5%. The approximation exercises as soon as the stock reaches one trigger
+    price, the same for the whole year. The longer the option runs, the closer that trigger lies to the highest
+    one:
   draw: true
   alt: One flat trigger price of 125.1 over the whole year, with a stock path that reaches it.
   formula: 4
   chart: 'Verizon''s Bjerksund-Stensland 1993 price rose from 0.00 at a strike of 34 to 6.33 at 47:'
-  numbers: "[a:100] + ([o:144.1] - [a:100]) \\cdot \\left(1 - \\exp\\left([v:-0.838]\\right)\\right) =
-    125.0"
+  numbers: "[a:100] + ([o:144.1] - [a:100]) \\cdot \\left(1 - \\exp\\left([v:-0.838]\\right)\\right) = 125.0"
   color:
     B_{0}: a
     B_{\text{Infinity}}: o
     h(T): v
+  title: An American call is exercised once the stock reaches 125.1
 constant-elasticity-of-variance-cev-model:
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with a volatility of 20% that rises when the price
@@ -949,25 +872,24 @@ volatility-surface:
     t: g
 surface-svi-parametrization:
   lead: >-
-    Take options with a total variance of 0.04 at the forward price. Two more numbers shape the curve:
-    a tilt of -0.3, which lifts the low strikes, and a curvature of 5. For a strike of -0.2 in logs, about
-    18% below the forward, the variance is:
+    Take options with a total variance of 0.04 at the forward price. Two more numbers shape the curve: a tilt of
+    -0.3, which lifts the low strikes, and a curvature of 5. For a strike of -0.2 in logs, about 18% below the forward,
+    the variance is:
   draw: true
   alt: >-
-    The total variance for each strike, a curve that is higher for low strikes, with 0.058 at a strike
-    20% below the forward.
+    The total variance for each log strike, a curve higher for low strikes, with 0.058 at a log strike of -0.2,
+    about 18% below the forward.
   formula: 1
-  chart: >-
-    JPMorgan's SSVI volatility for one December 2026 expiry ran from 27% at a strike of 325 to 101% at
-    165:
+  chart: 'JPMorgan''s SSVI volatility for one December 2026 expiry ran from 27% at a strike of 325 to 101% at 165:'
   numbers: >-
-    \frac{[a:0.04]}{2} \cdot \left(1 + [v:-0.3] \cdot [o:5] \cdot ([g:-0.2]) + \sqrt{([o:5] \cdot ([g:-0.2])
-    [v:- 0.3])^{2} + 1 - ([v:-0.3])^{2}}\right) = 0.058
+    \frac{[a:0.04]}{2} \cdot \left(1 + [v:-0.3] \cdot [o:5] \cdot ([g:-0.2]) + \sqrt{([o:5] \cdot ([g:-0.2]) [v:-
+    0.3])^{2} + 1 - ([v:-0.3])^{2}}\right) = 0.058
   color:
     "\\phi(\\theta_{t})": o
     "\\theta_{t}": a
     "\\rho": v
     k: g
+  title: 'Total variance 18% below the forward: 0.058'
 sabr-model:
   lead: >-
     Take options on a forward price of 100 that expire in one year. In SABR the price and its volatility
@@ -1005,33 +927,29 @@ risk-neutral-density:
     C_{\text{KK}}(K): a
 strategy-payoff:
   lead: >-
-    Take a straddle: a call and a put, both with a strike of 100 and a price of 5. When the stock ends
-    at 115, the call pays 15 and earns 10, and the put pays nothing and loses its 5. The strategy earns
-    the sum of its legs:
+    Take a straddle: a call and a put, both with a strike of 100 and a price of 5. When the stock ends at 115, the
+    call pays 15 and earns 10, and the put pays nothing and loses its 5. The strategy earns the sum of its legs:
   draw: true
-  alt: >-
-    The result of a call and a put, each as a dashed line, and of the two together, 5 at a stock price
-    of 115.
+  alt: The result of a call and a put, each as a dashed line, and of the two together, 5 at a stock price of 115.
   formula: 5
-  chart: 'Tesla''s strategy profit and loss ranged from a loss of 65 per share at 450 to a gain of 50
-    at 565:'
+  chart: 'Tesla''s strategy profit and loss ranged from a loss of 65 per share at 450 to a gain of 50 at 565:'
   numbers: "[a:10] + [o:(-5)] = 5"
   color:
     "\\text{Leg PnL}_{l}": a
+  title: 'Straddle of a call and a put: a result of 5 at a stock price of 115'
 exchange-options:
   lead: >-
-    Take an option to swap a stock at 90 for one at 100 in a year, both with a volatility of 20% and a
-    correlation of 0.5. It pays what the first is worth more than the second. No interest rate comes in,
-    as the holder pays with a stock:
+    Take an option to swap a stock at 90 for one at 100 in a year, both with a volatility of 20% and a correlation
+    of 0.5. It pays what the first is worth more than the second. No interest rate comes in, as the holder pays
+    with a stock:
   draw: true
   alt: >-
-    The first stock of 100, of which 73.5 counts, against the second of 90, of which 59.9 counts, which
-    leaves 13.6.
+    The first stock of 100, of which 73.5 counts, against the second of 90, of which 59.9 counts, which leaves 13.6.
   formula: 1
   chart: 'Microsoft''s exchange option rose from 9.50 in January to 16.27 in March:'
   numbers: >-
-    [a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.7346] - [o:90] \cdot \exp\left(-[m:0]
-    \cdot [g:1]\right) \cdot [e:0.6652] = 13.6
+    [a:100] \cdot \exp\left(-[m:0] \cdot [g:1]\right) \cdot [e:0.7346] - [o:90] \cdot \exp\left(-[m:0] \cdot [g:1]\right)
+    \cdot [e:0.6652] = 13.6
   color:
     S_{1}: a
     S_{2}: o
@@ -1040,20 +958,20 @@ exchange-options:
     T: g
     N(d_{1}): e
     N(d_{2}): e
+  title: 'Option to swap one stock for another: 73.5 less 59.9 is worth 13.6'
 spread-options:
   lead: >-
-    Take a call that pays what a first stock is worth above a second one plus 10, with both stocks at
-    100, a year to expiry, volatilities of 20% and a correlation of 0.5. Each of the three parts gets
-    its own chance:
+    Take a call that pays what a first stock is worth above a second one plus 10, with both stocks at 100, a year
+    to expiry, volatilities of 20% and a correlation of 0.5. Each of the three parts gets its own chance:
   draw: true
   alt: >-
-    Steps from 37.10 for the first stock, less 29.65 for the second, 3.12 for the strike and 0.21 of interest,
-    to a price of 4.12.
+    Steps from 37.10 for the first stock, less 29.65 for the second, 3.12 for the strike and 0.21 of interest, to
+    a price of 4.12.
   formula: 7
   chart: 'The spread call for the January 2026 expiry fell from 30.00 at a strike of -30 to 0.40 at 30:'
   numbers: >-
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot ([a:105.13] \cdot [e:0.3529] - [o:105.13] \cdot [e:0.2820]
-    - [v:10] \cdot [e:0.3118]) = 4.12
+    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot ([a:105.13] \cdot [e:0.3529] - [o:105.13] \cdot [e:0.2820] - [v:10]
+    \cdot [e:0.3118]) = 4.12
   color:
     K: v
     T: g
@@ -1063,22 +981,21 @@ spread-options:
     N(e_{1}): e
     N(e_{2}): e
     N(e_{3}): e
+  title: 'Option on a spread: 37.10 less 29.65 and 3.12, less 0.21 interest, is 4.12'
 kirk-approximation:
   cut:
-    - "At a strike of zero b is 1 and the price is Margrabe's exact value."
+  - At a strike of zero b is 1 and the price is Margrabe's exact value.
   lead: >-
-    Take a call that pays what a first stock is worth above a second one plus 10, with both stocks at
-    100, a year to expiry, volatilities of 20% and a correlation of 0.5. Kirk adds the strike to the second
-    stock and treats the two as one asset, so only two chances are left:
+    Take a call that pays what a first stock is worth above a second one plus 10, with both stocks at 100, a year
+    to expiry, volatilities of 20% and a correlation of 0.5. Kirk adds the strike to the second stock and treats
+    the two as one asset, so only two chances are left:
   draw: true
-  alt: >-
-    The first stock of 105.13 next to one asset of 115.13, made of the second stock and the strike of
-    10.
+  alt: The first stock of 105.13 next to one asset of 115.13, made of the second stock and the strike of 10.
   formula: 6
   chart: 'The Kirk price for the January 2026 expiry fell from 30.00 at a strike of -30 to 0.40 at 30:'
   numbers: >-
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot ([a:105.13] \cdot [e:0.3529] - ([o:105.13] + [v:10])
-    \cdot [e:0.2845]) = 4.13
+    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot ([a:105.13] \cdot [e:0.3529] - ([o:105.13] + [v:10]) \cdot [e:0.2845])
+    = 4.13
   color:
     K: v
     T: g
@@ -1087,23 +1004,22 @@ kirk-approximation:
     N(d_{2}): e
     F_{1}: a
     F_{2}: o
+  title: 'Kirk approximation: 4.13, treating the strike as a second stock'
 chooser-options:
   lead: >-
-    Take an option with a strike of 100 on a stock at 100, with one year to expiry and a volatility of
-    20%, whose holder decides after half a year whether it is a call or a put. The first two parts are
-    a plain call, the last two the right to choose:
+    Take an option with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%, whose
+    holder decides after half a year whether it is a call or a put. The first two parts are a plain call, the last
+    two the right to choose:
   draw: true
   alt: >-
-    The values of a call and a put after half a year against the stock price, with the higher of the two
-    drawn thick.
+    The values of a call and a put after half a year against the stock price, with the higher of the two drawn thick.
   formula: 3
   chart: >-
-    Nvidia's chooser for the January 2026 expiry was 25.52 at a strike of 165, dipped to 18.04 at 185
-    and rose to 27.35 at 210:
+    Nvidia's chooser for the January 2026 expiry was 25.52 at a strike of 165, dipped to 18.04 at 185 and rose to
+    27.35 at 210:
   numbers: >-
-    [a:100] \cdot [e:0.6368] - [o:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.5596] -
-    [a:100] \cdot [e:0.3357] + [o:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.3886] =
-    13.85
+    [a:100] \cdot [e:0.6368] - [o:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.5596] - [a:100] \cdot
+    [e:0.3357] + [o:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.3886] = 13.85
   color:
     S: a
     K: o
@@ -1115,6 +1031,7 @@ chooser-options:
     N(-y): e
     N\left(d - \sigma \cdot \sqrt{T}\right): e
     N\left(-y + \sigma \cdot \sqrt{t}\right): e
+  title: Option to take a call or a put after half a year, worth 13.85 today
 forward-start-options:
   lead: >-
     Take a call that starts in half a year and runs for half a year, with the strike set at the stock
@@ -1135,14 +1052,13 @@ forward-start-options:
     "\\text{BS}(1, \\alpha, t_{i+1} - t_{i})": o
 binomial-model:
   lead: >-
-    Take a stock at 100 with a volatility of 20% and a rate of 5%, and one step of a year. The price rises
-    by a factor of 1.221 or falls by 1 over 1.221. The chance of the up move is set so that the stock
-    earns the rate on average:
+    Take a stock at 100 with a volatility of 20% and a rate of 5%, and one step of a year. The price rises by a
+    factor of 1.221 or falls by 1 over 1.221. The chance of the up move is set so that the stock earns the rate
+    on average:
   draw: true
   alt: One step of a tree from 100 to 122.1 or 81.9, with chances of 58% and 42%.
   formula: 9
-  numbers: "\\frac{\\exp\\left(([y:0.05] - [m:0]) \\cdot [g:1]\\right) - [o:0.819]}{[a:1.221] - [o:0.819]}
-    = 0.58"
+  numbers: "\\frac{\\exp\\left(([y:0.05] - [m:0]) \\cdot [g:1]\\right) - [o:0.819]}{[a:1.221] - [o:0.819]} = 0.58"
   color:
     t: g
     r: "y"
@@ -1150,16 +1066,16 @@ binomial-model:
     u: a
     d: o
     "\\Delta t": g
+  title: 'Stock price after a year in one step: 122.1 up, 81.9 down'
 put-call-parity:
   lead: >-
-    Take a call and a put on a stock at 100, both with a strike of 100 and one year to expiry, with a
-    rate of 5%. Owning the call, having sold the put and holding the strike in cash gives the stock at
-    expiry, so both sides cost the same and the gap is zero:
+    Take a call and a put on a stock at 100, both with a strike of 100 and one year to expiry, with a rate of 5%.
+    Owning the call, having sold the put and holding the strike in cash gives the stock at expiry, so both sides
+    cost the same and the gap is zero:
   draw: true
   alt: A stock of 100 next to a strike worth 95.12 today and a call less a put of 4.88.
-  numbers: >-
-    ([v:10.45] - [e:5.57]) - ([a:100] \cdot e^{-[m:0] \cdot [g:1]} - [o:100] \cdot e^{-[y:0.05] \cdot
-    [g:1]}) = 0
+  numbers: "([v:10.45] - [e:5.57]) - ([a:100] \\cdot e^{-[m:0] \\cdot [g:1]} - [o:100] \\cdot e^{-[y:0.05] \\cdot
+    [g:1]}) = 0"
   color:
     S: a
     K: o
@@ -1169,6 +1085,7 @@ put-call-parity:
     C: v
     P: e
   formula: 0
+  title: Call less put, 4.88, equals the stock less the discounted strike
 put-call-ratio:
   lead: >-
     Take an expiry date on which 60 put contracts and 40 call contracts are traded. For each call there
@@ -1185,20 +1102,21 @@ put-call-ratio:
     Call Volume: o
 max-pain:
   lead: >-
-    Take 10 open calls with a strike of 100 and 5 open puts with a strike of 110. At a price of 105 every
-    contract pays 5. The total is lowest at 100, which is the max pain price. At 105 it is:
+    Take 10 open calls with a strike of 100 and 5 open puts with a strike of 110. At a price of 105 every contract
+    pays 5. The total is lowest at 100, which is the max pain price. At 105 it is:
   draw: true
   alt: What the calls and the puts pay for each price at expiry, and the two together, lowest at 100.
   formula: 0
   chart: >-
-    Apple's stock price was 352.78, and the max pain strike of its four nearest expiries lay between 337.50
-    and 357.50:
+    Apple's stock price was 352.78, and the max pain strike of its four nearest expiries lay between 337.50 and
+    357.50:
   numbers: "[a:10] \\cdot [v:(105 - 100)] + [o:5] \\cdot [g:(110 - 105)] = 75"
   color:
     "\\text{OI}_{i}": a
     "\\text{OI}_{j}": o
     "\\max\\left(P - K_{i}, 0\\right)": v
     "\\max\\left(K_{j} - P, 0\\right)": g
+  title: 'Option payouts total 75 at 105, lowest at 100: the max pain price'
 gamma-exposure:
   lead: >-
     Take 5,000 open contracts of 100 options each, with a gamma of 0.02, on a stock at 100. When the stock
@@ -1216,21 +1134,18 @@ gamma-exposure:
     Price: v
 implied-volatility-term-structure:
   lead: >-
-    Take a stock whose options react to news that is close by, so the short expiries carry the highest
-    implied volatility. For each expiry the measure averages the call and the put at the current price.
-    For 30 days that is:
+    Take a stock whose options react to news that is close by, so the short expiries carry the highest implied volatility.
+    For each expiry the measure averages the call and the put at the current price. For 30 days that is:
   draw: true
-  alt: >-
-    The implied volatility of calls and puts for each time to expiry, falling from 34% and 36% to about
-    20%.
+  alt: The implied volatility of calls and puts for each time to expiry, falling from 34% and 36% to about 20%.
   formula: 0
   chart: >-
-    Options on Tesla price in about twice the volatility of those on Apple: 61% against 29% for the nearest
-    expiry:
+    Options on Tesla price in about twice the volatility of those on Apple: 61% against 29% for the nearest expiry:
   numbers: "\\frac{[a:27\\%] + [o:29\\%]}{2} = 28\\%"
   color:
     "\\text{IV}_{\\text{call}}(S)": a
     "\\text{IV}_{\\text{put}}(S)": o
+  title: 'Implied volatility at 30 days: 28%, from calls at 27% and puts at 29%'
 volatility-skew:
   lead: >-
     Take a stock whose puts at a delta of 25 carry an implied volatility of 25% and whose calls at the
@@ -1277,8 +1192,8 @@ volatility-risk-premium:
     Realized Volatility: o
 skew-index:
   lead: >-
-    Take options on an index that price large falls as more likely than large rises, which gives the returns
-    a skewness of -0.5. Every tenth of negative skewness adds one point to the 100 of a symmetric curve:
+    Take options on an index that price large falls as more likely than large rises, which gives the returns a skewness
+    of -0.5. Every tenth of negative skewness adds one point to the 100 of a symmetric curve:
   draw: true
   alt: Two curves of returns, a symmetric one dashed and one with a longer tail of falls.
   formula: 9
@@ -1286,19 +1201,20 @@ skew-index:
   chart: 'The SKEW index for the S&P 500 stood at 107, a value that points to a heavier downside tail:'
   color:
     Skewness: a
+  title: 'A skew index of 105: falls weigh more than rises, skewness -0.5'
 variance-swap:
   lead: >-
-    Take a one-year swap on the variance of a stock with a strike of 20%, or 0.04 as a variance. Halfway,
-    the stock has moved with a variance of 0.050, and options expect 0.045 for the rest. The swap is worth
-    the difference with the strike, discounted for half a year:
+    Take a one-year swap on the variance of a stock with a strike of 20%, or 0.04 as a variance. Halfway, the stock
+    has moved with a variance of 0.050, and options expect 0.045 for the rest. The swap is worth the difference
+    with the strike, discounted for half a year:
   draw: true
   alt: >-
-    Half a year of realized variance and half a year of expected variance, 0.0475 together, against a
-    strike of 0.04.
+    Half a year of realized variance and half a year of expected variance, 0.0475 together, against a strike of
+    0.04.
   formula: 6
   numbers: >-
-    \exp\left(-[y:0.05] \cdot ([g:1] - [e:0.5])\right) \cdot \left(\frac{[e:0.5]}{[g:1]} \cdot [a:0.050]
-    + \frac{[g:1] - [e:0.5]}{[g:1]} \cdot [v:0.045] - [o:0.2]^{2}\right) = 0.0073
+    \exp\left(-[y:0.05] \cdot ([g:1] - [e:0.5])\right) \cdot \left(\frac{[e:0.5]}{[g:1]} \cdot [a:0.050] + \frac{[g:1]
+    - [e:0.5]}{[g:1]} \cdot [v:0.045] - [o:0.2]^{2}\right) = 0.0073
   color:
     r: "y"
     T: g
@@ -1306,18 +1222,17 @@ variance-swap:
     Realized Variance: a
     Fair Variance: v
     "\\texttt{strike}": o
+  title: "A variance swap half-way: 0.0475 against a strike of 0.04, worth 0.0073"
 delta-hedging-backtest:
   lead: >-
-    Take a call with a strike of 100 that was sold and hedged with shares for three months, bought with
-    borrowed money. The stock ends at 110. The hedge then holds one share against a loan of 99.2, and
-    the buyer of the call has to be paid 10:
+    Take a call with a strike of 100 that was sold and hedged with shares for three months, bought with borrowed
+    money. The stock ends at 110. The hedge then holds one share against a loan of 99.2, and the buyer of the call
+    has to be paid 10:
   draw: true
   alt: Shares worth 110 at expiry, against a loan of 99.2 and a payoff of 10, which leaves 0.8.
   formula: 2
-  chart: 'Apple''s option was sold at 33% implied volatility against 21% realized, and earned 3.0 per
-    option:'
-  numbers: "\\exp\\left(-[y:0.05] \\cdot [g:0.25]\\right) \\cdot ([o:-99.2] + [v:1] \\cdot [a:110] - [e:10])
-    = 0.79"
+  chart: 'Apple''s option was sold at 33% implied volatility against 21% realized, and earned 3.0 per option:'
+  numbers: "\\exp\\left(-[y:0.05] \\cdot [g:0.25]\\right) \\cdot ([o:-99.2] + [v:1] \\cdot [a:110] - [e:10]) = 0.79"
   color:
     "\\text{Cash}_{T}": o
     "\\Delta_{T}": v
@@ -1325,11 +1240,11 @@ delta-hedging-backtest:
     "\\text{Payoff}(S_{T})": e
     T: g
     r: "y"
+  title: Shares and a loan pay the 10 payoff, leaving 0.79 in today's money
 delta-hedging-simulation:
   lead: >-
-    Take a call with a strike of 100 and a year to expiry that is sold and hedged with shares once a week.
-    Between two adjustments the hedge is a little off, so the results spread around zero, with a standard
-    deviation of about:
+    Take a call with a strike of 100 and a year to expiry that is sold and hedged with shares once a week. Between
+    two adjustments the hedge is a little off, so the results spread around zero, with a standard deviation of about:
   draw: true
   alt: Columns of hedging results around zero, most of them within 0.92 on either side.
   formula: 2
@@ -1339,20 +1254,20 @@ delta-hedging-simulation:
     Vega: a
     "\\sigma": v
     N: o
+  title: 'Simulated hedging results: a standard deviation of 0.92 around zero'
 lookback-options:
   lead: >-
-    Take a call on the highest price a stock reaches in a year, with the stock and the strike at 100 and
-    a volatility of 20%. In the picture it pays 17, although the stock ends at 105. The first part is
-    zero, the next two are an ordinary call, and the last one is the extra for looking back:
+    Take a call on the highest price a stock reaches in a year, with the stock and the strike at 100 and a volatility
+    of 20%. In the picture it pays 17, although the stock ends at 105. The first part is zero, the next two are
+    an ordinary call, and the last one is the extra for looking back:
   draw: true
   alt: A stock price over a year with its highest value so far, which ends at 117.
   formula: 3
-  chart: 'Nvidia''s lookback call for the January 2026 expiry fell from 43.8 at a strike of 165 to 6.8
-    at 210:'
+  chart: 'Nvidia''s lookback call for the January 2026 expiry fell from 43.8 at a strike of 165 to 6.8 at 210:'
   numbers: >-
-    0 + [a:100] \cdot \exp\left(([m:0.05] - [y:0.05]) \cdot [g:1]\right) \cdot [e:0.6368] - [o:100] \cdot
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [e:0.5596] + [a:100] \cdot \exp\left(-[y:0.05] \cdot
-    [g:1]\right) \cdot [v:0.0916] = 19.17
+    0 + [a:100] \cdot \exp\left(([m:0.05] - [y:0.05]) \cdot [g:1]\right) \cdot [e:0.6368] - [o:100] \cdot \exp\left(-[y:0.05]
+    \cdot [g:1]\right) \cdot [e:0.5596] + [a:100] \cdot \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot [v:0.0916]
+    = 19.17
   color:
     S: a
     K: o
@@ -1363,34 +1278,32 @@ lookback-options:
     N(x): e
     N\left(x - \sigma \cdot \sqrt{T}\right): e
     "\\text{Correction}(1)": v
+  title: 'Lookback call worth 19.17: it pays on the highest price reached'
 heston-model-calibration:
   lead: >-
-    Take a stock whose variance is drawn back to a level of 0.04 at a speed of 2, while its own swings
-    have a volatility of 0.2. The Feller ratio sets the pull against the swings. Above 1 the variance
-    never reaches zero:
+    Take a stock whose variance is drawn back to a level of 0.04 at a speed of 2, while its own swings have a volatility
+    of 0.2. The Feller ratio sets the pull against the swings. Above 1 the variance never reaches zero:
   draw: true
-  alt: >-
-    A variance that starts at 0.09 and is drawn back to its long-run level of 0.04, with swings around
-    it.
+  alt: A variance that starts at 0.09 and is drawn back to its long-run level of 0.04, with swings around it.
   formula: 3
   numbers: "\\frac{2 \\cdot [a:2] \\cdot [o:0.04]}{[v:0.2]^{2}} = 4"
   color:
     "\\kappa": a
     "\\theta": o
     "\\sigma": v
+  title: Variance drawn back to 0.04 at speed 2, a Feller ratio of 4
 model-free-implied-volatility:
   lead: >-
-    Take all options of a share that run for three months. Together they show how far the market expects
-    the price to move, without a model such as Black-Scholes. The puts below 100 cost more than the calls
-    above it, which adds to the outcome. The square root of 0.044 is a volatility of 21%:
+    Take all options of a share that run for three months. Together they show how far the market expects the price
+    to move, without a model such as Black-Scholes. The puts below 100 cost more than the calls above it, which
+    adds to the outcome. The square root of 0.044 is a volatility of 21%:
   draw: true
   alt: Bars for the prices of nine options, highest at the strike of 100.
   formula: 0
   chart: 'The model-free implied volatility of the S&P 500 was 18.1%:'
   numbers: >-
-    \frac{2}{[a:0.25]} \cdot \left(\frac{[o:5]}{[v:80]^{2}} \cdot \exp\left([e:0.04] \cdot [a:0.25]\right)
-    \cdot [g:0.22] + \ldots\right) - \frac{1}{[a:0.25]} \cdot \left(\frac{[y:100]}{[v:100]} - 1\right)^{2}
-    = 0.044
+    \frac{2}{[a:0.25]} \cdot \left(\frac{[o:5]}{[v:80]^{2}} \cdot \exp\left([e:0.04] \cdot [a:0.25]\right) \cdot
+    [g:0.22] + \ldots\right) - \frac{1}{[a:0.25]} \cdot \left(\frac{[y:100]}{[v:100]} - 1\right)^{2} = 0.044
   color:
     "\\Delta K_{i}": o
     Q(K_{i}): g
@@ -1399,54 +1312,52 @@ model-free-implied-volatility:
     T: a
     R: e
     F: "y"
+  title: Option prices at nine strikes imply a volatility of 21%
 risk-neutral-moments:
   lead: >-
-    Take a share whose cheap puts cost more than its calls. Buyers fear a large fall more than they hope
-    for a large rise, so the curve has a long tail on the left. V adds up the option prices for the size
-    of the moves, and W for their direction. Below zero the falls weigh more:
+    Take a share whose cheap puts cost more than its calls. Buyers fear a large fall more than they hope for a large
+    rise, so the curve has a long tail on the left. V adds up the option prices for the size of the moves, and W
+    for their direction. Below zero the falls weigh more:
   draw: true
   alt: A lopsided curve with a long left tail next to a dashed normal curve.
   formula: 4
-  chart: >-
-    The volatility implied by S&P 500 options rose from 21% to 24% over three expiries, with skewness
-    below -2:
+  chart: 'The volatility implied by S&P 500 options rose from 21% to 24% over three expiries, with skewness below
+    -2:'
   numbers: >-
-    \frac{\exp\left([a:0.04] \cdot [o:0.25]\right) \cdot [v:(-0.00144)] - 3 \cdot [y:(-0.0055)] \cdot
-    \exp\left([a:0.04] \cdot [o:0.25]\right) \cdot [g:0.0113] + 2 \cdot [y:(-0.0055)]^{3}}{\left(\exp\left([a:0.04]
-    \cdot [o:0.25]\right) \cdot [g:0.0113] - [y:(-0.0055)]^{2}\right)^{3/2}} = -1.04
+    \frac{\exp\left([a:0.04] \cdot [o:0.25]\right) \cdot [v:(-0.00144)] - 3 \cdot [y:(-0.0055)] \cdot \exp\left([a:0.04]
+    \cdot [o:0.25]\right) \cdot [g:0.0113] + 2 \cdot [y:(-0.0055)]^{3}}{\left(\exp\left([a:0.04] \cdot [o:0.25]\right)
+    \cdot [g:0.0113] - [y:(-0.0055)]^{2}\right)^{3/2}} = -1.04
   color:
     "\\mu": "y"
     r: a
     T: o
     W: v
     V: g
+  title: 'Option prices show larger falls than rises: skewness of -1.04'
 local-volatility-surface:
   lead: >-
-    Take options that run for one year and for two years. The variance that the market expects goes up
-    by 0.05 in the second year. The slope and the bend of the curve correct that for this one price of
-    the share, which gives 0.8. The square root of the outcome is a volatility of 25%:
+    Take options that run for one year and for two years. The variance that the market expects goes up by 0.05 in
+    the second year. The slope and the bend of the curve correct that for this one price of the share, which gives
+    0.8. The square root of the outcome is a volatility of 25%:
   draw: true
   alt: Two curves for the total variance of one and two years, with a gap of 0.05 between them.
   formula: 1
-  chart: >-
-    JPMorgan's local volatility for one December 2026 expiry was 91% at a strike of 237.56 and 22% at
-    316.74:
+  chart: 'JPMorgan''s local volatility for one December 2026 expiry was 91% at a strike of 237.56 and 22% at 316.74:'
   numbers: "\\frac{[a:0.05]}{[o:0.8]} = 0.0625"
   color:
     w_{T}(k, T): a
     g(k): o
+  title: 'Local volatility of 25%: a variance gap of 0.05 divided by a shape of 0.8'
 heston-nandi-garch-model:
   lead: >-
-    Take a share with a variance of 1 today that falls by two standard deviations. Tomorrow its variance
-    is 1.01, and after an equally large rise it would be 0.81. Share prices do become more restless after
-    a fall. Options with a low strike cost more because of it:
+    Take a share with a variance of 1 today that falls by two standard deviations. Tomorrow its variance is 1.01,
+    and after an equally large rise it would be 0.81. Share prices do become more restless after a fall. Options
+    with a low strike cost more because of it:
   draw: true
   alt: 'A curve with its lowest point right of zero: a fall raises the variance more than a rise.'
-  chart: 'The Heston-Nandi put rose from 0.33 at a strike of 230 to 47.10 at 320, for the January 2026
-    expiry:'
-  numbers: >-
-    [a:0.1] + [o:0.6] \cdot [v:1] + [g:0.05] \cdot \left([y:-2] - [e:0.5] \cdot \sqrt{[v:1]}\right)^{2}
-    = 1.01
+  chart: 'The Heston-Nandi put rose from 0.33 at a strike of 230 to 47.10 at 320, for the January 2026 expiry:'
+  numbers: "[a:0.1] + [o:0.6] \\cdot [v:1] + [g:0.05] \\cdot \\left([y:-2] - [e:0.5] \\cdot \\sqrt{[v:1]}\\right)^{2}
+    = 1.01"
   color:
     "\\omega": a
     "\\beta": o
@@ -1455,22 +1366,21 @@ heston-nandi-garch-model:
     z_{t}: "y"
     "\\gamma": e
   formula: 1
+  title: Tomorrow's variance after a fall of 2 is 1.01, a rise gives 0.81
 partial-derivative:
   lead: >-
-    Take calls on a stock at 100 that expire in one year, one for each strike. The second derivative measures
-    how sharply the curve of their prices bends at a strike. At 100 it is:
+    Take calls on a stock at 100 that expire in one year, one for each strike. The second derivative measures how
+    sharply the curve of their prices bends at a strike. At 100 it is:
   draw: true
-  alt: Call prices for strikes from 80 to 120, a curve that lies below a straight line between 90 and
-    110.
+  alt: Call prices for strikes from 80 to 120, a curve that lies below a straight line between 90 and 110.
   formula: 0
   chart: >-
-    Bank of America's partial derivative for the earliest expiry peaked at 0.20 at a strike of 55, and
-    was zero at 44:
+    Bank of America's partial derivative for the earliest expiry peaked at 0.20 at a strike of 55, and was zero
+    at 44:
   numbers: >-
-    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot \frac{1}{[o:100]} \cdot \frac{1}{\sqrt{2 \cdot \pi \cdot
-    [v:0.2]^{2} \cdot [g:1]}} \cdot \exp\left(-\frac{\left(\ln\left(\frac{[o:100]}{[a:100]}\right) - ([y:0.05]
-    - [m:0] - 0.5 \cdot [v:0.2]^{2}) \cdot [g:1]\right)^{2}}{2 \cdot [v:0.2]^{2} \cdot [g:1]}\right) =
-    0.0188
+    \exp\left(-[y:0.05] \cdot [g:1]\right) \cdot \frac{1}{[o:100]} \cdot \frac{1}{\sqrt{2 \cdot \pi \cdot [v:0.2]^{2}
+    \cdot [g:1]}} \cdot \exp\left(-\frac{\left(\ln\left(\frac{[o:100]}{[a:100]}\right) - ([y:0.05] - [m:0] - 0.5
+    \cdot [v:0.2]^{2}) \cdot [g:1]\right)^{2}}{2 \cdot [v:0.2]^{2} \cdot [g:1]}\right) = 0.0188
   color:
     S: a
     K: o
@@ -1478,17 +1388,18 @@ partial-derivative:
     t: g
     r: "y"
     q: m
+  title: 'How much the call price curve bends at a strike of 100: 0.0188'
 arbitrage:
   lead: >-
-    Take a stock at 100, options with a strike of 100 and one year to expiry, and a rate of 5%. In the
-    market the call costs 12 and the put 5, a difference of 7. Selling the call, buying the put and buying
-    the stock with borrowed money earns the gap of 2.12 without risk, as the difference should be:
+    Take a stock at 100, options with a strike of 100 and one year to expiry, and a rate of 5%. In the market the
+    call costs 12 and the put 5, a difference of 7. Selling the call, buying the put and buying the stock with borrowed
+    money earns the gap of 2.12 without risk, as the difference should be:
   draw: true
   alt: A market price of 7 for the call less the put, next to 4.88 for the stock less the strike.
   numbers: "[a:100] \\cdot e^{-[m:0] \\cdot [g:1]} - [o:100] \\cdot e^{-[y:0.05] \\cdot [g:1]} = 4.88"
   chart: >-
-    Because Swiss interest rates are lower than American ones, a dollar buys fewer Swiss francs the later
-    the delivery: 0.84 at the spot rate and 0.58 for delivery in ten years:
+    Because Swiss interest rates are lower than American ones, a dollar buys fewer Swiss francs the later the delivery:
+    0.84 at the spot rate and 0.58 for delivery in ten years:
   color:
     S: a
     K: o
@@ -1498,6 +1409,7 @@ arbitrage:
     C: v
     P: e
   formula: 0
+  title: 'Call less put costs 7, but the same payoff is worth 4.88: a gain of 2.12'
 risk-neutral-pricing:
   lead: >-
     Take a stock at 100 that ends the year at 120 or at 90, a rate of 5% and a call with a strike of 100.
