@@ -50,7 +50,7 @@ readings:
   economics/labour-share: 'The labour share moves with the profit'
   economics/national-activity-index: 'Since the monthly index is volatile,'
   economics/net-liquidity: 'The Treasury''s cash and the money funds'''
-  economics/real-personal-income: 'Monthly figures move with one-off payments'
+  economics/real-personal-income: 'It deliberately leaves out government transfer'
   economics/regulatory-scenario-set: 'The scenario set holds decimal rates and'
   economics/safe-drinking-water: 'The estimates come from the Joint Monitoring'
   economics/sahm-rule: 'The unemployment rate is the monthly'
@@ -273,7 +273,6 @@ data:
     - 'The Global Macro Database (GMDB)'
   economics/economic-calendar:
     - 'The calendar comes from'
-    - 'Each release is dated'
   economics/household-debt-to-income-ratio:
     - 'The OECD publishes it'
   economics/sovereign-debt-crisis:
@@ -281,7 +280,7 @@ data:
   etf/country-weightings:
     - 'The weightings are those'
   fixedincome/u-s-treasury-par-yield-curve:
-    - 'The Treasury derives the curve'
+    - 'The U.S. Department of the Treasury'
 
 # Paragraphs that stay above the example
 keep:
@@ -290,7 +289,7 @@ keep:
   economics/house-prices:
     - 'Two of the OECD''s analytical'
   economics/nonfarm-payrolls:
-    - 'The series counts jobs, not'
+    - 'The Bureau of Labor Statistics estimates'
   economics/real-effective-exchange-rate:
     - 'Unlike a simple bilateral exchange'
   economics/recession-indicator:
@@ -298,6 +297,6 @@ keep:
   economics/reserves-import-cover:
     - 'Import cover measures reserve adequacy'
   economics/trade-balance:
-    - 'As a level in national'
+    - 'The trade balance is yearly and'
   fixedincome/smith-wilson-curve:
     - 'The convergence speed α, EIOPA''s'

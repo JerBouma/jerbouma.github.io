@@ -289,8 +289,7 @@ piotroski-score:
     Leverage and Liquidity: o
     Operating Efficiency: v
   numbers: "[a:3] + [o:3] + [v:1] = 7"
-  formula: 8
-  own: "\\text{Piotroski Score} = \\text{Profitability} + \\text{Leverage and Liquidity} + \\text{Operating Efficiency}"
+  formula: 0
 beneish-m-score:
   lead: >-
     Take a company whose indices are all 1 and whose total accruals are 2% of its assets. Its M-score is the constant

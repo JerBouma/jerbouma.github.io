@@ -192,4 +192,13 @@ module DocsIllustrations
   DRAWINGS["options/touch-options"] = lambda do |d|
     d.given(d.plot(["Price of the stock", "Price of the stock"], [0, 40], [93, 115], [[:level, 110, :o, nil], [:line, ->(x) { 100 + 12 * Math.sin(Math::PI * x / 35.0) }, :a], [:dot, 11, 110, :o, nil]], :ticks => [[0, "Start"], [20, "Middle"], [40, "Expiry"]]), ["Price of the stock", :a, :line], ["Barrier: 110", :o, :dash], ["First touch: the option pays out", :o, :dot])
   end
+
+  DRAWINGS["options/autocallable-note"] = lambda do |d|
+    early = [[0, 100], [0.25, 93], [0.5, 97], [0.75, 86], [1, 91], [1.25, 84], [1.5, 96], [1.75, 99], [2, 106]]
+    loss = [[0, 100], [0.25, 104], [0.5, 92], [0.75, 95], [1, 82], [1.25, 85], [1.5, 74], [1.75, 79], [2, 72], [2.25, 63], [2.5, 67], [2.75, 55], [3, 50]]
+    levels = [[100, "Repaid early above 100", 3.1, :end], [70, "Coupon above 70", 0.02, :start], [60, "Loss below 60 at the end", 0.02, :start]].flat_map { |v, l, x, at| [[:level, v, :m, nil], [:text, x, v - 6.5, [l, l], :m, at]] }
+    items = levels + [[:line, early, :g], [:line, loss, :e], [:dot, 2, 106, :g, ["Year 2: 100 repaid", "Repaid: 100"], :up], [:dot, 3, 50, :e, ["Year 3: 50 repaid", "Repaid: 50"], :left]]
+    d.given(d.plot(["Price of the stock, 100 at the start", "Price of the stock, 100 at the start"], [0, 3.12], [42, 122], items, :ticks => [[0, "Start"], [1, "Year 1"], [2, "Year 2"], [3, "Year 3"]]),
+            [["Issue price: 100", "Issue price: 100"], :a], [["Value today of what is repaid, on average: 90", "Repaid, on average: 90"], :o], [["Years of coupons, on average: 1.25", "Years of coupons: 1.25"], :v])
+  end
 end

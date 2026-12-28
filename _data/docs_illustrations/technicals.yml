@@ -441,14 +441,11 @@ volume-profile:
   chart: >-
     Most of the volume sits in one price range, where up closes had 1.54 billion and down closes 1.26 billion, more
     than in any other range:
-  numbers: "[a:10] + [a:15] + [a:9] = 34"
+  numbers: "[a:10] \\cdot [o:1] + [a:15] \\cdot [o:1] + [a:9] \\cdot [o:1] = 34"
   color:
     "\\text{Volume}_{t}": a
-    "\\text{Bin Edge}_{k-1}": o
-    "\\text{Bin Edge}_{k}": v
-  formula: 0
-  own: >-
-    \text{Total Volume}_{k} = \sum_{\text{Bin Edge}_{k-1} < \text{Close}_{t} \leq \text{Bin Edge}_{k}} \text{Volume}_{t}
+    "I_{t,k}": o
+  formula: 2
   title: "Most shares, 34 million, traded between 104 and 106"
 money-flow-index:
   lead: >-
@@ -2026,8 +2023,6 @@ williams-fractals:
     "\\text{High}_{t-\\text{Right Bars}}": a
     Other High: o
 td-sequential:
-  cut:
-    - "DeMark reads a completed buy countdown as a low and a completed sell countdown as a high."
   chart: >-
     Apple's buy setup reached 9 only once, in January 2025, and its sell setup reached 9 in February 2025
     and again in later months, the last in December 2025:

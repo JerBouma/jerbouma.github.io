@@ -198,4 +198,21 @@ module DocsIllustrations
   DRAWINGS["fixedincome/bank-of-england-yield-curve"] = lambda do |d|
     d.given(d.plot(["Value today of 1 pound, by the year in which it is paid", "Value today of 1 pound"],[-0.3, 30.6],[0.0, 1.12],[[:line,[[0,1],[0.5,0.98],[1,0.961],[1.5,0.942],[2,0.923],[2.5,0.905],[3,0.887],[3.5,0.869],[4,0.852],[4.5,0.835],[5,0.819],[5.5,0.803],[6,0.787],[6.5,0.771],[7,0.756],[7.5,0.741],[8,0.726],[8.5,0.712],[9,0.698],[9.5,0.684],[10,0.67],[10.5,0.657],[11,0.644],[11.5,0.631],[12,0.619],[12.5,0.607],[13,0.595],[13.5,0.583],[14,0.571],[14.5,0.56],[15,0.549],[15.5,0.538],[16,0.527],[16.5,0.517],[17,0.507],[17.5,0.497],[18,0.487],[18.5,0.477],[19,0.468],[19.5,0.458],[20,0.449],[20.5,0.44],[21,0.432],[21.5,0.423],[22,0.415],[22.5,0.407],[23,0.399],[23.5,0.391],[24,0.383],[24.5,0.375],[25,0.368],[25.5,0.361],[26,0.353],[26.5,0.346],[27,0.34],[27.5,0.333],[28,0.326],[28.5,0.32],[29,0.313],[29.5,0.307],[30,0.301]],:m],[:dot,10,0.67032,:m,["In 10 years: 0.67", "0.67"],:upright],[:dot,25,0.367879,:n,["In 25 years: 0.37", "0.37"],:up]],:ticks=>[[0,["Today", "Today"]],[10,["10 years", "10"]],[25,["25 years", "25"]]]), [["Rate for 10 years: 0.04", "Rate: 0.04"],:a], [["Years: 10", "Years: 10"],:o])
   end
+
+  DRAWINGS["fixedincome/constant-maturity-swap-cms"] = lambda do |d|
+    swap = [4.0, 4.1, 4.2, 4.3, 4.4].each_with_index.map { |v, i| [i + 1, v] }
+    cms = [4.0, 4.15, 4.3, 4.45, 4.6].each_with_index.map { |v, i| [i + 1, v] }
+    items = [[:fill, cms + swap.reverse, :v], [:line, swap, :o], [:line, cms, :a], [:dots, swap, :o], [:dots, cms, :a],
+             [:text, 3.3, 4.53, ["Paid by the swap (CMS rate)", "CMS rate"], :a, :end], [:text, 5, 4.14, ["Forward 10-year swap rate", "Forward swap rate"], :o, :end]]
+    d.given(d.plot(["Ten-year swap rate for each payment", "Ten-year swap rate"], [0.7, 5.3], [3.9, 4.7], items, :ticks => (1..5).map { |i| [i, i.to_s] }, :xname => ["Year of the payment", "Year of the payment"]),
+            [["Average CMS rate: 4.29%", "Average CMS rate: 4.29%"], :a, :line], [["Average unadjusted rate: 4.19%", "Average unadjusted rate: 4.19%"], :o, :line], [["Average convexity adjustment: 0.10%", "Convexity adjustment: 0.10%"], :v, :bar])
+  end
+
+  DRAWINGS["fixedincome/traded-swap-rates"] = lambda do |d|
+    trades = { 1 => [4.74, 4.78, 4.80, 4.83, 4.85], 2 => [4.66, 4.68, 4.72, 4.74, 4.79], 3 => [4.55, 4.57, 4.60, 4.65, 4.67], 4 => [4.60, 4.62, 4.65, 4.70, 4.72], 5 => [4.74, 4.76, 4.79, 4.81, 4.86] }
+    middle = trades.map { |x, v| [x, v[2]] }
+    items = [[:line, middle, :a], [:dots, trades.flat_map { |x, v| (v - [v[2]]).map { |y| [x, y] } }, :o], *middle.map { |x, y| [:dot, x, y, :a] }, [:text, 4.16, 4.61, ["Middle of five: 4.65%", "4.65%"], :a, :start]]
+    d.given(d.plot(["Fixed rate (%)", "Fixed rate (%)"], [0.6, 5.4], [4.5, 4.9], items, :ticks => { 1 => "1 year", 2 => "2", 3 => "5", 4 => "10", 5 => "30" }.to_a, :xname => ["Length of the swap in years", "Length of the swap in years"]),
+            [["One swap traded that day", "One swap traded that day"], :o, :dot], [["Middle rate of each length", "Middle rate of each length"], :a, :line])
+  end
 end

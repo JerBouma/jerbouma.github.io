@@ -1208,6 +1208,8 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_chooser_option
       - title: "Forward-Start Options"
         url: /projects/financetoolkit/docs/options#get_forward_start_option
+      - title: "Autocallable Note"
+        url: /projects/financetoolkit/docs/options#get_autocallable_note
   - title: Collect All Greeks
     url: /projects/financetoolkit/docs/options#collect_all_greeks
   - title: First-Order Greeks 
