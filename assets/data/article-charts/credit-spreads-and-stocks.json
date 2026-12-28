@@ -332,6 +332,7 @@
    "title": "Correlation of credit spread changes with share returns",
    "note": [
     "Each point is the correlation of the monthly change in the credit spread with the monthly share return over the five years to that month. A value of -1 would mean the spread always widened in proportion when shares fell; zero means no link.",
+    "A sharp fall is a month in which the S&P 500 fell more than 5%. The spread rose in 31 of the 39 such months from 1997 to 2025, and in 10 of the 22 from 1973 to 1996.",
     "Without the months of September 2008 to March 2009 and March 2020, the correlation from 1997 to 2025 is -0.61, against -0.57 with them.",
     "The German spread is the Bundesbank's yield of corporate bonds outstanding minus the yield of Bunds, a monthly average, so the DAX is taken as a monthly average too."
    ],
