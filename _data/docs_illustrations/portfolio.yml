@@ -186,14 +186,16 @@ turnover:
   title: 'Trades of 21 on an average value of 105: a turnover of 20%'
 diversification:
   lead: >-
-    Take two shares that both have a volatility of 20% and move independently, with half the money in each. A bad
-    year of one often meets a good year of the other. The variance of the two together is 0.02, a volatility of
-    14.1%:
+    Take shares that each have a volatility of 20% and a correlation of 0.3 with one another. With half the money
+    in each of two shares, the variance is 0.026, a volatility of 16%. Every share that is added lowers it by
+    less, and what remains is the 11% that all shares have in common:
   draw: true
-  alt: Two waves of the same size that rise and fall at different moments, with a smaller wave for half of each.
+  alt: >-
+    The volatility of a portfolio falls from 20% with one share to 16% with two, and levels off near 11% as
+    shares are added.
   numbers: >-
     [v:0.5]^{2} \cdot [a:0.2]^{2} + [v:0.5]^{2} \cdot [a:0.2]^{2} + 2 \cdot [v:0.5] \cdot [v:0.5] \cdot [a:0.2]
-    \cdot [a:0.2] \cdot [g:0] = 0.02
+    \cdot [a:0.2] \cdot [g:0.3] = 0.026
   color:
     w_{i}: v
     w_{j}: v
@@ -201,7 +203,7 @@ diversification:
     "\\sigma_{j}": a
     "\\rho_{\\text{ij}}": g
   formula: 0
-  title: Two shares that swing 20% swing only 14% together
+  title: More shares lower the risk, down to the 11% that all shares have in common
   chart: 'Four stocks at weights of 40%, 30%, 20% and 10% count as 3.3 stocks by weight, but as little more than one independent bet:'
 read-portfolio-dataset:
   chart: 'The transactions of the example portfolio as they are read from the file:'

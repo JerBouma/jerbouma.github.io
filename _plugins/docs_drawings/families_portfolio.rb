@@ -4,9 +4,16 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
+  # the volatility of 1 to 20 equal holdings of 20% each with a correlation of 0.3, levelling off at 20% x sqrt(0.3)
   DRAWINGS["portfolio/diversification"] = lambda do |d|
-    each = d.panel(0) { d.t(0, 14, ["Two shares that move independently: a volatility of 20% each", "Each share: 20%"], "a-t"); d.plot("Each", [0, 12.6], [-24, 24], [[:line, ->(x) { 20 * Math.sin(x) }, :a], [:line, ->(x) { 20 * Math.sin(x - 1.571) }, :a, true]], high: d.s(90, 82), zero: true) }
-    both = d.panel(each + 14) { d.t(0, 14, ["Half of the money in each: a volatility of 14%", "Half in each: 14%"], "o-t"); d.plot("Both", [0, 12.6], [-24, 24], [[:line, ->(x) { 10 * Math.sin(x) + 10 * Math.sin(x - 1.571) }, :o]], high: d.s(90, 82), zero: true, xname: "Time") }
-    d.given(both, ["First share", :a, :line], ["Second share", :a, :dash], ["Weights of 50% and 50%", :v], ["Correlation of 0", :g])
+    risk = ->(n) { 20 * Math.sqrt(1.0 / n + (1 - 1.0 / n) * 0.3) }
+    floor = 20 * Math.sqrt(0.3)
+    curve = (0..76).map { |i| n = 1 + i / 4.0; [n, risk.(n)] }
+    y = d.plot(["Volatility of the portfolio", "Volatility"], [0.4, 20.4], [0, 23.5],
+               [[:fill, [[1, 0], [20, 0], [20, floor], [1, floor]], :b], [:fill, curve + [[20, floor], [1, floor]], :o], [:line, curve, :t], [:line, [[1, floor], [20, floor]], :m, true],
+                [:dot, 1, 20, :a, ["One share: 20%", "One share: 20%"], :right], [:dot, 2, risk.(2), :v, ["Two shares, half in each: 16%", "Two, half each: 16%"], :right],
+                [:text, 10.5, 4.7, ["Market risk, which stays: 11%", "Market risk, stays: 11%"], :t]],
+               :ticks => [1, 5, 10, 15, 20].map { |v| [v, v.to_s] }, :xname => ["Number of shares", "Number of shares"])
+    d.given(y, ["Company risk, which spreading lowers", :o, :bar], ["Correlation between the shares: 0.3", :g])
   end
 end

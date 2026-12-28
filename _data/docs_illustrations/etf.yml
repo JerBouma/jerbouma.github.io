@@ -89,7 +89,8 @@ overlap:
     Take two funds that both have 30% of their money in the same shares, with the same weights. The other
     70% is in shares the other fund does not hold. The overlap is the part they have in common, 30%:
   draw: true
-  alt: Two funds that share 30% of their weight, with 70% in holdings of their own.
+  alt: Two overlapping circles, one for each fund, that share 30% of their area.
+  title: Two funds with 30% of their money in the same shares
   chart: >-
     The S&P 500 fund and the total US market fund share 88.94% of their weight, against 8.45% for the
     S&P 500 fund and the Schwab dividend fund:
