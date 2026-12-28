@@ -47,7 +47,7 @@ This is the project from the earlier chapters, built into one package with a ver
 
 {% include tip.html t="cicd" label="CI/CD" %} stands for continuous integration and continuous delivery. The first checks every change automatically, and the second moves the checked version to production. A change that fails a check goes no further:
 
-{% include mf-rows.html numbered="true" items="Code quality~The layout, the style rules and whether each function gets what it expects|Tests~The formulas, the whole flow and the output compared with the previous version|Security~No keys in the code, no known weaknesses in the packages, the code or the container|Build~One package, often inside a container, with a version that is never reused" %}
+{% include mf-rows.html numbered="true" items="Code quality~The layout, the style rules and whether each function gets what it expects|Tests~Unit, integration, end-to-end and performance tests, and the output compared with the previous version|Security~No keys in the code, no known weaknesses in the packages, the code or the container|Build~One package, often inside a container, with a version that is never reused" %}
 
 That one build then moves through the environments. It is not built again, so what you tested is what runs:
 

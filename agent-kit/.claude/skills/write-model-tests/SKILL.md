@@ -27,4 +27,13 @@ description: Write or update Pytest tests for financial model functions, with re
 5. **When a test fails after a change,** do not rewrite the recording. Report the expected and
    actual values, explain why the result changed, and only rewrite
    (`--rewrite-expected`) after the change has been confirmed to be correct.
-6. Run the affected test file, then the full suite.
+6. **Pick the kind of test that fits the change:**
+   - Unit: one function in a `_model.py` or `_view.py` file. Every function has one.
+   - Integration: a controller with the saved data in `tests/datasets/`. Update it when the way
+     the parts connect changes.
+   - End-to-end: `tests/end_to_end/` runs `run.py` and reads the file it writes. Update it when
+     the output of a run changes.
+   - Performance: `tests/performance/` runs a calculation on as much data as the real model gets,
+     with a generous time limit. When it fails, look for a loop over rows. Never raise the limit
+     to make it pass.
+7. Run the affected test file, then the full suite.

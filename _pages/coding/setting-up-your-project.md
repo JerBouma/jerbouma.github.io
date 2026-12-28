@@ -19,7 +19,7 @@ redirect_from:
 
 It is made of four parts:
 
-{% include mf-cards.html cols="2" items="diagram-project~The model~One folder per topic, each with a controller, a model and a view, and sub-folders when a topic grows.|vial~The tests~The same folders again, so every part of the model has its test in the matching place.|robot~The agent's instructions~What it reads before writing: an instruction file, rules, skills, hooks and the MCP connection.|shield-halved~The checks~What runs without you: the tests and checks on every change, and the model on a schedule." %}
+{% include mf-cards.html cols="2" items="diagram-project~The model~One folder per topic, each with a controller, a model and a view, and sub-folders when a topic grows.|vial~The tests~The same folders again, so every part of the model has its test in the matching place. A run of the whole model and its speed are tested as well.|robot~The agent's instructions~What it reads before writing: an instruction file, rules, skills, hooks and the MCP connection.|shield-halved~The checks~What runs without you: the tests and checks on every change, and the model on a schedule." %}
 
 Unzip it, run `git init`, `uv sync` and `uv run pytest`, and fill in the name of your model in `AGENTS.md`. The rest of this chapter goes through the parts.
 
@@ -110,10 +110,14 @@ description: Write or update tests for model functions. Use when adding tests,
 4. Record the full result with the `recorder` fixture.
 5. When a recorded test fails, report the old and new value and why.
    Never rewrite a recording to make a test pass.
-6. Run the changed test file, then the whole suite.
+6. When the way the parts connect changes, update the integration test, and
+   the end-to-end test in `tests/end_to_end/` when the output of a run changes.
+7. When a function has to handle much more data, add a limit in
+   `tests/performance/`. Never raise a limit to make a test pass.
+8. Run the changed test file, then the whole suite.
 ```
 
-Each step names a place and a check, so the agent cannot stop after writing the function. The last step matters most, because an agent told to make tests pass will edit the tests if that is the quickest way. Good candidates are the tasks you explain more than once. To write one, do the task with the agent, correct it until it is right and ask the agent to write down what it did.
+Each step names a place and a check, so the agent cannot stop after writing the function. The step about a failing test matters most, because an agent told to make tests pass will edit the tests if that is the quickest way. Good candidates are the tasks you explain more than once. To write one, do the task with the agent, correct it until it is right and ask the agent to write down what it did.
 
 ## Hooks
 

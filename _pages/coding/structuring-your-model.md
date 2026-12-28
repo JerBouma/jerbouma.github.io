@@ -2,7 +2,7 @@
 title: Structure your Model
 seo_title: "Structure a Python Financial Model with MVC"
 excerpt: "How to structure a financial model in Python so an AI agent can work in it: the model-view-controller pattern, how the layers link, which code and test conventions to give your agent and how to review what it writes."
-description: "Structure a financial model in Python for AI agents with model, view and controller layers, tests on top and a review checklist for AI-written code."
+description: "Structure a financial model in Python for AI agents with model, view and controller layers, unit to end-to-end tests and a review checklist for AI-written code."
 permalink: /modelling/structure-your-model
 redirect_from:
   - /modelling/build-your-model
@@ -28,11 +28,13 @@ Every run records the code version, the input, the valuation date and a run id, 
 
 ## Testing and Review
 
-A test is a question about your model with the answer written down, which the computer asks again after every change. You write it once, and I use [pytest](https://docs.pytest.org){: target="_blank"} to run them. An agent can change many files in a minute and you will not reread them all, but the tests run in seconds and tell you which number moved. Each kind protects you from something else:
+A test is a question about your model with the answer written down, which the computer asks again after every change. You write it once, and I use [pytest](https://docs.pytest.org){: target="_blank"} to run them. An agent can change many files in a minute and you will not reread them all, but the tests run in seconds and tell you which number moved. There are four kinds, from one formula to the whole model:
 
-{% include mf-cards.html cols="2" tone="you" items="calculator~A wrong formula~A few figures small enough to work out by hand, such as an income of 12 on an average equity of 100, have to give 12%.|clock-rotate-left~A silent change~Results are saved and every later run is compared with them, so a change you did not ask for shows up.|route~A broken chain~Each part can be right while the whole is wrong, so one test runs from saved statements to the finished table.|satellite-dish~A source that changed~A scheduled check asks whether the data provider still answers, apart from the other tests." %}
+{% include mf-cards.html cols="2" tone="you" items="calculator~Unit test~This checks one function with figures you can work out by hand. An income of 12 on an average equity of 100 has to give a return of 12%.~On every change|link~Integration test~This checks that the parts work together. The controller reads a small set of saved statements, and each figure has to end up in the right calculation.~On every change|route~End-to-end test~This runs the model the way you do, from the settings to the ranking that the fund receives, and checks that the file is there and complete.~Before a change is accepted|gauge-high~Performance test~This checks how long a run takes, not what the shares return. A score that is quick for three companies also has to finish on time for two thousand.~Before a change is accepted" %}
 
-The first matters most, because a saved result only shows that the model still does what it did before. Tests are also what lets you change things: an agent can rewrite a whole part and you know within a minute whether the answers held. When a result changes on purpose, read the difference and make sure you can explain it.
+Most of your tests are unit tests, because they are quick and point at the function that is wrong. The other three catch what a unit test cannot see: every formula can be right while the debt of one company is divided by the equity of another. A performance test needs a generous limit, since the same code takes longer on a busy computer. It is worth having with an agent, which may well go through the companies one by one: the answer is right, but on real data it takes far too long.
+
+Next to that, save the results of a run and compare every later run with them, so a change you did not ask for shows up. A saved result only shows that the model still does what it did before, so work out at least one value by hand. When a result changes on purpose, read the difference and make sure you can explain it. Whether the data provider still answers is a separate check on a schedule, because your tests should not fail when a website is down.
 
 A skill tells the agent how to write these tests, and [Setting up your Project](/modelling/setting-up-your-project#skills) shows it. When the agent runs the analysis itself you need an evaluation instead, covered in [Testing an Agent](/modelling/governance#testing-an-agent).
 

@@ -19,7 +19,9 @@ jobs:
         run: uv run ruff format --check
       - name: Types
         run: uv run mypy
-      - name: Tests
-        run: uv run pytest -n auto --timeout=60
+      - name: Unit, integration and end-to-end tests
+        run: uv run pytest -n auto --timeout=60 -m "not performance"
+      - name: Performance tests # one at a time, so they do not slow each other down
+        run: uv run pytest --timeout=60 -m performance
       - name: Known vulnerabilities in packages
         run: uv run pip-audit

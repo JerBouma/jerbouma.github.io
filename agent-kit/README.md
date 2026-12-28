@@ -32,7 +32,7 @@ of rules.
 | `.claude/rules/model-layer.md` | Claude Code, for `*_model.py` files only |
 | `.claude/settings.json`, `.claude/hooks/` | Claude Code hooks: block `pip install`, format and lint every edit |
 | `.mcp.json` | Connects the Finance Toolkit MCP server |
-| `model/`, `tests/` | One example topic with a controller, model, view and sub-folder, and the same tree in tests |
+| `model/`, `tests/` | One example topic with a controller, model, view and sub-folder, and the same tree in tests, plus an end-to-end and a performance test |
 | `run.py`, `.github/workflows/` | Runs the model on a schedule, and checks every pull request for secrets, lint, format, types, tests and vulnerable packages |
 
 ## Skills

@@ -16,6 +16,7 @@ noticing. Optimize for that over cleverness or brevity.
 
 - Install: `uv sync`
 - Run all tests: `uv run pytest`
+- Run the performance tests only: `uv run pytest -m performance`
 - Run one test file: `uv run pytest tests/<topic>/test_<topic>_model.py`
 - Lint and format: `uv run ruff check --fix && uv run ruff format`
 - Types: `uv run mypy`
@@ -43,6 +44,8 @@ The model follows a Model-View-Controller structure. Put code in the right layer
   instead of writing a new version.
 - `tests/` mirrors `model/`, sub-folders included: one `test_<module>.py` for each model,
   controller and view. Saved input lives in `tests/datasets/`.
+  Model and view tests are unit tests, controller tests are integration tests. `tests/end_to_end/`
+  runs the whole model and `tests/performance/` checks how long it takes on a lot of data.
 
 If you are unsure where something belongs, ask before writing it.
 
@@ -74,6 +77,8 @@ obvious from this file or the existing code:
 
 - Every new or changed function gets a test with small, hand-checkable inputs.
 - Expected results are recorded with the `recorder` fixture in `tests/conftest.py`.
+- When the output of a run changes, update the end-to-end test.
+- Never raise the time limit of a performance test to make it pass.
 - For a new calculation, verify at least one expected value by hand and show it in your summary.
 - Never rerun tests with `--rewrite-expected` to make a failing test pass. Show the difference
   between the expected and the actual values and explain why the result changed instead.

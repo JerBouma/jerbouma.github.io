@@ -10,6 +10,7 @@ dev = ["mypy", "pandas-stubs", "pip-audit", "pytest", "pytest-timeout", "pytest-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = ["performance: how long a calculation takes on a lot of data"]
 
 [tool.ruff.lint]
 # Errors, imports, likely bugs and security checks (S)
