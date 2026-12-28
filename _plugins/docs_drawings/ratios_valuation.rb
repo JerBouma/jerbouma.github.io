@@ -12,29 +12,11 @@ module DocsIllustrations
     d.pillars([["Last year", "Last year"], :a, [[1.0, :a, nil, "1.00"]]], [["This year: 1.20", "Now: 1.20"], :o, [[1.0, :b, nil, "1.00"], [0.2, :o, nil, "0.20"]]], :line_at => 1.0, :note => ["20% more", "+20%"], :note_at => 1.1)
   end
 
-  DRAWINGS["ratios/price-to-cash-flow-ratio-p-cf"] = lambda do |d|
-    d.share(["Price of the share: 30", "Price: 30"], [10, :o, ["Cash flow of a year", "One year"]], [10, :a, ["Two more years", "Two more years"], nil, 2])
-  end
-
   DRAWINGS["ratios/price-to-free-cash-flow-ratio-p-fcf"] = lambda do |d|
     d.share(["Market value: 500", "Market value: 500"], [25, :o, ["Free cash flow", "Cash flow"]], [25, :a, ["20 years of it make up the value", "20 of them in all"], nil, 19])
   end
 
   # shares wide, price high
-  DRAWINGS["ratios/market-capitalization"] = lambda do |d|
-    x, top, w, h = d.s(120, 44), 30, d.s(480, 220), d.s(180, 156)
-    s = w / 10.0
-    d.rect(x, top, w, h, "f-o", 0)
-    10.times { |i| d.rect(x + i * s + 1.5, top, s - 3, h, "u-o", 2) }
-    d.path("M#{x - 10} #{top}h-7V#{top + h}h7", "p-o")
-    d.t(x - d.s(28, 22), top + h / 2 + 5, ["Price: 50", "50"], "o-t", :end)
-    d.path("M#{x} #{top + h + 8}v7H#{x + w}v-7", "p-m")
-    d.t(x + w / 2, top + h + 34, ["10 shares", "10 shares"], "t", :mid)
-    d.t(x + w / 2, top + h / 2 + 8, "500", "t", :mid, :size => d.s(38, 28))
-    d.t(x + w + d.s(24, 8), top + h * 0.4, ["The area is what|all the shares|cost together", "The area|is the|value"], "m", :start, :bold => false)
-    top + h + 42
-  end
-
   DRAWINGS["ratios/ev-to-sales-ratio"] = lambda do |d|
     d.rows(500, [["Revenue of a year", "Revenue"], :a, [[100, :a]]], [["Enterprise value: 500", "Enterprise value: 500"], :o, [[100, :o, nil, nil, 5]]])
   end
@@ -80,16 +62,8 @@ module DocsIllustrations
     d.flow([100, :a, ["Current assets", "Current assets"]], [-60, :o, ["Total liabilities", "Liabilities"]], [nil, :a, ["Left for the owners", "Left"]])
   end
 
-  DRAWINGS["ratios/ev-to-ebit"] = lambda do |d|
-    d.series(["EBIT added up: ten years make the value of 500", "Ten years of EBIT make 500"], (1..10).map { |i| [50 * i, i == 10 ? :o : :a, d.big? ? "Year #{i}" : i.to_s] })
-  end
-
   DRAWINGS["ratios/ev-to-free-cash-flow-ratio"] = lambda do |d|
     d.rows(800, [["Enterprise value", "Enterprise value"], :o, [[800, :o]]], [["Free cash flow of 40: twenty years of it", "Free cash of 40, twenty years"], :a, [[40, :a], [40, :b, nil, nil, 19]]])
-  end
-
-  DRAWINGS["ratios/buyback-yield"] = lambda do |d|
-    d.zoom(["Market value: 1,000", "Market value: 1,000"], :a, [40, :o], [960, :a, nil, ["The rest: 960", "The rest: 960"]], [[30, :o, ["Bought back on balance", "On balance"]], [10, :v, ["Replaced by new shares", "New shares"]]])
   end
 
   DRAWINGS["ratios/shareholder-yield"] = lambda do |d|
@@ -116,24 +90,8 @@ module DocsIllustrations
     d.stack(["Market value: 300", "Market value: 300"], [100, :a, ["Tangible book value", "Tangible"]], [200, :o, ["Paid on top of it", "On top"]])
   end
 
-  DRAWINGS["ratios/cash-productivity"] = lambda do |d|
-    d.flow([500, :o, ["Market value", "Market"]], [100, :v, ["Long-term debt", "Debt"]], [-400, :g, ["Total assets", "Assets"]], [nil, :m, ["Above the assets", "Above"]], [50, :a, ["Cash", "Cash"], :new])
-  end
-
-  DRAWINGS["ratios/enterprise-book-to-price"] = lambda do |d|
-    d.rows(500,[["Book value with the debt: 200", "Book value: 200"],:t,[[100,:a,nil,["Equity: 100", "100"]],[100,:o,nil,["Net debt: 100", "100"]]]],[["Market value with the debt: 500", "Market value: 500"],:t,[[400,:v,nil,["Market value: 400", "Market: 400"]],[100,:o,nil,["Net debt: 100", "100"]]]])
-  end
-
-  DRAWINGS["ratios/net-debt-to-price"] = lambda do |d|
-    d.rows(200, [["Market value: 200", "Market value: 200"], :a, [[50, :a, nil, nil, 4]]], [["Net debt", "Net debt"], :o, [[50, :o]], 200])
-  end
-
   DRAWINGS["ratios/assets-to-market"] = lambda do |d|
     d.rows(300, [["Total assets: 300", "Total assets: 300"], :o, [[100, :o, nil, nil, 3]]], [["What the market pays for the shares", "Market value"], :a, [[100, :a]]])
-  end
-
-  DRAWINGS["ratios/dividend-adjusted-peg-ratio-pegy"] = lambda do |d|
-    d.rows(36, [["Price to earnings", "Price to earnings"], :a, [[36, :a]]], [["Growth of 10 and dividend yield of 2, three times", "Growth 10 and yield 2, three times"], :o, [[10, :o], [2, :v], [10, :o], [2, :v], [10, :o], [2, :v]]])
   end
 
   DRAWINGS["ratios/operating-cash-flow-per-share"] = lambda do |d|
@@ -151,10 +109,6 @@ module DocsIllustrations
     d.brace(x, x + wd, y + h + 6)
     d.t(x + wd / 2, y + h + 32, ["Ten shares", "Ten shares"], "m", :mid)
     y + h + 40
-  end
-
-  DRAWINGS["ratios/cash-per-share"] = lambda do |d|
-    d.share(["Cash and investments: 15", "Together: 15"], [10, :a, nil, ["Cash: 10", "Cash: 10"]], [5, :v, nil, ["Short-term investments: 5", "Short: 5"]], :under => [["Ten shares with 1.5 each", "Ten shares, 1.5 each"], :o])
   end
 
   DRAWINGS["ratios/tangible-book-value-per-share"] = lambda do |d|
@@ -184,10 +138,8 @@ module DocsIllustrations
       d.t(left + w + 14, y.(v) + 5, label, tc)
     end
     d.circle(left, base, 7, "t")
-    d.t(left + w * 0.98, y.(23.6), ["interest", "interest"], "o-t", :end, :bold => false)
-    d.t(left + w * 0.98, y.(14), ["fixed costs", "fixed costs"], "a-t", :end, :bold => false)
     d.t(left, base + 24, ["Last year", "Last year"], "m", :start, :bold => false)
     d.t(left + w, base + 24, "This year", "m", :end, :bold => false)
-    base + 32
+    d.given(base + 32, [["Extra because interest stays the same", "Extra from fixed interest"], :o, :bar], [["Extra because other fixed costs stay the same", "Extra from other fixed costs"], :a, :bar])
   end
 end

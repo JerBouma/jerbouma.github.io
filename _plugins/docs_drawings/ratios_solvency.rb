@@ -16,14 +16,6 @@ module DocsIllustrations
     d.share(["EBIT: 60", "EBIT: 60"], [10, :o, ["Interest", "Interest"]], [10, :a, ["Five times more than it needs", "Five times more"], nil, 5])
   end
 
-  DRAWINGS["ratios/equity-multiplier"] = lambda do |d|
-    d.rows(200, [["Assets: 200", "Assets: 200"], :a, [[100, :a, nil, nil, 2]]], [["Equity of the shareholders", "Equity"], :o, [[100, :o]], 200])
-  end
-
-  DRAWINGS["ratios/debt-service-coverage-ratio"] = lambda do |d|
-    d.rows(100, [["Earned before interest: 100", "Earned: 100"], :t, [[80, :a, nil, ["Operating income: 80", "Income: 80"]], [20, :v, nil, ["Depreciation: 20", "20"]]]], [["Due to the lenders: 50", "Due: 50"], :t, [[20, :o, nil, ["Interest: 20", "20"]], [30, :g, nil, ["Repayment: 30", "30"]]], 100])
-  end
-
   DRAWINGS["ratios/free-cash-flow-yield"] = lambda do |d|
     d.grid([6, :o, ["Free cash flow: 6", "Cash 6"]], [94, :a, ["Market value: 100", "Value|100"]])
   end
@@ -60,7 +52,7 @@ module DocsIllustrations
     d.shape([[x.(0), y.(0)], [x.(12), y.(100)]] + steps.reverse, "f-a")
     d.path(d.poly([[x.(0), y.(0)], [x.(12), y.(100)]]), "p-a", :width => 3)
     d.path(d.poly(steps), "p-o", :width => 3)
-    [3, 6, 9].each { |m| d.circle(x.(m), y.(m * 10), 6, "o-t"); d.t(x.(m) + 10, y.(m * 10 - 12), "30", "o-t") }
+    [3, 6, 9].each { |m| d.circle(x.(m), y.(m * 10), 6, "o-t"); d.t(x.(m) + 10, y.(m * 10 - 12), (m == 9 ? "" : "Paid so far: #{m * 10}"), "o-t") }
     d.t(w + 12, y.(100) + 5, ["Interest expense: 100", "Expense|100"], "a-t")
     d.t(w + 12, y.(90) + d.s(12, 26), ["Interest paid: 90", "Paid|90"], "o-t")
     %w[March June September December].each_with_index { |m, i| d.t(x.((i + 1) * 3), top + h + 20, [m, m[0, 3]], "m", i == 3 ? :end : :mid, :bold => false) }
@@ -68,55 +60,27 @@ module DocsIllustrations
     top + h + 26
   end
 
-  DRAWINGS["ratios/asset-coverage-ratio"] = lambda do |d|
-    d.flow([350, :a, ["Total assets", "Assets"]], [-30, :v, ["Goodwill", "Goodw."]], [-20, :g, ["Intangibles", "Other"]], [-140, :y, ["Due within a year", "Due"]], [40, :e, ["Short-term debt", "Short"]], [nil, :m, ["Left for debt", "Left"]], [100, :o, ["Total debt", "Debt"], :new])
-  end
-
-  DRAWINGS["ratios/gross-debt-to-ebitda-ratio"] = lambda do |d|
-    d.rows(300, [["Total debt", "Total debt"], :o, [[300, :o]]], [["EBITDA", "EBITDA"], :a, [[100, :a, nil, ["This year: 100", "Year 1"]], [100, :b, nil, ["Year two", "Year 2"]], [100, :b, nil, ["Year three", "Year 3"]]]])
-  end
-
-  DRAWINGS["ratios/ebitda-interest-coverage"] = lambda do |d|
-    d.rows(90, [["EBITDA: 90", "EBITDA: 90"], :t, [[70, :a, nil, ["Operating income: 70", "Income: 70"]], [20, :v, nil, ["Depreciation: 20", "20"]]]], [["Interest, which fits in it nine times", "Interest, nine times"], :o, [[10, :o]], 90])
-  end
-
-  DRAWINGS["ratios/ebitda-minus-capex-interest-coverage"] = lambda do |d|
-    d.flow([110, :a, ["Operating income", "Income"]], [40, :v, ["Depreciation", "Depr."]], [-80, :g, ["Capital expenditure", "Capex"]], [nil, :m, ["Left", "Left"]], [10, :o, ["Interest", "Interest"], :new])
-  end
-
-  DRAWINGS["ratios/cash-interest-coverage"] = lambda do |d|
-    d.rows(100, [["Cash before interest and tax: 100", "Cash before both: 100"], :t, [[60, :o, nil, ["From operations: 60", "Operations: 60"]], [20, :a, nil, ["Interest: 20", "20"]], [20, :v, nil, ["Taxes: 20", "20"]]]], [["Interest paid, which fits in it five times", "Interest paid, five times"], :a, [[20, :a]], 100])
-  end
-
   DRAWINGS["ratios/funds-from-operations-to-debt"] = lambda do |d|
     d.pillars([["Total debt", "Debt"], :a, [[100, :a]]], [["Funds from operations", "Funds"], :o, [[30, :o]]], :note => ["30% of the debt in a year", "30%"], :note_at => 15)
   end
 
-  DRAWINGS["ratios/discretionary-cash-flow-to-debt"] = lambda do |d|
-    d.flow([100, :b, ["Operating cash", "Cash"]], [-40, :m, ["Investment", "Capex"]], [-20, :m, ["Dividends", "Paid"]], [-10, :m, ["Buybacks", "Bought"]], [nil, :o, ["Left", "Left"]], [150, :a, ["Debt", "Debt"], :new])
-  end
-
-  DRAWINGS["ratios/free-operating-cash-flow-to-debt-ratio"] = lambda do |d|
-    d.rows(120, [["Total debt", "Total debt"], :a, [[120, :a]]], [["Free operating cash flow: 100 less 40", "Free cash: 100 less 40"], :o, [[60, :o]], 120])
-  end
-
   # five loans by the year they end
   DRAWINGS["ratios/short-term-debt-ratio"] = lambda do |d|
-    left, top, row = d.s(110, 54), 30, d.s(36, 32)
+    left, top, row = d.s(110, 60), 30, d.s(36, 32)
     u = (d.w - left - d.s(40, 12)) / 10.0
     [1, 3, 5, 7, 10].each_with_index do |v, i|
       y = top + i * row
       cls = i.zero? ? "u-o" : "u-a"
-      d.t(0, y + row / 2 + 2, ["Loan of 20", "20"], i.zero? ? "o-t" : "a-t")
+      d.t(0, y + row / 2 + 2, ["Loan of 20", "Loan 20"], i.zero? ? "o-t" : "a-t")
       d.rect(left, y + 4, v * u, row - 12, cls, 3)
       d.shape([[left + v * u, y], [left + v * u + 9, y + row / 2 - 2], [left + v * u, y + row - 4], [left + v * u - 9, y + row / 2 - 2]], i.zero? ? "o-t" : "a-t")
     end
     b = top + 5 * row
     d.rect(left, top - 8, u, 5 * row + 8, "f-o", 0)
-    d.t(left, 14, ["Due within a year: 20 of 100", "Within a year: 20 of 100"], "o-t")
+    d.t(left, 14, ["Due within a year", "Due within a year"], "o-t")
     [0, 2, 4, 6, 8, 10].each { |v| d.t(left + v * u, b + 18, v.zero? ? "Now" : [v == 10 ? "10 years" : v.to_s, v.to_s], "m", v == 10 ? :end : :mid, :bold => false) }
     d.line(left, b, d.w, b, "l")
-    b + 24
+    d.named(b + 24, "Years until the loan is due")
   end
 
   DRAWINGS["ratios/debt-to-enterprise-value-ratio"] = lambda do |d|
@@ -167,27 +131,6 @@ module DocsIllustrations
   end
 
   # a debt that stands still under a market value that does not
-  DRAWINGS["ratios/debt-to-market-cap-ratio"] = lambda do |d|
-    rnd = Random.new(11)
-    v = [150.0]
-    59.times { |i| v << v.last + (100 - 150) / 59.0 + (rnd.rand - 0.5) * 16 + (i == 24 ? 14 : 0) - (i == 40 ? 14 : 0) }
-    k = (100 - v.last) / 59.0
-    v = v.each_with_index.map { |a, i| a + k * i }
-    top, h, w = 26, d.s(214, 184), d.w - d.s(170, 0)
-    y = ->(a) { top + h - a * h / 185.0 }
-    x = ->(i) { i * w / 59.0 }
-    pts = v.each_with_index.map { |a, i| [x.(i), y.(a)] }
-    d.path(d.poly(pts) + "L#{w} #{y.(0)}L0 #{y.(0)}Z", "f-a")
-    d.path(d.poly(pts), "p-a", :width => 2.5)
-    d.rect(0, y.(50), w, y.(0) - y.(50), "u-o", 0)
-    d.t(12, y.(20), ["Total debt: 50, the same all the time", "Debt: 50 all the time"])
-    d.circle(w - (d.big? ? 0 : 5), y.(100), 6, "a-t")
-    d.t(d.s(w + 14, w), d.s(y.(100) + 5, y.(68)), ["Shares: 100 now,|debt is half of it", "Shares: 100, debt is half"], "a-t", d.s(:start, :end))
-    d.t(d.s(12, 0), 16, ["Shares: 150 a while ago, debt was a third of it", "Shares were 150, debt a third"], "m")
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 6
-  end
-
   DRAWINGS["ratios/solvency-ratio"] = lambda do |d|
     d.rows(250, [["Total liabilities", "Total liabilities"], :a, [[250, :a]]], [["Net income of 40 and depreciation of 60", "Income 40, depreciation 60"], :t, [[40, :o], [60, :v]], nil, ["100, or 40%", "100, or 40%"]])
   end

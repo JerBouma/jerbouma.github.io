@@ -64,57 +64,18 @@ module DocsIllustrations
     due.each_with_index do |v, i|
       d.rect(i * slot + pad, y.(v), slot - 2 * pad, top + h - y.(v), i.zero? ? "u-a" : "off", 4)
       (1...(v / 12.0).ceil).each { |k| d.line(i * slot + pad, top + h - k * 12 * h / 115.0, (i + 1) * slot - pad, top + h - k * 12 * h / 115.0, "inner") }
-      d.t((i + 0.5) * slot, top + h + 20, i.zero? ? ["This year", "Now"] : ["In #{i} year#{'s' if i > 1}", "+#{i}"], i.zero? ? "a-t" : "m", :mid, :bold => i.zero?)
+      d.t((i + 0.5) * slot, top + h + 20, i.zero? ? ["This year", "Now"] : ["In #{i} year#{'s' if i > 1}", i == 1 ? "1 year" : i.to_s], i.zero? ? "a-t" : "m", :mid, :bold => i.zero?)
     end
     d.rect(pad - 6, y.(60), slot - 2 * pad + 12, top + h - y.(60) + 3, "d f-none", 6)
     d.t(pad - 6, y.(60) - 28, ["Cash flow: 60", "Cash flow: 60"], "o-t")
     d.t(pad - 6, y.(60) - 10, ["covers the 50 that is due", "Due: 50"], "m", :start, :bold => false)
-    d.t(d.w, 16, ["Debt by the year it has to be repaid", "Debt by year due"], "m", :end, :bold => false)
+    d.t(d.w, 16, ["Later: grey, not counted here", "Grey: due in later years"], "m", :end, :bold => false)
     d.line(0, top + h, d.w, top + h, "l")
     top + h + 26
   end
 
-  DRAWINGS["ratios/defensive-interval-ratio"] = lambda do |d|
-    d.rows(180, [["What it can use: 180", "What it can use: 180"], :t, [[100, :a, nil, ["Cash: 100", "Cash: 100"]], [40, :v, nil, ["Investments: 40", "40"]], [40, :g, nil, ["Receivables: 40", "40"]]]], [["Nine days of costs, 20 a day", "Nine days of 20"], :o, [[20, :o, nil, nil, 9]]])
-  end
-
   # a pie with the cash slice pulled out
-  DRAWINGS["ratios/cash-to-assets-ratio"] = lambda do |d|
-    r = d.s(118, 92)
-    cx, cy = d.s(d.w / 2.0, 116), r + 24
-    from = 0.05
-    [[20, "u-o", ["Cash and short-term investments: 20", "Cash: 20"]], [15, "u-a", "Receivables: 15"], [20, "f-a f-more", "Inventory: 20"], [45, "u-a", ["Buildings and machines: 45", "Fixed: 45"]]].each_with_index do |(v, cls, label), i|
-      to = from + v / 100.0
-      mid = (from + to) / 2
-      out = i.zero? ? 16 : 0
-      x, y = cx + out * Math.sin(mid * 2 * Math::PI), cy - out * Math.cos(mid * 2 * Math::PI)
-      d.slice(x, y, r, from + 0.003, to - 0.003, cls)
-      side = Math.sin(mid * 2 * Math::PI)
-      if d.big?
-        lx, ly = x + (r + 20) * side, y - (r + 20) * Math.cos(mid * 2 * Math::PI)
-        d.t(lx, ly + 5, label, i.zero? ? "o-t" : "a-t", side.positive? ? :start : :end)
-      else
-        d.circle(236, 40 + i * 34, 5, cls.split.first == "u-o" ? "o-t" : cls)
-        d.t(248, 45 + i * 34, label, i.zero? ? "o-t" : "t")
-      end
-      from = to
-    end
-    cy + r + 28
-  end
-
-  DRAWINGS["ratios/asset-tangibility"] = lambda do |d|
-    d.haircut(["Together 66.6 of the 100 on the books", "Together 66.6 of the 100"], [[20, 20, :a, ["Cash", "Cash"], "100%"], [20, 14.3, :o, ["Receivables", "Owed"], "71.5%"], [20, 10.9, :v, ["Inventory", "Inventory"], "54.7%"], [40, 21.4, :g, ["Fixed assets", "Fixed"], "53.5%"]])
-  end
-
-  DRAWINGS["ratios/asset-liquidity"] = lambda do |d|
-    d.haircut(["Together worth 55 of the 100 on the books", "Worth 55 of the 100"], [[20, 20, :a, ["Cash", "Cash"], "100%"], [20, 15, :o, ["Other current assets", "Current"], "75%"], [40, 20, :v, ["Fixed assets", "Fixed"], "50%"], [20, 0, :g, ["Goodwill", "Goodwill"], "0%"]])
-  end
-
   # --- Valuation ---------------------------------------------------------------------------------
-
-  DRAWINGS["ratios/earnings-per-share-eps"] = lambda do |d|
-    d.zoom(["Net income: 52", "Net income: 52"], :a, [50, :a, nil, ["For the ordinary shares: 50", "Ordinary: 50"]], [2, :v, nil, "2"], [[5, :o, ["Ten shares earn 5 each, after 2 of preferred dividends", "Ten shares, 5 each"], nil, 10]])
-  end
 
   DRAWINGS["ratios/revenue-per-share-rps"] = lambda do |d|
     d.share(["Revenue: 50", "Revenue: 50"], [5, :a, nil, nil, 10], :tone => :a, :under => [["Ten shares with 5 of revenue each", "Ten shares, 5 each"], :o])
@@ -130,16 +91,12 @@ module DocsIllustrations
     d.path(d.poly([[0, y.(0)], [x.(30), y.(30)]]), "p-m", :width => 2)
     d.path(d.poly(grown), "p-o", :width => 3.5)
     d.line(0, top, d.w, top, "s-a")
-    d.t(0, top - 10, "Price: 30 times the earnings", "a-t")
-    d.t(x.(d.s(8.2, 7.4)), y.(19), ["Earnings that grow|15% a year", "Growth|of 15%"], "o-t", :end)
-    d.t(x.(d.s(21, 19)), y.(d.s(16, 12)), ["Earnings that stand still", "No growth"], "m")
+    d.t(0, top - 10, ["Price: 30 times the earnings of a year", "Price: 30 years of earnings"], "a-t")
+    d.t(x.(d.s(8.2, 7.4)), y.(19), ["Earnings added up,|growing 15% a year", "Growing|15% a year"], "o-t", :end)
+    d.t(x.(d.s(21, 19)), y.(d.s(16, 12)), ["Earnings added up, without growth", "No growth"], "m")
     [[12.2, "12 years", "o-t"], [30, "30 years", "m"]].each { |v, l, c| d.line(x.(v), top, x.(v), top + h, "s-m thin"); d.t(v == 30 ? d.w : x.(v), top + h + 20, l, c, v == 30 ? :end : :mid) }
     d.line(0, top + h, d.w, top + h, "l")
     top + h + 26
-  end
-
-  DRAWINGS["ratios/forward-price-to-earnings-ratio-forward-pe"] = lambda do |d|
-    d.rows(200, [["Price of 200 in last year's earnings of 8: 25 times", "In earnings of 8: 25 times"], :a, [[8, :a, nil, nil, 25]]], [["Price of 200 in expected earnings of 10: 20 times", "In expected earnings of 10: 20"], :o, [[10, :o, nil, nil, 20]]])
   end
 
   # a map of growth and price: every ray is one PEG
@@ -167,10 +124,6 @@ module DocsIllustrations
     top + h + d.s(26, 40)
   end
 
-  DRAWINGS["ratios/book-value-per-share"] = lambda do |d|
-    d.zoom(["Shareholder equity: 35", "Equity: 35"], :a, [30, :a, nil, ["For the ordinary shares: 30", "Ordinary: 30"]], [5, :v, nil, ["Preferred: 5", "5"]], [[3, :o, ["Ten shares with 3 of book value each", "Ten shares, 3 each"], nil, 10]])
-  end
-
   DRAWINGS["ratios/price-to-book-ratio-pb"] = lambda do |d|
     d.stack(["Price: 60", "Price: 60"], [40, :o, ["Book value per share", "Book value"]], [20, :a, ["Paid on top of it", "Paid on top"]])
   end
@@ -179,39 +132,12 @@ module DocsIllustrations
     d.share(["Debt and interest: 210", "Debt and interest: 210"], [180, :a, nil, ["Total debt: 180", "Debt: 180"]], [30, :o, nil, ["Interest: 30", "30"]], :under => [["100 shares with 2.1 each", "100 shares, 2.1 each"], :v])
   end
 
-  DRAWINGS["ratios/capex-per-share"] = lambda do |d|
-    y, u, slot = 40, d.s(62, 56), d.w / 10.0
-    10.times do |i|
-      d.bar(i * slot + 3, y, slot - 6, 2 * u, i.zero? ? "u-o" : "u-a", "-2", :size => d.s(19, 14))
-      d.t((i + 0.5) * slot, y - 10, d.big? && i.zero? ? "Share 1" : (i + 1).to_s, "m", :mid, :bold => false)
-    end
-    d.line(0, y, d.w, y, "s-t")
-    d.t(0, y + 2 * u + 22, ["Capital expenditure of 20 over ten shares, shown below zero", "20 over ten shares, below zero"], "t")
-    y + 2 * u + 30
-  end
-
-  DRAWINGS["ratios/dividend-yield"] = lambda do |d|
-    d.grid([4, :o, ["Dividends: 4", "Paid 4"]], [96, :a, ["Price: 100", "Price|100"]])
-  end
-
-  DRAWINGS["ratios/cash-based-operating-profitability"] = lambda do |d|
-    d.given(d.flow([100,:a,["Revenue", "Sales"]],[-75,:o,["Goods and staff", "Costs"]],[-6,:v,["Not paid yet, and stock", "Unpaid"]],[4,:g,["More bills to pay", "Bills"]],[nil,:m,["Cash profit", "Cash"]]), [["Assets at the start: 115", "Assets: 115"],:y])
-  end
-
   DRAWINGS["ratios/composite-debt-issuance"] = lambda do |d|
     d.signed(["Total debt, by year (million)", "Total debt (million)"],[100.0, 104.0, 118.0, 115.0, 137.0, 150.0],[:o,:n,:n,:n,:n,:a],:labels=>[d.s("Five years ago", "5 ago"),"4","3","2","1",d.s("Today", "Now")])
   end
 
   DRAWINGS["ratios/composite-equity-issuance"] = lambda do |d|
-    d.given(d.plot(["Market value and total return since five years ago", "Market value and return"],[-1.0, 61.0],[92.0, 192.0],[[:fill,[[0,100],[1,102.186],[2,104.34],[3,106.38],[4,108.23],[5,109.825],[6,111.116],[7,112.073],[8,112.693],[9,112.997],[10,113.028],[11,112.849],[12,112.537],[13,112.176],[14,111.854],[15,111.655],[16,111.654],[17,111.916],[18,112.491],[19,113.414],[20,114.699],[21,116.346],[22,118.332],[23,120.616],[24,123.138],[25,125.823],[26,128.579],[27,131.308],[28,133.907],[29,136.279],[30,138.339],[31,140.021],[32,141.286],[33,142.124],[34,142.558],[35,142.639],[36,142.443],[37,142.065],[38,141.611],[39,141.192],[40,140.914],[41,140.875],[42,141.157],[43,141.828],[44,142.932],[45,144.493],[46,146.512],[47,148.963],[48,151.799],[49,154.948],[50,158.314],[51,161.787],[52,165.243],[53,168.551],[54,171.589],[55,174.246],[56,176.435],[57,178.103],[58,179.231],[59,179.844],[60,180],[60,150],[59,150.326],[58,150.27],[57,149.778],[56,148.827],[55,147.428],[54,145.622],[53,143.479],[52,141.091],[51,138.561],[50,135.999],[49,133.512],[48,131.197],[47,129.138],[46,127.399],[45,126.027],[44,125.044],[43,124.456],[42,124.244],[41,124.373],[40,124.786],[39,125.413],[38,126.168],[37,126.957],[36,127.682],[35,128.247],[34,128.565],[33,128.564],[32,128.194],[31,127.433],[30,126.286],[29,124.784],[28,122.985],[27,120.965],[26,118.811],[25,116.618],[24,114.478],[23,112.474],[22,110.68],[21,109.154],[20,107.936],[19,107.051],[18,106.504],[17,106.281],[16,106.355],[15,106.68],[14,107.195],[13,107.831],[12,108.507],[11,109.14],[10,109.645],[9,109.949],[8,109.987],[7,109.714],[6,109.108],[5,108.169],[4,106.923],[3,105.414],[2,103.707],[1,101.876],[0,100]],:n],[:line,[[0,100],[1,102.186],[2,104.34],[3,106.38],[4,108.23],[5,109.825],[6,111.116],[7,112.073],[8,112.693],[9,112.997],[10,113.028],[11,112.849],[12,112.537],[13,112.176],[14,111.854],[15,111.655],[16,111.654],[17,111.916],[18,112.491],[19,113.414],[20,114.699],[21,116.346],[22,118.332],[23,120.616],[24,123.138],[25,125.823],[26,128.579],[27,131.308],[28,133.907],[29,136.279],[30,138.339],[31,140.021],[32,141.286],[33,142.124],[34,142.558],[35,142.639],[36,142.443],[37,142.065],[38,141.611],[39,141.192],[40,140.914],[41,140.875],[42,141.157],[43,141.828],[44,142.932],[45,144.493],[46,146.512],[47,148.963],[48,151.799],[49,154.948],[50,158.314],[51,161.787],[52,165.243],[53,168.551],[54,171.589],[55,174.246],[56,176.435],[57,178.103],[58,179.231],[59,179.844],[60,180]],:a],[:line,[[0,100],[1,101.876],[2,103.707],[3,105.414],[4,106.923],[5,108.169],[6,109.108],[7,109.714],[8,109.987],[9,109.949],[10,109.645],[11,109.14],[12,108.507],[13,107.831],[14,107.195],[15,106.68],[16,106.355],[17,106.281],[18,106.504],[19,107.051],[20,107.936],[21,109.154],[22,110.68],[23,112.474],[24,114.478],[25,116.618],[26,118.811],[27,120.965],[28,122.985],[29,124.784],[30,126.286],[31,127.433],[32,128.194],[33,128.564],[34,128.565],[35,128.247],[36,127.682],[37,126.957],[38,126.168],[39,125.413],[40,124.786],[41,124.373],[42,124.244],[43,124.456],[44,125.044],[45,126.027],[46,127.399],[47,129.138],[48,131.197],[49,133.512],[50,135.999],[51,138.561],[52,141.091],[53,143.479],[54,145.622],[55,147.428],[56,148.827],[57,149.778],[58,150.27],[59,150.326],[60,150]],:v],[:text,56,184,["Market value: 180", "180"],:a,:end],[:text,60,137,["Total return: 150", "150"],:v,:end]],:ticks=>[[0,["Five years ago", "Start"]],[30,["Halfway", "Halfway"]],[60,["Today", "Today"]]]), [["Market value at the start: 100", "Value at start: 100"],:o], [["Return index at the start: 100", "Index at start: 100"],:g])
-  end
-
-  DRAWINGS["ratios/cyclically-adjusted-p-e-ratio-cape"] = lambda do |d|
-    d.given(d.signed(["Earnings per share in the prices of today, over ten years", "Real earnings per share"],[1.8, 2.1, 2.4, 0.6, 1.2, 2.2, 2.5, 1.4, 2.8, 3.0],:o,:labels=>[d.s("Year 1", "1"),"2","3","4","5","6","7","8","9","10"],:levels=>[[2,:o,["Average: 2", "2"],:start]],:show=>false), [["Share price: 60", "Share price: 60"],:a], [["Years: 10", "Years: 10"],:v])
-  end
-
-  DRAWINGS["ratios/dirty-surplus"] = lambda do |d|
-    d.given(d.flow([40,:o,["Net income", "Profit"]],[-10,:v,["Dividends", "Dividend"]],[5,:g,["Shares issued", "Issued"]],[-15,:y,["Shares bought back", "Buyback"]],[10,:n,["Not in the profit", "Other"]],[nil,:a,["Change in equity", "Equity"]]), [["Equity a year ago: 200", "Equity a year ago: 200"],:e])
+    d.given(d.plot(["Market value and total return since five years ago", "Market value and return"],[-1.0, 61.0],[92.0, 192.0],[[:fill,[[0,100],[1,102.186],[2,104.34],[3,106.38],[4,108.23],[5,109.825],[6,111.116],[7,112.073],[8,112.693],[9,112.997],[10,113.028],[11,112.849],[12,112.537],[13,112.176],[14,111.854],[15,111.655],[16,111.654],[17,111.916],[18,112.491],[19,113.414],[20,114.699],[21,116.346],[22,118.332],[23,120.616],[24,123.138],[25,125.823],[26,128.579],[27,131.308],[28,133.907],[29,136.279],[30,138.339],[31,140.021],[32,141.286],[33,142.124],[34,142.558],[35,142.639],[36,142.443],[37,142.065],[38,141.611],[39,141.192],[40,140.914],[41,140.875],[42,141.157],[43,141.828],[44,142.932],[45,144.493],[46,146.512],[47,148.963],[48,151.799],[49,154.948],[50,158.314],[51,161.787],[52,165.243],[53,168.551],[54,171.589],[55,174.246],[56,176.435],[57,178.103],[58,179.231],[59,179.844],[60,180],[60,150],[59,150.326],[58,150.27],[57,149.778],[56,148.827],[55,147.428],[54,145.622],[53,143.479],[52,141.091],[51,138.561],[50,135.999],[49,133.512],[48,131.197],[47,129.138],[46,127.399],[45,126.027],[44,125.044],[43,124.456],[42,124.244],[41,124.373],[40,124.786],[39,125.413],[38,126.168],[37,126.957],[36,127.682],[35,128.247],[34,128.565],[33,128.564],[32,128.194],[31,127.433],[30,126.286],[29,124.784],[28,122.985],[27,120.965],[26,118.811],[25,116.618],[24,114.478],[23,112.474],[22,110.68],[21,109.154],[20,107.936],[19,107.051],[18,106.504],[17,106.281],[16,106.355],[15,106.68],[14,107.195],[13,107.831],[12,108.507],[11,109.14],[10,109.645],[9,109.949],[8,109.987],[7,109.714],[6,109.108],[5,108.169],[4,106.923],[3,105.414],[2,103.707],[1,101.876],[0,100]],:n],[:line,[[0,100],[1,102.186],[2,104.34],[3,106.38],[4,108.23],[5,109.825],[6,111.116],[7,112.073],[8,112.693],[9,112.997],[10,113.028],[11,112.849],[12,112.537],[13,112.176],[14,111.854],[15,111.655],[16,111.654],[17,111.916],[18,112.491],[19,113.414],[20,114.699],[21,116.346],[22,118.332],[23,120.616],[24,123.138],[25,125.823],[26,128.579],[27,131.308],[28,133.907],[29,136.279],[30,138.339],[31,140.021],[32,141.286],[33,142.124],[34,142.558],[35,142.639],[36,142.443],[37,142.065],[38,141.611],[39,141.192],[40,140.914],[41,140.875],[42,141.157],[43,141.828],[44,142.932],[45,144.493],[46,146.512],[47,148.963],[48,151.799],[49,154.948],[50,158.314],[51,161.787],[52,165.243],[53,168.551],[54,171.589],[55,174.246],[56,176.435],[57,178.103],[58,179.231],[59,179.844],[60,180]],:a],[:line,[[0,100],[1,101.876],[2,103.707],[3,105.414],[4,106.923],[5,108.169],[6,109.108],[7,109.714],[8,109.987],[9,109.949],[10,109.645],[11,109.14],[12,108.507],[13,107.831],[14,107.195],[15,106.68],[16,106.355],[17,106.281],[18,106.504],[19,107.051],[20,107.936],[21,109.154],[22,110.68],[23,112.474],[24,114.478],[25,116.618],[26,118.811],[27,120.965],[28,122.985],[29,124.784],[30,126.286],[31,127.433],[32,128.194],[33,128.564],[34,128.565],[35,128.247],[36,127.682],[37,126.957],[38,126.168],[39,125.413],[40,124.786],[41,124.373],[42,124.244],[43,124.456],[44,125.044],[45,126.027],[46,127.399],[47,129.138],[48,131.197],[49,133.512],[50,135.999],[51,138.561],[52,141.091],[53,143.479],[54,145.622],[55,147.428],[56,148.827],[57,149.778],[58,150.27],[59,150.326],[60,150]],:v],[:text,56,184,["Market value: 180", "Company 180"],:a,:end],[:text,60,d.s(130,121),["Total return: 150", "Holder 150"],:v,:end]],:ticks=>[[0,["Five years ago", "Start"]],[30,["Halfway", "Halfway"]],[60,["Today", "Today"]]]), [["Market value of the company at the start: 100", "Company at start: 100"],:o], [["Investment of a shareholder at the start: 100", "Holder at start: 100"],:g], [["Shaded: the gap, from new shares", "Shaded: from new shares"], :m])
   end
 
   DRAWINGS["ratios/dividend-events"] = lambda do |d|
@@ -222,40 +148,20 @@ module DocsIllustrations
     d.given(d.plot(["Dividend by month over a year", "Dividend, by month"],[0.3, 13.2],[0.0, 1.35],[[:bar,1,0,0.8,:n,0.36],[:bar,4,0,0.8,:n,0.36],[:bar,7,0,0.8,:n,0.36],[:line,[[9.64,0],[9.64,0.8],[10.36,0.8],[10.36,0]],:a,true],[:text,10,0.95,["Expected, not paid", "Missing"],:a,:mid]],:ticks=>[[1,["Month 1", "1"]],[4,["4", "4"]],[7,["7", "7"]],[10,["10", "10"]],[12.6,["13", "13"]]]), [["Expected this month: 1", "Expected: 1"],:a], [["Paid: 0", "Paid: 0"],:o])
   end
 
-  DRAWINGS["ratios/dividend-streak"] = lambda do |d|
-    d.given(d.signed(["Dividend per share, by year", "Dividend per share"],[1.0, 0.7, 0.8, 0.95, 1.05, 1.2, 1.3],[:n,:n,:n,:n,:n,:v,:o],:labels=>[d.s("Year 1", "1"),"2","3","4","5","6",d.s("Year 7", "7")]), [["Streak a year ago: 4", "Streak before: 4"],:a])
-  end
-
   DRAWINGS["ratios/expected-dividend-month"] = lambda do |d|
     d.given(d.signed(["Months since the last dividend", "Months since the last dividend"],[0.0, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0],[:n,:n,:n,:a,:n,:n,:a],:labels=>[d.s("Jan", "J"),d.s("Feb", "F"),d.s("Mar", "M"),d.s("Apr", "A"),d.s("May", "M"),d.s("Jun", "J"),d.s("Jul", "J")]), [["Months between dividends: 3", "Between dividends: 3"],:o])
   end
 
   DRAWINGS["ratios/expected-dividend-yield"] = lambda do |d|
-    d.given(d.plot(["Share price, with the days on which a dividend was paid", "Share price, with dividends"],[-1.0, 62.0],[92.88, 105.14],[[:line,[[0,98.291],[1,97.39],[2,98.396],[3,97.429],[4,95.878],[5,96.517],[6,97.324],[7,96.52],[8,96.061],[9,98.613],[10,97.748],[11,97.342],[12,98.453],[13,99.174],[14,100.675],[15,101.461],[16,101.144],[17,101.3],[18,100.855],[19,101.63],[20,102.138],[21,101.08],[22,101.566],[23,100.879],[24,100.994],[25,100.701],[26,101.006],[27,98.72],[28,99.17],[29,97.939],[30,99.044],[31,98.029],[32,97.613],[33,97.024],[34,97.306],[35,98.309],[36,98.551],[37,98.581],[38,98.779],[39,98.735],[40,98.834],[41,98.22],[42,98.149],[43,99.524],[44,100.58],[45,99.096],[46,98.956],[47,99.191],[48,98.771],[49,98.235],[50,98.25],[51,99.214],[52,100.239],[53,100.345],[54,101.167],[55,101.147],[56,101.57],[57,101.449],[58,100.137],[59,99.591],[60,100]],:m],[:dot,4,95.8779,:o],[:dot,25,100.701,:o],[:dot,46,98.9558,:o],[:dot,60,100,:v,["100", "100"],:up]],:ticks=>[[4,["Dividend: 0.50", "0.50"]],[25,["0.50", "0.50"]],[46,["0.50", "0.50"]]]), [["Expected this month: 1", "Expected: 1"],:a], [["Last dividend: 0.50", "Last: 0.50"],:o], [["Price a month ago: 100", "Price: 100"],:v])
-  end
-
-  DRAWINGS["ratios/factor-analysis"] = lambda do |d|
-    d.rank_by_rank
-  end
-
-  DRAWINGS["ratios/factor-portfolios"] = lambda do |d|
-    d.given(d.signed(["Return of five portfolios, from low to high on a ratio (%)", "Return of five portfolios (%)"],[0.2, 0.6, 0.9, 1.3, 1.9],[:n,:n,:n,:n,:m],:labels=>[d.s("Lowest fifth", "Low"),"2","3","4",d.s("Highest fifth", "High")]), [["Weights in the last one: 0.5, 0.3, 0.2", "Weights: 0.5, 0.3, 0.2"],:a], [["Returns of its stocks: 4%, 1%, -2%", "Returns: 4%, 1%, -2%"],:o])
+    d.given(d.plot(["Share price, with the days on which a dividend was paid", "Share price, with dividends"],[-1.0, 62.0],[92.88, 105.14],[[:line,[[0,98.291],[1,97.39],[2,98.396],[3,97.429],[4,95.878],[5,96.517],[6,97.324],[7,96.52],[8,96.061],[9,98.613],[10,97.748],[11,97.342],[12,98.453],[13,99.174],[14,100.675],[15,101.461],[16,101.144],[17,101.3],[18,100.855],[19,101.63],[20,102.138],[21,101.08],[22,101.566],[23,100.879],[24,100.994],[25,100.701],[26,101.006],[27,98.72],[28,99.17],[29,97.939],[30,99.044],[31,98.029],[32,97.613],[33,97.024],[34,97.306],[35,98.309],[36,98.551],[37,98.581],[38,98.779],[39,98.735],[40,98.834],[41,98.22],[42,98.149],[43,99.524],[44,100.58],[45,99.096],[46,98.956],[47,99.191],[48,98.771],[49,98.235],[50,98.25],[51,99.214],[52,100.239],[53,100.345],[54,101.167],[55,101.147],[56,101.57],[57,101.449],[58,100.137],[59,99.591],[60,100]],:m],[:dot,4,95.8779,:o],[:dot,25,100.701,:o],[:dot,46,98.9558,:o],[:dot,60,100,:a]],:ticks=>[[4,["Month 4", "4"]],[25,["Month 25", "25"]],[46,["Month 46", "46"]],[60,["Month 60", "60"]]],:xname=>"Month"), [["Orange dots: dividends of 0.50 paid", "Orange: dividends of 0.50"],:o,:dot], [["Blue dot: this month, one dividend expected", "Blue: expected now"],:a,:dot], [["Grey line: the share price, about 100", "Grey: price"],:m,:line])
   end
 
   DRAWINGS["ratios/firm-age"] = lambda do |d|
     d.ruler(["Years on the stock exchange","Years on the exchange"],2003,2028,[[2005,:o,["First trade: end of 2005","2005"]],[2025,:a,["End of 2025","2025"]]],:spans=>[[2005,2025,:n,["7,305 days","7,305 days"]]],:ends=>false)
   end
 
-  DRAWINGS["ratios/leverage-component-of-book-to-price"] = lambda do |d|
-    d.given(d.rows(150,[["Shares only: book 40 of 100", "Shares only: 40 of 100"],:o,[[40,:a,nil,["Equity: 40", "40"]],[60,:p,nil,["Market value: 100", "100"]]]],[["With the debt: book 90 of 150", "With the debt: 90 of 150"],:v,[[90,:v,nil,["Equity and debt: 90", "90"]],[60,:w,nil,["Value: 150", "150"]]]]), [["Book to price with debt: 0.6", "With debt: 0.6"],:v])
-  end
-
   DRAWINGS["ratios/market-cap-to-gdp"] = lambda do |d|
-    d.rows(40,[["Market value of the companies: 30 trillion", "Market value: 30 trillion"],:a,[[12,:a,nil,["Company A: 12", "A: 12"]],[10,:a,nil,["Company B: 10", "B: 10"]],[8,:a,nil,["C: 8", "C: 8"]]]],[["GDP of the country: 40 trillion", "GDP: 40 trillion"],:o,[[40,:o,nil,["40", "40"]]]])
-  end
-
-  DRAWINGS["ratios/net-net-working-capital-per-share"] = lambda do |d|
-    d.given(d.flow([100,:b,["Cash", "Cash"]],[60,:b,["75% of the unpaid invoices", "Invoices"]],[30,:b,["Half of the stock", "Stock"]],[-70,:n,["All debts", "Debts"]],[nil,:a,["What is left", "Left"]]), [["Shares: 10 million", "Shares: 10 million"],:o])
+    d.rows(40,[["Market value of the companies: 30 trillion", "Market value: 30 trillion"],:a,[[12,:a,nil,["Largest company: 12", "1st: 12"]],[10,:a,nil,["Second: 10", "2nd: 10"]],[8,:a,nil,["Third: 8", "3rd: 8"]]]],[["GDP of the country: 40 trillion", "GDP: 40 trillion"],:o,[[40,:o,nil,["40", "40"]]]])
   end
 
   DRAWINGS["ratios/net-share-issuance"] = lambda do |d|
@@ -266,7 +172,4 @@ module DocsIllustrations
     d.ruler(["Years since the first trading day","Years since the first trade"],0,5,[[2.5,:a,["This company: 2.5","2.5"]]],:spans=>[[0.5,3,:n,["0.5 to 3 years: counts as recent","0.5 to 3: recent"]]])
   end
 
-  DRAWINGS["ratios/revenue-growth-rank"] = lambda do |d|
-    d.given(d.signed(["Rank in revenue growth among all companies, by year", "Rank in growth, by year"],[0.5, 0.7, 0.6, 0.8, 0.9],:a,:labels=>[d.s("Weight 1", "1"),d.s("Weight 2", "2"),d.s("Weight 3", "3"),d.s("Weight 4", "4"),d.s("Weight 5", "5")]), [["Weights: 1 to 5", "Weights: 1 to 5"],:o], [["Weights together: 15", "Together: 15"],:v])
-  end
 end
