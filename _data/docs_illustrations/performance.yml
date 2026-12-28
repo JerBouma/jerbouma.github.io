@@ -1,6 +1,7 @@
 # See ratios.yml for how an entry works.
 
 sharpe-ratio:
+  title: "Return above the risk free rate over a year: 6% on average, 12% swings"
   lead: >-
     Take a fund that earns 6% a year more than the risk free rate, with returns that swing by 12% a year.
     Each point of risk paid half a point of return. A fund that gets to the same 6% with half the swings
@@ -17,6 +18,7 @@ sharpe-ratio:
     while Bitcoin earned slightly less than the risk free rate:
   formula: 0
 beta:
+  title: "Stock against market over ten days: the slope of 1.25 is the Beta"
   drop:
   - The Ordinary Least Squares Beta (OLS Beta) is the textbook
   lead: >-
@@ -34,6 +36,7 @@ beta:
     "\\operatorname{var}\\left(R_{m}\\right)": o
   formula: 0
 blume-adjusted-beta:
+  title: "Blume's adjustment pulls a Beta of 1.5 a third of the way to 1"
   lead: >-
     Take a stock with an Ordinary Least Squares Beta of 1.5. Blume's adjustment pulls the Beta about a third of
     the way towards 1:
@@ -44,6 +47,7 @@ blume-adjusted-beta:
   color:
     "\\text{Beta}_{\\text{OLS}}": o
 vasicek-beta:
+  title: "Vasicek pulls a Beta of 1.5 three quarters of the way to 1"
   lead: >-
     Take a stock whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0. How far it
     is pulled towards that average depends on how noisy the estimate is. With a variance of 0.75, against 0.25 between
@@ -70,6 +74,7 @@ dimson-beta:
     b_{k}: a
   formula: 0
 scholes-williams-beta:
+  title: "Market slopes on the day before, the same day and the day after, less overlap: 1"
   lead: >-
     Take a share that trades little, whose slopes on the market are 0.3 on the day before, 0.6 on the same day and
     0.3 on the day after. The market's own returns are linked too, with an autocorrelation of 0.1, so a part would
@@ -84,6 +89,7 @@ scholes-williams-beta:
     "\\text{Beta}_{\\text{lead}}": v
     "\\rho_{m}": g
 upside-beta:
+  title: "Stock against market on rising days only: the upside Beta is 1.15"
   lead: >-
     Take ten days of a stock and the market, and keep only the six on which the market rose, on the right. Investors
     like a Beta above 1 on these days, and dislike it on the others. An ordinary Beta mixes the two. On rising days
@@ -97,6 +103,7 @@ upside-beta:
     "\\operatorname{var}\\left(R_{m}\\right)": o
   formula: 0
 downside-beta:
+  title: "Stock against market on falling days only: the downside Beta is 1.17"
   lead: >-
     Take ten days of a stock and the market, and keep only the four on which the market fell, on the left. Losses
     hurt more than gains please, so this is the Beta that matters for risk. A stock that is calm on good days can
@@ -110,6 +117,7 @@ downside-beta:
     "\\operatorname{var}\\left(R_{m}\\right)": o
   formula: 0
 frazzini-pedersen-beta:
+  title: "Frazzini-Pedersen pulls a Beta of 1.5 40% of the way to 1: 1.3"
   lead: >-
     Take a stock with a measured beta of 1.5. A very high or low beta is partly chance, and in the next years it
     tends to end up closer to 1. So the estimate is moved 40% of the way towards 1 in advance:
@@ -121,6 +129,7 @@ frazzini-pedersen-beta:
     "\\text{Beta}_{\\text{TS}}": o
   formula: 1
 fama-beta:
+  title: "A share that swings 30% a year, a market 20%: its Fama Beta is 1.5"
   lead: 'Take a share that swings by 30% a year, in a market that swings by 20%. Its Fama Beta is:'
   draw: true
   alt: A market that swings 20% next to a share that swings 30%, half as much again.
@@ -203,6 +212,7 @@ q5-model:
     EG: "y"
     Residuals: m
 grs-test-gibbons-ross-shanken:
+  title: "Monthly unexplained returns of ten portfolios, tested together"
   lead: >-
     Take ten portfolios and a model with three factors. If the model is complete, none of them earns anything
     extra. Each small bar alone could be chance, so the test weighs all ten at once. Below about 2 the
@@ -245,6 +255,7 @@ carhart-four-factor-model:
     MOM: g
     Residuals: m
 factor-asset-correlations:
+  title: "Daily returns of a small share and the size factor, on the same days"
   lead: >-
     Take the daily returns of a small company, less the risk free rate, next to the size factor, which
     is what small companies earned above large ones. The two mostly rise and fall on the same days, so
@@ -260,6 +271,7 @@ factor-asset-correlations:
     Factor Return: o
   formula: 1
 factor-correlations:
+  title: "Value and momentum returns over six months, which mostly move apart"
   lead: >-
     Take six months of two factors, value and momentum. In most months one earns money when the other
     loses it. A portfolio with both therefore swings less than one with either of them, and a correlation
@@ -344,6 +356,7 @@ jensen-alpha:
     Beta: v
     R_{m}: g
 market-timing-model:
+  title: "Fund return against market return: a bend upward means good timing"
   lead: >-
     Take a fund that holds more market risk before the market rises than before it falls, so its returns
     against the market's bend upward. In a month in which the market gains 2%, an alpha of 0.5, a Beta
@@ -362,6 +375,7 @@ market-timing-model:
     "\\Gamma": v
     Residuals: g
 henriksson-merton-model:
+  title: "Fund returns against market returns, with a steeper line above zero"
   lead: >-
     Take a fund that moves half as much as the market when the market falls, and as much as the market
     when it rises. In a month in which the market gains 2%, an alpha of 0.2, a Beta of 0.5 and an up market
@@ -381,6 +395,7 @@ henriksson-merton-model:
     Benchmark Excess Return: o
     Residuals: g
 fama-decomposition:
+  title: "Selectivity of 1.4%: the fund earned more than its risk called for"
   lead: >-
     Take a fund that returns 13%, with a risk free rate of 2% and a market that returns 10%. The fund's
     total risk is 24% and the market's 20%, so the fund should have earned 1.2 times the market's 8% above
@@ -409,6 +424,7 @@ style-analysis:
     The ARK Innovation fund's returns are explained almost wholly by small growth, at 99% of the mix,
     while Berkshire's mix was 88% large value and 12% cash:
 beta-implied-return:
+  title: "A stock with a Beta of 1.8 falls 9% when the market falls 4%"
   lead: >-
     Take a day on which the market falls 4% and a stock with a Beta of 1.8 falls 9%. The other 1.8 points are the
     stock's own. The part that the market explains is:
@@ -438,6 +454,7 @@ bull-and-bear-beta:
     Bull Beta: a
     Bear Beta: o
 beta-fragility:
+  title: "Fund returns: the two ends average -2%, below the 1% of a flat day"
   lead: >-
     Take a fund on three kinds of days. When the market falls 10% it loses 12%, and when the market rises
     10% it gains only 8%. The average of those two lies below the 1% of a flat day. The fund suffers more
@@ -456,6 +473,7 @@ beta-fragility:
     "\\text{Return}_{\\text{high}}": o
     "\\text{Return}_{\\text{middle}}": g
 r-squared:
+  title: "Six months of fund and market returns: a line explains 97% of the moves"
   lead: >-
     Take a fund and its market over six months, with one dot per month: the market's return across and
     the fund's return up. The dots lie close to a straight line:
@@ -471,11 +489,12 @@ r-squared:
     Returns: o
     Benchmark Returns: a
 risk-decomposition:
+  title: "Systematic and specific risk add up as squares: 0.09 + 0.16 = 0.25"
   lead: >-
     Take an asset with a systematic risk of 30% and a specific risk of 40%. Its total risk is 50%, the
     square root of the two squares added together:
   draw: true
-  alt: A right-angled triangle with sides of 30% and 40% and a long side of 50%.
+  alt: Squares of 30% and 40%, of 0.09 and 0.16, next to the square of 50%, which is 0.25.
   formula: 2
   numbers: "\\sqrt{[o:30\\%]^{2} + [a:40\\%]^{2}} = 50\\%"
   chart: >-
@@ -574,6 +593,7 @@ deflated-sharpe-ratio-dsr:
     PSR: a
     "\\text{SR}^{*}": o
 sharpe-ratio-standard-error:
+  title: "A daily Sharpe Ratio of 0.05 over 252 days, with its standard error"
   lead: >-
     Take a daily Sharpe Ratio of 0.05, measured over a year of 252 days. That is about 0.8 a year, a good
     result. But the true ratio can easily lie 0.063 higher or lower, so even zero is not far away. Four
@@ -589,6 +609,7 @@ sharpe-ratio-standard-error:
     "n": o
   formula: 0
 minimum-track-record-length:
+  title: "Returns needed before a Sharpe Ratio of 0.1 is clearly above zero: 273"
   lead: >-
     Take a Sharpe Ratio of 0.1 per return on normal returns, which have a skewness of 0 and a kurtosis
     of 3, and 95% confidence. The track record needs about 273 returns before the ratio is clearly above
@@ -608,6 +629,7 @@ minimum-track-record-length:
     "\\gamma_{4}": "y"
     Z_{\alpha}: v
 sortino-ratio:
+  title: "Eight years of excess return: average 6%, downside deviation 10%"
   lead: >-
     Take a fund with these excess returns over eight years. They average 6%, the dashed line, and only
     the two losses in orange count towards the downside deviation of 10%:
@@ -636,6 +658,7 @@ smart-sortino-ratio:
     "n": v
   formula: 0
 adjusted-sortino-ratio:
+  title: "Sortino Ratio of 1.2 divided by the square root of 2 gives 0.85"
   lead: >-
     Take a fund whose gains and losses are equally large. The Sortino Ratio only counts the losses as risk, so it
     is always higher than the Sharpe Ratio, although nothing is better about the fund. Divided by the square root
@@ -716,6 +739,7 @@ modified-treynor-ratio:
     Portfolio Beta: v
     Benchmark Volatility: g
 m2-ratio:
+  title: "Scaled to the market's 15% volatility, the fund's 12% becomes 9.5%"
   lead: >-
     Take a fund with a return of 12% at 20% volatility, against a risk free rate of 2% and a market with 15% volatility.
     Scaled to the market's volatility, the fund would have returned:
@@ -733,6 +757,7 @@ m2-ratio:
     Portfolio Standard Deviation: v
     Benchmark Standard Deviation: g
 m2-for-sortino:
+  title: "Matched to the benchmark's 6% downside deviation, the fund returns 8%"
   lead: >-
     Take a fund with a return of 12% against a risk free rate of 2%, and measure only the falls. Its downside deviation
     is 10%, so its Sortino Ratio is 1. The benchmark's downside deviation is 6%. Matched to that risk, the fund
@@ -749,6 +774,7 @@ m2-for-sortino:
     Sortino Ratio: o
     Benchmark Downside Deviation: v
 appraisal-ratio:
+  title: "An alpha of 3% against 6% of own swings: a ratio of 0.5"
   lead: >-
     Take a stock whose Jensen Alpha is 3% a year, and whose returns the market does not explain swing by 6% a year:
   draw: true
@@ -760,6 +786,7 @@ appraisal-ratio:
     Jensen Alpha: a
     CAPM Residual: o
 modified-jensen-alpha:
+  title: "A 3% alpha divided by a Beta of 1.2: 2.5% per unit of Beta"
   cut:
   - >-
     Where the Appraisal Ratio divides by the risk the market does not explain, the Modified Jensen Alpha divides
@@ -777,6 +804,7 @@ modified-jensen-alpha:
     Beta: o
   formula: 0
 alternative-jensen-alpha:
+  title: "A 3% alpha against a market risk of 18%: a ratio of 0.17"
   lead: >-
     Take a fund with a Jensen Alpha of 3%. Here it is set against the market risk that was taken for it, the Beta
     of 1.2 times the volatility of the market of 15%, which is 18%. The result can be read next to a Sharpe Ratio:
@@ -817,6 +845,7 @@ omega-ratio:
     Return: a
     MAR: v
 rachev-ratio:
+  title: "Average of the best two of twelve months over the worst two: 1.4"
   lead: >-
     Take twelve monthly returns, sorted from worst to best. The Rachev Ratio compares the average of the
     best sixth, in blue, with that of the worst sixth, in orange:
@@ -845,6 +874,7 @@ starr-ratio:
     Excess Return: a
     CVaR: o
 morningstar-risk-adjusted-return-mrar:
+  title: "Four months of excess return, scored so that losses count more"
   lead: >-
     Take four months of a fund. Each is turned into a score in which a loss weighs more than a gain of
     the same size, as most investors feel it. The result is the steady return a year that an investor
@@ -862,6 +892,7 @@ morningstar-risk-adjusted-return-mrar:
     T: v
   formula: 1
 morningstar-risk:
+  title: "Two funds with 9% above cash: the volatile one keeps only 6.5%"
   lead: >-
     Take two funds that both earned 9% above cash. An investor who dislikes losses values the volatile
     one at only 6.5%. The part that is lost to the swings, in grey, is the risk. For the volatile fund:
@@ -876,6 +907,7 @@ morningstar-risk:
     "\\text{MRAR}(\\gamma)": o
   formula: 0
 roy-s-safety-first-ratio:
+  title: "Monthly returns average 1.29%, below the 2% that is wanted: -0.17"
   lead: >-
     Take twelve monthly returns with an average of 1.29% and a standard deviation of 4.23%. The average
     is below the threshold of 2%, so Roy's ratio is negative:
@@ -892,6 +924,7 @@ roy-s-safety-first-ratio:
     MAR per Observation: o
     Standard Deviation: g
 upside-potential-ratio:
+  title: "Average gain of 2.46 a month against a downside deviation of 2.27: 1.08"
   lead: >-
     Take twelve monthly returns. The gains above zero add up to 29.5 points, and the squares of the losses
     to 62:
@@ -904,6 +937,7 @@ upside-potential-ratio:
     Upside Potential: a
     Downside Deviation: o
 farinelli-tibiletti-ratio:
+  title: "Average gain of 2.46 against a loss measure of 2.27: a ratio of 1.08"
   lead: >-
     Take twelve monthly returns. The gains and the losses each get an order, a power that says how much the large
     ones weigh. With 1 for the gains and 2 for the losses it is the Upside Potential Ratio again, and with a higher
@@ -917,6 +951,7 @@ farinelli-tibiletti-ratio:
     "\\text{MAX}(\\text{Excess Return}, 0)": a
     "\\text{MAX}(-\\text{Excess Return}, 0)": o
 risk-return-ratio:
+  title: "A return of 10% a year with a deviation of 20%: a ratio of 0.5"
   lead: >-
     Take an asset with a mean return of 10% a year and a standard deviation of 20%. Its risk-return ratio
     is:
@@ -928,6 +963,7 @@ risk-return-ratio:
   numbers: "\\frac{[a:10\\%]}{[o:20\\%]} = 0.5"
   chart: 'Microsoft''s ratio was highest at 2.23 in 2021 and lowest at -0.76 in 2022:'
 d-ratio:
+  title: "Width is the number of months, height the points: a D Ratio of 0.24"
   lead: >-
     Take twelve monthly returns: 4 losses that add up to 14 points, and 8 gains that add up to 29.5 points.
     The d Ratio weighs each side by its count:
@@ -943,6 +979,7 @@ d-ratio:
     "\\min\\left(\\text{Return}_{i}, 0\\right)": o
     "\\max\\left(\\text{Return}_{i}, 0\\right)": a
 prospect-ratio:
+  title: "Gains of 29.5 against losses of 14 counted 2.25 times: -0.07"
   lead: >-
     Take twelve monthly returns, with gains of 29.5 points, losses of 14 and a downside deviation of 2.27,
     against a threshold of 0. The losses count 2.25 times as much as gains, so the two net to a negative
@@ -962,6 +999,7 @@ prospect-ratio:
     MAR: g
     Downside Deviation: "y"
 omega-excess-return:
+  title: "A return of 10% less a charge of 3.6% for downside risk leaves 6.4%"
   lead: >-
     Take a fund that returns 10%, with a downside Beta of 1.2 against a benchmark whose downside risk
     is 10%. The charge for that risk is 3.6%, so 6.4% is left:
@@ -990,6 +1028,7 @@ risk-measure-ratio:
     "\\text{Risk Measure}(\\text{Daily Returns})": o
   formula: 0
 probabilistic-momentum:
+  title: "Share and benchmark over 61 days: an 88% chance the lead is real"
   lead: >-
     Take a share that gets ahead of its benchmark, the dashed line. The lead is divided by how much it
     swings, and multiplied by the root of the number of days. A small lead that lasts can be more certain
@@ -1004,6 +1043,7 @@ probabilistic-momentum:
     N: o
   formula: 1
 maximum-daily-return:
+  title: "Twenty daily returns of a month: the five best average 3.6%"
   lead: >-
     Take the twenty trading days of a month. One day of 6% draws attention, and buyers who hope for another
     one push the price up. Shares like that have often done worse in the month after. The average of the
@@ -1019,6 +1059,7 @@ maximum-daily-return:
     "\\texttt{top}": o
   formula: 0
 52-week-high-ratio:
+  title: "Last close of 100 against a high of 120: a ratio of 0.83"
   lead: >-
     Take a stock that rises from 80 to 120 over the year and then falls back to 100. Its 52-week high
     ratio is the last close over the highest close:
@@ -1045,6 +1086,7 @@ information-discreteness:
     Negative Share: a
     Positive Share: o
 time-series-momentum:
+  title: "Monthly excess returns added up over a year: 7.5%, so the signal is long"
   lead: >-
     Take a year of monthly excess returns that add up to 7.5%, on an asset with a volatility of 20% a
     year. The sum is positive, so the signal is long, and it takes twice the asset to reach the target
@@ -1076,6 +1118,7 @@ residual-momentum:
     "\\operatorname{std}\\left(\\epsilon_{s}\\right)": o
   formula: 1
 liquidity-beta:
+  title: "Parts of a stock's return in one month, which add up to 2.4%"
   lead: >-
     Take a stock in a month in which trading became easier in the whole market. That liquidity shock of
     2, times the liquidity beta of 0.4, adds 0.8% to its return. A stock with a high beta falls hard when
@@ -1101,6 +1144,7 @@ liquidity-beta:
     "\\epsilon_{t}": m
   formula: 0
 intermediary-beta:
+  title: "Stock return against the change in broker leverage, with a slope of 0.5"
   lead: >-
     Take the leverage of brokers and dealers, who buy with borrowed money when times are good. A stock
     that rises along with that leverage falls when they have to sell. The slope is its intermediary beta.
@@ -1132,6 +1176,7 @@ momentum:
     R_{t-m}: a
   formula: 0
 six-minus-one-momentum:
+  title: "Twelve monthly returns: the five from two to six months ago count"
   lead: >-
     Take the last twelve monthly returns of a stock. Only five count, the last half year without its final month.
     This reacts faster than the momentum over a year, and is also wrong more often:
@@ -1158,6 +1203,7 @@ intermediate-momentum:
     R_{t-m}: a
   formula: 0
 short-term-reversal:
+  title: "Twelve monthly returns: only the last, a fall of 4%, counts"
   lead: >-
     Take the last twelve monthly returns of a stock. Only the last one counts, a fall of 4%, the month that momentum
     leaves out. Such a fall is often caused by someone who had to sell quickly, and a part of it comes back in the
@@ -1171,6 +1217,7 @@ short-term-reversal:
     R_{t-1}: a
   formula: 0
 medium-term-reversal:
+  title: "Eighteen monthly returns: the six oldest, from 18 to 13 months back, count"
   lead: >-
     Take a stock that did well between a year and a half and a year ago. Around that age momentum has run out and
     starts to turn around: the winners of then tend to lag. Of the six coloured months, the first three are shown:
@@ -1223,6 +1270,7 @@ off-season-return:
     R_{t-m}: o
     Seasonal: a
 bootstrap-statistics:
+  title: "Annual return in 1,000 reshuffled histories; the real one is 10%"
   lead: >-
     Take the three years in which a fund earned 33% in total. Its months are drawn again at random, a
     thousand times, and each time the return is calculated anew. The bars show how much of the result
@@ -1239,6 +1287,7 @@ bootstrap-statistics:
     P: o
     N: v
 variability-weighted-return-vwr:
+  title: "A 20% return counts as 19.7% after a penalty for its swings"
   lead: >-
     Take a fund that ends a year at 1.2 times its start. The dashed line is the steady growth path, and
     the fund deviates from it with a standard deviation of 2.3%. That is little against the maximum of
@@ -1255,6 +1304,7 @@ variability-weighted-return-vwr:
     "\\texttt{maximum\\_deviation}": v
     "\\texttt{tau}": g
 strategy-risk:
+  title: "Win rate of 56% over 250 bets: a 10% chance of falling short of 52%"
   lead: >-
     Take a strategy that wins 56% of its bets and needs 52% to reach its target. In a year of 250 bets
     the share can fall short by chance alone. The shaded part is how often that happens, although the
@@ -1273,6 +1323,7 @@ strategy-risk:
     N: v
   formula: 6
 calmar-ratio:
+  title: "Return of 20% divided by the largest fall from a peak, 26%: 0.78"
   lead: >-
     Take a fund that rises from 100 to a peak of 121, falls to 90 and recovers to 120. The Calmar Ratio
     divides its return by the largest fall from a peak, here about 26%:
@@ -1286,6 +1337,7 @@ calmar-ratio:
     Return: a
     Maximum Drawdown: o
 sterling-ratio:
+  title: "A return of 22% over the deepest falls of 23.2% plus 10 points: 0.66"
   lead: >-
     Take a fund that returns 22%, while its deepest falls average 23.2%. The Sterling Ratio divides the
     return by that average plus 10 points:
@@ -1299,6 +1351,7 @@ sterling-ratio:
     D_{\text{Lar}}: o
     Adjustment: v
 burke-ratio:
+  title: "A fund's three falls on the way from 100 to 110, which the ratio squares"
   lead: >-
     Take a fund that falls three times on its way from 100 to 110, by 5%, 23% and 5%, while the risk free rate gives
     2%. The Burke Ratio counts every fall, squared, so the largest weighs most:
@@ -1312,6 +1365,7 @@ burke-ratio:
     Risk Free Rate: v
     Drawdown: o
 modified-burke-ratio:
+  title: "The Burke falls of a fund, divided by its seven months: 0.88"
   lead: >-
     Take a fund that gained 10% against 2% for the risk free rate, with three falls on the way. The ordinary Burke
     Ratio gets worse with every year of history, as more falls are added. Dividing by the number of months, seven
@@ -1330,6 +1384,7 @@ modified-burke-ratio:
     Drawdown: o
     N: g
 ulcer-performance-index-upi:
+  title: "Falls below the highest value on four of eight dates: an Ulcer Index of 4.4%"
   lead: >-
     Take a fund that returns 8% over eight dates, when the risk free rate is 2%. On four of the dates
     it is below its highest value, by up to 9.4%. The Ulcer Index is the root of the average squared fall
@@ -1359,6 +1414,7 @@ gain-to-pain-ratio:
     "\\min\\left(\\text{Return}_{i}, 0\\right)": o
     Return: a
 omega-sharpe-ratio:
+  title: "Returns above a threshold of 1 a month, against the shortfalls: 0.19"
   lead: >-
     Take twelve monthly returns that add up to 15.5 points, and a threshold of 1 a month, so 12 in total.
     The five months below the threshold fall short of it by 18.5 points:
@@ -1389,6 +1445,7 @@ pain-ratio:
     Risk Free Rate: v
     Pain Index: o
 serenity-index:
+  title: "A fund's gains of 24% against its falls: Serenity Index of 1.89"
   lead: >-
     Take a fund that rises 24% when the risk free rate is 4%, and falls 18% and later 20% on its way.
     Its Ulcer Index is 10.6%. Its deepest fall is as large as its volatility, which gives a Pitfall Indicator
@@ -1419,6 +1476,7 @@ tracking-error:
     Portfolio Returns: o
     Benchmark Returns: a
 information-ratio:
+  title: "Excess return of 0.5 a month, over a tracking error of 2: 0.25"
   lead: >-
     Take a fund that returns 1.5% a month on average, against 1% for its benchmark, with a tracking error
     of 2%. The Information Ratio is:
@@ -1433,6 +1491,7 @@ information-ratio:
     Benchmark Return: v
     Tracking Error: o
 upside-capture-ratio:
+  title: "On rising days the fund gains 10% against the benchmark's 8%: 125%"
   lead: >-
     Take a fund that gains 10% over the days its benchmark rose, while the benchmark gains 8% on those
     days:
@@ -1473,6 +1532,7 @@ win-rate:
     N_{\text{Win}}: a
     N: o
 capture-ratios:
+  title: "On rising days the fund gains 6% against the benchmark's 10%: 0.6"
   lead: >-
     Take a fund that rises 6% on the days its benchmark rises 10%. Over the rising days the fund captures
     this share of the benchmark's gain:
@@ -1501,6 +1561,7 @@ outperformance-probability:
     N_{\text{Above}}: a
     N_{\text{Differ}}: m
 sharpe-ratio-difference-test:
+  title: "Sharpe Ratios of 0.3 and 0.1: a gap that chance alone gives 18% of the time"
   lead: >-
     Take two funds with Sharpe Ratios of 0.3 and 0.1 over 46 months, whose returns have a correlation
     of 0.5. That gives the difference of 0.2 a standard error of 0.15. If the true difference were zero,
@@ -1522,6 +1583,7 @@ sharpe-ratio-difference-test:
     "\\rho": v
     "n": g
 ledoit-wolf-test:
+  title: "Fund A earns more, but the steeper line gives Fund B the higher ratio"
   lead: >-
     Take two funds. Fund A earns more, but Fund B has the steeper line and so the higher Sharpe Ratio.
     The test asks whether that gap is more than chance, and takes into account that returns have fat tails
@@ -1576,6 +1638,7 @@ currency-contribution:
     Local Return: a
     Return: o
 compound-growth-rate:
+  title: "A value of 100 grows 14.9% a year to 200 after five years"
   lead: 'Take an investment worth 100 at the start and 200 after five years. It grows at a constant rate
     of:'
   draw: true
@@ -1603,6 +1666,7 @@ correlation-matrix:
     "\\sigma_{A}": a
     "\\sigma_{B}": o
 covariance-matrix:
+  title: "Daily returns of two stocks: mostly the same sign, so the covariance is 3.25"
   lead: >-
     Take five days of two stocks. On days when both rise or both fall, their product is positive. Here
     that happens on four of the five days, so the covariance is above zero. The matrix holds this number
@@ -1623,6 +1687,7 @@ covariance-matrix:
     "\\operatorname{mean}\\left(\\text{Return}_{B}\\right)": g
     N: "y"
 return-statistics:
+  title: "Eleven wins of 3% and nine losses of 2% give 0.75% per trade"
   lead: >-
     Take 20 trades. Eleven of them win 3% on average and nine lose 2%, the dashed lines. The win rate
     alone says little, since a trader can lose money with many small wins and a few large losses. Together
@@ -1639,6 +1704,7 @@ return-statistics:
     Average Win: o
     Average Loss: v
 kelly-criterion:
+  title: "Winning 60% of trades with equal gains and losses gives a Kelly share of 20%"
   lead: >-
     Take a strategy that wins 60% of its trades and gains as much on a win as it loses on a loss. The
     Kelly share of capital to put at risk is:
@@ -1651,6 +1717,7 @@ kelly-criterion:
     Win Rate: a
     Payoff Ratio: o
 coskewness:
+  title: "Ten monthly products of a stock and the squared market: month 6 is -42"
   lead: >-
     Take ten months of a stock and the market. In month 6 the market fell hard and the stock fell twice
     as far. Squaring the market gives that month most of the weight. A result below zero means that the
@@ -1668,6 +1735,7 @@ coskewness:
     "\\sigma_{i}": v
     "\\sigma_{m}": g
 cokurtosis:
+  title: "Ten months of a stock against the market, with the far months weighed most"
   lead: >-
     Take ten months of a stock and the market, with the averages as dashed lines. In month 6 both were
     far below them. The third power of the market lets such extremes decide, and keeps the direction.
@@ -1687,6 +1755,7 @@ cokurtosis:
     "\\sigma_{i}": v
     "\\sigma_{m}": g
 stability-of-returns:
+  title: "Total return by month: a straight line explains 85% of its path"
   lead: >-
     Take a fund that earns a little under 1% a month, some months more and some less. If it earned exactly
     the same every month, all dots would lie on the line. Here the line explains 85% of how the total
@@ -1702,6 +1771,7 @@ stability-of-returns:
   numbers: "\\text{R Squared}([a:\\text{total return}], [o:\\text{month}]) = 0.85"
   formula: 1
 trailing-returns:
+  title: "Closes one year, three months and one month ago, against the latest close"
   lead: >-
     Take a fund that closes at 108.5. It closed at 111.3 a month ago, at 104.3 three months ago and at
     100 a year ago, so it is down 2.5% over the month, up 4% over the quarter and up 8.5% over the year.
@@ -1731,6 +1801,7 @@ calendar-returns:
     Month Return: a
   numbers: "(1 + [a:0.01]) \\cdot (1 - [a:0.02]) \\cdot (1 + [a:0.03]) \\cdot \\ldots - 1 = 8.0\\%"
 forecast-cone:
+  title: "Simulated growth over 20 days; the upper line sits two deviations up"
   lead: >-
     Take a strategy that is simulated a thousand times, 20 days ahead. A few of those paths are shown
     in grey. The further ahead, the more they differ, so the distance to the average grows. A real result
@@ -1747,6 +1818,7 @@ forecast-cone:
     "\\operatorname{std}\\left(\\text{Wealth}_{t}\\right)": v
   numbers: "[a:1.08] + [o:2] \\cdot [v:0.05] = 1.18"
 smoothing-index:
+  title: "A reported month is made of 60% this month, 30% a month ago and 10% two ago"
   lead: >-
     Take a fund that owns buildings. Their value is updated slowly, so a reported month holds only 60%
     of what happened in it, plus parts of the two months before. The fund then looks calmer than it is.
@@ -1780,6 +1852,7 @@ return-concentration:
     w_{j}: a
     N: o
 factor-analysis:
+  title: "Six stocks ranked by score, against the rank by the return that followed"
   lead: >-
     Take six stocks, ranked by a measure of performance, such as the Sharpe Ratio, and again by what they returned
     afterwards. Every dot is a stock. When the score says something about returns, the dots lie close to the dashed
@@ -1795,6 +1868,7 @@ factor-analysis:
     f_{i,t}: a
     R_{i,t}: o
 probability-of-backtest-overfitting-pbo:
+  title: "Chance the best strategy in one half loses out in the other: 30%"
   lead: >-
     Take many strategies that are tested on the same history. The history is split in two in ten ways,
     and the best strategy of the first part is checked in the second. In three splits it ends up in the
@@ -1820,6 +1894,7 @@ risk-free-rate:
   color:
     Annual Risk-Free Rate: a
 risk-premium:
+  title: "A share with a Beta of 1.2 earns 3% plus 1.2 times the 5% premium: 9%"
   lead: >-
     Take a share with a beta of 1.2, in a market that is expected to return 8% while the risk-free rate
     is 3%. The market premium is 5%, the share asks 1.2 times that, and its expected return is 9%:
@@ -1834,6 +1909,7 @@ risk-premium:
     Beta: o
     Expected Market Return: v
 annualization:
+  title: "Two half years of 10% each compound to 21% over the year"
   lead: >-
     Take a fund that returns 10% in six months. If it does so again, the second 10% is earned on 110 instead
     of 100, so the year ends 21% higher:
@@ -1851,6 +1927,7 @@ annualization:
     Periods per Year: o
     Number of Periods: v
 benchmark:
+  title: "A fund's 12% is 9 points from the index and 3 points its own"
   lead: >-
     Take a fund that returns 12% in a year in which the index it is compared with returns 9%. Most of
     the result came with the market, and 3 points are its own:
@@ -1860,6 +1937,7 @@ benchmark:
     Measured against the S&P 500 fund, Nvidia did best in 2023, with an information ratio of 0.15, and
     fell behind only in 2022:
 factor-models:
+  title: "Each factor's step toward the fund's 8% excess return"
   lead: >-
     Take a fund with an excess return of 8% in a year. The market adds 5%, size 2%, value and profitability
     0.5% each, and investment takes off 0.5%. An alpha of 1% and a residual of -0.5% are what the factors

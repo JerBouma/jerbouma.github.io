@@ -4,28 +4,78 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
+  class Pen
+    # ten days of a stock against the market (upside and downside days when tones says so), both axes named, the slope named
+    def beta_named(tones, *notes)
+      days = [[2, 2.9], [1, 1], [1.5, 2.2], [0.5, 1.1], [3, 3.6], [1.2, 1.4], [-1.5, -1.6], [-0.5, -0.8], [-2.5, -3.2], [-2, -2.3]]
+      kept, left = days.partition { |x, _| x.positive? ? tones != :down : tones != :up }
+      mx, my = [0, 1].map { |i| kept.sum { |q| q[i] } / kept.size.to_f }
+      slope = kept.sum { |x, y| (x - mx) * (y - my) } / kept.sum { |x, _| (x - mx)**2 }
+      ends = [kept.map(&:first).min - 0.3, kept.map(&:first).max + 0.3].map { |x| [x, my + slope * (x - mx)] }
+      items = [[:level, 0, :n, "0%"], [:at, 0, :n, nil], [:dots, left, :n], [:dots, kept, :m], [:line, ends, :m]]
+      items << [:text, tones == :down ? -2.9 : 0.12, tones == :down ? 1.2 : 3.9, ["Slope, the Beta: #{num(slope.round(2))}", "Beta: #{num(slope.round(2))}"], :m, :start]
+      items << [:text, -3.1, 4.6, ["Stock return (%)", "Stock (%)"], :m, :start]
+      given(plot(["Stock return, for each market return (%)", "Stock, for the market (%)"], [-3.2, 3.6], [-4.4, 5], items,
+                 :ticks => [[-2.5, "-2.5%"], [0, "0%"], [3, "3%"]], :xname => ["Market return (%)", "Market (%)"]), *notes)
+    end
+
+    # a beta measured and pulled towards the average of 1: the average, the adjusted beta and the raw beta, each named
+    def pulled_named(used, name, raw, *notes)
+      from = ruler(["Beta", "Beta"], 0.9, 1.6, [[1, :m, ["Average beta: 1", "Average: 1"], :up], [used, :t, ["#{name} beta: #{num(used)}", "#{name}: #{num(used)}"], :down], [raw, :o, ["Raw beta: #{num(raw)}", "Raw: #{num(raw)}"]]],
+                   :spans => [[1, used, :n, nil], [used, raw, :p, nil]])
+      notes.empty? ? from : given(from, *notes)
+    end
+
+    # six stocks ranked by score, against the rank by the return that followed, with the same-rank line named
+    def rank_named
+      given(plot(["Rank by return afterwards, for each rank by score", "Rank by return"], [0.4, 6.6], [0.3, 6.7],
+                 [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 3.4, 1.3, ["Dashed: the same rank", "Same rank"], :m, :start]],
+                 ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], xname: ["Rank by score", "Score"]),
+            [["Rank by score: 1 to 6", "By score: 1 to 6"], :a], [["Rank by return: 2, 1, 3, 5, 4, 6", "By return: 2, 1, 3, 5, 4, 6"], :o])
+    end
+
+    # the return a fund would have had with the risk of the market: the two risks named under their dashed lines
+    def matched_named(fund, market, result, risk, tones, *notes)
+      items = [[:line, [[0, 2], [fund, 12]], :m], [:at, market, tones[:market], ["Benchmark risk: #{market}%", "#{market}%"]], [:at, fund, tones[:risk], ["Fund risk: #{fund}%", "#{fund}%"]],
+               [:dot, 0, 2, :a, ["Risk free rate: 2%", "Risk free: 2%"], :downright], [:dot, fund, 12, tones[:fund], ["Fund: 12%", "Fund: 12%"], :upleft], [:dot, market, result, :m, ["Matched: #{num(result)}%", "Matched: #{num(result)}%"], :upleft]]
+      from = plot(["Return, for each level of risk (%)", "Return, for each risk (%)"], [0, fund * 1.2], [0, 14.5], items, :ticks => [[0, "0%"]], :xname => risk)
+      given(from, *notes)
+    end
+
+    # the falls of a fund from 100 to 110, each one named as a fall
+    def falls_named(tones, *notes)
+      items = [[:line, [100, 95, 104, 80, 92, 101, 96, 110].each_with_index.map { |v, i| [i, v] }, :m]]
+      items += [[[0, 100], [1, 95]], [[2, 104], [3, 80]], [[5, 101], [6, 96]]].map { |l| [:line, l, tones[:fall]] }
+      items += [[:line, [[0, 100], [7, 102]], tones[:free], true], [:text, 0.05, 90, ["Fall: -5%", "-5%"], tones[:fall], :start], [:text, 2.7, 94, ["Fall: -23%", "-23%"], tones[:fall], :start], [:text, 5.05, 94, ["Fall: -5%", "-5%"], tones[:fall], :start],
+                [:text, 6.9, 81, ["Risk free: 102", "Risk free: 102"], tones[:free], :end], [:dot, 7, 110, tones[:fund], "110", :up]]
+      from = plot(["Value of the fund over seven months", "Value of the fund"], [0, 7], [72, 118], items, xname: ["Month", "Month"])
+      notes.empty? ? from : given(from, *notes)
+    end
+  end
+
+
   DRAWINGS["performance/beta"] = lambda do |d|
-    d.beta_days(:all, [["How the two move together: 4.15", "Together: 4.15"], :a], [["How the market moves: 3.33", "Market: 3.33"], :o])
+    d.beta_named(:all, [["Covariance of the two: 4.15", "Covariance: 4.15"], :a], [["Variance of the market: 3.33", "Variance: 3.33"], :o])
   end
 
   DRAWINGS["performance/upside-beta"] = lambda do |d|
-    d.beta_days(:up, [["How the two move together: 0.88", "Together: 0.88"], :a], [["How the market moves: 0.77", "Market: 0.77"], :o])
+    d.beta_named(:up, [["Covariance on rising days: 0.88", "Covariance: 0.88"], :a], [["Variance of the market: 0.77", "Variance: 0.77"], :o])
   end
 
   DRAWINGS["performance/downside-beta"] = lambda do |d|
-    d.beta_days(:down, [["How the two move together: 0.85", "Together: 0.85"], :a], [["How the market moves: 0.73", "Market: 0.73"], :o])
+    d.beta_named(:down, [["Covariance on falling days: 0.85", "Covariance: 0.85"], :a], [["Variance of the market: 0.73", "Variance: 0.73"], :o])
   end
 
   DRAWINGS["performance/blume-adjusted-beta"] = lambda do |d|
-    d.pulled(1.335, "Blume")
+    d.pulled_named(1.335, "Blume", 1.5)
   end
 
   DRAWINGS["performance/vasicek-beta"] = lambda do |d|
-    d.pulled(1.125, "Vasicek", [["Variance of the estimate: 0.75", "Estimate: 0.75"], :g], [["Variance between stocks: 0.25", "Stocks: 0.25"], :v], :average => :a)
+    d.pulled_named(1.125, "Vasicek", 1.5, [["Variance of the estimate: 0.75", "Estimate: 0.75"], :g], [["Variance between stocks: 0.25", "Stocks: 0.25"], :v])
   end
 
   DRAWINGS["performance/frazzini-pedersen-beta"] = lambda do |d|
-    d.pulled(1.3, "Used")
+    d.pulled_named(1.3, "Frazzini-Pedersen", 1.5)
   end
 
   DRAWINGS["performance/dimson-beta"] = lambda do |d|
@@ -33,7 +83,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/scholes-williams-beta"] = lambda do |d|
-    d.flow([0.3, :a, ["Market the day before", "Before"]], [0.6, :o, ["Same day", "Same day"]], [0.3, :v, ["Day after", "After"]], [-0.2, :g, ["Autocorrelation", "Autocorr."]], [nil, :m, ["Beta", "Beta"]])
+    d.flow([0.3, :a, ["Market the day before", "Before"]], [0.6, :o, ["Same day", "Same day"]], [0.3, :v, ["Market the day after", "Day after"]], [-0.2, :g, ["Autocorrelation of the market", "Autocorrelation"]], [nil, :m, ["Beta", "Beta"]])
   end
 
   DRAWINGS["performance/q5-model"] = lambda do |d|
@@ -57,7 +107,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/adjusted-sortino-ratio"] = lambda do |d|
-    d.flow([1.2, :a, ["Sortino Ratio", "Sortino"]], [-0.35, :n, ["Divided by the root of 2", "Root of 2"]], [nil, :m, ["Adjusted, next to a Sharpe Ratio", "Adjusted"]])
+    d.flow([1.2, :a, ["Sortino Ratio", "Sortino"]], [-0.35, :n, ["Cut by 0.35: the square root of 2", "Cut by 0.35"]], [nil, :m, ["Adjusted, next to a Sharpe Ratio", "Adjusted"]])
   end
 
   DRAWINGS["performance/probabilistic-sharpe-ratio-psr"] = lambda do |d|
@@ -85,31 +135,31 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/m2-ratio"] = lambda do |d|
-    d.matched(20, 15, 9.5, ["Volatility", "Volatility"], { :fund => :o, :market => :g, :risk => :v }, [["Volatility of the fund: 20%", "Fund: 20%"], :v], [["Volatility of the market: 15%", "Market: 15%"], :g])
+    d.matched_named(20, 15, 9.5, ["Volatility", "Volatility"], { :fund => :o, :market => :g, :risk => :v }, [["Volatility of the fund: 20%", "Fund: 20%"], :v], [["Volatility of the market: 15%", "Market: 15%"], :g])
   end
 
   DRAWINGS["performance/m2-for-sortino"] = lambda do |d|
-    d.matched(10, 6, 8, ["Downside deviation", "Downside deviation"], { :fund => :n, :market => :v, :risk => :n }, [["Sortino Ratio: 1", "Sortino Ratio: 1"], :o], [["Downside deviation of the benchmark: 6%", "Benchmark: 6%"], :v])
+    d.matched_named(10, 6, 8, ["Downside deviation", "Downside deviation"], { :fund => :n, :market => :v, :risk => :n }, [["Sortino Ratio: 1", "Sortino Ratio: 1"], :o], [["Downside deviation of the benchmark: 6%", "Benchmark: 6%"], :v])
   end
 
   DRAWINGS["performance/appraisal-ratio"] = lambda do |d|
-    d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Swings beyond the market (%)", "Own swings (%)")])
+    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Swings beyond the market (%)", "Own swings (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
   end
 
   DRAWINGS["performance/modified-jensen-alpha"] = lambda do |d|
-    d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 1.2], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Beta", "Beta")])
+    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 1.2], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Beta", "Beta")]), [["Ratio: 3 / 1.2 = 2.5", "3 / 1.2 = 2.5"], :m])
   end
 
   DRAWINGS["performance/alternative-jensen-alpha"] = lambda do |d|
-    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 18], [:a, :n], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Market risk (%)", "Market risk (%)")]), [["Beta: 1.2", "Beta: 1.2"], :o], [["Volatility of the market: 15%", "Market: 15%"], :v])
+    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 18], [:a, :n], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Market risk (%)", "Market risk (%)")]), [["Beta of 1.2, times the market swings of 15%", "Beta: 1.2"], :o], [["Market risk: 1.2 x 15% = 18%", "1.2 x 15% = 18%"], :v])
   end
 
   DRAWINGS["performance/farinelli-tibiletti-ratio"] = lambda do |d|
-    d.rows(2.46, [["Gains, order 1: 29.5 over twelve months", "Gains, order 1"], :a, [[2.46, :a]]], [["Losses, order 2: the root of 62 over twelve", "Losses, order 2"], :o, [[2.27, :o]], 2.46])
+    d.rows(2.46, [["Upside gains: 29.5 over twelve months", "Upside gains"], :a, [[2.46, :a]]], [["Downside losses: root of 62 over twelve", "Downside losses"], :o, [[2.27, :o]], 2.46])
   end
 
   DRAWINGS["performance/burke-ratio"] = lambda do |d|
-    d.falls({ :fall => :o, :free => :v, :fund => :a })
+    d.falls_named({ :fall => :o, :free => :v, :fund => :a })
   end
 
   DRAWINGS["performance/momentum"] = lambda do |d|
@@ -117,7 +167,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/six-minus-one-momentum"] = lambda do |d|
-    d.months(6..10)
+    d.given(d.months(6..10), [["Used: two to six months ago", "Used: 2 to 6 months ago"], :a], [["Months not used", "Not used"], :n])
   end
 
   DRAWINGS["performance/intermediate-momentum"] = lambda do |d|
@@ -125,11 +175,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/short-term-reversal"] = lambda do |d|
-    d.months(11..11)
+    d.given(d.months(11..11), [["Used: the last month, a fall of 4%", "Used: last month"], :a], [["Months not used", "Not used"], :n])
   end
 
   DRAWINGS["performance/medium-term-reversal"] = lambda do |d|
-    d.months(0..5, [4, -2, 5, 3, -1, 4, 2, -1, 1, 3, 0, -2, 2, 1, -1, 3, 2, -1])
+    d.given(d.months(0..5, [4, -2, 5, 3, -1, 4, 2, -1, 1, 3, 0, -2, 2, 1, -1, 3, 2, -1]), [["The months that count", "Months that count"], :a], [["Months not used", "Months not used"], :n])
   end
 
   DRAWINGS["performance/long-term-reversal"] = lambda do |d|
@@ -137,6 +187,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/modified-burke-ratio"] = lambda do |d|
-    d.falls({ :fall => :o, :free => :v, :fund => :a }, [["Months: 7", "Months: 7"], :g])
+    d.falls_named({ :fall => :o, :free => :v, :fund => :a }, [["Divided by the 7 months of history", "Months: 7"], :g])
   end
 end
