@@ -14,7 +14,9 @@ module DocsIllustrations
   FRONTIER = (0..48).map { |i| w = 0.08 + i / 50.0; [RISK.(w), 4 + 4 * w] }.freeze
 
   DRAWINGS["portfolio-optimization/black-litterman"] = lambda do |d|
-    d.given(d.ruler(["Expected return of Stock A","Expected return of Stock A"],6,11,[[7,:a,["Implied by the market: 7%","Market: 7%"]],[10,:o,["Own view: 10%","View: 10%"]],[8.5,:m,["Result: 8.5%","Result: 8.5%"],:down]],:spans=>[[7,8.5,:w,["Halfway between","Halfway"]]]), [["Weight of the view: 0.5","Weight of the view: 0.5"],:v])
+    top = ->(at, sd) { 0.4 / sd }
+    curve = ->(at, sd) { (0..80).map { |i| x = 3 + i * 0.1375; [x, top.(at, sd) * Math.exp(-((x - at) / sd)**2 / 2)] } }
+    d.given(d.plot(["Likelihood", "Likelihood"], [3, 14], [0, 0.53], [[:fill, curve.(8.5, 0.92), :n], [:line, curve.(8.5, 0.92), :m], [:line, curve.(7, 1.3), :a], [:line, curve.(10, 1.3), :o], [:text, 5.9, 0.29, ["Market: 7%", "Market: 7%"], :a, :end], [:text, 11.1, 0.29, ["Own view: 10%", "View: 10%"], :o, :start], [:text, 8.5, 0.47, ["Result: 8.5%", "Result: 8.5%"], :m, :mid]], :ticks => [[4, "4"], [7, "7"], [10, "10"], [13, "13"]], :xname => "Expected return (%)"), [["Weight of the own view: 0.5", "Weight of the view: 0.5"], :v])
   end
 
   DRAWINGS["portfolio-optimization/brinson-attribution"] = lambda do |d|
@@ -90,7 +92,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/gerber-statistic"] = lambda do |d|
-    d.given(d.rows(10,[["Ten years, by how the two stocks moved","Ten years"],:g,[[1,:a,nil,"",4],[1,:n,nil,"",5],[1,:m,nil,"",1]]]), [["Both moved a lot, the same way: 4 years","Same way: 4"],:a], [["Both moved a lot, opposite ways: 0 years","Opposite: 0"],:o], [["Only one moved a lot: 5 years","Only one: 5"],:m], [["Neither moved a lot: 1 year","Neither: 1"],:m], [["10 years","10 years"],:g])
+    d.given(d.plot(["Return of Stock B", "Return of Stock B"], [-27, 24], [-9.5, 10.5], [[:fill, [[5, 5], [24, 5], [24, 10.5], [5, 10.5]], :a], [:fill, [[-27, -9.5], [-5, -9.5], [-5, -5], [-27, -5]], :a], [:fill, [[-27, 5], [-5, 5], [-5, 10.5], [-27, 10.5]], :o], [:fill, [[5, -9.5], [24, -9.5], [24, -5], [5, -5]], :o], [:dots, [[12, 4], [9, 3], [-25, -5], [6, 2], [-9, -3], [3, 1]], :m], [:dots, [[-18, -8], [22, 9], [14, 6], [17, 7]], :a]], :ticks => [[-25, "-25"], [-5, "-5"], [5, "5"], [20, "20"]], :xname => "Return of Stock A (%)"), [["Both moved over 5%, the same way: 4", "Both over 5%, same way: 4"], :a, :bar], [["Both over 5%, opposite ways: 0", "Both, opposite ways: 0"], :o, :bar], [["Neither: 1, only one stock: 5", "Neither: 1, only one: 5"], :m, :dot], [["Years in total: 10", "Years in total: 10"], :g])
   end
 
   DRAWINGS["portfolio-optimization/growth-optimal-kelly"] = lambda do |d|
@@ -98,7 +100,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/hierarchical-equal-risk-contribution-herc"] = lambda do |d|
-    d.rows(100,[["First split: the group of A and B, and Stock C","First: A and B, and C"],:t,[[50,:n,nil,["A and B: 50%","A and B: 50%"]],[50,:g,nil,["Stock C: 50%","C: 50%"]]]],[["Second split: inside the group","Second: inside the group"],:t,[[25,:a,nil,["Stock A: 25%","A: 25%"]],[25,:o,nil,["Stock B: 25%","B: 25%"]],[50,:n,nil,["C, its own half: 50%","C: 50%"]]]])
+    d.tree([[1, 0, 2, 0, 0.35], [1.5, 0.35, 3.8, 0, 0.95]], [[1.62, 0.6, ["A and B together: 50%", "A and B: 50%"], :m, :start], [3.92, 0.6, ["50%", "50%"], :m, :start]], [[1, ["Stock A: 25%", "A: 25%"]], [2, ["Stock B: 25%", "B: 25%"]], [3.8, ["Stock C: 50%", "C: 50%"]]], [["Height of a line: how differently the stocks move", "Height: how differently they move"], :m, :line])
   end
 
   DRAWINGS["portfolio-optimization/historical-mean"] = lambda do |d|
@@ -134,7 +136,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/mean-variance"] = lambda do |d|
-    d.given(d.areas(["Share of the money across, expected return up","Share across, return up"],[50,8,:a,["Return 8%: adds 4 points","Adds 4"],["Half in Stock A","Half in A"],:o],[50,4,:a,["Return 4%: adds 2 points","Adds 2"],["Half in Stock B","Half in B"],:o]), [["Returns: 8% and 4%","Returns: 8%, 4%"],:a], [["Width: share of the money, 50% each","Width: 50%"],:o], [["Volatility of the mix: 11.5%","Volatility: 11.5%"],:m])
+    d.given(d.plot(["Return", "Return"], [6, 21.5], [3.4, 8.7], [[:level, 6, :m, nil], [:line, FRONTIER, :m], [:dot, 8, 4, :a, ["Only Stock B: 4%", "Only B: 4%"], :right], [:dot, 20, 8, :a, ["Only Stock A: 8%", "Only A: 8%"], :down], [:dot, 11.49, 6, :o, ["Half in each: 6%", "Half in each: 6%"], :upleft]], :ticks => [[8, "8"], [11.49, "11.5"], [20, "20"]], :xname => "Volatility (%)"), [["Returns: 8% and 4%", "Returns: 8% and 4%"], :a], [["Shares: 0.5 and 0.5", "Shares: 0.5 and 0.5"], :o], [["Return asked for: 6%", "Return asked for: 6%"], :m, :dash])
   end
 
   DRAWINGS["portfolio-optimization/minimum-covariance-determinant"] = lambda do |d|
@@ -222,7 +224,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/schur-complementary-allocation"] = lambda do |d|
-    d.rows(100,[["Variance of two groups of stocks", "Variance of two groups"],:t,[[80,:a,nil,["Group 1: 0.04", "Group 1: 0.04"]],[20,:o,nil,["Group 2: 0.01", "Group 2: 0.01"]]]],[["Money that each group gets", "Money for each group"],:t,[[20,:b,nil,["Group 1: 20%", "Group 1: 20%"]],[80,:p,nil,["Group 2: 80%", "Group 2: 80%"]]]])
+    d.tree([[0.9, 0, 1.7, 0, 0.45], [3.3, 0, 4.1, 0, 0.25], [1.3, 0.45, 3.7, 0.25, 0.95]], [[1.42, 0.7, ["Variance: 0.04", "Variance: 0.04"], :a, :start], [3.58, 0.7, ["Variance: 0.01", "Var.: 0.01"], :o, :end]], [[1.3, ["Group 1: 20% of the money", "Group 1: 20%"]], [3.7, ["Group 2: 80% of the money", "Group 2: 80%"]]], [["Lines that join: stocks that move together", "Joined: stocks that move together"], :m, :line])
   end
 
   DRAWINGS["portfolio-optimization/stacking-weights"] = lambda do |d|

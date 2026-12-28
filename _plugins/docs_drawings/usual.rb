@@ -172,5 +172,31 @@ module DocsIllustrations
       from = plot(["Correlation", "Correlation"], [0.4, far], [-reach, reach], items, :zero => true, :ticks => lags.each_index.map { |i| [i + 1, i.zero? ? ["1 day apart", "1 day"] : "#{i + 1}"] }, :xname => ["Days apart", "Days apart"])
       given(from, *notes, [["Range that chance alone stays in", "Range that chance stays in"], :m, :bar])
     end
+
+    # the money in two stocks against the risk that each of them brings
+    def money_and_risk(share, name, total, part)
+      a = (share * 100).round
+      b = 100 - a
+      from = rows(100, [["Money", "Money"], :t, [[a, :b, nil, ["Stock A: #{a}%", "A: #{a}%"]], [b, :p, nil, ["Stock B: #{b}%", "B: #{b}%"]]]],
+                  [["Risk (#{name}): #{total}", "#{name[0].upcase}#{name[1..]}: #{total}"], :v, [[50, :a, nil, ["Stock A: #{part}", "A: #{part}"]], [50, :o, nil, ["Stock B: #{part}", "B: #{part}"]]]])
+      given(from, [["Part of the risk for each stock: 0.5", "Part of the risk for each: 0.5"], :g])
+    end
+
+    # an underwater chart: how far a mix lies below its highest point so far, with the years that count
+    def underwater(tone, marks, *notes, level: nil, average: nil)
+      line = FELL.each_with_index.map { |v, i| [i + 1, -v] }
+      items = [[:fill, line + [[10, 0], [1, 0]], tone], [:line, line, tone == :n ? :m : tone]]
+      items << [:level, -level, :o, nil] if level
+      items << [:level, -average, :m, nil] if average
+      marks.each { |year, mark| items << [:dot, year, -FELL[year - 1], mark] << [:text, year, -FELL[year - 1] - 2.4, num(FELL[year - 1]), mark, :mid] }
+      items << [:text, 1, 1.0, ["Highest point so far", "Highest point so far"], :m, :start]
+      given(plot(["Points", "Points"], [0.8, 10.2], [-21, 3], items, zero: true, ticks: [[1, "1"], [5, "5"], [10, "10"]], xname: "Year"), *notes)
+    end
+
+    # a tree that joins stocks which move together first, with a name under each leaf
+    def tree(joins, texts, ticks, *notes)
+      items = joins.map { |x1, y1, x2, y2, y| [:line, [[x1, y1], [x1, y], [x2, y], [x2, y2]], :m] }
+      given(plot(["Distance", "Distance"], [0.4, 4.6], [0, 1.2], items + texts.map { |x, y, l, tone, at| [:text, x, y, l, tone, at || :mid] }, ticks: ticks), *notes)
+    end
   end
 end

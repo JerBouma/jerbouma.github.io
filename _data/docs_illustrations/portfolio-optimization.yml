@@ -618,14 +618,10 @@ kendall-rank-correlation:
     n_{1}: v
     n_{2}: v
 gerber-statistic:
-  title: "How the ten years split when moves beyond 5% are counted"
   lead: >-
     Take ten years of returns of Stock A and Stock B, and call a move of more than 5% large. Small moves
     are treated as noise. A year in which neither stock moved much is left out, so nine years count:
   draw: true
-  alt: >-
-    Ten years: four in which both stocks moved a lot the same way, none the opposite way, five in which
-    only one did, and one quiet year.
   formula: 3
   numbers: "\\frac{[a:4] - [o:0]}{[g:10] - [m:1]} = 0.44"
   chart: >-
@@ -636,6 +632,9 @@ gerber-statistic:
     n_{d}: o
     T: g
     n_{n}: m
+  title: "Yearly returns of Stock B against Stock A: in four of ten years both moved more than 5% the same way"
+  alt: "Ten dots in a grid cut at moves of 5%. Four lie in the corners where both stocks moved the same way, none in the opposite corners."
+
 detoned-correlation:
   title: "Strength of three patterns in the returns, before and after detoning"
   lead: >-
@@ -809,25 +808,20 @@ maximum-sharpe-ratio:
   chart: 'The highest return per unit of risk puts 40% in Exxon Mobil and 3% in Apple:'
   numbers: "\\frac{[a:5.06\\%] - [g:1\\%]}{[o:8.67\\%]} = 0.47"
 mean-variance:
-  title: "Half in each stock: width is the share, height the return (%)"
   lead: >-
     Take Stock A, with an expected return of 8% and a volatility of 20%, and Stock B, with 4% and 8%.
     Out of all mixes that are expected to return 6%, the method picks the one with the lowest risk. With
     two stocks there is only one, half in each:
   draw: true
-  alt: 'Two blocks: half of the money at a return of 8% and half at 4%, with a level at 6%.'
   numbers: "[o:0.5] \\cdot [a:8\\%] + [o:0.5] \\cdot [a:4\\%] = 6\\%"
   chart: >-
     At a target return the mix holds 81% in Exxon Mobil and 42% in Microsoft, and shorts Johnson & Johnson
     at -25%:
+  title: "Half in each stock has the lowest volatility (%) of all mixes that return 6%"
+  alt: "The efficient frontier of two stocks, with the mix of half in each marked where it crosses a return of 6%."
+
 risk-parity:
-  title: "Yearly distance from the average, by stock: both bring half the risk"
-  lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. That is
-    little, but Stock A moves almost three times as much. Each column shows how far the mix was from its average
-    in that year, and which stock caused it. Both bring half of the volatility of 8.0%, so each adds the same risk:
   draw: true
-  alt: How far the mix was from its average in each of ten years, split into Stock A and Stock B.
   chart: >-
     The 30% Healthcare cap in the example holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
     risk:
@@ -836,28 +830,28 @@ risk-parity:
     b_{i}: g
     "\\sigma_{p}": v
   formula: 2
+  title: "26% of the money in Stock A already brings half of the volatility"
+  alt: "Two bars. The money is split 26 to 74 between Stock A and Stock B, the volatility of 8.01% is split in equal halves."
+  lead: "Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. That is little, but Stock A moves almost three times as much. Both stocks bring half of the volatility of 8.0%, so each adds the same risk:"
+
 mean-absolute-deviation-risk-parity:
-  title: "Yearly distance from the average, by stock: both bring half the risk"
-  lead: >-
-    Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. Each column
-    shows how far the mix was from its average in that year, and which stock caused it. On average that is 6.35
-    points, and over the ten years both stocks cause half:
   draw: true
-  alt: How far the mix was from its average in each of ten years, split into Stock A and Stock B.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money and at 16% of the mean absolute deviation:'
   numbers: "[g:0.5] \\cdot [v:6.35\\%] = 3.2\\%"
   color:
     b_{i}: g
     MAD: v
   formula: 2
+  title: "26% of the money in Stock A already brings half of the mean absolute deviation"
+  alt: "Two bars. The money is split 26 to 74 between Stock A and Stock B, the mean absolute deviation of 6.35% is split in equal halves."
+  lead: "Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. In a typical year the mix lies 6.35 points from its own average. Over the ten years both stocks cause half of that distance:"
+
 semideviation-risk-parity:
-  title: "Yearly returns, by stock: only the three losses count, and both bring half"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. Only the
     three years in which the mix lost money count, and larger losses count more than in proportion. Both stocks
     then add half of the semideviation of 4.70%:
   draw: true
-  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the three years with a loss are coloured.
   chart: >-
     The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the downside deviation:
   numbers: "[g:0.5] \\cdot [v:4.70\\%] = 2.35\\%"
@@ -865,126 +859,130 @@ semideviation-risk-parity:
     b_{i}: g
     SD: v
   formula: 2
+  title: "24% of the money in Stock A already brings half of the semideviation"
+  alt: "Two bars. The money is split 24 to 76 between Stock A and Stock B, the semideviation of 4.70% is split in equal halves."
+
 lower-partial-moment-risk-parity:
-  title: "Yearly returns, by stock: only the three losses count, and both bring half"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. The mix
     lost money in three years, 24.5 points in all, or 2.45 a year over ten years. Added up over the three years
     both stocks cause half of it:
   draw: true
-  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the three years with a loss are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money and to 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:2.45\\%] = 1.22\\%"
   color:
     b_{i}: g
     LPM: v
   formula: 2
+  title: "24% of the money in Stock A already brings half of the average shortfall"
+  alt: "Two bars. The money is split 24 to 76 between Stock A and Stock B, the average shortfall of 2.45% is split in equal halves."
+
 gini-mean-difference-risk-parity:
-  title: "Yearly returns, by stock: both bring half of the average gap between years"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock A. Compare
     every year with every other year. The returns of the mix are 9.5 points apart on average, and both stocks cause
     half of that gap:
   draw: true
-  alt: Ten yearly returns of the mix, split into Stock A and Stock B. All years are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.50\\%] = 4.75\\%"
   color:
     b_{i}: g
     GMD: v
   formula: 2
+  title: "27% of the money in Stock A already brings half of the average gap between years"
+  alt: "Two bars. The money is split 27 to 73 between Stock A and Stock B, the average gap between years of 9.50% is split in equal halves."
+
 tail-gini-risk-parity:
-  title: "Yearly returns, by stock: the worst years count, and both bring half"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 25% of the money in Stock A. The tail
     Gini averages the losses of the worst year, the worst two and the worst three, 10.5%, 10.2% and 8.3%. Stock
     B caused most of the loss in year 2 and Stock A in year 5. Over all three both stocks cause the same loss, so
     each carries half:
   draw: true
-  alt: Ten yearly returns of the mix, split into Stock A and Stock B. The three worst years are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.67\\%] = 4.83\\%"
   color:
     b_{i}: g
     "\\text{TG}": v
   formula: 5
+  title: "25% of the money in Stock A already brings half of the tail Gini"
+  alt: "Two bars. The money is split 25 to 75 between Stock A and Stock B, the tail Gini of 9.67% is split in equal halves."
+
 conditional-value-at-risk-range-parity:
-  title: 'Yearly returns: two best and two worst count, and both stocks bring half'
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. Only the
     two best and the two worst years count. The best two average 11.0% and the worst two -10.4%, a range of 21.4
     points, of which both stocks cause half:
   draw: true
-  alt: >-
-    Ten yearly returns of the mix, split into Stock A and Stock B. The two best and the two worst years are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:21.4\\%] = 10.7\\%"
   color:
     b_{i}: g
     CVaR Range: v
   formula: 2
+  title: "26% of the money in Stock A already brings half of the range between best and worst years"
+  alt: "Two bars. The money is split 26 to 74 between Stock A and Stock B, the range between best and worst years of 21.4% is split in equal halves."
+
 tail-gini-range-risk-parity:
-  title: "Yearly returns, by stock: the three best and three worst years count"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock A. The range
     counts both ends: the worst three years, 9.9% down on the scale of the tail Gini, and the best three, 11.1%
     up. With these weights both stocks cause half of it:
   draw: true
-  alt: >-
-    Ten yearly returns of the mix, split into Stock A and Stock B. The three best and the three worst years are
-    coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:21.05\\%] = 10.5\\%"
   color:
     b_{i}: g
     "\\text{TG Range}": v
   formula: 5
+  title: "27% of the money in Stock A already brings half of the tail Gini range"
+  alt: "Two bars. The money is split 27 to 73 between Stock A and Stock B, the tail Gini range of 21.05% is split in equal halves."
+
 ulcer-index-risk-parity:
-  title: "Fall below the highest point, by stock: both bring half of the Ulcer Index"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. The Ulcer
     Index looks at how far the mix lies below its highest point, and how long. It is 5.13%, and both stocks cause
     half of it:
   draw: true
-  alt: >-
-    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. All years
-    are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:5.13\\%] = 2.57\\%"
   color:
     b_{i}: g
     UI: v
   formula: 3
+  title: "24% of the money in Stock A already brings half of the Ulcer Index"
+  alt: "Two bars. The money is split 24 to 76 between Stock A and Stock B, the Ulcer Index of 5.13% is split in equal halves."
+
 conditional-value-at-risk-parity:
-  title: "Yearly returns, by stock: the two worst years count, and both bring half"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock A. The conditional
     value at risk is the average loss in the two worst years, here 9.98%. Stock B caused most of the first loss
     and Stock A most of the second. Over the two together both cause half:
   draw: true
-  alt: Ten yearly returns of the mix, split into Stock A and Stock B. Only the two worst years are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.98\\%] = 4.99\\%"
   color:
     b_{i}: g
     CVaR: v
   formula: 3
+  title: "23% of the money in Stock A already brings half of the loss in the worst years"
+  alt: "Two bars. The money is split 23 to 77 between Stock A and Stock B, the loss in the worst years of 9.98% is split in equal halves."
+
 conditional-drawdown-at-risk-parity:
-  title: 'Falls from the highest point: the two deepest count, half from each stock'
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock A. The measure
     takes the average of the two deepest falls below the highest point so far, 10.3 and 9.6 points. Both stocks
     cause half of it:
   draw: true
-  alt: >-
-    The fall of the mix since its highest point in each of ten years, split into Stock A and Stock B. Only the two
-    deepest falls are coloured.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the risk:'
   numbers: "[g:0.5] \\cdot [v:9.98\\%] = 4.99\\%"
   color:
     b_{i}: g
     CDaR: v
   formula: 3
+  title: "23% of the money in Stock A already brings half of the deepest falls"
+  alt: "Two bars. The money is split 23 to 77 between Stock A and Stock B, the deepest falls of 9.98% is split in equal halves."
+
 hierarchical-risk-parity:
   chart: 'Exxon Mobil gets the largest weight, 42%, and Apple the smallest, 13%:'
 inverse-volatility:
@@ -1001,14 +999,10 @@ inverse-volatility:
     "\\sigma_{j}": o
   formula: 0
 black-litterman:
-  title: "Expected return of Stock A (%): the result lies halfway between market and view"
   lead: >-
     Take Stock A. Its price implies a return of 7% a year, and an investor expects 10%. How far the result
     moves depends on how sure the investor is. With a confidence of 50% it ends halfway:
   draw: true
-  alt: >-
-    A scale with the return implied by the market at 7%, an own view at 10% and the result halfway at
-    8.5%.
   formula: 2
   numbers: "[a:7\\%] + [v:0.5] \\cdot ([o:10\\%] - [a:7\\%]) = 8.5\\%"
   chart: 'The views lift Exxon Mobil''s weight from 6.6% to 13.5%:'
@@ -1016,6 +1010,9 @@ black-litterman:
     "\\Pi": a
     "\\tau \\cdot \\Sigma \\cdot P' \\cdot (P \\cdot \\tau \\cdot \\Sigma \\cdot P' + \\Omega)^{-1}": v
     Q: o
+  title: "Expected return of Stock A: the result lies halfway between the market and an own view"
+  alt: "Three bell curves: the return implied by the market around 7%, an own view around 10%, and a narrower one for the result around 8.5%."
+
 bayesian-black-litterman-model:
   title: "Expected return (%) of a stock for each sensitivity to the market"
   lead: >-
@@ -1048,16 +1045,15 @@ augmented-black-litterman-model:
     Q: o
   formula: 3
 hierarchical-equal-risk-contribution-herc:
-  title: "Share of the money in each stock, split in two steps: groups, then stocks"
   lead: >-
     Take Stock A and Stock B, which move together, and Stock C, which goes its own way. The method first
     divides the risk between the two groups and then within each group. So Stock C carries half of the
     risk, and Stock A and Stock B a quarter each:
   draw: true
-  alt: >-
-    The risk split in two halves, a group of Stock A and Stock B and Stock C, after which the group is
-    split in two quarters.
   chart: 'HERC gives Microsoft the largest weight, 34%, and Apple and Microsoft 41% and 44% of the risk:'
+  title: "A tree of three stocks: half of the risk for each branch, then half again"
+  alt: "A tree that joins Stock A and Stock B low down and Stock C at the top. Each branch gets 50%, and Stock A and Stock B 25% each."
+
 nested-clustered-optimization-nco:
   chart: 'Johnson & Johnson gets 57% of the weight, the largest share of the four, while Apple gets 11%:'
 maximum-omega-ratio:
@@ -1106,19 +1102,20 @@ growth-optimal-kelly:
 resampled-efficient-frontier:
   chart: 'Exxon Mobil still gets the largest weight, 43%, but Apple gets only 10%:'
 schur-complementary-allocation:
-  title: The group with the lower variance gets more of the money
   lead: >-
     Take stocks that are sorted into two groups. The group with four times the variance gets a quarter of the money
     of the other. The variances are first corrected for how much the two groups move together, which an ordinary
     hierarchical method leaves out. The share of the first group:
   draw: true
-  alt: 'Two bars: a variance of 0.04 against 0.01, and the money split into 20% and 80%.'
   chart: 'Johnson & Johnson gets 52% of the weight, the largest share, while Apple gets 11%:'
   numbers: 1 - \frac{[a:0.04]}{[a:0.04] + [o:0.01]} = 20\%
   color:
     "\\text{Var}_{\\text{IV}}(\\tilde{A})": a
     "\\text{Var}_{\\text{IV}}(\\tilde{D})": o
   formula: 3
+  title: "A tree of two groups of stocks: the group with the lower variance gets 80% of the money"
+  alt: "A tree with two branches. Group 1 has a variance of 0.04 and gets 20% of the money, Group 2 has 0.01 and gets 80%."
+
 stacking-weights:
   title: "Share of each stock in two methods, and the combined weight"
   lead: >-
@@ -1269,13 +1266,11 @@ mean-tail-gini-range-optimization:
     "\\text{CVaR}(X, \\alpha_{j})": v
     "\\text{CVaR}(-X, \\alpha_{j})": a
 mean-ulcer-index-optimization:
-  title: "Distance below the highest point each year (points), for the Ulcer Index"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     The Ulcer Index squares the distance below the highest point in each year, takes the average and then the root.
     Deep and long falls both raise it. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: The distance of the mix below its highest point as ten columns, of which the highest are 14 and 17 points.
   chart: 'The lowest Ulcer Index puts 40% in Exxon Mobil and 14% in Apple:'
   numbers: "\\sqrt{\\frac{[a:14]^{2} + [a:7.4]^{2} + [a:17]^{2} + [a:6.2]^{2} + [a:1.8]^{2} + [a:8.4]^{2}}{[g:10]}}
     = 8.07"
@@ -1283,6 +1278,9 @@ mean-ulcer-index-optimization:
     D_{t}: a
     T: g
   formula: 2
+  title: "Distance of the mix below its highest point (points): deep and long falls raise the Ulcer Index"
+  alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5."
+
 mean-conditional-value-at-risk-optimization:
   title: "Yearly return of the mix (%): the tail starts at a loss of 14%"
   lead: >-
@@ -1303,14 +1301,11 @@ mean-conditional-value-at-risk-optimization:
     T: g
   formula: 1
 mean-conditional-drawdown-at-risk-optimization:
-  title: "Distance below the highest point each year (points): the tail starts at 14"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     Each year has a distance to the highest point so far. The tail holds the two largest, 14 and 17 points, and
     the formula gives their average. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: The distance below the highest point as ten columns, with a level at 14. The largest lies 3 points above
-    it.
   chart: 'The lowest conditional drawdown at risk puts 38% in Exxon Mobil and 6% in Apple:'
   numbers: "[o:14] + \\frac{[a:(17 - 14)]}{[v:0.2] \\cdot [g:10]} = 15.5"
   color:
@@ -1319,33 +1314,38 @@ mean-conditional-drawdown-at-risk-optimization:
     "\\alpha": v
     T: g
   formula: 2
+  title: "Distance of the mix below its highest point (points): the tail starts at 14"
+  alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5, with a level at 14 where the tail starts."
+
 mean-maximum-drawdown-optimization:
-  title: "Distance below the highest point each year (points): the largest is 17"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     The maximum drawdown only looks at the largest distance below the highest point so far, 17 points in year 5.
     The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: The distance below the highest point as ten columns. Only the largest, 17 points, is coloured.
   chart: 'The lowest maximum drawdown puts 60% in Exxon Mobil and 32% in Johnson & Johnson:'
   numbers: "\\max\\left([a:0, 14, 7.4, 0, 17, \\dots]\\right) = 17"
   color:
     D_{t}: a
   formula: 2
+  title: "Distance of the mix below its highest point (points): 17 at the deepest"
+  alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5. Only the deepest point is coloured."
+
 mean-average-drawdown-optimization:
-  title: "Distance below the highest point each year (points), and their average"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     The average drawdown is the average distance below the highest point so far, with a zero for each year at a
     new high. The method looks for the mix that keeps this number lowest for a given return:
   draw: true
-  alt: The distance below the highest point as ten columns, with a level at their average of 5.5 points.
   numbers: "\\frac{[a:14] + [a:7.4] + [a:17] + [a:6.2] + [a:1.8] + [a:8.4]}{[g:10]} = 5.48"
   chart: 'The lowest average drawdown puts 39% in Exxon Mobil and 13% in Johnson & Johnson:'
   color:
     D_{t}: a
     T: g
   formula: 2
+  title: "Distance of the mix below its highest point (points): 5.5 on average"
+  alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5, with a level at the average of 5.5."
+
 worst-case-mean-variance-weights:
   title: 'Return a year (%): the estimate of 2.5 could be as low as -6.4'
   lead: >-
