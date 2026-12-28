@@ -127,7 +127,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/maximum-daily-return"] = lambda do |d|
-    d.given(d.signed(["Return on each day of a month (%)", "Return on each day (%)"],[1.0, -2.0, 0.5, 4.0, -1.0, -0.5, 2.0, -3.0, 1.5, 3.0, -1.5, 0.5, 6.0, -2.0, 1.0, -0.5, 3.0, 1.0, -1.0, 2.0],[:n,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:n,:a,:n,:n,:n],:labels=>[d.s("Day 1", "1"),"","","","","","","","","10","","","","","","","","","","20"],:show=>false), [["The five highest days, average 3.6%", "Top five: average 3.6%"],:a], [["The other fifteen days", "Other fifteen days"],:n])
+    d.given(d.signed(["Return on each day of a month (%)", "Return on each day (%)"],[1.0, -2.0, 0.5, 4.0, -1.0, -0.5, 2.0, -3.0, 1.5, 3.0, -1.5, 0.5, 6.0, -2.0, 1.0, -0.5, 3.0, 1.0, -1.0, 2.0],[:n,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:n,:a,:n,:n,:n],:labels=>[d.s("Day 1", "1"),"","","","","","","","","10","","","","","","","","","","20"],:show=>false), [["The five highest days, average 3.6%", "Top five: average 3.6%"],:a], [["The other fifteen days", "Other fifteen days"],:n], ["Days counted: 5", :o])
   end
 
   DRAWINGS["performance/52-week-high-ratio"] = lambda do |d|
@@ -179,7 +179,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/pain-ratio"] = lambda do |d|
-    d.plot(["Value of the fund and its highest value so far", "Fund and highest value"], [0, 7], [97, 114], [[:fill, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]] + [104, 111, 107, 101, 110, 103, 108].each_with_index.map { |v, i| [7 - i, v] }, :o], [:line, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]], :o, true], [:line, [100, 108, 103, 110, 101, 107, 111, 104].each_with_index.map { |v, i| [i, v] }, :a], [:line, [[0, 100], [7, 101]], :v, true], [:text, 4.3, 107.6, ["Pain", "Pain"], :o], [:text, 6.95, 99, ["Risk free: up 1%", "Risk free: 1%"], :v, :end], [:dot, 7, 104, :a, ["Up 4%", "4%"], :down]])
+    d.given(d.plot(["Value of the fund and its highest value so far", "Fund and highest value"], [0, 7], [97, 114], [[:fill, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]] + [104, 111, 107, 101, 110, 103, 108].each_with_index.map { |v, i| [7 - i, v] }, :o], [:line, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]], :o, true], [:line, [100, 108, 103, 110, 101, 107, 111, 104].each_with_index.map { |v, i| [i, v] }, :a], [:line, [[0, 100], [7, 101]], :v, true], [:text, 4.3, 107.6, ["Pain", "Pain"], :o], [:text, 6.95, 99, ["Risk free: up 1%", "Risk free: 1%"], :v, :end], [:dot, 7, 104, :a, ["Up 4%", "4%"], :down]]), ["Average depth: 2.7%", :o])
   end
 
   DRAWINGS["performance/serenity-index"] = lambda do |d|
@@ -211,7 +211,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/outperformance-probability"] = lambda do |d|
-    d.signed(["Asset minus benchmark in each of ten windows (%)", "Asset minus benchmark (%)"], [2, -1, 3, 1, -2, 4, -1, 2, 1, -3], [:a, :n, :a, :a, :n, :a, :n, :a, :a, :n])
+    d.given(d.signed(["Asset minus benchmark in each of ten windows (%)", "Asset minus benchmark (%)"], [2, -1, 3, 1, -2, 4, -1, 2, 1, -3], [:a, :n, :a, :a, :n, :a, :n, :a, :a, :n]), ["Windows ahead of the benchmark: 6", :a], ["Windows: 10", :m])
   end
 
   DRAWINGS["performance/sharpe-ratio-difference-test"] = lambda do |d|
@@ -235,7 +235,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/correlation-matrix"] = lambda do |d|
-    d.plot(["Return of asset B (%)", "Asset B (%)"], [-1.9, 2.4], [-1.9, 2.6], [[:line, [[-1.7, -1.63], [2.2, 2.06]], :m, true], [:dots, [[1.2, 1.26], [-0.8, -1.04], [2.0, 2.2], [0.5, -0.1], [-1.5, -1.0], [1.8, 1.14], [0.2, 0.66], [-0.6, -0.68], [1.1, 0.98], [-1.0, -1.4], [0.9, 1.12], [0.3, 0.44]], :a], [:text, 0.9, 2.0, ["Correlation: 0.9", "Correlation: 0.9"], :o, :end]], :xname => ["Return of asset A (%)", "Asset A (%)"], :zero => :both)
+    d.given(d.plot(["Return of asset B (%)", "Asset B (%)"], [-1.9, 2.4], [-1.9, 2.6], [[:line, [[-1.7, -1.63], [2.2, 2.06]], :m, true], [:dots, [[1.2, 1.26], [-0.8, -1.04], [2.0, 2.2], [0.5, -0.1], [-1.5, -1.0], [1.8, 1.14], [0.2, 0.66], [-0.6, -0.68], [1.1, 0.98], [-1.0, -1.4], [0.9, 1.12], [0.3, 0.44]], :m], [:text, 0.9, 2.0, ["Correlation: 0.9", "Correlation: 0.9"], :m, :end]], :xname => ["Return of asset A (%)", "Asset A (%)"], :zero => :both), ["Usual move of asset A: 1.13", :a], ["Usual move of asset B: 1.13", :o])
   end
 
   DRAWINGS["performance/kelly-criterion"] = lambda do |d|
@@ -251,7 +251,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/stability-of-returns"] = lambda do |d|
-    d.plot(["Total return since the start, by month (%)", "Total return, by month (%)"],[-0.3, 9.4],[-0.4, 10.0],[[:line,[[0,1.44],[9,8.46]],:m],[:dots,[[0,2],[1,1],[2,3.9],[3,4.9],[4,2.9],[5,5.4],[6,6.9],[7,5.9],[8,7.8],[9,8.8]],:a],[:text,6.2,8.6,["Trend: a straight line", "Trend"],:m,:end]],:ticks=>[[0,["Month 1", "1"]],[4,["Month 5", "5"]],[9,["Month 10", "10"]]], :xname=>["Month", "Month"])
+    d.given(d.plot(["Total return since the start, by month (%)", "Total return, by month (%)"],[-0.3, 9.4],[-0.4, 10.0],[[:line,[[0,1.44],[9,8.46]],:m],[:dots,[[0,2],[1,1],[2,3.9],[3,4.9],[4,2.9],[5,5.4],[6,6.9],[7,5.9],[8,7.8],[9,8.8]],:a],[:text,6.2,8.6,["Trend: a straight line", "Trend"],:m,:end]],:ticks=>[[0,["Month 1", "1"]],[4,["Month 5", "5"]],[9,["Month 10", "10"]]], :xname=>["Month", "Month"]), ["Months: 1 to 10", :o])
   end
 
   DRAWINGS["performance/trailing-returns"] = lambda do |d|
@@ -275,7 +275,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/probability-of-backtest-overfitting-pbo"] = lambda do |d|
-    d.given(d.signed(["Rank of the winner in the second part, 100 is the best", "Rank of the winner, 100 = best"],[72.0, 64.0, 31.0, 88.0, 55.0, 42.0, 79.0, 61.0, 18.0, 70.0],[:n,:n,:a,:n,:n,:a,:n,:n,:a,:n],:labels=>[d.s("Split 1", "1"),"2","3","4","5","6","7","8","9","10"],:levels=>[[50,:m,nil]]), [["Middle rank: 50", "Middle: 50"],:m], [["Splits where it ranks below the middle: 3", "Below the middle: 3"],:a], [["Splits in all: 10", "Splits: 10"],:m])
+    d.given(d.signed(["Rank of the winner in the second part, 100 is the best", "Rank of the winner, 100 = best"],[72.0, 64.0, 31.0, 88.0, 55.0, 42.0, 79.0, 61.0, 18.0, 70.0],[:n,:n,:a,:n,:n,:a,:n,:n,:a,:n],:labels=>[d.s("Split 1", "1"),"2","3","4","5","6","7","8","9","10"],:levels=>[[50,:m,nil]]), [["Middle rank: 50", "Middle: 50"],:m], [["Splits where it ranks below the middle: 3", "Below the middle: 3"],:a], [["Splits in all: 10", "Splits: 10"],:o])
   end
 
   DRAWINGS["performance/risk-free-rate"] = lambda do |d|

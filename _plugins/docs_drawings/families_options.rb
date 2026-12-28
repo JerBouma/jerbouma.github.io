@@ -58,11 +58,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/curran-approximation"] = lambda do |d|
-    d.given(d.flow([64.69,:a,["Expected average","Average"]],[-56.16,:o,["Strike paid","Strike"]],[-0.42,:y,["Interest, a year","Interest"]],[nil,:m,["Call value","Call"]]), [["Strike: 100","Strike: 100"],:o], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y], [["Chance of ending above the strike: 0.562","Chance above strike: 0.562"],:e])
+    d.given(d.flow([64.69,:a,["Expected average","Average"]],[-56.16,:o,["Strike paid","Strike"]],[-0.42,:y,["Interest, a year","Interest"]],[nil,:m,["Call value","Call"]]), [["Strike: 100","Strike: 100"],:o], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y], [["Chance of ending above the strike: 0.562","Chance above strike: 0.562"],:e], ["Volatility: 20%", :v])
   end
 
   DRAWINGS["options/delta-hedging-backtest"] = lambda do |d|
-    d.given(d.rows(110,[["Share worth 110 at expiry","Share worth 110"],:a,[[110,:a,nil,""]]],[["Loan of 99.2 and payoff of 10, which leaves 0.8","Loan 99.2, payoff 10, left 0.8"],:o,[[99.2,:o,nil,"99.2"],[10,:e,nil,"10"],[0.8,:m,nil,""]]]), [["Shares held: 1","Shares: 1"],:v],[["0.25 years","0.25 years"],:g],[["Rate: 5%","Rate: 5%"],:y])
+    d.given(d.rows(110,[["Share worth 110 at expiry","Share worth 110"],:a,[[110,:a,nil,""]]],[["Loan of 99.2 and payoff of 10, which leaves 0.8","Loan 99.2, payoff 10, left 0.8"],:t,[[99.2,:o,nil,"99.2"],[10,:e,nil,"10"],[0.8,:m,nil,""]]]), [["Shares held: 1","Shares: 1"],:v],[["0.25 years","0.25 years"],:g],[["Rate: 5%","Rate: 5%"],:y], ["Loan: 99.2", :o], ["Payoff of the call: 10", :e])
   end
 
   DRAWINGS["options/delta-hedging-simulation"] = lambda do |d|
@@ -122,11 +122,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/max-pain"] = lambda do |d|
-    d.given(d.plot(["Payout for each price at expiry","Payout for each price"],[90,120],[-8,215],[[:line,[[90,0],[100,0],[120,200]],:a,true],[:line,[[90,100],[110,0],[120,0]],:o,true],[:line,[[90,100],[100,50],[110,100],[120,200]],:m],[:text,92,150,["Total of both","Total"],:m,:start],[:text,104,190,["Calls, dashed","Calls"],:a,:start],[:text,91,30,["Puts, dashed","Puts"],:o,:start],[:dot,105,75,:m,["At 105: 75","At 105: 75"],:upleft],[:dot,100,50,:m]],:ticks=>[[90,"90"],[100,["Max pain: 100","100"]],[110,"110"],[120,"120"]],:xname=>"Price at expiry"), [["10 calls: each pays the price above 100","10 calls"],:a],[["5 puts: each pays the price below 110","5 puts"],:o],[["Calls and puts together at 105: 75","Total at 105: 75"],:m])
+    d.given(d.plot(["Payout for each price at expiry","Payout for each price"],[90,120],[-8,215],[[:line,[[90,0],[100,0],[120,200]],:a,true],[:line,[[90,100],[110,0],[120,0]],:o,true],[:line,[[90,100],[100,50],[110,100],[120,200]],:m],[:text,92,150,["Total of both","Total"],:m,:start],[:text,104,190,["Calls, dashed","Calls"],:a,:start],[:text,91,30,["Puts, dashed","Puts"],:o,:start],[:dot,105,75,:m,["At 105: 75","At 105: 75"],:upleft],[:dot,100,50,:m]],:ticks=>[[90,"90"],[100,["Max pain: 100","100"]],[110,"110"],[120,"120"]],:xname=>"Price at expiry"), [["10 calls: each pays the price above 100","10 calls"],:a],[["5 puts: each pays the price below 110","5 puts"],:o],[["Calls and puts together at 105: 75","Total at 105: 75"],:m], ["A call pays 105 - 100 = 5", :v], ["A put pays 110 - 105 = 5", :g])
   end
 
   DRAWINGS["options/put-call-parity"] = lambda do |d|
-    d.given(d.rows(100,[["The stock, worth 100","The stock: 100"],:a,[[100,:a,nil,""]]],[["Strike, worth 95.12 today, and call less put, 4.88","Strike 95.12, call less put 4.88"],:o,[[95.12,:o,nil,"95.12"],[4.88,:v,nil,"4.88"]]]), [["Call: 10.45","Call: 10.45"],:v],[["Put: 5.57","Put: 5.57"],:e], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y], [["No dividend","No dividend"],:m])
+    d.given(d.rows(100,[["The stock, worth 100","The stock: 100"],:a,[[100,:a,nil,""]]],[["Strike of 100, worth 95.12 today, and call less put, 4.88","Strike 95.12, call less put 4.88"],:o,[[95.12,:o,nil,"95.12"],[4.88,:v,nil,"4.88"]]]), [["Call: 10.45","Call: 10.45"],:v],[["Put: 5.57","Put: 5.57"],:e], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y], [["No dividend","No dividend"],:m])
   end
 
   DRAWINGS["options/partial-derivative"] = lambda do |d|
@@ -142,11 +142,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/variance-swap"] = lambda do |d|
-    d.given(d.rows(0.0475,[["Variance over the year: 0.0475, half known and half expected","Variance: 0.0475"],:t,[[0.025,:a,nil,"Realised: 0.0250"],[0.0225,:v,nil,"Expected: 0.0225"]]],[["Strike of 20% squared: 0.04, and the gap of 0.0075","Strike: 0.0400, gap 0.0075"],:o,[[0.04,:o,nil,"Strike: 0.0400"],[0.0075,:m,nil,"0.0075"]]]), [["Half a year gone","Half a year gone"],:e],[["Of 1 year","Of 1 year"],:g],[["Rate: 5%","Rate: 5%"],:y], ["Gap of 0.0075, less half a year of interest: 0.0073", :m])
+    d.given(d.rows(0.0475,[["Variance over the year: 0.0475, half known and half expected","Variance: 0.0475"],:t,[[0.025,:a,nil,"Realised: 0.0250"],[0.0225,:v,nil,"Expected: 0.0225"]]],[["Strike of 20% squared: 0.04, and the gap of 0.0075","Strike: 0.0400, gap 0.0075"],:o,[[0.04,:o,nil,"Strike: 0.0400"],[0.0075,:m,nil,"0.0075"]]]), [["Half a year gone","Half a year gone"],:e],[["Of 1 year","Of 1 year"],:g],[["Rate: 5%","Rate: 5%"],:y], ["Gap of 0.0075, less half a year of interest: 0.0073", :m], ["Realised variance: 0.050 a year", :a], ["Expected variance: 0.045 a year", :v])
   end
 
   DRAWINGS["options/haug-haug-lewis-model"] = lambda do |d|
-    d.given(d.plot(["Share price, with a dividend of 4 at half a year","Share price, dividend of 4"],[0,1],[78,120],[[:line,[[0,100],[0.25,104],[0.5,109]],:m],[:line,[[0.5,105],[0.75,110],[1,114]],:a],[:gap,0.5,109,105,:g,["Dividend 4","Dividend: 4"],:downright],[:dot,0.5,109,:m,["Just before: 109","Before: 109"],:up],[:dot,0.5,105,:a,["Just after: 105","After: 105"],:downleft]],:ticks=>[[0,["Today","Today"]],[0.5,["Dividend day","Dividend"]],[1,["1 year","1 year"]]],:xname=>"Time"), [["Dividend: 4","Dividend: 4"],:g], [["Interest rate: 5%","Interest: 5%"],:a], [["Half a year to the dividend","Half a year"],:o], [["Average value just after the drop: 8.2","Value after drop: 8.2"],:y])
+    d.given(d.plot(["Share price, with a dividend of 4 at half a year","Share price, dividend of 4"],[0,1],[78,120],[[:line,[[0,100],[0.25,104],[0.5,100]],:m],[:line,[[0.5,96],[0.75,102],[1,106]],:m],[:gap,0.5,100,96,:g,["Dividend 4","Dividend: 4"],:downright],[:dot,0.5,100,:v,["Just before: 100","Before: 100"],:up],[:dot,0.5,96,:m,["Just after: 96","After: 96"],:downleft]],:ticks=>[[0,["Today","Today"]],[0.5,["Dividend day","Dividend"]],[1,["1 year","1 year"]]],:xname=>"Time"), [["Dividend: 4","Dividend: 4"],:g], [["Interest rate: 5%","Interest: 5%"],:a], [["Half a year to the dividend","Half a year"],:o], [["Average value just after the drop: 8.2","Value after drop: 8.2"],:y])
   end
 
   DRAWINGS["options/ultima"] = lambda do |d|

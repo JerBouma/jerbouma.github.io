@@ -5,7 +5,7 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   DRAWINGS["ratios/weighted-dividend-yield"] = lambda do |d|
-    d.zoom(["Dividends paid: 4", "Dividends paid: 4"], :o, [4, :o], [0, :o], [[0.4, :v, ["Ten shares receive 0.4 each, 4% of the price of 10", "Ten shares: 0.4 each"], nil, 10]])
+    d.given(d.zoom(["Dividends paid: 4", "Dividends paid: 4"], :o, [4, :o], [0, :o], [[0.4, :v, ["Ten shares receive 0.4 each, 4% of the price of 10", "Ten shares: 0.4 each"], nil, 10]]), ["Share price: 10", :a])
   end
 
   DRAWINGS["ratios/dividend-growth"] = lambda do |d|
@@ -13,7 +13,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/price-to-free-cash-flow-ratio-p-fcf"] = lambda do |d|
-    d.share(["Market value: 500", "Market value: 500"], [25, :o, ["Free cash flow", "Cash flow"]], [25, :a, ["20 years of it make up the value", "20 of them in all"], nil, 19])
+    d.given(d.share(["Market value: 500", "Market value: 500"], [25, :o, ["Free cash flow", "Cash flow"]], [25, :a, ["20 years of it make up the value", "20 of them in all"], nil, 19]), ["Free cash flow: 25", :o])
   end
 
   # shares wide, price high
@@ -113,10 +113,10 @@ module DocsIllustrations
 
   DRAWINGS["ratios/tangible-book-value-per-share"] = lambda do |d|
     z, h, x = d.s(112, 52), d.s(84, 72), d.s(80, 0)
-    10.times { |i| d.bar(x + i % 5 * z + 1, 6 + i / 5 * (h + 4), z - 4, h, i.zero? ? "u-o" : "u-a", "5", :size => d.s(22, 18)) }
+    10.times { |i| d.bar(x + i % 5 * z + 1, 6 + i / 5 * (h + 4), z - 4, h, "u-a", "5", :size => d.s(22, 18)) }
     lx = x + 5 * z + d.s(24, 8)
-    d.t(lx, 6 + h / 2, ["One share: 5", "One: 5"], "o-t")
-    d.t(lx, 6 + h * 1.5 + 9, ["Ten shares: 50 of tangible book value", "Ten: 50"], "a-t")
+    d.t(lx, 6 + h / 2, ["Ten shares with 5 each", "10 with 5"], "o-t")
+    d.t(lx, 6 + h * 1.5 + 9, ["Tangible book value: 50", "Book: 50"], "a-t")
     6 + 2 * (h + 4) + 4
   end
 
@@ -130,7 +130,7 @@ module DocsIllustrations
     w = d.s(560, 210)
     base = top + h
     y = ->(v) { base - v * h / 30.0 }
-    rays = [[30, "f-o", ["Net income: from 20 to 26, +30%", "Net income|+30%"], "o-t", "p-o"], [20, "f-a", ["Operating income: 30 to 36, +20%", "Operating|+20%"], "a-t", "p-a"], [10, "f-m f-more", ["Revenue: +10%", "Revenue|+10%"], "m", "p-m"]]
+    rays = [[30, "f-v", ["Net income: from 20 to 26, +30%", "Net income|+30%"], "v-t", "p-v"], [20, "f-o", ["Operating income: 30 to 36, +20%", "Operating|+20%"], "o-t", "p-o"], [10, "f-a", ["Revenue: +10%", "Revenue|+10%"], "a-t", "p-a"]]
     rays.each_with_index do |(v, fill, label, tc, line), i|
       lower = [20, 10, 0][i]
       d.shape([[left, base], [left + w, y.(v)], [left + w, y.(lower)]], fill)
@@ -140,6 +140,6 @@ module DocsIllustrations
     d.circle(left, base, 7, "t")
     d.t(left, base + 24, ["Last year", "Last year"], "m", :start, :bold => false)
     d.t(left + w, base + 24, "This year", "m", :end, :bold => false)
-    d.given(base + 32, [["Extra because interest stays the same", "Extra from fixed interest"], :o, :bar], [["Extra because other fixed costs stay the same", "Extra from other fixed costs"], :a, :bar])
+    d.given(base + 32, [["Extra because interest stays the same", "Extra from fixed interest"], :v, :bar], [["Extra because other fixed costs stay the same", "Extra from other fixed costs"], :o, :bar])
   end
 end

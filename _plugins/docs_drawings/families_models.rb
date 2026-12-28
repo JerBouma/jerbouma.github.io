@@ -69,7 +69,7 @@ module DocsIllustrations
       given(plot(["Rank by return afterwards, for each rank by score", "Rank by return and by score"], [0.4, 6.6], [0.3, 6.7],
                  [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 0.45, 6.6, ["Rank by return: 6 is the best", "By return"], :a, :start]],
                  ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], :xname => ["Rank by score", "By score"]),
-            [["Each dot is a stock: its rank by score and by its later return", "Dot: a stock"], :a, :dot], [["The same rank by both", "Same rank"], :n, :dash])
+            [["Each dot is a stock: its rank by score and by its later return", "Dot: a stock"], :a, :dot], [["The same rank by both", "Same rank"], :n, :dash], ["Rank by return: 2, 1, 3, 5, 4, 6", :o])
     end
   end
 
@@ -79,7 +79,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/weighted-average-cost-of-capital-wacc"] = lambda do |d|
-    d.given(d.areas(["Width is the share of the financing, height its cost after tax", "Width: share, height: cost"], [60, 9, :v, ["Cost of equity: 9%", "9%"], ["Equity: 60%", "Equity: 60%"], :a], [40, 4, :g, ["Debt after tax: 3%", "3%"], ["Debt: 40%, at 4%", "Debt: 40%, at 4%"], :o, [1, :y, nil]]), [["Yellow, on top of the debt: the 1% tax it saves", "Yellow: tax saved, 1%"], :y, :bar])
+    d.given(d.areas(["Width is the share of the financing, height its cost after tax", "Width: share, height: cost"], [60, 9, :v, ["Cost of equity: 9%", "9%"], ["Equity: 60%", "Equity: 60%"], :a], [40, 4, :g, ["Debt after tax: 3%", "3%"], ["Debt: 40%, at 4%", "Debt: 40%, at 4%"], :o, [1, :y, nil]]), [["Yellow, on top of the debt: the 1% tax it saves", "Yellow: tax saved, 1%"], :y, :bar], ["Cost of debt: 4%", :g], ["Tax rate: 25%", :y])
   end
 
   DRAWINGS["models/intrinsic-valuation"] = lambda do |d|
@@ -195,7 +195,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/claus-thomas-model"] = lambda do |d|
-    d.rows(54.6, [["Price at a required return of 10%: 54.6", "Price at a return of 10%: 54.6"], :v, [[20, :a, nil, ["Book value: 20", "Book: 20"]], [9, :o, nil, ["Five years: 9", "9"]], [25.6, :g, nil, ["Later, growing 3%: 25.6", "Later: 25.6"]]]], [["Abnormal earnings of those five years: 12, before discounting", "Abnormal earnings: 12"], :o, [[12, :o]], nil, ["From 2 in the first year to 2.8 in the fifth", "Rising from 2 to 2.8 a year"]])
+    d.given(d.rows(54.6, [["Price at a required return of 10%: 54.6", "Price at a return of 10%: 54.6"], :v, [[20, :a, nil, ["Book value: 20", "Book: 20"]], [9, :o, nil, ["Five years: 9", "9"]], [25.6, :g, nil, ["Later, growing 3%: 25.6", "Later: 25.6"]]]], [["Abnormal earnings of those five years: 12, before discounting", "Abnormal earnings: 12"], :o, [[12, :o]], nil, ["From 2 in the first year to 2.8 in the fifth", "Rising from 2 to 2.8 a year"]]), ["Growth after year five: 3%", :g])
   end
 
   DRAWINGS["models/ohlson-juettner-nauroth-model"] = lambda do |d|
@@ -207,7 +207,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/equity-duration"] = lambda do |d|
-    d.given(d.rows(100, [["Share price: 100", "Share price"], :o, [[100, :o]]], [["Five payments of 20 a year", "Five of 20"], :a, [[20, :a, nil, nil, 5]]], [["Worth today at 10%: 75.8, plus 24.2 after year five", "Worth today: 75.8"], :v, [[18.2, :a], [16.5, :a], [15, :a], [13.7, :a], [12.4, :a], [24.2, :v, nil, ["After year five: 24.2", "24.2"]]]], :high => d.s(46, 42)), ["Value left after year five: 24.2", :v, :bar], ["Average wait for all the value: 6.0 years", :m])
+    d.given(d.rows(100, [["Share price: 100", "Share price"], :o, [[100, :o]]], [["Five payments of 20 a year", "Five of 20"], :a, [[20, :a, nil, nil, 5]]], [["Worth today at 10%: 75.8, plus 24.2 after year five", "Worth today: 75.8"], :a, [[18.2, :a], [16.5, :a], [15, :a], [13.7, :a], [12.4, :a], [24.2, :n, nil, ["After year five: 24.2", "24.2"]]]], :high => d.s(46, 42)), ["Value left after year five: 24.2", :n, :bar], ["Average wait for all the value: 6.0 years", :m], ["Each payment times its year, added up: 213", :a], ["Return asked: 10%", :v])
   end
 
   DRAWINGS["models/analyst-forecast-dispersion"] = lambda do |d|
@@ -215,7 +215,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/graham-intrinsic-value"] = lambda do |d|
-    d.given(d.rows(18.5, [["Multiple of 18.5: 8.5 for no growth, plus 10 for growth of 5%", "Multiple: 18.5"], :a, [[8.5, :a, nil, ["8.5", "8.5"]], [10, :o, nil, ["10", "10"]]]], [["Bond yield: Graham's 4.4%, the rate used", "Bond yield: 4.4%"], :v, [[4.4, :v, nil, "4.4%"]]]), ["Earnings: 4 a share, so 4 x 18.5 = 74", :m])
+    d.given(d.rows(18.5, [["Multiple of 18.5: 8.5 for no growth, plus 10 for growth of 5%", "Multiple: 18.5"], :t, [[8.5, :n, nil, ["8.5", "8.5"]], [10, :o, nil, ["10", "10"]]]], [["Bond yield: Graham's 4.4%, the rate used", "Bond yield: 4.4%"], :v, [[4.4, :v, nil, "4.4%"]]]), ["Earnings a share: 4", :a], ["Growth: 5%", :o], ["4 x 18.5 = 74", :m])
   end
 
   DRAWINGS["models/shumway-hazard-model"] = lambda do |d|

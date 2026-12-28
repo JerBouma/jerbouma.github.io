@@ -37,7 +37,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/bucketed-delta"] = lambda do |d|
-    d.given(d.rows(112, [["Paid after one year: 6, and after two: 106", "Paid: 6, then 106"], :v, [[6, :a], [106, :a]]], [["Worth today at 3%: 5.83 + 99.91 = 105.74", "At 3%: 5.8 + 99.9 = 105.74"], :o, [[5.83, :o, nil, "5.8"], [99.91, :o, nil, "99.9"]], 112], [["Two-year rate at 4%: 5.83 + 98.00 = 103.83", "At 4%: 5.8 + 98.0 = 103.83"], :m, [[5.83, :m, nil, "5.8"], [98.0, :m, nil, "98.0"]], 112]))
+    d.given(d.rows(112, [["Paid after one year: 6, and after two: 106", "Paid: 6, then 106"], :t, [[6, :a], [106, :a]]], [["Worth today at 3%: 5.83 + 99.91 = 105.74", "At 3%: 5.8 + 99.9 = 105.74"], :o, [[5.83, :o, nil, "5.8"], [99.91, :o, nil, "99.9"]], 112], [["Two-year rate at 4%: 5.83 + 98.00 = 103.83", "At 4%: 5.8 + 98.0 = 103.83"], :m, [[5.83, :m, nil, "5.8"], [98.0, :m, nil, "98.0"]], 112]), ["Payments: 6 and 106", :a], ["Paid after 1 and 2 years", :v])
   end
 
   DRAWINGS["fixedincome/carry-and-roll-down"] = lambda do |d|
@@ -45,7 +45,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/compounding"] = lambda do |d|
-    d.plot(["Growth of 100", "Growth of 100"], [0, 20], [60, 500], [[:at, 20, :v, nil], [:line, ->(t) { 100 * 1.08**t }, :a], [:line, [[0, 100], [20, 260]], :m, true], [:text, 19.4, 440, ["Compounded: 466", "Compounded: 466"], :a, :end], [:text, 19.6, 185, ["Without compounding: 260", "Without: 260"], :m, :end], [:text, 0.3, 215, ["Yearly compounding at 8%", "8% yearly"], :o, :start]], :ticks => [[0, "0"], [10, "10"], [20, ["20 years", "20"]]], :xname => "Years")
+    d.given(d.plot(["Growth of 100", "Growth of 100"], [0, 20], [60, 500], [[:at, 20, :v, nil], [:line, ->(t) { 100 * 1.08**t }, :a], [:line, [[0, 100], [20, 260]], :m, true], [:text, 18.0, 440, ["Compounded: 466", "Compounded: 466"], :a, :end], [:text, 19.6, 185, ["Without compounding: 260", "Without: 260"], :m, :end], [:text, 0.3, 215, ["Compounded once a year", "Once a year"], :o, :start]], :ticks => [[0, "0"], [10, "10"], [20, ["20 years", "20"]]], :xname => "Years"), ["Rate: 8% a year", :a])
   end
 
   DRAWINGS["fixedincome/convexity"] = lambda do |d|
@@ -74,6 +74,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/par-yield"] = lambda do |d|
-    d.given(d.rows(100, [["Worth 100 today at a 4.12% coupon: 2.02 + 1.98 + 96.0", "Worth 100 at 4.12%"], :a, [[2.02, :a, nil, "2.02"], [1.98, :a, nil, "1.98"], [96.0, :o, nil, "96.0"]]]), [["Discount factors: 0.98 after 6 months, 0.96 after 1 year", "Discount factors: 0.98, 0.96"], :v], [["Coupon each half year: 2.06, which is 4.12% a year", "Coupon: 2.06 a half year"], :a], [["Repayment of 100 at one year, worth 96.0", "Repayment: 96.0"], :o])
+    d.given(d.rows(100, [["Worth 100 today at a 4.12% coupon: 2.02 + 1.98 + 96.0", "Worth 100 at 4.12%"], :t, [[2.02, :v, nil, "2.02"], [1.98, :v, nil, "1.98"], [96.0, :o, nil, "96.0"]]]), [["Discount factors: 0.98 after 6 months, 0.96 after 1 year", "Discount factors: 0.98, 0.96"], :v], [["Coupon each half year: 2.06, which is 4.12% a year", "Coupon: 2.06 a half year"], :m], [["Repayment of 100 at one year, worth 96.0", "Repayment: 96.0"], :o], ["Payments a year: 2", :a])
   end
 end

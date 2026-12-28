@@ -49,11 +49,11 @@ module DocsIllustrations
   DRAWINGS["economics/revenue-to-gdp"] = lambda do |d|
     per, z = d.s(20, 10), d.s(38, 25)
     x = d.s(20, 0)
-    b = d.cells(x, 4, z, per, [[40, "u-o"], [60, "f-a f-more"]])
+    b = d.cells(x, 4, z, per, [[40, "u-o"], [60, "f-m f-more"]])
     lx = x + per * z + d.s(20, 6)
     d.t(lx, 4 + z * d.s(1, 2) + 5, ["Collected: 40", "Collected|40"], "o-t")
-    d.t(lx, 4 + z * d.s(3.5, 7) + 5, ["Not collected: 60", "The rest|60"], "a-t")
-    b + 4
+    d.t(lx, 4 + z * d.s(3.5, 7) + 5, ["Not collected: 60", "The rest|60"], "m")
+    d.given(b + 4, ["GDP: 100", :a])
   end
 
   # a ring of output with the taxes marked
@@ -141,13 +141,12 @@ module DocsIllustrations
   DRAWINGS["economics/corporate-profits"] = lambda do |d|
     base, u, x, wd = d.s(226, 206), d.s(2.05, 1.85), d.s(290, 20), d.s(190, 130)
     d.bar(x, base - 100 * u, wd, 30 * u - 2, "u-o", "30", :size => d.s(20, 17))
-    d.bar(x, base - 70 * u, wd, 70 * u, "u-a", "70", :size => d.s(20, 17))
+    d.bar(x, base - 70 * u, wd, 70 * u, "f-m f-more", "70", :size => d.s(20, 17))
     lx = x + wd + d.s(24, 14)
     d.t(lx, base - 85 * u + 5, ["Profits of the companies", "Profits"], "o-t")
-    d.t(lx, base - 35 * u + 5, ["Wages, rent, interest and taxes", "Wages, rent,|interest, taxes"], "a-t")
-    d.t(x - 14, base - 50 * u + 5, "All income: 100", "t", :end) if d.big?
+    d.t(lx, base - 35 * u + 5, ["Wages, rent, interest and taxes", "Wages, rent,|interest, taxes"], "m")
     d.line(0, base, d.w, base, "l")
-    base + 8
+    d.given(base + 8, ["All income: 100", :a])
   end
 
   # two bars from one line

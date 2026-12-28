@@ -71,7 +71,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/vasicek-beta"] = lambda do |d|
-    d.pulled_named(1.125, "Vasicek", 1.5, [["Variance of the estimate: 0.75", "Estimate: 0.75"], :g], [["Variance between stocks: 0.25", "Stocks: 0.25"], :v])
+    d.given(d.pulled_named(1.125, "Vasicek", 1.5, [["Variance of the estimate: 0.75", "Estimate: 0.75"], :g], [["Variance between stocks: 0.25", "Stocks: 0.25"], :v]), ["Average beta of all stocks: 1", :a])
   end
 
   DRAWINGS["performance/frazzini-pedersen-beta"] = lambda do |d|
@@ -83,7 +83,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/scholes-williams-beta"] = lambda do |d|
-    d.flow([0.3, :a, ["Market the day before", "Before"]], [0.6, :o, ["Same day", "Same day"]], [0.3, :v, ["Market the day after", "Day after"]], [-0.2, :g, ["Autocorrelation of the market", "Autocorrelation"]], [nil, :m, ["Beta", "Beta"]])
+    d.given(d.flow([0.3, :a, ["Market the day before", "Before"]], [0.6, :o, ["Same day", "Same day"]], [0.3, :v, ["Market the day after", "Day after"]], [-0.2, :g, ["Autocorrelation of the market", "Autocorrelation"]], [nil, :m, ["Beta", "Beta"]]), ["Autocorrelation: 0.1", :g])
   end
 
   DRAWINGS["performance/q5-model"] = lambda do |d|
