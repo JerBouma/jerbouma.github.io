@@ -7180,11 +7180,11 @@ $$
 $$
 
 $$
-\text{Observations Above Level:}\;\; \text{the number of}\; \text{$$s} \leq \text{T$$} \;\text{with} \;x(s) > \text{level}
+\text{Observations Above Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) > \text{level}
 $$
 
 $$
-\text{Observations At Or Below Level:}\;\; \text{the number of}\; \text{$$s} \leq \text{T$$} \;\text{with} \;x(s) \leq \text{level}
+\text{Observations At Or Below Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) \leq \text{level}
 $$
 
 An earlier value equal to the latest one counts as half (the percentile rank), so a policy rate that has not changed for years sits in the middle of its own ties. Highest Since is NaN when no earlier value was as high, which makes the latest value the highest of the history; Lowest Since likewise.

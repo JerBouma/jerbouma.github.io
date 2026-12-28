@@ -143,7 +143,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/relative-volume-rvol"] = lambda do |d|
-    d.given(d.signed(["Volume on each day (million shares)", "Volume (million)"],[14.0, 17.0, 12.0, 16.0, 15.0, 13.0, 18.0, 14.0, 17.0, 14.0, 30.0],[:p,:p,:p,:p,:p,:p,:p,:p,:p,:p,:a],:labels=>["1","2","3","4","5","6","7","8","9","10","Today"],:levels=>[[15,:m,nil]],:show=>false,:size=>d.s(14,10)), [["Volume today: 30", "Today: 30"],:a], [["Average of 10 days: 15", "Average: 15"],:o])
+    d.given(d.signed(["Volume on each day (million shares)", "Volume (million)"],[14.0, 17.0, 12.0, 16.0, 15.0, 13.0, 18.0, 14.0, 17.0, 14.0, 30.0],[:p,:p,:p,:p,:p,:p,:p,:p,:p,:p,:a],:labels=>["1","2","3","4","5","6","7","8","9","10",d.s("Today", "11")],:levels=>[[15,:m,nil]],:show=>false,:size=>d.s(14,10)), [["Volume today: 30", "Today: 30"],:a], [["Average of 10 days: 15", "Average: 15"],:o])
   end
 
   DRAWINGS["technicals/stochastic-rsi"] = lambda do |d|
