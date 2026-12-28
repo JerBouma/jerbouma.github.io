@@ -1175,7 +1175,7 @@ module DocsMetricPages
   # Gives the terms of a formula their colour. A term is the text of a \text{}, a letter,
   # or a piece of TeX ("\\text{EPS}_{2}", "\\beta", "R_{a}")
   def paint_terms(tex, colors)
-    pieces = colors.keys.select { |k| k.match?(/[\\_]/) }.sort_by { |k| -k.size }
+    pieces = colors.keys.select { |k| k.match?(/[\\_(^]/) }.sort_by { |k| -k.size }
     tex.gsub(/#{Regexp.union(pieces)}|\\text\{[^}]*\}|\\[a-zA-Z]+|(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])/) do |found|
       c = colors[found] || colors[found[/\A\\text\{(.*)\}\z/, 1]]
       c ? "\\class{il-#{c}}{#{found}}" : found
@@ -1189,7 +1189,12 @@ module DocsMetricPages
       tex = block.gsub(/\A\$\$\s*|\s*\$\$\z/, "")
       # the result on the left keeps the colour of the text
       left, equals, right = tex.partition("=")
-      right = paint_terms(right, ill["color"]) if ill["color"]
+      if ill["color"]
+        # a term that only stands on the left, as in an equation to solve, is painted there
+        there = ill["color"].reject { |k, c| paint_terms(right, { k => c }) != right }
+        left = paint_terms(left, there) if there.any?
+        right = paint_terms(right, ill["color"])
+      end
       left + equals + right
     end
     numbers = ill["numbers"] && paint.(ill["numbers"])

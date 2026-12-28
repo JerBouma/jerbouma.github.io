@@ -1,18 +1,1137 @@
 # See ratios.yml for how an entry works.
 
 macaulay-duration:
-  lead: "Take a bond that repays 100 after two years and pays 5 of interest every half year, at a yield of 10%. Nearly all the money comes at the end, but the interest before it brings the average down to 1.86 years:"
-  columns:
-    title: "Each payment (dashed) and what it is worth today"
-    title_short: "Payment (dashed) and its worth today"
-    values: [4.76, 4.54, 4.32, 86.38]
-    outline: [5, 5, 5, 105]
-    below:
-      - { at: 0.5, label: "6 months", label_short: "0.5" }
-      - { at: 1.5, label: "1 year", label_short: "1" }
-      - { at: 2.5, label: "1.5 years", label_short: "1.5" }
-      - { at: 3.5, label: "2 years" }
-  alt: "Three interest payments of 5 after half a year, one year and one and a half years, and a payment of 105 after two years, each with its slightly lower value today."
-  color: { Dirty Price: a }
-  numbers: '\frac{186.2}{[a:100]} = 1.86 \text{ years}'
-  chart: "The longest US Treasury below matures in almost 30 years, but its interest payments bring the duration down to about 15 years:"
+  lead: >-
+    Take a bond that pays 10 a year for five years and then repays 100, at a yield of 10%. Its payments
+    are worth 100 together today. Counted times the years you wait for each they add up to 417, so the
+    average wait is 4.17 years:
+  draw: true
+  alt: >-
+    Five payments worth 100 today, above the same payments counted times their years, which add up to
+    417.
+  numbers: "\\frac{[o:417]}{[a:100]} = 4.17 \\text{ years}"
+  color:
+    t \cdot \text{PV}_{t}: o
+    Dirty Price: a
+  chart: >-
+    The longest US Treasury below matures in almost 30 years, but its interest payments bring the duration
+    down to about 15 years:
+3-month-interest-rate:
+  chart: >-
+    The three-month rate in the United States rose from 5.15% in May 2023 to a peak of 5.49% in September
+    2023, while Germany's went from 3.37% to 3.97% in October:
+affordable-loan:
+  lead: >-
+    Take a monthly budget of 1,500 for a mortgage over 30 years, which is 360 payments, at a rate of 4%
+    a year or 0.333% a month. Part of every payment is interest, so the budget repays a loan of:
+  draw: true
+  alt: Payments of 540,000 in total, split into a loan of 314,192 and interest of 225,808.
+  formula: 0
+  chart: >-
+    The same fixed monthly payment affords a loan of 400,000 in January 2021, but only 224,125 in October
+    2023 and 237,935 in November 2026:
+  numbers: "\\frac{[a:1500] \\cdot \\left(1 - (1 + [o:0.333\\%])^{-[v:360]}\\right)}{[o:0.333\\%]} = 314{,}192"
+  color:
+    P: a
+    r: o
+    "n": v
+amortization-schedule:
+  lead: >-
+    Take a loan of 400,000 at 7.18% a year, repaid in 360 monthly payments of 2,709.74. The first payment
+    is mostly interest:
+  draw: true
+  alt: The first payment of 2,710 is mostly interest, 2,393, and only 316 repays the loan.
+  formula: 1
+  color:
+    Balance: a
+    r: o
+  numbers: "[a:400{,}000] \\cdot [o:\\frac{7.18\\%}{12}] = 2{,}393"
+  chart: >-
+    Interest falls from 2,393.3 in the first month to 16.1 in the last, while the principal repaid rises
+    from 316.4 to 2,693.6:
+asset-swap-spread:
+  lead: >-
+    Take a bond priced at 101 in the market and worth 103 when its cash flows are discounted on the swap
+    curve. The gap, spread over the 4.6 annuity of the swap, is the asset swap spread:
+  draw: true
+  alt: A curve price of 103 above a market price of 101 and an annuity of 4.6.
+  chart: >-
+    The par asset swap spread of the bond due in February 2028 is 0.13%, and rises to a high of 1.13%
+    for the one due in May 2045:
+  formula: 2
+  numbers: "\\frac{[a:103] - [o:101]}{100 \\cdot [v:4.6]} = 0.43\\%"
+  color:
+    Curve Price: a
+    Dirty Price: o
+    Annuity: v
+bank-of-england-yield-curve:
+  chart: >-
+    The thirty-year yield on the Bank of England curve rose from 5.81% in April 2026 to 6.00% in September:
+bond-analytics:
+  lead: >-
+    Take a five-year bond that pays 1 every half year and repays 100 at the end, at a yield of 4%. Its
+    price is the present value of each payment, and the final repayment makes up most of it:
+  draw: true
+  alt: A price of 91.02, of which 82.86 is the last payment and 8.16 the nine coupons before it.
+  formula: 1
+  color:
+    "\\text{PV}_{t}": a
+  numbers: "[a:8.16] + [a:82.86] = 91.02"
+bond-equivalent-yield:
+  lead: >-
+    Take a Treasury bill of 100 that costs 99.2 and matures in 91 days. The discount yield counts the
+    gain of 0.8 against the 100 and a year of 360 days. The bond-equivalent yield counts it against the
+    price and a full year:
+  draw: true
+  alt: >-
+    The value of a Treasury bill rises from 99.2 to 100 in 91 days, and the dashed line carries that pace
+    on to 365 days.
+  formula: 1
+  chart: >-
+    The bond-equivalent yield rises from 3.10% for the bill due in November 2026 to 4.24% for the one
+    due in September 2027, against a discount yield of 4.07% for the later bill:
+  numbers: "\\frac{365 \\cdot [a:3.16\\%]}{360 - [o:91] \\cdot [a:3.16\\%]} = 3.23\\%"
+  color:
+    Discount Yield: a
+    Days to Maturity: o
+bond-universe:
+  lead: >-
+    Take a corporate bond that yields 5.0%, with a Treasury of the same maturity that yields 4.2%. The
+    G-spread is the part of the yield above the Treasury:
+  draw: true
+  alt: Steps from a bond yield of 5.0%, down 4.2 for the Treasury, to a spread of 0.8.
+  chart: >-
+    The yield to maturity of the bonds runs from 4.43% for the one due in August 2029 to 6.06% for the
+    one due in May 2050:
+  formula: 3
+  numbers: "[a:5.0\\%] - [o:4.2\\%] = 0.8\\%"
+  color:
+    "y": a
+    "\\text{Treasury Par Yield}(T)": o
+breakeven-inflation-rate:
+  lead: >-
+    Take a nominal Treasury that yields 4.6% and an inflation-protected bond that yields 2.3% after inflation,
+    both for the same maturity. The gap between the two is the inflation the market expects:
+  draw: true
+  alt: A nominal yield of 4.6% next to a real yield of 2.3% with the inflation of 2.3% on top.
+  chart: >-
+    The breakeven inflation rate is 2.26% at five years and 2.20% at thirty years, with its highest point
+    at 2.37% at twenty years:
+  formula: 0
+  color:
+    Nominal Yield: a
+    Real Yield: o
+  numbers: "[a:4.6\\%] - [o:2.3\\%] = 2.3\\%"
+broad-general-collateral-rate-bgcr:
+  chart: >-
+    The broad general collateral rate peaked at 5.35% in late December 2023, reached a low of 3.62% in
+    December 2025 and ended the year at 3.82%:
+bucketed-delta:
+  lead: >-
+    Take a two-year bond with a 6% coupon, priced at a zero rate of 3% for both years. A point more on
+    the two-year rate alone takes 1.91 off its price of 105.74, and a point more on the one-year rate
+    only 0.06, as most of the money is paid at the end:
+  draw: true
+  alt: >-
+    Payments of 6 and 106, what they are worth today at 3%, and what is left when the two-year rate rises
+    by a point.
+  chart: >-
+    The bond due in October 2028 reacts only to its two-year bucket, at -0.0186, while the bond due in
+    August 2056 reacts most to its thirty-year bucket, at -0.1471:
+  formula: 0
+  numbers: "[a:6] \\cdot (1 + [o:3\\%])^{-[v:1]} + [a:106] \\cdot (1 + [o:3\\%])^{-[v:2]} = 105.74"
+  color:
+    "\\text{CF}_{t}": a
+    "\\text{Zero Rate}_{t}": o
+    t: v
+carry-and-roll-down:
+  lead: >-
+    Take a five-year bond that earns 4.5% and is financed at 3.0%. Over one year it earns the carry, 1.5
+    points, and as it ages it is priced on the 4.2% rate of a four-year bond, which adds the roll-down:
+  draw: true
+  alt: >-
+    Two bars on one scale: carry of 1.50 in blue, and under it carry with a roll-down of 1.21 in orange,
+    for a total of 2.71.
+  formula: 2
+  chart: >-
+    The expected return over the next year from carry and roll-down is 0.30% for the ten-year bond, the
+    highest of the four maturities, and 0.19% at five years:
+  numbers: "[a:1.50] + [o:1.21] = 2.71"
+  color:
+    Carry: a
+    Roll Down: o
+convexity:
+  lead: >-
+    Take a 10-year bond with a 5% coupon, which costs 100 at a yield of 5%. Its price gains more from
+    a lower yield than it loses from a higher one, so the average of the two lies above 100. The formula
+    takes a step of 0.01 of a point, the drawing a step of two points:
+  draw: true
+  alt: >-
+    The curved price line of a bond, with its price at yields of 3%, 5% and 7% and a dashed line from
+    the first to the last that lies above the middle one.
+  formula: 0
+  chart: >-
+    Convexity rises from 4.5 for the bond due in October 2028 to 333 for the one due in August 2056, with
+    241 for the bond due in November 2046:
+  numbers: "\\frac{[o:99.9220910] + [a:100.0779826] - 2 \\cdot [v:100]}{[v:100] \\cdot 0.0001^{2}} \\approx
+    73.6"
+  color:
+    "\\text{Dirty Price}(\\text{YTM} + 0.0001)": o
+    "\\text{Dirty Price}(\\text{YTM} - 0.0001)": a
+    Dirty Price: v
+corporate-bond-yields:
+  chart: >-
+    The spread of all corporate ratings over government bonds stood at 1.00% in March 2026 and 0.85% in
+    August, and the BBB five-year spread fell from 1.23% to 0.99%:
+corporate-borrowing-cost-ecb:
+  lead: >-
+    Take a bank loan book for companies split into two groups: 60% of new loans at a rate of 3.2%, and
+    40% at 4.2%. The composite cost is the weighted average of the two rates:
+  draw: true
+  alt: 'Two blocks: 60% of the loans at 3.2% and 40% at 4.2%.'
+  chart: >-
+    The euro area's composite cost of bank borrowing for companies rose from 3.58% in March 2026 to a
+    peak of 3.80% in July, and was 3.77% in August:
+  formula: 0
+  numbers: "[a:0.6] \\cdot [o:3.2\\%] + [a:0.4] \\cdot [o:4.2\\%] = 3.6\\%"
+  color:
+    w_{k}: a
+    r_{k}: o
+credit-default-swap-cds-spread:
+  lead: >-
+    Take a credit default swap on 100 of debt. The payment it makes if the issuer defaults is worth 3
+    today, as a default is only a small chance. A premium of 1 a year for as long as the issuer survives
+    is worth 4.0, so a fair premium is:
+  draw: true
+  alt: Protection worth 3 above a premium of 1 a year that is worth 4.
+  chart: 'The CDS spread implied by corporate bonds rises from 0.61% for one year to 1.10% for ten years:'
+  formula: 2
+  numbers: "\\frac{[a:3]}{[o:4.0]} = 0.75"
+  color:
+    Protection Leg: a
+    "\\text{RPV}_{01}": o
+default-rates:
+  chart: >-
+    Of the CCC-rated issuers, 46.61% defaulted in 2020, the highest year shown, against 8.95% in 2021,
+    while BB-rated issuers never defaulted above 0.97% in any year:
+deposit-facility-ecb:
+  chart: >-
+    The deposit facility rate fell from 4.00% in December 2023 to 2.00% by June 2025, and was still 2.00%
+    at the end of 2025:
+dollar-duration:
+  lead: >-
+    Take a two-year bond with a 5% coupon that costs 100 at a yield of 5%. Its modified duration is 1.88,
+    so each 100 of value loses 1.88 for each point the yield rises:
+  draw: true
+  alt: A price of 100 above the 98.12 that is left after the yield rises by one point, a loss of 1.88.
+  chart: >-
+    Dollar duration rises from 1.88 for the bond due in October 2028 to 14.77 for the one due in August
+    2056:
+  formula: 0
+  numbers: "\\frac{[a:1.88] \\cdot [o:100]}{100} = 1.88"
+  color:
+    Modified Duration: a
+    Dirty Price: o
+duration-metrics:
+  lead: >-
+    Take a five-year bond with a 4% coupon at a yield of 6%. Its Macaulay duration is 4.558 years. Divided
+    by 1.03, which is 1 and half the yield, it becomes a modified duration of 4.425: a point more yield
+    costs about 4.4% of the price:
+  draw: true
+  alt: A Macaulay duration of 4.558 above the modified duration of 4.425.
+  chart: >-
+    Modified duration rises from 1.9 years for the bond due in October 2028 to 14.9 years for the one
+    due in August 2056:
+  formula: 0
+  color:
+    Macaulay Duration: a
+    YTM: o
+  numbers: "\\frac{[a:4.558]}{1 + \\frac{[o:6\\%]}{2}} = 4.425"
+effective-duration:
+  lead: >-
+    Take a three-year bond with a 3% coupon, priced at a yield of 5%. Reprice it at 4% and at 6%: the
+    gap between the two prices, relative to the price, shows how far it moves with the yield:
+  draw: true
+  alt: A price scale with 91.87 at a higher yield, 94.49 today and 97.20 at a lower yield.
+  chart: >-
+    Effective duration rises from 1.9 years for the bond due in October 2028 to 15.0 years for the one
+    due in August 2056:
+  formula: 0
+  numbers: "\\frac{[a:97.20] - [o:91.87]}{2 \\cdot [v:94.49] \\cdot 0.01} = 2.82"
+  color:
+    "\\text{Dirty Price}(\\text{YTM} - 0.01)": a
+    "\\text{Dirty Price}(\\text{YTM} + 0.01)": o
+    Dirty Price: v
+effective-yield:
+  lead: >-
+    Take an index of two bonds: 60% of its value in a bond that yields 4.0% and 40% in a bond that yields
+    5.0%. The effective yield of the index is the weighted average, the yield each dollar of the index
+    earns:
+  draw: true
+  alt: The value of an index split 60 to 40, above the yield of each part, 4.0% and 5.0%.
+  chart: >-
+    In January 2024 the effective yield was 4.59% on AAA bonds and 13.33% on CCC bonds, and by mid-month
+    4.51% and 13.28%:
+  formula: 0
+  numbers: "[a:0.6] \\cdot [o:4.0\\%] + [a:0.4] \\cdot [o:5.0\\%] = 4.4\\%"
+  color:
+    w_{i}: a
+    y_{i}: o
+eiopa-risk-free-rate:
+  chart: >-
+    The UK curve falls from 4.45% at one year to 3.76% at one hundred and fifty years, after peaking at
+    5.33% at thirty years, while the euro curve stays between 3.27% and 3.58%:
+eiopa-symmetric-adjustment:
+  lead: >-
+    Take an equity index at 110 with an average of 100 over the last 36 months. It is 10% above its average,
+    2 points more than the 8% in the formula, and half of that is added to the capital charge:
+  draw: true
+  alt: A scale with the average at 100, the band of 8% up to 108 and the index at 110.
+  formula: 0
+  chart: >-
+    The symmetric adjustment peaked at 9.51% in July 2026, against 7.67% in April and 7.71% in September:
+  numbers: "\\frac{1}{2} \\cdot \\left(\\frac{[a:110] - [o:100]}{[o:100]} - 0.08\\right) = 1\\%"
+  color:
+    CI: a
+    AI: o
+euro-interbank-offered-rate-euribor:
+  chart: >-
+    Euribor fell from 3.86% for one month in December 2023 to 1.92% in December 2025, while the twelve-month
+    rate ended at 2.27%:
+excess-bond-premium:
+  lead: >-
+    Take a corporate spread of 1.0 point over Treasuries. The part a bond spread would pay for expected
+    default is 0.6 points, judged on the issuer's distance to default. The rest, 0.4 points, is the excess
+    bond premium:
+  draw: true
+  alt: A spread of 1.0 point next to the 0.6 that default risk explains, with the premium of 0.4 on top.
+  chart: >-
+    The excess bond premium stayed negative in every month from February to July 2026, between -0.20%
+    and -0.37%, while the GZ credit spread eased from 0.97% to 0.84%:
+  formula: 4
+  numbers: "[a:1.0] - [o:0.6] = 0.4"
+  color:
+    S_{i,t}: a
+    "\\text{Fitted S}_{i,t}": o
+federal-reserve-svensson-parameters:
+  lead: >-
+    Take a fitted curve with a level of 4.2%, a slope of -1 point, a first hump of 1.5 points with its
+    decay at 2.5 years and a second of 1 point with its decay at 10 years. At a maturity of ten years
+    the four add up to:
+  draw: true
+  alt: >-
+    Four lines by maturity: a flat level, a slope that fades from below, and two humps, with the fitted
+    yield as their sum.
+  chart: 'The slope factor stayed between 3.83% and 4.12% from May to August 2026, and was 4.05% in October:'
+  formula: 0
+  numbers: "[a:4.2] - [o:1 \\cdot 0.245] + [v:1.5 \\cdot 0.227] + [g:1 \\cdot 0.264] = 4.56"
+  color:
+    "\\beta_{0}": a
+    "\\beta_{1}": o
+    "\\beta_{2}": v
+    "\\beta_{3}": g
+federal-reserve-yield-curve:
+  lead: >-
+    Take a zero-coupon yield of 4.0% that is quoted with continuous compounding. Expressed as a yearly
+    rate the same return is a little higher, because interest earns interest within the year:
+  draw: true
+  alt: A continuously compounded yield of 4.00% above the yearly rate of 4.08%.
+  chart: >-
+    The ten-year zero-coupon yield rose from 4.63% in May 2026 to a peak of 5.43% in September, and was
+    5.06% in October:
+  formula: 0
+  numbers: e^{[a:4.0\%]} - 1 = 4.08\%
+  color:
+    Continuously Compounded Yield: a
+financial-stress-index-ciss:
+  chart: >-
+    The US financial stress index reached 0.0493 in July 2026, its peak in the period, while the euro
+    area peaked at 0.0205 in August:
+fitted-bond-curve:
+  lead: >-
+    Take a curve fitted to the prices of a group of bonds, with a level of 4.5%, a slope of -1.2 points
+    and humps of 0.8 and 0.6 points. At a maturity of seven years the slope still counts for 0.277, the
+    first hump for 0.247 and the second for 0.236:
+  draw: true
+  alt: Steps from a level of 4.5, down 0.33 for the slope and up 0.20 and 0.14 for the two humps, to 4.51.
+  formula: 6
+  chart: >-
+    The fitted zero rate rises from 4.28% at half a year to 5.46% at thirty years, with its peak of 5.49%
+    at twenty years:
+  numbers: "[a:4.5] - [o:1.2 \\cdot 0.277] + [v:0.8 \\cdot 0.247] + [g:0.6 \\cdot 0.236] = 4.51"
+  color:
+    "\\beta_{0}": a
+    "\\beta_{1}": o
+    L_{1}: o
+    "\\beta_{2}": v
+    C_{1}: v
+    "\\beta_{3}": g
+    C_{2}: g
+forward-inflation-index:
+  lead: >-
+    Take a price index at 300, inflation swaps that price 2% a year, and a month twelve months away in
+    which prices are usually 1% above their trend. The base month has no seasonal effect:
+  draw: true
+  alt: >-
+    A price index that rises from 300 to 306 in twelve months at 2% a year, with a seasonal factor that
+    lifts it to 309.1.
+  chart: >-
+    The forward CPI rises from 335.39 in September 2026 to 341.56 in August 2027, dipping to 334.31 in
+    December 2026 with seasonality:
+  formula: 0
+  numbers: "\\frac{[a:300] \\cdot (1 + [o:2\\%])^{[v:12]/12} \\cdot [g:1.01]}{[y:1.00]} = 309.1"
+  color:
+    I(0): a
+    K\left(\frac{m}{12}\right): o
+    m: v
+    S_{M}: g
+    S_{B}: "y"
+forward-rate:
+  lead: >-
+    Take an investor who can lend for two years at 4.5% a year, or for one year at 4% and then again for
+    the second year. Both ways must end at the same amount, which fixes the forward rate for the second
+    year:
+  draw: true
+  alt: >-
+    Two ways to grow 100 over two years: straight to 109.2 at 4.5% a year, or 4% in the first year and
+    5.0% in the second.
+  chart: >-
+    The rate for a loan that starts in the first year and runs to the thirtieth year is 5.48%, and the
+    one that starts in the fifth year and runs to the thirtieth is 5.6%:
+  formula: 0
+  numbers: "\\left(\\frac{(1 + [a:4.5\\%])^{[g:2]}}{(1 + [o:4\\%])^{[v:1]}}\\right)^{1/([g:2] - [v:1])}
+    - 1 = 5.00\\%"
+  color:
+    r_{2}: a
+    t_{2}: g
+    r_{1}: o
+    t_{1}: v
+forward-rate-agreements-fras:
+  lead: >-
+    Take a forward rate agreement that starts in three months and ends in six. Two discount factors, one
+    for each date, give the simple interest rate agreed today for the three months in between:
+  draw: true
+  alt: Discount factors that fall from 1 today to 0.98 after three months and 0.97 after six.
+  chart: >-
+    The forward rate agreement rate rises from 4.29% for the shortest contract to 4.75% for the longest,
+    which starts a year ahead:
+  formula: 1
+  numbers: "\\frac{\\frac{[a:0.98]}{[o:0.97]} - 1}{[v:0.25]} = 4.12\\%"
+  color:
+    P(\text{Start}): a
+    P(\text{End}): o
+    "\\tau": v
+fx-forward-rates:
+  lead: >-
+    Take a currency with a spot rate of 1.0000 per unit of the base currency, an interest rate of 3% in
+    its own market and 1% in the base currency's, for one year. The forward rate is the spot rate adjusted
+    for the rate gap:
+  draw: true
+  alt: Money in the two currencies grows to 103 and to 101 in a year.
+  chart: >-
+    Per US dollar the euro falls from 0.91 at spot to 0.81 in ten years, while the yen falls from 158.6
+    at spot to 132.9:
+  formula: 0
+  numbers: "[a:1.0000] \\cdot \\left(\\frac{1 + [o:3\\%]}{1 + [v:1\\%]}\\right)^{[g:1]} = 1.0198"
+  color:
+    Spot Rate: a
+    r_{\text{country}}: o
+    r_{\text{base}}: v
+    T: g
+government-bond-yield-curve:
+  chart: 'The German curve on the last day shown rises from 3.02% at one year to 4.03% at thirty years:'
+hqm-corporate-bond-spread:
+  lead: >-
+    Take a high quality corporate par yield of 4.9% at ten years, against a Treasury constant maturity
+    yield of 4.4% at the same maturity. The HQM spread is the difference:
+  draw: true
+  alt: Two yield curves, the corporate one above the Treasury one, with 4.9% and 4.4% at ten years.
+  chart: >-
+    The spread over Treasuries at thirty years rose from 0.91% in March 2026 to 0.95% in August, while
+    the two-year spread fell from 0.48% to 0.36%:
+  formula: 0
+  numbers: "[a:4.9\\%] - [o:4.4\\%] = 0.5\\%"
+  color:
+    "\\text{HQM Corporate Par Yield}(T)": a
+    "\\text{Treasury Constant Maturity Yield}(T)": o
+hqm-corporate-bond-yield-curve:
+  chart: >-
+    The hundred-year yield on the high-quality corporate curve rose from 6.53% in March 2026 to 7.02%
+    in August, the highest of the six months shown:
+i-spread:
+  lead: >-
+    Take a corporate bond that yields 4.8% and a par swap of the same maturity that pays 4.3%. The I-spread
+    is the yield above the swap rate:
+  draw: true
+  alt: A yield scale with the swap rate at 4.3% and the bond at 4.8%.
+  chart: >-
+    The I-spread of the bond due in August 2062 is 1.44%, against 0.74% for its G-spread over Treasuries,
+    and the I-spread of the bond due in August 2029 is 0.03%:
+  formula: 0
+  numbers: "[a:4.8\\%] - [o:4.3\\%] = 0.5\\%"
+  color:
+    Yield to Maturity: a
+    "\\text{Swap Rate}(T)": o
+implied-default-probability:
+  chart: >-
+    The implied ten-year default probability is 7.69% for AAA, 17.58% for BBB and 88.92% for CCC, against
+    0.80% for AAA and 1.91% for BBB over one year:
+inflation-swap-rate:
+  lead: >-
+    Take a nominal zero-coupon yield of 4.5% and a real yield of 2.5% for the same maturity. The inflation
+    swap rate is the inflation at which both grow to the same amount:
+  draw: true
+  alt: Bars for a nominal yield of 4.5%, a real yield of 2.5% and the swap rate of 1.95%.
+  chart: >-
+    The zero-coupon inflation swap rate peaks at 2.42% at twenty years, against 2.17% at five years and
+    2.11% at thirty years:
+  formula: 0
+  numbers: "\\frac{1 + [a:4.5\\%]}{1 + [o:2.5\\%]} - 1 = 1.95\\%"
+  color:
+    n(T): a
+    r(T): o
+instantaneous-forward-curve:
+  lead: >-
+    Take a curve of discount factors that stands at 0.607 for a payment in ten years, and falls there
+    at a pace of 0.0303 a year. Money lent at that moment for an instant earns that fall relative to the
+    factor:
+  draw: true
+  alt: >-
+    A falling curve of discount factors with a straight line that touches it at ten years, where the factor
+    is 0.607 and falls by 0.0303 a year.
+  chart: >-
+    The forward rate starts at 4.21% at half a year and peaks at 5.49% at twenty years, below the zero
+    rate there of 5.52%, and ends at 4.85% at thirty years:
+  formula: 0
+  numbers: "-\\frac{[o:-0.0303]}{[a:0.607]} = 5.0\\%"
+  color:
+    P_{d,t}: o
+    P_{t}: a
+issuer-spreads:
+  lead: >-
+    Take an issuer whose bonds have spreads of 0.5 point at two years and 1.0 point at ten years. The
+    spread at five years is found by interpolating in a straight line between the two bonds:
+  draw: true
+  alt: A straight line between a spread of 0.5 at two years and 1.0 at ten, with 0.69 at five years.
+  chart: >-
+    Intel's spread over Treasuries widens from 0.42% at two years to 1.56% at ten years, against 0.10%
+    to 0.54% for Apple:
+  formula: 0
+  numbers: "[a:0.5] + \\frac{([o:1.0] - [a:0.5]) \\cdot ([v:5] - [g:2])}{[y:10] - [g:2]} = 0.69"
+  color:
+    s(a): a
+    s(b): o
+    T: v
+    a: g
+    b: "y"
+key-rate-duration:
+  lead: >-
+    Take a ten-year bond with a 4% coupon that costs 100. Move only the ten-year point of the curve by
+    one point each way, with the other maturities following in part, and see how far its price moves:
+  draw: true
+  alt: >-
+    The price of a bond against its ten-year rate: 107.62 a point lower, 100 today and 93.10 a point higher.
+  chart: >-
+    The bond due in October 2028 has almost all its key rate duration at two years, 1.80, while the bond
+    due in August 2056 has 7.52 at thirty years and 2.13 at ten years:
+  formula: 1
+  numbers: "-\\frac{[o:93.10] - [a:107.62]}{2 \\cdot [v:100] \\cdot [g:0.01]} = 7.26"
+  color:
+    "\\text{Dirty Price}(\\text{Key Rate} + \\Delta y)": o
+    "\\text{Dirty Price}(\\text{Key Rate} - \\Delta y)": a
+    Dirty Price: v
+    "\\Delta y": g
+kim-wright-term-premium:
+  lead: >-
+    Take a fitted two-year yield of 4.6%, while the short rate is expected to fall from 4.8% to 3.6% in
+    those two years, 4.2% on average. The 0.4 points in between are the term premium:
+  draw: true
+  alt: >-
+    A short rate expected to fall from 4.8% to 3.6% over two years, 4.2% on average, below a fitted yield
+    of 4.6%.
+  chart: 'The ten-year Kim-Wright term premium peaked at 1.08% in September 2026, after 0.75% in May:'
+  formula: 0
+  numbers: "[a:4.6\\%] - [o:4.2\\%] = 0.4\\%"
+  color:
+    Fitted Yield: a
+    Expected Short Rate: o
+loan-payment:
+  lead: >-
+    Take a mortgage of 300,000 at 4% a year, or 0.333% a month, over 30 years. That is 360 payments, which
+    repay the loan and add 215,610 of interest:
+  draw: true
+  alt: All payments together, 515,610, split into the loan of 300,000 and the interest of 215,610.
+  formula: 0
+  chart: >-
+    The monthly payment rose from 1,611.9 in January 2021 at a rate of 2.65% to a peak of 2,876.7 in October
+    2023 at 7.79%, and was 2,709.7 in November 2026 at 7.18%:
+  numbers: "\\frac{[a:300{,}000] \\cdot [o:0.333\\%]}{1 - (1 + [o:0.333\\%])^{-[v:360]}} = 1{,}432.25"
+  color:
+    L: a
+    r: o
+    "n": v
+marginal-lending-facility-ecb:
+  chart: >-
+    The marginal lending facility rate fell from 4.75% in December 2023 to 2.40% in June 2025, and stood
+    at the same level at the end of 2025:
+mcculloch-cubic-spline:
+  lead: >-
+    Take three basis functions, drawn here as triangles, that peak at 0, 5 and 10 years, with coefficients
+    of 1, 0.82 and 0.65. Halfway between the first two, at 2.5 years, each of those counts for half:
+  draw: true
+  alt: >-
+    Three basis functions that peak at 0, 5 and 10 years, at heights of 1, 0.82 and 0.65, and their sum
+    as a dashed line.
+  chart: >-
+    The zero rate runs from 4.30% at half a year to a peak of 5.53% at twenty years, and ends at 5.40%
+    at thirty years:
+  formula: 0
+  numbers: "[a:1] \\cdot [o:0.5] + [a:0.82] \\cdot [o:0.5] + [a:0.65] \\cdot [o:0] = 0.91"
+  color:
+    c_{j}: a
+    B_{j,t}: o
+moody-s-corporate-bond-yields:
+  lead: >-
+    Take an Aaa bond that yields 5.1% and a Baa bond that yields 6.0%. The gap between them is the extra
+    yield for the weaker credit:
+  draw: true
+  alt: An Aaa yield of 5.1% next to a Baa yield of 6.0%, with the last 0.9 set apart.
+  chart: >-
+    The gap between Baa and Aaa yields narrowed from 0.56% in March 2026 to 0.44% in August, after reaching
+    0.61% in April:
+  formula: 2
+  numbers: "[a:6.0\\%] - [o:5.1\\%] = 0.9\\%"
+  color:
+    Baa Yield: a
+    Aaa Yield: o
+nelson-siegel-fitted-bond-curve:
+  lead: >-
+    Take a curve fitted to bond prices with a level of 4.3%, a slope of -1 point and a hump of 1 point,
+    with its decay at 2 years. At five years the slope still counts for 0.367 and the hump for 0.285:
+  draw: true
+  alt: >-
+    The level as a flat line, the level with the slope below it, and the fitted curve with the hump added
+    on top.
+  formula: 2
+  chart: >-
+    The Nelson-Siegel zero rate rises from 4.46% at half a year to 5.64% at thirty years, and the instantaneous
+    forward rate ends at 5.89%:
+  numbers: "[a:4.3] - [o:1 \\cdot 0.367] + [v:1 \\cdot 0.285] = 4.22"
+  color:
+    "\\beta_{0}": a
+    "\\beta_{1}": o
+    L_{1}: o
+    "\\beta_{2}": v
+    C_{1}: v
+nelson-siegel-model:
+  lead: >-
+    Take a curve with a level of 3.5%, a slope of 1 point and a trough of -1 point, with its decay at
+    1.5 years. At five years the slope still counts for 0.289 and the trough for 0.254:
+  draw: true
+  alt: >-
+    Three lines by maturity: a flat level of 3.5, a slope that fades from 1 and a trough, with the zero
+    rate as their sum.
+  chart: >-
+    The level factor is 4.13% on the first day shown and 3.99% on the last, with the slope at -1.15% and
+    then -1.07%:
+  formula: 2
+  numbers: "[a:3.5] + [o:1 \\cdot 0.289] - [v:1 \\cdot 0.254] = 3.54"
+  color:
+    "\\beta_{0}": a
+    "\\beta_{1}": o
+    L_{1}: o
+    "\\beta_{2}": v
+    C_{1}: v
+nelson-siegel-svensson:
+  lead: >-
+    Take a curve with a level of 4%, a slope of -1.5 points, a first hump of 2 points and a second of
+    -1 point. At a maturity of five years the slope counts for 0.367, the first hump for 0.285 and the
+    second for 0.208:
+  draw: true
+  alt: >-
+    Steps from a level of 4, down 0.55 for the slope, up 0.57 for the first hump and down 0.21 for the
+    second, to 3.81.
+  chart: >-
+    Over the five days shown the level factor falls from 4.09% to 3.95%, and the slope factor rises from
+    -1.73% to -1.54%:
+  formula: 3
+  numbers: "[a:4] - [o:1.5 \\cdot 0.367] + [v:2 \\cdot 0.285] - [g:1 \\cdot 0.208] = 3.81"
+  color:
+    "\\beta_{0}": a
+    "\\beta_{1}": o
+    L_{1}: o
+    "\\beta_{2}": v
+    C_{1}: v
+    "\\beta_{3}": g
+    C_{2}: g
+option-adjusted-spread-oas:
+  chart: >-
+    The spread of the one-to-three-year bucket fell from 0.78% to 0.74% in the first half of January 2024,
+    and that of the ten-to-fifteen-year bucket from 1.33% to 1.25%:
+overnight-bank-funding-rate-obfr:
+  chart: 'The overnight bank funding rate peaked at 5.33% in March 2024 and ended 2025 at 3.65%:'
+par-yield:
+  lead: >-
+    Take a one-year bond that pays a coupon every half year and is priced at par, right after a coupon
+    so nothing has accrued. The discount factors of its two payment dates give the coupon that makes the
+    price 100:
+  draw: true
+  alt: >-
+    Discount factors of 0.98 and 0.96, above the 0.04 that is missing from 1 at the last date, counted
+    twice.
+  chart: >-
+    The par yield rises from 4.28% at one year to 5.26% at twenty-five years, and is 4.75% at eight years:
+  formula: 1
+  numbers: "\\frac{[a:2] \\cdot (1 - [o:0.96])}{([v:0.98] + [v:0.96]) - [m:0]} = 4.12\\%"
+  color:
+    Frequency: a
+    "\\text{DF}(t_{n})": o
+    "\\text{DF}(t_{i})": v
+    a: m
+present-value:
+  lead: >-
+    Take a two-year bond that pays 4 every half year and repays 100 at the end, at a market yield of 8%.
+    Each payment is worth less the later it comes, and together they are worth:
+  draw: true
+  alt: Four coupons of 4 and a repayment of 100, above what they are worth today at 8%.
+  formula: 0
+  numbers: >-
+    \sum_{i=1}^{4} \frac{[a:4]}{\left(1 + \frac{[o:8\%]}{2}\right)^{i}} + \frac{[g:100]}{\left(1 + \frac{[o:8\%]}{2}\right)^{4}}
+    = 100
+  chart: >-
+    The present value is furthest below the market price for the bond due in November 2046, by 0.08 of
+    face value, and 0.02 above it for the bond due in October 2031:
+  color:
+    C: a
+    F: g
+    s(t_{i}): o
+    s(t_{n}): o
+rate-shift-ladder:
+  lead: >-
+    Take a three-year bond with a 6% coupon, which costs 100 at a yield of 6%. The ladder prices it again
+    for each shift of the whole curve. One point up it makes a loss of:
+  draw: true
+  alt: >-
+    The price of a bond for five shifts of the curve, from 105.60 at two points down to 94.76 at two points
+    up.
+  formula: 1
+  chart: >-
+    A fall of two percentage points lifts the bond due in August 2056 by 35.74 and a rise cuts it by 22.97,
+    against 3.79 and 3.59 for the bond due in October 2028:
+  numbers: "[a:97.34] - [o:100] = -2.66"
+  color:
+    "\\text{PV}(\\text{Shift})": a
+    "\\text{PV}(0)": o
+rating-transition-matrix:
+  lead: >-
+    Take 100 issuers rated BBB at the start of the year. Within a year about 96 of them keep the rating,
+    and the other 4 are upgraded or downgraded, or default:
+  draw: true
+  alt: A hundred issuers, of which 96 keep their rating and 4 do not.
+  chart: >-
+    Within a year 95.6% of BBB ratings stay at BBB and 3.5% move to A, while 76.1% of CCC ratings stay
+    in CCC and 3.0% default:
+  formula: 0
+  numbers: "\\frac{[a:96]}{[o:100]} = 96\\%"
+  color:
+    "\\text{Count}_{i,j}": a
+    "\\text{Count}_{i,k}": o
+secured-overnight-financing-rate-sofr:
+  chart: >-
+    SOFR, the secured overnight financing rate, fell from 5.39% at the start of December 2023 to 3.87%
+    at the end of December 2025, with a low of 3.66%:
+short-rate-model:
+  lead: >-
+    Take a short rate of 2% that is pulled back to a long-run level of 4% at a speed of 0.5 a year, with
+    random shocks of 1%. In a year whose shock is 0.2 of that, it changes by about:
+  draw: true
+  alt: >-
+    A rate that starts at 2% and is pulled towards 4%, as a smooth expected path and one path with random
+    shocks.
+  chart: >-
+    The market curve rises from 4.19% at one month to 5.63% at twenty years, while the Vasicek and CIR
+    models start at about 4.3% and end at 2.35% and 2.18% at thirty years:
+  formula: 0
+  numbers: "[a:0.5] \\cdot ([o:4\\%] - [v:2\\%]) \\cdot 1 + [g:1\\%] \\cdot 0.2 = 1.2\\%"
+  color:
+    a: a
+    b: o
+    r: v
+    "\\sigma": g
+short-rate-simulation:
+  chart: >-
+    The median simulated short rate rises from 4.25% at the start to 5.02% after five years, with the
+    fifth and ninety-fifth percentiles at 3.22% and 6.88% at that point:
+smith-wilson-curve:
+  lead: >-
+    Take a curve whose forward rate must settle at an ultimate rate of 4.1%, compounded continuously.
+    That rate alone gives a discount factor of 0.664 at ten years, and the terms fitted to market prices
+    add 0.056:
+  draw: true
+  alt: >-
+    Discount factors that fall with maturity, a little above the line that the ultimate forward rate alone
+    would give.
+  formula: 0
+  chart: >-
+    The zero rate peaks at 5.53% at twenty years and falls to 3.79% at one hundred and fifty years, while
+    the forward rate falls to 3.25% by eighty years:
+  numbers: "\\exp(-[a:4.1\\%] \\cdot [v:10]) + [o:0.056] = 0.72"
+  color:
+    "\\omega": a
+    "\\zeta_{j} \\cdot W(t, u_{j})": o
+    t: v
+survival-curve:
+  lead: >-
+    Take an issuer whose default rate is 1% a year for the first two years and 3% a year after that. The
+    chance that it has not defaulted after five years is:
+  draw: true
+  alt: >-
+    The share of issuers without a default falls slowly for two years and faster for the next three, to
+    89.6%.
+  formula: 3
+  chart: >-
+    After thirty years, 78.79% of AAA issuers still have not defaulted, against 56.3% for BBB and 0.2%
+    for CCC:
+  numbers: "\\exp\\left(-([a:1\\%] \\cdot [o:2] + [a:3\\%] \\cdot [o:3])\\right) = 89.6\\%"
+  color:
+    "\\lambda_{j}": a
+    "\\max\\left(\\min\\left(t, T_{j}\\right) - T_{j-1}, 0\\right)": o
+swap-rates:
+  lead: >-
+    Take a five-year swap with yearly payments, on a flat curve of 3.5%. The floating leg is worth one
+    minus the discount factor of the last payment, and the fixed rate makes the fixed leg, the annuity,
+    equal to it:
+  draw: true
+  alt: >-
+    Discount factors of 1 at the start and 0.842 at the end, and an annuity of 4.515 from five yearly
+    factors.
+  chart: >-
+    The par swap rate rises from 3.14% at one year to a peak of 3.34% at ten years, and is 3.32% at thirty
+    years:
+  formula: 1
+  numbers: "\\frac{[a:1] - [o:0.842]}{[v:4.515]} = 3.50\\%"
+  color:
+    P(t_{0}): a
+    P(t_{n}): o
+    Annuity: v
+swaption-prices:
+  lead: >-
+    Take a payer swaption on a three-year swap at 4%. It is worth as much as a put on a bond that pays
+    4, 4 and 104, and that put splits into one put for each payment, worth 0.003, 0.006 and 0.009 per
+    unit:
+  draw: true
+  alt: Three puts worth 0.003, 0.006 and 0.009 per unit, on payments of 4, 4 and 104.
+  formula: 3
+  chart: >-
+    A payer swaption on a thirty-year swap is worth 1.54% of notional with one year to expiry, and 2.40%
+    with five years:
+  numbers: "[a:4] \\cdot [o:0.003] + [a:4] \\cdot [o:0.006] + [a:104] \\cdot [o:0.009] = 0.97"
+  color:
+    c_{i}: a
+    "\\text{ZBP}(T, T_{i}, X_{i})": o
+taylor-series-price-change:
+  lead: >-
+    Take a five-year bond with a 4% coupon at a yield of 6%, with a modified duration of 4.425 and a convexity
+    of 22.9. If the yield rises by 3 points, duration alone predicts a loss of 13.3%, and convexity adds
+    back 1.0:
+  draw: true
+  alt: >-
+    The price of a bond against its yield: a straight line for the duration, and the curve that lies above
+    it by the convexity.
+  formula: 2
+  chart: >-
+    A one-point rise in yield cuts the price of the bond due in October 2028 by 1.86%, and of the one
+    due in August 2056 by 13.21%:
+  color:
+    Modified Duration: a
+    Convexity: o
+    "\\Delta y": v
+  numbers: "-[a:4.425] \\cdot [v:3\\%] + 0.5 \\cdot [o:22.9] \\cdot [v:3\\%]^{2} = -12.2\\%"
+term-premium:
+  lead: >-
+    Take a ten-year Treasury yield of 4.3%, of which investors expect 3.8% on average from the short rate
+    over the bond's life. The rest, 0.5 points, is the term premium for holding the bond:
+  draw: true
+  alt: A yield of 4.3% above the 3.8% that is expected from the short rate.
+  chart: 'The ten-year term premium peaked at 0.89% in September 2026 and was 0.68% in October:'
+  formula: 0
+  numbers: "[a:4.3\\%] - [o:3.8\\%] = 0.5\\%"
+  color:
+    Fitted Yield: a
+    Expected Short Rate: o
+total-return:
+  lead: >-
+    Take a bond index that starts at 100. Each day its bonds earn interest and change in price, and the
+    index compounds those daily returns. It stands at 100.5 after four days and earns 0.4% on the fifth:
+  draw: true
+  alt: A bond index over five days, from 100 to 100.9, with the last return of 0.4%.
+  chart: >-
+    In the first half of January 2024 the index for bonds with fifteen years and more to maturity fell
+    to 98.13 before ending at 99.92:
+  formula: 0
+  numbers: "[a:100.5] \\cdot (1 + [o:0.4\\%]) = 100.9"
+  color:
+    "\\text{Index}_{t-1}": a
+    "\\text{Return}_{t}": o
+treasury-auctions:
+  chart: >-
+    Bid-to-cover stayed between 2.35 and 2.6 times across the seven auctions from February 2025 to August
+    2026, while the yield peaked at 4.68% in the last one:
+treasury-floating-rate-notes-frns:
+  lead: >-
+    Take a floating rate note with one payment left, 101.14 after 91 days. The index rate is 4.0% a year
+    and the discount margin 0.5 points. Discounted at the two together, the payment is worth its face
+    value today:
+  draw: true
+  alt: A payment of 101.14, of which 1.01 is interest at the index rate and 0.13 the margin.
+  formula: 2
+  chart: >-
+    The discount margin of the notes runs from -0.07% in April 2027 to 0.03% for the note due in October
+    2028, and only that last note is above zero:
+  numbers: "\\frac{[a:101.14]}{1 + \\frac{([o:4.0\\%] + [v:0.5\\%]) \\cdot [m:91]}{360}} = 100"
+  color:
+    A_{i}: a
+    r: o
+    m: v
+    T_{k} - T_{k-1}: m
+treasury-forward-prices:
+  lead: >-
+    Take a Treasury note that costs 100 today and pays a coupon of 2.5 before its forward date, while
+    the money to buy it costs 2.0 of interest. The forward price is therefore 99.5, and the gap to today's
+    price is the carry:
+  draw: true
+  alt: A price scale with the forward price at 99.5 and the price today at 100.
+  chart: >-
+    The carry to the forward date rises from 0.10 for the note due in February 2036 to 0.28 for the one
+    due in November 2036:
+  formula: 1
+  numbers: "[a:100] - [o:99.5] = 0.5"
+  color:
+    P: a
+    Forward Price: o
+treasury-futures-basis:
+  lead: >-
+    Take a note bought today for 99.5 and 0.8 of accrued interest, and delivered into a futures contract
+    after 90 days. The futures price of 110 times the factor of 0.9 brings in 99, with 0.5 of accrued
+    interest, and a coupon of 2 arrives after 60 days. The 1.2 that is left is the return on the money:
+  draw: true
+  alt: >-
+    Bars for what comes in, 99 from the contract, 0.5 accrued and a coupon of 2, and for what goes out,
+    a price of 99.5 and 0.8 accrued, which leaves 1.2.
+  chart: >-
+    The implied repo rate is highest for the note due in August 2033, at 3.90%, and lowest for the one
+    due in November 2034, at -1.62%:
+  formula: 6
+  color:
+    F: a
+    CF: a
+    "\\text{AI}_{T}": g
+    c_{k}: v
+    P: o
+    "\\text{AI}_{0}": "y"
+    Days: m
+    d_{k}: m
+  numbers: >-
+    \frac{[a:110 \cdot 0.9] + [g:0.5] + [v:2] - ([o:99.5] + [y:0.8])}{\frac{([o:99.5] + [y:0.8]) \cdot
+    [m:90]}{360} - \frac{[v:2] \cdot ([m:90] - [m:60])}{360}} = 4.8\%
+treasury-inflation-protected-securities-tips:
+  lead: >-
+    Take an inflation-protected bond whose principal of 100 has grown with inflation to 125, and a real
+    yield of 2.0% against a nominal yield of 4.5%. The rest of the gap is the inflation the market expects:
+  draw: true
+  alt: A nominal yield of 4.5% above a real yield of 2.0% and 2.5% of expected inflation.
+  chart: >-
+    The breakeven inflation rate rises from 0.63% for the TIPS due in April 2027 to 2.25% for the one
+    due in July 2032, and is 2.14% for the one due in February 2056:
+  formula: 5
+  color:
+    Nominal Yield: a
+    Real Yield: o
+  numbers: "[a:4.5\\%] - [o:2.0\\%] = 2.5\\%"
+treasury-securities:
+  lead: >-
+    Take a note with a year to go that pays 2 now and then every half year, and 100 at the end. A coupon
+    was paid today, so no interest has accrued. At a yield of 5% its price is:
+  draw: true
+  alt: Payments of 2, 2 and 100, above what they are worth today at 5%, 99.04 together.
+  formula: 0
+  chart: >-
+    Treasury yields to maturity run from 4.77% for the security due in February 2035 to 4.83% for the
+    one due in August 2036, with 4.65% at the lowest:
+  numbers: >-
+    \frac{[a:2]}{\left(1 + \frac{[o:5\%]}{2}\right)^{[v:1]}} + \frac{[a:2]}{\left(1 + \frac{[o:5\%]}{2}\right)^{[v:2]}}
+    + \frac{100}{\left(1 + \frac{[o:5\%]}{2}\right)^{[v:2]}} = 99.04
+  color:
+    C: a
+    "y": o
+    2 \cdot t_{i}: v
+    2 \cdot t_{n}: v
+tri-party-general-collateral-rate-tgcr:
+  chart: >-
+    The tri-party general collateral rate peaked at 5.35% in late December 2023, reached a low of 3.62%
+    in December 2025 and ended the year at 3.82%:
+u-s-treasury-par-yield-curve:
+  chart: >-
+    In the first half of January 2024 the two-year Treasury yield fell from 4.33% to 4.14%, and the ten-year
+    stayed below it at between 3.91% and 4.05%:
+vasicek-fong-exponential-spline:
+  lead: >-
+    Take nine exponential terms with weights that add up to 1, so that the discount rate at time 0 is
+    exactly 1. Each weight is drawn as a column, positive above zero and negative below:
+  draw: true
+  alt: >-
+    Nine columns for the weights: 0.55 in orange, then 0.30, a negative -0.20, 0.25, -0.15, 0.12, 0.08,
+    0.03 and 0.02.
+  formula: 1
+  chart: >-
+    The zero rate rises from 4.31% at half a year to 5.55% at twenty years, and dips to 5.45% at thirty
+    years:
+  numbers: "[a:0.55 + 0.30 - 0.20 + 0.25 - 0.15 + 0.12 + 0.08 + 0.03 + 0.02] = 1"
+  color:
+    "a_{k}": a
+yield-curve-principal-components:
+  chart: >-
+    The first component, the level, loads between 0.13 at one month and 0.37 at five years, and the second,
+    the slope, runs from -0.62 at one month to 0.18 at thirty years:
+yield-curve-spread:
+  lead: >-
+    Take a government yield curve with a two-year yield of 4.0% and a ten-year yield of 4.5%. The spread
+    is the difference between the two, a measure of how steep the curve is:
+  draw: true
+  alt: A yield curve that rises from 4.0% at two years to 4.5% at ten.
+  formula: 0
+  chart: >-
+    The spread of the 30-year yield over the 3-month rate is 1.08%, and over the 2-year rate 0.79%, against
+    0.42% and 0.13% at five years:
+  numbers: "[a:4.5\\%] - [o:4.0\\%] = 0.5\\%"
+  color:
+    Long-Term Yield: a
+    Short-Term Yield: o
+yield-to-maturity:
+  lead: >-
+    Take a three-year bond that pays 2 every half year and repays 100, and costs 98.61 in the market.
+    The yield to maturity is the rate at which its payments are worth exactly that price, here 4.5%:
+  draw: true
+  alt: A price of 98.61, of which the coupons are worth 11.11 and the repayment 87.50 at a yield of 4.5%.
+  chart: >-
+    The yield to maturity rises from 4.46% for the bond due in October 2028 to a peak of 5.33% for the
+    one due in November 2046, and is 5.25% for the bond due in August 2056:
+  formula: 0
+  numbers: >-
+    \sum_{i=1}^{6} \frac{[a:2]}{\left(1 + \frac{[o:4.5\%]}{2}\right)^{i}} + \frac{[g:100]}{\left(1 + \frac{[o:4.5\%]}{2}\right)^{6}}
+    = 98.61
+  color:
+    C: a
+    F: g
+    YTM: o
+yield-to-worst:
+  lead: >-
+    Take a callable bond that yields 5.0% if held to maturity, and 4.6% if the issuer calls it at the
+    first date the call allows. The yield to worst is the lower of the two:
+  draw: true
+  alt: A yield of 5.0% to maturity next to 4.6% to the call, with a line at the lower one.
+  chart: >-
+    The yield to worst of CCC bonds stood at 13.29% on the first day shown and 13.25% on the last, against
+    4.60% and 4.52% for AAA:
+  formula: 0
+  numbers: "\\min([a:5.0\\%], [o:4.6\\%]) = 4.6\\%"
+  color:
+    Yield to Maturity: a
+    Yield to Call: o
+z-spread:
+  lead: >-
+    Take a bond with two payments left, 3 after half a year and 103 after a year. The government zero
+    rates for those dates are 3.0% and 3.4%. With 1 point added to both, the payments are worth the market
+    price of 101.55, and nothing has accrued:
+  draw: true
+  alt: >-
+    The rate for each of two payments: a government rate of 3.0% and 3.4%, with the same spread of 1 point
+    on top.
+  chart: >-
+    The Z-spread of the bond due in May 2030 is 0.24%, rising to 0.46% for the bond due in November 2033
+    and easing to 0.30% for the one due in May 2035:
+  formula: 0
+  numbers: >-
+    \frac{[a:3]}{1 + \frac{[o:3.0\%] + [v:1\%]}{2}} + \frac{[a:103]}{\left(1 + \frac{[o:3.4\%] + [v:1\%]}{2}\right)^{2}}
+    - [m:0] = 101.55
+  color:
+    "\\text{Cash Flow}_{t}": a
+    "\\text{Spot Rate}_{t}": o
+    Z Spread: v
+    Accrued Interest: m
+zero-coupon-curve:
+  lead: >-
+    Take a one-year bond with a coupon of 4%, paid in two halves, that costs 100. The first 2 is worth
+    1.96 today, so the last payment of 102 must be worth 98.04. That gives the discount factor for one
+    year:
+  draw: true
+  alt: 'A bond price of 100: the first coupon of 2 is worth 1.96, so the last payment of 102 is worth
+    98.04.'
+  formula: 0
+  chart: >-
+    On the last day shown the zero-coupon curve rises from 4.49% at one year to 5.63% at twenty years,
+    then eases to 5.48% at thirty years:
+  numbers: "\\frac{1 - \\frac{[a:4\\%]}{[o:2]} \\cdot [v:0.9804]}{1 + \\frac{[a:4\\%]}{[o:2]}} = 0.9612"
+  color:
+    c: a
+    f: o
+    P(t_{i}): v
+term-structure-of-interest-rates:
+  lead: >-
+    Take a rate of 3% for one year and 4% a year for two years. Both routes have to end at the same amount
+    after two years, so the second year on its own pays 5%:
+  draw: true
+  alt: 'Rates by year: 4% in both years, or 3% in the first and 5.0% in the second.'
+  numbers: "\\left(\\frac{(1 + [a:4\\%])^{[g:2]}}{(1 + [o:3\\%])^{[v:1]}}\\right)^{1/([g:2] - [v:1])}
+    - 1 = 5.0\\%"
+  chart: >-
+    The curve sloped up in every month shown. In October 2026 the Treasury paid 4.49% for one year and
+    5.54% for thirty years:
+  color:
+    r_{2}: a
+    t_{2}: g
+    r_{1}: o
+    t_{1}: v
+compounding:
+  lead: >-
+    Take 100 that earns 8% a year for 20 years. With interest on the interest it grows to 466, while 8
+    a year on the first 100 alone gives 260:
+  draw: true
+  alt: An amount of 100 that grows to 466 in 20 years with interest on interest, and to 260 without.
+  formula: 0
+  numbers: "\\left(1 + \\frac{[a:8\\%]}{[o:1]}\\right)^{[o:1] \\cdot [v:20]} = 4.66"
+  chart: >-
+    The bond-equivalent yield, which compounds, is above the discount yield for every bill: 4.24% against
+    4.07% for the one due on 30 September 2027:
+  color:
+    r: a
+    m: o
+    t: v
+time-value-of-money:
+  lead: >-
+    Take a payment of 100 at an interest rate of 5%. Received now it is worth 100, and the longer the
+    wait, the less it is worth today. With a wait of five years that is 78.4:
+  draw: true
+  alt: The value today of 100 falls with the wait, to 78.4 after five years at 5%.
+  numbers: "\\frac{[a:100]}{(1 + [o:5\\%])^{[v:5]}} = 78.4"
+  chart: >-
+    The monthly payment on the mortgage rose from 1,612 in January 2021 to 2,877 in October 2023, when
+    the rate reached 7.79%:
+  color:
+    Future Value: a
+    r: o
+    t: v
+credit-spread:
+  lead: >-
+    Take a company bond that yields 6% and a government bond of the same maturity that yields 4%. The
+    2 points on top are what investors ask for the chance that the company does not pay:
+  draw: true
+  alt: A corporate yield of 6%, of which 4 points equal the government yield and 2 are the spread.
+  formula: 0
+  numbers: "[a:6\\%] - [o:4\\%] = 2\\%"
+  chart: >-
+    The longer the loan, the higher the spread: 0.95% for thirty years in August 2026, against 0.36% for
+    two years:
+  color:
+    Corporate Bond Yield: a
+    Government Bond Yield: o
