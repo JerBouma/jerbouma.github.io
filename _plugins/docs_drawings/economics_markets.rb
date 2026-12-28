@@ -56,14 +56,6 @@ module DocsIllustrations
     top + h + 28
   end
 
-  DRAWINGS["economics/net-liquidity"] = lambda do |d|
-    d.flow([100,:a,["Assets of the central bank", "Assets"]],[-20,:o,["Account of the Treasury", "Treasury"]],[-10,:g,["Overnight reverse repo", "Repo"]],[nil,:m,["Net liquidity", "Left"]])
-  end
-
-  DRAWINGS["economics/natural-rate-of-interest"] = lambda do |d|
-    d.flow([1.5,:a,["Trend growth", "Growth"]],[0.5,:o,["Other causes", "Other"]],[nil,:m,["Natural rate", "Rate"]])
-  end
-
   # countries by their credit rating
   DRAWINGS["economics/market-risk-premium"] = lambda do |d|
     top, h, w = 22, d.s(196, 172), d.w - d.s(210, 4)
@@ -84,10 +76,6 @@ module DocsIllustrations
     top + h + d.s(28, 50)
   end
 
-  DRAWINGS["economics/credit-impulse"] = lambda do |d|
-    d.rows(100, [["GDP this year", "GDP this year"], :o, [[100, :o]]], [["New credit this year", "New credit this year"], :a, [[8, :a]]], [["GDP a year earlier", "GDP a year earlier"], :g, [[100, :g]]], [["New credit a year earlier", "New credit a year earlier"], :v, [[5, :v]]], :high => d.s(34, 32))
-  end
-
   # all running loans, and the rate a new one gets
   DRAWINGS["economics/outstanding-mortgage-rates"] = lambda do |d|
     n = [2, 6, 11, 15, 17, 15, 11, 6, 2]
@@ -101,14 +89,14 @@ module DocsIllustrations
     d.line(x.(6), top - 4, x.(6), y.(0), "s-a dash")
     d.t(x.(6) + 10, top + d.s(20, 46), ["New loans: 6%", "New: 6%"], "a-t")
     d.arrow(x.(4.5) + 8, y.(14.6), x.(6) - 6, y.(14.6), "a") if d.big?
-    d.t(x.(6) + 10, top + d.s(42, 64), ["Moving house would cost 1.5 points more", "1.5 more"], "m", :start, :bold => false)
+    d.t(x.(6) + 10, top + d.s(42, 64), ["New loans pay 1.5 points more", "1.5 more"], "m", :start, :bold => false)
     [3, 4, 5, 6, 7].each { |v| d.t(x.(v), top + h + 20, "#{v}%", "m", :mid, :bold => false) }
     d.line(0, top + h, w, top + h, "l")
     top + h + 28
   end
 
   DRAWINGS["economics/energy-import-dependency"] = lambda do |d|
-    d.rows(120, [["Energy used: 120", "Energy used: 120"], :t, [[100, :a, nil, ["Inland: 100", "Inland: 100"]], [20, :v, nil, ["Ships: 20", "20"]]]], [["Net imports", "Net imports"], :o, [[60, :o]], nil, ["Half of the energy", "Half"]])
+    d.rows(120, [["Energy used: 120", "Energy used: 120"], :t, [[100, :a, nil, ["Inland: 100", "Inland: 100"]], [20, :v, nil, ["Ships: 20", "Ships: 20"]]]], [["Net imports", "Net imports"], :o, [[60, :o]], nil, ["60 is half of the 120 used", "Half of 120"]])
   end
 
   # a hundred people, three without
@@ -130,7 +118,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/water-stress"] = lambda do |d|
-    d.rows(100, [["Renewable freshwater: 100", "Freshwater: 100"], :a, [[80, :a, nil, ["Available: 80", "Available: 80"]], [20, :v, nil, ["For nature: 20", "20"]]]], [["Withdrawn", "Withdrawn"], :o, [[20, :o]], nil, ["A quarter of what is available", "A quarter"]])
+    d.rows(100, [["Renewable freshwater: 100", "Freshwater: 100"], :a, [[80, :a, nil, ["Available: 80", "Available: 80"]], [20, :v, nil, ["For nature: 20", "20"]]]], [["Withdrawn", "Withdrawn"], :o, [[20, :o]], nil, ["20 is a quarter of the 80 left", "A quarter of 80"]])
   end
 
   # recycled and not
@@ -193,7 +181,7 @@ module DocsIllustrations
   DRAWINGS["economics/education-completion-rate"] = lambda do |d|
     d.brace(1, d.w - 1, 30, :up => true)
     d.mid(d.w / 2, 16, ["Young people of the right age: 100", "Young people: 100"])
-    d.strip(38, d.s(74, 64), [[10, "u-o", "10"]] * 9 + [[10, "f-m f-more", "10"]], :size => d.s(17, 13))
+    d.strip(38, d.s(74, 64), [[10, "u-o", nil]] * 9 + [[10, "f-m f-more", nil]], :size => d.s(17, 13))
     d.mid(d.w * 0.45, 38 + d.s(74, 64) + 21, ["Finished the level: 90", "Finished: 90"], "o-t")
     d.mid(d.w * 0.95, 38 + d.s(74, 64) + 21, ["Did not", "Did not"], "m")
     38 + d.s(74, 64) + 30
@@ -231,11 +219,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/okun-s-law"] = lambda do |d|
-    d.plot(["Change in unemployment", "Change in unemployment"], [0, 3], [-1.1, 0.9], [[:line, ->(x) { 0.5 - 0.5 * x }, :a], [:text, 0.95, 0.2, ["Slope: -0.5", "Slope: -0.5"], :a], [:dot, 0, 0.5, :v, ["Intercept: 0.5", "Intercept: 0.5"], :upright], [:at, 2, :o, ["Growth: 2%", "Growth: 2%"]], [:dot, 2, -0.3, :g], [:text, 2.06, -0.12, ["The year itself: an error of 0.2", "Error: 0.2"], :g, :start]], :zero => true, :ticks => [[0, "0"], [1, "1"], [3, "3"]], :xname => ["Real GDP growth (%)", "GDP growth (%)"])
+    d.given(d.plot(["Change in unemployment", "Change in unemployment"], [0, 3], [-1.1, 0.9], [[:line, ->(x) { 0.5 - 0.5 * x }, :a], [:text, 0.95, 0.2, ["Slope: -0.5", "Slope: -0.5"], :a], [:dot, 0, 0.5, :v, ["Intercept: 0.5", "Intercept: 0.5"], :upright], [:at, 2, :o, ["Growth: 2%", "Growth: 2%"]], [:dot, 2, -0.3, :g], [:text, 2.06, -0.12, ["The year itself: -0.3", "Year: -0.3"], :g, :start]], :zero => true, :ticks => [[0, "0"], [1, "1"], [3, "3"]], :xname => ["Real GDP growth (%)", "GDP growth (%)"]), ["Up: unemployment rises, in points", :m], ["Without growth it rises 0.5", :v, :dot], ["This year fell 0.3, 0.2 less than the line", :g, :dot])
   end
 
   DRAWINGS["economics/labour-market-tightness"] = lambda do |d|
-    d.rows(950, [["People in work", "People in work"], :m, [[950, :m]]], [["Vacancies", "Vacancies"], :a, [[50, :a]], nil, ["1 for every 19 occupied posts", "1 for every 19 posts"]], [["Unemployed", "Unemployed"], :o, [[50, :o]], nil, ["19 people in work for each of them", "19 in work for each"]], :high => d.s(44, 40))
+    d.rows(950, [["People in work: 950", "People in work: 950"], :m, [[950, :m]]], [["Vacancies: 50", "Vacancies: 50"], :a, [[50, :a]], nil, ["1 for every 19 people in work", "1 for every 19 in work"]], [["Unemployed: 50", "Unemployed: 50"], :o, [[50, :o]], nil, ["1 for every 19 people in work", "1 for every 19 in work"]], :high => d.s(44, 40))
   end
 
   DRAWINGS["economics/labour-force-participation"] = lambda do |d|
@@ -243,11 +231,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/labour-share"] = lambda do |d|
-    d.pillars([["GDP", "GDP"], :a, [[100, :a]]], [["Who receives it", "Who gets it"], :t, [[50, :o, nil, ["Wages: 50", "Wages: 50"]], [20, :v, nil, ["Self-employed: 20", "Self: 20"]], [30, :n, nil, ["Capital: 30", "Capital: 30"]]]], :note => ["70 goes to labour", "70"], :note_at => 35)
+    d.pillars([["GDP", "GDP"], :a, [[100, :a]]], [["Who receives it", "Who gets it"], :t, [[50, :o, nil, ["Wages: 50", "Wages: 50"]], [20, :v, nil, ["Self-employed: 20", "Self: 20"]], [30, :n, nil, ["Capital: 30", "Capital: 30"]]]], :note => ["Labour share: 70", "Labour: 70"], :note_at => 35)
   end
 
   DRAWINGS["economics/unit-labour-costs"] = lambda do |d|
-    d.rows(500, [["Real output of 500", "Output of 500"], :a, [[500, :a]]], [["Five people at work: 100 of output each", "Five workers: 100 each"], :g, [[100, :g, nil, nil, 5]]], [["Pay of 240", "Pay of 240"], :o, [[240, :o]]], [["Four of them are employees: 60 of pay each", "Four employees: 60 each"], :v, [[60, :v, nil, nil, 4]]], :high => d.s(34, 32))
+    d.given(d.rows(500, [["Real output: 500", "Output: 500"], :a, [[500, :a]]], [["Five people at work: 100 of output each", "Five workers: 100 each"], :g, [[100, :g, nil, nil, 5]]], [["Total pay: 240", "Pay: 240"], :o, [[240, :o]]], [["Four of them are employees: 60 of pay each", "Four employees: 60 each"], :v, [[60, :v, nil, nil, 4]]], :high => d.s(34, 32)), ["Pay of 60 for 100 of output: 0.6", :m])
   end
 
   # everyone on benefits, week by week
@@ -319,7 +307,7 @@ module DocsIllustrations
     d.bar(0, y, 4.5 * u, h, "u-o", "4.5%", :size => d.s(18, 15))
     d.line(4 * u, 20, 4 * u, y + h + 6, "s-t dash")
     d.line(4.5 * u, 20, 4.5 * u, y, "s-t dash")
-    d.t(d.s(4.5 * u + 14, 4.25 * u), 24 + h / 2 + 5, ["Gap: -0.5 points", "-0.5"], "t", d.s(:start, :mid))
+    d.t(4.5 * u - 6, 24 + h + 22, ["Gap of -0.5 points, between the bars", "Gap -0.5"], "t", :end)
     y + h + 8 + wd * 0
   end
 
@@ -335,7 +323,7 @@ module DocsIllustrations
     d.path("M#{x.(6)} #{y.(4)}H#{wd}", "p-m p-dash")
     d.circle(x.(6), y.(4), 7, "o-t")
     d.circle(wd - d.s(0, 6), y.(5), 7, "a-t")
-    d.t(x.(1.9), y.(4.5) - 12, ["Signal: half a point above the low", "Signal: 0.5 above the low"], "o-t")
+    d.t(x.(1.9), y.(4.5) - 12, ["Signal: half a point above the low", "Signal: 0.5 above low"], "o-t")
     d.t(x.(6), y.(4) + 24, "Low: 4.0%", "o-t", :mid)
     d.big? ? d.t(wd + 14, y.(5) + 5, "Now: 5.0%, so 1 point|above the low", "a-t") : d.t(wd - 18, y.(5) + 4, "Now: 5.0%", "a-t", :end)
     y.(3.7) + 8
@@ -345,16 +333,12 @@ module DocsIllustrations
     d.rows(200, [["The money in its own year", "The money then"], :a, [[100, :a]]], [["Prices then", "Prices then"], :v, [[50, :v]]], [["Prices now", "Prices now"], :o, [[100, :o]], nil, ["Twice as high", "Twice as high"]], [["The money in current prices", "The money in current prices"], :m, [[200, :m]]], :high => d.s(34, 32))
   end
 
-  DRAWINGS["economics/ofr-financial-stress-index"] = lambda do |d|
-    d.flow([0.5, :a, ["Credit", "Credit"]], [0.3, :o, ["Equity valuation", "Equity"]], [0.2, :v, ["Safe assets", "Safe"]], [0.1, :g, ["Funding", "Fund."]], [-0.1, :y, ["Volatility", "Volat."]], [nil, :m, ["Index", "Index"]])
-  end
-
   DRAWINGS["economics/economic-policy-uncertainty"] = lambda do |d|
-    d.rows(0.18, [["Average share in the base period", "Base period"], :a, [[0.12, :a]]], [["Average share now", "Now"], :o, [[0.12, :o], [0.06, :p, nil, "+0.06"]]])
+    d.given(d.rows(0.18, [["Share in the base period: 0.12", "Base: 0.12"], :a, [[0.12, :a]]], [["Share now: 0.18, with the rise of 0.06 in orange", "Now: 0.18"], :o, [[0.12, :o], [0.06, :p, nil, "+0.06"]]]), ["Index: 100 x 0.18 / 0.12 = 150", :m])
   end
 
   DRAWINGS["economics/geopolitical-risk-index"] = lambda do |d|
-    d.pillars([["Base period", "Base"], :a, [[4, :a, nil, "4%"]]], [["Now", "Now"], :o, [[6, :o, nil, "6%"]]], :line_at => 4, :note => ["Half as much again", "+50%"], :note_at => 5)
+    d.given(d.pillars([["Base period", "Base"], :a, [[4, :a, nil, "4%"]]], [["Now", "Now"], :o, [[6, :o, nil, "6%"]]], :line_at => 4, :note => ["Half as much again", "+50%"], :note_at => 5), ["Index: 100 x 6 / 4 = 150", :m])
   end
 
   DRAWINGS["economics/backwardation"] = lambda do |d|
@@ -362,14 +346,6 @@ module DocsIllustrations
   end
 
   # what holding the goods for a year adds to the price
-  DRAWINGS["economics/cost-of-carry"] = lambda do |d|
-    base, u = d.s(218, 198), d.s(20, 18)
-    d.steps(base, u, [[0, 2, "u-a", "100", ["Price today", "Today"], "a-t"], [2, 6, "u-o", "+4%", ["Interest", "Interest"], "o-t"], [6, 8, "u-v", "+2%", ["Storage", "Storage"], "v-t"], [8, 7, "u-g", "-1%", ["Having it at hand", "At hand"], "g-t"], [0, 7, "u-m", "105.1", ["Futures price", "Futures"], "m"]], :size => d.s(17, 13))
-    slot = d.w / 5.0
-    [0, 4].each { |i| x = i * slot + slot * 0.13; d.path("M#{x - 3} #{base - 5}l#{slot * 0.74 + 6} -5", "inner", :width => 3) }
-    base + 30
-  end
-
   DRAWINGS["economics/real-and-nominal-interest-rates"] = lambda do |d|
     d.rows(5, [["Interest on the account", "Interest"], :a, [[5, :a, nil, "5%"]]], [["What it is made of", "What it is made of"], :t, [[3, :o, nil, ["Higher prices: 3%", "Prices: 3%"]], [2, :m, nil, ["Real rate: 2%", "Real: 2%"]]]])
   end

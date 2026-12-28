@@ -14,14 +14,15 @@ dupont-analysis:
   chart: >-
     Alphabet's return on equity went from 32% in 2021 to 24% in 2022 and 36% in 2025. The other tabs show that the
     margin made the difference, as the turnover and the multiplier barely moved:
+  title: 'Return on equity of 45%: net margin, asset turnover and equity multiplier'
 weighted-average-cost-of-capital-wacc:
   lead: >-
-    Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt
-    at 4% interest. The interest lowers its taxes by a quarter, so the debt costs it 3%:
+    Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt at 4% interest.
+    The interest lowers its taxes by a quarter, so the debt costs it 3%:
   draw: true
   alt: >-
-    Two blocks. Equity is 60% wide and 9% high. Debt is 40% wide and 4% high, with a top layer of 1% that
-    the tax saves.
+    Two blocks. Equity is 60% wide and 9% high. Debt is 40% wide and 4% high, with a top layer of 1% that the tax
+    saves.
   color:
     Market Value of Equity: a
     Cost of Equity: v
@@ -33,8 +34,9 @@ weighted-average-cost-of-capital-wacc:
   separate: true
   numbers: "[a:60\\%] \\cdot [v:9\\%] + [o:40\\%] \\cdot [g:4\\%] \\cdot (1 - [y:25\\%]) = 6.6\\%"
   chart: >-
-    The three American telecom companies below paid between 3% and 5% for their capital in each year from
-    2022 to 2025:
+    The three American telecom companies below paid between 3% and 5% for their capital in each year from 2022 to
+    2025:
+  title: 'Cost of capital of 6.6%: width is the share of financing, height its cost'
 gordon-growth-model-ggm:
   lead: >-
     Take a share that pays a dividend of 4, which grows by 4% a year, while investors require a return of 10%. Growth
@@ -50,6 +52,7 @@ gordon-growth-model-ggm:
   chart: >-
     For Coca-Cola the model gives a value of 59 dollars per share for 2023 and 103 for 2024, which shows how strongly
     it reacts to the two rates:
+  title: 'Share worth 69: a dividend of 4 that grows 4%, against a return of 10%'
 extended-dupont-analysis:
   lead: >-
     Take a company with 40 of equity, 80 of assets and 100 of revenue. The net margin is split into three factors:
@@ -68,15 +71,15 @@ extended-dupont-analysis:
     Operating Profit Margin: v
     Asset Turnover: g
     Equity Multiplier: "y"
+  title: Return on equity of 45%, with the margin split into three more steps
 enterprise-value-breakdown:
   lead: >-
-    Take a company whose shares are worth 100 in the market. It has 60 of debt, 20 of preferred equity
-    and a minority interest of 15, and it holds 25 of cash and 10 of short-term investments, which are
-    taken off the total:
+    Take a company whose shares are worth 100 in the market. It has 60 of debt, 20 of preferred equity and a minority
+    interest of 15, and it holds 25 of cash and 10 of short-term investments, which are taken off the total:
   draw: true
   alt: >-
-    Steps from 100 of shares, up 60 of debt, 20 of preferred equity and 15 of minority interest, down
-    25 of cash and 10 of short-term investments, to an enterprise value of 160.
+    Steps from 100 of shares, up 60 of debt, 20 of preferred equity and 15 of minority interest, down 25 of cash
+    and 10 of short-term investments, to an enterprise value of 160.
   color:
     Market Capitalization: a
     Total Debt: o
@@ -87,6 +90,7 @@ enterprise-value-breakdown:
   separate: true
   numbers: "[a:100] + [o:60] + [v:20] + [g:15] - [y:25] - [e:10] = 160"
   chart: 'The market value of Ford''s shares fell from 84 billion in 2021 to 40 billion in 2024:'
+  title: 'Enterprise value of 160: shares plus debt and other claims, less cash'
 economic-value-added-eva:
   lead: >-
     Take a company with 100 of invested capital, which costs 8% a year to finance. Its operating profit
@@ -103,31 +107,32 @@ economic-value-added-eva:
     reached 15 billion in 2025:
 economic-value-added-momentum:
   lead: >-
-    Take a company with a revenue of 100 last year. Its economic value added was 10 then and is 13 now,
-    so the growth is 3% of that revenue:
+    Take a company with a revenue of 100 last year. Its economic value added was 10 then and is 13 now, so the growth
+    is 3% of that revenue:
   draw: true
   alt: Economic value added of 10 last year and 13 this year, next to a revenue of 100.
   numbers: "\\frac{[o:13] - [a:10]}{[g:100]} = 3\\%"
   chart: >-
-    Adobe's economic value added momentum rose from -2.5% in 2022 to 10.1% in 2025, while Visa's fell
-    from 12.3% to just below zero:
+    Adobe's economic value added momentum rose from -2.5% in 2022 to 10.1% in 2025, while Visa's fell from 12.3%
+    to just below zero:
   color:
     "\\text{EVA}_{t-1}": a
     "\\text{EVA}_{t}": o
     "\\text{Revenue}_{t-1}": g
+  title: Economic value added rose from 10 to 13, 3% of last year's revenue
 intrinsic-valuation:
   lead: >-
-    Take a company without debt whose cash flow is 10 next year and grows by 5% a year for good, discounted
-    at 10%. Those cash flows are worth 200 today, which is 20 for each of its 10 shares:
+    Take a company without debt whose cash flow is 10 next year and grows by 5% a year for good, discounted at 10%.
+    Those cash flows are worth 200 today, which is 20 for each of its 10 shares:
   draw: true
   alt: An equity value of 200, of which 74 from the first ten years, above ten shares of 20.
   formula: 6
-  chart: 'Adobe''s intrinsic value came to about 213 per share, against 68 for Salesforce and 172 for
-    Intuit:'
+  chart: 'Adobe''s intrinsic value came to about 213 per share, against 68 for Salesforce and 172 for Intuit:'
   numbers: "\\frac{[a:200]}{[o:10]} = 20"
   color:
     Equity Value: a
     Weighted Average Shares Diluted: o
+  title: Equity value of 200 today, which is 20 for each of ten shares
 free-cash-flow-to-equity-valuation:
   lead: >-
     Take a company whose cash to its shareholders is 8 next year and grows by 5% a year for good, discounted at
@@ -153,23 +158,24 @@ total-payout-model:
     Total Payout per Share: a
     Growth Rate: o
     Rate of Return: v
+  title: 'Share worth 104: payout of 6 a share, growing 4%, at a return of 10%'
 walter-model:
   lead: >-
-    Take a company that earns 10 per share and pays 4 of it as dividends. The other 6 is kept and earns
-    20% a year, where investors require 10%, so it counts twice in the value:
+    Take a company that earns 10 per share and pays 4 of it as dividends. The other 6 is kept and earns 20% a year,
+    where investors require 10%, so it counts twice in the value:
   draw: true
   alt: >-
-    Earnings of 10, of which 4 is paid out and 6 kept, a return of 20% on what is kept and a required
-    return of 10%.
+    Earnings of 10, of which 4 is paid out and 6 kept, a return of 20% on what is kept and a required return of
+    10%.
   formula: 0
-  chart: 'Coca-Cola''s Walter value fell from 189 per share in 2021 to 95 in 2022, then rose to 234 by
-    2025:'
+  chart: 'Coca-Cola''s Walter value fell from 189 per share in 2021 to 95 in 2022, then rose to 234 by 2025:'
   numbers: "\\frac{[a:4] + \\frac{[v:20\\%]}{[g:10\\%]} \\cdot ([o:10] - [a:4])}{[g:10\\%]} = 160"
   color:
     Dividends Per Share: a
     EPS: o
     r: v
     k: g
+  title: Value of 160 per share, from 4 paid out and 6 kept at 20%
 altman-z-score:
   lead: >-
     Take a company whose five ratios are 0.3, 0.4, 0.2, 0.9 and 1.2. Each has its own weight. Sales add most here,
@@ -188,6 +194,7 @@ altman-z-score:
     X_{4}: g
     X_{5}: "y"
   formula: 5
+  title: 'Z-score of 3.32: five weighted ratios, safe above 2.99'
 altman-z-score-private-firms:
   lead: >-
     Take a company that is not on the stock exchange, so there is no market value. The private version of the Altman
@@ -206,6 +213,7 @@ altman-z-score-private-firms:
     X_{4}: g
     X_{5}: "y"
   formula: 5
+  title: Private-firm Z-score of 2.75, just below the safe zone from 2.90
 altman-z-score-non-manufacturers:
   lead: >-
     Take a shop or a service company. How much such companies sell for each euro of assets differs so much that
@@ -221,6 +229,7 @@ altman-z-score-non-manufacturers:
     X_{3}: v
     X_{4}: g
   formula: 4
+  title: Z-score of 5.56 without sales, in the safe zone above 2.60
 altman-emerging-market-score:
   lead: >-
     Take a company in an emerging market. The weights are those for companies outside manufacturing, but every score
@@ -236,37 +245,37 @@ altman-emerging-market-score:
     X_{2}: o
     X_{3}: v
     X_{4}: g
+  title: Emerging-market score of 8.81, starting from 3.25, safe above 5.85
 taffler-z-score:
   lead: >-
-    Take a company that could keep going for 100 days without new credit. Debts that are due within a
-    year pay for 25% of its assets, which takes off the most. Below zero a company looks like those that
-    failed before, and this one stays well above it:
+    Take a company that could keep going for 100 days without new credit. Debts that are due within a year pay for
+    25% of its assets, which takes off the most. Below zero a company looks like those that failed before, and this
+    one stays well above it:
   draw: true
   alt: Steps from a constant of 3.20 to a score of 5.90, with one large step down.
   formula: 5
-  numbers: 3.20 + 12.18 \cdot [a:0.1] + 2.50 \cdot [o:0.5] - 10.68 \cdot [v:0.25] + 0.029 \cdot [g:100]
-    = 5.90
-  chart: 'Macy''s score was -11.3 in 2020, far below zero, and 2.4 by 2024, while Gap reached 5.9 in that
-    year:'
+  numbers: 3.20 + 12.18 \cdot [a:0.1] + 2.50 \cdot [o:0.5] - 10.68 \cdot [v:0.25] + 0.029 \cdot [g:100] = 5.90
+  chart: 'Macy''s score was -11.3 in 2020, far below zero, and 2.4 by 2024, while Gap reached 5.9 in that year:'
   color:
     X_{1}: a
     X_{2}: o
     X_{3}: v
     X_{4}: g
+  title: Score of 5.90, well above the zero line where failed firms sit
 campbell-hilscher-szilagyi-score:
   lead: >-
-    Take a company whose accounts and share price give it a score of -7. That is a chance of 0.09% to
-    fail in the next month. A company that makes losses, borrows more and sees its price swing ends at
-    -4, where the chance is already twenty times as high. For the first one:
+    Take a company whose accounts and share price give it a score of -7. That is a chance of 0.09% to fail in the
+    next month. A company that makes losses, borrows more and sees its price swing ends at -4, where the chance
+    is already twenty times as high. For the first one:
   draw: true
   alt: A curve that stays near zero for low scores and rises steeply above -5.
   formula: 1
   chart: >-
-    The failure probability stayed between 0.02% and 0.07% in every year from 2021 to 2025, and was highest
-    in 2022:
+    The failure probability stayed between 0.02% and 0.07% in every year from 2021 to 2025, and was highest in 2022:
   numbers: "\\frac{1}{1 + \\exp\\left(-[a:(-7)]\\right)} = 0.09\\%"
   color:
     LPFD: a
+  title: Chance of failure of 0.09% at a score of -7, and 1.8% at -4
 piotroski-score:
   lead: >-
     Take a company that passes seven of the nine tests. Each is a simple yes or no and gives one point. Its profit
@@ -284,17 +293,16 @@ piotroski-score:
   own: "\\text{Piotroski Score} = \\text{Profitability} + \\text{Leverage and Liquidity} + \\text{Operating Efficiency}"
 beneish-m-score:
   lead: >-
-    Take a company whose indices are all 1 and whose total accruals are 2% of its assets. Its M-score
-    is the constant plus the weighted indices, here -2.39 in total:
+    Take a company whose indices are all 1 and whose total accruals are 2% of its assets. Its M-score is the constant
+    plus the weighted indices, here -2.39 in total:
   draw: true
   alt: Bars for the constant of -4.84, what each of the eight indices adds, and the score of -2.39.
   formula: 14
   numbers: >-
-    -4.84 + [a:0.92] + [o:0.528] + [v:0.404] + [g:0.892] + [y:0.115] - [e:0.172] + [m:4.679 \cdot 0.02]
-    - [a:0.327] = -2.39
-  chart: >-
-    Netflix's M-Score was above the threshold in 2021 and 2022, at -1.67 and -1.33, and below it from
-    2023 on:
+    -4.84 + [a:0.92] + [o:0.528] + [v:0.404] + [g:0.892] + [y:0.115] - [e:0.172] + [m:4.679 \cdot 0.02] - [a:0.327]
+    = -2.39
+  chart: 'Netflix''s M-Score was above the threshold in 2021 and 2022, at -1.67 and -1.33, and below it from 2023
+    on:'
   color:
     DSRI: a
     GMI: o
@@ -304,6 +312,7 @@ beneish-m-score:
     SGAI: e
     TATA: m
     LVGI: a
+  title: Score of -2.39, under the cut-off above which manipulation is likely
 five-variable-beneish-m-score:
   lead: >-
     Take a company whose indices are all 1, meaning no change from the year before. The short version keeps five
@@ -319,31 +328,32 @@ five-variable-beneish-m-score:
     AQI: v
     SGI: g
     DEPI: "y"
+  title: 'Five-index score of -2.92: the constant plus five weighted indices'
 present-value-of-growth-opportunities-pvgo:
   lead: >-
-    Take a share that costs 100, in a company that earns 5 per share and whose investors require 8% a
-    year. Without any growth, those earnings would be worth 62.5 of the price, and the rest pays for growth:
+    Take a share that costs 100, in a company that earns 5 per share and whose investors require 8% a year. Without
+    any growth, those earnings would be worth 62.5 of the price, and the rest pays for growth:
   draw: true
-  alt: >-
-    A share price of 100 above earnings of 5, a required return of 8% and a value of 62.5 without growth.
+  alt: A share price of 100 above earnings of 5, a required return of 8% and a value of 62.5 without growth.
   numbers: "[a:100] - \\frac{[o:5]}{[v:8\\%]} = 37.5"
   chart: 'Analog Devices'' growth opportunities rose from about 84 per share in 2022 to 194 in 2025:'
   color:
     Close Price: a
     Earnings per Share: o
     Cost of Equity: v
+  title: Growth opportunities worth 37.5 of a share priced at 100
 sustainable-growth-rate-sgr:
   lead: >-
-    Take a company with 100 of equity that earns 20 in a year and pays out 8 of it as dividends. It keeps
-    the other 12, so its equity grows by 12% without new shares or debt:
+    Take a company with 100 of equity that earns 20 in a year and pays out 8 of it as dividends. It keeps the other
+    12, so its equity grows by 12% without new shares or debt:
   draw: true
   alt: A return on equity of 20% above the 12% that is kept.
   color:
     Return on Equity: a
     Retention Ratio: o
   numbers: "[a:20\\%] \\cdot [o:60\\%] = 12\\%"
-  chart: 'Deckers'' sustainable growth rate rose from 31% in 2021 to 46% in 2024, while Nike''s fell to
-    6%:'
+  chart: 'Deckers'' sustainable growth rate rose from 31% in 2021 to 46% in 2024, while Nike''s fell to 6%:'
+  title: 'Sustainable growth of 12%: a return of 20% on the 60% that is kept'
 internal-growth-rate-igr:
   lead: >-
     Take a company with 100 of assets that earns 10 on them and keeps half of its net income. The 5 it
@@ -399,20 +409,21 @@ free-cash-flow-to-equity-fcfe:
     Net Borrowing: "y"
 two-stage-dividend-discount-model:
   lead: >-
-    Take a share that pays a dividend of 2, which grows by 10% a year for three years and by 4% after
-    that, at a required return of 10%. The three dividends are worth 6 today, and everything after them
-    is worth 46.1 in year three:
+    Take a share that pays a dividend of 2, which grows by 10% a year for three years and by 4% after that, at a
+    required return of 10%. The three dividends are worth 6 today, and everything after them is worth 46.1 in year
+    three:
   draw: true
   alt: Dividends worth 6, a terminal value of 46.1 in year three and the 34.6 it is worth today.
   formula: 3
   chart: >-
-    Johnson & Johnson's two-stage value came to about 296 per share, against 290 for PepsiCo and 208 for
-    Procter & Gamble:
+    Johnson & Johnson's two-stage value came to about 296 per share, against 290 for PepsiCo and 208 for Procter
+    & Gamble:
   numbers: "[a:6] + \\frac{[o:46.1]}{(1 + [v:10\\%])^{3}} = 40.6"
   color:
     High Growth Phase Present Value: a
     Terminal Value: o
     Rate of Return: v
+  title: 'Share worth 40.6 today: 6 of dividends plus 34.6 of the terminal value'
 residual-income:
   lead: >-
     Take a company that earns 10 in a year, on shareholders' equity of 100 at the start of the year. At
@@ -442,8 +453,8 @@ market-value-added-mva:
     Invested Capital: v
 tobin-s-q-ratio:
   lead: >-
-    Take a company whose assets would cost 125 to replace. Its shares are worth 150 and its liabilities
-    100, so the market values it at twice its replacement cost:
+    Take a company whose assets would cost 125 to replace. Its shares are worth 150 and its liabilities 100, so
+    the market values it at twice its replacement cost:
   draw: true
   alt: A market value of 250, made of shares of 150 and liabilities of 100, above assets of 125.
   color:
@@ -451,23 +462,21 @@ tobin-s-q-ratio:
     Total Liabilities: o
     Total Assets: v
   numbers: "\\frac{[a:150] + [o:100]}{[v:125]} = 2"
-  chart: 'Texas Instruments'' Tobin''s Q fell from 7.6 in 2021 to 5.1 in 2025, while Intel''s stayed below
-    1.7:'
+  chart: 'Texas Instruments'' Tobin''s Q fell from 7.6 in 2021 to 5.1 in 2025, while Intel''s stayed below 1.7:'
+  title: 'Market value 2 times the cost of the assets: 250 against 125'
 ohlson-o-score:
   lead: >-
-    Take a company with total assets of 1,000 at a price index of 1, so its size term is ln(1,000), 6.91.
-    Liabilities are half its assets, working capital 0.2 of assets, current liabilities equal to current
-    assets, net income 0.05 of assets and operating cash flow 0.2 of liabilities. It has positive equity
-    and no years of losses, and its income rose a little. Its O-score is -1.86:
+    Take a company with total assets of 1,000 at a price index of 1, so its size term is ln(1,000), 6.91. Liabilities
+    are half its assets, working capital 0.2 of assets, current liabilities equal to current assets, net income
+    0.05 of assets and operating cash flow 0.2 of liabilities. It has positive equity and no years of losses, and
+    its income rose a little. Its O-score is -1.86:
   draw: true
   alt: Bars for the constant of -1.32, what each of the nine terms adds, and the score of -1.86.
   formula: 11
   numbers: >-
-    -1.32 - 0.407 \cdot [a:6.91] + 6.03 \cdot [o:0.5] - 1.43 \cdot [v:0.2] + 0.0757 \cdot [g:1] - 1.72
-    \cdot [y:0] - 2.37 \cdot [e:0.05] - 1.83 \cdot [m:0.2] + 0.285 \cdot [a:0] - 0.521 \cdot [o:0.1] =
-    -1.86
-  chart: 'Carnival''s score fell from -3.15 in 2021 to -4.11 in 2025, while Royal Caribbean''s reached
-    -4.01:'
+    -1.32 - 0.407 \cdot [a:6.91] + 6.03 \cdot [o:0.5] - 1.43 \cdot [v:0.2] + 0.0757 \cdot [g:1] - 1.72 \cdot [y:0]
+    - 2.37 \cdot [e:0.05] - 1.83 \cdot [m:0.2] + 0.285 \cdot [a:0] - 0.521 \cdot [o:0.1] = -1.86
+  chart: 'Carnival''s score fell from -3.15 in 2021 to -4.11 in 2025, while Royal Caribbean''s reached -4.01:'
   color:
     SIZE: a
     TLTA: o
@@ -478,22 +487,21 @@ ohlson-o-score:
     FUTL: m
     INTWO: a
     CHIN: o
+  title: 'O-score of -1.86: a constant and nine weighted terms that add up'
 zmijewski-score:
   lead: >-
-    Take a company with a return on assets of 0.05, liabilities of 0.6 of its assets and current assets
-    of 1.5 times its current liabilities. Its score X is -1.16, which gives a bankruptcy probability of
-    about 12%:
+    Take a company with a return on assets of 0.05, liabilities of 0.6 of its assets and current assets of 1.5 times
+    its current liabilities. Its score X is -1.16, which gives a bankruptcy probability of about 12%:
   draw: true
   alt: Bars for the constant of -4.34, what the three ratios add, and the score of -1.16.
   formula: 3
   numbers: "-4.336 - 4.513 \\cdot [a:0.05] + 5.679 \\cdot [o:0.6] - 0.004 \\cdot [v:1.5] = -1.16"
-  chart: >-
-    Delta Air Lines' score fell from 1.02 in 2021 to -0.39 in 2025, below zero, while United's fell to
-    0.01:
+  chart: 'Delta Air Lines'' score fell from 1.02 in 2021 to -0.39 in 2025, below zero, while United''s fell to 0.01:'
   color:
     Net Income to Total Assets: a
     Total Liabilities to Total Assets: o
     Current Assets to Current Liabilities: v
+  title: Score of -1.16, which gives a bankruptcy probability of about 12%
 springate-score:
   lead: >-
     Take a company with working capital of 0.4 of its total assets, an operating profit of 0.1 of them,
@@ -525,18 +533,16 @@ grover-score:
     Return on Assets: v
 fulmer-h-score:
   lead: >-
-    Take a small company. Its size, V7, adds most to the score, followed by its retained earnings, V1.
-    The nine parts together make 6.35, and a constant of 6.075 goes off. What is left is just above zero,
-    the line below which the model expects a failure:
+    Take a small company. Its size, V7, adds most to the score, followed by its retained earnings, V1. The nine
+    parts together make 6.35, and a constant of 6.075 goes off. What is left is just above zero, the line below
+    which the model expects a failure:
   draw: true
   alt: Nine bars for what each ratio adds. The seventh, the size of the company, adds most.
   formula: 9
-  chart: 'Disney''s H-Score rose from 10.9 in 2021 to 12.7 in 2025, while Comcast''s stood at 11.8 in
-    2024:'
+  chart: 'Disney''s H-Score rose from 10.9 in 2021 to 12.7 in 2025, while Comcast''s stood at 11.8 in 2024:'
   numbers: >-
-    5.528 \cdot [a:0.2] + 0.212 \cdot [o:1.5] + 0.073 \cdot [v:0.15] + 1.270 \cdot [g:0.2] - 0.120 \cdot
-    [y:0.3] + 2.335 \cdot [e:0.35] + 0.575 \cdot [a:5] + 1.083 \cdot [o:0.1] + 0.894 \cdot [v:1] - 6.075
-    = 0.27
+    5.528 \cdot [a:0.2] + 0.212 \cdot [o:1.5] + 0.073 \cdot [v:0.15] + 1.270 \cdot [g:0.2] - 0.120 \cdot [y:0.3]
+    + 2.335 \cdot [e:0.35] + 0.575 \cdot [a:5] + 1.083 \cdot [o:0.1] + 0.894 \cdot [v:1] - 6.075 = 0.27
   color:
     V_{1}: a
     V_{2}: o
@@ -547,11 +553,12 @@ fulmer-h-score:
     V_{7}: a
     V_{8}: o
     V_{9}: v
+  title: 'H-score of 0.27: nine weighted ratios less a constant of 6.075'
 reverse-discounted-cash-flow:
   lead: >-
-    Take a company with 10 shares at a price of 100 and a cash flow of 80 now, with a discount rate of
-    10% and perpetual growth of 2% after five years. Without growth in those five years its equity is
-    worth 937. At a growth of 1.5% a year it is worth the 1,000 that the market pays:
+    Take a company with 10 shares at a price of 100 and a cash flow of 80 now, with a discount rate of 10% and perpetual
+    growth of 2% after five years. Without growth in those five years its equity is worth 937. At a growth of 1.5%
+    a year it is worth the 1,000 that the market pays:
   draw: true
   alt: An equity value of 937 without growth and 1,000 at a growth of 1.5%, above ten shares at 100.
   formula: 3
@@ -560,6 +567,7 @@ reverse-discounted-cash-flow:
   color:
     Equity Value: a
     Shares Outstanding: o
+  title: Price of 1,000 implies growth of 1.5% a year, where no growth gives 937
 earnings-power-value:
   lead: >-
     Take a company whose normalized operating profit after tax is 10 a year, with a cost of capital of
@@ -574,19 +582,20 @@ earnings-power-value:
     WACC: o
 monte-carlo-intrinsic-valuation:
   lead: >-
-    Take a company with 10 shares and 50 of net cash, whose future is uncertain. Simulating many possible
-    inputs gives an enterprise value that mostly lies between 550 and 1,350, with 900 in the middle. The
-    middle run is worth 95 per share:
+    Take a company with 10 shares and 50 of net cash, whose future is uncertain. Simulating many possible inputs
+    gives an enterprise value that mostly lies between 550 and 1,350, with 900 in the middle. The middle run is
+    worth 95 per share:
   draw: true
   alt: >-
-    A low, a middle and a high run with an enterprise value of 550, 900 and 1,350, each with net cash
-    of 50, above ten shares.
+    A low, a middle and a high run with an enterprise value of 550, 900 and 1,350, each with net cash of 50, above
+    ten shares.
   chart: 'Apple''s simulated median value was 95 per share, against a share price of 272:'
   numbers: "\\frac{[a:900] + [o:50]}{[v:10]} = 95"
   color:
     Enterprise Value: a
     Net Cash: o
     Shares Outstanding: v
+  title: 'Equity value of 950 in the middle run: 95 a share over ten shares'
 merton-distance-to-default:
   lead: >-
     Take a company with assets worth 100 and a debt of 80 that is due in a year. If the assets are worth less than
@@ -606,6 +615,7 @@ merton-distance-to-default:
     r: v
     "\\sigma_{V}": g
     T: "y"
+  title: Distance to default of 0.97 volatilities, from assets of 100 to debt of 80
 iterative-distance-to-default:
   lead: >-
     Take a company with assets worth 100 and a debt of 80 that is due in a year. The iterative method finds the
@@ -624,6 +634,7 @@ iterative-distance-to-default:
     "\\mu": v
     "\\sigma_{V}": g
     T: "y"
+  title: Distance to default of 1.09 volatilities, with growth of 8% a year
 naive-distance-to-default:
   lead: >-
     Take a company whose shares are worth 20 and whose debt is 80. The Merton model has to work out the value of
@@ -637,11 +648,12 @@ naive-distance-to-default:
   color:
     E: a
     F: o
+  title: 'Naive model: assets of 100 are shares of 20 plus debt of 80'
 black-cox-model:
   lead: >-
-    Take a company with assets worth 100, whose lenders step in as soon as they fall to 70. On the lower
-    path that happens after a bit more than a year, although the value recovers later. The Merton model
-    only looks at the end and would miss it. The chance that any path touches the limit:
+    Take a company with assets worth 100, whose lenders step in as soon as they fall to 70. On the lower path that
+    happens after a bit more than a year, although the value recovers later. The Merton model only looks at the
+    end and would miss it. The chance that any path touches the limit:
   draw: true
   alt: Two paths for the assets of a company. One touches the level of 70 after about a year and recovers.
   formula: 2
@@ -657,6 +669,7 @@ black-cox-model:
     "\\sigma_{V}": g
     D: "y"
     V: e
+  title: Chance of 16% that the assets touch the limit of 70 within two years
 synthetic-credit-rating:
   lead: >-
     Take a large company with an operating income of 40 and an interest expense of 10. The operating income
@@ -675,27 +688,25 @@ peer-comparison:
   chart: 'Price-to-Sales ranks highest among the peers at 100%, and Gross Margin lowest at 50%:'
 magic-formula:
   lead: >-
-    Take three companies, each with a rank from 1 to 3 on how cheap it is and on how good its business
-    is. Company B has the best business but is also the most expensive. Company A is good at both, and
-    the lowest sum wins:
+    Take three companies, each with a rank from 1 to 3 on how cheap it is and on how good its business is. Company
+    B has the best business but is also the most expensive. Company A is good at both, and the lowest sum wins:
   draw: true
   alt: 'Three stacked bars: Company A adds up to 3, B to 4 and C to 5.'
-  chart: >-
-    Apple ranked first in every year from 2021 to 2025, while Intel's rank fell from 3 in 2021 to 5 in
-    2022:
+  chart: 'Apple ranked first in every year from 2021 to 2025, while Intel''s rank fell from 3 in 2021 to 5 in 2022:'
   color:
     Earnings Yield Rank: a
     Return on Capital Rank: o
   numbers: "\\text{Rank}([a:1] + [o:2]) = \\text{Rank}(3) = 1"
   formula: 2
+  title: 'Lowest rank sum wins: A adds to 3, B to 4 and C to 5'
 mohanram-g-score:
   lead: >-
-    Take a growth company that meets six of Mohanram's eight signals. Its profit is not steady and its
-    investment is too low, and his high group scores 6 to 8:
+    Take a growth company that meets six of Mohanram's eight signals. Its profit is not steady and its investment
+    is too low, and his high group scores 6 to 8:
   draw: true
   alt: Eight signals, six of them met.
-  chart: 'Adobe''s G-Score stayed at 5 in every year from 2023 to 2025, while Apple''s fell from 4 to
-    2:'
+  chart: 'Adobe''s G-Score stayed at 5 in every year from 2023 to 2025, while Apple''s fell from 4 to 2:'
+  title: 'Six of eight signals met: a score of 6 to 8 counts as high'
 dechow-f-score:
   lead: >-
     Take a company with soft assets of 1.0 of its total assets, receivables that rose by 0.05 and inventories
@@ -727,9 +738,8 @@ montier-c-score:
   formula: 7
 accruals-ratio:
   lead: >-
-    Take a company with net income of 100 and cash flow from operations of 80. It invested 30, so its
-    cash flow from investing is -30, and its average total assets are 500. The 50 that is not backed by
-    cash is accruals:
+    Take a company with net income of 100 and cash flow from operations of 80. It invested 30, so its cash flow
+    from investing is -30, and its average total assets are 500. The 50 that is not backed by cash is accruals:
   draw: true
   alt: Steps from a net income of 100, down 80 and up 30, to 50, next to assets of 500.
   numbers: "\\frac{[a:100] - [o:80] - ([v:-30])}{[g:500]} = 10\\%"
@@ -739,6 +749,7 @@ accruals-ratio:
     Cash Flow from Operations: o
     Cash Flow from Investing: v
     Average Total Assets: g
+  title: 'Accruals of 50 out of average assets of 500: 10% of assets'
 h-model:
   lead: >-
     Take a share that pays a dividend of 2. Its dividend growth starts at 8% and falls in a straight line
@@ -761,21 +772,20 @@ h-model:
     H: v
 justified-multiples:
   lead: >-
-    Take a share that earns 1 per share and pays out half of it. Its earnings grow by 4% a year, and investors
-    require a return of 8%. The share is then worth 13 times its earnings, which is 13 blocks of earnings:
+    Take a share that earns 1 per share and pays out half of it. Its earnings grow by 4% a year, and investors require
+    a return of 8%. The share is then worth 13 times its earnings, which is 13 blocks of earnings:
   draw: true
-  alt: >-
-    A price of 13 times the earnings, above the half that is paid out, a required return of 8% and a growth
-    of 4%.
+  alt: A price of 13 times the earnings, above the half that is paid out, a required return of 8% and a growth of
+    4%.
   formula: 1
   numbers: "\\frac{[a:0.5] \\cdot (1 + [o:4\\%])}{[v:8\\%] - [o:4\\%]} = 13"
-  chart: >-
-    Coca-Cola's justified trailing P/E was 58.6 in 2021, against an actual P/E of 26.3, and fell to 23.9
-    in 2023:
+  chart: 'Coca-Cola''s justified trailing P/E was 58.6 in 2021, against an actual P/E of 26.3, and fell to 23.9
+    in 2023:'
   color:
     Payout Ratio: a
     Growth Rate: o
     Rate of Return: v
+  title: 'Justified P/E of 13: half of earnings paid out, 8% return, 4% growth'
 return-decomposition:
   lead: >-
     Take a share whose earnings per share grow by 20% in a year, while its price-to-earnings ratio stays
@@ -806,9 +816,9 @@ quality-score-qmj:
   formula: 7
 value-score:
   lead: >-
-    Take a company with an EBITDA of 12 that costs 120, debts included. Next to this ratio the score looks
-    at earnings, book value, sales, cash flow and the money returned to shareholders, each against the
-    price. A share can look cheap on one of them by accident, but not easily on six:
+    Take a company with an EBITDA of 12 that costs 120, debts included. Next to this ratio the score looks at earnings,
+    book value, sales, cash flow and the money returned to shareholders, each against the price. A share can look
+    cheap on one of them by accident, but not easily on six:
   draw: true
   alt: Bars from a market value of 100 to an enterprise value of 120.
   chart: 'Intel''s Value Score fell from 1.43 in 2021 to -0.21 in 2023, then rose to 0.27 in 2025:'
@@ -821,6 +831,7 @@ value-score:
     Preferred Stock: "y"
     Cash and Cash Equivalents: e
   formula: 3
+  title: 'Value score of 10%: EBITDA of 12 against an enterprise value of 120'
 factor-analysis:
   lead: >-
     Take six stocks, ranked by a model score, such as the Piotroski Score, and again by what they returned afterwards.
@@ -834,39 +845,38 @@ factor-analysis:
   color:
     f_{i,t}: a
     R_{i,t}: o
+  title: 'Six stocks ranked by score and by return: a rank correlation of 0.89'
 kaplan-zingales-index:
   lead: >-
-    Take a firm with cash flow of 0.1 of its lagged net PPE, Q of 1.5, a debt share of 0.3, dividends
-    of 0.01 and cash of 0.1 of the same base. Its index is 0.74, which is higher, so the firm is more
-    constrained:
+    Take a firm with cash flow of 0.1 of its lagged net PPE, Q of 1.5, a debt share of 0.3, dividends of 0.01 and
+    cash of 0.1 of the same base. Its index is 0.74, which is higher, so the firm is more constrained:
   draw: true
   alt: 'Bars for what the five terms add: -0.1, 0.42, 0.94, -0.39 and -0.13, and the index of 0.74.'
   formula: 5
   numbers: >-
-    -1.001909 \cdot [a:0.1] + 0.2826389 \cdot [o:1.5] + 3.139193 \cdot [v:0.3] - 39.3678 \cdot [g:0.01]
-    - 1.314759 \cdot [y:0.1] = 0.74
-  chart: 'Ford''s index fell from 1.47 in 2020 to -1.61 in 2023, while Apple''s stayed below -9 in every
-    year:'
+    -1.001909 \cdot [a:0.1] + 0.2826389 \cdot [o:1.5] + 3.139193 \cdot [v:0.3] - 39.3678 \cdot [g:0.01] - 1.314759
+    \cdot [y:0.1] = 0.74
+  chart: 'Ford''s index fell from 1.47 in 2020 to -1.61 in 2023, while Apple''s stayed below -9 in every year:'
   color:
     Cash Flow to Capital: a
     Q: o
     Debt to Total Capital: v
     Dividends to Capital: g
     Cash to Capital: "y"
+  title: 'Index of 0.74: five weighted terms, higher means more constrained'
 whited-wu-index:
   lead: >-
-    Take a firm with cash flow of 0.1 of its assets, which pays dividends, long-term debt of 0.3 of assets,
-    total assets of 1,000 million and a sales growth of 0.1 with an industry average of 0.1. Its index
-    is about -0.36:
+    Take a firm with cash flow of 0.1 of its assets, which pays dividends, long-term debt of 0.3 of assets, total
+    assets of 1,000 million and a sales growth of 0.1 with an industry average of 0.1. Its index is about -0.36:
   draw: true
   alt: Bars for what the six terms add. The size adds -0.304, by far the most, and the index is -0.362.
   formula: 7
   chart: >-
-    The Whited-Wu index of Standard Motor Products stayed between -0.39 and -0.37 in every year, against
-    about -0.6 for Ford:
+    The Whited-Wu index of Standard Motor Products stayed between -0.39 and -0.37 in every year, against about -0.6
+    for Ford:
   numbers: >-
-    -0.091 \cdot [a:0.1] - 0.062 \cdot [o:1] + 0.021 \cdot [v:0.3] - 0.044 \cdot [g:6.91] + 0.102 \cdot
-    [y:0.1] - 0.035 \cdot [e:0.1] = -0.36
+    -0.091 \cdot [a:0.1] - 0.062 \cdot [o:1] + 0.021 \cdot [v:0.3] - 0.044 \cdot [g:6.91] + 0.102 \cdot [y:0.1]
+    - 0.035 \cdot [e:0.1] = -0.36
   color:
     CF: a
     DIVPOS: o
@@ -874,21 +884,22 @@ whited-wu-index:
     LNTA: g
     ISG: "y"
     SG: e
+  title: 'Index of -0.36: six weighted terms, with size adding the most'
 size-age-index:
   lead: >-
-    Take a firm with total assets of 100 million at 2004 prices and ten years of listing. Its size is
-    ln(100), 4.61, and the index adds the size term, its square and the age term:
+    Take a firm with total assets of 100 million at 2004 prices and ten years of listing. Its size is ln(100), 4.61,
+    and the index adds the size term, its square and the age term:
   draw: true
   alt: Columns of -3.39 for the size, 0.91 for its square and -0.4 for the age, with an index of -2.88.
   formula: 2
   numbers: "-0.737 \\cdot [a:4.605] + 0.043 \\cdot [o:4.605^{2}] - 0.040 \\cdot [v:10] = -2.88"
-  chart: >-
-    Airbnb's size-age index moved from -3.16 in 2020 to -3.36 in 2025, while Apple stayed at -4.64 in
-    every year:
+  chart: 'Airbnb''s size-age index moved from -3.16 in 2020 to -3.36 in 2025, while Apple stayed at -4.64 in every
+    year:'
   color:
     "\\text{Size}^{2}": o
     Size: a
     Age: v
+  title: 'Index of -2.88: size and age lower it, while its square raises it'
 accrual-components:
   lead: >-
     Take a company whose working capital rises by 3% of its average total assets, its non-current operating
@@ -908,8 +919,8 @@ accrual-components:
     Change in Net Financial Assets: v
 accounting-conservatism:
   lead: >-
-    Take a company with average total assets of 20 and non-operating accruals of -2, -1 and 1 in the last
-    three years. Their sum, -2, is negated and divided by 20, which gives a conservatism of 10%:
+    Take a company with average total assets of 20 and non-operating accruals of -2, -1 and 1 in the last three
+    years. Their sum, -2, is negated and divided by 20, which gives a conservatism of 10%:
   draw: true
   alt: Accruals of -2, -1 and 1 in three years, together -2, next to average total assets of 20.
   formula: 3
@@ -918,6 +929,7 @@ accounting-conservatism:
   color:
     Non Operating Accruals: a
     Average Total Assets: o
+  title: 'Conservatism of 10%: three years of accruals against average assets of 20'
 benford-s-law-score:
   lead: >-
     Take the first digits of all numbers in the accounts of a company. Almost a third should be a 1, because
@@ -969,9 +981,9 @@ optimal-capital-structure:
     Value: m
 implied-cost-of-capital:
   lead: >-
-    Take a share priced at 25 whose earnings per share are expected to rise from 5 next year to 6 the
-    year after. The increase of 1 is 4% of the price, and the square root of that gives the return at
-    which the price equals the expected earnings:
+    Take a share priced at 25 whose earnings per share are expected to rise from 5 next year to 6 the year after.
+    The increase of 1 is 4% of the price, and the square root of that gives the return at which the price equals
+    the expected earnings:
   draw: true
   alt: A share price of 25 above earnings of 5 next year and 6 the year after.
   formula: 3
@@ -981,6 +993,7 @@ implied-cost-of-capital:
     "\\text{EPS}_{2}": a
     "\\text{EPS}_{1}": o
     P: v
+  title: 'Implied return of 20%: earnings rise by 1, which is 4% of the price of 25'
 gebhardt-lee-swaminathan-model:
   lead: >-
     Take a share with a book value of 20 and a price of 40.30. The company earns 20% on its equity at first, and
@@ -1000,23 +1013,21 @@ gebhardt-lee-swaminathan-model:
     "\\frac{(\\text{FROE}_{12} - r) \\cdot B_{11}}{r \\cdot (1 + r)^{11}}": v
 claus-thomas-model:
   lead: >-
-    Take a company with a book value of 20 per share. Its abnormal earnings, the earnings above the required
-    return of 10% on that book value, are 2 in the first year and rise by 0.2 a year to 2.8 in the fifth.
-    Today those five years are worth 9.0, and after them the earnings grow by 3% a year:
+    Take a company with a book value of 20 per share. Its abnormal earnings, the earnings above the required return
+    of 10% on that book value, are 2 in the first year and rise by 0.2 a year to 2.8 in the fifth. Today those five
+    years are worth 9.0, and after them the earnings grow by 3% a year:
   draw: true
   alt: >-
-    A price of 54.6, made of a book value of 20, five years of abnormal earnings worth 9 and later years
-    worth 25.6.
-  chart: 'Mondelez''s return rose from 3.4% in 2021 to 8.0% in 2025, while Coca-Cola''s peaked at 7.1%
-    in 2024:'
-  numbers: >-
-    [a:20] + [o:9.0] + \frac{[o:2.8] \cdot (1 + [g:3\%])}{([v:10\%] - [g:3\%]) \cdot (1 + [v:10\%])^{5}}
-    = 54.6
+    A price of 54.6, made of a book value of 20, five years of abnormal earnings worth 9 and later years worth 25.6.
+  chart: 'Mondelez''s return rose from 3.4% in 2021 to 8.0% in 2025, while Coca-Cola''s peaked at 7.1% in 2024:'
+  numbers: "[a:20] + [o:9.0] + \\frac{[o:2.8] \\cdot (1 + [g:3\\%])}{([v:10\\%] - [g:3\\%]) \\cdot (1 + [v:10\\%])^{5}}
+    = 54.6"
   color:
     B: a
     AE: o
     r: v
     g: g
+  title: 'Price of 54.6: book value of 20, plus 9 for five years and 25.6 later'
 nissim-penman-decomposition:
   lead: >-
     Take a company whose operations earn 30% on their net operating assets, and whose net borrowing cost
@@ -1048,9 +1059,8 @@ discretionary-accruals:
     Non Discretionary Accruals: o
 ohlson-juettner-nauroth-model:
   lead: >-
-    Take a share of 100 that is expected to earn 5 next year and 5.50 in the year after. That growth of
-    10% fades to 1% in the end. The model asks which yearly return makes 100 the right price for all of
-    it:
+    Take a share of 100 that is expected to earn 5 next year and 5.50 in the year after. That growth of 10% fades
+    to 1% in the end. The model asks which yearly return makes 100 the right price for all of it:
   draw: true
   alt: Bars for the earnings per share, which rise 10% in the first year and less in each year after.
   chart: 'Coca-Cola''s implied cost of equity peaked at 9.8% in 2024, against 6.8% in 2023:'
@@ -1062,6 +1072,7 @@ ohlson-juettner-nauroth-model:
     g: "y"
     A: a
   formula: 2
+  title: Earnings per share rise from 5 to 6.79 as growth fades from 10% to 1%
 gordon-growth-implied-cost-of-capital:
   lead: >-
     Take a share that costs 50 and earns 4 per share next year. With all earnings paid out and no growth,
@@ -1076,12 +1087,10 @@ gordon-growth-implied-cost-of-capital:
     P: o
 average-implied-cost-of-capital:
   lead: >-
-    Take five models that each estimate the required return on a company. They give 6%, 7%, 8%, 6% and
-    5%, which is 6.4% on average, the dashed line:
+    Take five models that each estimate the required return on a company. They give 6%, 7%, 8%, 6% and 5%, which
+    is 6.4% on average, the dashed line:
   draw: true
-  alt: >-
-    Five columns of 6%, 7%, 8%, 6% and 5%, one for each model, with their average of 6.4% as a dashed
-    line.
+  alt: Five columns of 6%, 7%, 8%, 6% and 5%, one for each model, with their average of 6.4% as a dashed line.
   formula: 0
   numbers: "\\frac{[a:6\\%] + [o:7\\%] + [v:8\\%] + [g:6\\%] + [y:5\\%]}{5} = 6.4\\%"
   chart: 'Coca-Cola''s average implied cost of capital rose from 5.7% in 2021 to 7.8% in 2024:'
@@ -1091,11 +1100,12 @@ average-implied-cost-of-capital:
     CT: v
     OJN: g
     Gordon: "y"
+  title: Average of 6.4% across five models of the required return
 frankel-lee-value:
   lead: >-
-    Take a share with a book value of 60. Analysts expect profits above what shareholders ask, and those
-    extra profits are worth 60 today. The value is then 120, while the share costs 100. A ratio above
-    1 means that the price is low for those forecasts:
+    Take a share with a book value of 60. Analysts expect profits above what shareholders ask, and those extra profits
+    are worth 60 today. The value is then 120, while the share costs 100. A ratio above 1 means that the price is
+    low for those forecasts:
   draw: true
   alt: Steps from a book value of 60 to a value of 120, next to a price of 100.
   formula: 3
@@ -1104,24 +1114,24 @@ frankel-lee-value:
   color:
     V: a
     P_{0}: o
+  title: 'Value of 120 against a price of 100: a ratio of 1.2'
 equity-duration:
   lead: >-
-    Take a share that costs 100 and pays 20 a year for five years, discounted at 10%. Those payments are
-    worth 75.8 today, or 213 when each is multiplied by its year, so 24.2 of the price is for the years
-    after. The average time to the payments comes to 6.0 years:
+    Take a share that costs 100 and pays 20 a year for five years, discounted at 10%. Those payments are worth 75.8
+    today, or 213 when each is multiplied by its year, so 24.2 of the price is for the years after. The average
+    time to the payments comes to 6.0 years:
   draw: true
-  alt: >-
-    A share price of 100, of which five yearly payments of 20 are worth 75.8 today and everything after
-    them 24.2.
+  alt: A share price of 100, of which five yearly payments of 20 are worth 75.8 today and everything after them
+    24.2.
   formula: 5
   chart: 'Apple''s equity duration stayed near 18.5 years, while Exxon''s fell to 15.3 years in 2024:'
-  numbers: >-
-    \frac{[a:213]}{[o:100]} + \frac{(5 + \frac{1 + [v:10\%]}{[v:10\%]}) \cdot ([o:100] - [a:75.8])}{[o:100]}
-    = 6.0
+  numbers: "\\frac{[a:213]}{[o:100]} + \\frac{(5 + \\frac{1 + [v:10\\%]}{[v:10\\%]}) \\cdot ([o:100] - [a:75.8])}{[o:100]}
+    = 6.0"
   color:
     "\\text{CF}_{t}": a
     r: v
     P: o
+  title: 'Duration of 6.0 years: payments of 20 a year, worth 75.8 today at 10%'
 analyst-growth-forecast:
   lead: 'Take a company whose earnings per share are 1.00 this year and whose analysts expect 1.20 next
     year:'
@@ -1137,37 +1147,36 @@ analyst-growth-forecast:
     "\\text{EPS}_{\\text{FY0}}": a
 analyst-forecast-dispersion:
   lead: >-
-    Take a company whose analysts' EPS estimates range from 0.90 to 1.10, around an average of 1.00. The
-    spread of 0.20 relative to that average is the dispersion:
+    Take a company whose analysts' EPS estimates range from 0.90 to 1.10, around an average of 1.00. The spread
+    of 0.20 relative to that average is the dispersion:
   draw: true
   alt: Estimates of 0.90, 1.00 and 1.10 for the lowest, the average and the highest.
   formula: 0
   numbers: "\\frac{[o:1.10] - [a:0.90]}{[v:1.00]} = 20\\%"
-  chart: >-
-    ASML's forecast dispersion rose from 16% in 2026 to 61% in 2028, while Apple's stayed below 27% from
-    2027 on:
+  chart: 'ASML''s forecast dispersion rose from 16% in 2026 to 61% in 2028, while Apple''s stayed below 27% from
+    2027 on:'
   color:
     Estimated EPS High: o
     Estimated EPS Low: a
     Estimated EPS Average: v
+  title: Spread of 20% of the average estimate, from 0.90 to 1.10
 graham-intrinsic-value:
   lead: >-
-    Take a company with earnings of 4 per share that grows by 5% a year, at a corporate bond yield of
-    4.4%. Graham pays 8.5 times the earnings for no growth and 2 more times for each point of growth,
-    which gives a value of 74 per share:
+    Take a company with earnings of 4 per share that grows by 5% a year, at a corporate bond yield of 4.4%. Graham
+    pays 8.5 times the earnings for no growth and 2 more times for each point of growth, which gives a value of
+    74 per share:
   draw: true
   alt: >-
-    A multiple of 18.5 times the earnings, 8.5 for no growth and 10 for a growth of 5%, above the bond
-    yield of 4.4%.
+    A multiple of 18.5 times the earnings, 8.5 for no growth and 10 for a growth of 5%, above the bond yield of
+    4.4%.
   formula: 0
-  numbers: "\\frac{[a:4] \\cdot (8.5 + 2 \\cdot [o:5\\%] \\cdot 100) \\cdot 4.4}{[v:4.4\\%] \\cdot 100}
-    = 74"
-  chart: 'Johnson & Johnson''s value fell from 630 per share in 2023 to 52 in 2024, then rose to 349 in
-    2025:'
+  numbers: "\\frac{[a:4] \\cdot (8.5 + 2 \\cdot [o:5\\%] \\cdot 100) \\cdot 4.4}{[v:4.4\\%] \\cdot 100} = 74"
+  chart: 'Johnson & Johnson''s value fell from 630 per share in 2023 to 52 in 2024, then rose to 349 in 2025:'
   color:
     Earnings per Share: a
     g: o
     Y: v
+  title: 'Value of 74 a share: earnings of 4 times 18.5, from 8.5 plus 10 for growth'
 adjusted-present-value:
   lead: >-
     Take a company whose operations are worth 100 without debt. Its debt saves 20 in tax, as the present
@@ -1181,9 +1190,9 @@ adjusted-present-value:
     Present Value of Tax Shields: o
 shumway-hazard-model:
   lead: >-
-    Take a company with a score of -4. Its chance of going bankrupt within a year is 1.8%. The score goes
-    up when the company has more debt, when the share did worse than the market and when it swings more.
-    One point extra makes the chance almost three times as high:
+    Take a company with a score of -4. Its chance of going bankrupt within a year is 1.8%. The score goes up when
+    the company has more debt, when the share did worse than the market and when it swings more. One point extra
+    makes the chance almost three times as high:
   draw: true
   alt: Six bars for the chance of bankruptcy, which goes up from 0.03% to 4.7%.
   chart: 'The bankruptcy probability was highest in 2024 at 0.26%, and 0.01% in 2021:'
@@ -1191,6 +1200,7 @@ shumway-hazard-model:
   color:
     H: a
   formula: 2
+  title: Chance of bankruptcy of 1.8% at a score of -4, rising with each step
 cash-runway:
   lead: >-
     Take a company with 120 of cash and short-term investments, which uses 10 of cash a month. The cash
@@ -1230,37 +1240,38 @@ rule-of-40:
     Free Cash Flow Margin: o
 sales-efficiency:
   lead: >-
-    Take a company that spent 100 on selling and marketing last period. This period it added 90 of new
-    revenue, so its magic number is 0.9:
+    Take a company that spent 100 on selling and marketing last period. This period it added 90 of new revenue,
+    so its magic number is 0.9:
   draw: true
   alt: Spending of 100 above new revenue of 90 on one scale.
   formula: 2
   numbers: "\\frac{[a:90]}{[o:100]} = 0.9"
-  chart: 'Datadog''s magic number stayed between 0.91 and 0.98 in every year, against 0.41 for HubSpot
-    in 2025:'
+  chart: 'Datadog''s magic number stayed between 0.91 and 0.98 in every year, against 0.41 for HubSpot in 2025:'
   color:
     New Revenue: a
     Selling and Marketing Expenses: o
+  title: 'Magic number of 0.9: new revenue of 90 for 100 spent on sales'
 calculated-billings:
   lead: >-
-    Take a company with revenue of 100 this year. Its deferred revenue rose from 50 to 60, so it invoiced
-    10 more than it earned, and its calculated billings are 110:
+    Take a company with revenue of 100 this year. Its deferred revenue rose from 50 to 60, so it invoiced 10 more
+    than it earned, and its calculated billings are 110:
   draw: true
   alt: Steps from a revenue of 100, up 60 and down 50, to 110.
   formula: 0
   numbers: "[a:100] + ([o:60] - [v:50]) = 110"
   chart: >-
-    Microsoft's calculated billings rose from 173 billion in 2021 to 217 billion in 2023, while Apple's
-    fell in 2023:
+    Microsoft's calculated billings rose from 173 billion in 2021 to 217 billion in 2023, while Apple's fell in
+    2023:
   color:
     "\\text{Deferred Revenue}_{t-1}": v
     Deferred Revenue: o
     Revenue: a
+  title: 'Billings of 110: revenue of 100 plus 10 more invoiced than earned'
 accrual-quality:
   lead: >-
-    Take a company that books a sale this year and is paid in the next. Its working capital then moves
-    along with the cash flows of last year, this year and next year. What they do not explain is an estimate
-    that was off. The smaller those errors are, the more the profit can be trusted:
+    Take a company that books a sale this year and is paid in the next. Its working capital then moves along with
+    the cash flows of last year, this year and next year. What they do not explain is an estimate that was off.
+    The smaller those errors are, the more the profit can be trusted:
   draw: true
   alt: Five bars around zero for the part of the working capital that the cash flows do not explain.
   chart: 'Microsoft''s accrual error fell from 0.055 in 2020 to 0.020 in 2025:'
@@ -1268,6 +1279,7 @@ accrual-quality:
   color:
     e_{t}: a
   formula: 1
+  title: 'Spread of 1.5%: working capital that the cash flows do not explain'
 mcnichols-accrual-quality:
   lead: >-
     Take a company that grows fast. Its unpaid invoices go up because it sells more, and a model with
@@ -1282,9 +1294,9 @@ mcnichols-accrual-quality:
   formula: 1
 earnings-attributes:
   lead: >-
-    Take a company that earned 4 per share last year. Of each euro, 80 cents tends to come back the year
-    after. The closer that slope is to 1, the more a profit says about the next one. The dots near the
-    line show that the earnings can also be predicted well:
+    Take a company that earned 4 per share last year. Of each euro, 80 cents tends to come back the year after.
+    The closer that slope is to 1, the more a profit says about the next one. The dots near the line show that the
+    earnings can also be predicted well:
   draw: true
   alt: 'A cloud of dots around a rising line: the earnings per share of this year against last year.'
   chart: 'Microsoft''s persistence rose from -0.06 in 2018 to 1.05 in 2025:'
@@ -1295,16 +1307,15 @@ earnings-attributes:
     "\\text{EPS}_{t-1}": v
     "\\nu_{t}": g
   formula: 0
+  title: 'Expected earnings of 4.00: 0.80 of last year''s 4, plus 0.50 and 0.30'
 leuz-earnings-management-measures:
   lead: >-
-    Take a company whose profit goes up by exactly 1 a year, while the cash it receives moves from 4 to
-    16. Some smoothing is normal, since sales are booked before they are paid. But a profit that is this
-    much calmer than the cash can mean that it is managed:
+    Take a company whose profit goes up by exactly 1 a year, while the cash it receives moves from 4 to 16. Some
+    smoothing is normal, since sales are booked before they are paid. But a profit that is this much calmer than
+    the cash can mean that it is managed:
   draw: true
   alt: 'Bars for three years: a profit of 9, 10 and 11 next to a cash flow of 4, 10 and 16.'
-  chart: >-
-    Apple's operating earnings smoothness ranged between 0.57 and 1.49, lowest in 2020 and highest in
-    2024:
+  chart: 'Apple''s operating earnings smoothness ranged between 0.57 and 1.49, lowest in 2020 and highest in 2024:'
   numbers: >-
     \frac{\operatorname{std}\left(\frac{[a:9]}{[v:100]}, \frac{[a:10]}{[v:100]}, \frac{[a:11]}{[v:100]}\right)}{\operatorname{std}\left(\frac{[o:4]}{[v:100]},
     \frac{[o:10]}{[v:100]}, \frac{[o:16]}{[v:100]}\right)} = 0.17
@@ -1313,6 +1324,7 @@ leuz-earnings-management-measures:
     Cash Flow from Operations: o
     "\\text{Total Assets}_{t-1}": v
   formula: 1
+  title: 'Smoothing ratio of 0.17: profit moves far less than the cash it comes from'
 graham-criteria:
   lead: >-
     Take a company that meets five of Graham's seven tests. It fails the financial condition test and
@@ -1380,10 +1392,11 @@ lintner-dividend-model:
     c: o
     "\\text{Dividends}_{t-1}": v
     e_{t}: e
+  title: Dividend moves half way to its target of 14 each year, from 10
 relative-valuation:
   lead: >-
-    Take a company whose regression predicts a P/E of 20 from its growth, payout and risk. It trades at
-    25, so its mispricing is 25%:
+    Take a company whose regression predicts a P/E of 20 from its growth, payout and risk. It trades at 25, so its
+    mispricing is 25%:
   draw: true
   alt: A P/E of 20 that is explained above the 25 the share trades at.
   formula: 2
@@ -1391,6 +1404,7 @@ relative-valuation:
   color:
     "\\text{Predicted Multiple}_{i}": a
     "\\text{Multiple}_{i}": o
+  title: Trades 25% above the P/E of 20 that growth, payout and risk explain
 unlevered-beta:
   lead: >-
     Take a company with a levered beta of 1.5, a debt to equity ratio of 1, a tax rate of 50% and debt with a beta
@@ -1405,6 +1419,7 @@ unlevered-beta:
     "\\beta_{D}": v
     Tax Rate: g
     Debt to Equity: o
+  title: 'Unlevered beta of 1.1: risk of 1.65 spread over financing of 1.5'
 harris-pringle-unlevered-beta:
   lead: >-
     Take a company with a levered beta of 1.5, debt with a beta of 0.3 and a debt to equity ratio of 1. Harris and
@@ -1419,6 +1434,7 @@ harris-pringle-unlevered-beta:
     Levered Beta: a
     "\\beta_{D}": v
     Debt to Equity: o
+  title: 'Unlevered beta of 0.9: risk of 1.8 spread over financing of 2'
 miles-ezzell-unlevered-beta:
   lead: >-
     Take a company with a levered beta of 1.5, a debt to equity ratio of 1 and debt with a beta of 0.3. Miles and
@@ -1435,6 +1451,7 @@ miles-ezzell-unlevered-beta:
     "\\beta_{D}": v
     Debt to Equity: o
     x: g
+  title: 'Unlevered beta of 0.90: the risk of 1.80 spread over the financing'
 bottom-up-beta:
   lead: >-
     Take an industry whose unlevered beta is 0.8, and a company in it with a debt to equity ratio of 0.5
@@ -1469,30 +1486,29 @@ fama-french-cost-of-equity:
     "\\lambda_{\\text{HML}}": g
 capitalized-r-and-d:
   lead: >-
-    Take a company with operating income of 100 that spends 50 on research and development. Its R&D is
-    an asset that lasts for years, so only this year's amortization of 30 is charged, and the adjusted
-    operating income is 120. With a tax rate of 25% and 600 of invested capital, including that asset,
-    its return is 15%:
+    Take a company with operating income of 100 that spends 50 on research and development. Its R&D is an asset
+    that lasts for years, so only this year's amortization of 30 is charged, and the adjusted operating income is
+    120. With a tax rate of 25% and 600 of invested capital, including that asset, its return is 15%:
   draw: true
   alt: >-
-    Invested capital of 600, with the research counted as an asset, above an adjusted operating income
-    of 120 of which 30 is tax.
+    Invested capital of 600, with the research counted as an asset, above an adjusted operating income of 120 of
+    which 30 is tax.
   chart: >-
-    Merck's research spending peaked at 31 billion in 2023, and the amortization of the research asset
-    reached 13 billion in 2025:
+    Merck's research spending peaked at 31 billion in 2023, and the amortization of the research asset reached 13
+    billion in 2025:
   numbers: "\\frac{[a:120] \\cdot (1 - [o:25\\%])}{[v:600]} = 15\\%"
   color:
     Adjusted Operating Income: a
     Tax Rate: o
     Adjusted Invested Capital: v
+  title: "Income of 90 after tax on 600 of capital is 15%, with research counted as an asset"
 organization-capital:
   lead: >-
-    Take a company with a stock of organization capital of 50, of which 15% wears out in a year. It spends
-    11 on selling, general and administrative expenses that build know-how, which is 10 at the prices
-    of the base year, because prices are 1.1 times as high now:
+    Take a company with a stock of organization capital of 50, of which 15% wears out in a year. It spends 11 on
+    selling, general and administrative expenses that build know-how, which is 10 at the prices of the base year,
+    because prices are 1.1 times as high now:
   draw: true
-  alt: Steps from a stock of 50, down 7.5 that wears out, up 11 of spending and down 1 for prices, to
-    52.5.
+  alt: Steps from a stock of 50, down 7.5 that wears out, up 11 of spending and down 1 for prices, to 52.5.
   formula: 1
   chart: 'Microsoft''s organization capital fell from 44% of total assets in 2022 to 31% in 2025:'
   numbers: "(1 - [g:15\\%]) \\cdot [a:50] + \\frac{[o:11]}{[v:1.1]} = 52.5"
@@ -1501,30 +1517,29 @@ organization-capital:
     Organization Capital: a
     SGA: o
     CPI: v
+  title: 'Organization capital of 52.5: 50 last year, less wear, plus spending'
 cash-flow-return-on-investment-cfroi:
   lead: >-
-    Take a company whose assets cost 100 to buy and that earns gross cash flows of 30 a year for four
-    years. At the end it still has assets of 14 that do not wear out, such as land. The rate that makes
-    all of this worth 100 today is 12%:
+    Take a company whose assets cost 100 to buy and that earns gross cash flows of 30 a year for four years. At
+    the end it still has assets of 14 that do not wear out, such as land. The rate that makes all of this worth
+    100 today is 12%:
   draw: true
-  alt: >-
-    Four cash flows of 30 and assets of 14 at the end, above what they are worth today at 12%, together
-    100.
+  alt: Four cash flows of 30 and assets of 14 at the end, above what they are worth today at 12%, together 100.
   formula: 4
-  chart: >-
-    Home Depot's cash flow return on investment fell from 57% in 2021 to 46% in 2023, and was 47% in 2024:
+  chart: 'Home Depot''s cash flow return on investment fell from 57% in 2021 to 46% in 2023, and was 47% in 2024:'
   numbers: >-
-    \frac{[a:30]}{1 + [o:12\%]} + \frac{[a:30]}{(1 + [o:12\%])^{2}} + \frac{[a:30]}{(1 + [o:12\%])^{3}}
-    + \frac{[a:30] + [v:14]}{(1 + [o:12\%])^{4}} = 100
+    \frac{[a:30]}{1 + [o:12\%]} + \frac{[a:30]}{(1 + [o:12\%])^{2}} + \frac{[a:30]}{(1 + [o:12\%])^{3}} + \frac{[a:30]
+    + [v:14]}{(1 + [o:12\%])^{4}} = 100
   color:
     Gross Cash Flow: a
     CFROI: o
     Non Depreciating Assets: v
+  title: Rate of 12% makes four cash flows of 30 and 14 of assets worth 100
 creditgrades-model:
   lead: >-
-    Take a company that has a chance of 89.3% to survive the next five years. A lender who gets half back
-    after a default wants to be paid for that risk. H is the value today of the defaults up to that year.
-    The extra interest a year that makes up for it:
+    Take a company that has a chance of 89.3% to survive the next five years. A lender who gets half back after
+    a default wants to be paid for that risk. H is the value today of the defaults up to that year. The extra interest
+    a year that makes up for it:
   draw: true
   alt: A line for the chance that a company survives, from 100% today to 89.3% after five years.
   formula: 4
@@ -1539,3 +1554,4 @@ creditgrades-model:
     r: a
     R: o
     t: e
+  title: Chance of 89.3% that the company still pays after five years
