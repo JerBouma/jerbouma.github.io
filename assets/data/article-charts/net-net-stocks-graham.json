@@ -6,8 +6,8 @@
    "subtitle": "at the end of April of each year, 2012 to 2025",
    "source": "US companies on the NYSE, NASDAQ and NYSE American, financial statements and monthly prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
-    "The net current asset value is current assets minus all liabilities and preferred stock, from the last annual accounts. The market value is the closing price at the end of April times the diluted shares of the first quarter of the year. Financial companies, real estate and utilities are left out, and so are warrants, units and companies based outside the United States.",
-    "Companies that were delisted before 2016 are mostly missing, and later ones only in part, so the counts are of companies that are in the data, not of every company that was listed."
+    "The net current asset value is current assets minus all liabilities and preferred stock, from the last annual accounts. The market value is the closing price at the end of April times the diluted shares of the first quarter of the year. Financial companies, real estate and utilities are left out, and so are warrants, units, companies based outside the United States, companies worth less than $10 million and companies whose quarterly and yearly share counts are more than twice apart, which are mostly errors in the data.",
+    "Companies delisted from 2016 onward are in the data, those delisted before 2016 are mostly missing, so the early counts are of the companies that survived to 2016."
    ],
    "tabs": [
     {
@@ -34,39 +34,39 @@
       {
        "name": "Below two-thirds of NCAV",
        "data": [
-        0.0075,
-        0.0071,
-        0.0046,
-        0.0048,
-        0.0078,
-        0.0066,
-        0.0046,
-        0.0091,
-        0.0079,
-        0.0027,
-        0.0271,
-        0.0354,
-        0.0193,
-        0.0285
+        0.003,
+        0.0029,
+        0.0016,
+        0.0015,
+        0.0052,
+        0.0032,
+        0.0013,
+        0.0053,
+        0.0054,
+        0.001,
+        0.021,
+        0.0245,
+        0.0126,
+        0.0209
        ]
       },
       {
        "name": "Below NCAV",
        "data": [
-        0.0161,
-        0.0159,
-        0.0113,
-        0.013,
-        0.017,
-        0.0149,
-        0.0112,
-        0.0198,
-        0.0233,
-        0.0063,
-        0.0453,
-        0.0593,
-        0.0403,
-        0.0516
+        0.0108,
+        0.0093,
+        0.0069,
+        0.007,
+        0.0129,
+        0.0104,
+        0.0069,
+        0.0142,
+        0.0194,
+        0.0044,
+        0.0389,
+        0.047,
+        0.0293,
+        0.0425
        ]
       }
      ],
@@ -98,39 +98,39 @@
       {
        "name": "Below two-thirds of NCAV",
        "data": [
-        13.0,
-        13.0,
-        9.0,
-        10.0,
-        17.0,
-        15.0,
+        5.0,
+        5.0,
+        3.0,
+        3.0,
         11.0,
-        23.0,
-        21.0,
-        8.0,
-        88.0,
-        111.0,
-        58.0,
-        83.0
+        7.0,
+        3.0,
+        13.0,
+        14.0,
+        3.0,
+        68.0,
+        76.0,
+        37.0,
+        59.0
        ]
       },
       {
        "name": "Below NCAV",
        "data": [
-        15.0,
+        13.0,
+        11.0,
+        10.0,
+        11.0,
+        16.0,
         16.0,
         13.0,
-        17.0,
-        20.0,
-        19.0,
-        16.0,
-        27.0,
-        41.0,
-        11.0,
-        59.0,
-        75.0,
-        63.0,
-        67.0
+        22.0,
+        36.0,
+        10.0,
+        58.0,
+        70.0,
+        49.0,
+        61.0
        ]
       }
      ],
@@ -150,7 +150,7 @@
    "cards": false,
    "max": 1,
    "note": [
-    "Sectors as FinancialModelingPrep classifies the company. Healthcare is mostly biotechnology and drug developers, with a few makers of medical devices and diagnostics. Of all companies in the test, healthcare made up 19% in 2012 and 29% in 2025."
+    "Sectors as FinancialModelingPrep classifies the company. Healthcare is mostly biotechnology and drug developers, with a few makers of medical devices and diagnostics. Of all companies in the test, healthcare made up 18% in 2012 and 28% in 2025."
    ],
    "x": [
     "2012",
@@ -173,58 +173,58 @@
     {
      "name": "Healthcare",
      "data": [
-      0.3077,
+      0.2,
+      0.2,
+      0.3333,
+      0.3333,
+      0.4545,
+      0.7143,
+      0.6667,
       0.3846,
-      0.4444,
-      0.5,
-      0.6471,
-      0.8,
-      0.6364,
-      0.5652,
-      0.2381,
-      0.625,
-      0.8068,
-      0.7477,
-      0.6897,
-      0.759
+      0.1429,
+      0.0,
+      0.7794,
+      0.6974,
+      0.6757,
+      0.8136
      ]
     },
     {
      "name": "Technology",
      "data": [
-      0.4615,
-      0.4615,
+      0.4,
+      0.6,
+      0.0,
+      0.0,
+      0.2727,
+      0.2857,
       0.3333,
-      0.2,
-      0.2353,
-      0.2,
-      0.1818,
-      0.2609,
-      0.2381,
-      0.25,
-      0.1136,
-      0.1261,
-      0.1552,
-      0.1084
+      0.4615,
+      0.2143,
+      0.6667,
+      0.1324,
+      0.1711,
+      0.1622,
+      0.1017
      ]
     },
     {
      "name": "Other",
      "data": [
-      0.2308,
-      0.1538,
-      0.2222,
-      0.3,
-      0.1176,
+      0.4,
+      0.2,
+      0.6667,
+      0.6667,
+      0.2727,
       0.0,
-      0.1818,
-      0.1739,
-      0.5238,
-      0.125,
-      0.0795,
-      0.1261,
-      0.1552,
-      0.1325
+      0.0,
+      0.1538,
+      0.6429,
+      0.3333,
+      0.0882,
+      0.1316,
+      0.1622,
+      0.0847
      ]
     }
    ]
@@ -264,40 +264,40 @@
        "name": "Graham's net-nets",
        "data": [
         1.0,
-        1.15,
+        1.3,
+        1.8,
+        1.7,
+        1.8,
         1.68,
-        1.91,
-        2.37,
+        1.86,
         2.07,
-        2.67,
-        2.09,
-        4.76,
-        10.35,
-        8.29,
-        6.7,
-        7.98,
-        9.28,
-        16.35
+        7.56,
+        11.6,
+        13.12,
+        13.42,
+        17.17,
+        22.96,
+        39.5
        ]
       },
       {
        "name": "All companies",
        "data": [
         1.0,
-        1.05,
-        1.57,
-        1.7,
-        1.6,
-        1.82,
-        2.2,
-        1.96,
-        2.37,
-        3.3,
-        3.93,
-        3.05,
-        3.39,
-        3.72,
-        4.24
+        1.03,
+        1.54,
+        1.65,
+        1.55,
+        1.75,
+        2.11,
+        1.88,
+        2.27,
+        3.13,
+        3.74,
+        2.91,
+        3.26,
+        3.63,
+        4.21
        ]
       }
      ],
@@ -329,39 +329,39 @@
       {
        "name": "Graham's net-nets",
        "data": [
-        0.4889,
-        0.1142,
-        0.1769,
-        0.0945,
-        0.0581,
-        0.0282,
-        0.1276,
-        0.5177,
-        2.0844,
-        -0.474,
-        0.1637,
-        0.1627,
-        0.0259,
-        0.8255
+        0.4056,
+        0.3126,
+        0.0494,
+        -0.0187,
+        0.0493,
+        -0.1539,
+        0.9585,
+        0.6822,
+        1.1951,
+        -0.0726,
+        0.3305,
+        0.2734,
+        0.1208,
+        0.8382
        ]
       },
       {
        "name": "All companies",
        "data": [
-        0.2041,
-        0.3402,
-        0.0937,
-        -0.0916,
-        0.2083,
-        0.1534,
-        0.0535,
-        -0.1563,
-        1.0657,
-        -0.1699,
-        -0.0747,
-        0.0745,
-        -0.0355,
-        0.2968
+        0.1846,
+        0.3195,
+        0.0969,
+        -0.0936,
+        0.2015,
+        0.1459,
+        0.049,
+        -0.1572,
+        1.047,
+        -0.1592,
+        -0.076,
+        0.0849,
+        -0.0188,
+        0.3135
        ]
       }
      ],
@@ -401,39 +401,39 @@
     {
      "name": "Typical net-net",
      "data": [
-      0.3968,
-      -0.0147,
-      0.1019,
-      -0.15,
-      0.1569,
-      -0.0883,
-      -0.1001,
-      -0.1743,
-      0.9725,
-      -0.6589,
-      -0.3219,
-      -0.1105,
-      -0.2027,
-      0.1566
+      0.4172,
+      0.2454,
+      0.0,
+      -0.0923,
+      0.1608,
+      -0.1122,
+      -0.0258,
+      0.3727,
+      0.9177,
+      -0.0726,
+      -0.2188,
+      -0.0617,
+      -0.162,
+      0.2626
      ]
     },
     {
      "name": "Typical company",
      "data": [
-      0.1208,
-      0.2236,
-      0.0522,
-      -0.1063,
-      0.1569,
-      0.0649,
-      0.0034,
-      -0.2266,
-      0.6376,
-      -0.2065,
-      -0.0955,
-      0.0,
-      -0.1391,
-      0.0989
+      0.1223,
+      0.2259,
+      0.0574,
+      -0.0983,
+      0.1583,
+      0.0639,
+      0.0084,
+      -0.2199,
+      0.6285,
+      -0.2019,
+      -0.0942,
+      0.0057,
+      -0.1353,
+      0.1147
      ]
     }
    ]
@@ -1025,15 +1025,15 @@
    "subtitle": "return per year of the net-nets minus all companies, equally weighted, May 2012 to December 2025",
    "source": "US companies on the NYSE, NASDAQ and NYSE American, financial statements and monthly prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
-    "Return per year of the net-nets and of all companies. As tested: 22.7% against 11.1%. Without the year from May 2020: 14.1% against 5.8%. Costs of 2% per trade: 17.7% against 11.1%. Price above $1 and value above $10 million: 29.6% against 10.1%. Shares that stop trading lose another 30%: 17.5% against 10.3%. Shares that stop trading lose everything: 3.6% against 8.2%.",
-    "Costs are taken on every purchase and every sale of the net-nets, with all shares replaced each May, and all companies are left without costs. The size check keeps only companies with a share price of at least $1 and a market value of at least $10 million at the end of April, in both groups.",
-    "59 of the 480 net-net holdings stopped trading within their year, through a takeover, a delisting or a gap in the data. The last two checks charge each of them a further loss of 30%, or of everything, from the month it stopped, and the same for all companies. The data holds few companies that were delisted, so the true result likely lies below the one as tested."
+    "Return per year of the net-nets and of all companies. As tested: 30.9% against 11.1%. Without the year from May 2020: 25.6% against 5.9%. Without the 10 best purchases: 19.8% against 11.1%. Costs of 2% per trade: 25.5% against 11.1%. Shares that stop trading lose another 30%: 25.9% against 10.3%. Shares that stop trading lose everything: 8.9% against 8.5%.",
+    "Costs are taken on every purchase and every sale of the net-nets, with all shares replaced each May, and all companies are left without costs. The check without the 10 best purchases leaves out the ten net-nets that gained the most in their year, out of all purchases from 2012 to 2025.",
+    "34 of the 307 net-net holdings stopped trading within their year, through a takeover, a delisting or a gap in the data. The last two checks charge each of them a further loss of 30%, or of everything, from the month it stopped, and the same for all companies. The data holds few companies that were delisted, so the true result likely lies below the one as tested."
    ],
    "x": [
     "As tested",
     "Without the year from May 2020",
+    "Without the 10 best purchases",
     "Costs of 2% per trade",
-    "Price above $1 and value above $10 million",
     "Shares that stop trading lose another 30%",
     "Shares that stop trading lose everything"
    ],
@@ -1042,12 +1042,12 @@
     {
      "name": "Net-nets minus all companies",
      "data": [
-      0.115,
-      0.082,
-      0.065,
-      0.195,
-      0.072,
-      -0.046
+      0.198,
+      0.198,
+      0.087,
+      0.144,
+      0.155,
+      0.004
      ]
     }
    ]

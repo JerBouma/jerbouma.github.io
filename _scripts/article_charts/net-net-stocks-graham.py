@@ -51,6 +51,7 @@ LIBRARY = f"Kenneth French Data Library, 25 US portfolios formed on size and boo
 COMPANIES = f"US companies on the NYSE, NASDAQ and NYSE American, financial statements and monthly prices via FinancialModelingPrep; {END}"
 EXCLUDED = {"Financial Services", "Real Estate", "Utilities"}
 LAST = pd.Period("2025-12", "M")
+JUMPS = pd.DataFrame()  # month-end prices more than four times the one before, set by company_data
 YEARS = range(2012, 2026)  # the years of the 1 May rankings
 
 
@@ -159,6 +160,7 @@ def french_charts(out: dict, facts: dict) -> None:
     facts["french per year 1926-2025"] = whole.round(4).to_dict()
     facts["french $1 2025"] = yearly.iloc[-1].round(0).to_dict()
     facts["french periods"] = table.round(4).to_dict()
+    facts["market May 2012 to Dec 2025"] = round(float(gap("2012-05", "2025-12").iloc[1]), 4)
     facts["french equal-weighted gap"] = {k: round(v, 4) for k, v in equal_gap.items()}
     facts["french t"] = {"1926-2025": round(t("1926-07", "2025-12"), 2), "2010-2025": round(t("2010-01", "2025-12"), 2),
                          "1926-1975": round(t("1926-07", "1975-12"), 2), "1976-2025": round(t("1976-01", "2025-12"), 2)}
@@ -211,19 +213,15 @@ def company_data():
     other_security = pd.Series([bool(re.fullmatch(r"[A-Z]{4}[WURQ]", t)) or t.endswith("WS") for t in info.index], index=info.index)
     keep = (~other_security) & (info["Country"] == "US") & info["Sector"].notna() & ~info["Sector"].isin(EXCLUDED)
 
-    # a symbol that is only on the delisted list has no prices after its delisting date
-    for ticker in set(delisted.index) - set(listed.index):
-        if ticker in close.columns:
-            date = pd.to_datetime(pd.Series(delisted.loc[[ticker], "Delisted Date"])).max()
-            close.loc[pd.Period(date, "M") + 1 :, ticker] = np.nan
-            adj.loc[pd.Period(date, "M") + 1 :, ticker] = np.nan
-    # a month-end price more than four times the one before is a break in the data (old shares of a bankrupt company
-    # joined to the new ones, a reverse split adjusted wrongly): the share leaves at its last price before it
-    jump = adj / adj.shift(1) > 4
-    for ticker, month in jump.idxmax().where(jump.any()).dropna().items():
-        adj.loc[month:, ticker] = np.nan
-        close.loc[month:, ticker] = np.nan
+    # a symbol on the delisted list has no prices after its delisting date
+    for ticker in set(delisted.index) & set(close.columns):
+        date = pd.to_datetime(pd.Series(delisted.loc[[ticker], "Delisted Date"])).max()
+        close.loc[pd.Period(date, "M") + 1 :, ticker] = np.nan
+        adj.loc[pd.Period(date, "M") + 1 :, ticker] = np.nan
     adj, close = adj.mask(adj <= 0), close.mask(close <= 0)
+    # a month-end price more than four times the one before is a break in the data (old shares of a bankrupt company
+    # joined to the new ones, a reverse split adjusted wrongly): a share held then leaves at its last price before it
+    jumps = adj / adj.shift(1) > 4
 
     rows = []
     for year in YEARS:
@@ -233,16 +231,24 @@ def company_data():
                  and pd.notna(shares.loc[t].get(fiscal)) and pd.notna(ncav.loc[t].get(fiscal))]
         value = close.loc[april, names] * shares.loc[names, fiscal]
         net = ncav.loc[names, fiscal]
+        check = (shares.loc[names, fiscal] / yearly_shares.reindex(names)[fiscal]).reindex(names)
         for t in names:
-            rows.append((year, t, value[t], net[t], value[t] / net[t] if net[t] > 0 else np.nan, close.loc[april, t]))
-    table = pd.DataFrame(rows, columns=["year", "ticker", "market value", "ncav", "ratio", "price"])
+            rows.append((year, t, value[t], net[t], value[t] / net[t] if net[t] > 0 else np.nan, close.loc[april, t], check[t]))
+    table = pd.DataFrame(rows, columns=["year", "ticker", "market value", "ncav", "ratio", "price", "share check"])
     table["cik"] = info.reindex(table["ticker"])["CIK"].values
     table["cik"] = table["cik"].fillna(table["ticker"])
-    # one symbol per company: a renamed company can be in the data under its old and its new symbol
+    # one symbol per company: a renamed company can be in the data under its old and its new symbol, or twice with the same accounts
     table = table.sort_values(["year", "cik", "market value"]).drop_duplicates(["year", "cik"], keep="last")
+    table = table.drop_duplicates(["year", "market value", "ncav"], keep="last")
+    # market values below $10 million, and share counts of the quarter and the year more than twice apart, are mostly errors in the data
+    table["checked"] = (table["market value"] >= 10e6) & table["share check"].between(0.5, 2)
     table["sector"] = info.reindex(table["ticker"])["Sector"].values
-    table["net-net"] = table["ratio"] <= 2 / 3
-    table["below ncav"] = table["ratio"] < 1
+    operating = item(income, "Operating Income")
+    table["operating loss"] = [bool(operating.loc[t].get(y - 1, np.nan) < 0) if t in operating.index else False for t, y in zip(table["ticker"], table["year"])]
+    table["net-net"] = (table["ratio"] <= 2 / 3) & table["checked"]
+    table["below ncav"] = (table["ratio"] < 1) & table["checked"]
+    global JUMPS
+    JUMPS = jumps
     return table, adj
 
 
@@ -251,7 +257,11 @@ def hold(adj, names, year, lost=0.0):
     start = pd.Period(f"{year}-05", "M")
     months = pd.period_range(start, min(start + 11, LAST), freq="M")
     names = [t for t in names if pd.notna(adj.loc[start - 1, t])]
-    prices = adj.loc[start - 1 : months[-1], names]
+    prices = adj.loc[start - 1 : months[-1], names].copy()
+    breaks = JUMPS.loc[start : months[-1], names]
+    for t in names:
+        if breaks[t].any():
+            prices.loc[breaks[t].idxmax() :, t] = np.nan
     growth = prices / prices.iloc[0]
     stops = growth.apply(lambda s: s.last_valid_index())
     growth = growth.ffill()  # a share that stops trading is held as cash at its last price
@@ -274,6 +284,9 @@ def backtest(table, adj, select, lost=0.0, years=YEARS, cost=0.0):
 
 def company_charts(out: dict, facts: dict) -> None:
     table, adj = company_data()
+    facts["left out by the checks, net-nets"] = int(((table["ratio"] <= 2 / 3) & ~table["checked"]).sum())
+    facts["left out by the checks, all"] = int((~table["checked"]).sum())
+    table = table[table["checked"]].copy()
     everyone = pd.Series(True, index=table.index)
     netnet = table["net-net"]
 
@@ -290,9 +303,10 @@ def company_charts(out: dict, facts: dict) -> None:
             "The net current asset value is current assets minus all liabilities and preferred stock, from the last "
             "annual accounts. The market value is the closing price at the end of April times the diluted shares of the "
             "first quarter of the year. Financial companies, real estate and utilities are left out, and so are "
-            "warrants, units and companies based outside the United States.",
-            "Companies that were delisted before 2016 are mostly missing, and later ones only in part, so the counts "
-            "are of companies that are in the data, not of every company that was listed.",
+            "warrants, units, companies based outside the United States, companies worth less than $10 million and "
+            "companies whose quarterly and yearly share counts are more than twice apart, which are mostly errors in the data.",
+            "Companies delisted from 2016 onward are in the data, those delisted before 2016 are mostly missing, so the "
+            "early counts are of the companies that survived to 2016.",
         ],
         "tabs": [
             {**chart("bar", "Share of companies", share, cards=False), "label": "Share",
@@ -306,7 +320,8 @@ def company_charts(out: dict, facts: dict) -> None:
     facts["share below %"] = (share["Below NCAV"] * 100).round(1).to_dict()
     facts["median market value net-nets ($m)"] = (table[netnet].groupby("year")["market value"].median() / 1e6).round(1).to_dict()
     facts["median market value all ($m)"] = (table.groupby("year")["market value"].median() / 1e6).round(0).to_dict()
-    facts["price below $1, net-nets"] = int((table.loc[netnet, "price"] < 1).sum())
+    facts["operating loss share, net-nets / all"] = [round(float(table.loc[netnet, "operating loss"].mean()), 3), round(float(table["operating loss"].mean()), 3)]
+    facts["operating loss share net-nets 2022-2025"] = round(float(table.loc[netnet & (table.year >= 2022), "operating loss"].mean()), 3)
     facts["net-net holdings"] = int(netnet.sum())
 
     # 2. what they were
@@ -388,20 +403,28 @@ def company_charts(out: dict, facts: dict) -> None:
     facts["yearly"] = (yearly * 100).round(1).to_dict()
     facts["typical"] = (typical * 100).round(1).to_dict()
     facts["typical net-net lost years"] = [int((typical.iloc[:, 0] < 0).sum()), len(typical)]
+    facts["typical company lost years"] = [int((typical.iloc[:, 1] < 0).sum()), len(typical)]
     facts["share of net-nets that lost, average"] = round(float(np.mean(list(losing.values()))), 3)
     facts["count by year"] = table[netnet].groupby("year").size().to_dict()
 
     # 4. checks
     no_rally = [y for y in YEARS if y != 2020]
-    liquid = (table["price"] >= 1) & (table["market value"] >= 10e6)
+    returns_12m = []
+    for year in YEARS:
+        g, _ = hold(adj, list(table.loc[(table.year == year) & netnet, "ticker"]), year)
+        returns_12m += [(year, t, float(v)) for t, v in g.iloc[-1].items()]
+    best = sorted(returns_12m, key=lambda r: -r[2])
+    top = lambda n: table.set_index(["year", "ticker"]).index.isin([(y, t) for y, t, _ in best[:n]])
     checks = {
         "As tested": (netnet, everyone, {}),
         "Without the year from May 2020": (netnet, everyone, {"years": no_rally}),
+        "Without the 10 best purchases": (netnet & ~top(10), everyone, {}),
         "Costs of 2% per trade": (netnet, everyone, {"cost": 0.02}),
-        "Price above $1 and value above $10 million": (netnet & liquid, everyone & liquid, {}),
         "Shares that stop trading lose another 30%": (netnet, everyone, {"lost": 0.3}),
         "Shares that stop trading lose everything": (netnet, everyone, {"lost": 1.0}),
     }
+    facts["10 best purchases"] = [(y, t, round(v, 2)) for y, t, v in best[:10]]
+    facts["without 5 best"] = round(per_year(backtest(table, adj, netnet & ~top(5))), 4)
     rows = {}
     for name, (group, base, options) in checks.items():
         base_options = {k: v for k, v in options.items() if k != "cost"}
@@ -418,8 +441,8 @@ def company_charts(out: dict, facts: dict) -> None:
         "note": [
             f"Return per year of the net-nets and of all companies. {levels}.",
             "Costs are taken on every purchase and every sale of the net-nets, with all shares replaced each May, and "
-            "all companies are left without costs. The size check keeps only companies with a share price of at least "
-            "$1 and a market value of at least $10 million at the end of April, in both groups.",
+            "all companies are left without costs. The check without the 10 best purchases leaves out the ten net-nets "
+            "that gained the most in their year, out of all purchases from 2012 to 2025.",
             f"{stopped} of the {int(netnet.sum())} net-net holdings stopped trading within their year, through a takeover, "
             "a delisting or a gap in the data. The last two checks charge each of them a further loss of 30%, or of "
             "everything, from the month it stopped, and the same for all companies. The data holds few companies that "
@@ -429,7 +452,6 @@ def company_charts(out: dict, facts: dict) -> None:
     }
     facts["checks"] = (sensitivity * 100).round(1).to_dict()
     facts["stopped trading"] = [stopped, int(netnet.sum())]
-    facts["liquid per year"] = round(float(table[netnet & liquid].groupby("year").size().mean()), 0)
     facts["below ncav per year all companies"] = round(per_year(backtest(table, adj, table["below ncav"])), 4)
     dupont = table[(table.ticker == "DD") & table["net-net"]]
     facts["DowDuPont"] = dupont[["year", "market value", "ncav", "ratio"]].to_dict("records")
