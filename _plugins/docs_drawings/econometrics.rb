@@ -251,7 +251,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/ljung-box-test"] = lambda do |d|
-    d.given(d.signed(["Correlation with the return of earlier days", "Correlation with earlier days"],[0.3, 0.1, -0.05],[:o,:o,:o],:labels=>[d.s("1 day before", "1 day"),d.s("2 days before", "2 days"),d.s("3 days before", "3 days")]), [["120 days", "120 days"],:a], [["Days back: 1, 2, 3", "Days back: 1, 2, 3"],:v])
+    d.correlogram([0.3, 0.1, -0.05], 0.18, [:o, :o, :o], [["120 days", "120 days"], :a], [["Days apart: 1, 2 and 3", "Days apart: 1, 2 and 3"], :v])
   end
 
   DRAWINGS["econometrics/non-nested-test"] = lambda do |d|
@@ -267,7 +267,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/pearson-goodness-of-fit-test"] = lambda do |d|
-    d.given(d.signed(["Days in each fifth of the expected distribution", "Days in each fifth"],[20.0, 14.0, 12.0, 15.0, 19.0],[:a,:a,:a,:a,:a],:labels=>[d.s("Lowest", "Lowest"),"2","3","4",d.s("Highest", "Highest")],:levels=>[[16,:o,nil]]), [["Dashed line: 16 days expected in each fifth", "Dashed: expected 16"],:o,:dash])
+    days = [51, 60, 54, 36, 53, 48, 52, 45, 44, 66, 45, 47, 50, 49, 43, 58, 56, 52, 40, 51]
+    d.given(d.plot(["Days", "Days"], [0.4, 20.6], [0, 74], days.each_with_index.map { |n, i| [:bar, i + 1, n, 0, :a, 0.45] } + [[:level, 50, :o, nil]], :ticks => [[1, ["Lowest returns", "Lowest"]], [10.5, "Middle"], [20, ["Highest returns", "Highest"]]]), [["Days in each band, 1,000 in total", "Days in each band"], :a, :bar], [["50 days expected in each band", "50 days expected in each"], :o, :dash])
   end
 
   DRAWINGS["econometrics/quandt-andrews-test"] = lambda do |d|
@@ -315,7 +316,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/correlation"] = lambda do |d|
-    d.given(d.plot(["Return of Stock Y, for the return of Stock X (%)", "Return of Y, for X (%)"],[-5.6, 5.6],[-3.0, 3.0],[[:dots,[[1.127,0.426],[-2.865,-1.23],[-3.305,-2.654],[-1.702,-0.543],[0.186,-0.161],[-3.17,0.457],[1.365,1.565],[-0.614,0.376],[0.2,1.937],[-1.205,0.897],[-0.353,0.357],[-0.284,-1.528],[-6.634,-2.569],[1.927,0.747],[0.452,-0.661],[-0.904,0.599],[3.627,0.959],[1.005,0.485],[2.2,0.276],[-1.136,0.974],[1.72,0.022],[0.416,0.624],[-0.682,1.085],[1.217,1.182],[0.2,-0.663],[-3.754,-0.601],[0.172,-0.633],[0.492,1.038],[2.621,0.676],[2.52,0.142],[-2.469,-0.654],[1.181,0.971],[-4.238,-1.224],[-0.886,-0.789],[1.884,0.742],[0.449,0.659],[-3.17,-0.963],[2.293,1.853],[0.078,-0.704],[-0.046,0.087],[1.214,0.308],[2.206,0.529],[-0.025,0.748],[1.413,-0.578],[-1.177,-0.02],[0.216,0.327],[0.536,0.147],[0.901,-1.399],[0.79,-1.029],[-1.298,-1.088],[2.516,1.42],[1.27,0.391],[-1.881,-1.022],[-1.718,-1.499],[1.414,-0.536],[0.183,-1.375],[2.726,0.819],[3.001,0.871],[0.153,-0.504],[-2.353,-0.071]],:a]],:ticks=>[[-4,["-4", "-4"]],[0,["0", "0"]],[4,["4", "4"]]],:zero=>true, :xname=>"Return of Stock X (%)"), [["Covariance of the two returns: 1.2", "Covariance: 1.2"],:a], [["Standard deviation of X: 2", "Std. deviation of X: 2"],:o], [["Standard deviation of Y: 1", "Std. deviation of Y: 1"],:v], [["Dotted line: zero return", "Dotted: zero"],:m,:dash])
+    d.given(d.plot(["Return of Stock Y, for the return of Stock X (%)", "Return of Y, for X (%)"],[-7.2, 7.2],[-3.2, 3.2],[[:dots,[[1.127,0.426],[-2.865,-1.23],[-3.305,-2.654],[-1.702,-0.543],[0.186,-0.161],[-3.17,0.457],[1.365,1.565],[-0.614,0.376],[0.2,1.937],[-1.205,0.897],[-0.353,0.357],[-0.284,-1.528],[-6.634,-2.569],[1.927,0.747],[0.452,-0.661],[-0.904,0.599],[3.627,0.959],[1.005,0.485],[2.2,0.276],[-1.136,0.974],[1.72,0.022],[0.416,0.624],[-0.682,1.085],[1.217,1.182],[0.2,-0.663],[-3.754,-0.601],[0.172,-0.633],[0.492,1.038],[2.621,0.676],[2.52,0.142],[-2.469,-0.654],[1.181,0.971],[-4.238,-1.224],[-0.886,-0.789],[1.884,0.742],[0.449,0.659],[-3.17,-0.963],[2.293,1.853],[0.078,-0.704],[-0.046,0.087],[1.214,0.308],[2.206,0.529],[-0.025,0.748],[1.413,-0.578],[-1.177,-0.02],[0.216,0.327],[0.536,0.147],[0.901,-1.399],[0.79,-1.029],[-1.298,-1.088],[2.516,1.42],[1.27,0.391],[-1.881,-1.022],[-1.718,-1.499],[1.414,-0.536],[0.183,-1.375],[2.726,0.819],[3.001,0.871],[0.153,-0.504],[-2.353,-0.071]],:a]],:ticks=>[[-4,["-4", "-4"]],[0,["0", "0"]],[4,["4", "4"]]],:zero=>true, :xname=>"Return of Stock X (%)"), [["Covariance of the two returns: 1.2", "Covariance: 1.2"],:a], [["Standard deviation of X: 2", "Std. deviation of X: 2"],:o], [["Standard deviation of Y: 1", "Std. deviation of Y: 1"],:v], [["Dotted line: zero return", "Dotted: zero"],:m,:dash])
   end
 
   DRAWINGS["econometrics/entropy"] = lambda do |d|
@@ -447,7 +448,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/event-study"] = lambda do |d|
-    d.signed(["Return beyond that of the market around an announcement (%)", "Return beyond the market (%)"],[-0.5, 0.2, 3.0, 0.8, 0.4],[:a,:a,:a,:a,:a],:labels=>[d.s("2 days before", "-2"),d.s("1 day before", "-1"),d.s("Announcement", "Day 0"),d.s("1 day after", "+1"),d.s("2 days after", "+2")])
+    total = [[-2.6, 0], [-2, -0.5], [-1, -0.3], [0, 2.7], [1, 3.5], [2, 3.9]]
+    d.given(d.plot(["Return", "Return"], [-2.7, 2.7], [-1.4, 4.9], [[:line, [[0, -1.4], [0, 4.6]], :m, true], *[-0.5, 0.2, 3.0, 0.8, 0.4].each_with_index.map { |v, i| [:bar, i - 2, [v, 0].max, [v, 0].min, :a, 0.2] }, [:line, total, :m], [:dots, total.drop(1), :m], [:text, 2.6, 4.45, ["Added up: 3.9%", "Added up: 3.9%"], :m, :end]], :zero => true, :ticks => [[-2, ["2 days before", "-2"]], [-1, "-1"], [0, ["Announcement", "News"]], [1, "+1"], [2, ["2 days after", "+2"]]]), [["Return beyond the market, per day", "Return beyond the market, per day"], :a, :bar], [["The same, added up", "The same, added up"], :m, :line])
   end
 
   DRAWINGS["econometrics/exponential-smoothing-forecast"] = lambda do |d|
@@ -495,7 +497,8 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/model-confidence-set"] = lambda do |d|
-    d.given(d.signed(["Largest gap between the models in 1,000 random samples", "Largest gap, 1,000 samples"],[0.0, 0.0, 8.0, 9.0, 15.0, 36.0, 56.0, 63.0, 86.0, 107.0, 123.0, 104.0, 110.0, 82.0, 75.0, 45.0, 27.0, 16.0, 15.0, 6.0, 8.0, 1.0, 1.0, 1.0],[:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:n,:a,:a,:a,:a,:a,:a,:a,:a,:a],:show=>false), [["Tail: samples at least as large as the real gap, 120", "Tail: 120"],:a,:bar], [["Samples: 1,000", "Samples: 1,000"],:o])
+    counts = [3, 4, 3, 10, 6, 12, 27, 26, 26, 43, 37, 57, 61, 57, 37, 47, 34, 47, 48, 42, 41, 35, 44, 49, 25, 41, 18, 14, 9, 14, 12, 13, 11, 2, 12, 12, 2, 3, 2, 5, 2, 4, 0, 2, 0, 0, 1]
+    d.given(d.plot(["Samples", "Samples"], [-1, 47], [0, 67], counts.each_with_index.map { |n, i| [:bar, i + 0.5, n, 0, i < 27 ? :n : :a, 0.45] }.reject { |q| q[2].zero? } + [[:line, [[27, 0], [27, 38]], :t, true], [:text, 27.6, 40, ["The real gap", "The real gap"], :t, :start]], :xname => ["Largest gap between the models", "Largest gap between models"]), [["Samples with a gap at least as large: 120", "Samples with a larger gap: 120"], :a, :bar], [["Samples in total: 1,000", "Samples in total: 1,000"], :o])
   end
 
   DRAWINGS["econometrics/move-significance"] = lambda do |d|

@@ -151,47 +151,47 @@ module DocsIllustrations
 
   # parity pages: each stock brings half of the risk
   DRAWINGS["portfolio-optimization/risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly distance from the average, by stock: both bring half the risk", "Yearly distance from the average, by stock: both bring half the risk"], 0.26, :distance, 1..10, "Volatility of the mix", "8.01%")
+    d.money_and_risk(0.26, "volatility", "8.01%", "4.0%")
   end
 
   DRAWINGS["portfolio-optimization/mean-absolute-deviation-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly distance from the average, by stock: both bring half the risk", "Yearly distance from the average, by stock: both bring half the risk"], 0.26, :distance, 1..10, "Average distance", "6.35%")
+    d.money_and_risk(0.26, "average distance", "6.35%", "3.2%")
   end
 
   DRAWINGS["portfolio-optimization/semideviation-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: only the three losses count, and both bring half", "Yearly returns, by stock: only the three losses count, and both bring half"], 0.24, :returns, [2, 5, 8], "Semideviation", "4.70%")
+    d.money_and_risk(0.24, "semideviation", "4.70%", "2.35%")
   end
 
   DRAWINGS["portfolio-optimization/lower-partial-moment-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: only the three losses count, and both bring half", "Yearly returns, by stock: only the three losses count, and both bring half"], 0.24, :returns, [2, 5, 8], "Average shortfall", "2.45%")
+    d.money_and_risk(0.24, "average shortfall", "2.45%", "1.22%")
   end
 
   DRAWINGS["portfolio-optimization/gini-mean-difference-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: both bring half of the average gap between years", "Yearly returns, by stock: both bring half of the average gap between years"], 0.27, :returns, 1..10, "Average gap", "9.50%")
+    d.money_and_risk(0.27, "average gap", "9.50%", "4.75%")
   end
 
   DRAWINGS["portfolio-optimization/tail-gini-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: the worst years count, and both bring half", "Yearly returns, by stock: the worst years count, and both bring half"], 0.25, :returns, [2, 5, 8], "Tail Gini", "9.67%")
+    d.money_and_risk(0.25, "tail Gini", "9.67%", "4.83%")
   end
 
   DRAWINGS["portfolio-optimization/conditional-value-at-risk-range-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: the two best and two worst years count, both bring half", "Yearly returns, by stock: the two best and two worst years count, both bring half"], 0.26, :returns, [2, 4, 5, 9], "Range", "21.4%")
+    d.money_and_risk(0.26, "range", "21.4%", "10.7%")
   end
 
   DRAWINGS["portfolio-optimization/tail-gini-range-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: the three best and three worst years count", "Yearly returns, by stock: the three best and three worst years count"], 0.27, :returns, [2, 4, 5, 6, 8, 9], "Tail Gini range", "21.05%")
+    d.money_and_risk(0.27, "tail Gini range", "21.05%", "10.5%")
   end
 
   DRAWINGS["portfolio-optimization/ulcer-index-risk-parity"] = lambda do |d|
-    d.pf_parity(["Fall below the highest point, by stock: both bring half of the Ulcer Index", "Fall below the highest point, by stock: both bring half of the Ulcer Index"], 0.24, :fall, 1..10, "Ulcer Index", "5.13%")
+    d.money_and_risk(0.24, "Ulcer Index", "5.13%", "2.57%")
   end
 
   DRAWINGS["portfolio-optimization/conditional-value-at-risk-parity"] = lambda do |d|
-    d.pf_parity(["Yearly returns, by stock: the two worst years count, and both bring half", "Yearly returns, by stock: the two worst years count, and both bring half"], 0.23, :returns, [2, 5], "Average of the two", "9.98%")
+    d.money_and_risk(0.23, "average of the two worst years", "9.98%", "4.99%")
   end
 
   DRAWINGS["portfolio-optimization/conditional-drawdown-at-risk-parity"] = lambda do |d|
-    d.pf_parity(["Fall below the highest point, by stock: the two deepest falls count, both bring half", "Fall below the highest point, by stock: the two deepest falls count, both bring half"], 0.23, :fall, [2, 5], "Average of the two falls", "9.98%")
+    d.money_and_risk(0.23, "average of the two deepest falls", "9.98%", "4.99%")
   end
 
   # ten yearly returns of the mix, with the years of each measure in colour
@@ -251,24 +251,19 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/mean-ulcer-index-optimization"] = lambda do |d|
-    d.pf_ten(["Distance below the highest point each year (points), for the Ulcer Index", "Distance below the highest point each year (points), for the Ulcer Index"], :a, fell: true,
-             items: [[["Years below the highest point", "Below the high"], :a, :bar], ["Years: 10", :g]])
+    d.underwater(:a, { 2 => :a, 5 => :a, 8 => :a }, [["Distance below the highest point, in points", "Points below the highest point"], :a, :bar], [["Years: 10", "Years: 10"], :g])
   end
 
   DRAWINGS["portfolio-optimization/mean-conditional-drawdown-at-risk-optimization"] = lambda do |d|
-    d.pf_ten(["Distance below the highest point each year (points): the tail starts at 14", "Distance below the highest point each year (points): the tail starts at 14"], { 5 => :a, 2 => :o }, fell: true, levels: [[14, :o, nil]],
-             items: [[["Edge of the tail, dashed: 14 points", "Edge: 14 points"], :o], [["Worst year: 3 points beyond the edge", "Beyond the edge: 3"], :a, :bar],
-                     [["Tail: the worst 20% of the years", "Tail: worst 20%"], :v], [["Other years", "Other years"], :n, :bar], ["Years: 10", :g]])
+    d.underwater(:n, { 2 => :o, 5 => :a }, [["Edge of the tail: 14 points", "Edge of the tail: 14 points"], :o, :dash], [["Worst year: 3 points beyond the edge", "Worst year: 3 beyond the edge"], :a, :dot], [["Tail: the worst 20% of the years", "Tail: the worst 20%"], :v], [["Years: 10", "Years: 10"], :g], level: 14)
   end
 
   DRAWINGS["portfolio-optimization/mean-maximum-drawdown-optimization"] = lambda do |d|
-    d.pf_ten(["Distance below the highest point each year (points): the largest is 17", "Distance below the highest point each year (points): the largest is 17"], { 5 => :a }, fell: true,
-             items: [[["Largest fall: 17 points, in year 5", "Largest: 17 points"], :a, :bar], [["Other years", "Other years"], :n, :bar]])
+    d.underwater(:n, { 5 => :a }, [["Largest fall: 17 points, in year 5", "Largest fall: 17 points"], :a, :dot], [["Distance below the highest point", "Points below the highest point"], :m, :bar])
   end
 
   DRAWINGS["portfolio-optimization/mean-average-drawdown-optimization"] = lambda do |d|
-    d.pf_ten(["Distance below the highest point each year (points), and their average", "Distance below the highest point each year (points), and their average"], :a, fell: true, levels: [[5.48, :m, nil]],
-             items: [[["Sum of the ten distances: 54.8 points", "Sum: 54.8"], :a, :bar], [["Dashed: their average, 5.5 points", "Dashed: average 5.5"], :m], ["Years: 10", :g]])
+    d.underwater(:a, { 2 => :a, 5 => :a, 8 => :a }, [["Distance below the highest point, 54.8 points in all", "Points below the high, 54.8 in all"], :a, :bar], [["Average distance: 5.5 points", "Average distance: 5.5"], :m, :dash], [["Years: 10", "Years: 10"], :g], average: 5.48)
   end
 
   # shrinkage pages: the averages or covariances before and after

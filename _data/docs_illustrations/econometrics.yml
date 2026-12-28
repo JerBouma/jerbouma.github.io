@@ -1006,9 +1006,6 @@ ljung-box-test:
     can be chance. The test adds up the squares of all three, and lets those further back count a little
     more. At 12.6, above the limit of 7.81, there is a pattern:
   draw: true
-  alt: >-
-    Three columns with the correlation of a return with that of one, two and three days before: 0.30,
-    0.10 and -0.05.
   formula: 1
   chart: >-
     Over 2021 to 2025 the Ljung-Box statistics of Walmart, Costco and Target are all about 12, below the
@@ -1020,14 +1017,15 @@ ljung-box-test:
     "n": a
     "\\rho_{k}": o
     k: v
+  title: "Correlation of daily returns with those 1 to 3 days before: 0.30 after a day is more than chance"
+  alt: "Three bars with the correlation of returns one, two and three days apart: 0.30, 0.10 and -0.05. Only the first reaches outside the band of chance."
+
 box-pierce-test:
   lead: >-
     Take 120 daily returns, with correlations of 0.30, 0.10 and -0.05 with the returns of one, two and three days
     before. The test squares them, so that signs do not cancel out, and adds them up, each with the same weight.
     Almost all comes from the day before. At 12.3, above the limit of 7.81, there is a pattern:
   draw: true
-  alt: >-
-    Three columns with the correlation of a return with that of one, two and three days before: 0.30, 0.10 and -0.05.
   formula: 1
   chart: >-
     Over 2021 to 2025 the Box-Pierce statistics for Walmart, Costco and Target are about 12, below the 18.3 critical
@@ -1036,6 +1034,9 @@ box-pierce-test:
   color:
     "n": a
     "\\rho_{k}": o
+  title: "Correlation of daily returns with those 1 to 3 days before: 0.30 after a day is more than chance"
+  alt: "Three bars with the correlation of returns one, two and three days apart: 0.30, 0.10 and -0.05. Only the first reaches outside the band of chance."
+
 cusum-test:
   lead: >-
     Take a model over 60 days whose link changes halfway. At first its errors are mostly negative and
@@ -1221,23 +1222,19 @@ sign-bias-test:
     S_{\text{pos},t-1}: m
   title: After a fall, the next squared error is larger than after a rise
 pearson-goodness-of-fit-test:
-  lead: >-
-    Take 80 daily returns and a model that says how likely each return is. Cut into five equally likely bands, each
-    should hold 16 days, the dashed level. The test squares the differences. At 2.9, below the limit of 9.49, the
-    model fits well enough:
   draw: true
-  alt: Five columns with the number of days in each band, 20, 14, 12, 15 and 19, around a level of 16.
   formula: 1
   chart: >-
     Over 2016 to 2025 the Pearson statistic is 82.15 for the S&P 500 and 44.30 for gold, both above the 30.14 critical
     value at 5%, so neither fits the assumed distribution:
-  numbers: >-
-    \frac{([a:20] - [o:16])^{2} + ([a:14] - [o:16])^{2} + ([a:12] - [o:16])^{2} + ([a:15] - [o:16])^{2} + ([a:19]
-    - [o:16])^{2}}{[o:16]} = 2.88
   color:
     n_{i}: a
     "\\frac{n}{g}": o
-  title: Days in each fifth of the model's distribution are near the 16 expected
+  title: "Days in twenty equally likely bands of the model's distribution, against the 50 expected"
+  lead: "Take 1,000 daily returns and a model that says how likely each return is. Cut into twenty equally likely bands, each should hold 50 days, the dashed level. The test squares the differences. At 18.7, below the limit of 30.1, the model fits well enough:"
+  alt: "Twenty columns with the number of days in each band, from 36 to 66, around a level of 50."
+  numbers: "\\frac{([a:51] - [o:50])^{2} + ([a:60] - [o:50])^{2} + \\cdots + ([a:51] - [o:50])^{2}}{[o:50]} = 18.72"
+
 nyblom-test:
   lead: >-
     Take a regression over ten days. Each day pulls its coefficient a little up or down. When the coefficient is
@@ -2401,7 +2398,6 @@ model-confidence-set:
     the data 1,000 times, so that no model is better by design. In 120 of those samples the gap is as large as in
     the real data. That is too often to drop the model:
   draw: true
-  alt: Columns with how often each value occurs in 1,000 random samples. Those above the measured value are blue.
   formula: 6
   chart: >-
     Over 2019 to 2025 for QQQ the GJR and GARCH models have confidence set p-values from 0.09 for the weakest to
@@ -2411,6 +2407,8 @@ model-confidence-set:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
   title: The real gap between the models appears in 120 of 1,000 shuffles
+  alt: "A histogram of the largest gap in 1,000 random samples, with the 120 samples above the real gap in blue."
+
 data-snooping-test:
   lead: >-
     Take a hundred trading rules, of which the best looks very good. With so many tries one of them always does.
@@ -2460,11 +2458,13 @@ event-study:
     the stock would have done with the market anyway. What is left is due to the news. Most of it comes
     on the day itself, and added up over the five days it is:
   draw: true
-  alt: Abnormal returns from two days before to two days after an announcement, with 3% on the day itself.
   formula: 2
   numbers: "[a:-0.5] + [a:0.2] + [a:3.0] + [a:0.8] + [a:0.4] = 3.9"
   color:
     "\\text{AR}_{t}": a
+  title: "Return beyond the market around an announcement, added up over five days: 3.9%"
+  alt: "Bars for the abnormal return of each day from two days before to two days after an announcement, and a line that adds them up to 3.9%."
+
 markov-regime-switching:
   lead: >-
     Take daily returns that switch between a calm and a volatile regime. Nobody sees the regime itself, and the
