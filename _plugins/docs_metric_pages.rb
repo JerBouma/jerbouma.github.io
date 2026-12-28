@@ -1175,7 +1175,7 @@ module DocsMetricPages
   # Gives the terms of a formula their colour. A term is the text of a \text{}, a letter,
   # or a piece of TeX ("\\text{EPS}_{2}", "\\beta", "R_{a}")
   def paint_terms(tex, colors)
-    pieces = colors.keys.select { |k| k.match?(/[\\_(^]/) }.sort_by { |k| -k.size }
+    pieces = colors.keys.select { |k| k.match?(/[\\_(^]| - /) }.sort_by { |k| -k.size }
     tex.gsub(/#{Regexp.union(pieces)}|\\text\{[^}]*\}|\\[a-zA-Z]+|(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])/) do |found|
       c = colors[found] || colors[found[/\A\\text\{(.*)\}\z/, 1]]
       c ? "\\class{il-#{c}}{#{found}}" : found
