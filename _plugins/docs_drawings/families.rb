@@ -365,5 +365,33 @@ module DocsIllustrations
             [:text, 0.2, 0.42, ["Correlation of 0.3: #{num(second)}", "0.3: #{num(second)}"], :m, :end]],
            ticks: [[-0.97, "-0.97"], [0, "0"], [0.3, "0.3"], [1, "1"]])
     end
+    # the share of random samples that do better than each value, with the best rule marked where that share is read off
+    ABOVE = [0.995, 0.991, 0.989, 0.987, 0.984, 0.979, 0.971, 0.963, 0.953, 0.945, 0.933, 0.928, 0.909, 0.896, 0.882, 0.869, 0.843, 0.831, 0.804, 0.787,
+                 0.763, 0.735, 0.704, 0.685, 0.651, 0.628, 0.603, 0.575, 0.549, 0.525, 0.494, 0.465, 0.432, 0.407, 0.38, 0.346, 0.314, 0.291, 0.268, 0.243,
+                 0.219, 0.199, 0.177, 0.163, 0.148, 0.132, 0.119, 0.106, 0.092, 0.089, 0.081, 0.075, 0.061, 0.049, 0.044, 0.038, 0.026, 0.023, 0.018, 0.017,
+                 0.016, 0.014, 0.013, 0.009, 0.009, 0.009, 0.006, 0.005, 0.005, 0.003, 0.002, 0.002, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                 0].freeze
+
+    def beaten_by_luck(at, samples)
+      share = samples / 1000.0
+      given(plot(["Share of 1,000 random samples above each value", "Share of samples above"], [-0.5, 3.55], [0, 1.12],
+                 [[:line, ABOVE.each_with_index.map { |y, i| [(-0.5 + i * 0.05).round(2), y] }, :m], [:line, [[at, share], [at, 0.42]], :a, true], [:dot, at, share, :a],
+                  [:text, at, 0.5, ["Best rule: #{samples / 10}% lies above", "Best rule: #{samples / 10}%"], :a, :mid]],
+                 ticks: [[0, "0"], [1, "1"], [2, "2"], [3, "3"]]),
+            [["Samples above the best rule: #{samples}", "Samples above: #{samples}"], :a], [["Samples: 1,000", "Samples: 1,000"], :o])
+    end
+
+    # three years of a monthly series, with one month split into its trend, its season and the rest
+    MONTHS = [96.769, 94.707, 93.574, 91.229, 91.997, 92.2, 94.218, 96.594, 98.277, 100.371, 100.173, 101.238, 99.928, 96.964, 96.971, 95.016, 94.196,
+                 95.243, 96.821, 99.551, 101.457, 103.428, 103, 103.298, 102.818, 98.97, 98.653, 98.085, 98.382, 98.531, 100.304, 102.466, 104.439, 106.423,
+                 106.447,
+                 106.285].freeze
+
+    def trend_and_season(dot, *notes)
+      given(plot(["A monthly series over three years, and its trend", "A series and its trend"], [0, 35], [89.73, 109.45],
+                 [[:line, MONTHS.each_with_index.map { |y, i| [i, y] }, :n], [:line, [[0, 94.5], [35, 103.25]], :a], [:gap, 22, 100, 104, :o, nil], [:dot, 22, 103, dot]],
+                 ticks: [[0, "Year 1"], [12, "Year 2"], [24, "Year 3"]]),
+            [["Trend in that month: 100", "Trend: 100"], :a], [["Season: 4", "Season: 4"], :o], *notes)
+    end
   end
 end

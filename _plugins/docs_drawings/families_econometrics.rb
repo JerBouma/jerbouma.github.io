@@ -55,4 +55,12 @@ module DocsIllustrations
   DRAWINGS["econometrics/share-entropy"] = lambda do |d|
     d.given(d.signed(["Share of each stock in the trading volume (%)", "Share of the volume (%)"], [50, 30, 20], :a, :labels => ["Stock A", "Stock B", "Stock C"]), [["3 stocks", "3 stocks"], :o])
   end
+
+  DRAWINGS["econometrics/data-snooping-test"] = ->(d) { d.beaten_by_luck(2.289, 30) }
+
+  DRAWINGS["econometrics/reality-check"] = ->(d) { d.beaten_by_luck(1.66, 160) }
+
+  DRAWINGS["econometrics/seasonal-decomposition"] = ->(d) { d.trend_and_season(:v, [["Rest: -1", "Rest: -1"], :v]) }
+
+  DRAWINGS["econometrics/classical-decomposition"] = ->(d) { d.trend_and_season(:g, [["That month itself: 103", "The month: 103"], :g]) }
 end

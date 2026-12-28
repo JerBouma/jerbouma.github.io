@@ -1120,7 +1120,7 @@ original-keltner-channels:
     A close above the upper line is a breakout the rule would buy, and a close below the lower line one it would
     sell.
   lead: >-
-    Take a stock with the 10-day average of its typical price. In this first version from 1960 the channel is as
+    Take a stock with the 10-day average of its typical price. In the original version from 1960 the channel is as
     wide as the average range of the last ten days, on both sides. A jump between two days does not make it wider.
     The upper line today:
   draw: true
