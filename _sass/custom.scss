@@ -7980,7 +7980,7 @@ body.article-document {
 // each with its kind in a narrow column on the left
 .page__content ul.docs-refs {
   list-style: none;
-  padding: 0;
+  padding: 0 !important;
   margin-left: 0 !important;
 
   li {
@@ -7999,6 +7999,11 @@ body.article-document {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   opacity: 0.65;
+}
+// on a phone the kind sits above the reference, which then has the full width
+@media (max-width: 600px) {
+  .page__content ul.docs-refs li { padding-left: 0; }
+  .docs-refs__kind { position: static; display: block; margin-bottom: 2px; }
 }
 // The example of a method page: one card under the description with a tab bar
 // (Python, then the same question for ChatGPT or Claude) in the style of the MCP

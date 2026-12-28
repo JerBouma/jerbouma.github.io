@@ -47,8 +47,8 @@
     toggle.type = 'button';
     toggle.className = 'ft-chart-actions__toggle';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Python, MCP, notes and data');
-    toggle.title = 'Python, MCP, notes and data';
+    toggle.setAttribute('aria-label', 'Python, MCP, notes and more');
+    toggle.title = 'Python, MCP, notes and more';
     // drawn inline, so it shows even before (or without) the icon font
     toggle.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' +
       '<path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>';
@@ -93,6 +93,13 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && box.classList.contains('is-open')) show(null);
     });
+    // a link to #parameters or #notes opens that panel
+    function linked() {
+      var panel = location.hash.length > 1 && box.querySelector('.ft-chart-panel[id="' + location.hash.slice(1).replace(/[^\w-]/g, '') + '"]');
+      if (panel) show(box.querySelector('.ft-chart-action[data-panel="' + panel.getAttribute('data-panel') + '"]'));
+    }
+    window.addEventListener('hashchange', linked);
+    linked();
     // the MCP card's Copy button copies the question
     var copy = box.querySelector('.ft-chart-panel__copy');
     if (copy) copy.addEventListener('click', function () {
@@ -1671,7 +1678,8 @@
   function addDataButton(box, spec) {
     var holder = box.closest('.ft-chart-box');
     var actions = holder && holder.querySelector('.ft-chart-actions');
-    if (!actions || actions.querySelector('[data-download]')) return;
+    // a docs page keeps its row for the code, its parameters and the notes on it
+    if (!actions || holder.classList.contains('docs-ill-chart') || actions.querySelector('[data-download]')) return;
     var rows;
     try { rows = csvRows(spec); } catch (e) { rows = null; }
     if (!rows) return;
