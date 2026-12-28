@@ -553,8 +553,8 @@ taylor-rule:
   chart: 'The policy rate was 0.1% in 2021, while the Taylor rule called for 7.7%:'
 balanced-approach-rule:
   lead: >-
-    Take the same economy, with a neutral rate of 2%, inflation of 4% against a target of 2%, and output 1% above
-    potential. This rule weighs the output gap fully instead of by half, and calls for 8%:
+    Take an economy, with a neutral rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential.
+    This rule weighs the output gap fully instead of by half, and calls for 8%:
   draw: true
   alt: >-
     Steps of 2 for the neutral rate, 4 for inflation, 1 for inflation above target and 1 for the output gap, together

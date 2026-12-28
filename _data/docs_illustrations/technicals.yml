@@ -841,9 +841,9 @@ rate-of-change-roc:
   formula: -1
 momentum:
   lead: >-
-    Take the same stock, at 50 today and at 53 ten days ago. Momentum is the plain difference, in the currency of
-    the price. That makes it easy to read for one stock, but a stock of 500 makes larger moves than one of 5, so
-    it can't be compared between them:
+    Take a stock that stands at 50 today and stood at 53 ten days ago. Momentum is the plain difference, in the
+    currency of the price. That makes it easy to read for one stock, but a stock of 500 makes larger moves than
+    one of 5, so it can't be compared between them:
   draw: true
   alt: A price that was 53 ten days ago and is 50 today, 3 lower.
   numbers: "[a:50] - [o:53] = -3"
@@ -946,9 +946,9 @@ relative-strength:
     lowest, with 80 as the cut-off for leaders:
 midpoint-price:
   lead: >-
-    Take the same 20 days with their daily ranges. This version takes the highest high and the lowest low instead
-    of the closes, so it also counts prices that did not last until the end of the day. It moves in steps, when
-    a new high or low appears or an old one drops out:
+    Take 20 days of a stock with their daily ranges. The midpoint price takes the highest high and the lowest low
+    instead of the closes, so it also counts prices that did not last until the end of the day. It moves in steps,
+    when a new high or low appears or an old one drops out:
   draw: true
   alt: Daily ranges over 20 days, with lines at the highest high, the lowest low and halfway.
   color:
@@ -1070,9 +1070,9 @@ average-true-range-atr:
     "n": o
 normalized-average-true-range:
   lead: >-
-    Take the same stock, whose average true range is 3.94 today, with a price of $98.50. In dollars a stock of $400
-    that moves $4 a day looks just as wild, but as a share of the price it moves four times less. Dividing by the
-    price makes the two comparable:
+    Take a stock whose average true range is 3.94 today, with a price of $98.50. In dollars a stock of $400 that
+    moves $4 a day looks just as wild, but as a share of the price it moves four times less. Dividing by the price
+    makes the two comparable:
   draw: true
   alt: The true range of each day as bars, with the average as a line that ends at 3.94.
   color:
@@ -1120,11 +1120,11 @@ original-keltner-channels:
     A close above the upper line is a breakout the rule would buy, and a close below the lower line one it would
     sell.
   lead: >-
-    Take the same stock with the 10-day average of its typical price. In this first version from 1960 the channel
-    is as wide as the average range of the last ten days, on both sides. A jump between two days does not make it
-    wider. The upper line today:
+    Take a stock with the 10-day average of its typical price. In this first version from 1960 the channel is as
+    wide as the average range of the last ten days, on both sides. A jump between two days does not make it wider.
+    The upper line today:
   draw: true
-  alt: The same price within a channel around a shorter average.
+  alt: A price within a channel around a shorter average.
   formula: 1
   chart: >-
     The upper line of the original Keltner Channels for the DAX ranged from 12,862.3 in October 2022 to 24,731.2
@@ -1136,9 +1136,9 @@ original-keltner-channels:
     k: v
 aberration-bands:
   lead: >-
-    Take the same stock, with its typical price averaged over only five days, so the middle band stays close to
-    the price. The bands lie one average true range away. A close outside them is an unusual move, since the bands
-    follow so quickly. The upper band today:
+    Take a stock with its typical price averaged over only five days, so the middle band stays close to the price.
+    The bands lie one average true range away. A close outside them is an unusual move, since the bands follow so
+    quickly. The upper band today:
   draw: true
   alt: A price that rarely leaves the bands around its fast average.
   formula: 1
@@ -1165,11 +1165,11 @@ bollinger-bands:
     k: v
 price-bands:
   lead: >-
-    Take the same stock with the same 20-day average. The width of the bands is not taken from the price itself,
-    but from how far a fast average of five days usually lies from the slow one. Single wild days hardly count,
-    so the bands are a little narrower and smoother:
+    Take a stock with its 20-day average. The width of the bands is not taken from the price itself, but from how
+    far a fast average of five days usually lies from the slow one. Single wild days hardly count, so the bands
+    are a little narrower and smoother:
   draw: true
-  alt: The same price and average, with bands based on how far a fast average strays from the slow one.
+  alt: A price and its average, with bands based on how far a fast average strays from the slow one.
   formula: 3
   chart: >-
     The upper band of the Price Bands for USD/JPY reached 164.09 in July 2024, while its lower band bottomed at
@@ -1181,11 +1181,11 @@ price-bands:
     Width: o
 moving-average-envelope:
   lead: >-
-    Take the same stock with the same 20-day average. The envelope lies a fixed 2.5% above and below it. Unlike
-    Bollinger Bands its width does not change with the market, so in wild weeks the price leaves it often and in
-    calm weeks hardly ever:
+    Take a stock with its 20-day average. The envelope lies a fixed 2.5% above and below it. Unlike Bollinger Bands
+    its width does not change with the market, so in wild weeks the price leaves it often and in calm weeks hardly
+    ever:
   draw: true
-  alt: The same price and average, with two lines at a fixed 2.5% above and below it.
+  alt: A price and its average, with two lines at a fixed 2.5% above and below it.
   color:
     Middle Band: a
     p: o
@@ -1625,11 +1625,11 @@ swiss-army-knife-filter:
   formula: 3
 high-pass-filter:
   lead: >-
-    Take the same price, which rises in waves. This filter keeps what changes from day to day and slowly forgets
-    the rest, so everything that takes longer than 40 days drops out. What is left swings around zero and can be
-    compared over the years:
+    Take a price that rises in waves. This filter keeps what changes from day to day and slowly forgets the rest,
+    so everything that takes longer than 40 days drops out. What is left swings around zero and can be compared
+    over the years:
   draw: true
-  alt: The same rising price, with below it what is left without the trend.
+  alt: A rising price, with below it what is left without the trend.
   formula: 1
   chart: 'The High-Pass Filter of Apple swung from 14.95 in June 2024 to -22.34 in April 2025:'
   numbers: "\\left(1 - \\frac{[g:0.15]}{2}\\right) \\cdot ([o:105.3] - [v:104.8]) + (1 - [g:0.15]) \\cdot [a:0.99]
@@ -1645,11 +1645,11 @@ two-pole-high-pass-filter:
     Its steeper cut keeps fewer of the longer cycles than the one-pole High-Pass Filter, so the two differ at the
     same cutoff period.
   lead: >-
-    Take the same price and the same limit of 40 days. No filter can cut exactly there, and with one pole a part
-    of the trend still gets through. With two poles much less does, so the swings lie more evenly around zero. The
-    price for that are three prices and two outputs from the past:
+    Take a price that rises in waves, and a limit of 40 days. No filter can cut exactly there, and with one pole
+    a part of the trend still gets through. With two poles much less does, so the swings lie more evenly around
+    zero. The price for that are three prices and two outputs from the past:
   draw: true
-  alt: The same rising price, with below it what is left, more evenly around zero.
+  alt: A rising price, with below it what is left, more evenly around zero.
   formula: 2
   chart: 'The Two-Pole High-Pass Filter of Apple peaked at 12.96 in April 2025 and bottomed at -12.13 in the same
     month:'
@@ -1665,11 +1665,11 @@ two-pole-high-pass-filter:
     "\\text{Two Pole High Pass}_{t-2}": e
 butterworth-filter:
   lead: >-
-    Take the same price. This filter does the opposite: it lets the slow waves through and stops those shorter than
-    about 12 days. The line therefore follows the trend and the waves of 20 days without the daily noise. It weighs
-    three prices and its own last two values:
+    Take a price that rises in waves. The filter lets the slow waves through and stops those shorter than about
+    12 days. The line therefore follows the trend and the waves of 20 days without the daily noise. It weighs three
+    prices and its own last two values:
   draw: true
-  alt: The same rising price, with a smooth line that follows its waves.
+  alt: A rising price, with a smooth line that follows its waves.
   formula: 2
   chart: 'The Butterworth Filter of Apple rose from 117.75 in March 2021 to 279.63 in December 2025:'
   numbers: >-
@@ -1684,11 +1684,11 @@ butterworth-filter:
     "\\text{Butterworth}_{t-2}": e
 gaussian-filter:
   lead: >-
-    Take the same price and the same limit of 12 days. The filter is an exponential average of an exponential average,
-    written in one step. It uses only the price of today, so it responds a little sooner than the Butterworth filter
-    and does not overshoot, but it lets a bit more noise through:
+    Take a price that rises in waves, and a limit of 12 days. The filter is an exponential average of an exponential
+    average, written in one step. It uses only the price of today, so it responds a little sooner than the Butterworth
+    filter and does not overshoot, but it lets a bit more noise through:
   draw: true
-  alt: The same rising price, with a smooth line that follows its waves a little sooner.
+  alt: A rising price, with a smooth line that follows its waves a little sooner.
   formula: 2
   chart: 'The Gaussian Filter of Apple bottomed at 117.66 in March 2021 and reached 279.78 in December 2025:'
   numbers: >-
@@ -1700,11 +1700,11 @@ gaussian-filter:
     Price: o
 decycler:
   lead: >-
-    Take the same price and filter out everything faster than about 60 days, which here includes the waves. Subtracting
-    them from the price leaves the trend. That hardly lags, since only the fast part is taken off and nothing is
-    averaged over the past:
+    Take a price that rises in waves, and filter out everything faster than about 60 days, which here includes the
+    waves. Subtracting them from the price leaves the trend. That hardly lags, since only the fast part is taken
+    off and nothing is averaged over the past:
   draw: true
-  alt: The same rising price, with a line that follows only its trend.
+  alt: A rising price, with a line that follows only its trend.
   formula: 2
   chart: 'The Decycler of Apple bottomed at 118.83 in March 2021 and climbed to 275.64 in December 2025:'
   numbers: "[a:105.3] - [o:1.38] = 103.92"
@@ -1713,11 +1713,11 @@ decycler:
     High Pass: o
 roofing-filter:
   lead: >-
-    Take the same price. First a high pass filter removes everything slower than 48 days, and then a smoother removes
-    what is faster than 10. The waves in between are left, without the trend and without the noise, so an oscillator
-    fed with the result reacts to the swings only. The second step for today:
+    Take a price that rises in waves. First a high pass filter removes everything slower than 48 days, and then
+    a smoother removes what is faster than 10. The waves in between are left, without the trend and without the
+    noise, so an oscillator fed with the result reacts to the swings only. The second step for today:
   draw: true
-  alt: The same rising price, with below it smooth waves around zero.
+  alt: A rising price, with below it smooth waves around zero.
   formula: 4
   chart: >-
     The Roofing Filter of Apple swung from -19.27 in April 2025 to 11.95 later that month, and ended 2025 at -1.98:
@@ -2784,9 +2784,8 @@ pivot-points:
     C: v
 fibonacci-pivot-points:
   lead: >-
-    Take the same day, which moved between 100 and 110 and has its pivot at 106. The levels lie at fixed parts of
-    that range above and below it, 0.382, 0.618 and 1, the ratios that follow from the Fibonacci numbers. For the
-    first resistance:
+    Take a day that moved between 100 and 110 and has its pivot at 106. The levels lie at fixed parts of that range
+    above and below it, 0.382, 0.618 and 1, the ratios that follow from the Fibonacci numbers. For the first resistance:
   draw: true
   alt: The range of yesterday, with the pivot at 106 and three resistances and three supports around it for today.
   chart: 'The outer resistance of EUR/USD peaked at 1.2365 in January 2021 and bottomed at 0.9674 in September 2022:'
@@ -2799,9 +2798,9 @@ fibonacci-pivot-points:
     L: g
 camarilla-pivot-points:
   lead: >-
-    Take the same day, which closed at 108 and moved between 100 and 110. The levels lie around the close instead
-    of the pivot, much closer together than ordinary ones. At the third, traders expect the price to turn back,
-    and past the fourth to run on. For the third resistance:
+    Take a day that closed at 108 and moved between 100 and 110. The levels lie around the close instead of the
+    pivot, much closer together than ordinary ones. At the third, traders expect the price to turn back, and past
+    the fourth to run on. For the third resistance:
   draw: true
   alt: The range of yesterday, with four levels on each side of the close of 108 for today.
   chart: 'The outer resistance of EUR/USD peaked at 1.2339 in January 2021 and bottomed at 0.9611 in September 2022:'
@@ -2814,9 +2813,9 @@ camarilla-pivot-points:
     "\\text{Divisor}_{n}": g
 woodie-pivot-points:
   lead: >-
-    Take the same day, with a high of 110, a low of 100 and a close of 108. Woodie counts the close twice, since
-    it is the price at which most people settle their day. So the pivot lies closer to the close than the ordinary
-    one of 106, and the levels around it move along:
+    Take a day, with a high of 110, a low of 100 and a close of 108. Woodie counts the close twice, since it is
+    the price at which most people settle their day. So the pivot lies closer to the close than the ordinary one
+    of 106, and the levels around it move along:
   draw: true
   alt: The range of yesterday, with a support at 103, the pivot at 106.5 and a resistance at 113 for today.
   chart: 'The outer resistance of EUR/USD peaked at 1.24 in January 2021 and bottomed at 0.9708 in September 2022:'
@@ -2828,9 +2827,9 @@ woodie-pivot-points:
     C: v
 demark-pivot-points:
   lead: >-
-    Take the same day, which opened at 104 and closed at 108. After a rise the high counts twice, after a fall the
-    low, and when the day ends where it began the close. A quarter of the sum is the pivot, 107, and half of it
-    less the low the resistance:
+    Take a day that opened at 104 and closed at 108. After a rise the high counts twice, after a fall the low, and
+    when the day ends where it began the close. A quarter of the sum is the pivot, 107, and half of it less the
+    low the resistance:
   draw: true
   alt: The range of yesterday, with a support at 104, the pivot at 107 and a resistance at 114 for today.
   chart: 'The Pivot Point line of EUR/USD peaked at 1.2322 in January 2021 and bottomed at 0.96 in September 2022:'
@@ -3044,9 +3043,9 @@ price-transform:
   formula: 0
 average-price:
   lead: >-
-    Take the same day, with the four prices that are recorded for it: the open at 102, the high at 110, the low
-    at 100 and the close at 108. The average gives all four the same weight, so one last trade at an odd price moves
-    it by only a quarter:
+    Take a day, with the four prices that are recorded for it: the open at 102, the high at 110, the low at 100
+    and the close at 108. The average gives all four the same weight, so one last trade at an odd price moves it
+    by only a quarter:
   draw: true
   alt: One day that opens at 102, moves between 100 and 110 and closes at 108, with a line at the average of 105.
   numbers: "\\frac{[g:102] + [a:110] + [o:100] + [v:108]}{4} = 105"
@@ -3063,9 +3062,9 @@ average-price:
   formula: 0
 median-price:
   lead: >-
-    Take the same day, which moved between 100 and 110. The median price is the middle of that range, whatever the
-    open and the close are. A day that ends with a sudden jump counts the same as one that ends quietly, as long
-    as the high and the low are the same:
+    Take a day that moved between 100 and 110. The median price is the middle of that range, whatever the open and
+    the close are. A day that ends with a sudden jump counts the same as one that ends quietly, as long as the high
+    and the low are the same:
   draw: true
   alt: One day from 100 to 110, with a line at the median price of 105.
   numbers: "\\frac{[a:110] + [o:100]}{2} = 105"
@@ -3080,9 +3079,9 @@ median-price:
   formula: 0
 weighted-close-price:
   lead: >-
-    Take the same day, between 100 and 110 with a close at 108. The high and the low each count for a quarter and
-    the close for half, since it is the price that people use to value what they own. The result lies closer to
-    the close than the typical price of 106:
+    Take a day, between 100 and 110 with a close at 108. The high and the low each count for a quarter and the close
+    for half, since it is the price that people use to value what they own. The result lies closer to the close
+    than the typical price of 106:
   draw: true
   alt: One day from 100 to 110 that closes at 108, with a line at the weighted close of 106.5.
   numbers: "\\frac{[a:110] + [o:100] + 2 \\cdot [v:108]}{4} = 106.5"

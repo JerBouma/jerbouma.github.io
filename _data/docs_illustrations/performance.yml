@@ -45,9 +45,9 @@ blume-adjusted-beta:
     "\\text{Beta}_{\\text{OLS}}": o
 vasicek-beta:
   lead: >-
-    Take the same stock, whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0. How
-    far it is pulled now depends on how noisy the estimate is. With a variance of 0.75, against 0.25 between stocks,
-    the average gets most of the weight:
+    Take a stock whose Ordinary Least Squares Beta is 1.5, in a market where the average Beta is 1.0. How far it
+    is pulled towards that average depends on how noisy the estimate is. With a variance of 0.75, against 0.25 between
+    stocks, the average gets most of the weight:
   draw: true
   alt: A scale of Betas on which 1.5 moves to 1.125, three quarters of the way towards 1.
   numbers: "\\frac{[v:0.25] \\cdot [o:1.5] + [g:0.75] \\cdot [a:1.0]}{[v:0.25] + [g:0.75]} = 1.125"
@@ -71,9 +71,9 @@ dimson-beta:
   formula: 0
 scholes-williams-beta:
   lead: >-
-    Take the same share, whose slopes on the market are 0.3 on the day before, 0.6 on the same day and 0.3 on the
-    day after. The market's own returns are linked too, with an autocorrelation of 0.1, so a part would be counted
-    twice. Dividing takes it off again:
+    Take a share that trades little, whose slopes on the market are 0.3 on the day before, 0.6 on the same day and
+    0.3 on the day after. The market's own returns are linked too, with an autocorrelation of 0.1, so a part would
+    be counted twice. Dividing takes it off again:
   draw: true
   alt: Steps of 0.3, 0.6 and 0.3, less 0.2 for the autocorrelation of the market, to a Beta of 1.
   numbers: "\\frac{[a:0.3] + [o:0.6] + [v:0.3]}{1 + 2 \\cdot [g:0.1]} = 1"
@@ -85,10 +85,11 @@ scholes-williams-beta:
     "\\rho_{m}": g
 upside-beta:
   lead: >-
-    Take the same ten days, and keep only the six on which the market rose, on the right. Investors like a Beta
-    above 1 on these days, and dislike it on the others. An ordinary Beta mixes the two. On rising days only:
+    Take ten days of a stock and the market, and keep only the six on which the market rose, on the right. Investors
+    like a Beta above 1 on these days, and dislike it on the others. An ordinary Beta mixes the two. On rising days
+    only:
   draw: true
-  alt: The same ten days as dots. A line runs only through the six days on which the market rose.
+  alt: Ten days of a stock and the market as dots. A line runs only through the six days on which the market rose.
   chart: 'Nvidia''s upside Beta peaked at 3.57 in 2024, while JPMorgan''s stayed below 1.2 in every year:'
   numbers: "\\frac{[a:0.88]}{[o:0.77]} = 1.15"
   color:
@@ -97,11 +98,11 @@ upside-beta:
   formula: 0
 downside-beta:
   lead: >-
-    Take the same ten days, and keep only the four on which the market fell, on the left. Losses hurt more than
-    gains please, so this is the Beta that matters for risk. A stock that is calm on good days can still fall hard
-    here:
+    Take ten days of a stock and the market, and keep only the four on which the market fell, on the left. Losses
+    hurt more than gains please, so this is the Beta that matters for risk. A stock that is calm on good days can
+    still fall hard here:
   draw: true
-  alt: The same ten days as dots. A line runs only through the four days on which the market fell.
+  alt: Ten days of a stock and the market as dots. A line runs only through the four days on which the market fell.
   chart: 'Tesla''s downside Beta reached 2.68 in 2024, while JPMorgan''s stayed below 1.1 in every year:'
   numbers: "\\frac{[a:0.85]}{[o:0.73]} = 1.17"
   color:
@@ -110,8 +111,8 @@ downside-beta:
   formula: 0
 frazzini-pedersen-beta:
   lead: >-
-    Take the same stock with a measured beta of 1.5. A very high or low beta is partly chance, and in the next years
-    it tends to end up closer to 1. So the estimate is moved 40% of the way towards 1 in advance:
+    Take a stock with a measured beta of 1.5. A very high or low beta is partly chance, and in the next years it
+    tends to end up closer to 1. So the estimate is moved 40% of the way towards 1 in advance:
   draw: true
   alt: A scale of Betas on which 1.5 moves to 1.3, 40% of the way towards 1.
   chart: 'Nvidia''s Frazzini-Pedersen Beta peaked at 2.17 in 2024, while JPMorgan''s stayed below 1.1:'
@@ -559,10 +560,10 @@ probabilistic-sharpe-ratio-psr:
     "\\gamma_{4}": "y"
 deflated-sharpe-ratio-dsr:
   lead: >-
-    Take the same Sharpe Ratio of 0.5 with a standard error of 0.3, but now found after 20 strategies were tried.
-    The best one would have reached 0.25 by luck alone, and the probability that the true ratio beats that is:
+    Take a Sharpe Ratio of 0.5 with a standard error of 0.3, found after 20 strategies were tried. The best one
+    would have reached 0.25 by luck alone, and the probability that the true ratio beats that is:
   draw: true
-  alt: The same bell curve around 0.5, with 80% of it to the right of the best result of luck, 0.25.
+  alt: A bell curve around 0.5, with 80% of it to the right of the best result of luck, 0.25.
   numbers: "\\Phi\\left(\\frac{[a:0.5] - [o:0.25]}{0.3}\\right) = 0.80"
   chart: >-
     Gold's Deflated Sharpe Ratio rose to 0.91 in 2025, the highest of the four, while the long Treasury bond fund's
@@ -663,9 +664,9 @@ probabilistic-sortino-ratio:
   formula: 0
 probabilistic-adjusted-sortino-ratio:
   lead: >-
-    Take the same fund, whose Sortino Ratio of 0.2 a month becomes 0.14 after the adjustment that makes it comparable
-    with a Sharpe Ratio. The curve moves closer to zero, so after the same three years it is less certain that the
-    true ratio is above it:
+    Take a fund whose Sortino Ratio of 0.2 a month becomes 0.14 after the adjustment that makes it comparable with
+    a Sharpe Ratio. The curve moves closer to zero, so after three years it is less certain that the true ratio
+    is above it:
   draw: true
   alt: A bell curve around the adjusted ratio of 0.14, with 79% of it to the right of zero.
   chart: >-
@@ -696,9 +697,9 @@ treynor-ratio:
     Portfolio Beta: v
 modified-treynor-ratio:
   lead: >-
-    Take the same fund, with a Beta of 1.5 and a return of 13% when the risk free rate is 4%. The market swings
-    by 15% a year, so the fund carries 22.5% of market risk. Because the risk is a volatility here, the result can
-    be read next to a Sharpe Ratio:
+    Take a fund with a Beta of 1.5 and a return of 13% when the risk free rate is 4%. The market swings by 15% a
+    year, so the fund carries 22.5% of market risk. Because the risk is a volatility here, the result can be read
+    next to a Sharpe Ratio:
   draw: true
   alt: >-
     A line of return against market risk from the risk free rate of 4% to the fund at 22.5% and 13%, rising 4% for
@@ -731,9 +732,9 @@ m2-ratio:
     Benchmark Standard Deviation: g
 m2-for-sortino:
   lead: >-
-    Take the same fund, with a return of 12% against a risk free rate of 2%, but now measure only the falls. Its
-    downside deviation is 10%, so its Sortino Ratio is 1. The benchmark's downside deviation is 6%. Matched to that
-    risk, the fund would have returned:
+    Take a fund with a return of 12% against a risk free rate of 2%, and measure only the falls. Its downside deviation
+    is 10%, so its Sortino Ratio is 1. The benchmark's downside deviation is 6%. Matched to that risk, the fund
+    would have returned:
   draw: true
   alt: >-
     A line of return against downside deviation from 2% to the fund at 10% and 12%; at the benchmark's 6% it stands
@@ -763,9 +764,8 @@ modified-jensen-alpha:
     by the exposure to the market itself, so it compares the Alpha of managers who take different amounts of market
     risk.
   lead: >-
-    Take the same fund, with a Jensen Alpha of 3% and a Beta of 1.2. This version sets the alpha against the Beta
-    instead of the swings, so a fund that borrows to enlarge its alpha does not score higher. Per unit of Beta it
-    earns:
+    Take a fund with a Jensen Alpha of 3% and a Beta of 1.2. This ratio sets the alpha against the Beta instead
+    of the swings, so a fund that borrows to enlarge its alpha does not score higher. Per unit of Beta it earns:
   draw: true
   alt: Two bars, an alpha of 3% and a Beta of 1.2.
   chart: 'Salesforce''s Modified Jensen Alpha reached 0.56 in 2023, and Adobe''s fell to -0.44 in 2024:'
@@ -776,9 +776,8 @@ modified-jensen-alpha:
   formula: 0
 alternative-jensen-alpha:
   lead: >-
-    Take the same fund, with a Jensen Alpha of 3%. Here it is set against the market risk that was taken for it,
-    the Beta of 1.2 times the volatility of the market of 15%, which is 18%. The result can be read next to a Sharpe
-    Ratio:
+    Take a fund with a Jensen Alpha of 3%. Here it is set against the market risk that was taken for it, the Beta
+    of 1.2 times the volatility of the market of 15%, which is 18%. The result can be read next to a Sharpe Ratio:
   draw: true
   alt: Two bars, an alpha of 3% and a market risk of 18%.
   chart: >-
@@ -904,9 +903,9 @@ upside-potential-ratio:
     Downside Deviation: o
 farinelli-tibiletti-ratio:
   lead: >-
-    Take the same twelve monthly returns. The gains and the losses now each get an order, a power that says how
-    much the large ones weigh. With 1 for the gains and 2 for the losses it is the Upside Potential Ratio again,
-    and with a higher order for the losses the worst months count for more:
+    Take twelve monthly returns. The gains and the losses each get an order, a power that says how much the large
+    ones weigh. With 1 for the gains and 2 for the losses it is the Upside Potential Ratio again, and with a higher
+    order for the losses the worst months count for more:
   draw: true
   alt: An average gain of 2.46 above a loss measure of 2.27.
   formula: 0
@@ -1132,10 +1131,10 @@ momentum:
   formula: 0
 six-minus-one-momentum:
   lead: >-
-    Take the same twelve months. Now only five count, the last half year without its final month. This reacts faster
-    than the momentum over a year, and is also wrong more often:
+    Take the last twelve monthly returns of a stock. Only five count, the last half year without its final month.
+    This reacts faster than the momentum over a year, and is also wrong more often:
   draw: true
-  alt: The same twelve monthly returns as bars, of which the seventh to the eleventh count.
+  alt: Twelve monthly returns as bars, of which the seventh to the eleventh count.
   chart: >-
     Nvidia's six-minus-one momentum was 128% in June 2024 and 12% in December 2025, while Microsoft's was -1% then:
   numbers: >-
@@ -1145,11 +1144,11 @@ six-minus-one-momentum:
   formula: 0
 intermediate-momentum:
   lead: >-
-    Take the same twelve months. Now only the older half counts, the six months from a year to half a year ago.
-    Some studies find that this half tells more about the next month than the recent one. Its first three returns
-    are shown:
+    Take the last twelve monthly returns of a stock. Only the older half counts, the six months from a year to half
+    a year ago. Some studies find that this half tells more about the next month than the recent one. Its first
+    three returns are shown:
   draw: true
-  alt: The same twelve monthly returns as bars, of which the first six count.
+  alt: Twelve monthly returns as bars, of which the first six count.
   chart: >-
     Nvidia's intermediate momentum was 157% in December 2024 and 18% in December 2025, while Apple's was -18% then:
   numbers: "(1 + [a:0.03]) \\cdot (1 - [a:0.02]) \\cdot (1 + [a:0.04]) \\cdot \\ldots - 1 = 10.2\\%"
@@ -1158,10 +1157,11 @@ intermediate-momentum:
   formula: 0
 short-term-reversal:
   lead: >-
-    Take the same twelve months. Now only the last one counts, a fall of 4%, the month that momentum leaves out.
-    Such a fall is often caused by someone who had to sell quickly, and a part of it comes back in the weeks after:
+    Take the last twelve monthly returns of a stock. Only the last one counts, a fall of 4%, the month that momentum
+    leaves out. Such a fall is often caused by someone who had to sell quickly, and a part of it comes back in the
+    weeks after:
   draw: true
-  alt: The same twelve monthly returns as bars, of which only the last one, a fall of 4%, counts.
+  alt: Twelve monthly returns as bars, of which only the last one, a fall of 4%, counts.
   chart: >-
     Nvidia's reversal signal was 28% in January 2024 and 5% in December 2025, the highest of the four in both months:
   numbers: "[a:-4\\%]"
@@ -1311,11 +1311,11 @@ burke-ratio:
     Drawdown: o
 modified-burke-ratio:
   lead: >-
-    Take the same fund, which gained 10% against 2% for the risk free rate, with three falls on the way. The ordinary
-    Burke Ratio gets worse with every year of history, as more falls are added. Dividing by the number of months,
-    seven here, makes a long and a short history comparable:
+    Take a fund that gained 10% against 2% for the risk free rate, with three falls on the way. The ordinary Burke
+    Ratio gets worse with every year of history, as more falls are added. Dividing by the number of months, seven
+    here, makes a long and a short history comparable:
   draw: true
-  alt: The same fund that goes from 100 to 110 with its three falls marked.
+  alt: A fund that goes from 100 to 110 with its three falls marked.
   formula: 0
   chart: >-
     RTX's Modified Burke Ratio reached 16.62 in 2025, the highest value in the chart, while Lockheed Martin peaked
