@@ -17,7 +17,7 @@ standfirst: "Housing is the part of the economy that reacts first to higher inte
 key_points:
   - "In six of the eight US recessions from 1969 to 2020, housing starts were at least a fifth below their high of the previous three years in the month before the recession began."
   - "How far ahead the warning came varied from one month to more than two and a half years, and starts fell as far without a recession in 1966 and from late 2022."
-  - "The recessions of 2001 and 2020 had other causes, the end of the dot-com boom and the pandemic, and housing gave no warning of either."
+  - "The recessions of 2001 and 2020 had other causes, the end of the dot-com boom and the pandemic. Starts were only about 8% below their high before 2001, and at their high before 2020."
 cover:
   image: /assets/images/articles/housing-starts-leading-indicator/cover.jpg
   alt: "The bare timber frame of a house under construction in a forest of tall, thin trees, with the roof rafters up and part of the roof boarded."
@@ -158,7 +158,7 @@ moves = {s: mortgage[pd.Period(s, "M")] - mortgage[pd.Period(s, "M") - 24] for s
 
 How far ahead the warning came also varied a lot. Before the recessions of 1969, of 1973, the year of the Arab oil embargo, and of 1980, starts crossed the line one to three months before the recession began, which is hardly early once you allow for the month it takes to publish the data. Before the recession of 2008 they crossed it 16 months ahead. And the spell that began late in 1987, during the savings and loan crisis, ran for 32 months before the recession of 1990 arrived.
 
-Higher mortgage rates do not tell the two kinds of spell apart either. The rate had risen by about 4 percentage points in the two years before the spell that began in late 1979, when the Federal Reserve under Paul Volcker pushed rates up to break inflation, which ran into two recessions, and by about the same before the spell of late 2022, which ran into none. Before the spells of 1987 and 2006 it had hardly moved. Why housing falls says little about whether the rest of the economy follows. That depends on whether firms outside housing keep hiring, which is something starts cannot see.
+Higher mortgage rates do not tell the two kinds of spell apart either. In late 1979 the Federal Reserve under Paul Volcker pushed rates up to break inflation. The mortgage rate had risen by about 4 percentage points in the two years before the spell that began then, which ran into two recessions, and by about the same before the spell of late 2022, which ran into none. Before the spells of 1987 and 2006 it had hardly moved. So why housing falls says little about whether the rest of the economy follows. My reading is that this depends on whether firms outside housing keep hiring, which starts cannot show.
 
 ## The Line Was Drawn After the Fact
 
@@ -213,7 +213,7 @@ levels = pd.DataFrame({f"{t:.0%}": count_spells(t) for t in (0.15, 0.20, 0.25)},
 
 **At a fall of 15% four of the nine spells came without a recession, and at 25% only one of six.** A deeper line gives fewer false alarms, at the cost of a later warning: at 25% the signals before the recessions of 1969, 1973 and 1980 came at most two months before the recession began. No level gave a warning of 2001 or 2020.
 
-The second trap is how little happened after Leamer's paper. Its record is the record he could see. By the time he spoke in 2007, starts had already been a fifth below their high for almost a year. Since then the indicator has had two chances: it missed the recession of 2020, which had nothing to do with housing, and it gave the false alarm of 2022. That is too little to judge it on, but it is no better than the record before it.
+The second trap is how little has happened since Leamer's paper. When he spoke in 2007, starts had been a fifth below their high for almost a year, and the recession began a few months later, in January 2008. That was a hit after the paper was published. Since then the indicator missed the recession of 2020, which had nothing to do with housing, and gave the false alarm of 2022. One hit, one miss and one false alarm are too few to judge it on.
 
 The third is the data. The monthly estimate rests on a sample, and the Census Bureau's margin of error is often larger than the move from one month to the next, which is why I use a three-month average. The figures are also revised in the months after they are first published, and the dates of a recession are only set by the NBER months or years later, so the record above is cleaner than what anyone saw at the time.
 
@@ -221,10 +221,10 @@ The third is the data. The monthly estimate rests on a sample, and the Census Bu
 
 Over 67 years of US data, housing starts did what the textbook says: housing turned down before most recessions, and a fall of a fifth or more from the high of the previous three years came before six of the eight from 1969 to 2020. A professional who saw starts fall that far had good reason to take the risk of a recession more seriously. In December 2025 the three-month average was about 12% below its high of the previous three years.
 
-A fall in starts raises the risk, but it says little about when a recession comes. How far ahead it came varied from one month to more than two and a half years, twice the economy carried a fall as large without a recession, and a recession that starts outside housing gives no warning in housing at all. So starts and permits are best read next to the indicators that show whether the rest of the economy is following: [the unemployment rate in the Sahm rule](/articles/sahm-rule-recession-indicator), [credit spreads](/articles/credit-spreads-recession-signal) and [the yield curve](/articles/yield-curve-inversion-recession). In 1973, 1980 and 2008 the fall in housing spread to jobs and credit. In 1966 and from 2022 it stayed in housing, and the economy kept growing.
+A fall in starts raises the risk, but it says little about when a recession comes. How far ahead it came varied from one month to more than two and a half years, twice the economy carried a fall as large without a recession, and a recession that starts outside housing gives no warning in housing at all. So starts and permits are best read next to the indicators that show whether the rest of the economy is following: [the unemployment rate in the Sahm rule](/articles/sahm-rule-recession-indicator), [credit spreads](/articles/credit-spreads-recession-signal) and [the yield curve](/articles/yield-curve-inversion-recession). As I read the record, in 1973, 1980 and 2008 the fall in housing spread to jobs and credit, while in 1966 and from 2022 it stayed in housing and the economy kept growing.
 
 [^leamer]: [Edward E. Leamer, Housing IS the Business Cycle, NBER Working Paper 13428, 2007](https://www.nber.org/papers/w13428){:target="_blank"}
-[^census]: [US Census Bureau, New Residential Construction, Methodology](https://www.census.gov/construction/nrc/methodology.html){:target="_blank"}
+[^census]: [US Census Bureau, Survey of Construction, Methodology](https://www.census.gov/construction/soc/methodology.html){:target="_blank"}
 
 ### Data and method
 

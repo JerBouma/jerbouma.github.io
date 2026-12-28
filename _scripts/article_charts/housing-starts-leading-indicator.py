@@ -36,6 +36,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 
 STARTS_SOURCE = "US Census Bureau, New Residential Construction; NBER recession dates via FRED; data to 31 December 2025"
 PERMITS_SOURCE = "US Census Bureau, New Residential Construction, via FRED; NBER recession dates via FRED; data to 31 December 2025"
+SPELLS_SOURCE = "US Census Bureau, New Residential Construction (starts, and permits via FRED); Freddie Mac, Primary Mortgage Market Survey, via FRED; NBER recession dates via FRED; data to 31 December 2025"
 MORTGAGE_SOURCE = "Freddie Mac, Primary Mortgage Market Survey, via FRED; NBER recession dates via FRED; data to 31 December 2025"
 
 THRESHOLD = 0.20
@@ -124,13 +125,13 @@ def charts():
     out["hsl-starts"] = {
         "type": "line",
         "title": "US housing starts",
-        "subtitle": "New privately owned housing units started, thousands at a seasonally adjusted annual rate, monthly, January 1959 to December 2025; recessions shaded",
+        "subtitle": "Thousands of homes a year (seasonally adjusted annual rate), monthly, 1959 to 2025",
         "x": [str(m) for m in starts.index],
         "series": [{"name": "Housing starts", "data": values(starts, 0)}],
         "bands": bands,
         "markers": [{"x": "2006-01", "label": "Peak of the boom"}],
         "note": [
-            "Shaded months are recessions as dated by the National Bureau of Economic Research (NBER), from the month after the peak to the trough. A month of starts is published in the middle of the next month and revised in the two months after that.",
+            "Starts are new privately owned housing units started, at a seasonally adjusted annual rate. Shaded months are recessions as dated by the National Bureau of Economic Research (NBER), from the month after the peak to the trough. A month of starts is published in the middle of the next month and revised in the two months after that.",
             "A reading of 1,500 means that the month's starts, at that pace for a whole year, would add 1.5 million homes. The highest month was January 1972 (2.49 million) and the lowest April 2009 (478,000).",
         ],
         "source": STARTS_SOURCE,
@@ -153,7 +154,7 @@ def charts():
     out["hsl-fall"] = {
         "type": "bar",
         "title": "US housing starts before each recession, against their three-year high",
-        "subtitle": "Three-month average in the month before each recession began, % below the highest three-month average of the previous three years; recessions named after the year of their peak, 1969 to 2020",
+        "subtitle": "% below the three-year high in the month before each recession, 1969 to 2020",
         "x": [l for l, f in zip(starts_labels, starts_falls) if f is not None],
         "series": [{"name": "Housing starts", "data": values(pd.Series([f for f in starts_falls if f is not None]), 3)}],
         "format": "percent",
@@ -179,18 +180,18 @@ def charts():
     numbers["mortgage_two_years_before_spell"] = mortgage_moves
     out["hsl-spells"] = {
         "type": "tabs",
-        "title": "US housing against its three-year high",
+        "title": "US housing against its three-year high, and the mortgage rate",
         "note": [
-            "The line is the three-month average against its highest three-month average of the previous three years. A spell is three months or more at least 20% below that high, with gaps of up to six months bridged. From 1962 to 2025 starts had seven such spells: five ran into a recession (from 1969, 1973, 1979, 1987 and 2006) and two did not (1966 and 2022). The spell from late 1987 began 32 months before the recession of 1990.",
+            "The line is the three-month average against its highest three-month average of the previous three years. Recessions are shaded and the dashed line is 20% below the high. A spell is three months or more at least 20% below that high, with gaps of up to six months bridged. From 1962 to 2025 starts had seven such spells: five ran into a recession (from 1969, 1973, 1979, 1987 and 2006) and two did not (1966 and 2022). The spell from late 1987 began 32 months before the recession of 1990.",
             "Permits give the same five spells before recessions and three without one, in 1966, 2023 and 2024. The 30-year mortgage rate is Freddie Mac's weekly survey rate, averaged per month, from April 1971.",
         ],
-        "source": STARTS_SOURCE,
+        "source": SPELLS_SOURCE,
         "tabs": [
             {
                 "label": "Housing starts",
                 "type": "line",
                 "title": "Housing starts against their three-year high",
-                "subtitle": "Three-month average, % below its highest level of the previous three years, monthly, January 1962 to December 2025; recessions shaded, 20% dashed",
+                "subtitle": "Three-month average, % below its three-year high, February 1962 to December 2025",
                 "x": [str(m) for m in distance.index],
                 "series": [
                     {"name": "Housing starts", "data": values(distance)},
@@ -205,7 +206,7 @@ def charts():
                 "label": "Building permits",
                 "type": "line",
                 "title": "Building permits against their three-year high",
-                "subtitle": "Three-month average, % below its highest level of the previous three years, monthly, January 1963 to December 2025; recessions shaded, 20% dashed",
+                "subtitle": "Three-month average, % below its three-year high, February 1963 to December 2025",
                 "x": [str(m) for m in distance_permits.index],
                 "series": [
                     {"name": "Building permits", "data": values(distance_permits)},
@@ -220,7 +221,7 @@ def charts():
                 "label": "Mortgage rate",
                 "type": "line",
                 "title": "US 30-year mortgage rate",
-                "subtitle": "Freddie Mac 30-year fixed rate, monthly average of the weekly survey, April 1971 to December 2025, %; recessions shaded",
+                "subtitle": "Freddie Mac 30-year fixed rate, monthly average, April 1971 to December 2025",
                 "x": [str(m) for m in mortgage.index],
                 "series": [{"name": "30-year mortgage rate", "data": values(mortgage)}],
                 "bands": [b for b in bands if b["to"] >= "1971-04"],
@@ -243,13 +244,13 @@ def charts():
         "type": "bar",
         "stack": True,
         "title": "Spells of falling US housing starts, with and without a recession",
-        "subtitle": "Number of spells of three months or more with starts at least the given % below their three-year high, January 1962 to December 2025",
+        "subtitle": "Number of spells at each fall below the three-year high, February 1962 to December 2025",
         "xname": "Fall below the three-year high",
         "x": levels,
         "series": [{"name": "Recession followed", "data": with_recession}, {"name": "No recession", "data": without}],
         "format": "number",
         "note": [
-            "A recession follows a spell when it begins during the spell or within 18 months of its first month. Spells that begin inside a recession are left out (2020 at 15%).",
+            "A spell is three months or more with the three-month average of starts at least the given % below its highest three-month average of the previous three years. A recession follows a spell when it begins during the spell or within 18 months of its first month. Spells that begin inside a recession are left out (2020 at 15%).",
             "At 15% the spells without a recession are 1965, 1984, 1995 and 2022; at 20% 1966 and 2022; at 25% 1966. The recessions of 2001 and 2020 had no spell at any of the three levels before they began.",
         ],
         "source": STARTS_SOURCE,
