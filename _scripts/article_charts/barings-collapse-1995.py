@@ -53,9 +53,10 @@ def tab(label, chart) -> dict:
     return {**chart, "label": label}
 
 
-def history(tickers, start, end) -> pd.DataFrame:
+def history(tickers, start, end, source=None) -> pd.DataFrame:
     """Daily closes and the Toolkit's daily returns, with the dates as text."""
-    toolkit = Toolkit(tickers=tickers, api_key=KEY, start_date=start, end_date=end, benchmark_ticker=None)
+    extra = {"enforce_source": source} if source else {}
+    toolkit = Toolkit(tickers=tickers, api_key=KEY, start_date=start, end_date=end, benchmark_ticker=None, **extra)
     data = toolkit.get_historical_data()
     close, ret = data["Close"], data["Return"]
     if isinstance(close, pd.Series):
@@ -66,10 +67,10 @@ def history(tickers, start, end) -> pd.DataFrame:
 
 
 def long_nikkei() -> pd.Series:
-    """Daily Nikkei 225 closes from 1989 to 2025, in windows (one request over 37 years cuts the start)."""
+    """Daily Nikkei 225 closes from 1989 to 2025 from Yahoo Finance (FinancialModelingPrep has no 1993), in windows."""
     parts = []
     for start, end in [("1989-01-01", "2001-12-31"), ("2002-01-01", "2013-12-31"), ("2014-01-01", "2025-12-31")]:
-        close, _ = history(["^N225"], start, end)
+        close, _ = history(["^N225"], start, end, source="YahooFinance")
         parts.append(close["^N225"])
     series = pd.concat(parts)
     return series[~series.index.duplicated()].sort_index()
@@ -95,9 +96,9 @@ def charts() -> dict:
         "note": [
             "The Nikkei 225 is the main index of the Tokyo stock market, the price of 225 large Japanese companies without their dividends. Barings' Singapore office traded futures and options on it on the Singapore exchange (SIMEX) and in Osaka.",
             f"The index closed at {nikkei.loc['1995-01-13']:,.0f} on Friday 13 January 1995, the last trading day before the Kobe earthquake, at {nikkei.loc['1995-02-24']:,.0f} on Friday 24 February and at {nikkei.loc['1995-02-27']:,.0f} on Monday 27 February, the first trading day after Barings went into administration. Its low of 1995 was {nikkei.loc['1995-01-01':'1995-12-31'].min():,.0f} on {pd.Timestamp(nikkei.loc['1995-01-01':'1995-12-31'].idxmin()).day} {pd.Timestamp(nikkei.loc['1995-01-01':'1995-12-31'].idxmin()):%B}.",
-            f"The second tab shows the last close of each month. The index closed 1989 at {monthly.loc['1989-12', 'Nikkei']:,.0f} and 2025 at {monthly.loc['2025-12', 'Nikkei']:,.0f}.",
+            f"The second tab shows the last close of each month, from Yahoo Finance, since FinancialModelingPrep has no prices of the index for 1993. The index closed 1989 at {monthly.loc['1989-12', 'Nikkei']:,.0f} and 2025 at {monthly.loc['2025-12', 'Nikkei']:,.0f}.",
         ],
-        "source": SOURCE,
+        "source": "Daily closing prices via FinancialModelingPrep and Yahoo Finance",
         "tabs": [
             tab(
                 "November 1994 to July 1995",
@@ -171,7 +172,9 @@ def charts() -> dict:
     print("drop 16 Jan to 24 Feb", nikkei.loc["1995-02-24"] / nikkei.loc["1995-01-13"] - 1, "to low", low.min() / nikkei.loc["1995-01-13"] - 1)
     print("avg move", calm, after, after / calm)
     print("monthly", monthly.loc[["1989-12", "1995-02", "2025-12"], "Nikkei"].to_dict(), monthly["Nikkei"].idxmax(), monthly["Nikkei"].max())
-    print("2025-12 vs 1995-02", monthly.loc["2025-12", "Nikkei"] / monthly.loc["1995-02", "Nikkei"])
+    print("2025-12 vs 1995-02", monthly.loc["2025-12", "Nikkei"] / monthly.loc["1995-02", "Nikkei"], "gaps", int(monthly["Nikkei"].isna().sum()), "max 1989", monthly.loc[:"1990-01", "Nikkei"].max())
+    daily_long = long_nikkei()
+    print("first above 1989 close", daily_long[(daily_long.index > "1990-06-01") & (daily_long > monthly.loc["1989-12", "Nikkei"])].index[0])
     print("socgen", indexed.loc[["2008-01-21", "2008-01-23", "2008-01-24", "2008-01-25", "2008-02-15"]].round(1).to_string())
     print("min", window.min().round(1).to_dict(), window.idxmin().to_dict())
     return out
