@@ -3,7 +3,8 @@
 .page__content .docs-ill {
   display: block;
   width: 100%;
-  margin: 1.5em 0 1.2em;
+  max-width: 820px; // the size on a laptop; wider, its labels outgrow the text around it
+  margin: 1.5em auto 1.2em;
 
   svg { display: block; width: 100%; height: auto; overflow: visible; font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
   .docs-ill__narrow { display: none; }
