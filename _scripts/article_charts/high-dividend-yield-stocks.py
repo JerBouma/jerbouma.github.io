@@ -276,7 +276,7 @@ def main() -> None:
         if fall <= -0.2:
             window = total.loc[peak + 1 : trough]
             falls.append({
-                "label": f"{peak.year}" if peak.year == trough.year else f"{peak.year} to {trough.year}",
+                "label": f"{peak.year}",
                 "peak": str(peak), "trough": str(trough), "Market": float(fall),
                 "Highest-yield 30%": float((1 + window["Hi 30"]).prod() - 1),
                 "Lowest-yield 30%": float((1 + window["Lo 30"]).prod() - 1),
@@ -304,9 +304,9 @@ def main() -> None:
     value_share = value["<= 0"] / value.sum(axis=1)
     payers = pd.DataFrame({"Share of companies": count_share, "Share of market value": value_share})
     payers.index = [str(i.year) for i in payers.index]
-    # NASDAQ shares entered the data at the end of 1972 and sit in the no-dividend group for the June 1973 sort only
-    payers.loc["1973"] = np.nan
-    facts["no_dividend_share"] = {y: payers.loc[y].to_dict() for y in ("1945", "1950", "1960", "1978", "1999", "2001", "2002", "2025")}
+    # from 1974: AMEX shares enter the data in 1962 and NASDAQ shares at the end of 1972 (almost all in the no-dividend group in the June 1973 sort)
+    payers = payers.loc["1974":]
+    facts["no_dividend_share"] = {y: payers.loc[y].to_dict() for y in ("1978", "1999", "2000", "2002", "2025")}
     facts["no_dividend_peak"] = (payers["Share of companies"].idxmax(), float(payers["Share of companies"].max()))
     weight = pd.DataFrame({"By market value": facts["gap"], "Every company the same": facts["gap_equal"]}).loc[["1927 to 2006", "2007 to 2025", "1927 to 2025"]]
     world = international()
@@ -314,6 +314,9 @@ def main() -> None:
                           "book_gap": gap(world, a, b, "BM High", "BM Low")}
                       for p, (a, b) in {"1975 to 2025": ("1975-01", "2025-12"), "1975 to 2006": ("1975-01", "2006-12"), "2007 to 2025": ("2007-01", "2025-12")}.items()}
     facts["world_t"] = t_value((world["Yld High"] - world["Yld Low"]).loc["1975-01":"2025-12"])
+    world_x = pd.DataFrame({"Mkt-RF": world["Mkt"] - factors["RF"], "BM": world["BM High"] - world["BM Low"]}).loc["1975-01":"2025-12"]
+    world_y = (world["Yld High"] - world["Yld Low"]).loc["1975-01":"2025-12"]
+    facts["world_regression"] = {p: regression(world_y.loc[a:b], world_x.loc[a:b]) for p, (a, b) in {"1975 to 2025": ("1975-01", "2025-12"), "1975 to 2006": ("1975-01", "2006-12"), "2007 to 2025": ("2007-01", "2025-12")}.items()}
     us_since_1975 = gap(total, "1975-01", "2025-12")
     facts["us_gap_1975"] = us_since_1975
     out["hdy-payers"] = {
@@ -324,14 +327,14 @@ def main() -> None:
         "note": [
             "The share of companies counts the companies French puts in the group without a dividend in each December among all "
             "companies in the sort. The share of market value multiplies each group's number of companies by their average size.",
-            "December 1973 is left out. NASDAQ shares entered the data at the end of 1972, and in the sort of June 1973 almost all of "
-            "them were counted without a dividend; a year later most had moved to the payers, so that one year is a quirk of the data.",
+            "The line starts in 1974. Before that the data holds NYSE shares only (with AMEX shares from 1962), and NASDAQ shares, "
+            "which entered at the end of 1972, were almost all counted without a dividend in the first sort after that.",
             "The gap is the compound return per year of the highest-yield 30% minus the lowest-yield 30%. Weighted by market value, "
             "large companies carry it; with every company the same, the many small ones do.",
         ],
         "tabs": [
             {**chart("line", "US shares without a dividend", payers), "label": "No dividend",
-             "subtitle": "share of US listed companies and of their market value in the group without a dividend, December, 1927 to 2025"},
+             "subtitle": "share of US listed companies and of their market value in the group without a dividend, December, 1974 to 2025"},
             {**chart("bar", "Highest minus lowest yield, by weighting", weight), "label": "Weighting",
              "subtitle": "return per year of the highest-yield 30% minus the lowest-yield 30%, July 1927 to December 2025"},
         ],
