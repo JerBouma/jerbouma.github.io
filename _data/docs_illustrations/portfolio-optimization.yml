@@ -112,7 +112,21 @@ james-stein-shrinkage:
     P: g
   formula: 2
 bodnar-okhrin-parolya-shrinkage:
+  lead: >-
+    Take three stocks. The one that did best over a few years was partly lucky, so its average says too
+    much. The method mixes each average with one that is the same for all, and works out both weights
+    from the data. They need not add up to one. For Stock A, over a year:
+  draw: true
+  alt: 'Two bars for each of three stocks: the measured average, and one closer to the same level of 0.6%.'
   chart: 'Johnson & Johnson gets the highest estimate, 20.4%, while Exxon Mobil falls to 5.2%:'
+  numbers: "[y:12] \\cdot ([v:0.4] \\cdot [a:1.2\\%] + [g:0.55] \\cdot [o:0.6\\%]) = 9.7\\%"
+  color:
+    P: "y"
+    a: v
+    m: a
+    c: g
+    b: o
+  formula: 5
 covariance-estimate:
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. The covariance
@@ -164,8 +178,21 @@ ledoit-wolf-constant-correlation-shrinkage:
     F: o
   formula: 10
 ledoit-wolf-single-factor-shrinkage:
+  lead: >-
+    Take two pairs of stocks. The market model says that stocks move together only because both follow
+    the market. The measured numbers hold more detail and also more noise. The method moves them 30% of
+    the way to the model, up or down. For Stock A and B:
+  draw: true
+  alt: 'Three bars for each of two pairs of stocks: measured, according to the market, and the mix of
+    both.'
   chart: 'Apple and Microsoft still move together most, at 0.045, while Apple and Exxon Mobil move at
     0.014:'
+  numbers: "(1 - [v:0.3]) \\cdot [a:0.04] + [v:0.3] \\cdot [o:0.03] = 0.037"
+  color:
+    "\\delta": v
+    S: a
+    F: o
+  formula: 6
 oracle-approximating-shrinkage:
   lead: >-
     Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. The method moves
@@ -274,7 +301,19 @@ spectral-denoised-covariance:
     G_{j,j}: o
   formula: 4
 targeted-shrinkage-covariance:
+  lead: >-
+    Take eight stocks. A few patterns, such as the market as a whole, explain most of how they move. Those
+    are kept. The weak ones could also come from chance, so between two stocks only 30% of them stays.
+    The diagonal of the noise is zero for a pair. For the correlation of two stocks:
+  draw: true
+  alt: Eight bars for the patterns in the returns. Two are above the noise limit, six below it.
   chart: 'Apple and Microsoft move together at 0.053, against 0.012 for Johnson & Johnson and Microsoft:'
+  numbers: "[a:0.45] + [v:0.3] \\cdot [o:0.10] + (1 - [v:0.3]) \\cdot [o:0] = 0.48"
+  color:
+    C_{s}: a
+    C_{n}: o
+    a: v
+  formula: 3
 gerber-covariance:
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. Moves smaller
@@ -347,8 +386,19 @@ minimum-covariance-determinant:
     S_{1}: a
   formula: 3
 j-logo-covariance:
+  lead: >-
+    Take five stocks. Stock A and Stock E only move together through B, C and D, so no link between them
+    is needed. That leaves two groups of four stocks, small enough to measure well. Both are turned around
+    and added, and the three shared stocks are taken off once. For Stock B:
+  draw: true
+  alt: Five stocks as dots. Stocks A and E are both linked to B, C and D, but not to each other.
   chart: >-
     Apple and Microsoft are linked at 0.045, while Johnson & Johnson and Exxon Mobil are linked at 0.006:
+  numbers: "([a:1.9] + [a:1.6]) - [o:1.2] = 2.3"
+  color:
+    "\\sum_{c=1}^{K} \\text{Inv}(S_{c})": a
+    "\\sum_{c=1}^{M} \\text{Inv}(S_{c})": o
+  formula: 0
 geodesic-shrinkage:
   lead: >-
     Take Stock A and Stock B, whose returns hold a strong pattern of 242.5 and a weak one of 1.6. Halfway
@@ -371,9 +421,22 @@ geodesic-shrinkage:
   formula: 3
   separate: true
 regime-adjusted-exponentially-weighted-covariance:
+  lead: >-
+    Take a portfolio with an expected volatility of 20%, a variance of 0.04. In the latest weeks its moves
+    were 1.3 times as large as expected, with older weeks counting less. The market has become more restless
+    than the model knows, so all risks go up by the same factor. The volatility becomes 26%:
+  draw: true
+  alt: >-
+    Bars for how large the moves of each week were against what was expected. The latest are well above
+    1.
   chart: >-
     Apple's regime adjusted variance is 0.023, above Microsoft's 0.018, and Johnson & Johnson and Microsoft
     move against each other, at -0.003:
+  numbers: "[a:1.3]^{2} \\cdot [o:0.04] = 0.068"
+  color:
+    "\\phi": a
+    P_{T}: o
+  formula: 4
 denoised-and-detoned-covariance:
   lead: >-
     Take Stock A and Stock B, whose correlation is 0.808 once the noise is averaged out. The pattern that
@@ -394,20 +457,69 @@ denoised-and-detoned-covariance:
     G_{j,j}: o
   formula: 1
 nonparametric-eigenvalue-regularized-covariance-matrix-estimator:
+  lead: >-
+    Take two years of returns and cut them in two at random. The first part shows which patterns there
+    are, and the second how strong they really are. In the same data a strong pattern would always look
+    stronger than it is. One cut could be bad luck, so many are averaged:
+  draw: true
+  alt: Five bars for the covariance from five ways to split the data, around an average of 0.040.
   chart: >-
     Apple and Microsoft move together at 0.045, while Johnson & Johnson and Exxon Mobil move together
     at 0.006:
+  numbers: "\\frac{[a:0.036] + [a:0.043] + [a:0.038] + [a:0.044] + [a:0.039]}{[o:5]} = 0.040"
+  color:
+    "\\sum_{s=1}^{M} \\Sigma_{s}": a
+    M: o
+  formula: 1
 constant-conditional-correlation-garch-covariance:
+  lead: >-
+    Take two stocks whose volatility changes every day, with calm and restless weeks. A model for each
+    stock says 25% and 15% for tomorrow. How much they move together is taken to be always the same, a
+    correlation of 0.6. That leaves far less to estimate:
+  draw: true
+  alt: Two lines for the volatility of two stocks, which end at 25% and 15%.
   chart: >-
     Apple's GARCH variance is 0.031 and Microsoft's 0.038, with Apple and Microsoft moving together at
     0.020:
+  numbers: "[a:0.25] \\cdot [o:0.15] \\cdot [v:0.6] = 0.0225"
+  color:
+    "\\sigma_{i,T+1}": a
+    "\\sigma_{j,T+1}": o
+    R_{i,j}: v
+  formula: 3
 mm-estimator:
+  lead: >-
+    Take the daily returns of a few stocks, in which one crash can decide the whole covariance. Here a
+    day counts for more as it lies further from the average, but only up to a limit. Past that a crash
+    of any size counts the same. For a day at a distance of 2:
+  draw: true
+  alt: >-
+    A curve that rises from 0 and stays flat at 1 from a distance of 4 on, next to a dashed one that keeps
+    rising.
   chart: 'Apple and Microsoft move together at 0.034, while Johnson & Johnson and Exxon Mobil move at
     0.005:'
+  numbers: 1 - \left(1 - \left(\frac{[a:2]}{[o:4]}\right)^{2}\right)^{3} = 0.58
+  color:
+    d: a
+    c: o
+  formula: 0
 rocke-s-estimator:
+  lead: >-
+    Take a portfolio of many stocks. With so many, the days all lie at about the same distance from the
+    average, around 1 on this scale. Only days clearly above it are odd. So the curve rises around 1 and
+    nowhere else, and its width follows from the number of stocks. For a day at 0.8:
+  draw: true
+  alt: A curve that is flat at 0 until 0.4, rises to 1 at 1.6 and stays flat after it.
   chart: >-
     Apple and Microsoft move together at 0.031, while Microsoft and Exxon Mobil move against each other,
     at -0.0024:
+  numbers: >-
+    \left(\frac{[a:0.8] - 1}{4 \cdot [o:0.6]}\right) \cdot \left(3 - \left(\frac{[a:0.8] - 1}{[o:0.6]}\right)^{2}\right)
+    + \frac{1}{2} = 0.26
+  color:
+    x: a
+    "\\gamma": o
+  formula: 1
 random-matrix-statistics:
   lead: >-
     Take the correlations of three stocks over ten years, so 3.33 years for each stock. Returns without
@@ -599,7 +711,19 @@ squared-angular-codependence:
   color:
     "\\rho_{i,j}": a
 generic-non-parametric-representation-codependence:
+  lead: >-
+    Take two stocks that rise and fall on the same days, but one of them moves twice as much. A correlation
+    only sees the first. This measure compares both: the order of the days, and the shape of the two curves.
+    With half of the weight each, the squared distance is:
+  draw: true
+  alt: 'Two curves of daily returns: a high and narrow one, and a low and wide one.'
   chart: 'Apple and Microsoft are closest at 0.90, while no pair falls below 0.76:'
+  numbers: "[a:0.5] \\cdot [o:0.12] + (1 - [a:0.5]) \\cdot [v:0.30] = 0.21"
+  color:
+    "\\theta": a
+    d_{1}^{2}: o
+    d_{0}^{2}: v
+  formula: 2
 coskewness-matrix:
   lead: >-
     Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The third power keeps
@@ -619,8 +743,21 @@ coskewness-matrix:
     "\\sigma_{j}": o
     "\\sigma_{k}": o
 cokurtosis-matrix:
+  lead: >-
+    Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The fourth power counts
+    large moves in both directions and hardly sees the small ones. Year 5 makes up 60% of the total. The
+    cokurtosis of Stock A with itself, which is its own kurtosis:
+  draw: true
+  alt: Bars for ten years, with one of 624 and most of the others close to zero.
   formula: 1
   chart: 'Apple''s cokurtosis with itself is the largest at 9.52, against 4.85 for Microsoft:'
+  numbers: "\\frac{[a:102{,}973]}{[o:14.74] \\cdot [o:14.74] \\cdot [o:14.74] \\cdot [o:14.74]} = 2.18"
+  color:
+    m_{i,j,k,l}: a
+    "\\sigma_{i}": o
+    "\\sigma_{j}": o
+    "\\sigma_{k}": o
+    "\\sigma_{l}": o
 estimation-uncertainty:
   chart: 'Johnson & Johnson''s interval is the narrowest, running from -5.2% to 23.3%:'
 entropy-pooling:
@@ -734,8 +871,21 @@ gini-mean-difference-risk-parity:
     GMD: v
   formula: 2
 tail-gini-risk-parity:
+  lead: >-
+    Take a mix of 25% in a volatile Stock A and 75% in a calmer Stock B. The tail Gini averages the losses
+    of the worst year, the worst two and the worst three. The light part of each bar comes from Stock
+    B. Over the three bars both stocks cause the same loss, so each carries half:
+  draw: true
+  alt: >-
+    Three bars for the average loss of the mix in its worst one, two and three years, each split in two
+    equal parts.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
     risk:'
+  numbers: "[g:0.5] \\cdot [v:9.67\\%] = 4.83\\%"
+  color:
+    b_{i}: g
+    "\\text{TG}": v
+  formula: 5
 conditional-value-at-risk-range-parity:
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock
@@ -753,8 +903,21 @@ conditional-value-at-risk-range-parity:
     CVaR Range: v
   formula: 2
 tail-gini-range-risk-parity:
+  lead: >-
+    Take a mix with 27% in a volatile Stock A and 73% in a calmer Stock B. The range counts both ends:
+    the worst three years, 9.9% down on the scale of the tail Gini, and the best three, 11.1% up. With
+    these weights both stocks cause half of it:
+  draw: true
+  alt: >-
+    The ten yearly returns of a mix from the worst to the best, with the three worst and the three best
+    marked.
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
     risk:'
+  numbers: "[g:0.5] \\cdot [v:21.05\\%] = 10.5\\%"
+  color:
+    b_{i}: g
+    "\\text{TG Range}": v
+  formula: 5
 ulcer-index-risk-parity:
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock
@@ -831,10 +994,34 @@ black-litterman:
     "\\tau \\cdot \\Sigma \\cdot P' \\cdot (P \\cdot \\tau \\cdot \\Sigma \\cdot P' + \\Omega)^{-1}": v
     Q: o
 bayesian-black-litterman-model:
+  lead: >-
+    Take an investor who has no opinion on single stocks, but thinks that the market will do better than
+    the usual 4%. That view lifts the expected return of the market to 5%, the violet line. Every stock
+    moves along by its own sensitivity. For a stock with 1.2:
+  draw: true
+  alt: A rising line for the return at each sensitivity to the market, with a stock 1% above it.
   formula: 2
   chart: 'After the views on the factors, Exxon Mobil gets 57% and Johnson & Johnson nothing:'
+  numbers: "[a:1\\%] + [o:1.2] \\cdot [v:5\\%] = 7\\%"
+  color:
+    "\\alpha": a
+    B: o
+    "\\Pi_{\\text{hat}}": v
 augmented-black-litterman-model:
+  lead: >-
+    Take an investor who expects cheap stocks to earn 3% more a year than expensive ones, while market
+    prices point to 1%. The stocks and the factors are put in one model, so a view on a factor also changes
+    the stocks. This one is quite cheap and takes over 40% of the difference:
+  draw: true
+  alt: 'Two bars: a stock from 7% to 7.8%, and the value factor from 1% to a view of 3%.'
   chart: 'The factor views barely move the weights, Apple''s from 48.6% to 47.3%:'
+  numbers: "[a:7\\%] + [v:0.4] \\cdot ([o:3\\%] - [g:1\\%]) = 7.8\\%"
+  color:
+    P_{a} \cdot \Pi_{a}: g
+    "\\Pi_{a}": a
+    "\\tau \\cdot \\Sigma_{a} \\cdot P'_{a} \\cdot (P_{a} \\cdot \\tau \\cdot \\Sigma_{a} \\cdot P'_{a} + \\Omega)^{-1}": v
+    Q: o
+  formula: 3
 hierarchical-equal-risk-contribution-herc:
   lead: >-
     Take Stock A and Stock B, which move together, and Stock C, which goes its own way. The method first
@@ -889,9 +1076,31 @@ growth-optimal-kelly:
 resampled-efficient-frontier:
   chart: 'Exxon Mobil still gets the largest weight, 43%, but Apple gets only 10%:'
 schur-complementary-allocation:
+  lead: >-
+    Take stocks that are sorted into two groups. The group with four times the variance gets a quarter
+    of the money of the other. The variances are first corrected for how much the two groups move together,
+    which an ordinary hierarchical method leaves out. The share of the first group:
+  draw: true
+  alt: 'Two bars: a variance of 0.04 against 0.01, and the money split into 20% and 80%.'
   chart: 'Johnson & Johnson gets 52% of the weight, the largest share, while Apple gets 11%:'
+  numbers: 1 - \frac{[a:0.04]}{[a:0.04] + [o:0.01]} = 20\%
+  color:
+    "\\text{Var}_{\\text{IV}}(\\tilde{A})": a
+    "\\text{Var}_{\\text{IV}}(\\tilde{D})": o
+  formula: 3
 stacking-weights:
+  lead: >-
+    Take two methods that each make a portfolio of the same three stocks. Nobody knows in advance which
+    one will work best. So a second step divides the money over the methods, just as a method divides
+    it over stocks. For Stock A, which has 50% in the first and 20% in the second:
+  draw: true
+  alt: Two mixes with weights of 60% and 40%, and below them the portfolio they add up to.
   chart: 'The stacked weights put 52% in Johnson & Johnson and 20% in Exxon Mobil, and Apple 13%:'
+  numbers: "[a:0.5] \\cdot [o:0.6] + [a:0.2] \\cdot [o:0.4] = 38\\%"
+  color:
+    W: a
+    v: o
+  formula: 0
 mean-risk-weights:
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
@@ -1154,11 +1363,11 @@ critical-line-weights:
   chart: >-
     Corner 1 holds Exxon Mobil alone, at 27% volatility, and the minimum variance corner has Johnson &
     Johnson at 58%:
-  numbers: 1 - [o:0.6] = 0.4
   color:
     e' \cdot w_{F}: a
     e' \cdot w_{B}: o
   formula: 1
+  numbers: "1 - [o:0.6] = [a:0.4]"
 risk-contributions:
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The mix has a volatility of 11.4%.
@@ -1336,9 +1545,32 @@ value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 entropic-value-at-risk-contribution:
+  lead: >-
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B over ten years. The entropic Value
+    at Risk counts every year, but the bad ones far more heavily. Stock A lost 25% in year 5 and 18% in
+    year 2, which gives 22.7%. Times its weight that is 86% of the whole risk:
+  draw: true
+  alt: 'Bars for how much each year counts: 71% for year 5, 26% for year 2 and almost nothing for the
+    rest.'
   chart: 'Apple carries 55% of the Entropic Value at Risk from 40% of the capital:'
+  numbers: "[o:0.6] \\cdot [a:22.7\\%] = 13.6\\%"
+  color:
+    w_{i}: o
+    "\\text{MC}_{i}": a
+  formula: 3
 tail-gini-contribution:
+  lead: >-
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The tail Gini looks at the worst
+    year, the worst two and the worst three, instead of at one limit. The middle one counts most here.
+    Times its weight, Stock A causes 84% of the risk:
+  draw: true
+  alt: Three bars for the loss of Stock A in the worst one, two and three years of the mix.
   chart: 'Apple carries 53% of the Tail Gini from 40% of the capital:'
+  numbers: "[o:0.6] \\cdot [a:20.9\\%] = 12.5\\%"
+  color:
+    w_{i}: o
+    "\\text{MC}_{i}": a
+  formula: 6
 kurtosis-contribution:
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. This measure raises the distance
@@ -1355,9 +1587,35 @@ kurtosis-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 drawdown-at-risk-contribution:
+  lead: >-
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. In nine out of ten years its
+    drawdown was 14% or less, so that is the Drawdown at Risk. It belongs to year 2, in which Stock A
+    lost 18%. Times its weight that is 77% of the drawdown:
+  draw: true
+  alt: >-
+    The total return of a mix over ten years, with its two deepest falls: 14% in year 2 and 17% in year
+    5.
   chart: 'Apple carries 74% of the drawdown at risk from 40% of the capital, and Exxon Mobil offsets 28%:'
+  numbers: "[o:0.6] \\cdot [a:18\\%] = 10.8\\%"
+  color:
+    w_{i}: o
+    "\\text{MC}_{i}": a
+  formula: 4
 entropic-drawdown-at-risk-contribution:
+  lead: >-
+    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Every drawdown counts here, but
+    the deepest far more than the others. In those same years Stock A stood 23.1% lower. Times its weight
+    that is 86% of the total risk of 16%:
+  draw: true
+  alt: >-
+    Bars that hang down for the drawdown in each of ten years. Year 5 with 17% and year 2 with 14% are
+    the deepest.
   chart: 'Apple carries 65% of the entropic drawdown at risk from 40% of the capital:'
+  numbers: "[o:0.6] \\cdot [a:23.1\\%] = 13.9\\%"
+  color:
+    w_{i}: o
+    "\\text{MC}_{i}": a
+  formula: 4
 stress-test:
   lead: >-
     Take a portfolio with 60% in Stock A and 40% in Stock B, and a crisis of the past in which they fell
@@ -1410,6 +1668,8 @@ brinson-attribution:
     r_{p,t}: e
     r_{b,t}: g
     B_{t}: v
+  numbers: "([a:0.3] - [o:0.2]) \\cdot ([g:5\\%] - [v:(-1\\%)]) = 0.6\\% \\quad \\text{and} \\quad [o:0.2] \\cdot ([e:10\\%] - [g:5\\%]) = 1\\%"
+  separate: true
 factor-loadings:
   chart: 'Apple''s market loading is 1.18, against 0.29 for Johnson & Johnson:'
 factor-risk-contributions:

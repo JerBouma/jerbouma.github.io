@@ -231,105 +231,115 @@ walter-model:
     k: g
 altman-z-score:
   lead: >-
-    Take a company whose five ratios give the terms 0.36, 0.56, 0.66, 0.54 and 1.20. Added up they reach
-    3.32, past the grey zone and into the safe one. Without its sales, the last term, it would sit in
-    the grey zone:
-  zones:
-    max: 4
-    zones:
-    - until: 1.81
-      label: Distress
-      color: o
-    - until: 2.99
-      label: Grey zone
-      color: m
-    - label: Safe
-      color: a
-    terms:
-    - size: 0.36
-      label: X1
-      value: '0.36'
-    - size: 0.56
-      label: X2
-      value: '0.56'
-    - size: 0.66
-      label: X3
-      value: '0.66'
-    - size: 0.54
-      label: X4
-      value: '0.54'
-    - size: 1.2
-      label: X5
-      value: '1.20'
-    score: 'Score: 3.32'
-    key: X1 working capital, X2 retained earnings, X3 operating income, X4 market value, X5 sales
-    key_short:
-    - X1 working capital, X2 retained earnings,
-    - X3 operating income, X4 market value, X5 sales
-  alt: >-
-    Five terms that add up to a score of 3.32, over a distress zone up to 1.81, a grey zone up to 2.99
-    and a safe zone.
-  below:
-  - at: 1.81
-    label: Distress
-    value: '1.81'
-  - at: 2.99
-    label: Safe
-    value: '2.99'
-  numbers: 1.2 \cdot 0.3 + 1.4 \cdot 0.4 + 3.3 \cdot 0.2 + 0.6 \cdot 0.9 + 1.0 \cdot 1.2 = 3.32
+    Take a company whose five ratios are 0.3, 0.4, 0.2, 0.9 and 1.2. Each has its own weight. Sales add
+    most here, but the operating profit has the largest weight, so a loss there pulls the score down fastest.
+    Above 2.99 a company is in the safe zone:
+  draw: true
+  alt: Five steps of 0.36, 0.56, 0.66, 0.54 and 1.20 that add up to 3.32.
+  numbers: >-
+    1.2 \cdot [a:0.3] + 1.4 \cdot [o:0.4] + 3.3 \cdot [v:0.2] + 0.6 \cdot [g:0.9] + 1.0 \cdot [y:1.2]
+    = 3.32
   chart: 'Uber''s score rose from -2.04 in 2021 to 1.06 in 2025, and Netflix''s reached 5.29 by 2025:'
+  color:
+    X_{1}: a
+    X_{2}: o
+    X_{3}: v
+    X_{4}: g
+    X_{5}: "y"
+  formula: 5
 altman-z-score-private-firms:
   lead: >-
-    Take a company whose five ratios give the terms 0.43, 0.42, 0.62, 0.38 and 1.20 to its score. Together
-    they make 3.05, above the safe line:
+    Take a company that is not on the stock exchange, so it has no market value. This version uses the
+    book value of its equity instead, with other weights and other limits. The five parts end just inside
+    the safe zone:
   draw: true
-  alt: Five stacked terms that reach 3.05, just above the safe line of 2.90.
-  numbers: 0.717 \cdot 0.6 + 0.847 \cdot 0.5 + 3.107 \cdot 0.2 + 0.42 \cdot 0.9 + 0.998 \cdot 1.2 = 3.05
+  alt: A bar for the score of 3.05 in five parts, above a bar with the zones for distress, grey and safe.
+  numbers: >-
+    0.717 \cdot [a:0.6] + 0.847 \cdot [o:0.5] + 3.107 \cdot [v:0.2] + 0.420 \cdot [g:0.9] + 0.998 \cdot
+    [y:1.2] = 3.05
   chart: 'Uber''s score rose from -0.12 in 2021 to 1.33 in 2025, while Netflix''s reached 2.61:'
+  color:
+    X_{1}: a
+    X_{2}: o
+    X_{3}: v
+    X_{4}: g
+    X_{5}: "y"
+  formula: 5
 altman-z-score-non-manufacturers:
   lead: >-
-    Take a company whose four ratios give the terms 1.31, 0.98, 0.67 and 0.63 to its score. Together they
-    make 3.59, above the safe line:
+    Take a shop or a service company. How much it sells for each euro of assets differs so much between
+    such companies that sales are left out. Four ratios remain, and working capital counts most here.
+    Above 2.60 a company is safe, below 1.10 it is in distress. For the safe one:
   draw: true
-  alt: >-
-    A gauge with a distress zone up to 1.1, a grey zone up to 2.6 and a safe zone, with the needle at
-    3.59.
-  numbers: 6.56 \cdot 0.2 + 3.26 \cdot 0.3 + 6.72 \cdot 0.1 + 1.05 \cdot 0.6 = 3.59
+  alt: 'Two stacked bars: a safe company with 3.59 and a weak one with 0.82.'
+  numbers: 6.56 \cdot [a:0.2] + 3.26 \cdot [o:0.3] + 6.72 \cdot [v:0.1] + 1.05 \cdot [g:0.6] = 3.59
   chart: 'Netflix''s score reached 5.29 in 2025, while Uber''s rose from -2.04 to 1.06 over the same years:'
+  color:
+    X_{1}: a
+    X_{2}: o
+    X_{3}: v
+    X_{4}: g
+  formula: 4
 altman-emerging-market-score:
   lead: >-
-    Take a company whose ratios X1 to X4 are 0.2, 0.3, 0.1 and 0.6, with the constant 3.25 added to the
-    score. The four terms are 1.31, 0.98, 0.67 and 0.63, and the constant adds 3.25:
+    Take a company in an emerging market. The weights are those for companies without factories, but every
+    score starts at 3.25. That puts it on the scale of bond ratings, where a company with a score of zero
+    would have a D. This one ends high on that scale:
   draw: true
-  alt: A constant of 3.25 and four terms that add up to 6.84, in the safe zone from 5.85.
+  alt: 'Five bars: a constant of 3.25 and four smaller terms.'
   formula: 4
-  numbers: 6.56 \cdot 0.2 + 3.26 \cdot 0.3 + 6.72 \cdot 0.1 + 1.05 \cdot 0.6 + 3.25 = 6.84
+  numbers: 3.25 + 6.56 \cdot [a:0.2] + 3.26 \cdot [o:0.3] + 6.72 \cdot [v:0.1] + 1.05 \cdot [g:0.6] =
+    6.84
   chart: 'Netflix''s score rose from 5.63 in 2021 to 8.54 in 2025, while Uber''s reached 4.31:'
+  color:
+    X_{1}: a
+    X_{2}: o
+    X_{3}: v
+    X_{4}: g
 taffler-z-score:
   lead: >-
-    Take a company with X1 of 0.1, X2 of 0.5, X3 of 0.3 and a no-credit interval of 100 days. Current
-    liabilities take a large share of its assets, so the third term is negative. Below zero the profile
-    is that of companies that failed, and this one stays above it:
+    Take a company that could keep going for 100 days without new credit. Debts that are due within a
+    year pay for 25% of its assets, which takes off the most. Below zero a company looks like those that
+    failed before, and this one stays well above it:
   draw: true
-  alt: A score that rises to 5.67, falls by 3.20 for the debts that are due and ends at 5.36, above zero.
+  alt: Steps from a constant of 3.20 to a score of 5.90, with one large step down.
   formula: 5
-  numbers: 12.18 \cdot 0.1 + 2.50 \cdot 0.5 - 10.68 \cdot 0.3 + 0.029 \cdot 100 + 3.20 = 5.36
+  numbers: 3.20 + 12.18 \cdot [a:0.1] + 2.50 \cdot [o:0.5] - 10.68 \cdot [v:0.25] + 0.029 \cdot [g:100]
+    = 5.90
   chart: 'Macy''s score was -11.3 in 2020, far below zero, and 2.4 by 2024, while Gap reached 5.9 in that
     year:'
+  color:
+    X_{1}: a
+    X_{2}: o
+    X_{3}: v
+    X_{4}: g
 campbell-hilscher-szilagyi-score:
+  lead: >-
+    Take a company whose accounts and share price give it a score of -7. That is a chance of 0.09% to
+    fail in the next month. A company that makes losses, borrows more and sees its price swing ends at
+    -4, where the chance is already twenty times as high. For the first one:
+  draw: true
+  alt: A curve that stays near zero for low scores and rises steeply above -5.
   formula: 1
   chart: >-
     The failure probability stayed between 0.02% and 0.07% in every year from 2021 to 2025, and was highest
     in 2022:
+  numbers: "\\frac{1}{1 + \\exp\\left(-[a:(-7)]\\right)} = 0.09\\%"
+  color:
+    LPFD: a
 piotroski-score:
   lead: >-
-    Take a company that passes seven of the nine tests. It fails the accruals test and the gross margin
-    test, and passes the rest:
+    Take a company that passes seven of the nine tests on profit, debt and efficiency. Its profit runs
+    ahead of its cash and its margin went down, so those two give nothing. Each test is a simple yes or
+    no. The last one asks whether it sells more for each euro of assets than a year ago:
   draw: true
-  alt: Nine tests in three groups with seven ticks and two crosses, for the accruals and the gross margin.
+  alt: Nine bars for nine tests. Seven are passed and two are not.
   chart: 'Tesla''s score fell from 8 in 2022 to 3 in 2023, while Ford''s stayed at 6 or below:'
   color:
+    "\\text{Asset Turnover}_{t-1}": o
     Asset Turnover: a
+  numbers: 1 \quad \text{since } [a:0.9] > [o:0.8]
+  formula: 8
 beneish-m-score:
   lead: >-
     Take a company whose indices are all 1 and whose total accruals are 2% of its assets. Its M-score
@@ -573,13 +583,28 @@ grover-score:
     Return on Assets: v
 fulmer-h-score:
   lead: >-
-    Take a small company whose nine terms V1 to V9 add up to 6.15, against a constant of 6.08. Its H-score
-    is 0.07, just above the line below which failure is predicted:
+    Take a small company. Its size, V7, adds most to the score, followed by its retained earnings, V1.
+    The nine parts together make 6.35, and a constant of 6.075 goes off. What is left is just above zero,
+    the line below which the model expects a failure:
   draw: true
-  alt: The terms, together 6.15, above the constant of 6.08.
+  alt: Nine bars for what each ratio adds. The seventh, the size of the company, adds most.
   formula: 9
   chart: 'Disney''s H-Score rose from 10.9 in 2021 to 12.7 in 2025, while Comcast''s stood at 11.8 in
     2024:'
+  numbers: >-
+    5.528 \cdot [a:0.2] + 0.212 \cdot [o:1.5] + 0.073 \cdot [v:0.15] + 1.270 \cdot [g:0.2] - 0.120 \cdot
+    [y:0.3] + 2.335 \cdot [e:0.35] + 0.575 \cdot [a:5] + 1.083 \cdot [o:0.1] + 0.894 \cdot [v:1] - 6.075
+    = 0.27
+  color:
+    V_{1}: a
+    V_{2}: o
+    V_{3}: v
+    V_{4}: g
+    V_{5}: "y"
+    V_{6}: e
+    V_{7}: a
+    V_{8}: o
+    V_{9}: v
 reverse-discounted-cash-flow:
   lead: >-
     Take a company with 10 shares at a price of 100 and a cash flow of 80 now, with a discount rate of
@@ -622,62 +647,77 @@ monte-carlo-intrinsic-valuation:
     Shares Outstanding: v
 merton-distance-to-default:
   lead: >-
-    Take a company whose assets are worth 100 and whose debt is 80. The shareholders get what the assets
-    are worth above the debt, here 20, and the lenders get the rest:
+    Take a company with assets worth 100 and a debt of 80 that is due in a year. If the assets are worth
+    less than 80 by then, the shareholders walk away and the lenders get what is left. That is the shaded
+    part. Counted in volatilities, the distance to that point is:
   draw: true
-  alt: >-
-    What lenders and shareholders receive for each asset value: with assets of 100 and a debt of 80 the
-    shareholders get 20.
+  alt: A curve for the value of the assets in a year. The part below the debt of 80 is shaded.
   formula: 4
   chart: >-
     Ford's distance to default fell from 3.2 standard deviations in 2021 to 2.4 in 2022, then rose to
     3.6 in 2025:
+  numbers: >-
+    \frac{\ln\left(\frac{[a:100]}{[o:80]}\right) + \left([v:0.05] - \frac{[g:0.25]^{2}}{2}\right) \cdot
+    [y:1]}{[g:0.25] \cdot \sqrt{[y:1]}} = 0.97
+  color:
+    V: a
+    D: o
+    r: v
+    "\\sigma_{V}": g
+    T: "y"
 iterative-distance-to-default:
+  lead: >-
+    Take a company with assets worth 150 and a debt of 100. It fails if the assets are worth less than
+    the debt in a year. The model finds the value and the volatility of the assets by going back and forth
+    between them and the share price until they agree. The distance, counted in volatilities:
+  draw: true
+  alt: The value of the assets over a year, its expected path for the next one, and the debt far below
+    it.
   formula: 5
   chart: >-
     Distance to default was 6.1 standard deviations in 2021, fell to 0.6 in 2022, and reached 4.7 in 2025:
+  numbers: >-
+    \frac{\ln\left(\frac{[a:150]}{[o:100]}\right) + \left([v:0.08] - \frac{[g:0.20]^{2}}{2}\right) \cdot
+    [y:1]}{[g:0.20] \cdot \sqrt{[y:1]}} = 2.3
+  color:
+    V: a
+    D: o
+    "\\mu": v
+    "\\sigma_{V}": g
+    T: "y"
 naive-distance-to-default:
   lead: >-
-    Take a company whose shares are worth 60 and whose debt is 40. The naive model takes their sum, 100,
-    as the asset value:
+    Take a company whose shares are worth 60 and whose debt is 40. The Merton model has to work out the
+    value of the assets from the share price, step by step. The naive model takes the sum. That is much
+    simpler, and it predicts defaults about as well:
   draw: true
-  alt: Assets of 100, 40 of debt and 60 of shares, with the fall of 60 that leads to default.
+  alt: One bar of 100 for the assets, made up of shares of 60 and a debt of 40.
   formula: 0
-  numbers: 60 + 40 = 100
+  numbers: "[a:60] + [o:40] = 100"
   chart: 'Ford''s distance to default was -0.2 in 2022, the only negative year, and 3.9 in 2025:'
+  color:
+    E: a
+    F: o
 black-cox-model:
   lead: >-
-    Take a company whose assets are worth 100 today. Their value rises and falls, and in year two it drops
-    to 70, below the default point of 80. The Black-Cox model counts a default whenever the path touches
-    that point, not only at the end:
-  paths:
-    lines:
-    - values:
-      - 100
-      - 90
-      - 70
-      - 85
-      - 95
-      label: Asset value
-      color: a
-    levels:
-    - at: 80
-      label: 'Default point: 80'
-    marks:
-    - line: 0
-      at: 2
-      label: Touches the default point
-      under: true
-    below:
-    - at: 0
-      label: Today
-    - at: 4
-      label: Horizon
-  alt: >-
-    A line of the asset value over four periods: 100, 90, 70, 85 and 95, with a dashed line at the default
-    point of 80 that the value touches in period two.
+    Take a company with assets worth 100, whose lenders step in as soon as they fall to 70. On the lower
+    path that happens after a bit more than a year, although the value recovers later. The Merton model
+    only looks at the end and would miss it. The chance that any path touches the limit:
+  draw: true
+  alt: Two paths for the assets of a company. One touches the level of 70 after about a year and recovers.
   formula: 2
   chart: 'Ford''s Black-Cox distance to default was 2.4 in 2022, down from 3.2 in 2021, and 3.6 in 2025:'
+  numbers: >-
+    N\left(\frac{-[a:0.357] - [o:0.03] \cdot [v:2]}{[g:0.2] \cdot \sqrt{[v:2]}}\right) + \left(\frac{[y:70]}{[e:100]}\right)^{2
+    \cdot [o:0.03]/[g:0.2]^{2}} \cdot N\left(\frac{-[a:0.357] + [o:0.03] \cdot [v:2]}{[g:0.2] \cdot \sqrt{[v:2]}}\right)
+    = 16\%
+  color:
+    x: a
+    "\\nu": o
+    T: v
+    "\\sigma_{V}": g
+    D: "y"
+    V: e
 synthetic-credit-rating:
   lead: >-
     Take a large company with an operating income of 40 and an interest expense of 10. The operating income
@@ -696,17 +736,19 @@ peer-comparison:
   chart: 'Price-to-Sales ranks highest among the peers at 100%, and Gross Margin lowest at 50%:'
 magic-formula:
   lead: >-
-    Take three companies, each ranked from 1 to 3 on earnings yield and on return on capital. Company
-    A ranks 1st on yield and 2nd on return, so its total rank is 3; B totals 4 and C totals 5. The lowest
-    total ranks best:
+    Take three companies, each with a rank from 1 to 3 on how cheap it is and on how good its business
+    is. Company B has the best business but is also the most expensive. Company A is good at both, and
+    the lowest sum wins:
   draw: true
-  alt: 'The ranks of three companies on yield and return: A totals 3, B 4 and C 5.'
+  alt: 'Three stacked bars: Company A adds up to 3, B to 4 and C to 5.'
   chart: >-
     Apple ranked first in every year from 2021 to 2025, while Intel's rank fell from 3 in 2021 to 5 in
     2022:
   color:
     Earnings Yield Rank: a
     Return on Capital Rank: o
+  numbers: "\\text{Rank}([a:1] + [o:2]) = \\text{Rank}(3) = 1"
+  formula: 2
 mohanram-g-score:
   lead: >-
     Take a growth company that meets six of Mohanram's eight signals. Its profit is not steady and its
@@ -724,16 +766,26 @@ dechow-f-score:
   alt: An average company with a probability of 0.37% above this company with 0.31%.
   formula: 2
   chart: 'Super Micro''s F-Score rose from 0.65 in 2023 to 6.13 in 2024, then fell to 0.83 in 2025:'
-  numbers: "\\frac{[a:0.0031]}{[o:0.0037]} = 0.84"
   color:
     Probability: a
+  numbers: "\\frac{[a:0.0031]}{0.0037} = 0.84"
 montier-c-score:
   lead: >-
-    Take a company that shows four of the six warning signs. The signs for its inventory and its depreciation
-    stay off:
+    Take a company with a profit that runs ahead of its cash, customers who pay later, more of its other
+    assets and a balance sheet that grows fast. Its inventory and its depreciation look normal. One sign
+    says little, but four out of six are a reason to read the accounts closely:
   draw: true
-  alt: A list of six warning signs, four of them present.
+  alt: Six bars for six warning signs. Four are 1 and two are 0.
   chart: 'Microsoft and Super Micro both scored 5 in 2021, while Apple''s score fell from 4 to 2 by 2022:'
+  numbers: "[a:1] + [o:1] + [v:0] + [g:1] + [y:0] + [e:1] = 4"
+  color:
+    S_{1}: a
+    S_{2}: o
+    S_{3}: v
+    S_{4}: g
+    S_{5}: "y"
+    S_{6}: e
+  formula: 7
 accruals-ratio:
   lead: >-
     Take a company with net income of 100 and cash flow from operations of 80. It invested 30, so its
@@ -799,14 +851,54 @@ return-decomposition:
   numbers: "[a:20\\%] + [o:5\\%] = 25\\%"
   chart: 'AMD''s total return was 128% in 2023 after -56% in 2022:'
 quality-score-qmj:
+  lead: >-
+    Take a company that is more profitable, faster growing and safer than most, but that pays out a little
+    less than average. Each part is a score in which zero is the average company. Their sum is scored
+    once more against all companies, written as Z:
+  draw: true
+  alt: Four steps for profitability, growth, safety and payout that add up to 2.2.
   chart: 'Intel''s Quality Score fell from 0.20 in 2019 to -1.34 in 2025:'
+  numbers: Z([a:1.2] + [o:0.3] + [v:0.8] + [g:(-0.1)]) = Z(2.2)
+  color:
+    Profitability: a
+    Growth: o
+    Safety: v
+    Payout: g
+  formula: 7
 value-score:
+  lead: >-
+    Take a company with an EBITDA of 12 that costs 120, debts included. Next to this ratio the score looks
+    at earnings, book value, sales, cash flow and the money returned to shareholders, each against the
+    price. A share can look cheap on one of them by accident, but not easily on six:
+  draw: true
+  alt: Bars from a market value of 100 to an enterprise value of 120.
   chart: 'Intel''s Value Score fell from 1.43 in 2021 to -0.21 in 2023, then rose to 0.27 in 2025:'
+  numbers: "\\frac{[a:12]}{[o:100] + [v:30] + [g:10] + [y:5] - [e:25]} = 10\\%"
+  color:
+    EBITDA: a
+    Market Capitalization: o
+    Total Debt: v
+    Minority Interest: g
+    Preferred Stock: "y"
+    Cash and Cash Equivalents: e
+  formula: 3
 factor-analysis:
-  formula: 0
+  lead: >-
+    Take a portfolio that buys companies with a high score and sells those with a low one. In a month
+    in which stocks lose 3% it earns 1.2%. Half of that comes from the falling market, as its beta is
+    below zero. The alpha is what the score itself adds:
+  draw: true
+  alt: Bars for the alpha, the part of the market and the rest, which add up to 1.2%.
+  formula: 3
   chart: >-
     The mean information coefficient of the Piotroski Score was -0.13, and that of the Altman Z-Score
     0.12:
+  numbers: "[a:0.5\\%] + [o:(-0.2)] \\cdot [v:(-3\\%)] + [g:0.1\\%] = 1.2\\%"
+  color:
+    "\\alpha": a
+    "\\beta": o
+    R_{U,t}: v
+    "\\epsilon_{t}": g
 kaplan-zingales-index:
   lead: >-
     Take a firm with cash flow of 0.1 of its lagged net PPE, Q of 1.5, a debt share of 0.3, dividends
@@ -893,27 +985,34 @@ accounting-conservatism:
     Average Total Assets: o
 benford-s-law-score:
   lead: >-
-    Take the first digits of a long list of reported numbers. Benford's law expects a 1 in 30.1% of them
-    and a 9 in only 4.6%:
+    Take the first digits of all numbers in the accounts of a company. Almost a third should be a 1, because
+    an amount has to double to get from 1 to 2, but only grows by a tenth from 9 to 10. Numbers that people
+    make up rarely follow this. For a 1:
   draw: true
-  alt: The expected share of each first digit, from 30.1% for the 1 to 4.6% for the 9.
+  alt: Nine bars that go down from 30.1% for a 1 to 4.6% for a 9.
   formula: 0
-  numbers: "\\frac{\\ln\\left(1 + \\frac{1}{1}\\right)}{\\ln\\left(10\\right)} = 30.1\\%"
+  numbers: "\\frac{\\ln\\left(1 + \\frac{1}{[a:1]}\\right)}{\\ln\\left(10\\right)} = 30.1\\%"
   chart: >-
     The distance of Apple's digits from Benford's law was 0.032 in 2025, against 0.026 in 2024 and 0.036
     in 2023:
+  color:
+    d: a
 earnings-consistency:
   lead: >-
-    Take a company whose earnings per share changed by 1, 2, 1 and -1 over four years. The average change,
-    0.75, divided by the average size of a change, 1.25, gives a consistency of 0.6:
+    Take a company whose earnings per share went up by 1, 2 and 1, and then down by 1. If they had only
+    gone up, the consistency would be 1. The one bad year counts twice: it lowers the average on top and
+    not the one below, where only the size of each change matters:
   draw: true
-  alt: Steps of +1, +2, +1 and -1 that end 3 higher after moves of 5 in total.
-  numbers: "\\frac{1 + 2 + 1 - 1}{1 + 2 + 1 + 1} = 0.6"
+  alt: 'Four bars for the change in the earnings per share: 1, 2, 1 and -1.'
+  numbers: >-
+    \frac{\operatorname{mean}([a:1], [a:2], [a:1], [a:-1])}{\operatorname{mean}(\lvert [a:1]\rvert, \lvert
+    [a:2]\rvert, \lvert [a:1]\rvert, \lvert [a:-1]\rvert)} = \frac{0.75}{1.25} = 0.6
   chart: >-
     Microsoft's streak of earnings increases rose from 3 in 2021 to 7 in 2025, while Apple's fell to 0
     in 2024:
   color:
-    EPS: a
+    "\\Delta\\text{EPS}": a
+  formula: 3
 optimal-capital-structure:
   lead: >-
     Take a company financed 70% with equity, which costs 10%, and 30% with debt at 4% before tax. With
@@ -1011,7 +1110,21 @@ discretionary-accruals:
     Total Accruals: a
     Non Discretionary Accruals: o
 ohlson-juettner-nauroth-model:
+  lead: >-
+    Take a share of 100 that is expected to earn 5 next year and 5.50 in the year after. That growth of
+    10% fades to 1% in the end. The model asks which yearly return makes 100 the right price for all of
+    it:
+  draw: true
+  alt: Bars for the earnings per share, which rise 10% in the first year and less in each year after.
   chart: 'Coca-Cola''s implied cost of equity peaked at 9.8% in 2024, against 6.8% in 2023:'
+  numbers: "[a:0.02] + \\sqrt{[a:0.02]^{2} + \\frac{[o:5]}{[v:100]} \\cdot ([g:0.10] - [y:0.01])} = 9\\%"
+  color:
+    "\\text{EPS}_{1}": o
+    P_{0}: v
+    g_{2}: g
+    g: "y"
+    A: a
+  formula: 2
 gordon-growth-implied-cost-of-capital:
   lead: >-
     Take a share that costs 50 and earns 4 per share next year. With all earnings paid out and no growth,
@@ -1043,13 +1156,17 @@ average-implied-cost-of-capital:
     Gordon: "y"
 frankel-lee-value:
   lead: >-
-    Take a share that costs 100, which the analysts' forecasts make worth 120. Its value to price is 1.2,
-    so the price stays below the value:
+    Take a share with a book value of 60. Analysts expect profits above what shareholders ask, and those
+    extra profits are worth 60 today. The value is then 120, while the share costs 100. A ratio above
+    1 means that the price is low for those forecasts:
   draw: true
-  alt: A value of 120 above a price of 100, with the missing 20 dashed.
+  alt: Steps from a book value of 60 to a value of 120, next to a price of 100.
   formula: 3
-  numbers: "\\frac{120}{100} = 1.2"
+  numbers: "\\frac{[a:120]}{[o:100]} = 1.2"
   chart: 'Coca-Cola''s value to price was above 1 in 2021 and 2024, while Apple''s fell to 0.35 in 2025:'
+  color:
+    V: a
+    P_{0}: o
 equity-duration:
   lead: >-
     Take a share that costs 100 and pays 20 a year for five years, discounted at 10%. Those payments are
@@ -1126,7 +1243,17 @@ adjusted-present-value:
     Unlevered Firm Value: a
     Present Value of Tax Shields: o
 shumway-hazard-model:
+  lead: >-
+    Take a company with a score of -4. Its chance of going bankrupt within a year is 1.8%. The score goes
+    up when the company has more debt, when the share did worse than the market and when it swings more.
+    One point extra makes the chance almost three times as high:
+  draw: true
+  alt: Six bars for the chance of bankruptcy, which goes up from 0.03% to 4.7%.
   chart: 'The bankruptcy probability was highest in 2024 at 0.26%, and 0.01% in 2021:'
+  numbers: "\\frac{\\exp\\left([a:-4]\\right)}{1 + \\exp\\left([a:-4]\\right)} = 1.8\\%"
+  color:
+    H: a
+  formula: 2
 cash-runway:
   lead: >-
     Take a company with 120 of cash and short-term investments, which uses 10 of cash a month. The cash
@@ -1193,15 +1320,62 @@ calculated-billings:
     Deferred Revenue: o
     Revenue: a
 accrual-quality:
+  lead: >-
+    Take a company that books a sale this year and is paid in the next. Its working capital then moves
+    along with the cash flows of last year, this year and next year. What they do not explain is an estimate
+    that was off. The smaller those errors are, the more the profit can be trusted:
+  draw: true
+  alt: Five bars around zero for the part of the working capital that the cash flows do not explain.
   chart: 'Microsoft''s accrual error fell from 0.055 in 2020 to 0.020 in 2025:'
+  numbers: "\\operatorname{std}\\left([a:1], [a:-2], [a:0.5], [a:1.5], [a:-1]\\right) = 1.5\\%"
+  color:
+    e_{t}: a
+  formula: 1
 mcnichols-accrual-quality:
+  lead: >-
+    Take a company that grows fast. Its unpaid invoices go up because it sells more, and a model with
+    only cash flows takes that for an error, the grey bars. When the growth in sales and the buildings
+    and machines are counted too, much less stays unexplained:
+  draw: true
+  alt: Two bars for each of five years. The ones after sales and buildings are counted are much shorter.
   chart: 'Apple''s McNichols accrual quality fell from 0.028 in 2020 to 0.009 in 2025:'
+  numbers: "\\operatorname{std}\\left([a:0.8], [a:-1.2], [a:0.3], [a:1], [a:-0.9]\\right) = 1.0\\%"
+  color:
+    e_{t}: a
+  formula: 1
 earnings-attributes:
+  lead: >-
+    Take a company that earned 4 per share last year. Of each euro, 80 cents tends to come back the year
+    after. The closer that slope is to 1, the more a profit says about the next one. The dots near the
+    line show that the earnings can also be predicted well:
+  draw: true
+  alt: 'A cloud of dots around a rising line: the earnings per share of this year against last year.'
   chart: 'Microsoft''s persistence rose from -0.06 in 2018 to 1.05 in 2025:'
+  numbers: "[a:0.50] + [o:0.80] \\cdot [v:4] + [g:0.30] = 4.00"
+  color:
+    "\\phi_{0}": a
+    "\\phi_{1}": o
+    "\\text{EPS}_{t-1}": v
+    "\\nu_{t}": g
+  formula: 0
 leuz-earnings-management-measures:
+  lead: >-
+    Take a company whose profit goes up by exactly 1 a year, while the cash it receives moves from 4 to
+    16. Some smoothing is normal, since sales are booked before they are paid. But a profit that is this
+    much calmer than the cash can mean that it is managed:
+  draw: true
+  alt: 'Bars for three years: a profit of 9, 10 and 11 next to a cash flow of 4, 10 and 16.'
   chart: >-
     Apple's operating earnings smoothness ranged between 0.57 and 1.49, lowest in 2020 and highest in
     2024:
+  numbers: >-
+    \frac{\operatorname{std}\left(\frac{[a:9]}{[v:100]}, \frac{[a:10]}{[v:100]}, \frac{[a:11]}{[v:100]}\right)}{\operatorname{std}\left(\frac{[o:4]}{[v:100]},
+    \frac{[o:10]}{[v:100]}, \frac{[o:16]}{[v:100]}\right)} = 0.17
+  color:
+    Operating Income: a
+    Cash Flow from Operations: o
+    "\\text{Total Assets}_{t-1}": v
+  formula: 1
 graham-criteria:
   lead: >-
     Take a company that meets five of Graham's seven tests. It fails the financial condition test and
@@ -1209,10 +1383,10 @@ graham-criteria:
   draw: true
   alt: 'A list of seven tests, five passed and two failed: the finances and the dividend record.'
   formula: 9
-  numbers: 1 + 0 + 1 + 0 + 1 + 1 + 1 = 5
   chart: 'Coca-Cola met more of the criteria over time, rising from 1 in 2000 to 4 in 2025:'
   color:
     Criterion: a
+  numbers: "[a:1] + [a:0] + [a:1] + [a:0] + [a:1] + [a:1] + [a:1] = 5"
 return-on-incremental-invested-capital-roiic:
   lead: >-
     Take a company whose invested capital grows from 300 to 400, and whose after-tax operating profit
@@ -1254,14 +1428,19 @@ normalized-earnings:
     Operating Income: a
 lintner-dividend-model:
   lead: >-
-    Take a company whose earnings rise from 20 to 28 over five years, with a target payout of half. Each
-    year the dividend moves half of the way to the target:
+    Take a company whose profit rises from 20 to 28 and stays there. It does not raise the dividend at
+    once, since a cut later would be worse. Each year it goes half of the way to its target, which is
+    what c says. The part of the profit it wants to pay out in the end:
   draw: true
-  alt: A target that rises from 10 to 14 and a dividend that follows it to 13.
+  alt: Six bars for the dividend, which steps from 10 towards a target of 14.
   formula: 2
   chart: >-
     Procter & Gamble's target payout ratio was 28%, against -49% for Coca-Cola and -11% for Johnson &
     Johnson:
+  numbers: "\\frac{[a:0.25]}{[o:0.5]} = 50\\%"
+  color:
+    b: a
+    c: o
 relative-valuation:
   lead: >-
     Take a company whose regression predicts a P/E of 20 from its growth, payout and risk. It trades at
@@ -1408,5 +1587,21 @@ cash-flow-return-on-investment-cfroi:
     CFROI: o
     Non Depreciating Assets: v
 creditgrades-model:
+  lead: >-
+    Take a company that has a chance of 89.3% to survive the next five years. A lender who gets half back
+    after a default wants to be paid for that risk. H is the value today of the defaults up to that year.
+    The extra interest a year that makes up for it:
+  draw: true
+  alt: A line for the chance that a company survives, from 100% today to 89.3% after five years.
   formula: 4
   chart: 'The credit spread was 1.5% in 2021, 6.9% in 2022, the highest year, and 5.5% in 2025:'
+  numbers: >-
+    \frac{[a:0.04] \cdot (1 - [o:0.5]) \cdot (1 - [v:1] + [g:0.0935])}{[v:1] - [y:0.893] \cdot \exp\left(-[a:0.04]
+    \cdot [e:5]\right) - [g:0.0935]} = 1.1\%
+  color:
+    "\\text{Survival}(0)": v
+    "\\text{Survival}_{t}": "y"
+    H_{t}: g
+    r: a
+    R: o
+    t: e

@@ -65,8 +65,19 @@ asset-swap-spread:
     Dirty Price: o
     Annuity: v
 bank-of-england-yield-curve:
+  lead: >-
+    Take a rate of 4% on British government loans of ten years. One pound that is paid back in ten years
+    is then worth 67 pence today. The Bank of England gives such a rate for every maturity, and each has
+    a discount factor of its own:
+  draw: true
+  alt: 'A falling curve: one pound in ten years is worth 0.67 today.'
   chart: >-
     The thirty-year yield on the Bank of England curve rose from 5.81% in April 2026 to 6.00% in September:
+  numbers: "\\exp\\left(-[a:0.04] \\cdot [o:10]\\right) = 0.67"
+  color:
+    r: a
+    t: o
+  formula: 0
 bond-analytics:
   lead: >-
     Take a five-year bond that pays 1 every half year and repays 100 at the end, at a yield of 4%. Its
@@ -988,7 +999,7 @@ vasicek-fong-exponential-spline:
     years:
   numbers: "[a:0.55 + 0.30 - 0.20 + 0.25 - 0.15 + 0.12 + 0.08 + 0.03 + 0.02] = 1"
   color:
-    "a_{k}": a
+    a_{k}: a
 yield-curve-principal-components:
   chart: >-
     The first component, the level, loads between 0.13 at one month and 0.37 at five years, and the second,

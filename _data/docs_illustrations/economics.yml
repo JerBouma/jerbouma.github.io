@@ -195,9 +195,20 @@ deficit-to-gdp:
 interest-expenditure:
   chart: 'US government interest payments reached 1.24 trillion in 2025, up from 428 billion in 2015:'
 interest-expenditure-to-gdp:
+  lead: >-
+    Take a country with a GDP of 1,000 billion that pays 40 billion in interest on its debt. That money
+    cannot go to schools or roads. When interest rates go up the share rises slowly, since only the loans
+    that are renewed get the new rate:
+  draw: true
+  alt: 'Two bars: a GDP of 1,000 billion and an interest bill of 40 billion.'
   chart: >-
     The United Kingdom's interest cost peaked at 4.3% of GDP in 2022, and the United States' was 4.0%
     in 2025:
+  numbers: "\\frac{[a:40]}{[o:1,000]} = 4\\%"
+  color:
+    Interest Payable: a
+    Nominal GDP: o
+  formula: 0
 interest-expenditure-to-revenue:
   lead: 'Take a government that collects 40 in revenue in a year, of which 8 goes to interest on its debt:'
   draw: true
@@ -210,7 +221,18 @@ interest-expenditure-to-revenue:
 expenditure-by-function-cofog:
   chart: 'Health spending reached 3.01 trillion US dollars in 2024, up from 1.92 trillion in 2018:'
 expenditure-by-function-to-gdp:
+  lead: >-
+    Take a country with a GDP of 100 in which the government spends 45. Most goes to pensions and support,
+    and 8 to health care. Set against GDP instead of the budget, countries with a large and a small government
+    can be compared. For health:
+  draw: true
+  alt: A bar of government spending in five parts above a bar for the whole GDP.
   chart: 'US defence spending peaked at 3.5% of GDP in 2020, and was 3.1% in 2024:'
+  numbers: "\\frac{[a:8]}{[o:100]} = 8\\%"
+  color:
+    Function Expenditure: a
+    Nominal GDP: o
+  formula: 0
 government-debt-dynamics:
   lead: >-
     Take a country whose primary balance is 1% of GDP, while the balance that keeps debt stable is 2%.
@@ -289,10 +311,22 @@ net-international-investment-position:
   numbers: "[a:120] - [o:150] = -30"
   chart: 'The US position fell from -7.59 trillion in 2015 to a low of -22.13 trillion in 2024:'
 net-international-investment-position-to-gdp:
+  lead: >-
+    Take a country whose people and companies own 500 billion dollars abroad, while foreigners own 300
+    billion here. On balance it is a lender to the rest of the world. In euros, as its GDP is in euros
+    too:
+  draw: true
+  alt: 'Three bars: 500 owned abroad, 300 owned by foreigners and a GDP of 900.'
   formula: 0
   chart: >-
     The United States' net position reached -76% of GDP in 2024, against 88% for the Netherlands at its
     2020 peak:
+  numbers: "\\frac{([a:500] - [o:300]) \\cdot [v:0.90]}{[g:900]} = 20\\%"
+  color:
+    External Financial Assets: a
+    External Liabilities: o
+    Exchange Rate: v
+    Nominal GDP: g
 foreign-exchange-reserves:
   chart: 'China''s reserves reached 3.75 trillion US dollars in 2025, against 3.10 trillion in 2016:'
 reserves-import-cover:
@@ -310,13 +344,16 @@ reserves-import-cover:
     cover rose from 1.4 months in 2016 to 2.8 months in 2025:
 underlying-inflation:
   lead: >-
-    Take a price index without food and energy, whose prices swing the most. It stood at 100 a year ago
-    and stands at 110 now, a rise of 10% over twelve months:
+    Take a price index without food and energy, whose prices swing the most. What is left moves slowly
+    and shows better where inflation is going. The index stood at 100 a year ago and stands at 103 now:
   draw: true
-  alt: A calm line from 100 to 110 through the jumps of food and energy prices.
+  alt: A price index over thirteen months, from 100 a year ago to 103 now.
   formula: 0
-  numbers: "\\frac{110}{100} - 1 = 10\\%"
+  numbers: "\\frac{[a:103]}{[o:100]} - 1 = 3\\%"
   chart: 'Both measures of underlying US inflation stayed between 2.6% and 2.9% from May to October 2026:'
+  color:
+    I_{t}: a
+    I_{t-12}: o
 consumer-price-index:
   chart: 'Germany''s consumer price index rose from 91.9 in 2008 to 105.8 in 2020:'
 inflation-rate:
@@ -355,7 +392,18 @@ business-confidence-index:
 composite-leading-indicator:
   chart: 'The United Kingdom''s index rose from 98.3 in June 2023 to 99.4 in December:'
 house-prices:
+  lead: >-
+    Take a country in which houses became 80% more expensive in 15 years, while incomes rose by 50%. A
+    buyer with an average income now has to pay a fifth more of it than at the start. Above 100 houses
+    have become harder to afford:
+  draw: true
+  alt: 'Two lines from 100: house prices end at 180 and incomes at 150.'
   chart: 'Real house prices in the Netherlands peaked at 157 in 2021, and Japan''s at 121 in 2022:'
+  numbers: "\\frac{[a:180]}{[o:150]} \\cdot 100 = 120"
+  color:
+    Nominal House Price Index: a
+    Income Index: o
+  formula: 0
 rent-prices:
   chart: 'Turkish rents rose to 405 in 2023 from 100 in 2015:'
 share-prices:
@@ -504,9 +552,21 @@ balanced-approach-rule:
   numbers: "[a:2\\%] + [o:4\\%] + 0.5 \\cdot ([o:4\\%] - [v:2\\%]) + 1.0 \\cdot [g:1\\%] = 8\\%"
   chart: 'The balanced approach rule peaked at 12.3% in 2022 and fell to -1.3% in 2020:'
 inertial-taylor-rule:
+  lead: >-
+    Take a central bank with a rate of 5%, while the ordinary rule says 3%. It does not go there at once,
+    as large steps upset markets and the data can still change. Each quarter keeps 85% of the old rate,
+    so after a year a little over half of the distance is left:
+  draw: true
+  alt: Bars that go down from 5% in smaller and smaller steps to the 3% of the rule.
   chart: >-
     The inertial Taylor rule was 0.5% in 2020 and peaked at 6.0% in 2022, while the policy rate stood
     at 1.7% that year:
+  numbers: "[a:0.85]^{4} \\cdot [o:5\\%] + \\left(1 - [a:0.85]^{4}\\right) \\cdot [v:3\\%] = 4.0\\%"
+  color:
+    "\\rho": a
+    "\\text{Policy Rate}_{t-1}": o
+    Balanced Approach Rate: v
+  formula: 1
 yield-curve-recession-probability:
   lead: >-
     Take a spread of 0.5 points between the 10-year and 3-month yields. The model turns it into a 19.8%
@@ -602,7 +662,20 @@ excess-money-growth:
 central-bank-policy-rate:
   chart: 'The US policy rate rose from 0.1% in 2021 to 5.4% in 2023:'
 overnight-rate:
+  lead: >-
+    Take money that is lent out anew each night at 4%. A loan of Friday runs until Monday, so it earns
+    three days of interest. Each day the interest is added and earns interest itself. One euro had grown
+    to 1.0200, and after this weekend it is:
+  draw: true
+  alt: Five bars for the interest on each day. Friday is three times as high as the others.
   chart: 'The euro area''s overnight rate rose from 1.9% in April 2026 to 2.4% in September:'
+  numbers: "[a:1.0200] \\cdot \\left(1 + \\frac{[o:0.04] \\cdot [v:3]}{[g:360]}\\right) = 1.0203"
+  color:
+    "\\text{Growth}_{t-1}": a
+    "\\text{Overnight Rate}_{t-1}": o
+    "\\text{Days}_{t-1}": v
+    Day Count: g
+  formula: 0
 short-term-interest-rate:
   chart: 'The US three-month rate peaked at 5.4% in the third quarter of 2023 and was 3.9% at the end
     of 2025:'
@@ -657,35 +730,51 @@ central-bank-balance-sheet:
     in the second quarter of 2025:
 net-liquidity:
   lead: >-
-    Take a central bank with 100 of total assets. Of these, 20 sit in the Treasury's cash account and
-    10 in overnight reverse repos, which leaves 70 of net liquidity:
+    Take a central bank that holds 100 in bonds and other assets, paid for with new money. Of that money,
+    20 sits in the account of the Treasury and 10 is lent back to the central bank overnight. Neither
+    can be used in the markets. What is left:
   draw: true
-  alt: A ring of 100 in assets with 20 for the Treasury, 10 in reverse repos and 70 left.
+  alt: A bar of 100 that goes down by 20 and by 10 to 70.
   color:
     Federal Reserve Total Assets: a
     Treasury General Account: o
     Overnight Reverse Repo: g
-  numbers: 100 - [o:20] - 10 = 70
+  numbers: "[a:100] - [o:20] - [g:10] = 70"
   chart: >-
     US net liquidity fell from 5.86 trillion in mid-November 2026 to 5.70 trillion at the end of that
     month, the lowest point shown:
+  formula: 0
 natural-rate-of-interest:
   lead: >-
-    Take an economy whose trend growth is 1.5% a year, with other determinants adding 0.5 points. Its
-    natural rate is 2%:
+    Take an economy that can grow by 1.5% a year. Other causes, such as how much people want to save,
+    add half a point. At a rate of 2% after inflation the economy is neither pushed nor held back. A central
+    bank above that level slows it down:
   draw: true
-  alt: A bar of 2%, 1.5% from trend growth and 0.5% from other determinants.
+  alt: A bar of 1.5% for growth with 0.5% on top, next to a bar of 2%.
   color:
     Trend Growth: a
     Other Determinants: o
-  numbers: 1.5\% + 0.5\% = 2\%
+  numbers: "[a:1.5\\%] + [o:0.5\\%] = 2\\%"
   chart: >-
     The natural rate for the United States rose from 0.8% in the first quarter of 2025 to 1.1% in the
     first quarter of 2026:
+  formula: 1
 laubach-williams-natural-rate:
+  lead: >-
+    Take an economy that can grow by 1.8% a year. Fast growth makes companies want to invest, and that
+    keeps interest rates up. Other causes, such as people who save more for a longer life, pull the rate
+    down by 1%. The rate after inflation at which the economy is in balance:
+  draw: true
+  alt: 'Two falling lines over 40 years: trend growth to 1.8% and the natural rate to 0.8%.'
   chart: >-
     The Laubach-Williams estimate for the United States rose from 1.4% in the first quarter of 2025 to
     1.6% in the first quarter of 2026:
+  numbers: "[a:1] \\cdot [o:1.8\\%] + [v:(-1\\%)] = 0.8\\%"
+  color:
+    c: a
+    Trend Growth: o
+    Other Determinants: v
+  formula: 1
 consumer-inflation-expectations:
   chart: 'Expected inflation over the next year rose from 3.5% in May 2026 to 3.9% in October:'
 survey-inflation-expectations:
@@ -763,9 +852,20 @@ climate-scenarios-ngfs:
 greenhouse-gas-emissions:
   chart: 'Germany''s emissions per person fell from 11.0 tonnes in 2015 to 8.0 in 2023:'
 energy-intensity:
+  lead: >-
+    Take a country that uses less energy than 20 years ago, although its economy is 40% larger. Better
+    machines and homes play a part, and so does the move from factories to services. It now uses 100 billion
+    kilos of oil a year, or as much in gas and power. For each euro of GDP, in kilos:
+  draw: true
+  alt: 'Two lines from 100: the economy grows to 140 while the use of energy falls to 85.'
   chart: >-
     Germany's energy intensity fell from 112.1 kilograms of oil equivalent per thousand euros of GDP in
     2015 to 67.7 in 2023:
+  numbers: "\\frac{[a:100]}{[o:1{,}000]} = 0.1"
+  color:
+    Gross Inland Energy Consumption: a
+    Gross Domestic Product: o
+  formula: 0
 energy-import-dependency:
   lead: >-
     Take a country that uses 100 of energy in a year, while ships that refuel in its ports take another
@@ -834,7 +934,18 @@ circular-material-use-rate:
   numbers: "\\frac{[o:30]}{[a:100]} = 30\\%"
   chart: 'The Netherlands'' circular material use rate rose from 27.4% in 2015 to 30.2% in 2023:'
 environmental-taxes:
+  lead: >-
+    Take a country with a GDP of 1,000 billion that raises 21 billion from taxes on things that harm the
+    environment. By far the most comes from petrol, gas and electricity. If people drive and burn less
+    because of the tax, the share falls, so a low one can also be good news:
+  draw: true
+  alt: Steps of 15 for energy, 5 for transport and 1 for pollution, which add up to 21.
   chart: 'Environmental tax revenue in Germany fell from 2.6% of GDP in 2015 to 1.7% in 2023:'
+  numbers: "\\frac{[a:21]}{[o:1,000]} = 2.1\\%"
+  color:
+    Revenue from Environmental Taxes: a
+    Gross Domestic Product: o
+  formula: 0
 unemployment-rates:
   lead: >-
     Take 160 adults. Of them 95 work and 5 are looking for work, and together those 100 are the labour
@@ -854,7 +965,20 @@ labour-productivity:
   numbers: "\\frac{[a:1000]}{[o:500]} = 2"
   chart: 'Bulgaria''s GDP per hour worked rose from 17.1 dollars in 1995 to 34.8 in 2024:'
 income-inequality:
+  lead: >-
+    Take all people of a country in order of income. If everyone earned the same, the poorest half would
+    have half of the income, the dashed line. Here it has 23%. The further the curve hangs below the line,
+    the larger area A becomes and the more unequal the incomes are:
+  draw: true
+  alt: >-
+    A straight line for equal incomes and a curve below it. Between them lies area A, under the curve
+    area B.
   chart: 'US disposable income inequality fell from a Gini of 0.40 in 2013 to 0.38 in 2021:'
+  numbers: "\\frac{[a:0.18]}{[a:0.18] + [o:0.32]} = 0.36"
+  color:
+    A: a
+    B: o
+  formula: 0
 population:
   chart: 'Japan''s population fell from 128.0 million in 2010 to 126.2 million in 2019:'
 life-tables:
@@ -866,9 +990,20 @@ poverty-rate:
 under-five-mortality-rate:
   chart: 'Vietnam''s rate fell from 23.1 deaths per 1,000 live births in 2010 to 17.8 in 2023:'
 maternal-mortality-ratio:
+  lead: >-
+    Take a country in which 12 women died in a year during pregnancy or shortly after a birth, half as
+    many as twenty years before. As a country with more births also has more deaths, the number is given
+    for every 100,000 children born alive:
+  draw: true
+  alt: Five bars for the number of deaths, which goes down from 24 to 12.
   chart: >-
     The US maternal mortality ratio peaked at 31.2 deaths per hundred thousand live births in 2021, against
     4.4 in the Netherlands in 2022:
+  numbers: "\\frac{[a:12]}{[o:150{,}000]} \\cdot 100{,}000 = 8"
+  color:
+    Maternal Deaths: a
+    Live Births: o
+  formula: 0
 education-completion-rate:
   lead: 'Take 100 young people of completion age, of whom 90 finish the level:'
   draw: true
@@ -904,9 +1039,20 @@ women-in-parliament:
   numbers: "\\frac{[o:40]}{[a:100]} = 40\\%"
   chart: 'The US share of seats held by women rose from 19% in 2015 to 29.1% in 2024:'
 homicide-rate:
+  lead: >-
+    Take two countries. Country A counts 90 victims in a year and Country B only 60. But Country B has
+    1 million people and Country A has 9 million, so life in Country B is six times as dangerous. For
+    every 100,000 people in Country A:
+  draw: true
+  alt: 'Two bars: 90 victims in a country of 9 million people and 60 in one of 1 million.'
   chart: >-
     Brazil's homicide rate fell from 28.9 per hundred thousand people in 2015 to 20.6 in 2023, the highest
     of the three shown:
+  numbers: "\\frac{[a:90]}{[o:9{,}000{,}000]} \\cdot 100{,}000 = 1"
+  color:
+    Victims of Intentional Homicide: a
+    Population: o
+  formula: 0
 nonfarm-payrolls:
   chart: >-
     US payrolls fell by 20.5 million in April 2020, the largest monthly drop, and rose by 4.6 million
@@ -967,9 +1113,19 @@ labour-market-tightness:
     Vacancies per Occupied Post: a
     Employed per Unemployed: o
 wage-growth:
+  lead: >-
+    Take a worker who gets a raise of 5%, while prices went up by 3% in the same year. A part of the raise
+    only makes up for the higher prices. What is left is how much more can be bought with the wage:
+  draw: true
+  alt: A wage that goes up in one step of 5% and prices that climb slowly by 3%.
   chart: >-
     Real wage growth in the euro area fell from 2.4% in the first quarter of 2024 to 0.1% in the second
     quarter of 2026:
+  numbers: "\\frac{1 + [a:0.05]}{1 + [o:0.03]} - 1 = 1.9\\%"
+  color:
+    Wage Growth: a
+    Inflation Rate: o
+  formula: 1
 labour-force-participation:
   lead: 'Take 100 people of working age: 55 have jobs, 15 are looking for work and 30 are neither:'
   draw: true
