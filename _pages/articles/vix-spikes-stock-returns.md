@@ -4,8 +4,8 @@ seo_title: "Stock Returns After VIX Spikes, Tested 1990 to 2025"
 date: 2036-01-08 15:00:00 +0100
 last_modified_at: 2036-01-08
 permalink: /articles/vix-spikes-stock-returns
-excerpt: "In the year after a day with the VIX above 30, the S&P 500 returned about 25% with dividends, twice the 12% after an average day. Counted once per spike, from the first close above 30, it was about 10%."
-description: "Stock returns after VIX spikes, tested on the S&P 500 from 1990 to 2025: high fear came before better years, but mostly in a few long crises and after the peak."
+excerpt: "In the year after a day with the VIX above 30, the S&P 500 returned about twice as much as usual. An investor who bought on the first such day of each spike earned no more than in an average year."
+description: "Stock returns after VIX spikes, tested on the S&P 500 from 1990 to 2025: high fear came before better years, but buying on the first spike earned only an average year."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The VIX is known as Wall Street's fear gauge, and buying when it is high is old market wisdom. Does a spike in fear really come before good years for stocks, and could an investor have used it on the day?"
 key_points:
-  - "In the year after a day with the VIX above 30, the S&P 500 returned about 25% with dividends, against 12% after an average day (1990 to 2024)."
-  - "More than half of those days fell in three long crises. Counted once per spike, the year after the first close above 30 returned about 10%."
-  - "From 1928 to 1945 the year after the first spike in volatility lost about 6% on average, and in the euro area from 2000 about 2%."
+  - "In the year after a day with the VIX above 30, the S&P 500 returned about 25% with dividends, about twice as much as after an average day."
+  - "Most of that gain came from three long crises. Buying on the first close above 30 of each spike earned about 10% in the next year, no more than an average year."
+  - "Before 1946 and in the euro area, the first spike in volatility was followed by a loss on average."
 cover:
   image: /assets/images/articles/vix-spikes-stock-returns/cover.jpg
   alt: "A pale figure with an open mouth holds its hands to its face on a bridge railing, with a dark blue fjord behind it."
@@ -30,9 +30,9 @@ cover:
 
 On 16 March 2020, five days after the World Health Organization declared a pandemic, the VIX closed at 82.7, its highest close from 1990 to 2025. Over the next 12 months the S&P 500 returned 69% with dividends.
 
-Does a spike in the VIX point to good years for stocks? On average it did. In the year after a day with the VIX above 30, the S&P 500 returned about 25%, twice the 12% after an average day. That fits the textbook idea that investors are paid for bearing risk, so the expected return is higher when risk is high. It also fits the textbook warning that timing the market is hard. More than half of those days fell in three long crises, and an investor who bought on the first close above 30 of each spike earned about 10% in the next year, no more than after an average day. I test this on Cboe's VIX and the S&P 500 with dividends from 1990 to 2025, with checks on the S&P 500 back to 1928 and on the euro area.
+Does a spike in the VIX point to good years for stocks? On average it did. In the year after a day with the VIX above 30, the S&P 500 returned about twice as much as usual. That fits the textbook idea that investors are paid for bearing risk, so the expected return is higher when risk is high. It also fits the textbook warning that timing the market is hard. Most of those days fell in three long crises, and an investor who bought on the first day of each spike earned no more than in an average year. I test this on Cboe's VIX and the S&P 500 with dividends from 1990 to 2025, with checks back to 1928 and on the euro area.
 
-## The Fear Gauge Spends Most of Its Time Below 20
+## The Fear Gauge Is Calm Most of the Time and Jumps in a Crisis
 
 The VIX is the volatility of the S&P 500 that the prices of its options imply for the next 30 days, in annualised percentage points. Robert Whaley designed it for the Chicago Board Options Exchange, which launched it in 1993,[^whaley93] and in 2000 he called it the investor fear gauge.[^whaley00] Since 2003 Cboe has calculated it from a wide range of S&P 500 options.[^cboe] A reading of 30 means the options market expects the index to move about 1.9% on a typical day, against about 1% on an average day since 1990.
 
@@ -56,9 +56,9 @@ above_30 = (vix > 30).mean()
 {% endcapture %}
 {% include ft-chart.html id="vxs-history" src="/assets/data/article-charts.json" label="The VIX, 1990 to 2025" code=code_history mcp="What was the daily close of the VIX, the one-month implied volatility of the S&P 500, from January 1990 to December 2025, and on what share of days did it close above 30?" %}
 
-From 1990 to 2025 the VIX averaged about 19 and closed below 20 on almost two days in three. **It closed above 30 on about one trading day in twelve.** Those days come in bunches. The VIX passed 40 during the collapse of the hedge fund Long-Term Capital Management in 1998, reached 80.9 in November 2008, after Lehman Brothers failed, and 82.7 in March 2020. In April 2025 it went past 50 again in the sell-off after the United States announced sweeping import tariffs.
+From 1990 to 2025 the VIX averaged about 19. **It closed above 30 on about one trading day in twelve, and those days came in bunches.** It passed 40 in 1998, when the hedge fund Long-Term Capital Management collapsed, reached about 80 in November 2008, after Lehman Brothers failed, and again in March 2020. In April 2025 it went past 50 in the sell-off after the United States announced sweeping import tariffs.
 
-## After Days Above 30, the Next Year Returned About Twice as Much
+## After Days of High Fear, the Next Year Returned About Twice as Much
 
 To test the idea, I put every trading day from 1990 to 2025 in a group by the VIX at its close and measure what the S&P 500 returned from that close over the next year, with dividends reinvested. The days of high fear stand out:
 
@@ -97,15 +97,15 @@ by_level.loc["All days"] = days.mean()
 {% endcapture %}
 {% include ft-chart.html id="vxs-levels" src="/assets/data/article-charts.json" label="S&P 500 returns after each level of the VIX, 1990 to 2025" code=code_levels mcp="Using the daily close of the VIX and the S&P 500 Total Return index (^SP500TR) from 1990 to 2025, what was the average return of the S&P 500 over the next 12 months after days with the VIX below 15, 15 to 20, 20 to 25, 25 to 30, 30 to 40 and above 40, and after all days?" %}
 
-**In the year after a day with the VIX above 30, the S&P 500 returned about 25%, against 12% after an average day.** After days above 40 it was more than a third. This is what the theory expects. Kenneth French, William Schwert and Robert Stambaugh found in 1987 that the expected return of the stock market rises with the volatility investors can see coming.[^fss] When the options market prices in a lot of risk, buyers of shares ask for a higher return to carry it.
+**In the year after a day with the VIX above 30, the S&P 500 returned about 25%, against 12% after an average day.** This is what the theory expects. Kenneth French, William Schwert and Robert Stambaugh found in 1987 that the expected return of the stock market rises with the volatility investors can see coming.[^fss] When the options market prices in a lot of risk, buyers of shares ask for a higher return to carry it.
 
-The risk was real as well. In the month after a day above 30, the S&P 500 moved about twice as much as after an average day, and the worst year after such a day, from the middle of March 2008, lost 40%. The pattern is also not a straight line. The weakest years followed a VIX between 20 and 25, while the calmest days, below 15, were followed by about 13%, close to an average day.
+The risk was real as well. In the month after a day above 30, the S&P 500 swung about twice as much as usual, and the worst year after such a day, from March 2008, lost 40%.
 
 ## Counted Once per Spike, Most of the Gain Was Gone
 
-The 732 days with the VIX above 30 are not 732 separate tests. Neighbouring days share most of their next year, and the days come in about 20 spells of high fear. Three long crises, the end of the dot-com bust in 2002, the financial crisis of 2008 and 2009 and the pandemic of 2020, hold more than half of them. They weigh heavily in the average, and they ended in strong recoveries. Giving each spell the same weight brings the 25% down to about 16%, against 12% after an average day, a gap that could simply be chance.
+The days above 30 are not separate tests, because days next to each other share most of their next year. They came in about 20 spells of high fear, and three long crises hold more than half of them: the end of the dot-com bust in 2002, the financial crisis of 2008 and 2009 and the pandemic of 2020. Those crises ended in strong recoveries, so they carry the average.
 
-An investor who acted on the day had another problem. When the VIX first closed above 30, nobody knew how far it would rise, and the year ahead looked very different from the first close than from the peak:
+An investor who wanted to act could only do so on the day the VIX first closed above 30, without knowing how far it would rise or how long the fear would last:
 
 {% capture code_spells %}
 ```python
@@ -149,13 +149,13 @@ by_spell = pd.DataFrame(rows).T
 {% endcapture %}
 {% include ft-chart.html id="vxs-spells" src="/assets/data/article-charts.json" label="S&P 500 returns after each spell of a VIX above 30, 1990 to 2024" code=code_spells mcp="For each spell of the VIX above 30 from 1990 to 2025, starting with a close above 30 after at least three months below it, what did the S&P 500 Total Return index (^SP500TR) return over the next 12 months from the first close above 30 and from the highest close of the spell?" %}
 
-**From the first close above 30, the next year returned about 10% on average, no more than after an average day.** It was positive in 13 of the 19 spells with a full year after them, while the year after an average day was positive more than four times in five. From the highest close of each spell the year returned about 19%, but the highest close is only known once the VIX has come down again. A higher line did better: the first close above 35 or above 40 was followed by about a fifth, but with 16 and 9 spells that too could simply be chance.
+**From the first close above 30, the next year returned about 10% on average, no more than after an average day.** Buying at the highest close of each spell did far better, but that day is only known once the VIX has come down again.
 
-The first spike often came early in a long fall. The spell of the financial crisis began on 15 September 2008, the day Lehman Brothers filed for bankruptcy, and the S&P 500 fell another 42% within the next year. The spells that began in 2000 and 2001, as the dot-com bubble burst, and in December 2021, just before the rate rises of 2022, went the same way. On average, the index fell about 13% below its level of the first close at some point in the following year.
+The first spike often came early in a long fall. The spell of the financial crisis began on 15 September 2008, the day Lehman Brothers filed for bankruptcy, and the S&P 500 fell another 42% within the next year. The spells that began in 2000 and 2001, as the dot-com bubble burst, and in December 2021, just before the rate rises of 2022, went the same way. On average the index fell about 13% below its level of the first close at some point in the following year.
 
 ## Before 1946 and in Europe, the First Spike Came Before Losses
 
-The VIX only starts in 1990, which leaves 36 years and about 20 spells. To go further back, I use the realised volatility of the S&P 500, the size of its daily moves over the past month, as a stand-in. It tracks the VIX closely from 1990, and it gives the same answer over that period: the first spike was no better than an average day. Before 1990 the result depends on the decade:
+The VIX only starts in 1990, which leaves about 20 spells. To go further back, I use a stand-in: the realised volatility of the S&P 500, which measures how large its daily moves were over the past month. It tracks the VIX closely from 1990 and gives the same answer there. Before 1990 the answer depends on the decades:
 
 {% capture code_checks %}
 ```python
@@ -209,15 +209,15 @@ euro_first_spike = eu["next_year"][spell_starts(eu["vstoxx"])].mean()
 {% endcapture %}
 {% include ft-chart.html id="vxs-checks" src="/assets/data/article-charts.json" label="Checks of the returns after high volatility, 1928 to 2025" code=code_checks mcp="Using the S&P 500 index (^GSPC) from 1928 to 2025 and its realised volatility over the past 21 trading days, annualised, what was the average price return over the next 12 months after the first day of each spell with volatility above 30, for 1928 to 1945, 1946 to 1989 and 1990 to 2025, and how does that compare with all days?" %}
 
-**From 1928 to 1945, the year after the first spike above 30 lost about 6% on average, and it was positive in only one of seven spells.** Those spells began with the Wall Street Crash of 1929 and ran through the Great Depression, when the market kept falling for almost three years, and the recession of 1937 and 1938. A reading of 30 then rightly said that risk was high, and the high volatility lasted for years. From 1946 to 1989 the same rule worked every time, in seven spells out of seven, with the crash of October 1987 as the last.
+**From 1928 to 1945, the year after the first spike above 30 lost about 6% on average.** Those spells began with the Wall Street Crash of 1929 and ran through the Great Depression, when the market kept falling for almost three years, and the recession of 1937 and 1938. High volatility then rightly said that risk was high, and it lasted for years. After the war it went the other way, and from 1946 to 1989 every first spike, up to the crash of October 1987, was followed by a gain.
 
-The euro area gives the second warning. The VSTOXX, the euro area's version of the VIX for the Euro Stoxx 50, closed above 30 on almost a fifth of the days from 2000 to 2025, through the dot-com bust, the financial crisis and the euro crisis of 2010 to 2012. Days above 40 came before a good year, but the year after the first close above 30 in a spell lost about 2% on average, against a 2% gain after an average day.
+The euro area gives a second warning. Its version of the VIX, the VSTOXX, measures the same thing for the Euro Stoxx 50. From 2000 to 2025, through the dot-com bust, the financial crisis and the euro crisis of 2010 to 2012, the year after its first close above 30 in a spell lost about 2% on average, while the year after an average day gained about 2%.
 
 ## What This Means for Reading a VIX Spike
 
-Over 36 years of US data, the VIX mostly behaved the way the textbooks say a price of risk should. When it was high, the S&P 500 went on to earn more, about twice as much in the year after a day above 30 as after an average day, and it swung about twice as hard along the way. That fits a reward for carrying risk when others want to shed it, the same idea that explains why [the variance risk premium](/articles/variance-risk-premium) has paid sellers of volatility over the long run.
+Over 36 years of US data, the VIX mostly behaved the way the textbooks say a price of risk should. When it was high, the S&P 500 went on to earn about twice as much as usual, and it swung about twice as hard along the way. That fits a reward for carrying risk when others want to shed it, the same idea that explains why [the variance risk premium](/articles/variance-risk-premium) has paid sellers of volatility over the long run.
 
-As a timing signal on the day, it was much weaker. The gain came mostly from three long crises and from the days around the peak, which are only clear afterwards. The first close above 30 was followed by an average year and an average further fall of about 13%, and before 1946 and in the euro area by losses. For a professional, a VIX spike is better read as a sign that expected returns and risk are both higher than usual than as a sign that the fall is over. My reading is that it depends on what sits behind the spike, which the data shows only in hindsight: a sharp scare in a growing economy, like 1998, 2011 or December 2018, came before far better years than the start of a long bear market, like 2000 or 2008. Next to that, a spike in the VIX can hurt the products built on it, as [the short-volatility funds found out in February 2018](/articles/volmageddon-2018).
+As a signal to buy on the day, it was much weaker. The gain came mostly from three long crises and from the days around the peak, which are only clear afterwards. The first close above 30 was followed by an average year, and before 1946 and in the euro area by losses. For a professional, a VIX spike is better read as a sign that both the expected return and the risk are higher than usual than as a sign that the fall is over. My reading is that it depends on what sits behind the spike, which the data shows only in hindsight: a sharp scare in a growing economy, like 1998, 2011 or December 2018, came before far better years than the start of a long bear market, like 2000 or 2008. Next to that, a spike in the VIX can hurt the products built on it, as [the short-volatility funds found out in February 2018](/articles/volmageddon-2018).
 
 [^whaley93]: [Robert E. Whaley, Derivatives on Market Volatility: Hedging Tools Long Overdue, Journal of Derivatives 1(1), 1993, 71-84](https://doi.org/10.3905/jod.1993.407868){:target="_blank"}
 [^whaley00]: [Robert E. Whaley, The Investor Fear Gauge, Journal of Portfolio Management 26(3), 2000, 12-17](https://doi.org/10.3905/jpm.2000.319728){:target="_blank"}
@@ -230,7 +230,7 @@ As a timing signal on the day, it was much weaker. The gain came mostly from thr
 
 **How the series is built:** the VIX is calculated from the prices of S&P 500 options over a wide range of strike prices and expressed as an annualised volatility in percentage points; Cboe launched this method on 22 September 2003 and back-tested it to January 1990. The VSTOXX is built the same way from options on the Euro Stoxx 50. The total return index reinvests the dividends of the S&P 500.
 
-**What I did to it:** for each trading day I took the return of the index over the next 21, 63 and 252 trading days, counted on the index's own calendar, and matched it to the volatility index of the same day; days where one of the two is missing are left out. Returns are in dollars or euros, before inflation. A spell starts with a close above 30 after at least 63 trading days at or below it and ends when the index has stayed at or below 30 for 63 trading days; the spell of April 2025 has no full year after it and is left out of the averages. In the equal-weight check each spell's days above 30 are averaged first and the spells then count once each. The three long crises that hold more than half of the days above 30 are July 2002 to March 2003, September 2008 to July 2009 and February 2020 to February 2021; without them the days above 30 returned 15.6% against 10.8% for the remaining days. Before 1990 the stand-in for the VIX is the standard deviation of daily log changes of the S&P 500 over the past 21 trading days, annualised, with the same spell rule.
+**What I did to it:** for each trading day I took the return of the index over the next 21, 63 and 252 trading days, counted on the index's own calendar, and matched it to the volatility index of the same day; days where one of the two is missing are left out. Returns are in dollars or euros, before inflation. A spell starts with a close above 30 after at least 63 trading days at or below it and ends when the index has stayed at or below 30 for 63 trading days; the spell of April 2025 has no full year after it and is left out of the averages. In the equal-weight check each spell's days above 30 are averaged first and the spells then count once each, which brings the year after a day above 30 down to about 16%. The three long crises that hold more than half of the days above 30 are July 2002 to March 2003, September 2008 to July 2009 and February 2020 to February 2021; without them the days above 30 returned 15.6% against 10.8% for the remaining days. Before 1990 the stand-in for the VIX is the standard deviation of daily log changes of the S&P 500 over the past 21 trading days, annualised, with the same spell rule.
 
 **Limits:** about 20 spells since 1990 are few, and the returns of neighbouring days overlap, so most averages rest on a handful of episodes. Three gaps could simply be chance: the first close above 30 against an average day (a t-value of -0.6 on 19 spells), the equal-weight average of the spells against an average day (0.8), and the higher returns after the first close above 35 or 40 (about 19% and 21%, t-values of 1.7 and 1.5). The checks before 1990 and in the euro area use price returns without dividends, and realised volatility looks back while the VIX looks ahead.
 
