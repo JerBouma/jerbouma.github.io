@@ -66,7 +66,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/delta-hedging-simulation"] = lambda do |d|
-    d.given(d.signed(nil,[2,6,13,24,31,24,13,6,2],[:n,:n,:n,:m,:m,:m,:n,:n,:n],labels: ["-2.5","-1.8","-1.2","-0.6","0","0.6","1.2","1.8","2.5"],xname: "Hedging result per option"), [["Vega of the option: 37.5","Vega: 37.5"],:a],[["Volatility: 20%","Vol: 20%"],:v],[["Hedged 52 times, once a week","Hedged 52 times"],:o],[["Columns: number of runs with each result","Columns: runs"],:m])
+    counts = [0, 1, 2, 3, 5, 9, 11, 19, 30, 38, 53, 54, 73, 77, 88, 90, 77, 75, 68, 65, 51, 34, 29, 18, 13, 7, 4, 3, 2, 1, 0]
+    bars = counts.each_with_index.map { |n, i| v = -3.0 + i * 0.2; [:bar, v, n, 0, v.abs <= 0.95 ? :g : :n, 0.088] }
+    items = bars + [[:line, [[-0.92, 94], [0.92, 94]], :g], [:text, 0, 98, ["0.92 on each side", "0.92 on each side"], :g, :mid]]
+    d.given(d.plot(["Runs", "Runs"], [-3.2, 3.2], [0, 106], items, :ticks => [[-2, "-2"], [0, "0"], [2, "2"]], :xname => ["Hedging result per option", "Hedging result"]), [["Vega: 37.5", "Vega: 37.5"], :a], [["Volatility: 20%", "Vol.: 20%"], :v], [["Hedged 52 times, once a week", "Hedged 52 times"], :o], [["1,000 runs", "1,000 runs"], :m])
   end
 
   DRAWINGS["options/dual-delta"] = lambda do |d|
@@ -126,7 +129,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/put-call-parity"] = lambda do |d|
-    d.given(d.rows(100,[["The stock, worth 100","The stock: 100"],:a,[[100,:a,nil,""]]],[["Strike of 100, worth 95.12 today, and call less put, 4.88","Strike 95.12, call less put 4.88"],:o,[[95.12,:o,nil,"95.12"],[4.88,:v,nil,"4.88"]]]), [["Call: 10.45","Call: 10.45"],:v],[["Put: 5.57","Put: 5.57"],:e], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y], [["No dividend","No dividend"],:m])
+    items = [[:line, [[70, 0], [100, 0], [130, 30]], :v], [:line, [[70, -30], [100, 0], [130, 0]], :e], [:line, [[70, -30], [130, 30]], :a, true], [:at, 100, :o, "Strike: 100"],
+             [:text, 116, 24, ["Call bought", "Call bought"], :v, :end], [:text, 84, -21.5, ["Put sold", "Put sold"], :e, :start], [:text, 129, -16, ["Dashed: the two together, the stock less 100", "Together: stock less 100"], :a, :end]]
+    d.given(d.plot(["Result at expiry", "Result at expiry"], [70, 130], [-34, 36], items, :zero => true, :ticks => [[75, "75"], [125, "125"]], :xname => ["Stock price", "Stock price"]),
+            [["Stock: 100", "Stock: 100"], :a], [["Call: 10.45", "Call: 10.45"], :v], [["Put: 5.57", "Put: 5.57"], :e], [["1 year", "1 year"], :g], [["Rate: 5%", "Rate: 5%"], :y], [["No dividend", "No dividend"], :m])
   end
 
   DRAWINGS["options/partial-derivative"] = lambda do |d|
