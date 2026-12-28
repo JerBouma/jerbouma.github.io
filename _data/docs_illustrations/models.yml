@@ -190,9 +190,9 @@ altman-z-score:
   formula: 5
 altman-z-score-private-firms:
   lead: >-
-    Take a company that is not on the stock exchange, so there is no market value. This version uses the book value
-    of the equity, which is 0.9 times the liabilities here, with other weights and other limits. The score of 2.75
-    falls just below the safe zone:
+    Take a company that is not on the stock exchange, so there is no market value. The private version of the Altman
+    Z-Score uses the book value of the equity, which is 0.9 times the liabilities here, with other weights and other
+    limits. The score of 2.75 falls just below the safe zone:
   draw: true
   alt: Steps of 0.22, 0.34, 0.62, 0.38 and 1.20 that add up to a score of 2.75.
   numbers: >-
@@ -209,8 +209,8 @@ altman-z-score-private-firms:
 altman-z-score-non-manufacturers:
   lead: >-
     Take a shop or a service company. How much such companies sell for each euro of assets differs so much that
-    sales are left out. The other four ratios get larger weights, which gives a higher score, so this version also
-    has limits of its own:
+    sales are left out. The other four ratios get larger weights. That gives a higher score than the original, so
+    the limits differ too:
   draw: true
   alt: Steps of 1.97, 1.30, 1.34 and 0.95 that add up to a score of 5.56, without a step for sales.
   numbers: 6.56 \cdot [a:0.3] + 3.26 \cdot [o:0.4] + 6.72 \cdot [v:0.2] + 1.05 \cdot [g:0.9] = 5.56
@@ -606,9 +606,9 @@ merton-distance-to-default:
     T: "y"
 iterative-distance-to-default:
   lead: >-
-    Take a company with assets worth 100 and a debt of 80 that is due in a year. This version finds the value, the
-    growth and the volatility of the assets by going back and forth between them and the share price until they
-    agree. With a growth of 8% the distance, counted in volatilities, is:
+    Take a company with assets worth 100 and a debt of 80 that is due in a year. The iterative method finds the
+    value, the growth and the volatility of the assets by going back and forth between them and the share price
+    until they agree. With a growth of 8% the distance, counted in volatilities, is:
   draw: true
   alt: A curve for the value of the assets in a year. The part below the debt of 80 is shaded.
   formula: 5

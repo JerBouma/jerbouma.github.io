@@ -1996,18 +1996,18 @@ multiple-seasonal-trend-decomposition-based-on-loess:
     R_{t}: v
 classical-decomposition:
   lead: >-
-    Take a monthly series that stood at 103 in June. The trend, the average over the twelve months around
-    it, was 100. In other years June was usually 4 above the trend, but this time only 3. What neither
-    the trend nor the season explains is the rest:
+    Take a monthly series that stood at 103 in the marked month. The trend, the average over the twelve months around
+    it, was 100. In other years that month was usually 4 above the trend, but this time only 3. What neither the
+    trend nor the season explains is the rest:
   draw: true
-  alt: Bars for the series of 103, the trend of 100, the season of 4 and the rest of -1.
+  alt: A series with yearly waves, and its rising trend. In one month the season lifts it 4 above the trend.
   formula: 3
   chart: 'Over 2015 to 2025 the classical trend of the energy fund runs between about 14 and 43:'
-  numbers: "[a:103] - [o:100] - [v:4] = -1"
+  numbers: "[g:103] - [a:100] - [o:4] = -1"
   color:
-    x_{t}: a
-    T_{t}: o
-    S_{t}: v
+    x_{t}: g
+    T_{t}: a
+    S_{t}: o
 var-forecast:
   lead: >-
     Take growth of 3% and inflation of 4%. The model forecasts each of them from the last values of both.
@@ -2344,13 +2344,13 @@ data-snooping-test:
     B: o
 reality-check:
   lead: >-
-    Take the best of many trading rules. Each dot is the best rule in a shuffled version of the data,
-    where no rule can really work. In 8 of 50 samples luck alone does better than the rule did in the
-    real data, so its result is no proof that it works:
+    Take many trading rules, of which the best looks good. The test shuffles the data 1,000 times, so that no rule
+    can really work, and notes the best rule each time. In 160 of those samples luck alone does better than the
+    rule did in the real data, so its result is no proof that it works:
   draw: true
-  alt: Fifty dots for the best rule in each random sample. Eight lie above the line of the real best rule.
+  alt: A falling curve with the share of random samples above each value, which is 16% at the best rule.
   formula: 6
-  numbers: "\\frac{[a:8]}{[o:50]} = 0.16"
+  numbers: "\\frac{[a:160]}{[o:1,000]} = 0.16"
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
