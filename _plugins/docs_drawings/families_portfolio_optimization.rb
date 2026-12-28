@@ -222,9 +222,9 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/mean-tail-gini-optimization"] = lambda do |d|
-    d.pf_ten(["Yearly return of the mix (%): the worst years make up the measure", "Yearly return of the mix (%): the worst years make up the measure"], { 2 => :o, 5 => :a },
-             items: [[["Worst year, year 5: -17%", "Worst: -17%"], :a, :bar], [["Second worst, year 2: -14%", "Second: -14%"], :o, :bar],
-                     [["Other years", "Other years"], :n, :bar], [["Each of the two depths counts 0.5", "Each depth: 0.5"], :g]])
+    d.pf_ten(["Yearly return of the mix (%): the worst years make up the measure", "Yearly return of the mix (%): the worst years make up the measure"], { 2 => :b, 5 => :a },
+             items: [[["Worst year, year 5: -17%", "Worst: -17%"], :a, :bar], [["Second worst, year 2: -14%", "Second: -14%"], :b, :bar],
+                     [["Other years", "Other years"], :n, :bar], [["Each of the two depths counts 0.5", "Each depth: 0.5"], :o], ["Average of the two: -15.5%", :a]])
   end
 
   DRAWINGS["portfolio-optimization/mean-range-optimization"] = lambda do |d|
@@ -247,7 +247,7 @@ module DocsIllustrations
   DRAWINGS["portfolio-optimization/mean-conditional-value-at-risk-optimization"] = lambda do |d|
     d.pf_ten(["Yearly return of the mix (%): the tail starts at a loss of 14%", "Yearly return of the mix (%): the tail starts at a loss of 14%"], { 5 => :a, 2 => :o }, levels: [[-14, :o, nil]],
              items: [[["Edge of the tail, dashed: a loss of 14%", "Edge: a loss of 14%"], :o], [["Worst year: 3 points beyond the edge", "Beyond the edge: 3"], :a, :bar],
-                     [["Tail: the worst 2 of 10 years", "Tail: 2 of 10"], :v], [["Other years", "Other years"], :n, :bar], ["Years: 10", :g]])
+                     [["Tail: the worst 20% of the years", "Tail: worst 20%"], :v], [["Other years", "Other years"], :n, :bar], ["Years: 10", :g]])
   end
 
   DRAWINGS["portfolio-optimization/mean-ulcer-index-optimization"] = lambda do |d|
@@ -258,7 +258,7 @@ module DocsIllustrations
   DRAWINGS["portfolio-optimization/mean-conditional-drawdown-at-risk-optimization"] = lambda do |d|
     d.pf_ten(["Distance below the highest point each year (points): the tail starts at 14", "Distance below the highest point each year (points): the tail starts at 14"], { 5 => :a, 2 => :o }, fell: true, levels: [[14, :o, nil]],
              items: [[["Edge of the tail, dashed: 14 points", "Edge: 14 points"], :o], [["Worst year: 3 points beyond the edge", "Beyond the edge: 3"], :a, :bar],
-                     [["Tail: the worst 2 of 10 years", "Tail: 2 of 10"], :v], [["Other years", "Other years"], :n, :bar], ["Years: 10", :g]])
+                     [["Tail: the worst 20% of the years", "Tail: worst 20%"], :v], [["Other years", "Other years"], :n, :bar], ["Years: 10", :g]])
   end
 
   DRAWINGS["portfolio-optimization/mean-maximum-drawdown-optimization"] = lambda do |d|

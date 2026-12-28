@@ -71,7 +71,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/ichimoku-cloud"] = lambda do |d|
-    xs = (0..29).to_a; pr = xs.map { |i| [i, 104 + 3 * Math.sin(i / 4.0) + i * 0.12] }; pa = xs.map { |i| [i, 105 + 2 * Math.sin((i - 4) / 4.0) + i * 0.1] }; pb = xs.map { |i| [i, 103 + 1.5 * Math.sin((i - 8) / 5.0) + i * 0.08] }; d.given(d.plot(["Price, and the cloud between two leading lines", "Price and cloud"], [-0.6, 29.6], [98.0, 113.0], [[:fill, pa + pb.reverse, :n], [:line, pa, :a], [:line, pb, :o], [:line, pr, :m], [:level, 105, :v, nil]], :ticks => [[0, %w[Start Start]], [15, %w[15 15]], [29, ["Day 30", "30"]]]), [["Cloud: the area between the two lines", "Cloud"], :n, :bar], [["Leading line A", "Leading line A"], :a, :line], [["Leading line B", "Leading line B"], :o, :line], [["Price", "Price"], :m, :line], [["Conversion line: (110 + 100) / 2 = 105", "Conversion: 105"], :v, :dash])
+    xs = (0..29).to_a; pr = xs.map { |i| [i, 104 + 3 * Math.sin(i / 4.0) + i * 0.12] }; pa = xs.map { |i| [i, 105 + 2 * Math.sin((i - 4) / 4.0) + i * 0.1] }; pb = xs.map { |i| [i, 103 + 1.5 * Math.sin((i - 8) / 5.0) + i * 0.08] }; d.given(d.plot(["Price, and the cloud between two leading lines", "Price and cloud"], [-0.6, 29.6], [98.0, 113.0], [[:fill, pa + pb.reverse, :n], [:line, pa, :g], [:line, pb, :e], [:line, pr, :m], [:level, 105, :v, nil]], :ticks => [[0, %w[Start Start]], [15, %w[15 15]], [29, ["Day 30", "30"]]]), [["Cloud: the area between the two lines", "Cloud"], :n, :bar], [["Leading line A", "Leading line A"], :g, :line], [["Leading line B", "Leading line B"], :e, :line], [["Price", "Price"], :m, :line], [["Conversion line: (110 + 100) / 2 = 105", "Conversion: 105"], :v, :dash], ["Highest high: 110", :a], ["Lowest low: 100", :o])
   end
 
   DRAWINGS["technicals/klinger-volume-oscillator-kvo"] = lambda do |d|
@@ -539,7 +539,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/fair-value-gaps"] = lambda do |d|
-    d.given(d.plot(["Three days, with the prices that were skipped","Three days, with a gap"],[-0.8,4.2],[97.5,111],[[:fill,[[0.35,102],[3.3,102],[3.3,105],[0.35,105]],:v],[:candle,0,99,102,98.4,101.4,:n],[:candle,1,101.4,107.6,101,107,:n],[:candle,2,107,109.6,105,109,:n],[:text,3.4,104.6,["Top: low of day 3","Top: 105"],:a,:start],[:text,3.4,101.6,["Bottom: high of day 1","Bottom: 102"],:o,:start]],:ticks=>[[0,["Day 1","Day 1"]],[1,["Day 2","2"]],[2,["Day 3","3"]]]), [["Gap: no trades between 102 and 105", "Gap"], :v, :bar], [["Candles of the three days", "Three days"], :n, :bar])
+    d.given(d.plot(["Three days, with the prices that were skipped","Three days, with a gap"],[-0.8,4.2],[97.5,111],[[:fill,[[0.35,102],[3.3,102],[3.3,105],[0.35,105]],:v],[:candle,0,99,102,98.4,101.4,:n],[:candle,1,101.4,107.6,101,107,:n],[:candle,2,107,109.6,105,109,:n],[:text,3.4,104.6,["Top: low of day 3","Top: 105"],:a,:start],[:text,3.4,101.6,["Bottom: high of day 1","Bottom: 102"],:o,:start]],:ticks=>[[0,["Day 1","Day 1"]],[1,["Day 2","2"]],[2,["Day 3","3"]]]), [["Gap: no trades between 102 and 105", "Gap"], :v, :bar], [["Candles of the three days", "Three days"], :n, :bar], ["Low of day 3: 105", :a], ["High of day 1: 102", :o])
   end
 
   DRAWINGS["technicals/fixed-horizon-labels"] = lambda do |d|

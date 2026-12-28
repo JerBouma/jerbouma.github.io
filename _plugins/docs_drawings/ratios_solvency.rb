@@ -41,7 +41,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/preferred-dividend-coverage-ratio"] = lambda do |d|
-    d.share(["Net income: 200", "Net income: 200"], [10, :o, ["Preferred dividends", "Preferred"]], [10, :a, ["Left for the ordinary shareholders: 190", "Left: 190"], nil, 19])
+    d.given(d.share(["Net income: 200", "Net income: 200"], [10, :o, ["Preferred dividends", "Preferred"]], [10, :b, ["Left for the ordinary shareholders: 190", "Left: 190"], nil, 19], :tone => :a), ["Preferred dividends: 10", :o])
   end
 
   # interest runs up every day and is paid in steps
@@ -99,19 +99,19 @@ module DocsIllustrations
     a, b = [[50, 25], [150, 75]], [[50, 0], [150, 100]]
     at = ->(l) { l.map { |m, n| [x.(m), y.(n)] } }
     d.shape(at.([[100, 50], [150, 75], [150, 100]]), "f-o")
-    d.shape(at.([[50, 25], [50, 0], [100, 50]]), "f-a")
-    d.path(d.poly(at.(a)), "p-a", :width => 3)
+    d.shape(at.([[50, 25], [50, 0], [100, 50]]), "f-m f-more")
+    d.path(d.poly(at.(a)), "p-m", :width => 3)
     d.path(d.poly(at.(b)), "p-o", :width => 3)
     [[100, 50], [110, 60]].each { |m, n| d.circle(x.(m), y.(n), 6, "o-t") }
     d.t(x.(100) - 14, y.(50) - 8, ["Net income: 50", "50"], "o-t", :end)
     d.t(x.(110) - 10, y.(60) - 14, ["+20%, to 60", "60"], "o-t", :end)
     d.big? ? d.t(w + 12, y.(100) + 5, "With debt", "o-t") : d.t(x.(134), y.(96), "With debt", "o-t", :end)
-    d.big? ? d.t(w + 12, y.(75) + 5, "Same shares,|half the business", "a-t") : d.t(d.w, y.(54), "Without", "a-t", :end)
+    d.big? ? d.t(w + 12, y.(75) + 5, "Same shares,|half the business", "m") : d.t(d.w, y.(54), "Without", "m", :end)
     [[50, "50", :start], [100, "100", :mid], [110, "110", :start], [150, "150", :end]].each { |v, l, k| d.t(x.(v) + (v == 110 ? -6 : 0), top + h + 18, l, "m", k, :bold => false) }
     d.t(d.w, top + h + 36, "Operating income", "m", :end, :bold => false)
     d.line(0, top + h, w, top + h, "l")
     d.t(0, 14, "Net income")
-    top + h + 42
+    d.given(top + h + 42, ["Operating income: 100 to 110, +10%", :a], ["Net income: 50 to 60, +20%", :o])
   end
 
   DRAWINGS["ratios/degree-of-total-leverage-dtl"] = lambda do |d|

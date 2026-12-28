@@ -37,7 +37,7 @@ module DocsIllustrations
     d.bar(x, base - 15 * u, slot * 0.72, 5 * u - 2, "u-o", "+5%", :size => d.s(17, 14))
     d.line(0, base - 10 * u - 1, d.w, base - 10 * u - 1, "s-m dash")
     d.line(0, base, d.w, base, "l")
-    d.given(base + 30, ["The usual 10% of sales", :m, :dash], ["This year's extra 5%", :o, :bar])
+    d.given(base + 30, ["The usual 10% of sales", :m, :dash], ["This year: 15%, so 5% extra", :o, :bar])
   end
 
   DRAWINGS["ratios/asset-liquidity"] = lambda do |d|
@@ -330,7 +330,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/return-on-invested-capital-roic"] = lambda do |d|
-    d.given(d.rows(200, [["Invested capital: 200", "Capital: 200"], :t, [[120, :a, nil, ["Equity: 120", "Equity"]], [80, :g, nil, ["Debt: 80", "Debt"]]]], [["Operating income: 40", "Income: 40"], :t, [[30, :o, nil, ["Profit after tax: 30", "Profit: 30"]], [10, :v, nil, ["Tax: 10", "Tax"]]]]), ["30 of profit on 200 of capital: 15%", :o])
+    d.given(d.rows(200, [["Invested capital: 200", "Capital: 200"], :t, [[120, :a, nil, ["Equity: 120", "Equity: 120"]], [80, :g, nil, ["Debt: 80", "Debt: 80"]]]], [["Operating income: 40", "Income: 40"], :t, [[30, :o, nil, ["Profit after tax: 30", "Profit: 30"]], [10, :v, nil, ["Tax: 10", "Tax"]]]]), ["30 of profit on 200 of capital: 15%", :m], ["Operating income: 40", :o], ["Tax rate: 25%", :v])
   end
 
   DRAWINGS["ratios/return-on-net-operating-assets-rnoa"] = lambda do |d|
@@ -346,6 +346,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/leverage-component-of-book-to-price"] = lambda do |d|
-    d.rows(150, [["Without debt: 40 of book value on a price of 100, or 0.4", "Without debt: 40 of 100 is 0.4"], :o, [[40, :a, nil, ["Equity: 40", "40"]], [60, :p, nil, ["Rest of the market value: 60", "60"]]]], [["With net debt of 50 on both sides: 90 on 150, or 0.6", "With 50 of debt: 90 of 150 is 0.6"], :v, [[40, :a, nil, ["Equity: 40", "40"]], [50, :v, nil, ["Net debt: 50", "Debt: 50"]], [60, :p, nil, ["Rest of the market value: 60", "60"]]]])
+    d.given(d.rows(150, [["Without debt: 40 of book value on a price of 100, or 0.4", "Without debt: 40 of 100 is 0.4"], :t, [[40, :a, nil, ["Equity: 40", "40"]], [60, :p, nil, ["Rest of the market value: 60", "60"]]]], [["With net debt of 50 on both sides: 90 on 150, or 0.6", "With 50 of debt: 90 of 150 is 0.6"], :v, [[40, :a, nil, ["Equity: 40", "40"]], [50, :v, nil, ["Net debt: 50", "Debt: 50"]], [60, :p, nil, ["Rest of the market value: 60", "60"]]]]), ["Book value: 40", :a], ["Price: 100", :o])
   end
 end

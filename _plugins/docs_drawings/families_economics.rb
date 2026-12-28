@@ -81,14 +81,13 @@ module DocsIllustrations
   DRAWINGS["economics/household-savings-rate"] = lambda do |d|
     base, u, x, wd = d.s(226, 206), d.s(2.05, 1.85), d.s(290, 20), d.s(190, 120)
     at = 0
-    [[30, "u-a", "Housing"], [25, "f-a f-more", "Food"], [20, "u-a", "Everything else"], [25, "u-o", "Saved"]].each do |v, cls, l|
+    [[30, "f-m f-more", "Housing"], [25, "f-m f-more", "Food"], [20, "f-m f-more", "Everything else"], [25, "u-o", "Saved"]].each do |v, cls, l|
     d.bar(x, base - (at + v) * u, wd, v * u - 2, cls, v.to_s, :size => d.s(17, 15))
-    d.t(x + wd + d.s(24, 14), base - (at + v / 2.0) * u + 5, l, cls == "u-o" ? "o-t" : "a-t")
+    d.t(x + wd + d.s(24, 14), base - (at + v / 2.0) * u + 5, l, cls == "u-o" ? "o-t" : "m")
     at += v
     end
-    d.t(x - 14, base - 50 * u + 5, "Income after tax: 100", "t", :end) if d.big?
     d.line(0, base, d.w, base, "l")
-    base + 8
+    d.given(base + 8, ["Income after tax: 100", :a])
   end
 
   DRAWINGS["economics/misery-index"] = lambda do |d|
@@ -137,7 +136,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/credit-impulse"] = lambda do |d|
-    d.given(d.signed(nil, [5, 8, 3], [:v, :a, :o], labels: [["New credit a year earlier: 5% of GDP", "A year earlier"], ["New credit this year: 8% of GDP", "This year"], ["Change: 8 minus 5 = 3 points", "Change: 3"]], unit: "%", size: d.s(18, 15)), [["GDP is 100 in both years, so each share is an amount", "GDP 100 in both years"], :g])
+    d.given(d.signed(nil, [5, 8, 3], [:v, :a, :m], labels: [["New credit a year earlier: 5% of GDP", "A year earlier"], ["New credit this year: 8% of GDP", "This year"], ["Change: 8 minus 5 = 3 points", "Change: 3"]], unit: "%", size: d.s(18, 15)), ["GDP this year: 100", :o], ["GDP a year earlier: 100", :g])
   end
 
   DRAWINGS["economics/homicide-rate"] = lambda do |d|

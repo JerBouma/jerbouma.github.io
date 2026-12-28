@@ -179,7 +179,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/pain-ratio"] = lambda do |d|
-    d.plot(["Value of the fund and its highest value so far", "Fund and highest value"], [0, 7], [97, 114], [[:fill, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]] + [104, 111, 107, 101, 110, 103, 108].each_with_index.map { |v, i| [7 - i, v] }, :o], [:line, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]], :o, true], [:line, [100, 108, 103, 110, 101, 107, 111, 104].each_with_index.map { |v, i| [i, v] }, :a], [:line, [[0, 100], [7, 101]], :v, true], [:text, 4.3, 107.6, ["Pain", "Pain"], :o], [:text, 6.95, 99, ["Risk free: up 1%", "Risk free: 1%"], :v, :end], [:dot, 7, 104, :a, ["Up 4%", "4%"], :down]])
+    d.given(d.plot(["Value of the fund and its highest value so far", "Fund and highest value"], [0, 7], [97, 114], [[:fill, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]] + [104, 111, 107, 101, 110, 103, 108].each_with_index.map { |v, i| [7 - i, v] }, :o], [:line, [[0, 100], [1, 108], [2.71, 108], [3, 110], [5.75, 110], [6, 111], [7, 111]], :o, true], [:line, [100, 108, 103, 110, 101, 107, 111, 104].each_with_index.map { |v, i| [i, v] }, :a], [:line, [[0, 100], [7, 101]], :v, true], [:text, 4.3, 107.6, ["Pain", "Pain"], :o], [:text, 6.95, 99, ["Risk free: up 1%", "Risk free: 1%"], :v, :end], [:dot, 7, 104, :a, ["Up 4%", "4%"], :down]]), ["Average depth: 2.7%", :o])
   end
 
   DRAWINGS["performance/serenity-index"] = lambda do |d|
@@ -211,7 +211,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/outperformance-probability"] = lambda do |d|
-    d.signed(["Asset minus benchmark in each of ten windows (%)", "Asset minus benchmark (%)"], [2, -1, 3, 1, -2, 4, -1, 2, 1, -3], [:a, :n, :a, :a, :n, :a, :n, :a, :a, :n])
+    d.given(d.signed(["Asset minus benchmark in each of ten windows (%)", "Asset minus benchmark (%)"], [2, -1, 3, 1, -2, 4, -1, 2, 1, -3], [:a, :n, :a, :a, :n, :a, :n, :a, :a, :n]), ["Windows ahead of the benchmark: 6", :a], ["Windows: 10", :m])
   end
 
   DRAWINGS["performance/sharpe-ratio-difference-test"] = lambda do |d|
@@ -235,7 +235,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/correlation-matrix"] = lambda do |d|
-    d.plot(["Return of asset B (%)", "Asset B (%)"], [-1.9, 2.4], [-1.9, 2.6], [[:line, [[-1.7, -1.63], [2.2, 2.06]], :m, true], [:dots, [[1.2, 1.26], [-0.8, -1.04], [2.0, 2.2], [0.5, -0.1], [-1.5, -1.0], [1.8, 1.14], [0.2, 0.66], [-0.6, -0.68], [1.1, 0.98], [-1.0, -1.4], [0.9, 1.12], [0.3, 0.44]], :a], [:text, 0.9, 2.0, ["Correlation: 0.9", "Correlation: 0.9"], :o, :end]], :xname => ["Return of asset A (%)", "Asset A (%)"], :zero => :both)
+    d.given(d.plot(["Return of asset B (%)", "Asset B (%)"], [-1.9, 2.4], [-1.9, 2.6], [[:line, [[-1.7, -1.63], [2.2, 2.06]], :m, true], [:dots, [[1.2, 1.26], [-0.8, -1.04], [2.0, 2.2], [0.5, -0.1], [-1.5, -1.0], [1.8, 1.14], [0.2, 0.66], [-0.6, -0.68], [1.1, 0.98], [-1.0, -1.4], [0.9, 1.12], [0.3, 0.44]], :m], [:text, 0.9, 2.0, ["Correlation: 0.9", "Correlation: 0.9"], :m, :end]], :xname => ["Return of asset A (%)", "Asset A (%)"], :zero => :both), ["Usual move of asset A: 1.13", :a], ["Usual move of asset B: 1.13", :o])
   end
 
   DRAWINGS["performance/kelly-criterion"] = lambda do |d|

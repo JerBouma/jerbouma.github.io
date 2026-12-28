@@ -99,7 +99,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/present-value"] = lambda do |d|
-    d.rows(116, [["Paid: four coupons of 4 and the 100", "Paid: four times 4 and the 100"], :a, [[4, :a, nil, ["4", ""], 4], [100, :g]]], [["Worth today at a yield of 8%: 100", "Worth today at 8%: 100"], :o, [[3.85, :a, nil, ""], [3.7, :a, nil, ""], [3.56, :a, nil, ""], [3.42, :a, nil, ""], [85.48, :g, nil, ["The repayment: 85.48", "85.48"]]], 116])
+    d.given(d.rows(116, [["Paid: four coupons of 4 and the 100", "Paid: four times 4 and the 100"], :t, [[4, :a, nil, ["4", ""], 4], [100, :g]]], [["Worth today at a yield of 8%: 100", "Worth today at 8%: 100"], :o, [[3.85, :a, nil, ""], [3.7, :a, nil, ""], [3.56, :a, nil, ""], [3.42, :a, nil, ""], [85.48, :g, nil, ["The repayment: 85.48", "85.48"]]], 116]), ["Coupon: 4", :a], ["Repayment: 100", :g])
   end
 
   DRAWINGS["fixedincome/rate-shift-ladder"] = lambda do |d|
@@ -168,7 +168,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/treasury-securities"] = lambda do |d|
-    d.rows(104, [["Paid after half a year: 2, and after a year: 2 and 100", "Half a year: 2, a year: 2 and 100"], :v, [[2, :a, nil, "2"], [2, :a, nil, "2"], [100, :n, nil, "100"]]], [["Worth today at 5%: 1.95 + 1.90 + 95.18 = 99.04", "At 5%: 1.95 + 1.90 + 95.18 = 99.04"], :o, [[1.95, :a, nil, ""], [1.9, :a, nil, ""], [95.18, :n, nil, "95.18"]], 104])
+    d.given(d.rows(104, [["Paid after half a year: 2, and after a year: 2 and 100", "Half a year: 2, a year: 2 and 100"], :t, [[2, :a, nil, "2"], [2, :a, nil, "2"], [100, :n, nil, "100"]]], [["Worth today at 5%: 1.95 + 1.90 + 95.18 = 99.04", "At 5%: 1.95 + 1.90 + 95.18 = 99.04"], :o, [[1.95, :a, nil, ""], [1.9, :a, nil, ""], [95.18, :n, nil, "95.18"]], 104]), ["Coupon: 2", :a], ["Half years: 1 and 2", :v])
   end
 
   DRAWINGS["fixedincome/vasicek-fong-exponential-spline"] = lambda do |d|
@@ -192,7 +192,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/zero-coupon-curve"] = lambda do |d|
-    d.given(d.rows(104, [["Price 100: coupons of 2 and the last payment of 102", "Price: 100"], :o, [[2, :a], [2, :a], [100, :n]]], [["First coupon, 2, times its factor 0.9804 = 1.96", "First coupon: 1.96"], :v, [[1.96, :v], [98.04, :m, nil, ["Last payment of 102 is worth 98.04", "Last: 98.04"]]], 104]), ["Last payment: 102, worth 98.04 today", :m], ["Factor for one year: 98.04 / 102 = 0.9612", :m])
+    d.given(d.rows(104, [["Price 100: coupons of 2 and the last payment of 102", "Price: 100"], :t, [[2, :a], [2, :a], [100, :n]]], [["First coupon, 2, times its factor 0.9804 = 1.96", "First coupon: 1.96"], :v, [[1.96, :v], [98.04, :m, nil, ["Last payment of 102 is worth 98.04", "Last: 98.04"]]], 104]), ["Last payment: 102, worth 98.04 today", :m], ["Factor for one year: 98.04 / 102 = 0.9612", :m], ["Coupon: 4% a year", :a], ["Payments a year: 2", :o])
   end
 
   DRAWINGS["fixedincome/bank-of-england-yield-curve"] = lambda do |d|

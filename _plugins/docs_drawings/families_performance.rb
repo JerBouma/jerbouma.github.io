@@ -83,7 +83,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/scholes-williams-beta"] = lambda do |d|
-    d.flow([0.3, :a, ["Market the day before", "Before"]], [0.6, :o, ["Same day", "Same day"]], [0.3, :v, ["Market the day after", "Day after"]], [-0.2, :g, ["Autocorrelation of the market", "Autocorrelation"]], [nil, :m, ["Beta", "Beta"]])
+    d.given(d.flow([0.3, :a, ["Market the day before", "Before"]], [0.6, :o, ["Same day", "Same day"]], [0.3, :v, ["Market the day after", "Day after"]], [-0.2, :g, ["Autocorrelation of the market", "Autocorrelation"]], [nil, :m, ["Beta", "Beta"]]), ["Autocorrelation: 0.1", :g])
   end
 
   DRAWINGS["performance/q5-model"] = lambda do |d|

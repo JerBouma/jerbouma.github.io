@@ -2060,7 +2060,7 @@ event-filter:
   lead: >-
     Take the daily changes of a price and add them up, never below zero. When the sum passes the threshold
     of 2, the day is marked as an event and the count starts again. So a model gets a day to learn from
-    only when something has happened. On the violet day:
+    only when something has happened. On the first violet day:
   draw: true
   alt: Bars that add up the changes until they pass a line, after which the count starts again.
   chart: >-

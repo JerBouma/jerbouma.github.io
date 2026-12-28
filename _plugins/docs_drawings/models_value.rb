@@ -9,7 +9,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/internal-growth-rate-igr"] = lambda do |d|
-    d.zoom(["Assets: 100", "Assets: 100"], :m, [10, :a], [90, :n, nil, ["Net income is 10 of the 100", "Net income: 10"]], [[5, :o, ["Kept: half of the net income", "Kept: half"]], [5, :b, ["Paid out", "Paid out"]]])
+    d.given(d.zoom(["Assets: 100", "Assets: 100"], :m, [10, :a], [90, :n, nil, ["Net income is 10 of the 100", "Net income: 10"]], [[5, :o, ["Kept: half of the net income", "Kept: half"]], [5, :n, ["Paid out", "Paid out"]]]), ["Return on assets: 10%", :a])
   end
 
   DRAWINGS["models/graham-number"] = lambda do |d|
@@ -33,7 +33,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/earnings-power-value"] = lambda do |d|
-    d.share(["Earnings power value: 100", "Earnings power value: 100"], [10, :a, nil, nil, 10], :tone => :m, :under => [["Ten times the yearly profit of 10, at a cost of capital of 10%", "Ten years of 10, at 10%"], :o])
+    d.given(d.share(["Earnings power value: 100", "Earnings power value: 100"], [10, :a, nil, nil, 10], :tone => :m, :under => [["Ten times the yearly profit, at a cost of capital of 10%", "Ten years, at a cost of 10%"], :o]), ["Profit each year: 10", :a])
   end
 
   DRAWINGS["models/h-model"] = lambda do |d|
@@ -50,7 +50,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/optimal-capital-structure"] = lambda do |d|
-    d.plot(["Cost a year (%)", "Cost a year (%)"], [0, 60], [1.5, 14.5], [[:line, ->(x) { 8.79 + 1.21 * (x / 30.0)**2 }, :v], [:line, ->(x) { 3.1 + 0.9 * (x / 30.0)**2 }, :g], [:line, ->(x) { 0.75 * (3.1 + 0.9 * (x / 30.0)**2) }, :y, true], [:line, ->(x) { (1 - x / 100.0) * (8.79 + 1.21 * (x / 30.0)**2) + 0.75 * x / 100.0 * (3.1 + 0.9 * (x / 30.0)**2) }, :m], [:at, 30, :o, ["Debt: 30%", "Debt: 30%"]], [:dot, 30, 10, :v, ["Cost of equity: 10%", "Equity costs 10%"], :upleft], [:dot, 30, 7.9, :m, ["Cost of capital: 7.9%", "Capital: 7.9%"], :downright], [:dot, 30, 4, :g, ["Cost of debt: 4%", "Debt costs 4%"], :upleft], [:dot, 30, 3, :y, ["After tax: 3%", "After tax: 3%"], :downright], [:text, 10, 12.4, ["The other 70% is equity", "70% is equity"], :a]], :ticks => [[0, "0%"], [60, "60%"]], :xname => ["Share of debt", "Share of debt"], :high => d.s(230, 210))
+    d.plot(["Cost a year (%)", "Cost a year (%)"], [0, 60], [1.5, 14.5], [[:line, ->(x) { 8.79 + 1.21 * (x / 30.0)**2 }, :v], [:line, ->(x) { 3.1 + 0.9 * (x / 30.0)**2 }, :g], [:line, ->(x) { 0.75 * (3.1 + 0.9 * (x / 30.0)**2) }, :y, true], [:line, ->(x) { (1 - x / 100.0) * (8.79 + 1.21 * (x / 30.0)**2) + 0.75 * x / 100.0 * (3.1 + 0.9 * (x / 30.0)**2) }, :m], [:at, 30, :o, ["Debt: 30%", "Debt: 30%"]], [:dot, 30, 10, :v, ["Cost of equity: 10%", "Equity costs 10%"], :upleft], [:dot, 30, 7.9, :m, ["Cost of capital: 7.9%", "Capital: 7.9%"], :downright], [:dot, 30, 4, :g, ["Cost of debt: 4%", "Debt costs 4%"], :upleft], [:dot, 30, 3, :y, ["After tax of 25%: 3%", "After 25% tax: 3%"], :downright], [:text, 10, 12.4, ["The other 70% is equity", "70% is equity"], :a]], :ticks => [[0, "0%"], [60, "60%"]], :xname => ["Share of debt", "Share of debt"], :high => d.s(230, 210))
   end
 
   DRAWINGS["models/gebhardt-lee-swaminathan-model"] = lambda do |d|
