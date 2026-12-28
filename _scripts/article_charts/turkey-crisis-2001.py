@@ -89,12 +89,12 @@ def charts() -> dict:
         "subtitle": "In new lira (2005), daily, 1999 to 2003, and monthly averages on a log scale, 1999 to 2025",
         "note": [
             "The price of one US dollar in lira: a higher line is a weaker lira. The series is in the new lira of 1 January 2005, which dropped six zeros, so 0.68 on the chart was 680,000 lira in 2001.",
-            "On 21 February 2001 a dollar cost 0.68 new lira. The first quote after the float, on 22 February, was 1.16, and by early March the rate had settled near 0.95. The weakest day of 2001 was 18 October, at 1.65.",
+            "On 21 February 2001 a dollar cost 0.68 new lira. The first quote after the float, on 22 February, was 1.16. In early March the rate was near 0.95, and in April it averaged 1.22. The weakest day of 2001 was 18 October, at 1.65, and the weakest of 2002 and 2003 was 24 March 2003, at 1.76.",
             "The longer tab uses monthly averages of the daily rates and a log scale, on which the same percentage fall looks the same size in every decade.",
         ],
         "source": BIS_FX,
         "tabs": [
-            tab("1999 to 2003", line("Lira per US dollar", short, names, "number", 4, markers=markers(("2000-11-22", "Bank run"), ("2001-02-22", "Float")))),
+            tab("1999 to 2003", line("Lira per US dollar", short, names, "number", 4, markers=markers(("2001-02-22", "Float")))),
             tab("1999 to 2025", line("Lira per US dollar, monthly average", longer, names, "number", 4, log=True, markers=markers(("2001-02", "Float"), ("2005-01", "New lira"), ("2018-08", "2018 crisis")))),
         ],
     }
@@ -105,9 +105,9 @@ def charts() -> dict:
     out["tlc-peg"] = {
         "type": "tabs",
         "title": "Turkey's real exchange rate and current account",
-        "subtitle": "Real effective exchange rate, 2010 = 100, and current account balance as a share of GDP, 1995 to 2004",
+        "subtitle": "Real effective exchange rate (index) and current account as a share of GDP, 1995 to 2004",
         "note": [
-            "The real effective exchange rate is the lira against the currencies of Turkey's trading partners, corrected for the difference in inflation: a higher value means Turkish goods became dearer abroad. It rose by about a tenth in 2000, the year of the crawling peg, and fell by almost a fifth in 2001.",
+            "The real effective exchange rate is the lira against the currencies of Turkey's trading partners, corrected for the difference in inflation: a higher value means Turkish goods became dearer abroad. It rose in every year from 1995 to 2000, by about a tenth in 2000, the year of the crawling peg, and fell by almost a fifth in 2001.",
             "The current account went from a deficit of 0.6% of GDP in 1999 to 3.6% in 2000, and to a surplus of 2.0% in 2001, when imports collapsed.",
         ],
         "source": GMD,
@@ -140,7 +140,7 @@ def charts() -> dict:
         "subtitle": "Real GDP growth, 1990 to 2010, and government debt as a share of GDP, 1995 to 2010",
         "note": [
             "Real GDP shrank by 5.5% in 2001, as much as in the currency crisis of 1994, and grew by 6.4% in 2002 and by an average of about 7% a year from 2002 to 2007.",
-            "Government debt rose from 51% of GDP in 2000 to 76% in 2001, mostly because the state took over the losses of the failed and the public banks, and fell back to 57% in 2004.",
+            "Government debt rose from 51% of GDP in 2000 to 76% in 2001, partly because the state took over the losses of the failed and the public banks and partly because of the weaker lira and the smaller economy, and fell back to 57% in 2004.",
         ],
         "source": GMD,
         "tabs": [
@@ -160,9 +160,9 @@ def charts() -> dict:
     out["tlc-inflation"] = {
         "type": "tabs",
         "title": "Inflation and the policy rate in Turkey",
-        "subtitle": "Change in consumer prices on a year earlier and the central bank's policy rate, monthly, 1999 to 2025, and yearly inflation, 1980 to 2025",
+        "subtitle": "Monthly, 1999 to 2025, and yearly inflation, 1980 to 2025",
         "note": [
-            "Inflation is the change in consumer prices against the same month a year earlier. It fell to 32% in February 2001, rose to 80% in January 2002 after the lira's fall and came down to 9% by the summer of 2004.",
+            "Inflation is the change in consumer prices against the same month a year earlier. It fell to 32% in February 2001, rose to 80% in January 2002 after the lira's fall (the official consumer price index of the time gave about 73%) and came down to 9% by the summer of 2004.",
             "The BIS policy rate for Turkey starts in February 2002, at 57%. In December 2025 inflation was 30.9% and the policy rate 38%.",
             "The yearly tab is the average rise in prices in each year. It was above 30% in every year from 1980 to 2002 except 1982, and fell below 10% in 2004 for the first time in the series.",
         ],
@@ -190,10 +190,10 @@ def charts() -> dict:
     out["tlc-2018"] = {
         "type": "tabs",
         "title": "The lira crises of 2001 and 2018",
-        "subtitle": "Price of a US dollar by months from the December before, month 0 = 100, 24 months, and real GDP growth around each crisis year",
+        "subtitle": "Price of a dollar by months from the December before (= 100), and real GDP growth",
         "note": [
             "Month 0 is December 2000 for the 2001 crisis and December 2017 for the 2018 crisis, with the monthly average price of a dollar set to 100. At its highest in the 24 months a dollar cost 2.5 times as much in the 2001 crisis (July 2002) and 1.6 times as much in the 2018 crisis (September 2018).",
-            "Real GDP growth is yearly: 2000 to 2003 and 2017 to 2020. The 2020 figure includes the pandemic.",
+            "Real GDP growth is yearly: 2000 to 2003 and 2017 to 2020. The 2020 figure includes the pandemic. The banking crisis indicator of the Global Macro Database marks 2001 as a year of banking crisis in Turkey and 2018 not.",
         ],
         "source": f"{BIS_FX}; {GMD}",
         "tabs": [

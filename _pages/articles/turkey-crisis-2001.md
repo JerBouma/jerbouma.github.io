@@ -24,15 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Monday 19 February 2001 Turkey's National Security Council met in Ankara. During the meeting President Ahmet Necdet Sezer accused Prime Minister Bülent Ecevit of being soft on corruption and pushed a copy of the constitution across the table at him. Ecevit walked out and told reporters: "This is a serious crisis." Banks and savers rushed to swap their lira for dollars, overnight interest rates shot past 7,000%, and on Thursday 22 February the government gave up and let the lira float.[^time]
+On Monday 19 February 2001 Turkey's National Security Council met in Ankara. During the meeting President Ahmet Necdet Sezer accused Prime Minister Bülent Ecevit of being soft on corruption and pushed a copy of the constitution across the table at him. Ecevit walked out and told reporters: "This is a serious crisis." As banks scrambled for money, overnight interest rates shot past 7,000%, and on Thursday 22 February the government gave up and let the lira float.[^time]
 
 How could one quarrel break a currency plan that the IMF had backed for more than a year? The quarrel only set off a run that the banks had made possible: they had borrowed overnight to buy government bonds, and that left the central bank with no room to defend the lira. By the autumn the lira had lost more than half its value, and the economy shrank by more than 5% in 2001. The clean-up that followed did work for a long time, and it brought inflation below 10% by 2004. I follow the crisis in the daily exchange rates and consumer prices of the Bank for International Settlements, the Istanbul share index and the yearly series of the Global Macro Database, from 1995 to 2025, and set it next to the lira's fall of 2018.
 
-## The Peg Made the Lira Dearer
+## The Lira Got Dearer Under the Peg
 
-Turkish prices had risen by more than 30% in almost every year since 1980. Governments ran large deficits and paid high interest to borrow, and the banks were happy to lend to them. In December 1999 the government of Ecevit signed a three-year programme with the IMF, backed by a loan of about $4 billion. At its centre was a preannounced path for the lira: the central bank said in advance how far the lira would fall each month against a basket of the dollar and the euro, so that people would expect less inflation and interest rates could come down.[^imf99] From July 2001 the lira was to move more freely within a widening band.
+Turkish prices had risen by more than 30% in almost every year since 1980. Governments ran large deficits and paid high interest to borrow, and the banks were happy to lend to them. In December 1999 the government of Ecevit signed a three-year programme with the IMF, backed by a loan of about $4 billion. At its centre was a preannounced path for the lira: the central bank said in advance how far the lira would fall each month, so that people would expect less inflation and interest rates could come down.[^imf99] From July 2001 the lira was to move more freely within a widening band.
 
-The plan only worked if prices slowed down as fast as the lira's path. They did not, and the lira became more expensive in real terms. A real exchange rate measures that: it compares the lira with the currencies of Turkey's trading partners after correcting for the difference in inflation. Imports became cheap, and the current account, the balance of what a country earns and spends abroad, swung into deficit:
+The plan only worked if prices slowed down as fast as the lira's path. They did not, so the lira kept getting more expensive in real terms, as it had done since the middle of the 1990s. A real exchange rate measures that: it compares the lira with the currencies of Turkey's trading partners after correcting for the difference in inflation. Imports became cheap, and the current account, the balance of what a country earns and spends abroad, swung into deficit:
 
 {% capture code_peg %}
 ```python
@@ -49,11 +49,11 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 
 **In 2000 the lira became about a tenth dearer in real terms, and the current account deficit grew to more than 3% of GDP.**
 
-A deficit of that size has to be paid for with money from abroad. As long as foreign lenders kept coming, the peg held, which made it only as safe as the willingness of foreign lenders, and of Turkey's own banks, to keep lending.
+Mexico had run into the same trap before [the Tequila crisis of 1994](/articles/tequila-crisis-1994). A deficit of that size has to be paid for with money from abroad. As long as foreign lenders kept coming, the peg held, which made it only as safe as the willingness of foreign lenders, and of Turkey's own banks, to keep lending.
 
 ## The Banks Were Borrowing Overnight
 
-Turkish banks had found an easy way to make money. They bought government bonds that paid high interest and paid for them with money borrowed for a single night, often in dollars. When interest rates fell in 2000, as the programme meant them to, that trade earned a lot. It also meant that the banks needed new funding every morning. In late November 2000 a mid-sized bank, Demirbank, could no longer meet its overnight obligations. It sold its bonds, other banks stopped lending to each other, and the Savings Deposit Insurance Fund took the bank over.[^leonard] The IMF answered in December with a further $7.5 billion and a guarantee for all bank deposits.[^imf00] The stock market had seen it coming:
+Turkish banks had found an easy way to make money. They bought government bonds that paid high interest and paid for them with money borrowed for a single night. When interest rates fell in 2000, as the programme meant them to, that trade earned a lot. It also meant that the banks needed new funding every morning. In late November 2000 a mid-sized bank, Demirbank, could no longer meet its overnight obligations. It sold its bonds, other banks stopped lending to each other, and the Savings Deposit Insurance Fund took the bank over.[^leonard] The IMF answered in December with a further $7.5 billion, and the government guaranteed all bank deposits.[^imf00] The stock market had seen it coming:
 
 {% capture code_shares %}
 ```python
@@ -69,7 +69,7 @@ closes = toolkit.get_historical_data()["Close"]
 
 **From its high in January 2000 to early December, the Istanbul index lost almost two thirds of its value.**
 
-The loan bought time, and in January 2001 shares and the lira were calm again. But the banks had not changed how they were funded, and the state banks, which held the most government debt, were in the worst shape. When Sezer and Ecevit fell out in February, the market read it as a sign that the government could not hold together to finish the programme. On 21 February the index fell by almost a fifth in a single day.
+The loan bought time, and in January 2001 shares and the lira were calm again. But the banks had not changed how they were funded, and the state banks had large overnight debts of their own. When Sezer and Ecevit fell out in February, the market read it as a sign that the government could not hold together to finish the programme. On 21 February the index fell by almost a fifth in a single day.
 
 ## The Lira Lost More Than Half Its Value
 
@@ -89,13 +89,13 @@ lira = economics.get_exchange_rates(countries=["Turkey"], period="daily")
 
 **By October 2001 a dollar cost almost two and a half times as many lira as on the eve of the float.**
 
-On the eve of the float a dollar cost about 680,000 lira. The chart is in the new lira that Turkey introduced in January 2005, which dropped six zeros, so that rate shows as 0.68. For a company with dollar debts the fall meant that its debt more than doubled in lira, and for the banks it meant losses on every open dollar position. Prices of imported goods went up within weeks.
+On the eve of the float a dollar cost about 680,000 lira. The chart is in the new lira that Turkey introduced in January 2005, which dropped six zeros, so that rate shows as 0.68. For a company with dollar debts the fall meant that its debt more than doubled in lira. Prices of imported goods went up within weeks.
 
-The lira did recover part of the way in 2002 and 2003, but it never returned to its rate of February 2001. In December 2025 a dollar cost about 42.7 new lira on average, more than 60 times the rate on the eve of the float.
+In the spring of 2002 the lira had won back part of its loss, but it weakened again that summer, and in March 2003, when the war in Iraq began, it was weaker than at any point in 2001. It never returned to its rate before the float. In December 2025 a dollar cost about 42.7 new lira on average, more than 60 times the rate on the eve of the float.
 
 ## Derviş Cleaned Up the Banks
 
-In March 2001 Ecevit brought in Kemal Derviş, a Turkish economist who had spent more than twenty years at the World Bank, as minister for the economy, with broad powers over banking and market rules.[^dervis] His programme went after the banks. The state banks stopped funding themselves overnight and were given new capital. Next to that, failed private banks were closed or sold, and a new law in the spring of 2001 gave the central bank the independence to aim at stable prices. The IMF raised its support to about $19 billion.[^imf01] The cost of the clean-up landed on the state, and the economy went through a deep recession first:
+In March 2001 Ecevit brought in Kemal Derviş, a Turkish economist from the World Bank, as minister for the economy, with broad powers over banking and market rules.[^dervis] His programme went after the banks. The state banks stopped funding themselves overnight and were given new capital. Next to that, failed private banks were closed or sold, and a new law in the spring of 2001 gave the central bank the independence to aim at stable prices. The IMF raised its support to about $19 billion.[^imf01] The cost of the clean-up landed on the state, and the economy went through a deep recession first:
 
 {% capture code_gdp %}
 ```python
@@ -112,11 +112,11 @@ debt = economics.get_government_debt_to_gdp_ratio(countries=["Turkey"])
 
 **Turkey's economy shrank by more than 5% in 2001, and government debt rose from about half of GDP to three quarters in a single year.**
 
-Most of that debt was the losses of the banks, which the state took over. Paying it down meant years of tight budgets, and the coalition did not survive them: in the election of November 2002 voters threw out every party of Ecevit's government. The new government kept the programme. From 2002 to 2007 the economy grew by about 7% a year on average, and by 2007 the debt was lower than before the crisis.
+Part of the rise was the losses of the banks, which the state took over, and part came from the weaker lira and the smaller economy. Paying it down meant years of tight budgets, and the coalition did not survive them: in the election of November 2002 voters threw out every party of Ecevit's government. The new government kept the programme. From 2002 to 2007 the economy grew by about 7% a year on average, and by 2007 the debt was lower than before the crisis.
 
 ## Inflation Came Down Slowly
 
-The lira's fall pushed prices up again before they came down. Inflation, the rise in consumer prices over a year, had fallen to about a third just before the float. Within a year it was close to 80%, and it took until 2004 to bring it below 10%, for the first time since at least 1980. The central bank cut its rate as inflation fell, and in January 2005 Turkey dropped six zeros from the lira:
+The lira's fall pushed prices up again before they came down. Inflation, the rise in consumer prices over a year, had fallen to about a third just before the float. Within a year it was above 70%, and it took until 2004 to bring it below 10%, for the first time since at least 1980. The central bank cut its rate as inflation fell:
 
 {% capture code_inflation %}
 ```python
@@ -132,11 +132,11 @@ yearly_inflation = economics.get_inflation_rate(countries=["Turkey"], period="ye
 {% endcapture %}
 {% include ft-chart.html id="tlc-inflation" src="/assets/data/article-charts.json" label="Inflation and the central bank policy rate in Turkey, monthly from 1999 to 2025, and yearly inflation from 1980 to 2025" code=code_inflation mcp="What was the inflation rate of Turkey, as the change in consumer prices on a year earlier, in each month from January 1999 to December 2025, what was its central bank policy rate over the same months, and what was yearly inflation from 1980 to 2025?" %}
 
-**Inflation fell from close to 80% at the start of 2002 to below 10% in 2004.**
+**Inflation fell from more than 70% at the start of 2002 to below 10% in 2004.**
 
 Once the banks no longer depended on the government's debt, the central bank could raise and cut its rate with only prices in mind, and from 2004 to 2017 yearly inflation stayed below 12%. From 2018 it rose again, and in 2021 the central bank cut rates while prices were rising fast, a story told in [the Great Inflation](/articles/great-inflation-1970s). In December 2025 inflation was about 31% and the policy rate 38%.
 
-## Then and Now: The Lira Fell Again in 2018, the Banks Held
+## Then and Now: The Lira Fell Again in 2018 Without a Banking Crisis
 
 In August 2018 Turkey and the United States fell out over the detention of an American pastor, Andrew Brunson. On 10 August President Donald Trump doubled the tariffs on Turkish steel and aluminium and wrote that the lira was sliding "rapidly downward against our very strong Dollar".[^tariffs] The lira fell by about a fifth in two days. This time there was no peg to break, since the lira had floated since 2001. On 13 September the central bank raised its policy rate from 17.75% to 24%, and the lira steadied.[^tcmb] Counted from the December before each crisis, the two went like this:
 
@@ -150,6 +150,8 @@ economics = Economics(start_date="2000-01-01", end_date="2020-12-31")
 
 lira = economics.get_exchange_rates(countries=["Turkey"], period="daily")
 growth = economics.get_gross_domestic_product(inflation_adjusted=True, countries=["Turkey"], growth=True)
+# 1 in a year of banking crisis, 0 otherwise
+crisis = economics.get_banking_crisis(countries=["Turkey"])
 lira.index = lira.index.to_timestamp()
 growth.index = growth.index.astype(str)
 
@@ -169,11 +171,11 @@ output = pd.DataFrame(
 )
 ```
 {% endcapture %}
-{% include ft-chart.html id="tlc-2018" src="/assets/data/article-charts.json" label="Price of a US dollar in lira by months from December 2000 and December 2017, month 0 = 100, and real GDP growth around the crises of 2001 and 2018" code=code_2018 mcp="What was the monthly average number of Turkish lira per US dollar from December 2000 to December 2002 and from December 2017 to December 2019, with the first month set to 100, and what was the real GDP growth of Turkey in each year from 2000 to 2003 and from 2017 to 2020?" %}
+{% include ft-chart.html id="tlc-2018" src="/assets/data/article-charts.json" label="Price of a US dollar in lira by months from December 2000 and December 2017, month 0 = 100, and real GDP growth around the crises of 2001 and 2018" code=code_2018 mcp="What was the monthly average number of Turkish lira per US dollar from December 2000 to December 2002 and from December 2017 to December 2019, with the first month set to 100, what was the real GDP growth of Turkey in each year from 2000 to 2003 and from 2017 to 2020, and in which of those years did Turkey have a banking crisis?" %}
 
 **In 2018 the lira fell less far than in 2001, and the economy kept growing that year.**
 
-In 2001 the currency, the government's debt and the banks fell together, because each depended on the others. In 2018 the banks were better funded and no bank failed, so the damage stayed with the companies that had borrowed in dollars, and growth slowed to about 1% in 2019. The figures I would watch for the next one are the gap between inflation in Turkey and in its trading partners, the current account, and how much of the banks' and companies' debt is short and in dollars.
+In 2001 the currency, the government's debt and the banks fell together, because each depended on the others. The Global Macro Database counts 2001 as a year of banking crisis in Turkey, and 2018 not. My reading is that the banks made the difference: the damage stayed mostly with the companies that had borrowed in dollars, and growth slowed to about 1% in 2019. The figures I would watch for the next one are the gap between inflation in Turkey and in its trading partners, the current account, and how much of the banks' and companies' debt is short and in dollars.
 
 [^time]: [Maryann Bird, "A Clash, Then A Crash", TIME, 6 March 2001](https://time.com/archive/6670224/a-clash-then-a-crash/){:target="_blank"}
 [^imf99]: [IMF, "IMF Approves US$4 Billion Stand-By Credit for Turkey", Press Release 99/66, 22 December 1999](https://www.imf.org/external/np/sec/pr/1999/pr9966.htm){:target="_blank"}
@@ -186,13 +188,13 @@ In 2001 the currency, the government's debt and the banks fell together, because
 
 ### Data and method
 
-**Source:** the Bank for International Settlements for the daily lira per US dollar, 1999 to 2025, the monthly consumer prices of Turkey, 1999 to 2025, and the central bank policy rate, 2002 to 2025; daily closes of the Istanbul Stock Exchange National 100 Index via FinancialModelingPrep, 2000 and 2001; the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the real effective exchange rate, the current account, government debt, yearly inflation and real GDP, 1980 to 2025. The events come from the sources listed above.
+**Source:** the Bank for International Settlements for the daily lira per US dollar, 1999 to 2025, the monthly consumer prices of Turkey, 1999 to 2025, and the central bank policy rate, 2002 to 2025; daily closes of the Istanbul Stock Exchange National 100 Index via FinancialModelingPrep, 2000 and 2001; the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the real effective exchange rate, the current account, government debt, yearly inflation, real GDP and its banking crisis indicator, 1980 to 2025. The events come from the sources listed above.
 
 **How the series is built:** the exchange rate is the market rate on each trading day, in the new lira of 2005, so every rate before 2005 is divided by a million. Inflation is the change in consumer prices against the same month a year earlier, or the average rise over a calendar year in the yearly tab. The BIS policy rate for Turkey starts in February 2002, so the overnight rates of February 2001 are not in the data. The share index is in lira without dividends. Real GDP growth is the yearly change in output at constant prices.
 
 **What I did to it:** I took monthly averages of the daily exchange rates for the longer lira tab and put it on a log scale, because the lira lost more than 99% of its value against the dollar over the period. For the comparison with 2018 I counted months from the December before each crisis, December 2000 and December 2017, set the monthly average price of a dollar in that month to 100 and followed it for 24 months.
 
-**Limits:** yearly figures hide how fast the 2001 recession came and went, and the real exchange rate depends on which trading partners and prices it uses. Two crises are too few to say which policy made the difference in 2018, and the world economy was very different in the two years.
+**Limits:** the banking crisis indicator only says whether a year counts as a banking crisis, not how deep it was. Yearly figures hide how fast the 2001 recession came and went, and the real exchange rate depends on which trading partners and prices it uses. Two crises are too few to say which policy made the difference in 2018, and the world economy was very different in the two years.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
