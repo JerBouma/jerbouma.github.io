@@ -105,7 +105,7 @@ return-on-equity-roe:
     Take a company whose shareholders have 100 of equity in it on average over the year, and that earns
     15 in that year:
   draw: true
-  alt: A plant pot of 100 for the equity with a plant of 15 for the net income.
+  alt: Equity of 100 with the 15 earned on it on top.
   color:
     Net Income: o
     Average Total Shareholder Equity: a
@@ -118,7 +118,7 @@ return-on-assets-roa:
     Take a company with 100 of assets on average over the year, 40 of it paid for by the shareholders
     and 60 borrowed. It earns 8 on all of it together:
   draw: true
-  alt: A field of 100 plots, 60 of them paid for with debt, on which 8 plants have grown.
+  alt: Assets of 100, 60 borrowed and 40 owned, above a net income of 8.
   color:
     Net Income: o
     Average Total Assets: a
@@ -131,7 +131,7 @@ gross-margin:
     Take a company with 100 of revenue that paid 60 for the goods it sold. It keeps 40 for all its other
     expenses and its profit:
   draw: true
-  alt: 'A till receipt: sales 100, cost of goods sold -60, gross profit 40.'
+  alt: Steps from a revenue of 100, down 60 for the goods, to a gross profit of 40.
   color:
     Revenue: a
     Cost of Goods Sold: o
@@ -230,7 +230,7 @@ debt-to-equity-ratio:
     Take a company that is financed with 60 of debt and 40 of equity. It has borrowed 1.5 for every 1
     its shareholders have in it:
   draw: true
-  alt: A seesaw with six blocks of debt on the left, 60, that outweigh four blocks of equity, 40.
+  alt: Equity of 40 next to a debt of 60, one and a half times as much.
   color:
     Total Debt: o
     Total Equity: a
@@ -243,7 +243,7 @@ interest-coverage-ratio:
     Take a company that earns 60 before interest and taxes and owes 10 of interest. It earns its interest
     six times over:
   draw: true
-  alt: A dike of 60 in operating income that holds back a sea of 10 in interest.
+  alt: An EBIT of 60 in six parts of 10, one of them the interest.
   color:
     EBIT: a
     Interest Expense: o
@@ -256,9 +256,7 @@ price-to-book-ratio-pb:
     Take a share that costs 60, while the balance sheet shows 40 of net assets for each share. Investors
     pay 20 on top of the book value:
   draw: true
-  alt: >-
-    An iceberg: 40 above the water is the book value per share, and 20 below it is what the price of 60
-    pays on top.
+  alt: A price of 60, 40 of it book value and 20 on top.
   color:
     Share Price: a
     Book Value per Share: o
@@ -269,7 +267,7 @@ price-to-book-ratio-pb:
 dividend-yield:
   lead: 'Take a share that costs 100 and paid 4 of dividends over the past year:'
   draw: true
-  alt: A tree worth 100 that has dropped four fruits, the dividends of the year, and keeps standing.
+  alt: A hundred squares for the price of the share, four of them the dividends of a year.
   color:
     Dividends per Share: o
     Share Price: a
@@ -371,7 +369,7 @@ free-cash-flow-yield:
     Take a company whose shares are worth 100 together and that has 6 of cash left in a year after its
     investments:
   draw: true
-  alt: A solar panel worth 100, the price of the shares, that delivers 6 of free cash flow a year.
+  alt: A hundred squares of market value, six of them the free cash flow of a year.
   color:
     Free Cash Flow: o
     Market Capitalization: a
@@ -380,13 +378,16 @@ free-cash-flow-yield:
     British American Tobacco's yield fell from 20% in 2023 to 6% in 2025, while Philip Morris was at 4%
     in 2025:
 earnings-per-share-eps:
-  lead: 'Take a company that earns 50 in a year and has 10 shares, so each share stands for 5 of the profit:'
+  lead: >-
+    Take a company that earns 52 in a year and pays 2 of it to its preferred shareholders. The 50 that
+    is left belongs to 10 ordinary shares, so each share stands for 5 of the profit:
   draw: true
-  alt: >-
-    A round cake for the net income of 50 cut into ten slices of 5, one of them pulled out for one share.
+  alt: Net income of 52, of which 2 goes to preferred dividends and 50 is split over ten shares of 5 each.
   color:
     Net Income: a
-  numbers: "\\frac{[a:50] - 0}{10} = [o:5]"
+    Preferred Dividends Paid: v
+    Weighted Average Shares: o
+  numbers: "\\frac{[a:52] - [v:2]}{[o:10]} = 5"
   chart: >-
     Mastercard's earnings per share went from 8.76 dollars in 2021 to 16.52 in 2025, and Visa's from 5.63
     to 10.10:
@@ -395,7 +396,7 @@ inventory-turnover-ratio:
     Take a shop that has 20 of goods in stock on average and sells goods that cost it 120 over the year.
     It sells and replaces its whole stock six times:
   draw: true
-  alt: Six trucks that each deliver 20 of goods over the year to a shop with 20 in stock.
+  alt: A stock of 20 above goods sold of 120, six times as much.
   formula: 0
   color:
     Cost of Goods Sold: a
@@ -407,8 +408,7 @@ inventory-turnover-ratio:
 asset-turnover-ratio:
   lead: 'Take a company with 200 of assets on average over the year that sells goods for 300 in that year:'
   draw: true
-  alt: >-
-    A wheel of 200 around, the assets, that rolls one and a half turns over a distance of 300, the sales.
+  alt: Assets of 200 above sales of 300, one and a half times as much.
   color:
     Net Sales: o
     Average Total Assets: a
@@ -421,7 +421,7 @@ cash-turnover-ratio:
     Take a company that keeps 20 of cash and short-term investments on average over the year and makes
     100 of revenue with it:
   draw: true
-  alt: A coin of 20 that bounces five times, up to 100 of revenue.
+  alt: Cash of 20 above revenue of 100, five times as much.
   color:
     Revenue: o
     Average Cash and Short Term Investments: a
@@ -434,11 +434,14 @@ days-of-inventory-outstanding:
     Take a shop that buys goods costing 292 over the year and keeps 40 of stock on average. Its stock
     lasts for 50 of the 365 days:
   draw: true
-  alt: An hourglass with 40 of goods in the top that runs out in 50 days.
+  alt: >-
+    Goods of 292 sold in a year above a stock of 40, and 50 of the 365 days in the year that the stock
+    covers.
   color:
     Average Inventory: o
     Cost of Goods Sold: a
-  numbers: "\\frac{[o:40]}{[a:292]} \\cdot 365 = 50"
+    Days: g
+  numbers: "\\frac{[o:40]}{[a:292]} \\cdot [g:365] = 50"
   chart: >-
     Lululemon held its stock longest, peaking at about 126 days in 2023, while Deckers' fell from 105
     days in 2022 to 84 in 2024:
@@ -447,12 +450,12 @@ days-of-sales-outstanding:
     Take a company with 50 of receivables on average, which makes 365 of revenue over the year, or 1 a
     day. Its customers take 50 days to pay:
   draw: true
-  alt: Invoices as dots on the day they were paid, between day 10 and day 100, with the average at 50
-    days.
+  alt: Revenue of 365 above receivables of 50, on a line of 365 days.
   color:
     Average Accounts Receivable: o
     Revenue: a
-  numbers: "\\frac{[o:50]}{[a:365]} \\cdot 365 = 50"
+    Days: g
+  numbers: "\\frac{[o:50]}{[a:365]} \\cdot [g:365] = 50"
   chart: >-
     Honeywell's customers took the longest to pay, peaking at about 83 days in 2023, while Emerson's fell
     from about 81 days in 2021 to 58 in 2023:
@@ -461,9 +464,7 @@ operating-cycle:
     Take a company whose goods sit in stock for 50 days before they are sold, and whose customers pay
     40 days after that. The operating cycle is 90 days:
   draw: true
-  alt: >-
-    A winding road from day 0, when goods arrive, past day 50, when they are sold, to day 90, when the
-    customer pays.
+  alt: 'A line of 90 days: 50 in stock and 40 until the customers pay.'
   color:
     Days of Sales in Inventory: a
     Days of Sales Outstanding: o
@@ -476,7 +477,7 @@ accounts-payables-turnover-ratio:
     Take a company that buys goods worth 300 in a year and owes its suppliers 60 on average. It pays them
     off five times a year:
   draw: true
-  alt: 'A spiral of five turns: each turn is 60 paid to suppliers, together 300.'
+  alt: Five payments of 60 that add up to purchases of 300.
   color:
     Cost of Goods Sold: o
     Average Accounts Payable: a
@@ -489,18 +490,19 @@ days-of-accounts-payable-outstanding:
     Take a company that buys goods for 365 in a year, which comes to 1 a day, and owes its suppliers 60
     on average. It pays every bill 60 days after the goods came in:
   draw: true
-  alt: Goods bought and bills paid as two rising lines, 60 days apart, with 60 owed between them.
+  alt: Goods of 365 bought in a year, 60 of them still owed, which is 60 days.
   color:
     Average Accounts Payable: o
     Cost of Goods Sold: a
-  numbers: "\\frac{[o:60]}{[a:365]} \\cdot 365 = 60"
+    Days: g
+  numbers: "\\frac{[o:60]}{[a:365]} \\cdot [g:365] = 60"
   chart: >-
     Ford, General Motors and Tesla all paid suppliers after about 73 days in 2021, but by 2025 General
     Motors took 55 days and Tesla 61:
 cash-conversion-efficiency:
   lead: 'Take a company with 100 of revenue in a year, of which it collects 40 as cash from its operations:'
   draw: true
-  alt: A battery for 100 of revenue that is charged up to 40, the operating cash flow.
+  alt: A revenue of 100, 40 of it collected as cash.
   color:
     Operating Cash Flow: o
     Revenue: a
@@ -513,7 +515,7 @@ receivables-turnover:
     Take a company with 60 of receivables on average, which makes 360 of revenue over the year. Its receivables
     turn over six times in that year:
   draw: true
-  alt: Six loops of 60 around the 60 that customers owe, together 360 of revenue.
+  alt: A ring of six parts of 60, a revenue of 360, around receivables of 60.
   color:
     Revenue: o
     Average Accounts Receivable: a
@@ -524,7 +526,7 @@ receivables-turnover:
 sga-to-revenue-ratio:
   lead: 'Take a company with 100 of revenue that spends 30 on selling, general and administrative costs:'
   draw: true
-  alt: 'A building of 100: 50 for making the goods, 30 for sales, offices and IT, and 20 of profit.'
+  alt: 'A column of 100 in revenue: 50 for the goods, 30 for selling and overhead and 20 left.'
   color:
     SGA Expenses: o
     Revenue: a
@@ -537,7 +539,7 @@ fixed-asset-turnover:
     Take a company with 200 of net property, plant and equipment on average over the year, which makes
     280 of revenue with it:
   draw: true
-  alt: A factory of 200 with a cloud of 280 in revenue from its chimney.
+  alt: Plant of 200 above revenue of 280, 1.4 times as much.
   color:
     Revenue: o
     Average Net PPE: a
@@ -562,7 +564,7 @@ operating-ratio:
 research-and-development-ratio:
   lead: 'Take a company with 100 of revenue that spends 20 of it on research and development:'
   draw: true
-  alt: A flask for 100 of revenue with 20 of research and development in it.
+  alt: A revenue of 100, 20 of it spent on research.
   color:
     Research and Development Expenses: o
     Revenue: a
@@ -575,7 +577,7 @@ research-and-development-to-market-cap:
     Take a company whose shares are worth 100 together, and that spends 5 on research and development
     in a year:
   draw: true
-  alt: An office tower at night, priced at 100, with five of its hundred windows lit.
+  alt: A hundred squares of market value, five of them the research of a year.
   color:
     Research and Development Expenses: o
     Market Cap: a
@@ -603,16 +605,25 @@ research-and-development-surprise:
   lead: >-
     Take a company that spends 12% of its revenue on research, 6% of its assets, and whose research grew
     30% in the year, while research relative to assets grew 8%. The flag is 1 when the weakest of these
-    four is above 5%, which it is here:
+    four is above the dashed line at 5%, which it is here:
   draw: true
-  alt: A radar with four corners at 30%, 12%, 8% and 6%, all outside a dashed circle at 5%.
+  alt: >-
+    Four columns, research to revenue 12%, research to assets 6%, research growth 30% and growth relative
+    to assets 8%, all above the dashed line at 5%.
   formula: 3
   chart: 'AMD''s flag was 1 in each year from 2023 to 2025, while Intel''s and Nvidia''s were 1 only in
     2022:'
+  color:
+    "\\frac{\\text{RD}}{\\text{Revenue}}": a
+    RD: a
+    Revenue: a
+    RD to Assets: o
+    RD Growth: v
+    RD to Assets Growth: g
 selling-and-marketing-ratio:
   lead: 'Take a company with 100 of revenue that spends 25 of it on selling and marketing:'
   draw: true
-  alt: A megaphone of 25 in selling and marketing with sound waves for the 100 of revenue.
+  alt: A ring of 100 in revenue, 25 of it spent on selling and marketing.
   color:
     Selling and Marketing Expenses: o
     Revenue: a
@@ -625,7 +636,7 @@ general-and-administrative-ratio:
     Take a company with 100 of revenue and 10 of general and administrative expenses, the overhead that
     supports the business:
   draw: true
-  alt: An umbrella of 10 in overhead over a business with 100 of revenue.
+  alt: A revenue of 100 in ten parts, one of them overhead.
   color:
     General and Administrative Expenses: o
     Revenue: a
@@ -638,7 +649,7 @@ stock-based-compensation-ratio:
     Take a company with 100 of revenue that pays 8 of its staff costs in its own shares and options rather
     than in cash:
   draw: true
-  alt: A share certificate worth 8 for every 100 of revenue, given to staff instead of salary.
+  alt: A hundred squares of revenue, eight of them paid to staff in shares.
   color:
     Stock Based Compensation: o
     Revenue: a
@@ -651,9 +662,7 @@ deferred-revenue-ratio:
     Take a company with 100 of revenue in a year and 30 of deferred revenue on its balance sheet. Its
     customers have paid 30 for work it still has to deliver:
   draw: true
-  alt: >-
-    Ten delivered parcels for 100 of revenue and three wrapped ones, 30, that are paid for and still to
-    be delivered.
+  alt: Revenue of 100 above 30 that customers have paid in advance.
   color:
     Deferred Revenue: o
     Revenue: a
@@ -667,7 +676,7 @@ working-capital-turnover-ratio:
     liabilities, and 150 of revenue in the year. Each unit of working capital supports three units of
     revenue:
   draw: true
-  alt: A running track with three laps of 50, together 150 of revenue.
+  alt: Working capital of 50 above revenue of 150, three times as much.
   formula: 0
   color:
     Revenue: o
@@ -681,7 +690,7 @@ capex-intensity:
     Take a company with 100 of revenue that spends 20 of it on property, plant and equipment and other
     long-term assets:
   draw: true
-  alt: A crane that lifts one block of 20 out of 100 of revenue.
+  alt: A column of 100 in revenue, 20 of it spent on long-term assets.
   color:
     Capital Expenditure: o
     Revenue: a
@@ -707,7 +716,7 @@ asset-growth:
     Take a company with 200 of assets at the start of the year that grows to 230 by its end. Its assets
     grew by 30, which is 15% of what it started with:
   draw: true
-  alt: A tree trunk with 200 of assets inside and a ring of 30 from this year around it.
+  alt: Assets of 200 at the start and 230 at the end of the year, with the extra 30 marked.
   color:
     Total Assets: o
     Beginning Total Assets: a
@@ -721,13 +730,14 @@ net-operating-assets:
     are 80 and its operating liabilities are 30, which leaves 50 of net operating assets:
   draw: true
   alt: >-
-    A chocolate bar for 100 of total assets: 20 of cash is set aside, 30 is broken off for suppliers and
-    50 is left.
+    Steps from 80 of operating assets, down 30 of operating liabilities, to 50, next to total assets of
+    100.
   color:
     Operating Assets: a
     Operating Liabilities: o
+    Beginning Total Assets: g
   formula: 2
-  numbers: "\\frac{[a:80] - [o:30]}{100} = 50\\%"
+  numbers: "\\frac{[a:80] - [o:30]}{[g:100]} = 50\\%"
   chart: >-
     Microsoft's net operating assets rose from 23% of its starting assets in 2021 to 57% in 2025, while
     Exxon's were the largest of the four in 2024 at 76%:
@@ -736,22 +746,28 @@ abnormal-capital-investment:
     Take a company whose capital expenditure has been 10% of its sales in each of the three years before,
     and which spends 15% of its sales this year. Against its usual level it invests 50% more:
   draw: true
-  alt: A pulse of 10% in each of the three years before and one strong beat of 15% this year.
+  alt: Three years at 10% of sales and this year at 15%, half as much again.
   formula: 1
-  numbers: "\\frac{15\\%}{10\\%} - 1 = 50\\%"
+  numbers: "\\frac{[o:15\\%]}{[a:10\\%]} - 1 = 50\\%"
   chart: >-
     Microsoft's capital investment ran 58% above its three-year average in 2025, the highest of the four,
     while Exxon's sat 50% below it in 2021:
+  color:
+    "\\text{CE}_{t-1}": a
+    "\\text{CE}_{t-2}": a
+    "\\text{CE}_{t-3}": a
+    CE: o
 investment-to-assets:
   lead: >-
     Take a company with 200 of total assets at the start of the year. It invests 20 in the year, 16 in
     property, plant and equipment and 4 in inventory, which is 10% of its assets:
   draw: true
-  alt: A house of 200 with an extension of 20 under scaffolding, 16 in property and 4 in inventory.
+  alt: Assets of 200 above investments of 16 in plant and 4 in inventory.
   color:
     PPE: o
+    Inventory: v
     Beginning Total Assets: a
-  numbers: "\\frac{[o:20]}{[a:200]} = 10\\%"
+  numbers: "\\frac{[o:16] + [v:4]}{[a:200]} = 10\\%"
   chart: >-
     Meta's investment reached 22% of its starting assets in 2025, the highest of the four, while Exxon's
     swung from -3% in 2021 to 21% in 2024:
@@ -760,7 +776,7 @@ inventory-investment:
     Take a company with 200 of total assets on average over the year, which adds 10 of inventory in that
     year:
   draw: true
-  alt: A forklift that brings a pallet of 10 to a rack of 200.
+  alt: Twenty parts of 10 in assets above one part of 10 in new inventory.
   color:
     Inventory: o
     Average Total Assets: a
@@ -775,23 +791,26 @@ capital-allocation:
     takes 30% of that:
   draw: true
   alt: >-
-    A rose with a petal for every use of 100: research 30, dividends 25, capital expenditure 20, working
-    capital 10, acquisitions 10 and buybacks 5.
+    Bars for six uses of 100: research 30, dividends 25, capital expenditure 20, acquisitions 10, working
+    capital 10 and buybacks 5.
   formula: 2
-  numbers: "\\frac{30}{100} = 30\\%"
+  numbers: "\\frac{[o:30]}{[o:30] + [a:25] + [v:20] + [g:10] + [y:10] + [e:5]} = 30\\%"
   chart: >-
     Research and development peaked at 21% of what the company spent in 2023, while capital expenditure
     stayed between 6% and 8%:
+  color:
+    "\\text{Use}_{i}": o
 operating-leverage:
   lead: >-
     Take a company with 100 of total assets, whose cost of goods sold is 60 and whose selling, general
     and administrative expenses are 20. Its operating costs come to 0.8 of its assets:
   draw: true
-  alt: A truck that can carry 100, loaded with 60 for goods sold and 20 for selling and offices.
+  alt: Assets of 100 above operating costs of 60 for goods and 20 for overhead.
   color:
     Cost of Goods Sold: o
+    SGA Expenses: v
     Total Assets: a
-  numbers: "\\frac{[o:60] + 20}{[a:100]} = 0.8"
+  numbers: "\\frac{[o:60] + [v:20]}{[a:100]} = 0.8"
   chart: >-
     Apple's operating costs peaked at 0.70 times its assets in 2022, far above Coca-Cola's 0.29 to 0.33
     and Microsoft's 0.20 to 0.25:
@@ -800,7 +819,7 @@ fixed-asset-age:
     Take a company with 100 of net property, plant and equipment at the end of the year, which depreciates
     10 of it in that year. At that rate the assets have 10 years of depreciation left:
   draw: true
-  alt: A pencil of 100 that loses 10 in every year.
+  alt: Fixed assets of 100 in ten parts of 10, one of them written off this year.
   color:
     Depreciation and Amortization: o
     PPE: a
@@ -813,7 +832,7 @@ average-age-of-fixed-assets:
     Take a company whose fixed assets have been depreciated by 60 in total, and which writes off 10 of
     them each year. On average its fixed assets are 6 years old:
   draw: true
-  alt: Five machines of 2, 4, 6, 8 and 10 years old with 60 written off together.
+  alt: Six years of 10 that add up to the 60 that has been written off.
   color:
     Accumulated Depreciation: a
     Depreciation and Amortization: o
@@ -826,7 +845,7 @@ useful-life-of-fixed-assets:
     Take a company whose fixed assets cost 120 in total, and which writes off 10 of them each year. The
     assets are useful for 12 years:
   draw: true
-  alt: A film of twelve frames in which a machine of 120 loses 10 a year.
+  alt: Assets of 120 that lose 10 a year and are written off after twelve years.
   color:
     Depreciation and Amortization: o
     Gross PPE: a
@@ -853,7 +872,7 @@ net-long-term-asset-turnover:
     liabilities that carry no interest. It makes 250 of revenue with them, so each unit of assets brings
     in 2.5:
   draw: true
-  alt: A beehive of 100 in assets next to two and a half jars of honey, 250 of revenue.
+  alt: Net long-term assets of 100 above revenue of 250, two and a half times as much.
   color:
     Revenue: o
     Average Net Long Term Assets: a
@@ -866,7 +885,7 @@ fundamental-signals:
     Take a company whose revenue grows 10% in a year while its receivables grow 30%. Receivables that
     outgrow sales by 20 points are a warning sign:
   draw: true
-  alt: 'A red traffic light next to two lines from the same start: receivables up 30% and revenue up 10%.'
+  alt: Receivables that grow 30% pull away from revenue that grows 10%.
   color:
     Change Net Receivables: o
     Change Revenue: a
@@ -877,7 +896,7 @@ net-capital-expenditure:
     Take a company that spends 120 on capital expenditure in a year, while its depreciation and amortization
     is 100. The net capital expenditure of 20 is the part of the spending that goes to growth:
   draw: true
-  alt: 'A fence of twelve boards of 10: ten replace worn-out ones and two make it longer.'
+  alt: Capital expenditure of 120 above depreciation of 100, which leaves 20 for growth.
   color:
     Capital Expenditure: o
     Depreciation and Amortization: a
@@ -890,7 +909,7 @@ capex-to-operating-cash-flow-ratio:
     Take a company whose operations bring in 100 of cash in a year, and that spends 60 of it on capital
     expenditure:
   draw: true
-  alt: A round mouth that has eaten six of ten coins, with four left.
+  alt: Operating cash flow of 100, 60 of it spent on capital expenditure.
   color:
     Capital Expenditure: o
     Cash Flow from Operations: a
@@ -901,7 +920,7 @@ capex-to-operating-cash-flow-ratio:
 revenue-per-employee:
   lead: 'Take a company with 500 of revenue and 5 employees. Each employee brings in 100 of it:'
   draw: true
-  alt: Five people, each next to a heap of 100 in coins.
+  alt: Five columns of 100, one for each employee.
   color:
     Revenue: a
     Employee Count: o
@@ -913,7 +932,7 @@ net-income-per-employee:
   lead: >-
     Take a company with 100 of net income in a year and 5 employees. Each of them stands for 20 of profit:
   draw: true
-  alt: A round table with 100 of net income, seen from above, and five people with 20 each.
+  alt: A ring of 100 in net income in five parts of 20, one for each employee.
   color:
     Net Income: a
     Employee Count: o
@@ -923,17 +942,18 @@ net-income-per-employee:
     Apple's stayed between 572 thousand and 675 thousand:
 quick-ratio:
   lead: >-
-    Take a company with 30 of cash and 20 of receivables, which it can turn into cash quickly. Against
-    100 of current liabilities, these liquid assets cover 0.5:
+    Take a company with current liabilities of 100. It holds 20 of cash and 10 of short-term investments,
+    and its customers still owe it 20:
   draw: true
   alt: >-
-    Four circles on a line from today to years: cash of 30 and receivables of 20 are filled, inventory
-    and buildings come after a dashed line and are left out.
+    Quick assets of 20 in cash, 10 in short-term investments and 20 in receivables above current liabilities
+    of 100.
   color:
     Cash and Cash Equivalents: a
-    Accounts Receivable: a
+    Short Term Investments: v
+    Accounts Receivable: g
     Current Liabilities: o
-  numbers: "\\frac{[a:30] + [a:20]}{[o:100]} = 0.5"
+  numbers: "\\frac{[a:20] + [v:10] + [g:20]}{[o:100]} = 0.5"
   chart: >-
     Boeing's quick ratio stayed between 0.19 and 0.30, while RTX's fell from 0.49 in 2021 to 0.32 in 2024
     and Lockheed Martin's dipped to 0.21 in 2023:
@@ -956,9 +976,7 @@ working-capital:
     Take a company with 150 of current assets and 100 of current liabilities. The 50 left over after paying
     the liabilities is its working capital:
   draw: true
-  alt: >-
-    A tank filled to 150. The first 100 drain away through a tap for the bills, and 50 stands above that
-    line.
+  alt: Current assets of 150, 100 of them needed for the current liabilities and 50 left.
   color:
     Current Assets: a
     Current Liabilities: o
@@ -984,9 +1002,7 @@ operating-cash-flow-ratio:
 operating-cash-flow-sales-ratio:
   lead: 'Take a company with 100 of revenue in a year, of which 40 comes in as cash from its operations:'
   draw: true
-  alt: >-
-    A funnel with sales of 100 at the top, 8 not paid by customers and 52 paid out, and 40 that drips
-    out as cash.
+  alt: A ring of 100 in sales, 40 of it received as cash from operations.
   color:
     Cash Flow from Operations: o
     Revenue: a
@@ -1011,15 +1027,18 @@ short-term-coverage-ratio:
     Dominion's dipped to 0.5 in 2022:
 defensive-interval-ratio:
   lead: >-
-    Take a company with 180 of cash, short-term investments and receivables. Its daily cash costs come
-    to 20, so these liquid assets would last it 9 days without new money:
+    Take a company with 100 of cash, 40 of short-term investments and 40 of receivables. Its daily cash
+    costs come to 20, so these liquid assets would last it 9 days without new money:
   draw: true
-  alt: A candle that is one mark shorter every day, from 180 today to burnt out on day 9.
+  alt: >-
+    Liquid assets of 180, made of 100 in cash, 40 in short-term investments and 40 in receivables, above
+    nine days of 20.
   color:
     Cash and Cash Equivalents: a
-    Accounts Receivable: a
+    Short Term Investments: v
+    Accounts Receivable: g
     Daily Operating Expenses: o
-  numbers: "\\frac{[a:180]}{[o:20]} = 9"
+  numbers: "\\frac{[a:100] + [v:40] + [g:40]}{[o:20]} = 9"
   chart: >-
     Amgen's defensive interval peaked at 411 days in 2023, while Biogen's dipped to 159 days that year,
     far below its 379 days in 2022:
@@ -1041,12 +1060,16 @@ asset-tangibility:
     and the plants at 53.5%, which gives 66.6 of the 100:
   draw: true
   alt: >-
-    Four boxes as wide as each asset, filled to the share a lender expects back: 100%, 71.5%, 54.7% and
-    53.5%.
+    Four assets at their book value, dashed, filled up to the part that counts: cash 20, receivables 14.3,
+    inventory 10.9 and fixed assets 21.4.
   color:
-    Cash and Short Term Investments: o
-    Total Assets: a
-  numbers: "\\frac{20 + 0.715 \\cdot 20 + 0.547 \\cdot 20 + 0.535 \\cdot 40}{100} = 66.6\\%"
+    Cash and Short Term Investments: a
+    Net Receivables: o
+    Inventory: v
+    PPE: g
+    Total Assets: m
+  numbers: "\\frac{[a:20] + 0.715 \\cdot [o:20] + 0.547 \\cdot [v:20] + 0.535 \\cdot [g:40]}{[m:100]}
+    = 66.6\\%"
   chart: >-
     Microsoft's liquidation value fell from 59% of its assets in 2021 to 39% in 2024, the steepest drop
     of the four, while Apple's stayed between 35% and 40%:
@@ -1056,20 +1079,21 @@ asset-liquidity:
     assets and 20 in goodwill and intangibles. Its liquidation value counts the cash in full, the other
     current assets at 75% and the tangible fixed assets at 50%, which makes 55:
   draw: true
-  alt: 'Four thermometers: cash reads 1, other current assets 0.75, fixed assets 0.5 and goodwill 0.'
+  alt: 'Four assets at their book value, dashed, filled up to what they would fetch: 20, 15, 20 and 0.'
   formula: 1
-  numbers: "\\frac{20 + 0.75 \\cdot 20 + 0.5 \\cdot 40}{100} = 55\\%"
+  numbers: "\\frac{[a:20] + 0.75 \\cdot [o:20] + 0.5 \\cdot [v:40] + 0 \\cdot [g:20]}{[m:100]} = 55\\%"
   chart: >-
     Microsoft's asset liquidity was the highest of the four in 2021 at 72%, falling to about 60% in 2025,
     while Coca-Cola's stayed between 40% and 49%:
+  color:
+    Beginning Total Assets: m
+    Liquidation Value: a
 operating-margin:
   lead: >-
     Take a company with 100 of revenue that keeps 20 as operating income, after its cost of goods and
     operating expenses:
   draw: true
-  alt: >-
-    A pile of 100 in coins passes two toll gates, 55 for goods and 25 for staff and offices, and 20 is
-    left.
+  alt: Steps from a revenue of 100, down 50 and 30, to an operating income of 20.
   color:
     Operating Income: o
     Revenue: a
@@ -1127,7 +1151,7 @@ cash-return-on-equity:
     Take a company with 100 of shareholder equity on average over the year, which earns 20 of cash from
     its operations:
   draw: true
-  alt: A cash machine with 100 of equity in it that pays out four notes of 5.
+  alt: Equity of 100 next to a cash flow of 20.
   color:
     Cash Flow from Operations: o
     Average Total Shareholder Equity: a
@@ -1140,14 +1164,13 @@ return-on-invested-capital-roic:
     Take a company with 120 of equity and 80 of debt on average, so 200 of capital in all. Its operating
     income is 40, and after 25% tax the profit is 30, which is 15% of the capital:
   draw: true
-  alt: >-
-    Pipes for 120 of equity and 80 of debt into a machine that earns 40. A valve lets 10 out for tax and
-    30 flows on.
+  alt: Capital of 120 in equity and 80 in debt above an operating income of 40, of which 10 goes to tax.
   color:
     Operating Income: o
+    Effective Tax Rate: v
     Average Total Equity: a
-    Average Total Debt: a
-  numbers: "\\frac{40 \\cdot (1 - 0.25)}{120 + 80} = 15\\%"
+    Average Total Debt: g
+  numbers: "\\frac{[o:40] \\cdot (1 - [v:0.25])}{[a:120] + [g:80]} = 15\\%"
   chart: >-
     Caterpillar's return on invested capital peaked at 19% in 2023, while Deere's ranged from 7.5% to
     14%:
@@ -1172,13 +1195,12 @@ return-on-tangible-assets-rota:
     Take a company with 200 of total assets on average, of which 60 is goodwill and other intangibles.
     The other 140 is tangible. Its net income of 14 is 10% of the tangible assets:
   draw: true
-  alt: >-
-    A building for the tangible assets of 140, a balloon for the 60 of goodwill that is left out, and
-    two coins for the net income of 14.
+  alt: Assets of 200, 60 of them goodwill, above a net income of 14.
   color:
     Net Income: o
     Average Total Assets: a
-  numbers: "\\frac{[o:14]}{[a:200] - 60} = 10\\%"
+    Average Goodwill and Intangible Assets: v
+  numbers: "\\frac{[o:14]}{[a:200] - [v:60]} = 10\\%"
   chart: >-
     Nucor's return on tangible assets fell from 35% in 2021 to 6% in 2025, the steepest fall of the three,
     while Reliance's dropped from 24% to 10%:
@@ -1187,9 +1209,7 @@ return-on-capital-employed-roce:
     Take a company with 200 of total assets, of which 50 is owed within the year. The other 150 is the
     capital employed, and an operating profit (EBIT) of 30 is 20% of it:
   draw: true
-  alt: >-
-    A pyramid of 200: the top, 50 that has to be repaid this year, is cut off, and the base of 150 earns
-    30.
+  alt: Steps from 200 of assets, down 50, to 150 of capital employed, next to an EBIT of 30.
   color:
     EBIT: o
     Total Assets: a
@@ -1215,7 +1235,7 @@ tax-burden-ratio:
   lead: >-
     Take a company with 100 of income before tax, which pays 25 in income tax and keeps 75 as net income:
   draw: true
-  alt: 'Four coins of 25: three stay as net income and one goes to the tax office.'
+  alt: Income before tax of 100, 75 of it kept and 25 paid in tax.
   color:
     Net Income: o
     Income Before Tax: a
@@ -1226,7 +1246,7 @@ tax-burden-ratio:
 cash-tax-rate:
   lead: 'Take a company with 100 of income before tax, on which it pays 25 in cash taxes in the year:'
   draw: true
-  alt: A year with four envelopes of tax, 5, 6, 6 and 8, that add up to 25.
+  alt: A ring of 100 in income, 25 of it paid in cash taxes.
   color:
     Income Taxes Paid: o
     Income Before Tax: a
@@ -1239,7 +1259,7 @@ tax-rate-divergence:
     Take a company with 100 of income before tax, which pays 25 of cash taxes and reports a tax expense
     of 20. Cash taxes are 5 percentage points above the tax expense:
   draw: true
-  alt: A pair of scales that tips to the side of the tax paid in cash, 25%, against 20% in the accounts.
+  alt: A tax expense of 20% next to cash taxes of 25%, with the extra 5 points marked.
   color:
     Cash Tax Rate: o
     Effective Tax Rate: a
@@ -1252,7 +1272,7 @@ ebitda-margin:
     Take a company with 100 of revenue, 20 of operating income and 10 of depreciation and amortization.
     Its EBITDA is 30, which is 30% of revenue:
   draw: true
-  alt: 'Three rings on one scale: revenue a full circle, EBITDA 30% of it and operating income 20%.'
+  alt: 'A column of 100 in revenue with an EBITDA of 30: 20 of operating income and 10 of depreciation.'
   color:
     Operating Income: o
     Depreciation and Amortization: a
@@ -1265,9 +1285,7 @@ free-cash-flow-margin:
   lead: >-
     Take a company with 100 of revenue that keeps 35 of free cash flow after its operations and investments:
   draw: true
-  alt: >-
-    A leaking bucket filled to 100: 45 runs out for the business, 12 for investments and 8 for tax, and
-    35 stays.
+  alt: Steps from a revenue of 100, down 45, 12 and 8, to a free cash flow of 35.
   color:
     Free Cash Flow: o
     Revenue: a
@@ -1293,38 +1311,48 @@ gross-profitability:
     Take a company with 100 of revenue, of which 40 goes to the cost of goods sold, so 60 is gross profit.
     Its total assets are 120, which makes the gross profit 50% of them:
   draw: true
-  alt: >-
-    A conveyor belt for 120 of assets carries ten boxes of 10 in sales: four for the goods sold and six
-    of gross profit.
+  alt: Assets of 120 above a revenue of 100, 40 of it the cost of the goods.
   color:
+    Revenue: o
+    Cost of Goods Sold: v
     Total Assets: a
-  numbers: "\\frac{100 - 40}{120} = 50\\%"
+  numbers: "\\frac{[o:100] - [v:40]}{[a:120]} = 50\\%"
   chart: >-
     Apple's gross profitability rose from 44% in 2021 to 54% in 2025, while Exxon's peaked at 28% in 2022
     and fell to 16% in 2025:
 operating-profitability:
   lead: >-
-    Take a company with 100 of book equity and an operating profit of 30 after interest and all its expenses.
-    That profit is 30% of its book equity:
+    Take a company with 100 of revenue and 100 of book equity. Its goods cost 40, its overhead 15, its
+    research 10 and its interest 5, so 30 of operating profit is left:
   draw: true
-  alt: Twenty companies sorted from weak to robust. This one, at 30%, is among the most profitable.
-  numbers: "\\frac{30}{100} = 30\\%"
+  alt: Steps from a revenue of 100, down 40, 15, 10 and 5, to 30, next to a book equity of 100.
+  numbers: "\\frac{[a:100] - [o:40] - [v:15] - [g:10] - [y:5]}{[e:100]} = 30\\%"
   chart: >-
     AbbVie's operating profitability reached 361% of its book equity in 2025, far above Johnson & Johnson's
     25% to 31%:
+  color:
+    Revenue: a
+    Cost of Goods Sold: o
+    SGA Expenses: v
+    RD Expenses: g
+    Interest Expense: "y"
+    Book Equity: e
 ball-operating-profitability:
   lead: >-
     Take a company with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and administrative
     expenses. Its research and development, 12, is seen as an investment and is not taken off. What is
     left is 35, and with 100 of total assets that is 35%:
   draw: true
-  alt: >-
-    A ledger: revenue 100, goods -40, selling and overhead -25, research and development struck through,
-    operating profit 35.
-  numbers: "\\frac{100 - 40 - 25}{100} = 35\\%"
+  alt: A column of 100 in revenue, 40 for goods, 25 for overhead and 35 left, next to assets of 100.
+  numbers: "\\frac{[a:100] - [o:40] - [v:25]}{[g:100]} = 35\\%"
   chart: >-
     Merck's Ball operating profitability peaked at 33% of its assets in 2024, while Pfizer's dropped to
     9% in 2023:
+  color:
+    Revenue: a
+    Cost of Goods Sold: o
+    SGA Expenses: v
+    Total Assets: g
 cash-based-operating-profitability:
   chart: >-
     Apple's cash-based operating profitability rose from 39% of its assets in 2021 to 47% in 2025, while
@@ -1334,9 +1362,7 @@ cash-return-on-invested-capital-croic:
     Take a company with 120 of equity and 80 of debt on average, so 200 of capital in all. It generates
     30 of free cash flow on it, which is 15%:
   draw: true
-  alt: >-
-    A circle of 200 split into equity and debt with a small circle of 30 for the free cash flow in it,
-    to scale.
+  alt: Capital of 120 in equity and 80 in debt next to a free cash flow of 30.
   color:
     Free Cash Flow: o
     Average Total Equity: a
@@ -1349,7 +1375,7 @@ free-cash-flow-conversion:
   lead: >-
     Take a company with 100 of net income in a year that keeps 80 of free cash flow after its investments:
   draw: true
-  alt: A pipe that carries 100 of net income, leaks 20 at the joint and delivers 80 of free cash flow.
+  alt: Net income of 100, 80 of it free cash flow.
   color:
     Free Cash Flow: o
     Net Income: a
@@ -1378,7 +1404,7 @@ percent-accruals:
     Take a company with 100 of net income, of which only 80 came in as cash from its operations. The other
     20 are accruals:
   draw: true
-  alt: Ten invoices of 10, eight stamped as paid and two still open.
+  alt: Net income of 100 in ten parts, eight received in cash and two in accruals.
   color:
     Net Income: a
     Cash Flow from Operations: o
@@ -1391,7 +1417,7 @@ tax-to-book-income-ratio:
     Take a company that reports 100 of net income to its shareholders, but whose income for the tax authority
     is 90. It reports 0.9 times as much taxable income as book income:
   draw: true
-  alt: 'Two open books about the same year: income of 100 for the shareholders and 90 for the tax authority.'
+  alt: Book income of 100 above taxable income of 90.
   color:
     Taxable Income: o
     Net Income: a
@@ -1421,9 +1447,7 @@ return-on-net-operating-assets-rnoa:
     Take a company with 100 of net operating assets on average over the year, which earns 15 of operating
     income after tax:
   draw: true
-  alt: >-
-    A large gear for 100 of net operating assets that turns a small one for 15 of operating income after
-    tax.
+  alt: A hundred squares of net operating assets with 15 marked as operating income.
   color:
     Operating Income: o
     Average Net Operating Assets: a
@@ -1436,7 +1460,7 @@ net-borrowing-cost:
     Take a company with 100 of net financial obligations, which is its debt less its cash and investments.
     It pays 3 of after-tax net financial expense on them, which is 3%:
   draw: true
-  alt: A ruler of 100 for the net debt with the first 3 marks coloured for the interest.
+  alt: Net debt of 100 above a net expense of 3.
   color:
     Net Financial Expense: o
     Average Net Financial Obligations: a
@@ -1450,7 +1474,7 @@ financial-leverage:
     Take a company with 150 of debt, 30 of cash and investments and 100 of common equity on average. Its
     net financial obligations are 120, so it borrows 1.2 for every unit of equity:
   draw: true
-  alt: 'A person for the equity of 100 carries a box of 120: debt of 150 less cash of 30.'
+  alt: Steps from 150 of debt, down 30 of cash, to 120 of net debt, next to an equity of 100.
   color:
     Average Net Financial Obligations: o
     Average Common Equity: a
@@ -1463,7 +1487,7 @@ continuing-operations-profit-margin:
     Take a company with 100 of revenue that keeps 15 as net income from its continuing business, leaving
     out a business it has sold:
   draw: true
-  alt: A street of five buildings, one of them sold and left out.
+  alt: A column of 100 in revenue, 15 of it income from the continuing business.
   color:
     Net Income from Continuing Operations: o
     Revenue: a
@@ -1489,7 +1513,7 @@ operating-return-on-assets:
 debt-to-assets-ratio:
   lead: 'Take a company with 100 of total assets, of which 40 is paid for with debt:'
   draw: true
-  alt: A ship of 100 in assets of which 40, the debt, lies under the waterline.
+  alt: A column of 100 in assets, 40 paid for with debt.
   color:
     Total Debt: o
     Total Assets: a
@@ -1503,9 +1527,7 @@ equity-multiplier:
     Take a company with 200 of assets on average, of which 100 is financed by its shareholders and 100
     by liabilities. Each unit of equity supports 2 units of assets:
   draw: true
-  alt: >-
-    A small figure for the equity of 100 and the same figure twice as large through a magnifying glass,
-    the assets of 200.
+  alt: Assets of 200 above an equity of 100 that fits in it twice.
   color:
     Average Total Assets: a
     Average Total Equity: o
@@ -1515,21 +1537,26 @@ equity-multiplier:
     23 to 21 and Santander's stayed between 16.5 and 17.5:
 debt-service-coverage-ratio:
   lead: >-
-    Take a company with 100 of EBITDA in a year, 20 of interest to pay and 30 of debt that falls due within
-    the year. Its EBITDA covers the 50 of payments twice:
+    Take a company with 80 of operating income and 20 of depreciation in a year. Over that one year it
+    owes its lenders 20 of interest and 30 of short-term debt:
   draw: true
-  alt: >-
-    Four quarters with 25 of EBITDA up and 5 of interest down, and a loan of 30 to repay in the last one.
-  numbers: "\\frac{100}{20 + 30} = 2"
+  alt: Cash earnings of 80 and 20 above a debt service of 20 in interest and 30 in repayments.
+  numbers: "\\frac{[a:80] + [v:20]}{[o:20] + [g:30] \\cdot [y:1]} = 2"
   chart: >-
     Republic Services' coverage fell from 11 times in 2021 to 3 times in 2023, while Waste Connections
     stayed between 7 and 10 times:
+  color:
+    Operating Income: a
+    Depreciation and Amortization: v
+    Interest Expense: o
+    Short Term Debt: g
+    Window Years: "y"
 net-debt-to-ebitda-ratio:
   lead: >-
     Take a company with 100 of EBITDA in a year and 150 of net debt, which is its debt less its cash.
     It would take 1.5 years of EBITDA to repay it:
   draw: true
-  alt: A calendar of two years with the first 18 months crossed off.
+  alt: Two years of EBITDA of 100 above a net debt of 150.
   color:
     Net Debt: o
     EBITDA: a
@@ -1542,8 +1569,7 @@ cash-flow-coverage-ratio:
     Take a company with 100 of total debt and 30 of cash from its operations in the year. One year of
     cash covers 0.3 of the debt:
   draw: true
-  alt: >-
-    A jigsaw of ten pieces for the debt of 100, with three pieces laid by one year of operating cash flow.
+  alt: A debt of 100 in ten parts, three covered by the cash of a year.
   color:
     Cash Flow from Operations: o
     Total Debt: a
@@ -1556,7 +1582,7 @@ capex-coverage-ratio:
     Take a company whose operations bring in 120 of cash in a year, and which spends 80 on capital expenditure.
     The cash covers the spending 1.5 times:
   draw: true
-  alt: A plank of 120, the cash from operations, over a river of 80, the capital expenditure.
+  alt: Operating cash flow of 120 above capital expenditure of 80.
   color:
     Cash Flow from Operations: a
     Capital Expenditure: o
@@ -1570,13 +1596,13 @@ capex-dividend-coverage-ratio:
     Take a company whose operations bring in 120 of cash in a year. It spends 60 on capital expenditure
     and pays 60 in dividends, so the cash covers both exactly once:
   draw: true
-  alt: >-
-    An empty jug that held 120 and two full glasses of 60, one for capital expenditure and one for dividends.
+  alt: Operating cash flow of 120 above capital expenditure of 60 and dividends of 60.
   color:
     Cash Flow from Operations: a
     Capital Expenditure: o
+    Dividends Paid: v
   formula: 0
-  numbers: "\\frac{[a:120]}{60 + 60} = 1"
+  numbers: "\\frac{[a:120]}{[o:60] + [v:60]} = 1"
   chart: >-
     Exxon's cash flow covered its capital spending and dividends 2.3 times in 2022 and only 1.1 times
     in 2025, while ConocoPhillips went from 2.2 to 1.2 over 2021 to 2025:
@@ -1585,7 +1611,7 @@ debt-to-capital-ratio:
     Take a company whose capital is 100 in all: 40 borrowed and 60 from its shareholders. Lenders provide
     40% of the capital:
   draw: true
-  alt: 'A wall of 20 bricks: the lowest 8 laid by lenders and 12 by shareholders.'
+  alt: A ring of 100 in capital, 40 borrowed and 60 from the shareholders.
   color:
     Total Debt: o
     Total Equity: a
@@ -1599,9 +1625,7 @@ preferred-dividend-coverage-ratio:
     Take a company with 200 of net income and 10 of dividends owed to its preferred shareholders. The
     net income covers them 20 times:
   draw: true
-  alt: >-
-    A queue at a counter with 200 of net income: the preferred shareholder is first and gets 10, ordinary
-    shareholders wait.
+  alt: A net income of 200 in twenty parts of 10, one of them the preferred dividends.
   color:
     Net Income: a
     Preferred Dividends Paid: o
@@ -1626,23 +1650,28 @@ interest-paid-to-interest-expense-ratio:
     ratio stayed between 0.81 and 0.93:
 asset-coverage-ratio:
   lead: >-
-    Take a company with 300 of tangible assets, of which 100 is owed to suppliers and other creditors
-    that are not lenders. Its net tangible assets are 200, and against 100 of debt that covers the debt
-    2 times:
+    Take a company with 350 of assets, of which 30 is goodwill and 20 other intangibles. It owes 140 within
+    the year, 40 of that to lenders, so 100 goes to suppliers and others first. The 200 left covers the
+    total debt of 100 twice:
   draw: true
   alt: >-
-    Assets of 300 that pour through three basins: 100 for suppliers and others, 100 for lenders and 100
-    left over.
-  numbers: "\\frac{[a:200]}{[o:100]} = 2"
+    Steps from 350 of assets, down 30 of goodwill, 20 of intangibles and 140 of current liabilities, up
+    40 of short-term debt, to 200, next to a debt of 100.
+  numbers: "\\frac{([a:350] - [v:30] - [g:20]) - ([y:140] - [e:40])}{[o:100]} = 2"
   chart: >-
     Williams' tangible assets covered its debt between 1.57 and 1.63 times from 2021 to 2025, while Kinder
     Morgan's rose from 1.41 to 1.48:
+  color:
+    Total Assets: a
+    Goodwill: v
+    Intangible Assets: g
+    Total Current Liabilities: "y"
+    Short Term Debt: e
+    Total Debt: o
 gross-debt-to-ebitda-ratio:
   lead: 'Take a company with 100 of EBITDA in a year and 300 of total debt. Its debt is 3 times its EBITDA:'
   draw: true
-  alt: >-
-    A mountain of 300 in debt with a flag for every year of climbing 100: after year three the top is
-    reached.
+  alt: A debt of 300 above three years of EBITDA of 100.
   color:
     Total Debt: o
     EBITDA: a
@@ -1652,39 +1681,47 @@ gross-debt-to-ebitda-ratio:
     3.8 and 4.2 times:
 ebitda-interest-coverage:
   lead: >-
-    Take a company with 90 of EBITDA in a year and 10 of interest expense. Its EBITDA covers the interest
-    9 times:
+    Take a company with 70 of operating income and 20 of depreciation in a year, and 10 of interest expense.
+    Its EBITDA covers the interest 9 times:
   draw: true
-  alt: One arrow for the interest of 10 against nine shields of 10, the EBITDA.
+  alt: Operating income of 70 and depreciation of 20 above an interest expense of 10.
   color:
+    Operating Income: a
+    Depreciation and Amortization: v
     Interest Expense: o
-  numbers: "\\frac{[a:90]}{[o:10]} = 9"
+  numbers: "\\frac{[a:70] + [v:20]}{[o:10]} = 9"
   chart: >-
     Hershey's coverage was between 18 and 19 times from 2021 to 2024 and fell to 9 times in 2025, while
     Union Pacific stayed between 8.5 and 10 times:
 ebitda-minus-capex-interest-coverage:
   lead: >-
-    Take a company with 150 of EBITDA in a year, of which 80 goes to capital expenditure, and 10 of interest.
-    The 70 left covers the interest 7 times:
+    Take a company with 110 of operating income and 40 of depreciation in a year. It spends 80 on capital
+    expenditure, and the 70 left covers its interest of 10 seven times:
   draw: true
-  alt: 'A loaf of 15 slices: 8 are cut off for capital expenditure, one of the 7 left pays the interest.'
-  numbers: "\\frac{150 - 80}{10} = 7"
+  alt: >-
+    Steps from 110 of operating income, up 40 of depreciation and down 80 of capital expenditure, to 70,
+    next to an interest of 10.
+  numbers: "\\frac{[a:110] + [v:40] - [g:80]}{[o:10]} = 7"
   chart: >-
     Hershey's coverage was 16 times in 2024 and dropped to 7 times in 2025, while AT&T's was negative,
     at -1 times, in 2022:
+  color:
+    Operating Income: a
+    Depreciation and Amortization: v
+    Capital Expenditure: g
+    Interest Expense: o
 cash-interest-coverage:
   lead: >-
     Take a company with 60 of operating cash flow, 20 of interest paid and 20 of income taxes paid, all
     in cash. Adding back the interest and taxes gives 100, which is 5 times the interest:
   draw: true
-  alt: >-
-    Three streams, operating cash flow of 60, taxes of 20 and interest of 20, meet in a river of 100 from
-    which 20 of interest is tapped.
+  alt: Cash of 60 from operations, 20 of interest and 20 of tax above an interest of 20.
   color:
     Cash Flow from Operations: o
     Interest Paid: a
+    Income Taxes Paid: v
   formula: 0
-  numbers: "\\frac{60 + 20 + 20}{20} = 5"
+  numbers: "\\frac{[o:60] + [a:20] + [v:20]}{[a:20]} = 5"
   chart: >-
     Hershey's cash interest coverage peaked at 20 times in 2022 and fell to 13 times in 2025, while Union
     Pacific's fell from 11 times in 2022 to 8.5 in 2025:
@@ -1693,7 +1730,7 @@ funds-from-operations-to-debt:
     Take a company with 100 of total debt and 30 of funds from its operations, which is the cash it earns
     before working capital and investments:
   draw: true
-  alt: A snow plough that has cleared 30 of a road of 100 in one year.
+  alt: Funds of 30 next to a debt of 100.
   color:
     FFO: o
     Total Debt: a
@@ -1706,9 +1743,7 @@ discretionary-cash-flow-to-debt:
     Take a company with 100 of operating cash flow. Capital expenditure takes 40, dividends 20 and buybacks
     10, which leaves 30 of discretionary cash flow. Against 150 of debt, that is 20%:
   draw: true
-  alt: >-
-    A chest of drawers for 100 of cash: 40, 20 and 10 are taken, and the open drawer of 30 is left for
-    the debt.
+  alt: Steps from 100 of cash flow, down 40, 20 and 10, to 30, next to a debt of 150.
   color:
     DCF: o
     Total Debt: a
@@ -1721,7 +1756,7 @@ free-operating-cash-flow-to-debt-ratio:
     Take a company with 100 of operating cash flow, of which 40 goes to capital expenditure. The 60 left
     is its free operating cash flow, which covers 120 of debt 0.5 times:
   draw: true
-  alt: 'A half moon: 60 of free operating cash flow lights half of the 120 of debt.'
+  alt: A debt of 120 above a free operating cash flow of 60, half of it.
   color:
     FOCF: o
     Total Debt: a
@@ -1747,7 +1782,7 @@ debt-to-enterprise-value-ratio:
     Take a company with an enterprise value of 300, of which 60 is debt and 240 is the market value of
     its shares. Debt is 20% of the value:
   draw: true
-  alt: 'A layered cake of 300: shares of 240 on a bottom layer of 60 in debt.'
+  alt: A column of 300 in enterprise value, 60 of it debt.
   color:
     Total Debt: o
     Enterprise Value: a
@@ -1762,11 +1797,14 @@ degree-of-operating-leverage-dol:
     30%, from 20 to 26. Because part of its costs is fixed, the operating income moves 3 times as much
     as the revenue:
   draw: true
-  alt: 'A lever on a pivot of fixed costs: 10% down on the short arm lifts the long arm by 30%.'
-  numbers: "\\frac{30\\%}{10\\%} = 3"
+  alt: Revenue growth of 10% next to operating income growth of 30%, three times as much.
+  numbers: "\\frac{[o:30\\%]}{[a:10\\%]} = 3"
   chart: >-
     Ford's operating leverage was 29 in 2021 and -41 in 2025, the largest and smallest of the chart, while
     Apple's stayed between 1.2 and 3.9:
+  color:
+    Operating Income Growth: o
+    Revenue Growth: a
 degree-of-financial-leverage-dfl:
   lead: >-
     Take a company whose operating income grows 10%, from 100 to 110. Its net income grows 20%, from 50
@@ -1775,29 +1813,33 @@ degree-of-financial-leverage-dfl:
   alt: >-
     Two lines of net income over operating income. The one with debt is steeper: from 100 to 110 it rises
     from 50 to 60.
-  numbers: "\\frac{20\\%}{10\\%} = 2"
+  numbers: "\\frac{[o:20\\%]}{[a:10\\%]} = 2"
   chart: >-
     Ford's financial leverage ranged from -20 in 2023 to 7 in 2021, while Apple's stayed between -0.4
     and 2.4:
+  color:
+    Net Income Growth: o
+    Operating Income Growth: a
 degree-of-total-leverage-dtl:
   lead: >-
     Take a company whose revenue grows by 10%. Its fixed costs do not grow, so its operating income rises
     by 15%, and its interest does not either, so its net income rises by 20%. Together the two make the
     earnings move 2 times as much as the sales:
   draw: true
-  alt: >-
-    Three falling dominoes, each larger than the one before: revenue 10%, operating income 15%, net income
-    20%.
-  numbers: "\\frac{20\\%}{10\\%} = 2"
+  alt: Growth of 10% in revenue, 15% in operating income and 20% in net income.
+  numbers: "\\frac{[o:20\\%]}{[a:10\\%]} = 2"
   chart: >-
     Ford's total leverage was 208 in 2021 and -194 in 2025, far outside the range of Apple and Delta,
     where Delta reached 17 in 2023:
+  color:
+    Net Income Growth: o
+    Revenue Growth: a
 net-debt-to-equity-ratio:
   lead: >-
     Take a company with 180 of debt, 30 of cash and 100 of equity. Its net debt is the 150 it could not
     repay from its cash, which is 1.5 times the equity:
   draw: true
-  alt: 'A tug of war: three people for 150 of net debt against two for 100 of equity.'
+  alt: Steps from 180 of debt, down 30 of cash, to 150 of net debt, next to an equity of 100.
   color:
     Net Debt: o
     Total Equity: a
@@ -1808,9 +1850,7 @@ net-debt-to-equity-ratio:
 intangibles-to-total-assets-ratio:
   lead: 'Take a company with 100 of total assets, of which 40 is goodwill, patents and other intangibles:'
   draw: true
-  alt: >-
-    Two shelves with ten things of 10: six solid ones and four outlines of light bulbs for goodwill, patents
-    and brands.
+  alt: A ring of 100 in assets, 40 of it goodwill and other intangibles.
   color:
     Goodwill and Intangible Assets: o
     Total Assets: a
@@ -1823,8 +1863,7 @@ long-term-debt-to-capitalization-ratio:
     Take a company whose long-term capital is 100 in all: 60 of long-term debt and 40 of equity. Lenders
     provide 60% of that capital:
   draw: true
-  alt: 'Layers of ground: short-term debt on the surface, 40 of equity and 60 of long-term debt below
-    it.'
+  alt: Long-term capital of 100, 60 from lenders and 40 from shareholders.
   color:
     Long Term Debt: o
     Total Equity: a
@@ -1849,26 +1888,26 @@ solvency-ratio:
     Take a company with 250 of total liabilities. Its net income of 40 and depreciation of 60 add up to
     100, which is 40% of the liabilities:
   draw: true
-  alt: >-
-    A pool of 250 for the liabilities that two hoses, net income of 40 and depreciation of 60, fill to
-    100 in a year.
+  alt: Liabilities of 250 above a net income of 40 and depreciation of 60.
   color:
     Net Income: o
+    Depreciation and Amortization: v
     Total Liabilities: a
-  numbers: "\\frac{40 + 60}{250} = 40\\%"
+  numbers: "\\frac{[o:40] + [v:60]}{[a:250]} = 40\\%"
   chart: >-
     NextEra's solvency ratio peaked at 11% of its liabilities in 2023, while Duke's stayed between 7%
     and 8% and Southern's rose from 7% in 2021 to 9% in 2025:
 revenue-per-share-rps:
   lead: 'Take a company with 50 of revenue in a year and 10 shares. Each share stands for 5 of its sales:'
   draw: true
-  alt: A strip of ten tickets of 5 each, the last one torn off.
+  alt: A revenue of 50 in ten parts of 5, one for each share.
   color:
     Revenue: a
+    Weighted Average Shares: o
   chart: >-
     Cencora's revenue per share rose from 1,027 dollars in 2021 to 1,646 in 2025, while Cardinal Health's
     rose from 553 to 920 and McKesson's from 1,713 to 2,803 in 2024:
-  numbers: "\\frac{[a:50]}{10} = 5"
+  numbers: "\\frac{[a:50]}{[o:10]} = 5"
 price-to-earnings-growth-ratio-peg:
   lead: >-
     Take a share that costs 30 times its earnings, which grow 15% a year. At a standstill those earnings
@@ -1890,9 +1929,7 @@ forward-price-to-earnings-ratio-forward-pe:
     Take a share that costs 200 and earned 8 last year, 25 times its earnings. Analysts expect 10 in the
     coming year, so against what is still to come the share costs 20 times its earnings:
   draw: true
-  alt: >-
-    Four solid columns of reported earnings and a dashed one for the expected 10, with an arrow from the
-    price of 200 to the dashed column.
+  alt: A price of 200 as 25 times last year's earnings of 8 and as 20 times the expected earnings of 10.
   color:
     Latest Stock Price: a
     Estimated EPS Average: o
@@ -1917,28 +1954,29 @@ forward-price-to-earnings-growth-ratio-forward-peg:
     2027 and fell to 0.9 in 2029:
 book-value-per-share:
   lead: >-
-    Take a company with 100 of assets, of which it owes 70. The 30 left is the equity, and with 10 shares
-    each one holds 3 of it:
+    Take a company with 35 of equity, 5 of it from preferred shares. The other 30 belongs to 10 ordinary
+    shares, so each one holds 3:
   draw: true
-  alt: >-
-    A house whose walls, 70, are owed to others and whose roof, 30, is the equity, next to ten keys for
-    ten shares.
+  alt: Equity of 35, of which 5 is preferred stock and 30 is split over ten shares of 3 each.
   color:
-    Total Shareholder Equity: o
+    Total Shareholder Equity: a
+    Preferred Stock: v
+    Weighted Average Shares: o
   chart: >-
     Chubb's book value per share rose from 135 dollars in 2021 to 186 in 2025, while Travelers' went from
     115 to 145 and Allstate's from 78 to 108:
-  numbers: "\\frac{[o:30]}{10} = 3"
+  numbers: "\\frac{[a:35] - [v:5]}{[o:10]} = 3"
 interest-debt-per-share:
   lead: >-
     Take a company with 180 of debt and 30 of interest expense in a year, and 100 shares. Debt and interest
     together come to 2.1 per share:
   draw: true
-  alt: 'A share certificate with a ball and chain of 2.1: 1.8 of debt and 0.3 of interest.'
+  alt: Debt of 180 and interest of 30 on one line, spread over 100 shares.
   color:
     Interest Expense: o
     Total Debt: a
-  numbers: "\\frac{[o:30] + [a:180]}{100} = 2.1"
+    Weighted Average Shares: v
+  numbers: "\\frac{[o:30] + [a:180]}{[v:100]} = 2.1"
   chart: >-
     Verizon's interest-bearing debt per share was between 41 and 45 dollars from 2021 to 2025, while Comcast's
     rose from 22 to 31 and AT&T's stayed between 21 and 27:
@@ -1947,28 +1985,32 @@ capex-per-share:
     Take a company with 10 shares that spends 20 on capital expenditure in a year, which is 2 for each
     share. The cash flow statement reports it as money going out, so the chart shows it below zero:
   draw: true
-  alt: >-
-    Ten coins of 2, one for each share, and an arrow to a factory that gets 20 of new machines and buildings.
+  alt: Ten columns of -2 below zero, one for each share.
   color:
     Capital Expenditure: a
+    Weighted Average Shares: o
   chart: >-
     Norfolk Southern's capital spending per share reached -10.5 dollars in 2024, Union Pacific's went
     from -4.5 to -6.4 dollars, and CSX's from -0.8 to -1.6:
-  numbers: "\\frac{[a:20]}{10} = 2"
+  numbers: "\\frac{[a:20]}{[o:10]} = 2"
 weighted-dividend-yield:
   lead: >-
-    Take a company with 10 shares that pays 4 of dividends in a year, so 0.40 per share, in four parts.
-    With a share price of 10, the yield is 4%:
+    Take a company with 10 shares that pays 4 of dividends in a year, so 0.40 per share. With a share
+    price of 10, the yield is 4%:
   draw: true
-  alt: A share with a price of 10 and four coupons of 0.10 to tear off, one for every quarter.
-  numbers: "\\frac{\\frac{4}{10}}{10} = 4\\%"
+  alt: Dividends of 4 split over ten shares of 0.4, above a price of 10 per share.
+  numbers: "\\frac{\\frac{[o:4]}{[v:10]}}{[a:10]} = 4\\%"
   chart: >-
     Texas Instruments' weighted dividend yield rose from 2.2% in 2021 to 3.2% in 2025, while Qualcomm's
     peaked at 2.8% in 2023 and Analog Devices' stayed between 1.6% and 2.1%:
+  color:
+    Dividends Paid: o
+    Weighted Average Shares: v
+    Share Price: a
 dividend-growth:
   lead: 'Take a share whose dividend rises from 1.00 to 1.20 in a year, which is growth of 20%:'
   draw: true
-  alt: A coin of 1.00 for the dividend of last year and a coin of 1.20 for this year, 20% larger.
+  alt: A dividend of 1.00 last year and 1.20 this year, with the extra 0.20 marked.
   color:
     Dividends per Share: o
   numbers: "\\left(\\frac{[o:1.20]}{[a:1.00]}\\right)^{1/1} - 1 = 20\\%"
@@ -1982,7 +2024,7 @@ dividend-streak:
 price-to-cash-flow-ratio-p-cf:
   lead: 'Take a share that costs 30, while the company earns 10 of cash flow from its operations per share:'
   draw: true
-  alt: A price tag of 30 filled by three years of cash flow of 10.
+  alt: A price of 30 in three parts of 10, each the cash flow of a year.
   color:
     Share Price: a
     Cash Flow from Operations per Share: o
@@ -1994,7 +2036,7 @@ price-to-cash-flow-ratio-p-cf:
 price-to-free-cash-flow-ratio-p-fcf:
   lead: 'Take a company with a market capitalization of 500 that generates 25 of free cash flow in a year:'
   draw: true
-  alt: An abacus with twenty beads of 25, one for every year of free cash flow, that add up to 500.
+  alt: A market value of 500 in twenty parts of 25, one of them the free cash flow of a year.
   color:
     Market Cap: a
     Free Cash Flow: o
@@ -2008,11 +2050,12 @@ market-capitalization:
   alt: A rectangle ten shares wide and a price of 50 high, with an area of 500.
   color:
     Share Price: o
+    Weighted Average Shares: a
   formula: 0
   chart: >-
     Apple's market capitalization rose from 2.5 trillion dollars in 2021 to 3.8 trillion in 2025, and
     Microsoft's from 2.1 trillion to 3.7 trillion:
-  numbers: "[o:50] \\cdot 10 = 500"
+  numbers: "[o:50] \\cdot [a:10] = 500"
 market-cap-to-gdp:
   chart: >-
     China's market capitalization was 79% of its nominal GDP in January 2025, fell to 61% in April 2025
@@ -2022,7 +2065,7 @@ ev-to-sales-ratio:
     Take a company with 100 of revenue and an enterprise value of 500, which is what the whole company
     costs to buy:
   draw: true
-  alt: 'Five shopping bags of 100: one is a year of revenue, all five are the enterprise value.'
+  alt: A revenue of 100 above an enterprise value of 500, five times as much.
   color:
     Enterprise Value: o
     Total Revenue: a
@@ -2033,7 +2076,7 @@ ev-to-sales-ratio:
 ev-to-operating-cashflow-ratio:
   lead: 'Take a company with an enterprise value of 2,000 and 100 of cash flow from operations in a year:'
   draw: true
-  alt: A whale of 2,000 for the enterprise value and a small fish of 100 for the cash flow of a year.
+  alt: Twenty blocks of 100 for an enterprise value of 2,000, one of them the cash flow of a year.
   color:
     Enterprise Value: o
     Operating Cash Flow: a
@@ -2059,12 +2102,13 @@ total-payout-ratio:
     Take a company with 100 of net income in a year, which pays 40 in dividends and buys back shares for
     60:
   draw: true
-  alt: 'A hand of ten cards of 10: four for dividends and six for buybacks, with none left.'
+  alt: Net income of 100, 40 paid in dividends and 60 spent on buybacks.
   color:
     Dividends Paid: o
+    Common Stock Repurchased: v
     Net Income: a
   formula: 0
-  numbers: "\\frac{40 + 60}{100} = 100\\%"
+  numbers: "\\frac{[o:40] + [v:60]}{[a:100]} = 100\\%"
   chart: >-
     Texas Instruments paid out 130% of its net income in 2025, up from 57% in 2021, while Johnson & Johnson's
     stayed between 48% and 101%:
@@ -2073,10 +2117,12 @@ tangible-asset-value:
     Take a company with 300 of total assets, 200 of total liabilities and 20 of goodwill. What is left
     for the shareholders without the goodwill is 80:
   draw: true
-  alt: 'Three nesting dolls: total assets of 300, 100 without the liabilities and 80 without the goodwill.'
+  alt: Steps from 300 of assets, down 200 and 20, to 80.
   color:
     Total Assets: a
-  numbers: "[a:300] - 200 - 20 = 80"
+    Total Liabilities: o
+    Goodwill and Intangible Assets: v
+  numbers: "[a:300] - [o:200] - [v:20] = 80"
   chart: >-
     Pfizer's tangible asset value was 3 billion dollars in 2021 and minus 38 billion in 2025, while AbbVie's
     was between minus 92.9 and minus 77.5 billion:
@@ -2085,9 +2131,7 @@ net-current-asset-value:
     Take a company with 100 of current assets and 60 of total liabilities. Once the liabilities are paid
     from the current assets, 40 is left:
   draw: true
-  alt: >-
-    A shop that has sold everything for 100, three people who are owed 20 each, and an owner who keeps
-    40.
+  alt: Steps from 100 of current assets, down 60 of liabilities, to 40.
   color:
     Total Current Assets: a
     Total Liabilities: o
@@ -2100,7 +2144,7 @@ ev-to-ebit:
     Take a company with an enterprise value of 500 and an EBIT of 50, the operating profit before interest
     and taxes:
   draw: true
-  alt: A ladder of ten rungs of 50, one for every year of EBIT, against a building of 500.
+  alt: An EBIT of 50 a year that adds up to the enterprise value of 500 after ten years.
   color:
     Enterprise Value: o
     EBIT: a
@@ -2111,7 +2155,7 @@ ev-to-ebit:
 ev-to-free-cash-flow-ratio:
   lead: 'Take a company with an enterprise value of 800 and 40 of free cash flow in a year:'
   draw: true
-  alt: A train of twenty wagons of 40, a year of free cash flow each, that carries a value of 800.
+  alt: An enterprise value of 800 above twenty years of free cash flow of 40.
   color:
     Enterprise Value: o
     Free Cash Flow: a
@@ -2121,14 +2165,15 @@ ev-to-free-cash-flow-ratio:
     was between 22 and 34 times over the same years:
 buyback-yield:
   lead: >-
-    Take a company worth 1,000 on the market that buys back shares for 30 in a year, net of any shares
-    it issues:
+    Take a company worth 1,000 on the market that buys back shares for 40 in a year, which the cash flow
+    statement reports as -40, and issues new ones for 10:
   draw: true
-  alt: A sunflower of a hundred seeds of 10, with three of them picked out.
+  alt: 'A market value of 1,000 with the 40 bought back enlarged: 10 of new shares issued and 30 net.'
   color:
     Common Stock Purchased: o
+    Common Stock Issued: v
     Market Capitalization: a
-  numbers: "\\frac{[o:30]}{[a:1000]} = 3\\%"
+  numbers: "-\\frac{[o:-40] + [v:10]}{[a:1000]} = 3\\%"
   chart: >-
     AutoZone's buyback yield was 9% in 2021 and 9.5% in 2022, the highest of the three, before falling
     to 1.9% in 2025:
@@ -2137,17 +2182,20 @@ shareholder-yield:
     Take a company worth 1,000 on the market that pays 20 in dividends and buys back shares for 30 in
     a year. Together that is 5% of its value:
   draw: true
-  alt: 'A fountain with a basin of 1,000 and two jets: dividends of 20 and buybacks of 30.'
+  alt: 'A market value of 1,000 with the 50 paid out enlarged: 20 in dividends and 30 in buybacks.'
   formula: 0
-  numbers: "\\frac{20}{1000} + \\frac{30}{1000} = 5\\%"
+  numbers: "[a:\\frac{20}{1000}] + [o:\\frac{30}{1000}] = 5\\%"
   chart: 'Lowe''s shareholder yield peaked at 12% in 2022, against 6% for Home Depot in 2021 and 2% in
     2024:'
+  color:
+    Dividend Yield: a
+    Buyback Yield: o
 sbc-adjusted-free-cash-flow:
   lead: >-
     Take a company with 500 of free cash flow, of which 120 is stock-based compensation paid to staff
     in shares. Counted as a cost, the free cash flow is 380:
   draw: true
-  alt: A cookie of 500 with a bite of 120 taken out of it, which leaves 380.
+  alt: Steps from a free cash flow of 500, down 120, to 380.
   color:
     Stock Based Compensation: o
     Free Cash Flow: a
@@ -2160,7 +2208,7 @@ price-to-sales-ratio-ps:
     Take a company with 100 of revenue and a market capitalization of 400. Investors pay 4 for each unit
     of its sales:
   draw: true
-  alt: A hot-air balloon of 400 that carries a basket of 100 in revenue.
+  alt: A revenue of 100 next to a market value of 400, four times as much.
   color:
     Market Cap: o
     Revenue: a
@@ -2171,7 +2219,7 @@ price-to-sales-ratio-ps:
 free-cash-flow-payout-ratio:
   lead: 'Take a company with 100 of free cash flow in a year, which pays 60 of it in dividends:'
   draw: true
-  alt: A piggy bank that keeps four coins of 10 while six are paid out as dividends.
+  alt: A ring of 100 in free cash flow, 60 of it paid in dividends.
   color:
     Dividends Paid: o
     Free Cash Flow: a
@@ -2184,7 +2232,7 @@ ev-to-invested-capital:
     Take a company with 100 of invested capital and an enterprise value of 300. The market pays 3 times
     the capital the business uses:
   draw: true
-  alt: A post of 100 in invested capital that throws a shadow of 300, the enterprise value.
+  alt: Invested capital of 100 above an enterprise value of 300, three times as much.
   color:
     Enterprise Value: o
     Invested Capital: a
@@ -2197,7 +2245,7 @@ price-to-tangible-book:
     Take a company with a market capitalization of 300 and a tangible book value of 100, which is its
     equity without goodwill and intangibles:
   draw: true
-  alt: A parcel of 300 with an item of 100 in it, the tangible book value, surrounded by padding.
+  alt: A market value of 300, 100 of it tangible book value and 200 on top.
   color:
     Market Capitalization: o
     Tangible Book Value: a
@@ -2226,30 +2274,39 @@ net-equity-financing:
     Take a company with 200 of average total assets. It raises 20 from shareholders but pays out 80 in
     buybacks and dividends. Its net equity financing is -60, which is -30% of its assets:
   draw: true
-  alt: A door through which 20 comes in and 80 goes out.
-  numbers: "\\frac{20 - 80}{200} = -30\\%"
+  alt: A column of 20 raised above zero and 80 paid out below it, a net of -60.
+  numbers: "\\frac{[a:20] - [o:80]}{[g:200]} = \\frac{[v:-60]}{[g:200]} = -30\\%"
   chart: >-
     Microsoft's net equity financing shrank from -13% of its assets in 2021 to -7% in 2025, while Apple's
     stayed near -29% in every year:
+  color:
+    Net Equity Financing: v
+    Average Total Assets: g
 net-debt-financing:
   lead: >-
     Take a company with 200 of average total assets that borrows 50 in a year and repays 40 of its debt.
     Its net debt financing is 10, which is 5% of its assets:
   draw: true
-  alt: A climb of 50 in new loans and a descent of 40 in repayments, which ends 10 higher.
-  numbers: "\\frac{50 - 40}{200} = 5\\%"
+  alt: Steps from 50 borrowed, down 40 repaid, to 10 of new debt, next to assets of 200.
+  numbers: "\\frac{[a:50] - [o:40]}{[g:200]} = \\frac{[v:10]}{[g:200]} = 5\\%"
   chart: >-
     Apple's net debt financing was 4% of its assets in 2021 and -2% in 2025, while Exxon's was -6% in
     2021 and close to zero in 2025:
+  color:
+    Net Debt Financing: v
+    Average Total Assets: g
 cash-productivity:
   lead: >-
     Take a company with a market capitalization of 500, 100 of long-term debt and total assets of 400.
     The value above its assets is 200, which is 4 times its cash of 50:
   draw: true
-  alt: Total assets of 400 with 200 of market value on top, four blocks of 50, next to cash of 50.
+  alt: Steps from 500 of market value, up 100 and down 400, to 200, next to a cash of 50.
   color:
+    Market Cap: o
+    Long Term Debt: v
+    Total Assets: g
     Cash and Short Term Investments: a
-  numbers: "\\frac{500 + 100 - 400}{50} = 4"
+  numbers: "\\frac{[o:500] + [v:100] - [g:400]}{[a:50]} = 4"
   chart: >-
     Apple's cash productivity rose from 36 in 2021 to 65 in 2025, while Exxon's went from -5 in 2021 to
     10 in 2025:
@@ -2278,9 +2335,7 @@ net-debt-to-price:
     Take a company with a market capitalization of 200 and net debt of 50, which is its debt less its
     cash:
   draw: true
-  alt: >-
-    A board of falling blocks for a market capitalization of 200, a quarter of it filled by net debt of
-    50.
+  alt: A market value of 200 in four parts of 50 above a net debt of 50.
   color:
     Net Debt: o
     Market Cap: a
@@ -2293,7 +2348,7 @@ assets-to-market:
     Take a company with a market capitalization of 100 and total assets of 300. Its book assets are 3
     times the value the market puts on its shares:
   draw: true
-  alt: A chest with 300 of assets in it and a price tag of 100.
+  alt: Assets of 300 above a market value of 100.
   color:
     Total Assets: o
     Market Cap: a
@@ -2337,66 +2392,77 @@ dividend-adjusted-peg-ratio-pegy:
     Take a share with a price earnings ratio of 36, whose earnings grow 10% a year and which pays a dividend
     yield of 2%. Growth and yield together make 12, so the PEGY is 3:
   draw: true
-  alt: Three rows of twelve signs, ten for growth and two for the dividend, that make 36.
-  numbers: "\\frac{36}{(10 + 2)} = 3"
+  alt: A P/E of 36 above three times a growth of 10 and a dividend yield of 2.
+  numbers: "\\frac{[a:36]}{([o:10\\%] + [v:2\\%]) \\cdot 100} = 3"
   chart: >-
     Costco's dividend-adjusted PEG rose from 1.4 in 2021 to 5.0 in 2025, while Mastercard's stayed between
     1.1 and 2.2:
+  color:
+    Price to Earnings Ratio: a
+    EPS Growth Rate: o
+    Dividend Yield: v
 operating-cash-flow-per-share:
   lead: >-
     Take a company with 10 shares whose operations bring in 30 of cash in a year. That is 3 for each share:
   draw: true
-  alt: A crate with ten bottles of 3, one for every share.
+  alt: Ten columns of 3, one for each share.
   color:
     Cash Flow from Operations: a
+    Weighted Average Shares: o
   chart: >-
     Microsoft's operating cash flow per share almost doubled from 10 dollars in 2021 to 18 in 2025, while
     Alphabet's went from 7 to 13:
-  numbers: "\\frac{[a:30]}{10} = 3"
+  numbers: "\\frac{[a:30]}{[o:10]} = 3"
 free-cash-flow-per-share:
   lead: 'Take a company with 10 shares and 20 of free cash flow in a year, which is 2 for each share:'
   draw: true
-  alt: Ten pairs of cherries, 2 for every share.
+  alt: A rectangle ten shares wide and 2 high, a free cash flow of 20.
   color:
     Free Cash Flow: a
+    Weighted Average Shares: o
   chart: >-
     Broadcom's free cash flow per share rose from 3.1 dollars in 2021 to 5.5 in 2025, while Nvidia's grew
     from 0.3 in 2021 to 2.5 in 2024:
-  numbers: "\\frac{[a:20]}{10} = 2"
+  numbers: "\\frac{[a:20]}{[o:10]} = 2"
 cash-per-share:
   lead: >-
-    Take a company with 10 shares that holds 15 of cash and short-term investments. Behind each share
+    Take a company with 10 shares that holds 10 of cash and 5 of short-term investments. Behind each share
     sits 1.5 of cash:
   draw: true
-  alt: An open safe for one share with one and a half coins in it.
+  alt: A holding of 10 in cash and 5 in short-term investments, spread over ten shares.
   color:
     Cash and Cash Equivalents: a
+    Short Term Investments: v
+    Weighted Average Shares: o
   chart: >-
     Meta's cash per share almost doubled from 17 dollars in 2021 to 32 in 2025, while Amazon's and Alphabet's
     stayed between 7 and 11 dollars:
-  numbers: "\\frac{[a:15]}{10} = 1.5"
+  numbers: "\\frac{[a:10] + [v:5]}{[o:10]} = 1.5"
 tangible-book-value-per-share:
   lead: >-
     Take a company with 10 shares and 50 of tangible book value, its equity without goodwill and other
     intangibles. Each share holds 5 of it:
   draw: true
-  alt: A honeycomb of ten cells of 5, one for every share.
+  alt: Ten blocks of 5, one for each share.
   color:
     Tangible Book Value: a
+    Weighted Average Shares: o
   chart: >-
     JPMorgan's tangible book value per share rose from 67 dollars in 2021 to 100 in 2025, while Bank of
     America's went from 21 to 28 and Wells Fargo's from 33 to 41:
-  numbers: "\\frac{[a:50]}{10} = 5"
+  numbers: "\\frac{[a:50]}{[o:10]} = 5"
 retention-ratio:
   lead: >-
     Take a company with 100 of net income in a year, which pays 40 of it in dividends and keeps 60 to
     reinvest:
   draw: true
-  alt: A snowball that grows on its way down as 60 of every 100 sticks to it.
+  alt: A column of 100 in net income, 40 paid in dividends and 60 kept.
   numbers: 1 - \frac{[o:40]}{[a:100]} = 60\%
   chart: >-
     Visa kept between 77% and 79% of its net income in every year from 2021 to 2025, while Nike's fell
     from 70% in 2021 to 29% in 2024:
+  color:
+    Dividend Payout Ratio: o
 net-net-working-capital-per-share:
   chart: >-
     GameStop's net-net working capital per share went from -0.21 dollars in 2021 to 10.43 in 2024, while
@@ -2416,7 +2482,10 @@ leverage:
   draw: true
   alt: 'Three rays from last year: revenue 10% up, operating income 20% and net income 30%.'
   formula: 0
-  numbers: "\\frac{20\\%}{10\\%} = 2"
+  numbers: "\\frac{[o:20\\%]}{[a:10\\%]} = 2"
   chart: >-
     Apple's debt fell from 2.6 times its equity in 2022 to 1.5 times in 2025. Microsoft's stayed below
     its equity in every year, and was 0.33 times in 2025:
+  color:
+    Change in Operating Income: o
+    Change in Revenue: a

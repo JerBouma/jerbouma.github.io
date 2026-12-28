@@ -1099,7 +1099,9 @@ module DocsMetricPages
       # "The formula for X is as follows:" has done its work; one that explains the formula stays
       block.match?(/ is as follows:\z/) ? nil : block.sub(/:\z/, ".")
     end
-    details += reading.drop(1)
+    # a reading that announces a list keeps that list with it
+    kept = reading.first.to_s.end_with?(":") ? 2 : 1
+    details += reading.drop(kept)
 
     out = +""
     out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
@@ -1107,7 +1109,7 @@ module DocsMetricPages
     out << "#{ill['lead']}\n\n" << DocsIllustrations.figure(ill, page_key) << "\n\n" if DocsIllustrations.kind(ill)
     out << illustrated_formula(formulas, ill) << "\n\n" if formulas.any?
     out << folded_steps(folded.map { |i| top[i] }, steps)
-    out << "<!--terms-->\n\n#{reading.first}\n{: #interpretation}\n\n<!--/terms-->\n\n" if reading.any?
+    out << "<!--terms-->\n\n#{["#{reading.first}\n{: #interpretation}", *reading[1...kept]].join("\n\n")}\n\n<!--/terms-->\n\n" if reading.any?
     details << data unless data.empty?
     details = (details + pages).join("\n\n")
     return [out, ""] if details.empty?
@@ -1170,14 +1172,24 @@ module DocsMetricPages
     out << "</details>\n\n"
   end
 
+  # Gives the terms of a formula their colour. A term is the text of a \text{}, a letter,
+  # or a piece of TeX ("\\text{EPS}_{2}", "\\beta", "R_{a}")
+  def paint_terms(tex, colors)
+    pieces = colors.keys.select { |k| k.match?(/[\\_]/) }.sort_by { |k| -k.size }
+    tex.gsub(/#{Regexp.union(pieces)}|\\text\{[^}]*\}|\\[a-zA-Z]+|(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])/) do |found|
+      c = colors[found] || colors[found[/\A\\text\{(.*)\}\z/, 1]]
+      c ? "\\class{il-#{c}}{#{found}}" : found
+    end
+  end
+
   # The formula in the colours of the illustration, with the example's numbers after it
   def illustrated_formula(formulas, ill)
-    paint = ->(tex) { tex.gsub(/\[([ao]):([^\]]+)\]/) { "\\class{il-#{Regexp.last_match(1)}}{#{Regexp.last_match(2)}}" } }
+    paint = ->(tex) { tex.gsub(/\[([aogvyem]):([^\]]+)\]/) { "\\class{il-#{Regexp.last_match(1)}}{#{Regexp.last_match(2)}}" } }
     formulas = formulas.map do |block|
       tex = block.gsub(/\A\$\$\s*|\s*\$\$\z/, "")
       # the result on the left keeps the colour of the text
       left, equals, right = tex.partition("=")
-      (ill["color"] || {}).each { |term, c| right = right.gsub("\\text{#{term}}") { "\\class{il-#{c}}{\\text{#{term}}}" } }
+      right = paint_terms(right, ill["color"]) if ill["color"]
       left + equals + right
     end
     numbers = ill["numbers"] && paint.(ill["numbers"])
