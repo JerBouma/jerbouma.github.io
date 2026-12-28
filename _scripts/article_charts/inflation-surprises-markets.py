@@ -129,10 +129,12 @@ def chart_groups(releases, column, scale, fmt, digits, label, title, subtitle):
     table, counts = group_table(releases, column, scale)
     print(label, "average by group (low, high):", table.round(2).to_dict(), "counts", counts.to_dict())
     return {
-        "label": label, "type": "bar", "title": title, "subtitle": subtitle, "x": GROUPS,
+        "label": label, "type": "bar", "title": title, "subtitle": subtitle, "x": ["Cooler", "As expected", "Hotter"],
         "series": [{"name": "Inflation 3% or lower", "data": values(table[False], digits)},
                    {"name": "Inflation above 3%", "data": values(table[True], digits)}],
         "format": fmt,
+        # bars around zero: the direction of the move is the finding
+        "cards": False,
     }
 
 
@@ -149,7 +151,7 @@ def chart_yields(releases):
         "note": [
             "A release is hotter (cooler) than expected when the monthly change in core CPI, which leaves out food and energy, came in above (below) the economists' consensus. Both are rounded to a tenth of a point, so about a third of the releases were as expected.",
             f"The split uses the yearly inflation rate last published before the release, so it was known that morning. It was above 3% for the {len(high)} releases from June 2021 to July 2024 and at or below 3% for the {len(releases) - len(high)} others.",
-            "The gap between hotter and cooler releases is too large to be chance in both periods for the 2-year and the 10-year yield (t-values of 2.0 and 6.3 for the 2-year). The December 2025 release has no monthly change: the October 2025 prices were not collected during the government shutdown.",
+            "The gap between hotter and cooler releases is too large to be chance with inflation above 3% (t-value 6.3 for the 2-year, 4.5 for the 10-year). With inflation at or below 3% it is borderline for the 2-year (t-value 2.0) and clearer for the 10-year (2.6). The December 2025 release has no monthly change: the October 2025 prices were not collected during the government shutdown.",
         ],
         "tabs": [two, ten],
     }
@@ -162,7 +164,7 @@ def chart_stocks(releases):
     tab["source"] = f"{CONSENSUS_SOURCE}; {CPI_SOURCE}; S&P 500 daily prices via FinancialModelingPrep; {END}"
     tab["note"] = [
         "The S&P 500 change is the price change from the previous close to the close of the release day, without dividends.",
-        "With inflation at or below 3%, the gap between hotter and cooler releases could simply be chance (t-value 1.3). With inflation above 3% it is at the edge of chance (t-value -2.1) and rests on a few days of 2022: without that year the gap is 0.4 percentage points.",
+        "With inflation at or below 3%, the gap between hotter and cooler releases could simply be chance (t-value 1.3). With inflation above 3% it is borderline (t-value -2.1) and rests on a few days of 2022: without that year the gap is 0.4 percentage points.",
     ]
     return tab
 

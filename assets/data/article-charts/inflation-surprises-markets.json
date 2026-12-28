@@ -93,7 +93,7 @@
    "note": [
     "A release is hotter (cooler) than expected when the monthly change in core CPI, which leaves out food and energy, came in above (below) the economists' consensus. Both are rounded to a tenth of a point, so about a third of the releases were as expected.",
     "The split uses the yearly inflation rate last published before the release, so it was known that morning. It was above 3% for the 37 releases from June 2021 to July 2024 and at or below 3% for the 103 others.",
-    "The gap between hotter and cooler releases is too large to be chance in both periods for the 2-year and the 10-year yield (t-values of 2.0 and 6.3 for the 2-year). The December 2025 release has no monthly change: the October 2025 prices were not collected during the government shutdown."
+    "The gap between hotter and cooler releases is too large to be chance with inflation above 3% (t-value 6.3 for the 2-year, 4.5 for the 10-year). With inflation at or below 3% it is borderline for the 2-year (t-value 2.0) and clearer for the 10-year (2.6). The December 2025 release has no monthly change: the October 2025 prices were not collected during the government shutdown."
    ],
    "tabs": [
     {
@@ -102,9 +102,9 @@
      "title": "Change in the 2-year Treasury yield on CPI days",
      "subtitle": "Average change on the day, basis points, by core CPI against the consensus, April 2013 to October 2025",
      "x": [
-      "Cooler than expected",
+      "Cooler",
       "As expected",
-      "Hotter than expected"
+      "Hotter"
      ],
      "series": [
       {
@@ -124,7 +124,8 @@
        ]
       }
      ],
-     "format": "number"
+     "format": "number",
+     "cards": false
     },
     {
      "label": "10-year yield",
@@ -132,9 +133,9 @@
      "title": "Change in the 10-year Treasury yield on CPI days",
      "subtitle": "Average change on the day, basis points, by core CPI against the consensus, April 2013 to October 2025",
      "x": [
-      "Cooler than expected",
+      "Cooler",
       "As expected",
-      "Hotter than expected"
+      "Hotter"
      ],
      "series": [
       {
@@ -154,7 +155,8 @@
        ]
       }
      ],
-     "format": "number"
+     "format": "number",
+     "cards": false
     }
    ]
   },
@@ -163,9 +165,9 @@
    "title": "Change in the S&P 500 on CPI days",
    "subtitle": "Average price change on the day, by core CPI against the consensus, April 2013 to October 2025",
    "x": [
-    "Cooler than expected",
+    "Cooler",
     "As expected",
-    "Hotter than expected"
+    "Hotter"
    ],
    "series": [
     {
@@ -186,10 +188,11 @@
     }
    ],
    "format": "percent",
+   "cards": false,
    "source": "Economists' consensus for core CPI via FinancialModelingPrep's economic calendar; US Bureau of Labor Statistics, CPI as first published, via FRED (ALFRED); S&P 500 daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "The S&P 500 change is the price change from the previous close to the close of the release day, without dividends.",
-    "With inflation at or below 3%, the gap between hotter and cooler releases could simply be chance (t-value 1.3). With inflation above 3% it is at the edge of chance (t-value -2.1) and rests on a few days of 2022: without that year the gap is 0.4 percentage points."
+    "With inflation at or below 3%, the gap between hotter and cooler releases could simply be chance (t-value 1.3). With inflation above 3% it is borderline (t-value -2.1) and rests on a few days of 2022: without that year the gap is 0.4 percentage points."
    ]
   },
   "cpx-releases": {
