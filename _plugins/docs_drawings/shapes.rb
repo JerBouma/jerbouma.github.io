@@ -120,10 +120,10 @@ module DocsIllustrations
       mid(w / 2, 16, label, ink(tone))
       unit = w / parts.sum { |q| q[0] * (q[4] || 1) }.to_f
       segments(38, high, unit, parts) { |x, l, ink| mid(x, 38 + high + 21, l, ink) }
-      return 38 + high + 30 unless under
+      return too_small(38 + high + (parts.any? { |q| q[2] } ? 30 : 6), parts, unit) unless under
       brace(1, w - 1, 44 + high)
       mid(w / 2, 70 + high, under[0], ink(under[1]))
-      78 + high
+      too_small(78 + high, parts, unit)
     end
 
     # what each part is worth on the books, dashed, and the share of it that counts: [books, counts, tone, label, share]
@@ -152,7 +152,14 @@ module DocsIllustrations
         rect(at + 1, y, rest * unit - at - 2, high, "g", 3) if rest
         t(at + 14, y + high / 2 + 5, note, "t") if note
       end
-      24 + list.size * (high + 34) - 28
+      bottom = 24 + list.size * (high + 34) - 28
+      too_small(bottom, list.flat_map { |q| q[2] }, unit)
+    end
+
+    # a part of a bar that is too small for its name gets it below the bars
+    def too_small(bottom, parts, unit)
+      lost = parts.select { |v, _, _, inside, _| inside.is_a?(Array) && inside.last =~ /[a-z]/i && fit(inside, v * unit - 2, s(18, 14)).nil? }
+      @headed && lost.any? ? given(bottom, *lost.map { |_, tone, _, inside, _| [inside.first, tone, :bar] }.uniq) : bottom
     end
 
     # one column with its parts from the bottom up
@@ -350,7 +357,7 @@ module DocsIllustrations
     end
 
     # columns above and below zero. tones is one tone or one for each value, nil leaves a gap, under is the tone of the labels, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
-    def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11), under: nil)
+    def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11), under: nil, xname: nil)
       tones = [tones] * values.size if tones.is_a?(Symbol)
       lo, hi = [0, *values.compact, *levels.map(&:first)].minmax
       room = 20
@@ -376,11 +383,18 @@ module DocsIllustrations
       line(0, y.(0), w, y.(0), "l")
       levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash"); lab(at == :start ? 0 : w, y.(v) + (v.negative? ? 17 : -6), l, tone, at || :end) if l }
       notes.each { |fx, v, l, tone, at| lab(fx * w, y.(v), l, tone, at || :mid) }
-      bottom + (labels ? 26 : 6)
+      named(bottom + (labels ? 26 : 6), xname, labels)
+    end
+
+    # what the numbers under the columns count, below them on the right. Returns where the drawing ends
+    def named(bottom, xname, labels = true)
+      return bottom unless xname
+      lab(w, bottom + (labels ? 12 : 14), xname, :m, :end, :bold => false)
+      bottom + 18
     end
 
     # columns of two parts, one per period: list is [first, second, counts?, label]. Periods that do not count are grey
-    def stacked(title, list, tones: %i[a o], names: nil, high: s(168, 150))
+    def stacked(title, list, tones: %i[a o], names: nil, high: s(168, 150), xname: nil)
       sums = list.map { |a, b, *| [[a, 0].min + [b, 0].min, [a, 0].max + [b, 0].max] }
       lo, hi = [sums.map(&:first).min, 0].min, [sums.map(&:last).max, 0].max
       u = high / (hi - lo).to_f
@@ -399,7 +413,7 @@ module DocsIllustrations
         t((i + 0.5) * slot, y.(lo) + 18, label, counts ? "t" : "m", :mid, :bold => counts) if label
       end
       line(0, y.(0), w, y.(0), "l")
-      y.(lo) + (list.any? { |x| x[3] } ? 24 : 6)
+      named(y.(lo) + (list.any? { |x| x[3] } ? 24 : 6), xname, list.any? { |x| x[3] })
     end
 
     # the values of an example in their own colours, in a line under the picture. items are [label, tone],
@@ -407,8 +421,9 @@ module DocsIllustrations
     def given(from, *items)
       x, y = 0, from + 22
       items.each do |label, tone, sample|
-        label = s(*label) if label.is_a?(Array)
         mark = { nil => 0, :line => 30, :dash => 30, :bar => 20, :dot => 18 }.fetch(sample)
+        # a phone gets the full wording too, when that fits on a line
+        label = label.find { |l| width_of(l) * 1.06 + mark <= w } || label.last if label.is_a?(Array)
         wide = width_of(label) * 1.06 + mark
         x, y = 0, y + s(22, 18) if x.positive? && x + wide > w
         case sample

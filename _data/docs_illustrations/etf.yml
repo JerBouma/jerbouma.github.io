@@ -2,46 +2,48 @@
 
 active-share:
   reword:
-    "The formula for the active share is as follows": "Where the sum runs over the N holdings of either fund."
+    The formula for the active share is as follows: Where the sum runs over the N holdings of either fund.
   lead: >-
-    Take two funds that hold the same three shares. Fund A holds 50%, 30% and 20% of them, fund B 20%,
-    30% and 50%. Half of all the differences is the share of the first fund that differs from the second:
+    Take two funds that hold the same three shares. Fund A holds 50%, 30% and 20% of them, fund B 20%, 30% and 50%.
+    Half of all the differences is the share of the first fund that differs from the second:
   draw: true
   alt: 'The weights of three holdings in two funds: 50 and 20, 30 and 30, and 20 and 50.'
   chart: >-
-    The S&P 500 fund and the Schwab dividend fund share so little of their holdings that their active
-    share is 91.55%, against 48.25% between the S&P 500 fund and the Nasdaq 100 fund:
+    The S&P 500 fund and the Schwab dividend fund share so little of their holdings that their active share is 91.55%,
+    against 48.25% between the S&P 500 fund and the Nasdaq 100 fund:
   formula: 0
   numbers: >-
-    \frac{1}{2} \cdot (\lvert [a:50\%] - [o:20\%]\rvert + \lvert [a:30\%] - [o:30\%]\rvert + \lvert [a:20\%]
-    - [o:50\%]\rvert) = 30\%
+    \frac{1}{2} \cdot (\lvert [a:50\%] - [o:20\%]\rvert + \lvert [a:30\%] - [o:30\%]\rvert + \lvert [a:20\%] - [o:50\%]\rvert)
+    = 30\%
   color:
     "\\text{Weight Fund}_{i}": a
     "\\text{Weight Other Fund}_{i}": o
+  title: Two funds hold the same three shares, but 30% of the money differs
 concentration:
   lead: >-
-    Take a fund with four holdings of 50%, 25%, 12.5% and 12.5%. The squares of these weights add up to
-    0.34, the Herfindahl-Hirschman Index. One over it is the number of equal holdings that would spread
-    the money as well:
+    Take a fund with four holdings of 50%, 25%, 12.5% and 12.5%. The squares of these weights add up to 0.34, the
+    Herfindahl-Hirschman Index. One over it is the number of equal holdings that would spread the money as well:
   draw: true
   alt: Four blocks, each as wide and as high as the weight of a holding, from 50% down to 12.5%.
   formula: 1
   numbers: "\\frac{1}{[a:0.34]} = 2.9"
   chart: >-
-    The ten largest holdings are 44.15% of the Nasdaq 100 fund and 2.66% of the equal-weight S&P 500 fund
-    (RSP), which has an effective number of 498.97 holdings, against 48.88 for the S&P 500 fund (VOO):
+    The ten largest holdings are 44.15% of the Nasdaq 100 fund and 2.66% of the equal-weight S&P 500 fund (RSP),
+    which has an effective number of 498.97 holdings, against 48.88 for the S&P 500 fund (VOO):
   color:
     Herfindahl Hirschman Index: a
+  title: Four holdings, each as wide and as high as its weight in the fund
 contribution:
   lead: >-
-    Take a holding that makes up 30% of a fund and returns 10%. On a fund of 100 it gains 3, so it adds
-    3 points to the return of the fund:
+    Take a holding that makes up 30% of a fund and returns 10%. On a fund of 100 it gains 3, so it adds 3 points
+    to the return of the fund:
   draw: true
   alt: A fund of 100 with a holding of 30, which grows by 3 and lifts the fund to 103.
   chart: >-
-    In the S&P 500 over the period, Technology contributed -2.60% and Healthcare 0.91%, the smallest and
-    the largest contributions:
+    In the S&P 500 over the period, Technology contributed -2.60% and Healthcare 0.91%, the smallest and the largest
+    contributions:
   numbers: "[a:0.3] \\cdot [o:10\\%] = 3\\%"
+  title: A 30% holding that gains 10% adds 3% to the fund
 country-weightings:
   chart: >-
     United States stocks make up 97.31% of the Nasdaq 100 fund and 99.83% of the total US market fund,
@@ -52,17 +54,18 @@ etf-holders:
     that the ETF makes up:
 holdings:
   lead: >-
-    Take a fund whose holdings weigh 40%, 30%, 20% and 10%. The cumulative weight of the third holding
-    adds up the first three, so they cover 90% of the fund:
+    Take a fund whose holdings weigh 40%, 30%, 20% and 10%. The cumulative weight of the third holding adds up the
+    first three, so they cover 90% of the fund:
   draw: true
   alt: Steps of 40, 30 and 20 that add up to 90%.
   chart: >-
-    Apple is the largest of the Nasdaq 100 fund's fifteen holdings at 9.18% of the fund, and Palantir
-    the smallest at 1.84%:
+    Apple is the largest of the Nasdaq 100 fund's fifteen holdings at 9.18% of the fund, and Palantir the smallest
+    at 1.84%:
   formula: 0
   numbers: "[a:40\\%] + [a:30\\%] + [a:20\\%] = 90\\%"
   color:
     "\\text{Weight}_{j}": a
+  title: The three largest holdings make up 90% of the fund
 liquidity:
   lead: >-
     Take a fund with 40 billion of assets, of which 2 billion is traded on an average day. A higher share

@@ -52,7 +52,7 @@ module DocsIllustrations
     def heading(title)
       return ["", 0] unless title
       @headed = true
-      lines = title.strip.split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") * 1.04 > w && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
+      lines = title.strip.split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") > w && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
       t(0, 14, lines.join("|"))
       text = @out
       @out = +""

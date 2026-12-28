@@ -2,10 +2,6 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
-  DRAWINGS["portfolio/diversification"] = lambda do |d|
-    d.given(d.plot(["Two shares, and half of each","Two shares, and half of each"],[0,12.6],[-23,27],[[:line,->(x){20*Math.sin(x)},:b],[:line,->(x){20*Math.sin(x-1.571)},:b],[:line,->(x){10*Math.sin(x)+10*Math.sin(x-1.571)},:o],[:text,12.5,24,["Each share: 20%","Each: 20%"],:a,:end],[:text,0.1,24,["Half of each: 14%","Half of each: 14%"],:o,:start]],:zero=>true), [["Weights: 50% and 50%","Weights: 50%, 50%"],:v],[["Volatility: 20% each","Volatility: 20%"],:a],[["Correlation: 0","Correlation: 0"],:g])
-  end
-
   DRAWINGS["portfolio/gross-leverage"] = lambda do |d|
     d.pillars([["Gross value: 200","Gross: 200"],:a,[[150,:a,nil,["150 long","150"]],[50,:b,nil,["50 short","50"]]]],[["Net value: 100","Net: 100"],:o,[[100,:o,nil,"100"]]])
   end
@@ -19,7 +15,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio/portfolio-performance"] = lambda do |d|
-    d.rows(110,[["Given back so far: 110","Given back so far: 110"],:t,[[90,:a,nil,["Current value: 90","Value: 90"]],[15,:g,nil,["Sold: 15","15"]],[5,:v,nil,"5"]]],[["Invested: 100, so a gain of 10","Invested: 100, a gain of 10"],:o,[[100,:o,nil,"100"],[10,:n,nil,"10"]]])
+    d.rows(110,[["Given back so far: 110","Given back so far: 110"],:t,[[90,:a,nil,["Current value: 90","Value: 90"]],[15,:g,nil,["Received for shares sold: 15","Sold: 15"]],[5,:v,nil,["Dividends: 5","Dividends: 5"]]]],[["Invested: 100, so a gain of 10","Invested: 100, a gain of 10"],:o,[[100,:o,nil,"100"],[10,:n,nil,"10"]]])
   end
 
   DRAWINGS["portfolio/position-timing"] = lambda do |d|
@@ -31,7 +27,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio/return-contributions"] = lambda do |d|
-    d.given(d.areas(["Weight across, return up, contribution as the area","Weight across, return up"],[30,7,:a,["Adds 2.1 points","2.1"],["30% of the portfolio","30%"],:o],[50,4,:n,["2.0","2.0"],["50%","50%"],:m],[20,10,:n,["2.0","2.0"],["20%","20%"],:m]), [["Weight: 30%","Weight: 30%"],:o],[["Return: 7%","Return: 7%"],:a])
+    d.given(d.areas(["Weight across, return up, contribution as the area","Weight across, return up"],[30,7,:a,["Adds 2.1 points","2.1"],["30%, returns 7%","30%, 7%"],:o],[50,4,:n,["Adds 2.0 points","2.0"],["50%, returns 4%","50%, 4%"],:m],[20,10,:n,["2.0","2.0"],["20%, returns 10%","20%, 10%"],:m]), [["Weight: 30%","Weight: 30%"],:o],[["Return: 7%","Return: 7%"],:a])
   end
 
   DRAWINGS["portfolio/trade-list"] = lambda do |d|
@@ -43,7 +39,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio/transactions-overview"] = lambda do |d|
-    d.rows(120,[["Invested: 80 of shares and 20 of costs","Invested: 80 and 20 of costs"],:o,[[80,:o,nil,"80"],[20,:p,nil,"20"]]],[["Value now: 120, a return of 20","Value now: 120, a return of 20"],:a,[[100,:n,nil,""],[20,:a,nil,"20"]]])
+    d.rows(120,[["Invested: 80 of shares and 20 of costs","Invested: 80 and 20 of costs"],:o,[[80,:o,nil,"80"],[20,:p,nil,"20"]]],[["Value now: 120, a return of 20","Value now: 120, a return of 20"],:a,[[100,:n,nil,["What was put in: 100","Put in: 100"]],[20,:a,nil,["Gain: 20","20"]]]])
   end
 
   DRAWINGS["portfolio/transactions-performance"] = lambda do |d|
