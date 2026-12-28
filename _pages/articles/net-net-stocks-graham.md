@@ -4,8 +4,8 @@ seo_title: "Graham's Net-Net Stocks Tested on US Data, 2012 to 2025"
 date: 2036-04-01 15:00:00 +0200
 last_modified_at: 2036-04-01
 permalink: /articles/net-net-stocks-graham
-excerpt: "US companies priced below two-thirds of their net current asset value earned 30.9% a year from 2012 to 2025, against 11.1% for all companies. Most were drug developers spending their cash, and the typical one lost money in half of the years."
-description: "Benjamin Graham's net-net stocks tested: US companies priced below their net current asset value from 2012 to 2025, how rare they were and what they returned."
+excerpt: "US companies priced well below the cash, receivables and inventory they would have left after paying every debt were rare from 2012 to 2025, and most were drug developers spending their cash. As a group they earned far more than the average company, but the typical one lost money in half of the years."
+description: "Benjamin Graham's net-net stocks tested on US companies from 2012 to 2025: they were rare and mostly loss-making drug developers, and as a group they earned far more than the average company, though the typical one lost money in half of the years."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Fundamental Analysis, Tested on Data]
 share: true
 series: ideas
-standfirst: "Benjamin Graham bought companies for less than the cash and stock in their accounts after every debt was paid, and called it almost unfailingly dependable. Did such companies keep turning up decades later, and did buying them keep paying?"
+standfirst: "Benjamin Graham bought companies for less than the cash, receivables and inventory in their accounts after every debt was paid, and called it almost unfailingly dependable. Did such companies keep turning up decades later, and did buying them keep paying?"
 key_points:
-  - "From 2012 to 2021 only 3 to 14 US companies a year traded below two-thirds of their net current asset value. From 2022 it was 37 to 76 a year, three-quarters of them in healthcare and almost all making losses."
-  - "Bought each May and held for a year, these net-nets earned 30.9% a year from 2012 to 2025, against 11.1% for all companies, and still 19.8% without the ten best purchases."
-  - "The typical net-net lost money in 7 of the 14 years, and if every share that stopped trading had lost everything, the lead would have been gone."
+  - "Graham's net-nets are companies priced below two-thirds of their net current asset value, what would be left of their current assets after paying every debt. From 2012 to 2021 at most about one US company in 200 was a net-net, and from 2022 about one in 50, most of them drug developers making losses."
+  - "Bought each May and held for a year, the net-nets turned $1 into about $40 from 2012 to 2025, against about $4 for all companies, and stayed well ahead without their ten best purchases."
+  - "The typical net-net lost money in half of the years, and if every share that stopped trading had lost everything, the lead would have been gone."
 cover:
   image: /assets/images/articles/net-net-stocks-graham/cover.jpg
   alt: "Black-and-white photograph from 1936 of the ground floor of a long brick warehouse on a cobbled Brooklyn street, with rows of arched iron doors and shutters, two fire hydrants and a man reading a newspaper by a doorway."
@@ -28,15 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the autumn of 1976, the year he died, Benjamin Graham described in the Financial Analysts Journal the method he called "almost unfailingly dependable": buying shares for less than their net current asset value, the current assets left after every debt is paid, with no value for the factories and buildings at all. Over 30-odd years, he said, his fund earned "an average of some 20 per cent per year from this source", and in January 1976 he counted over 300 such shares in Standard & Poor's Stock Guide, about a tenth of the total.[^graham]
+In the autumn of 1976, the year he died, Benjamin Graham described in the Financial Analysts Journal the method he called "almost unfailingly dependable": buying shares for less than their net current asset value. That is the cash, receivables and inventory a company holds after every debt is paid, with nothing counted for its factories and buildings. Over 30-odd years, he said, his fund earned "an average of some 20 per cent per year from this source", and in January 1976 about a tenth of the shares in Standard & Poor's Stock Guide qualified.[^graham]
 
-Did net-nets keep turning up in the 2010s and 2020s, and did buying them keep paying? They became rare: from 2012 to 2021 only a handful of US companies a year traded below two-thirds of their net current asset value, Graham's margin of safety. Bought every May and held for a year, they earned 30.9% a year to the end of 2025, against 11.1% for all companies, which fits the textbook idea that the smallest and cheapest shares, which carry the most risk, earned the most over the long run. But most of them were drug developers spending their cash, the typical one lost money in half of the years, and the lead depends on how the companies that stopped trading ended. I use the accounts and prices of US companies on the NYSE, NASDAQ and NYSE American from 2012 to 2025, and Kenneth French's portfolios of the smallest and cheapest US shares from 1926 to 2025. This tests one screen on US data; it doesn't test whether buying cheap assets pays over a lifetime of investing.
+Did such shares keep turning up in the 2010s and 2020s, and did buying them keep paying? They became rare, and most of the ones that did turn up were drug developers spending their cash. As a group they still earned far more than the average US company from 2012 to 2025, which fits the textbook idea that the smallest and cheapest shares, which carry the most risk, earn the most over the long run. But the typical one lost money in half of the years, and the lead depends on what happened to the companies that stopped trading, which the data doesn't record.
+
+I use the accounts and prices of US companies on the NYSE, NASDAQ and NYSE American from 2012 to 2025, and Kenneth French's portfolios of the smallest and cheapest US shares from 1926 to 2025. This tests one screen on US data. It doesn't test whether buying cheap assets pays over a lifetime of investing.
 
 ## Only a Handful of US Companies Were Net-Nets
 
-The net current asset value, NCAV for short, is a company's current assets, such as cash, receivables and inventory, minus all of its liabilities, the long-term debt included, and minus any preferred stock. It is roughly what shareholders would get back if the company were wound up and its fixed assets were worth nothing. Graham bought when the market value of the shares was at most two-thirds of it, to leave room for errors in the accounts.[^aaii] Henry Oppenheimer tested net-nets on US shares from 1970 to 1983 and found that they earned more than the market, also after adjusting for risk.[^opp]
+The net current asset value, NCAV for short, is a company's current assets, such as cash, receivables and inventory, minus all of its liabilities, the long-term debt included, and minus any preferred stock. It is roughly what shareholders would get back if the company were wound up and its buildings and machines were worth nothing. Graham bought when the shares were worth at most two-thirds of it, to leave room for errors in the accounts, and a company priced that low is called a net-net.[^aaii] Henry Oppenheimer tested the idea on US shares from 1970 to 1983 and found that net-nets earned more than the market, also after adjusting for risk.[^opp]
 
-Every 1 May from 2012 to 2025 I measured each US company's market value at the end of April against the NCAV in its last annual accounts. Net-nets were scarce for a decade and then came back:
+Every 1 May from 2012 to 2025 I compared each US company's market value at the end of April with the NCAV in its last annual accounts. Net-nets were scarce for a decade and then came back:
 
 {% capture code_count %}
 ```python
@@ -108,9 +110,9 @@ number = pd.DataFrame({year: {"Below two-thirds of NCAV": (r["Ratio"] <= 2 / 3).
 {% endcapture %}
 {% include ft-chart.html id="nnt-count" src="/assets/data/article-charts.json" label="Number and share of US companies priced below two-thirds of, and below, their net current asset value from 2012 to 2025" code=code_count mcp="What were the net current asset value and the market capitalization of Atea Pharmaceuticals, Tutor Perini, Vanda Pharmaceuticals, NETGEAR and EQRx for the fiscal years 2020 to 2024?" %}
 
-**From 2012 to 2021 between 3 and 14 companies a year traded below two-thirds of their NCAV, at most about one in 200 of the companies in the test.** Below the full NCAV, without Graham's margin, there were about four times as many, still under 2%. From 2022, after the boom in small biotechnology shares of 2020 and 2021 had turned into a long fall, the number rose to between 37 and 76 a year, about one company in 50. That is still far below the tenth Graham counted in 1976, after the crash of 1973 and 1974 had halved the stock market.
+**From 2012 to 2021 at most about one US company in 200 traded below two-thirds of its NCAV.** From 2022, after the boom in small biotechnology shares of 2020 and 2021 had turned into a long fall, it was about one in 50. That is still far below the tenth Graham counted in 1976, after the crash of 1973 and 1974 had halved the stock market.
 
-They were also small. In May 2023 the median net-net was worth about $41 million, against about $900 million for the median company in the test, and that is after leaving out every company worth less than $10 million.
+They were also small. In May 2023 the net-net in the middle of the group was worth about $41 million, against about $900 million for the company in the middle of the whole test.
 
 ## Most Were Drug Developers Burning Cash
 
@@ -187,13 +189,13 @@ mix = pd.crosstab(netnets.index.get_level_values(0), group, normalize="index")[[
 {% endcapture %}
 {% include ft-chart.html id="nnt-sectors" src="/assets/data/article-charts.json" label="Sectors of the US companies priced below two-thirds of their net current asset value from 2012 to 2025" code=code_sectors mcp="Which of Nuvation Bio, Seer, Quantum-Si, Invivyd and Third Harmonic Bio had a net current asset value above their market capitalization in the fiscal years 2021 to 2024?" %}
 
-**From 2022 three-quarters of the net-nets were healthcare companies, mostly drug developers, and before 2022 about a third.** Healthcare made up less than a third of all companies in the test. Almost all of the net-nets, 92%, made an operating loss in the year before they were bought, against 39% of all companies. A biotech that raised money on the stock market holds it as cash and short-term investments, which count in full in the NCAV, and its losses take a slice of it every quarter. When the market values such a company below its cash, it expects much of that cash to be spent on research before any of it reaches the shareholders.
+**From 2022 about three-quarters of the net-nets were healthcare companies, mostly drug developers.** Almost all of them had made an operating loss in the year before they were bought, against about two in five of all companies. A biotech that raised money on the stock market holds it as cash, which counts in full in the NCAV, and its losses take a slice of it every quarter. When the market values such a company below its cash, it expects much of that cash to be spent on research before any of it reaches the shareholders.
 
-That changes what the floor under the price means. Graham's rule treats a dollar of current assets as a dollar the shareholders could get back, but a dollar that the company spends on research first is no floor at all. The NCAV in the last annual accounts is often already lower by the time the shares are bought.
+Graham's rule treats a dollar of current assets as a dollar the shareholders could get back. A dollar the company spends on research first never comes back to them, and the NCAV in the last annual accounts is often already lower by the time the shares are bought.
 
-## As a Group They Earned Almost Three Times as Much
+## As a Group They Earned Far More Than the Average Company
 
-Bought in equal amounts each May and held for twelve months, Graham's net-nets beat the average company by a wide margin:
+Bought in equal amounts each May and held for twelve months, the net-nets beat the average company by a wide margin:
 
 {% capture code_returns %}
 ```python
@@ -290,13 +292,13 @@ per_year = value_of_one_dollar.iloc[-1] ** (12 / len(value_of_one_dollar)) - 1
 {% endcapture %}
 {% include ft-chart.html id="nnt-returns" src="/assets/data/article-charts.json" label="Value of one dollar in Graham's net-nets and in all US companies from 2012 to 2025, and the return of each year" code=code_returns mcp="What was the total return of Atea Pharmaceuticals, Tutor Perini, Nuvation Bio, Seer and Quantum-Si from 28 April 2023 to 30 April 2024?" %}
 
-**A dollar put into the net-nets in May 2012 grew to about $40 by the end of 2025, against about $4 in all companies, or 30.9% a year against 11.1%.** The US stock market as a whole, weighted by market value, earned 14.3% a year over the same months. The net-nets came out ahead of all companies in 10 of the 14 years, and the lead is large enough that it is unlikely to be chance alone.
+**A dollar put into the net-nets in May 2012 grew to about $40 by the end of 2025, against about $4 in all companies.** That is about 31% a year against 11%. The net-nets came out ahead in most years, and the lead is large enough that it is unlikely to be chance alone.
 
-It does rest on few companies. Before 2022 the group held between 3 and 14 companies a year, so a single share could make or break a year: in the twelve months from May 2018 the three net-nets almost doubled in value together, while all companies gained about 5%.
+It does rest on few companies. Before 2022 the group held at most 14 companies a year, so a single share could make or break a year.
 
 ## The Typical Net-Net Lost Money in Half the Years
 
-The group's return is an average, and the companies that multiplied in value lift it far above what most of them did. The median, the share that did better than half of the group and worse than the other half, tells a different story:
+The group's return is an average, and the few companies that multiplied in value lift it far above what most of them did. The typical share, the one that did better than half of the group and worse than the other half, tells a different story:
 
 {% capture code_typical %}
 ```python
@@ -384,13 +386,13 @@ typical = pd.DataFrame({year: {"Typical net-net": hold(list(r.index[r["Ratio"] <
 {% endcapture %}
 {% include ft-chart.html id="nnt-typical" src="/assets/data/article-charts.json" label="Median return of the net-nets and of all US companies bought each May from 2012 to 2025" code=code_typical mcp="What were the returns of Atea Pharmaceuticals, Nuvation Bio, Invivyd, Third Harmonic Bio and Seer from 28 April 2023 to 30 April 2024, and which of them lost money?" %}
 
-**The typical net-net lost money in 7 of the 14 years, and the typical company in 5.** In an average year 45% of the net-nets fell in price. The ten best purchases were all biotech companies, each worth eight to eleven times as much a year later. Without those ten the net-nets still earned 19.8% a year, well ahead of all companies, so the lead doesn't hang on them alone.
+**The typical net-net lost money in half of the 14 years.** The ten best purchases, all biotech companies, multiplied in value within a year. Without those ten the net-nets still earned about 20% a year, well ahead of all companies, so the lead doesn't hang on them alone.
 
 Graham saw this pattern too. He called the method foolproof "not on the basis of individual results but in terms of the expectable group outcome".[^graham] An investor who holds a handful of net-nets will often see most of them disappoint, and the result of the group only shows for someone who buys every one of them, every year.
 
 ## Small Cheap Shares Led for a Century, Not Since 2010
 
-Fourteen years is short, and before 2016 the company data holds mostly the companies that survived. Kenneth French's data has no net-nets, but it has the place where they sit: the US shares in the smallest fifth by market value that are also in the cheapest fifth on book value against price. Over a century these earned far more than the market:
+Fourteen years is short, and before 2016 the company data holds mostly the companies that survived. Kenneth French's data has no net-nets, but it does have the corner of the market where they sit: US shares that are in the smallest fifth by market value and also in the cheapest fifth against the book value in their accounts. Over a century these earned far more than the market:
 
 {% capture code_french %}
 ```python
@@ -415,13 +417,13 @@ periods = pd.DataFrame({name: per_year(returns.loc[a:b]) for name, (a, b) in
 {% endcapture %}
 {% include ft-chart.html id="nnt-french" src="/assets/data/article-charts.json" label="Value of one dollar in the smallest and cheapest fifth of US shares and in the US market from 1926 to 2025, the ten-year gap and the return per period" code=code_french mcp="Using Kenneth French's 25 US portfolios formed on size and book-to-market, value-weighted, what was the compound return per year of the SMALL HiBM portfolio and of the US market from July 1926 to December 2025 and from January 2010 to December 2025?" %}
 
-**From 1926 to 2025 the smallest and cheapest fifth earned 15.9% a year, weighted by market value, against 10.3% for the US market.** That lead, which is too large to be chance, held before and after Graham's interview: about 6 percentage points a year from 1926 to 1975 and about 5 from 1976 to 2025. This is the size and value premium that Eugene Fama and Kenneth French described, and net-nets sit at its far end.[^ff]
+**From 1926 to 2025 the smallest and cheapest shares earned about 16% a year, against about 10% for the US market.** That lead is too large to be chance, and it held both before and after Graham's interview. This is the size and value premium that Eugene Fama and Kenneth French described, and net-nets sit at its far end.[^ff]
 
-It stopped in 2010, though. From 2010 to 2025 the smallest and cheapest fifth earned 13.9% a year and the market 14.1%, years in which the largest companies led. So the net-nets did well in a period when the small and cheap shares around them did not. My reading is that the lead came from what these companies were, drug developers with cash in the bank of which a few succeeded, more than from a premium for small and cheap shares, but the data can't prove that.
+It stopped in 2010, though. From 2010 to 2025 the smallest and cheapest shares earned about as much as the market, in years in which the largest companies led. So the net-nets did well in a period when the small and cheap shares around them did not. My reading is that their lead came from what these companies were, drug developers with cash in the bank of which a few succeeded, more than from a premium for small and cheap shares, but the data can't prove that.
 
 ## The Companies That Stopped Trading Decide the Result
 
-Three traps change the reading of the test, and I reran it with each one taken out or priced in:
+I changed one assumption of the test at a time, and only one of them wiped out the lead:
 
 {% capture code_checks %}
 ```python
@@ -531,17 +533,17 @@ lead = checks["Graham's net-nets"] - checks["All companies"]
 {% endcapture %}
 {% include ft-chart.html id="nnt-checks" src="/assets/data/article-charts.json" label="Return per year of Graham's net-nets minus all US companies under six checks, 2012 to 2025" code=code_checks mcp="What was the total return of Flexsteel Industries, Richardson Electronics, Friedman Industries, AMCON Distributing and Flotek Industries from 30 April 2020 to 30 April 2021?" %}
 
-**If every net-net that stopped trading had lost everything from that month, the net-nets would have earned 8.9% a year, against 8.5% for all companies.** Of the three traps, this one matters most. About one in nine net-net purchases stopped trading within its year, through a takeover, a delisting or a gap in the data, and the test holds them as cash at their last price. A takeover at a premium deserves that, a bankruptcy doesn't, and the data doesn't say which it was. A further loss of 30% on every share that stopped trading still leaves the net-nets at 25.9% a year. The true answer lies somewhere between, and below the result as tested.
+**If every net-net that stopped trading had lost everything from that month, the lead over all companies would have been gone.** About one in nine net-net purchases stopped trading within its year, through a takeover, a delisting or a gap in the data, and the test holds them as cash at their last price. A takeover at a premium deserves that and a bankruptcy doesn't, but the data doesn't say which it was. The true lead lies somewhere between nothing and the one I measured.
 
-Next to that, there is the one year in which nearly everything rose. Without the twelve months from May 2020, as shares recovered from the crash of the pandemic, the net-nets earned 25.6% a year against 5.9%. Costs change less. At 2% for every purchase and every sale, a modest estimate for shares this small, the net-nets still earned 25.5% a year.
+Next to that, one year lifted almost every share: the twelve months from May 2020, as markets recovered from the crash of the pandemic. Without that year the net-nets still led by a wide margin, and so they did with a cost of 2% on every purchase and every sale, a modest estimate for shares this small.
 
-The data itself is the third trap. For the smallest companies the share counts and prices are often wrong: a company with 22 shares, or a share price that is a small fraction of the real one, turns up as a deep net-net. I left out every company worth less than $10 million and every company whose quarterly and yearly share counts were more than twice apart, which removed 225 apparent net-nets. Warrants and units that carry the parent's financial statements make false net-nets too, and so does a company that books a business it is about to sell as an asset held for sale, a current asset. A screen run on raw data finds many of them.
+The data itself needs care as well. For the smallest companies the share counts and prices are often wrong: a company with 22 shares, or a share price that is a small fraction of the real one, turns up as a deep net-net. A screen run on raw data finds many such false net-nets, and I left them out.
 
 ## What This Means for a Value Screen
 
-Buying shares below their net current asset value paid as a group from 2012 to 2025, in line with the textbook idea that the smallest and cheapest shares, which carry the most risk, earn more over the long run. The data doesn't show a safe method, though. The typical net-net lost money in half of the years, most of them were drug developers whose cash was being spent, and the lead hangs on what happened to the companies that stopped trading, which the data doesn't record.
+Buying shares below their net current asset value paid as a group from 2012 to 2025. That fits the textbook idea that the smallest and cheapest shares, which carry the most risk, earn more over the long run, although in these years the small and cheap shares as a whole did no better than the market. It wasn't a safe method, though. The typical net-net lost money in half of the years, most of them were drug developers spending their cash, and the lead depends on what happened to the companies that stopped trading.
 
-For a professional, a net-net screen produces a short list of small companies, most of them making losses, that the market prices for failure. It is a list for research, company by company, and it says nothing about the quality of the business or how fast it uses its cash. Anyone who runs the strategy itself should hold all of the names, not a handful, judge it over many years, check the share counts and prices by hand, count the cost of trading such small shares, and find out what happened to every company that left the list.
+For a professional, a net-net screen gives a short list of small, mostly loss-making companies that the market prices for failure. It is a list for research, company by company, because it says nothing about the quality of the business or how fast it uses its cash. Anyone who runs the strategy itself should hold all of the names rather than a handful, judge it over many years, check the share counts and prices by hand, count the cost of trading such small shares, and find out what happened to every company that left the list.
 
 [^graham]: [A Conversation with Benjamin Graham, Financial Analysts Journal 32(5), September/October 1976](https://doi.org/10.2469/faj.v32.n5.20){:target="_blank"}
 [^aaii]: [Wayne A. Thorp, Benjamin Graham's Net Current Asset Value Approach, AAII Journal, February 2010](https://www.aaii.com/journal/article/benjamin-graham-s-net-current-asset-value-approach){:target="_blank"}
@@ -556,7 +558,7 @@ For a professional, a net-net screen produces a short list of small companies, m
 
 **What I did to it:** I kept US companies outside financial services, real estate and utilities, left out warrants, units and rights, and kept one symbol per company. I cut the prices of delisted symbols at their delisting date and masked prices at or below zero. Companies worth less than $10 million at the end of April, and companies whose diluted share count of the quarter and of the year were more than twice apart, are left out of both groups, because their share counts or prices are mostly wrong; that removed 225 apparent net-nets. A month-end price more than four times the one before is treated as a break in the data, and a share held at that point leaves the portfolio at its last price before it. Every 1 May from 2012 to 2025 the net-nets and all companies with a price at the end of April are bought in equal amounts and held for twelve months, the last group to December 2025; a share that stops trading is held as cash. I compounded the monthly values into returns per year. The operating loss is the operating income of the last fiscal year before each purchase.
 
-**Limits:** returns are before costs and taxes, except for the cost check. The delisted list starts in 2016, so companies that left the exchanges before 2016 are almost all missing, and the early years hold mostly survivors; a symbol used by two companies has the data of the later one. The universe grows from about 1,700 companies in 2012 to about 3,200 in 2022. Before 2022 the net-nets number 3 to 14 a year. The plain t-value of the yearly gap between the net-nets and all companies is 2.3 over 14 years. For French's portfolio against the market it is 3.8 from 1926 to 2025, 2.8 for both halves and 0.3 from 2010 to 2025. Equally weighted, French's portfolio leads by more, but monthly rebalancing of very small shares adds returns that a buyer paying the bid-ask spread wouldn't earn. The US market return of 14.3% a year from May 2012 to December 2025 is French's Mkt-RF plus RF.
+**Limits:** returns are before costs and taxes, except for the cost check. The delisted list starts in 2016, so companies that left the exchanges before 2016 are almost all missing, and the early years hold mostly survivors; a symbol used by two companies has the data of the later one. The universe grows from about 1,700 companies in 2012 to about 3,200 in 2022. Before 2022 the net-nets number 3 to 14 a year. The plain t-value of the yearly gap between the net-nets and all companies is 2.3 over 14 years. For French's portfolio against the market it is 3.8 from 1926 to 2025, 2.8 for both halves and 0.3 from 2010 to 2025. Equally weighted, French's portfolio leads by more, but monthly rebalancing of very small shares adds returns that a buyer paying the bid-ask spread wouldn't earn. For comparison, the US stock market as a whole, weighted by market value, earned 14.3% a year from May 2012 to December 2025 (French's Mkt-RF plus RF).
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which lists the companies, reads their statements and calculates the net current asset value ([valuation docs](/projects/financetoolkit/docs/ratios)), and reads French's files. The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
