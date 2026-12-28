@@ -106,13 +106,13 @@ module DocsIllustrations
     lx = per * z + d.s(18, 8)
     d.t(lx, 4 + z * d.s(1, 3), ["97 with electricity", "97 with"], "o-t")
     d.t(lx, 4 + z * d.s(3.6, 9.6), ["3 without", "3 without"], "m")
-    b + 4
+    d.given(b + 4, ["People: 100", :a])
   end
 
   # safely managed and not, as a share of the people
   DRAWINGS["economics/safe-drinking-water"] = lambda do |d|
     d.brace(1, d.w - 1, 30, :up => true)
-    d.mid(d.w / 2, 16, "100 people")
+    d.mid(d.w / 2, 16, "100 people", "a-t")
     d.strip(38, d.s(78, 66), [[88, "u-o", "88", ["Safely managed drinking water", "Safely managed water"], "o-t"], [12, "f-m f-more", "12", ["Without", "Without"], "m"]], :size => d.s(22, 17))
     38 + d.s(78, 66) + 30
   end
@@ -126,7 +126,7 @@ module DocsIllustrations
     r = d.s(108, 92)
     cx, cy = d.s(380, 102), r + 8
     d.ring(cx, cy, r, [[55, "u-o"], [45, "f-m f-more"]])
-    d.t(cx, cy - 2, ["Waste|100", "Waste|100"], "t", :mid, :size => d.s(18, 15))
+    d.t(cx, cy - 2, ["Waste|100", "Waste|100"], "a-t", :mid, :size => d.s(18, 15))
     lx = cx + r + d.s(40, 20)
     d.t(lx, cy - r * 0.2, ["Recycled or composted: 55", "Recycled: 55"], "o-t")
     d.t(d.s(cx - r - 40, lx), cy + d.s(5, r * 0.6), ["Burned or dumped: 45", "Other: 45"], "m", d.s(:end, :start))
@@ -180,7 +180,7 @@ module DocsIllustrations
   # nine of ten
   DRAWINGS["economics/education-completion-rate"] = lambda do |d|
     d.brace(1, d.w - 1, 30, :up => true)
-    d.mid(d.w / 2, 16, ["Young people of the right age: 100", "Young people: 100"])
+    d.mid(d.w / 2, 16, ["Young people of the right age: 100", "Young people: 100"], "a-t")
     d.strip(38, d.s(74, 64), [[10, "u-o", nil]] * 9 + [[10, "f-m f-more", nil]], :size => d.s(17, 13))
     d.mid(d.w * 0.45, 38 + d.s(74, 64) + 21, ["Finished the level: 90", "Finished: 90"], "o-t")
     d.mid(d.w * 0.95, 38 + d.s(74, 64) + 21, ["Did not", "Did not"], "m")
@@ -194,7 +194,7 @@ module DocsIllustrations
     lx = d.s(20, 0) + per * z + d.s(20, 8)
     d.t(lx, 4 + z * d.s(1.6, 4), ["Online: 85", "Online|85"], "o-t")
     d.t(lx, 4 + z * d.s(4.6, 9.2), ["Not online: 15", "Not|15"], "m")
-    b + 4
+    d.given(b + 4, ["People: 100", :a])
   end
 
   # four weeks around their average

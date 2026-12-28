@@ -127,7 +127,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/maximum-daily-return"] = lambda do |d|
-    d.given(d.signed(["Return on each day of a month (%)", "Return on each day (%)"],[1.0, -2.0, 0.5, 4.0, -1.0, -0.5, 2.0, -3.0, 1.5, 3.0, -1.5, 0.5, 6.0, -2.0, 1.0, -0.5, 3.0, 1.0, -1.0, 2.0],[:n,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:n,:a,:n,:n,:n],:labels=>[d.s("Day 1", "1"),"","","","","","","","","10","","","","","","","","","","20"],:show=>false), [["The five highest days, average 3.6%", "Top five: average 3.6%"],:a], [["The other fifteen days", "Other fifteen days"],:n])
+    d.given(d.signed(["Return on each day of a month (%)", "Return on each day (%)"],[1.0, -2.0, 0.5, 4.0, -1.0, -0.5, 2.0, -3.0, 1.5, 3.0, -1.5, 0.5, 6.0, -2.0, 1.0, -0.5, 3.0, 1.0, -1.0, 2.0],[:n,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:a,:n,:n,:n,:a,:n,:n,:n],:labels=>[d.s("Day 1", "1"),"","","","","","","","","10","","","","","","","","","","20"],:show=>false), [["The five highest days, average 3.6%", "Top five: average 3.6%"],:a], [["The other fifteen days", "Other fifteen days"],:n], ["Days counted: 5", :o])
   end
 
   DRAWINGS["performance/52-week-high-ratio"] = lambda do |d|
@@ -251,7 +251,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/stability-of-returns"] = lambda do |d|
-    d.plot(["Total return since the start, by month (%)", "Total return, by month (%)"],[-0.3, 9.4],[-0.4, 10.0],[[:line,[[0,1.44],[9,8.46]],:m],[:dots,[[0,2],[1,1],[2,3.9],[3,4.9],[4,2.9],[5,5.4],[6,6.9],[7,5.9],[8,7.8],[9,8.8]],:a],[:text,6.2,8.6,["Trend: a straight line", "Trend"],:m,:end]],:ticks=>[[0,["Month 1", "1"]],[4,["Month 5", "5"]],[9,["Month 10", "10"]]], :xname=>["Month", "Month"])
+    d.given(d.plot(["Total return since the start, by month (%)", "Total return, by month (%)"],[-0.3, 9.4],[-0.4, 10.0],[[:line,[[0,1.44],[9,8.46]],:m],[:dots,[[0,2],[1,1],[2,3.9],[3,4.9],[4,2.9],[5,5.4],[6,6.9],[7,5.9],[8,7.8],[9,8.8]],:a],[:text,6.2,8.6,["Trend: a straight line", "Trend"],:m,:end]],:ticks=>[[0,["Month 1", "1"]],[4,["Month 5", "5"]],[9,["Month 10", "10"]]], :xname=>["Month", "Month"]), ["Months: 1 to 10", :o])
   end
 
   DRAWINGS["performance/trailing-returns"] = lambda do |d|
@@ -275,7 +275,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/probability-of-backtest-overfitting-pbo"] = lambda do |d|
-    d.given(d.signed(["Rank of the winner in the second part, 100 is the best", "Rank of the winner, 100 = best"],[72.0, 64.0, 31.0, 88.0, 55.0, 42.0, 79.0, 61.0, 18.0, 70.0],[:n,:n,:a,:n,:n,:a,:n,:n,:a,:n],:labels=>[d.s("Split 1", "1"),"2","3","4","5","6","7","8","9","10"],:levels=>[[50,:m,nil]]), [["Middle rank: 50", "Middle: 50"],:m], [["Splits where it ranks below the middle: 3", "Below the middle: 3"],:a], [["Splits in all: 10", "Splits: 10"],:m])
+    d.given(d.signed(["Rank of the winner in the second part, 100 is the best", "Rank of the winner, 100 = best"],[72.0, 64.0, 31.0, 88.0, 55.0, 42.0, 79.0, 61.0, 18.0, 70.0],[:n,:n,:a,:n,:n,:a,:n,:n,:a,:n],:labels=>[d.s("Split 1", "1"),"2","3","4","5","6","7","8","9","10"],:levels=>[[50,:m,nil]]), [["Middle rank: 50", "Middle: 50"],:m], [["Splits where it ranks below the middle: 3", "Below the middle: 3"],:a], [["Splits in all: 10", "Splits: 10"],:o])
   end
 
   DRAWINGS["performance/risk-free-rate"] = lambda do |d|

@@ -37,7 +37,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/h-model"] = lambda do |d|
-    d.plot(["Growth of the dividend of 2 (%)", "Growth of the dividend (%)"], [0, 14], [3, 11.4], [[:fill, [[0, 5], [0, 8], [8, 5]], :h], [:line, [[0, 8], [8, 5]], :g], [:line, [[8, 5], [14, 5]], :o], [:line, [[0, 5], [8, 5]], :o, true], [:level, 10, :y, ["Required return: 10%", "Required return: 10%"], :end], [:at, 4, :v, ["Halfway: 4 years", "4 years"]], [:dot, 0, 8, :g, ["High growth: 8%", "High: 8%"], :upright], [:dot, 8, 5, :o, ["Stable growth: 5%", "Stable: 5%"], :upright]], :ticks => [[0, "0"], [8, "8"], [14, "14"]], :xname => ["Years from now", "Years"])
+    d.given(d.plot(["Growth of the dividend of 2 (%)", "Growth of the dividend (%)"], [0, 14], [3, 11.4], [[:fill, [[0, 5], [0, 8], [8, 5]], :h], [:line, [[0, 8], [8, 5]], :g], [:line, [[8, 5], [14, 5]], :o], [:line, [[0, 5], [8, 5]], :o, true], [:level, 10, :y, ["Required return: 10%", "Required return: 10%"], :end], [:at, 4, :v, ["Halfway: 4 years", "4 years"]], [:dot, 0, 8, :g, ["High growth: 8%", "High: 8%"], :upright], [:dot, 8, 5, :o, ["Stable growth: 5%", "Stable: 5%"], :upright]], :ticks => [[0, "0"], [8, "8"], [14, "14"]], :xname => ["Years from now", "Years"]), ["Dividend now: 2", :a])
   end
 
   # a year of holding the share

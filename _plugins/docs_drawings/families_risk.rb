@@ -201,16 +201,16 @@ module DocsIllustrations
   DRAWINGS["risk/amihud-illiquidity"] = lambda do |d|
     d.t(0, 14, ["The move of the day: 1.2%", "Move: 1.2%"], "a-t", :start)
     d.bar(0, 22, d.w, d.s(46, 40), DocsIllustrations::Pen::TONES[:a], "1.2%")
-    d.t(0, 22 + d.s(46, 40) + 26, ["Dollars traded: 50 million, the same as 50 blocks of 1 million", "50 million dollars"], "v-t", :start)
-    d.bar(0, 22 + d.s(46, 40) + 36, d.w, d.s(46, 40), DocsIllustrations::Pen::TONES[:v], "50 million")
+    d.t(0, 22 + d.s(46, 40) + 26, ["Dollars traded: 50 million, the same as 50 blocks of 1 million", "50 million dollars"], "t", :start)
+    d.bar(0, 22 + d.s(46, 40) + 36, d.w, d.s(46, 40), DocsIllustrations::Pen::TONES[:n], "50 million")
     y3 = 22 + 2 * (d.s(46, 40) + 36) + 26
     d.t(0, y3, ["Move per million dollars: 1.2 divided by 50 is 0.024%", "Per million: 0.024%"], "g-t", :start)
     d.bar(0, y3 + 10, d.w / 50.0, d.s(46, 40), DocsIllustrations::Pen::TONES[:g])
-    y3 + 10 + d.s(46, 40) + 18
+    d.given(y3 + 10 + d.s(46, 40) + 8, ["Share price: 50", :o], ["Shares traded: 1 million", :v])
   end
 
   DRAWINGS["risk/amihud-lambda"] = lambda do |d|
-    d.given(d.plot(nil, [0, 90], [0, 2.3], [[:line, [[0, 0], [90, 1.593]], :m, true], [:dots, E8.zip([50, 40, 60, 30, 80, 20, 45, 55]).map { |r, v| [v, r.abs] }, :a]], ticks: [[0, "0"], [40, "40"], [80, ["80 million", "80"]]], xname: ["Dollars traded (million)", "Dollars (million)"]), [["Each dot: one day, its return size and dollars traded", "Each dot: one day"], :a, :dot], [["Slope 0.018, the Amihud lambda", "Slope 0.018"], :m, :dash])
+    d.given(d.plot(nil, [0, 90], [0, 2.3], [[:line, [[0, 0], [90, 1.593]], :m, true], [:dots, E8.zip([50, 40, 60, 30, 80, 20, 45, 55]).map { |r, v| [v, r.abs] }, :a]], ticks: [[0, "0"], [40, "40"], [80, ["80 million", "80"]]], xname: ["Dollars traded (million)", "Dollars (million)"]), [["Each dot: one day, its return size and dollars traded", "Each dot: one day"], :a, :dot], [["Slope 0.018, the Amihud lambda", "Slope 0.018"], :m, :dash], ["Dollars traded: 50, 40, ... million", :o])
   end
 
   DRAWINGS["risk/amivest-liquidity-ratio"] = lambda do |d|
@@ -266,17 +266,17 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/ewma-volatility"] = lambda do |d|
-    d.share(["Variance: 1.72, so the volatility is 1.3% a day", "Variance 1.72: volatility 1.3%"], [1.175, :o, ["94% of yesterday: 1.18", "94%: 1.18"], "1.18"], [0.54, :v, ["6% of the squared return: 0.54", "6%: 0.54"], "0.54"])
+    d.given(d.share(["Variance: 1.72, so the volatility is 1.3% a day", "Variance 1.72: volatility 1.3%"], [1.175, :o, ["94% of yesterday: 1.18", "94%: 1.18"], "1.18"], [0.54, :v, ["6% of the squared return: 0.54", "6%: 0.54"], "0.54"]), ["Weight of the day before: 0.94", :a])
   end
 
   DRAWINGS["risk/evt-cvar"] = lambda do |d|
     f = ->(x) { 0.05 * (1 + 0.25 * (x - 2))**-5 }
-    d.given(d.plot(nil, [2.0, 8.0], [0.0, 0.056], [[:line, f, :n], [:under, f, 3.52, 8.0, :a], [:line, [[2.0, 0], [2.0, 0.056]], :g, true], [:line, [[3.52, 0], [3.52, 0.056]], :a, true], [:text, 2.06, 0.054, ["Threshold 2%", "2%"], :g, :start], [:text, 3.58, 0.047, ["VaR 3.52%", "3.52%"], :a, :start], [:dot, 3.52, 0.01, :a, ["1% lose more", "1%"], :upright]], ticks: [[4, "4%"], [6, "6%"], [8, "8%"]], xname: ["Loss on a day (%)", "Loss (%)"]), [["Share of days that lose more than this", "Share of days beyond"], :n, :line], [["The tail beyond the VaR, its average 4.9%", "Tail, average 4.9%"], :a, :bar], [["Scale 0.8% and shape 0.2 shape the curve", "Scale 0.8%, shape 0.2"], :o, nil])
+    d.given(d.plot(nil, [2.0, 8.0], [0.0, 0.056], [[:line, f, :n], [:under, f, 3.52, 8.0, :a], [:line, [[2.0, 0], [2.0, 0.056]], :g, true], [:line, [[3.52, 0], [3.52, 0.056]], :a, true], [:text, 2.06, 0.054, ["Threshold 2%", "2%"], :g, :start], [:text, 3.58, 0.047, ["VaR 3.52%", "3.52%"], :a, :start], [:dot, 3.52, 0.01, :a, ["1% lose more", "1%"], :upright]], ticks: [[4, "4%"], [6, "6%"], [8, "8%"]], xname: ["Loss on a day (%)", "Loss (%)"]), [["Share of days that lose more than this", "Share of days beyond"], :n, :line], [["The tail beyond the VaR, its average 4.9%", "Tail, average 4.9%"], :a, :bar], [["Scale of the curve: 0.8%", "Scale: 0.8%"], :o, nil], ["Shape of the tail: 0.2", :v])
   end
 
   DRAWINGS["risk/evt-var"] = lambda do |d|
     f = ->(x) { 0.05 * (1 + 0.25 * (x - 2))**-5 }
-    d.given(d.plot(nil, [2.0, 8.0], [0.0, 0.056], [[:line, f, :n], [:line, [[2.0, 0], [2.0, 0.056]], :a, true], [:line, [[3.52, 0], [3.52, 0.056]], :y, true], [:text, 2.06, 0.03, ["Threshold 2%", "2%"], :a, :start], [:dot, 2.0, 0.05, :g, ["5% lose more", "5%"], :right], [:text, 3.58, 0.047, ["VaR 3.52%", "3.52%"], :y, :start], [:dot, 3.52, 0.01, :y, ["1% lose more", "1%"], :upright]], ticks: [[4, "4%"], [6, "6%"], [8, "8%"]], xname: ["Loss on a day (%)", "Loss (%)"]), [["Share of days that lose more than this", "Share of days beyond"], :n, :line], [["5% of days lose more than 2%", "5% beyond 2%"], :g, nil], [["1% of days, the VaR at 3.52%", "1%, VaR 3.52%"], :y, nil], [["Scale 0.8% and shape 0.2 shape the curve", "Scale 0.8%, shape 0.2"], :o, nil])
+    d.given(d.plot(nil, [2.0, 8.0], [0.0, 0.056], [[:line, f, :n], [:line, [[2.0, 0], [2.0, 0.056]], :a, true], [:line, [[3.52, 0], [3.52, 0.056]], :y, true], [:text, 2.06, 0.008, ["Threshold 2%", "2%"], :a, :start], [:dot, 2.0, 0.05, :g, ["5% lose more", "5%"], :right], [:text, 3.58, 0.047, ["VaR 3.52%", "3.52%"], :y, :start], [:dot, 3.52, 0.01, :y, ["1% lose more", "1%"], :upright]], ticks: [[4, "4%"], [6, "6%"], [8, "8%"]], xname: ["Loss on a day (%)", "Loss (%)"]), [["Share of days that lose more than this", "Share of days beyond"], :n, :line], [["5% of days lose more than 2%", "5% beyond 2%"], :g, nil], [["1% of days, the VaR at 3.52%", "1%, VaR 3.52%"], :y, nil], [["Scale of the curve: 0.8%", "Scale: 0.8%"], :o, nil], ["Shape of the tail: 0.2", :v])
   end
 
   DRAWINGS["risk/expected-quadratic-shortfall-eqs"] = lambda do |d|
@@ -292,11 +292,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/filtered-historical-cvar"] = lambda do |d|
-    d.given(d.day_columns(DocsIllustrations::Pen::SCALED.sort, [:o, :o] + [:n] * 18, levels: [[-2.1, :a, ["Average of the|worst two: -2.1", "Average|-2.1"], :end, :below]], pad: d.s(200, 64), xname: ["Day, worst to best", "Day"]), [["The two worst, in volatilities", "Two worst"], :o, :bar], [["The other returns", "Other returns"], :n, :bar], [["Their average, -2.1", "Average -2.1"], :a, :dash])
+    d.given(d.day_columns(DocsIllustrations::Pen::SCALED.sort, [:o, :o] + [:n] * 18, levels: [[-2.1, :a, ["Average of the|worst two: -2.1", "Average|-2.1"], :end, :below]], pad: d.s(200, 64), xname: ["Day, worst to best", "Day"]), [["The two worst, in volatilities", "Two worst"], :o, :bar], [["The other returns", "Other returns"], :n, :bar], [["Their average, -2.1", "Average -2.1"], :a, :dash], ["Volatility today: 2.1%", :v])
   end
 
   DRAWINGS["risk/filtered-historical-var"] = lambda do |d|
-    d.given(d.day_columns(DocsIllustrations::Pen::SCALED.sort, [:o, :o] + [:n] * 18, levels: [[-1.53, :a, ["10% cut-off: -1.53", "10%|-1.53"], :end, :above]], pad: d.s(200, 64), xname: ["Day, worst to best", "Day"]), [["The two worst, below the cut-off", "Below cut-off"], :o, :bar], [["The other returns", "Other returns"], :n, :bar], [["The cut-off, -1.53 volatilities", "Cut-off -1.53"], :a, :dash])
+    d.given(d.day_columns(DocsIllustrations::Pen::SCALED.sort, [:o, :o] + [:n] * 18, levels: [[-1.53, :a, ["10% cut-off: -1.53", "10%|-1.53"], :end, :above]], pad: d.s(200, 64), xname: ["Day, worst to best", "Day"]), [["The two worst, below the cut-off", "Below cut-off"], :o, :bar], [["The other returns", "Other returns"], :n, :bar], [["The cut-off, -1.53 volatilities", "Cut-off -1.53"], :a, :dash], ["Volatility today: 2.1%", :v])
   end
 
   DRAWINGS["risk/fractionally-integrated-garch"] = lambda do |d|
@@ -308,7 +308,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/central-moments"] = lambda do |d|
-    d.given(d.day_columns(F8.map { |v| (v**3).round(2) }, [:a] * 7 + [:o], labels: F8.map { |v| "#{v}%" }, levels: [[-4.66, :m, ["Average of the eight: -4.7", "Average|-4.7"], :end, :below]], pad: d.s(200, 64), xname: ["Daily return", "Return"]), [["Each bar: a return's distance from 0%, cubed", "Each bar: distance cubed"], :a, :bar], [["The fall of 3.4%, which decides the sum", "The fall"], :o, nil], [["The average of the eight, -4.7", "Average -4.7"], :m, :dash], [["Order 3: cubed, so the sign stays", "Order: 3, cubed"], :v, nil])
+    d.given(d.day_columns(F8.map { |v| (v**3).round(2) }, [:a] * 7 + [:o], labels: F8.map { |v| "#{v}%" }, levels: [[-4.66, :m, ["Average of the eight: -4.7", "Average|-4.7"], :end, :below]], pad: d.s(200, 64), xname: ["Daily return", "Return"]), [["Each bar: a return's distance from 0%, cubed", "Each bar: distance cubed"], :a, :bar], [["The fall of 3.4%, which decides the sum", "The fall"], :o, nil], [["The average of the eight, -4.7", "Average -4.7"], :m, :dash], [["Order 3: cubed, so the sign stays", "Order: 3, cubed"], :v, nil], ["Returns: 8", :g])
   end
 
   DRAWINGS["risk/kurtosis"] = lambda do |d|
@@ -332,6 +332,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/srisk"] = lambda do |d|
-    d.given(d.day_columns([72.0, 55.2], [:a, :g], labels: [["Needed|8% of 900", "Needed"], ["Left after|the crisis", "Left"]]), [["The capital ratio 0.08 times the liabilities of 900", "0.08 x 900"], :a, :bar], [["0.92 times the equity of 60 after a 40% fall", "0.92 x 60"], :g, :bar], [["Shortfall: 72 minus 55.2 is 16.8", "Shortfall: 16.8"], :o, nil])
+    d.given(d.day_columns([72.0, 55.2], [:a, :g], labels: [["Needed|8% of 900", "Needed"], ["Left after|the crisis", "Left"]]), [["The capital ratio 0.08 times the liabilities of 900", "0.08 x 900"], :a, :bar], [["0.92 times the equity of 60 after a 40% fall", "0.92 x 60"], :g, :bar], [["Shortfall: 72 minus 55.2 is 16.8", "Shortfall: 16.8"], :o, nil], ["Fall of the shares in a crisis: 40%", :v])
   end
 end

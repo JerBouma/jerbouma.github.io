@@ -5,7 +5,7 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   DRAWINGS["ratios/weighted-dividend-yield"] = lambda do |d|
-    d.zoom(["Dividends paid: 4", "Dividends paid: 4"], :o, [4, :o], [0, :o], [[0.4, :v, ["Ten shares receive 0.4 each, 4% of the price of 10", "Ten shares: 0.4 each"], nil, 10]])
+    d.given(d.zoom(["Dividends paid: 4", "Dividends paid: 4"], :o, [4, :o], [0, :o], [[0.4, :v, ["Ten shares receive 0.4 each, 4% of the price of 10", "Ten shares: 0.4 each"], nil, 10]]), ["Share price: 10", :a])
   end
 
   DRAWINGS["ratios/dividend-growth"] = lambda do |d|

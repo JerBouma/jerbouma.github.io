@@ -21,7 +21,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/receivables-turnover"] = lambda do |d|
-    d.donut(["Owed|60", "Owed|60"], [60, :o, ["Revenue: 360, collected in six rounds of 60", "Revenue:|6 x 60"], nil, 6])
+    d.given(d.donut(["Owed|60", "Owed|60"], [60, :o, ["Revenue: 360, collected in six rounds of 60", "Revenue:|6 x 60"], nil, 6]), ["Owed by customers on average: 60", :a])
   end
 
   DRAWINGS["ratios/sga-to-revenue-ratio"] = lambda do |d|

@@ -22,7 +22,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/copula-parameters"] = lambda do |d|
-    d.given(d.plot(["Rank of share B", "Rank of share B"], [0, 1], [0, 1.02], [[:line, [[0, 0], [1, 1]], :m, true], [:dots, [2, 1, 5, 3, 4, 9, 6, 7, 11, 8, 12, 10, 16, 13, 14, 19, 15, 20, 17, 18].each_with_index.map { |v, i| [(i + 1) / 21.0, v / 21.0] }, :m], ], :xname => ["Rank of share A", "Rank of share A"], :ticks => [[0, "0"], [0.5, "0.5"], [1, "1"]]), [["One day each", "One day"], :m, :dot], [["Equal ranks", "Equal ranks"], :m, :dash])
+    d.given(d.plot(["Rank of share B", "Rank of share B"], [0, 1], [0, 1.02], [[:line, [[0, 0], [1, 1]], :m, true], [:dots, [2, 1, 5, 3, 4, 9, 6, 7, 11, 8, 12, 10, 16, 13, 14, 19, 15, 20, 17, 18].each_with_index.map { |v, i| [(i + 1) / 21.0, v / 21.0] }, :m], ], :xname => ["Rank of share A", "Rank of share A"], :ticks => [[0, "0"], [0.5, "0.5"], [1, "1"]]), [["One day each", "One day"], :m, :dot], [["Equal ranks", "Equal ranks"], :m, :dash], ["Ranks of A, as normal scores", :a], ["Ranks of B, as normal scores", :o])
   end
 
   DRAWINGS["risk/corwin-schultz-spread"] = lambda do |d|
@@ -54,7 +54,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/gini-mean-difference-gmd"] = lambda do |d|
-    d.given(d.plot(["The six pairs of four returns (%)", "Six pairs of four returns (%)"], [0.5, 6.5], [-2.3, 2.7], [*[[2.0, 0.8], [2.0, -0.4], [2.0, -1.6], [0.8, -0.4], [0.8, -1.6], [-0.4, -1.6]].each_with_index.flat_map { |(p, q), i| [[:gap, i + 1, q, p, :m, (p - q).round(1).to_s, :right], [:dot, i + 1, p, :a], [:dot, i + 1, q, :o]] }, [:text, 6.45, 1.9, ["The higher return of the pair", "Higher"], :a, :end], [:text, 0.55, -1.9, ["The lower one", "Lower"], :o, :start]]), [["The higher return of each pair", "Higher return"], :a, :dot], [["The lower return", "Lower return"], :o, :dot], [["The gap, the number is its size", "The gap"], :m, :line])
+    d.given(d.plot(["The six pairs of four returns (%)", "Six pairs of four returns (%)"], [0.5, 6.5], [-2.3, 2.7], [*[[2.0, 0.8], [2.0, -0.4], [2.0, -1.6], [0.8, -0.4], [0.8, -1.6], [-0.4, -1.6]].each_with_index.flat_map { |(p, q), i| [[:gap, i + 1, q, p, :m, (p - q).round(1).to_s, :right], [:dot, i + 1, p, :a], [:dot, i + 1, q, :o]] }, [:text, 6.45, 1.9, ["The higher return of the pair", "Higher"], :a, :end], [:text, 0.55, -1.9, ["The lower one", "Lower"], :o, :start]]), [["The higher return of each pair", "Higher return"], :a, :dot], [["The lower return", "Lower return"], :o, :dot], [["The gap, the number is its size", "The gap"], :m, :line], ["Returns: 4", :v])
   end
 
   DRAWINGS["risk/hasbrouck-lambda"] = lambda do |d|
@@ -62,7 +62,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/higher-moment-coherent-risk-hmcr"] = lambda do |d|
-    d.plot(["The measure for each level (%)", "The measure for each level (%)"], [0, 4], [3.5, 5.3], [[:line, ->(c) { c + 4 * Math.sqrt(D20.sum { |r| [-r - c, 0].max**2 } / 20) }, :m], [:line, [[2.86, 3.5], [2.86, 3.89]], :a, true], [:dot, 2.86, 3.89, :a, ["Level of 2.86: 3.89", "Level 2.86: 3.89"], :up], [:text, 3.95, 5.1, ["Curve: risk at each level", "Curve: risk"], :m, :end], [:text, 3.95, 4.82, ["Worst 25% of days: the tail", "Worst 25%"], :m, :end]], :ticks => [[0, "0"], [1, "1"], [2, "2"], [2.86, "2.86"], [4, "4"]])
+    d.given(d.plot(["The measure for each level (%)", "The measure for each level (%)"], [0, 4], [3.5, 5.3], [[:line, ->(c) { c + 4 * Math.sqrt(D20.sum { |r| [-r - c, 0].max**2 } / 20) }, :m], [:line, [[2.86, 3.5], [2.86, 3.89]], :a, true], [:dot, 2.86, 3.89, :a, ["Level of 2.86: 3.89", "Level 2.86: 3.89"], :up], [:text, 3.95, 5.1, ["Curve: risk at each level", "Curve: risk"], :m, :end], [:text, 3.95, 4.82, ["Worst 25% of days: the tail", "Worst 25%"], :v, :end]], :ticks => [[0, "0"], [1, "1"], [2, "2"], [2.86, "2.86"], [4, "4"]]), ["Size of the losses beyond the level: 0.258", :o])
   end
 
   DRAWINGS["risk/marginal-expected-shortfall-mes"] = lambda do |d|
@@ -82,7 +82,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/mean-absolute-deviation-mad"] = lambda do |d|
-    d.plot(["Eight daily returns and their average (%)", "Eight daily returns (%)"], [0.5, 8.5], [-2.6, 2.6], [[:line, [[0.5, 0.2], [8.5, 0.2]], :o], *E8.each_with_index.map { |v, i| [:gap, i + 1, 0.2, v, :m] }, *E8.each_with_index.map { |v, i| [:dot, i + 1, v, :a, v.to_s, v > 0.2 ? :up : :down] }, [:text, 6.6, 1.9, ["Average: 0.2", "Average: 0.2"], :o]], :ticks => [[1, ["Day 1", "1"]], [8, ["8 days", "8 days"]]])
+    d.given(d.plot(["Eight daily returns and their average (%)", "Eight daily returns (%)"], [0.5, 8.5], [-2.6, 2.6], [[:line, [[0.5, 0.2], [8.5, 0.2]], :o], *E8.each_with_index.map { |v, i| [:gap, i + 1, 0.2, v, :m] }, *E8.each_with_index.map { |v, i| [:dot, i + 1, v, :a, v.to_s, v > 0.2 ? :up : :down] }, [:text, 6.6, 1.9, ["Average: 0.2", "Average: 0.2"], :o]], :ticks => [[1, ["Day 1", "1"]], [8, ["8 days", "8 days"]]]), ["Returns: 8", :v])
   end
 
   DRAWINGS["risk/mean-excess-function"] = lambda do |d|
@@ -94,7 +94,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/pain-index"] = lambda do |d|
-    d.plot(["Depth below the highest value so far (%)", "Depth below the high (%)"], [1, 20], [0, 12], [[:fill, [[1, 0]] + FALLS.each_with_index.map { |v, i| [i + 1, -v] } + [[20, 0]], :o], [:line, FALLS.each_with_index.map { |v, i| [i + 1, -v] }, :o], [:level, 3.5, :m, ["Average depth: 3.5%", "Average: 3.5%"]], [:text, 1.2, 10.8, ["Sum of the depths: 69.7 points", "Sum: 69.7"], :o, :start]], :ticks => [[1, ["Day 1", "1"]], [20, ["20 days", "20 days"]]])
+    d.given(d.plot(["Depth below the highest value so far (%)", "Depth below the high (%)"], [1, 20], [0, 12], [[:fill, [[1, 0]] + FALLS.each_with_index.map { |v, i| [i + 1, -v] } + [[20, 0]], :o], [:line, FALLS.each_with_index.map { |v, i| [i + 1, -v] }, :o], [:level, 3.5, :m, ["Average depth: 3.5%", "Average: 3.5%"]], [:text, 1.2, 10.8, ["Sum of the depths: 69.7 points", "Sum: 69.7"], :o, :start]], :ticks => [[1, ["Day 1", "1"]], [20, ["20 days", "20 days"]]]), ["Days: 20", :v])
   end
 
   DRAWINGS["risk/partial-moments"] = lambda do |d|
@@ -142,7 +142,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/ulcer-index-ui"] = lambda do |d|
-    d.plot(["Value of a fund over twenty days", "Value over twenty days"], [0, 20], [90, 116], [[:fill, VALUE.each_with_index.map { |v, i| [i, v] } + (0..20).map { |i| [i, VALUE[0..i].max] }.reverse, :m], [:line, (0..20).map { |i| [i, VALUE[0..i].max] }, :o, true], [:line, VALUE.each_with_index.map { |v, i| [i, v] }, :a], [:dot, 11, 94.6, :a, ["Day 11: 94.6", "94.6"], :downright], [:dot, 11, 105.9, :o, ["Highest so far: 105.9", "High: 105.9"], :up]], :ticks => [[0, "0"], [11, "11"], [20, ["20 days", "20"]]])
+    d.given(d.plot(["Value of a fund over twenty days", "Value over twenty days"], [0, 20], [90, 116], [[:fill, VALUE.each_with_index.map { |v, i| [i, v] } + (0..20).map { |i| [i, VALUE[0..i].max] }.reverse, :m], [:line, (0..20).map { |i| [i, VALUE[0..i].max] }, :o, true], [:line, VALUE.each_with_index.map { |v, i| [i, v] }, :a], [:dot, 11, 94.6, :a, ["Day 11: 94.6", "94.6"], :downright], [:dot, 11, 105.9, :o, ["Highest so far: 105.9", "High: 105.9"], :up]], :ticks => [[0, "0"], [11, "11"], [20, ["20 days", "20"]]]), ["Averaged over 20 days", :v])
   end
 
   DRAWINGS["risk/upside-deviation"] = lambda do |d|
@@ -178,11 +178,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/conditional-expected-drawdown-ced"] = lambda do |d|
-    d.given(d.signed(["The 10 deepest of 25 drawdowns (%)", "The 10 deepest drawdowns (%)"],[-30.0, -24.0, -20.0, -17.0, -15.0, -14.0, -12.0, -11.0, -10.0, -9.0],[:a,:a,:o,:n,:n,:n,:n,:n,:n,:n],:labels=>["1","2","3","4","5","6","7","8","9","10"], :xname => ["Rank of the drawdown, deepest first", "Rank"]), [["The two deepest, counted in full", "Counted in full"],:a,:bar], [["The third, counted for half", "Half"],:o,:bar], [["The other seven, not counted", "Not counted"],:n,:bar], [["Drawdowns: 25 in all, worst share 0.1", "25 drawdowns, 0.1"],:v], [["Counted in full: 2", "In full: 2"],:y])
+    d.given(d.signed(["The 10 deepest of 25 drawdowns (%)", "The 10 deepest drawdowns (%)"],[-30.0, -24.0, -20.0, -17.0, -15.0, -14.0, -12.0, -11.0, -10.0, -9.0],[:a,:a,:o,:n,:n,:n,:n,:n,:n,:n],:labels=>["1","2","3","4","5","6","7","8","9","10"], :xname => ["Rank of the drawdown, deepest first", "Rank"]), [["The two deepest, counted in full", "Counted in full"],:a,:bar], [["The third, counted for half", "Half"],:o,:bar], [["The other seven, not counted", "Not counted"],:n,:bar], ["Drawdowns: 25 in all",:v], [["Counted in full: 2", "In full: 2"],:y], ["Share that counts: the worst 10%", :g])
   end
 
   DRAWINGS["risk/covar"] = lambda do |d|
-    d.given(d.plot(["Return of bank A, for each return of bank B (%)", "Bank A, for each return of B"],[-4.0, 4.0],[-5.0, 6.0],[[:dots,[[0.051,2.29],[2.04,3.328],[1.837,2.265],[-0.765,1.114],[-0.447,2.091],[-0.791,2.427],[0.855,-0.126],[-0.084,1.948],[1.12,2.431],[-2.771,-1.325],[2.35,1.722],[-0.145,2.33],[1.021,0.365],[-0.205,1.488],[-0.569,2.042],[0.695,-0.284],[1.237,1.642],[-0.304,-0.749],[-0.229,1.097],[1.029,3.564],[-1.306,2.283],[-2.272,-2.817],[0.592,0.813],[-1.006,1.004],[-2.881,0.512],[-1.221,0.508],[-0.701,-0.419],[-1.79,-0.09],[-2.239,-0.81],[0.055,0.81],[1.346,1.232],[-0.35,1.166],[-1.115,0.462],[0.577,1.355],[1.076,1.606],[-0.45,-0.838],[0.817,1.094],[1.564,3.639],[-0.31,0.533],[-1.22,-1.632],[0.521,2.952],[0.371,1.907],[1.648,4.743],[-1.927,-0.47],[-0.992,-0.325],[-1.257,-1.671],[-2.601,0.442],[0.19,4.107],[0.792,0.689],[-1.108,-0.631],[2.078,3.348],[1.233,1.031],[0.941,1.442],[0.603,1.08],[1.434,2.368],[-1.998,0.661],[0.921,1.762],[0.904,2.78],[-2.652,-1.604],[0.521,1.793],[-0.376,-1.301],[1.172,0.27],[-0.659,1.388],[-0.027,0.299],[0.514,2.078],[-1.314,0.572],[0.898,3.239],[-0.157,1.808],[0.739,2.761],[-0.783,0.245]],:n],[:line,[[-4,-4.2],[4,2.2]],:o],[:line,[[-3,-5],[-3,-3.4]],:v,true],[:dot,-3,-3.4,:m,["CoVaR: -3.4%", "-3.4%"],:downright]],:ticks=>[[-3,["-3%", "-3%"]],[0,["0%", "0%"]],[3,["3%", "3%"]]]), [["One day each, A against B", "One day each"],:n,:dot], [["-1% + 0.8 times the return of B", "-1% + 0.8 x B"],:o,:line], [["The VaR of B, -3%", "VaR of B -3%"],:v,:dash])
+    d.given(d.plot(["Return of bank A, for each return of bank B (%)", "Bank A, for each return of B"],[-4.0, 4.0],[-5.0, 6.0],[[:dots,[[0.051,2.29],[2.04,3.328],[1.837,2.265],[-0.765,1.114],[-0.447,2.091],[-0.791,2.427],[0.855,-0.126],[-0.084,1.948],[1.12,2.431],[-2.771,-1.325],[2.35,1.722],[-0.145,2.33],[1.021,0.365],[-0.205,1.488],[-0.569,2.042],[0.695,-0.284],[1.237,1.642],[-0.304,-0.749],[-0.229,1.097],[1.029,3.564],[-1.306,2.283],[-2.272,-2.817],[0.592,0.813],[-1.006,1.004],[-2.881,0.512],[-1.221,0.508],[-0.701,-0.419],[-1.79,-0.09],[-2.239,-0.81],[0.055,0.81],[1.346,1.232],[-0.35,1.166],[-1.115,0.462],[0.577,1.355],[1.076,1.606],[-0.45,-0.838],[0.817,1.094],[1.564,3.639],[-0.31,0.533],[-1.22,-1.632],[0.521,2.952],[0.371,1.907],[1.648,4.743],[-1.927,-0.47],[-0.992,-0.325],[-1.257,-1.671],[-2.601,0.442],[0.19,4.107],[0.792,0.689],[-1.108,-0.631],[2.078,3.348],[1.233,1.031],[0.941,1.442],[0.603,1.08],[1.434,2.368],[-1.998,0.661],[0.921,1.762],[0.904,2.78],[-2.652,-1.604],[0.521,1.793],[-0.376,-1.301],[1.172,0.27],[-0.659,1.388],[-0.027,0.299],[0.514,2.078],[-1.314,0.572],[0.898,3.239],[-0.157,1.808],[0.739,2.761],[-0.783,0.245]],:n],[:line,[[-4,-4.2],[4,2.2]],:o],[:line,[[-3,-5],[-3,-3.4]],:v,true],[:dot,-3,-3.4,:m,["CoVaR: -3.4%", "-3.4%"],:downright]],:ticks=>[[-3,["-3%", "-3%"]],[0,["0%", "0%"]],[3,["3%", "3%"]]]), [["One day each, A against B", "One day each"],:n,:dot], [["-1% + 0.8 times the return of B", "-1% + 0.8 x B"],:o,:line], [["The VaR of B, -3%", "VaR of B -3%"],:v,:dash], ["Return of A when B is flat: -1%", :a])
   end
 
   DRAWINGS["risk/drawdown-table"] = lambda do |d|
@@ -258,7 +258,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/katz-fractal-dimension"] = lambda do |d|
-    d.given(d.plot(["Closing price over ten days", "Price over ten days"],[-0.4, 10.6],[98.5, 110.5],[[:line,[[0,100],[10,100]],:n,true],[:line,[[0,100],[1,102],[2,101],[3,104],[4,103],[5,105],[6,103],[7,106],[8,108],[9,107],[10,109]],:o],[:gap,10,100,109,:a,["9 from the start", "9"],:left]],:ticks=>[[0,["Start", "Start"]],[5,["5", "5"]],[10,["Day 10", "10"]]]), [["The path the price took, 19 in all", "Path 19"],:o,nil], [["The straight way, 9 from start to end", "Straight 9"],:n,:dash], [["The 9 from the start to the end", "9 from start"],:a,nil])
+    d.given(d.plot(["Closing price over ten days", "Price over ten days"],[-0.4, 10.6],[98.5, 110.5],[[:line,[[0,100],[10,100]],:n,true],[:line,[[0,100],[1,102],[2,101],[3,104],[4,103],[5,105],[6,103],[7,106],[8,108],[9,107],[10,109]],:o],[:gap,10,100,109,:a,["9 from the start", "9"],:left]],:ticks=>[[0,["Start", "Start"]],[5,["5", "5"]],[10,["Day 10", "10"]]]), [["The path the price took, 19 in all", "Path 19"],:o,nil], [["The straight way, 9 from start to end", "Straight 9"],:n,:dash], [["The 9 from the start to the end", "9 from start"],:a,nil], ["Steps: 10", :v])
   end
 
   DRAWINGS["risk/liu-liquidity-measure"] = lambda do |d|

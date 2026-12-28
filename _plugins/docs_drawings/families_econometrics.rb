@@ -33,12 +33,12 @@ module DocsIllustrations
       days = [[-2, -1.3], [-1.5, -0.4], [-1, -0.8], [-0.5, 0.1], [0.5, 0.1], [1, 0.8], [1.5, 0.5], [2, 1.2]]
       line = ->(b) { [[-2.6, -2.6 * b], [2.6, 2.6 * b]] }
       given(plot(["Return of the fund, for each return of the market (%)", "Fund, for each market return (%)"], [-2.6, 2.6], [-3.6, 1.9],
-                 [[:line, line.(0.1396), :m, true], [:line, line.(slope), :v], [:dots, days, :o],
+                 [[:line, line.(0.1396), :m, true], [:line, line.(slope), :m], [:dots, days, :o],
                   [:dot, 1.8, -3, :o, ["Weight of this day: #{num(weight)}", "Weight: #{num(weight)}"], :left]],
                  ticks: [[-2, "-2"], [0, "0"], [2, "2"]], zero: true, xname: "Return of the market (%)"),
             [["Dashed line: the ordinary fit, slope 0.14", "Dashed: ordinary"], :m, :dash], [["Dots: the fund's return on each day", "Dots: fund"], :o, :dot],
-            [["Solid line: the robust fit, slope #{'%.2f' % slope}", "Robust: #{'%.2f' % slope}"], :v, :line],
-            [["Weight of the outlying day: #{num(weight)}, of the others 1", "Weight: #{num(weight)}"], :m])
+            [["Solid line: the robust fit, slope #{'%.2f' % slope}", "Robust: #{'%.2f' % slope}"], :m, :line],
+            [["Weight of the outlying day: #{num(weight)}, of the others 1", "Weight: #{num(weight)}"], :v], ["Outlying day: market up 1.8%", :a])
     end
   end
 

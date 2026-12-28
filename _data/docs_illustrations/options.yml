@@ -376,7 +376,7 @@ haug-haug-lewis-model:
     price the share can have, the model works out what the option is worth right after the drop. The average of
     all those values is brought back to today:
   draw: true
-  alt: A share price that rises from 100 to 109, falls by the dividend of 4 to 105 on the day and ends near 114.
+  alt: A share price that stands at 100 just before the dividend, falls by the 4 to 96 on the day and then moves on.
   formula: 0
   chart: 'Nvidia''s Haug-Haug-Lewis call fell from 33.07 at a strike of 155 to 2.48 at 215:'
   numbers: >-

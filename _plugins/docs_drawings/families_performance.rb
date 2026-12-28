@@ -71,7 +71,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/vasicek-beta"] = lambda do |d|
-    d.pulled_named(1.125, "Vasicek", 1.5, [["Variance of the estimate: 0.75", "Estimate: 0.75"], :g], [["Variance between stocks: 0.25", "Stocks: 0.25"], :v])
+    d.given(d.pulled_named(1.125, "Vasicek", 1.5, [["Variance of the estimate: 0.75", "Estimate: 0.75"], :g], [["Variance between stocks: 0.25", "Stocks: 0.25"], :v]), ["Average beta of all stocks: 1", :a])
   end
 
   DRAWINGS["performance/frazzini-pedersen-beta"] = lambda do |d|

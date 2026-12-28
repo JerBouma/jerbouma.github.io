@@ -69,7 +69,7 @@ module DocsIllustrations
       given(plot(["Rank by return afterwards, for each rank by score", "Rank by return and by score"], [0.4, 6.6], [0.3, 6.7],
                  [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 0.45, 6.6, ["Rank by return: 6 is the best", "By return"], :a, :start]],
                  ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], :xname => ["Rank by score", "By score"]),
-            [["Each dot is a stock: its rank by score and by its later return", "Dot: a stock"], :a, :dot], [["The same rank by both", "Same rank"], :n, :dash])
+            [["Each dot is a stock: its rank by score and by its later return", "Dot: a stock"], :a, :dot], [["The same rank by both", "Same rank"], :n, :dash], ["Rank by return: 2, 1, 3, 5, 4, 6", :o])
     end
   end
 
