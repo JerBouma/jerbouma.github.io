@@ -116,6 +116,21 @@
 }
 .page__content .docs-ill-chart { margin: 1.4em 0 0; }
 
+// a result that is a table and not a chart: the same card and buttons, and an open panel takes
+// the place of the table, as a short table leaves no room to lay one over it
+.page__content .docs-ill-table {
+  padding: 16px 18px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  &::after { display: none; }
+  > .ft-chart__title { margin: 0 0 16px !important; min-height: 30px; color: var(--text-primary); font-size: 1rem !important; font-weight: 600; line-height: 30px; }
+  > .ft-chart-panel { position: static; }
+  &.is-open > .docs-ill-table__result { display: none; }
+  .docs-ill-table__result > :last-child { margin-bottom: 0 !important; }
+}
+@media (max-width: 600px) { .page__content .docs-ill-table { padding: 14px 12px; } }
+
 // Parameters and Notes, laid over the chart by their buttons
 .page__content ul.docs-ill-params {
   margin: 0 !important;

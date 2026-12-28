@@ -828,6 +828,7 @@ fundamental-signals:
     Change Revenue: a
   formula: 3
   numbers: "[o:30\\%] - [a:10\\%] = 20\\%"
+  chart: 'The signals of Apple and Microsoft for each year from 2018 to 2025:'
 net-capital-expenditure:
   lead: >-
     Take a company that spends 120 on capital expenditure in a year, while its depreciation and amortization
