@@ -2337,28 +2337,28 @@
     {
      "name": "Baa corporate yield",
      "data": [
-      0.00135,
-      0.001172
+      0.001089,
+      0.001189
      ]
     },
     {
      "name": "10-year Treasury yield",
      "data": [
-      0.001412,
-      -0.001383
+      0.000756,
+      -0.001349
      ]
     },
     {
      "name": "Spread",
      "data": [
-      -6.3e-05,
-      0.002556
+      0.000333,
+      0.002538
      ]
     }
    ],
    "format": "percent",
    "note": [
-    "Months with an S&P 500 price fall of more than 5%: 8 from 1986 to 1998 and 36 from 1999 to 2025. The spread is Moody's Baa yield minus the 10-year Treasury yield, both at the last trading day of the month.",
+    "Months with an S&P 500 price fall of more than 5%: 9 from 1986 to 1998 and 37 from 1999 to 2025. The spread is Moody's Baa yield minus the 10-year Treasury yield, both at the last trading day of the month.",
     "The split at the end of 1998 follows the turn in the five-year correlation of the GZ credit spread with shares."
    ],
    "source": "Moody's daily Baa corporate bond yield and 10-year Treasury yield via FRED; S&P 500 daily prices via FinancialModelingPrep; data to 31 December 2025"

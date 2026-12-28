@@ -143,21 +143,21 @@ def charts():
     de = pd.DataFrame({"ds": germany.diff(), "r": dax_month.pct_change()}).loc["1988-02":"2025-12"].dropna()
     de_roll = de["ds"].rolling(60).corr(de["r"]).loc["1993-01":]
     numbers["us_roll"] = us_roll.iloc[::60].round(2).to_dict()
-    numbers["us_roll_1990s_max"] = us_roll.loc["1985":"1998"].max()
-    numbers["us_roll_2003_2025_mean"] = us_roll.loc["2003":"2025"].mean()
+    numbers["us_roll_1990s_max"] = us_roll.loc["1985-01":"1998-12"].max()
+    numbers["us_roll_2003_2025_mean"] = us_roll.loc["2003-01":"2025-12"].mean()
     numbers["de_roll_last"] = de_roll.iloc[-1]
     numbers["de_roll_1997"] = de_roll.loc["1997-12"]
     numbers["oct_1987"] = (us.loc["1987-10", "r"], us.loc["1987-10", "ds"])
     for a, b in [("1973", "1996"), ("1997", "2025")]:
-        x = us.loc[a:b]
+        x = us.loc[f"{a}-01":f"{b}-12"]
         falls = x[x["r"] < -0.05]
         numbers[f"falls_{a}"] = (len(falls), int((falls["ds"] > 0).sum()), falls["ds"].mean())
         numbers[f"corr_{a}"] = x["ds"].corr(x["r"])
     for a, b in [("1988", "1998"), ("1999", "2025")]:
-        x = de.loc[a:b]
+        x = de.loc[f"{a}-01":f"{b}-12"]
         falls = x[x["r"] < -0.05]
         numbers[f"de_falls_{a}"] = (len(falls), int((falls["ds"] > 0).sum()))
-    calm = us.loc["1997":"2025"].drop(["2020-03"] + [m for m in us.loc["1997":"2025"].index if "2008-09" <= m <= "2009-03"])
+    calm = us.loc["1997-01":"2025-12"].drop(["2020-03"] + [m for m in us.loc["1997-01":"2025-12"].index if "2008-09" <= m <= "2009-03"])
     numbers["corr_1997_ex_crises"] = calm["ds"].corr(calm["r"])
     out["cst-roll"] = {
         "type": "tabs",
@@ -207,7 +207,7 @@ def charts():
     eras = {"1986 to 1998": ("1986", "1998"), "1999 to 2025": ("1999", "2025")}
     split = {}
     for label, (a, b) in eras.items():
-        x = changes.loc[a:b]
+        x = changes.loc[f"{a}-01":f"{b}-12"]
         falls = x[x["r"] < -0.05]
         split[label] = falls[["Baa yield", "Treasury", "Baa spread"]].mean() * 100
         numbers[f"split_{a}"] = (len(falls), (falls[["Baa yield", "Treasury", "Baa spread"]].mean() * 1e4).round(0).to_dict())
@@ -239,8 +239,12 @@ def charts():
     numbers["lead_us"] = [round(v, 2) for v in lead_us]
     numbers["lead_week"] = [round(v, 2) for v in lead_week]
     numbers["lead_de"] = [round(v, 2) for v in lead_de]
+    # how many standard errors each correlation is from zero (about the correlation times the square root of n)
+    for name, frame in [("us", us), ("week", weekly), ("de", de)]:
+        n = len(frame)
+        numbers[f"lead_{name}_t"] = [round(v * np.sqrt(n), 1) for v in cross(frame["ds"], frame["r"])]
     for a, b in [("1973", "1999"), ("2000", "2009"), ("2010", "2025")]:
-        numbers[f"lead_us_{a}"] = [round(v, 2) for v in cross(us.loc[a:b, "ds"], us.loc[a:b, "r"])]
+        numbers[f"lead_us_{a}"] = [round(v, 2) for v in cross(us.loc[f"{a}-01":f"{b}-12", "ds"], us.loc[f"{a}-01":f"{b}-12", "r"])]
     out["cst-lead"] = {
         "type": "tabs",
         "title": "Correlation of credit spread changes with share returns before and after",

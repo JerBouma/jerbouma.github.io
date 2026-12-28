@@ -1,11 +1,11 @@
 ---
 title: "Do Credit Spreads and Stocks Price the Same Risk?"
-seo_title: "Credit Spreads and Stocks: Do They Price the Same Risk? 1973 to 2025"
+seo_title: "Credit Spreads and Stocks: Do They Price the Same Risk?"
 date: 2036-01-22 15:00:00 +0100
 last_modified_at: 2036-01-22
 permalink: /articles/credit-spreads-and-stocks
-excerpt: "From 1997 to 2025 the extra yield on US corporate bonds rose in 30 of the 38 months in which the S&P 500 fell more than 5%. From 1973 to 1996 it rose in only 10 of 22, about as often as it fell."
-description: "Credit spreads and stocks, tested from 1973 to 2025: since the late 1990s US corporate bond spreads widened in four of five sharp stock market falls, before that in half."
+excerpt: "From 1997 to 2025 the extra yield on US corporate bonds rose in 31 of the 39 months in which the S&P 500 fell more than 5%. From 1973 to 1996 it rose in only 10 of 22, about as often as it fell."
+description: "Credit spreads and stocks, 1973 to 2025: since the late 1990s US corporate bond spreads widened in four of five sharp stock market falls, before that in half."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Shareholders and lenders have a claim on the same companies, so the stock market and the corporate bond market should take fright at the same time. For a long time they did not."
 key_points:
-  - "From 1997 to 2025 the extra yield on US corporate bonds rose in 30 of the 38 months in which the S&P 500 fell more than 5%. From 1973 to 1996 it rose in 10 of 22."
-  - "Much of the change came from Treasuries. In sharp stock market falls after 1998 their yields dropped by about 0.14 percentage points, which widened the spread, while before that they rose."
-  - "Shares tended to move first: a fall in stocks was followed by a wider spread the next month, but a wider spread said little about the next month's stocks."
+  - "From 1997 to 2025 the extra yield on US corporate bonds rose in 31 of the 39 months in which the S&P 500 fell more than 5%. From 1973 to 1996 it rose in 10 of 22."
+  - "Much of the change came from Treasuries. In sharp stock market falls after 1998 their yields dropped by about 0.13 percentage points, which widened the spread, while before that they rose."
+  - "Most of the move came in the same month, and the rest followed shares: after a fall in stocks the spread kept widening the next month, but a wider spread said little about the next month's stocks."
 cover:
   image: /assets/images/articles/credit-spreads-and-stocks/cover.jpg
   alt: "Engraving of Wall Street in the 1860s, crowded with men in top hats and a horse-drawn carriage, with the spire of Trinity Church at the end of the street between stone bank buildings."
@@ -65,9 +65,9 @@ correlation = spread_per_year.corr(volatility)
 {% endcapture %}
 {% include ft-chart.html id="cst-vol" src="/assets/data/article-charts.json" label="Yearly average GZ credit spread against S&P 500 volatility, 1973 to 2025" code=code_vol mcp="For each year from 1973 to 2025, what was the average GZ credit spread of Gilchrist and Zakrajšek, and what was the annualised volatility of daily S&P 500 returns in that year?" %}
 
-**In years when US shares swung more, companies paid more to borrow.** The years of 2008 and 2009, after the failure of Lehman Brothers, sit at the top right, with both the widest spreads and the largest swings. The years 2000 to 2002, when the dot-com bubble burst, had wider spreads than their swings alone would suggest, which is a first sign that the link is loose.
+**In years when US shares swung more, companies paid more to borrow.** The year 2008, when Lehman Brothers failed, sits at the top right, with both the widest spread and the largest swings. The years 2000 to 2002, when the dot-com bubble burst, had wider spreads than their swings alone would suggest, which is a first sign that the link is loose.
 
-Merton's model also says how large the spread should be, and there the test is less kind. Pierre Collin-Dufresne, Robert Goldstein and Spencer Martin found that the variables that should in theory drive spread changes "have rather limited explanatory power", and that most of what is left moves together across bonds, as if one market-wide force sets it.[^cgm] So the direction is right, but the spread carries more than the risk of default.
+Merton's model also says how much the spread should move, and there the test is less kind. Pierre Collin-Dufresne, Robert Goldstein and Spencer Martin found that the variables that should in theory drive spread changes "have rather limited explanatory power", and that most of what is left moves together across bonds, as if one market-wide force sets it.[^cgm] So the direction is right, but the spread carries more than the risk of default.
 
 ## The Two Markets Only Moved Together From the Late 1990s
 
@@ -96,7 +96,7 @@ rolling = changes["spread"].rolling(60).corr(changes["shares"])
 
 # months in which the S&P 500 fell more than 5%, and how often the spread rose in them
 for start, end in [("1973", "1996"), ("1997", "2025")]:
-    falls = changes.loc[start:end].query("shares < -0.05")
+    falls = changes.loc[f"{start}-01":f"{end}-12"].query("shares < -0.05")
     print(start, end, len(falls), (falls["spread"] > 0).sum())
 
 # Germany: the Bundesbank's corporate bond spread against the DAX, both as monthly averages
@@ -115,7 +115,7 @@ german_rolling = german_changes["spread"].rolling(60).corr(german_changes["share
 {% endcapture %}
 {% include ft-chart.html id="cst-roll" src="/assets/data/article-charts.json" label="Five-year correlation of monthly credit spread changes with share returns, United States 1977 to 2025 and Germany 1993 to 2025" code=code_roll mcp="Using month-end S&P 500 prices and the monthly GZ credit spread of Gilchrist and Zakrajšek from January 1973 to December 2025, what was the correlation of monthly spread changes with monthly S&P 500 returns over each rolling five-year window?" %}
 
-**From 1997 to 2025 the spread rose in 30 of the 38 months in which the S&P 500 fell more than 5%; from 1973 to 1996 it rose in 10 of 22.** Before the late 1990s a sharp fall in shares told you nothing about the spread, which went up about as often as it went down. From 2003 the correlation stayed at about -0.65, through the financial crisis and the pandemic.
+**From 1997 to 2025 the spread rose in 31 of the 39 months in which the S&P 500 fell more than 5%; from 1973 to 1996 it rose in 10 of 22.** Before the late 1990s a sharp fall in shares told you nothing about the spread, which went up about as often as it went down. From 2003 the correlation stayed at about -0.65, through the financial crisis and the pandemic.
 
 Germany went the same way a few years later. Its spread over Bunds, from the Bundesbank, turned with the DAX in the early 2000s and was as closely tied to it by 2025 as the US spread was to the S&P 500. Two different sets of bonds and two stock markets with the same turn make it unlikely that the change comes from how one series was put together.
 
@@ -151,19 +151,19 @@ changes = changes.loc["1986-02":].dropna()
 
 # the average change in each yield in months the S&P 500 fell more than 5%
 for start, end in [("1986", "1998"), ("1999", "2025")]:
-    falls = changes.loc[start:end].query("`S&P 500` < -0.05")
+    falls = changes.loc[f"{start}-01":f"{end}-12"].query("`S&P 500` < -0.05")
     print(start, end, len(falls), falls[["Baa yield", "Treasury yield", "Spread"]].mean().round(4).to_dict())
 ```
 {% endcapture %}
 {% include ft-chart.html id="cst-split" src="/assets/data/article-charts.json" label="Change in US corporate and Treasury yields in months the S&P 500 fell more than 5%, 1986 to 1998 and 1999 to 2025" code=code_split mcp="Using Moody's daily Baa corporate bond yield and its spread over the 10-year Treasury from January 1986 to December 2025, with month-end values, what was the average monthly change in the Baa yield, the Treasury yield and the spread in the months in which the S&P 500 fell more than 5%, for 1986 to 1998 and for 1999 to 2025?" %}
 
-**In both periods corporate bond yields rose by about 0.1 percentage points in a bad month for shares, and the Treasury yield decided what happened to the spread.** Up to 1998 it rose by about as much, so the spread stayed where it was. From 1999 it fell by about the same amount, as investors moved into government bonds, and the spread widened by about a quarter of a point.
+**In both periods corporate bond yields rose by about 0.1 percentage points in a bad month for shares, and the Treasury yield decided what happened to the spread.** Up to 1998 it rose by almost as much, so the spread hardly moved. From 1999 it fell by about the same amount, as investors moved into government bonds, and the spread widened by about a quarter of a point.
 
 That ties this result to [the turn in the correlation between stocks and bonds](/articles/stock-bond-correlation) around 2000, when Treasuries began to rise in price when shares fell. Corporate bonds still spread risk in those months, since a rise of a tenth of a point in a bond's yield is a small loss next to a fall of more than 5% in shares. But since 1999 the part of its yield that is extra pay for lending to a company has moved with the stock market, and the hedge came from the Treasury part. My reading is that the earlier years were dominated by inflation and interest rate news, which moved all yields together. The data shows the timing, not the cause.
 
-## Shares Moved First
+## The Spread Followed Shares
 
-If both markets price the same risk at the same time, the spread change in a month should go with the share return in that month and not with the month before or after. Simon Kwan showed in 1996 that for single companies the stock return came first and the change in the bond yield followed.[^kwan] The same holds for the market as a whole:
+If both markets price the same risk at the same time, the spread change in a month should go with the share return in that month and not with the month before or after. Simon Kwan showed in 1996 that for single companies past stock returns helped explain changes in their bond yields, while past bond yields told nothing about their stocks.[^kwan] The market as a whole shows the same:
 
 {% capture code_lead %}
 ```python
@@ -195,9 +195,9 @@ lags = {
 {% endcapture %}
 {% include ft-chart.html id="cst-lead" src="/assets/data/article-charts.json" label="Correlation of credit spread changes with share returns before and after, United States and Germany" code=code_lead mcp="Using the monthly GZ credit spread of Gilchrist and Zakrajšek and month-end S&P 500 prices from January 1973 to December 2025, what is the correlation of the monthly change in the spread with the S&P 500 return of the same month, of the month before and of the month after?" %}
 
-**A fall in shares was followed by a wider spread the next month, but a wider spread told little about the next month's shares.** The pattern is the same in the monthly US data, in Moody's weekly yields and in Germany. In the second tab the spread kept catching up for about two weeks after a move in the S&P 500.
+**Most of the move came in the same month. What came later followed shares: after a fall in stocks the spread kept widening the next month, but a wider spread told little about the next month's shares.** The pattern is the same in the monthly US data, in Moody's weekly yields and in Germany. In the second tab the spread kept catching up for about two weeks after a move in the S&P 500.
 
-That lag has shrunk. From 2010 to 2025 the monthly US data shows almost no delay, and spreads and shares moved within the same month. For a professional it means that a widening spread mostly repeated what the stock market had already said, and told little about where shares would go next. That is in line with [what the credit spread said about recessions](/articles/credit-spreads-recession-signal): more often confirmation than warning.
+That lag has shrunk. From 2010 to 2025 the monthly US data shows almost no delay. For a professional it means that a widening spread mostly repeated what the stock market had already said, and told little about where shares would go next. That is in line with [what the credit spread said about recessions](/articles/credit-spreads-recession-signal): more often confirmation than warning.
 
 ## Where the Link Misleads
 
@@ -224,7 +224,7 @@ window = spread.loc["2006-01":"2008-12"].to_frame("GZ credit spread").join(month
 {% endcapture %}
 {% include ft-chart.html id="cst-2007" src="/assets/data/article-charts.json" label="GZ credit spread and the S&P 500, 2006 to 2008" code=code_2007 mcp="What were the monthly GZ credit spread of Gilchrist and Zakrajšek and the month-end S&P 500 price from January 2006 to December 2008?" %}
 
-**In 2007 the bond market took fright three months before the stock market peaked.** The spread was pricing losses at banks and on mortgages that shares did not yet reflect. Lenders lose most when a company fails, so they can be the first to see trouble that hits debt before it hits profits. One such episode in 53 years does not make a signal.
+**In 2007 the bond market took fright three months before the stock market peaked.** The spread covers companies outside finance, so these were not the banks' own losses. My reading is that lenders asked more of every borrower once credit markets tightened, before that trouble showed in profits and share prices. One such episode in 53 years does not make a signal.
 
 The second trap is the measure. Moody's and Bundesbank yields are built from quoted prices of many bonds, some of which trade rarely, so part of the lag of the spread behind shares may simply be bond prices that are updated late. The lag shrinking after 2010 fits that, but the data can't separate the two.
 
@@ -232,13 +232,13 @@ The third is a few crisis years. The link between spreads and the volatility of 
 
 ## What This Means for Corporate Bonds Next to Shares
 
-From the late 1990s to 2025 the credit spread of US companies behaved like a stock market measure. It widened in four of five sharp falls in shares, it followed shares within a month, and Germany shows the same after the early 2000s. **The credit part of a corporate bond carries stock market risk, and the Treasury part was what protected a portfolio of shares.**
+From the late 1990s to 2025 the credit spread of US companies behaved like a stock market measure. It widened in four of five sharp falls in shares, it moved with shares in the same month and partly in the month after, and Germany shows the same after the early 2000s. **The credit part of a corporate bond carries stock market risk, and the Treasury part was what protected a portfolio of shares.**
 
 For a professional that means two things. A corporate bond portfolio adds less diversification to shares than its bond label suggests, because its spread widens when shares fall. That is Merton's point: a lender has in effect sold the shareholders an option on the company. And a widening spread is mostly a reading of the same news that moved shares, with 2007 as the exception worth watching for: a spread that widens while shares rise. The series to watch next to each other are the credit spread, share prices and the correlation between stocks and Treasuries, since the hedge depends on the last one.
 
 [^merton]: [Robert C. Merton, On the Pricing of Corporate Debt: The Risk Structure of Interest Rates, Journal of Finance 29(2), 1974](https://doi.org/10.1111/j.1540-6261.1974.tb03058.x){:target="_blank"}
 [^cgm]: [Pierre Collin-Dufresne, Robert S. Goldstein and J. Spencer Martin, The Determinants of Credit Spread Changes, Journal of Finance 56(6), 2001](https://doi.org/10.1111/0022-1082.00402){:target="_blank"}
-[^kwan]: [Simon H. Kwan, Firm-Specific Information and the Correlation between Individual Stocks and Bonds, Journal of Financial Economics 40(1), 1996](https://doi.org/10.1016/0304-405X(95)00836-4){:target="_blank"}
+[^kwan]: [Simon H. Kwan, Firm-Specific Information and the Correlation between Individual Stocks and Bonds, Journal of Financial Economics 40(1), 1996](https://ideas.repec.org/a/eee/jfinec/v40y1996i1p63-80.html){:target="_blank"}
 
 ### Data and method
 
