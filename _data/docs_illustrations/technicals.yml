@@ -700,7 +700,7 @@ relative-strength-index-rsi:
     times as large. The index turns that ratio into a number between 0 and 100. Above 70 a stock is often
     called overbought and below 30 oversold:
   draw: true
-  alt: Eight daily changes, with average rises twice as large as the falls.
+  alt: Eight daily changes, in which the rises add up to 1.75 times the falls.
   numbers: 100 - \frac{100}{1 + [a:1.75]} = 63.6
   chart: >-
     The RSI of Bitcoin peaked at 89.3 in January 2021 and fell to 19.0 in August 2023, its lowest point
@@ -1543,7 +1543,7 @@ hilbert-transform-phasor-components-ht-phasor:
   formula: 3
 hilbert-transform-sine-wave-ht-sine:
   lead: >-
-    Take the place of a price in its cycle, in degrees. The dark line is the sine of it and the rose one
+    Take the place of a price in its cycle, in degrees. The grey line is the sine of it and the rose one
     the sine 45 degrees further on. While the price swings, the two cross just before each turn. In a
     trend they run side by side without crossing. The place today follows from the angle:
   draw: true
@@ -2276,7 +2276,7 @@ kdj-indicator:
   formula: 3
 premier-stochastic-oscillator-pso:
   lead: >-
-    Take a stochastic oscillator that is scaled and smoothed twice, the blue line. The dark line is the
+    Take a stochastic oscillator that is scaled and smoothed twice, the blue line. The grey line is the
     result, which can never pass 1 or -1. Around zero it follows the input, and at the ends it flattens.
     A drop from above 0.9 is used as a signal to sell:
   draw: true
@@ -2563,7 +2563,7 @@ double-exponential-moving-average:
   lead: >-
     Take a price that starts to rise by 0.5 a day. The blue average lags behind it, and the average of
     that average lags twice as far. The distance between them is an estimate of the lag, so adding it
-    brings the dark line back to the price:
+    brings the grey line back to the price:
   draw: true
   alt: A price that starts to rise, with two averages that lag and one that catches up.
   chart: >-
@@ -2577,7 +2577,7 @@ double-exponential-moving-average:
 triple-exponential-moving-average:
   lead: >-
     Take a price that falls and then turns. Each extra round of smoothing makes the line turn later. By
-    combining the three, the lag drops out while most of the smoothness stays, so the dark line turns
+    combining the three, the lag drops out while most of the smoothness stays, so the grey line turns
     within a few days of the price:
   draw: true
   alt: A price that turns, with three averages that turn ever later and one that turns with it.
@@ -3217,7 +3217,7 @@ fractal-adaptive-moving-average:
   chart: >-
     The Fractal Adaptive Moving Average of the S&P 500 bottomed at 3,667 in October 2022 and peaked at
     6,826 in November 2025:
-  numbers: "[v:0.4] \\cdot [o:107.7] + (1 - [v:0.4]) \\cdot [a:107.7] = 107.7"
+  numbers: "[v:0.17] \\cdot [o:108.9] + (1 - [v:0.17]) \\cdot [a:107.7] = 107.9"
   color:
     "\\alpha": v
     Median Price: o
