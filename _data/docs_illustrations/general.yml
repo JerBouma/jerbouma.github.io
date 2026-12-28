@@ -1,6 +1,7 @@
 # See ratios.yml for how an entry works.
 
 earnings-surprise:
+  title: "Reported earnings of 2.50 a share beat the estimate of 2.00 by 25%"
   lead: >-
     Take a company for which analysts expect earnings of 2.00 a share and that reports 2.50. The surprise
     is the difference, as a share of the estimate:
@@ -13,6 +14,7 @@ earnings-surprise:
     estimate: o
   formula: 0
 analyst-consensus:
+  title: "Recommendations of 20 analysts: 2.3 on average, between buy and hold"
   lead: >-
     Take a share that 20 analysts follow. A strong buy counts as 1 and a strong sell as 5, so a lower
     average is a better opinion. Here it lies between buy and hold:
@@ -29,6 +31,7 @@ analyst-consensus:
     Analysts: m
   formula: 2
 balance-sheet-statements:
+  title: "Inventory of 50 is 25% of all assets"
   lead: >-
     Take a company with 200 of assets, of which 50 is inventory. Debts of 120 and equity of 80 pay for
     them, so both sides are equally long. As a share of the total assets the inventory is:
@@ -40,6 +43,7 @@ balance-sheet-statements:
   numbers: "\\frac{[o:50]}{[a:200]} = 25\\%"
   formula: 0
 income-statements:
+  title: "Of 100 in revenue, 15 is left as net income: 15%"
   lead: >-
     Take a company that sells for 100. The goods cost it 45, running the business 25, and interest and
     tax 15, which leaves a net income of 15. As a share of revenue that is:
@@ -51,6 +55,7 @@ income-statements:
   numbers: "\\frac{[o:15]}{[a:100]} = 15\\%"
   formula: 0
 cash-flow-statements:
+  title: "Operations turn 100 of revenue into 30 of cash: 30%"
   cut:
     - "The cash flow statement covers a period, so its lines are flows and trailing results add them up."
   lead: >-
@@ -66,6 +71,7 @@ cash-flow-statements:
   numbers: "\\frac{[o:30]}{[a:100]} = 30\\%"
   formula: 0
 commitment-of-traders:
+  title: "Speculators are 40 contracts net long, 20% of all open contracts"
   cut:
     - "The CFTC classifies as commercial the traders who use futures to hedge their business, so a large commercial net short in a commodity reflects the hedging of physical supply rather than a bearish view."
   lead: >-
@@ -81,6 +87,7 @@ commitment-of-traders:
     Open Interest: a
   numbers: "\\frac{[o:40]}{[a:200]} = 20\\%"
 short-interest:
+  title: "Buying back all shares sold short takes 4 days of trading"
   lead: >-
     Take a share of which 12 million are sold short, while 3 million change hands on an average day. Buying
     them all back would take four days of normal trading:
