@@ -1160,7 +1160,7 @@ module DocsMetricPages
     # a long page keeps what fits before the chart, the interpretation always; the finer points move
     # to its Notes
     groups = prose.slice_when { |before, _| !before.end_with?(":") }.to_a
-    first = groups.find { |g| g.any? { |b| b.equal?(reading.first) } } || groups.first
+    first = groups.find { |g| g.any? { |b| reading.include?(b) } } || groups.first
     length = first.to_a.sum { |b| b.split.size }
     full = concept
     kept, finer = groups.partition do |g|
@@ -1185,7 +1185,8 @@ module DocsMetricPages
     out << "<!--terms-->\n\n#{where.join("\n\n")}\n\n<!--/terms-->\n\n" if where.any?
     out << folded_steps(folded, steps, others)
     if prose.any?
-      read = prose.index(reading.first)
+      # the first paragraph of the reading that stands on the page, as one on the letters is folded
+      read = prose.index { |b| reading.include?(b) }
       prose[read] = "#{prose[read]}\n{: #interpretation}" if read
       out << "<!--terms-->\n\n#{prose.join("\n\n")}\n\n<!--/terms-->\n\n"
     end
