@@ -2,10 +2,10 @@
 title: How to Connect ChatGPT to Live Financial Data for Stock Analysis
 seo_title: "Connect ChatGPT to Live Financial Data"
 date: 2026-12-16 15:00:00 +0100
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-28
 permalink: /articles/connect-chatgpt-to-financial-data
-excerpt: "A language model has no financial statements to calculate a cost of capital or a cash conversion cycle from. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to ChatGPT as a plugin in five steps, with nothing to install."
-description: "Connect ChatGPT to live financial data with the free Finance Toolkit MCP server: five steps, then valuation, solvency, factor exposures and macro data."
+excerpt: "A language model has no financial statements to calculate a cost of capital or a cash conversion cycle from. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to ChatGPT from its plugin directory, with nothing to install."
+description: "Connect ChatGPT to live financial data with the free Finance Toolkit plugin: a minute to add, then valuation, solvency, factor exposures and macro data."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,7 +15,7 @@ tags: [MCP Server, Finance How-to]
 share: true
 standfirst: "ChatGPT can reason about a cost of capital, but it has no filings or price history to calculate one from. Connected to a server that has both, it can give you the actual number."
 key_points:
-  - "Five steps add the server to ChatGPT as a plugin, with nothing to install, and a free ChatGPT account is enough."
+  - "The server is in ChatGPT's plugin directory, so there is nothing to install, and a free ChatGPT account is enough."
   - "Ten worked questions show what the server returns, such as a price-to-earnings ratio of 43.7 for Walmart in 2025 against 13.0 for Target."
   - "FMP's free plan allows 250 requests a day and five years of US data, so a broad screen can use it up quickly."
 image: /assets/images/projects/FinanceToolkitMCP.jpg
@@ -32,7 +32,7 @@ A language model has no price feed and no database of filings. When you ask it f
 This can be solved by giving ChatGPT a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, and ChatGPT supports it. I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it. It is a free, hosted server that connects ChatGPT to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
 
 <div class="ca-strip">
-  <div><strong>5 steps</strong><span>to add the server to ChatGPT as a plugin</span></div>
+  <div><strong>1 minute</strong><span>to add it from ChatGPT's plugin directory</span></div>
   <div><strong>1400+</strong><span>financial methods behind 33 tools, plus 3 for search</span></div>
   <div><strong>10</strong><span>real questions answered below, with charts</span></div>
   <div><strong>Free</strong><span>hosted server, open-source code</span></div>
@@ -41,39 +41,30 @@ This can be solved by giving ChatGPT a tool that fetches the data and does the c
 <div class="article-cta">
   <p class="article-cta__title">Free, hosted and open source</p>
   <p>One URL gives ChatGPT, Claude, Gemini, Grok and other AI assistants access to 1400+ financial methods, financial statements and macro data for 60+ countries.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#remote-chatgpt" class="hp-btn hp-btn--ghost">Install guide</a></p>
+  <p class="article-cta__actions"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" target="_blank" rel="noopener" class="hp-btn hp-btn--primary">Add to ChatGPT <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Learn More</a></p>
 </div>
 
 ## What You Need
 
 <div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough. You add the server on chatgpt.com, and it then shows up in the phone app as well.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough. You add the plugin on chatgpt.com, and it then shows up in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers only part of this article, as several company questions below go back further than that. Macro data needs no key.</p></div>
 </div>
-
-You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
 You enter the FMP key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command.
 
 ## Connecting ChatGPT
 
-ChatGPT adds a custom MCP server as a plugin. In the web app:
+The Finance Toolkit is in ChatGPT's plugin directory:
 
-1. Open [Plugins](https://chatgpt.com/plugins){:target="_blank"}, click the **+** button and select **Add custom MCP server**.
-2. Enter a name, e.g. *Finance Toolkit*, and under **Connection** paste the server URL:
-
-    ```
-    https://financetoolkit.jeroenbouma.com/mcp
-    ```
-
-3. Choose **OAuth** as the authentication. ChatGPT then warns about custom servers; tick **I understand and want to continue**.
-4. Select **Create as a plugin** and install it.
-5. Start a new chat, type `@` and select *Finance Toolkit*. On the first tool call a browser window asks for your FMP key; enter it once and you are done.
+1. Open the [Finance Toolkit plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e){:target="_blank"} and add it.
+2. A browser window asks for your FMP key, which you enter once.
+3. Start a new chat, type `@` and select *Finance Toolkit*.
 {: .ca-steps}
 
 You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release.
 
-In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button doesn't offer one there, ask your admin. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-chatgpt) page keeps these steps current when ChatGPT's menus change.
+In a Business, Enterprise or Edu workspace the admin decides which plugins you can use, so ask your admin if you can't add it. You can also [add the server by hand](/projects/financetoolkit/mcp#remote-chatgpt) with its URL, as a custom MCP server.
 
 ## Connecting Codex
 
@@ -251,7 +242,7 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These ten examples use a fraction of what the server can do. Add it to ChatGPT and ask about any company, index, sector or economy, and the server calculates the answer for you.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-chatgpt" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
+  <p class="article-cta__actions"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" target="_blank" rel="noopener" class="hp-btn hp-btn--primary">Add to ChatGPT <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
 ## Tips for Better Answers

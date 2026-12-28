@@ -2,7 +2,7 @@
 title: How to Find and Analyze Stocks and ETFs with ChatGPT
 seo_title: "Find and Analyze Stocks and ETFs with ChatGPT"
 date: 2027-01-05 15:00:00 +0100
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-28
 permalink: /articles/find-stocks-and-etfs-with-chatgpt
 excerpt: "ChatGPT names a handful of bitcoin ETFs from memory, while 73 funds with bitcoin in their name trade on the US exchanges. Connect the free Finance Database MCP server to find every stock, ETF or index that fits a question, then the Finance Toolkit MCP server to analyze them, in one conversation."
 description: "Use ChatGPT as a stock and ETF screener: find 300,000+ instruments with the free Finance Database MCP server, then analyze them with the Finance Toolkit."
@@ -60,7 +60,7 @@ If you would rather run them yourself, both servers also install locally with on
 
 ## Connecting ChatGPT
 
-ChatGPT adds a custom MCP server as a plugin. You add two of them in the web app, one for each server:
+You add two plugins in the web app. The Finance Database is a custom MCP server that you add with its URL, and the Finance Toolkit is in ChatGPT's plugin directory:
 
 1. Open [Plugins](https://chatgpt.com/plugins){:target="_blank"}, click the **+** button and select **Add custom MCP server**.
 2. Enter a name, e.g. *Finance Database*, and under **Connection** paste the server URL:
@@ -71,13 +71,8 @@ ChatGPT adds a custom MCP server as a plugin. You add two of them in the web app
 
 3. Choose **No authentication**. ChatGPT then warns about custom servers, so tick **I understand and want to continue**.
 4. Select **Create as a plugin** and install it.
-5. Repeat steps 1 to 4 with the name *Finance Toolkit*, the URL below and **OAuth** as the authentication.
-
-    ```
-    https://financetoolkit.jeroenbouma.com/mcp
-    ```
-
-6. Start a new chat, type `@` and select *Finance Database*, then `@` again for *Finance Toolkit*. On the first Finance Toolkit call a browser window asks for your [FMP API key](/fmp){:target="_blank"}, which you only have to enter once.
+5. Open the [Finance Toolkit plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e){:target="_blank"} and add it.
+6. Start a new chat, type `@` and select *Finance Database*, then `@` again for *Finance Toolkit*. For the Finance Toolkit, a browser window asks for your [FMP API key](/fmp){:target="_blank"}, which you only have to enter once.
 {: .ca-steps}
 
 The Finance Database server follows the database itself, which is updated every week, so the lists stay current and you don't have to update anything yourself.

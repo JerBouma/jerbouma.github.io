@@ -43,7 +43,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
     <p>Ask your AI assistant for the same data, through the free Finance Toolkit MCP server.</p>
     <div class="sidebar-connect lk-connect">
         <div class="sidebar-connect__row">
-          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp" title="ChatGPT"><span class="sidebar-connect__icon"><img src="/assets/images/logos/openai.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">ChatGPT</span></a>
+          <a class="sidebar-connect__btn" href="https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" target="_blank" rel="noopener" title="ChatGPT"><span class="sidebar-connect__icon"><img src="/assets/images/logos/openai.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">ChatGPT</span></a>
           <a class="sidebar-connect__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" title="Claude"><span class="sidebar-connect__icon"><img src="/assets/images/logos/claude.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Claude</span></a>
           <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp" title="Gemini"><span class="sidebar-connect__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Gemini</span></a>
           <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp" title="Grok"><span class="sidebar-connect__icon"><img src="/assets/images/logos/grok.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Grok</span></a>

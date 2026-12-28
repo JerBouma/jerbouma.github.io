@@ -19,7 +19,7 @@ sidebar:
   connect:
     title: Add it to your assistant
     items:
-      - { name: ChatGPT, logo: openai, url: "#installation" }
+      - { name: ChatGPT, logo: openai, url: "https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" }
       - { name: Claude, logo: claude, url: "https://claude.ai/directory/financetoolkit" }
       - { name: Gemini, logo: gemini, url: "#installation" }
       - { name: Grok, logo: grok, url: "#installation" }
@@ -126,14 +126,10 @@ Each assistant below connects to the same server URL:
 
 <div class="mcp-main" id="remote-server">
   <div class="mcp-main__card mcp-main__card--chatgpt">
-    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/openai.svg" alt="" width="26" height="26"></span><div><strong>ChatGPT</strong><span>As a custom plugin</span></div></div>
-    <ol class="mcp-main__steps">
-      <li>Open Plugins, click <b>+</b> and choose <b>Add custom MCP server</b></li>
-      <li>Paste the server URL</li>
-      <li>Choose <b>OAuth</b> and create it as a plugin</li>
-    </ol>
-    <a class="mcp-main__btn" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Open ChatGPT plugins <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-    <a class="mcp-main__alt" href="#remote-chatgpt">Full steps</a>
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/openai.svg" alt="" width="26" height="26"></span><div><strong>ChatGPT</strong><span>From the plugin directory</span></div></div>
+    <p>The Finance Toolkit is in ChatGPT's plugin directory. Open it, add the plugin and enter your FMP API key.</p>
+    <a class="mcp-main__btn" href="https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" target="_blank" rel="noopener">Add to ChatGPT <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-chatgpt">Or add it by hand as a custom plugin</a>
   </div>
   <div class="mcp-main__card mcp-main__card--claude">
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/claude.svg" alt="" width="26" height="26"></span><div><strong>Claude</strong><span>Claude.ai and Claude Desktop</span></div></div>
@@ -281,7 +277,9 @@ To add it by hand instead, follow the steps below and replace `FINANCIAL_MODELIN
 <details class="ft-details" id="remote-chatgpt" markdown="1">
   <summary><i class="fas fa-comment-dots"></i> <h3>ChatGPT</h3></summary>
 
-  ChatGPT adds custom MCP servers as plugins. Whether you can add one depends on your plan, and in a Business or Enterprise workspace an admin may need to allow it.
+  The [plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e){:target="_blank"} is the quickest way in: add the plugin and enter your [FMP API key](/fmp){:target="_blank"} once.
+
+  You can also add the server by hand. Whether that is possible depends on your plan, and in a Business or Enterprise workspace an admin may need to allow it:
 
   1. Open [Plugins](https://chatgpt.com/plugins){:target="_blank"}, click the **+** button and select **Add custom MCP server**.
   2. Enter a name, e.g. *Finance Toolkit*, and under **Connection** paste the URL:

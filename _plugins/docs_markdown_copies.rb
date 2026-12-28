@@ -49,6 +49,7 @@ module DocsMarkdownCopies
 
     - Remote server URL: https://financetoolkit.jeroenbouma.com/mcp (add it to any MCP client as a remote HTTP server; opening it in a browser shows every way to install it)
     - Claude: install the Finance Toolkit from the Claude directory, https://claude.ai/directory/financetoolkit
+    - ChatGPT: add the Finance Toolkit from the ChatGPT plugin directory, https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e
     - Setup guide for Claude, ChatGPT, VS Code, Cursor and other clients: #{SITE_URL}/projects/financetoolkit/mcp
     - Run it locally: `uvx --from "financetoolkit[mcp]" financetoolkit-mcp-setup`
     - Python library: `pip install financetoolkit -U` (#{SITE_URL}/projects/financetoolkit)

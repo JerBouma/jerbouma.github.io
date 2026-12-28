@@ -1,21 +1,11 @@
 {%- comment -%}
   Setup steps for the hosted Finance Toolkit MCP server, shown in place on the docs pages: a
-  link with data-howto="chatgpt|gemini|grok" inside the same .ft-howto-scope opens the matching
-  panel instead of leaving for the MCP page (its href stays as the fallback). Claude needs no
-  steps: it links straight to its connector. The steps follow the full guides on
+  link with data-howto="gemini|grok" inside the same .ft-howto-scope opens the matching
+  panel instead of leaving for the MCP page (its href stays as the fallback). ChatGPT and Claude
+  need no steps: they link straight to the plugin and the connector. The steps follow the full guides on
   /projects/financetoolkit/mcp; change them there and here together.
 {%- endcomment -%}
 {%- capture url_copy -%}<button type="button" class="ft-howto__url" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the server URL"><code>https://financetoolkit.jeroenbouma.com/mcp</code><span><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>{%- endcapture -%}
-<div class="ft-howto" data-howto-panel="chatgpt" hidden>
-  <p class="ft-howto__title"><img src="/assets/images/logos/openai.svg" alt="" width="18" height="18"> ChatGPT</p>
-  <ol>
-    <li>Open Plugins, click <b>+</b> and choose <b>Add custom MCP server</b>.</li>
-    <li>Name it <i>Finance Toolkit</i> and paste the server URL under <b>Connection</b>: {{ url_copy }}</li>
-    <li>Choose <b>OAuth</b>, confirm, then select <b>Create as a plugin</b> and install it.</li>
-    <li>In a chat, type <b>@</b> and pick <i>Finance Toolkit</i>. The first time, a browser window asks for your <a href="/fmp" target="_blank" rel="noopener">FMP API key</a>.</li>
-  </ol>
-  <a class="ft-howto__open" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Open ChatGPT plugins <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-</div>
 <div class="ft-howto" data-howto-panel="gemini" hidden>
   <p class="ft-howto__title"><img src="/assets/images/logos/gemini.svg" alt="" width="18" height="18"> Gemini</p>
   <ol>
