@@ -4,7 +4,7 @@ seo_title: "Greenblatt's Magic Formula Tested on US Data Since 1963"
 date: 2036-03-18 15:00:00 +0100
 last_modified_at: 2036-03-18
 permalink: /articles/magic-formula-test
-excerpt: "US shares that were both cheap and profitable beat the market by 6.5% a year from 1963 to 2004, and trailed it by 1.4% a year from 2005 to 2025. Among S&P 500 companies, Joel Greenblatt's Magic Formula picked shares that earned the same 13.2% a year as the average member."
+excerpt: "US shares that were both cheap and profitable beat the market by a wide margin until 2004, and trailed it slightly in the two decades after Joel Greenblatt's book. Among S&P 500 companies, his Magic Formula picked shares that did no better than the average member."
 description: "Greenblatt's Magic Formula tested: cheap and profitable US shares since 1963 and the formula in the S&P 500 since 1991, before and after the book."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Joel Greenblatt ranked companies on two numbers, how cheap they are and how good the business is, and bought the best. His book showed it beating the market by a wide margin. Did it keep doing that once anyone could read how it works?"
 key_points:
-  - "From 1963 to 2004, before Greenblatt's book came out, US shares in the two cheapest and the two most profitable fifths earned 17.3% a year, against 10.8% for the market."
-  - "From 2005 to 2025 the same group earned 9.4% a year against 10.8% for the market, a gap that could be chance. Over the whole of 1963 to 2025 it still came out ahead, with 14.6% a year against 10.8%."
-  - "Among S&P 500 companies from 1991 to 2025, the best fifth on the Magic Formula earned 13.2% a year, the same as the average member. The 30 best companies trailed the average in 20 of the 35 years."
+  - "Over six decades of US data, shares that were both cheap and profitable beat the market by a wide margin, as finance theory would lead you to expect."
+  - "Almost all of that lead came before Greenblatt's book. In the two decades after it, the same shares trailed the market slightly, by an amount that could simply be chance."
+  - "Among S&P 500 companies the Magic Formula made no difference: its best picks earned what the average member earned, and they lost to it in more years than they won."
 cover:
   image: /assets/images/articles/magic-formula-test/cover.jpg
   alt: "Black-and-white photograph from 1940 of a man in a waistcoat at a long card sorting machine, with punched cards falling into a row of numbered bins."
@@ -30,13 +30,13 @@ cover:
 
 In his 2005 book The Little Book That Beats the Market, Joel Greenblatt reported that his Magic Formula earned 30.8% a year over 17 years, against 12.4% for the S&P 500.[^mw] The formula ranks companies on two numbers and buys the 30 with the best combined rank, each for a year.[^aaii]
 
-Did it keep working after the book came out? Over the long run, shares that were both cheap and profitable did beat the market, as finance theory would lead you to expect: in Kenneth French's data from 1963 to 2025 they earned 14.6% a year against 10.8%. Up to 2004 the lead was large and steady, but in the 21 years after the book the group trailed the market by 1.4% a year. Among the companies in the S&P 500, the formula itself made no difference, during the book's test years or after them. I use French's US portfolios sorted on book-to-market and profitability from 1963 to 2025, and the members of the S&P 500 from 1991 to 2025. This tests a ranking of US shares over set periods, and it doesn't test whether buying cheap, good businesses pays over a lifetime of investing.
+Did it keep working after the book came out? Over the long run, shares that were both cheap and profitable did beat the market, as finance theory would lead you to expect. But almost all of that lead came before the book, and in the two decades after it the same shares trailed the market slightly. Among the companies in the S&P 500 the formula itself made no difference at all. I test this on Kenneth French's US portfolios from 1963 and on the members of the S&P 500 from 1991, both to 2025. That tests a ranking of US shares over set periods. Whether buying cheap, good businesses pays over a lifetime of investing is a different question.
 
 ## Cheap and Profitable Shares Beat the Market Over Six Decades
 
-The formula has two parts. The earnings yield is operating profit divided by enterprise value, the price of the shares plus the debt minus the cash, which says how much profit you buy per dollar. The return on capital is operating profit divided by the working capital and fixed assets the business needs, which says how good the business is. Greenblatt ranks every company on each, adds the two ranks and buys the lowest totals, so that the formula picks good businesses at low prices. He leaves out banks, insurers and utilities, whose accounts don't fit these measures.[^aaii]
+The formula has two parts. The first, the earnings yield, is operating profit divided by what it costs to buy the whole company, shares and debt together, which says how cheap it is. The second, the return on capital, is operating profit divided by the money tied up in the business, which says how good the business is. Greenblatt ranks every company on each, adds the two ranks and buys the best totals. He leaves out banks, insurers and utilities, whose accounts don't fit these measures.[^aaii]
 
-French's library has no Magic Formula, but it does sort all US shares on both ideas at once: on book value against price, for cheapness, and on operating profit against book equity, for quality. The shares in the two cheapest fifths that are also in the two most profitable fifths, about 200 companies in a typical year, are the nearest long-run match, and over six decades they came out well ahead of the market:
+French's library has no Magic Formula, but it does sort all US shares into five equal groups on cheapness and, separately, into five on profitability. The shares that are in the two cheapest groups and also in the two most profitable ones, about 200 companies in a typical year, are the nearest long-run match. Over six decades they came out well ahead of the market:
 
 {% capture code_french %}
 ```python
@@ -62,13 +62,11 @@ ten_year_gap = pd.Series({year: per_year(returns.loc[f"{year - 9}-01":f"{year}-1
 {% endcapture %}
 {% include ft-chart.html id="mgf-french" src="/assets/data/article-charts.json" label="Value of one dollar in cheap and profitable US shares and in the US market from 1963 to 2025, and the gap per year over ten-year windows" code=code_french mcp="Using Kenneth French's 25 US portfolios formed on book-to-market and operating profitability, value-weighted, what was the compound return per year of the average of the BM4 OP4, BM4 OP5, BM5 OP4 and HiBM HiOP portfolios and of the US market from July 1963 to December 2025?" %}
 
-**A dollar in the cheap and profitable group at the end of June 1963 grew to about $5,000 by the end of 2025, against about $600 in the market.** That fits what Eugene Fama and French found when they added profitability to their model: both cheapness and profitability went with higher average returns.[^ff5] The lead of 3.8% a year over 62 years is large enough that it is unlikely to be chance.
-
-The ten-year gap shows when the group earned it. It was above zero in every ten-year stretch that ended between 1976 and 2014, and below zero in every stretch from 2015.
+**A dollar in the cheap and profitable group in 1963 grew to about $5,000 by the end of 2025, against about $600 in the market.** That fits what Eugene Fama and French found when they added profitability to their model: both cheapness and profitability went with higher returns.[^ff5] A lead that large over six decades is too large to be chance. It came almost entirely before 2015, though: every ten-year stretch since then ended with the group behind the market.
 
 ## The Lead Stopped After the Book
 
-Greenblatt's test runs from 1988 to 2004, and the book came out at the end of 2005. Splitting French's data at those years gives three periods: before the test, the test itself, and the years after the book. The group led in the first two and not in the third:
+Greenblatt's own test ran from 1988 to 2004, and the book came out at the end of 2005. Splitting French's data at those years gives three periods, before his test, during it and after the book. The group led in the first two and not in the third:
 
 {% capture code_periods %}
 ```python
@@ -97,13 +95,13 @@ gaps = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mgf-periods" src="/assets/data/article-charts.json" label="Return per year of cheap and profitable US shares minus the market from 1963 to 1987, 1988 to 2004 and 2005 to 2025" code=code_periods mcp="Using Kenneth French's 25 US portfolios formed on book-to-market and operating profitability, what was the compound return per year of the average of the BM4 OP4, BM4 OP5, BM5 OP4 and HiBM HiOP portfolios, value-weighted and equally weighted, and of the US market from July 1963 to December 1987, from January 1988 to December 2004 and from January 2005 to December 2025?" %}
 
-**Before the book the group earned 6.5% a year more than the market, and in the 21 years after it 1.4% a year less.** The lead was almost as large in the 25 years before Greenblatt's test as during it, so the book's years weren't a lucky window. With every company weighted the same, so that small companies count as much as large ones, the pattern is the same: a lead of 5% to 8% a year up to 2004 and a small loss after it.
+**Before the book the group earned about 6.5% a year more than the market, and in the two decades after it about 1.4% a year less.** The lead was almost as large before Greenblatt's test years as during them, so his years weren't a lucky window. Counting small companies as much as large ones gives the same picture.
 
-The loss after 2005 could be chance, and it came late: the group still won from 2005 to 2012, a stretch that includes the financial crisis of 2008, and fell behind in the years after, when the largest technology companies led the market and were rarely cheap on their book value. That is my reading of the timing, as the data shows when the group fell behind, not why. Either way, two decades without a lead is a long time for an investor who bought the book expecting one.
+The loss after the book is small enough that it could simply be chance, and it came late. The group still led until about 2012 and fell behind after that, while the largest technology companies, which were rarely cheap, led the market. That is my reading of the timing: the data shows when the group fell behind, not why. Either way, two decades without a lead is a long time for an investor who bought the book expecting one.
 
 ## Among S&P 500 Companies the Formula Matched the Average
 
-French's portfolios are a stand-in. To test the formula itself, I ranked the members of the S&P 500 every 1 May on Greenblatt's two numbers from their last annual accounts, leaving out banks, insurers and utilities as he does, and real estate as well, and held the best fifth and the 30 best companies for a year, every company with the same weight. The test runs from May 1991 to December 2025, and the S&P 500 is a much narrower group than the 3,500 companies Greenblatt chose from:
+French's portfolios are a stand-in. To test the formula itself, I ranked the members of the S&P 500 every May on Greenblatt's two numbers, leaving out banks, insurers, utilities and real estate, and held the best fifth of them for a year. These are large companies only, a much narrower group than the 3,500 Greenblatt chose from:
 
 {% capture code_sp500 %}
 ```python
@@ -170,11 +168,9 @@ per_period = pd.DataFrame({period: groups.loc[a:b].apply(per_year) for period, (
 {% endcapture %}
 {% include ft-chart.html id="mgf-sp500" src="/assets/data/article-charts.json" label="Value of one dollar in the best fifth of the S&P 500 on the Magic Formula and in the average member from 1991 to 2025, and the return per year during and after the book's test period" code=code_sp500 mcp="What were the earnings yield and the return on capital of the Magic Formula, and the ranks among them, of Interpublic, Molina Healthcare, Elevance Health, Jabil and NVR for the fiscal years 2020 to 2024?" %}
 
-**A dollar in the best fifth on 1 May 1991 grew to about $74 by the end of 2025, the same as a dollar spread over the average member.** Per year that is 13.2% for both. The 30 best did no better, during the book's test years or after them, and none of the differences is large enough to be more than chance.
+**A dollar in the best fifth in 1991 grew to about $74 by the end of 2025, the same as a dollar spread over the average member.** Holding only the 30 best companies, as Greenblatt does, did no better, during his test years or after them.
 
-Marcel Schwartz and Matthias Hanauer found something else in a wider group: in their test on US shares without the smallest companies, the Magic Formula still did well after 2000 in portfolios of 40 shares, with some decay compared with earlier years.[^sh] Their companies reach far below the S&P 500, which may explain the difference.
-
-The earliest years need one caution. The price history doesn't reach back for every member: at the end of April 1991 there are prices for 171 of the 490 members, and the companies with a long history are mostly those that survived. That is why the average member earned 15.5% a year from 1991 to 2005 while the S&P 500 earned 10.6%, and the missing companies may have been cheap ones more often than not.
+Two cautions go with this. The price history of the early 1990s covers only about a third of the members, mostly companies that survived, so the first years flatter every group. And in a wider group of US shares, Marcel Schwartz and Matthias Hanauer found that the formula still did well after 2000, if less than before.[^sh] Their companies reach far below the S&P 500, which may explain the difference.
 
 ## Neither Measure Picked Winners Among Large Companies
 
@@ -243,13 +239,13 @@ halves = pd.DataFrame({name: [per_year(pd.Series(leg["best"]).loc[a:b]) - per_ye
 {% endcapture %}
 {% include ft-chart.html id="mgf-halves" src="/assets/data/article-charts.json" label="Return per year of the best minus the worst fifth of the S&P 500 on the Magic Formula, on the earnings yield alone and on the return on capital alone, 1991 to 2005 and 2005 to 2025" code=code_halves mcp="What were the earnings yield and the return on capital of the Magic Formula of Apple, Cisco, Comcast, Chevron and Best Buy for the fiscal years 2020 to 2025?" %}
 
-**The cheapest fifth on earnings yield beat the dearest by 2.0% a year up to 2005 and trailed it by 2.1% a year after.** That is a smaller version of the turn in French's data. The best fifth on return on capital beat the worst by less than 1% a year in both periods. All of these gaps could simply be chance.
+**The cheapest companies beat the dearest by about 2% a year up to 2005 and trailed them by about as much after.** That is a smaller version of the turn in French's data. Sorting on the quality of the business made almost no difference in either period, and all of these gaps could simply be chance.
 
-Together they explain the flat result: neither half picked better shares among these companies, so adding them up didn't either. My reading is that among large companies, which every analyst follows, a high return on capital like that of Apple or Cisco is no secret and is already in the price. The data shows that the ranking didn't help, not why.
+So neither half picked better shares among these companies, and adding them up didn't either. My reading is that among large companies, which every analyst follows, a high return on capital like that of Apple or Cisco is no secret and is already in the price. The data shows that the ranking didn't help, not why.
 
 ## Losing Years Came in Runs
 
-Greenblatt himself warned that the formula doesn't work every year, and that its lagging years would make most investors give up on it before it had a chance to work.[^mw] The S&P 500 test shows how long such runs can be. Here are the 30 best companies against the average member, one year at a time:
+Greenblatt himself warned that the formula doesn't work every year, and that its lagging years would make most investors give up on it before it had a chance to work.[^mw] The S&P 500 test shows how long such runs can be, with the 30 best companies held for a year at a time against the average member:
 
 {% capture code_years %}
 ```python
@@ -316,15 +312,15 @@ after_the_book = {"As tested": per_year(gross.loc["2005-05":]) - per_year(averag
 {% endcapture %}
 {% include ft-chart.html id="mgf-years" src="/assets/data/article-charts.json" label="Return of the 30 best S&P 500 companies on the Magic Formula minus the average member in every year from 1991 to 2025, and the checks of the years after the book" code=code_years mcp="Which of Fox, NVR, Deckers Outdoor, General Mills and Cognizant ranked best on the Magic Formula in the fiscal years 2022 to 2024, with their earnings yield and return on capital?" %}
 
-**The 30 best trailed the average member in 20 of the 35 years, and in five years in a row from May 2015 to April 2020, two of them by less than half a percentage point.** Up to 2005 they trailed in half the years, after it in 13 of 21. Good years came too, such as a lead of 11.5% in the year from May 2007, as the financial crisis began. Someone who sat through five losing years in the late 2010s would have needed a lot of faith to still be holding when the formula came out 7.8% ahead in the year from May 2020.
+**Over 35 years the 30 best lost to the average member in 20, including five years in a row in the late 2010s.** Good years came too, such as the year from May 2020, when they came out almost 8% ahead. But someone who had sat through five losing years would have needed a lot of faith to still be holding by then.
 
-Three other things change what the test finds, though none of them changes the verdict. Costs come first: each May about 43% of the 30 companies were replaced, and at 0.5% for every sale and purchase the gap after 2005 widened from 0.4% to 0.9% a year behind the average. The second is companies with no capital to speak of. Interpublic and Molina Healthcare, for example, owe so much in the short term, to clients, suppliers or for medical claims, that their working capital outweighs their fixed assets in some years. Their return on capital can't be calculated then, and the formula leaves them out. Ranking such companies first instead turned the gap after 2005 into a lead of 0.4% a year, which could still be chance. The third is how narrow the group is. The single cheapest and most profitable fifth on both sorts holds only about 25 companies in a typical year, and its record swings far more than that of the broader group: it trailed the market by about 15% a year from 2013 to 2025. A screen that buys only the extremes of both measures depends on a handful of companies.
+Costs make it slightly worse. Each May about four in ten of the 30 companies were replaced, and at 0.5% for every sale and purchase the formula fell more than twice as far behind the average after 2005. How the formula treats companies with no capital to speak of, such as Interpublic and Molina Healthcare, moves the result a little either way, and none of these checks changes the verdict.
 
 ## What This Means for a Stock Screen
 
-Buying good businesses at low prices did pay over six decades of US data, in line with what the value and profitability premiums would predict, and that remains the sound part of Greenblatt's idea. Up to 2004 the lead was large and steady, also before his test years. What the data doesn't support is that the edge carried on after the book: in the 21 years to 2025 the cheap and profitable group trailed the market, and among S&P 500 companies the formula's best picks earned what the average member earned, during the test years and after them. Two decades of data can't tell whether the premium is gone or only went through a long dry spell.
+Buying good businesses at low prices did pay over six decades of US data, as the value and profitability premiums would predict, and that remains the sound part of Greenblatt's idea. What the data doesn't support is that the edge carried on after the book: in the two decades to 2025 the cheap and profitable group trailed the market slightly, and among S&P 500 companies the formula's best picks earned what the average member earned. Twenty years of data can't tell whether the premium is gone or only going through a long dry spell.
 
-For a professional, the formula is a reasonable first screen of companies to study, with two numbers that are easy to explain to a client. It is not a strategy that beats the market on its own, and certainly not among large companies, where the information in both numbers is widely known. Anyone who uses it should judge it over a long stretch and expect runs of five losing years or more. It also needs a rule for companies that have no meaningful capital, and the costs of replacing four in ten holdings every year should be counted.
+For a professional, the formula is a reasonable first screen of companies to study, with two numbers that are easy to explain to a client. On its own it doesn't beat the market, least of all among large companies, where both numbers are widely known. Anyone who uses it should judge it over a long stretch, expect runs of five losing years, and count the cost of replacing four in ten holdings every year.
 
 [^mw]: [Chris Mayer, The two simple numbers behind successful stock-picking, MoneyWeek, 24 May 2006](https://moneyweek.com/11236/the-two-simple-numbers-behind-successful-stock-picking){:target="_blank"}
 [^aaii]: [Andrew Gomes, Greenblatt's Magic Formula for Beating the Market, AAII, 15 November 2023](https://www.aaii.com/latest/article/99688-greenblatts-magic-formula-for-beating-the-market){:target="_blank"}
