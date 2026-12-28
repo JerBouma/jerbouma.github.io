@@ -151,11 +151,12 @@ changes = changes.loc["1986-02":].dropna()
 
 # the average change in each yield in months the S&P 500 fell more than 5%
 for start, end in [("1986", "1998"), ("1999", "2025")]:
-    falls = changes.loc[f"{start}-01":f"{end}-12"].query("`S&P 500` < -0.05")
+    period = changes.loc[f"{start}-01":f"{end}-12"]
+    falls = period[period["S&P 500"] < -0.05]
     print(start, end, len(falls), falls[["Baa yield", "Treasury yield", "Spread"]].mean().round(4).to_dict())
 ```
 {% endcapture %}
-{% include ft-chart.html id="cst-split" src="/assets/data/article-charts.json" label="Change in US corporate and Treasury yields in months the S&P 500 fell more than 5%, 1986 to 1998 and 1999 to 2025" code=code_split mcp="Using Moody's daily Baa corporate bond yield and its spread over the 10-year Treasury from January 1986 to December 2025, with month-end values, what was the average monthly change in the Baa yield, the Treasury yield and the spread in the months in which the S&P 500 fell more than 5%, for 1986 to 1998 and for 1999 to 2025?" %}
+{% include ft-chart.html id="cst-split" src="/assets/data/article-charts.json" label="Change in US corporate and Treasury yields in months the S&P 500 fell more than 5 percent, 1986 to 1998 and 1999 to 2025" code=code_split mcp="Using Moody's daily Baa corporate bond yield and its spread over the 10-year Treasury from January 1986 to December 2025, with month-end values, what was the average monthly change in the Baa yield, the Treasury yield and the spread in the months in which the S&P 500 fell more than 5 percent, for 1986 to 1998 and for 1999 to 2025?" %}
 
 **In both periods corporate bond yields rose by about 0.1 percentage points in a bad month for shares, and the Treasury yield decided what happened to the spread.** Up to 1998 it rose by almost as much, so the spread hardly moved. From 1999 it fell by about the same amount, as investors moved into government bonds, and the spread widened by about a quarter of a point.
 
