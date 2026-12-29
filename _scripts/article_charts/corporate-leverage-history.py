@@ -197,7 +197,8 @@ def rates_chart(d: dict, out: dict, facts: dict) -> None:
         "xname": "Change in the Baa yield", "yname": "Change in debt over assets",
         "xformat": "percent", "yformat": "percent",
         "highlight": highlight,
-        "points": [{"name": str(y), "x": round(float(baa_change[y]), 4), "y": round(float(change[y]), 4)} for y in change.index],
+        "points": [{"name": str(y), "x": round(float(baa_change[y]), 4), "y": round(float(change[y]), 4),
+                    **({} if y in (2008, 2015, 2022) or abs(baa_change[y]) >= 0.012 or abs(change[y]) >= 0.008 else {"label": False})} for y in change.index],
         "note": [
             "The change in debt over assets is the median, over the members of each year that have accounts in both years, of their debt without lease liabilities "
             "over total assets minus the same ratio a year before, so a company that joins or leaves the index doesn't move it.",

@@ -1,11 +1,11 @@
 ---
-title: "Corporate Leverage Tested: Higher Rates Didn't Cut the Debt"
+title: "Corporate Leverage Tested: Debt Barely Followed Interest Rates"
 seo_title: "Corporate Leverage History: S&P 500 Debt to Assets, 1990-2025"
 date: 2036-08-05 15:00:00 +0200
 last_modified_at: 2036-08-05
 permalink: /articles/corporate-leverage-history
-excerpt: "The typical S&P 500 company outside finance owed about 19% of its assets in the years before the 2008 crisis and about 28% from 2021 to 2025. The rise came in the decade of cheap money, and the higher rates from 2022 didn't bring it down."
-description: "Corporate leverage of S&P 500 companies from 1990 to 2025: debt to assets across rate cycles, why it rose after 2012, and why higher rates didn't cut it."
+excerpt: "The typical S&P 500 company outside finance owed about 19% of its assets before the 2008 crisis and 31% at the peak in 2017. Year by year its debt barely followed bond yields, and the rate rises of 2022 didn't bring it down."
+description: "Corporate leverage of S&P 500 companies from 1990 to 2025: debt to assets across rate cycles, the rise after the 2008 crisis, and why higher rates didn't cut it."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Fundamental Analysis, Tested on Data]
 share: true
 series: ideas
-standfirst: "When money is cheap, companies borrow more, and when it gets expensive they should pay some of it back. That is the common view of corporate debt and interest rates, and the balance sheets of S&P 500 companies from 1990 to 2025 agree with only half of it."
+standfirst: "When money is cheap, companies borrow more, and when it gets expensive they should pay some of it back. The balance sheets of S&P 500 companies from 1990 to 2025 show a far looser link than that."
 key_points:
-  - "The typical S&P 500 company outside finance owed about 19% of its assets from 2004 to 2007 and about 28% from 2021 to 2025, with leases left out."
-  - "The rise came from 2012 to 2021, when the typical company's debt grew by about 8% a year and its assets by about 5%. After the rate rises of 2022 both grew at the same pace, so the share stayed where it was."
-  - "Year by year the debt share didn't follow corporate bond yields, and net of cash the typical company owed about a fifth of its assets, as much as in the 1990s."
+  - "The typical S&P 500 company outside finance owed about 19% of its assets from 2004 to 2007, 31% at the peak in 2017 and about 28% from 2021 to 2025, with leases left out."
+  - "Year by year the debt share didn't follow corporate bond yields: it fell back from 2017 while yields went to their lows, and stayed put after the rate rises of 2022, when debt and assets grew at the same pace."
+  - "A company's own past said more than the rate: the most indebted fifth of 2000 owed about 44% of its assets that year and still about 41% in 2025."
 cover:
   image: /assets/images/articles/corporate-leverage-history/cover.jpg
   alt: "Black and white photograph of a shirtless steelworker sitting on a riveted girder high on the Empire State Building, with the Chrysler Building and the Manhattan skyline behind him."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In the years before the 2008 financial crisis the typical S&P 500 company outside finance, real estate and utilities owed about 19% of its assets in debt. By 2020 it owed almost 30%, while the yield on corporate bonds rated Baa, the lowest rung of investment grade, fell from about 6% to just over 3%.
+In the years before the 2008 financial crisis the typical S&P 500 company outside finance, real estate and utilities owed about 19% of its assets in debt. In 2017 it owed 31%, while the yield on corporate bonds rated Baa, the lowest rung of investment grade, had fallen from about 6.5% to about 4%.
 
-Did companies borrow more because money was cheap, and did they pay it back when it got expensive again? The first part fits the data, as the rise came in the decade after 2012, when debt grew far faster than the companies themselves. The second part doesn't. Year by year the debt share didn't follow bond yields, and when yields went back to about 6% after the rate rises of 2022, companies kept their debt. I use the members of the S&P 500 at the end of every year from 1990 to 2025 and their own balance sheets. The test is about how much companies borrow, not about how hard the debt is to carry, which the [interest coverage test](/articles/interest-coverage-and-rates) covers.
+Did companies borrow more because money was cheap, and did they pay it back when it got expensive again? Only loosely. The rise came in the years after the crisis, when rates were low, but year by year the debt share didn't follow bond yields. It eased from 2017 while yields fell to their lowest, and when yields went back to about 6% after the rate rises of 2022, companies kept their debt. I use the members of the S&P 500 at the end of every year from 1990 to 2025 and their own balance sheets. The test is about how much companies borrow, not about how hard the debt is to carry, which the [interest coverage test](/articles/interest-coverage-and-rates) covers.
 
 ## Companies Owed More After the Financial Crisis
 
 Franco Modigliani and Merton Miller showed in 1958 that, without taxes and costs of going bankrupt, it doesn't matter for a company's value how it is financed.[^mm] Because those taxes and costs do exist, the textbook view is a trade-off: interest is paid before tax, which makes debt attractive, and too much of it raises the risk of financial distress. A company would then aim for a level of debt where the two balance. Stewart Myers later proposed the pecking order: companies use their own cash first, borrow next and issue shares last, so their debt follows how much money they need instead of a target.
 
-The measure here is debt as a share of total assets, so how much of everything a company owns is paid for by lenders. It leaves out lease liabilities, for a reason explained further down, and the typical company is the median, the one in the middle when all are lined up. It fell in the years before the crisis, then climbed for a decade:
+The measure here is debt as a share of total assets, so how much of everything a company owns is paid for by lenders. It leaves out lease liabilities, for a reason explained further down, and the typical company is the median, the one in the middle when all are lined up. It fell in the years before the crisis, then climbed for a decade and eased after 2017:
 
 {% capture code_level %}
 ```python
@@ -98,9 +98,9 @@ baa_december = pd.Series({int(month[:4]): value for month, value in baa.items() 
 {% endcapture %}
 {% include ft-chart.html id="clv-level" src="/assets/data/article-charts.json" label="Median and total debt without leases over total assets of S&P 500 members outside finance, real estate and utilities, fiscal years 1990 to 2025, with the Moody's Baa corporate bond yield" code=code_level mcp="What was the debt to assets ratio of McDonald's, Home Depot, 3M, Coca-Cola and Johnson and Johnson in every fiscal year from 2000 to 2025, and the Moody's Baa corporate bond yield in December of every year?" %}
 
-**The typical company owed about 19% of its assets from 2004 to 2007 and about 28% from 2021 to 2025.** In the 1990s it was in between, at about 23%. The fall before the crisis came after the dot-com bust of 2000 to 2002, when many companies used their profits to pay down what they had borrowed in the boom.
+**The typical company owed about 19% of its assets from 2004 to 2007, 31% at the peak in 2017 and about 28% from 2021 to 2025.** In the 1990s it was in between, at about 23%. The fall before the crisis came after the dot-com bust of 2000 to 2002: companies kept borrowing, but their business grew faster than their debt. The later rise came partly in a steady climb from 2011 and partly in one large step in 2015.
 
-The 153 members of 2000 that have accounts in every year to 2025 went the same way, from about a fifth of their assets in the mid-2000s to about a third from 2017, which is the second tab, so the rise doesn't come from a change in who is in the index. All companies added together tell a calmer story, at about 32% of assets in the 1990s and 29% from 2021 to 2025. The largest companies, which weigh most in that total, didn't borrow more in relation to their size, and the typical company moved closer to them.
+The 153 members of 2000 that have accounts in every year to 2025 went the same way, from about a fifth of their assets in the mid-2000s to about a third from 2017, which is the second tab, so the rise doesn't come from a change in who is in the index. All companies added together, where the largest weigh the most, went the same way from a higher level: from about 26% of their assets in the years before the crisis to 32% in 2017.
 
 ## Debt Didn't Follow Bond Yields Year by Year
 
@@ -164,11 +164,11 @@ correlation = years.corr().iloc[0, 1]
 
 **In the 20 years the Baa yield fell, the typical debt share didn't rise: on average it went down by a fraction of a percentage point.** In the 15 years the yield rose it hardly changed. If anything the points lean the other way, with more debt in years of rising yields, but that tilt is weak enough to be chance, also when the change in yields of the year before is used.
 
-The two largest rises show why. In 2008, the year of the financial crisis, the Baa yield jumped by almost 2 percentage points and the typical debt share rose by almost a percentage point with it. In 2015 yields were rising too, and the typical share went up by 2 percentage points, the largest step in the data. That was the year companies such as McDonald's and 3M borrowed billions of dollars while they bought back more of their own shares, which I tested in the article on [buybacks and the share count](/articles/buyback-yield-history). My reading is that borrowing followed what companies wanted to do with the money more than what it cost that year, although the data shows the timing and not the reason.
+The two largest rises show why. In 2008, the year of the financial crisis, the Baa yield jumped by almost 2 percentage points and the typical debt share rose by almost a percentage point with it. In 2015 yields were rising too, and the typical share went up by 2 percentage points, the largest step in the data. That was the year companies such as McDonald's and 3M borrowed billions of dollars while they bought back billions of their own shares, which I tested in the article on [buybacks and the share count](/articles/buyback-yield-history). My reading is that borrowing followed what companies wanted to do with the money more than what it cost that year, although the data shows the timing and not the reason.
 
-## The Rise Came in the Decade of Cheap Money
+## Debt Outgrew the Companies After the Crisis
 
-Year by year the link is weak, but over longer stretches the direction of rates did matter. A debt share rises when debt grows faster than assets, so splitting each period into those two parts shows where the change came from. I followed the members at the start of each period, also after they left the index:
+Over longer stretches the picture is a little clearer, though not for every period of falling rates. A debt share rises when debt grows faster than assets, so splitting each period into those two parts shows where the change came from. I followed the members at the start of each period, also after they left the index:
 
 {% capture code_periods %}
 ```python
@@ -220,9 +220,9 @@ growth = pd.DataFrame(growth).T
 {% endcapture %}
 {% include ft-chart.html id="clv-periods" src="/assets/data/article-charts.json" label="Median yearly growth of debt and of total assets of S&P 500 members over 2000 to 2007, 2007 to 2012, 2012 to 2021 and 2021 to 2025" code=code_periods mcp="By how much did the total debt and the total assets of McDonald's, Home Depot, 3M, Coca-Cola and Johnson and Johnson grow per year from fiscal 2012 to 2021, and from 2021 to 2025?" %}
 
-**From 2012 to 2021 the typical company's debt grew by about 8% a year and its assets by about 5%.** Those were the years the Federal Reserve kept its policy rate close to zero for most of the time, and the Baa yield spent the last two years of it close to 3%, the lowest in the data. Before the crisis it was the other way around: from 2000 to 2007 assets grew faster than debt, and the debt share fell.
+**From 2012 to 2021 the typical company's debt grew by about 8% a year and its assets by about 5%.** From 2007 to 2012 debt also grew faster than assets. Those were the years the Federal Reserve kept its policy rate close to zero for most of the time, which fits the textbook view. But from 2000 to 2007 yields fell too, from about 8% to under 7%, and there assets grew faster than debt, so the debt share fell.
 
-After 2021 the two grew at about the same pace, between 3% and 4% a year, while the Fed raised its rate from near zero in March 2022 to above 5% by the summer of 2023. Higher rates stopped the rise, but they didn't make companies pay back what they had borrowed in the cheap years. Part of the reason is that much of that debt was fixed for years at the old, low rates, so the higher yields reached a company only when a bond came due.
+After 2021 the two grew at about the same pace, between 3% and 4% a year, while the Fed raised its rate from near zero in March 2022 to above 5% by the summer of 2023. The debt share had stopped rising years before that, and the higher rates didn't make companies pay back what they had borrowed in the cheap years. Part of the reason is that much of that debt was fixed for years at the old, low rates, so the higher yields reached a company only when a bond came due.
 
 ## A Company's Own Past Said More Than the Rate
 
@@ -278,7 +278,7 @@ persistence = pd.DataFrame({name: debt_to_assets.loc[fifth[fifth == group].index
 
 So the groups came closer together, but the order lasted. A company with a lot of debt in one year usually still had a lot ten years later. The trade-off view expects something like this when companies keep a target that fits their business, and the pecking order when they borrow only as far as their own cash falls short. The data can't tell those two apart, but it shows that the company's own history is the better guide to its debt. Which businesses carry the most debt, and what it does to the risk of their shares, is the subject of the [Modigliani-Miller test](/articles/modigliani-miller-theorem-test).
 
-## With Leases the Debt Looks Higher, and Net of Cash It Wasn't
+## Leases Make the Debt Look Higher, and Cash Moves the Baseline
 
 The debt share has two traps, and both change how the rise reads. The first is accounting. From fiscal 2019 the US lease standard put operating leases on the balance sheet, such as the rent a retailer pays for its shops, and the data counts them as debt. With them the typical company's debt share jumped in a single year, while nothing had changed in what companies borrowed:
 
@@ -332,15 +332,15 @@ traps = pd.DataFrame({
 
 **With leases the typical debt share went from 30% in 2018 to 33% in 2019, and without them it fell slightly, to 29%.** A screen that compares debt ratios across the change, or a chart of debt to assets from a database that counts leases, shows a rise in borrowing that is only a new accounting rule. That is why every number in this article leaves them out.
 
-The second trap is cash. Companies built up far more cash over the same years, about a tenth of their assets after the 2008 crisis against under 3% in the 1990s, as the [corporate cash holdings test](/articles/corporate-cash-holdings) shows. Take that cash off the debt, which is the second tab, and the typical company owed about 20% of its assets net of cash from 2021 to 2025, the same as in the 1990s. Much of the extra borrowing ended up as cash on the same balance sheet.
+The second trap is cash. Companies built up far more cash after the dot-com bust, about a tenth of their assets against under 3% in the 1990s, as the [corporate cash holdings test](/articles/corporate-cash-holdings) shows. Take that cash off the debt, which is the second tab, and the mid-2000s low looks even lower: about 10% of assets net of cash, against about 20% in the 1990s and again from 2021 to 2025. So against the 1990s the net debt of the typical company didn't rise at all, while against the years before the crisis it doubled. The rise after the crisis came on top of the cash, and which baseline is used decides whether companies look more indebted.
 
 Two smaller points are worth keeping in mind. Until 2004 at most two thirds of the members have accounts in the data, and in 1990 fewer than half, so the 1990s rest on fewer companies. The 153 companies with accounts in every year from 2000 show the same rise, which suggests the gaps don't create it. And the S&P 500 holds only the largest companies, which find lenders most easily.
 
 ## What This Means for a Leverage Assumption
 
-The textbook view that cheaper debt makes companies borrow more holds over long stretches: the typical company's debt share went from about a fifth of its assets before the 2008 crisis to almost 30% in the decade after 2012, when rates were at their lowest. Four years of higher rates from 2022 didn't bring it back down and left the debt share where it was, so a model that cuts leverage as soon as rates rise goes against what companies did. Higher rates still reach borrowers through their interest bills, which rise as old bonds are refinanced, and that shows up in the interest coverage of a company rather than in its debt share.
+The textbook view that cheaper debt makes companies borrow more fits the years after the 2008 crisis, when the typical company's debt share went from about a fifth of its assets to 31% in 2017 with rates close to their lows. It doesn't fit every period: before the crisis yields fell and the debt share fell with them, and from 2017 it eased while yields went lower still. Four years of higher rates from 2022 left the debt share where it was, so a model that moves leverage with every change in rates goes against what companies did. Higher rates still reach borrowers through their interest bills, which rise as old bonds are refinanced, and that shows up in the interest coverage of a company rather than in its debt share.
 
-For a single company the best starting point is its own history and that of peers in the same business, since the most indebted companies of 2000 were still the most indebted 25 years later. Next to that, compare debt ratios without leases from fiscal 2019, and look at the cash beside the debt before calling a balance sheet more leveraged than in the 1990s, because net of cash the typical company owed no more than it did then. What would change this reading is a long period of high rates in which companies do pay debt down, as they did after the dot-com bust, which is the series to watch next to the yield on corporate bonds.
+For a single company the best starting point is its own history and that of peers in the same business, since the most indebted companies of 2000 were still the most indebted 25 years later. Next to that, compare debt ratios without leases from fiscal 2019, and look at the cash beside the debt and name the baseline, because net of cash the typical company owed as much as in the 1990s and twice as much as before the crisis. What would change this reading is a long period of high rates in which companies do pay debt down, which is the series to watch next to the yield on corporate bonds.
 
 [^mm]: [Modigliani, F., and Miller, M. H. (1958). The Cost of Capital, Corporation Finance and the Theory of Investment. American Economic Review, 48(3), 261-297](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf){:target="_blank"}
 
