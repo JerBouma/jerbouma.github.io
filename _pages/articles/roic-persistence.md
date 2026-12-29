@@ -4,7 +4,7 @@ seo_title: "How Persistent Is ROIC? S&P 500 Companies, 2000-2024"
 date: 2036-09-02 15:00:00 +0200
 last_modified_at: 2036-09-02
 permalink: /articles/roic-persistence
-excerpt: "S&P 500 companies with the highest return on invested capital earned about 25% in the year they were ranked and about 15% ten years later, against 11% for the middle. About a third of their lead lasted."
+excerpt: "S&P 500 companies with the highest return on their capital earned about 25% on it in the year they were ranked and about 15% ten years later, still more than the typical company. About a third of their lead lasted."
 description: "How persistent is ROIC? S&P 500 companies ranked on return on invested capital from 2000 to 2014 and followed for ten years: how much of a high return lasted, and why it faded."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,12 @@ collection: article
 tags: [Fundamental Analysis, Tested on Data]
 share: true
 series: ideas
-standfirst: "Competition should wear down a high return on capital until it is no better than anyone else's. The accounts of S&P 500 companies show how far it got in ten years, and what did the wearing."
+standfirst: "Competition should wear down a high return on capital until it is no better than anyone else's. In the accounts of S&P 500 companies the leaders kept about a third of their lead after ten years, because their capital grew faster than their profit."
 key_points:
-  - "The fifth of S&P 500 companies outside finance with the highest return on invested capital earned a median of about 25% in the year they were ranked and about 15% ten years later, against about 11% for the middle fifth."
-  - "About a third of the leaders were still in the highest fifth after ten years. Their after-tax operating profit grew about as fast as that of the middle fifth, but their invested capital more than doubled."
-  - "How much lasted depended on the starting year: the leaders of 2004 and 2005 ended level with or below the middle fifth, while those of 2013 kept more than half of their lead."
+  - "S&P 500 companies with the highest return on their capital earned about 25% on it in the year they were ranked and about 15% ten years later, while a typical company earned about 11%. About a third of their lead lasted."
+  - "About a third of these leaders were still among the top fifth of the index ten years later, so a high return was more than luck."
+  - "Their profit kept growing as fast as that of a typical company. The return fell because the capital they put to work grew faster, partly through acquisitions."
+  - "The starting year decides a lot: the leaders of 2004 and 2005 kept none of their lead, those of 2013 more than half."
 cover:
   image: /assets/images/articles/roic-persistence/cover.jpg
   alt: "Watercolour of an old brick manor house with tall chimneys behind a moat, reached by a low arched bridge, with a man sitting at the water's edge and trees under a grey sky."
@@ -28,15 +29,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-The fifth of S&P 500 companies outside finance with the highest return on invested capital earned a median of about 25% in the year they were ranked. Ten years later the same companies earned about 15%, against about 11% for the companies in the middle of the ranking.
+In the year they were ranked, the typical company in the top fifth of the S&P 500 outside finance earned about 25% on its capital. Ten years later the same group earned about 15%, while a company in the middle earned about 11%.
 
-Do high returns on capital last? For S&P 500 companies they partly did. Over ten years the leaders gave up about two thirds of their lead over the middle and kept a third, and the fade came from their capital growing faster than their profit, while the profit itself kept rising. That matters for every valuation, because a company is worth more than the capital it uses only for as long as it earns more on that capital than investors ask for, and a forecast has to say how long that is. I rank the members of the S&P 500 on their return on invested capital in every year from 2000 to 2014 and follow each group through its accounts for ten fiscal years, to 2024. The test is about the profitability of companies, not about the returns on their shares.
+Do high returns on capital last? For S&P 500 companies they partly did: over ten years the leaders kept about a third of their lead. Their profit kept rising, but the capital they used grew faster. That matters for every valuation, because a company is worth more than the capital it uses only for as long as it earns more on that capital than investors ask for. I ranked the members of the S&P 500 on their return on capital in every year from 2000 to 2014 and followed each group through its accounts for ten years. The test is about how profitable the companies were, not about the returns on their shares.
 
 ## High Returns Faded, but Not to the Middle
 
 Economists expect a high return on capital to attract competitors, who copy the product, cut the price and so bring the return down to normal. Eugene Fama and Kenneth French put it as "a strong presumption in economics that, in a competitive environment, profitability is mean reverting", and found it in the accounts of US companies: profitability moved back towards the average, and faster from below than from above.[^ff] Their estimates are about the move from one year to the next. The question here is how much of a high return is left after ten years.
 
-The measure here is the return on invested capital, or ROIC: the operating profit after tax over the equity and the debt that pay for the business, so the return a company earns on all the money put into it, whoever provided it. Every year I split the companies into five equal groups from the highest ROIC to the lowest, and keep each group the same for ten years. The highest fifth lost a little of its lead every year, and the lowest fifth recovered part of its gap:
+The measure is the return on invested capital, or ROIC: the return a company earns on all the money put into the business, by shareholders and lenders together. Every year I split the companies into five equal groups from the highest ROIC to the lowest, kept each group the same for ten years and followed its typical (median) company. The highest fifth lost a little of its lead every year:
 
 {% capture code_fade %}
 ```python
@@ -92,13 +93,13 @@ paths = paths.groupby(level=1).mean().rename(index={5: "Highest fifth", 4: "Seco
 {% endcapture %}
 {% include ft-chart.html id="rop-fade" src="/assets/data/article-charts.json" label="Median return on invested capital of the highest, middle and lowest fifth of S&P 500 members outside finance in the ten years after each ranking, rankings 2000 to 2014" code=code_fade mcp="What was the return on invested capital of AutoZone, Sherwin-Williams, Gilead Sciences, Colgate-Palmolive and Exxon Mobil in every fiscal year from 2005 to 2025?" %}
 
-**The highest fifth earned about 25% in the year of the ranking and about 15% ten years later, while the middle fifth went from about 12% to about 11%.** Its lead over the middle fell from about 13 percentage points to under 5, so a little more than a third of it was left. Half of the lead was gone after seven to eight years. The lowest fifth climbed from about 3% to about 8% and so closed about two thirds of its gap as well, with most of the recovery in the first five years. Part of that is companies coming back from a loss year, and it only counts the companies that kept reporting.
+**The highest fifth's return fell from about 25% to about 15% in ten years, while that of the middle fifth hardly changed.** So a little more than a third of the lead was left after ten years. The weakest companies moved the other way and recovered most of their gap, partly because some of them were coming back from a loss.
 
-That fits the textbook view, but the fade was slow and it didn't go all the way. A high return was a fading advantage, and after ten years the typical leader still earned clearly more on its capital than the typical company.
+That fits the textbook view, but the fade was slow and it didn't go all the way. After ten years the typical leader still earned clearly more on its capital than the typical company.
 
 ## A Third of the Leaders Were Still on Top
 
-An average of a group can hide a few stars that carry it. A second way to look at it is to ask where each leader ended up, compared with all members of the index ten years later. If a high ROIC said nothing about the future, a fifth of the leaders would land in each group. Ten years on they were spread far from evenly:
+The typical company doesn't show how the rest of the group did, so I also looked at where each leader ended up in the ranking of the whole index ten years later. If a high ROIC said nothing about the future, a fifth of the leaders would land in each group. They were spread far from evenly:
 
 {% capture code_later %}
 ```python
@@ -162,13 +163,13 @@ later = {q: pd.Series(p).value_counts(normalize=True) for q, p in places.items()
 {% endcapture %}
 {% include ft-chart.html id="rop-later" src="/assets/data/article-charts.json" label="Where the companies of the highest and the lowest ROIC fifth of S&P 500 members stood in the ranking ten fiscal years later, rankings 2000 to 2014" code=code_later mcp="What was the return on invested capital of Colgate-Palmolive, Sherwin-Williams, Gilead Sciences, Hershey and 3M in fiscal 2005 and in fiscal 2015?" %}
 
-**About a third of the companies in the highest fifth were still in the highest fifth ten years later, and about another fifth were in the second.** About a quarter had dropped to one of the two lowest groups, and for 7% there was no figure ten years later, in most cases because the accounts had ended after a takeover, a buyout or a failure. The lowest fifth mirrors it: about a third were still at the bottom, and one in ten had made it to the top.
+**About a third of the companies in the highest fifth were still in the highest fifth ten years later.** That is well above the fifth that chance would give, and the weakest companies mirror it: about a third of them were still at the bottom.
 
-Two checks say this isn't a matter of luck or of the sector. Ranking companies on their average ROIC over three years instead of one, so that a single good year can't put a company at the top, leaves about the same third of the lead after ten years. Ranking them only against companies in their own sector does the same. So a high return on capital said something about the company itself and not only about its line of business. Whether that was a lasting advantage or a company that took longer to be caught up with, the accounts can't tell.
+Two checks say this isn't one lucky year or one lucky sector. Ranking companies on their average ROIC over three years instead of one leaves about the same third of the lead, and so does ranking them only against companies in their own sector. So a high return also said something about the company itself, apart from its sector. Whether that was a lasting advantage or a company that simply took longer to be caught up with, the accounts can't tell.
 
 ## Profits Kept Growing, Capital Grew Faster
 
-If competitors bring a high return down by squeezing the leader's profit, the profit should fall. For the leaders as a group it didn't. Ten years after the ranking, the leaders that still reported had grown their operating profit after tax about as much as the middle fifth had, but they had put far more capital to work for it:
+If competitors bring a high return down by squeezing the leader's profit, the profit should fall. For the leaders as a group it didn't. A return is profit divided by capital, so I looked at how each of the two grew in the ten years after the ranking, against the middle fifth:
 
 {% capture code_growth %}
 ```python
@@ -235,13 +236,13 @@ growth = pd.DataFrame(rows).groupby("fifth").mean()
 {% endcapture %}
 {% include ft-chart.html id="rop-growth" src="/assets/data/article-charts.json" label="Median growth of operating profit after tax and of invested capital over the ten years after each ranking, highest and middle ROIC fifth of S&P 500 members outside finance, rankings 2000 to 2014" code=code_growth mcp="What were the operating income, total equity, total debt and goodwill of Colgate-Palmolive, Hershey, Exxon Mobil, Sherwin-Williams and 3M in every fiscal year from 2005 to 2015?" %}
 
-**The leaders' operating profit after tax grew about 1.5 times in ten years, like that of the middle fifth, while their invested capital grew about 2.2 times, against 1.7 times.** A return is profit over capital, so the return fell because the capital caught up with the profit. A company that earns a high return has every reason to invest more, and on average the new money earned less than the old business had.
+**The leaders' profit grew by about half in ten years, as the middle fifth's did, but their capital more than doubled, much faster than the middle fifth's.** So the return fell because the capital grew faster than the profit. A company that earns a high return has every reason to invest more, and on average the new money earned less than the old business had.
 
-Part of the new capital came from acquisitions. Goodwill, the part of a purchase price paid above the value of what can be counted, was about a tenth of the leaders' invested capital in the year they were ranked and more than a fifth ten years later. A company that buys a rival at a full price takes on its profit and also the price paid for it, so the return on the combined capital comes out lower even when the business itself does as well as before.
+Part of the new capital came from acquisitions. Goodwill, the part of a purchase price paid above the value of what was bought, grew from about a tenth of the leaders' capital to more than a fifth. A company that buys a rival at a full price takes on its profit and also the price paid for it, so the return on the combined capital comes out lower even when the business does as well as before.
 
 ## Where It Misleads: The Starting Year Decides a Lot
 
-The third that lasted is an average over 15 rankings, and the rankings differ far more than that average suggests:
+The third that lasted is an average over the 15 starting years from 2000 to 2014, and those years differ far more than the average suggests:
 
 {% capture code_start %}
 ```python
@@ -301,17 +302,17 @@ lead_left = pd.Series(lead_left)
 {% endcapture %}
 {% include ft-chart.html id="rop-start" src="/assets/data/article-charts.json" label="Gap in median ROIC between the highest and the middle fifth of S&P 500 members ten years after each ranking, as a share of the gap in the year of the ranking, rankings 2000 to 2014" code=code_start mcp="What was the return on invested capital of Exxon Mobil, ConocoPhillips, EOG Resources, Nucor and Freeport-McMoRan in every fiscal year from 2005 to 2015?" %}
 
-**The leaders of 2004 and 2005 kept nothing of their lead after ten years, while those of 2013 kept more than half.** In 2005 a fifth of the leaders were energy companies, on top while oil prices climbed in the years before the financial crisis. Ten years later, after the price of oil more than halved from the middle of 2014, several of them earned less than nothing on their capital. That explains only part of it: without the energy companies the leaders of 2005 kept little of their lead, and those of 2004, with few energy companies among them, ended level with the middle fifth anyway. Which year a company is ranked in can decide much of the answer. The rankings also overlap in time, so the 15 bars are not 15 separate tests.
+**The leaders of 2004 and 2005 kept nothing of their lead after ten years, while those of 2013 kept more than half.** In 2005 a fifth of the leaders were energy companies, on top while oil prices climbed before the financial crisis, and after oil more than halved from the middle of 2014 several of them earned less than nothing on their capital. That explains only part of it, because the leaders of 2004 had few energy companies among them and ended level with the middle fifth anyway. The starting years also overlap in time, so the 15 bars are not 15 separate tests.
 
-The accounting moves the answer too. Leave goodwill out of the capital and the same companies keep a little under half of their lead, against a little over a third with it, so acquisitions explain part of the fade. From fiscal 2019 the US lease standard put the rent of shops and offices on the balance sheet, and the data counts it as debt. That lowers the later return of retailers and restaurant chains, and without leases the leaders also keep almost half of their lead. A return on capital compared from before 2019 to after it needs the leases taken out first.
+The accounting moves the answer too. Without goodwill in the capital, the leaders keep almost half of their lead instead of a little over a third, so acquisitions explain part of the fade. Leases have a similar effect, but that one is an accounting change: US rules put the rent of shops and offices on the balance sheet from 2019, so a return compared from before 2019 to after it needs the leases taken out first.
 
-The sample has a gap of its own. In 2000 about two in five of the index members outside finance have no usable ROIC in the data, many of them companies that disappeared later, and in 2010 still about one in six. That is why the rankings start in 2000 rather than in the 1980s. The rankings from 2005 give the same third, and those from 2010, where the data is most complete, keep a little under half of the lead, so the fade is no faster where the data is more complete.
+The data has a gap of its own: in 2000 about two in five of the companies have no usable ROIC, many of them companies that disappeared later. Where the data is most complete, from 2010, the leaders keep a little under half of their lead, so the fade is no faster there.
 
 ## What This Means for a Valuation Fade Assumption
 
-The textbook view that a high return on capital fades holds in the data, though the data shows the fade and not what caused it. What the accounts add is how fast. The leaders gave up about half of their lead in seven to eight years and about two thirds in ten, and the typical leader still earned clearly more on its capital than the typical company after a decade. A valuation that lets a high ROIC fall to the average within five years assumes a faster fade than the typical leader had, and one that keeps it at its current level for ten years assumes none at all.
+The textbook view that a high return on capital fades holds in the data, though the data shows the fade and not what caused it. What the accounts add is how fast: the leaders gave up about half of their lead in seven to eight years, and after ten they still earned clearly more than the typical company. A valuation that lets a high return fall to the average within five years assumes a faster fade than the typical leader had, and one that keeps it where it is for ten years assumes none at all.
 
-Next to that, the reason for the fade matters as much as the speed. For these companies the profit kept growing and the return fell because the capital grew faster, a good part of it through acquisitions. My reading is that a forecast of a leader's return is mostly a forecast of what it will do with its cash: return it, invest it at the old rate, or buy growth at a full price. The two signs to watch are invested capital growing faster than profit and a rising share of goodwill. None of this says that the shares of high-ROIC companies earn more, because a share price can already hold a lasting return, which is what the tests of [gross profitability](/articles/gross-profitability-premium) and [the quality factor](/articles/quality-factor-returns) look at.
+Next to that, the reason for the fade matters as much as the speed. For these companies the profit kept growing and the return fell because the capital grew faster, a good part of it through acquisitions. My reading is that a forecast of a leader's return is mostly a forecast of what it will do with its cash: pay it out, invest it at the old rate or buy growth at a full price. The two signs to watch are capital growing faster than profit and a rising share of goodwill. None of this says that the shares of high-ROIC companies earn more, because a share price can already hold a lasting return, which is what the tests of [gross profitability](/articles/gross-profitability-premium) and [the quality factor](/articles/quality-factor-returns) look at.
 
 [^ff]: [Fama, E. F., and French, K. R. (2000). Forecasting Profitability and Earnings. Journal of Business, 73(2), 161-175](https://doi.org/10.2139/ssrn.40660){:target="_blank"}
 
