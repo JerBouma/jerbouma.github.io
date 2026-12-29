@@ -16,9 +16,10 @@ company joined the index), and so is the second share class of companies listed 
 
 Growth is the change in a fiscal year's revenue (or operating or net income) against the year before; a year after a
 loss (or zero) ranks lowest, so it counts in the median and as a year below it. A run of k years means growth above the median of that year's group in each of
-the k years after the ranking year. Every year from 2000 to 2014 is a start, followed for ten fiscal years to 2024:
-the data held fiscal 2025 accounts for only about 87% of the companies, mostly those whose fiscal year ends in the
-first months of 2026.
+the k years after the ranking year. Every year from 2000 to 2015 is a start, followed for ten fiscal years to 2025.
+A fiscal year is labelled with the calendar year that holds most of it, so fiscal 2025 of a company whose year ends in
+January to May 2026 is only in the data with an end date after 2025: the statements are read to 30 June 2026 and every
+fiscal year after 2025 is dropped.
 """
 
 import glob
@@ -36,13 +37,15 @@ logging.disable(logging.CRITICAL)
 
 SLUG = "revenue-growth-persistence"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
-RGP_CACHE = Path(os.environ.get("RGP_CACHE", "/root/.cache/website-tools/roe-mean-reversion"))
+RGP_CACHE = Path(os.environ.get("RGP_CACHE", "/root/.cache/website-tools/revenue-growth-persistence"))
 GOODWILL_CACHE = Path(os.environ.get("RGP_GOODWILL", "/root/.cache/website-tools/goodwill-impairments"))
 MEMBERS = Path(os.environ.get("RGP_MEMBERS", "/root/.cache/website-tools/capital-structure/members.pkl"))
 
-SOURCE = "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025"
+SOURCE = "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2025, the last ending in May 2026"
 PAPER = "Chan, Karceski and Lakonishok (2003), Journal of Finance"
-STARTS = range(2000, 2015)
+STARTS = range(2000, 2016)
+LAST_YEAR = 2025
+END_DATE = "2026-06-30"  # fiscal 2025 of the companies whose year ends in January to May 2026
 HORIZON = 10
 BORROWED = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI",
             "MD", "MEI", "MMI", "NL", "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN",
@@ -62,7 +65,8 @@ def values(series, digits: int = 4) -> list:
 def years(table: pd.DataFrame) -> pd.DataFrame:
     table = table[~table.index.duplicated()].copy()
     table.columns = [int(str(c)[:4]) for c in table.columns]
-    return table.T.groupby(level=0).last().T
+    table = table.T.groupby(level=0).last().T
+    return table.loc[:, [c for c in table.columns if c <= LAST_YEAR]]
 
 
 def growth(level: pd.DataFrame) -> pd.DataFrame:
@@ -80,11 +84,11 @@ def load() -> dict:
         MEMBERS.parent.mkdir(parents=True, exist_ok=True)
         pd.to_pickle({year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(1990, 2026)}, MEMBERS)
     members = pd.read_pickle(MEMBERS)
-    tickers = sorted(set().union(*[set(members[y]) for y in range(2000, 2025)]))
+    tickers = sorted(set().union(*[set(members[y]) for y in range(2000, 2026)]))
     (RGP_CACHE / "r").mkdir(parents=True, exist_ok=True)
     if not glob.glob(str(RGP_CACHE / "r" / "r_*.pkl")):
         for i in range(0, len(tickers), 40):
-            toolkit = Toolkit(tickers[i : i + 40], api_key=key, start_date="1990-01-01", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
+            toolkit = Toolkit(tickers[i : i + 40], api_key=key, start_date="1990-01-01", end_date=END_DATE, benchmark_ticker=None, progress_bar=False)
             income = toolkit.get_income_statement()
             pd.to_pickle({"inc": income[income.index.get_level_values(1).isin(INCOME)], "profile": toolkit.get_profile()}, RGP_CACHE / "r" / f"r_{i:05d}.pkl")
     if not (GOODWILL_CACHE / "data.pkl").exists():
@@ -147,9 +151,9 @@ class Study:
         return list(pd.Series(shares).unstack().mean())
 
     def five_year_fifths(self) -> pd.DataFrame:
-        """Median growth a year over the five years before and after each start from 2005 to 2019, by fifth of the years before."""
+        """Median growth a year over the five years before and after each start from 2005 to 2020, by fifth of the years before."""
         rows = {}
-        for start in range(2005, 2020):
+        for start in range(2005, 2021):
             group = [t for t in self.counted(start) if self.revenue.at[t, start - 5] > 0 and self.revenue.at[t, start] > 0]
             before = (self.revenue.loc[group, start] / self.revenue.loc[group, start - 5]) ** (1 / 5) - 1
             after = ((self.revenue.loc[group, start + 5] / self.revenue.loc[group, start]) ** (1 / 5) - 1).where(self.revenue.loc[group, start + 5] > 0)
@@ -168,10 +172,10 @@ class Study:
             "median": float(np.mean([r.median() for r in rates.values()]))}
 
     def acquisitions(self, k: int = 5, threshold: float = ACQUISITION) -> dict:
-        """Share of companies with a k-year run, split by whether goodwill jumped in one of the k years, starts 2004 to 2014."""
+        """Share of companies with a k-year run, split by whether goodwill jumped in one of the k years, starts 2004 to 2015."""
         revenue_growth = self.growth["Revenue"]
         out = {"all": [], "without": [], "with": [], "runs with": []}
-        for start in range(2004, 2015):
+        for start in range(2004, 2016):
             group = self.counted(start)
             present = revenue_growth.loc[group, [start + j for j in range(1, k + 1)]].notna().all(axis=1)
             group = present[present].index
@@ -196,7 +200,7 @@ def main() -> None:
     sector = study.runs("Revenue", by_sector=True)
     energy = set(study.sector[study.sector == "Energy"].index)
     checks = {"sector": sector[4], "2000 to 2007": study.runs("Revenue", starts=range(2000, 2008))[4],
-              "2008 to 2014": study.runs("Revenue", starts=range(2008, 2015))[4], "without energy": study.runs("Revenue", without=energy)[4]}
+              "2008 to 2015": study.runs("Revenue", starts=range(2008, 2016))[4], "without energy": study.runs("Revenue", without=energy)[4]}
     fifths = study.five_year_fifths()
     ten = study.ten_year_growth()
     deals = study.acquisitions()
@@ -206,21 +210,21 @@ def main() -> None:
     charts["rgp-runs"] = {
         "type": "line",
         "title": "Companies With Revenue Growth Above the Median Every Year",
-        "subtitle": "Share of S&P 500 members outside finance, by number of years in a row, starts 2000 to 2014, log scale",
+        "subtitle": "Share of S&P 500 members outside finance, by number of years in a row, starts 2000 to 2015, log scale",
         "x": in_a_row, "xname": "Years in a row", "format": "percent", "log": True,
         "series": [{"name": "Revenue", "data": values(revenue)}, {"name": "Chance", "data": values(chance)}],
         "source": SOURCE,
         "note": [
-            f"For every year from 2000 to 2014 the members of that year are followed for ten fiscal years. A run of five years means revenue grew faster than the median of the group in each of the five years after the start. The share is that of the companies with revenue in all those years, averaged over the 15 starts: about 300 companies for a run of five years.",
+            f"For every year from 2000 to 2015 the members of that year are followed for ten fiscal years. A run of five years means revenue grew faster than the median of the group in each of the five years after the start. The share is that of the companies with revenue in all those years, averaged over the 16 starts: about 300 companies for a run of five years.",
             "Chance is what a coin toss gives if growth above the median in one year said nothing about the next: half, a quarter, an eighth and so on.",
-            f"Measured against the median of the company's own sector instead of all members, {sector[4]:.1%} had a run of five years. Starts from 2000 to 2007 give {checks['2000 to 2007']:.1%}, starts from 2008 to 2014 {checks['2008 to 2014']:.1%}, and without energy companies {checks['without energy']:.1%}.",
+            f"Measured against the median of the company's own sector instead of all members, {sector[4]:.1%} had a run of five years. Starts from 2000 to 2007 give {checks['2000 to 2007']:.1%}, starts from 2008 to 2015 {checks['2008 to 2015']:.1%}, and without energy companies {checks['without energy']:.1%}.",
         ],
     }
 
     charts["rgp-profits"] = {
         "type": "line",
         "title": "Companies With Profit Growth Above the Median Every Year",
-        "subtitle": "Share of S&P 500 members outside finance, by number of years in a row, starts 2000 to 2014, log scale",
+        "subtitle": "Share of S&P 500 members outside finance, by number of years in a row, starts 2000 to 2015, log scale",
         "x": in_a_row, "xname": "Years in a row", "format": "percent", "log": True,
         "series": [{"name": "Operating income", "data": values(operating)}, {"name": "Net income", "data": values(net)},
                    {"name": "Chance", "data": values(chance)}],
@@ -242,18 +246,18 @@ def main() -> None:
             {"label": "Ten years", "type": "bar", "x": tens, "format": "percent",
              "series": [{"name": "Share of companies", "data": values([ten[t] for t in (0.05, 0.10, 0.15, 0.20)])}]},
         ],
-        "subtitle": "Revenue growth a year, S&P 500 members outside finance, starts 2005 to 2019 and 2000 to 2014",
+        "subtitle": "Revenue growth a year, S&P 500 members outside finance, starts 2005 to 2020 and 2000 to 2015",
         "source": SOURCE,
         "note": [
-            "First tab: at every start from 2005 to 2019 the members are ranked into fifths on their growth a year over the five fiscal years before, and the bars are the median growth of each fifth over those five years and the five after, averaged over the 15 starts.",
-            f"Second tab: growth a year over the ten fiscal years after each start from 2000 to 2014, for the members with revenue in both years. The median company grew {ten['median']:.1%} a year, before inflation.",
+            "First tab: at every start from 2005 to 2020 the members are ranked into fifths on their growth a year over the five fiscal years before, and the bars are the median growth of each fifth over those five years and the five after, averaged over the 16 starts.",
+            f"Second tab: growth a year over the ten fiscal years after each start from 2000 to 2015, for the members with revenue in both years. The median company grew {ten['median']:.1%} a year, before inflation.",
         ],
     }
 
     charts["rgp-deals"] = {
         "type": "bar",
         "title": "Five Years of Revenue Growth Above the Median, by Acquisitions",
-        "subtitle": "Share of S&P 500 members outside finance with a run of five years, starts 2004 to 2014",
+        "subtitle": "Share of S&P 500 members outside finance with a run of five years, starts 2004 to 2015",
         "x": ["All companies", "No large acquisition", "A large acquisition"], "format": "percent",
         "series": [{"name": "Run of five years", "data": values([deals["all"], deals["without"], deals["with"]])}],
         "hlines": [{"value": 0.5 ** 5, "label": "Chance"}],
