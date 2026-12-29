@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-One dollar put at the end of June 1963 in the US companies that bought back more of their own shares than they issued, and moved every year to the companies that did so next, grew to about $2,200 by the end of 2025. In the fifth of issuers that added the most new shares it grew to about $42, not that much more than the $15 that Treasury bills turned it into.
+One dollar put at the end of June 1963 in the US companies that bought back more of their own shares than they issued, and moved every year to the companies that did so next, grew to about $2,200 by the end of 2025. In the fifth of issuers that added the most new shares it grew to about $42, against about $15 in Treasury bills.
 
-Did companies that issued many new shares go on to disappoint their shareholders? In US data from 1963 to 2025 they did, and by a wide margin, while the companies that bought back shares did a little better than the market. Standard theory says that selling or buying shares at a fair price neither creates nor destroys value, and this test doesn't contradict that. It asks whether a company's choice to issue or to buy back told investors something about its shares that the price didn't show yet. I use Kenneth French's sorts of all US shares on the change in their number of shares, from July 1963 to December 2025.
+Did companies that issued many new shares go on to disappoint their shareholders? In US data from 1963 to 2025 they did, and by a wide margin, while the companies that bought back shares did about 2 points a year better than the market. Standard theory says that selling or buying shares at a fair price neither creates nor destroys value, and this test doesn't contradict that. It asks whether a company's choice to issue or to buy back told investors something about its shares that the price didn't show yet. I use Kenneth French's sorts of all US shares on the change in their number of shares, from July 1963 to December 2025.
 
 ## The Heaviest Issuers Earned the Least
 
@@ -75,11 +75,11 @@ alpha = {
 
 **The net buyers returned about 13% a year and the heaviest issuers about 6%.** The market as a whole returned about 11%. The groups of issuers fall away towards the end, with the sharpest drop in the last one, where the number of shares typically went up by a quarter or more in a single year.
 
-The heaviest issuers were also the most volatile group, so they carried more risk and earned less. That doesn't overturn the rule that more risk should be paid: it holds for shares against Treasury bills, but it didn't hold within the stock market here, just as it didn't for [shares with a high and a low beta](/articles/capm-beta-test). Once their higher market risk is counted, the heaviest issuers trailed the market by about 5 points a year. The net buyers were ahead of it by between 2 and 3 points, so most of the gap comes from the issuers.
+The heaviest issuers were also more volatile than the market, so they carried more risk and earned less. That doesn't overturn the rule that more risk should be paid: it holds for shares against Treasury bills, but it didn't hold within the stock market here, just as it didn't for [shares with a high and a low beta](/articles/capm-beta-test). Once their higher market risk is counted, the heaviest issuers trailed the market by about 5 points a year. The net buyers were ahead of it by between 2 and 3 points, so most of the gap comes from the issuers.
 
 ## Small and Large Issuers Both Lagged
 
-The pattern was known in pieces long before it got a name. Tim Loughran and Jay Ritter found that companies which sold shares between 1970 and 1990, on the stock market for the first time or again, returned only 5% to 7% a year in the five years after.[^lr] In the same year David Ikenberry, Josef Lakonishok and Theo Vermaelen showed that companies announcing a buyback beat comparable companies by about 12% over the four years after.[^ilv] Jeffrey Pontiff and Artemiza Woodgate then looked at the change in the number of shares, whatever the reason for it, and found that after 1970 it predicted returns more reliably than size, value or momentum.[^pw]
+The pattern was known in pieces long before it got a name. Tim Loughran and Jay Ritter found that companies which sold shares between 1970 and 1990, on the stock market for the first time or again, returned only 5% to 7% a year in the five years after.[^lr] In the same year David Ikenberry, Josef Lakonishok and Theo Vermaelen showed that companies announcing a buyback beat comparable companies by about 12% over the four years after.[^ilv] Jeffrey Pontiff and Artemiza Woodgate then looked at the change in the number of shares, whatever the reason for it, and found that after 1970 it predicted returns more reliably than size, value or momentum, while before 1970 it mostly didn't.[^pw]
 
 The usual reading is timing. Managers know their company better than anyone, so they sell new shares when the price looks high and buy back when it looks low, and investors are slow to take the hint. Another reading needs no mistakes by anyone: a company that raises a lot of money has many plans to fund, and plans pass more easily when investors ask for a low return, the argument behind [the investment factor](/articles/investment-factor-cma). Either way, if it were only about small companies that few people follow, the gap would be gone among the largest. It wasn't:
 
@@ -148,25 +148,25 @@ table = groups.assign(Market=factors["Mkt-RF"] + factors["RF"])
 
 # compound return per year and the return that market risk doesn't explain, before and after 2008
 periods = {"1963 to 2007": slice("1963-07", "2007-12"), "2008 to 2025": slice("2008-01", "2025-12")}
-returns = pd.DataFrame({period: per_year(table.loc[part]) for period, part in periods.items()})
+returns = pd.DataFrame({period: per_year(table.loc[part]) for period, part in periods.items()}).T
 adjusted = pd.DataFrame({
     period: {
         name: sm.OLS((groups[name] - factors["RF"]).loc[part], sm.add_constant(factors["Mkt-RF"].loc[part])).fit().params["const"] * 12
         for name in groups
     }
     for period, part in periods.items()
-})
+}).T
 
 # the gap between the two ends by decade
 gap = groups["Net buyers"] - groups["Issued most"]
 by_decade = gap.groupby(gap.index.year // 10 * 10).mean() * 12
 ```
 {% endcapture %}
-{% include ft-chart.html id="nsi-time" src="/assets/data/article-charts.json" label="Compound return per year of US net buyers, the heaviest issuers and the market before and after 2008, the return market risk doesn't explain, and the gap by decade" code=code_time mcp="Using Kenneth French's US portfolios formed on net share issues (value-weighted, monthly), what was the compound return per year of the net buyers, the highest issuance quintile and the market from July 1963 to December 2007 and from January 2008 to December 2025?" %}
+{% include ft-chart.html id="nsi-time" src="/assets/data/article-charts.json" label="Compound return per year of US net buyers, the heaviest issuers and the market before and after 2008, and the gap between net buyers and the heaviest issuers by decade" code=code_time mcp="Using Kenneth French's US portfolios formed on net share issues (value-weighted, monthly), what was the compound return per year of the net buyers, the highest issuance quintile and the market from July 1963 to December 2007 and from January 2008 to December 2025?" %}
 
 **The heaviest issuers trailed the market by about 4 points a year after 2008, close to the 5 points before it.** Counted against their market risk the lag was about as large as before, and too large to be chance in both periods.
 
-The net buyers are the ones that changed. They had beaten the market by about 3 points a year up to 2007 and roughly matched it after. So the gap between the two ends was about half as large in the later years. With eighteen years of data, a change of that size could still be chance. The smallest gaps of any decade came in the 2010s and in the years from 2020 to 2025.
+The net buyers are the ones that changed. They had beaten the market by about 3 points a year up to 2007 and roughly matched it after. So the gap between the two ends shrank from about 8 points a year to about 5. With eighteen years of data, a change of that size could still be chance. The smallest gaps of any decade came in the 2010s and in the years from 2020 to 2025.
 
 ## Where It Misleads: Profitability and Investment Explain Much of It
 
@@ -246,6 +246,6 @@ For a professional the use is at the bottom of a list. When a company's share co
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads Kenneth French's portfolios and factors and measures [the exposure of a share to these factors](/projects/financetoolkit/docs/performance). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
-**Further reading:** Kent Daniel and Sheridan Titman, [Market Reactions to Tangible and Intangible Information](https://doi.org/10.1111/j.1540-6261.2006.00884.x){:target="_blank"} (Journal of Finance, 2006), with a composite issuance measure that also counts share-financed takeovers and staff pay. Eugene F. Fama and Kenneth R. French, [Dissecting Anomalies with a Five-Factor Model](https://doi.org/10.1093/rfs/hhv043){:target="_blank"} (Review of Financial Studies, 2016). My own tests of the neighbouring ideas: [the investment factor](/articles/investment-factor-cma) and [shareholder yield](/articles/shareholder-yield).
+**Further reading:** Kent Daniel and Sheridan Titman, [Market Reactions to Tangible and Intangible Information](https://doi.org/10.1111/j.1540-6261.2006.00884.x){:target="_blank"} (Journal of Finance, 2006), where a composite measure of equity issuance forecasts returns on its own. Eugene F. Fama and Kenneth R. French, [Dissecting Anomalies with a Five-Factor Model](https://doi.org/10.1093/rfs/hhv043){:target="_blank"} (Review of Financial Studies, 2016). My own tests of the neighbouring ideas: [the investment factor](/articles/investment-factor-cma) and [shareholder yield](/articles/shareholder-yield).
 
 {% include ft-charts-script.html %}

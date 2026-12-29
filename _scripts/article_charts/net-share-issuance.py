@@ -172,8 +172,7 @@ def charts():
         "note": ["Jeffrey Pontiff and Artemiza Woodgate published their test of share issuance in the Journal of Finance in April 2008, so 2008 to 2025 is data their paper had not seen.",
                  f"The gap in average monthly returns was {facts['gap periods']['to 2007'][0]:.1%} a year to 2007 (t-value {facts['gap periods']['to 2007'][1]:.1f}) and {facts['gap periods']['from 2008'][0]:.1%} from 2008 (t-value {facts['gap periods']['from 2008'][1]:.1f}); the t-value of the change is {abs(facts['gap periods']['t of the difference']):.1f}.",
                  f"Adjusted for market risk, the return per year that the market doesn't explain: heaviest issuers {m['to 2007'][MOST][0]:.1%} to 2007 (t-value {m['to 2007'][MOST][1]:.1f}) and {m['from 2008'][MOST][0]:.1%} from 2008 (t-value {m['from 2008'][MOST][1]:.1f}), with a beta of {m['from 2008'][MOST][2]:.1f} from 2008; net buyers {m['to 2007'][BUY][0]:.1%} (t-value {m['to 2007'][BUY][1]:.1f}) and {m['from 2008'][BUY][0]:.1%} (t-value {m['from 2008'][BUY][1]:.1f})."],
-        "tabs": [chart("bar", "Before and after", "Return before and after 2008", split, digits=5, subtitle="Compound return per year with dividends, July 1963 to December 2007 and January 2008 to December 2025"),
-                 chart("bar", "Adjusted for market risk", "Return the market doesn't explain", adjusted, digits=5, subtitle="Constant of a regression of the monthly return above Treasury bills on the market, times twelve, per year"),
+        "tabs": [chart("bar", "Before and after", "Return before and after 2008", split.T, digits=5, subtitle="Compound return per year with dividends, July 1963 to December 2007 and January 2008 to December 2025"),
                  chart("bar", "By decade", "Net buyers minus the heaviest issuers by decade", decades, subtitle="Average monthly return times twelve, July 1963 to December 2025")],
     }
 

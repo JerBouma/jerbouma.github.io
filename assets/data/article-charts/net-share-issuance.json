@@ -543,57 +543,34 @@
      "label": "Before and after",
      "title": "Return before and after 2008",
      "x": [
-      "Net buyers",
-      "Market",
-      "Issued most"
+      "1963 to 2007",
+      "2008 to 2025"
      ],
      "format": "percent",
      "series": [
       {
-       "name": "1963 to 2007",
+       "name": "Net buyers",
        "data": [
         0.13682,
-        0.10614,
-        0.05867
+        0.11797
        ]
       },
       {
-       "name": "2008 to 2025",
+       "name": "Market",
        "data": [
-        0.11797,
-        0.11206,
+        0.10614,
+        0.11206
+       ]
+      },
+      {
+       "name": "Issued most",
+       "data": [
+        0.05867,
         0.06949
        ]
       }
      ],
      "subtitle": "Compound return per year with dividends, July 1963 to December 2007 and January 2008 to December 2025"
-    },
-    {
-     "type": "bar",
-     "label": "Adjusted for market risk",
-     "title": "Return the market doesn't explain",
-     "x": [
-      "Net buyers",
-      "Issued most"
-     ],
-     "format": "percent",
-     "series": [
-      {
-       "name": "1963 to 2007",
-       "data": [
-        0.03196,
-        -0.04647
-       ]
-      },
-      {
-       "name": "2008 to 2025",
-       "data": [
-        0.01054,
-        -0.05174
-       ]
-      }
-     ],
-     "subtitle": "Constant of a regression of the monthly return above Treasury bills on the market, times twelve, per year"
     },
     {
      "type": "bar",
