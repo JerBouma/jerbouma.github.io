@@ -571,3 +571,18 @@ get_binomial_model--tian: *tree
 get_binomial_model--trigeorgis: *tree
 get_binomial_model--leisen-reimer: *tree
 get_binomial_model--exact-inversion: *tree
+
+get_autocallable_note:
+  chart: tabs
+  title: Autocallable Note
+  tabs:
+  - label: Fair Coupon
+    columns: [Fair Coupon]
+    chart: bar
+    format: percent
+    subtitle: Coupon per year at which the note is worth its issue price
+  - label: Probabilities
+    columns: [Early Redemption Probability, Loss Probability]
+    chart: bar
+    format: percent
+    subtitle: Chance of an early redemption and of a loss at maturity

@@ -6064,7 +6064,7 @@ Which returns:
 ## get_maximum_omega_weights
 Calculate the weights of the portfolio with the highest Omega ratio over the historical returns: the gains above a minimum acceptable return divided by the losses below it.
 
-The Omega ratio of Keating and Shadwick (2002) divides the gains above a minimum acceptable return by the losses below it. It uses the whole return distribution instead of its mean and variance, so it rewards positive skew and penalizes fat left tails that a Sharpe ratio overlooks.
+The maximum Omega portfolio is the mix of assets whose returns above a minimum acceptable return, zero by default, most outweigh its shortfalls below it. It maximizes the Omega ratio of Keating and Shadwick (2002), the gains above that return divided by the losses below it, which uses the whole return distribution instead of its mean and variance, so it rewards positive skew and penalizes fat left tails that a Sharpe ratio overlooks.
 
 With $$\tau$$ the minimum acceptable return, $$\Omega(w) = 1 + \frac{\bar{r}' \cdot w - \tau}{\mathbb{E}\left[\max\left(0, \tau - r'_{t} \cdot w\right)\right]}$$. This ratio is maximized exactly as a linear programme with the Charnes-Cooper transformation: with $$y = \kappa \cdot w$$ and $$\kappa > 0$$, maximize $$\bar{r}' \cdot y - \tau \cdot \kappa$$ subject to $$\frac{\sum_{t=1}^{T} \max\left(0, \tau \cdot \kappa - r'_{t} \cdot y\right)}{T} = 1$$ and the weight constraints, then $$w = \frac{y}{\kappa}$$.
 
@@ -7674,7 +7674,7 @@ Which returns:
 ## get_black_litterman_weights
 Calculate the Black-Litterman expected returns and the weights they lead to.
 
-Historical average returns make mean-variance weights extreme and unstable. Black-Litterman expected returns start from the returns at which holding the market portfolio is optimal, so that without views the weights are the market weights, and only the views of the investor move them away, in proportion to the confidence in each.
+Black-Litterman builds a portfolio from the market's weights and an investor's own views on what assets will return: without views it holds the market, and each view tilts the weights away from it, in proportion to the confidence in that view. It exists because historical average returns make mean-variance weights extreme and unstable, so the expected returns start instead from those at which holding the market portfolio is optimal.
 
 Views are absolute ({"AAPL": 0.10}: AAPL returns 10% a year in total, risk free rate included) or relative ({"AAPL-MSFT": 0.02}: AAPL beats MSFT by 2% a year). Without a confidence, a view is as uncertain as the variance of the view portfolio scaled by $$\tau$$, the uncertainty of the implied returns relative to the covariance (He and Litterman, 1999); a confidence c scales that by $$\frac{1 - c}{c}$$, the method of Idzorek (2005) in the closed form of Walters (2014), so a confidence of 0.5 keeps that uncertainty and one close to 1 moves the return all the way to the view. The risk aversion is 2.5 by default, the value He and Litterman (1999) use for the world market, or the one the benchmark implies, its annualized average excess return over its annualized variance. The weights are the mean-variance portfolio of the posterior returns with the same risk aversion. Without views, or with relative views only, the risk free rate shifts every return by the same amount and leaves the weights unchanged; an absolute view is compared with the implied total return, so there it matters.
 
@@ -7941,11 +7941,11 @@ Check weights against the limits the optimizers take: per limit the value the we
 
 The optimizers find weights that meet a set of limits; this checks weights that already exist, such as those held now or those of a proposal, against the same limits. The weights are checked as they are given: they are not scaled to sum to one and nothing is optimized. Every limit is read as the optimizers read it:
 
-- Per asset, the weight $$w_{i}$$ against `minimum_weight` and `maximum_weight`.
+- Per asset, the weight $$w_{i}$$ against the minimum and maximum weight.
 - Per sector and country with bounds, the total weight of its assets, the sum of their $$w_{i}$$.
-- The net exposure $$\sum_{i=1}^{N} w_{i}$$, which the optimizers hold at exactly `net_exposure`.
-- The gross exposure $$\sum_{i=1}^{N} \left\lvert w_{i}\right\rvert$$ against `gross_exposure`, when given.
-- The turnover $$\sum_{i=1}^{N} \left\lvert w_{i} - w_{0,i}\right\rvert$$ from the current weights $$w_{0,i}$$ against `maximum_turnover`, when there are current weights.
+- The net exposure $$\sum_{i=1}^{N} w_{i}$$, which the optimizers hold at exactly the net exposure asked for.
+- The gross exposure $$\sum_{i=1}^{N} \left\lvert w_{i}\right\rvert$$ against the gross exposure limit, when given.
+- The turnover $$\sum_{i=1}^{N} \left\lvert w_{i} - w_{0,i}\right\rvert$$ from the current weights $$w_{0,i}$$ against the maximum turnover, when there are current weights.
 
 Read each row as one limit: a Difference of zero, shown as Within in the Result column, means the weights meet it, and a positive or negative Difference is the amount by which the value is over the maximum or under the minimum, in the same decimal units as the weights. The Result column restates that amount in percentage points, and a breach here is a breach of the weights as given, because nothing is scaled or repaired.
 
@@ -8027,7 +8027,7 @@ portfolio that holds nothing meets.
 its maximum) are refused.
 - The sector and country of each asset are those of its company profile, as for
 the optimizers (an asset without one, such as the benchmark, is in none). With
-`look_through=True` they are what the assets hold, also as for the optimizers:
+look-through they are what the assets hold, also as for the optimizers:
 the Value of a sector or country is $$\sum_{i=1}^{N} s_{i,g} \cdot w_{i}$$, a fund by its
 share $$s_{i,g}$$ in it and a stock fully towards its own.
 

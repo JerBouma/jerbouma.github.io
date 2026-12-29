@@ -329,4 +329,20 @@ module DocsIllustrations
     d.given(d.rows(100,[["Bucket 1", "Bucket 1"],:t,[[70,:a,nil,["Bought: 70", "70"]],[30,:o,nil,["Sold: 30", "30"]]]],[["Bucket 2", "Bucket 2"],:t,[[50,:a,nil,["50", "50"]],[50,:o,nil,["50", "50"]]]],[["Bucket 3", "Bucket 3"],:t,[[35,:a,nil,["35", "35"]],[65,:o,nil,["65", "65"]]]],[["Bucket 4", "Bucket 4"],:t,[[80,:a,nil,["80", "80"]],[20,:o,nil,["20", "20"]]]]), [["Blue: buys in the bucket, orange: sells", "Blue: buys, orange: sells"],:a,nil], [["Buckets: 4", "Buckets: 4"],:v,nil], [["Volume of each: 100", "Volume of each: 100"],:g])
   end
 
+  DRAWINGS["risk/trading-cost"] = lambda do |d|
+    items = [[:fill, [[0, 0], [1, 10], [1, 17], [0, 7]], :o], [:line, [[-0.4, 0], [0, 0], [1, 10], [1.55, 10]], :a], [:line, [[0, 7], [1, 17]], :o],
+             [:line, [[0, 12], [1, 12]], :v, true], [:gap, 0.5, 0, 5, :a, ["Half of permanent: 0.05%", "Half: 0.05%"], :right], [:gap, 0.5, 5, 12, :o, nil],
+             [:text, 0.47, 7.4, ["Temporary: 0.07%", "0.07%"], :o, :end], [:dot, 0.5, 12, :v, ["Average cost: 0.12%", "Cost: 0.12%"], :upleft],
+             [:text, 1.52, 7.7, ["Permanent: 0.10%", "Stays: 0.10%"], :a, :end]]
+    d.given(d.plot(["Rise of the price", "Rise of the price"], [-0.4, 1.55], [-1.5, 19], items, :zero => true, :ticks => [[0, ["Order starts", "Start"]], [1, ["Order is done", "Done"]]]),
+            [["Price in the market", "Price in the market"], :a, :line], [["Price that the order pays", "Price the order pays"], :o, :line])
+  end
+
+  DRAWINGS["risk/execution-schedule"] = lambda do |d|
+    left = [100, 60, 35, 19, 9, 0].each_with_index.map { |v, i| [i, v] }
+    items = [[:line, [[0, 100], [5, 0]], :n, true], [:line, [[0, 148], [5, 148]], :v], [:text, 2.5, 153, ["5 days in total", "5 days in total"], :v, :mid], [:line, [[1, 124], [5, 124]], :o], [:text, 3, 129, ["4 days left after day 1", "4 days left after day 1"], :o, :mid],
+             [:line, left, :g], [:dots, left[2..], :g], [:dot, 0, 100, :a, ["Order: 100,000 shares", "Order: 100,000"], :upright], [:dot, 1, 60, :g, ["60,000 left", "60,000"], :downleft], [:text, 3.1, 45, ["Even pace", "Even pace"], :m, :start]]
+    d.given(d.plot(["Shares still to sell (thousands)", "Shares still to sell (thousands)"], [0, 5], [0, 166], items, :left => 8, :right => 8, :ticks => (0..5).map { |i| [i, i.zero? ? "Start" : i == 5 ? "Day 5" : i.to_s] }),
+            [["S for 4 days: 7.25", "S for 4 days: 7.25"], :o, :line], [["S for 5 days: 12.10", "S for 5 days: 12.10"], :v, :line])
+  end
 end

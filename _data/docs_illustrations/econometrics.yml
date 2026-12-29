@@ -798,8 +798,10 @@ difference-in-differences-did:
     tickers, $$\beta_{2}$$ the change the control tickers went through, and $$\delta$$ the extra change of the treated
     tickers beyond it.
   reword:
-    The coefficient $$\delta$$ of: >-
-      Where $$\beta_{0}$$ is the average of the control tickers before the event, $$\beta_{1}$$ the normal gap of
+    Where $$y_{i,t}$$ is the: >-
+      Where $$y_{i,t}$$ is the return of ticker i on date t, $$\text{Treated}_{i}$$ is 1 for the treated tickers and
+      0 for the control tickers, and $$\text{Post}_{t}$$ is 1 on or after the event date and 0 before it. In the
+      regression, $$\beta_{0}$$ is the average of the control tickers before the event, $$\beta_{1}$$ the normal gap of
       the treated tickers, $$\beta_{2}$$ the change the control tickers went through, and $$\delta$$ the extra change
       of the treated tickers beyond it: the treatment effect, equal to the difference of the four group means above.
   lead: >-

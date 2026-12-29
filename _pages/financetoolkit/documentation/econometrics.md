@@ -146,7 +146,7 @@ $$
 \hat{\delta} = \left(\operatorname{mean}\left(y_{\text{treated},\text{post}}\right) - \operatorname{mean}\left(y_{\text{treated},\text{pre}}\right)\right) - \left(\operatorname{mean}\left(y_{\text{control},\text{post}}\right) - \operatorname{mean}\left(y_{\text{control},\text{pre}}\right)\right)
 $$
 
-Where $$y_{i,t}$$ is the return of ticker i on date t, $$\text{Treated}_{i}$$ is 1 for the treated tickers and 0 for the control tickers, and $$\text{Post}_{t}$$ is 1 on or after the event date and 0 before it. The coefficient $$\delta$$ of the Treated x Post interaction is the treatment effect, equal to the difference of the four group means in the second line.
+Where $$y_{i,t}$$ is the return of ticker i on date t, $$\text{Treated}_{i}$$ is 1 for the treated tickers and 0 for the control tickers, and $$\text{Post}_{t}$$ is 1 on or after the event date and 0 before it. The coefficient $$\delta$$ of the Treated x Post interaction is the treatment effect, equal to the change in the average return of the treated tickers from before to after the event minus that of the control tickers.
 
 With returns as the outcome, $$\delta$$ is the change in the average return per period after the event, not the price impact around it, which an event study measures. The estimate rests on parallel trends, so the first check is whether both groups moved alike before the event. The panel stacks tickers observed on the same dates, whose returns are correlated, while the standard errors treat every observation as independent, so the p-value tends to be too low for closely related tickers.
 
@@ -710,11 +710,11 @@ Which returns:
 
 |                                |    Value |
 |:-------------------------------|---------:|
-| Cumulative Abnormal Return     |   0.2042 |
-| CAR t-statistic                |   1.8678 |
-| CAR p-value                    |   0.063  |
+| Cumulative Abnormal Return     |   0.2041 |
+| CAR t-statistic                |   1.868  |
+| CAR p-value                    |   0.0629 |
 | Alpha                          |   0.0018 |
-| Beta                           |   2.0784 |
+| Beta                           |   2.0762 |
 | Estimation Window Observations | 250      |
 
 ---
@@ -3952,6 +3952,8 @@ Smoothing with drift.
 years (the heuristic of Hyndman et al., 2008). The Theta Method deseasonalizes the series by a
 classical decomposition (multiplicative for positive data) when its autocorrelation at the season is
 significant at 10%.
+- The exponential smoothing model of `get_out_of_sample_validation` measures how often the prediction interval
+held on data the method was not fitted on.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
 
 **As an example:**
@@ -5024,8 +5026,9 @@ pd.Series: The RMSE or the MAE (named "RMSE" or "MAE"), indexed by unordered
 **Notes:**
 
 - The series $$a_{t}$$ and $$b_{t}$$ are the two tickers' `column` (Return by default).
-- The tracking error is `Performance.get_tracking_error`. To evaluate a forecasting model (ARIMA or
-VAR) rather than one asset as a naive forecast of another, use `get_out_of_sample_validation`.
+- The tracking error is `Performance.get_tracking_error`. To evaluate a forecasting model (ARIMA,
+VAR or exponential smoothing) rather than one asset as a naive forecast of another, use
+`get_out_of_sample_validation`.
 
 **As an example:**
 
@@ -5053,11 +5056,13 @@ Which returns:
 ---
 
 ## get_out_of_sample_validation
-Calculate the out-of-sample forecast error of an ARIMA or VAR forecast of every ticker: its RMSE and MAE on a holdout the model was not fitted on.
+Calculate the out-of-sample forecast error of an ARIMA, VAR or exponential smoothing forecast of every ticker: its RMSE and MAE on a holdout the model was not fitted on, next to those of the naive forecast, and for exponential smoothing how often its prediction interval held.
 
-Out-of-sample validation measures how well a model forecasts data it was not fitted on. The model is fitted only on a training portion of the history and forecasts the held-out remainder, and the forecast is scored against what actually happened with the Root Mean Squared Error (RMSE) and the Mean Absolute Error (MAE).
+Out-of-sample validation measures how well a model forecasts data it was not fitted on. The model is fitted only on a training portion of the history and forecasts the held-out remainder, and the forecast is scored against what actually happened with the Root Mean Squared Error (RMSE) and the Mean Absolute Error (MAE). The same holdout is also forecast with the naive forecast, the last value of the training sample for every step, and the errors of the model are divided by those of the naive forecast.
 
-The model is either an ARIMA fitted on each ticker's own training series, or a VAR fitted on the training series of each ticker together with the other tickers, of which only the ticker's own forecast is scored against its holdout.
+The model is either an ARIMA fitted on each ticker's own training series, a VAR fitted on the training series of each ticker together with the other tickers, of which only the ticker's own forecast is scored against its holdout, or one of the exponential smoothing methods or the Theta method, fitted on each ticker's own training series.
+
+The exponential smoothing methods and the Theta method also give a prediction interval, which is meant to contain the realized value with a given confidence. Two more rows say whether it did: the Coverage, the share of the holdout within the interval, and the Interval Score, the average width of the interval plus a penalty for every value outside it.
 
 The formula for the out-of-sample validation is as follows:
 
@@ -5073,9 +5078,43 @@ $$
 \text{MAE} = \frac{\sum \left\lvert Y_{t} - \hat{Y}_{t}\right\rvert}{H}
 $$
 
-Where n is the number of observations, the training sample the first of them, $$Y_{t}$$ the level of the series and $$\hat{Y}_{t}$$ the H-step forecast of the model fitted on the training sample only, over the remaining H observations of the holdout, over which both sums run.
+$$
+\text{Naive RMSE} = \sqrt{\frac{\sum (Y_{t} - Y_{T})^{2}}{H}}
+$$
 
-Both errors are in the units of the series, and a lower value means a more accurate forecast.
+$$
+\text{Naive MAE} = \frac{\sum \left\lvert Y_{t} - Y_{T}\right\rvert}{H}
+$$
+
+$$
+\text{Relative RMSE} = \frac{\text{RMSE}}{\text{Naive RMSE}}
+$$
+
+$$
+\text{Relative MAE} = \frac{\text{MAE}}{\text{Naive MAE}}
+$$
+
+$$
+\text{Miss}_{t} = \max\left(L_{t} - Y_{t}, Y_{t} - U_{t}, 0\right)
+$$
+
+$$
+\text{Coverage} = \frac{\sum \left(1 - \operatorname{sign}\left(\text{Miss}_{t}\right)\right)}{H_{b}}
+$$
+
+$$
+\text{Interval Score} = \frac{\sum \left(U_{t} - L_{t} + \frac{2 \cdot \text{Miss}_{t}}{1 - c}\right)}{H_{b}}
+$$
+
+Where n is the number of observations, the training sample the first of them, $$Y_{t}$$ the level of the series, $$Y_{T}$$ its last value in the training sample and $$\hat{Y}_{t}$$ the H-step forecast of the model fitted on the training sample only, over the remaining H observations of the holdout, over which all sums run. $$L_{t}$$ and $$U_{t}$$ are the lower and upper bound of the prediction interval, $$\text{Miss}_{t}$$ is how far the level lies outside them and c is the confidence of the interval. The Coverage and Interval Score run over the $$H_{b}$$ observations of the holdout that have both bounds.
+
+The errors are in the units of the series, and a lower value means a more accurate forecast.
+
+The Relative RMSE and Relative MAE say whether the model was worth using here: below 1 it was closer to the holdout than the naive forecast, above 1 it was further away, and 1 means it did equally well. It is one test on one holdout, forecast from a single date, so a ratio below 1 does not prove that the model forecasts better in general: for a random walk no forecast is better on average than its last value, yet a single holdout can still favour a model. The ratio is not the Mean Absolute Scaled Error (MASE), which divides by the average one-step error of the naive forecast within the training sample.
+
+For a price the naive forecast says that the price stays as it is, the forecast of a random walk without a drift. For returns it repeats the last return of the training sample, which is mostly noise and an easy forecast to beat: when returns are independent, its mean squared error is on average about twice that of forecasting their average. A ratio below 1 on returns therefore says little.
+
+The Coverage is a fraction to hold against the confidence of the interval: well below it the interval was too narrow, so the model was too sure of itself, and well above it the interval was wider than needed. A wide interval always holds, which the Interval Score corrects for: it is in the units of the series and lower is better. A miss weighs more the higher the confidence, so compare scores only at the same confidence. The steps of one holdout are not independent, as a price that leaves the interval tends to stay outside it for a while, so the Coverage of a single holdout can be far from the confidence by chance.
 
 **Also known as:** hold-out validation, train/test split validation.
 
@@ -5083,6 +5122,8 @@ Both errors are in the units of the series, and a lower value means a more accur
 
 - paper | Tashman, L.J. (2000). "Out-of-Sample Tests of Forecasting Accuracy: An Analysis and Review." International Journal of Forecasting, 16(4), 437-450.
 - paper | Hyndman, R.J. and Koehler, A.B. (2006). "Another Look at Measures of Forecast Accuracy." International Journal of Forecasting, 22(4), 679-688.
+- paper | Hyndman, R.J. and Athanasopoulos, G. (2021). "Forecasting: Principles and Practice." 3rd edition, OTexts. [https://otexts.com/fpp3/toolbox.html](https://otexts.com/fpp3/toolbox.html){:target="_blank"}
+- paper | Gneiting, T. and Raftery, A.E. (2007). "Strictly Proper Scoring Rules, Prediction, and Estimation." Journal of the American Statistical Association, 102(477), 359-378.
 - library | Referenced against statsmodels' [VAR](https://www.statsmodels.org/stable/generated/statsmodels.tsa.vector_ar.var_model.VAR.html){:target="_blank"}
 - library | Referenced against statsmodels' [rmse](https://www.statsmodels.org/stable/generated/statsmodels.tools.eval_measures.rmse.html){:target="_blank"}
 - library | Referenced against statsmodels' [meanabs](https://www.statsmodels.org/stable/generated/statsmodels.tools.eval_measures.meanabs.html){:target="_blank"}
@@ -5094,7 +5135,8 @@ Both errors are in the units of the series, and a lower value means a more accur
 - <u>column (str, optional):</u> The historical data column to validate. Defaults
 to "Adj Close".
 - <u>model (str, optional):</u> The forecasting model. Options are: "arima" (ARIMA), "var"
-(Vector Autoregression). Defaults to "arima".
+(Vector Autoregression), "exponential_smoothing" (exponential smoothing or the
+Theta method, see `method`). Defaults to "arima".
 - <u>train_fraction (float, optional):</u> The fraction of observations used for
 training; the remainder is the holdout. Defaults to 0.8.
 - <u>p (int, optional):</u> The ARIMA autoregressive order (`model="arima"` only).
@@ -5109,6 +5151,14 @@ free intercept (`model="arima"` only). Defaults to True.
 - <u>other_tickers (list[str] &#124; None, optional):</u> The other assets to include in
 the VAR system alongside the ticker being validated (`model="var"` only).
 Defaults to None, meaning every other ticker in the Toolkit instance.
+- <u>method (str, optional):</u> The smoothing method (`model="exponential_smoothing"` only), as in
+`get_exponential_smoothing_forecast`. Options are: "simple", "holt", "damped",
+"holt_winters", "theta". Defaults to "simple".
+- <u>seasonal_periods (int &#124; None, optional):</u> The periods in a season of the "holt_winters"
+and "theta" methods (`model="exponential_smoothing"` only). Defaults to None, which
+takes a year of observations from the spacing of the dates.
+- <u>confidence (float, optional):</u> The confidence of the prediction interval
+(`model="exponential_smoothing"` only). Defaults to 0.95.
 - <u>include_benchmark (bool, optional):</u> Whether to include "Benchmark" among
 the tickers validated (and, for `model="var"`, among the default
 `other_tickers`). Defaults to False.
@@ -5121,27 +5171,34 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: `RMSE`, `MAE` and `Holdout Observations`, one column per
-ticker. With `model="arima"` each ticker uses its own history and a ticker
-without enough data has an empty (NaN) column.
+pd.DataFrame: `RMSE`, `MAE`, `Holdout Observations`, `Naive RMSE`, `Naive MAE`,
+`Relative RMSE` and `Relative MAE`, one column per ticker. The relative errors
+are NaN when the naive error is 0. With `model="exponential_smoothing"` the rows
+`Coverage` and `Interval Score` follow. With that model and `model="arima"` each ticker
+uses its own history and a ticker without enough data has an empty (NaN) column.
 
 **Raises:**
 
-ValueError: If `model` is not "arima" or "var", or (for `model="var"`)
-fewer than 2 tickers are available to form a VAR system.
+ValueError: If `model` or `method` is not one of its options, `confidence` is not
+between 0 and 1, or (for `model="var"`) fewer than 2 tickers are available to form
+a VAR system.
 
 **Notes:**
 
-- Requires statsmodels for the ARIMA model, the default; the VAR model does not
+- Requires statsmodels for the ARIMA model, the default, and exponential smoothing; the VAR model does not
 (`pip install financetoolkit[econometrics]`).
 - The training sample is the first 80% by default of the column level (Adj Close by default). The ARIMA model
 (`time_series_model.get_arima_forecast`) is an ARIMA(1, 1, 1) by default, with p, d, q and `add_constant` as in
 `get_arima_forecast`. The VAR model (`time_series_model.get_var_forecast`) has the order lags and uses
-`other_tickers`, by default every other ticker in the Toolkit instance.
+`other_tickers`, by default every other ticker in the Toolkit instance. The exponential smoothing model
+(`smoothing_model.get_exponential_smoothing_forecast`) uses `method`, `seasonal_periods` and `confidence`.
+- The ARIMA and VAR forecasts come without a prediction interval, so they have no Coverage or Interval Score.
 - The model function `forecast_evaluation_model.get_out_of_sample_validation` is the general harness. It takes a
-Python callable, which cannot pass through the MCP-facing tool layer, so the choice between the two models
+Python callable, which cannot pass through the MCP-facing tool layer, so the choice between the models
 is fixed here.
-- Related measures: `get_arima_forecast`, `get_var_forecast`, `get_forecast_error`.
+- With the VAR model the training sample, and so its last value, is taken from the dates all its series have.
+- Related measures: `get_arima_forecast`, `get_var_forecast`, `get_exponential_smoothing_forecast`,
+`get_forecast_error`.
 
 **As an example:**
 
@@ -5160,11 +5217,15 @@ toolkit.econometrics.get_out_of_sample_validation()
 
 Which returns:
 
-|                      |   BTCUSD |   ETHUSD |
-|:---------------------|---------:|---------:|
-| RMSE                 | 11424.9  | 1003.11  |
-| MAE                  |  9896.95 |  842.368 |
-| Holdout Observations |   366    |  366     |
+|                      |     BTCUSD |    ETHUSD |
+|:---------------------|-----------:|----------:|
+| RMSE                 | 11424.9    | 1003.11   |
+| MAE                  |  9896.95   |  842.368  |
+| Holdout Observations |   366      |  366      |
+| Naive RMSE           | 14784.8    |  913.136  |
+| Naive MAE            | 12430.4    |  777.438  |
+| Relative RMSE        |     0.7727 |    1.0985 |
+| Relative MAE         |     0.7962 |    1.0835 |
 
 ---
 
@@ -5956,7 +6017,7 @@ Which returns:
 ## get_ols
 Fit an Ordinary Least Squares (OLS) regression: how the dependent ticker moves with the independent tickers, such as a beta against an index, on the returns by default, or a robust (M-estimation) regression that outliers do not dominate.
 
-A linear regression explains one series, the dependent ticker, with a straight line (or plane) through one or more other series, the independent tickers. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this estimates how strongly one asset moves with others, such as a beta against an index. The estimators differ in how much a single observation may pull the line: least squares squares every residual, the robust M-estimators weight an observation down once its residual is large.
+Ordinary least squares (OLS) regression explains one series, the dependent ticker, with the straight line (or plane) through one or more other series, the independent tickers, that has the smallest sum of squared residuals. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this estimates how strongly one asset moves with others, such as a beta against an index. Least squares squares every residual, so a single observation can pull the line far; the robust M-estimators instead weight an observation down once its residual is large.
 
 The Ordinary Least Squares (OLS) regression chooses the coefficients that minimize the sum of squared residuals. Under the classical assumptions (linearity, no perfect multicollinearity, homoskedastic and uncorrelated errors) it is the best linear unbiased estimator (the Gauss-Markov theorem).
 
@@ -9167,7 +9228,7 @@ Which returns:
 ## get_bubble_test
 Calculate the GSADF test of Phillips, Shi and Yu (2015) or the SADF test of Phillips, Wu and Yu (2011) for explosive behaviour, a bubble, in the log prices, per asset.
 
-A bubble test asks whether a price grows explosively, faster than a random walk, at some point in the sample: the null hypothesis is a random walk, the alternative explosive behaviour somewhere in the sample. The ADF test looks for mean reversion (a left tail); these tests look at the right tail: a price that grows faster than a random walk, as in a bubble, gives a large positive ADF statistic over the window of the bubble.
+A GSADF test asks whether a price grew explosively, faster than a random walk, at some point in the sample, as in a bubble, and the SADF test asks the same from a fixed starting point: the null hypothesis is a random walk, the alternative explosive behaviour somewhere in the sample. The ADF test looks for mean reversion (a left tail); these tests look at the right tail: a price that grows faster than a random walk, as in a bubble, gives a large positive ADF statistic over the window of the bubble.
 
 The SADF test of Phillips, Wu and Yu (2011) runs the ADF regression on every window from the first observation that is at least the minimum window long and takes the largest statistic. The GSADF test of Phillips, Shi and Yu (2015) also moves the start of the window, so it finds a bubble that came after an earlier one collapsed.
 
@@ -11195,7 +11256,7 @@ Which returns:
 ## get_two_sample_t_test
 Calculate a two-sample t-test for every pair of tickers: whether their means (of the returns by default) differ by more than chance explains, or a nonparametric test of their distributions or a test of equal variances.
 
-A two-sample test asks whether two samples, such as the daily returns of two assets, could come from the same distribution, or whether they differ by more than chance explains. The tests differ in what they compare: the means, the whole distribution, the differences paired by date, or the variances, and in what they assume about the shape of the returns, where fat tails break the normality that the classical tests rest on.
+A two-sample t-test asks whether two samples, such as the daily returns of two assets, have the same mean, or whether their means differ by more than chance explains. The other two-sample tests compare the whole distribution, the differences paired by date or the variances; the tests also differ in what they assume about the shape of the returns, where fat tails break the normality that the classical tests rest on.
 
 The Two-Sample t-Test compares the means of two samples. Student (1908) derived the t-distribution for a mean estimated from a small sample; its two-sample form tests the null hypothesis that two samples come from distributions with the same mean, against the two-sided alternative that the means differ. Applied to returns it answers whether one asset has had a genuinely different average return than another. Welch (1947) dropped the assumption that the two samples share the same variance, and Welch's t-test is the version used by default; Student's pooled t-test assumes equal variances.
 
@@ -11937,7 +11998,7 @@ Which returns:
 ## get_durbin_watson_test
 Calculate the Durbin-Watson statistic: whether consecutive residuals of a regression of the dependent ticker on the independent tickers are correlated (first-order autocorrelation), or the Breusch-Godfrey test of autocorrelation up to a number of lags.
 
-The Durbin-Watson statistic and the Breusch-Godfrey test are tests of autocorrelation: they ask whether the residuals of a regression are uncorrelated over time, the null hypothesis, or correlated with their own past, the alternative. OLS standard errors assume that the residuals of consecutive periods are uncorrelated. When they are autocorrelated, the coefficients stay unbiased but the standard errors are unreliable, and positive autocorrelation in the residuals can signal an omitted trend or lagged effect. A rejection calls for a HAC (heteroskedasticity and autocorrelation consistent) covariance or generalised least squares with autocorrelated errors.
+Durbin-Watson's statistic measures whether each residual of a regression is correlated with the one before it, the null hypothesis being that it is not. The Breusch-Godfrey test asks the same of several lags at once. OLS standard errors assume that the residuals of consecutive periods are uncorrelated. When they are autocorrelated, the coefficients stay unbiased but the standard errors are unreliable, and positive autocorrelation in the residuals can signal an omitted trend or lagged effect. A rejection calls for a HAC (heteroskedasticity and autocorrelation consistent) covariance or generalised least squares with autocorrelated errors.
 
 The Durbin-Watson Test of Durbin and Watson (1950, 1951) is the classical test of first-order autocorrelation in the residuals of a regression: it compares each residual with the one before it.
 

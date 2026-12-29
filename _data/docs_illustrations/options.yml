@@ -983,8 +983,6 @@ spread-options:
     N(e_{3}): e
   title: 'Option on a spread: 37.10 less 29.65 and 3.12, less 0.21 interest, is 4.12'
 kirk-approximation:
-  cut:
-  - At a strike of zero b is 1 and the price is Margrabe's exact value.
   lead: >-
     Take a call that pays what a first stock is worth above a second one plus 10, with both stocks at 100, a year
     to expiry, volatilities of 20% and a correlation of 0.5. Kirk adds the strike to the second stock and treats
@@ -1466,5 +1464,26 @@ moneyness:
     Forward Price: a
   alt: "What a call with a strike of 110 pays: nothing below 110 and more above it. The forward price of 100 lies 9.5% below the strike."
   title: "The strike lies 9.5% above the forward price: out of the money"
+
+autocallable-note:
+  title: "A stock back above its start ends the note early, one far below it brings a loss"
+  lead: >-
+    Take a three-year note of 100 on a stock. When the stock is above its starting price on a yearly date, the note
+    is repaid early. When it ends below 60, the holder takes the loss of the stock. Over all the paths the stock can
+    take, what is repaid is worth 90 today and coupons are paid for 1.25 years. The coupon has to make up the
+    missing 10:
+  draw: true
+  alt: >-
+    Two paths of a stock that starts at 100. One is at 106 after two years, so the note repays 100. The other ends
+    at 50 after three years, below the barrier of 60, and repays 50.
+  chart: >-
+    Tesla's note needs a coupon of 31% a year against 6% for Coca-Cola, as a loss at the end is about seven times
+    as likely:
+  formula: 3
+  numbers: "\\frac{[a:100] - [o:90]}{[v:1.25]} = 8"
+  color:
+    Issue Price: a
+    Redemption: o
+    Annuity: v
 option-chains:
   chart: 'The bid and ask of Microsoft''s call options around the current price. A call costs less the higher its strike:'

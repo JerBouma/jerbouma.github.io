@@ -2186,3 +2186,43 @@ volatility-clustering:
     "\\beta": a
     "\\sigma_{t-1}^{2}": a
   title: 'Daily moves of a share over 40 days: large moves come in clusters'
+
+trading-cost:
+  title: "A large order pushes up its own price and pays 0.12% more on average"
+  lead: >-
+    Take a large order to buy, spread evenly over a day. The buying lifts the market price by 0.10% for good, and on
+    average the order pays half of that. Trading at this pace costs another 0.07%, which is gone when the order is
+    done:
+  draw: true
+  alt: >-
+    The market price rises by 0.10% while the order is traded and stays there. The price that the order pays
+    lies 0.07% above it all along, so its average is 0.12%.
+  chart: >-
+    An order of 10 million dollars costs 0.07% of its value for Snap and 0.12% for Etsy, small next to a timing
+    risk of 1.7% to 1.8%:
+  formula: 2
+  numbers: "\\frac{[a:0.10\\%]}{2} + [o:0.07\\%] = [v:0.12\\%]"
+  color:
+    Permanent Impact: a
+    Temporary Impact: o
+    "\\text{Cost}": v
+
+execution-schedule:
+  title: "Selling fast at first leaves 60,000 of 100,000 shares after a day"
+  lead: >-
+    Take 100,000 shares that must be sold within five days, by someone who dislikes the risk of waiting. More is
+    sold at the start than at an even pace, as the shares that are left can still fall in price. With an urgency κ
+    of 0.5, the thousands of shares left after the first day are:
+  draw: true
+  alt: >-
+    The shares left after each day, a curve from 100 through 60, 35, 19 and 9 to 0, below the straight line of an
+    even pace.
+  chart: >-
+    More than half of each order is traded on the first day, and less than a tenth is left after the third:
+  formula: 0
+  numbers: "\\frac{[a:100] \\cdot [o:7.25]}{[v:12.10]} = [g:60]"
+  color:
+    "\\text{Holdings}_{k}": g
+    "S(T - k \\cdot \\tau)": o
+    "S(T)": v
+    X: a

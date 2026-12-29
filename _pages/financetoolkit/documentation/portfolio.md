@@ -1806,14 +1806,18 @@ $$
 $$
 
 $$
-\text{Kelly Criterion} = \text{Win Rate} - \frac{1 - \text{Win Rate}}{\text{Payoff Ratio}}
+W = \frac{N_{\text{Win}}}{N_{\text{Win}} + N_{\text{Loss}}}
+$$
+
+$$
+\text{Kelly Criterion} = W - \frac{1 - W}{\text{Payoff Ratio}}
 $$
 
 Where $$\text{PnL}_{i}$$ is the PnL of each of the N closed trades, of which $$N_{\text{Win}}$$ made a profit and $$N_{\text{Loss}}$$ a loss. The Win Rate is $$N_{\text{Win}}$$ as a share of N, the Payoff Ratio the Average Win over the absolute Average Loss and the Expectancy Ratio the Expectancy over the absolute Average Loss. The Expectancy equals the mean PnL per trade. Of the trading days since the first transaction, the Coverage is the share with at least one trade held and the Overlap Coverage the share of those with more than one.
 
 Tharp defines the expectancy and the System Quality Number on R-multiples, the PnL of every trade divided by the risk taken on it. A trade list has no stops, so the PnL in currency takes its place: the SQN is the same for any constant risk per trade, and with the average loss as the risk the Expectancy Ratio is the expectancy in R. Tharp's later scoring caps n at 100 (√min(n, 100)); here n is the number of trades.
 
-A Profit Factor above one means the winning trades made more than the losing ones lost, and an Expectancy above zero means the average trade made money after costs. Read the SQN with the Expectancy: it scales the mean trade by the spread of the results, so a steady small profit scores higher than the same average from erratic results. The Kelly Criterion is the share of the budget that the win rate and payoff would justify under Kelly's assumptions, and a value at or below zero means no edge to bet on.
+A Profit Factor above one means the winning trades made more than the losing ones lost, and an Expectancy above zero means the average trade made money after costs. Read the SQN with the Expectancy: it scales the mean trade by the spread of the results, so a steady small profit scores higher than the same average from erratic results. The Kelly Criterion is the share of the budget that the payoff and the win rate among the trades with a profit or loss would justify under Kelly's assumptions, as a flat trade changes nothing at any stake, and a value at or below zero means no edge to bet on.
 
 **Also known as:** trade analysis.
 

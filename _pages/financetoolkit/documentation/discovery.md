@@ -257,7 +257,9 @@ Which returns:
 ## get_stock_shares_float
 Get the shares float of every company: the number of shares available for trading next to the shares outstanding.
 
-The shares float is the number of a company's shares that are available for trading. Financial Modeling Prep publishes it for every company it covers, next to the number of shares outstanding and the date of the figures. The free float is the share of the outstanding shares that is available for trading, as a decimal (0.85 is 85%).
+The shares float is the number of a company's shares that are available for trading.
+
+Financial Modeling Prep publishes the shares float for every company it covers, next to the number of shares outstanding and the date of the figures. The free float is the share of the outstanding shares that is available for trading, as a decimal (0.85 is 85%).
 
 A free float of one means every outstanding share can trade, and a lower value means part of the company is held by holders who do not trade it, such as a controlling owner, so the traded part is a smaller share of the company. The float and the outstanding shares are dated by the figures' date, so compare a float with the outstanding shares of the same date rather than with a later count.
 
@@ -873,7 +875,9 @@ Which returns:
 ## get_index_constituents
 Get the members of the S&P 500, the NASDAQ 100 or the Dow Jones Industrial Average, today or on a past date.
 
-The constituents of an index are the companies it holds. Financial Modeling Prep publishes them for the S&P 500, the NASDAQ 100 and the Dow Jones Industrial Average, each member with its sector, sub-sector, headquarters, the date it was added, its CIK and its founding year. Loaded into a Toolkit, the symbols make up the whole index, for example to measure market breadth from every constituent or to rank them by relative strength.
+The constituents of an index are the companies it holds.
+
+Financial Modeling Prep publishes the constituents for the S&P 500, the NASDAQ 100 and the Dow Jones Industrial Average, each member with its sector, sub-sector, headquarters, the date it was added, its CIK and its founding year. Loaded into a Toolkit, the symbols make up the whole index, for example to measure market breadth from every constituent or to rank them by relative strength.
 
 Today's members alone bias any history computed from them: the companies removed from the index since, often after falling behind, are left out (survivorship bias), the more so the further back it goes. The members on a past date avoid this. They are today's members with every later change undone, from the newest back, using the dated index constituent changes: a company added since is taken out and a company removed since is put back, with the date it left the index, so a backtest can hold each company only while it was a member.
 
@@ -1989,22 +1993,7 @@ Get Aswath Damodaran's industry averages: betas, the cost of capital, margins an
 
 Damodaran's industry averages are the averages of betas, the cost of capital, margins and valuation multiples that Aswath Damodaran publishes for each of his roughly 95 industries and for the market as a whole, per region. They are the inputs of a bottom-up valuation: a company's beta is better estimated from the unlevered beta of its industry, relevered at its own debt-to-equity ratio, than from a regression on its own noisy returns, and its multiples and margins read best next to those of its industry.
 
-Damodaran computes the averages from the financial statements and prices of all listed companies (about 6,000 in the United States and 48,000 globally) at the start of each year, and publishes them every January. The figures are therefore a snapshot at the start of the current year and do not change during it.
-
-The averages come in eight datasets:
-
-- Betas: the average levered Beta (2-year and 5-year weekly regressions), D/E Ratio, Effective Tax rate, Unlevered beta, Cash/Firm value, the Unlevered beta corrected for cash, HiLo Risk and the standard deviations of equity and operating income.
-- Total betas: the market betas next to the Total Unlevered and Levered Beta, the beta divided by the correlation with the market, for an investor who is not diversified.
-- Cost of capital: Beta, Cost of Equity, E/(D+E), Cost of Debt, Tax Rate, After-tax Cost of Debt, D/(D+E) and Cost of Capital, from the treasury rate and implied equity risk premium of the start of the year.
-- Margins: gross, net, operating (unadjusted, lease adjusted, lease and R&D adjusted, before and after tax) and EBITDA margins, and expense ratios.
-- Price to earnings: the Current, Trailing and Forward PE, aggregate multiples, the expected growth of the next five years and the PEG Ratio.
-- Price to book: PBV, ROE, EV/ Invested Capital and ROIC.
-- Price to sales: Price/Sales, Net Margin, EV/Sales and the pre-tax operating margin.
-- Enterprise value multiples: EV/EBITDAR&D, EV/EBITDA, EV/EBIT and EV/EBIT (1-t), for firms with a positive EBITDA and for all firms.
-
-The regions are the United States, Europe, Japan, Australia, New Zealand and Canada, Emerging Markets, China, India and Global. Rates, margins and returns are decimals (0.08 is 8%), betas and multiples plain numbers.
-
-The column names are Damodaran's own. The Unlevered beta is the beta of the business without its debt, the Unlevered beta corrected for cash also takes out the cash, which has a beta of about zero, and Cash/Firm value is the share of the cash in the value of the firm. HiLo Risk measures risk from the spread between the highest and the lowest share price over the year, a check on the betas that needs no market index. The averages are aggregate or simple averages over the companies of an industry, so an industry with few companies or a few very large ones gives a noisy average.
+The averages come in eight datasets: betas, total betas, cost of capital, margins, price to earnings, price to book, price to sales and enterprise value multiples.
 
 A company's own figure is read against its industry's and the same region's: a beta above the industry's means more sensitivity to the market than its peers, and a multiple above the industry's average means the market pays more for each unit of its earnings or sales. The averages are fixed at the start of the year, so compare a company's figures with the industry's figures of the same year.
 
@@ -2014,6 +2003,7 @@ A company's own figure is read against its industry's and the same region's: a b
 
 - paper | Damodaran, A. (2012). Investment Valuation: Tools and Techniques for Determining the Value of Any Asset (3rd ed.). Wiley.
 - paper | Damodaran, A. (2002). Estimating Risk Parameters. NYU Stern Working Paper.
+- paper | Damodaran computes its industry averages from the financial statements and prices of all listed companies (about 6,000 in the United States and 48,000 globally) at the start of each year, and publishes them every January. The figures are therefore a snapshot at the start of the current year and do not change during it.
 
 **Args:**
 
@@ -2050,6 +2040,28 @@ betas, and aggregates (sums of the numerators over sums of the
 denominators) for margins and multiples, as Damodaran computes them.
 - The source is Damodaran's data page, [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html){:target="_blank"},
 which also lists the companies in each industry.
+- The Betas dataset holds the average levered Beta (2-year and 5-year weekly regressions), D/E Ratio, Effective
+Tax rate, Unlevered beta, Cash/Firm value, the Unlevered beta corrected for cash, HiLo Risk and the standard
+deviations of equity and operating income.
+- Total betas gives the market betas next to the Total Unlevered and Levered Beta, the beta divided by the
+correlation with the market.
+- Cost of capital holds Beta, Cost of Equity, E/(D+E), Cost of Debt, Tax Rate, After-tax Cost of Debt, D/(D+E)
+and Cost of Capital, from the treasury rate and implied equity risk premium of the start of the year.
+- Margins holds gross, net, operating (unadjusted, lease adjusted, lease and R&D adjusted, before and after tax)
+and EBITDA margins, and expense ratios.
+- Price to earnings holds the Current, Trailing and Forward PE, aggregate multiples, the expected growth of the
+next five years and the PEG Ratio; price to book holds PBV, ROE, EV/ Invested Capital and ROIC; price to sales
+holds Price/Sales, Net Margin, EV/Sales and the pre-tax operating margin.
+- Enterprise value multiples holds EV/EBITDAR&D, EV/EBITDA, EV/EBIT and EV/EBIT (1-t), for firms with a positive
+EBITDA and for all firms.
+- The column names are Damodaran's own. The Unlevered beta is the beta of the business without its debt, the
+Unlevered beta corrected for cash also takes out the cash, which has a beta of about zero, and Cash/Firm value
+is the share of the cash in the value of the firm. HiLo Risk measures risk from the spread between the highest
+and the lowest share price over the year, a check on the betas that needs no market index. The averages are
+aggregate or simple averages over the companies of an industry, so an industry with few companies or a few
+very large ones gives a noisy average.
+- The regions are the United States, Europe, Japan, Australia, New Zealand and Canada, Emerging Markets, China,
+India and Global. Rates, margins and returns are decimals (0.08 is 8%), betas and multiples plain numbers.
 
 
 **As an example:**
@@ -2133,11 +2145,9 @@ Which returns:
 ## get_earnings_calendar
 Get the earnings releases of all companies in a date range, reported and expected.
 
-The earnings calendar of Financial Modeling Prep holds the earnings releases of all companies in a date range: the reported and estimated earnings per share (EPS) and revenue, with the company name, the exchange of the listing and the company's market capitalisation in US dollars. Companies release their earnings every quarter, and analysts estimate the EPS and revenue beforehand. Upcoming releases only have the estimates, so the calendar also shows which companies report in the coming days. `Toolkit.get_earnings_calendar` is the counterpart for the tickers of a Toolkit instance, over their full history.
+The earnings calendar of Financial Modeling Prep holds the earnings releases of all companies in a date range: the reported and estimated earnings per share (EPS) and revenue, with the company name, the exchange of the listing and the company's market capitalisation in US dollars. Companies release their earnings every quarter, and analysts estimate the EPS and revenue beforehand. Upcoming releases only have the estimates, so the calendar also shows which companies report in the coming days.
 
 A week holds thousands of releases, most of them of small companies, and every listing of a company appears (Cisco in New York, Frankfurt and Hong Kong). The largest reporters stand out once only the primary listing of each company (its most traded one) is kept and the releases are sorted by market cap, or once a minimum market cap is set.
-
-The EPS and revenue figures are in the currency the source reports them in for each listing, which is the reporting currency for some listings and the trading currency for others (Richemont's estimated revenue is in euros in Zurich and in US dollars for its depositary receipt), so they are not converted or used for ranking.
 
 A release whose reported EPS is above the estimate beat the analysts' expectation, one below it missed, and one equal to it was in line, while an upcoming release has only the estimate, so the reported figure stays empty until the company reports. Compare EPS only within one listing, since the currency can differ between rows, and read the revenue the same way.
 
@@ -2186,6 +2196,12 @@ depositary receipt or a secondary listing is often far off.
 - The country filter uses the country of the company, so it also keeps a company's listings abroad.
 - The source returns at most 4,000 releases per request, so a range that holds more is retrieved in parts,
 one request each; a long range takes many.
+- The EPS and revenue figures are in the currency the source reports them in for each listing, which is the
+reporting currency for some listings and the trading currency for others (Richemont's estimated revenue is
+in euros in Zurich and in US dollars for its depositary receipt), so they are not converted or used for
+ranking.
+- `Toolkit.get_earnings_calendar` is the counterpart for the tickers of a Toolkit instance, over their full
+history.
 
 **As an example:**
 

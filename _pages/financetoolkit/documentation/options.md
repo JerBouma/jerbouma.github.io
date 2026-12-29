@@ -383,7 +383,7 @@ The Delta can be interpreted as follows:
 - For call options, Delta is positive, indicating that the option price tends to move in the same direction as the underlying asset's price.
 - For put options, Delta is negative, indicating that the option price tends to move in the opposite direction to the underlying asset's price.
 
-Note that the delta of a call option is always between 0 and $$e^{-q \cdot t}$$, while the delta of a put option is always between -e^(-q * t) and 0. Without a dividend yield those bounds collapse to the familiar 0 to 1 and -1 to 0.
+Note that the delta of a call option is always between 0 and $$e^{-q \cdot t}$$, while the delta of a put option is always between $$-e^{-q \cdot t}$$ and 0. Without a dividend yield those bounds collapse to the familiar 0 to 1 and -1 to 0.
 
 Delta is read as the hedge ratio: a call with a delta of 0.6 moves about $0.60 for a $1 move in the stock, so a market maker that is short calls on 100 shares buys 60 shares to stay neutral. It is often used as a quick gauge of how far in or out of the money an option is (traders talk of "25-delta" puts), and loosely as the chance of finishing in the money, although that (risk-neutral) probability is N(d2), which the dual delta gives up to discounting and sign. Delta changes with the stock price and with time (see gamma and charm), so a delta hedge has to be rebalanced.
 
@@ -4206,9 +4206,9 @@ $$
 \text{Put} = \text{Call} - \exp\left(-r \cdot T\right) \cdot (F_{1} - F_{2} - K)
 $$
 
-At a strike of zero b is 1 and the price is Margrabe's exact value. The further the strike lies from zero, the less $$F_{2} + K$$ behaves like a lognormal price and the larger the error, which becomes large as $$F_{2} + K$$ approaches zero (a strike near minus the second asset's forward price): there the put can be worth several tenths where the exact value is close to zero.
+The further the strike lies from zero, the less $$F_{2} + K$$ behaves like a lognormal price and the larger the error, which becomes large as $$F_{2} + K$$ approaches zero (a strike near minus the second asset's forward price): there the put can be worth several tenths where the exact value is close to zero.
 
-The gap between the Kirk and Bjerksund-Stensland values is the cost of the Kirk lognormal shortcut, which grows where that approximation is least accurate. At a strike of zero the two agree, so a gap there points to an input problem rather than to the approximation.
+The gap between the Kirk and Bjerksund-Stensland values is the cost of the Kirk lognormal shortcut, which grows where that approximation is least accurate. At a strike of zero both are Margrabe's exact value, so a gap there points to an input problem rather than to the approximation.
 
 The Bjerksund-Stensland Approximation (Bjerksund and Stensland, 2014) values the spread option as the strategy that exercises when the first asset's forward price at expiration exceeds a boundary in the second asset's forward price, a boundary fitted to the exact exercise region. As that strategy is a feasible one, the price is a lower bound of the exact value, and it lies closer to the exact value than the Kirk Approximation.
 
@@ -7312,6 +7312,171 @@ Which returns:
 |:---------|-------------:|-------------:|-------------:|-------------:|
 | TSLA     |       0.4951 |       0.0223 |       0.0004 |       0      |
 | KO       |       0.9991 |       0.9028 |       0.6768 |       0.4958 |
+
+---
+
+## get_autocallable_note
+Calculate the fair coupon and the value of an autocallable note on each ticker, with the probability that it is redeemed early and that it ends in a loss. Without an autocall barrier it is a barrier reverse convertible.
+
+An autocallable note is a structured product that banks sell to private investors. It pays a high coupon as long as the stock does not fall too far, and repays the nominal early once the stock is back at its starting price. In return the holder takes the loss of the stock when it ends below the protection barrier. The high coupon is the price of that risk: the holder has in effect sold a put option on the stock. The method shows what that risk is worth, so that the coupon a bank offers can be compared with the fair one.
+
+The note is observed on N equally spaced dates, on each of which the following happens:
+
+- The coupon is paid when the stock is at or above the coupon barrier. With a memory coupon, those missed before are paid as well.
+- The note is redeemed at its nominal when the stock is at or above the autocall barrier.
+- At maturity a note that is still outstanding repays its nominal, unless the stock crossed the protection barrier. Then it repays the stock price relative to the starting price, up to the nominal.
+
+The usual notes are settings of these terms:
+
+- Phoenix note: a coupon barrier below the autocall barrier (the default).
+- Snowball or Athena note: `coupon_barrier` equal to `autocall_barrier` with memory, so the coupons of all periods are paid when the note is redeemed.
+- Barrier reverse convertible: `autocall_barrier=None` and `coupon_barrier=0`, which pays every coupon.
+- Step-down autocall barrier: a list with one barrier per observation date, None on a date without early redemption.
+
+The formula is as follows:
+
+$$
+\text{Annuity} = \tau \cdot \sum_{i=1}^{N} D_{i} \cdot \text{Expected Coupons}_{i}
+$$
+
+$$
+\text{Redemption} = \sum_{i=1}^{N} D_{i} \cdot \text{Redemption Probability}_{i} - D_{N} \cdot \text{Expected Loss}
+$$
+
+$$
+\text{Value} = \text{Coupon Rate} \cdot \text{Annuity} + \text{Redemption}
+$$
+
+$$
+\text{Fair Coupon} = \frac{\text{Issue Price} - \text{Redemption}}{\text{Annuity}}
+$$
+
+$$
+D_{i} = \exp\left(-(r + s) \cdot i \cdot \tau\right)
+$$
+
+$$
+\text{Expected Coupons}_{i} = \mathbb{E}\left[O_{i} \cdot C_{i} \cdot (1 + M_{i})\right]
+$$
+
+$$
+\text{Redemption Probability}_{i} = \mathbb{E}\left[O_{i} \cdot H_{i}\right]
+$$
+
+$$
+\text{Expected Loss} = \mathbb{E}\left[O_{N} \cdot (1 - H_{N}) \cdot B \cdot \max\left(1 - \frac{S_{N}}{S_{0}}, 0\right)\right]
+$$
+
+Where $$\tau$$ is the years between two observation dates, r the risk-free rate and s the credit spread of the issuer. $$O_{i}$$ is 1 while the note is outstanding before date i, $$C_{i}$$ and $$H_{i}$$ are 1 when the stock price $$S_{i}$$ is at or above the coupon barrier and the autocall barrier of that date, $$M_{i}$$ is the number of coupons missed since the last one paid (0 without memory), B is 1 when the protection barrier was crossed and $$S_{0}$$ is the starting price. On the last date every note that is still outstanding is redeemed, so the last Redemption Probability is $$\mathbb{E}\left[O_{N}\right]$$.
+
+These probabilities follow from the density of the lognormal stock price over the paths on which the note is still outstanding, which is integrated from one observation date to the next (Andricopoulos et al., 2003). A protection barrier that is watched continuously is crossed between two dates with the probability of a Brownian bridge, and one that is watched daily, weekly or monthly is moved away from the stock price (Broadie, Glasserman and Kou, 1997).
+
+A coupon on offer below the Fair Coupon means the note is worth less than its issue price: the difference between 1 and the Value at that `coupon_rate` is the margin of the seller. The Early Redemption Probability is often high, so the Expected Life is much shorter than the maturity. The Loss Probability and Expected Loss are risk-neutral, as they belong to the price: the probability in the real world is lower when the stock is expected to return more than the risk-free rate.
+
+**Also known as:** autocall, auto-callable, phoenix note, Athena note, snowball, express certificate, kick-out plan, barrier reverse convertible, equity-linked note, structured note.
+
+**References:**
+
+- paper | Deng, G., Mallett, J. and McCann, C. (2011). "Modeling Autocallable Structured Products." Journal of Derivatives & Hedge Funds, 17(4), 326-340.
+- paper | Guillaume, T. (2015). "Autocallable Structured Products." Journal of Derivatives, 22(3), 73-94.
+- paper | Andricopoulos, A.D., Widdicks, M., Duck, P.W. and Newton, D.P. (2003). "Universal Option Valuation Using Quadrature Methods." Journal of Financial Economics, 67(3), 447-471.
+- paper | Broadie, M., Glasserman, P. and Kou, S. (1997). "A Continuity Correction for Discrete Barrier Options." Mathematical Finance, 7(4), 325-349.
+
+**Args:**
+
+- <u>start_date (str &#124; None, optional):</u> The issue date, whose price, volatility and rates the values start from; a
+date without prices (a weekend or a holiday) uses the last trading day before it, and a ticker without a
+price on that day is left out with a warning. Defaults to None, which uses the last date of the historical
+data.
+- <u>years_to_maturity (float, optional):</u> The years to maturity, a whole number of observation periods and at most
+30. Defaults to 3.
+- <u>observation_frequency (str, optional):</u> How often the note is observed and can pay a coupon. Options are:
+"monthly" (12 times a year), "quarterly" (4 times a year), "semi-annual" (twice a year), "annual" (once a
+year). Defaults to "quarterly".
+- <u>autocall_barrier (float &#124; list[float &#124; None] &#124; None, optional):</u> The autocall barrier as a fraction of the
+starting price, or a list with one per observation date. None is a date (or a note) without early
+redemption. Defaults to 1.0.
+- <u>coupon_barrier (float, optional):</u> The coupon barrier as a fraction of the starting price. 0 pays every
+coupon. Defaults to 0.7.
+- <u>protection_barrier (float, optional):</u> The protection barrier as a fraction of the starting price, at most 1.
+0 protects the full nominal. Defaults to 0.6.
+- <u>memory (bool, optional):</u> Whether a coupon also pays those missed before it. Defaults to True.
+- <u>monitoring (str, optional):</u> When the protection barrier is watched. Options are: "expiration" (at maturity
+only), "continuous" (continuously), "daily" (252 times a year), "weekly" (52 times a year), "monthly" (12
+times a year). Defaults to "expiration".
+- <u>coupon_rate (float &#124; None, optional):</u> The coupon on offer per year, 0.08 for 8%. Defaults to None, which
+uses the fair coupon, so that the Value is the issue price.
+- <u>issue_price (float, optional):</u> The value the fair coupon has to give per unit of nominal. 0.98 leaves 2% for
+the costs and margin of the seller. Defaults to 1.0.
+- <u>credit_spread (float, optional):</u> The credit spread of the issuer per year, continuously compounded, which
+its payments are discounted with on top of the risk-free rate. Defaults to 0.0.
+- <u>volatility (float &#124; None, optional):</u> The annualized volatility to use for every ticker, such as an implied
+volatility. Defaults to None, which uses the volatility of the daily returns of the year up to the start
+date.
+- <u>risk_free_rate (float, optional):</u> The risk free rate to use for the calculation. Defaults to None, which
+uses the Toolkit's risk-free rate on the pricing date: the 10-year Treasury yield unless the Toolkit's
+risk_free_rate parameter selects another rate, converted from its semi-annual bond-equivalent
+quote to continuous compounding. A rate passed here is used as given, as a continuously compounded rate.
+- <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None, which
+uses the dividend yield on the pricing date (the dividends of the 365 days up to it relative to its close,
+as the continuously compounded ln(1 + q)). A given value is used as a continuous yield.
+- <u>output (str, optional):</u> The result. Options are: "summary" (the coupon, value and probabilities per ticker),
+"schedule" (the probabilities per observation date). Defaults to "summary".
+- <u>show_input_info (bool, optional):</u> Whether to show the input information. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
+the rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker the Fair Coupon (per year), the Value (per unit of nominal), the Early Redemption
+Probability, the Loss Probability, the Expected Loss and the Expected Life (in years). With
+output="schedule", the Redemption Probability, the Coupon Probability and the Expected Coupons per ticker and
+observation date.
+
+**Raises:**
+
+InvalidArgumentError: If observation_frequency, monitoring or output is not one of its values, the maturity is
+not a whole number of observation periods or longer than 30 years, a barrier is negative, the protection
+barrier is above 1 or the number of autocall barriers is not that of the observation dates.
+
+**Notes:**
+
+- One volatility is used for every price and date. Options with a strike near the protection barrier usually
+trade at a higher implied volatility, so with the volatility of the stock itself the loss and the fair coupon
+tend to be too low. Pass the implied volatility of that strike as `volatility` to see by how much.
+- The nominal, coupons and barriers belong to a note on one stock. Many notes are written on the worst of several
+stocks, which pay a higher coupon as the risk of a loss is larger.
+- The number of days to an observation date is 365 times the years, and the schedule names the nearest calendar
+day, which can fall on a weekend.
+- The Redemption Probabilities of the schedule add up to 1, as every note that is still outstanding is redeemed
+on the last date, at a loss or not.
+- A portfolio has no price of its own, so it is left out of the note values.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["TSLA", "KO"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2024-01-01",
+    end_date="2025-12-31",
+)
+
+toolkit.options.get_autocallable_note(protection_barrier=0.6, coupon_barrier=0.7)
+```
+
+Which returns:
+
+| Ticker   |   Fair Coupon |   Value |   Early Redemption Probability |   Loss Probability |   Expected Loss |   Expected Life |
+|:---------|--------------:|--------:|-------------------------------:|-------------------:|----------------:|----------------:|
+| TSLA     |        0.3095 |       1 |                         0.7472 |             0.2183 |          0.1626 |          1.1703 |
+| KO       |        0.0598 |       1 |                         0.8269 |             0.0308 |          0.0146 |          0.9793 |
 
 ---
 

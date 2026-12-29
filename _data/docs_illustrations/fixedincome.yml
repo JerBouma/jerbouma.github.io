@@ -1186,6 +1186,45 @@ credit-spread:
   color:
     Corporate Bond Yield: a
     Government Bond Yield: o
+
+constant-maturity-swap-cms:
+  title: "Paying the ten-year rate for five years is worth 4.29% a year"
+  lead: >-
+    Take a five-year swap that pays the ten-year swap rate once a year. The curve gives a forward rate for each
+    payment, 4.19% on average. A payment that rises with rates is worth a little more than that forward rate, and
+    the more so the later it is set. The convexity adjustment is the difference:
+  draw: true
+  alt: >-
+    Two lines over five yearly payments, both starting at 4.0%. The forward swap rate reaches 4.4% and the rate
+    that the swap pays 4.6%, and the space between them is the convexity adjustment.
+  chart: >-
+    On the 10-year US swap rate the adjustment grows with the length of the swap, from 0.01 points at one year to
+    0.11 at ten years:
+  formula: 3
+  numbers: "[a:4.29\\%] - [o:4.19\\%] = [v:0.10\\%]"
+  color:
+    CMS Rate: a
+    Unadjusted Rate: o
+    Convexity Adjustment: v
+
+traded-swap-rates:
+  title: "The middle of the day's ten-year trades is 4.65%"
+  lead: >-
+    Take a day on which five ten-year swaps were traded, at fixed rates between 4.60% and 4.72%. The rate in the
+    middle stands for that length, so one unusual trade doesn't move it. The same for the other lengths gives a
+    curve:
+  draw: true
+  alt: >-
+    Five trades as dots for each of five lengths, from one to thirty years, with a line through the middle one of
+    each.
+  chart: >-
+    On 23 December 2026 dollar swaps of five and seven years had the lowest rate, 4.59%, and those of 20 years the
+    highest, 4.85%:
+  formula: 0
+  numbers: "\\text{Median}([o:4.60, 4.62, 4.65, 4.70, 4.72]) = [a:4.65]"
+  color:
+    Traded Rate: a
+    "\\text{Rate}_{i}": o
 10-year-government-bond-yield:
   chart: 'The long-term government bond yields of Japan, the United States and Germany:'
 main-refinancing-operations-ecb:

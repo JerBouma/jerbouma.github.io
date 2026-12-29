@@ -297,7 +297,7 @@ factor-returns:
     better, and the factor lost money. In the first year it earned:
   draw: true
   alt: 'Columns for cheap stocks, expensive stocks and their difference in three years: 4%, -3% and 6%.'
-  formula: 1
+  formula: 0
   chart: >-
     The market factor fell most in March 2025, by 6.4%, and rose most in May, by 6.2%, while the size factor was
     negative in every month shown:
@@ -306,7 +306,6 @@ factor-returns:
     Factor Return: v
     Return of Long Side: a
     Return of Short Side: o
-  own: "\\text{Factor Return} = \\text{Return of Long Side} - \\text{Return of Short Side}"
 fama-and-french-portfolios:
   lead: >-
     Take all stocks and sort them by size and by how cheap they are. The two cheap portfolios earn 12%

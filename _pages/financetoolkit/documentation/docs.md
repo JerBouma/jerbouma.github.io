@@ -745,17 +745,13 @@ $$
 \text{The EPS Surprise and Revenue Surprise are} \;\frac{\text{reported} - \text{estimate}}{\left|\text{estimate}\right|}
 $$
 
-- The SUE (standardized unexpected earnings) divides the EPS surprise (reported - estimate) by the sample standard deviation of the EPS surprises of the announcements in the SUE window before it. Only surprises known at the time are used, so it can be compared across companies and over time. This follows Livnat and Mendenhall (2006), "Comparing the Post-Earnings Announcement Drift for Surprises Calculated from Analyst and Time Series Forecasts", with the analyst consensus as the expectation. Bernard and Thomas (1989), "Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?", scale a time-series surprise the same way and show that shares keep drifting in the direction of the SUE for weeks after the announcement.
+- The SUE (standardized unexpected earnings) divides the EPS surprise by the standard deviation of the earlier EPS surprises.
 
-- The Reaction compounds the share's (dividend-adjusted) returns over the trading days from window days before to window days after the announcement. Day 0 is the announcement date or, when that isn't a trading day, the next one.
+- The Reaction is the share's return over the trading days around the announcement, the Benchmark Reaction that of the benchmark and the Abnormal Reaction the difference.
 
-- The Benchmark Reaction is the benchmark's return between the same dates, and the Abnormal Reaction is the Reaction minus the Benchmark Reaction (a market-adjusted return). Both need the Toolkit's `benchmark_ticker`.
+- The Analyst Optimism is the estimate minus the reported EPS, divided by the share price, and the Forecast Error the absolute value of that difference.
 
-- The Analyst Optimism is the estimate minus the reported EPS, divided by P, and the Forecast Error is the absolute value of that difference, also divided by P, with P the share price at the close before day 0 (Frankel and Lee, 1998). A positive optimism is a consensus that was too high; scaled by the price, both compare across companies. P is the close as traded, as the EPS of that day is: the dividend-adjusted close falls with every later dividend. It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a London share quoted in pence), so both measures are the same with any currency of the Toolkit. A company that changed the currency it reports in has each announcement taken in the currency of the period it reports on.
-
-- The Surprise Streak counts the announcements in a row that beat (+1, +2, ...) or missed (-1, -2, ...) the consensus, the earnings streak of Loh and Warachka (2012), who find that investors underreact to a streak of surprises of the same sign.
-
-The source doesn't say whether a company reported before the open or after the close. A window of one day on either side, the default, covers days -1, 0 and +1, so the reaction is captured either way: on day 0 for a report before the open and on day +1 for one after the close. This is the three-day window of the post-earnings drift literature.
+- The Surprise Streak counts the announcements in a row that beat or missed the consensus.
 
 This data requires a Premium FMP subscription.
 
@@ -799,6 +795,30 @@ surprises, reactions, optimism and error are decimals (0.05 is 5%).
 - Each ticker's own trading days are used. An announcement too close to the start date or end date of the
 Toolkit for its window has no reaction, and the SUE needs as many earlier announcements as its window.
 The full reporting history is retrieved for this, so it is usually available.
+- The SUE uses the sample standard deviation of the EPS surprises of the announcements in the SUE window before
+it. Only surprises known at the time are used, so it can be compared across companies and over time. This
+follows Livnat and Mendenhall (2006), "Comparing the Post-Earnings Announcement Drift for Surprises Calculated
+from Analyst and Time Series Forecasts", with the analyst consensus as the expectation. Bernard and Thomas
+(1989), "Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?", scale a time-series
+surprise the same way and show that shares keep drifting in the direction of the SUE for weeks after the
+announcement.
+- The Reaction compounds the share's (dividend-adjusted) returns from window days before to window days after
+the announcement. Day 0 is the announcement date or, when that isn't a trading day, the next one.
+- The Abnormal Reaction is a market-adjusted return. It and the Benchmark Reaction need the Toolkit's
+`benchmark_ticker`.
+- The Analyst Optimism and Forecast Error are scaled by P, the share price at the close before day 0 (Frankel
+and Lee, 1998), so both compare across companies; a positive optimism is a consensus that was too high. P is
+the close as traded, as the EPS of that day is: the dividend-adjusted close falls with every later dividend.
+It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a
+listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a
+London share quoted in pence), so both measures are the same with any currency of the Toolkit. A company that
+changed the currency it reports in has each announcement taken in the currency of the period it reports on.
+- The Surprise Streak counts +1, +2, ... for beats and -1, -2, ... for misses, the earnings streak of Loh and
+Warachka (2012), who find that investors underreact to a streak of surprises of the same sign.
+- The source doesn't say whether a company reported before the open or after the close. A window of one day on
+either side, the default, covers days -1, 0 and +1, so the reaction is captured either way: on day 0 for a
+report before the open and on day +1 for one after the close. This is the three-day window of the
+post-earnings drift literature.
 
 **As an example:**
 
@@ -1169,7 +1189,7 @@ Get the intraday prices, volumes and returns of the tickers.
 
 Intraday data is the record of how a ticker traded within the day, in intervals from one minute to four hours: for each interval its open, high, low and close price and its volume, and the return and cumulative return that follow from them. The cumulative return is the growth of 1 invested at the start: 1.0 on the first date and 1.25 after a 25% gain.
 
-The data comes from Financial Modeling Prep only, so it requires an API key. It covers the start date to the end date of the Toolkit, both days included, but intraday data is available for a shorter period than daily data: the start date is ignored when the difference between the start and end date is bigger than the maximum period.
+The data covers the start date to the end date of the Toolkit, both days included, but intraday data is available for a shorter period than daily data. Without an API key, or with one of the Free plan, it comes from Yahoo Finance, which keeps one-minute prices for a week, prices per 5 to 30 minutes for about 60 days and hourly prices for about two years.
 
 The times are in UTC, each bar at the minute it starts, so the bars of tickers on different exchanges line up by the moment they traded: New York's first hourly bar of the day, from 09:30 local time, is at 14:30 (13:30 in summer) and Amsterdam's, from 09:00, at 08:00 (07:00 in summer). A cryptocurrency, currency pair or commodity trades around the clock, with hourly bars from the full hour. The start and end date are UTC days as well. A ticker without a bar at a time another ticker has one, as it is outside the trading hours of its exchange or its bars start at other minutes (New York's hourly bars at 30 minutes past the hour, those of Amsterdam or a cryptocurrency at the full hour), repeats its last close there with a Volume of 0 and no Return (see `fill_nan`).
 
@@ -1189,6 +1209,7 @@ Each bar is the open, high, low, close and volume of its interval, labelled with
 - source | FinancialModelingPrep, [30 Min Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-30-min){:target="_blank"} (historical-chart/30min)
 - source | FinancialModelingPrep, [1 Hour Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-1-hour){:target="_blank"} (historical-chart/1hour)
 - source | FinancialModelingPrep, [4 Hour Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-4-hour){:target="_blank"} (historical-chart/4hour)
+- source | Yahoo Finance, through yfinance, for the tickers the plan does not cover.
 
 **Args:**
 
@@ -1264,6 +1285,7 @@ The yield is the one reported for each dividend against the price on that date, 
 **References:**
 
 - source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, through yfinance, for the tickers the plan does not cover.
 
 **Args:**
 
@@ -1284,6 +1306,9 @@ pd.DataFrame: The dividend calendar for the specified tickers.
 - The columns are: Date (the date of the dividend), Adj Dividend (the adjusted dividend amount), Dividend
 (the dividend amount), Yield (the annualized dividend yield), Record Date, Payment Date and Declaration
 Date.
+- A ticker that the plan of the key does not cover, or that has no key at all, is taken from Yahoo Finance,
+as are the payments before the latest ones a Free plan gives. Yahoo Finance has the adjusted dividend
+only, so the other columns are empty.
 
 **As an example:**
 
@@ -1946,13 +1971,14 @@ Get the stock splits of each company, with the split ratio as a numerator and de
 
 A stock split divides each share into several, or in a reverse split combines several into one. It changes the number of shares but not the value of the company, which is why historical prices are adjusted for splits. The split ratio is a numerator and a denominator: a 4-for-1 split has numerator 4 and denominator 1, while a reverse split has a numerator smaller than its denominator. The splits cover the Toolkit's start and end date.
 
-Shares and price per share move inversely: a 4-for-1 split multiplies the share count by four and divides the price by four. Historical prices are already adjusted for splits, but a per-share figure reported before a split is not, so check its date against the split. An empty result means FMP has no split recorded in the dates.
+Shares and price per share move inversely: a 4-for-1 split multiplies the share count by four and divides the price by four. Historical prices are already adjusted for splits, but a per-share figure reported before a split is not, so check its date against the split. An empty result means no split is recorded in the dates.
 
 **Also known as:** share splits, reverse splits, split history.
 
 **References:**
 
 - source | FinancialModelingPrep, [Stock Split Details](https://site.financialmodelingprep.com/developer/docs/stable/splits-company){:target="_blank"} (splits)
+- source | Yahoo Finance, through yfinance, for the tickers the plan does not cover.
 
 **Args:**
 

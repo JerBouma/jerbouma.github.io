@@ -210,14 +210,14 @@ module DocsIllustrations
     bands = [[12], [8, 13], [10, 15, 9], [11, 13], [4, 5]]
     left, row, top = d.s(60, 44), d.s(38, 36), 14
     unit = (d.w - left - d.s(130, 86)) / 34.0
-    6.times { |i| d.t(left - 10, top + i * row + 5, (110 - 2 * i).to_s, { 2 => "v-t", 3 => "o-t" }.fetch(i, "m"), :end) }
+    6.times { |i| d.t(left - 10, top + i * row + 5, (110 - 2 * i).to_s, { 2 => "o-t", 3 => "o-t" }.fetch(i, "m"), :end) }
     bands.each_with_index do |days, i|
     at, most = left, i == 2
     days.each { |v| d.bar(at + 1, top + i * row + 3, v * unit - 2, row - 6, most ? "u-a" : "u-m", v.to_s, :size => d.s(17, 14)); at += v * unit }
     d.t(at + 10, top + i * row + row / 2 + 5, most ? "34, the most" : days.sum.to_s, most ? "a-t" : "m") if days.size > 1
     end
     d.line(left, top - 6, left, top + 5 * row + 6, "l")
-    d.given(top + 5 * row + 4, ["Left: price at the close", :m], ["One block: one day", :m, :bar])
+    d.given(top + 5 * row + 4, ["Left: price at the close", :m], ["One block: one day", :m, :bar], [["Close from 104 to 106: counts as 1", "Close from 104 to 106: 1"], :o])
   end
 
   DRAWINGS["technicals/williams-alligator"] = lambda do |d|

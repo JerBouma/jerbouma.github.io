@@ -505,3 +505,20 @@ $ca-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .theme-image__light { display: block; }
   }
 }
+
+// the data sources of the Finance Toolkit, a row of names per kind of publisher
+.page__content .ft-sources {
+  margin: 1.2em 0;
+  padding: 14px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  > div { display: flex; gap: 14px; padding: 7px 0; }
+  dt { flex: 0 0 150px; margin: 0; padding-top: 3px; font-size: 0.82rem; font-weight: 700; }
+  dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  span { padding: 3px 10px; border: 1px solid var(--card-border); border-radius: 999px; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.5; }
+  @media (max-width: 600px) {
+    padding: 10px 14px;
+    > div { display: block; }
+    dt { padding-bottom: 6px; }
+  }
+}

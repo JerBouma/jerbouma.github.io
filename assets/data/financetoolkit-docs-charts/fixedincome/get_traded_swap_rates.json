@@ -1,0 +1,1 @@
+{"charts":{"get_traded_swap_rates":{"title":"Traded Swap Rate Curve","type":"line","x":["1","2","3","5","7","10","15","20","30"],"series":[{"name":"Traded Rate","data":[0.0473,0.0472,0.0466,0.0459,0.0459,0.0466,0.0478,0.0485,0.0479]}],"format":"percent","subtitle":"Median fixed rate of the swaps traded on the day","xname":"Years to maturity"}}}

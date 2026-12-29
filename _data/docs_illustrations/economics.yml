@@ -311,13 +311,6 @@ trade-balance:
     The US trade deficit was largest in 2022, at 938 billion, while Germany's surplus fell to 96 billion that year:
   title: 'Trade deficit of 10: goods and services bought 100, sold 90'
 net-international-investment-position:
-  cut:
-  - >-
-    A positive value makes the country a net creditor and a negative value a net debtor, and a country with years
-    of current account deficits drifts towards the negative side.
-  - >-
-    The net international investment position is a stock: what the country's residents own abroad less what they
-    owe to the rest of the world, in millions of US dollars at each period's end.
   lead: >-
     Take a country whose residents own 120 of foreign assets and owe 150 to the rest of the world. Its investment
     position is -30:
@@ -330,10 +323,6 @@ net-international-investment-position:
   chart: 'The US position fell from -7.59 trillion in 2015 to a low of -22.13 trillion in 2024:'
   title: 'Net position of -30: 120 owned abroad against 150 owed to the rest'
 net-international-investment-position-to-gdp:
-  cut:
-  - >-
-    A negative ratio marks dependence on foreign financing, which leaves a country exposed when capital inflows
-    stop, while a positive one means the country is owed income from abroad.
   reword:
     The formula is as follows: >-
       Where the assets and liabilities are in US dollars, the Exchange Rate is the national currency per US dollar

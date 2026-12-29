@@ -622,7 +622,7 @@ get_mean_excess_function:
     quantiles: 0.9,0.95,0.975,0.99
     show_columns: Mean Excess
 get_generalized_pareto_fit:
-  question: How heavy was the tail of the daily losses of Bitcoin, the S&P 500 and gold from 2021 to 2025, according to a Generalized Pareto fit on the 5% largest losses?
+  question: How heavy was the tail of the daily losses of Bitcoin, the S&P 500 and gold from 2021 to 2025, according to a Generalized Pareto fit on the 10% largest losses?
   tool: risk
   arguments:
     tickers: BTCUSD,^GSPC,GCUSD
@@ -1184,3 +1184,20 @@ get_zero_trading_days--liu--variant:
     start_date: '2025-01-01'
     end_date: '2025-06-30'
     method: liu
+get_trading_cost:
+  question: What would an order of 10 million dollars in Snap, Etsy or Lyft have cost in price impact at the end of 2025, spread over one trading day?
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: "2025-01-01"
+    end_date: "2025-12-31"
+    order_value: 10000000
+get_execution_schedule:
+  question: How should an order of 10 million dollars in Snap, Etsy or Lyft have been spread over five trading days at the end of 2025, by the Almgren-Chriss model with a risk aversion of 0.0000001?
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: "2025-01-01"
+    end_date: "2025-12-31"
+    order_value: 10000000
+    risk_aversion: 0.0000001

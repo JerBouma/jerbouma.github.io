@@ -47,7 +47,15 @@ For example, Microsoft's Price-to-Earnings (PE) ratio on the 6th of May, 2023 is
 
 Beyond Equities, it supports Options, Currencies, Cryptocurrencies, ETFs, Mutual Funds, Indices, Money Markets, Commodities, Key Economic Indicators and more, allowing you to obtain historical data as well as important performance and risk measurements such as the Sharpe Ratio and Value at Risk.
 
-The Finance Toolkit works well together with the [Finance Database 🌎](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}, a database of 300,000+ symbols covering Equities, ETFs, Indices, Currencies and Cryptocurrencies. By using both, you can do a full competitive analysis: find the tickers in the FinanceDatabase and feed them into the FinanceToolkit.
+Finding what to analyse starts with the [Finance Database 🌎](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}, a database of 300,000+ symbols covering Equities, ETFs, Indices, Currencies and Cryptocurrencies, whose tickers go straight into the Finance Toolkit for a full competitive analysis. Company data then comes from Financial Modeling Prep or Yahoo Finance; economic, rates and market data come from the institutions that publish them:
+
+<dl class="ft-sources" aria-label="Data sources of the Finance Toolkit">
+  <div><dt>Companies &amp; Markets</dt><dd><span>Financial Modeling Prep</span><span>Yahoo Finance</span><span>Finance Database</span><span>FINRA</span><span>Cboe</span><span>STOXX</span><span>EEX</span><span>ESMA</span><span>DTCC</span></dd></div>
+  <div><dt>Central banks</dt><dd><span>Federal Reserve</span><span>FRED</span><span>ECB</span><span>Bank of England</span><span>Bank of Japan</span><span>Bundesbank</span><span>Bank of Canada</span><span>Riksbank</span><span>Norges Bank</span><span>RBA</span><span>DNB</span><span>BIS</span></dd></div>
+  <div><dt>Governments</dt><dd><span>Eurostat</span><span>US Treasury</span><span>BLS</span><span>BEA</span><span>US Census</span><span>ONS</span><span>Japan Statistics</span><span>IBGE</span><span>FHFA</span><span>Freddie Mac</span><span>EIOPA</span><span>ESRB</span><span>OFR</span></dd></div>
+  <div><dt>International</dt><dd><span>OECD</span><span>IMF</span><span>World Bank</span><span>United Nations</span><span>ILO</span></dd></div>
+  <div><dt>Research</dt><dd><span>Kenneth French</span><span>Damodaran</span><span>Shiller</span><span>global-q</span><span>Pastor</span><span>Global Macro Database</span><span>Macrohistory</span><span>NBER</span><span>Policy Uncertainty</span><span>Geopolitical Risk</span><span>NGFS</span></dd></div>
+</dl>
 
 ## Installation
 
@@ -72,7 +80,7 @@ companies = Toolkit(
 )
 ```
 
-To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and 87 tickers (such as AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA and META); any other company needs a paid plan. A ticker the plan does not cover is retrieved from Yahoo Finance where possible.
+To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and 87 tickers (AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META and 80 more), which are listed in the documentation of FinancialModelingPrep. The Starter plan covers companies listed on US exchanges and the Premium plan adds the UK and Canada. A ticker the plan does not cover is retrieved from Yahoo Finance where possible.
 
 <div class="hp-actions" style="justify-content:center"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--primary"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
 
@@ -519,6 +527,8 @@ When looking at a company such as Hyundai Motor Company (ticker: 005380.KS), you
 > **How can I get TTM (Trailing Twelve Months) and Growth metrics?**
 
 Most functions will have the option to define the `trailing` parameter. This lets you define the number of periods that you want to use to calculate the trailing metrics. For example, if you want to calculate the trailing 12-month (TTM) Price-to-Earnings Ratio, you can set `trailing=4` when you have set `quarterly=True` in the Toolkit initialization. The same goes for growth metrics which can be calculated by setting `growth=True`. This will calculate the growth for each period based on the previous period. This also includes a `lag` parameter in which you can define lagged growth. Furthermore, you can also combine the trailing and growth parameters to get trailing growth. For example, set `trailing=4` and `growth=True`  for the Price-to-Earnings Ratio which will then calculate the TTM growth.
+
+The balance sheet, income and cash flow statements also take `ttm=True`, which returns only the trailing twelve months, and `calendar_years=True`, which builds January to December years from the quarterly statements so that companies with different fiscal year ends cover the same months. Comparing companies this way needs several years of quarterly data, so `calendar_years=True` requires a paid FinancialModelingPrep plan. Yahoo Finance and the Free plan only hold the latest few quarters: use `ttm=True` there. The annual figures warn when the fiscal years of the companies end in different months.
 
 > **How can I save the data periodically so that I don't have to retrieve it every single time again?**
 
