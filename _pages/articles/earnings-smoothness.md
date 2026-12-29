@@ -4,7 +4,7 @@ seo_title: "Do Smooth Earnings Lower the Cost of Equity? S&P 500, 1995-2025"
 date: 2036-10-14 15:00:00 +0200
 last_modified_at: 2036-10-14
 permalink: /articles/earnings-smoothness
-excerpt: "From 1995 to 2025 the S&P 500 companies with the smoothest earnings earned 12.6% a year and those with the least smooth 13.1%, a gap that could be chance. Within sectors, investors paid no more for smooth earnings."
+excerpt: "From 1995 to 2025 the S&P 500 companies with the smoothest earnings earned about the same return as those with the most volatile earnings. Compared with their own sector, investors paid no more for them."
 description: "Do smooth earnings lower the cost of equity? S&P 500 companies sorted on earnings smoothness, 1995 to 2025: no extra return for volatile earnings, no higher valuation."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Many executives believe a steady path of earnings makes their shares less risky and their capital cheaper. Thirty years of returns and valuations of S&P 500 companies put that belief to the test."
 key_points:
-  - "From July 1995 to December 2025 the fifth of S&P 500 members outside finance with the smoothest earnings earned 12.6% a year and the least smooth fifth 13.1%, a gap that could simply be chance."
-  - "The shares of the smoothest fifth moved less, with a market beta of 0.88 against 1.11 for the least smooth fifth. The least smooth fifth earned about 1.6 points a year less than that higher beta called for, a shortfall that could also be chance."
-  - "Smooth earnings often came with a steady sector: utilities were about one in seven of the smoothest fifth and one in 20 of the least smooth. Sorted within sectors, the return gap and the valuation gap almost disappeared."
+  - "From 1995 to 2025 the fifth of S&P 500 companies outside finance with the smoothest earnings earned about 13% a year, about the same as the fifth with the most volatile earnings. The small gap could simply be chance."
+  - "Shares of companies with smooth earnings moved less with the market. The companies with volatile earnings did not earn the extra return that this extra market risk should bring, though that shortfall could also be chance."
+  - "Smooth earnings often came with a steady business such as a utility. Compared with their own sector, investors paid no more for smooth earnings than for volatile ones."
 cover:
   image: /assets/images/articles/earnings-smoothness/cover.jpg
   alt: "Oil painting of three shirtless men on their knees in an empty Paris apartment, planing a wooden floor smooth, with curls of shaved wood around them and light falling in from a balcony window."
@@ -28,15 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From July 1995 to December 2025, the fifth of S&P 500 companies with the smoothest earnings earned 12.6% a year on their shares, dividends included. The fifth with the least smooth earnings earned 13.1% a year, and all companies in the test together 13.2%.
+If steady earnings made shares safer, shareholders would ask a lower return on them. From July 1995 to December 2025 the S&P 500 doesn't show that. The fifth of companies with the smoothest earnings earned 12.6% a year on their shares, dividends included, and the fifth with the least smooth earnings 13.1%.
 
-Do investors reward a company for smooth earnings with a higher share price, and so a lower return? In this data they hardly did. The companies with volatile earnings had more market risk and earned a little more, though less than the textbook link between risk and return would call for, and that shortfall could simply be chance. Earnings volatility on its own was not paid for. Within the same sector, investors also paid about the same price for a dollar of smooth earnings as for a dollar of volatile ones. That matters for anyone who sets a discount rate, because a steady earner looks like a safer company and it is tempting to give it a lower rate. I sort the members of the S&P 500 outside finance on how smooth their earnings were over five years, with accounts from 1990 to 2024 and returns from July 1995 to December 2025. The test covers what shareholders earned and paid, and does not say whether the smooth earnings were managed.
+That gap is small enough to be chance, and compared with other companies in the same sector, smooth earners were not more expensive. That matters for anyone who sets a discount rate, because a steady earner looks like a safer company and it is tempting to give it a lower rate.
+
+The textbook says that shares with more market risk should earn more. The companies with volatile earnings did carry a little more market risk, but they earned less extra than that risk calls for, which could also be chance. I sort the members of the S&P 500 outside finance on how smooth their earnings were over five years, with accounts from 1990 to 2024 and returns from July 1995 to December 2025. The test covers what shareholders earned and paid, and does not say whether anyone managed the earnings to make them smooth.
 
 ## Most Companies Reported Earnings Smoother Than Their Cash
 
-In 2004 Jennifer Francis, Ryan LaFond, Per Olsson and Katherine Schipper related the cost of equity to seven attributes of earnings in The Accounting Review, smoothness among them. They found that companies with the least favourable values of each attribute generally had a higher cost of equity.[^francis] Six years later, John McInnis started from "a belief among corporate executives that smooth earnings paths lead to a lower cost of equity capital" and found no relation between smoothness and average stock returns over 30 years.[^mcinnis]
+In 2004 Jennifer Francis, Ryan LaFond, Per Olsson and Katherine Schipper related the cost of equity, the return shareholders ask for, to seven attributes of earnings in The Accounting Review, smoothness among them. They found that companies with the least favourable values of each attribute generally had a higher cost of equity.[^francis] Six years later, John McInnis started from "a belief among corporate executives that smooth earnings paths lead to a lower cost of equity capital" and found no relation between smoothness and average stock returns over 30 years.[^mcinnis]
 
-Their measure of smoothness compares two numbers. The first is how much a company's net income moved from year to year, the second how much its cash flow from operations moved, both as a share of its assets. A ratio below 1 means the reported earnings moved less than the cash the business brought in, so the accounting smoothed the swings. Sorted into five equal groups on this ratio, the smoothest fifth reported calm earnings on top of the most uneven cash flows:
+Their measure of smoothness compares how much a company's net income moved from year to year with how much its cash flow from operations moved, both as a share of its assets. A ratio below 1 means the reported earnings moved less than the cash the business brought in. Every year I put the companies into five equal groups on this ratio, and the smoothest fifth reported calm earnings on top of the most uneven cash flows:
 
 {% capture code_measure %}
 ```python
@@ -104,13 +106,13 @@ below_one = pd.Series(below_one)
 {% endcapture %}
 {% include ft-chart.html id="esm-measure" src="/assets/data/article-charts.json" label="Standard deviation of net income and of cash flow from operations over total assets by fifth of earnings smoothness, and the share of S&P 500 members outside finance whose earnings moved less than their cash flow, 1994 to 2024" code=code_measure mcp="What was the earnings smoothness of Francis, LaFond, Olsson and Schipper over five years of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford in every fiscal year from 1995 to 2024?" %}
 
-**In the smoothest fifth, earnings moved by about 1% of assets a year while cash flow moved by more than 3%.** Accruals, the part of earnings that isn't cash yet, such as receivables, inventories and provisions, absorbed most of the swings. The least smooth fifth was the reverse: steady cash flows with earnings that jumped around them, which is what large write-downs and one-off charges do.
+**In the smoothest fifth, earnings moved about a third as much as cash flow.** Accruals, the part of earnings that isn't cash yet, such as money owed by customers, inventories and provisions, absorbed most of the swings. The least smooth fifth was the reverse: steady cash flows with earnings that jumped around them, which is what large write-downs and one-off charges do.
 
-For most of the 1990s and 2000s about two in three companies reported earnings smoother than their cash flow. By the late 2010s it was about one in two. The data shows that change but not its cause.
+For most of the 1990s and 2000s about two in three companies reported earnings smoother than their cash flow, and by the late 2010s about half did. The data shows that change but not its cause.
 
-## Volatile Earnings Earned About the Same
+## Volatile Earners Returned About the Same
 
-If smooth earnings make a share less risky in the eyes of investors, they pay more for it and accept a lower return. Every June I sort the members on the smoothness of the fiscal year before and hold each fifth for twelve months with equal weights. The return hardly changed from the smoothest fifth to the least smooth:
+Every June I sort the companies on their smoothness and hold each fifth for a year, with the same amount in every company. The return hardly changed from the smoothest fifth to the least smooth:
 
 {% capture code_returns %}
 ```python
@@ -190,11 +192,11 @@ t_value = gap.mean() / gap.std() * len(gap) ** 0.5
 {% endcapture %}
 {% include ft-chart.html id="esm-returns" src="/assets/data/article-charts.json" label="Return per year and value of one dollar of S&P 500 members outside finance by fifth of earnings smoothness, July 1995 to December 2025" code=code_returns mcp="What was the monthly total return of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford from July 1995 to December 2025?" %}
 
-**The smoothest fifth earned 12.6% a year and the least smooth fifth 13.1%, a gap that could simply be chance.** The fifths in between earned between about 12% and 14%, without an order from smooth to volatile, and the smoothest fifth was ahead in fewer than half of the years. Owners of companies with volatile earnings were not paid much extra for it, and owners of smooth earners didn't accept a much lower return. That is what McInnis found for the 30 years before his paper.
+**The smoothest fifth earned 12.6% a year and the least smooth fifth 13.1%, a gap that could simply be chance.** The fifths in between didn't line up from smooth to volatile either. Owners of companies with volatile earnings were not paid much extra for them, which is what McInnis found for the 30 years before his paper.
 
 ## Smooth Earnings Came With Calmer Shares
 
-Smooth earnings did go with steadier shares. A share's volatility, the usual measure of how much its price swings, was lower for every step towards smoother earnings, and so was its beta, how strongly it moved with the market as a whole:
+Smooth earnings did go with steadier shares. Beta measures how strongly a share moves with the market as a whole: a share with a beta of 1 moves in step with it, and one above 1 swings more. With every step towards smoother earnings the beta was lower, and so were the swings in the share price:
 
 {% capture code_risk %}
 ```python
@@ -275,13 +277,13 @@ spread_alpha_per_year, spread_t_value = spread.params["const"] * 12, spread.tval
 {% endcapture %}
 {% include ft-chart.html id="esm-risk" src="/assets/data/article-charts.json" label="Volatility of the shares and market beta of S&P 500 members outside finance by fifth of earnings smoothness, July 1995 to December 2025" code=code_risk mcp="What were the annualized volatility and the beta against SPY of the monthly returns of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford from July 1995 to December 2025?" %}
 
-**The smoothest fifth had a beta of 0.88 and the least smooth fifth 1.11.** A higher beta should earn a higher return. Over these years a beta gap that size called for about 2.4 points a year more for the least smooth fifth, and it earned about half a point more. That shortfall of about 1.6 points a year is not large enough to rule out chance.
+**The companies with volatile earnings moved more with the market, but they didn't earn the extra return that should bring.** In the textbook model of risk and return, the CAPM, a higher beta earns a higher return. Over these years its higher beta called for the least smooth fifth to earn about 2.4 points a year more than the smoothest fifth, and it earned about half a point more. That shortfall could simply be chance, but it fits [my test of the CAPM itself](/articles/capm-beta-test), where high-beta shares also earned less than the model predicts.
 
-So the volatile earners carried more market risk, and the extra return the CAPM puts on that risk mostly didn't arrive, as in [the test of the CAPM itself](/articles/capm-beta-test), where high-beta shares earned less than the model predicts. The volatility of the earnings themselves wasn't rewarded either. That fits the CAPM's own logic, in which investors are paid for the risk they can't spread away, and a jump in one company's earnings is mostly risk they can.
+The swings in the earnings themselves weren't rewarded either. That fits the CAPM's own logic, in which investors are paid only for the risk they can't spread away by holding many shares, and a jump in one company's earnings is mostly risk they can.
 
 ## Investors Paid No More for Smooth Earnings
 
-The other half of the executives' belief is that smooth earnings get a higher price. The earnings yield, net income over market value, turns that around: a higher yield means a lower price for every dollar of earnings. Across all members the smoothest fifth was cheaper, but within each sector the difference almost disappeared:
+The other half of the executives' belief is that smooth earnings get a higher share price. The earnings yield, net income divided by the market value of the company, measures that the other way round: a higher yield means a lower price for every dollar of earnings. Across all companies the smooth earners were the cheapest, the opposite of the belief, but much of that came from the sectors they were in:
 
 {% capture code_value %}
 ```python
@@ -338,11 +340,11 @@ by_fifth = pd.DataFrame(rows).T.groupby(level=1).mean()
 {% endcapture %}
 {% include ft-chart.html id="esm-value" src="/assets/data/article-charts.json" label="Earnings yield of S&P 500 members outside finance by fifth of earnings smoothness, across all members and against the median of the company's own sector, fiscal years 1994 to 2024" code=code_value mcp="What was the price-to-earnings ratio of Duke Energy, Home Depot, Microsoft, Nvidia and Exxon Mobil in every fiscal year from 1995 to 2025?" %}
 
-**Within their own sector, the smoothest and the least smooth fifth were priced within about 0.3 percentage points of earnings yield of each other.** Across all members the smoothest fifth had an earnings yield of about 5.3% against 4.6%, a P/E of about 19 against 22. The smooth earners were cheaper, which is the opposite of the belief, but that came from the sectors they were in. Compared with their own sector, investors paid about the same for smooth and volatile earnings.
+**Compared with their own sector, investors paid no more for smooth earnings than for volatile ones.** Within each sector about half of the difference was left, and the smooth earners were still slightly cheaper.
 
-## Where It Misleads: The Smoothest Fifth Held the Utilities
+## Where It Misleads: The Smoothest Fifth Held More Utilities
 
-Smooth earnings often say more about the business than about the accounting. Utilities, with regulated prices and steady demand, were about one in seven of the smoothest fifth and one in 20 of the least smooth. Technology companies were the reverse, about one in 13 of the smoothest and one in five of the least smooth. Sorting within each sector, so that every fifth has the same mix, closes the return gap almost completely:
+Smooth earnings often say more about the business than about the accounting. Utilities, with regulated prices and steady demand, were about one in seven of the smoothest fifth and one in 20 of the least smooth, and technology companies were the reverse. So I also sorted the companies within each sector, which gives every fifth the same mix of sectors:
 
 {% capture code_checks %}
 ```python
@@ -441,17 +443,17 @@ checks = pd.Series({
 {% endcapture %}
 {% include ft-chart.html id="esm-checks" src="/assets/data/article-charts.json" label="Return per year of the smoothest fifth minus the least smooth fifth of S&P 500 members outside finance, in the main sort and five checks, July 1995 to December 2025" code=code_checks mcp="What was the earnings smoothness of Francis, LaFond, Olsson and Schipper over ten years of Duke Energy, American Electric Power, Nvidia, Intel and Micron in every fiscal year from 2000 to 2024?" %}
 
-**Sorted within sectors, the smoothest and the least smooth fifth earned almost the same, just under 13% a year.** None of the other checks finds a gap that couldn't simply be chance either. The smoothness over ten years, the window of Francis and her co-authors, gives about the same as five years. So does a sort on the volatility of earnings alone, without the cash flow. Before 2008, the year of the financial crisis, the smoothest fifth trailed by about 2 points a year, and from 2008 on it was slightly ahead.
+**With the same mix of sectors, the smoothest and the least smooth fifth both earned just under 13% a year.** The other checks, such as smoothness over ten years instead of five, or the years before and after the 2008 financial crisis on their own, found no gap that couldn't simply be chance either.
 
 The second trap is in the word itself. A low ratio can come from earnings that management kept steady, but just as well from cash flow that swings for ordinary reasons, such as a retailer that ties up more cash in stock in one year than in the next. The ratio shows that the earnings were smooth. Whether anyone smoothed them, it can't tell.
 
-The third is who is counted. A company needs five years of accounts to get a ratio: in 1994 about six in ten members outside finance had them, in 2024 almost all. A company whose shares stop trading, after a takeover or a bankruptcy, drops out of its fifth, sometimes without its last loss. My reading is that failures were more common among the volatile earners, so if anything the least smooth fifth looks a little better here than it was.
+The third is who is counted. A company needs five years of accounts to get a ratio, so the early years lean towards companies with long histories. A company whose shares stop trading, after a takeover or a bankruptcy, drops out of its fifth, sometimes without its last loss. My reading is that failures were more common among the volatile earners, so if anything the least smooth fifth looks a little better here than it was.
 
 ## What This Means for a Cost of Equity
 
-In the accounts and returns of S&P 500 companies from 1995 to 2025, smooth earnings came with calmer shares and a lower beta. The least smooth fifth earned only about half a point more a year, less than its higher market risk called for, and within sectors investors paid the same for smooth and volatile earnings. Neither points to cheaper capital for the smooth earners. That agrees with McInnis, and not with the belief that steady reported earnings make capital cheaper.
+In thirty years of S&P 500 accounts and returns, smooth earnings came with calmer shares, but not with clearly lower returns, and compared with their own sector investors paid no more for them. That agrees with McInnis, and not with the belief that steady reported earnings make capital cheaper.
 
-For a cost of equity, that means the discount rate follows the market risk of the shares, not the shape of the earnings path. A company that looks steady because its earnings are steady already has that in its beta, and a lower rate on top of it counts the same thing twice. Next to that, a low smoothness ratio is a reason for an analyst to look at the accruals that do the smoothing, since earnings that move far less than cash rest on estimates such as provisions and inventory values. For how those accruals related to later returns, see [the accruals anomaly](/articles/accruals-anomaly).
+For a cost of equity, that means the discount rate follows the market risk of the shares, and the shape of the earnings path adds nothing to it. A company that looks steady because its earnings are steady already has that in its beta, and a lower rate on top of it counts the same thing twice. Next to that, a low smoothness ratio is a reason for an analyst to look at the accruals that do the smoothing, since earnings that move far less than cash rest on estimates such as provisions and inventory values. For how those accruals related to later returns, see [the accruals anomaly](/articles/accruals-anomaly).
 
 [^francis]: [Francis, J., LaFond, R., Olsson, P. M., and Schipper, K. (2004). Costs of Equity and Earnings Attributes. The Accounting Review, 79(4), 967-1010](https://doi.org/10.2308/accr.2004.79.4.967){:target="_blank"}
 [^mcinnis]: [McInnis, J. (2010). Earnings Smoothness, Average Returns, and Implied Cost of Equity Capital. The Accounting Review, 85(1), 315-341](https://doi.org/10.2308/accr.2010.85.1.315){:target="_blank"}
