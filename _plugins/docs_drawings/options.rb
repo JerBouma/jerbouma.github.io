@@ -216,4 +216,18 @@ module DocsIllustrations
     d.given(d.plot(["Price of the stock, 100 at the start", "Price of the stock, 100 at the start"], [0, 3.12], [42, 122], items, :ticks => [[0, "Start"], [1, "Year 1"], [2, "Year 2"], [3, "Year 3"]]),
             [["Issue price: 100", "Issue price: 100"], :a], [["Value today of what is repaid, on average: 90", "Repaid, on average: 90"], :o], [["Years of coupons, on average: 1.25", "Years of coupons: 1.25"], :v])
   end
+
+  DRAWINGS["options/volatility-swap"] = lambda do |d|
+    curve = ->(v) { (v * v - 529) / 46.0 }
+    items = [[:line, curve, :a], [:line, ->(v) { v - 20.0 }, :o], [:dot, 20, 0, :o, ["Strike: 20%", "20%"], :upleft], [:dot, 23, 0, :a, ["Strike: 23%", "23%"], :downright],
+             [:text, 34.5, 21.5, ["Variance swap", "Variance swap"], :a, :end], [:text, 44.5, 7, ["Volatility swap", "Volatility swap"], :o, :end]]
+    d.plot(["Payoff in points of volatility", "Payoff in points of volatility"], [5, 45], [-17, 34], items, :ticks => [[10, "10%"], [20, "20%"], [30, "30%"], [40, "40%"]], :xname => ["Volatility the stock realizes", "Realized volatility"], :zero => true)
+  end
+
+  DRAWINGS["options/weighted-variance-swap"] = lambda do |d|
+    side = ->(v) { Math.exp(-0.5 * ((v - 100) / (v < 100 ? 13.0 : 7.0))**2) }
+    items = [[:under, side, 60, 100, :a], [:under, side, 100, 125, :n], [:line, side, :m], [:at, 100, :m, ["Forward price: 100", "Forward: 100"]],
+             [:text, 80, 0.72, ["Below: 0.026", "Below: 0.026"], :a, :end], [:text, 109, 0.72, ["Above: 0.014", "Above: 0.014"], :m, :start]]
+    d.given(d.plot(["Variance expected at each price of the stock", "Variance expected at each price"], [60, 125], [0, 1.12], items, :ticks => [[70, "70"], [120, "120"]]), [["Fair variance, both together: 0.040", "Fair variance, both: 0.040"], :o])
+  end
 end

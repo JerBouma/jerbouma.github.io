@@ -1487,3 +1487,34 @@ autocallable-note:
     Annuity: v
 option-chains:
   chart: 'The bid and ask of Microsoft''s call options around the current price. A call costs less the higher its strike:'
+volatility-swap:
+  lead: >-
+    Take a stock on which a volatility swap has a strike of 20% and a variance swap one of 23%. The variance swap
+    gains more when the stock becomes much more volatile and loses less when it becomes calm. Its buyer pays for that
+    with the higher strike:
+  draw: true
+  alt: >-
+    Payoff at each realized volatility: a straight line for the volatility swap that crosses zero at 20%, and a curve
+    for the variance swap that crosses zero at 23%.
+  formula: 6
+  numbers: "[a:23\\%] - [o:20\\%] = 3\\%"
+  color:
+    Variance Swap Strike: a
+    Volatility Swap Strike: o
+  title: 'Volatility swap: a strike 3 points below that of the variance swap'
+  chart: 'The strikes of both swaps for Apple and the S&P 500, for two expirations:'
+weighted-variance-swap:
+  lead: >-
+    Take a stock with a forward price of 100 and a fair variance of 0.040. The options place 0.026 of it at prices below
+    100 and 0.014 at prices above, so they expect a more volatile stock after a fall:
+  draw: true
+  alt: >-
+    The expected variance spread over the price of the stock, with 0.026 of it below the forward price of 100 and 0.014
+    above.
+  formula: 8
+  numbers: "\\frac{[a:0.026]}{[o:0.040]} = 65\\%"
+  color:
+    Down Variance: a
+    Fair Variance: o
+  title: 'Weighted variance swap: 65% of the variance lies below the forward price'
+  chart: 'How the expected variance of Apple and the S&P 500 is divided, for two expirations:'

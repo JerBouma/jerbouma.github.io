@@ -650,3 +650,19 @@ get_traded_swap_rates:
   tool: fixed_income
   arguments:
     date: "2026-12-23"
+get_pass_through_measures:
+  question: How do the price, average life, duration and convexity of a US mortgage pass-through at a yield of 5.5% change with the prepayment speed?
+  tool: fixed_income
+  arguments:
+    start_date: "2026-01-01"
+    end_date: "2026-11-06"
+    yield_to_maturity: 0.055
+    show_columns: "Price,Yield to Maturity,Weighted Average Life,Modified Duration,Convexity"
+get_pass_through_cash_flows:
+  question: What does a US mortgage pass-through on 30-year mortgages pay its investors each month at a speed of 150 PSA, in interest, scheduled principal and prepayments?
+  tool: fixed_income
+  arguments:
+    start_date: "2026-01-01"
+    end_date: "2026-11-06"
+    psa_speed: 150
+    show_columns: "Outstanding,Prepayment Rate,Interest,Scheduled Principal,Prepayment,Cash Flow"

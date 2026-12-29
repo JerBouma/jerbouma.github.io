@@ -1,8 +1,10 @@
 get_stock_list:
-  question: Show the ten entries from DRNYX to DROOF in the Finance Toolkit's list of stocks.
+  question: Which stocks of the semiconductor industry trade on Euronext Amsterdam, with their country and size?
   tool: discovery
   arguments:
-    show_columns: DRNYX,DRNZ,DRO.AX,DROCX,DROME.AT,DRON.DE,DRON.L,DRONACHRYA.BO,DRONE.NS,DROOF
+    industry: "Semiconductors & Chip Equipment"
+    exchange: "Euronext Amsterdam"
+    show_columns: "Name,Industry,Country,Market Cap Size"
 get_stock_shares_float:
   question: What is the free float of the ten companies from IMFP to IMHC in the Finance Toolkit's list of floating shares?
   tool: discovery
@@ -35,30 +37,36 @@ get_delisted_stocks:
   arguments:
     limit: 10
 get_crypto_list:
-  question: Show the first ten cryptocurrencies in the Finance Toolkit's list of cryptocurrencies.
+  question: Which symbols price Bitcoin and Ethereum in US dollars and in euros?
   tool: discovery
   arguments:
-    limit: 10
+    cryptocurrency: "BTC,ETH"
+    currency: "USD,EUR"
 get_forex_list:
-  question: Show the first ten currency pairs in the Finance Toolkit's list of currency pairs.
+  question: Which symbols give the price of one euro in Swiss francs, British pounds, Japanese yen and US dollars?
   tool: discovery
   arguments:
-    limit: 10
+    base_currency: "EUR"
+    quote_currency: "USD,GBP,JPY,CHF"
 get_commodity_list:
-  question: Which commodities can I get prices for with the Finance Toolkit? Show the first ten.
+  question: Which energy futures can I get prices for, and in which currency are they?
   tool: discovery
   arguments:
-    limit: 10
+    category: "Energy"
 get_etf_list:
-  question: Show the first ten ETFs in the Finance Toolkit's list of ETFs.
+  question: Which Vanguard ETFs trade on Euronext Amsterdam, and what does each invest in?
   tool: discovery
   arguments:
-    limit: 10
+    family: "Vanguard Asset Management"
+    exchange: "Euronext Amsterdam"
+    show_columns: "Name,Category Group,Category"
 get_index_list:
-  question: Show the first ten indices in the Finance Toolkit's list of indices.
+  question: Which stock indices in Amsterdam have AEX in their name?
   tool: discovery
   arguments:
-    limit: 10
+    category_group: "Equities"
+    exchange: "AMS"
+    description: "AEX"
 get_index_constituents:
   question: Were Apple, Fannie Mae, Lehman Brothers, Merrill Lynch and Wachovia in the S&P 500 on 1 September 2008, and when was each added to and removed from the index?
   tool: discovery
@@ -239,3 +247,26 @@ get_esg_benchmark:
     year: 2024
     show_columns: Period,ESG Score
     limit: 5
+get_instrument_categories:
+  question: How many listings do Dutch companies have in each industry group?
+  tool: discovery
+  arguments:
+    category: "industry_group"
+    country: "Netherlands"
+get_instrument_profile:
+  question: What are ASML.AS and VUSA.AS, with their classification, exchange and identifiers?
+  tool: discovery
+  arguments:
+    symbols: "ASML.AS,VUSA.AS"
+get_listings:
+  question: On which exchanges does ASML trade, under which symbol and in which currency?
+  tool: discovery
+  arguments:
+    symbol: "ASML.AS"
+    show_columns: "Currency,Exchange,Market"
+get_similar_stocks:
+  question: Which companies are the closest peers of ASML by industry and size?
+  tool: discovery
+  arguments:
+    symbol: "ASML.AS"
+    show_columns: "Name,Industry,Country,Market Cap Size"

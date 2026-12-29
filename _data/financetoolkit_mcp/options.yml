@@ -730,3 +730,17 @@ get_autocallable_note:
     end_date: "2025-12-31"
     protection_barrier: 0.6
     coupon_barrier: 0.7
+get_volatility_swap:
+  question: What are the fair strikes of a volatility swap and a variance swap on Apple and the S&P 500 for the January and March 2027 expirations?
+  tool: options
+  arguments:
+    tickers: "AAPL,^SPX"
+    expiration_dates: "2027-01-15,2027-03-19"
+get_weighted_variance_swap:
+  question: How is the variance that options on Apple and the S&P 500 expect up to January and March 2027 divided between low and high prices, and how much of it lies within 10% of the forward price?
+  tool: options
+  arguments:
+    tickers: "AAPL,^SPX"
+    expiration_dates: "2027-01-15,2027-03-19"
+    lower_barrier: 0.9
+    upper_barrier: 1.1

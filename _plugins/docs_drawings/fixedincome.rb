@@ -254,4 +254,29 @@ module DocsIllustrations
     d.given(d.plot(["Fixed rate (%)", "Fixed rate (%)"], [0.6, 5.4], [4.5, 4.9], items, :ticks => { 1 => "1 year", 2 => "2", 3 => "5", 4 => "10", 5 => "30" }.to_a, :xname => ["Length of the swap in years", "Length of the swap in years"]),
             [["One swap traded that day", "One swap traded that day"], :o, :dot], [["Middle rate of each length", "Middle rate of each length"], :a, :line])
   end
+
+  DRAWINGS["fixedincome/mortgage-pass-through-cash-flows"] = lambda do |d|
+    r, left, rows = 0.0718 / 12, 1_000_000.0, []
+    (1..360).each do |k|
+      smm = 1 - (1 - 0.002 * [k, 30].min)**(1 / 12.0)
+      planned = left * r / (1 - (1 + r)**-(361 - k)) - left * r
+      early = smm * (left - planned)
+      rows << [k / 12.0, left * 0.0643 / 12, planned, early]
+      left -= planned + early
+    end
+    rows = rows.each_with_index.select { |_, i| (i % 6).zero? || i == 29 || i == 359 }.map(&:first)
+    sums = ->(n) { rows.map { |x, *v| [x, v.first(n).sum] } }
+    between = ->(n) { sums.(n) + sums.(n - 1).reverse }
+    items = [[:fill, between.(1), :n], [:fill, between.(2), :g], [:fill, between.(3), :o], [:line, sums.(3), :m], [:dot, 2.5, 10_378, :m, ["Month 30: 10,378", "Month 30: 10,378"], :right],
+             [:text, 5, 1700, ["Interest", "Interest"], :m, :mid], [:text, 21, 3300, ["Repaid on schedule", "On schedule"], :g, :start], [:text, 9.5, 8000, ["Repaid early", "Repaid early"], :o, :start]]
+    d.given(d.plot(["Paid to the investors each month", "Paid to the investors each month"], [0, 30], [0, 11_600], items, :ticks => [[0, "Start"], [10, "Year 10"], [20, "Year 20"], [30, "Year 30"]]),
+            [["Pool left in month 30: 905,512", "Pool left: 905,512"], :a], [["On schedule: 873", "On schedule: 873"], :g], [["Early: 0.5143% of the rest", "Early: 0.5143%"], :o])
+  end
+
+  DRAWINGS["fixedincome/mortgage-pass-through-measures"] = lambda do |d|
+    fast, slow = [40, 30, 15, 10, 5], [10, 15, 20, 25, 30]
+    items = fast.each_with_index.flat_map { |v, i| [[:bar, i + 0.81, 0, v, :a, 0.17], [:bar, i + 1.19, 0, slow[i], :n, 0.17], [:text, i + 0.81, v + 1.5, v.to_s, :a], [:text, i + 1.19, slow[i] + 1.5, slow[i].to_s, :m]] }
+    items += [[:line, [[2.1, 23], [2.1, 43]], :a, true], [:line, [[3.5, 0], [3.5, 43]], :m, true], [:text, 2.1, 45.5, ["Fast: 2.1 years on average", "Fast: 2.1 years"], :a], [:text, 3.6, 45.5, ["Slow: 3.5 years on average", "Slow: 3.5 years"], :m, :start]]
+    d.plot(["Principal repaid after each year, of 100", "Principal repaid each year, of 100"], [0.5, 5.5], [0, 50], items, :ticks => (1..5).map { |i| [i, ["Year #{i}", i.to_s]] })
+  end
 end

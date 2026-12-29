@@ -211,3 +211,21 @@ classic-portfolios:
   chart: 'All the classic portfolios, with the funds they hold and how often they are rebalanced:'
 historical-data:
   chart: 'The daily prices of every stock in the example portfolio:'
+public-market-equivalent-pme:
+  lead: >-
+    Take 100 invested two years ago that paid a dividend of 10 after one year and is worth 130 now. The benchmark grew by
+    a factor of 1.2 over the two years and of 1.1 since the dividend. The position is worth 141 with the dividend
+    reinvested, against 120 for the same 100 in the benchmark:
+  draw: true
+  alt: >-
+    The position, 130 of value and a dividend of 10 that grew to 11, next to the same 100 in the benchmark, which grew to
+    120.
+  formula: 2
+  numbers: "\\frac{[a:10] \\cdot [g:1.1] + [v:130]}{[o:100] \\cdot [g:1.2]} = 1.175"
+  color:
+    "\\text{Distribution}_{k}": a
+    "\\text{Growth}_{k}": g
+    Latest Value: v
+    "\\text{Contribution}_{k}": o
+  title: 'Public market equivalent: 17.5% more than the same money in the benchmark'
+  chart: 'Apple is worth more than the same money in the S&P 500 would be, Coca-Cola less:'

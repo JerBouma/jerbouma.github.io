@@ -1231,3 +1231,34 @@ main-refinancing-operations-ecb:
   chart: 'The rate that banks pay to borrow from the ECB for a week:'
 effective-federal-funds-rate-effr:
   chart: 'The effective rate, with the range in which the trades of each day took place:'
+mortgage-pass-through-cash-flows:
+  lead: >-
+    Take a pool of mortgages of 1 million dollars at 7.18% and a prepayment speed of 100 PSA. In month 30 there is 905,512
+    left, of which homeowners repay 873 on schedule. Another 0.5143% of the rest is repaid early:
+  draw: true
+  alt: >-
+    Monthly payments to the investors over 30 years, divided into interest, scheduled principal and prepayments. They
+    rise to 10,378 dollars in month 30 and fall after that.
+  formula: 5
+  numbers: "[o:0.5143\\%] \\cdot ([a:905{,}512] - [g:873]) = 4{,}653"
+  color:
+    "\\text{SMM}_{k}": o
+    "\\text{Outstanding}_{k}": a
+    "\\text{Scheduled Principal}_{k}": g
+  title: 'Mortgage pass-through: the payments peak in month 30'
+  chart: 'What the investors receive each month from a pool of 1 million dollars at a speed of 150 PSA:'
+mortgage-pass-through-measures:
+  lead: >-
+    Take a pool of 100 that is repaid within five years. When homeowners prepay fast, 40 comes back after one year and
+    only 5 after five. The average time until the money is back, the weighted average life, is then 2.1 years:
+  draw: true
+  alt: >-
+    Principal repaid after each of five years. With fast prepayments most comes back early and the average is 2.1 years,
+    with slow prepayments most comes back late and the average is 3.5 years.
+  formula: 3
+  numbers: "\\frac{[g:1] \\cdot [a:40] + [g:2] \\cdot [a:30] + [g:3] \\cdot [a:15] + [g:4] \\cdot [a:10] + [g:5] \\cdot [a:5]}{[a:100]} = 2.1"
+  color:
+    "t_{k}": g
+    "\\text{Principal}_{k}": a
+  title: 'Weighted average life: 2.1 years when homeowners prepay fast, 3.5 when slow'
+  chart: 'The average life falls from 20.1 years without prepayments to 4.7 years at a speed of 400 PSA:'
