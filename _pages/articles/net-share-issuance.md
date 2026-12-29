@@ -4,8 +4,8 @@ seo_title: "Net Share Issuance Anomaly: US Shares Tested Since 1963"
 date: 2036-06-24 15:00:00 +0200
 last_modified_at: 2036-06-24
 permalink: /articles/net-share-issuance
-excerpt: "From 1963 to 2025, US companies that bought back more shares than they issued returned about 13% a year. The fifth of issuers that added the most shares returned about 6%, and they kept trailing the market after the pattern was published."
-description: "The net share issuance anomaly tested on US shares from 1963 to 2025: companies that bought back shares returned 13% a year, the heaviest issuers about 6%."
+excerpt: "From 1963 to 2025, the US companies that added the most new shares returned about 6% a year, against about 11% for the market. They trailed it among small and large companies alike, and kept doing so after the pattern was published."
+description: "The net share issuance anomaly tested on US shares from 1963 to 2025: the companies that added the most new shares returned about 6% a year, the market about 11%."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A company that sells new shares raises money to grow, and one that buys its shares back hands money to its owners. Neither should change what a shareholder can expect to earn, yet for six decades the two groups ended up far apart."
 key_points:
-  - "From 1963 to 2025 the US companies that bought back more shares than they issued returned about 13% a year, the market about 11% and the fifth of issuers that added the most shares about 6%."
-  - "The heaviest issuers made the difference. They were riskier than the market and still trailed it by about 5 points a year once that risk is counted, and the gap showed among small and large companies alike."
-  - "They kept trailing the market after the pattern was published in 2008. Much of the gap overlaps with low profitability and fast asset growth, two factors that already explain returns."
+  - "From 1963 to 2025 the US companies that added the most new shares returned about 6% a year, little more than half of the market's 11%, even though their shares swung more."
+  - "The lag showed among small and large companies alike, and it lasted after the pattern was published in 2008. The companies that bought back shares beat the market before 2008 and roughly matched it after."
+  - "Much of the lag overlaps with low profitability and a fast-growing balance sheet, two things that already explain returns."
 cover:
   image: /assets/images/articles/net-share-issuance/cover.jpg
   alt: "Black and white photograph of five men in white shirts seated in a row at slanted wooden desks under tall windows, bent over their work, in a long hall with small flags on the partitions."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-One dollar put at the end of June 1963 in the US companies that bought back more of their own shares than they issued, and moved every year to the companies that did so next, grew to about $2,200 by the end of 2025. In the fifth of issuers that added the most new shares it grew to about $42, against about $15 in Treasury bills.
+One dollar put at the end of June 1963 in the US companies that bought back more of their own shares than they issued, and moved every year to the companies that did so next, grew to about $2,200 by the end of 2025. The same dollar in the companies that added the most new shares grew to about $42.
 
-Did companies that issued many new shares go on to disappoint their shareholders? In US data from 1963 to 2025 they did, and by a wide margin, while the companies that bought back shares did about 2 points a year better than the market. Standard theory says that selling or buying shares at a fair price neither creates nor destroys value, and this test doesn't contradict that. It asks whether a company's choice to issue or to buy back told investors something about its shares that the price didn't show yet. I use Kenneth French's sorts of all US shares on the change in their number of shares, from July 1963 to December 2025.
+Did companies that issued many new shares go on to disappoint their shareholders? In US data from 1963 to 2025 they did, and by a wide margin. Standard theory says that selling or buying shares at a fair price neither creates nor destroys value, and this test doesn't contradict that. It asks whether the choice to issue or to buy back told investors something the share price didn't show yet. I use Kenneth French's sorts of all US shares on the change in their number of shares.
 
 ## The Heaviest Issuers Earned the Least
 
-Net share issuance is the change in the number of shares a company has outstanding over a year, corrected for splits. It rises when a company sells new shares, pays for a takeover in shares or pays its staff in shares, and it falls when the company buys shares back. Every June all US shares are sorted on it: the net buyers with fewer shares than a year earlier, the companies with the same number, and the issuers in five groups from the fewest new shares to the most:
+Net share issuance is the change in the number of shares a company has outstanding over a year, corrected for splits. It rises when a company sells new shares, pays for a takeover in shares or pays its staff in shares, and it falls when the company buys shares back. Every June all US shares are sorted on it into the net buyers, which have fewer shares than a year earlier, the companies with the same number, and five groups of issuers from the fewest new shares to the most. I followed what each group returned over the next year:
 
 {% capture code_groups %}
 ```python
@@ -73,15 +73,15 @@ alpha = {
 {% endcapture %}
 {% include ft-chart.html id="nsi-groups" src="/assets/data/article-charts.json" label="Compound return and volatility per year of US shares sorted on net share issues and of the market, July 1963 to December 2025, and the value of one dollar" code=code_groups mcp="Using Kenneth French's US portfolios formed on net share issues (value-weighted, monthly: net buyers, zero issuance and five groups of issuers), what were the compound return and the annualized volatility per year of each group and of the market between July 1963 and December 2025?" %}
 
-**The net buyers returned about 13% a year and the heaviest issuers about 6%.** The market as a whole returned about 11%. The groups of issuers fall away towards the end, with the sharpest drop in the last one, where the number of shares typically went up by a quarter or more in a single year.
+**The companies that added the most new shares returned about 6% a year, little more than half of the market's 11%.** The net buyers did a little better than the market, and the sharpest drop came in the last group of issuers.
 
-The heaviest issuers were also more volatile than the market, so they carried more risk and earned less. That doesn't overturn the rule that more risk should be paid: it holds for shares against Treasury bills, but it didn't hold within the stock market here, just as it didn't for [shares with a high and a low beta](/articles/capm-beta-test). Once their higher market risk is counted, the heaviest issuers trailed the market by about 5 points a year. The net buyers were ahead of it by between 2 and 3 points, so most of the gap comes from the issuers.
+The heaviest issuers also swung more than the market, so they carried more risk and still earned less. That doesn't overturn the rule that more risk should be paid: it holds for shares against Treasury bills, but it didn't hold within the stock market here, just as it didn't for [shares with a high and a low beta](/articles/capm-beta-test). Allowing for that extra risk, the heaviest issuers trailed the market by about 5 points a year, about twice as far as the net buyers were ahead of it. So most of the difference between the two ends comes from the issuers.
 
 ## Small and Large Issuers Both Lagged
 
-The pattern was known in pieces long before it got a name. Tim Loughran and Jay Ritter found that companies which sold shares between 1970 and 1990, on the stock market for the first time or again, returned only 5% to 7% a year in the five years after.[^lr] In the same year David Ikenberry, Josef Lakonishok and Theo Vermaelen showed that companies announcing a buyback beat comparable companies by about 12% over the four years after.[^ilv] Jeffrey Pontiff and Artemiza Woodgate then looked at the change in the number of shares, whatever the reason for it, and found that after 1970 it predicted returns more reliably than size, value or momentum, while before 1970 it mostly didn't.[^pw]
+The pattern was known in pieces long before it got a name. In 1995 Tim Loughran and Jay Ritter found that companies which sold shares earned little in the years after,[^lr] and David Ikenberry, Josef Lakonishok and Theo Vermaelen that companies announcing a buyback went on to beat comparable companies.[^ilv] Jeffrey Pontiff and Artemiza Woodgate then showed that the change in the number of shares, whatever the reason for it, predicted returns more reliably than size, value or momentum.[^pw]
 
-The usual reading is timing. Managers know their company better than anyone, so they sell new shares when the price looks high and buy back when it looks low, and investors are slow to take the hint. Another reading needs no mistakes by anyone: a company that raises a lot of money has many plans to fund, and plans pass more easily when investors ask for a low return, the argument behind [the investment factor](/articles/investment-factor-cma). Either way, if it were only about small companies that few people follow, the gap would be gone among the largest. It wasn't:
+The usual reading is timing. Managers know their company better than anyone, so they sell new shares when the price looks high and buy back when it looks low, and investors are slow to take the hint. Another reading needs no mistakes by anyone: a company that raises a lot of money has many plans to fund, and plans pass more easily when investors ask for a low return, the argument behind [the investment factor](/articles/investment-factor-cma). Either way, if it were only about small companies that few people follow, the gap between buyers and issuers would be gone among the largest. So I compared them within groups of small and large companies:
 
 {% capture code_size %}
 ```python
@@ -114,13 +114,11 @@ by_size = {
 {% endcapture %}
 {% include ft-chart.html id="nsi-size" src="/assets/data/article-charts.json" label="Compound return per year of US net buyers and the heaviest issuers within five size groups, July 1963 to December 2025 and before and after 2008" code=code_size mcp="Using Kenneth French's US portfolios formed on size and net share issues (value-weighted, monthly), what was the compound return per year of the net buyers (NegNI) and of the heaviest issuers (HiNI) within each size fifth between July 1963 and December 2025, and from January 2008?" %}
 
-**Among the largest companies the net buyers returned about 12% a year and the heaviest issuers about 6.5%.** The gap was widest among the smallest companies, where the heaviest issuers earned about 4% a year, a little less than Treasury bills. In every size group the gap is too large to be chance.
-
-That doesn't decide between the two readings, but it does rule out that the gap came only from tiny shares that hardly trade.
+**Even among the largest companies the net buyers returned almost twice as much as the heaviest issuers.** The gap was widest among the smallest companies, where the heaviest issuers earned a little less than Treasury bills. In every size group the gap is too large to be chance. That doesn't decide between the two readings, but it does rule out that the gap came only from tiny shares that hardly trade.
 
 ## Heavy Issuers Kept Trailing After 2008
 
-Patterns in returns often weaken once investors know about them. R. David McLean and Pontiff found that the returns of 97 published patterns were on average 58% lower after their publication.[^mp] Pontiff and Woodgate's paper came out in 2008, so the eighteen years after it are data it hadn't seen:
+Patterns in returns often weaken once investors know about them. R. David McLean and Pontiff found that the returns of published patterns were on average more than half lower after their publication.[^mp] Pontiff and Woodgate's paper came out in 2008, so I split the years at that point and compared each end with the market:
 
 {% capture code_time %}
 ```python
@@ -164,13 +162,13 @@ by_decade = gap.groupby(gap.index.year // 10 * 10).mean() * 12
 {% endcapture %}
 {% include ft-chart.html id="nsi-time" src="/assets/data/article-charts.json" label="Compound return per year of US net buyers, the heaviest issuers and the market before and after 2008, and the gap between net buyers and the heaviest issuers by decade" code=code_time mcp="Using Kenneth French's US portfolios formed on net share issues (value-weighted, monthly), what was the compound return per year of the net buyers, the highest issuance quintile and the market from July 1963 to December 2007 and from January 2008 to December 2025?" %}
 
-**The heaviest issuers trailed the market by about 4 points a year after 2008, close to the 5 points before it.** Counted against their market risk the lag was about as large as before, and too large to be chance in both periods.
+**After 2008 the heaviest issuers trailed the market by about as much as before.** The lag was about 4 to 5 points a year in both periods, too large to be chance.
 
-The net buyers are the ones that changed. They had beaten the market by about 3 points a year up to 2007 and roughly matched it after. So the gap between the two ends shrank from about 8 points a year to about 5. With eighteen years of data, a change of that size could still be chance. The smallest gaps of any decade came in the 2010s and in the years from 2020 to 2025.
+What changed was the net buyers, which had beaten the market by about 3 points a year up to 2007 and roughly matched it after. With only eighteen years of data since, that change could still be chance.
 
 ## Where It Misleads: Profitability and Investment Explain Much of It
 
-The first trap is to treat issuance as an idea of its own. Companies that issue many shares are often unprofitable and growing their balance sheet fast, and both are already factors in the Fama-French five-factor model: profitability, which buys profitable companies and sells unprofitable ones, and investment, which buys the slow growers and sells the fast ones. Once those are counted, much less is left:
+The first trap is to treat issuance as an idea of its own. Companies that issue many shares are often unprofitable and growing their balance sheet fast. Both are already factors in the Fama-French five-factor model, a standard way to explain returns: profitability, which buys profitable companies and sells unprofitable ones, and investment, which buys the slow growers and sells the fast ones. Once those are counted, much less of the gap is left:
 
 {% capture code_factors %}
 ```python
@@ -215,17 +213,17 @@ without_the_bubble = gap.drop(gap.loc["1999-01":"2002-12"].index).mean() * 12
 {% endcapture %}
 {% include ft-chart.html id="nsi-factors" src="/assets/data/article-charts.json" label="The gap between US net buyers and the heaviest issuers after other factors, July 1963 to December 2025, and their share of US market value from 1963 to 2025" code=code_factors mcp="Using Kenneth French's US portfolios formed on net share issues (value-weighted, monthly), regress the monthly return of the net buyers minus the highest issuance quintile on the Fama-French five factors from July 1963 to December 2025: what is the constant per year, and what are the loadings on profitability (RMW) and investment (CMA)?" %}
 
-**After the five factors the gap was about 3 points a year, less than half of what is left after the market alone.** The two factors that took most of it away are profitability and investment. What remains is still too large to be chance over the whole period, but not after 2008. Fama and French found the same direction in their own test: their five-factor model helps explain the low returns after large share issues.[^ff]
+**Once profitability and investment are counted, about half of the gap is left, some 3 points a year.** What remains is still too large to be chance over the whole period, but not after 2008. Fama and French found the same direction in their own test: their five-factor model helps explain the low returns after large share issues.[^ff]
 
-The second trap is to read the net buyers as a group that beats the market. In 1963 they held about an eighth of the market's value. In 1982 the Securities and Exchange Commission gave companies a safe harbour for buying back their own shares, Rule 10b-18,[^sec] and in the years after [buybacks became an ordinary way to pay shareholders](/articles/buyback-yield-history). By 2025 the net buyers held about three fifths of the market's value, and a group that large can't be far from the market's own return. The useful signal sits at the other end, with the heaviest issuers, who held less than a tenth of it.
+The second trap is to read the net buyers as a group that beats the market. After the Securities and Exchange Commission gave companies a safe harbour for buybacks in 1982, Rule 10b-18,[^sec] [buybacks became an ordinary way to pay shareholders](/articles/buyback-yield-history). The net buyers went from about an eighth of the market's value in 1963 to about three fifths in 2025, and a group that large can't be far from the market's own return. The useful signal sits with the heaviest issuers, a small group at the other end.
 
-The third trap is one bubble. When the dot-com bubble burst in 2000, the heaviest issuers lost about two thirds of their value in two and a half years, against less than half for the market and about an eighth for the net buyers. Without the four years from 1999 to 2002 the gap shrinks by about a sixth, and what is left is still too large to be chance.
+The third trap is one bubble. When the dot-com bubble burst in 2000, the heaviest issuers lost about two thirds of their value, far more than the market. Leaving out the years from 1999 to 2002 makes the gap a little smaller, and what is left is still too large to be chance.
 
 ## What This Means for Equity Analysis
 
-A share issue by itself is not a warning: a company can raise money at a fair price for a good plan, and many do. Over 62 years of US data, though, the companies that grew their share count the fastest returned about 6% a year, closer to Treasury bills than to the market's 11%. That lag showed among small and large companies, and it held against the market in the years after the idea was published. The buybacks mattered less, because by 2025 the net buyers held most of the market's value.
+A share issue by itself is not a warning: a company can raise money at a fair price for a good plan, and many do. Over six decades of US data, though, the companies that grew their share count the fastest returned little more than half of what the market did, among small and large companies and also after the idea was published. The buybacks mattered less, because the net buyers now hold most of the market's value.
 
-For a professional the use is at the bottom of a list. When a company's share count rises by a fifth or more in a year, I want to know why: a takeover paid in shares, large grants to staff, or money raised because the price was high. Next to that, much of the signal overlaps with low profitability and fast asset growth, so in a portfolio that already avoids those, it adds less than the raw gap suggests. The heaviest issuers against the market is the comparison I would watch, as that is where the pattern was the most stable.
+For a professional the use is at the bottom of a list. When a company's share count rises by a fifth or more in a year, I want to know why: a takeover paid in shares, large grants to staff, or money raised because the price was high. Next to that, much of the signal overlaps with low profitability and fast asset growth, so a portfolio that already avoids those gains less from it. The comparison I would watch is the heaviest issuers against the market, as that is where the pattern held up best.
 
 [^lr]: [Tim Loughran and Jay R. Ritter, The New Issues Puzzle, Journal of Finance 50(1), 1995](https://doi.org/10.1111/j.1540-6261.1995.tb05166.x){:target="_blank"}
 [^ilv]: [David Ikenberry, Josef Lakonishok and Theo Vermaelen, Market Underreaction to Open Market Share Repurchases, Journal of Financial Economics 39(2-3), 1995](https://doi.org/10.1016/0304-405X(95)00826-Z){:target="_blank"}
