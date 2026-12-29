@@ -127,11 +127,11 @@
      ]
     }
    ],
-   "subtitle": "Gap between each fifth's median return on equity and the median of all members, as a share of the gap in the year of the ranking; S&P 500 members outside finance ranked from 2000 to 2014",
+   "subtitle": "Share of each fifth's gap to the median of all members left, S&P 500 members outside finance ranked from 2000 to 2014",
    "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
    "note": [
-    "Return on equity is net income over the average shareholders' equity of the fiscal year. Years in which the equity is zero or below at the start or the end are left out.",
-    "Measured over all companies and years from 2000 to 2024, about 29% of a gap to the median closed in the following year: 57% for companies below the median and 17% for those above it (gaps capped at 50 percentage points)."
+    "Return on equity is net income over the average shareholders' equity of the fiscal year. Years in which the equity is zero or below at the start or the end are left out. The gap is the median of a fifth minus the median of all members in the same year.",
+    "A fit of each company's gap in the next year on its gap in this year, over all companies and years from 2000 to 2024, gives the same picture: about 29% of a gap closed in a year, 57% for companies below the median and 17% for those above it (gaps capped at 50 percentage points). Fama and French estimated about 40% a year for their measure of profitability and their sample of US companies."
    ]
   },
   "rmr-backward": {
@@ -160,33 +160,33 @@
       {
        "name": "Highest fifth",
        "data": [
-        0.1873,
-        0.167,
-        0.148,
-        0.1266,
-        0.1072,
-        0.1016,
-        0.0971,
-        0.0942,
-        0.0941,
-        0.0774,
-        0.0767
+        0.1712,
+        0.1521,
+        0.1356,
+        0.1142,
+        0.0953,
+        0.0982,
+        0.0923,
+        0.0951,
+        0.0935,
+        0.0777,
+        0.0732
        ]
       },
       {
        "name": "Lowest fifth",
        "data": [
-        -0.1651,
-        -0.1176,
-        -0.0933,
-        -0.0796,
-        -0.0698,
-        -0.0663,
-        -0.0711,
-        -0.0669,
-        -0.059,
-        -0.0512,
-        -0.0512
+        -0.1618,
+        -0.1129,
+        -0.0908,
+        -0.078,
+        -0.0661,
+        -0.064,
+        -0.0679,
+        -0.0659,
+        -0.0598,
+        -0.0502,
+        -0.0525
        ]
       }
      ]
@@ -195,60 +195,60 @@
      "label": "Ranked at the end",
      "type": "line",
      "x": [
-      "-10",
-      "-9",
-      "-8",
-      "-7",
-      "-6",
-      "-5",
-      "-4",
-      "-3",
-      "-2",
-      "-1",
-      "0"
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
      ],
-     "xname": "Years before the ranking",
+     "xname": "Years after the start",
      "format": "percent",
      "series": [
       {
        "name": "Highest fifth",
        "data": [
-        0.0566,
-        0.057,
-        0.0668,
-        0.0715,
-        0.0863,
-        0.1158,
-        0.1377,
-        0.1641,
-        0.1958,
-        0.2336,
-        0.2945
+        0.0558,
+        0.0537,
+        0.0585,
+        0.0684,
+        0.0778,
+        0.1043,
+        0.1322,
+        0.155,
+        0.1883,
+        0.2168,
+        0.284
        ]
       },
       {
        "name": "Lowest fifth",
        "data": [
-        -0.032,
-        -0.0352,
-        -0.036,
-        -0.0354,
-        -0.0399,
-        -0.0536,
-        -0.0715,
-        -0.0805,
-        -0.0906,
-        -0.1158,
-        -0.1699
+        -0.0334,
+        -0.0376,
+        -0.0458,
+        -0.0562,
+        -0.0634,
+        -0.0763,
+        -0.095,
+        -0.1042,
+        -0.1165,
+        -0.1415,
+        -0.2162
        ]
       }
      ]
     }
    ],
-   "subtitle": "Median return on equity of each fifth minus the median of all members, percentage points; ranked on fiscal years 2000 to 2014 and followed forward, or ranked on 2010 to 2024 and followed back",
+   "subtitle": "Each fifth's median minus the median of all members, percentage points, the same companies over the same ten years",
    "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
    "note": [
-    "Both tabs use the same companies and the same years of accounts. Only the year of the ranking differs: the first year of the ten in the first tab, the last year in the second."
+    "For every year from 2000 to 2014 the members with a return on equity in that year and ten years later are ranked into fifths twice: on the first year (first tab) and on the last (second tab). Both tabs use the same companies and the same years of accounts, averaged over the 15 starting years; only the year of the ranking differs."
    ]
   },
   "rmr-spread": {
@@ -386,9 +386,10 @@
      ]
     }
    ],
-   "subtitle": "Return of the member a quarter from the top minus that of the member a quarter from the bottom, S&P 500 members outside finance, fiscal years 2000 to 2024, percentage points",
+   "subtitle": "Gap between the upper and lower quarter of S&P 500 members outside finance, fiscal years 2000 to 2024, percentage points",
    "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
    "note": [
+    "The gap is the return of the member a quarter from the top minus that of the member a quarter from the bottom, so the few extremes at either end don't move it.",
     "The number of members with a return on equity rises from 208 in 2000 to 333 in 2024, as more of the older accounts are missing from the data. Members whose equity is zero or below are left out of the first tab, not of the second."
    ]
   },
@@ -432,19 +433,19 @@
        ]
       },
       {
-       "name": "Middle fifth",
+       "name": "All members",
        "data": [
-        2.19,
-        2.23,
-        2.25,
-        2.28,
-        2.31,
-        2.36,
+        2.37,
+        2.37,
+        2.37,
+        2.37,
+        2.38,
         2.4,
+        2.43,
         2.46,
-        2.51,
-        2.55,
-        2.58
+        2.47,
+        2.47,
+        2.49
        ]
       }
      ]
@@ -503,11 +504,12 @@
      ]
     }
    ],
-   "subtitle": "Highest fifth of S&P 500 members outside finance ranked on return on equity from 2000 to 2014: median total assets over shareholders' equity, and the gap to the median of all members as a share of the gap in the year of the ranking",
+   "subtitle": "Highest fifth on return on equity, S&P 500 members outside finance ranked from 2000 to 2014, medians",
    "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
    "note": [
-    "Ten years after the ranking about 9% of the highest fifth had shareholders' equity of zero or below and so no return on equity, among them AutoZone, McDonald's, Yum! Brands and Boeing. They drop out of the medians in both tabs, the return on assets tab included.",
-    "Return on assets is net income over the average total assets of the fiscal year."
+    "Ten years after the ranking about 9% of the highest fifth had shareholders' equity of zero or below and so no return on equity, among them AutoZone, McDonald's, Yum! Brands and Boeing. They drop out of the return on equity and of the assets over equity, not of the return on assets.",
+    "Return on assets is net income over the average total assets of the fiscal year. The second tab shows the gap to the median of all members as a share of the gap in the year of the ranking.",
+    "Split into its parts (log ratios of the medians), about 82% of the leaders' lead in return on equity came from return on assets in the year of the ranking and about 27% from assets over equity; ten years later 38% and 92%. The parts don't add up to the whole, because a median of a product isn't the product of the medians."
    ]
   }
  }

@@ -148,6 +148,39 @@ class Study:
                 rows[(year, q)] = [follow.loc[group, y].median() - self.median(follow, y) for y in steps]
         return pd.DataFrame(rows).T.groupby(level=1).mean()
 
+    def both_ways(self) -> tuple:
+        """Members of each year 2000 to 2014 with a return on equity in that year and ten years later, ranked once on the first
+        year and once on the last, with the gap to the median of all members in every year in between."""
+        rows = {"start": {}, "end": {}}
+        for year in BASE_YEARS:
+            sample = [t for t in self.counted(year) if pd.notna(self.roe.at[t, year + HORIZON])]
+            for name, ranked_on in (("start", year), ("end", year + HORIZON)):
+                ranked = self.roe.loc[sample, ranked_on]
+                fifths = pd.qcut(ranked.rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
+                for q in (1, 5):
+                    group = fifths[fifths == q].index
+                    rows[name][(year, q)] = [self.roe.loc[group, year + k].median() - self.median(self.roe, year + k) for k in range(HORIZON + 1)]
+        return tuple(pd.DataFrame(rows[name]).T.groupby(level=1).mean() for name in ("start", "end"))
+
+    def split(self) -> pd.DataFrame:
+        """The leaders' lead in return on equity over the median of all members, split into return on assets and assets over
+        equity: log ratios of the medians, in the year of the ranking and ten years later, averaged over the rankings."""
+        rows = []
+        for year in BASE_YEARS:
+            fifths = self.fifths(year)
+            top = fifths[fifths == 5].index
+            for k in (0, HORIZON):
+                y = year + k
+                everyone = self.counted(y)
+                rows.append((k, np.log(self.roe.loc[top, y].median() / self.median(self.roe, y)),
+                             np.log(self.roa.loc[top, y].median() / self.median(self.roa, y)),
+                             np.log(self.multiplier.loc[top, y].median() / self.multiplier.loc[everyone, y].median())))
+        return pd.DataFrame(rows, columns=["k", "roe", "roa", "multiplier"]).groupby("k").mean()
+
+    def multiplier_all(self) -> list:
+        """Median assets over equity of all members, in the years after each ranking, averaged over the rankings."""
+        return [np.mean([self.multiplier.loc[self.counted(year + k), year + k].median() for year in BASE_YEARS]) for k in range(HORIZON + 1)]
+
     def levels(self, table: pd.DataFrame) -> pd.DataFrame:
         rows = {}
         for year in BASE_YEARS:
@@ -207,7 +240,9 @@ def main() -> None:
     study = Study(load())
     after = [str(k) for k in range(HORIZON + 1)]
     forward = study.gaps()
-    backward = study.gaps(base_years=range(2010, 2025), backward=True)
+    ranked_start, ranked_end = study.both_ways()
+    split = study.split()
+    print("lead split, share from return on assets and from assets over equity:", (split[["roa", "multiplier"]].div(split["roe"], axis=0)).round(2).to_dict())
     levels = study.levels(study.roe)
     roa_gaps = study.gaps(follow=study.roa)
     multiplier = study.levels(study.multiplier)
@@ -238,23 +273,23 @@ def main() -> None:
              "series": [{"name": "Highest fifth", "data": values(levels.loc[5])}, {"name": "Middle fifth", "data": values(levels.loc[3])},
                         {"name": "Lowest fifth", "data": values(levels.loc[1])}]},
         ],
-        "subtitle": "Gap between each fifth's median return on equity and the median of all members, as a share of the gap in the year of the ranking; S&P 500 members outside finance ranked from 2000 to 2014",
+        "subtitle": "Share of each fifth's gap to the median of all members left, S&P 500 members outside finance ranked from 2000 to 2014",
         "source": SOURCE,
-        "note": ["Return on equity is net income over the average shareholders' equity of the fiscal year. Years in which the equity is zero or below at the start or the end are left out.",
-                 f"Measured over all companies and years from 2000 to 2024, about {reversion['all']:.0%} of a gap to the median closed in the following year: {reversion['below']:.0%} for companies below the median and {reversion['above']:.0%} for those above it (gaps capped at 50 percentage points)."],
+        "note": ["Return on equity is net income over the average shareholders' equity of the fiscal year. Years in which the equity is zero or below at the start or the end are left out. The gap is the median of a fifth minus the median of all members in the same year.",
+                 f"A fit of each company's gap in the next year on its gap in this year, over all companies and years from 2000 to 2024, gives the same picture: about {reversion['all']:.0%} of a gap closed in a year, {reversion['below']:.0%} for companies below the median and {reversion['above']:.0%} for those above it (gaps capped at 50 percentage points). Fama and French estimated about 40% a year for their measure of profitability and their sample of US companies."],
     }
     charts["rmr-backward"] = {
         "type": "tabs",
         "title": "Gap to the Median Return on Equity",
         "tabs": [
             {"label": "Ranked at the start", "type": "line", "x": after, "xname": "Years after the ranking", "format": "percent",
-             "series": [{"name": "Highest fifth", "data": values(forward.loc[5])}, {"name": "Lowest fifth", "data": values(forward.loc[1])}]},
-            {"label": "Ranked at the end", "type": "line", "x": [str(-k) for k in range(HORIZON, -1, -1)], "xname": "Years before the ranking", "format": "percent",
-             "series": [{"name": "Highest fifth", "data": values(backward.loc[5][::-1])}, {"name": "Lowest fifth", "data": values(backward.loc[1][::-1])}]},
+             "series": [{"name": "Highest fifth", "data": values(ranked_start.loc[5])}, {"name": "Lowest fifth", "data": values(ranked_start.loc[1])}]},
+            {"label": "Ranked at the end", "type": "line", "x": after, "xname": "Years after the start", "format": "percent",
+             "series": [{"name": "Highest fifth", "data": values(ranked_end.loc[5])}, {"name": "Lowest fifth", "data": values(ranked_end.loc[1])}]},
         ],
-        "subtitle": "Median return on equity of each fifth minus the median of all members, percentage points; ranked on fiscal years 2000 to 2014 and followed forward, or ranked on 2010 to 2024 and followed back",
+        "subtitle": "Each fifth's median minus the median of all members, percentage points, the same companies over the same ten years",
         "source": SOURCE,
-        "note": ["Both tabs use the same companies and the same years of accounts. Only the year of the ranking differs: the first year of the ten in the first tab, the last year in the second."],
+        "note": ["For every year from 2000 to 2014 the members with a return on equity in that year and ten years later are ranked into fifths twice: on the first year (first tab) and on the last (second tab). Both tabs use the same companies and the same years of accounts, averaged over the 15 starting years; only the year of the ranking differs."],
     }
     charts["rmr-spread"] = {
         "type": "tabs",
@@ -265,23 +300,24 @@ def main() -> None:
             {"label": "Return on assets", "type": "line", "area": True, "x": [str(y) for y in spread_years], "format": "percent",
              "series": [{"name": "Gap between the upper and lower quarter", "data": values([study.spread(study.roa, y) for y in spread_years])}]},
         ],
-        "subtitle": "Return of the member a quarter from the top minus that of the member a quarter from the bottom, S&P 500 members outside finance, fiscal years 2000 to 2024, percentage points",
+        "subtitle": "Gap between the upper and lower quarter of S&P 500 members outside finance, fiscal years 2000 to 2024, percentage points",
         "source": SOURCE,
-        "note": [f"The number of members with a return on equity rises from {len(study.counted(2000))} in 2000 to {len(study.counted(2024))} in 2024, as more of the older accounts are missing from the data. Members whose equity is zero or below are left out of the first tab, not of the second."],
+        "note": ["The gap is the return of the member a quarter from the top minus that of the member a quarter from the bottom, so the few extremes at either end don't move it.", f"The number of members with a return on equity rises from {len(study.counted(2000))} in 2000 to {len(study.counted(2024))} in 2024, as more of the older accounts are missing from the data. Members whose equity is zero or below are left out of the first tab, not of the second."],
     }
     charts["rmr-leverage"] = {
         "type": "tabs",
         "title": "Leverage and Return on Assets of the Highest Fifth",
         "tabs": [
             {"label": "Assets over equity", "type": "line", "x": after, "xname": "Years after the ranking", "format": "multiple",
-             "series": [{"name": "Highest fifth", "data": values(multiplier.loc[5], 2)}, {"name": "Middle fifth", "data": values(multiplier.loc[3], 2)}]},
+             "series": [{"name": "Highest fifth", "data": values(multiplier.loc[5], 2)}, {"name": "All members", "data": values(study.multiplier_all(), 2)}]},
             {"label": "Share of the lead left", "type": "line", "x": after, "xname": "Years after the ranking", "format": "percent",
              "series": [{"name": "Return on equity", "data": values(lead_left(forward, 5))}, {"name": "Return on assets", "data": values(lead_left(roa_gaps, 5))}]},
         ],
-        "subtitle": "Highest fifth of S&P 500 members outside finance ranked on return on equity from 2000 to 2014: median total assets over shareholders' equity, and the gap to the median of all members as a share of the gap in the year of the ranking",
+        "subtitle": "Highest fifth on return on equity, S&P 500 members outside finance ranked from 2000 to 2014, medians",
         "source": SOURCE,
-        "note": [f"Ten years after the ranking about {study.negative_later():.0%} of the highest fifth had shareholders' equity of zero or below and so no return on equity, among them AutoZone, McDonald's, Yum! Brands and Boeing. They drop out of the medians in both tabs, the return on assets tab included.",
-                 "Return on assets is net income over the average total assets of the fiscal year."],
+        "note": [f"Ten years after the ranking about {study.negative_later():.0%} of the highest fifth had shareholders' equity of zero or below and so no return on equity, among them AutoZone, McDonald's, Yum! Brands and Boeing. They drop out of the return on equity and of the assets over equity, not of the return on assets.",
+                 "Return on assets is net income over the average total assets of the fiscal year. The second tab shows the gap to the median of all members as a share of the gap in the year of the ranking.",
+                 f"Split into its parts (log ratios of the medians), about {split.at[0, 'roa'] / split.at[0, 'roe']:.0%} of the leaders' lead in return on equity came from return on assets in the year of the ranking and about {split.at[0, 'multiplier'] / split.at[0, 'roe']:.0%} from assets over equity; ten years later {split.at[HORIZON, 'roa'] / split.at[HORIZON, 'roe']:.0%} and {split.at[HORIZON, 'multiplier'] / split.at[HORIZON, 'roe']:.0%}. The parts don't add up to the whole, because a median of a product isn't the product of the medians."],
     }
     OUTPUT.write_text(json.dumps({"charts": charts}, indent=1) + "\n")
     print(f"wrote {OUTPUT}")

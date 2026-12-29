@@ -17,7 +17,7 @@ standfirst: "In 1933 a statistician thought he had proved that companies drift t
 key_points:
   - "The fifth of S&P 500 companies outside finance with the highest return on equity earned a median of about 36% in the year they were ranked and about 26% ten years later, while the middle fifth stayed at about 17%. About two fifths of their lead was left."
   - "A low return recovered faster than a high one faded: the lowest fifth closed about three tenths of its gap to the typical company in the first year, the highest fifth gave up about a tenth of its lead."
-  - "The spread between companies did not narrow. The gap between the company a quarter from the top and the one a quarter from the bottom went from about 15 percentage points in 2000 to 2014 to about 24 in 2020 to 2024, mostly from more debt and smaller equity."
+  - "The spread between companies did not narrow. The gap between the company a quarter from the top and the one a quarter from the bottom went from about 15 percentage points in 2000 to 2014 to about 24 in 2020 to 2024, while the spread of return on assets rose far less."
 cover:
   image: /assets/images/articles/roe-mean-reversion/cover.jpg
   alt: "Etching of a bookkeeper with a moustache bent over a large open ledger on a slanted desk, writing with a pen under a hanging lamp, with an inkwell and a quill beside him."
@@ -102,15 +102,13 @@ levels = pd.DataFrame({(year, q): [roe.loc[fifths[year][fifths[year] == q].index
 {% endcapture %}
 {% include ft-chart.html id="rmr-fade" src="/assets/data/article-charts.json" label="Gap between the median return on equity of the highest and lowest fifth of S&P 500 members outside finance and that of all members, as a share of the gap in the year of the ranking, rankings 2000 to 2014" code=code_fade mcp="What was the return on equity of AutoZone, Colgate-Palmolive, Apple, Exxon Mobil and Boeing in every fiscal year from 2000 to 2025?" %}
 
-**The highest fifth kept about 89% of its lead after one year and about 41% after ten, while the lowest fifth closed about 29% of its gap in the first year alone.** Half of the leaders' lead was gone after seven to eight years. At the bottom, part of the quick recovery is companies coming back from a single loss year, which is the case Fama and French describe: a company far below the rest has the strongest reasons to change. The slow fade at the top points to an advantage that lasted for years, and after ten years the typical leader still earned about 26% on its equity, well above the middle fifth.
-
-Measured over all companies from 2000 to 2024, about 29% of a gap closed in a year, somewhat slower than the 40% Fama and French found for an earlier period and a wider set of companies. For companies below the median it was more than half, for those above it less than a fifth.
+**The highest fifth kept about 89% of its lead after one year and about 41% after ten, while the lowest fifth closed about 29% of its gap in the first year alone.** Half of the leaders' lead was gone after seven to eight years. A company far below the rest has the strongest reasons to change, and the lowest fifth made up as much of its gap in the first year as the leaders lost in three. The slow fade at the top points to an advantage that lasted for years, and after ten years the typical leader still earned about 26% on its equity, well above the middle fifth.
 
 ## Ranked at the End, the Leaders Seem to Pull Away
 
 There is an old trap in this kind of test. In 1933 Horace Secrist, a professor of economics and statistics at Northwestern University, published The Triumph of Mediocrity in Business, the result of ten years of work on the accounts of 49 department stores and of businesses in 73 other trades. He grouped the firms on their results in a first year and found that the best and the worst converged in the years after, which he read as a law of competition. Harold Hotelling, reviewing the book, pointed out that this follows from the method: a group picked for its extreme results includes the ones that had a lucky or unlucky year, and if the firms were ranked on their results in the last year and followed backwards, they would seem to diverge instead.[^hot]
 
-The same companies and the same years of accounts give both pictures, depending only on the year in which they are ranked:
+Ranking the same companies over the same ten years once on the first year and once on the last gives both pictures:
 
 {% capture code_back %}
 ```python
@@ -162,20 +160,23 @@ median = lambda table, year: table.loc[counted(year, table), year].median()
 # every year the members are ranked into fifths on that year's return on equity, 5 the highest
 fifths = {year: pd.qcut(roe.loc[counted(year), year].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int) for year in range(2000, 2025)}
 
-# ranked at the start: the gap to the median of all members in the ten years after each ranking from 2000 to 2014
-after = pd.DataFrame({(year, q): [roe.loc[fifths[year][fifths[year] == q].index, year + k].median() - median(roe, year + k) for k in range(11)]
-                      for year in range(2000, 2015) for q in (1, 5)}).T.groupby(level=1).mean()
-
-# ranked at the end: the same gap in the ten years before each ranking from 2010 to 2024
-before = pd.DataFrame({(year, q): [roe.loc[fifths[year][fifths[year] == q].index, year - k].median() - median(roe, year - k) for k in range(10, -1, -1)]
-                       for year in range(2010, 2025) for q in (1, 5)}).T.groupby(level=1).mean().set_axis(range(-10, 1), axis=1)
+# for every year from 2000 to 2014, the members with a return on equity in that year and ten years later, ranked into fifths twice: on the first year and on the last
+ranked = {}
+for year in range(2000, 2015):
+    sample = [t for t in counted(year) if pd.notna(roe.at[t, year + 10])]
+    for name, ranked_on in (("Ranked at the start", year), ("Ranked at the end", year + 10)):
+        groups = pd.qcut(roe.loc[sample, ranked_on].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
+        for q in (1, 5):
+            # the median of the fifth minus the median of all members in each of the ten years
+            ranked[(name, year, q)] = [roe.loc[groups[groups == q].index, year + k].median() - median(roe, year + k) for k in range(11)]
+both_ways = pd.DataFrame(ranked).T.groupby(level=[0, 2]).mean()
 ```
 {% endcapture %}
 {% include ft-chart.html id="rmr-backward" src="/assets/data/article-charts.json" label="Median return on equity of the highest and lowest fifth of S&P 500 members outside finance minus the median of all members, ranked at the start and followed forward, or ranked at the end and followed back" code=code_back mcp="What was the return on equity of McDonald's, Gilead Sciences, Lockheed Martin, Texas Instruments and Pfizer in every fiscal year from 2005 to 2024?" %}
 
-**Ranked on their last year, the leaders had been only about 6 percentage points ahead of the typical company ten years earlier and ended about 29 points ahead.** Read on its own, the second tab says that high returns grow ever higher, just as the first seems to say that everything ends in the middle. A ranking on a single year picks up companies whose return in that year is out of line with their usual level, and those companies move back towards their usual level in both directions of time.
+**Ranked on their last year, the leaders had been only about 6 percentage points ahead of the typical company ten years earlier and ended about 28 points ahead.** Read on its own, the second tab says that high returns grow ever higher, just as the first seems to say that everything ends in the middle. A ranking on a single year picks up companies whose return in that year is out of line with their usual level, and those companies move back towards their usual level in both directions of time.
 
-Some of the fade in the first tab is real, though. Ranked on the average of three years instead of one, the leaders kept about 45% of their lead after ten years, and measured from the year after the ranking about 46%, against 41% in the main result. One-off years explain part of the quick recovery at the bottom, but little of the slow fade at the top.
+Some of the fade in the first tab is real, though. Ranked on the average of three years instead of one, the leaders kept about 45% of their lead after ten years, and measured from the year after the ranking about 46%, against 41% in the main result. One-off years explain little of the slow fade at the top.
 
 ## The Spread Across Companies Grew Wider
 
@@ -243,9 +244,9 @@ spreads = pd.DataFrame({"Return on equity": [spread(roe, year) for year in range
 
 The second tab shows where the widening came from. The spread of return on assets, the net income over all the assets a company has, rose far less, from about 7 to about 9 percentage points. So most of the wider spread in ROE sits in the equity. My reading is that buybacks and borrowing explain it, since a company that buys back many of its shares or borrows more has less equity under the same profit. The data shows the gap, not the cause.
 
-## Where It Misleads: Debt and Buybacks Held Up the Lead
+## Where It Misleads: Leverage Held Up the Lead
 
-Return on equity is the return on assets times the assets per unit of equity, the equity multiplier of a DuPont analysis. A company can raise it by earning more on its assets or by putting less equity under them. The leaders did both, and over the ten years the second part grew:
+Return on equity is the return on assets times the assets per unit of equity, the equity multiplier of a DuPont analysis. A company can raise it by earning more on its assets or by putting less equity under them. In the year of the ranking about four fifths of the leaders' lead came from a higher return on assets. Over the next ten years that part faded, while their leverage rose further above that of the typical company:
 
 {% capture code_lev %}
 ```python
@@ -299,8 +300,9 @@ fifths = {year: pd.qcut(roe.loc[counted(year), year].rank(method="first"), 5, la
 
 # total assets over shareholders' equity, the equity multiplier of a DuPont analysis
 multiplier = (assets / equity).where(equity > 0)
-leverage = pd.DataFrame({(year, q): [multiplier.loc[fifths[year][fifths[year] == q].index, year + k].median() for k in range(11)]
-                         for year in range(2000, 2015) for q in (3, 5)}).T.groupby(level=1).mean().rename(index={5: "Highest fifth", 3: "Middle fifth"})
+leverage = pd.DataFrame({
+    "Highest fifth": pd.DataFrame({year: [multiplier.loc[fifths[year][fifths[year] == 5].index, year + k].median() for k in range(11)] for year in range(2000, 2015)}).mean(axis=1),
+    "All members": pd.DataFrame({year: [multiplier.loc[counted(year + k), year + k].median() for k in range(11)] for year in range(2000, 2015)}).mean(axis=1)})
 
 # the lead of the highest fifth over the median of all members, in return on equity and in return on assets, as a share of the lead in the year of the ranking
 lead = lambda table: pd.DataFrame({year: [table.loc[fifths[year][fifths[year] == 5].index, year + k].median() - median(table, year + k) for k in range(11)]
@@ -310,7 +312,7 @@ lead_left = pd.DataFrame({"Return on equity": lead(roe) / lead(roe)[0], "Return 
 {% endcapture %}
 {% include ft-chart.html id="rmr-leverage" src="/assets/data/article-charts.json" label="Median total assets over shareholders' equity of the highest and middle fifth on return on equity, and the share of the highest fifth's lead in return on equity and in return on assets left after the ranking, S&P 500 members outside finance ranked from 2000 to 2014" code=code_lev mcp="What were the return on equity, the return on assets and the equity multiplier of AutoZone, McDonald's, Colgate-Palmolive, Yum! Brands and Boeing in every fiscal year from 2005 to 2025?" %}
 
-**The leaders' assets rose from about 2.9 to about 3.4 times their equity in ten years, and their lead in return on assets kept only about 18% of its size, against about 41% in return on equity.** Much of what lasted in ROE came from leverage, and a forecast that fades ROE without asking where it comes from mixes the two.
+**The leaders' assets rose from about 2.9 to about 3.4 times their equity in ten years, against about 2.4 to 2.5 for all members, and their lead in return on assets kept only about 18% of its size, against about 41% in return on equity.** Ten years on, most of what was left of the lead in ROE came from leverage, and a forecast that fades ROE without asking where it comes from mixes the two.
 
 The leaders who went furthest drop out of the test altogether. About 9% of them had equity of zero or below ten years after the ranking, among them AutoZone, McDonald's and Yum! Brands after years of buybacks, and Boeing after buybacks and the losses of the 737 MAX years. A return on negative equity means nothing, so these companies have no ROE and leave the medians, even though their median return on assets, about 14%, was about twice that of all members. A study of ROE loses the companies with the most debt without saying so.
 
@@ -320,7 +322,7 @@ The period matters too. The leaders ranked from 2000 to 2007 kept about 31% of t
 
 Mean reversion in return on equity is real, but for the leaders it is slow and incomplete. A valuation that assumes a high ROE falls back to the average within a few years assumes a faster fade than these companies showed, and one that holds it flat assumes too little. In the accounts of S&P 500 companies from 2000 to 2024, about half of the leaders' lead was gone after seven to eight years and about two fifths was left after ten, while a low ROE recovered much faster.
 
-A few checks make that assumption sharper. Rank on several years, since a single year carries its own luck. Split ROE into its return on assets and its leverage, as in a [DuPont analysis](/articles/dupont-analysis-roe): the part that comes from the assets faded to about a fifth of its lead, the part from debt and buybacks lasted longer, and it stops at zero equity. And don't treat the median of a sector as a target every company reaches: the spread between companies stayed wide, and new leaders kept taking the places of the old ones. For the same question with the return on all capital, see [ROIC persistence](/articles/roic-persistence).
+A few checks make that assumption sharper. Rank on several years, since a single year carries its own luck. Split ROE into its return on assets and its leverage, as in a [DuPont analysis](/articles/dupont-analysis-roe): the lead in return on assets faded to about a fifth of its size, the part from leverage lasted, and it stops at zero equity. And don't treat the median of a sector as a target every company reaches: the spread between companies stayed wide, and new leaders kept taking the places of the old ones. For the same question with the return on all capital, see [ROIC persistence](/articles/roic-persistence).
 
 [^ff]: [Fama, E. F., and French, K. R. (2000). Forecasting Profitability and Earnings. Journal of Business, 73(2), 161-175](https://doi.org/10.1086/209638){:target="_blank"}
 [^hot]: [Hotelling, H. (1933). Review of The Triumph of Mediocrity in Business, by Horace Secrist. Journal of the American Statistical Association, 28(184), 463-465](https://doi.org/10.2307/2278144){:target="_blank"}
@@ -329,7 +331,7 @@ A few checks make that assumption sharper. Rank on several years, since a single
 
 **Source:** the members of the S&P 500 at the end of every year from 2000 to 2024, with the companies that left the index later, and their annual financial statements and company profiles from FinancialModelingPrep. Rankings on fiscal years 2000 to 2014, each followed for ten fiscal years to 2024, data to 31 December 2025.
 
-**How the series is built:** return on equity is the net income attributable to the shareholders over the average of their equity at the start and the end of the fiscal year, without minority interests; return on assets is the net income over the average total assets. A fiscal year is labelled with the calendar year that holds most of it. Every year the members with an ROE are ranked into five equal groups, each group keeps its companies for ten years, and a line is the median of the group minus the median of all members in that year, averaged over the 15 rankings. The backward view ranks on fiscal years 2010 to 2024 and looks ten years back. The one-year rate of mean reversion is one minus the slope of a fit of each company's gap to the median in the next year on its gap in this year, with gaps capped at 50 percentage points.
+**How the series is built:** return on equity is the net income attributable to the shareholders over the average of their equity at the start and the end of the fiscal year, without minority interests; return on assets is the net income over the average total assets. A fiscal year is labelled with the calendar year that holds most of it. Every year the members with an ROE are ranked into five equal groups, each group keeps its companies for ten years, and a line is the median of the group minus the median of all members in that year, averaged over the 15 rankings. The backward view takes, for every year from 2000 to 2014, the members with an ROE in that year and ten years later, and ranks them once on the first year and once on the last. The one-year rate of mean reversion is one minus the slope of a fit of each company's gap to the median in the next year on its gap in this year, with gaps capped at 50 percentage points.
 
 **What I did to it:** banks, insurers, health insurers, real estate companies and utilities are left out, because their equity is set by regulators or is part of the business. Years in which the equity is zero or below at the start or the end of the fiscal year are left out of ROE, since a return on no equity means nothing. Tickers that FinancialModelingPrep gives to a later company with the same ticker are left out, and so is the second share class of companies listed twice. The rankings stop in 2014 because the data held fiscal 2025 accounts for about 80% of the members against about 92% for 2024, the gap mostly companies whose fiscal year ends in the first months of 2026. The checks: ranked on the three-year average ROE about 45% of the lead is left after ten years, measured from the first year after the ranking 46%, without energy companies 49%, rankings from 2000 to 2007 31% and from 2008 to 2014 50%, against 41% in the main result.
 
