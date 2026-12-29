@@ -5062,7 +5062,7 @@ score, a smaller down payment or a larger (jumbo) loan pays more, and points pai
 are not part of it. The payment here is principal and interest only: property taxes, home insurance and
 mortgage insurance that most borrowers pay with it are left out. The schedule assumes the loan runs its full
 term with no extra payments, while many mortgages are repaid early through a sale or a refinancing, which this
-schedule does not model.
+schedule does not model. See the pass-through cash flows of the same module for loans that are repaid early.
 
 **As an example:**
 
@@ -5084,6 +5084,237 @@ Which returns:
 |              120 | 0.0718 | 2709.7393 |  2066.2399 |    643.4995 | 344689.0688 |
 |              240 | 0.0718 | 2709.7393 |  1393.1739 |   1316.5655 | 231525.8632 |
 |              360 | 0.0718 | 2709.7393 |    16.1168 |   2693.6225 |      0.0000 |
+
+---
+
+## get_pass_through_cash_flows
+Calculate the monthly cash flows of a mortgage pass-through security on new 30-year fixed-rate mortgages at the US mortgage rate of a date: the interest, the scheduled principal and the prepayments that the investors in a pool of mortgages receive.
+
+A mortgage pass-through is the basic mortgage-backed security (MBS). It passes the monthly payments of a pool of mortgages on to the investors who own it, after the fees of the servicer that collects them and of the agency that guarantees them. It differs from other bonds in two ways: every payment repays a part of the principal, and homeowners can repay the whole loan at any time, which they do when they move or when a new loan is cheaper. So nobody knows in advance when the principal comes back. Investors describe this with a prepayment speed.
+
+The usual scale is the PSA model, the standard prepayment model of the Bond Market Association. At 100 PSA the prepayments run at 0.2% of the pool a year in the first month, rise by 0.2% every month as the loans age and stay at 6% a year from month 30. At 200 PSA they are twice as high in every month.
+
+The formula for the pass-through cash flows is as follows:
+
+$$
+\text{CPR}_{k} = \min\left(\frac{\text{Speed}}{100} \cdot 0.002 \cdot \min\left(k, 30\right), 1\right)
+$$
+
+$$
+\text{SMM}_{k} = 1 - (1 - \text{CPR}_{k})^{1/12}
+$$
+
+$$
+\text{Payment}_{k} = \frac{\text{Outstanding}_{k} \cdot r}{1 - (1 + r)^{-(n - k + 1)}}
+$$
+
+$$
+\text{Interest}_{k} = \frac{\text{Outstanding}_{k} \cdot \text{Pass Through Rate}}{12}
+$$
+
+$$
+\text{Scheduled Principal}_{k} = \text{Payment}_{k} - \text{Outstanding}_{k} \cdot r
+$$
+
+$$
+\text{Prepayment}_{k} = \text{SMM}_{k} \cdot (\text{Outstanding}_{k} - \text{Scheduled Principal}_{k})
+$$
+
+$$
+\text{Outstanding}_{k+1} = \text{Outstanding}_{k} - \text{Scheduled Principal}_{k} - \text{Prepayment}_{k}
+$$
+
+Where k is the month, n the number of months, r the mortgage rate / 12, $$\text{CPR}_{k}$$ the conditional prepayment rate, an annual rate, and $$\text{SMM}_{k}$$ the single monthly mortality, the share of the pool that is repaid early in the month. The pass-through rate is the mortgage rate minus the fees.
+
+Compare the prepayments with the scheduled principal: in the early years most of the principal comes from prepayments, even at a moderate speed, so the speed decides how long the investment lasts. A higher speed moves principal to the front and lowers all later interest, which hurts an investor who paid more than par. From 100 PSA on the cash flow grows until month 30, as the prepayments do, and then falls with the balance.
+
+**Also known as:** mortgage-backed security, MBS, agency MBS, mortgage pool, prepayments, PSA speed, CPR, SMM, single monthly mortality, conditional prepayment rate.
+
+**References:**
+
+- paper | Fabozzi, F.J. (2016). "Bond Markets, Analysis, and Strategies." Pearson, 9th edition.
+- library | Referenced against SIFMA's [Standard Formulas for the Analysis of Mortgage-Backed Securities, section B](https://www.sifma.org/wp-content/uploads/2017/08/chsf.pdf){:target="_blank"}
+- source | FRED (Federal Reserve Bank of St. Louis), [30-Year Fixed Rate Mortgage Average in the United States](https://fred.stlouisfed.org/series/MORTGAGE30US){:target="_blank"} (MORTGAGE30US)
+- source | Freddie Mac, [Primary Mortgage Market Survey, 30-year fixed rate](https://www.freddiemac.com/pmms/docs/PMMS_history.csv){:target="_blank"} (PMMS_history)
+
+**Args:**
+
+- <u>principal (float, optional):</u> The principal of the pool, above 0. Defaults to 1,000,000.
+- <u>years (float, optional):</u> The term of the mortgages in years, a whole number of months. The rate
+stays the 30-year fixed mortgage rate for another term. Defaults to 30.
+- <u>psa_speed (float, optional):</u> The speed of the prepayments in percent of the PSA model, at least
+0 (0 for no prepayments). Defaults to 100.
+- <u>conditional_prepayment_rate (float &#124; None, optional):</u> One annual prepayment rate for all months
+as a decimal, from 0 to 1, instead of the PSA model. Defaults to None.
+- <u>fees (float, optional):</u> The part of the mortgage rate that the servicer and the guarantor keep,
+as a decimal. Defaults to 0.0075.
+- <u>date (str &#124; None, optional):</u> The date of the rate (YYYY-MM-DD). Defaults to None, the
+latest rate up to the end date.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per Month (1 to years * 12) the Mortgage Rate and Pass-Through Rate, the
+Outstanding principal at the start of the month, the Prepayment Rate (the CPR, a decimal),
+the Interest and Scheduled Principal, the Prepayment, the total Principal and the Cash Flow.
+
+**Notes:**
+
+- The rate comes from FRED when a FRED API key is set and from Freddie Mac otherwise, as for the
+amortization schedule.
+- The default fees are the minimum servicing fee of Fannie Mae, 0.25%
+([https://servicing-guide.fanniemae.com/svc/f-2-08/servicing-fees-mbs-mortgage-loans](https://servicing-guide.fanniemae.com/svc/f-2-08/servicing-fees-mbs-mortgage-loans){:target="_blank"}), and the ongoing
+guarantee fee, which was 0.49% on average for the loans that Fannie Mae and Freddie Mac acquired in 2024
+([https://www.fhfa.gov/reports/single-family-guarantee-fees/2024](https://www.fhfa.gov/reports/single-family-guarantee-fees/2024){:target="_blank"}).
+- Defaults of homeowners come back as prepayments, as the agency guarantees the principal.
+- For a pool of your own, with another rate, older loans or a prepayment rate per month, use
+`mortgage_model.get_pass_through_cash_flows`.
+- Related measures: the pass-through measures, the amortization schedule.
+
+**As an example:**
+
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome(start_date='2026-01-01', end_date='2026-11-06')
+
+fixedincome.get_pass_through_cash_flows(
+    psa_speed=150,
+    show_columns=["Outstanding", "Prepayment Rate", "Interest", "Scheduled Principal", "Prepayment", "Cash Flow"],
+).iloc[[0, 1, 29, 119, 239, 359]]
+```
+
+Which returns:
+
+|   Month |   Outstanding |   Prepayment Rate |   Interest |   Scheduled Principal |   Prepayment |   Cash Flow |
+|--------:|--------------:|------------------:|-----------:|----------------------:|-------------:|------------:|
+|       1 |         1e+06 |             0.003 |  5358.33   |               791.015 |      250.146 |    6399.49  |
+|       2 |    998959     |             0.006 |  5352.75   |               795.549 |      500.459 |    6648.76  |
+|      30 |    871627     |             0.09  |  4670.47   |               840.678 |     6816.88  |   12328     |
+|     120 |    380452     |             0.09  |  2038.59   |               708.942 |     2972.79  |    5720.32  |
+|     240 |     99893.8   |             0.09  |   535.264  |               564.832 |      777.589 |    1877.68  |
+|     360 |       450.015 |             0.09  |     2.4113 |               450.015 |        0     |     452.426 |
+
+---
+
+## get_pass_through_measures
+Calculate the price, yield, weighted average life, durations and convexity of a mortgage pass-through security at several prepayment speeds: how much the value and the length of the investment depend on when homeowners repay the mortgages, for new 30-year fixed-rate mortgages at the US mortgage rate of a date.
+
+A mortgage pass-through (the basic mortgage-backed security) has no fixed maturity, as homeowners repay their loans early when they move or refinance. The weighted average life is therefore used in its place: the average time until a dollar of principal is paid back. It is long when few homeowners prepay and short when many do. The same holds for the duration, the percentage the price falls when the yield rises by one percentage point.
+
+Every row assumes another speed of the PSA model: at 100 PSA the prepayments rise to 6% of the pool a year in the first 30 months and stay there, at 200 PSA they are twice as high.
+
+The formula for the pass-through measures is as follows:
+
+$$
+t_{k} = \frac{30 \cdot k + \text{Delay}}{360}
+$$
+
+$$
+\text{Price} = \frac{100 \cdot \sum \left(\frac{\text{CF}_{k}}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{k}}}\right)}{\text{Outstanding}_{1}}
+$$
+
+$$
+\text{Mortgage Yield} = 12 \cdot \left(\left(1 + \frac{y}{2}\right)^{1/6} - 1\right)
+$$
+
+$$
+\text{Weighted Average Life} = \frac{\sum \left(t_{k} \cdot \text{Principal}_{k}\right)}{\sum \text{Principal}_{k}}
+$$
+
+$$
+\text{Macaulay Duration} = \frac{\sum \left(\frac{t_{k} \cdot \text{CF}_{k}}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{k}}}\right)}{\sum \left(\frac{\text{CF}_{k}}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{k}}}\right)}
+$$
+
+$$
+\text{Modified Duration} = \frac{\text{Macaulay Duration}}{1 + \frac{y}{2}}
+$$
+
+Where $$\text{CF}_{k}$$ is the cash flow of month k (see the pass-through cash flows), $$t_{k}$$ the time in years until the investors receive it, Delay the days the payment takes to reach them and y the yield, a bond-equivalent yield that is compounded twice a year like that of US Treasuries.
+
+Read the table from the top down as rates that fall and homeowners that refinance: the average life and the duration shrink, so the investor gets the principal back when it can only be invested at lower rates (contraction risk). When rates rise the opposite happens and the money is locked in for longer (extension risk). Give a yield below the pass-through rate to see the first effect in the price: the premium over par gets smaller with every step in speed, because the high interest is received for a shorter time. This is why the price of a pass-through rises less when yields fall than it drops when they rise, its negative convexity.
+
+**Also known as:** mortgage-backed security, MBS, agency MBS, average life, WAL, prepayment risk, contraction risk, extension risk, cash flow yield, PSA speed.
+
+**References:**
+
+- paper | Fabozzi, F.J. (2016). "Bond Markets, Analysis, and Strategies." Pearson, 9th edition.
+- library | Referenced against SIFMA's [Standard Formulas for the Analysis of Mortgage-Backed Securities, sections E and G](https://www.sifma.org/wp-content/uploads/2017/08/chsf.pdf){:target="_blank"}
+- source | FRED (Federal Reserve Bank of St. Louis), [30-Year Fixed Rate Mortgage Average in the United States](https://fred.stlouisfed.org/series/MORTGAGE30US){:target="_blank"} (MORTGAGE30US)
+- source | Freddie Mac, [Primary Mortgage Market Survey, 30-year fixed rate](https://www.freddiemac.com/pmms/docs/PMMS_history.csv){:target="_blank"} (PMMS_history)
+
+**Args:**
+
+- <u>psa_speeds (float &#124; list[float] &#124; None, optional):</u> The prepayment speeds in percent of the PSA
+model, each at least 0. Defaults to None, which is 0, 50, 100, 150, 200, 300 and 400.
+- <u>price (float &#124; None, optional):</u> The price in percent of the principal, for which the yield is
+calculated. Defaults to None, which is 100 (par) when no yield is given.
+- <u>yield_to_maturity (float &#124; None, optional):</u> The bond-equivalent yield as a decimal, for which
+the price is calculated instead. Defaults to None.
+- <u>years (float, optional):</u> The term of the mortgages in years, a whole number of months. The rate
+stays the 30-year fixed mortgage rate for another term. Defaults to 30.
+- <u>fees (float, optional):</u> The part of the mortgage rate that the servicer and the guarantor keep,
+as a decimal. Defaults to 0.0075.
+- <u>payment_delay (int, optional):</u> The days between the end of a month and its payment. Defaults to
+24, that of the uniform mortgage-backed securities of Fannie Mae and Freddie Mac.
+- <u>date (str &#124; None, optional):</u> The date of the rate (YYYY-MM-DD). Defaults to None, the
+latest rate up to the end date.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per PSA Speed the Mortgage Rate and Pass-Through Rate, the Price in percent of the
+principal, the Yield to Maturity (bond-equivalent) and Mortgage Yield (compounded monthly) as
+decimals, the Weighted Average Life, Macaulay's Duration and Modified Duration in years and the
+Convexity.
+
+**Notes:**
+
+- The rate comes from FRED when a FRED API key is set and from Freddie Mac otherwise, and the default fees are
+explained at the pass-through cash flows.
+- The durations and the convexity of a row hold its speed fixed. For the effect of rates on the speed, compare
+the price at a lower yield and a higher speed with the price at a higher yield and a lower speed.
+- The payment delay lowers the yield at par slightly below the bond equivalent of the pass-through rate, the
+more so the faster the pool is repaid. The stated delay of the uniform mortgage-backed securities is 55 days,
+which counts the month in which the interest accrues as well.
+- The price is at the start of a month, without accrued interest. For a settlement within the month, a pool with
+older loans or a rate of its own, use `mortgage_model.get_pass_through_measures`.
+- Related measures: the pass-through cash flows, the duration, the callable bond price.
+
+**As an example:**
+
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome(start_date='2026-01-01', end_date='2026-11-06')
+
+fixedincome.get_pass_through_measures(
+    yield_to_maturity=0.055,
+    show_columns=["Price", "Yield to Maturity", "Weighted Average Life", "Modified Duration", "Convexity"],
+)
+```
+
+Which returns:
+
+|   PSA Speed |   Price |   Yield to Maturity |   Weighted Average Life |   Modified Duration |   Convexity |
+|------------:|--------:|--------------------:|------------------------:|--------------------:|------------:|
+|           0 | 111.062 |               0.055 |                 20.1052 |             11.0841 |    191.906  |
+|          50 | 108.875 |               0.055 |                 15.0624 |              9.051  |    135.863  |
+|         100 | 107.327 |               0.055 |                 11.7307 |              7.579  |     98.7059 |
+|         150 | 106.2   |               0.055 |                  9.4656 |              6.4929 |     73.7137 |
+|         200 | 105.358 |               0.055 |                  7.8784 |              5.6742 |     56.5784 |
+|         300 | 104.204 |               0.055 |                  5.8781 |              4.5462 |     35.949  |
+|         400 | 103.462 |               0.055 |                  4.7125 |              3.8195 |     24.8598 |
 
 ---
 

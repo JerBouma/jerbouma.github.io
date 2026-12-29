@@ -321,12 +321,20 @@ financetoolkit-docs-discovery:
       url: /projects/financetoolkit/docs/external-datasets
   - title: Search Instruments
     url: /projects/financetoolkit/docs/discovery#search_instruments
+  - title: Instrument Categories
+    url: /projects/financetoolkit/docs/discovery#get_instrument_categories
+  - title: Instrument Profile
+    url: /projects/financetoolkit/docs/discovery#get_instrument_profile
+  - title: Exchange Listings
+    url: /projects/financetoolkit/docs/discovery#get_listings
   - title: Stock Screener
     url: /projects/financetoolkit/docs/discovery#get_stock_screener
   - title: Companies
     children:
     - title: Company List
       url: /projects/financetoolkit/docs/discovery#get_stock_list
+    - title: Similar Stocks
+      url: /projects/financetoolkit/docs/discovery#get_similar_stocks
     - title: Floating Shares
       url: /projects/financetoolkit/docs/discovery#get_stock_shares_float
     - title: Sector Performance History
@@ -1283,6 +1291,10 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_skew_index
       - title: "Variance Swap"
         url: /projects/financetoolkit/docs/options#get_variance_swap
+      - title: Volatility Swap
+        url: /projects/financetoolkit/docs/options#get_volatility_swap
+      - title: Weighted Variance Swap
+        url: /projects/financetoolkit/docs/options#get_weighted_variance_swap
       - title: "Delta Hedging Backtest"
         url: /projects/financetoolkit/docs/options#get_delta_hedging_backtest
       - title: "Delta Hedging Simulation"
@@ -2632,6 +2644,10 @@ financetoolkit-docs-fixedincome:
         url: /projects/financetoolkit/docs/fixedincome#get_affordable_loan
       - title: Amortization Schedule
         url: /projects/financetoolkit/docs/fixedincome#get_amortization_schedule
+      - title: Mortgage Pass-Through Cash Flows
+        url: /projects/financetoolkit/docs/fixedincome#get_pass_through_cash_flows
+      - title: Mortgage Pass-Through Measures
+        url: /projects/financetoolkit/docs/fixedincome#get_pass_through_measures
 financetoolkit-docs-econometrics:
   - title: Modules
     children:
@@ -3806,6 +3822,8 @@ financetoolkit-docs-portfolio:
         url: /projects/financetoolkit/docs/portfolio#get_portfolio_performance
       - title: Money-Weighted Return
         url: /projects/financetoolkit/docs/portfolio#get_money_weighted_return
+      - title: Public Market Equivalent (PME)
+        url: /projects/financetoolkit/docs/portfolio#get_public_market_equivalent
       - title: "Return Contributions"
         url: /projects/financetoolkit/docs/portfolio#get_return_contributions
   - title: Transactions

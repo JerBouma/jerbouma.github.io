@@ -3817,6 +3817,231 @@ Which returns:
 
 ---
 
+## get_volatility_swap
+Calculate the fair strike of a volatility swap up to every expiry from the option chain: the volatility the options expect the stock to realize, with the method of Carr and Lee (2009), next to the strike of a variance swap.
+
+A volatility swap pays the volatility the stock realizes up to maturity minus the strike agreed at the start. A variance swap pays the square of that volatility, so it gains more from a rise in volatility than it loses from an equal fall. The buyer pays for that with a higher strike, and the difference between the two strikes, the convexity adjustment, shows how uncertain the options are about the volatility itself.
+
+The formula for the volatility swap is as follows:
+
+$$
+\text{Volatility Swap Strike} = \frac{\mathbb{E}\left[f(S_{T})\right]}{\sqrt{T}}
+$$
+
+$$
+f(S_{T}) = \sqrt{\frac{\pi}{2}} \cdot \exp\left(\frac{x}{2}\right) \cdot \left\lvert x \cdot I_{0}\left(\frac{x}{2}\right) - x \cdot I_{1}\left(\frac{x}{2}\right)\right\rvert
+$$
+
+$$
+x = \ln\left(\frac{S_{T}}{F}\right)
+$$
+
+$$
+\mathbb{E}\left[f(S_{T})\right] = f(K_{0}) + \exp\left(r \cdot T\right) \cdot \left(\sum_{p=1}^{n_{p}} w(K_{p}) \cdot P(K_{p}) + \sum_{c=1}^{n_{c}} w(K_{c}) \cdot C(K_{c})\right)
+$$
+
+$$
+w(K_{0}) = \frac{f(K_{1}) - f(K_{0})}{\left\lvert K_{1} - K_{0}\right\rvert}
+$$
+
+$$
+w(K_{i}) = \frac{f(K_{i+1}) - f(K_{i})}{\left\lvert K_{i+1} - K_{i}\right\rvert} - \sum_{j=0}^{i - 1} w(K_{j})
+$$
+
+$$
+\text{Convexity Adjustment} = \text{Variance Swap Strike} - \text{Volatility Swap Strike}
+$$
+
+Where F is the forward price from put-call parity, $$K_{0}$$ the highest strike at or below it, $$P(K_{p})$$ the $$n_{p}$$ puts at the strikes up to $$K_{0}$$, $$C(K_{c})$$ the $$n_{c}$$ calls from $$K_{0}$$, $$w(K_{i})$$ the number of options at each strike counted from $$K_{0}$$, r the continuously compounded risk free rate, T the time to expiration in years and $$I_{0}$$ and $$I_{1}$$ the modified Bessel functions of the first kind. The Variance Swap Strike is the square root of the Fair Variance of `get_variance_swap`.
+
+The payoff f looks like a straddle at the forward price with curved arms. Its value is the expected volatility when the volatility moves independently of the price, and it is built so that a correlation between the two has no first-order effect. A variance swap needs no such assumption. Both assume that the price does not jump.
+
+The Volatility Swap Strike is the number to compare with a forecast of the realized volatility. The strike of a variance swap is higher because of its convexity, even when the options expect the same volatility.
+
+**Also known as:** vol swap, fair volatility strike, realized volatility swap.
+
+**References:**
+
+- paper | Carr, P. and Lee, R. (2009). "Robust Replication of Volatility Derivatives." Working paper. [https://www.ma.imperial.ac.uk/~ajacquie/IC_AMDP/IC_AMDP_Docs/Literature/Projects/CarrLee.pdf](https://www.ma.imperial.ac.uk/~ajacquie/IC_AMDP/IC_AMDP_Docs/Literature/Projects/CarrLee.pdf){:target="_blank"}
+- paper | Demeterfi, K., Derman, E., Kamal, M. and Zou, J. (1999). "More Than You Ever Wanted to Know About Volatility Swaps." Goldman Sachs Quantitative Strategies Research Notes.
+
+**Args:**
+
+- <u>expiration_dates (list[str] &#124; None, optional):</u> The expiries to use, the maturities
+of the swaps. Defaults to None, the nearest `number_of_expirations` expiries.
+- <u>number_of_expirations (int, optional):</u> The number of nearest expiries to use when
+no dates are given, at least 1. Defaults to 4.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the Toolkit's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker and expiry the Days to Expiration, Forward Price, Volatility Swap
+Strike, Variance Swap Strike and Convexity Adjustment, the last three as annualized
+volatilities in decimals.
+
+**Notes:**
+
+- The strikes use the strip of the Cboe methodology: options with a bid, walking away from $$K_{0}$$ until two
+strikes in a row have none. Outside US market hours Yahoo Finance reports a bid of 0, and the strikes are NaN.
+- The options are taken at the quoted strikes, with the payoff linear in between. When the strikes are far apart
+for the time left, the results come out slightly too high: up to about 1.4% too high when the distance between
+the strikes is a third of $$F \cdot \sigma \cdot \sqrt{T}$$, and less when they are closer.
+- The options of single stocks are American and are used as if they were European, as in the other methods here.
+- A strong correlation between the price and the volatility still has a small effect on the strike: in the Heston
+model with a correlation of -0.7 and a volatility of variance of 0.6 it was 1.3% too low for a maturity of a
+year and 0.01% for three months. The Convexity Adjustment is small itself, so that error weighs more on it:
+for that year it was about a quarter too high. When every strike has nearly the same implied volatility it
+is close to zero, and the distance between the strikes can then make it slightly negative.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["AAPL", "^SPX"], api_key="FINANCIAL_MODELING_PREP_KEY")
+
+toolkit.options.get_volatility_swap(expiration_dates=["2027-01-15", "2027-03-19"])
+```
+
+Which returns:
+
+|      |            |   Days to Expiration |   Forward Price |   Volatility Swap Strike |   Variance Swap Strike |   Convexity Adjustment |
+|:-----|:-----------|---------------------:|----------------:|-------------------------:|-----------------------:|-----------------------:|
+| AAPL | 2027-01-15 |                   18 |         344.699 |                   0.206  |                 0.2206 |                 0.0146 |
+| AAPL | 2027-03-19 |                   81 |         346.84  |                   0.2573 |                 0.2738 |                 0.0165 |
+| ^SPX | 2027-01-15 |                   18 |        7434.5   |                   0.1181 |                 0.1435 |                 0.0254 |
+| ^SPX | 2027-03-19 |                   81 |        7479.19  |                   0.1417 |                 0.1824 |                 0.0407 |
+
+---
+
+## get_weighted_variance_swap
+Calculate the fair strikes of a gamma swap and of corridor variance swaps up to every expiry from the option chain: how the variance the options expect is divided between low and high stock prices.
+
+A variance swap counts the variance of every day equally. A gamma swap weighs it with the price of the stock on that day, so the variance after a fall counts for less, and a corridor variance swap only counts the days on which the price is between two barriers. All of them can be replicated with the options of the expiry, whatever the volatility does as long as the price does not jump, so together they show where the options place the variance: a down variance well above the up variance means that they expect a more volatile stock after a fall.
+
+The formula for the weighted variance swaps is as follows:
+
+$$
+\text{Fair Variance} = \mathbb{E}\left[f(S_{T})\right] - f(F)
+$$
+
+$$
+f_{\text{Corridor}}(S_{T}) = \frac{2}{T} \cdot \left(S_{T} \cdot \left(\frac{1}{s} - \frac{1}{m}\right) - \ln\left(\frac{m}{s}\right)\right)
+$$
+
+$$
+f_{\Gamma}(S_{T}) = \frac{2}{T \cdot F} \cdot \left(S_{T} \cdot \ln\left(\frac{S_{T}}{K_{0}}\right) - S_{T} + K_{0}\right)
+$$
+
+$$
+m = \min\left(\max\left(S_{T}, L\right), U\right)
+$$
+
+$$
+s = \min\left(\max\left(K_{0}, L\right), U\right)
+$$
+
+$$
+\mathbb{E}\left[f(S_{T})\right] = f(K_{0}) + \exp\left(r \cdot T\right) \cdot \left(\sum_{p=1}^{n_{p}} w(K_{p}) \cdot P(K_{p}) + \sum_{c=1}^{n_{c}} w(K_{c}) \cdot C(K_{c})\right)
+$$
+
+$$
+w(K_{0}) = \frac{f(K_{1}) - f(K_{0})}{\left\lvert K_{1} - K_{0}\right\rvert}
+$$
+
+$$
+w(K_{i}) = \frac{f(K_{i+1}) - f(K_{i})}{\left\lvert K_{i+1} - K_{i}\right\rvert} - \sum_{j=0}^{i - 1} w(K_{j})
+$$
+
+$$
+\text{Downside Share} = \frac{\text{Down Variance}}{\text{Fair Variance}}
+$$
+
+Where F is the forward price from put-call parity, $$K_{0}$$ the highest strike at or below it, $$P(K_{p})$$ the $$n_{p}$$ puts at the strikes up to $$K_{0}$$, $$C(K_{c})$$ the $$n_{c}$$ calls from $$K_{0}$$, $$w(K_{i})$$ the number of options at each strike counted from $$K_{0}$$, r the continuously compounded risk free rate, T the time to expiration in years and L and U the barriers of the corridor. The payoff f is $$f_{\Gamma}$$ for the Gamma Variance and $$f_{\text{Corridor}}$$ for the others. Without barriers (L is 0, U infinite) $$f_{\text{Corridor}}$$ is the payoff of the variance swap. The Down Variance has $$U = F$$ and no lower barrier, the Up Variance $$L = F$$ and no upper barrier, so the two add up to the Fair Variance. The Corridor Variance uses the given barriers times F.
+
+When the implied volatility falls with the strike, as for most stock indices, the Gamma Variance is below the Fair Variance. Going long a gamma swap and short a variance swap is a position against a steep skew (Lee, 2008).
+
+**Also known as:** gamma swap, corridor variance swap, up variance, down variance, semivariance swap.
+
+**References:**
+
+- paper | Carr, P. and Madan, D. (1998). "Towards a Theory of Volatility Trading." In Volatility: New Estimation Techniques for Pricing Derivatives, Risk Books, 417-427.
+- paper | Lee, R. (2008). "Gamma Swap." University of Chicago. [https://math.uchicago.edu/~rl/EQF_gammaswap.pdf](https://math.uchicago.edu/~rl/EQF_gammaswap.pdf){:target="_blank"}
+
+**Args:**
+
+- <u>expiration_dates (list[str] &#124; None, optional):</u> The expiries to use, the maturities
+of the swaps. Defaults to None, the nearest `number_of_expirations` expiries.
+- <u>number_of_expirations (int, optional):</u> The number of nearest expiries to use when
+no dates are given, at least 1. Defaults to 4.
+- <u>lower_barrier (float &#124; None, optional):</u> The lower barrier of a corridor as a fraction of
+the forward price, 0.9 for 90%. Defaults to None, no lower barrier.
+- <u>upper_barrier (float &#124; None, optional):</u> The upper barrier of a corridor as a fraction of
+the forward price, 1.1 for 110%. Defaults to None, no upper barrier.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the Toolkit's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker and expiry the Days to Expiration, Forward Price, Fair Variance, Gamma
+Variance, Down Variance, Up Variance (annualized, as decimals) and Downside Share, and with
+a barrier the Corridor Variance.
+
+**Raises:**
+
+InvalidArgumentError: If a barrier is not a number above 0 or the lower barrier is not below
+the upper one.
+
+**Notes:**
+
+- With the same volatility at every strike the Downside Share is slightly above one half, as a stock that grows at
+the forward rate is more often a little below its forward price than above it.
+- The variance outside a corridor counts as zero, and the average is taken over all days up to the expiry, not
+only over those within the corridor. The Down and Up Variance are therefore parts of the Fair Variance.
+- The weights follow the forward price for the expiry, relative to its level today. A contract that uses the
+stock price itself differs a little when the interest rate and the dividend yield are far apart or the expiry
+is long, as the stock price then moves away from the forward price for a known reason.
+- The strikes use the strip of the Cboe methodology: options with a bid, walking away from $$K_{0}$$ until two
+strikes in a row have none. Outside US market hours Yahoo Finance reports a bid of 0, and the strikes are NaN.
+- The options are taken at the quoted strikes, with the payoff linear in between. When the strikes are far apart
+for the time left, the results come out slightly too high: about 2% too high when the distance between
+the strikes is a third of $$F \cdot \sigma \cdot \sqrt{T}$$, and less when they are closer.
+- The options of single stocks are American and are used as if they were European, as in the other methods here.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["AAPL", "^SPX"], api_key="FINANCIAL_MODELING_PREP_KEY")
+
+toolkit.options.get_weighted_variance_swap(
+    expiration_dates=["2027-01-15", "2027-03-19"],
+    lower_barrier=0.9,
+    upper_barrier=1.1,
+)
+```
+
+Which returns:
+
+|      |            |   Days to Expiration |   Forward Price |   Fair Variance |   Gamma Variance |   Down Variance |   Up Variance |   Downside Share |   Corridor Variance |
+|:-----|:-----------|---------------------:|----------------:|----------------:|-----------------:|----------------:|--------------:|-----------------:|--------------------:|
+| AAPL | 2027-01-15 |                   18 |         344.699 |          0.0487 |           0.0475 |          0.03   |        0.0187 |           0.6157 |              0.0442 |
+| AAPL | 2027-03-19 |                   81 |         346.84  |          0.075  |           0.0714 |          0.048  |        0.0269 |           0.6406 |              0.0517 |
+| ^SPX | 2027-01-15 |                   18 |        7434.5   |          0.0206 |           0.0197 |          0.015  |        0.0056 |           0.729  |              0.0176 |
+| ^SPX | 2027-03-19 |                   81 |        7479.19  |          0.0333 |           0.0294 |          0.0261 |        0.0072 |           0.7848 |              0.0208 |
+
+---
+
 ## get_delta_hedging_backtest
 Calculate the realized profit and loss of selling a European option on each ticker and delta hedging it on the ticker's own prices until it expires a chosen number of trading days later: how much the hedged seller gained or lost when the volatility the stock realized differed from the one the option was sold at (Hull, 2022, chapter 19).
 

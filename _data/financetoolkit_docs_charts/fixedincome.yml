@@ -672,3 +672,27 @@ get_traded_swap_rates:
   xname: Years to maturity
   title: Traded Swap Rate Curve
   subtitle: Median fixed rate of the swaps traded on the day
+
+get_pass_through_cash_flows:
+  chart: area
+  columns: [Interest, Scheduled Principal, Prepayment]
+  stack: true
+  format: usd
+  xname: Month
+  title: Mortgage Pass-Through Cash Flows
+  subtitle: Per month, for a pool of 1 million dollars at 150 PSA
+
+get_pass_through_measures:
+  chart: tabs
+  title: Mortgage Pass-Through Measures
+  tabs:
+  - label: Average Life
+    columns: [Weighted Average Life, Modified Duration]
+    format: number
+    xname: PSA speed
+    subtitle: In years, by prepayment speed
+  - label: Price
+    columns: [Price]
+    format: number
+    xname: PSA speed
+    subtitle: Per 100 of principal at a yield of 5.5%, by prepayment speed

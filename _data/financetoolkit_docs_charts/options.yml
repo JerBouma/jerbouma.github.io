@@ -586,3 +586,11 @@ get_autocallable_note:
     chart: bar
     format: percent
     subtitle: Chance of an early redemption and of a loss at maturity
+
+get_volatility_swap:
+  chart: none
+  reason: Fair strikes per ticker and expiration, read from the table
+
+get_weighted_variance_swap:
+  chart: none
+  reason: Fair variances per ticker and expiration, read from the table
