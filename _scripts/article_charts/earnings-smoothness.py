@@ -93,6 +93,10 @@ def load() -> dict:
                 "profile": toolkit.get_profile(),
                 "px": toolkit.get_historical_data(period="monthly"),
             }, CACHE / "e" / f"e_{i:05d}.pkl")
+    if not (CACHE / "factors.pkl").exists():
+        # one-month Treasury bills from Kenneth French's daily factors, compounded into months
+        factors = Toolkit(["SPY"], api_key=key, benchmark_ticker=None, progress_bar=False).performance.get_factor_returns(["Mkt-RF", "RF"]).loc["1995-07-01":"2025-12-31"]
+        pd.to_pickle((1 + factors).groupby(factors.index.asfreq("M")).prod(min_count=1) - 1, CACHE / "factors.pkl")
     parts = [pd.read_pickle(p) for p in sorted(glob.glob(str(CACHE / "e" / "e_*.pkl")))]
     cat = lambda key: pd.concat([p[key] for p in parts])
     wide = lambda key, field: (lambda t: t.loc[:, ~t.columns.duplicated()])(pd.concat([p["px"][field] for p in parts], axis=1))
@@ -106,7 +110,8 @@ def load() -> dict:
             "pe": years(cat("pe")), "net": net[0].combine_first(net[1]) if len(net) > 1 else net[0],
             "cfo": cfo[0].combine_first(cfo[1]) if len(cfo) > 1 else cfo[0], "assets": years(balance.xs("Total Assets", level=1)),
             "profile": profile.loc[:, ~profile.columns.duplicated()],
-            "returns": wide("px", "Return"), "adjusted": wide("px", "Adj Close"), "close": wide("px", "Close")}
+            "returns": wide("px", "Return"), "adjusted": wide("px", "Adj Close"), "close": wide("px", "Close"),
+            "bills": pd.read_pickle(CACHE / "factors.pkl")["RF"]}
 
 
 def clean_returns(returns: pd.DataFrame, close: pd.DataFrame) -> pd.DataFrame:
@@ -130,6 +135,7 @@ class Study:
         self.smooth = {5: data["smooth5"], 10: data["smooth10"]}
         self.pe = data["pe"]
         self.returns = clean_returns(data["returns"], data["close"])
+        self.bills = data["bills"]
         start_assets = data["assets"].shift(1, axis=1).where(lambda a: a > 0)
         self.earnings = data["net"].reindex_like(data["assets"]) / start_assets
         self.cash_flow = data["cfo"].reindex_like(data["assets"]) / start_assets
@@ -244,11 +250,18 @@ def main() -> None:
         for k in range(1, 6):
             stock_vol[k].append(volatility[group[group == k].index].median())
     stock_vol = {k: np.mean(v) for k, v in stock_vol.items()}
+    # beta and alpha on returns above one-month Treasury bills, against all members with equal weights
+    bills = study.bills.reindex(port.index)
+    market = sm.add_constant((port["All"] - bills).rename("Market"))
     betas, alphas = {}, {}
     for k in range(1, 6):
-        fit = sm.OLS(port[k], sm.add_constant(port["All"])).fit()
-        betas[k], alphas[k] = fit.params["All"], (fit.params["const"] * 12, fit.tvalues["const"])
-    facts["risk"] = {"stock_vol": stock_vol, "betas": betas, "alphas": alphas,
+        fit = sm.OLS(port[k] - bills, market).fit()
+        betas[k], alphas[k] = fit.params["Market"], (fit.params["const"] * 12, fit.tvalues["const"])
+    spread = sm.OLS(port[1] - port[5], market).fit()
+    alphas["spread"] = (spread.params["const"] * 12, spread.tvalues["const"])
+    excess = per_year(port["All"] - bills)
+    facts["risk"] = {"stock_vol": stock_vol, "betas": betas, "alphas": alphas, "market_above_bills": excess,
+                     "beta_gap_calls_for": (betas[5] - betas[1]) * excess,
                      "portfolio_vol": {k: port[k].std() * 12**0.5 for k in [1, 5, "All"]}}
     risk_chart = {
         "type": "tabs",
@@ -258,13 +271,13 @@ def main() -> None:
              "subtitle": "Volatility of monthly returns in the twelve months after each sort, per year, median per fifth, average of the sorts of 1995 to 2025",
              "x": FIFTHS, "format": "percent", "series": [{"name": "Volatility", "data": values(stock_vol.values())}]},
             {"label": "Market beta", "type": "bar", "title": "Market Beta by Fifth of Earnings Smoothness",
-             "subtitle": "Beta of each fifth's monthly return against all members with equal weights, July 1995 to December 2025",
+             "subtitle": "Beta of each fifth's monthly return above one-month Treasury bills against that of all members with equal weights, July 1995 to December 2025",
              "x": FIFTHS, "format": "ratio", "series": [{"name": "Beta", "data": values(betas.values(), 2)}]},
         ],
         "source": SOURCE,
         "note": [
-            "Volatility is the standard deviation of a share's monthly total returns in the twelve months after the sort, times the square root of 12. Beta is the slope of a fifth's monthly return on the return of all members in the test.",
-            f"After market risk the smoothest fifth earned {alphas[1][0]:+.1%} a year more than its beta explains (t-value {alphas[1][1]:.2f}) and the least smooth fifth {alphas[5][0]:+.1%} (t-value {alphas[5][1]:.2f}): both could simply be chance.",
+            "Volatility is the standard deviation of a share's monthly total returns in the twelve months after the sort, times the square root of 12. Beta is the slope of a fifth's monthly return above one-month Treasury bills on the same return of all members in the test.",
+            f"All members earned {excess:.1%} a year above Treasury bills, so the gap in beta between the two ends calls for about {(betas[5] - betas[1]) * excess:.1%} a year more for the least smooth fifth. The smoothest fifth earned {alphas[1][0]:+.1%} a year more than its beta explains (t-value {alphas[1][1]:.2f}), the least smooth fifth {alphas[5][0]:+.1%} (t-value {alphas[5][1]:.2f}), and the gap between them {alphas['spread'][0]:+.1%} (t-value {alphas['spread'][1]:.2f}): all could simply be chance.",
         ],
     }
 

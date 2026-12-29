@@ -1692,7 +1692,7 @@
      "label": "Market beta",
      "type": "bar",
      "title": "Market Beta by Fifth of Earnings Smoothness",
-     "subtitle": "Beta of each fifth's monthly return against all members with equal weights, July 1995 to December 2025",
+     "subtitle": "Beta of each fifth's monthly return above one-month Treasury bills against that of all members with equal weights, July 1995 to December 2025",
      "x": [
       "Smoothest",
       "Second",
@@ -1708,7 +1708,7 @@
         0.88,
         0.96,
         1.01,
-        1.04,
+        1.03,
         1.11
        ]
       }
@@ -1717,8 +1717,8 @@
    ],
    "source": "S&P 500 members, company financial statements and monthly prices via FinancialModelingPrep; fiscal years 1994 to 2024, data to 31 December 2025",
    "note": [
-    "Volatility is the standard deviation of a share's monthly total returns in the twelve months after the sort, times the square root of 12. Beta is the slope of a fifth's monthly return on the return of all members in the test.",
-    "After market risk the smoothest fifth earned +1.0% a year more than its beta explains (t-value 0.99) and the least smooth fifth -1.1% (t-value -1.35): both could simply be chance."
+    "Volatility is the standard deviation of a share's monthly total returns in the twelve months after the sort, times the square root of 12. Beta is the slope of a fifth's monthly return above one-month Treasury bills on the same return of all members in the test.",
+    "All members earned 10.5% a year above Treasury bills, so the gap in beta between the two ends calls for about 2.4% a year more for the least smooth fifth. The smoothest fifth earned +0.7% a year more than its beta explains (t-value 0.71), the least smooth fifth -0.9% (t-value -1.05), and the gap between them +1.6% (t-value 1.03): all could simply be chance."
    ]
   },
   "esm-value": {
