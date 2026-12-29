@@ -289,7 +289,7 @@ def main() -> None:
             f"sale and purchase of the companies replaced each year, about {test['turnover'] * 100:.0f}% of the fifth. "
             "Weighted by market value: the highest fifth and the average member both weighted by market value. Debt paid "
             "down counted too: the shareholder yield plus the debt repaid minus the debt raised, over the market value.",
-            "The Cambria Shareholder Yield ETF (SYLD) started on 14 May 2013. It holds about 100 US companies with equal "
+            "The Cambria Shareholder Yield ETF (SYLD) started on 14 May 2013. It holds about 100 companies with equal "
             "weights, picked on dividends, buybacks and debt paid down, and its returns are after its fee of 0.59% a year. "
             "The two other funds are the Invesco S&P 500 Equal Weight ETF (RSP) and the S&P 500 total return index.",
         ],

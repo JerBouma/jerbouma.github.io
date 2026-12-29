@@ -906,7 +906,7 @@
    "source": "S&P 500 members, financial statements, dividends and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "As tested: equally weighted, sorted at the end of every September. The halves split the test at the end of September 2018. Sorted in June: formed at the end of every June from 2010 instead. After costs: 0.5% for every sale and purchase of the companies replaced each year, about 51% of the fifth. Weighted by market value: the highest fifth and the average member both weighted by market value. Debt paid down counted too: the shareholder yield plus the debt repaid minus the debt raised, over the market value.",
-    "The Cambria Shareholder Yield ETF (SYLD) started on 14 May 2013. It holds about 100 US companies with equal weights, picked on dividends, buybacks and debt paid down, and its returns are after its fee of 0.59% a year. The two other funds are the Invesco S&P 500 Equal Weight ETF (RSP) and the S&P 500 total return index."
+    "The Cambria Shareholder Yield ETF (SYLD) started on 14 May 2013. It holds about 100 companies with equal weights, picked on dividends, buybacks and debt paid down, and its returns are after its fee of 0.59% a year. The two other funds are the Invesco S&P 500 Equal Weight ETF (RSP) and the S&P 500 total return index."
    ],
    "tabs": [
     {
