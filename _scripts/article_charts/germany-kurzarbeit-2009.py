@@ -135,6 +135,7 @@ def charts() -> dict:
             f"and rose {productivity.loc['2009', 'United States'] / productivity.loc['2008', 'United States'] - 1:.1%} in the United States.",
             "Output per hour is the OECD's GDP per hour worked at constant prices. Total hours are implied: real GDP from the Global Macro Database "
             "divided by output per hour, so they combine two sources and are an approximation.",
+            "Short-time work cut the hours of those on it by about 30% on average in June 2009, which the International Labour Organization put at roughly 430,000 full-time jobs.",
         ],
         "source": HOURS_SOURCE,
         "tabs": [
