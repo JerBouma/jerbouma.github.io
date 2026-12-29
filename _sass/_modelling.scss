@@ -971,6 +971,7 @@ html:not([data-theme="light"]) {
   .mi-banner {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch; // the theme aligns a figure at the top, which puts the captions at different heights
     gap: 0;
     margin: 0 0 1.6em;
     border: 1px solid var(--card-border);
@@ -1105,7 +1106,7 @@ html:not([data-theme="light"]) {
 
 @media (max-width: 600px) {
   .modelling-intro .page__content {
-    .mi-banner__panel { padding: 12px 10px 10px; pre { font-size: 8px; } }
+    .mi-banner__panel { padding: 12px 10px 10px; pre { font-size: 7px; } }
     .mi-stages { grid-template-columns: 1fr; }
   }
 }

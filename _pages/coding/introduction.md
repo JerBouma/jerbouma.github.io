@@ -23,7 +23,7 @@ The guide follows one example from start to finish. A fund manager runs an equit
 
 When an agent writes the code, three things stay with you:
 
-{% include mf-cards.html cols="3" tone="you" items="sitemap~The architecture~Where each calculation lives, and how a change is checked before it reaches the fund.|robot~The agent's brief~Which tasks it gets, with which data, and which parts of the model it never touches.|graduation-cap~The financial theory~Whether the number answers what the fund needs to know. An agent can write a scoring function in an afternoon, but not tell you whether profitability and debt are the right things to score, or whether a 1.0% backtest is a fair guide." %}
+{% include mf-cards.html cols="3" tone="you" items="sitemap~The architecture~Where each calculation lives, and how a change is checked before it reaches the fund.|robot~The agent's brief~Which tasks it gets, with which data, and which parts of the model it never touches.|graduation-cap~The financial theory~Which measures belong in the score, and whether the result answers the fund's question." %}
 
 ## Four Ways to Automate a Decision
 

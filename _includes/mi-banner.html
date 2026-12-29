@@ -12,8 +12,11 @@
   <div class="mi-banner__panel">
     <pre aria-hidden="true"><b>def</b> <i>company_score</i>(firm):
     roe = return_on_equity(firm)
+    margin = net_margin(firm)
     debt = debt_to_equity(firm)
-    <b>return</b> score(roe, debt)</pre>
+
+    quality = rank(roe + margin)
+    <b>return</b> quality - rank(debt)</pre>
     <span>Code you can test</span>
   </div>
   <div class="mi-banner__panel">
