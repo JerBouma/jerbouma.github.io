@@ -207,7 +207,7 @@ def main() -> None:
     }
 
     places = {q: study.later(q) for q in (5, 1)}
-    labels = ["Highest fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Lowest fifth", "Accounts ended"]
+    labels = ["Highest fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Lowest fifth", "No ROIC that year"]
     order = [5, 4, 3, 2, 1, 0]
     charts["rop-later"] = {
         "type": "tabs",
@@ -222,7 +222,7 @@ def main() -> None:
         "source": SOURCE,
         "note": [
             "Ten years after each ranking every company is placed against the ROIC of the index members of that later year. With no persistence at all, a fifth of the companies would land in each group.",
-            "Accounts ended means there was no ROIC ten years later, mostly because the company was taken over, went private or failed.",
+            "No ROIC that year means there was no figure ten years later: in about six cases out of seven the company's accounts had ended, as they do after a takeover, a buyout or a failure, and in the rest the data has a gap that year or equity plus debt was zero or below. Companies that disappeared before they could be ranked are not in the sample at all, so this share understates how many companies vanish.",
         ],
     }
 
@@ -272,6 +272,7 @@ def main() -> None:
     print("without energy", study.lead_left(study.paths(sectors_out=("Energy",))).round(2).iloc[[5, 10]].tolist())
     print("without goodwill (same companies)", study.lead_left(study.paths(value=study.roic_without_goodwill)).round(2).iloc[[5, 10]].tolist())
     print("without leases (same companies)", study.lead_left(study.paths(value=study.roic_without_leases)).round(2).iloc[[5, 10]].tolist())
+    print("2010-2014 only", study.lead_left(study.paths(bases=range(2010, 2015))).round(2).iloc[[5, 10]].tolist())
     print("2005-2014 only", study.lead_left(study.paths(bases=range(2005, 2015))).round(2).iloc[[5, 10]].tolist())
     print("counted per year", {y: len(study.counted(y)) for y in (2000, 2005, 2010, 2014, 2024, 2025)})
     energy = {y: sum(study.sector.get(t) == "Energy" for t in study.fifths(y)[lambda s: s == 5].index) for y in (2004, 2005, 2006)}

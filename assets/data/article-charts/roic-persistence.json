@@ -195,7 +195,7 @@
       "Middle fifth",
       "Fourth fifth",
       "Lowest fifth",
-      "Accounts ended"
+      "No ROIC that year"
      ],
      "format": "percent",
      "series": [
@@ -221,7 +221,7 @@
       "Middle fifth",
       "Fourth fifth",
       "Lowest fifth",
-      "Accounts ended"
+      "No ROIC that year"
      ],
      "format": "percent",
      "series": [
@@ -243,7 +243,7 @@
    "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
    "note": [
     "Ten years after each ranking every company is placed against the ROIC of the index members of that later year. With no persistence at all, a fifth of the companies would land in each group.",
-    "Accounts ended means there was no ROIC ten years later, mostly because the company was taken over, went private or failed."
+    "No ROIC that year means there was no figure ten years later: in about six cases out of seven the company's accounts had ended, as they do after a takeover, a buyout or a failure, and in the rest the data has a gap that year or equity plus debt was zero or below. Companies that disappeared before they could be ranked are not in the sample at all, so this share understates how many companies vanish."
    ]
   },
   "rop-growth": {
