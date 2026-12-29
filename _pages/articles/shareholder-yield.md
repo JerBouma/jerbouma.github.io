@@ -4,8 +4,8 @@ seo_title: "Shareholder Yield vs Dividend Yield, Tested on the S&P 500"
 date: 2036-05-13 15:00:00 +0200
 last_modified_at: 2036-05-13
 permalink: /articles/shareholder-yield
-excerpt: "From 2010 to 2025, the fifth of S&P 500 members with the highest shareholder yield earned about 15% a year, against 12.5% for the average member and 12% for the highest dividend yields. The buybacks did the work, and the lead shrank once the test came closer to how the idea is used in practice."
-description: "Shareholder yield, dividends plus net buybacks, tested on S&P 500 members from 2010 to 2025: it beat the dividend yield, but weighting and debt took most of the lead away."
+excerpt: "From 2010 to 2025, the S&P 500 companies that handed back the most cash for their price, through dividends and buybacks together, beat the average member by about 2.5 points a year. The buybacks did the work, and most of the lead went once the test came closer to how the idea is used in practice."
+description: "Shareholder yield, dividends plus net buybacks, tested on S&P 500 members from 2010 to 2025: it picked better shares than the dividend yield, but the edge was small and easy to lose."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Many large companies return more cash through buybacks than through dividends. Counting both should find the shares that hand back the most for their price, and fifteen years of the S&P 500 show how much that was worth."
 key_points:
-  - "From 2010 to 2025 the fifth of S&P 500 members with the highest shareholder yield earned about 15% a year, against 12.5% for the average member and 12% for the fifth with the highest dividend yield."
-  - "Buybacks alone did as well as dividends and buybacks together, and the fifth that returned the least cash, many of them companies that issued more shares than they bought back, trailed the average member by about 3 percentage points a year."
-  - "Weighted by market value, or with the debt paid down counted too, the lead fell below 1 point a year, and the fund that follows the idea earned what the equal-weight S&P 500 earned."
+  - "From 2010 to 2025 the fifth of S&P 500 members that returned the most cash for their price earned about 15% a year, against 12.5% for the average member. The highest dividend yields alone did slightly worse than the average."
+  - "Sorted on buybacks alone, the lead was the same, so the buybacks did the work. The companies that returned the least cash, often because they issued new shares, trailed the average by about 3 points a year."
+  - "The edge was easy to lose. Weighting the companies by their size, or counting the debt they repaid as well, left less than 1 point a year, and the fund that follows the idea earned what an equal-weight S&P 500 fund earned."
 cover:
   image: /assets/images/articles/shareholder-yield/cover.jpg
   alt: "Black and white photograph of about ten men in dark suits seated along a long table with a white cloth, coffee cups, glasses and flowers, in a room with patterned wallpaper and lace curtains."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
-A dollar put in the fifth of S&P 500 members with the highest shareholder yield at the end of September 2010, and moved to the new highest fifth every year, grew to about $8.40 by the end of 2025. The same dollar in the fifth with the highest dividend yield grew to about $5.50, less than the $6 of the average member.
+A dollar put at the end of September 2010 in the fifth of S&P 500 members that returned the most cash to their shareholders for their price, and moved to the new top fifth every year, grew to about $8.40 by the end of 2025. A dollar spread over the average member grew to about $6, and one in the fifth with the highest dividend yield ended a little below that.
 
-Did counting buybacks next to dividends pick better shares than the dividend alone? In these years it did. The fifth with the highest shareholder yield earned about 15% a year, against 12.5% for the average member and 12% for the highest dividend yields. Standard theory doesn't predict that gap. How a company pays out shouldn't change what it is worth, and a high yield of either kind mostly marks a cheap share, while cheap shares lagged in these years. So the lead is hard to explain, and over 15 years it could still be chance. I use the members of the S&P 500 each year, including those that left the index later, with their cash flow statements, from 2010 to 2025. This tests the yield as a way to sort large US companies, not whether a buyback by one company was a good use of its cash.
+Did counting buybacks next to dividends pick better shares than the dividend alone? In these years it did, and the buybacks did the work. Standard theory doesn't predict that: how a company pays out its cash shouldn't change what it is worth, and a high yield mostly marks a cheap share, while cheap shares lagged in these years. Over 15 years the lead could still partly be chance. I use the members of the S&P 500 each year, including those that left the index later, with their cash flow statements, from 2010 to 2025. This tests the yield as a way to sort large US companies, not whether a buyback by one company was a good use of its cash.
 
 ## Counting Buybacks Turned a Lag Into a Lead
 
-The shareholder yield is all the cash a company returned to its shareholders over its last fiscal year, the dividends plus the shares it bought back minus the shares it issued, as a share of its market value. Jacob Boudoukh, Roni Michaely, Matthew Richardson and Michael Roberts called this the net payout yield in 2007, and showed that it says more about future returns than the dividend yield alone.[^bmrr] Every September I sorted the members into fifths on it, and held each fifth for a year with every company at the same weight:
+The shareholder yield is all the cash a company handed back to its shareholders in its last fiscal year, as a share of its market value: the dividends, plus the shares it bought back, minus the new shares it issued. Jacob Boudoukh, Roni Michaely, Matthew Richardson and Michael Roberts called this the net payout yield in 2007, and showed that it says more about future returns than the dividend yield alone.[^bmrr] Every September I split the members into five equal groups on it, from the lowest yield to the highest, and held each group for a year with every company at the same weight:
 
 {% capture code_growth %}
 ```python
@@ -103,13 +103,13 @@ per_fifth = by_shareholder_yield.apply(per_year)
 {% endcapture %}
 {% include ft-chart.html id="shy-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the highest fifth of S&P 500 members on shareholder yield, the highest fifth on dividend yield and the average member from 2010 to 2025, and the return per year of each fifth on shareholder yield" code=code_growth mcp="What were the shareholder yield, the dividend yield and the buyback yield of Apple, Microsoft, Exxon Mobil, Johnson & Johnson and Home Depot in every fiscal year from 2009 to 2024?" %}
 
-**The fifth with the highest shareholder yield earned about 15% a year from 2010 to 2025, about 2.5 percentage points more than the average member.** The return rose almost step by step from the lowest fifth to the highest. The highest dividend yields did the opposite and trailed the average member a little.
+**The fifth with the highest shareholder yield earned about 15% a year, against 12.5% for the average member.** The return rose almost step by step from the lowest group to the highest. Sorted on the dividend yield alone, the highest fifth trailed the average member a little.
 
-Fifteen years is a short test for a gap of that size. It could still be chance, but only just, and it held in both halves of the period, before and after 2018.
+Over fifteen years a gap of that size could still be chance, but only just, and the lead was there both before and after 2018.
 
 ## Buybacks Did the Work
 
-A shareholder yield has two parts, and they can be ranked one by one. Sorted on the buybacks alone, net of the shares issued, the highest fifth did as well as on the two together:
+A shareholder yield has two parts, the dividends and the buybacks, and each can be used to sort the companies on its own. Sorted on the buybacks alone, net of the new shares issued, the highest fifth did as well as on the two together:
 
 {% capture code_parts %}
 ```python
@@ -178,13 +178,13 @@ gaps = pd.DataFrame(gaps).T
 {% endcapture %}
 {% include ft-chart.html id="shy-parts" src="/assets/data/article-charts.json" label="Return per year of the highest and lowest fifth of S&P 500 members minus the average member, sorted on the dividend yield, the buyback yield, the shareholder yield and the gross payout yield, 2010 to 2025" code=code_parts mcp="What were the buyback yield and the gross payout yield of Apple, AutoZone, Oracle, Pfizer and Tesla in every fiscal year from 2009 to 2024?" %}
 
-**Buybacks alone gave the same lead of about 2.5 points a year, and the dividend added nothing to it.** At the other end, the lowest fifth holds the companies that returned the least cash. In a typical year about half of them paid no dividend and about half issued more shares than they bought back, for example to pay their staff in shares or to fund growth. That fifth trailed the average member by about 3 points a year.
+**Buybacks alone gave the same lead of about 2.5 points a year, and the dividend added nothing to it.** At the other end are the companies that returned the least cash. In a typical year about half of them paid no dividend, and about half issued more shares than they bought back, for example to pay their staff in shares or to fund growth. That group trailed the average member by about 3 points a year.
 
-Standard theory doesn't predict that buybacks beat dividends. Merton Miller and Franco Modigliani showed in 1961 that, without taxes and costs, how a company pays out its cash doesn't change what it is worth: a buyback at a fair price is no more a gift than a dividend.[^mm] What a yield of either kind measures is how much cash a shareholder gets for the price paid, so a high one marks a company the market prices low for the cash it throws off. A screen on the dividend alone misses the cheap companies that pay through buybacks, which is the case for counting both. How the two kinds of payout grew over the decades is the subject of my article on [the history of the buyback yield](/articles/buyback-yield-history).
+Standard theory doesn't say buybacks should beat dividends. Merton Miller and Franco Modigliani showed in 1961 that, without taxes and costs, how a company pays out its cash doesn't change what it is worth: a buyback at a fair price is no more a gift than a dividend.[^mm] What a yield of either kind measures is how much cash a shareholder gets for the price paid, so a high one marks a share the market prices low. A screen on the dividend alone misses the cheap companies that pay through buybacks, and that is the case for counting both. How the two kinds of payout grew over the decades is the subject of my article on [the history of the buyback yield](/articles/buyback-yield-history).
 
 ## Cheap Shares Don't Explain the Lead
 
-If the yield is a measure of cheapness, its lead should be what cheap shares earned anyway. A factor model checks that: it splits a return into what follows the market and what follows well-known traits, such as being small, cheap, profitable, careful with investment or a recent winner, the factors of Eugene Fama and Kenneth French.[^ff5] For the lead of the highest fifth over the average member:
+If a high yield simply marks a cheap share, its lead should be what cheap shares earned anyway. A factor model checks that. It splits a return into the part that follows the market and the parts that follow well-known traits, such as being small, cheap, profitable, careful with investment or a recent winner, the factors of Eugene Fama and Kenneth French.[^ff5] I ran it on the lead of the highest fifth over the average member:
 
 {% capture code_factors %}
 ```python
@@ -255,13 +255,13 @@ alpha_per_year = model.params["const"] * 12
 {% endcapture %}
 {% include ft-chart.html id="shy-factors" src="/assets/data/article-charts.json" label="Exposure of the highest fifth of S&P 500 members on shareholder yield, minus the average member, to the market, size, value, profitability, investment and momentum factors from 2010 to 2025" code=code_factors mcp="What were the monthly returns of the Fama-French five factors and momentum from October 2010 to December 2025, and what was the compound return per year of the HML value factor over that period?" %}
 
-**The highest fifth leaned clearly towards cheap shares, and that lean cost it in these years.** Cheap shares as a group trailed expensive ones by about 1.5 points a year from 2010 to 2025, so the value tilt worked against the high yielders. Once the factors are counted, what is left of their lead is close to 3% a year, a little more than the lead itself. Over 15 years that is more than chance would usually give, but I tried several versions of the test, and that makes me careful with it.
+**The highest fifth leaned clearly towards cheap shares, and in these years that cost it.** Cheap shares as a group trailed expensive ones from 2010 to 2025, so the lean worked against the high yielders. What is left of their lead once the factors are counted is close to 3% a year, a little more than the lead itself. That is more than chance would usually give, but I tried several versions of the test, and that makes me careful with it.
 
-The strongest result is at the bottom of the sort. The fifth that returned the least cash trailed by about 3.5 points a year after the factors, a gap too large to be chance.
+The clearest result is at the bottom. The companies that returned the least cash trailed by about 3.5 points a year after the factors, a gap too large to be chance.
 
 ## Weighting by Size and Counting Debt Took Most of the Lead Away
 
-Three choices decide how much of the lead a real portfolio would keep. The first is how the companies are weighted. With each one weighted by its market value, the largest companies carry the result, and the lead fell below 1 point a year, a gap that could simply be chance. Some of the largest, such as Amazon and Alphabet and later Nvidia and Tesla, paid out little and sat in the lowest fifths while their shares did very well:
+Three choices decide how much of the lead a real portfolio would keep. The first is how the companies are weighted. With each one weighted by its market value, the largest companies carry the result, and some of them, such as Amazon and Alphabet and later Nvidia and Tesla, paid out little and sat in the lowest groups while their shares did very well:
 
 {% capture code_checks %}
 ```python
@@ -343,19 +343,19 @@ value_of_one_dollar = (1 + fund_returns).cumprod()
 {% endcapture %}
 {% include ft-chart.html id="shy-checks" src="/assets/data/article-charts.json" label="Return per year of the highest fifth of S&P 500 members on shareholder yield minus the average member in seven versions of the test, and the value of one dollar in the Cambria Shareholder Yield ETF, the equal-weight S&P 500 fund and the S&P 500 from 2013 to 2025" code=code_checks mcp="What was the compound annual growth rate of SYLD, RSP and the S&P 500 total return index (^SP500TR) from 31 May 2013 to 31 December 2025?" %}
 
-**Weighted by market value the lead fell to about 0.8 points a year, and with the debt paid down counted too it fell to about 0.7.** The second choice is the debt. Mebane Faber, who wrote a book on shareholder yield in 2013, counts the debt a company repaid next to its dividends and buybacks, so a company that borrows to buy back its shares scores lower. In these years that made the sort weaker.
+**Weighted by market value, the lead fell below 1 point a year, a gap that could simply be chance.** The second choice is the debt. Mebane Faber, who wrote a book on shareholder yield in 2013, also counts the debt a company repaid, so a company that borrows to buy back its shares scores lower. Counted that way, with equal weights again, the lead also fell below 1 point a year.
 
-The third is the cost of trading. About half of the highest fifth changed every year, and at 0.5% for every sale and purchase that takes about half a point off the lead. Sorting in June instead of September also gave a smaller lead, under 2 points, which says the exact result depends on the calendar of the test.
+The third is the cost of trading. About half of the highest fifth changed every year, and at 0.5% for every sale and purchase that took about half a point off the lead. Sorting in June instead of September also gave a smaller lead, so the exact result depends on the calendar of the test.
 
-The fund that runs the idea counts the debt and pays real costs. The Cambria Shareholder Yield ETF, which Faber's firm started in May 2013, holds about 100 companies with equal weights, picked on dividends, buybacks and debt paid down, and charges 0.59% a year.[^syld] From the end of May 2013 to the end of 2025 it earned about 11.4% a year, the same as the equal-weight S&P 500 fund and about 3 points less than the S&P 500. Over the same months my highest fifth on shareholder yield earned about 13.7% a year on paper, and with the debt counted too it earned about 11.8%, less than half a point more than the fund, which is about the size of its fee.
+The fund that runs the idea counts the debt and pays real costs. The Cambria Shareholder Yield ETF, which Faber's firm started in May 2013, holds about 100 companies with equal weights and charges 0.59% a year.[^syld] From then to the end of 2025 it earned about 11.4% a year, the same as an equal-weight S&P 500 fund and less than the S&P 500 itself. Over those years my own highest fifth, with the debt counted, earned only a little more on paper, about the size of the fund's fee.
 
-The high yielders also did not hold up better in every fall. In the pandemic crash of early 2020 they lost about 35%, against about 27% for the average member. Almost three in ten of them were financial companies that year, about twice their share of the index, and banks were among the shares the crash hit hardest. That is my reading, as the data shows how far the group fell and not why. In 2022, when rising rates hit expensive growth shares, they lost far less than the average.
+The high yielders also didn't hold up better in every fall. In the pandemic crash of early 2020 they lost about 35%, against about 27% for the average member. Almost three in ten of them were banks and other financial companies, about twice their share of the index, and banks were hit hardest. That is my reading, as the data shows how far the group fell and not why. In 2022, when rising rates hit expensive growth shares, they lost far less than the average.
 
 ## What This Means for a Value Screen
 
-From 2010 to 2025, ranking large US companies on all the cash they returned found better shares than ranking them on dividends alone, and the buybacks did the work. Standard theory doesn't explain that lead. A payout doesn't make a company worth more, and a high payout for the price marks a cheap company, but cheap shares lagged in these years, so the lead is left unexplained and could partly be chance. The fifth that returned the least cash, many of them companies that issued shares, trailed by the most, and that was the strongest result in the test.
+From 2010 to 2025, ranking large US companies on all the cash they handed back found better shares than ranking them on dividends alone, and the buybacks did the work. Cheap shares don't explain that lead, so it could partly be chance. The clearest result was at the bottom, where the companies that returned the least cash, many of them issuing new shares, trailed the most.
 
-For a professional, the shareholder yield is a better value measure than the dividend yield for US companies and a sensible first screen, but the edge it showed was small and easy to lose. It depended on equal weights and on leaving debt out, it was smaller after costs, and the fund that runs the idea in real money earned what an equal-weight index earned. Judge a shareholder yield strategy against an equal-weight index and a value benchmark, not against the S&P 500 alone, and look at how the buybacks are funded before reading a high yield as a strength.
+For a professional, the shareholder yield is a better value measure than the dividend yield for US companies and a sensible first screen, but its edge was small and easy to lose. It needed equal weights and leaving the debt out, it shrank after costs, and the fund that runs the idea earned what an equal-weight index earned. Judge a shareholder yield strategy against an equal-weight index and a value benchmark, not against the S&P 500 alone, and look at how the buybacks are funded before reading a high yield as a strength.
 
 [^bmrr]: [Jacob Boudoukh, Roni Michaely, Matthew Richardson and Michael R. Roberts, On the Importance of Measuring Payout Yield: Implications for Empirical Asset Pricing, Journal of Finance 62(2), 2007](https://doi.org/10.1111/j.1540-6261.2007.01226.x){:target="_blank"}
 [^mm]: [Merton H. Miller and Franco Modigliani, Dividend Policy, Growth, and the Valuation of Shares, Journal of Business 34(4), 1961](https://doi.org/10.1086/294442){:target="_blank"}
@@ -370,7 +370,7 @@ For a professional, the shareholder yield is a better value measure than the div
 
 **What I did to it:** at the end of every September from 2010, the members of that month with a yield and a price are sorted into fifths on the yield of their fiscal year before and held with equal weights from October to September, the last one to December 2025. Returns are compounded into returns per year. I left out a company's year when the dividends in its cash flow statement were less than half or more than twice its dividend yield times its market value, a sign of a wrong share count, or when both buyback lines were missing: about 3.5% of the years from 2009 to 2024. Monthly returns above 300% or below -95% are left out as price errors, and so are prices that stay exactly the same at two or more month-ends in a row, with the month after. The factor regression sets the monthly difference between the highest fifth and the average member against the six factors.
 
-**Limits:** all returns of the sorted groups are before costs and taxes, and the fund's after its fee. The test covers 15 years, because before 2010 the data reaches back mostly for the members that survived: from 1991 to 2003 the average of the members with data earned about 15% a year, against about 8% for the S&P 500, and that bias would flatter any sort. The test holds 369 of the 500 members in 2010 and 496 of 504 in 2025. The plain t-values the text describes in words are 2.0 for the highest fifth minus the average member, 1.9 for the highest fifth minus the highest dividend yields, -1.9 for the lowest fifth minus the average member, and 2.5 and -3.3 for what is left of the highest and the lowest fifth after the factors.
+**Limits:** all returns of the sorted groups are before costs and taxes, and the fund's after its fee. The test covers 15 years, because before 2010 the data reaches back mostly for the members that survived: from 1991 to 2003 the average of the members with data earned about 15% a year, against about 8% for the S&P 500, and that bias would flatter any sort. The test holds 369 of the 500 members in 2010 and 496 of 504 in 2025. The t-values behind the verdicts on chance are 2.0 for the highest fifth minus the average member, 1.9 for the highest fifth minus the highest dividend yields, -1.9 for the lowest fifth minus the average member, and 2.5 and -3.3 for what is left of the highest and the lowest fifth after the factors.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which calculates the shareholder yield and its parts ([ratios docs](/projects/financetoolkit/docs/ratios)) and reads the index members, the prices and Kenneth French's factors. The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
