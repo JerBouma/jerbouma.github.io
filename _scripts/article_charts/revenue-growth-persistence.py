@@ -14,10 +14,10 @@ Banks, insurers and real estate companies are left out. Tickers whose statements
 to another company with the same ticker are left out (BORROWED, or BORROWED_UNTIL for the years before the later
 company joined the index), and so is the second share class of companies listed twice.
 
-Growth is the change in a fiscal year's revenue (or operating or net income) against the year before; it counts only
-when the year before is above zero. A run of k years means growth above the median of that year's group in each of
+Growth is the change in a fiscal year's revenue (or operating or net income) against the year before; a year after a
+loss (or zero) ranks lowest, so it counts in the median and as a year below it. A run of k years means growth above the median of that year's group in each of
 the k years after the ranking year. Every year from 2000 to 2014 is a start, followed for ten fiscal years to 2024:
-the data held fiscal 2025 accounts for only about 80% of the companies, mostly those whose fiscal year ends in the
+the data held fiscal 2025 accounts for only about 87% of the companies, mostly those whose fiscal year ends in the
 first months of 2026.
 """
 
@@ -66,8 +66,9 @@ def years(table: pd.DataFrame) -> pd.DataFrame:
 
 
 def growth(level: pd.DataFrame) -> pd.DataFrame:
+    """Growth against the year before; a year after a loss (or zero) ranks lowest, so it stays in the median as a year below it."""
     before = level.shift(1, axis=1)
-    return (level / before - 1).where(before > 0)
+    return (level / before - 1).where(before > 0, -np.inf).where(level.notna() & before.notna())
 
 
 def load() -> dict:
@@ -127,8 +128,8 @@ class Study:
     def runs(self, measure: str = "Revenue", starts=STARTS, without: set | None = None, by_sector: bool = False) -> list:
         """Share of companies with growth above the median in each of the next k years, averaged over the starts.
 
-        The companies counted for k years are those with revenue growth in all k years, the same for every measure; a
-        year of operating or net income growth that can't be measured (a loss the year before) breaks the run."""
+        The companies counted for k years are those with revenue growth and growth of the measure in all k years; a year
+        after a loss ranks lowest, so it counts in the median and as a year below it."""
         table, revenue_growth = self.growth[measure], self.growth["Revenue"]
         shares = {}
         for start in starts:
@@ -140,7 +141,8 @@ class Study:
                 above[k] = column > median
             above = pd.DataFrame(above)
             for k in range(1, HORIZON + 1):
-                present = revenue_growth.loc[group, [start + j for j in range(1, k + 1)]].notna().all(axis=1)
+                years_k = [start + j for j in range(1, k + 1)]
+                present = revenue_growth.loc[group, years_k].notna().all(axis=1) & table.loc[group, years_k].notna().all(axis=1)
                 shares[(start, k)] = above.loc[present].iloc[:, :k].all(axis=1).mean()
         return list(pd.Series(shares).unstack().mean())
 
@@ -224,7 +226,7 @@ def main() -> None:
                    {"name": "Chance", "data": values(chance)}],
         "source": SOURCE,
         "note": [
-            "The same companies and years as for revenue. Growth in operating or net income can't be measured after a year with a loss, so such a year counts as a year below the median.",
+            "The same companies and years as for revenue. Growth in operating or net income can't be measured after a year with a loss, so such a year ranks lowest: it counts in the median and as a year below it.",
             f"Chan, Karceski and Lakonishok found for all listed US companies from 1951 to 1998 that 6.3% had sales growth above the median five years in a row, 3.6% operating income before depreciation and 3.0% income before extraordinary items, against 3.1% by chance. They measured growth per share, with dividends reinvested.",
         ],
     }
@@ -240,7 +242,7 @@ def main() -> None:
             {"label": "Ten years", "type": "bar", "x": tens, "format": "percent",
              "series": [{"name": "Share of companies", "data": values([ten[t] for t in (0.05, 0.10, 0.15, 0.20)])}]},
         ],
-        "subtitle": "Median revenue growth a year, S&P 500 members outside finance by fifth of growth over the five years before, starts 2005 to 2019; and the share whose revenue grew faster than each rate a year over ten years, starts 2000 to 2014",
+        "subtitle": "Revenue growth a year, S&P 500 members outside finance, starts 2005 to 2019 and 2000 to 2014",
         "source": SOURCE,
         "note": [
             "First tab: at every start from 2005 to 2019 the members are ranked into fifths on their growth a year over the five fiscal years before, and the bars are the median growth of each fifth over those five years and the five after, averaged over the 15 starts.",

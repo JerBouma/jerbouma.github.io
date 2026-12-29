@@ -4,8 +4,8 @@ seo_title: "Does Revenue Growth Persist? S&P 500 Companies, 2000-2024"
 date: 2036-09-30 15:00:00 +0200
 last_modified_at: 2036-09-30
 permalink: /articles/revenue-growth-persistence
-excerpt: "The fifth of S&P 500 companies with the fastest revenue growth grew about 20% a year over five years and about 7.5% a year over the next five, against about 4% for the middle of the ranking. Sales growth lasted more often than chance, profit growth hardly did."
-description: "Does revenue growth persist? S&P 500 companies from 2000 to 2024 tested against chance: sales growth lasted a little longer than luck allows, profit growth did not."
+excerpt: "The fifth of S&P 500 companies with the fastest revenue growth grew about 20% a year over five years and about 7.5% a year over the next five, against about 4% for the middle of the ranking. Sales growth lasted more often than chance, profit growth less so."
+description: "Does revenue growth persist? S&P 500 companies from 2000 to 2024 tested against chance: sales growth lasted longer than luck allows, profit growth less."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "A forecast of fast growth for many years is the most expensive assumption in a valuation. In 2003 three economists checked how often companies delivered it. The accounts of S&P 500 companies put the same test to a later period."
 key_points:
   - "The fifth of S&P 500 companies outside finance with the fastest revenue growth over five years grew about 20% a year, and about 7.5% a year over the next five, against about 4% for the middle fifth."
-  - "About one in ten companies grew revenue faster than the median company five years in a row, about three times what chance gives. For net income the share was about what chance gives."
-  - "Acquisitions carry part of it: companies that made a large one grew faster than the median five years running about twice as often as those that didn't."
+  - "About one in ten companies grew revenue faster than the median company five years in a row, about three times what chance gives. For net income it was about 6%, about twice what chance gives."
+  - "Runs of fast revenue growth were about twice as common among companies that made a large acquisition, and without one the share was still about twice what chance gives."
 cover:
   image: /assets/images/articles/revenue-growth-persistence/cover.jpg
   alt: "Oil painting of a brown hare leaping across a sandy path in a wooded landscape at sunset, while a small tortoise is already further along the path on the slope ahead."
@@ -30,7 +30,7 @@ cover:
 
 The fifth of S&P 500 companies outside finance whose revenue had grown fastest over five years grew it by about 20% a year. Over the next five years the same companies grew their revenue by about 7.5% a year, while the companies in the middle of the ranking went from about 6% to about 4%.
 
-Does fast revenue growth last? A little, but far less than a forecast of high growth for many years assumes. The fast growers stayed ahead of the rest, but lost most of their lead within five years. About one in ten companies grew revenue faster than the median company five years in a row, which is about three times what luck alone would give, while profit growth was about as persistent as a coin toss. That matters for every valuation built on a growth rate, because the value of a fast grower rests on how long its growth holds up. I follow the members of the S&P 500 outside finance from every year between 2000 and 2014 through their accounts to 2024. The test looks at the growth of the companies only and says nothing about the returns on their shares.
+Does fast revenue growth last? A little, but far less than a forecast of high growth for many years assumes. The fast growers stayed ahead of the rest, but lost most of their lead within five years. About one in ten companies grew revenue faster than the median company five years in a row, which is about three times what luck alone would give. Profit growth lasted less often, at about twice what luck gives. That matters for every valuation built on a growth rate, because the value of a fast grower rests on how long its growth holds up. I follow the members of the S&P 500 outside finance from every year between 2000 and 2014 through their accounts to 2024. The test looks at the growth of the companies only and says nothing about the returns on their shares.
 
 ## Sales Growth Lasted More Often Than Luck
 
@@ -70,8 +70,8 @@ income = pd.concat(statements)
 revenue, operating_income, net_income = (fiscal_years(income.xs(item, level=1)) for item in ["Revenue", "Operating Income", "Net Income"])
 profile = pd.concat(profiles, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
 
-# growth against the fiscal year before, only when the year before is above zero
-growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0)
+# growth against the fiscal year before; a year after a loss ranks lowest, so it counts in the median and as a year below it
+growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0, -float("inf")).where(level.notna() & level.shift(1, axis=1).notna())
 revenue_growth = growth(revenue)
 
 # banks, insurers and real estate companies are left out
@@ -79,7 +79,7 @@ sector = profile.loc["Sector"]
 left_out = set(sector[sector.isin(["Financial Services", "Real Estate"])].index) | set(LEFT_OUT)
 counted = lambda year: [t for t in members[year] if t not in left_out and not (t in LEFT_OUT_UNTIL and year <= LEFT_OUT_UNTIL[t]) and t in revenue.index]
 # for every start from 2000 to 2014: the share of members with growth above the median of the group in each of the next k years,
-# counted over the members with revenue growth in all k years, averaged over the 15 starts
+# counted over the members with growth in all k years, averaged over the 15 starts
 def runs(table, starts=range(2000, 2015), by_sector=False):
     shares = {}
     for start in starts:
@@ -91,7 +91,8 @@ def runs(table, starts=range(2000, 2015), by_sector=False):
             above[k] = column > median
         above = pd.DataFrame(above)
         for k in range(1, 11):
-            present = revenue_growth.loc[group, [start + j for j in range(1, k + 1)]].notna().all(axis=1)
+            years_k = [start + j for j in range(1, k + 1)]
+            present = revenue_growth.loc[group, years_k].notna().all(axis=1) & table.loc[group, years_k].notna().all(axis=1)
             shares[(start, k)] = above.loc[present].iloc[:, :k].all(axis=1).mean()
     return pd.Series(shares).unstack().mean()
 in_a_row = pd.DataFrame({"Revenue": runs(revenue_growth), "Chance": [0.5**k for k in range(1, 11)]}, index=range(1, 11))
@@ -104,13 +105,13 @@ checks = {"Against the sector median": runs(revenue_growth, by_sector=True)[5],
 {% endcapture %}
 {% include ft-chart.html id="rgp-runs" src="/assets/data/article-charts.json" label="Share of S&P 500 members outside finance with revenue growth above the median in each of one to ten years in a row, against chance, starts 2000 to 2014" code=code_runs mcp="What was the revenue growth of Amazon, Microsoft, Coca-Cola, Exxon Mobil and Intel in every fiscal year from 2000 to 2024?" %}
 
-**About one in ten companies grew revenue faster than the median five years in a row, about three times what chance gives.** That leaves nine in ten that didn't, so a run of fast growth was the exception, even if it was more common than luck. Chan, Karceski and Lakonishok found about twice what chance gives for sales over the same five years.
+**About one in ten companies grew revenue faster than the median five years in a row, about three times what chance gives.** That leaves nine in ten that didn't, so a run of fast growth was the exception, even if it was more common than luck.
 
 Being in a fast-growing industry explains little of it. Measured against the median of the company's own sector instead of all members, the share of five-year runs is about the same, so the persistence sits with the companies themselves.
 
-## Profit Growth Looked Like a Coin Toss
+## Profit Growth Lasted Less Often Than Sales
 
-Revenue is the top of the income statement, and a valuation depends on what is left further down, after costs, interest and taxes. For the same companies and years, runs of fast growth were much rarer there:
+Revenue is the top of the income statement, and a valuation depends on what is left further down, after costs, interest and taxes. For the same companies and years, runs of fast growth were rarer there:
 
 {% capture code_profits %}
 ```python
@@ -144,8 +145,8 @@ income = pd.concat(statements)
 revenue, operating_income, net_income = (fiscal_years(income.xs(item, level=1)) for item in ["Revenue", "Operating Income", "Net Income"])
 profile = pd.concat(profiles, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
 
-# growth against the fiscal year before, only when the year before is above zero
-growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0)
+# growth against the fiscal year before; a year after a loss ranks lowest, so it counts in the median and as a year below it
+growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0, -float("inf")).where(level.notna() & level.shift(1, axis=1).notna())
 revenue_growth = growth(revenue)
 
 # banks, insurers and real estate companies are left out
@@ -153,7 +154,7 @@ sector = profile.loc["Sector"]
 left_out = set(sector[sector.isin(["Financial Services", "Real Estate"])].index) | set(LEFT_OUT)
 counted = lambda year: [t for t in members[year] if t not in left_out and not (t in LEFT_OUT_UNTIL and year <= LEFT_OUT_UNTIL[t]) and t in revenue.index]
 # for every start from 2000 to 2014: the share of members with growth above the median of the group in each of the next k years,
-# counted over the members with revenue growth in all k years, averaged over the 15 starts
+# counted over the members with growth in all k years, averaged over the 15 starts
 def runs(table, starts=range(2000, 2015), by_sector=False):
     shares = {}
     for start in starts:
@@ -165,10 +166,11 @@ def runs(table, starts=range(2000, 2015), by_sector=False):
             above[k] = column > median
         above = pd.DataFrame(above)
         for k in range(1, 11):
-            present = revenue_growth.loc[group, [start + j for j in range(1, k + 1)]].notna().all(axis=1)
+            years_k = [start + j for j in range(1, k + 1)]
+            present = revenue_growth.loc[group, years_k].notna().all(axis=1) & table.loc[group, years_k].notna().all(axis=1)
             shares[(start, k)] = above.loc[present].iloc[:, :k].all(axis=1).mean()
     return pd.Series(shares).unstack().mean()
-# a year of operating or net income growth that can't be measured (a loss the year before) counts as a year below the median
+# a year after a loss ranks lowest, so it counts in the median of that year and as a year below it
 profit_runs = pd.DataFrame({"Operating income": runs(growth(operating_income.reindex_like(revenue))),
                             "Net income": runs(growth(net_income.reindex_like(revenue))),
                             "Chance": [0.5**k for k in range(1, 11)]}, index=range(1, 11))
@@ -176,9 +178,11 @@ profit_runs = pd.DataFrame({"Operating income": runs(growth(operating_income.rei
 {% endcapture %}
 {% include ft-chart.html id="rgp-profits" src="/assets/data/article-charts.json" label="Share of S&P 500 members outside finance with operating income and net income growth above the median in each of one to ten years in a row, against chance, starts 2000 to 2014" code=code_profits mcp="What was the growth of revenue, operating income and net income of Apple, Johnson & Johnson, Caterpillar, Home Depot and Pfizer in every fiscal year from 2000 to 2024?" %}
 
-**About 3% of companies grew net income faster than the median five years in a row, which is what chance gives.** Operating income did a little better at about 4%, and that is close to what Chan, Karceski and Lakonishok found as well. A company can keep its sales growing by cutting prices or buying other companies. Its profits also depend on margins, which rise and fall, and on one-off costs. Some of the runs break on a single bad year: a loss counts as a year below the median here, since growth after a loss can't be measured.
+**About 6% of companies grew net income faster than the median five years in a row, about twice what chance gives.** Operating income gave about the same, and both were above chance in every one of the 15 start years, so this is unlikely to be luck. A company can keep its sales growing by cutting prices or buying other companies. Its profits also depend on margins, which rise and fall, and on one-off costs, and a single year after a loss ends a run.
 
-## The Fastest Growers Slowed to Near the Middle
+That is more than Chan, Karceski and Lakonishok found, since in their data net income beat the median five years in a row about as often as a coin would allow. My reading is that the sample explains part of the difference. These are large companies whose accounts lasted, and growth here is measured in total profit, which also rises when a company buys another with new shares. They measured growth per share. The data can't settle which of the two matters more.
+
+## The Fastest Growers Lost Most of Their Lead
 
 Runs above the median are a strict test, since one slower year breaks them. A gentler one is to rank the companies on their growth over five years and see what they grew over the next five. Every year from 2005 to 2019 I put the members into five groups, from the slowest growers to the fastest. The fastest kept their place at the top, at a far lower pace:
 
@@ -214,8 +218,8 @@ income = pd.concat(statements)
 revenue, operating_income, net_income = (fiscal_years(income.xs(item, level=1)) for item in ["Revenue", "Operating Income", "Net Income"])
 profile = pd.concat(profiles, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
 
-# growth against the fiscal year before, only when the year before is above zero
-growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0)
+# growth against the fiscal year before; a year after a loss ranks lowest, so it counts in the median and as a year below it
+growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0, -float("inf")).where(level.notna() & level.shift(1, axis=1).notna())
 revenue_growth = growth(revenue)
 
 # banks, insurers and real estate companies are left out
@@ -248,7 +252,7 @@ ten_years = pd.DataFrame(ten_years).T.mean()
 
 Over ten years, fast growth was rarer still. The median member grew its revenue by about 4% a year, before inflation. About one in seven grew it faster than 10% a year, and only about one in 30 faster than 20% a year, which is what a forecast of a company doubling its revenue every four years asks for.
 
-## Where It Misleads: Acquisitions Carry Part of the Runs
+## Where It Misleads: Runs Were Twice as Common Among Buyers
 
 A company can grow its revenue by buying another company, and a buyer that keeps buying can keep its revenue growing for years. One trace of that is goodwill, what a buyer pays above the book value of what it buys. I count a year as a large acquisition when goodwill rose by more than a twentieth of the company's total assets. For the starts from 2004 on, runs were far more common among the companies that bought others:
 
@@ -284,8 +288,8 @@ income = pd.concat(statements)
 revenue, operating_income, net_income = (fiscal_years(income.xs(item, level=1)) for item in ["Revenue", "Operating Income", "Net Income"])
 profile = pd.concat(profiles, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
 
-# growth against the fiscal year before, only when the year before is above zero
-growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0)
+# growth against the fiscal year before; a year after a loss ranks lowest, so it counts in the median and as a year below it
+growth = lambda level: (level / level.shift(1, axis=1) - 1).where(level.shift(1, axis=1) > 0, -float("inf")).where(level.notna() & level.shift(1, axis=1).notna())
 revenue_growth = growth(revenue)
 
 # banks, insurers and real estate companies are left out
@@ -324,15 +328,15 @@ by_acquisition = pd.DataFrame(shares).mean()
 
 **Companies with a large acquisition grew revenue faster than the median five years in a row about twice as often as those without one.** About half of all the runs of five years had a large acquisition in them. Without one, about 7% of companies had a run, which is still about twice what chance gives. Part of the persistence in sales came with the deals, then, and part of it came from the companies' own business. The data shows that runs were more common among buyers. It can't show that the deals caused them.
 
-The second trap is in who is counted. A company whose accounts stop, because it was taken over or went bankrupt, drops out of the count, and in 2000 the data held usable revenue for only about six in ten of the members. The companies left are the ones that lasted, which are likely the better growers, so the true share of runs is probably lower than shown.
+The second trap is in who is counted. A company whose accounts stop, because it was taken over or went bankrupt, drops out of the count, and in 2000 the data held usable revenue for only about six in ten of the members. The median is taken over the same companies that lasted, so it isn't clear in which direction this moves the count, but the test says little about the companies that fell away.
 
-The period matters as well. For starts from 2008, after the financial crisis, about 11% of companies had a run of five years, against about 8% for starts before it. Taking out energy companies, whose revenue followed the price of oil, changes little.
+The period matters as well. For starts from 2008 on, the year of the financial crisis, about 11% of companies had a run of five years, against about 8% for starts before it. Taking out energy companies, whose revenue followed the price of oil, changes little.
 
 ## What This Means for a Growth Assumption
 
-Sales growth lasted a little longer than luck would allow, and it still faded fast. In the accounts of S&P 500 companies from 2000 to 2024, the fastest growers over five years lost about three quarters of their lead over the next five, and only about one in seven companies grew revenue faster than 10% a year over ten years. Profit growth lasted no more often than chance. A valuation that holds a high growth rate for ten years therefore assumes what only a few companies did. What these companies showed is a lead that shrinks to a small one within about five years, with the rest of the field near the median.
+Sales growth lasted more often than luck would allow, and it still faded fast. In the accounts of S&P 500 companies from 2000 to 2024, the fastest growers over five years lost about three quarters of their lead over the next five, and only about one in seven companies grew revenue faster than 10% a year over ten years. Profit growth lasted less often, though more often than chance. A valuation that holds a high growth rate for ten years therefore assumes what only a few companies did. What these companies showed is a lead that shrinks to a small one within about five years.
 
-A few checks make that assumption sharper. Ask how much of past growth came from acquisitions, since bought growth needs more money and more deals to continue. Forecast revenue and margins apart, because sales growth lasted where profit growth didn't. And compare a forecast with the base rates: a company priced for 20% a year over ten years has to do what about one in 30 large companies did. For analysts' own growth forecasts, see [how optimistic analyst forecasts were](/articles/analyst-forecast-optimism), and for how long high returns on capital lasted, [ROIC persistence](/articles/roic-persistence).
+A few checks make that assumption sharper. Ask how much of past growth came from acquisitions, since bought growth needs more money and more deals to continue. Forecast revenue and margins apart, because sales growth lasted more often than profit growth. And compare a forecast with the base rates: a company priced for 20% a year over ten years has to do what about one in 30 large companies did. For analysts' own growth forecasts, see [how optimistic analyst forecasts were](/articles/analyst-forecast-optimism), and for how long high returns on capital lasted, [ROIC persistence](/articles/roic-persistence).
 
 [^ckl]: [Chan, L. K. C., Karceski, J., and Lakonishok, J. (2003). The Level and Persistence of Growth Rates. Journal of Finance, 58(2), 643-684](https://doi.org/10.1111/1540-6261.00540){:target="_blank"}
 
@@ -340,9 +344,9 @@ A few checks make that assumption sharper. Ask how much of past growth came from
 
 **Source:** the members of the S&P 500 at the end of every year from 2000 to 2024, with the companies that left the index later, and their annual income statements, balance sheets and company profiles from FinancialModelingPrep. Starts from 2000 to 2014 followed for ten fiscal years, five-year rankings from 2005 to 2019, fiscal years to 2024, data to 31 December 2025.
 
-**How the series is built:** revenue growth is the change in a fiscal year's revenue against the year before, and counts only when the year before is above zero. A fiscal year is labelled with the calendar year that holds most of it. A run of k years means growth above the median of that year's members in each of the k years after the start, counted over the members with revenue growth in all k years and averaged over the starts. The same companies are used for operating and net income, where a year after a loss counts as a year below the median. A large acquisition is a year in which goodwill rose by more than 5% of the total assets of the year before.
+**How the series is built:** revenue growth is the change in a fiscal year's revenue against the year before, and counts only when the year before is above zero. A fiscal year is labelled with the calendar year that holds most of it. A run of k years means growth above the median of that year's members in each of the k years after the start, counted over the members with revenue growth in all k years and averaged over the starts. The same companies are used for operating and net income, where a year after a loss ranks lowest, so it counts in the median and as a year below it. A large acquisition is a year in which goodwill rose by more than 5% of the total assets of the year before.
 
-**What I did to it:** banks, insurers and real estate companies are left out, because their revenue means something else. Tickers that FinancialModelingPrep gives to a later company with the same ticker are left out, and so is the second share class of companies listed twice. Goodwill that goes from zero to a positive value is treated as unknown, since the data often shows a zero in years in which a company had goodwill. The data stops at fiscal 2024 because it held fiscal 2025 accounts for only about 80% of the companies, mostly those whose fiscal year ends in the first months of 2026. The checks: against the median of the company's own sector 9.0% had a run of five years, starts from 2000 to 2007 8.1%, from 2008 to 2014 11.0%, without energy companies 10.3%, against 9.5% in the main result; with a line at 10% of total assets for a large acquisition, 7.7% without and 15.4% with one.
+**What I did to it:** banks, insurers and real estate companies are left out, because their revenue means something else. Tickers that FinancialModelingPrep gives to a later company with the same ticker are left out, and so is the second share class of companies listed twice. Goodwill that goes from zero to a positive value is treated as unknown, since the data often shows a zero in years in which a company had goodwill. The data stops at fiscal 2024 because it held fiscal 2025 accounts for only about 87% of the companies, against all of them for 2024, the gap mostly those whose fiscal year ends in the first months of 2026. The checks: against the median of the company's own sector 9.0% had a run of five years, starts from 2000 to 2007 8.1%, from 2008 to 2014 11.0%, without energy companies 10.3%, against 9.5% in the main result; with a line at 10% of total assets for a large acquisition, 7.7% without and 15.4% with one.
 
 **Limits:** in 2000 only about 60% of the members outside finance have revenue growth in the data, in 2005 about 71% and in 2010 about 86%, and companies whose accounts end drop out, so the counts lean towards the companies that survived. Growth is in total revenue, so companies that issue shares to buy others grow faster here than per share, which is how Chan, Karceski and Lakonishok measured it. Growth is nominal. The S&P 500 holds large companies only, and the sectors come from the company profiles at the end of the data.
 
