@@ -8,7 +8,7 @@
      "label": "By fifth",
      "type": "bar",
      "title": "How Much Earnings and Cash Flow Moved, by Fifth of Smoothness",
-     "subtitle": "Standard deviation over five fiscal years, % of total assets at the start of each year, median per fifth, averaged over the sorts of 1994 to 2024",
+     "subtitle": "Standard deviation over five fiscal years, % of total assets at the start of each year, median per fifth, averaged over the sorts of 1994 to 2025",
      "x": [
       "Smoothest",
       "Second",
@@ -23,19 +23,19 @@
        "data": [
         0.0101,
         0.0184,
-        0.0268,
-        0.0324,
+        0.0269,
+        0.0328,
         0.0466
        ]
       },
       {
        "name": "Cash flow from operations",
        "data": [
-        0.0336,
+        0.0333,
         0.0305,
         0.0311,
-        0.0268,
-        0.0202
+        0.0271,
+        0.0201
        ]
       }
      ]
@@ -44,7 +44,7 @@
      "label": "By year",
      "type": "line",
      "title": "Companies Whose Earnings Moved Less Than Their Cash Flow",
-     "subtitle": "Share of S&P 500 members outside finance with a smoothness below 1, five fiscal years to each year, 1994 to 2024",
+     "subtitle": "Share of S&P 500 members outside finance with a smoothness below 1, five fiscal years to each year, 1994 to 2025",
      "x": [
       "1994",
       "1995",
@@ -76,7 +76,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
      ],
      "format": "percent",
      "area": true,
@@ -114,17 +115,18 @@
         0.4241,
         0.4987,
         0.5115,
-        0.5026
+        0.5026,
+        0.5383
        ]
       }
      ]
     }
    ],
-   "source": "S&P 500 members, company financial statements and monthly prices via FinancialModelingPrep; fiscal years 1994 to 2024, data to 31 December 2025",
+   "source": "S&P 500 members, company financial statements and prices via FinancialModelingPrep; fiscal years 1994 to 2025, the last ending in May 2026",
    "note": [
     "Smoothness is the standard deviation of net income over the standard deviation of cash flow from operations, both as a share of the total assets at the start of each year, over five fiscal years (Francis, LaFond, Olsson and Schipper, 2004). Below 1 means the reported earnings moved less than the cash the business brought in.",
     "Every year the members of the S&P 500 outside banks, insurers and real estate are put into five equal groups on this ratio. The smoothest fifth holds the lowest ratios.",
-    "The median ratio went from 0.73 in 1994 to 0.99 in 2024."
+    "The median ratio went from 0.73 in 1994 to 0.93 in 2025. Fiscal 2025 includes the years that end in January to May 2026."
    ]
   },
   "esm-returns": {
@@ -1729,7 +1731,7 @@
      "label": "All members",
      "type": "bar",
      "title": "Earnings Yield by Fifth of Earnings Smoothness",
-     "subtitle": "Net income over market value (1 / P/E) at the end of the fiscal year of the sort, median per fifth, average of the sorts of 1994 to 2024",
+     "subtitle": "Net income over market value (1 / P/E) at the end of the fiscal year of the sort, median per fifth, average of the sorts of 1994 to 2025",
      "x": [
       "Smoothest",
       "Second",
@@ -1742,11 +1744,11 @@
       {
        "name": "Earnings yield",
        "data": [
-        0.0526,
-        0.05,
-        0.0481,
-        0.048,
-        0.0461
+        0.0523,
+        0.0495,
+        0.0477,
+        0.0477,
+        0.0458
        ]
       }
      ]
@@ -1755,7 +1757,7 @@
      "label": "Within sectors",
      "type": "bar",
      "title": "Earnings Yield Against the Company's Own Sector",
-     "subtitle": "Earnings yield minus the median of the same sector in the same sort, median per fifth, average of the sorts of 1994 to 2024, percentage points",
+     "subtitle": "Earnings yield minus the median of the same sector in the same sort, median per fifth, average of the sorts of 1994 to 2025, percentage points",
      "x": [
       "Smoothest",
       "Second",
@@ -1769,16 +1771,16 @@
        "name": "Gap to sector median",
        "data": [
         0.0011,
-        0.0005,
-        -0.0007,
-        -0.0001,
+        0.0004,
+        -0.0008,
+        -0.0,
         -0.0022
        ]
       }
      ]
     }
    ],
-   "source": "S&P 500 members, company financial statements and monthly prices via FinancialModelingPrep; fiscal years 1994 to 2024, data to 31 December 2025",
+   "source": "S&P 500 members, company financial statements and prices via FinancialModelingPrep; fiscal years 1994 to 2025, the last ending in May 2026",
    "note": [
     "The earnings yield is 1 over the P/E ratio of the fiscal year, so a higher yield means a lower price for each dollar of earnings. It keeps the companies with a loss, whose P/E has no meaning.",
     "Within sectors each company's yield is compared with the median yield of its own sector among the members sorted that year."
@@ -1814,7 +1816,7 @@
    "note": [
     "Within sectors: the fifths are formed inside each sector, so every fifth holds the same mix of sectors. Ten-year window: smoothness over ten fiscal years, as in Francis, LaFond, Olsson and Schipper (2004), from the sort of 1998 on. Earnings volatility alone: sorted on the standard deviation of net income over total assets, without the cash flow.",
     "None of the gaps is large enough to rule out chance: Main result: t = -0.66; Within sectors: t = -0.27; Ten-year window: t = -0.77; Earnings volatility alone: t = -0.78; July 1995 to 2007: t = -0.74; 2008 to 2025: t = -0.19.",
-    "In the main sort, utilities were about one in 7 of the smoothest fifth and one in 20 of the least smooth. Technology companies were about one in 13 of the smoothest fifth and one in 5 of the least smooth."
+    "In the main sort, utilities were about one in 7 of the smoothest fifth and one in 21 of the least smooth. Technology companies were about one in 13 of the smoothest fifth and one in 5 of the least smooth."
    ]
   }
  }

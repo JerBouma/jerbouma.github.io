@@ -32,7 +32,7 @@ If steady earnings made shares safer, shareholders would ask a lower return on t
 
 That gap is small enough to be chance, and compared with other companies in the same sector, smooth earners were not more expensive. That matters for anyone who sets a discount rate, because a steady earner looks like a safer company and it is tempting to give it a lower rate.
 
-The textbook says that shares with more market risk should earn more. The companies with volatile earnings did carry a little more market risk, but they earned less extra than that risk calls for, which could also be chance. I sort the members of the S&P 500 outside finance on how smooth their earnings were over five years, with accounts from 1990 to 2024 and returns from July 1995 to December 2025. The test covers what shareholders earned and paid, and does not say whether anyone managed the earnings to make them smooth.
+The textbook says that shares with more market risk should earn more. The companies with volatile earnings did carry a little more market risk, but they earned less extra than that risk calls for, which could also be chance. I sort the members of the S&P 500 outside finance on how smooth their earnings were over five years, with accounts from 1990 to 2025 and returns from July 1995 to December 2025. The test covers what shareholders earned and paid, and does not say whether anyone managed the earnings to make them smooth.
 
 ## Most Companies Reported Earnings Smoother Than Their Cash
 
@@ -59,13 +59,14 @@ LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK"
 LEFT_OUT_UNTIL = {"AAL": 1996, "ATI": 1999, "CE": 2003}
 
 # the S&P 500 members at the end of every year, including the companies that left the index later
-members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(1994, 2025)}
+members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(1994, 2026)}
 tickers = sorted(set().union(*members.values()))
 
+# fiscal 2025 of the companies whose year ends in January to May 2026 has a date in 2026, so the statements are read to June 2026
 # smoothness over five fiscal years, the statement lines behind it and the sector of every company
 attributes, incomes, cash_flows, balances, profiles = [], [], [], [], []
 for i in range(0, len(tickers), 40):
-    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2026-06-30", benchmark_ticker=None)
     attributes.append(toolkit.models.get_earnings_attributes(window=5))
     incomes.append(toolkit.get_income_statement())
     cash_flows.append(toolkit.get_cash_flow_statement())
@@ -88,10 +89,10 @@ start_assets = assets.shift(1, axis=1).where(lambda a: a > 0)
 earnings_volatility = (net_income.reindex_like(assets) / start_assets).T.rolling(5).std().T
 cash_flow_volatility = (operating_cash_flow.reindex_like(assets) / start_assets).T.rolling(5).std().T
 
-# every fiscal year from 1994 to 2024: five equal groups on smoothness (1 the smoothest), the median volatility of each,
+# every fiscal year from 1994 to 2025: five equal groups on smoothness (1 the smoothest), the median volatility of each,
 # and the share of members whose earnings moved less than their cash flow
 by_fifth, below_one = {}, {}
-for year in range(1994, 2025):
+for year in range(1994, 2026):
     score = smoothness.reindex(counted(year))[year]
     score = score[np.isfinite(score) & (score > 0)]
     below_one[year] = (score < 1).mean()
@@ -104,7 +105,7 @@ by_fifth = pd.DataFrame(by_fifth).T.groupby(level=1).mean()
 below_one = pd.Series(below_one)
 ```
 {% endcapture %}
-{% include ft-chart.html id="esm-measure" src="/assets/data/article-charts.json" label="Standard deviation of net income and of cash flow from operations over total assets by fifth of earnings smoothness, and the share of S&P 500 members outside finance whose earnings moved less than their cash flow, 1994 to 2024" code=code_measure mcp="What was the earnings smoothness of Francis, LaFond, Olsson and Schipper over five years of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford in every fiscal year from 1995 to 2024?" %}
+{% include ft-chart.html id="esm-measure" src="/assets/data/article-charts.json" label="Standard deviation of net income and of cash flow from operations over total assets by fifth of earnings smoothness, and the share of S&P 500 members outside finance whose earnings moved less than their cash flow, 1994 to 2025" code=code_measure mcp="What was the earnings smoothness of Francis, LaFond, Olsson and Schipper over five years of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford in every fiscal year from 1995 to 2025?" %}
 
 **In the smoothest fifth, earnings moved about a third as much as cash flow.** Accruals, the part of earnings that isn't cash yet, such as money owed by customers, inventories and provisions, absorbed most of the swings. The least smooth fifth was the reverse: steady cash flows with earnings that jumped around them, which is what large write-downs and one-off charges do.
 
@@ -304,13 +305,14 @@ LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK"
 LEFT_OUT_UNTIL = {"AAL": 1996, "ATI": 1999, "CE": 2003}
 
 # the S&P 500 members at the end of every year, including the companies that left the index later
-members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(1994, 2025)}
+members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(1994, 2026)}
 tickers = sorted(set().union(*members.values()))
 
+# fiscal 2025 of the companies whose year ends in January to May 2026 has a date in 2026, so the statements are read to June 2026
 # smoothness over five fiscal years, the P/E ratio of every fiscal year and the sector of every company
 attributes, ratios, profiles = [], [], []
 for i in range(0, len(tickers), 40):
-    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2026-06-30", benchmark_ticker=None)
     attributes.append(toolkit.models.get_earnings_attributes(window=5))
     ratios.append(toolkit.ratios.get_price_to_earnings_ratio())
     profiles.append(toolkit.get_profile())
@@ -323,10 +325,10 @@ sector = pd.concat(profiles, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicat
 left_out = set(sector[sector.isin(["Financial Services", "Real Estate"])].index) | set(LEFT_OUT)
 counted = lambda year: [t for t in members[year] if t not in left_out and not (t in LEFT_OUT_UNTIL and year <= LEFT_OUT_UNTIL[t]) and t in sector.index]
 
-# every fiscal year from 1994 to 2024: five equal groups on smoothness (1 the smoothest), the median earnings yield of each,
+# every fiscal year from 1994 to 2025: five equal groups on smoothness (1 the smoothest), the median earnings yield of each,
 # and the median gap to the earnings yield of the company's own sector
 rows = {}
-for year in range(1994, 2025):
+for year in range(1994, 2026):
     score = smoothness.reindex(counted(year))[year]
     score = score[np.isfinite(score) & (score > 0)]
     fifth = pd.qcut(score.rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
@@ -338,13 +340,13 @@ for year in range(1994, 2025):
 by_fifth = pd.DataFrame(rows).T.groupby(level=1).mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="esm-value" src="/assets/data/article-charts.json" label="Earnings yield of S&P 500 members outside finance by fifth of earnings smoothness, across all members and against the median of the company's own sector, fiscal years 1994 to 2024" code=code_value mcp="What was the price-to-earnings ratio of Duke Energy, Home Depot, Microsoft, Nvidia and Exxon Mobil in every fiscal year from 1995 to 2025?" %}
+{% include ft-chart.html id="esm-value" src="/assets/data/article-charts.json" label="Earnings yield of S&P 500 members outside finance by fifth of earnings smoothness, across all members and against the median of the company's own sector, fiscal years 1994 to 2025" code=code_value mcp="What was the price-to-earnings ratio of Duke Energy, Home Depot, Microsoft, Nvidia and Exxon Mobil in every fiscal year from 1995 to 2025?" %}
 
 **Compared with their own sector, investors paid no more for smooth earnings than for volatile ones.** Within each sector about half of the difference was left, and the smooth earners were still slightly cheaper.
 
 ## Where It Misleads: The Smoothest Fifth Held More Utilities
 
-Smooth earnings often say more about the business than about the accounting. Utilities, with regulated prices and steady demand, were about one in seven of the smoothest fifth and one in 20 of the least smooth, and technology companies were the reverse. So I also sorted the companies within each sector, which gives every fifth the same mix of sectors:
+Smooth earnings often say more about the business than about the accounting. Utilities, with regulated prices and steady demand, were about one in seven of the smoothest fifth and one in 21 of the least smooth, and technology companies were the reverse. So I also sorted the companies within each sector, which gives every fifth the same mix of sectors:
 
 {% capture code_checks %}
 ```python
@@ -460,9 +462,9 @@ For a cost of equity, that means the discount rate follows the market risk of th
 
 ### Data and method
 
-**Source:** the members of the S&P 500 at the end of every year from 1994 to 2024, with the companies that left the index later, and their annual income statements, cash flow statements, balance sheets, company profiles and monthly prices from FinancialModelingPrep; one-month Treasury bills from Kenneth French's data library. Fiscal years 1990 to 2024, returns from July 1995 to December 2025, data to 31 December 2025.
+**Source:** the members of the S&P 500 at the end of every year from 1994 to 2025, with the companies that left the index later, and their annual income statements, cash flow statements, balance sheets, company profiles and monthly prices from FinancialModelingPrep; one-month Treasury bills from Kenneth French's data library. Fiscal years 1990 to 2025, the last of them ending in May 2026, returns from July 1995 to December 2025, data to 31 December 2025.
 
-**How the series is built:** smoothness is the standard deviation of net income from continuing operations over the standard deviation of cash flow from operations, both divided by the total assets at the start of each year, over the five fiscal years to the sort year (Francis, LaFond, Olsson and Schipper, 2004). At the end of every June from 1995 to 2025 the members of the year before are put into five equal groups on the smoothness of the fiscal year before and held for twelve months with equal weights; the last holding period runs from July to December 2025. Returns are monthly total returns with dividends. The earnings yield is 1 over the P/E ratio of the fiscal year of the sort. Beta is the slope of a fifth's monthly return above one-month Treasury bills on the same return of all members in the test.
+**How the series is built:** smoothness is the standard deviation of net income from continuing operations over the standard deviation of cash flow from operations, both divided by the total assets at the start of each year, over the five fiscal years to the sort year (Francis, LaFond, Olsson and Schipper, 2004). At the end of every June from 1995 to 2025 the members of the year before are put into five equal groups on the smoothness of the fiscal year before and held for twelve months with equal weights; the last holding period runs from July to December 2025, so the sorts use the fiscal years to 2024. The smoothness by fifth and the earnings yields also hold fiscal 2025. For a company whose fiscal year ends in January to May 2026, that year comes from statements read to June 2026. Returns are monthly total returns with dividends. The earnings yield is 1 over the P/E ratio of the fiscal year of the sort. Beta is the slope of a fifth's monthly return above one-month Treasury bills on the same return of all members in the test.
 
 **What I did to it:** banks, insurers and real estate companies are left out, because their earnings and cash flows mean something else. Tickers that FinancialModelingPrep gives to a later company with the same ticker are left out, and so is the second share class of companies listed twice. In the price data, prices that stand still for two months or more and the jump after them count as missing, and so does a rise of more than 100% in the adjusted price that the unadjusted price doesn't show; these were data errors such as a price of $0.57 for Electronic Arts. A ratio of zero or without a value is left out. The gap between the smoothest and least smooth fifth has a t-value of -0.66 in the main sort, -0.27 within sectors, -0.77 over ten years, -0.78 on earnings volatility alone, -0.74 from July 1995 to 2007 and -0.19 from 2008; after market risk the smoothest fifth has an alpha of 0.7% a year (t 0.71), the least smooth fifth -0.9% (t -1.05) and the gap between them 1.6% (t 1.03), with all members 10.5% a year above Treasury bills.
 
