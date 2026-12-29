@@ -1154,6 +1154,9 @@ html:not([data-theme="light"]) {
   }
 }
 
+// the theme sets captions in a serif; those of the guide follow the text
+body[class*="modelling"] .page__content figcaption, figure[class*="mf-"] figcaption { font-family: inherit; }
+
 // results for a few fund sizes and outcomes (mf-grid), green for a gain and red for a loss
 .mf-grid {
   position: relative;
