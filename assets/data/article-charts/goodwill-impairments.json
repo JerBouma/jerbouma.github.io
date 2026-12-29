@@ -1,0 +1,522 @@
+{
+ "charts": {
+  "gwi-share": {
+   "type": "tabs",
+   "title": "Goodwill on the balance sheets of S&P 500 companies",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; data to 31 December 2025",
+   "tabs": [
+    {
+     "type": "line",
+     "label": "Share of assets",
+     "format": "percent",
+     "title": "Goodwill on the balance sheets of S&P 500 companies",
+     "subtitle": "Goodwill over total assets, members outside finance and real estate, fiscal years 2006 to 2025",
+     "x": [
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Typical company (median)",
+       "data": [
+        0.1231,
+        0.1339,
+        0.1297,
+        0.1223,
+        0.1246,
+        0.1238,
+        0.1342,
+        0.1367,
+        0.1378,
+        0.1621,
+        0.1738,
+        0.1804,
+        0.1864,
+        0.1762,
+        0.1646,
+        0.1757,
+        0.1806,
+        0.1782,
+        0.1795,
+        0.1653
+       ]
+      },
+      {
+       "name": "All companies together",
+       "data": [
+        0.1417,
+        0.1463,
+        0.1396,
+        0.1446,
+        0.1451,
+        0.147,
+        0.1505,
+        0.1478,
+        0.1484,
+        0.1625,
+        0.1719,
+        0.1775,
+        0.1817,
+        0.1812,
+        0.1729,
+        0.1736,
+        0.1706,
+        0.1683,
+        0.1682,
+        0.1573
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "In dollars",
+     "format": "usd",
+     "title": "Goodwill on the balance sheets of S&P 500 companies",
+     "subtitle": "Goodwill of all members outside finance and real estate added up, US dollars, fiscal years 2006 to 2025",
+     "x": [
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Goodwill",
+       "data": [
+        1012421739361.0,
+        1148831534459.0,
+        1104135323267.0,
+        1192662059908.0,
+        1292602358695.0,
+        1420364588273.0,
+        1583682853420.0,
+        1675960591489.0,
+        1753666814395.0,
+        2032263702849.0,
+        2248361667000.0,
+        2443834485000.0,
+        2597440072000.0,
+        2854086841000.0,
+        2859812169000.0,
+        3028157601000.0,
+        3108175607000.0,
+        3215135635000.0,
+        3395470724000.0,
+        3110949547273.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Each year counts the companies that were in the S&P 500 at the end of that year and have accounts in the data, including those that left the index later: 290 in 2006 and 351 in 2025. Banks, insurers and real estate companies are left out, because their balance sheets are mostly loans, investments or buildings.",
+    "Fiscal 2025 counts fewer companies, because those whose fiscal year 2025 ends in 2026 have no 2025 figure in the data. On the same companies the share fell from 2024 to 2025 too. The goodwill line in this database is incomplete before 2006, so the chart starts there."
+   ]
+  },
+  "gwi-yearly": {
+   "type": "tabs",
+   "title": "Goodwill written down by S&P 500 companies",
+   "source": "Goodwill impairment charges from SEC EDGAR company filings (XBRL); S&P 500 members via FinancialModelingPrep; data to 31 December 2025",
+   "tabs": [
+    {
+     "type": "bar",
+     "label": "Share of companies",
+     "format": "percent",
+     "title": "Goodwill written down by S&P 500 companies",
+     "subtitle": "Share of the members with goodwill that booked a goodwill impairment, outside finance and real estate, fiscal years 2010 to 2025",
+     "x": [
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2020",
+       "label": "Pandemic"
+      },
+      {
+       "x": "2022",
+       "label": "Rate rises"
+      }
+     ],
+     "series": [
+      {
+       "name": "Companies with a write-down",
+       "data": [
+        0.1354,
+        0.1161,
+        0.1505,
+        0.1276,
+        0.1111,
+        0.1494,
+        0.1139,
+        0.1125,
+        0.1284,
+        0.1506,
+        0.2077,
+        0.0845,
+        0.1607,
+        0.1444,
+        0.1178,
+        0.1585
+       ]
+      }
+     ]
+    },
+    {
+     "type": "bar",
+     "label": "In dollars",
+     "format": "billions",
+     "stack": true,
+     "title": "Goodwill written down by S&P 500 companies",
+     "subtitle": "Goodwill impairment charges added up, billions of US dollars, members outside finance and real estate, fiscal years 2010 to 2025",
+     "x": [
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2020",
+       "label": "Pandemic"
+      },
+      {
+       "x": "2022",
+       "label": "Rate rises"
+      }
+     ],
+     "series": [
+      {
+       "name": "Ten largest charges",
+       "data": [
+        0.0,
+        0.0,
+        13.71,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        22.14,
+        8.83,
+        25.24,
+        0.0,
+        50.5,
+        0.0,
+        21.85,
+        0.0
+       ]
+      },
+      {
+       "name": "All other charges",
+       "data": [
+        7.41,
+        9.46,
+        24.88,
+        10.21,
+        12.24,
+        17.92,
+        9.82,
+        9.05,
+        37.11,
+        45.54,
+        65.56,
+        4.75,
+        30.62,
+        35.07,
+        19.22,
+        54.46
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "A charge is the goodwill impairment loss of a fiscal year as the company first reported it in its 10-K, or the goodwill and intangible asset impairment where a company reports only that combined line. Each year counts the members at the end of that year with goodwill at the start of it: 229 companies in 2010 and 366 in 2025, because the filings are tagged for fewer companies in the early years.",
+    "The ten largest charges are AT&T 2022 ($24.8 billion), General Electric 2018 ($22.1 billion), Fidelity National Information Services 2022 ($17.6 billion), Baker Hughes 2020 ($14.8 billion), Hewlett-Packard 2012 ($13.7 billion) and five more of $8 billion to $13 billion."
+   ]
+  },
+  "gwi-path": {
+   "type": "line",
+   "format": "percent",
+   "title": "Share price of S&P 500 companies around a goodwill write-down, against the S&P 500",
+   "subtitle": "Cumulative total return above or below the S&P 500, months before and after the first filing that showed the charge, fiscal years 2010 to 2024",
+   "source": "Goodwill impairment charges from SEC EDGAR company filings (XBRL); S&P 500 members and monthly total returns via FinancialModelingPrep; data to 31 December 2025",
+   "xname": "Months from the first filing with the charge",
+   "x": [
+    "-24",
+    "-23",
+    "-22",
+    "-21",
+    "-20",
+    "-19",
+    "-18",
+    "-17",
+    "-16",
+    "-15",
+    "-14",
+    "-13",
+    "-12",
+    "-11",
+    "-10",
+    "-9",
+    "-8",
+    "-7",
+    "-6",
+    "-5",
+    "-4",
+    "-3",
+    "-2",
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "markers": [
+    {
+     "x": "0",
+     "label": "Filing with the charge"
+    }
+   ],
+   "series": [
+    {
+     "name": "Wrote off a tenth or more",
+     "data": [
+      0.0,
+      -0.0079,
+      -0.0297,
+      -0.0451,
+      -0.0575,
+      -0.0752,
+      -0.0884,
+      -0.0999,
+      -0.1243,
+      -0.1388,
+      -0.1407,
+      -0.1488,
+      -0.1781,
+      -0.1846,
+      -0.1945,
+      -0.202,
+      -0.2145,
+      -0.2364,
+      -0.2643,
+      -0.2899,
+      -0.3086,
+      -0.3327,
+      -0.352,
+      -0.3557,
+      -0.3682,
+      -0.3735,
+      -0.3798,
+      -0.3897,
+      -0.3943,
+      -0.3993,
+      -0.4072,
+      -0.4155,
+      -0.4202,
+      -0.4136,
+      -0.4186,
+      -0.4231,
+      -0.4314,
+      -0.4311
+     ]
+    },
+    {
+     "name": "Wrote off less",
+     "data": [
+      0.0,
+      -0.0021,
+      0.0009,
+      -0.001,
+      -0.0083,
+      -0.0134,
+      -0.015,
+      -0.0187,
+      -0.0238,
+      -0.036,
+      -0.0341,
+      -0.035,
+      -0.0415,
+      -0.0447,
+      -0.0487,
+      -0.0529,
+      -0.0603,
+      -0.0689,
+      -0.0745,
+      -0.0818,
+      -0.0936,
+      -0.1029,
+      -0.1063,
+      -0.1109,
+      -0.114,
+      -0.1199,
+      -0.1204,
+      -0.1235,
+      -0.1279,
+      -0.1383,
+      -0.1419,
+      -0.1423,
+      -0.1481,
+      -0.1488,
+      -0.1535,
+      -0.1612,
+      -0.165,
+      -0.1683
+     ]
+    },
+    {
+     "name": "No write-down",
+     "data": [
+      0.0,
+      -0.0005,
+      0.0006,
+      -0.0001,
+      -0.0017,
+      -0.0044,
+      -0.0077,
+      -0.0075,
+      -0.0112,
+      -0.0112,
+      -0.0109,
+      -0.0114,
+      -0.0086,
+      -0.0088,
+      -0.0106,
+      -0.0127,
+      -0.0168,
+      -0.0198,
+      -0.0236,
+      -0.023,
+      -0.0264,
+      -0.0293,
+      -0.0303,
+      -0.0302,
+      -0.0295,
+      -0.0304,
+      -0.0342,
+      -0.0408,
+      -0.0461,
+      -0.0517,
+      -0.0558,
+      -0.0592,
+      -0.0644,
+      -0.0673,
+      -0.0687,
+      -0.0687,
+      -0.0696,
+      -0.0717
+     ]
+    }
+   ],
+   "note": [
+    "Companies outside finance and real estate that were in the S&P 500 two years before the fiscal year of the charge and had goodwill at its start: 230 write-downs of a tenth or more of that goodwill, 436 smaller ones and 3907 company-years without one. Month 0 is the month of the first 10-Q or 10-K that showed the charge; for companies without one, the month of the 10-K. The results release usually comes a few weeks before the filing.",
+    "Each month is the average monthly total return above SPY, averaged within each fiscal year and then over the 15 years, so a year with many write-downs doesn't weigh more; the lines add those months up from 24 months before. A company counts in the months it has prices.",
+    "Over the 23 months up to the month before the filing month, the large write-downs trailed the companies without one by 34% (t-value -11.86, behind in 15 of 15 years). In the twelve months from the second month after the filing the gap was 5.5% (t-value -1.9, behind in 11 of 15 years)."
+   ]
+  },
+  "gwi-laggards": {
+   "type": "bar",
+   "stack": true,
+   "format": "percent",
+   "title": "S&P 500 companies that wrote goodwill down, by their share price against the S&P 500",
+   "subtitle": "Share that wrote off a tenth or more of their goodwill in that fiscal year or the next, by total return against the S&P 500 over the two years to its end, fiscal years 2010 to 2024",
+   "source": "Goodwill impairment charges from SEC EDGAR company filings (XBRL); S&P 500 members and monthly total returns via FinancialModelingPrep; data to 31 December 2025",
+   "x": [
+    "More than 50% behind",
+    "30% to 50% behind",
+    "15% to 30% behind",
+    "Up to 15% behind",
+    "Ahead of the index"
+   ],
+   "series": [
+    {
+     "name": "Wrote goodwill down",
+     "data": [
+      0.4314,
+      0.2011,
+      0.1078,
+      0.0729,
+      0.0286
+     ]
+    }
+   ],
+   "note": [
+    "Company-years of members outside finance and real estate with goodwill of at least a tenth of their assets at the start of the fiscal year, 3,083 in all: from 153 more than half behind the S&P 500 to 1,398 ahead of it. The return is the total return above or below SPY over the 24 months to the end of the fiscal year.",
+    "A share price far below the index doesn't prove that the goodwill is worth less than its book value: the test compares the value of a business unit with its book value, and a share can fall a long way and still trade above the book value of the company."
+   ]
+  }
+ }
+}
