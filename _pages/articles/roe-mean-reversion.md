@@ -104,7 +104,7 @@ levels = pd.DataFrame({(year, q): [roe.loc[fifths[year][fifths[year] == q].index
 
 **The highest fifth kept about 89% of its lead after one year and about 41% after ten, while the lowest fifth closed about 29% of its gap in the first year alone.** Half of the leaders' lead was gone after seven to eight years. At the bottom, part of the quick recovery is companies coming back from a single loss year, which is the case Fama and French describe: a company far below the rest has the strongest reasons to change. The slow fade at the top points to an advantage that lasted for years, and after ten years the typical leader still earned about 26% on its equity, well above the middle fifth.
 
-That is slower than the 40% a year Fama and French found. Their figure is an average over all companies, and it is pulled up by the fast recovery at the bottom. Measured the same way over all companies from 2000 to 2024, about 29% of a gap closed in a year. For companies below the median it was more than half, for those above it less than a fifth.
+Measured over all companies from 2000 to 2024, about 29% of a gap closed in a year, somewhat slower than the 40% Fama and French found for an earlier period and a wider set of companies. For companies below the median it was more than half, for those above it less than a fifth.
 
 ## Ranked at the End, the Leaders Seem to Pull Away
 
@@ -312,7 +312,7 @@ lead_left = pd.DataFrame({"Return on equity": lead(roe) / lead(roe)[0], "Return 
 
 **The leaders' assets rose from about 2.9 to about 3.4 times their equity in ten years, and their lead in return on assets kept only about 18% of its size, against about 41% in return on equity.** Much of what lasted in ROE came from leverage, and a forecast that fades ROE without asking where it comes from mixes the two.
 
-The leaders who went furthest drop out of the test altogether. About 9% of them had equity of zero or below ten years after the ranking, among them AutoZone, McDonald's and Yum! Brands after years of buybacks, and Boeing after buybacks and the losses of the 737 MAX years. A return on negative equity means nothing, so these companies have no ROE and leave the medians, even though most of them still earned a high return on their assets. Next to that, it means a study of ROE loses the companies with the most debt without saying so.
+The leaders who went furthest drop out of the test altogether. About 9% of them had equity of zero or below ten years after the ranking, among them AutoZone, McDonald's and Yum! Brands after years of buybacks, and Boeing after buybacks and the losses of the 737 MAX years. A return on negative equity means nothing, so these companies have no ROE and leave the medians, even though their median return on assets, about 14%, was about twice that of all members. A study of ROE loses the companies with the most debt without saying so.
 
 The period matters too. The leaders ranked from 2000 to 2007 kept about 31% of their lead after ten years, those ranked from 2008 to 2014 about 50%. Without energy companies, whose returns followed the price of oil up before the financial crisis and down after the collapse of 2014, about 49% was left.
 

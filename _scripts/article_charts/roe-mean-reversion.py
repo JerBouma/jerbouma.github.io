@@ -180,6 +180,16 @@ class Study:
             shares.append(later.reindex(top).eq(5).mean())
         return float(np.mean(shares))
 
+    def negative_later_roa(self) -> tuple:
+        """Median return on assets of the leaders with equity of zero or below ten years later, and the median of all members."""
+        theirs, everyone = [], []
+        for year in BASE_YEARS:
+            fifths = self.fifths(year)
+            top = [t for t in fifths[fifths == 5].index if pd.notna(self.equity.at[t, year + HORIZON]) and self.equity.at[t, year + HORIZON] <= 0]
+            theirs += list(self.roa.loc[top, year + HORIZON])
+            everyone.append(self.median(self.roa, year + HORIZON))
+        return float(pd.Series(theirs).median()), float(np.mean(everyone))
+
     def negative_later(self) -> float:
         shares = []
         for year in BASE_YEARS:
@@ -214,6 +224,8 @@ def main() -> None:
     for name, value in {**{f"reversion {k}": v for k, v in reversion.items()}, **checks,
                         "still on top": study.still_on_top(), "negative equity ten years later": study.negative_later()}.items():
         print(f"{name}: {value:.3f}")
+    negative_roa = study.negative_later_roa()
+    print(f"return on assets of the leaders with negative equity ten years later: {negative_roa[0]:.3f}, all members {negative_roa[1]:.3f}")
     charts = {}
     charts["rmr-fade"] = {
         "type": "tabs",
