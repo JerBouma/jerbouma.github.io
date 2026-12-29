@@ -1341,7 +1341,6 @@ body[class*="modelling"] .page__content figcaption, figure[class*="mf-"] figcapt
   dl div { display: grid; grid-template-columns: 6.5em 1fr; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--card-border); }
   dt { margin: 0; color: var(--text-muted); font-weight: 400; }
   dd { margin: 0; color: var(--text-primary); font-size: inherit; }
-  .mf-ways__run { align-self: flex-start; margin-top: auto; padding: 3px 14px; border: 1px solid var(--c); border-radius: 6px; color: var(--text-primary); font-size: 0.76rem; font-weight: 700; }
   em { margin-top: auto; color: var(--text-muted); font-size: 0.74rem; font-style: normal; }
   .mf-steps__prompt { margin: 0 !important; }
   @media (max-width: 700px) { grid-template-columns: 1fr; }

@@ -4278,8 +4278,6 @@ modelling:
         url: /modelling/agentic-financial-models#interest-rate-hedging-how-much-should-we-hedge
       - title: "ALM Scenario Analysis"
         url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
-      - title: "What Comes Next"
-        url: /modelling/agentic-financial-models#what-comes-next
   - title: "From Project to Production"
     url: /modelling/production
     children:
