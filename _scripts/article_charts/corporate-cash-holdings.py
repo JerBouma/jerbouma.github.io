@@ -124,7 +124,7 @@ def level_chart(d: dict, out: dict, facts: dict) -> None:
             "Banks, insurers, real estate companies and utilities are left out, because for them cash is part of the business itself.",
             f"The early years only hold the members whose accounts are in the database: {counts[1990]} of {len(d['all_members'][1990])} in 1990, "
             f"{counts[2005]} of {len(d['all_members'][2005])} in 2005 and almost all of them from 2019. "
-            f"Fiscal 2025 counts {counts[2025]} companies, because those whose fiscal year ends in 2026 have no 2025 figure yet; "
+            f"Fiscal 2025 counts {counts[2025]} companies, because those whose fiscal year ends in 2026 have no 2025 figure in the data; "
             "without them the 2024 median is about the same.",
             "The average is pulled up by a few companies that hold most of their assets in cash, which is why the median describes the typical company better.",
         ],
@@ -219,6 +219,9 @@ def apple_chart(d: dict, out: dict, facts: dict) -> None:
     cash = d["cash"].loc["AAPL", years]
     long_term = d["long_term_investments"].loc["AAPL", years]
     assets = d["assets"].loc["AAPL", years]
+    ratio, M = d["ratio"], d["M"]
+    with_securities = ((d["cash"] + d["long_term_investments"].fillna(0)) / d["assets"]).where(d["assets"] > 0)
+    facts["typical gap with long-term securities"] = {y: round(with_securities.loc[M[y], y].median() - ratio.loc[M[y], y].median(), 4) for y in YEARS}
     facts["apple"] = {"cash ratio": (cash / assets).round(3).to_dict(), "with long-term": ((cash + long_term) / assets).round(3).to_dict(),
                       "cash bn": (cash / 1e9).round(1).to_dict(), "long-term bn": (long_term / 1e9).round(1).to_dict()}
     out["chd-apple"] = {

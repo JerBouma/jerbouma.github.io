@@ -144,7 +144,7 @@
    ],
    "note": [
     "Each year counts the companies that were in the S&P 500 at the end of that year, including those that left the index later. Banks, insurers, real estate companies and utilities are left out, because for them cash is part of the business itself.",
-    "The early years only hold the members whose accounts are in the database: 146 of 384 in 1990, 255 of 365 in 2005 and almost all of them from 2019. Fiscal 2025 counts 313 companies, because those whose fiscal year ends in 2026 have no 2025 figure yet; without them the 2024 median is about the same.",
+    "The early years only hold the members whose accounts are in the database: 146 of 384 in 1990, 255 of 365 in 2005 and almost all of them from 2019. Fiscal 2025 counts 313 companies, because those whose fiscal year ends in 2026 have no 2025 figure in the data; without them the 2024 median is about the same.",
     "The average is pulled up by a few companies that hold most of their assets in cash, which is why the median describes the typical company better."
    ]
   },
