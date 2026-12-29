@@ -1,0 +1,964 @@
+{
+ "charts": {
+  "clv-level": {
+   "type": "tabs",
+   "title": "Debt of S&P 500 companies as a share of their assets",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; Moody's Baa corporate bond yield via FRED; data to 31 December 2025",
+   "tabs": [
+    {
+     "type": "line",
+     "format": "percent",
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2022",
+       "label": "Rate hikes"
+      }
+     ],
+     "label": "All members",
+     "title": "Debt of S&P 500 companies as a share of their assets",
+     "subtitle": "Debt without lease liabilities over total assets, members outside finance, real estate and utilities, fiscal years 1990 to 2025",
+     "series": [
+      {
+       "name": "Typical company (median)",
+       "data": [
+        0.2335,
+        0.2456,
+        0.2189,
+        0.2225,
+        0.2286,
+        0.2279,
+        0.2257,
+        0.2357,
+        0.2532,
+        0.2533,
+        0.2582,
+        0.251,
+        0.2426,
+        0.2217,
+        0.1903,
+        0.1899,
+        0.1822,
+        0.2039,
+        0.2195,
+        0.2194,
+        0.207,
+        0.2231,
+        0.2325,
+        0.2448,
+        0.2527,
+        0.2952,
+        0.2946,
+        0.3099,
+        0.3009,
+        0.2913,
+        0.2944,
+        0.281,
+        0.2793,
+        0.2786,
+        0.2777,
+        0.2846
+       ]
+      },
+      {
+       "name": "All companies together",
+       "data": [
+        0.3268,
+        0.3311,
+        0.3249,
+        0.3128,
+        0.3168,
+        0.3231,
+        0.3205,
+        0.3218,
+        0.3243,
+        0.3188,
+        0.3083,
+        0.3003,
+        0.301,
+        0.283,
+        0.2648,
+        0.2595,
+        0.2571,
+        0.2754,
+        0.2939,
+        0.2805,
+        0.2632,
+        0.2675,
+        0.2652,
+        0.2683,
+        0.2735,
+        0.3005,
+        0.3132,
+        0.3214,
+        0.3145,
+        0.3059,
+        0.3193,
+        0.2989,
+        0.2939,
+        0.2892,
+        0.2827,
+        0.2825
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "format": "percent",
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2022",
+       "label": "Rate hikes"
+      }
+     ],
+     "label": "Same companies",
+     "title": "Debt of the same companies as a share of their assets",
+     "subtitle": "Median debt without lease liabilities over total assets, the 153 members of 2000 with accounts in every year to 2025, against all members",
+     "series": [
+      {
+       "name": "The 153 members of 2000",
+       "data": [
+        0.2658,
+        0.2598,
+        0.2569,
+        0.2335,
+        0.2102,
+        0.2115,
+        0.2036,
+        0.2313,
+        0.2393,
+        0.2437,
+        0.2327,
+        0.2451,
+        0.2586,
+        0.2606,
+        0.2602,
+        0.3046,
+        0.3038,
+        0.3293,
+        0.3319,
+        0.327,
+        0.3465,
+        0.3352,
+        0.3376,
+        0.3272,
+        0.3169,
+        0.3231
+       ]
+      },
+      {
+       "name": "Members of each year",
+       "data": [
+        0.2582,
+        0.251,
+        0.2426,
+        0.2217,
+        0.1903,
+        0.1899,
+        0.1822,
+        0.2039,
+        0.2195,
+        0.2194,
+        0.207,
+        0.2231,
+        0.2325,
+        0.2448,
+        0.2527,
+        0.2952,
+        0.2946,
+        0.3099,
+        0.3009,
+        0.2913,
+        0.2944,
+        0.281,
+        0.2793,
+        0.2786,
+        0.2777,
+        0.2846
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "format": "percent",
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2022",
+       "label": "Rate hikes"
+      }
+     ],
+     "label": "Corporate bond yield",
+     "title": "Yield on US corporate bonds rated Baa",
+     "subtitle": "Moody's seasoned Baa corporate bond yield in December of each year, 1990 to 2025",
+     "series": [
+      {
+       "name": "Baa yield",
+       "data": [
+        0.1043,
+        0.0926,
+        0.0881,
+        0.0769,
+        0.091,
+        0.0749,
+        0.0789,
+        0.0732,
+        0.0723,
+        0.0819,
+        0.0802,
+        0.0805,
+        0.0745,
+        0.066,
+        0.0615,
+        0.0632,
+        0.0622,
+        0.0665,
+        0.0843,
+        0.0637,
+        0.061,
+        0.0525,
+        0.0463,
+        0.0538,
+        0.0474,
+        0.0546,
+        0.0483,
+        0.0422,
+        0.0513,
+        0.0388,
+        0.0316,
+        0.033,
+        0.0559,
+        0.0564,
+        0.058,
+        0.059
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "Each year counts the companies that were in the S&P 500 at the end of that year, including those that left the index later. Banks, insurers, real estate companies and utilities are left out, because for them debt is part of the business or set by a regulator.",
+    "The early years only hold the members whose accounts are in the database: 146 of 384 in 1990, 255 of 365 in 2005 and almost all of them from 2015. Fiscal 2025 counts 313 companies, because those whose fiscal year ends in 2026 have no 2025 figure in the data.",
+    "All companies together is the debt of all counted members added up, over their assets added up, so the largest companies weigh the most."
+   ]
+  },
+  "clv-rates": {
+   "type": "scatter",
+   "title": "Change in company debt against the change in corporate bond yields",
+   "subtitle": "One point per year, 1991 to 2025: change in the Baa yield from December to December against the median change in debt over assets",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; Moody's Baa corporate bond yield via FRED; data to 31 December 2025",
+   "xname": "Change in the Baa yield",
+   "yname": "Change in debt over assets",
+   "xformat": "percent",
+   "yformat": "percent",
+   "highlight": [
+    17,
+    24,
+    31
+   ],
+   "points": [
+    {
+     "name": "1991",
+     "x": -0.0117,
+     "y": -0.0084
+    },
+    {
+     "name": "1992",
+     "x": -0.0045,
+     "y": -0.0079
+    },
+    {
+     "name": "1993",
+     "x": -0.0112,
+     "y": -0.009
+    },
+    {
+     "name": "1994",
+     "x": 0.0141,
+     "y": -0.0059
+    },
+    {
+     "name": "1995",
+     "x": -0.0161,
+     "y": 0.0
+    },
+    {
+     "name": "1996",
+     "x": 0.004,
+     "y": 0.0
+    },
+    {
+     "name": "1997",
+     "x": -0.0057,
+     "y": 0.0037
+    },
+    {
+     "name": "1998",
+     "x": -0.0009,
+     "y": 0.0105
+    },
+    {
+     "name": "1999",
+     "x": 0.0096,
+     "y": -0.0007
+    },
+    {
+     "name": "2000",
+     "x": -0.0017,
+     "y": 0.0041
+    },
+    {
+     "name": "2001",
+     "x": 0.0003,
+     "y": -0.0043
+    },
+    {
+     "name": "2002",
+     "x": -0.006,
+     "y": -0.002
+    },
+    {
+     "name": "2003",
+     "x": -0.0085,
+     "y": -0.0163
+    },
+    {
+     "name": "2004",
+     "x": -0.0045,
+     "y": -0.0175
+    },
+    {
+     "name": "2005",
+     "x": 0.0017,
+     "y": -0.0035
+    },
+    {
+     "name": "2006",
+     "x": -0.001,
+     "y": -0.0032
+    },
+    {
+     "name": "2007",
+     "x": 0.0043,
+     "y": 0.0023
+    },
+    {
+     "name": "2008",
+     "x": 0.0178,
+     "y": 0.0072
+    },
+    {
+     "name": "2009",
+     "x": -0.0206,
+     "y": -0.0058
+    },
+    {
+     "name": "2010",
+     "x": -0.0027,
+     "y": -0.0047
+    },
+    {
+     "name": "2011",
+     "x": -0.0085,
+     "y": 0.0
+    },
+    {
+     "name": "2012",
+     "x": -0.0062,
+     "y": 0.0
+    },
+    {
+     "name": "2013",
+     "x": 0.0075,
+     "y": -0.0001
+    },
+    {
+     "name": "2014",
+     "x": -0.0064,
+     "y": 0.0054
+    },
+    {
+     "name": "2015",
+     "x": 0.0072,
+     "y": 0.02
+    },
+    {
+     "name": "2016",
+     "x": -0.0063,
+     "y": 0.002
+    },
+    {
+     "name": "2017",
+     "x": -0.0061,
+     "y": -0.0005
+    },
+    {
+     "name": "2018",
+     "x": 0.0091,
+     "y": -0.0012
+    },
+    {
+     "name": "2019",
+     "x": -0.0125,
+     "y": -0.0088
+    },
+    {
+     "name": "2020",
+     "x": -0.0072,
+     "y": 0.0
+    },
+    {
+     "name": "2021",
+     "x": 0.0014,
+     "y": -0.0121
+    },
+    {
+     "name": "2022",
+     "x": 0.0229,
+     "y": -0.001
+    },
+    {
+     "name": "2023",
+     "x": 0.0005,
+     "y": -0.0062
+    },
+    {
+     "name": "2024",
+     "x": 0.0016,
+     "y": -0.0027
+    },
+    {
+     "name": "2025",
+     "x": 0.001,
+     "y": 0.0005
+    }
+   ],
+   "note": [
+    "The change in debt over assets is the median, over the members of each year that have accounts in both years, of their debt without lease liabilities over total assets minus the same ratio a year before, so a company that joins or leaves the index doesn't move it.",
+    "Over the 35 years the correlation is 0.30 (p-value 0.08), with the change in the yield of the year before 0.09 (p-value 0.60) and without 2008 and 2015 0.17 (p-value 0.34). None of them can be told apart from chance at the usual 5% level."
+   ]
+  },
+  "clv-periods": {
+   "type": "bar",
+   "title": "Growth of debt and of assets of S&P 500 companies",
+   "subtitle": "Median yearly growth per company over each period, members at the start of the period with debt, fiscal years 2000 to 2025",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "2000 to 2007",
+    "2007 to 2012",
+    "2012 to 2021",
+    "2021 to 2025"
+   ],
+   "series": [
+    {
+     "name": "Debt",
+     "data": [
+      0.05,
+      0.0619,
+      0.0818,
+      0.0346
+     ]
+    },
+    {
+     "name": "Assets",
+     "data": [
+      0.0726,
+      0.0466,
+      0.0493,
+      0.0377
+     ]
+    }
+   ],
+   "note": [
+    "Each period follows the members at its start that have accounts in its first and last year and had debt at the start, also when they left the index later. Debt is total debt without lease liabilities. Growth is per year, compounded, and the bars show the median company.",
+    "The Baa corporate bond yield went from 8.0% to 6.7% (2000 to 2007), 6.7% to 4.6% (2007 to 2012), 4.6% to 3.3% (2012 to 2021), 3.3% to 5.9% (2021 to 2025), each from December to December."
+   ]
+  },
+  "clv-persist": {
+   "type": "line",
+   "title": "Debt of the S&P 500 members of 2000, by how indebted they were in 2000",
+   "subtitle": "Median debt without lease liabilities over total assets of three of five equal groups formed in fiscal 2000, followed to 2025",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; data to 31 December 2025",
+   "format": "percent",
+   "x": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Least indebted fifth of 2000",
+     "data": [
+      0.0275,
+      0.0499,
+      0.0638,
+      0.0548,
+      0.0556,
+      0.0502,
+      0.0587,
+      0.1085,
+      0.1252,
+      0.1243,
+      0.1296,
+      0.138,
+      0.1594,
+      0.1458,
+      0.1538,
+      0.2213,
+      0.2514,
+      0.2699,
+      0.2566,
+      0.2651,
+      0.2672,
+      0.2491,
+      0.2417,
+      0.2304,
+      0.249,
+      0.2203
+     ]
+    },
+    {
+     "name": "Middle fifth",
+     "data": [
+      0.2582,
+      0.2561,
+      0.2522,
+      0.2359,
+      0.2213,
+      0.2036,
+      0.2094,
+      0.213,
+      0.227,
+      0.2355,
+      0.2432,
+      0.2394,
+      0.2483,
+      0.2534,
+      0.2448,
+      0.2794,
+      0.2687,
+      0.2931,
+      0.2807,
+      0.3112,
+      0.3488,
+      0.3324,
+      0.3281,
+      0.3206,
+      0.3046,
+      0.3318
+     ]
+    },
+    {
+     "name": "Most indebted fifth",
+     "data": [
+      0.4352,
+      0.422,
+      0.4224,
+      0.4028,
+      0.385,
+      0.372,
+      0.3755,
+      0.3918,
+      0.4116,
+      0.4001,
+      0.379,
+      0.3789,
+      0.3852,
+      0.4077,
+      0.4364,
+      0.4819,
+      0.4506,
+      0.4566,
+      0.4755,
+      0.4449,
+      0.4093,
+      0.396,
+      0.4008,
+      0.4004,
+      0.3939,
+      0.4134
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "2008",
+     "label": "Financial crisis"
+    },
+    {
+     "x": "2022",
+     "label": "Rate hikes"
+    }
+   ],
+   "note": [
+    "The 213 members of 2000 with accounts are ranked on their debt over assets in fiscal 2000 and split into five equal groups. Each company stays in its group, also after it leaves the index, as long as it has accounts: 212 of them in 2010 and 156 in 2025.",
+    "Ranked every year from 1995, the rank correlation between a company's debt ratio and its own ratio later is on average 0.91 a year later, 0.70 after five years, 0.55 after ten and 0.36 after twenty."
+   ]
+  },
+  "clv-leases": {
+   "type": "tabs",
+   "title": "Debt of S&P 500 companies with and without leases",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; data to 31 December 2025",
+   "tabs": [
+    {
+     "type": "line",
+     "label": "With leases",
+     "format": "percent",
+     "title": "Debt of S&P 500 companies with and without leases",
+     "subtitle": "Median total debt over total assets, with and without lease liabilities, fiscal years 2010 to 2025",
+     "x": [
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2019",
+       "label": "Lease standard"
+      }
+     ],
+     "series": [
+      {
+       "name": "With leases",
+       "data": [
+        0.2101,
+        0.2243,
+        0.2345,
+        0.2459,
+        0.2533,
+        0.2965,
+        0.2951,
+        0.3134,
+        0.3013,
+        0.33,
+        0.3422,
+        0.3305,
+        0.3178,
+        0.3163,
+        0.3135,
+        0.3127
+       ]
+      },
+      {
+       "name": "Without leases",
+       "data": [
+        0.207,
+        0.2231,
+        0.2325,
+        0.2448,
+        0.2527,
+        0.2952,
+        0.2946,
+        0.3099,
+        0.3009,
+        0.2913,
+        0.2944,
+        0.281,
+        0.2793,
+        0.2786,
+        0.2777,
+        0.2846
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "label": "Net of cash",
+     "format": "percent",
+     "title": "Debt of S&P 500 companies, gross and net of cash",
+     "subtitle": "Median debt without lease liabilities over total assets, and the same minus cash and short-term investments, fiscal years 1990 to 2025",
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2022",
+       "label": "Rate hikes"
+      }
+     ],
+     "series": [
+      {
+       "name": "Debt",
+       "data": [
+        0.2335,
+        0.2456,
+        0.2189,
+        0.2225,
+        0.2286,
+        0.2279,
+        0.2257,
+        0.2357,
+        0.2532,
+        0.2533,
+        0.2582,
+        0.251,
+        0.2426,
+        0.2217,
+        0.1903,
+        0.1899,
+        0.1822,
+        0.2039,
+        0.2195,
+        0.2194,
+        0.207,
+        0.2231,
+        0.2325,
+        0.2448,
+        0.2527,
+        0.2952,
+        0.2946,
+        0.3099,
+        0.3009,
+        0.2913,
+        0.2944,
+        0.281,
+        0.2793,
+        0.2786,
+        0.2777,
+        0.2846
+       ]
+      },
+      {
+       "name": "Debt minus cash",
+       "data": [
+        0.2081,
+        0.2015,
+        0.1871,
+        0.1914,
+        0.1789,
+        0.1858,
+        0.1873,
+        0.2026,
+        0.2162,
+        0.2107,
+        0.2158,
+        0.1974,
+        0.1782,
+        0.1403,
+        0.0924,
+        0.0869,
+        0.1121,
+        0.1069,
+        0.1379,
+        0.1009,
+        0.0905,
+        0.1323,
+        0.1358,
+        0.1441,
+        0.1612,
+        0.1938,
+        0.2107,
+        0.2043,
+        0.2109,
+        0.2189,
+        0.1955,
+        0.1921,
+        0.204,
+        0.2026,
+        0.1919,
+        0.2073
+       ]
+      }
+     ]
+    }
+   ],
+   "note": [
+    "From fiscal years that began after 15 December 2018, the US lease standard (ASC 842) puts operating leases on the balance sheet as a liability, which FinancialModelingPrep counts in total debt. Without leases removes the capital lease obligations line from total debt in every year.",
+    "Debt minus cash takes cash, cash equivalents and short-term investments off the debt, so a company with more cash than debt has a negative value."
+   ]
+  }
+ }
+}
