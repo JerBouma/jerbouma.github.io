@@ -338,6 +338,8 @@ def main() -> None:
         "note": [
             "Within sectors: the fifths are formed inside each sector, so every fifth holds the same mix of sectors. Ten-year window: smoothness over ten fiscal years, as in Francis, LaFond, Olsson and Schipper (2004), from the sort of 1998 on. Earnings volatility alone: sorted on the standard deviation of net income over total assets, without the cash flow.",
             "None of the gaps is large enough to rule out chance: " + "; ".join(f"{name}: t = {v['t']:.2f}" for name, v in facts["checks"].items()) + ".",
+            (lambda share: f"In the main sort, utilities were about one in {round(1 / share(1, 'Utilities'))} of the smoothest fifth and one in {round(1 / share(5, 'Utilities'))} of the least smooth. "
+             f"Technology companies were about one in {round(1 / share(1, 'Technology'))} of the smoothest fifth and one in {round(1 / share(5, 'Technology'))} of the least smooth.")(lambda k, name: facts["sectors"][k][name]),
         ],
     }
 

@@ -1813,7 +1813,8 @@
    "source": "S&P 500 members, company financial statements and monthly prices via FinancialModelingPrep; fiscal years 1994 to 2024, data to 31 December 2025",
    "note": [
     "Within sectors: the fifths are formed inside each sector, so every fifth holds the same mix of sectors. Ten-year window: smoothness over ten fiscal years, as in Francis, LaFond, Olsson and Schipper (2004), from the sort of 1998 on. Earnings volatility alone: sorted on the standard deviation of net income over total assets, without the cash flow.",
-    "None of the gaps is large enough to rule out chance: Main result: t = -0.66; Within sectors: t = -0.27; Ten-year window: t = -0.77; Earnings volatility alone: t = -0.78; July 1995 to 2007: t = -0.74; 2008 to 2025: t = -0.19."
+    "None of the gaps is large enough to rule out chance: Main result: t = -0.66; Within sectors: t = -0.27; Ten-year window: t = -0.77; Earnings volatility alone: t = -0.78; July 1995 to 2007: t = -0.74; 2008 to 2025: t = -0.19.",
+    "In the main sort, utilities were about one in 7 of the smoothest fifth and one in 20 of the least smooth. Technology companies were about one in 13 of the smoothest fifth and one in 5 of the least smooth."
    ]
   }
  }
