@@ -1065,6 +1065,7 @@ binomial-model:
     d: o
     "\\Delta t": g
   title: 'Stock price after a year in one step: 122.1 up, 81.9 down'
+  chart: 'A one-year call on Coca-Cola with a strike of 70, in five steps. Each row has one down move more than the row above it, and the first number is the value today:'
 put-call-parity:
   lead: >-
     Take a call and a put on a stock at 100, both with a strike of 100 and one year to expiry, with a rate of 5%.
@@ -1084,7 +1085,7 @@ put-call-parity:
   formula: 0
   alt: "The results of a bought call and a sold put with the same strike of 100. Together they form the straight line of the stock less 100."
   title: "A bought call and a sold put together move like the stock"
-
+  chart: 'The gap from put-call parity for options on Johnson & Johnson at three expirations. The prices come from one model, so there is no gap:'
 put-call-ratio:
   lead: >-
     Take an expiry date on which 60 put contracts and 40 call contracts are traded. For each call there
@@ -1192,7 +1193,7 @@ volatility-risk-premium:
     Realized Volatility: o
   alt: "Implied volatility over fourteen months, above realized volatility in all but one of them. Now they are 20% and 15%."
   title: "Options priced a volatility of 20%, the stock did 15%"
-
+  chart: 'The implied and realized volatility of the Nasdaq-100 fund QQQ, Apple and Tesla:'
 skew-index:
   lead: >-
     Take options on an index that price large falls as more likely than large rises, which gives the returns a skewness
@@ -1226,6 +1227,7 @@ variance-swap:
     Fair Variance: v
     "\\texttt{strike}": o
   title: "A variance swap half-way: 0.0475 against a strike of 0.04, worth 0.0073"
+  chart: 'The fair volatility of Apple and the S&P 500 for the next two expirations, with the value of a swap struck at 30%:'
 delta-hedging-backtest:
   lead: >-
     Take a call with a strike of 100 that was sold and hedged with shares for three months, bought with borrowed
@@ -1296,6 +1298,7 @@ heston-model-calibration:
     "\\theta": o
     "\\sigma": v
   title: Variance drawn back to 0.04 at speed 2, a Feller ratio of 4
+  chart: 'The parameters that fit the option prices of Apple and Microsoft best, with the error that remains (RMSE):'
 model-free-implied-volatility:
   lead: >-
     Take all options of a share that run for three months. Together they show how far the market expects the price
@@ -1428,6 +1431,7 @@ risk-neutral-pricing:
     r: "y"
     E_{Q}\left[\text{Payoff at}\; T\right]: a
   formula: 0
+  chart: 'A one-year call on Coca-Cola with a strike of 70, in five steps. Each value is the discounted risk-neutral average of the two values that can follow it:'
 the-greeks:
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%.
@@ -1481,3 +1485,5 @@ autocallable-note:
     Issue Price: a
     Redemption: o
     Annuity: v
+option-chains:
+  chart: 'The bid and ask of Microsoft''s call options around the current price. A call costs less the higher its strike:'

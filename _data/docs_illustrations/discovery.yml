@@ -1,0 +1,87 @@
+# See ratios.yml for how an entry works.
+search-instruments:
+  chart: 'Everything that matches a search for "META":'
+stock-screener:
+  chart: 'The stocks that pay a dividend between 1 and 2 a share, trade between 100 and 200 and have a beta between 1 and 1.5:'
+company-list:
+  chart: 'The symbols and names on the list, which runs to more than 60,000:'
+floating-shares:
+  chart: 'The part of each company''s shares that trades freely, next to all its shares:'
+sector-performance-history:
+  chart: 'The performance of every sector over time, from its daily change:'
+biggest-gainers:
+  chart: 'The stocks that rose most on the day the example ran:'
+biggest-losers:
+  chart: 'The stocks that fell most on the day the example ran:'
+most-active:
+  chart: 'The most traded stocks on the day the example ran:'
+delisted-companies:
+  chart: 'The companies that left their exchange most recently, with the date of their listing and of their delisting:'
+cryptocurrency-list:
+  chart: 'The cryptocurrencies on the list, with their supply where it is known:'
+forex-list:
+  chart: 'The currency pairs on the list. The first currency is priced in the second:'
+commodities-list:
+  chart: 'The commodities on the list, with the currency they are priced in:'
+etf-list:
+  chart: 'The funds on the list, with the symbol that the other methods accept:'
+index-list:
+  chart: 'The indices on the list, with their exchange and currency:'
+index-constituents:
+  chart: 'Five members of the S&P 500 on 1 September 2008. All but Apple had left the index by the end of that year:'
+index-constituent-changes:
+  chart: 'The companies that joined and left the Dow Jones since 2020:'
+stock-market-news:
+  chart: 'The five latest news items on stocks when the example ran:'
+general-news:
+  chart: 'The five latest general news items when the example ran:'
+press-releases:
+  chart: 'The five latest press releases when the example ran:'
+cryptocurrency-news:
+  chart: 'The five latest news items on cryptocurrencies when the example ran:'
+forex-news:
+  chart: 'The five latest news items on currencies when the example ran:'
+search-stock-news:
+  chart: 'The five latest news items on Apple when the example ran:'
+search-press-releases:
+  chart: 'The five latest press releases on Apple when the example ran:'
+search-cryptocurrency-news:
+  chart: 'The five latest news items on Bitcoin when the example ran:'
+search-forex-news:
+  chart: 'The five latest news items on the euro against the dollar when the example ran:'
+ipo-calendar:
+  chart: 'The initial public offerings between January and June 2024:'
+ipo-disclosures:
+  chart: 'The disclosures filed for initial public offerings between January and June 2024:'
+ipo-prospectuses:
+  chart: 'The prospectuses filed between January and June 2024, with the price at which the shares were offered:'
+stock-splits-calendar:
+  chart: 'The stock splits between January and June 2024. A denominator above the numerator is a reverse split:'
+earnings-calendar:
+  chart: 'The largest companies that reported earnings in the week of 9 November 2026:'
+latest-8-k-filings:
+  chart: 'Five 8-K filings of the first days of October 2026, with a link to each of them:'
+latest-insider-trades:
+  chart: 'The five latest trades by insiders when the example ran:'
+latest-congressional-trades:
+  chart: 'The five latest trades that members of the American Congress had reported when the example ran:'
+exchange-market-hours:
+  chart: 'The opening hours of each exchange, and whether it was open when the example ran:'
+exchange-holidays:
+  chart: 'The holidays of the New York Stock Exchange in 2026. On some days it closes early instead:'
+esg-benchmark:
+  chart: 'The average ESG score of each industry in 2024, by quarter and for the full year (FY):'
+sector-performance:
+  chart: 'The performance of the energy sector over time, from the average daily change of its stocks:'
+industry-performance:
+  chart: 'The performance of the biotechnology industry over time, from the average daily change of its stocks:'
+sector-p-e:
+  chart: 'The price-to-earnings ratio of the energy sector over time:'
+industry-p-e:
+  chart: 'The price-to-earnings ratio of the biotechnology industry over time:'
+industry-statistics:
+  chart: 'The cost of capital of three European industries next to that of the whole market:'
+mergers-and-acquisitions:
+  chart: 'The five latest deals when the example ran:'
+survivorship-bias:
+  chart: 'Eight listings that have left their exchange. A list of today''s stocks would leave them out:'

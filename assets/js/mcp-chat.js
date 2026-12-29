@@ -953,7 +953,7 @@
         }
       }
       var shown = content.querySelector('.docs-ill-chart');
-      if (shown) result = { chart: shown.querySelector('.ft-chart'), table: shown.querySelector('.docs-output') };
+      if (shown) result = { chart: shown.querySelector('.ft-chart'), table: shown.querySelector('.docs-ill-table__result') || shown.querySelector('.docs-output') };
       var h1 = page.querySelector('.page__title');
       return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result };
     });

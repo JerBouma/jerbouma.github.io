@@ -77,22 +77,13 @@ module DocsIllustrations
   end
 
   # all running loans, and the rate a new one gets
+  # the running loans by their rate, in steps of an eighth of a point, with the rate of a new loan
   DRAWINGS["economics/outstanding-mortgage-rates"] = lambda do |d|
-    n = [2, 6, 11, 15, 17, 15, 11, 6, 2]
-    top, h, w = 44, d.s(170, 150), d.w - d.s(40, 6)
-    slot = w / 11.0
-    x = ->(rate) { (rate - 2.5) / 0.5 * slot + slot / 2 }
-    y = ->(v) { top + h - v * h / 18.0 }
-    n.each_with_index { |v, i| d.rect(i * slot + 2, y.(v), slot - 4, y.(0) - y.(v), "u-o", 3) }
-    d.line(x.(4.5), y.(17) - 4, x.(4.5), y.(17) - 14, "s-o")
-    d.t(x.(4.5), y.(17) - 20, ["Average of all running loans: 4.5%", "Running loans: 4.5%"], "o-t", :mid)
-    d.line(x.(6), top - 4, x.(6), y.(0), "s-a dash")
-    d.t(x.(6) + 10, top + d.s(20, 46), ["New loans: 6%", "New: 6%"], "a-t")
-    d.arrow(x.(4.5) + 8, y.(14.6), x.(6) - 6, y.(14.6), "a") if d.big?
-    d.t(x.(6) + 10, top + d.s(42, 64), ["New loans pay 1.5 points more", "1.5 more"], "m", :start, :bold => false)
-    [3, 4, 5, 6, 7].each { |v| d.t(x.(v), top + h + 20, "#{v}%", "m", :mid, :bold => false) }
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 28
+    bars = (-18..18).map { |i| [:bar, 4.5 + i / 8.0, Math.exp(-((i / 8.0)**2) / (2 * 0.72**2)) * (1 + 0.05 * Math.sin(i.abs * 2.3)), 0, :o, 0.054] }
+    d.plot(["Number of loans", "Loans"], [2, 7.6], [0, 1.2], bars + [[:line, [[4.5, 0], [4.5, 1.07]], :t, true], [:text, 4.5, 1.12, ["Average of all running loans: 4.5%", "Running: 4.5%"], :o],
+                                                                    [:line, [[6, 0], [6, 0.8]], :a, true], [:text, 6.07, 0.74, ["New loans: 6%", "New: 6%"], :a, :start],
+                                                                    [:text, 6.07, 0.6, ["1.5 points more", "1.5 more"], :t, :start]],
+           :ticks => [3, 4, 5, 6, 7].map { |v| [v, "#{v}%"] }, :xname => ["Interest rate", "Interest rate"])
   end
 
   DRAWINGS["economics/energy-import-dependency"] = lambda do |d|
@@ -351,6 +342,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/contango"] = lambda do |d|
-    d.plot(["Futures price", "Futures price"], [0, 12], [97, 107], [[:line, [[0, 100], [12, 105]], :m], [:line, [[0, 100], [12, 100]], :o, true], [:dot, 0, 100, :o, ["Front: 100", "Front: 100"], :upleft], [:gap, 12, 100, 105, :a], [:dot, 12, 105, :a, ["Far: 105", "Far: 105"], :upleft], [:text, 11.7, 101.5, ["5 for interest and storage", "Interest and storage"], :t, :end]], :ticks => [[0, "0"], [6, "6"], [12, "12"]], :xname => ["Months to delivery", "Months to delivery"])
+    d.plot(["Futures price", "Futures price"], [0, 12], [97, 107], [[:line, [[0, 100], [12, 105]], :m], [:line, [[0, 100], [12, 100]], :o, true], [:dot, 0, 100, :o, ["Front: 100", "Front: 100"], :downright], [:gap, 12, 100, 105, :a], [:dot, 12, 105, :a, ["Far: 105", "Far: 105"], :upleft], [:text, 11.7, 101.5, ["5 for interest and storage", "Interest and storage"], :t, :end]], :ticks => [[0, "0"], [6, "6"], [12, "12"]], :xname => ["Months to delivery", "Months to delivery"])
   end
 end

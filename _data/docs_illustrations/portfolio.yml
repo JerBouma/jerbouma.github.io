@@ -20,6 +20,7 @@ gross-leverage:
     "\\left\\lvert \\text{Value}_{i}\\right\\rvert": a
     "\\text{Value}_{i}": o
   title: Gross of 200 is 2 times the net of 100
+  chart: 'The example portfolio at the end of each year. It holds no short positions, so its gross and net value are the same and the leverage is 1:'
 load-into-the-toolkit:
   chart: >-
     The heatmap shows net profit margins by year from 2000 to 2026: Align Technology's margin in 2000
@@ -71,6 +72,7 @@ portfolio-performance:
     Invested Amount: o
   numbers: "\\frac{[a:90] + [g:15] + [v:5] - [o:100]}{[o:100]} = 10\\%"
   title: 'Given back 110 on 100 invested: a return of 10%'
+  chart: 'The positions of the example portfolio per week, with what was invested and what they are worth:'
 position-timing:
   lead: >-
     Take a position that was sold in two steps: two units after 10 days and three units after 4 days. The average
@@ -130,6 +132,7 @@ trade-list:
     Size: v
     Entry Price: o
   numbers: "\\frac{[a:200]}{[v:10] \\cdot [o:100]} = 20\\%"
+  chart: 'The trades of the example portfolio, where each sale closes the oldest purchase first:'
 trade-statistics:
   lead: >-
     Take five closed trades: three that made 100, 120 and 80, and two that lost 60 and 40. The profit
@@ -141,6 +144,7 @@ trade-statistics:
   color:
     "\\max\\left(\\text{PnL}_{i}, 0\\right)": a
     "\\min\\left(\\text{PnL}_{i}, 0\\right)": o
+  chart: 'The trades of the example portfolio summed up. All of them are long:'
 transactions-overview:
   lead: >-
     Take a purchase of 80 of shares with 20 of costs, so 100 is invested. The shares are now worth 120, a return
@@ -153,6 +157,7 @@ transactions-overview:
     Return: a
     Invested Amount: o
   title: 'Value of 120 on 100 invested, costs included: a return of 20%'
+  chart: 'The transactions of the example portfolio, with what each of them has returned so far:'
 transactions-performance:
   lead: >-
     Take the purchases of one period, which have returned 8% since. The same amounts put into the benchmark
@@ -164,6 +169,7 @@ transactions-performance:
   color:
     Return: a
     Benchmark Return: o
+  chart: 'The transactions of the example portfolio per quarter, next to the return of the benchmark:'
 turnover:
   lead: >-
     Take a portfolio with a gross value of 100 yesterday and 110 today, in which 21 was bought and sold during the
@@ -180,14 +186,16 @@ turnover:
   title: 'Trades of 21 on an average value of 105: a turnover of 20%'
 diversification:
   lead: >-
-    Take two shares that both have a volatility of 20% and move independently, with half the money in each. A bad
-    year of one often meets a good year of the other. The variance of the two together is 0.02, a volatility of
-    14.1%:
+    Take shares that each have a volatility of 20% and a correlation of 0.3 with one another. With half the money
+    in each of two shares, the variance is 0.026, a volatility of 16%. Every share that is added lowers it by
+    less, and what remains is the 11% that all shares have in common:
   draw: true
-  alt: Two waves of the same size that rise and fall at different moments, with a smaller wave for half of each.
+  alt: >-
+    The volatility of a portfolio falls from 20% with one share to 16% with two, and levels off near 11% as
+    shares are added.
   numbers: >-
     [v:0.5]^{2} \cdot [a:0.2]^{2} + [v:0.5]^{2} \cdot [a:0.2]^{2} + 2 \cdot [v:0.5] \cdot [v:0.5] \cdot [a:0.2]
-    \cdot [a:0.2] \cdot [g:0] = 0.02
+    \cdot [a:0.2] \cdot [g:0.3] = 0.026
   color:
     w_{i}: v
     w_{j}: v
@@ -195,4 +203,11 @@ diversification:
     "\\sigma_{j}": a
     "\\rho_{\\text{ij}}": g
   formula: 0
-  title: Two shares that swing 20% swing only 14% together
+  title: More shares lower the risk, down to the 11% that all shares have in common
+  chart: 'Four stocks at weights of 40%, 30%, 20% and 10% count as 3.3 stocks by weight, but as little more than one independent bet:'
+read-portfolio-dataset:
+  chart: 'The transactions of the example portfolio as they are read from the file:'
+classic-portfolios:
+  chart: 'All the classic portfolios, with the funds they hold and how often they are rebalanced:'
+historical-data:
+  chart: 'The daily prices of every stock in the example portfolio:'

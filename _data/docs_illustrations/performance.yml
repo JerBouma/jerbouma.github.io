@@ -228,6 +228,7 @@ grs-test-gibbons-ross-shanken:
     L: v
     "\\hat{\\alpha}' \\cdot \\hat{\\Sigma}^{-1} \\cdot \\hat{\\alpha}": g
     "\\bar{f}' \\cdot \\hat{\\Omega}^{-1} \\cdot \\bar{f}": "y"
+  chart: 'The three Fama-French factors explain the returns of six American sector funds from 2021 to 2025 well, as the p-value is far above 5%:'
 carhart-four-factor-model:
   lead: >-
     Take a fund whose excess return is 6.3% in a year, with loadings of 1.0 on the market premium of 5%,
@@ -1879,6 +1880,7 @@ probability-of-backtest-overfitting-pbo:
     "\\sum_{c=1}^{C} I_{c}": a
     C: o
   formula: 4
+  chart: 'Picking the best of eight American stocks on half of the data from 2016 to 2025, and testing the choice on the other half:'
 risk-free-rate:
   lead: >-
     Take a fund that returns 10% in a year in which Treasury bills pay 4%. Those 4 points could be had

@@ -1975,6 +1975,7 @@ indicator-summary:
   color:
     "\\text{Count}_{t}": a
     N_{t}: o
+  chart: 'Where Nvidia''s RSI stands in its own history, and what the shares did after it fell below 30:'
 factor-analysis:
   title: "Stocks with a high score mostly did better afterwards: a rank link of 0.89"
   lead: >-
@@ -2060,6 +2061,7 @@ fair-value-gaps:
   color:
     Gap Top: a
     Gap Bottom: o
+  chart: 'The fair value gaps of Apple in 2025. A 1 is a gap upwards and a -1 a gap downwards:'
 event-filter:
   title: "An event is marked when the changes add up to 2, here 2.2"
   lead: >-
@@ -3542,3 +3544,7 @@ overbought-and-oversold:
       label: Day 60
   alt: A line that rises above the dashed level of 70, falls below the level of 30 and recovers.
   chart: 'Apple was most overbought in July 2021, at 81, and most oversold in April 2025, at 20:'
+candlestick-patterns:
+  chart: 'The days in 2025 on which Apple, Microsoft or the S&P 500 formed an engulfing pattern. A positive value is bullish and a negative one bearish:'
+signals:
+  chart: 'The days on which the moving averages of Apple, Microsoft or the S&P 500 crossed. A 1 is a crossing upwards and a -1 a crossing downwards:'

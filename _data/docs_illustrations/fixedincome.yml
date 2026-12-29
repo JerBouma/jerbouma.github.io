@@ -93,6 +93,7 @@ bond-analytics:
     "\\text{PV}_{t}": a
   numbers: "[a:8.16] + [a:82.86] = 91.02"
   title: "Worth 91.02 today: 8.16 from nine coupons and 82.86 from the last payment"
+  chart: 'Four ten-year bonds that differ in coupon and yield, with everything there is to know about their price:'
 bond-equivalent-yield:
   lead: >-
     Take a Treasury bill of 100 that costs 99.2 and matures in 91 days. The discount yield counts the
@@ -1224,3 +1225,9 @@ traded-swap-rates:
   color:
     Traded Rate: a
     "\\text{Rate}_{i}": o
+10-year-government-bond-yield:
+  chart: 'The long-term government bond yields of Japan, the United States and Germany:'
+main-refinancing-operations-ecb:
+  chart: 'The rate that banks pay to borrow from the ECB for a week:'
+effective-federal-funds-rate-effr:
+  chart: 'The effective rate, with the range in which the trades of each day took place:'

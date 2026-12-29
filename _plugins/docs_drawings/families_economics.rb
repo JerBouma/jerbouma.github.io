@@ -116,15 +116,13 @@ module DocsIllustrations
     d.flow([1.5, :a, ["Trend growth: 1.5%", "Growth"]], [0.5, :o, ["Other causes: 0.5%", "Other"]], [nil, :m, ["Natural rate: 2%", "Rate"]])
   end
 
+  # the futures curve: a price per month of delivery, with the first and the last contract marked
   DRAWINGS["economics/commodity-term-structure"] = lambda do |d|
     v = [80, 78.4, 76.9, 75.5, 74.2, 73, 72]
-    base, u = d.s(206, 188), d.s(8, 7.2)
-    d.cols(base, u, v.each_with_index.map { |q, i| [q - 60, i.zero? ? "u-a" : i == 6 ? "u-o" : "f-a f-more", i.zero? || i == 6 ? q.to_i.to_s : nil, i.zero? ? "Now" : d.big? ? "#{i * 2} months" : (i * 2).to_s, i.zero? ? "a-t" : i == 6 ? "o-t" : "m"] }, :fill => 0.8)
-    d.line(0, base - 20 * u - 1, d.w, base - 20 * u - 1, "s-a dash")
-    d.t(d.w, base - 20 * u - 12, ["Futures 8 cheaper in a year", "8 cheaper"], "t", :end)
-    d.t(d.w, base + 42, "Months until delivery", "m", :end, :bold => false) unless d.big?
-    d.line(0, base, d.w, base, "l")
-    base + d.s(30, 50)
+    curve = v.each_with_index.map { |q, i| [i * 2, q] }
+    d.plot(nil, [-0.7, 13.4], [68.5, 82.5], [[:line, curve, :m], [:dots, curve[1..-2], :m], [:line, [[0, 80], [12, 80]], :a, true], [:gap, 12, 80, 72, :t, ["8 cheaper", "8 cheaper"], :left],
+                                             [:dot, 0, 80, :a, ["Front contract: 80", "Front: 80"], :upright], [:dot, 12, 72, :o, ["Far contract: 72", "Far: 72"], :down]],
+           :ticks => [[0, "Now"], [6, "6"], [12, "12"]], :xname => ["Months until delivery", "Months until delivery"])
   end
 
   DRAWINGS["economics/cost-of-carry"] = lambda do |d|
