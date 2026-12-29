@@ -91,7 +91,7 @@
    "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "Every September the members of the S&P 500 outside financials, real estate and utilities are tested on the seven criteria of the fiscal year before: sales of at least $800 million (Graham's $100 million of 1971 in 2025 prices), current assets of at least twice the current liabilities and long-term debt below the working capital, a profit in each of the last 10 years, a dividend in each of the last 20, earnings per share at least a third higher than 10 years before (three-year averages), and a price of at most 15 times the average earnings of the last three years and at most 22.5 times those earnings times the book value.",
-    "The two price tests use the share price at the end of September. Between 286 and 375 members were tested each year. A criterion that the statements don't reach back far enough to test counts as not met."
+    "The two price tests use the share price at the end of September. Between 286 and 375 members were tested each year. A criterion that the statements don't reach back far enough to test counts as not met; at most three companies a year had no failed test and one or more that couldn't be tested."
    ]
   },
   "gdi-criteria": {
@@ -123,11 +123,11 @@
        "data": [
         0.9973,
         0.1478,
-        0.6364,
-        0.5485,
-        0.7994,
-        0.186,
-        0.1159
+        0.6022,
+        0.4409,
+        0.7392,
+        0.1855,
+        0.1156
        ]
       }
      ],
@@ -153,9 +153,9 @@
        "data": [
         0.993,
         0.2937,
-        0.5513,
-        0.6705,
-        0.7592,
+        0.507,
+        0.4126,
+        0.6503,
         0.2657,
         0.1783
        ]
@@ -368,7 +368,7 @@
      "format": "usd",
      "series": [
       {
-       "name": "Met at least five of the seven",
+       "name": "Met five or more",
        "data": [
         1.0,
         1.035,
@@ -557,7 +557,7 @@
        ]
       },
       {
-       "name": "Average member tested",
+       "name": "Average member",
        "data": [
         1.0,
         1.031,
@@ -763,20 +763,20 @@
      "type": "bar",
      "title": "Return in the two largest falls",
      "x": [
-      "Pandemic crash, Jan to Mar 2020",
-      "Rate rises, Jan to Sep 2022"
+      "Pandemic crash, 2020",
+      "Rate rises, 2022"
      ],
      "format": "percent",
      "series": [
       {
-       "name": "Met at least five of the seven",
+       "name": "Met five or more",
        "data": [
         -0.3489,
         -0.247
        ]
       },
       {
-       "name": "Average member tested",
+       "name": "Average member",
        "data": [
         -0.2715,
         -0.2159
@@ -795,7 +795,7 @@
    "subtitle": "return per year minus the average member tested, equally weighted, October 2010 to December 2025 unless stated",
    "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
-    "Quality tests: size, financial condition, a profit in each of 10 years, a dividend in each of 20 and earnings growth. Price tests: at most 15 times the average earnings of three years, and that multiple times the price to book at most 22.5, at the share price at the end of September. Each group is every member that passed all of those tests.",
+    "Quality tests: size, financial condition, a profit in each of 10 years, a dividend in each of 20 and earnings growth. Price tests: at most 15 times the average earnings of three years, and that multiple times the price to book at most 22.5, at the share price at the end of September. Each group is every member that passed all of those tests; without the balance sheet test, the four other quality tests.",
     "The halves split the test at the end of September 2018. Met at least six: the members that met six or seven. Price tests at the fiscal year end: the two price tests at the share price at the end of the fiscal year, as the Toolkit calculates them, instead of September. Current ratio of 1.5: the financial condition test with current assets of 1.5 times the current liabilities. After costs: 0.5% for every sale and purchase of the companies replaced each year, about 34% of the group. Weighted by market value: the group and the average member both weighted by market value."
    ],
    "tabs": [
@@ -805,6 +805,7 @@
      "x": [
       "Met at least five",
       "Passed the five quality tests",
+      "Passed the five quality tests without the balance sheet test",
       "Passed the two price tests"
      ],
      "format": "percent",
@@ -814,6 +815,7 @@
        "data": [
         -0.004,
         0.0158,
+        -0.0025,
         -0.022
        ]
       }

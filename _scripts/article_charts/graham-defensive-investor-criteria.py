@@ -58,7 +58,7 @@ LABELS = {
     "Moderate Price to Earnings": "P/E of 15 or less",
     "Moderate Price to Assets": "P/E times P/B of 22.5 or less",
 }
-FALLS = {"Pandemic crash, Jan to Mar 2020": ("2020-01", "2020-03"), "Rate rises, Jan to Sep 2022": ("2022-01", "2022-09")}
+FALLS = {"Pandemic crash, 2020": ("2020-01", "2020-03"), "Rate rises, 2022": ("2022-01", "2022-09")}
 
 
 def values(series, digits: int = 4) -> list:
@@ -182,6 +182,7 @@ def backtest(data, fiscal_year_price=False, current_ratio=2.0):
             "All seven": met[met == 7].index, "At least six": met[met >= 6].index, "At least five": met[met >= 5].index,
             "Two or fewer": met[met <= 2].index,
             "Five quality tests": met.index[frame[QUALITY].fillna(0).sum(axis=1) == 5],
+            "Four quality tests": met.index[frame[[k for k in QUALITY if k != "Strong Financial Condition"]].fillna(0).sum(axis=1) == 4],
             "Two price tests": met.index[frame[PRICE].fillna(0).sum(axis=1) == 2],
             "Average member": met.index, "Every member": pd.Index(names),
         }
@@ -200,7 +201,8 @@ def backtest(data, fiscal_year_price=False, current_ratio=2.0):
                         "At least five": len(sets["At least five"]), "Tested": len(eligible),
                         "Five quality tests": len(sets["Five quality tests"]), "Two price tests": len(sets["Two price tests"]),
                         "names seven": sorted(sets["All seven"]), "names five": sorted(sets["At least five"])}
-        shares[year] = {k: float(frame[k].mean()) for k in CRITERIA}
+        shares[year] = {k: float(frame[k].fillna(0).mean()) for k in CRITERIA}
+        shares[year]["unknown"] = int(((frame != 0).all(axis=1) & frame.isna().any(axis=1)).sum())
         shares[year] |= {f"drop {k}": int((frame.drop(columns=k).fillna(0).sum(axis=1) == 6).sum()) for k in CRITERIA}
         shares[year]["sector five"] = data["sector"].reindex(list(sets["At least five"])).value_counts().to_dict()
     return {"groups": pd.DataFrame({k: pd.concat(v) for k, v in groups.items()}), "counts": counts, "shares": shares,
@@ -242,7 +244,8 @@ def main() -> None:
             "earnings of the last three years and at most 22.5 times those earnings times the book value.",
             f"The two price tests use the share price at the end of September. Between {min(tested.values())} and "
             f"{max(tested.values())} members were tested each year. A criterion that the statements don't reach back far "
-            "enough to test counts as not met.",
+            "enough to test counts as not met; at most three companies a year had no failed test and one or more that "
+            "couldn't be tested.",
         ],
     }
     facts["counts"] = {y: {k: v for k, v in c.items()} for y, c in test["counts"].items()}
@@ -268,7 +271,7 @@ def main() -> None:
     facts["shares"] = {y: {k: (round(v * 100) if isinstance(v, float) else v) for k, v in s.items()} for y, s in test["shares"].items()}
 
     # 3. value of $1 in the members that met at least five criteria against the average member, and the falls
-    frame = g[["At least five", "Average member"]].loc[a:b].rename(columns={"At least five": "Met at least five of the seven", "Average member": "Average member tested"})
+    frame = g[["At least five", "Average member"]].loc[a:b].rename(columns={"At least five": "Met five or more", "Average member": "Average member"})
     wealth = (1 + frame.fillna(0)).cumprod()
     wealth = pd.concat([pd.DataFrame(1.0, index=[wealth.index[0] - 1], columns=wealth.columns), wealth])
     wealth.index = [str(m) for m in wealth.index]
@@ -322,8 +325,13 @@ def main() -> None:
     split = {
         "Met at least five": lead(g["At least five"], g["Average member"]),
         "Passed the five quality tests": lead(g["Five quality tests"], g["Average member"]),
+        "Passed the five quality tests without the balance sheet test": lead(g["Four quality tests"], g["Average member"]),
         "Passed the two price tests": lead(g["Two price tests"], g["Average member"]),
     }
+    facts["four quality tests"] = round(lead(g["Four quality tests"], g["Average member"]) * 100, 1)
+    facts["t four quality"] = round(t_value((g["Four quality tests"] - g["Average member"]).loc[a:b]), 1)
+    facts["unknown per year"] = {y: v["unknown"] for y, v in test["shares"].items()}
+    facts["standing alone"] = {k: sum(v[f"drop {k}"] - test["counts"][y]["All seven"] for y, v in test["shares"].items()) for k in CRITERIA}
     checks = {
         "As tested": lead(g["At least five"], g["Average member"]),
         "First half, 2010 to 2018": lead(g["At least five"], g["Average member"], *HALVES[0]),
@@ -343,7 +351,7 @@ def main() -> None:
             "Quality tests: size, financial condition, a profit in each of 10 years, a dividend in each of 20 and earnings "
             "growth. Price tests: at most 15 times the average earnings of three years, and that multiple times the price "
             "to book at most 22.5, at the share price at the end of September. Each group is every member that passed all "
-            "of those tests.",
+            "of those tests; without the balance sheet test, the four other quality tests.",
             "The halves split the test at the end of September 2018. Met at least six: the members that met six or seven. "
             "Price tests at the fiscal year end: the two price tests at the share price at the end of the fiscal year, as "
             "the Toolkit calculates them, instead of September. Current ratio of 1.5: the financial condition test with "
