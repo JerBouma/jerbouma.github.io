@@ -101,7 +101,7 @@
    "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
    "note": [
     "Each criterion is tested on the fiscal year before the September of the sort, the two price tests at the share price at the end of September. A strong balance sheet: current assets of at least twice the current liabilities and long-term debt no larger than the working capital. The P/E is the price over the average diluted earnings per share of the last three fiscal years, the P/B the price over the book value per share.",
-    "The share counts the members that passed out of those tested; a criterion that can't be tested for lack of history counts as not passed."
+    "The share counts the members that passed out of those tested; a criterion that can't be tested for lack of history counts as not passed. Over the 16 years, a company met the six other criteria but failed the balance sheet test 116 times, against 29 times for the next, the combined price test."
    ],
    "tabs": [
     {
