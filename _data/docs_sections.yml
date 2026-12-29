@@ -21,7 +21,6 @@ readings:
   discovery/company-list: 'A company appears once for every exchange'
   discovery/etf-list: 'Every filter takes one value or a'
   discovery/index-list: 'Every filter takes one value or a'
-  discovery/instrument-categories: 'Listings are counted rather than companies, so'
   discovery/instrument-profile: 'Instruments of different asset classes can be'
   discovery/exchange-listings: 'Two listings belong together when they share'
   discovery/similar-stocks: 'The industry comes from a classification with'

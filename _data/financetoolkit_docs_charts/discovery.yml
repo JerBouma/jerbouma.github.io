@@ -234,7 +234,6 @@ get_instrument_categories:
   chart: hbar
   columns: [Instruments]
   sort: desc
-  format: number
   title: Instruments per Industry Group
   subtitle: Dutch companies, counted per listing
 
