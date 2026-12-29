@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Accounting writes research off as a cost in the year it is spent, so a company that invests in its future looks less profitable than it is. If investors fall for that, research-heavy shares should be cheap and go on to earn more."
 key_points:
   - "From October 2010 to December 2025 the fifth of S&P 500 members with the most research spending for their market value returned about 18% a year, against about 10% for the fifth with the least."
-  - "Ranked against companies in their own sector, the most and least research-heavy shares returned about the same, about 16% a year. The lead came from being in technology and health care."
+  - "Ranked against companies in their own sector, the most and least research-heavy shares returned about the same, about 16% a year. The lead came from the industries the companies were in, mostly technology and health care."
   - "Since 1963 the research-heavy industries as a group returned about 12% a year against 11% for the US market, a gap that could simply be chance, and they only matched it from 1963 to 1979 and trailed it in the 2000s."
 cover:
   image: /assets/images/articles/rd-intensity-stock-returns/cover.jpg
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-One dollar put at the end of September 2010 in the fifth of S&P 500 members that spent the most on research and development for their market value, and moved every year to the companies that did so next, grew to about $12.60 by the end of 2025. The same dollar in the fifth that spent the least grew to about $4.20, and in the average member to about $6.
+One dollar put at the end of September 2010 in the fifth of S&P 500 members that spent the most on research and development for their market value, and moved every year to the companies that did so next, grew to about $12.70 by the end of 2025. The same dollar in the fifth that spent the least grew to about $4.30, and in the average member to about $6.
 
 Do investors undervalue the money companies spend on research? In these years the research-heavy shares earned far more, but almost all of that lead came from the industries they were in. Ranked against companies in their own sector, the most and least research-heavy shares returned about the same. Standard theory says that a figure every company reports, such as its research spending, should already be in the share price, and this test is in line with that. It doesn't ask whether research pays off for a company, only whether the share price was too low for it. I use the S&P 500 members from 2010 to 2025 and Kenneth French's US industry returns since 1963.
 
@@ -49,31 +49,38 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# tickers whose statements now belong to a later company with the same ticker, and the second share class of companies listed twice
+LEFT_OUT = ["ALTR", "BBBY", "BEAM", "CPWR", "DYN", "FRX", "MI", "MMI", "PLL", "POM", "S", "STI", "TE", "SE", "GOOG", "FOX", "NWS", "DISCK"]
+
 # the S&P 500 members at the end of every year, including the companies that left the index later
-members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(2009, 2025)}
+members = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index if t not in LEFT_OUT] for year in range(2009, 2025)}
 tickers = sorted(set().union(*members.values()))
 
 # research and development and revenue of every fiscal year
 spent, sales = [], []
 for i in range(0, len(tickers), 40):
-    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2008-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2004-01-01", end_date="2025-12-31", benchmark_ticker=None)
     income = toolkit.get_income_statement()
     income.columns = [int(str(c)[:4]) for c in income.columns]
     spent.append(income.xs("Research and Development Expenses", level=1))
     sales.append(income.xs("Revenue", level=1))
-spent, sales = pd.concat(spent), pd.concat(sales)
+spent, sales = pd.concat(spent).clip(lower=0), pd.concat(sales)
+
+# a company that reports research in some fiscal years and nothing in others has a gap in the data: those years are left out
+reports = (spent > 0).any(axis=1)
+known = (spent > 0) | ~reports.values[:, None]
 
 # all members together: research and development over revenue, companies without it counted as zero
 share_of_revenue = pd.Series({
-    year: spent.reindex(members[year])[year].clip(lower=0).fillna(0).where(sales.reindex(members[year])[year] > 0).sum()
-    / sales.reindex(members[year])[year].where(lambda s: s > 0).sum()
+    year: spent.reindex(members[year])[year].fillna(0).where(known.reindex(members[year])[year].fillna(False) & (sales.reindex(members[year])[year] > 0)).sum()
+    / sales.reindex(members[year])[year].where(known.reindex(members[year])[year].fillna(False) & (sales.reindex(members[year])[year] > 0)).sum()
     for year in members
 })
 ```
 {% endcapture %}
 {% include ft-chart.html id="rdi-spend" src="/assets/data/article-charts.json" label="Research and development as a share of the revenue of S&P 500 members, fiscal years 2009 to 2024" code=code_spend mcp="What was research and development as a share of revenue (R&D intensity) of Apple, Microsoft, Merck, Intel and Ford in every fiscal year from 2009 to 2024?" %}
 
-**Research and development went from under 2% of the revenue of S&P 500 members to almost 4%.** The share stayed flat until the early 2010s and rose almost every year after that, the years in which technology companies grew into the largest in the index.
+**Research and development went from about 2% of the revenue of S&P 500 members to about 3.6%.** The share stayed about flat until the early 2010s and rose almost every year after that. The companies that were in the index in both 2009 and 2024 show about the same rise, so it didn't only come from new members.
 
 In 2001 Louis Chan, Josef Lakonishok and Theodore Sougiannis asked whether investors look past the accounts.[^cls] They found that companies doing research earned about the same as companies without it. Those with a lot of research for their market value, often after a poor run in their share price, did earn more in the years after. Their reading was that investors were too pessimistic about beaten-down companies with large research budgets.
 
@@ -93,35 +100,76 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# tickers whose statements now belong to a later company with the same ticker, and the second share class of companies listed twice
+LEFT_OUT = ["ALTR", "BBBY", "BEAM", "CPWR", "DYN", "FRX", "MI", "MMI", "PLL", "POM", "S", "STI", "TE", "SE", "GOOG", "FOX", "NWS", "DISCK"]
+
 # the S&P 500 members at the end of every September, including the companies that left the index later
-members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-09-30").index) for year in range(2010, 2026)}
-tickers = sorted(set().union(*members.values()))
+members = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-09-30").index if t not in LEFT_OUT] for year in range(2010, 2026)}
+members_april = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-04-30").index if t not in LEFT_OUT] for year in range(2010, 2026)}
+tickers = sorted(set().union(*members.values(), *members_april.values()))
 
-# per fiscal year: research and development over the market value at the end of the year, and monthly prices
-ratios, prices = [], []
+# per fiscal year: research and development over the market value at the end of the year, the checks on the data, and monthly prices
+tables, prices, sectors = {}, [], []
 for i in range(0, len(tickers), 40):
-    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2008-01-01", end_date="2025-12-31", benchmark_ticker=None)
-    ratio = toolkit.ratios.get_research_and_development_ratio(method="market_cap")
-    ratios.append(ratio.set_axis([int(str(c)[:4]) for c in ratio.columns], axis=1))
+    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2004-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    years = lambda table: table.set_axis([int(str(c)[:4]) for c in table.columns], axis=1)
+    market_value, dividend_yield = years(toolkit.ratios.get_market_cap()), years(toolkit.ratios.get_dividend_yield())
+    dividends = years(toolkit.get_cash_flow_statement().xs("Common Dividends Paid", level=1)).reindex_like(market_value)
+    check = (-dividends / market_value) / dividend_yield
+    for name, table in {
+        "R&D over market value": years(toolkit.ratios.get_research_and_development_ratio(method="market_cap")),
+        "R&D over revenue": years(toolkit.ratios.get_research_and_development_ratio(method="revenue")),
+        "Market value": market_value,
+        # a year is unreliable when the dividends paid are far from the dividend yield times the market value
+        "Unreliable": (dividend_yield > 0.002) & ((check < 0.5) | (check > 2)),
+    }.items():
+        tables.setdefault(name, []).append(table)
     prices.append(toolkit.get_historical_data(period="monthly")["Adj Close"])
-ratios = pd.concat(ratios)
+    sectors.append(toolkit.get_profile().loc["Sector"])
+tables = {name: pd.concat(parts) for name, parts in tables.items()}
+sector = pd.concat(sectors)
+# a company that reports research in some fiscal years and nothing in others has a gap in the data: those years count as unknown
+reports = (tables["R&D over market value"] > 0).any(axis=1)
+unknown = ~(tables["R&D over market value"] > 0) & reports.values[:, None]
+
 prices = pd.concat(prices, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
-returns = prices.pct_change(fill_method=None).mask(lambda r: (r > 3) | (r < -0.95)).loc[:"2025-12"]
+# a price that stays the same at two or more month-ends in a row is a gap in the data: leave it and the month after it out
+same = prices.diff() == 0
+stale = same & (same.shift(1, fill_value=False) | same.shift(-1, fill_value=False))
+returns = prices.pct_change(fill_method=None).mask(stale | stale.shift(1, fill_value=False)).mask(lambda r: (r > 3) | (r < -0.95)).loc[:"2025-12"]
 
-# every September the members with research, sorted into fifths on the fiscal year before, held equally weighted for a year
-groups = []
-for year in range(2010, 2026):
-    formed = pd.Period(f"{year}-09", "M")
-    hold = returns.loc[formed + 1 : formed + 12]
-    names = [t for t in members[year] if t in returns and pd.notna(returns.at[formed, t])]
-    score = ratios.reindex(names)[year - 1].where(lambda s: s > 0).dropna()
-    fifth = pd.qcut(score.rank(method="first"), 5, labels=False)
-    without = [t for t in names if t not in score.index]
-    groups.append(pd.DataFrame({f"Fifth {i + 1}": hold[fifth[fifth == i].index].mean(axis=1) for i in range(5)})
-                  .assign(**{"No R&D": hold[without].mean(axis=1), "All members": hold[names].mean(axis=1)}))
-groups = pd.concat(groups)
 
-return_per_year = (1 + groups).prod() ** (12 / len(groups)) - 1
+def fifths(measure="R&D over market value", month=9, weighted=False, within_sector=False, only=None, drop=(), members=members):
+    # every September the members with research in the fiscal year before, sorted into fifths and held equally weighted for a year
+    groups = []
+    for year in range(2010, 2026):
+        formed = pd.Period(f"{year}-{month:02d}", "M")
+        hold = returns.loc[formed + 1 : min(formed + 12, pd.Period("2025-12", "M"))]
+        names = [t for t in members[year] if t in returns and pd.notna(returns.at[formed, t]) and t not in drop
+                 and not tables["Unreliable"].reindex(index=[t], columns=[year - 1]).fillna(False).iat[0, 0]
+                 and not unknown.reindex(index=[t], columns=[year - 1]).fillna(False).iat[0, 0]]
+        score = tables[measure].reindex(names)[year - 1].where(lambda s: s > 0).dropna()
+        without = [t for t in names if t not in score.index and pd.notna(tables["Market value"].reindex(index=[t], columns=[year - 1]).iat[0, 0])]
+        if only:
+            score = score[sector.reindex(score.index).isin(only)]
+        if within_sector:
+            # rank within every sector with at least ten companies that report research and development
+            own = sector.reindex(score.index).dropna()
+            score = score[own[own.map(own.value_counts()) >= 10].index]
+            fifth = score.groupby(own[score.index]).transform(lambda s: pd.qcut(s.rank(method="first"), 5, labels=False)).astype(int)
+        else:
+            fifth = pd.qcut(score.rank(method="first"), 5, labels=False)
+        weights = tables["Market value"].reindex(score.index)[year - 1].clip(lower=0) if weighted else pd.Series(1.0, index=score.index)
+        mean = lambda group: (hold[group] * weights[group]).sum(axis=1) / (hold[group].notna() * weights[group]).sum(axis=1)
+        groups.append(pd.DataFrame({f"Fifth {i + 1}": mean(fifth[fifth == i].index) for i in range(5)})
+                      .assign(**{"No R&D": hold[without].mean(axis=1), "All members": hold[names].mean(axis=1)}))
+    return pd.concat(groups)
+
+
+per_year = lambda r: (1 + r.dropna()).prod() ** (12 / len(r.dropna())) - 1
+
+groups = fifths()
+return_per_year = groups.apply(per_year)
 value_of_one_dollar = (1 + groups[["Fifth 5", "All members", "Fifth 1"]]).cumprod()
 
 # the lead of the most over the least research-heavy fifth that the five factors and momentum don't explain
@@ -133,18 +181,19 @@ unexplained = sm.OLS(lead, sm.add_constant(factors.reindex(lead.index))).fit().p
 {% endcapture %}
 {% include ft-chart.html id="rdi-fifths" src="/assets/data/article-charts.json" label="Compound return per year of S&P 500 members sorted into fifths on research and development over market value, October 2010 to December 2025, and the value of one dollar" code=code_fifths mcp="What was the research and development to market cap ratio of Merck, Intel, Western Digital, Apple and Electronic Arts in every fiscal year from 2009 to 2024?" %}
 
-**The fifth with the most research for its market value returned about 18% a year, the fifth with the least about 10%.** The order held almost step by step from one fifth to the next, and the members without any research returned about 11.5%, close to the least research-heavy fifth.
+**The fifth with the most research for its market value returned about 18% a year, the fifth with the least about 10%.** The order held step by step from one fifth to the next, and the members without any research returned about 12%, a little more than the least research-heavy fifth.
 
 The lead didn't come with much more risk. The research-heavy fifth swung only a little more than the least research-heavy one, and the standard factors for size, value, profitability, investment and momentum explain almost none of the gap. Over fifteen years that is too large to be chance. Up to this point it looks like the result Chan, Lakonishok and Sougiannis found, which makes the next question which companies were in that top fifth.
 
 ## Within Each Sector the Lead Was Gone
 
-About half of the most research-heavy fifth were technology companies and a quarter health care companies, in most years names such as Intel, Western Digital, Micron, Merck and Bristol-Myers Squibb. The least research-heavy fifth held many companies that spend little on research for their size, such as makers of consumer goods and materials. A sort across the whole index can therefore pick an industry as much as a company. To separate the two, I ranked the companies against the others in their own sector:
+About half of the most research-heavy fifth were technology companies and a quarter health care companies, in most years names such as Intel, Western Digital, Micron, Merck and Bristol-Myers Squibb. The least research-heavy fifth held many companies that spend little on research for their size, such as materials, industrial and consumer staples companies. A sort across the whole index can therefore pick an industry as much as a company. To separate the two, I ranked the companies against the others in their own sector:
 
 {% capture code_sectors %}
 ```python
 # pip install financetoolkit
 import pandas as pd
+import statsmodels.api as sm
 
 from financetoolkit import Discovery, Toolkit
 
@@ -152,31 +201,58 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
-members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-09-30").index) for year in range(2010, 2026)}
-tickers = sorted(set().union(*members.values()))
+# tickers whose statements now belong to a later company with the same ticker, and the second share class of companies listed twice
+LEFT_OUT = ["ALTR", "BBBY", "BEAM", "CPWR", "DYN", "FRX", "MI", "MMI", "PLL", "POM", "S", "STI", "TE", "SE", "GOOG", "FOX", "NWS", "DISCK"]
 
-# research and development over market value per fiscal year, monthly prices and the sector of every company
-ratios, prices, sectors = [], [], []
+# the S&P 500 members at the end of every September, including the companies that left the index later
+members = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-09-30").index if t not in LEFT_OUT] for year in range(2010, 2026)}
+members_april = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-04-30").index if t not in LEFT_OUT] for year in range(2010, 2026)}
+tickers = sorted(set().union(*members.values(), *members_april.values()))
+
+# per fiscal year: research and development over the market value at the end of the year, the checks on the data, and monthly prices
+tables, prices, sectors = {}, [], []
 for i in range(0, len(tickers), 40):
-    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2008-01-01", end_date="2025-12-31", benchmark_ticker=None)
-    ratio = toolkit.ratios.get_research_and_development_ratio(method="market_cap")
-    ratios.append(ratio.set_axis([int(str(c)[:4]) for c in ratio.columns], axis=1))
+    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2004-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    years = lambda table: table.set_axis([int(str(c)[:4]) for c in table.columns], axis=1)
+    market_value, dividend_yield = years(toolkit.ratios.get_market_cap()), years(toolkit.ratios.get_dividend_yield())
+    dividends = years(toolkit.get_cash_flow_statement().xs("Common Dividends Paid", level=1)).reindex_like(market_value)
+    check = (-dividends / market_value) / dividend_yield
+    for name, table in {
+        "R&D over market value": years(toolkit.ratios.get_research_and_development_ratio(method="market_cap")),
+        "R&D over revenue": years(toolkit.ratios.get_research_and_development_ratio(method="revenue")),
+        "Market value": market_value,
+        # a year is unreliable when the dividends paid are far from the dividend yield times the market value
+        "Unreliable": (dividend_yield > 0.002) & ((check < 0.5) | (check > 2)),
+    }.items():
+        tables.setdefault(name, []).append(table)
     prices.append(toolkit.get_historical_data(period="monthly")["Adj Close"])
     sectors.append(toolkit.get_profile().loc["Sector"])
-ratios, sector = pd.concat(ratios), pd.concat(sectors)
+tables = {name: pd.concat(parts) for name, parts in tables.items()}
+sector = pd.concat(sectors)
+# a company that reports research in some fiscal years and nothing in others has a gap in the data: those years count as unknown
+reports = (tables["R&D over market value"] > 0).any(axis=1)
+unknown = ~(tables["R&D over market value"] > 0) & reports.values[:, None]
+
 prices = pd.concat(prices, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
-returns = prices.pct_change(fill_method=None).mask(lambda r: (r > 3) | (r < -0.95)).loc[:"2025-12"]
+# a price that stays the same at two or more month-ends in a row is a gap in the data: leave it and the month after it out
+same = prices.diff() == 0
+stale = same & (same.shift(1, fill_value=False) | same.shift(-1, fill_value=False))
+returns = prices.pct_change(fill_method=None).mask(stale | stale.shift(1, fill_value=False)).mask(lambda r: (r > 3) | (r < -0.95)).loc[:"2025-12"]
 
 
-def fifths(within_sector=False, only=None):
+def fifths(measure="R&D over market value", month=9, weighted=False, within_sector=False, only=None, drop=(), members=members):
+    # every September the members with research in the fiscal year before, sorted into fifths and held equally weighted for a year
     groups = []
     for year in range(2010, 2026):
-        formed = pd.Period(f"{year}-09", "M")
-        hold = returns.loc[formed + 1 : formed + 12]
-        names = [t for t in members[year] if t in returns and pd.notna(returns.at[formed, t])]
-        score = ratios.reindex(names)[year - 1].where(lambda s: s > 0).dropna()
+        formed = pd.Period(f"{year}-{month:02d}", "M")
+        hold = returns.loc[formed + 1 : min(formed + 12, pd.Period("2025-12", "M"))]
+        names = [t for t in members[year] if t in returns and pd.notna(returns.at[formed, t]) and t not in drop
+                 and not tables["Unreliable"].reindex(index=[t], columns=[year - 1]).fillna(False).iat[0, 0]
+                 and not unknown.reindex(index=[t], columns=[year - 1]).fillna(False).iat[0, 0]]
+        score = tables[measure].reindex(names)[year - 1].where(lambda s: s > 0).dropna()
+        without = [t for t in names if t not in score.index and pd.notna(tables["Market value"].reindex(index=[t], columns=[year - 1]).iat[0, 0])]
         if only:
-            score = score[sector.reindex(score.index) == only]
+            score = score[sector.reindex(score.index).isin(only)]
         if within_sector:
             # rank within every sector with at least ten companies that report research and development
             own = sector.reindex(score.index).dropna()
@@ -184,24 +260,28 @@ def fifths(within_sector=False, only=None):
             fifth = score.groupby(own[score.index]).transform(lambda s: pd.qcut(s.rank(method="first"), 5, labels=False)).astype(int)
         else:
             fifth = pd.qcut(score.rank(method="first"), 5, labels=False)
-        groups.append(pd.DataFrame({"Least R&D": hold[fifth[fifth == 0].index].mean(axis=1), "Most R&D": hold[fifth[fifth == 4].index].mean(axis=1)}))
-    groups = pd.concat(groups)
-    return (1 + groups).prod() ** (12 / len(groups)) - 1
+        weights = tables["Market value"].reindex(score.index)[year - 1].clip(lower=0) if weighted else pd.Series(1.0, index=score.index)
+        mean = lambda group: (hold[group] * weights[group]).sum(axis=1) / (hold[group].notna() * weights[group]).sum(axis=1)
+        groups.append(pd.DataFrame({f"Fifth {i + 1}": mean(fifth[fifth == i].index) for i in range(5)})
+                      .assign(**{"No R&D": hold[without].mean(axis=1), "All members": hold[names].mean(axis=1)}))
+    return pd.concat(groups)
 
+
+per_year = lambda r: (1 + r.dropna()).prod() ** (12 / len(r.dropna())) - 1
 
 comparison = pd.DataFrame({
-    "All together": fifths(),
-    "Within sectors": fifths(within_sector=True),
-    "Technology": fifths(only="Technology"),
-    "Health care": fifths(only="Healthcare"),
-}).T
+    "All together": fifths()[["Fifth 1", "Fifth 5"]].apply(per_year),
+    "Within sectors": fifths(within_sector=True)[["Fifth 1", "Fifth 5"]].apply(per_year),
+    "Technology": fifths(only=["Technology"])[["Fifth 1", "Fifth 5"]].apply(per_year),
+    "Health care": fifths(only=["Healthcare"])[["Fifth 1", "Fifth 5"]].apply(per_year),
+}).T.set_axis(["Least R&D", "Most R&D"], axis=1)
 ```
 {% endcapture %}
 {% include ft-chart.html id="rdi-sectors" src="/assets/data/article-charts.json" label="Compound return per year of the most and least research-heavy fifths of S&P 500 members across and within sectors, October 2010 to December 2025" code=code_sectors mcp="What were the sector and the research and development to market cap ratio in fiscal 2024 of Merck, Pfizer, Intel, Qualcomm and Nvidia?" %}
 
 **Ranked within their own sector, the most and least research-heavy shares both returned about 16% a year.** The gap of about 8 points a year between the two fifths in the first sort shrank to almost nothing. Within technology alone the research-heavy companies did a little better, and within health care they did about the same, both differences that could simply be chance.
 
-So the lead in the first sort came from owning technology and health care shares in years when technology did very well. That is a bet on industries, which an investor can make more simply and more cheaply than through a research ratio. Within an industry, which is where the original idea would have to show, there was no sign that investors priced research too low.
+So the lead in the first sort came from which industries the companies were in, in years when technology did very well. Outside technology and health care it looked the same: across the other sectors the research-heavy companies did better, and ranked within each of them they did slightly worse, though neither difference is large enough to rule out chance. Within an industry, which is where the original idea would have to show, there was no sign that investors priced research too low.
 
 ## Research-Heavy Industries Led Only in Some Decades
 
@@ -238,16 +318,17 @@ So the S&P 500 test fell in one of the good stretches for these industries. A re
 
 ## Where It Misleads: Weighting and the Later Years
 
-The first trap is the weighting. The test gives every company the same weight, so a small member counts as much as Apple. Weighted by market value, the most research-heavy fifth still returned more, about 17.5% a year against 12%, but the monthly returns swing so much that the gap could simply be chance.
+The first trap is the weighting. The test gives every company the same weight, so a small member counts as much as Apple. Weighted by market value, the most research-heavy fifth still came out ahead, by about 5 points a year, but the monthly returns swing so much that this could simply be chance.
 
 The second trap is the period. Most of the lead came in the first seven years: from the autumn of 2010 to September 2017 the gap was about 11 points a year, and in the eight years after it about 5 points, small enough to be chance. A sorting rule that works in one half of a sample and fades in the other is a weak base for a forecast.
 
-The third is to think that a few stocks carried it. Leaving out five chip and memory makers, Micron, Western Digital, AMD, Nvidia and Lam Research, takes about one and a half points off the gap, and what is left is still too large to be chance:
+The third is to think that a few stocks carried it. Leaving out five chip and memory makers, Micron, Western Digital, AMD, Nvidia and Lam Research, takes a little over one point off the gap, and what is left is still too large to be chance:
 
 {% capture code_checks %}
 ```python
 # pip install financetoolkit
 import pandas as pd
+import statsmodels.api as sm
 
 from financetoolkit import Discovery, Toolkit
 
@@ -255,37 +336,79 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
-members = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-09-30").index) for year in range(2010, 2026)}
-members_april = {year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-04-30").index) for year in range(2010, 2026)}
+# tickers whose statements now belong to a later company with the same ticker, and the second share class of companies listed twice
+LEFT_OUT = ["ALTR", "BBBY", "BEAM", "CPWR", "DYN", "FRX", "MI", "MMI", "PLL", "POM", "S", "STI", "TE", "SE", "GOOG", "FOX", "NWS", "DISCK"]
+
+# the S&P 500 members at the end of every September, including the companies that left the index later
+members = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-09-30").index if t not in LEFT_OUT] for year in range(2010, 2026)}
+members_april = {year: [t for t in discovery.get_index_constituents("S&P 500", date=f"{year}-04-30").index if t not in LEFT_OUT] for year in range(2010, 2026)}
 tickers = sorted(set().union(*members.values(), *members_april.values()))
 
-# research and development over market value and over revenue, the market value and monthly prices
-over_value, over_revenue, market_value, prices = [], [], [], []
+# per fiscal year: research and development over the market value at the end of the year, the checks on the data, and monthly prices
+tables, prices, sectors = {}, [], []
 for i in range(0, len(tickers), 40):
-    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2008-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="2004-01-01", end_date="2025-12-31", benchmark_ticker=None)
     years = lambda table: table.set_axis([int(str(c)[:4]) for c in table.columns], axis=1)
-    over_value.append(years(toolkit.ratios.get_research_and_development_ratio(method="market_cap")))
-    over_revenue.append(years(toolkit.ratios.get_research_and_development_ratio(method="revenue")))
-    market_value.append(years(toolkit.ratios.get_market_cap()))
+    market_value, dividend_yield = years(toolkit.ratios.get_market_cap()), years(toolkit.ratios.get_dividend_yield())
+    dividends = years(toolkit.get_cash_flow_statement().xs("Common Dividends Paid", level=1)).reindex_like(market_value)
+    check = (-dividends / market_value) / dividend_yield
+    for name, table in {
+        "R&D over market value": years(toolkit.ratios.get_research_and_development_ratio(method="market_cap")),
+        "R&D over revenue": years(toolkit.ratios.get_research_and_development_ratio(method="revenue")),
+        "Market value": market_value,
+        # a year is unreliable when the dividends paid are far from the dividend yield times the market value
+        "Unreliable": (dividend_yield > 0.002) & ((check < 0.5) | (check > 2)),
+    }.items():
+        tables.setdefault(name, []).append(table)
     prices.append(toolkit.get_historical_data(period="monthly")["Adj Close"])
-over_value, over_revenue, market_value = pd.concat(over_value), pd.concat(over_revenue), pd.concat(market_value)
+    sectors.append(toolkit.get_profile().loc["Sector"])
+tables = {name: pd.concat(parts) for name, parts in tables.items()}
+sector = pd.concat(sectors)
+# a company that reports research in some fiscal years and nothing in others has a gap in the data: those years count as unknown
+reports = (tables["R&D over market value"] > 0).any(axis=1)
+unknown = ~(tables["R&D over market value"] > 0) & reports.values[:, None]
+
 prices = pd.concat(prices, axis=1).pipe(lambda t: t.loc[:, ~t.columns.duplicated()])
-returns = prices.pct_change(fill_method=None).mask(lambda r: (r > 3) | (r < -0.95)).loc[:"2025-12"]
+# a price that stays the same at two or more month-ends in a row is a gap in the data: leave it and the month after it out
+same = prices.diff() == 0
+stale = same & (same.shift(1, fill_value=False) | same.shift(-1, fill_value=False))
+returns = prices.pct_change(fill_method=None).mask(stale | stale.shift(1, fill_value=False)).mask(lambda r: (r > 3) | (r < -0.95)).loc[:"2025-12"]
 
 
-def lead(ratio=over_value, month=9, weighted=False, drop=(), members=members):
-    # the average monthly return of the most minus the least research-heavy fifth, times twelve
+def fifths(measure="R&D over market value", month=9, weighted=False, within_sector=False, only=None, drop=(), members=members):
+    # every September the members with research in the fiscal year before, sorted into fifths and held equally weighted for a year
     groups = []
     for year in range(2010, 2026):
         formed = pd.Period(f"{year}-{month:02d}", "M")
         hold = returns.loc[formed + 1 : min(formed + 12, pd.Period("2025-12", "M"))]
-        names = [t for t in members[year] if t in returns and pd.notna(returns.at[formed, t]) and t not in drop]
-        score = ratio.reindex(names)[year - 1].where(lambda s: s > 0).dropna()
-        fifth = pd.qcut(score.rank(method="first"), 5, labels=False)
-        weights = market_value.reindex(score.index)[year - 1].clip(lower=0) if weighted else pd.Series(1.0, index=score.index)
+        names = [t for t in members[year] if t in returns and pd.notna(returns.at[formed, t]) and t not in drop
+                 and not tables["Unreliable"].reindex(index=[t], columns=[year - 1]).fillna(False).iat[0, 0]
+                 and not unknown.reindex(index=[t], columns=[year - 1]).fillna(False).iat[0, 0]]
+        score = tables[measure].reindex(names)[year - 1].where(lambda s: s > 0).dropna()
+        without = [t for t in names if t not in score.index and pd.notna(tables["Market value"].reindex(index=[t], columns=[year - 1]).iat[0, 0])]
+        if only:
+            score = score[sector.reindex(score.index).isin(only)]
+        if within_sector:
+            # rank within every sector with at least ten companies that report research and development
+            own = sector.reindex(score.index).dropna()
+            score = score[own[own.map(own.value_counts()) >= 10].index]
+            fifth = score.groupby(own[score.index]).transform(lambda s: pd.qcut(s.rank(method="first"), 5, labels=False)).astype(int)
+        else:
+            fifth = pd.qcut(score.rank(method="first"), 5, labels=False)
+        weights = tables["Market value"].reindex(score.index)[year - 1].clip(lower=0) if weighted else pd.Series(1.0, index=score.index)
         mean = lambda group: (hold[group] * weights[group]).sum(axis=1) / (hold[group].notna() * weights[group]).sum(axis=1)
-        groups.append(mean(fifth[fifth == 4].index) - mean(fifth[fifth == 0].index))
+        groups.append(pd.DataFrame({f"Fifth {i + 1}": mean(fifth[fifth == i].index) for i in range(5)})
+                      .assign(**{"No R&D": hold[without].mean(axis=1), "All members": hold[names].mean(axis=1)}))
     return pd.concat(groups)
+
+
+per_year = lambda r: (1 + r.dropna()).prod() ** (12 / len(r.dropna())) - 1
+
+
+def lead(**choices):
+    # the average monthly return of the most minus the least research-heavy fifth, times twelve
+    groups = fifths(**choices)
+    return groups["Fifth 5"] - groups["Fifth 1"]
 
 
 main = lead()
@@ -295,14 +418,14 @@ checks = pd.Series({
     "October 2017 to December 2025": main.loc["2017-10":].mean() * 12,
     "Weighted by market value": lead(weighted=True).mean() * 12,
     "Without five chip and memory makers": lead(drop=("MU", "WDC", "AMD", "NVDA", "LRCX")).mean() * 12,
-    "R&D over revenue instead": lead(ratio=over_revenue).mean() * 12,
+    "R&D over revenue instead": lead(measure="R&D over revenue").mean() * 12,
     "Sorted every April": lead(month=4, members=members_april).mean() * 12,
 })
 ```
 {% endcapture %}
 {% include ft-chart.html id="rdi-checks" src="/assets/data/article-charts.json" label="Lead of the most over the least research-heavy fifth of S&P 500 members under other choices, October 2010 to December 2025" code=code_checks mcp="What were the research and development intensity (R&D to revenue) and the research and development to market cap ratio of Micron, Western Digital, AMD, Nvidia and Lam Research in every fiscal year from 2009 to 2024?" %}
 
-**The lead survives most changes to the sort, but none of them touch the sector effect.** Sorting on research over revenue instead of market value gives the same gap, where Chan, Lakonishok and Sougiannis found none for that measure. That fits the sector reading, as both measures are high for the same industries.
+**The lead survives most changes to the sort, but none of them touch the sector effect.** Sorting on research over revenue instead of market value gives about the same gap, which fits the sector reading, as both measures are high for the same industries.
 
 ## What This Means for Equity Analysis
 
@@ -320,7 +443,7 @@ For a professional, the useful comparison is the one within an industry: a chip 
 
 **How the series is built:** research intensity is the research and development expenses of a fiscal year over the market value of the company at the end of that year, the measure of Chan, Lakonishok and Sougiannis. A fiscal year is labelled with the calendar year that holds most of it, so the year before ends by May at the latest and was reported by the end of September. Every September the members that report research and development are sorted into five equal groups on it and held, equally weighted, for the next twelve months. Returns include dividends. The six research-heavy industries are French's pharmaceuticals, medical equipment, computers, software, electronic equipment and measuring and control equipment, each weighted by market value and averaged equally.
 
-**What I did to it:** daily prices are turned into month-end returns. A price that stays exactly the same at two or more month-ends in a row is treated as a gap, and monthly moves above 300% or below -95% are left out. Thirteen tickers that FinancialModelingPrep now gives to a later company, such as BBBY, whose statements belong to Beyond (formerly Overstock), are left out, and so are years in which the dividends paid don't fit the market value. The gaps between fifths are the average monthly difference times twelve. When I say that something could be chance, the t-value is below 2; the t-values are in the chart notes. The part the factors don't explain is the constant of a regression of the monthly gap on the five factors and momentum.
+**What I did to it:** daily prices are turned into month-end returns. A price that stays exactly the same at two or more month-ends in a row is treated as a gap, and monthly moves above 300% or below -95% are left out. Fourteen tickers that FinancialModelingPrep now gives to a later company, such as BBBY, whose statements belong to Beyond (formerly Overstock), are left out, and so is the second share class of companies listed twice, such as Alphabet. A company that reports research in some fiscal years and nothing in others counts as unknown in the years without it, as Ford does before 2014, and so does a year in which the dividends paid don't fit the market value. The gaps between fifths are the average monthly difference times twelve. When I say that something could be chance, the t-value is below 2; the t-values are in the chart notes. The part the factors don't explain is the constant of a regression of the monthly gap on the five factors and momentum.
 
 **Limits:** the test starts in 2010 because before that the price history of members that later left the index is too thin: in April 1996 only 189 of 489 members had one. The S&P 500 holds large companies only, the sectors come from the companies' profiles at the end of the data, and the groups have no costs or taxes. Companies report research and development in their own way, so Amazon's technology costs count in it and a company that lists none may still do some.
 

@@ -45,7 +45,12 @@ END = "data to 31 December 2025"
 SOURCE = f"S&P 500 members, financial statements and daily prices via FinancialModelingPrep; {END}"
 FRENCH = f"Kenneth French Data Library, 49 industry portfolios and US market factor; {END}"
 # tickers whose statements at FinancialModelingPrep now belong to a later company with the same ticker
-BORROWED = ["BBBY", "BEAM", "CPWR", "DYN", "FRX", "MI", "MMI", "PLL", "POM", "S", "STI", "TE", "SE"]
+BORROWED = ["ALTR", "BBBY", "BEAM", "CPWR", "DYN", "FRX", "MI", "MMI", "PLL", "POM", "S", "STI", "TE", "SE"]
+# the second share class of companies listed twice in the index
+SECOND_CLASS = ["GOOG", "FOX", "NWS", "DISCK"]
+LEFT_OUT = BORROWED + SECOND_CLASS
+# profiles that now describe another company with the same ticker
+SECTOR_FIX = {"ANSS": "Technology"}
 CHIPS = ("MU", "WDC", "AMD", "NVDA", "LRCX")
 RESEARCH_INDUSTRIES = {"Drugs": "Pharmaceuticals", "MedEq": "Medical equipment", "Hardw": "Computers", "Softw": "Software", "Chips": "Electronic equipment", "LabEq": "Measuring and control equipment"}
 PERIODS = {"1963-1979": ("1963-07", "1979-12"), "1980-1999": ("1980-01", "1999-12"), "2000-2009": ("2000-01", "2009-12"), "2010-2025": ("2010-01", "2025-12")}
@@ -101,9 +106,16 @@ def load() -> dict:
 
     statements = years(pd.concat([pd.read_pickle(p)["inc"] for p in sorted(glob.glob(str(CACHES / "price-to-book" / "r" / "r_*.pkl")))]))
     rd = statements.xs("Research and Development Expenses", level=1).T.groupby(level=0).sum(min_count=1).T
+    # a company that reports research in some fiscal years and nothing in others has a gap in the data in those years,
+    # so those years count as unknown, not as no research
+    reports = (rd.loc[:, 2005:2025] > 0).any(axis=1)
+    rd = rd.where(~((rd.isna() | (rd <= 0)) & reports.values[:, None]))
+    unknown = rd.isna() & reports.values[:, None]
 
     profiles = pd.concat([pd.read_pickle(p)["profile"] for p in glob.glob(str(CACHES / "altman-z-score" / "z" / "*.pkl"))], axis=1)
-    sector = profiles.loc[:, ~profiles.columns.duplicated()].loc["Sector"]
+    sector = profiles.loc[:, ~profiles.columns.duplicated()].loc["Sector"].copy()
+    for ticker, name in SECTOR_FIX.items():
+        sector[ticker] = name
 
     factors = pd.read_pickle(CACHES / "dividend-aristocrats" / "factors.pkl").loc[:"2025-12"]
     factors.index = pd.PeriodIndex(factors.index.astype(str), freq="M")
@@ -113,7 +125,7 @@ def load() -> dict:
     daily = pd.read_pickle(RDI_CACHE / "ffd.pkl")
     monthly = (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
     market = monthly["Mkt-RF"] + monthly["RF"]
-    return dict(members=members, returns=returns, market_value=market_value, revenue=revenue, unreliable=unreliable, rd=rd,
+    return dict(members=members, returns=returns, market_value=market_value, revenue=revenue, unreliable=unreliable, rd=rd, unknown=unknown,
                 sector=sector, factors=factors, industries=industries, market=market)
 
 
@@ -126,8 +138,9 @@ def fifths(data, measure="market", month=9, weighted=False, within_sector=False,
         formed, label = pd.Period(f"{year}-{month:02d}", "M"), year - 1
         names = [
             t for t in data["members"][str(formed)]
-            if t in returns.columns and pd.notna(returns.at[formed, t]) and t not in BORROWED and t not in drop
+            if t in returns.columns and pd.notna(returns.at[formed, t]) and t not in LEFT_OUT and t not in drop
             and not (t in data["unreliable"].index and bool(data["unreliable"].at[t, label]))
+            and not (t in data["unknown"].index and bool(data["unknown"].at[t, label]))
         ]
         score = signal.reindex(names)[label].replace([np.inf, -np.inf], np.nan).dropna()
         score = score[score > 0]
@@ -143,7 +156,8 @@ def fifths(data, measure="market", month=9, weighted=False, within_sector=False,
         else:
             group = pd.qcut(score.rank(method="first"), 5, labels=False)
         counts[year] = {"members": len(data["members"][str(formed)]), "with prices": len(names), "with R&D": len(score), "without R&D": len(no_rd)}
-        sector_mix.append(data["sector"].reindex(group[group == 4].index).value_counts(normalize=True))
+        sector_mix.append(pd.concat({"most": data["sector"].reindex(group[group == 4].index).value_counts(normalize=True),
+                                     "least": data["sector"].reindex(group[group == 0].index).value_counts(normalize=True)}))
         last = min(formed + 12, pd.Period("2025-12", "M"))
         for m in pd.period_range(formed + 1, last, freq="M"):
             r = returns.loc[m]
@@ -158,7 +172,7 @@ def fifths(data, measure="market", month=9, weighted=False, within_sector=False,
             row["No R&D"] = r[no_rd].mean()
             row["All members"] = r[names].mean()
             rows[m] = row
-    return pd.DataFrame(rows).T, counts, pd.DataFrame(sector_mix).fillna(0).mean().sort_values(ascending=False)
+    return pd.DataFrame(rows).T, counts, pd.DataFrame(sector_mix).fillna(0).mean()
 
 
 def gap(table) -> tuple:
@@ -170,13 +184,18 @@ def spend_chart(data, out, facts):
     rd, revenue = data["rd"], data["revenue"]
     share, reporting = {}, {}
     for year in range(2009, 2025):
-        names = [t for t in data["members"][f"{year}-12"] if t not in BORROWED]
+        names = [t for t in data["members"][f"{year}-12"] if t not in LEFT_OUT]
         sales = revenue.reindex(names)[year]
         spent = rd.reindex(names)[year].clip(lower=0)
-        have = sales.notna() & (sales > 0)
+        have = sales.notna() & (sales > 0) & ~data["unknown"].reindex(names)[year].fillna(False).astype(bool)
         share[year] = float(spent[have].fillna(0).sum() / sales[have].sum())
         reporting[year] = int((spent[have] > 0).sum())
-    facts["spend"] = {"share": {k: round(v, 4) for k, v in share.items()}, "reporting": reporting}
+    # check: the same companies in both years, members at the end of 2009 and of 2024 with a known figure in both
+    both = [t for t in set(data["members"]["2009-12"]) & set(data["members"]["2024-12"]) if t not in LEFT_OUT
+            and all(pd.notna(revenue.at[t, y]) and revenue.at[t, y] > 0 and not bool(data["unknown"].at[t, y]) for y in (2009, 2024) if t in revenue.index and t in data["unknown"].index)
+            and t in revenue.index and t in data["unknown"].index]
+    same = {y: float(rd.reindex(both)[y].clip(lower=0).fillna(0).sum() / revenue.reindex(both)[y].sum()) for y in (2009, 2024)}
+    facts["spend"] = {"share": {k: round(v, 4) for k, v in share.items()}, "reporting": reporting, "same_companies": [len(both), {k: round(v, 4) for k, v in same.items()}]}
     out["rdi-spend"] = {
         "type": "line",
         "title": "Research and development as a share of revenue, S&P 500 members",
@@ -188,7 +207,8 @@ def spend_chart(data, out, facts):
         "series": [{"name": "R&D as a share of revenue", "data": values(share.values())}],
         "note": [
             "All members of the S&P 500 at the end of each calendar year with revenue in that fiscal year, together; companies without research and development count as zero. "
-            f"The number that report it rose from {reporting[2009]} in 2009 to {reporting[2024]} in 2024, partly because more technology companies joined the index.",
+            f"The number that report it rose from {reporting[2009]} in 2009 to {reporting[2024]} in 2024. A company that reports research in some years and nothing in others is left out in the years without it. "
+            f"For the {len(both)} companies that were members at the end of both 2009 and 2024, the share went from {same[2009]:.1%} to {same[2024]:.1%}.",
             "The research and development line is what companies report: Amazon's technology and infrastructure costs, for example, count in it. "
             "Fiscal year 2025 is left out because many companies had not reported it by the end of the data.",
         ],
@@ -215,7 +235,8 @@ def fifths_chart(data, out, facts):
         "alpha_six_factors": [round(float(model.params["const"] * 12), 4), round(float(model.tvalues["const"]), 2)],
         "loadings": {k: round(float(v), 2) for k, v in model.params.items() if k != "const"},
         "counts": {str(k): v for k, v in counts.items()},
-        "sectors_of_most": {k: round(float(v), 3) for k, v in mix.head(5).items()},
+        "sectors_of_most": {k: round(float(v), 3) for k, v in mix["most"].sort_values(ascending=False).head(6).items()},
+        "sectors_of_least": {k: round(float(v), 3) for k, v in mix["least"].sort_values(ascending=False).head(8).items()},
         "members_with_prices_1996": [int(early.notna().sum()), len(early)],
     }
     bars = ["Least R&D", "Second", "Middle", "Fourth", "Most R&D", "No R&D", "All members"]
@@ -227,12 +248,13 @@ def fifths_chart(data, out, facts):
         "tabs": [
             {
                 "label": "Return per year",
-                "type": "bar",
+                "type": "hbar",
                 "title": "Compound return per year by fifth",
-                "subtitle": "Fifths from least to most R&D, then members without R&D and all members; equally weighted, October 2010 to December 2025",
+                "subtitle": "Equally weighted, sorted every September, October 2010 to December 2025",
                 "source": SOURCE,
                 "format": "percent",
-                "x": short,
+                "highlight": 4,
+                "x": bars,
                 "series": [{"name": "Return per year", "data": values([returns[b] for b in bars])}],
             },
             {
@@ -269,6 +291,15 @@ def sector_chart(data, out, facts):
         "Technology": fifths(data, sectors=["Technology"])[0],
         "Health care": fifths(data, sectors=["Healthcare"])[0],
     }
+    others = ["Industrials", "Consumer Cyclical", "Basic Materials", "Consumer Defensive", "Communication Services", "Energy", "Financial Services", "Real Estate", "Utilities"]
+    extra = {"Outside technology and health care": fifths(data, sectors=others)[0],
+             "Outside technology and health care, within sectors": fifths(data, sectors=others, within_sector=True)[0]}
+    for name in ["Industrials", "Consumer Cyclical", "Basic Materials", "Consumer Defensive", "Communication Services"]:
+        try:
+            extra[name] = fifths(data, sectors=[name])[0]
+        except ValueError:
+            pass
+    facts["sectors_extra"] = {k: {"least": round(per_year(v["Fifth 1"]), 4), "most": round(per_year(v["Fifth 5"]), 4), "gap": [round(x, 4) for x in gap(v)]} for k, v in extra.items()}
     facts["sectors"] = {k: {"least": round(per_year(v["Fifth 1"]), 4), "most": round(per_year(v["Fifth 5"]), 4), "gap": [round(x, 4) for x in gap(v)]} for k, v in cases.items()}
     out["rdi-sectors"] = {
         "type": "bar",
@@ -314,7 +345,7 @@ def industry_chart(data, out, facts):
         "series": [{"name": c, "data": values([periods[p][c] for p in periods])} for c in table.columns],
         "note": [
             "The six research-heavy industries are Kenneth French's pharmaceuticals, medical equipment, computers, software, electronic equipment and measuring and control equipment, "
-            "each weighted by market value and the six averaged equally. The market is all US shares, weighted by market value. Returns include dividends.",
+            "each weighted by market value and the six averaged equally (software starts in July 1965, so the first two years average five). The market is all US shares, weighted by market value. Returns include dividends.",
             f"Over the whole period the six returned {whole.iloc[0]:.1%} a year and the market {whole.iloc[1]:.1%}, a gap with a t-value of {t_value(difference):.1f}.",
         ],
     }
