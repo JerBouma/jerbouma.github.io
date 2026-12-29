@@ -429,7 +429,7 @@ checks = pd.Series({
 
 ## What This Means for Equity Analysis
 
-Research is a real investment, and expensing it makes the accounts of research-heavy companies look weaker than they are. For valuing a company it still makes sense to add research back, as an asset written off over a few years, before reading its return on capital or its book value. What this test doesn't support is buying shares because their research is large for their market value. From 2010 to 2025 that rule mostly bought technology and health care, and within each sector it added about nothing.
+Research is a real investment, and expensing it makes the accounts of research-heavy companies look weaker than they are. For valuing a company it still makes sense to add research back, as an asset written off over a few years, before reading its return on capital or its book value, as I did in [the test of price-to-book with research counted as an asset](/articles/price-to-book-returns). What this test doesn't support is buying shares because their research is large for their market value. From 2010 to 2025 that rule mostly bought technology and health care, and within each sector it added about nothing.
 
 For a professional, the useful comparison is the one within an industry: a chip maker against other chip makers, a drug maker against other drug makers. If the research-heavy companies were to pull ahead of their own sector over a long stretch, the original idea would be back. In these fifteen years they didn't, and the long history of the research-heavy industries shows that their lead over the market comes and goes by decade.
 
