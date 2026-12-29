@@ -90,7 +90,7 @@ paths = pd.DataFrame({(year, q): [roic.loc[f[f == q].index, year + k].median() f
 paths = paths.groupby(level=1).mean().rename(index={5: "Highest fifth", 4: "Second fifth", 3: "Middle fifth", 2: "Fourth fifth", 1: "Lowest fifth"})
 ```
 {% endcapture %}
-{% include ft-chart.html id="rop-fade" src="/assets/data/article-charts.json" label="Median return on invested capital of the highest, middle and lowest fifth of S&P 500 members outside finance in the ten years after each ranking, rankings 2000 to 2014" code=code_fade mcp="What was the return on invested capital of AutoZone, TJX, Paychex, Colgate-Palmolive and Exxon Mobil in every fiscal year from 2005 to 2025?" %}
+{% include ft-chart.html id="rop-fade" src="/assets/data/article-charts.json" label="Median return on invested capital of the highest, middle and lowest fifth of S&P 500 members outside finance in the ten years after each ranking, rankings 2000 to 2014" code=code_fade mcp="What was the return on invested capital of AutoZone, Sherwin-Williams, Gilead Sciences, Colgate-Palmolive and Exxon Mobil in every fiscal year from 2005 to 2025?" %}
 
 **The highest fifth earned about 25% in the year of the ranking and about 15% ten years later, while the middle fifth went from about 12% to about 11%.** Its lead over the middle fell from about 13 percentage points to under 5, so a little more than a third of it was left. Half of the lead was gone after seven to eight years. The lowest fifth climbed from about 3% to about 8% and so closed about two thirds of its gap as well, with most of the recovery in the first five years. Part of that is companies coming back from a loss year, and it only counts the companies that kept reporting.
 
@@ -160,7 +160,7 @@ for year, f in fifths.items():
 later = {q: pd.Series(p).value_counts(normalize=True) for q, p in places.items()}
 ```
 {% endcapture %}
-{% include ft-chart.html id="rop-later" src="/assets/data/article-charts.json" label="Where the companies of the highest and the lowest ROIC fifth of S&P 500 members stood in the ranking ten fiscal years later, rankings 2000 to 2014" code=code_later mcp="What was the return on invested capital of Paychex, TJX, AutoZone, Sherwin-Williams and Gilead Sciences in fiscal 2005 and in fiscal 2015?" %}
+{% include ft-chart.html id="rop-later" src="/assets/data/article-charts.json" label="Where the companies of the highest and the lowest ROIC fifth of S&P 500 members stood in the ranking ten fiscal years later, rankings 2000 to 2014" code=code_later mcp="What was the return on invested capital of Colgate-Palmolive, Sherwin-Williams, Gilead Sciences, Hershey and 3M in fiscal 2005 and in fiscal 2015?" %}
 
 **About a third of the companies in the highest fifth were still in the highest fifth ten years later, and about another fifth were in the second.** About a quarter had dropped to one of the two lowest groups, and for 7% there was no figure ten years later, in most cases because the accounts had ended after a takeover, a buyout or a failure. The lowest fifth mirrors it: about a third were still at the bottom, and one in ten had made it to the top.
 
@@ -233,7 +233,7 @@ for year, f in fifths.items():
 growth = pd.DataFrame(rows).groupby("fifth").mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="rop-growth" src="/assets/data/article-charts.json" label="Median growth of operating profit after tax and of invested capital over the ten years after each ranking, highest and middle ROIC fifth of S&P 500 members outside finance, rankings 2000 to 2014" code=code_growth mcp="What were the operating income, total equity, total debt and goodwill of Colgate-Palmolive, Paychex, Exxon Mobil, Nike and Home Depot in every fiscal year from 2005 to 2015?" %}
+{% include ft-chart.html id="rop-growth" src="/assets/data/article-charts.json" label="Median growth of operating profit after tax and of invested capital over the ten years after each ranking, highest and middle ROIC fifth of S&P 500 members outside finance, rankings 2000 to 2014" code=code_growth mcp="What were the operating income, total equity, total debt and goodwill of Colgate-Palmolive, Hershey, Exxon Mobil, Sherwin-Williams and 3M in every fiscal year from 2005 to 2015?" %}
 
 **The leaders' operating profit after tax grew about 1.5 times in ten years, like that of the middle fifth, while their invested capital grew about 2.2 times, against 1.7 times.** A return is profit over capital, so the return fell because the capital caught up with the profit. A company that earns a high return has every reason to invest more, and on average the new money earned less than the old business had.
 
