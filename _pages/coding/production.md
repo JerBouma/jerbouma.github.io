@@ -108,12 +108,4 @@ The blocks stay the same on every platform, only the names differ:
 
 The first two combine well: Azure Databricks signs people in with Entra ID and can keep its tables in the Data Lake. Databricks earns its place with a lot of data or several teams sharing tables. A score for three companies does not need it.
 
-## The Same for a Hobby Project
-
-On your own, one repository on GitHub holds everything. The [project skeleton](/modelling/setting-up-your-project) comes with a workflow that checks each pull request and one that runs the model on a schedule.
-
-{% include mf-cards.html cols="2" items="check~Keep~Tests with one value worked out by hand, fixed package versions, secrets outside the code, the original data and a record of each run.|forward~Skip for now~Separate environments, a second approver, infrastructure as code, a data platform and containers." %}
-
-Scheduled workflows on GitHub [can start late](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule){: target="_blank"} and are switched off after 60 days without activity in a public repository, so check the date of the last result. Once someone else relies on your score, or money moves because of it, add what you skipped.
-
 {% include tips-script.html %}

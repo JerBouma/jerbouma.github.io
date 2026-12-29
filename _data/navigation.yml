@@ -4297,8 +4297,6 @@ modelling:
         url: /modelling/production#monitoring-and-recovery
       - title: "Azure, Databricks and GitHub"
         url: /modelling/production#azure-databricks-and-github
-      - title: "A Hobby Project"
-        url: /modelling/production#the-same-for-a-hobby-project
   - title: "Governance"
     url: /modelling/governance
     children:
