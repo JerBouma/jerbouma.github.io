@@ -106,6 +106,7 @@ def charts() -> dict:
     out["b81-economy"] = {
         "type": "tabs",
         "title": "UK output and unemployment",
+        "source": f"{OECD}; {ONS}",
         "note": [
             "Output is real GDP, chained from the OECD's quarterly growth rates and set to 100 in the second quarter of 1979, the peak before the recession. It was about 5% lower at its low in the first quarter of 1981, the quarter of the budget, and back at the 1979 peak in the first quarter of 1983.",
             "Unemployment is the monthly rate of the Office for National Statistics for people aged 16 and over, seasonally adjusted. It was 5.3% in May 1979, 9.1% in March 1981, 11.9% at its high from March to May 1984 and 5.2% in December 2025.",
@@ -164,6 +165,7 @@ def charts() -> dict:
     out["b81-rates"] = {
         "type": "tabs",
         "title": "Bank of England rate and UK inflation",
+        "source": f"{BIS}; {GMD}",
         "note": [
             "The policy rate of the Bank of England as recorded by the Bank for International Settlements: its minimum lending rate until August 1981 and the rate at which it dealt in the money market after that. It was 17% from November 1979, 14% on the day of the budget, 12% the day after, and back at 14% on 15 September and 15% on 12 October 1981.",
             "Inflation is the yearly change in consumer prices: 18.0% in 1980, 11.9% in 1981 and 4.6% in 1983.",

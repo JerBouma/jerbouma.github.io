@@ -4,7 +4,7 @@ seo_title: "The 1981 Budget and the 364 Economists: What Happened Next"
 date: 2036-09-23 15:00:00 +0200
 last_modified_at: 2036-09-23
 permalink: /articles/budget-1981-364-economists
-excerpt: "In March 1981 Britain raised taxes in the middle of a recession, and 364 economists wrote that it would fail. Output stopped falling that same quarter, but unemployment rose for three more years, to about 12%."
+excerpt: "In March 1981 Britain raised taxes in the middle of a recession, and 364 economists wrote that it would fail. Output reached its low that quarter and then grew, but unemployment rose for three more years, to about 12%."
 description: "The 1981 budget and the 364 economists in data: how Geoffrey Howe raised taxes in a recession, what UK output, unemployment, inflation and interest rates did next."
 layout: single
 classes: wide-sidebar article-document
@@ -26,13 +26,13 @@ cover:
 
 On the afternoon of 10 March 1981 the Chancellor of the Exchequer, Geoffrey Howe, told the House of Commons that he would raise taxes. Britain was deep in a recession, factories were closing and unemployment was rising every month. Howe left the income tax allowances where they were, although prices had risen by almost a fifth in 1980, put up the duties on drink, tobacco and petrol, and added a one-off tax on the deposits of the banks.[^allowances] Together the measures were meant to take about £3.5 billion out of the economy in a year.[^psbr] The same day the Bank of England cut its lending rate by two percentage points, to 12%, and Howe told the House that the tax rises were what made that cut possible.[^mlr]
 
-Within three weeks 364 economists from British universities had signed a statement against the budget. Who was right? Both sides, in part. Output stopped falling in the very quarter of the budget and grew from then on, but unemployment kept rising for three more years, and the cut in interest rates that the budget was meant to buy was gone by the autumn. It is the best-known British case of a government tightening its budget in a recession, and the same argument came back after 2008. I follow it in the Bank of England's millennium dataset, the OECD's quarterly GDP, the monthly unemployment rate of the Office for National Statistics and the Bank of England's policy rate, mostly from 1975 to 1990.
+Within three weeks 364 economists from British universities had signed a statement against the budget. They expected it to deepen the slump, while the government expected lower interest rates to bring a recovery. What followed gave each side something to point at, because output began to grow within months while unemployment kept rising for years. That is why the argument has never quite ended, and why it came back in full after the financial crisis of 2008, when Britain again had to decide how fast to cut its deficit. I follow it in the Bank of England's millennium dataset, the OECD's quarterly GDP, the monthly unemployment rate of the Office for National Statistics and the Bank of England's policy rate, mostly from 1975 to 1990.
 
 ## Taxes Went Up in the Middle of a Recession
 
 Margaret Thatcher's government had come into office in May 1979 to bring inflation down, and its plan was to do it by slowing the growth of money. To keep its own borrowing from undoing that, it promised a borrowing limit for every year ahead. By early 1981 that promise was in trouble. Interest rates had been at 17% for much of 1980, the pound was being pushed up by North Sea oil, and British industry was losing customers at home and abroad. As output fell, tax receipts fell with it and spending on the unemployed went up, so the government was on course to borrow far more than it had promised.
 
-The usual response in a recession is to let that borrowing happen. Howe did the opposite, and borrowing came down while the recession was still on:
+The usual response in a recession is to let that borrowing happen. Howe did the opposite. He raised taxes at the bottom of the recession, and borrowing fell in 1981 and 1982:
 
 {% capture code_borrowing %}
 ```python
@@ -47,21 +47,21 @@ borrowing = -lending.iloc[:, 0]
 {% endcapture %}
 {% include ft-chart.html id="b81-borrowing" src="/assets/data/article-charts.json" label="UK public sector net borrowing as a percent of GDP, 1975 to 1990" code=code_borrowing mcp="What was UK public sector net borrowing as a percent of GDP in each year from 1975 to 1990 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**Public borrowing fell from almost 4% of GDP in 1980 to just over 2% in 1982, in the years of the deepest recession since the 1930s.**
+**Public borrowing fell from almost 4% of GDP in 1980 to just over 2% in 1982, while the economy was only starting to come out of its deepest recession since the 1930s.**
 
 The government's reasoning was that less borrowing would let interest rates come down, and that lower rates would do more for industry than the money the tax rises took away. Thatcher's own economic adviser, Alan Walters, had pressed for a tighter budget, and many in her cabinet did not like it.
 
 ## 364 Economists Said It Would Fail
 
-Two economists in Cambridge, Frank Hahn and Robert Neild, read the budget as a mistake. Three days after the speech they sent a short statement to colleagues at every British university and asked them to sign it. By the end of March 364 had done so, among them 76 present or past professors and most of the government's former chief economic advisers, and the statement was published on 30 March.[^statement] Its core was one sentence:
+Two economists in Cambridge, Frank Hahn and Robert Neild, read the budget as a mistake. Three days after the speech they sent a short statement to colleagues at universities across Britain and asked them to sign it. By the end of March 364 had done so, among them 76 present or past professors and most of the government's former chief economic advisers, and the statement was published on 30 March.[^statement] Its core was one sentence:
 
 > There is no basis in economic theory or supporting evidence for the Government's belief that by deflating demand they will bring inflation permanently under control and thereby induce an automatic recovery in output and employment.
 
 The signatories also wrote that the policy would "deepen the depression, erode the industrial base of our economy and threaten its social and political stability", and asked the government to look for other policies. The riots in Brixton that April, and in Toxteth and other cities in July, were read by many as a sign of what they had warned about. The government did not change course.
 
-## Output Turned Up, Unemployment Did Not
+## Output Recovered, Jobs Did Not
 
-What makes the episode famous is what the economy did next. From the peak in the spring of 1979 to the start of 1981, output had fallen by about 5%. It reached its low in the quarter of the budget and then started to grow, slowly at first, and by early 1983 it was back at its level of 1979:
+From the peak in the spring of 1979 to the start of 1981, output had fallen by about 5%. It reached its low in the quarter of the budget and then started to grow, slowly at first, and by early 1983 it was back at its level of 1979:
 
 {% capture code_economy %}
 ```python
@@ -79,7 +79,7 @@ unemployment = economics.get_unemployment_rate(countries="United Kingdom", perio
 {% endcapture %}
 {% include ft-chart.html id="b81-economy" src="/assets/data/article-charts.json" label="UK real GDP, quarterly with the second quarter of 1979 = 100, and the monthly unemployment rate, 1979 to 1987 and 1979 to 2025" code=code_economy mcp="What was the quarterly real GDP growth of the United Kingdom from 1978 to 1986 according to the OECD, and what was the monthly UK unemployment rate from 1979 to 2025?" %}
 
-**Output started to grow in the same quarter as the budget, while unemployment kept rising for three more years and reached about 12% in 1984.**
+**Output reached its low in the quarter of the budget and grew from the next one, while unemployment kept rising for three more years, to about 12% in 1984.**
 
 For the government's supporters this settled the matter. The economists had predicted a deeper slump, and the recovery started almost as their statement was printed. But in a normal recovery jobs come back, and these did not. Unemployment was about 9% at the time of the budget, passed 10% by the end of 1981 and did not fall back below it until late 1987. Stephen Nickell, one of the 364 and by then a member of the Bank of England's Monetary Policy Committee, argued 25 years on that this was exactly the deepening they had predicted: an economy can grow and still fall further behind what it could produce, and as long as unemployment rises, it does.[^nickell] Both readings fit the same data, because they measure the depression in a different way.
 
@@ -116,7 +116,7 @@ So the data can't show that the budget caused the recovery. Recessions end, firm
 
 ## Then and Now: Britain Cut Again in 2010
 
-Almost thirty years later the same argument came back. In February 2010, with the deficit swollen by the financial crisis, Tim Besley and 19 other economists wrote to the Sunday Times that Britain should cut its deficit faster. Four days later Robert Skidelsky and dozens of others answered in the Financial Times that the first priority must be to restore growth.[^ft] After the election that May the new Chancellor, George Osborne, presented an emergency budget in June 2010 that raised VAT to 20% and planned years of spending cuts. Counted from the quarter of each budget, the economy grew more slowly after 2010:
+Almost thirty years later the same argument came back. In February 2010, with the deficit swollen by the financial crisis, Tim Besley and 19 other economists wrote to the Sunday Times that Britain should cut its deficit faster. Four days later Robert Skidelsky and dozens of others answered in the Financial Times that the first priority must be to restore growth.[^ft] After the election that May the new Chancellor, George Osborne, presented an emergency budget in June 2010 that raised VAT to 20% and planned years of spending cuts.[^osborne] Counted from the quarter of each budget, the economy grew more slowly after 2010:
 
 {% capture code_2010 %}
 ```python
@@ -145,14 +145,15 @@ after = pd.DataFrame({"1981": from_quarter("1981Q1"), "2010": from_quarter("2010
 
 **Five years after each budget, output was about 16% higher after 1981 and about 10% higher after 2010.**
 
-The two are not quite alike. In 1981 the line starts at the bottom of the recession, while in 2010 the economy had already been growing for almost a year, so part of the gap is simply where each one started. The bigger difference is in what the central bank could do. In 1981 the Bank of England had a rate of 14% to cut, and the pound could fall a long way. In 2010 its rate was already 0.5%, where it stayed for six more years, so the tighter budget had nothing to offset it. For anyone who wants to judge a budget that tightens in a weak economy, the first thing I would look at is how much room the central bank has left to cut. Next to that, I would watch the currency, and unemployment as well as output, because in 1981 the two told a different story for years.
+The two are not quite alike. In 1981 the line starts at the bottom of the recession, while in 2010 the economy had already been growing for almost a year, so part of the gap is simply where each one started. The bigger difference is in what the central bank could do. In 1981 the Bank of England had a rate of 14% to cut, and the pound could fall a long way. In 2010 its rate was already 0.5%, where it stayed for six more years, so when the budget tightened it had almost no room left to cut and could only buy more government bonds. For anyone who wants to judge a budget that tightens in a weak economy, the first thing I would look at is how much room the central bank has left to cut. Next to that, I would watch the currency, and unemployment as well as output, because in 1981 the two told a different story for years.
 
-[^allowances]: [House of Commons, Budget statement of 10 March 1981: raising the revenue, direct personal taxation, Hansard](https://api.parliament.uk/historic-hansard/commons/1981/mar/10/raising-the-revenue-direct-personal){:target="_blank"}
+[^allowances]: [House of Commons, Budget statement of 10 March 1981, Hansard (the sections on personal taxation, drinks and tobacco, road fuel and the banks)](https://api.parliament.uk/historic-hansard/commons/1981/mar/10){:target="_blank"}
 [^psbr]: [House of Commons, Budget statement of 10 March 1981: public sector borrowing, Hansard](https://api.parliament.uk/historic-hansard/commons/1981/mar/10/public-sector-borrowing){:target="_blank"}
 [^mlr]: [House of Commons, Budget statement of 10 March 1981: monetary control, Hansard](https://api.parliament.uk/historic-hansard/commons/1981/mar/10/monetary-control){:target="_blank"}
 [^statement]: [Statement on Economic Policy by 364 university economists, with the covering letter of F. H. Hahn and R. R. Neild of 13 March 1981 (Margaret Thatcher Foundation archive)](https://archive.margaretthatcher.org/doc02/FECEBF1EA893413EB9D3FA246218F30A.pdf){:target="_blank"}
 [^nickell]: [Stephen Nickell, The Budget of 1981 was over the top, Bank of England speech, 13 March 2006](https://www.bankofengland.co.uk/-/media/boe/files/speech/2006/the-budget-of-1981-was-over-the-top){:target="_blank"}
 [^ft]: [Robert Skidelsky and others, First priority must be to restore robust growth, letter to the Financial Times, 18 February 2010](https://robertskidelsky.com/2010/02/18/letter-to-the-financial-times-first-priority-must-be-to-restore-robust-growth/){:target="_blank"}
+[^osborne]: [RTÉ News, UK raises VAT rate to 20% in budget, 22 June 2010](https://www.rte.ie/news/2010/0622/132464-ukbudget/){:target="_blank"}
 
 ### Data and method
 
@@ -162,7 +163,7 @@ The two are not quite alike. In 1981 the line starts at the bottom of the recess
 
 **What I did to it:** I turned the Bank of England's net lending into net borrowing by changing its sign. I chained the OECD's quarterly growth rates into an index of real GDP and set it to 100 in the second quarter of 1979, the peak before the recession, and, for the comparison with 2010, in the quarter of each budget (the first quarter of 1981 and the second quarter of 2010), counting 20 quarters from there. The rate chart shows weekdays only. The pound fell from $2.38 at the start of January 1981 to $1.77 on 14 September 1981.
 
-**Limits:** the growth rates are published to one decimal, so the chained index can drift a little over many years; over the windows used here that changes nothing that is said. That the budget did not cause the recovery, and that the low rate of 2010 left the budget with nothing to offset it, is my reading of the timing, not something the data proves.
+**Limits:** the growth rates are published to one decimal, so the chained index can drift a little over many years; over the windows used here that changes nothing that is said. That the budget did not cause the recovery, and that the low rate of 2010 explains part of the slower recovery after 2010, is my reading of the timing, not something the data proves.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
