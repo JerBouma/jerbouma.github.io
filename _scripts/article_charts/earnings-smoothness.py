@@ -42,7 +42,7 @@ logging.disable(logging.CRITICAL)
 
 SLUG = "earnings-smoothness"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
-CACHE = Path(os.environ.get("ESM_CACHE", "/root/.cache/website-tools/earnings-smoothness"))
+CACHE = Path(os.environ.get("ESM_CACHE", "/root/.cache/website-tools/earnings-smoothness/v2"))
 MEMBERS = Path(os.environ.get("ESM_MEMBERS", "/root/.cache/website-tools/capital-structure/members.pkl"))
 
 SOURCE = "S&P 500 members, company financial statements and monthly prices via FinancialModelingPrep; fiscal years 1994 to 2024, data to 31 December 2025"
@@ -77,7 +77,7 @@ def load() -> dict:
         MEMBERS.parent.mkdir(parents=True, exist_ok=True)
         pd.to_pickle({year: list(discovery.get_index_constituents("S&P 500", date=f"{year}-12-31").index) for year in range(1990, 2026)}, MEMBERS)
     members = pd.read_pickle(MEMBERS)
-    tickers = sorted(set().union(*[set(members[y]) for y in range(FIRST, 2026)]))
+    tickers = sorted(set().union(*[set(members[y]) for y in range(FIRST, LAST + 1)]))
     (CACHE / "e").mkdir(parents=True, exist_ok=True)
     if not glob.glob(str(CACHE / "e" / "e_*.pkl")):
         for i in range(0, len(tickers), 40):
@@ -222,7 +222,7 @@ def main() -> None:
             {"label": "Per year", "type": "bar", "title": "Return per Year by Fifth of Earnings Smoothness",
              "subtitle": "Total return per year, equal weights, sorted every June, July 1995 to December 2025",
              "x": FIFTHS + ["All members"], "format": "percent",
-             "series": [{"name": "Return per year", "data": values(per_fifth.values())}]},
+             "series": [{"name": "Return per year", "data": values(per_fifth.values(), 5)}]},
             {"label": "Value of $1", "type": "line", "title": "Value of $1 by Fifth of Earnings Smoothness",
              "subtitle": "Total return, equal weights, sorted every June, July 1995 = $1, log scale", "log": True,
              "x": [str(m) for m in wealth.index], "format": "price",
@@ -324,7 +324,7 @@ def main() -> None:
         "source": SOURCE,
         "note": [
             "Within sectors: the fifths are formed inside each sector, so every fifth holds the same mix of sectors. Ten-year window: smoothness over ten fiscal years, as in Francis, LaFond, Olsson and Schipper (2004), from the sort of 1998 on. Earnings volatility alone: sorted on the standard deviation of net income over total assets, without the cash flow.",
-            "None of the gaps is large enough to rule out chance: " + ", ".join(f"{name.lower()} t = {v['t']:.2f}" for name, v in facts["checks"].items()) + ".",
+            "None of the gaps is large enough to rule out chance: " + "; ".join(f"{name}: t = {v['t']:.2f}" for name, v in facts["checks"].items()) + ".",
         ],
     }
 
