@@ -21,6 +21,12 @@ flow. At the end of every June from 1995 to 2025 the members of the year before 
 before) are put into five equal groups, from the smoothest earnings to the least smooth, and held for twelve months
 with equal weights; the last holding period ends in December 2025.
 
+The measure and the valuation charts also hold fiscal 2025, the last complete fiscal year; the return sorts stop at
+fiscal 2024, because a sort on fiscal 2025 would be held from July 2026. A fiscal year is labelled with the calendar year
+that holds most of it, so fiscal 2025 of a company whose year ends in January to May 2026 is only in the data with an
+end date after 2025: for the members of 2025 the statements and P/E ratios are read again to 30 June 2026 (LATE), every
+fiscal year after 2025 is dropped, and they only fill what CACHE doesn't hold.
+
 Monthly total returns are cleaned of two errors in the price data: prices that stand still for two months or more
 (and the jump after them) count as missing, and so does a rise of more than 100% in the adjusted price that the
 unadjusted price doesn't show (a bad adjustment).
@@ -45,8 +51,12 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 CACHE = Path(os.environ.get("ESM_CACHE", "/root/.cache/website-tools/earnings-smoothness/v2"))
 MEMBERS = Path(os.environ.get("ESM_MEMBERS", "/root/.cache/website-tools/capital-structure/members.pkl"))
 
+LATE = CACHE.parent / "late"
 SOURCE = "S&P 500 members, company financial statements and monthly prices via FinancialModelingPrep; fiscal years 1994 to 2024, data to 31 December 2025"
-FIRST, LAST = 1994, 2024
+SOURCE_FISCAL = "S&P 500 members, company financial statements and prices via FinancialModelingPrep; fiscal years 1994 to 2025, the last ending in May 2026"
+FIRST, LAST = 1994, 2024  # the return sorts
+FISCAL_LAST = 2025  # the measure and the valuation
+LATE_END = "2026-06-30"  # fiscal 2025 of the companies whose year ends in January to May 2026
 END = pd.Period("2025-12", "M")
 BORROWED = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI",
             "MD", "MEI", "MMI", "NL", "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN",
@@ -68,6 +78,18 @@ def years(table: pd.DataFrame) -> pd.DataFrame:
     return table.T.groupby(level=0).last().T.apply(pd.to_numeric, errors="coerce")
 
 
+def earnings_attributes(toolkit, batch: list, window: int, key: str, start_date: str, end_date: str) -> pd.DataFrame:
+    """One company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so
+    such a batch is calculated one company at a time."""
+    from financetoolkit import Toolkit
+
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=key, start_date=start_date, end_date=end_date, benchmark_ticker=None, progress_bar=False)
+                            .models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
+
 def load() -> dict:
     from financetoolkit import Discovery, Toolkit
 
@@ -84,8 +106,8 @@ def load() -> dict:
             toolkit = Toolkit(tickers[i : i + 40], api_key=key, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
             income, cash_flow, balance = toolkit.get_income_statement(), toolkit.get_cash_flow_statement(), toolkit.get_balance_sheet_statement()
             pd.to_pickle({
-                "fr5": toolkit.models.get_earnings_attributes(window=5),
-                "fr10": toolkit.models.get_earnings_attributes(window=10),
+                "fr5": earnings_attributes(toolkit, tickers[i : i + 40], 5, key, "1985-01-01", "2025-12-31"),
+                "fr10": earnings_attributes(toolkit, tickers[i : i + 40], 10, key, "1985-01-01", "2025-12-31"),
                 "pe": toolkit.ratios.get_price_to_earnings_ratio(),
                 "inc": income[income.index.get_level_values(1).isin(["Net Income", "Net Income from Continuing Operations"])],
                 "cf": cash_flow[cash_flow.index.get_level_values(1).isin(["Cash Flow from Operations", "Operating Cash Flow"])],
@@ -97,18 +119,48 @@ def load() -> dict:
         # one-month Treasury bills from Kenneth French's daily factors, compounded into months
         factors = Toolkit(["SPY"], api_key=key, benchmark_ticker=None, progress_bar=False).performance.get_factor_returns(["Mkt-RF", "RF"]).loc["1995-07-01":"2025-12-31"]
         pd.to_pickle((1 + factors).groupby(factors.index.asfreq("M")).prod(min_count=1) - 1, CACHE / "factors.pkl")
+    late_tickers = sorted(members[FISCAL_LAST])
+    LATE.mkdir(parents=True, exist_ok=True)
+    if not glob.glob(str(LATE / "l_*.pkl")):
+        for i in range(0, len(late_tickers), 40):
+            toolkit = Toolkit(late_tickers[i : i + 40], api_key=key, start_date="2014-01-01", end_date=LATE_END, benchmark_ticker=None, progress_bar=False)
+            income, cash_flow, balance = toolkit.get_income_statement(), toolkit.get_cash_flow_statement(), toolkit.get_balance_sheet_statement()
+            pd.to_pickle({
+                "fr5": earnings_attributes(toolkit, late_tickers[i : i + 40], 5, key, "2014-01-01", LATE_END),
+                "pe": toolkit.ratios.get_price_to_earnings_ratio(),
+                "inc": income[income.index.get_level_values(1).isin(["Net Income", "Net Income from Continuing Operations"])],
+                "cf": cash_flow[cash_flow.index.get_level_values(1).isin(["Cash Flow from Operations", "Operating Cash Flow"])],
+                "bs": balance[balance.index.get_level_values(1).isin(["Total Assets"])],
+                "profile": toolkit.get_profile(),
+            }, LATE / f"l_{i:05d}.pkl")
     parts = [pd.read_pickle(p) for p in sorted(glob.glob(str(CACHE / "e" / "e_*.pkl")))]
+    late = [pd.read_pickle(p) for p in sorted(glob.glob(str(LATE / "l_*.pkl")))]
     cat = lambda key: pd.concat([p[key] for p in parts])
+    cat_late = lambda key: pd.concat([p[key] for p in late])
+    held = set(pd.concat([p["profile"] for p in parts], axis=1).columns)  # the companies in CACHE
+    # the later read fills fiscal 2025 where CACHE lacks it, and every year of the companies CACHE doesn't hold; nothing after fiscal 2025
+    def fill(main: pd.DataFrame, extra: pd.DataFrame) -> pd.DataFrame:
+        extra = extra.loc[:, [c for c in extra.columns if c <= FISCAL_LAST]]
+        keep = ~extra.index.isin(held)[:, None] | (extra.columns == FISCAL_LAST)[None, :]
+        extra = extra.where(keep)
+        return main.combine_first(extra)
     wide = lambda key, field: (lambda t: t.loc[:, ~t.columns.duplicated()])(pd.concat([p["px"][field] for p in parts], axis=1))
     income, cash_flow, balance = cat("inc"), cat("cf"), cat("bs")
     lines = lambda table, names: [years(table.xs(n, level=1)) for n in names if n in table.index.get_level_values(1)]
-    net = lines(income, ["Net Income from Continuing Operations", "Net Income"])
-    cfo = lines(cash_flow, ["Cash Flow from Operations", "Operating Cash Flow"])
+    first = lambda found: found[0].combine_first(found[1]) if len(found) > 1 else found[0]
+    net = first(lines(income, ["Net Income from Continuing Operations", "Net Income"]))
+    cfo = first(lines(cash_flow, ["Cash Flow from Operations", "Operating Cash Flow"]))
+    late_net = first(lines(cat_late("inc"), ["Net Income from Continuing Operations", "Net Income"]))
+    late_cfo = first(lines(cat_late("cf"), ["Cash Flow from Operations", "Operating Cash Flow"]))
     profile = pd.concat([p["profile"] for p in parts], axis=1)
+    profile = profile.loc[:, ~profile.columns.duplicated()]
+    late_profile = pd.concat([p["profile"] for p in late], axis=1)
+    profile = pd.concat([profile, late_profile.loc[:, ~late_profile.columns.isin(profile.columns)]], axis=1)  # only the companies CACHE doesn't hold
     return {"members": members,
-            "smooth5": years(cat("fr5").xs("Smoothness", level=1)), "smooth10": years(cat("fr10").xs("Smoothness", level=1)),
-            "pe": years(cat("pe")), "net": net[0].combine_first(net[1]) if len(net) > 1 else net[0],
-            "cfo": cfo[0].combine_first(cfo[1]) if len(cfo) > 1 else cfo[0], "assets": years(balance.xs("Total Assets", level=1)),
+            "smooth5": fill(years(cat("fr5").xs("Smoothness", level=1)), years(cat_late("fr5").xs("Smoothness", level=1))),
+            "smooth10": years(cat("fr10").xs("Smoothness", level=1)),
+            "pe": fill(years(cat("pe")), years(cat_late("pe"))), "net": fill(net, late_net), "cfo": fill(cfo, late_cfo),
+            "assets": fill(years(balance.xs("Total Assets", level=1)), years(cat_late("bs").xs("Total Assets", level=1))),
             "profile": profile.loc[:, ~profile.columns.duplicated()],
             "returns": wide("px", "Return"), "adjusted": wide("px", "Adj Close"), "close": wide("px", "Close"),
             "bills": pd.read_pickle(CACHE / "factors.pkl")["RF"]}
@@ -151,9 +203,9 @@ class Study:
         score = table.reindex(self.counted(year))[year]
         return score[np.isfinite(score) & (score > 0)]
 
-    def fifths(self, table: pd.DataFrame, by_sector: bool = False) -> dict:
+    def fifths(self, table: pd.DataFrame, by_sector: bool = False, last: int = LAST) -> dict:
         groups = {}
-        for year in range(FIRST, LAST + 1):
+        for year in range(FIRST, last + 1):
             score = self.scores(table, year)
             if len(score) < 50:
                 continue
@@ -180,33 +232,34 @@ def main() -> None:
     study = Study(load())
     facts = {}
 
-    # 1. the measure: earnings against cash flow volatility by fifth, and the share below one by fiscal year
-    groups = study.fifths(study.smooth[5])
-    vol_e = {k: np.mean([study.earnings_volatility.reindex(g[g == k].index)[y].median() for y, g in groups.items()]) for k in range(1, 6)}
-    vol_c = {k: np.mean([study.cash_flow_volatility.reindex(g[g == k].index)[y].median() for y, g in groups.items()]) for k in range(1, 6)}
-    yearly = {y: study.scores(study.smooth[5], y) for y in range(FIRST, LAST + 1)}
+    # 1. the measure: earnings against cash flow volatility by fifth, and the share below one by fiscal year, to fiscal 2025
+    groups = study.fifths(study.smooth[5])  # the return sorts, to fiscal 2024
+    fiscal = study.fifths(study.smooth[5], last=FISCAL_LAST)
+    vol_e = {k: np.mean([study.earnings_volatility.reindex(g[g == k].index)[y].median() for y, g in fiscal.items()]) for k in range(1, 6)}
+    vol_c = {k: np.mean([study.cash_flow_volatility.reindex(g[g == k].index)[y].median() for y, g in fiscal.items()]) for k in range(1, 6)}
+    yearly = {y: study.scores(study.smooth[5], y) for y in range(FIRST, FISCAL_LAST + 1)}
     below_one = {y: (s < 1).mean() for y, s in yearly.items()}
     median = {y: s.median() for y, s in yearly.items()}
     facts["measure"] = {"vol_e": vol_e, "vol_c": vol_c, "below_one": below_one, "median": median, "counted": {y: len(s) for y, s in yearly.items()},
-                        "members": {y: len(study.counted(y)) for y in range(FIRST, LAST + 1)}}
+                        "members": {y: len(study.counted(y)) for y in range(FIRST, FISCAL_LAST + 1)}}
     measure = {
         "type": "tabs",
         "title": "How Much Earnings and Cash Flow Moved",
         "tabs": [
             {"label": "By fifth", "type": "bar", "title": "How Much Earnings and Cash Flow Moved, by Fifth of Smoothness",
-             "subtitle": "Standard deviation over five fiscal years, % of total assets at the start of each year, median per fifth, averaged over the sorts of 1994 to 2024",
+             "subtitle": "Standard deviation over five fiscal years, % of total assets at the start of each year, median per fifth, averaged over the sorts of 1994 to 2025",
              "x": FIFTHS, "format": "percent",
              "series": [{"name": "Net income", "data": values(vol_e.values())}, {"name": "Cash flow from operations", "data": values(vol_c.values())}]},
             {"label": "By year", "type": "line", "title": "Companies Whose Earnings Moved Less Than Their Cash Flow",
-             "subtitle": "Share of S&P 500 members outside finance with a smoothness below 1, five fiscal years to each year, 1994 to 2024",
+             "subtitle": "Share of S&P 500 members outside finance with a smoothness below 1, five fiscal years to each year, 1994 to 2025",
              "x": [str(y) for y in below_one], "format": "percent", "area": True,
              "series": [{"name": "Earnings smoother than cash flow", "data": values(below_one.values())}]},
         ],
-        "source": SOURCE,
+        "source": SOURCE_FISCAL,
         "note": [
             "Smoothness is the standard deviation of net income over the standard deviation of cash flow from operations, both as a share of the total assets at the start of each year, over five fiscal years (Francis, LaFond, Olsson and Schipper, 2004). Below 1 means the reported earnings moved less than the cash the business brought in.",
             "Every year the members of the S&P 500 outside banks, insurers and real estate are put into five equal groups on this ratio. The smoothest fifth holds the lowest ratios.",
-            f"The median ratio went from {median[1994]:.2f} in 1994 to {median[2024]:.2f} in 2024.",
+            f"The median ratio went from {median[1994]:.2f} in 1994 to {median[FISCAL_LAST]:.2f} in {FISCAL_LAST}. Fiscal 2025 includes the years that end in January to May 2026.",
         ],
     }
 
@@ -283,7 +336,7 @@ def main() -> None:
 
     # 4. valuation: earnings yield by fifth, and against the median of the company's own sector
     ep, ep_sector = {k: [] for k in range(1, 6)}, {k: [] for k in range(1, 6)}
-    for year, group in groups.items():
+    for year, group in fiscal.items():
         yield_ = (1 / study.pe.reindex(group.index)[year]).replace([np.inf, -np.inf], np.nan) if year in study.pe.columns else pd.Series(np.nan, group.index)
         relative = yield_ - yield_.groupby(study.sector.reindex(group.index)).transform("median")
         for k in range(1, 6):
@@ -296,13 +349,13 @@ def main() -> None:
         "title": "Earnings Yield by Fifth of Earnings Smoothness",
         "tabs": [
             {"label": "All members", "type": "bar", "title": "Earnings Yield by Fifth of Earnings Smoothness",
-             "subtitle": "Net income over market value (1 / P/E) at the end of the fiscal year of the sort, median per fifth, average of the sorts of 1994 to 2024",
+             "subtitle": "Net income over market value (1 / P/E) at the end of the fiscal year of the sort, median per fifth, average of the sorts of 1994 to 2025",
              "x": FIFTHS, "format": "percent", "series": [{"name": "Earnings yield", "data": values(ep.values())}]},
             {"label": "Within sectors", "type": "bar", "title": "Earnings Yield Against the Company's Own Sector",
-             "subtitle": "Earnings yield minus the median of the same sector in the same sort, median per fifth, average of the sorts of 1994 to 2024, percentage points",
+             "subtitle": "Earnings yield minus the median of the same sector in the same sort, median per fifth, average of the sorts of 1994 to 2025, percentage points",
              "x": FIFTHS, "format": "percent", "series": [{"name": "Gap to sector median", "data": values(ep_sector.values())}]},
         ],
-        "source": SOURCE,
+        "source": SOURCE_FISCAL,
         "note": [
             "The earnings yield is 1 over the P/E ratio of the fiscal year, so a higher yield means a lower price for each dollar of earnings. It keeps the companies with a loss, whose P/E has no meaning.",
             "Within sectors each company's yield is compared with the median yield of its own sector among the members sorted that year.",
