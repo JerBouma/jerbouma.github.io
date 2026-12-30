@@ -28,7 +28,7 @@ On 25 October 1977 the leaders of every party in Spain's new parliament signed a
 
 Why would parties that had been on opposite sides of a dictatorship agree to hold down pay? Prices in Spain were rising by more than a quarter a year, far faster than in the large economies around it, and the pay deals of the time simply followed the inflation of the year before, which kept the rise going. The pacts broke that link: pay for 1978 would follow the inflation the government expected for that year. Inflation fell from about 28% in the summer of 1977 to about 16% at the end of 1978, but it then stuck at that level for years while unemployment rose to a fifth of the workforce. I follow the episode in the yearly inflation and unemployment of the Global Macro Database, the monthly consumer prices of the Bank for International Settlements and its daily exchange rates, from 1970 to 1990, and set it next to the wage agreement Spain made in 2023.
 
-## Spain Left Franco With Inflation Near 25%
+## Inflation Reached 25% Two Years After Franco
 
 Francisco Franco died in November 1975 after almost four decades in power. His last governments had met the oil shock of 1973, when the Arab producers cut their sales to the West and the price of oil quadrupled within months, by keeping much of the rise away from consumers instead of passing it on. How the shock hit the rest of the world is told in [the article on the 1973 oil crisis](/articles/oil-crisis-1973). In the uncertain years after his death the caretaker governments had little room to tighten, while workers who had been kept out of free trade unions for decades pressed for higher pay. Spain ended up with inflation that other European countries had already left behind:
 
@@ -78,9 +78,9 @@ A devaluation makes a country's exports cheaper and its imports dearer, and for 
 
 ## The Pacts Tied Pay to the Inflation Still to Come
 
-The talks took most of October. Their main rule was short: the total pay bill of a firm could rise by 20% in 1978, or by 22% with seniority and promotions counted, with more room for the lowest wages. Pay would only be reviewed if prices rose by more than 11.5% in the first half of 1978.[^palomeque] In return the government promised to keep the growth of money and credit in check, and the parties agreed on rights for unions and on rules that let firms dismiss up to 5% of their staff.[^gec]
+The talks took most of October. Their main rule was short: the total pay bill of a firm could rise by 20% in 1978, or by 22% with seniority and promotions counted, with more room for the lowest wages. Pay would only be reviewed if prices rose by more than 11.5% in the first half of 1978.[^palomeque] Next to the pay rule, the parties agreed on the right to form unions and on rules that let firms dismiss up to 5% of their staff.[^gec]
 
-Until then, pay deals in Spain had been set on the inflation of the past year. The pacts set them on the inflation expected for the year ahead, which was well below the rate of close to 30% that prices were rising at when they were signed.[^perez] The unions had not been at the table. Comisiones Obreras, the largest union and close to the communists, backed the pacts afterwards, while the socialist UGT kept its distance.[^araya] Prices showed the change within months:
+Until then, pay deals in Spain had been set on the inflation of the past year. The pacts set them on the inflation expected for the year ahead, which was well below the rate of close to 30% that prices were rising at when they were signed.[^perez] The unions had not been at the table. Comisiones Obreras, the largest union and close to the communists, backed the pacts afterwards,[^araya] while the socialist UGT kept its distance.[^gec] Prices showed the change within months:
 
 {% capture code_monthly %}
 ```python
@@ -98,7 +98,7 @@ inflation = inflation.loc["1976-01":"1980-12"]
 
 **Inflation peaked at about 28% in August 1977 and was close to 16% by the end of 1978.**
 
-A note of caution is due here. Part of the peak came from the devaluation itself, which pushed up import prices in the summer of 1977, and that jump dropped out of the twelve-month comparison a year later. By the end of 1978 the peseta had also gained back all it had lost against the dollar. So the data shows the timing, not how much of the fall the pacts were responsible for. What it does show is that the devaluation did not turn into a new wage round, and the review the unions had been promised was never needed.
+A note of caution is due here. Part of the peak came from the devaluation itself, which pushed up import prices in the summer of 1977, and that jump dropped out of the twelve-month comparison a year later. By the end of 1978 the peseta had also gained back all it had lost against the dollar. So the data shows the timing, not how much of the fall the pacts were responsible for. What the sources do show is that the pay limits held. They were binding for the state and public companies and only advice for private firms, but a firm that went over them lost its tax breaks and its access to official credit, and the review clause was never triggered.[^palomeque]
 
 ## Unemployment Paid for the Rest
 
@@ -126,13 +126,13 @@ to_2025 = spain.loc["1970":"2025"]
 
 **Inflation stayed around 15% until 1982 and only fell below 10% in 1985, by which time more than a fifth of the workforce was out of work.**
 
-Spain followed the pacts with a string of other agreements between the government, employers and unions in the early 1980s, each with its own pay guideline. They kept pay from running ahead of prices, but they could not stop firms from shedding workers. Much of Spanish industry, from shipyards to steel, had grown up behind high tariffs, and dearer oil and an opening economy hit it at the same time. My reading is that the pacts gave the new democracy calm in its first year and a first step down in inflation. Bringing prices in line with the rest of Europe took the rest of the 1980s, and much of that cost was carried by the people who lost their jobs.
+The anti-inflation policy of the pacts was not taken up again in earnest until 1983, by the first socialist government of Felipe González.[^perez] In the years in between, firms shed workers on a large scale. Much of Spanish industry, from shipyards to steel, had grown up behind high tariffs, and dearer oil and an opening economy hit it at the same time. My reading is that the pacts gave the new democracy calm in its first year and a first step down in inflation. Bringing prices in line with the rest of Europe took the rest of the 1980s, and much of that cost was carried by the people who lost their jobs.
 
-It took until the end of the 1980s for unemployment to come down at all. In 2025 Spanish consumer prices rose 2.7% on average, and 10.5% of the workforce was out of work, about half the level of 1985.
+Unemployment peaked in 1985 and was still about 16% in 1990. In 2025 Spanish consumer prices rose 2.7% on average, and 10.5% of the workforce was out of work, about half the level of 1985.
 
 ## Then and Now: Spain Signed a Wage Agreement Again in 2023
 
-Spain went back to a written pay guideline after the jump in energy prices that followed Russia's invasion of Ukraine in February 2022, this time agreed between employers and unions without the politicians. In May 2023 the employers' federations CEOE and CEPYME and the two big unions, Comisiones Obreras and UGT, signed an agreement for collective bargaining that advised pay rises of 4% for 2023 and 3% for 2024 and 2025, with up to one point more in a year when December inflation came out higher.[^aenc] By then the worst of the price rise was over:
+Since 2010 employers and unions in Spain have agreed national pay guidelines between themselves, without the government. The fifth of them came after the jump in energy prices that followed Russia's invasion of Ukraine in February 2022. In May 2023 the employers' federations CEOE and CEPYME and the two big unions, Comisiones Obreras and UGT, signed an agreement for collective bargaining that advised pay rises of 4% for 2023 and 3% for 2024 and 2025, with up to one point more in a year when December inflation came out higher.[^aenc] By then the worst of the price rise was over:
 
 {% capture code_recent %}
 ```python
@@ -150,7 +150,7 @@ inflation = inflation.loc["2021-01":"2025-12"]
 
 **Inflation peaked at almost 11% in July 2022 and was below 3% when the agreement was signed in May 2023.**
 
-The timing of the two agreements was very different. In 1977 the pay limit came while prices were still rising at almost 30% a year and was part of bringing that rate down. In 2023 inflation had already fallen, largely because energy became cheaper again, and the agreement was meant to keep the catch-up in pay from starting a second round of price rises. It was also advice for the negotiators of each sector, which no law made binding. Prices kept rising at around 3% a year after it, and in December 2025 Spanish consumer prices were 3.0% higher than a year earlier.
+The timing of the two agreements was very different. In 1977 the pay limit came while prices were still rising at close to 30% a year. In 2023 inflation had already fallen, largely because energy became cheaper again, and the agreement was meant to keep the catch-up in pay from starting a second round of price rises. It was also advice for the negotiators of each sector, which no law made binding. Prices kept rising at around 3% a year after it, and in December 2025 Spanish consumer prices were 3.0% higher than a year earlier.
 
 For a professional, the Moncloa Pacts show that when inflation is high, the way pay is set matters next to the level of interest rates. As long as pay follows the inflation of the year before, a jump in prices is passed on into the next year. Next to inflation itself, I would therefore watch the pay rises agreed in collective agreements and how much of them is linked to past inflation, and unemployment to see what bringing the rate down costs.
 
@@ -164,7 +164,7 @@ For a professional, the Moncloa Pacts show that when inflation is high, the way 
 
 **Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for yearly consumer price inflation in Spain, Italy, France and Germany and the unemployment rate in Spain, 1970 to 2025; the Bank for International Settlements for the monthly consumer prices of Spain, 1976 to 1980, and the daily exchange rate of the peseta against the US dollar, April 1976 to 1979; Eurostat's harmonised index of consumer prices for Spain, 2021 to 2025. The events come from the sources listed above.
 
-**How the series is built:** the yearly inflation rate is the change in the average level of consumer prices from one year to the next, and the monthly rate the change over the past twelve months. The Bank for International Settlements gives the peseta in euros per dollar at the fixed rate of 1999. The unemployment rate of the database changes source in 1977, and the older part runs at a higher level, so it is drawn as a separate, dashed line.
+**How the series is built:** the yearly inflation rate is the change in the average level of consumer prices from one year to the next, and the monthly rate the change over the past twelve months. The Bank for International Settlements gives the peseta in euros per dollar at the fixed rate of 1999. The unemployment rates of the database before and from 1977 do not join smoothly, which points to a change of source, so the years up to 1976 are drawn as a separate, dashed line.
 
 **What I did to it:** I multiplied the exchange rate back by 166.386 pesetas per euro to get pesetas per dollar. Nothing else is changed: the inflation and unemployment rates are shown as the sources publish them.
 

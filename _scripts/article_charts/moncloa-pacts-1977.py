@@ -106,6 +106,7 @@ def charts() -> dict:
         "note": [
             "The Bank for International Settlements gives the peseta in euros per dollar, converted at the fixed rate of 1999 (166.386 pesetas per euro). Multiplying back gives pesetas per dollar.",
             "A higher line is a weaker peseta. On the last trading day before the devaluation a dollar cost about 70 pesetas, on the first day after it about 87.",
+            "The chart starts in April 1976, after an earlier devaluation in February 1976 that took the dollar from about 60 to 66 pesetas.",
         ],
         "source": BIS,
     }
@@ -132,7 +133,7 @@ def charts() -> dict:
     # 4. Inflation and unemployment, 1970 to 1990 and 1970 to 2025
     unemployment = as_text(economics.get_unemployment_rate(countries=["Spain"], gmdb_source=True))
     frame = pd.DataFrame({"inflation": inflation["Spain"], "unemployment": unemployment["Spain"]})
-    # the database changes source in 1977, at a lower level than the series before it:
+    # the rates before and from 1977 do not join smoothly (1977 sits below 1976):
     # the two parts are shown as separate lines, the older one dashed
     frame["older"] = frame["unemployment"].where(frame.index.astype(int) <= 1976)
     frame["newer"] = frame["unemployment"].where(frame.index.astype(int) >= 1977)
@@ -149,7 +150,7 @@ def charts() -> dict:
         "subtitle": "Consumer price inflation and unemployment rate, yearly, 1970 to 1990 and 1970 to 2025",
         "note": [
             "Inflation is the yearly change in the average level of consumer prices. The unemployment rate is the share of the workforce without a job and looking for one.",
-            "Up to 1976 the unemployment rate comes from an older series than the one the database uses from 1977, which is why 1977 shows below 1976 and why the older part is drawn as a dashed line.",
+            "The unemployment rates of the database before and from 1977 do not join smoothly (1977 shows below 1976), which points to a change of source, so the years up to 1976 are drawn as a separate, dashed line.",
             "In 2025 consumer prices in Spain rose 2.7% on average and 10.5% of the workforce was unemployed.",
         ],
         "source": GMD,
