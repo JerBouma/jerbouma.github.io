@@ -4,7 +4,7 @@ seo_title: "September Effect in Stocks: Tested From 1871 to 2025"
 date: 2036-12-23 15:00:00 +0100
 last_modified_at: 2036-12-23
 permalink: /articles/september-effect
-excerpt: "From 1928 to 2025 the S&P 500 fell 1.1% in the average September and rose 0.8% in the average other month. Before 1928 September was a good month, and against cash its losses could simply be chance."
+excerpt: "Since 1928 September has been the weakest month of the S&P 500, and most other markets show it too. Before 1928 it was a good month, and since 2003 holding cash in September earned nothing extra after costs."
 description: "The September effect tested from 1871 to 2025: the S&P 500's weakest month since 1928 and in most markets, absent before 1928, and too small against cash to trade on."
 layout: single
 classes: wide-sidebar article-document
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "September has a name as the worst month for stocks. In the S&P 500 since 1928 it has earned that name, and most other markets agree. The longer history and a comparison with cash tell a more modest story."
 key_points:
   - "From 1928 to 2025 the S&P 500 fell 1.1% in the average September and rose 0.8% in the average other month, a gap too large to be chance."
-  - "From 2000 to 2025 September was below the average month in 12 of 13 stock markets, but these markets fall together, and as one group their weak September could simply be chance."
-  - "Before 1928 September was a good month, and against Treasury bills its losses could simply be chance. Since 2003, holding bills in September earned nothing extra after costs."
+  - "From 2000 to 2025 September was weaker than an ordinary month in 12 of 13 stock markets, but these markets tend to fall together, so that agreement counts for less than it seems."
+  - "Before 1928 September was a good month. Someone who sells for September earns the interest on cash instead, and since 2003 that switch earned nothing extra after costs."
 cover:
   image: /assets/images/articles/september-effect/cover.jpg
   alt: "Painting of herdsmen on horseback and on foot driving cattle down a hill in autumn, past bare and brown trees, with a river valley, rocky hills and dark storm clouds behind them."
@@ -30,13 +30,13 @@ cover:
 
 From 1928 to 2025 the S&P 500 fell 1.1% in the average September. In the average other month it rose 0.8%, and no month did worse than September.
 
-Is September really the worst month for stocks? In the US since 1928 it is, by a margin too large to be chance, and most other stock markets show the same. Before 1928, however, September was a good month. Since 2003 the gap has been smaller, and compared with cash rather than with the other months, September's losses could simply be chance.
+Is September really the worst month for stocks? In the US since 1928 it is, by too much to be chance, and most other stock markets show the same. Before 1928, however, September was a good month. Next to that, for an investor who sells for the month the comparison that counts is with cash: since 2003, holding Treasury bills in September earned nothing extra after costs.
 
-The textbook says that stocks pay a reward for their risk, and there is no reason why that reward should skip one month of the year. A pattern that everyone knows about should also fade, because investors would sell before it starts. The test covers calendar months only, before taxes, so it says nothing about whether stocks pay over a full year, which they did by a wide margin. I use the month-end prices of the S&P 500 from 1928, Robert Shiller's monthly data from 1871, twelve other stock indices from 2000 and Kenneth French's US market returns from 1926, all to December 2025.
+The textbook says that stocks pay a reward for their risk, with no reason to skip one month of the year, and that a pattern everyone knows about should fade. The test covers calendar months only, so it says nothing about whether stocks pay over a full year, which they did by a wide margin. I use the month-end prices of the S&P 500 from 1928, Robert Shiller's monthly data from 1871, twelve other stock indices from 2000 and Kenneth French's US market returns from 1926, all to December 2025.
 
 ## September Was the Weakest Month of the S&P 500
 
-Market almanacs have called September the worst month for a long time. [Mark Kamstra, Lisa Kramer and Maurice Levi](https://doi.org/10.1257/000282803321455322){:target="_blank"} put it into the American Economic Review in 2003, where they found US returns at their lowest of the year in September, the month in which autumn begins. In the S&P 500 since 1928, September stands out from every other month:
+Market almanacs have called September the worst month for a long time, and in 2003 [Mark Kamstra, Lisa Kramer and Maurice Levi](https://doi.org/10.1257/000282803321455322){:target="_blank"} found US returns at their lowest of the year in September, the month in which autumn begins. In the S&P 500 since 1928, September stands out from every other month:
 
 {% capture code_months %}
 ```python
@@ -84,7 +84,7 @@ september_without_1930s = no_1930s[no_1930s.index.month == 9].mean()
 
 **Over the 98 Septembers from 1928 to 2025 the S&P 500 fell 1.1% on average, against a rise of 0.8% in the average other month.** It fell in more than half of all Septembers, and September was the only month with a clear average loss.
 
-With twelve months to choose from, one of them will always look bad, so the worst month needs a stricter test than any month picked in advance. I shuffled the months within each year 5,000 times and looked at the worst month every time. A month as weak as September came up in about 3 of every 1,000 shuffles, so picking the worst month after the fact doesn't explain it. It is a real effect in this data.
+With twelve months to choose from, one of them always has to come last. So I shuffled the months within each year thousands of times, and a month as weak as September came up in only a few of every thousand shuffles, so luck in picking the worst month doesn't explain it. It doesn't rest on one crash either. Without September 1931, when Britain left the gold standard and the index lost almost a third, the average September was still a loss.
 
 ## September Trailed the Other Months in Every Decade
 
@@ -116,13 +116,13 @@ for start, end in [("1928", "2002"), ("2003", "2025")]:
 {% endcapture %}
 {% include ft-chart.html id="sep-decades" src="/assets/data/article-charts.json" label="Average September return of the S&P 500 minus the other months per decade, and before and after 2003, January 1928 to December 2025" code=code_decades mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance, what was the average September return minus the average return of the other eleven months in each decade between 1928 and 2025?" %}
 
-**September trailed the other months in every decade since 1928, though after 2003 its shortfall was smaller and could simply be chance.** From 1928 to 2002 September was on average 2.1 percentage points behind the other months. From 2003 to 2025 it was 1.3 points behind, and the index rose in a little more than half of those Septembers.
+**September trailed the other months in every decade since 1928, though by less after 2003.** That is the year Kamstra, Kramer and Levi published their article, and from then on the gap between September and an ordinary month was about a third smaller than before.
 
-That smaller gap is what you would expect once a pattern is well known, but 23 Septembers are too few to say that it has faded. The 2020s show how much a handful of years can move it: four Septembers in a row fell, from 2020 to 2023, and those of 2024 and 2025 rose.
+That is what you would expect once a pattern is well known, but 23 Septembers are too few to tell whether it has really faded.
 
 ## Before 1928 September Had No Weakness
 
-A pattern found in one period should also show up in the years before it. Shiller's data on the S&P Composite index goes back to 1871. His prices are monthly averages of daily closes, so part of a fall late in September lands in his October, and I count the two months together and compare his early years only with his own later ones:
+A pattern found in one period should also show up in the years before it. Shiller's data on the S&P Composite index goes back to 1871, and in its early decades September was one of the better months of the year:
 
 {% capture code_shiller %}
 ```python
@@ -144,13 +144,13 @@ for start, end in [("1871-02", "1927-12"), ("1928-01", "2025-12")]:
 {% endcapture %}
 {% include ft-chart.html id="sep-before" src="/assets/data/article-charts.json" label="Average monthly change of Shiller's S&P Composite price in each calendar month, 1871 to 1927 and 1928 to 2025" code=code_shiller mcp="Using Robert Shiller's U.S. stock market data, what was the average monthly change of the S&P Composite price in each calendar month between February 1871 and December 1927, and between January 1928 and December 2025?" %}
 
-**From 1871 to 1927 September was the third best month in Shiller's data, and September and October together did as well as the other ten months.** Measured the same way, those two months were the weakest of the year from 1928 to 2025.
+**From 1871 to 1927 September was the third best month in Shiller's data.** His prices are averages over each month rather than month-end prices, so part of a fall late in September lands in his October. Counted together, September and October did as well as the rest of the year before 1928, and they were the two weakest months after it.
 
-So in the longest US data the September effect starts around the late 1920s, and 57 years before that show no trace of it. Like the Sell in May pattern, which in [the same data](/articles/sell-in-may) only appears around the middle of the 20th century, it belongs to the period since the late 1920s, and the data can't say whether it will last.
+So in the longest US data the September effect only starts around the late 1920s, much like the Sell in May pattern, which in [the same data](/articles/sell-in-may) only appears around the middle of the 20th century. The data can't say whether it will last.
 
 ## Most Markets Had a Weak September Too
 
-If September were a quirk of the US, other markets would not share it. Over the same 26 years, from 2000 to 2025, thirteen stock indices from Toronto to Sydney give a check:
+If September were a quirk of the US, other markets would not share it. From Toronto to Sydney, most of them did between 2000 and 2025:
 
 {% capture code_markets %}
 ```python
@@ -182,15 +182,15 @@ markets_down = (returns[is_september] < 0).sum(axis=1)
 {% endcapture %}
 {% include ft-chart.html id="sep-markets" src="/assets/data/article-charts.json" label="Average return in September and in the other months of thirteen stock indices, January 2000 to December 2025" code=code_markets mcp="Using the monthly closing prices from Yahoo Finance of the S&P/TSX ^GSPTSE, the FTSE 100 ^FTSE, the DAX ^GDAXI, the CAC 40 ^FCHI and the S&P/ASX 200 ^AXJO between December 1999 and December 2025, what was the average return in September and in the other eleven months?" %}
 
-**From 2000 to 2025 September was below the average month in 12 of the 13 markets, and the worst month of all in seven of them.** Only India's Sensex did better in September than in an ordinary month.
+**From 2000 to 2025 September was weaker than an ordinary month in 12 of the 13 markets.** Only India's Sensex did a little better in September.
 
-That agreement counts for less than it seems, because these markets rise and fall together. In 11 of the 26 Septembers at least ten of the thirteen fell, among them September 2001, after the attacks of 11 September, and September 2008, when Lehman Brothers went bankrupt. Averaged into one market, the thirteen had a weak September that could simply be chance.
+That agreement counts for less than it seems, because these markets tend to fall together. Nearly all of them fell in September 2001, after the attacks of 11 September, and in September 2008, when Lehman Brothers went bankrupt. Taken together as one market, their weak September could simply be chance.
 
-Why September? Kamstra, Kramer and Levi link it to the longer nights of autumn and the low mood that comes with them, and expect the weak month to fall six months later in the southern hemisphere, around March. In Australia's S&P/ASX 200, however, September was the worst month too, although it is spring there, and March was close to ordinary. [Lily Fang, Chunmei Lin and Yuping Shao](https://doi.org/10.1111/fima.12182){:target="_blank"} point instead to the month after the summer school holidays, when investors return to news they missed. The data shows when the weakness came, but it can't say which of these explanations, if either, is right.
+Why September? Kamstra, Kramer and Levi link it to the low mood of autumn, but in Australia, where autumn begins in March, September was the worst month too. [Lily Fang, Chunmei Lin and Yuping Shao](https://doi.org/10.1111/fima.12182){:target="_blank"} point instead to the end of the summer school holidays, when investors return to news they missed. The data shows when the weakness came, but not which explanation, if either, is right.
 
-## Against Cash, September Could Simply Be Chance
+## Selling for September Earned Nothing Extra Since 2003
 
-The tests above compare September with the other months. An investor who avoids September holds cash for that month, so the test that matters for them is September against Treasury bills, short-term loans to the US government that pay close to the interest rate of the day. French's returns for the whole US market include dividends:
+Someone who sells for September holds cash for the month and earns its interest, so the test that matters for them is September against Treasury bills, short-term loans to the US government that pay close to the interest rate of the day. Against bills, September looks much less special:
 
 {% capture code_cash %}
 ```python
@@ -234,19 +234,13 @@ results = pd.DataFrame(results).T
 {% endcapture %}
 {% include ft-chart.html id="sep-cash" src="/assets/data/article-charts.json" label="Average September return of the US stock market minus Treasury bills per period, and the return per year of holding the market all year or bills in September, July 1926 to December 2025" code=code_cash mcp="Using Kenneth French's US market return and one-month Treasury bill rate (daily, compounded to months), what was the average September return of the market minus the bill rate between 1926 and 2025, and in how many Septembers did the market beat bills?" %}
 
-**From 1926 to 2025 the US market, with dividends, returned about 1 percentage point less than Treasury bills in the average September, a gap that could simply be chance.** The market still beat bills in about half of all Septembers, and the gap shrank from one period to the next.
+**With dividends, the US market returned about 1 percentage point less than Treasury bills in the average September from 1926 to 2025, a gap that could simply be chance.** The market still beat bills in about half of all Septembers. Cash earns less than shares do in an ordinary month, which is why September falls further behind the other months than behind cash.
 
-A rule that held bills every September did earn more before costs: about 11.6% a year from 1926 to 2025, against 10.2% for holding the market all year. That record is a best case, though, because the month was chosen after looking at the data. From 2003 to 2025, with an assumed cost of 0.25% for each switch out and back in, the rule earned 11.7% a year, the same as holding on, and taxes on the sales come on top.
-
-The result against the other months doesn't rest on one crash. Without September 1931, when Britain left the gold standard and the index lost almost a third, the average September was still a loss of 0.8%. Without the whole 1930s, September lost 0.6% against a gain of 0.8% in the other months.
+A rule that held bills every September did earn more over the whole century, but the month was chosen after looking at the data, so that record is a best case. Since 2003, with an assumed cost for each switch out and back in, the rule earned about 11.7% a year, the same as staying invested, and taxes on the sales come on top.
 
 ## What This Means for a Seasonal Assumption
 
-In the S&P 500 since 1928 September was the weakest month, in every decade and by a margin that a fair test for picking the worst month doesn't explain away. Most large markets shared it from 2000 to 2025. Before 1928, however, it was absent, its gap with the other months has been smaller since 2003, and against cash its losses could simply be chance.
-
-For a professional, September is worth knowing about, but it gives little reason to change an allocation. A falling September says little on its own, because the index fell in more than half of all Septembers, and a rule that held cash for the month added nothing after costs from 2003 to 2025. Stocks still beat cash over the full year by a wide margin, and skipping a month means paying costs and taxes for a gain that may be chance.
-
-The month matters more when you read results. A fund or a strategy that is measured over periods that end in early autumn can look worse than it is. Next to that, a backtest that sells in late summer should be checked without September before its result is trusted. The figure to watch is September's return against bills over each new decade. If that gap stays close to zero, as it did from 2003 to 2025, staying invested through September costs nothing.
+Since 1928 September has been the weakest month of the S&P 500, and most large markets shared it from 2000 to 2025. Before 1928 it was absent, and against cash its losses are too small to be sure of. For an investor that is little reason to sell for the month. Stocks still beat cash over the full year by a wide margin, and since 2003 holding cash in September added nothing after costs. The month matters more when you read results: a fund or a backtest measured over periods that end in early autumn can look worse than it is, so check it without September before trusting it. The figure to watch is September's return against bills in each new decade.
 
 ### Data and method
 
