@@ -39,23 +39,7 @@ An agent knows what its model was trained on, which is neither your data nor tod
 
 {% include mf-cards.html cols="3" items="calculator~In the model~The code imports the Python package and calls the calculations itself. It runs on a schedule, without an agent or a chat window.|code~While the agent builds~The coding agent in your project calls the same calculations through an MCP server, for example to compare the outcome of your function with another source.|robot~An agent inside the model~Some models have an agent as one of their steps, for example to explain why a score moved. It connects to the same server and gets its figures there." %}
 
-In the share-picking model, the controller collects the statements and gets both ratios of the score in a few lines:
-
-```python
-# uv add financetoolkit
-import os
-
-from financetoolkit import Toolkit
-
-companies = Toolkit(
-    ["ASML.AS", "SAP.DE", "MC.PA"],
-    api_key=os.environ["FINANCIAL_MODELING_PREP_KEY"],
-    start_date="2020-01-01",
-)
-
-return_on_equity = companies.ratios.get_return_on_equity()
-debt_to_equity = companies.ratios.get_debt_to_equity_ratio()
-```
+In the share-picking model, the controller passes on which companies and years it needs. The Finance Toolkit collects the financial statements and returns the return on equity and the debt to equity of each company, year by year. The model only has to combine the two into a score. Nobody copies a figure by hand, and when new statements come out the same steps run again.
 
 For the agent, the same calculations sit behind the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The empty project has the connection in `.mcp.json`. In a project of your own it takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
 
