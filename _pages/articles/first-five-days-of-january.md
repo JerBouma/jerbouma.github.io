@@ -4,8 +4,8 @@ seo_title: "First Five Days of January Tested: S&P 500, 1949 to 2025"
 date: 2037-01-20 15:00:00 +0100
 last_modified_at: 2037-01-20
 permalink: /articles/first-five-days-of-january
-excerpt: "From 1949 to 2025 the first five trading days called the S&P 500's year right in 70% of years, less often than saying 'up' every year (74%). A weak start did come before weaker years on average, but any start from four days to a month said the same."
-description: "The first five days of January tested on the S&P 500, 1949 to 2025, and in twelve markets: less accurate than always saying up, and moving to cash did not pay."
+excerpt: "From 1949 to 2025 the S&P 500's first five trading days called the year right in 70% of years, less often than simply saying 'up' every year. A weak start did come before weaker years, but moving to cash after one earned about what staying invested did."
+description: "The first five days of January tested on the S&P 500, 1949 to 2025, and in twelve markets: less accurate than always saying up, and moving to cash after a weak start did not pay."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "When the stock market rises in the first week of January, the year usually follows, says a well-known rule. Most years end higher anyway, and that changes how good the rule looks."
 key_points:
-  - "From 1949 to 2025 the S&P 500's first five trading days called the full year right in 70% of years, while saying 'up' every year was right in 74%."
-  - "The rest of the year rose 12.3% on average after an up start and 3.3% after a down one, but the first four days, the first two weeks or the first month gave about the same gap, and in other markets most of it came from years when the markets moved together."
-  - "After a down start the market still beat Treasury bills over the rest of the year in 56% of years, and moving to bills after one earned 11.5% a year from 1949 to 2025, against 11.7% for staying invested."
+  - "From 1949 to 2025 the S&P 500's first five trading days called the year right in 70% of years. Simply saying 'up' every year was right in about three quarters."
+  - "After a weak start the rest of the year rose less on average, but a start of four days or a whole month said the same, so there is nothing special about five days."
+  - "The market still beat cash after most weak starts, so moving to Treasury bills after one earned about what staying invested did."
 cover:
   image: /assets/images/articles/first-five-days-of-january/cover.jpg
   alt: "Medieval painting of a New Year's feast: the Duke of Berry in a blue robe sits at a long table laid with gold dishes, while courtiers in red, green and blue robes crowd around him and servants carve the food."
@@ -30,13 +30,13 @@ cover:
 
 From 1949 to 2025 the S&P 500 rose over the first five trading days of January in 50 years, and 42 of those years ended higher. That is the record behind one of Wall Street's best-known calendar rules: a good first week means a good year.
 
-The first five days tell you less about the rest of the year than that record suggests. Since 1949 the market rose in 74% of all years, so a forecaster who said "up" every year without looking at January was right more often than the five-day rule, which was right in 70%. A weak start did come before a weaker rest of the year on average, but a start of four days, two weeks or a whole month said the same, and an investor who moved to cash after a weak start ended up with about what staying invested earned.
+That record says less than it seems, because the market rose in about three quarters of all years since 1949. A forecaster who said "up" every year, without looking at January at all, was right more often than the five-day rule. A weak start did come before a weaker rest of the year on average, but a start of four days or a whole month said the same, and an investor who moved to cash after a weak start ended up with about what staying invested earned.
 
-The textbook says shares pay a reward for their risk over cash, and that a pattern everyone can see should not keep working. This test is only about whether the first week says something about the rest of the year. It doesn't question that shares pay off: after weak starts they still rose on average and still beat cash in most years. I use the daily closing prices of the S&P 500 from 1928, those of twelve other stock indices from as far back as Yahoo Finance has them, and Kenneth French's daily US market returns, all to December 2025.
+The textbook says shares pay a reward for their risk over cash, and that a pattern everyone can see should not keep working. This test is only about whether the first week says something about the rest of the year. It doesn't question that shares pay off: after weak starts they still rose on average and still beat cash in most years. I use the daily closing prices of the S&P 500 from 1928, those of twelve other stock indices and Kenneth French's daily US market returns, all to December 2025.
 
 ## Saying "Up" Every Year Did Better
 
-The rule comes from the Stock Trader's Almanac, which calls the first five days of January its "early warning system". Its own count from 1949 says that 42 of the 50 up starts were followed by an up year, against 15 of the 27 down starts.[^almanac] The S&P 500's daily data gives exactly the same counts. Setting the rule against a forecast that always says "up":
+The rule comes from the Stock Trader's Almanac, which calls the first five days of January its "early warning system". It counts from 1949, and the S&P 500's daily data gives exactly the same tally as the Almanac does.[^almanac] Against a forecast that always says "up", the rule falls short:
 
 {% capture code_calls %}
 ```python
@@ -71,11 +71,11 @@ print("up years after a down start", (years["Full year"][~signal] > 0).sum(), "o
 
 **From 1949 to 2025 the first five days called the full year right in 70% of years, while saying "up" every year was right in 74%.**
 
-The 42 out of 50 sounds strong because most years are good years. In the 27 years with a weak start, the market still ended higher 15 times, so the warning was wrong more often than right. The full year also includes the five days themselves, which gives the rule a small head start. Measured only over the part of the year it is meant to forecast, from the sixth trading day to December, it was right in 66% of years against 70% for always saying "up".
+The 42 good years after 50 strong starts sound impressive only because most years are good. In the 27 years that started weak, the market still ended higher in 15, so the warning was wrong more often than right. Measured only over the part of the year the rule is meant to forecast, after the first week, it fell short by about the same margin.
 
 ## A Weak Start Came Before a Weaker Year
 
-A forecast can be right less often and still be useful, if the years it warns about turn out much worse. On average they did. Splitting the years since 1949 into two halves:
+A forecast can be right less often and still be useful, if the years it warns about turn out much worse. On average they did, in both halves of the period:
 
 {% capture code_periods %}
 ```python
@@ -104,13 +104,13 @@ for first, last in [(1949, 2025), (1949, 1987), (1988, 2025)]:
 {% endcapture %}
 {% include ft-chart.html id="ffd-periods" src="/assets/data/article-charts.json" label="Average S&P 500 price change from the fifth trading day to December after up and down starts, 1949 to 2025 and its two halves" code=code_periods mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1948 and December 2025, what was the average change from the fifth trading day of January to the end of December in years when the first five trading days rose and in years when they fell, for 1949 to 2025, 1949 to 1987 and 1988 to 2025?" %}
 
-**From 1949 to 2025 the S&P 500 rose 12.3% over the rest of the year after an up start and 3.3% after a down one, a gap just large enough not to be chance.**
+**From 1949 to 2025 the S&P 500 rose about 12% over the rest of the year after an up start and about 3% after a down one, a gap just large enough not to be chance.**
 
-The gap was there in both halves, and larger in the first, when the rest of the year after a down start was close to flat. From 1988 a weak start was followed by a rise of about 6% on average, and the gap with the up starts could simply be chance. Before 1949 the data can't settle it. The New York Stock Exchange also traded on Saturdays until 1952, the daily price history leaves those sessions out, and counting them or not turns the result for the 1930s and 1940s around.
+The gap was largest up to 1987, when the rest of the year after a weak start was close to flat. Since 1988 the market still rose about 6% after a weak start, and the smaller gap that is left could simply be chance. Before 1949 the data can't settle it, because the New York Stock Exchange still traded on Saturdays and the daily price history leaves those sessions out.
 
 ## Any Start of the Year Said About the Same
 
-If five days carry something special, a shorter or a longer window should do worse. Counting anything from the first trading day to the first twenty, and doing the same test with the first five days of every month:
+If five days carry something special, a shorter or a longer start should do worse. It hardly did:
 
 {% capture code_length %}
 ```python
@@ -156,15 +156,15 @@ print(pd.Series(by_month).round(3).to_dict())
 {% endcapture %}
 {% include ft-chart.html id="ffd-length" src="/assets/data/article-charts.json" label="Gap in the S&P 500's later return between up and down starts, by number of January trading days counted and by month, 1949 to 2025" code=code_length mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1948 and December 2025, for the first 1 to 20 trading days of January, what was the average change from the last of those days to the end of December when they rose minus when they fell?" %}
 
-**Counting the first four days, two weeks or the whole month of January gave about the same gap of 5 to 11 percentage points, so five days was one choice among many.** Only the first one or two days said nothing, and three days little.
+**Counting the first four days, two weeks or the whole month of January gave about the same gap, so five days was one choice among many.** Only the first two or three days said little.
 
 A simpler reading fits better: a weak start of the year is often part of a weak stretch for the market, whatever number of days you count. That is my reading; the data shows the gaps, not why they are there. It also means the first week adds little to the [January barometer](/articles/january-barometer), the same rule for the whole month, which the first five days are part of.
 
-The month does seem to matter. Of the first five days of the twelve months, January's came before the largest gap, with February next, and in most other months the gap was small or went the other way. With twelve months to choose from, one of them is bound to stand out, so January's lead is less special than it looks.
+Starting the count in another month mostly did not work: after the first five days of most months the gap was small or went the other way. January's was the largest, but with twelve months to choose from, one of them is bound to stand out.
 
 ## Other Markets Moved With the Same Bad Years
 
-A habit of investors at the start of the year should show up outside the US as well. In twelve other stock markets, from Toronto to Sydney, each over all the years Yahoo Finance has for it:
+A habit of investors at the start of the year should show up outside the US as well. In twelve other stock markets, from Toronto to Sydney, it mostly did:
 
 {% capture code_markets %}
 ```python
@@ -199,13 +199,13 @@ results = pd.DataFrame(results).T.sort_values("Gap")
 {% endcapture %}
 {% include ft-chart.html id="ffd-markets" src="/assets/data/article-charts.json" label="Rest-of-year price change after an up start minus after a down start in twelve stock indices, from each index's first full year to 2025" code=code_markets mcp="Using the daily closing prices from Yahoo Finance of the FTSE 100 ^FTSE, the DAX ^GDAXI, the Nikkei 225 ^N225, the S&P/TSX ^GSPTSE and the S&P/ASX 200 ^AXJO up to December 2025, what was the average change from the fifth trading day of January to the end of December after the first five trading days rose and after they fell?" %}
 
-**In nine of the twelve markets the rest of the year did better after an up start, but compared within the same year the gap was about one and a half percentage points, a difference that could simply be chance.**
+**In nine of the twelve markets the rest of the year did better after an up start, but most of that gap came from the bad years the markets shared.**
 
-The Dutch, Spanish and Japanese markets showed a gap too large to be chance on their own, and India leaned the other way. Most of these histories start in the 1980s or 1990s and share the same bad years. In 2000, as the dot-com bubble burst, ten of the twelve markets started the year weak and most of them kept falling, and in 2008, the year of the financial crisis, eleven started weak and all twelve fell. Set against the other markets in the same year, a market with a good first week did about as well afterwards as one with a bad first week, so the gap comes from the bad years the markets shared. As a forecast it did better than always saying "up" only in Spain.
+Most of these histories begin in the 1980s or 1990s and contain the same crashes. In 2008, the year of the financial crisis, eleven of the twelve markets started weak and all twelve fell, and 2000, when the dot-com bubble burst, looked much the same. When a market is compared only with the other markets in the same year, a good first week was followed by hardly any better a rest of the year, a difference that could simply be chance. As a forecast the rule beat always saying "up" only in Spain.
 
 ## Moving to Cash After a Weak Start Came Out Even
 
-Someone who acts on a weak start sells and holds cash until the end of the year, so the test that counts for them is the market against Treasury bills, short-term loans to the US government that pay close to the interest rate of the day. Including dividends and the interest on the bills:
+Someone who acts on a weak start sells and holds cash until the end of the year, so the test that counts for them is the market against Treasury bills, short-term loans to the US government that pay close to the interest rate of the day. With dividends and interest included, the two came out close:
 
 {% capture code_cash %}
 ```python
@@ -251,11 +251,11 @@ growth = (1 + years[["Held", "Bills after a down start"]]).cumprod()
 
 **From 1949 to 2025 moving to bills after a weak start earned 11.5% a year, against 11.7% for staying in the market all year.** It did so with smaller swings from year to year, because it sat out some of the worst years, such as 1974, in the bear market that followed the oil embargo, and 2008.
 
-The two halves went different ways. Up to 1987 switching came out ahead, by about half a percentage point a year. From 1988 it fell behind by about one point a year, because the market beat bills after seven in ten weak starts. Over the whole period the market beat bills after 56% of the weak starts, so the rule gave up the stock market's return in more years than it saved it. After an assumed cost for selling and buying back, and before taxes on the sales, switching fell a little further behind.
+It did not come out ahead because the market still beat bills after more than half of the weak starts, so the rule gave up the stock market's return in more years than it saved it. Switching did a little better than staying invested before 1988 and worse after it, and the cost of selling and buying back, and taxes on the sales, put it further behind.
 
-## Two Years Show How Little It Takes
+## A Few Bad Years Carry the Result
 
-The rule treats every fall as a warning, however small, and a few years decide the averages. In each of the 27 years with a weak start, the S&P 500 over the rest of the year:
+The rule treats every fall as a warning, however small, and the years after a weak start went every way, from deep losses to big gains:
 
 {% capture code_down %}
 ```python
@@ -290,13 +290,13 @@ print(((big["First five days"] > 0) == (big["Full year"] > 0)).mean(), (big["Ful
 {% endcapture %}
 {% include ft-chart.html id="ffd-down" src="/assets/data/article-charts.json" label="S&P 500 price change from the fifth trading day to December in each year the first five trading days fell, 1949 to 2025" code=code_down mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1948 and December 2025, in which years did the index fall over the first five trading days of January, and what was its change from the fifth trading day to the end of December in each of those years?" %}
 
-**The worst year after a weak start was 2008, when the S&P 500 lost another 35% after the first week; without it the gap between up and down starts shrinks from 9 to about 7.5 percentage points.** That leaves it right on the line between a real effect and chance, so the result hangs on a handful of bad years.
+**The worst year after a weak start was 2008, when the S&P 500 lost another 35% after the first week, and without that one year the gap between up and down starts sits right on the line between a real effect and chance.** The result hangs on a handful of bad years.
 
-At the other end, in 2024 the first five days fell by about a tenth of a percent, the rule gave a warning, and the market went on to rise by almost a quarter. Leaving out the years in which the first week moved less than 1% either way doesn't help the rule either: it then called the year right in 70% of cases, still less often than saying "up" every year.
+At the other end, in 2024 the first five days fell by about a tenth of a percent, the rule gave a warning, and the market went on to rise by almost a quarter. Ignoring the small starts, those that moved less than 1% either way, doesn't rescue the rule: it was still right less often than saying "up" every year.
 
 ## What This Means for a Market Outlook
 
-The first five days of January look like a good forecast mainly because the stock market rises in most years. Since 1949 a weak first week did come before a weaker rest of the year on average, but any start from four days to a month said the same, the gap in other markets came from the years they shared, and acting on it cost about as much as it saved. For a professional it is no reason to change an allocation or a return assumption in the second week of January: after weak starts shares still beat cash in most years. The figure to watch is how the rest of the year goes after weak starts in each new decade, and whether the gap from 1988 holds up or fades as more years come in.
+The first five days of January look like a good forecast mainly because the stock market rises in most years. Since 1949 a weak first week did come before a weaker rest of the year on average, but any start from four days to a month said the same, the pattern in other markets came from crashes they shared, and moving to cash after a weak start earned about what staying invested did. For a professional it is no reason to change an allocation or a return assumption in the second week of January: after weak starts shares still beat cash in most years. What is worth watching is whether the smaller gap since 1988, which could already be chance, fades further as more years come in.
 
 [^almanac]: [Jeffrey Hirsch and Christopher Mistal, January Trifecta Update: First Five Days Positive – Tune Out the Noise, Stock Trader's Almanac, 8 January 2026](https://stocktradersalmanac.com/Alert/20260108_1.aspx){:target="_blank"}
 
