@@ -4,7 +4,7 @@ seo_title: "The Full Moon Effect in Stocks Tested, 1928 to 2025"
 date: 2037-04-28 15:00:00 +0200
 last_modified_at: 2037-04-28
 permalink: /articles/full-moon-effect
-excerpt: "From 1973 to 2001 the S&P 500 rose about 6% a year on the days around the new moon and 3% around the full moon. In the years after their data ended, the gap was gone."
+excerpt: "In the years two well-known studies covered, 1973 to 2001, the S&P 500 rose about 6% a year on the days around the new moon and 3% around the full moon. After their data ended, the gap was gone."
 description: "The full moon effect tested on the S&P 500 from 1928 to 2025 and twelve other markets: a gap in the years it was found, none after, and no gain from trading it."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Two studies from the early 2000s found that stocks earned less around the full moon than around the new moon. I tested it on almost a century of S&P 500 prices and on twelve other markets."
 key_points:
-  - "From 1973 to July 2001 the S&P 500 rose about 6% a year on the days around the new moon and 3% on the days around the full moon."
-  - "From August 2001 to 2025 the full moon days did slightly better, in the S&P 500 and in nine of twelve other stock markets."
-  - "Even in the years the gap was found, about three in ten made-up cycles of 20 to 40 days split the market's returns as unevenly as the moon did."
+  - "From 1973 to July 2001, the years the studies covered, the S&P 500 rose about 6% a year on the days around the new moon and about 3% on the days around the full moon."
+  - "In the years after, the full moon days did slightly better in most of thirteen stock markets, so the pattern did not last."
+  - "Even in the years the gap was found, about three in ten made-up calendar cycles split the market's returns as unevenly as the moon did, so it could simply be chance."
 cover:
   image: /assets/images/articles/full-moon-effect/cover.jpg
   alt: "Painting of the Thames at night: a full moon behind thin clouds lights the river, with London Bridge across it, moored boats and masts on the left and the lit buildings of the City on the far bank."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In a working paper of 2001, two US professors, Ilia Dichev and Troy Janes, reported that US stock returns in the 15 days around a full moon were about half those in the 15 days around a new moon. A team at the University of Michigan, Kathy Yuan, Lu Zheng and Qiaoqiao Zhu, found the same in 48 countries and put the gap at 3% to 5% a year.
+In 2001 two US professors, Ilia Dichev and Troy Janes, reported that US shares earned about half as much in the days around a full moon as in the days around a new moon. A team at the University of Michigan, Kathy Yuan, Lu Zheng and Qiaoqiao Zhu, found the same in 48 countries and put the gap at 3% to 5% a year.
 
-Do stocks earn less around the full moon? In the years those studies covered, the S&P 500 did: from 1973 to July 2001 its price rose about 6% a year on the days around the new moon and about 3% on the days around the full moon. Before 1973 the gap was close to zero, and in the years after their data ended it turned slightly the other way, in the S&P 500 and in most of twelve other stock markets. Trading on it would have earned less than simply holding shares.
+Do stocks really earn less around the full moon? In the years those studies covered, the S&P 500 did: from 1973 to July 2001 it rose about 6% a year on the days around the new moon and about 3% on the days around the full moon. Before and after those years the gap was gone, and trading on it earned less than simply holding shares.
 
-The textbook expects this. Prices should follow something close to a random walk, so a pattern that anyone with a calendar can see should not last, and shares pay a reward for their risk over cash in the long run. This test is about the timing within a month. It says nothing against holding shares: the market rose over these years on full moon days too. I use the daily closing prices of the S&P 500 from 1928, Kenneth French's daily US market returns and twelve other stock indices from 2001, all to December 2025.
+That is what the textbook expects. Share prices should move close to a random walk, so a pattern that anyone with a calendar can see should not last. Next to that, shares pay a reward for their risk in the long run, and this test says nothing against that, because the market rose on full moon days too. I use the daily closing prices of the S&P 500 from 1928, Kenneth French's daily US market returns and twelve other stock indices from 2001, all to December 2025.
 
 ## The Gap Showed Up in the Years It Was Found
 
-The idea comes from psychology. Some studies link the full moon to a darker mood, and Yuan, Zheng and Zhu wrote that "psychological studies associate full moon phases with depressed mood", so they expected stocks to be valued less around it.[^yzz] Dichev was careful about what it meant for investors: "I don't think you can make riches trading on this."[^cfo]
+The idea comes from psychology. Yuan, Zheng and Zhu wrote that "psychological studies associate full moon phases with depressed mood", so they expected investors to value shares less around it.[^yzz] Dichev himself was careful about what it meant for investors: "I don't think you can make riches trading on this."[^cfo]
 
-I follow the definition of Yuan, Zheng and Zhu. The full moon days are the trading days within a week of a full moon, and all the other days, which lie around the new moon, are the new moon days. Each half holds about 125 trading days a year. To compare them, I add up the price changes of each half over an average year. In the S&P 500 the outcome depends on the years you look at:
+I follow their definition. The full moon days are the trading days within a week of a full moon, and all other days, which lie around the new moon, are the new moon days. For each half I add up the price changes over an average year. In the S&P 500 the answer depends on the years you look at:
 
 {% capture code_periods %}
 ```python
@@ -80,11 +80,11 @@ per_year = pd.DataFrame(per_year).T
 
 **From 1973 to July 2001, the years Yuan, Zheng and Zhu studied, the S&P 500 rose about 6% a year on the new moon days and 3% on the full moon days.**
 
-That is the size of gap they found worldwide. In one index on its own, though, it could simply be chance: daily prices swing too much for 29 years to tell a gap of that size apart from luck. Before 1973 the two halves earned about the same, and from August 2001 the full moon days did slightly better. The narrower periods of the paper, the moon's date and three days on either side, tell the same story: a clear gap in the paper's years and almost none after.
+That is about the size of gap they found worldwide. In one index it could still simply be chance, because daily prices swing too much to tell a gap of this size apart from luck in under thirty years. Before 1973 the two halves earned about the same, and after July 2001 the full moon days did slightly better.
 
 ## The Full Moon Itself Was an Ordinary Day
 
-If the full moon dampens the mood, the weakest days should sit at the full moon, with returns rising toward the new moon and falling again. Day by day through the lunar month, the S&P 500 shows no such wave:
+If the full moon darkens the mood, the weakest days should fall right at the full moon. Taken day by day through the lunar month, the S&P 500 shows no such dip:
 
 {% capture code_cycle %}
 ```python
@@ -117,11 +117,11 @@ by_day = returns.groupby(day_of_month).mean()
 
 **The few days right after the new moon were strong, but the days at the full moon were no weaker than an average day.**
 
-The new moon and the two days after it rose about three times as much as an average day, and they carry much of the gap. The rest of the month goes up and down from one day to the next with no shape to it. A gap that comes from three days just after the new moon fits a mood story less well than a dip at the full moon would. With about 800 days behind each bar, a run of three good days can also come from a handful of very large moves.
+The new moon and the two days after it rose about three times as much as an average day, and they carry much of the gap. The rest of the month moves up and down with no shape to it. A gap that comes from a few good days after the new moon fits a story about mood far less well than a dip at the full moon would, and a few good days can also come from a handful of very large moves.
 
-## Other Stock Markets Turned It Around
+## In Other Markets the Pattern Did Not Last
 
-Yuan, Zheng and Zhu's data ended in July 2001, so the years after it are a fresh test. In twelve other stock indices and the S&P 500, the full moon days mostly did better from then on:
+Yuan, Zheng and Zhu's data ended in July 2001, so the years after it are a fresh test. In twelve other stock markets and the S&P 500, the full moon days mostly did a little better from then on:
 
 {% capture code_markets %}
 ```python
@@ -160,11 +160,11 @@ gaps = pd.Series(gaps).sort_values(ascending=False)
 
 **From August 2001 to 2025 the full moon days did better than the new moon days in ten of the thirteen markets.**
 
-India's Sensex was the clear exception, with a gap of about 3% a year in the direction the theory predicts, and none of the gaps either way was too large to be chance. These are mostly large, developed markets, and Yuan, Zheng and Zhu found the effect larger in emerging ones, so this does not retest all 48 of their countries. But in the markets where most professionals invest, the pattern did not carry on past the data it was found in.
+That does not make the full moon good for shares, because none of the gaps, either way, was too large to be chance. India's Sensex was the clearest exception, with a gap in the direction the studies found. These are mostly large, developed markets, while Yuan, Zheng and Zhu found the effect larger in emerging ones, so this is no full retest of their 48 countries. In the markets where most professionals invest, though, the pattern did not carry on after the data it was found in.
 
 ## Trading the Moon Earned Less Than Holding Shares
 
-The way to use the pattern is to hold shares around the new moon and Treasury bills, short-term loans to the US government, around the full moon. That means switching about twelve times a year. Over the whole period the rule beat bills and fell far behind the market:
+To use the pattern, an investor would hold shares around the new moon and Treasury bills, short-term loans to the US government, around the full moon, switching about twelve times a year. Over almost a century the rule beat bills but fell far behind the market:
 
 {% capture code_trade %}
 ```python
@@ -209,11 +209,11 @@ growth = (1 + strategies).groupby(strategies.index.year).prod().cumprod()
 
 **From 1928 to 2025 being in the market only around the new moon earned 7.5% a year, against 10.0% for holding the market all the time.**
 
-Any rule that is out of shares half the time trails the market, so the fairer comparison is with the other half. The full moon days alone, with bills the rest of the time, earned 5.6% a year. In the years Yuan, Zheng and Zhu studied, the new moon half did clearly better than the full moon half, but after them it did slightly worse. With an assumed cost of 0.1% for every switch into shares and back, the new moon rule earned about 6% a year over the whole period, little more than the full moon half without costs. A long-term investor who held the market collected the return of both halves.
+Most of that shortfall comes from being out of shares half the time, which misses part of the market's reward. The fairer test is whether the new moon half beat the full moon half, and it did in the years the studies covered but not after them. Trading costs lower the rule's return further. A long-term investor who simply held the market collected the return of both halves.
 
 ## Made-Up Cycles Did as Well as the Moon
 
-A month can be split into two halves in many ways, and some of them will look special by chance. To see how unusual the moon's split is, I made up 1,000 cycles with random lengths between 20 and 40 days and random start dates, split each the way the lunar month is split, and measured the same gap in the S&P 500:
+A month can be split into two halves in many ways, and some of those splits will look special by pure chance. To see how special the moon's split is, I made up 1,000 calendar cycles of random length, between 20 and 40 days, split each one into two halves the way the lunar month is split, and measured the same gap in the S&P 500:
 
 {% capture code_placebo %}
 ```python
@@ -248,13 +248,11 @@ share = (gaps.abs() >= 0.0305).mean()
 
 **Even in the years the gap was found, about three in ten made-up cycles split the S&P 500's returns as unevenly as the moon did.**
 
-Over the whole period from 1928 it was six in ten. The moon's gap sits well inside the spread that chance produces, which is what a pattern found by looking through many calendars would look like.
-
-The other trap is a few very large days. Ten of the twenty largest daily moves since 1928 fell around a full moon and ten around a new moon. Without those twenty days the gap over the whole period grew from about 1% to 1.5% a year, so it does not rest on one crash, but it remained a difference that could simply be chance.
+So the moon's gap was nothing unusual, because a gap of this size turns up quite often when you look through enough calendars. Nor does it rest on a single crash, because the largest daily moves since 1928 fell evenly around the full and the new moon.
 
 ## What This Means for Reading a Calendar Pattern
 
-The full moon effect did not pass the test. The gap was there in the S&P 500 in the years it was found in, at about the size the studies reported, and it was gone in the years after their data ended. That is no reason to change an allocation or the timing of a trade. For the next calendar pattern I would ask how many other ways of splitting the calendar could have been tried, whether there is a reason for it that the data can check, and how it did after the data it was found in. The [Monday effect](/articles/monday-effect) and the [September effect](/articles/september-effect) are two more patterns tested that way.
+The full moon effect did not pass the test. The gap was there in the S&P 500 in the years it was found, at about the size the studies reported, and it was gone after their data ended. That is no reason to change an allocation or the timing of a trade. For the next calendar pattern I would ask how many other ways of splitting the calendar could have been tried, whether there is a reason for it that the data can check, and how it did after the data it was found in. The [Monday effect](/articles/monday-effect) and the [September effect](/articles/september-effect) are two more patterns tested that way.
 
 [^yzz]: [Kathy Yuan, Lu Zheng and Qiaoqiao Zhu, Are Investors Moonstruck? Lunar Phases and Stock Returns, Journal of Empirical Finance, 2006 (author's copy)](https://personal.lse.ac.uk/yuan/papers/lunar.pdf){:target="_blank"}
 [^cfo]: [Theresa Sullivan Barger, Bad Moon Rising?, CFO, 27 December 2006](https://www.cfo.com/news/bad-moon-rising/675658/){:target="_blank"}
@@ -265,7 +263,7 @@ The full moon effect did not pass the test. The gap was there in the S&P 500 in 
 
 **How the series is built:** the index returns are price changes in each index's own currency, without dividends, apart from the DAX, which reinvests them. French's market is the value-weighted return of all US shares on the NYSE, AMEX and NASDAQ with dividends, and his bill rate is the one-month Treasury bill.
 
-**What I did to it:** following Yuan, Zheng and Zhu, a trading day is a full moon day when it falls within 7 calendar days of a full moon, and a new moon day otherwise; the narrower check uses the moon's date and 3 days on either side. The gap a year adds up the daily price changes of each half and divides by the number of years. I compared the daily returns of the two halves with a t-value that allows for different variances and call a result too large to be chance from a t-value of 2; the t-values are in the charts' notes. The split of the data at July 2001 is the end of Yuan, Zheng and Zhu's sample. For the other indices I left out the days on which Yahoo Finance repeats the last price because the market was closed. The trading rule uses French's returns and switches at the close; the cost of 0.1% per round trip is assumed, not measured. The made-up cycles have random lengths between 20 and 40 days and random start dates, drawn with a fixed seed.
+**What I did to it:** following Yuan, Zheng and Zhu, a trading day is a full moon day when it falls within 7 calendar days of a full moon, and a new moon day otherwise; the narrower check in the first chart's note uses the moon's date and 3 days on either side. The gap a year adds up the daily price changes of each half and divides by the number of years. I compared the daily returns of the two halves with a t-value that allows for different variances and call a result too large to be chance from a t-value of 2; the t-values are in the charts' notes. The split of the data at July 2001 is the end of Yuan, Zheng and Zhu's sample. For the other indices I left out the days on which Yahoo Finance repeats the last price because the market was closed. The trading rule uses French's returns and switches at the close; the cost of 0.1% per round trip is assumed, not measured. The made-up cycles have random lengths between 20 and 40 days and random start dates, drawn with a fixed seed.
 
 **Limits:** Dichev and Janes used about a century of US index prices and Yuan, Zheng and Zhu 48 countries, many of them emerging markets, so this test covers a smaller part of the world than theirs. The moon's date is taken in universal time, which can put a day on the other side of the line for markets in Asia. Index returns are before costs and taxes, and an index can't be bought at its exact closing level. French updates his library with new versions of the underlying database, which can move earlier figures slightly.
 
