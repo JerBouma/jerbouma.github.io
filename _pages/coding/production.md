@@ -11,11 +11,11 @@ sidebar:
   nav: "modelling"
 ---
 
-A model on your laptop answers you. In production it answers other people, and they act on the answer. Take the share-picking score from the earlier chapters, which ranks companies on what they earn and how much debt they carry. Sooner or later the portfolio manager asks where a result came from: which data went in, which version of the model made it, who could have changed either, and can you make it again? Each block in this chapter answers one of these questions or keeps the model running from day to day:
+As long as a model runs on your laptop, you are the only one who uses it. In production other people make decisions with the result. Take the share-picking score from the earlier chapters, which ranks companies on what they earn and how much debt they carry. At some point the portfolio manager will ask where a result came from. Which data went in, which version of the model made it, who could have changed either, and can you make it again? Each block in this chapter answers one of these questions or keeps the model running from day to day:
 
 {% include mf-tower.html items="key~Access and setup~Who may do what, and where it runs~#access-and-setup|database~Data~From raw delivery to a table the model trusts~#data-engineering|cube~The model~One tested package and its settings~/modelling/structure-your-model|code-branch~CI/CD~Every change is checked before it goes live~#cicd|clock~Runs~The model runs on its own and records what it did~#scheduled-jobs|robot~Agents and apps~How people reach the answers~#agents-and-apps|gauge-high~Monitoring and recovery~You hear it when something is wrong~#monitoring-and-recovery" %}
 
-Each block builds on the ones before it. You do not have to finish one before you start on the next: take one source, one formula and one result through all seven first, and widen from there.
+Each block builds on the ones before it, but you do not have to finish one before you start on the next. Take one source, one formula and one result through all seven first, and add the rest afterwards.
 
 ## Access and Setup
 
@@ -34,7 +34,7 @@ Give these rights to a group and not to a person. When someone joins or leaves y
 
 A company keeps its people and programs in one identity service. At Microsoft that is Entra ID: it signs in the analyst, and it gives the scheduled job an identity of its own, without a password that someone has to store. A job that runs under a colleague's account stops working the day that colleague leaves.
 
-Some keys cannot be avoided, such as the one of the data supplier. It lives in a vault, and only the data pipeline may read it. In the code there is just the name of the key.
+You will still need some keys, for example for the data supplier. Keep them in a vault that only the data pipeline may read, so that the code only contains the name of the key.
 
 Keep test and production apart as well, each with its own data and rights, so that a test never overwrites the ranking the fund uses. Describe the storage, rights and schedules in files, which is called infrastructure as code. A change to them then gets the same review as a change to the model, and you can build a second copy of the whole setup to test in.
 
@@ -55,17 +55,17 @@ Because the raw files are kept, every layer after them can be rebuilt. Between t
 | Is it the same unit? | Millions of euros | The row is set aside and reported |
 | Does it make sense? | Equity moved by less than half | The row is set aside and someone looks at it |
 
-A row that disappears without a message is the dangerous case, because the ranking still looks fine.
+Always report a row that is left out, because the ranking will look fine without it.
 
 Financial figures also get restated, so record when each one became known:
 
 {% include mf-cards.html cols="2" style="figure" tone="data" items="~Published 1 February~Company B reports its equity. A ranking made in March uses this figure, also when you make it again in December.~100|~Restated 1 August~B corrects the figure. It is added as a new row and the old one stays.~90" %}
 
-The table can now answer two questions: what the equity is, and what we thought it was in March. Overwrite the 100 and the old ranking can no longer be explained, and a backtest uses knowledge nobody had at the time.
+The table can now answer two questions: what the equity is, and what we thought it was in March. If you overwrite the 100 you can no longer explain the old ranking, and a backtest would use a figure that was not known at the time.
 
 {% include mf-tools.html items="Data Lake Storage~https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction~Holds the raw files, and the tables if you like.|Delta tables~https://docs.databricks.com/aws/en/tables/history~Tables that remember their earlier versions for a while. For the long term, keep the publication date in the table itself.|Lakeflow pipelines~https://docs.databricks.com/aws/en/ldp/expectations~Moves data through the layers and runs the checks." %}
 
-Databricks pays off with a lot of data or several teams that share tables. A score for three companies does not need it, and a folder with dated files does the job.
+Databricks pays off with a lot of data or several teams that share tables. For a score of three companies a folder with dated files is enough.
 
 ## CI/CD
 
@@ -77,7 +77,7 @@ That one build then moves through the environments. It is not built again, so wh
 
 {% include mf-ladder.html items="code~Development~Free to break, with sample data|flask~Acceptance~Like production, with a fixed copy of real data|user-check~Approval~Someone other than the author agrees|rocket~Production~Only the pipeline can write here" %}
 
-The [empty project](/modelling/setting-up-your-project) comes with the checks already in place. A model needs one more that ordinary software does not have. All tests can pass while every score has moved, so the old and the new version run on the same data and the approver sees the difference. Say that leases now count as debt:
+The [empty project](/modelling/setting-up-your-project) comes with the checks already in place. For a model I would add one more. All tests can pass while every score has changed, so run the old and the new version on the same data and show the approver the difference. Say that leases now count as debt:
 
 | Company | Old score | New score | Reason |
 |:--|--:|--:|:--|
@@ -87,7 +87,7 @@ The [empty project](/modelling/setting-up-your-project) comes with the checks al
 
 The approver can follow this one: only C leases its buildings, so only C moves. If A had moved as well, the release would stop until someone can say why. A new weight for debt in the settings goes through the same steps, because it changes the outcome just as much as new code does.
 
-When a release turns out to be wrong, a score that someone has already used cannot be taken back. So agree on the way back before you need it:
+When a release turns out to be wrong, a score that someone has already used cannot be taken back. Therefore, agree beforehand how you go back:
 
 {% include mf-rows.html numbered="true" items="Put the previous version back~It was kept, so nothing has to be built again|Make a new run~With the previous version, on the same data|Mark the wrong run as replaced~It stays in the records, with a link to the new one|Tell the people who used it~Which scores changed, and by how much" %}
 
@@ -95,15 +95,15 @@ When a release turns out to be wrong, a score that someone has already used cann
 
 ## Scheduled Jobs
 
-Most financial models do not need a server that is always on. A job starts, runs and stops. The work is in deciding what happens on a day that does not go as planned:
+Most financial models do not need a server that is always on. A job starts, runs and stops. Deciding what should happen when something goes wrong takes more time:
 
 {% include mf-cards.html cols="2" items="play~What starts it~A new delivery of the supplier, or a fixed time such as the first working day of the month.|hourglass-half~The data is late~The job waits until a set time and then sends a message. The previous ranking stays up, with its own date.|rotate-right~Something fails~Try again when a connection dropped. When a data check failed, the same data will fail again, so a person has to look.|clone~It runs twice~The same data and the same version give the same result, so the second run does not add another ranking." %}
 
-Every run leaves a record next to its result, and a new run never overwrites an earlier one:
+Keep a record of each run next to its result, and never overwrite an earlier one:
 
 {% include mf-rows.html tone="data" items="Run~2026-12-31-a|Started by~The scheduled job, 31 December 06:00|Data~The delivery of 30 December|Model~Version 1.4|Settings~The weight of debt is 0.2|Checks~4 of 4 passed|Companies~3 expected, 3 scored" %}
 
-With that record the questions from the start have an answer. The portfolio manager can see which data and which version made the ranking, and the analyst can make it again.
+With that record you can answer the questions from the start of this chapter. The portfolio manager can see which data and which version made the ranking, and the analyst can make it again.
 
 {% include mf-tools.html items="Container Apps jobs~https://learn.microsoft.com/en-us/azure/container-apps/jobs~Starts a container on a schedule or an event in Azure, and tries again when it fails.|Lakeflow Jobs~https://docs.databricks.com/aws/en/jobs/~The same for work in Databricks, also when new data arrives.|Scheduled GitHub workflow~https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows~Fine for something small that may start a little late." %}
 
@@ -125,13 +125,13 @@ An agent takes the question from there. It consists of a {% include tip.html t="
 
 {% include mf-steps.html items="you~The portfolio manager asks~The question is about one company in the ranking.~Why is company B at the bottom?|agent~The agent chooses a tool~It asks for the latest run and for the parts that make up the score of B.|logic~The code answers~Run 2026-12-31-a gives a return on equity of 30, of which debt takes away 30. The score is 0.|agent~The agent explains~It puts the figures into a sentence and names the run.~B earns the most of the three, 30% on its equity, but its debt takes all of that away. This is from the run of 31 December." %}
 
-A language model writes plausible words and does not check them, so every figure it quotes has to come from a tool. When the tool has no answer, the agent says so and does not estimate one. It can only read, it sees no more than the person asking may see, and it stops after a set number of steps, so that a question it cannot solve does not run up the bill.
+A language model does not check whether what it writes is true, so every figure it quotes has to come from a tool. When the tool has no answer, the agent says so and does not estimate one. It can only read, it sees no more than the person asking may see, and it stops after a set number of steps, so that a question it cannot solve does not run up the bill.
 
 {% include mf-tools.html items="Microsoft Foundry~https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry~Builds and runs agents in Azure.|Agent Bricks~https://docs.databricks.com/aws/en/agents~The same on Databricks, close to the tables.|Container Apps~https://learn.microsoft.com/en-us/azure/container-apps/overview~Hosts an app or an MCP server in Azure.|Databricks Apps~https://docs.databricks.com/aws/en/dev-tools/databricks-apps/~Hosts an app that can use the rights of the person who signed in." %}
 
 ## Monitoring and Recovery
 
-A job that reports success can still be wrong, so watch more than that. Every alert has a limit, a person and a first thing to do:
+A job can finish without errors and still give a wrong ranking, so you have to check more than that. Every alert has a limit, a person and a first thing to do:
 
 | What you watch | Limit | Who | First action |
 |:--|:--|:--|:--|
@@ -140,9 +140,9 @@ A job that reports success can still be wrong, so watch more than that. Every al
 | Does it still make sense? | No score moves by more than 2 | Model owner | Compare the data with the previous run |
 | Is the agent still right? | All test questions answered correctly | Model owner | Go back to the previous version |
 
-An alert that nobody acts on gets ignored within weeks, so start with these few. [Governance](/modelling/governance#testing-an-agent) covers the test questions for an agent and who signs off.
+If you get too many alerts you will start to ignore them, so begin with these few. [Governance](/modelling/governance#testing-an-agent) covers the test questions for an agent and who signs off.
 
-Some errors pass every check. Suppose the supplier delivers last year's debt for company C:
+Some errors still get through all of these checks. Suppose the supplier delivers last year's debt for company C:
 
 {% include mf-rows.html numbered="true" items="Noticed~The portfolio manager knows that C took out a large loan, and its score has not moved|Traced~The run record points to the delivery, and the raw file has last year's date on the debt of C|Corrected~The supplier sends the right file, a new run is made and the old one is marked as replaced|Told~The portfolio manager gets both rankings with the difference|Prevented~A fifth check now compares the reporting date of every figure with the one before" %}
 

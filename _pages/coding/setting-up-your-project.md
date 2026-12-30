@@ -13,9 +13,9 @@ redirect_from:
   - /modelling/working-with-ai
 ---
 
-A language model recalls formulas and figures from memory, and the answer can differ from one try to the next. That is why [Getting Started](/modelling/getting-started#ai-or-logic) separates the agent from the logic. In the project the two come together: you give the agent the logic as tools, so it works a formula out with a function and collects the data with code. The agent chooses the tool that fits your question and explains what comes back.
+A language model recalls formulas and figures from memory, and the answer can differ from one try to the next. That is why [Getting Started](/modelling/getting-started#ai-or-logic) separates the agent from the logic. In your project you give the agent that logic as tools. It then works out a formula with a function and collects the data with code, and it explains what comes back.
 
-An empty project saves the agent from inventing its own layout on every task, and in this one the Finance Toolkit server is already connected:
+I made an empty project to start from, so that the agent does not have to come up with its own layout for every task. The Finance Toolkit server is already connected:
 
 <a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
@@ -25,21 +25,21 @@ It is made of four parts:
 
 The README in the download explains how to start. You also need a coding agent, such as Claude Code, Codex or GitHub Copilot. Pick one that shows you every change and asks before it runs a command, and start with a small task whose answer you can check by hand.
 
-Without tools, memory is the shortest route to a number. Ask an agent to add debt to equity to the score and it can write down the formula it remembers, with a definition your fund does not use. A connected tool does not rule that out, because an agent can still answer without calling it. So four other building blocks come with the tools: an instruction file and rules that say what to use, {% include tip.html t="skill" label="skills" %} for the steps of a job and {% include tip.html t="hook" label="hooks" %} for what always has to happen.
+Without tools an agent will often rely on its memory. If you ask it to add debt to equity to the score, it can write down the formula it remembers, with a definition your fund does not use. Connecting a tool does not fully solve this, because the agent can still answer without calling it. The project therefore has four other building blocks: an instruction file and rules that say what to use, {% include tip.html t="skill" label="skills" %} for the steps of a job and {% include tip.html t="hook" label="hooks" %} for what always has to happen.
 
 This is where they come in during a single task:
 
 {% include mf-lanes.html %}
 
-Let the agent explain its design choices in the pull request, and keep merging and releasing to yourself. The same discipline applies to the project around the code: a lock file for the packages, the same checks on your machine and on every pull request, and as few core dependencies as you can manage.
+Let the agent explain its design choices in the pull request, but do the merging and releasing yourself. Next to that, use a lock file for the packages, run the same checks on your machine and on every pull request, and keep the number of core dependencies low.
 
 ## Tools and MCP Servers
 
-An agent knows what its model was trained on, which is neither your data nor today's. A tool gives it something to run. The {% include tip.html t="finance-toolkit" %} is such a set of tools, with 1400+ calculations and the data collection behind them, and both your model and the agent can use it directly:
+The language model behind an agent was trained on older data, so it does not know your own figures or those of today. With a tool it can look them up or calculate them. The {% include tip.html t="finance-toolkit" %} is such a set of tools, with 1400+ calculations and the data collection behind them, and both your model and the agent can use it directly:
 
 {% include mf-cards.html cols="3" items="calculator~In the model~The code imports the Python package and calls the calculations itself. It runs on a schedule, without an agent or a chat window.|code~While the agent builds~The coding agent in your project calls the same calculations through an MCP server, for example to compare the outcome of your function with another source.|robot~An agent inside the model~Some models have an agent as one of their steps, for example to explain why a score moved. It connects to the same server and gets its figures there." %}
 
-In the share-picking model, the controller passes on which companies and years it needs. The Finance Toolkit collects the financial statements and returns the return on equity and the debt to equity of each company, year by year. The model only has to combine the two into a score. Nobody copies a figure by hand, and when new statements come out the same steps run again.
+In the share-picking model, the controller passes on which companies and years it needs. The Finance Toolkit collects the financial statements and returns the return on equity and the debt to equity of each company, year by year. The model only has to combine the two into a score. You do not have to copy any figure by hand, and when new statements come out you run the same steps again.
 
 For the agent, the same calculations sit behind the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The empty project has the connection in `.mcp.json`. In a project of your own it takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
 
@@ -47,7 +47,7 @@ For the agent, the same calculations sit behind the [Finance Toolkit MCP server]
 claude mcp add --transport http --scope project finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
 ```
 
-There are also servers for documents, databases, project tools and market data, and when the one you need does not exist you can turn your own Python package into a server, which is how the Finance Toolkit became one. Colleagues who have never opened a terminal can then use the calculations of the model from a chat as well, which is also a quick way to try a question before you build it in:
+There are also servers for documents, databases, project tools and market data. If the one you need does not exist, you can turn your own Python package into a server, which is what I did with the Finance Toolkit. Colleagues who never use a terminal can then do the same calculations from a chat. It is also a quick way to try a question before you build it into the model:
 
 <a class="mf-host" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener"><i class="fas fa-plug" aria-hidden="true"></i><span><strong>Finance Toolkit on Claude</strong>The same calculations in a chat, to try a question first</span><em>Connect <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></em></a>
 
@@ -55,7 +55,7 @@ Keys never go in the code or in `.mcp.json`, because both are committed with the
 
 ## Instruction Files
 
-The instruction file is the README for your agent. Codex, GitHub Copilot and many other agents read `AGENTS.md`, an open convention, from the root of the repository, and Claude Code reads it too when the project has no `CLAUDE.md` of its own. Every line costs attention in every task, so it holds only what is always true:
+The instruction file explains your project to the agent, much like a README does for a colleague. Codex, GitHub Copilot and many other agents read `AGENTS.md`, an open convention, from the root of the repository, and Claude Code reads it too when the project has no `CLAUDE.md` of its own. The agent reads the whole file for every task, so only put in what always applies:
 
 ```markdown
 # Equity analysis model
@@ -81,13 +81,13 @@ tests/ mirrors those folders.
 - Keys live in environment variables, never in files.
 ```
 
-Each line is a decision the agent would otherwise guess. The first convention sends it to the tools, and the commands let it check its own work. The others carry the finance: if one function writes a 5% return as 5 and another as 0.05, nothing crashes and the backtest reports a number a hundred times too large.
+Without these lines the agent would have to guess. The first convention tells it to use the tools, and with the commands it can check its own work. The one about percentages prevents a mistake that is easy to miss. If one function writes a 5% return as 5 and another as 0.05, nothing crashes, but the backtest reports a number that is a hundred times too large.
 
-Keep the file short, well under the 200 lines that [Claude Code advises](https://code.claude.com/docs/en/memory){: target="_blank"} as a ceiling. Add a line when the agent gets something wrong twice, and remove one that no longer matches how the team works, because a stale instruction does more harm than a missing one.
+Keep the file short, well under the 200 lines that [Claude Code advises](https://code.claude.com/docs/en/memory){: target="_blank"} as a ceiling. Add a line when the agent gets something wrong twice, and remove one that no longer matches how the team works, because the agent will keep following an outdated instruction.
 
 ## Rules
 
-A rule applies to part of the project. It loads only while the agent works on a matching file, so a rule for the model files costs nothing while the agent edits a chart and can be far more specific than the instruction file. In Claude Code, rules live in `.claude/rules/` with a `paths` list, and GitHub Copilot does the same in `.github/instructions/` with `applyTo`. This one is `.claude/rules/model-layer.md`:
+A rule applies to part of the project. It is only loaded when the agent works on a matching file, so it can be far more specific than the instruction file. In Claude Code, rules live in `.claude/rules/` with a `paths` list, and GitHub Copilot does the same in `.github/instructions/` with `applyTo`. This one is `.claude/rules/model-layer.md`:
 
 ```markdown
 ---
@@ -100,11 +100,11 @@ paths:
 - Name the definition in the docstring, for example "trailing twelve months earnings".
 ```
 
-This is where your domain knowledge goes. Without the last line, an agent asked for a return on equity uses whichever definition it saw most often, and the score moves because the definition moved. If a mistake only happens in one part of the project, write a rule for those files; if it happens everywhere, add a line to the instruction file.
+Rules are a good place for what you know about finance. Without the last line, an agent that has to add a return on equity uses the definition it has seen most often, and your score changes because of that. If a mistake only happens in one part of the project, write a rule for those files. If it happens everywhere, add a line to the instruction file.
 
 ## Skills
 
-A rule says what is true, and a skill says how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and the skeleton has a fuller version of this one in `add-metric/SKILL.md`:
+A skill describes how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and the skeleton has a fuller version of this one in `add-metric/SKILL.md`:
 
 ```markdown
 ---
@@ -141,11 +141,11 @@ description: Write or update tests for model functions. Use when adding tests,
 8. Run the changed test file, then the whole suite.
 ```
 
-Each step names a place and a check, so the agent cannot stop after writing the function. The step about a failing test matters most, because an agent told to make tests pass will edit the tests if that is the quickest way. Good candidates are the tasks you explain more than once. To write one, do the task with the agent, correct it until it is right and ask the agent to write down what it did.
+The steps make sure that the agent does not stop after writing the function. I find the one about a failing test the most important, because an agent that has to make the tests pass may well change the tests if that is the quickest way. Skills are most useful for tasks you have to explain more than once. To write one, do the task with the agent, correct it until it is right and ask the agent to write down what it did.
 
 ## Hooks
 
-The other blocks are advice. A hook is enforced:
+The agent can still ignore an instruction, a rule or a skill, but a hook always runs:
 
 {% include mf-split.html ltitle="Hook" lsub="The tool runs it, every time" licon="shield-halved" logic="Blocks pip install, so packages go through uv|Blocks edits to .env|Blocks pushes to the main branch|Formats and lints after every edit" rtitle="Instruction, rule or skill" rsub="The agent follows it most of the time" ricon="book" agent="Which definition of profitability to use|How quarterly and annual figures combine|How to add a factor to the score|When a new package is justified" %}
 
@@ -178,7 +178,7 @@ fi
 exit 0
 ```
 
-A check like this stops the obvious cases and is no security boundary. A `PostToolUse` hook works the same way and can format and lint each Python file after an edit, for which {% include tip.html t="ruff" %} does both. A hook that blocks too much pushes the agent into workarounds, so start with one practice you have seen broken.
+This stops the obvious cases, but do not rely on it for security. A `PostToolUse` hook works the same way and can format and lint each Python file after an edit, for which {% include tip.html t="ruff" %} does both. If your hooks block too much the agent will look for ways around them, so start with one thing that went wrong before.
 
 After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter puts the project to work on [three agentic financial models](/modelling/agentic-financial-models).
 

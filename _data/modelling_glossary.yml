@@ -214,7 +214,7 @@ rag:
   text: The model is given the relevant passages of your own documents with the question, instead of answering from memory. The answer is only as good as the passages that were found.
 hallucination:
   name: Hallucination
-  text: A fluent answer that is not backed by facts. A language model writes the most plausible next words, and plausible is not the same as verified.
+  text: A fluent answer that is not backed by facts. A language model writes the most plausible next words and does not check whether they are true.
 modelcard:
   name: Model card
   text: A short document with a model's purpose, data, limits, validation results and owner.

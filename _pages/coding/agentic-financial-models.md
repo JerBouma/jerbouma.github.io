@@ -16,27 +16,27 @@ sidebar:
   nav: "modelling"
 ---
 
-This chapter first asks what a model has to achieve to be worth building, and then works through three of them: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. Each of the three is plain code for the numbers, with an agent on top that calls the code and explains the result. The agent never calculates.
+This chapter first asks what a model has to achieve to be worth building, and then works through three of them: a factor model that explains where a return comes from, a hedging model that removes a risk, and an ALM scenario analysis that shows what happens to a balance sheet. In all three the numbers come from plain code. The agent calls that code and explains the result, but it never calculates anything itself.
 
 All three are worked examples. Before a model of your own goes live it has to pass the five gates from [Getting Started](/modelling/getting-started#ai-or-logic), and the chapters after this one settle most of them:
 
 {% include mf-gates.html items="Data~~Is the data there, clean and allowed to be used?~Data engineering~/modelling/production#data-engineering|Technical~~Can the model be built and run reliably?~Structure, setup and CI/CD~/modelling/production#cicd|Operational~~Does it fit how the team works?~Jobs and the app~/modelling/production#scheduled-jobs|Regulatory~~Is it allowed, and can it be explained?~Governance~/modelling/governance|Strategic~~Does it serve what the firm wants to be good at?~The business case below~#is-a-model-worth-building" %}
 
-An answer from any of the three models is judged on three properties:
+Whichever of the three you use, check the answer on three points:
 
-{% include mf-cards.html cols="3" tone="agent" items="check~Correct~The number matches theory or a reported figure.|fingerprint~Consistent~The same question gives the same numbers, because they come from code and not from a fresh guess.|shield-halved~Reliable~The system flags what does not fit and asks, instead of filling the gap with a plausible value." %}
+{% include mf-cards.html cols="3" tone="agent" items="check~Correct~The number matches theory or a reported figure.|fingerprint~Consistent~The same question gives the same numbers, because they come from code.|shield-halved~Reliable~The system flags what does not fit and asks, instead of filling the gap with a plausible value." %}
 
 ## Is a Model Worth Building? {#is-a-model-worth-building}
 
-A model is worth what it changes in a decision. A model that nobody acts on is worth nothing, while a plain one that stops a recurring loss can be worth a lot. So before you ask an agent to build anything, put a number on what the model has to achieve. Teams often skip this step, although it is the cheapest one to get right, and an agent will just as readily build a model for a question nobody needs answered.
+A model only has value when someone makes a better decision with it. A simple model that prevents the same loss every month can be worth a lot, while an advanced one that is never used only costs money. Before you ask an agent to build anything, work out what the model has to achieve. This step is often skipped even though it takes little time, and an agent will not tell you that nobody needs the model.
 
-A model produces a number, a person or a rule acts on it, and only the result of that action is measured in money. A credit score is worth something only to the lender who changes the loan terms because of it. The chain is short enough to write down before any code exists:
+Take a credit score. A lender only earns something with it by changing the terms of a loan because of that score. You can write down these steps before there is any code:
 
 {% include mf-cards.html cols="3" tone="logic" items="1~The model gives a score or a forecast~|2~Someone acts on it, or does not~|3~The outcome is a gain or a loss~" %}
 
-Price the decision before you build. The number to find is the break-even, the point where what the model adds only just pays for what it costs, and it is also what you check the model against once it runs.
+With these steps you can calculate the break-even, the point where the model earns just enough to pay for its costs. You need the same number later on, to check whether the model still pays for itself.
 
-Take the share-picking model that this guide follows. A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how much debt it carries, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. That is a starting point and not yet a result: the model was tuned on those same years, and the future rarely repeats them in full.
+Take the share-picking model that this guide follows. A fund of EUR 2 billion wants to know whether a model can pick better shares than the market, and whether it is worth building. The model gives each company a score for how profitable it is and how much debt it carries, and the fund buys more of the shares that score highest. On past years this would have earned 1.0% a year more than the market. However, the model was tuned on those same years, so part of that 1.0% will probably not come back.
 
 The figures in the table are assumptions, so replace them with your own before you trust the outcome:
 
@@ -47,25 +47,25 @@ The figures in the table are assumptions, so replace them with your own before y
 | Extra trading costs | 0.15% a year of the fund |
 | Running costs, for data, team and review | EUR 1.5 million a year |
 
-Past results flatter a model, so the share that repeats is the assumption to look at first. The grid shows what is left after costs when none, part or all of the 1.0% comes back, for the EUR 2 billion fund and for a smaller and a larger one:
+The most uncertain one is the share that repeats, since a model nearly always looks better on past data. The grid shows what is left after costs when none, part or all of the 1.0% comes back, for the EUR 2 billion fund and for a smaller and a larger one:
 
 {% include mf-haircut.html %}
 
-For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. At EUR 500 million it is 45%, because the running costs do not shrink with the fund. The gap between EUR 5.5 million and EUR 15.5 million is what the doubt about the past result is worth. A model with a small edge, low turnover and a modest cost base can be worth more than a flashier one that trades heavily.
+For the EUR 2 billion fund the break-even sits at 22.5%, so up to 77.5% of the past result can fail to repeat before the costs win. At EUR 500 million it is 45%, because the running costs do not shrink with the fund. If all of the 1.0% comes back the model earns EUR 15.5 million a year, and with half of it EUR 5.5 million. Trading costs count as well, so a model with a smaller extra return can still earn more if it trades a lot less.
 
 **Most of the business case depends on how much of the past result repeats.**
 
-The agent reads and drafts: it finds the fees and trading costs in your own documents, writes the cost table and its code and explains the result. The prices and the decision stay with you, and the calculation stays in code so you can rerun it the day a price changes.
+The agent can help with the reading and a first draft. It finds the fees and trading costs in your own documents, writes the cost table with its code and explains the result. You check the prices and decide whether to build the model. Because the calculation is in code, you can run it again when a price changes.
 
-The same table says what to measure once the model runs: the share that repeats, because a live model is where you find out whether the past result was too kind. [Governance](/modelling/governance) covers how to check it. A backtest also leaves a second question open, which is how much of the extra return comes from drivers that are already known. The factor model below answers that one.
+Once the model runs, keep measuring how much of the past result repeats, because only then do you find out whether the backtest was too optimistic. [Governance](/modelling/governance) covers how to check it. A backtest also does not tell you how much of the extra return comes from drivers that are already known. For that you need a factor model.
 
 ## A Factor Model: Where Does a Return Come From?
 
-A {% include tip.html t="factormodel" label="factor model" %} measures how much of a return comes from known drivers, such as the market, size and value, and what it leaves over is the {% include tip.html t="alpha" label="alpha" %}. The question is whether the long record of Berkshire Hathaway is skill or just exposure to factors:
+A {% include tip.html t="factormodel" label="factor model" %} measures how much of a return comes from known drivers, such as the market, size and value, and what it leaves over is the {% include tip.html t="alpha" label="alpha" %}. You can use one to see whether the long record of Berkshire Hathaway comes from skill or from exposure to these factors:
 
 {% include mf-steps.html pick="Share=Berkshire Hathaway B;Period=2005 to 2025;Factors=Market, size, value, profitability, investment;Show=Loadings and alpha with range" pick_again="Share=Berkshire Hathaway B;Period=2005 to 2025;Factors=Market, size, value, momentum;Show=Alpha with range" items="you~What I want to know~I name the share, the period and the factors. Leave the factors open and the model guesses which ones to use.~I want to know whether the record of Berkshire Hathaway is skill or factor exposure. Take the B shares from 2005 to 2025 and the five Fama and French factors: market, size, value, profitability and investment. Give me each loading and the alpha with its range, and do not add factors I did not ask for.|logic~The code does the calculation~The Finance Toolkit loads the daily returns of the share and the factor returns of the Kenneth French data library, puts them on the same days, subtracts the risk-free rate and runs one regression.~~I look at the first and last dates of the result. A series that starts a month late changes the answer without any error message.|agent~The agent writes it up~It turns the figures the code returned into a note a portfolio manager can read.~Write a note of at most 90 words, using only these figures.~Every number in the note has to appear in the output.|you~I challenge the answer~Momentum is the obvious factor I left out, so I ask for it.~Does the conclusion change with the four factors of Carhart, which include momentum?" %}
 
-The loadings show what the return is made of. Berkshire moves less than the market, leans toward value and away from small and profitable companies:
+The loadings show where the return came from. Berkshire moves less than the market, leans toward value and away from small and profitable companies:
 
 {% capture code_factor %}
 ```python
@@ -80,9 +80,9 @@ toolkit.performance.get_fama_and_french_model(period="all", show_full_results=Tr
 {% endcapture %}
 {% include ft-chart.html id="model-factor" src="/assets/data/modelling-charts.json" label="Factor loadings of Berkshire Hathaway" code=code_factor mcp="Run the Fama and French five factor model on Berkshire Hathaway B shares (BRK-B) from 2005 to 2025 as one period, with the standard errors." %}
 
-**A positive alpha only counts when it is large compared with its uncertainty, and here it is not.** The alpha is 4.2% a year with a 95% range from -2.0% to 10.4%, so the result could simply be chance. With Carhart's four factors it is 3.3% and the answer is the same. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
+**The alpha is positive, but too uncertain to call it skill.** It is 4.2% a year with a 95% range from -2.0% to 10.4%, so the result could simply be chance. With Carhart's four factors it is 3.3% and the answer is the same. The factor set comes from [Fama and French (2015)](https://doi.org/10.1016/j.jfineco.2014.10.010){: target="_blank"} and is one of several that could be used, which is itself a choice to report.
 
-Step three, the note, is where a language model writes freely. I gave Claude Sonnet the figures of the regression in December 2026, and this is the note it wrote, word for word:
+In step three a language model writes the text, so I tried that out as well. In December 2026 I gave Claude Sonnet the figures of the regression, and it wrote this note, word for word:
 
 > BRK-B daily excess returns, 2005 to 2025, on the Fama and French five factors: market 0.70 (95% range 0.67 to 0.72), size -0.18 (-0.22 to -0.14), value 0.44 (0.41 to 0.48), profitability -0.22 (-0.28 to -0.16). The shares leaned towards large and value companies and away from highly profitable ones. Investment, 0.04 (-0.03 to 0.11), is indistinguishable from zero. Alpha was 4.2% a year, but its range of -2.0% to 10.4% includes zero. R squared: 0.53.
 
@@ -168,17 +168,17 @@ for name, (rates, spread) in steps.items():
 {% endcapture %}
 {% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="What the bond book loses with no hedge, one swap and four swaps" code=code_hedge %}
 
-One swap holds when all rates rise together, and slips as soon as only the short or only the long ones move. Four swaps of different lengths hold through all three. Neither helps when credit spreads widen, because a spread is the extra interest a company pays on top of the market rate and a swap only follows the market rate.
+With one swap you are protected when all rates rise together, but hardly when only the short or only the long ones move. Four swaps of different lengths protect you in all three cases. Neither helps when credit spreads widen, because a spread is the extra interest a company pays on top of the market rate and a swap only follows the market rate.
 
-In the end the book has lost EUR 54 million without a hedge, 19 million with one swap and 9 million with four. That protection has a price: when all rates fall by 1 point the bonds gain EUR 36 million, and the swap takes that away.
+In the end the book has lost EUR 54 million without a hedge, 19 million with one swap and 9 million with four. You do pay for this protection, because when all rates fall by 1 point the bonds gain EUR 36 million and the swap loses about the same amount.
 
-**A hedge covers only the moves it was sized on, so the list of scenarios is part of the request.**
+**A hedge only protects you against the moves you sized it for, so decide which scenarios to test before you start.**
 
 ## ALM Scenario Analysis: Can We Meet the Liabilities?
 
-An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. The pension fund here owes pensions worth EUR 1,000 million over the next 60 years. Against them it holds EUR 1,310 million: 600 in bonds, 450 in equities, 180 in property and 80 in cash, a funding ratio of 131.0%. That is a question of {% include tip.html t="alm" label="asset-liability management" %}:
+An ALM scenario analysis revalues assets and liabilities together, because the gap between them is what matters. The pension fund here owes pensions worth EUR 1,000 million over the next 60 years. Against them it holds EUR 1,310 million: 600 in bonds, 450 in equities, 180 in property and 80 in cash, a funding ratio of 131.0%. This is part of {% include tip.html t="alm" label="asset-liability management" %}, and you could ask for it like this:
 
-{% include mf-steps.html pick="Rates=Down 1 or 2 points;Markets=Equities down 25%, property down 20%;Inflation=Pensions up 10%;Economy=Recession, stagflation, deflation;Fails below=Funding ratio of 100%;Hedge=As now, and three quarters" items="you~What I want to know~I write the scenarios down, and what counts as failing, before anything runs. Otherwise the line moves to fit the result.~Show me whether our pension fund can still pay its pensions when rates fall by 1 or 2 points, when equities fall 25% or property 20%, when inflation raises the pensions by 10%, and in a recession, a stagflation and a deflation. We fail below a funding ratio of 100%. Then show me the same with three quarters of the interest rate gap hedged.|logic~The code builds the balance sheet~It lays out the pensions year by year, prices the bonds and discounts both on the euro area curve from the Finance Toolkit.~~The starting funding ratio has to match the last report, or nothing after it can be trusted.|logic~The code revalues every scenario~Each side is revalued in full, since pensions that run for 60 years do not move in a straight line with rates. A receive-fixed swap of EUR 828 million closes three quarters of the gap.|agent~The agent explains the weak spot~It names the scenarios the fund does not survive and what drives each of them.~Which scenarios take us below 100%, and how much of the worst one comes from rates and how much from equities and property?~Rates and markets are separate causes with separate fixes." %}
+{% include mf-steps.html pick="Rates=Down 1 or 2 points;Markets=Equities down 25%, property down 20%;Inflation=Pensions up 10%;Economy=Recession, stagflation, deflation;Fails below=Funding ratio of 100%;Hedge=As now, and three quarters" items="you~What I want to know~I write the scenarios down, and what counts as failing, before anything runs. Otherwise it is tempting to adapt them to the result.~Show me whether our pension fund can still pay its pensions when rates fall by 1 or 2 points, when equities fall 25% or property 20%, when inflation raises the pensions by 10%, and in a recession, a stagflation and a deflation. We fail below a funding ratio of 100%. Then show me the same with three quarters of the interest rate gap hedged.|logic~The code builds the balance sheet~It lays out the pensions year by year, prices the bonds and discounts both on the euro area curve from the Finance Toolkit.~~The starting funding ratio has to match the last report, or nothing after it can be trusted.|logic~The code revalues every scenario~Each side is revalued in full, since pensions that run for 60 years do not move in a straight line with rates. A receive-fixed swap of EUR 828 million closes three quarters of the gap.|agent~The agent explains the weak spot~It names the scenarios the fund does not survive and what drives each of them.~Which scenarios take us below 100%, and how much of the worst one comes from rates and how much from equities and property?~Rates and markets each need their own solution." %}
 
 The scenarios side by side, with and without the hedge:
 
@@ -253,7 +253,7 @@ for name, shock in scenarios.items():
 {% endcapture %}
 {% include ft-chart.html id="model-alm" src="/assets/data/modelling-charts.json" label="Funding ratio per scenario" code=code_alm %}
 
-Without a hedge the fund fails in three cases: rates down 2 points (92.5%), a recession (97.6%) and a deflation (85.0%). The hedge lifts the first two above 100% and takes the deflation to 99.2%. It has a price: when rates rise by 1 point the ratio reaches 141% where it would have been 153%.
+Without a hedge the fund fails in three cases: rates down 2 points (92.5%), a recession (97.6%) and a deflation (85.0%). The hedge lifts the first two above 100% and takes the deflation to 99.2%. The hedge also costs something: when rates rise by 1 point the ratio goes to 141%, while it would have been 153% without it.
 
 How far equities can fall depends on where rates are:
 
@@ -263,11 +263,11 @@ The hedge level sets how much of the rate risk remains:
 
 {% include ft-chart.html id="model-alm-hedge" src="/assets/data/modelling-charts.json" label="Funding ratio by share of the rate gap hedged" %}
 
-The reason for all of this is in the payments, since the bonds mature a little every year for 30 years and the pensions run for 60:
+All of this comes from the payments. The bonds mature a little every year for 30 years, while the pensions run for 60:
 
 {% include ft-chart.html id="model-alm-cash" src="/assets/data/modelling-charts.json" label="Pensions and bond payments per year" %}
 
-**The weakest case is falling rates together with falling markets, and a rate hedge only removes the first.** The last step is yours: hedge more, hold fewer equities or accept the risk. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. [From Project to Production](/modelling/production) covers each part of that.
+**The fund is hit hardest when rates and markets fall together, and a rate hedge only helps against the first.** You then have to decide whether to hedge more, hold fewer equities or accept the risk. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. [From Project to Production](/modelling/production) covers each part of that.
 
 {% include ft-charts-script.html %}
 {% include tips-script.html %}

@@ -15,31 +15,31 @@ sidebar:
 
 {% include mi-banner.html %}
 
-<p class="mi-lead">AI coding agents can write much of the code in a financial model. They cannot decide what a good model looks like, and this guide covers that part. It explains what each piece of a model does and why it is there, and how you steer an agent to build it the way you would.</p>
+<p class="mi-lead">AI coding agents can write much of the code in a financial model. You still have to know what a good model looks like, and that is what this guide is about. It explains what each piece of a model does and why it is there, and how to work with an agent so that it builds the model the way you want it.</p>
 
-I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the {% include tip.html t="finance-toolkit" %}. The structure, the conventions and the testing approach in this guide come from that work, including the mistakes I learned the most from. Each chapter goes deep on one component and shows how to work on it with an agent.
+I have spent thousands of hours building financial models in Python, at financial institutions and in open-source projects like the {% include tip.html t="finance-toolkit" %}. The structure, the conventions and the testing approach in this guide come from that work, and also from the mistakes I made along the way. Each chapter covers one component and shows how to work on it with an agent.
 
-The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wonders whether a simple model can pick better shares. The model gives every company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well and less of those that score badly. Tested on past years, this would have earned 1.0% a year more than the market, before costs. The fund and its figures are an illustration. Whether the model is worth building depends on how much of that 1.0% survives the costs and the real world, and the guide returns to this question at every step.
+The guide follows one example from start to finish. A fund manager runs an equity fund of EUR 2 billion and wonders whether a simple model can pick better shares. The model gives every company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well and less of those that score badly. Tested on past years, this would have earned 1.0% a year more than the market, before costs. The fund and its figures are an illustration. How much of that 1.0% is left after costs, and whether it comes back in later years, decides if the model is worth building. You will see this question return in most of the chapters.
 
-When an agent writes the code, three things stay with you:
+When an agent writes the code, there are three things you still decide yourself:
 
 {% include mf-cards.html cols="3" tone="you" items="sitemap~The architecture~Where each calculation lives, and how a change is checked before it reaches the fund.|robot~The agent's brief~Which tasks it gets, with which data, and which parts of the model it never touches.|graduation-cap~The financial theory~Which measures belong in the score, and whether the result answers the fund's question." %}
 
 ## Four Ways to Automate a Decision
 
-What separates the four stages of decision automation is who writes the rules. Each step up finds more in the data and is harder to explain:
+The main difference between the four is who writes the rules. With each step the model finds more in the data, but it also becomes harder to explain:
 
 {% include mi-stages.html %}
 
-The biggest step is from the second stage to the third. For the share-picking model, a learned score might find weights that fit the years it was built on very well, and that is the risk of {% include tip.html t="overfitting" label="overfitting" %}: its error on the build data keeps falling as it gets more flexible, while its error on new data starts to rise. Only data it has not seen tells you how good it is. Agents make it cheap to try many specifications, and with enough variants one of them looks good by chance.
+The biggest step is from the second stage to the third. For the share-picking model, a learned score might fit the years it was built on very well and still do badly afterwards. This is called {% include tip.html t="overfitting" label="overfitting" %}: as the model gets more flexible, its error on the build data keeps falling while its error on new data starts to rise. You therefore have to test it on data it has not seen. With an agent it is also very easy to try a lot of variants, and if you try enough of them, one will look good by chance.
 
 {% include mi-fit.html %}
 
 ## The Journey of a Model
 
-The chapters follow the share-picking model from idea to production: how the code is structured and set up, whether a model is worth building, what the models look like, what they need in production and who signs off. One rule runs through all of them: what has one right answer goes into Python code, which returns the same number every time, and the agent gets the rest, such as reading filings, choosing a method and explaining a result.
+The chapters follow the share-picking model from idea to production: how the code is structured and set up, whether a model is worth building, what the models look like, what they need in production and who signs off. I follow the same rule in all of them. Anything with one right answer goes into Python code, which returns the same number every time, and the agent does the rest, such as reading filings, choosing a method and explaining a result.
 
-Start at the beginning, or jump to the question you have right now.
+You can read them in order, or go straight to the question you have:
 
 <ol class="mi-journey">
   <li class="mi-end mi-end--start"><span class="mi-end__label">The idea</span> Buy more of the profitable companies with little debt. On past years that earned 1.0% a year extra, before costs.</li>
@@ -67,7 +67,7 @@ Start at the beginning, or jump to the question you have right now.
       <span class="mi-stop__q">How do I set up the agent?</span>
       <strong class="mi-stop__title">Setting up your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
       <span class="mi-stop__text">The agent gets tools for formulas and data, and the instructions to use them.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> A written rule fixes the definition of return on equity, so the score does not move with the agent's habits.</span>
+      <span class="mi-stop__tilt"><b>In the example</b> A written rule fixes the definition of return on equity, so the score is calculated the same way every time.</span>
     </a>
   </li>
   <li class="mi-stop">
