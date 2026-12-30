@@ -4,8 +4,8 @@ seo_title: "Do Smooth Earnings Lower the Cost of Equity? S&P 500, 1995-2025"
 date: 2036-10-14 15:00:00 +0200
 last_modified_at: 2036-10-14
 permalink: /articles/earnings-smoothness
-excerpt: "From 1995 to 2025 the S&P 500 companies with the smoothest earnings earned about the same return as those with the most volatile earnings. Compared with their own sector, investors paid no more for them."
-description: "Do smooth earnings lower the cost of equity? S&P 500 companies sorted on earnings smoothness, 1995 to 2025: no extra return for volatile earnings, no higher valuation."
+excerpt: "From 1995 to 2025 the S&P 500 companies with the smoothest earnings earned about a point a year less than those with the most volatile earnings, a gap that could be chance. Compared with their own sector, investors paid no more for them."
+description: "Do smooth earnings lower the cost of equity? S&P 500 companies sorted on earnings smoothness, 1995 to 2025: no clear extra return for volatile earnings, no higher valuation."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Many executives believe a steady path of earnings makes their shares less risky and their capital cheaper. Thirty years of returns and valuations of S&P 500 companies put that belief to the test."
 key_points:
-  - "From 1995 to 2025 the fifth of S&P 500 companies outside finance with the smoothest earnings earned about 13% a year, about the same as the fifth with the most volatile earnings. The small gap could simply be chance."
+  - "From 1995 to 2025 the fifth of S&P 500 companies outside finance with the smoothest earnings earned about 12% a year, and the fifth with the most volatile earnings about 13%. That gap could simply be chance."
   - "Shares of companies with smooth earnings moved less with the market. The companies with volatile earnings did not earn the extra return that this extra market risk should bring, though that shortfall could also be chance."
   - "Smooth earnings often came with a steady business such as a utility. Compared with their own sector, investors paid no more for smooth earnings than for volatile ones."
 cover:
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-If steady earnings made shares safer, shareholders would ask a lower return on them. From July 1995 to December 2025 the S&P 500 doesn't show that. The fifth of companies with the smoothest earnings earned 12.6% a year on their shares, dividends included, and the fifth with the least smooth earnings 13.1%.
+If steady earnings made shares safer, shareholders would ask a lower return on them. From July 1995 to December 2025 the S&P 500 doesn't show that. The fifth of companies with the smoothest earnings earned 12.4% a year on their shares, dividends included, and the fifth with the least smooth earnings 13.4%.
 
 That gap is small enough to be chance, and compared with other companies in the same sector, smooth earners were not more expensive. That matters for anyone who sets a discount rate, because a steady earner looks like a safer company and it is tempting to give it a lower rate.
 
@@ -111,9 +111,9 @@ below_one = pd.Series(below_one)
 
 For most of the 1990s and 2000s about two in three companies reported earnings smoother than their cash flow, and by the late 2010s about half did. The data shows that change but not its cause.
 
-## Volatile Earners Returned About the Same
+## Volatile Earners Returned Only a Little More
 
-Every June I sort the companies on their smoothness and hold each fifth for a year, with the same amount in every company. The return hardly changed from the smoothest fifth to the least smooth:
+Every June I sort the companies on their smoothness and hold each fifth for a year, with the same amount in every company. The return changed little from the smoothest fifth to the least smooth:
 
 {% capture code_returns %}
 ```python
@@ -193,7 +193,7 @@ t_value = gap.mean() / gap.std() * len(gap) ** 0.5
 {% endcapture %}
 {% include ft-chart.html id="esm-returns" src="/assets/data/article-charts.json" label="Return per year and value of one dollar of S&P 500 members outside finance by fifth of earnings smoothness, July 1995 to December 2025" code=code_returns mcp="What was the monthly total return of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford from July 1995 to December 2025?" %}
 
-**The smoothest fifth earned 12.6% a year and the least smooth fifth 13.1%, a gap that could simply be chance.** The fifths in between didn't line up from smooth to volatile either. Owners of companies with volatile earnings were not paid much extra for them, which is what McInnis found for the 30 years before his paper.
+**The smoothest fifth earned 12.4% a year and the least smooth fifth 13.4%, a gap that could simply be chance.** The fifths in between didn't line up from smooth to volatile either. Owners of companies with volatile earnings were not paid much extra for them, which is what McInnis found for the 30 years before his paper.
 
 ## Smooth Earnings Came With Calmer Shares
 
@@ -278,7 +278,7 @@ spread_alpha_per_year, spread_t_value = spread.params["const"] * 12, spread.tval
 {% endcapture %}
 {% include ft-chart.html id="esm-risk" src="/assets/data/article-charts.json" label="Volatility of the shares and market beta of S&P 500 members outside finance by fifth of earnings smoothness, July 1995 to December 2025" code=code_risk mcp="What were the annualized volatility and the beta against SPY of the monthly returns of Coca-Cola, Procter & Gamble, Duke Energy, Intel and Ford from July 1995 to December 2025?" %}
 
-**The companies with volatile earnings moved more with the market, but they didn't earn the extra return that should bring.** In the textbook model of risk and return, the CAPM, a higher beta earns a higher return. Over these years its higher beta called for the least smooth fifth to earn about 2.4 points a year more than the smoothest fifth, and it earned about half a point more. That shortfall could simply be chance, but it fits [my test of the CAPM itself](/articles/capm-beta-test), where high-beta shares also earned less than the model predicts.
+**The companies with volatile earnings moved more with the market, but they didn't earn the extra return that should bring.** In the textbook model of risk and return, the CAPM, a higher beta earns a higher return. Over these years its higher beta called for the least smooth fifth to earn about 2.4 points a year more than the smoothest fifth, and it earned about one point more. That shortfall could simply be chance, but it fits [my test of the CAPM itself](/articles/capm-beta-test), where high-beta shares also earned less than the model predicts.
 
 The swings in the earnings themselves weren't rewarded either. That fits the CAPM's own logic, in which investors are paid only for the risk they can't spread away by holding many shares, and a jump in one company's earnings is mostly risk they can.
 
@@ -346,7 +346,7 @@ by_fifth = pd.DataFrame(rows).T.groupby(level=1).mean()
 
 ## Where It Misleads: The Smoothest Fifth Held More Utilities
 
-Smooth earnings often say more about the business than about the accounting. Utilities, with regulated prices and steady demand, were about one in seven of the smoothest fifth and one in 21 of the least smooth, and technology companies were the reverse. So I also sorted the companies within each sector, which gives every fifth the same mix of sectors:
+Smooth earnings often say more about the business than about the accounting. Utilities, with regulated prices and steady demand, were about one in seven of the smoothest fifth and one in 20 of the least smooth, and technology companies were the reverse. So I also sorted the companies within each sector, which gives every fifth the same mix of sectors:
 
 {% capture code_checks %}
 ```python
@@ -466,7 +466,7 @@ For a cost of equity, that means the discount rate follows the market risk of th
 
 **How the series is built:** smoothness is the standard deviation of net income from continuing operations over the standard deviation of cash flow from operations, both divided by the total assets at the start of each year, over the five fiscal years to the sort year (Francis, LaFond, Olsson and Schipper, 2004). At the end of every June from 1995 to 2025 the members of the year before are put into five equal groups on the smoothness of the fiscal year before and held for twelve months with equal weights; the last holding period runs from July to December 2025, so the sorts use the fiscal years to 2024. The smoothness by fifth and the earnings yields also hold fiscal 2025. For a company whose fiscal year ends in January to May 2026, that year comes from statements read to June 2026. Returns are monthly total returns with dividends. The earnings yield is 1 over the P/E ratio of the fiscal year of the sort. Beta is the slope of a fifth's monthly return above one-month Treasury bills on the same return of all members in the test.
 
-**What I did to it:** banks, insurers and real estate companies are left out, because their earnings and cash flows mean something else. Tickers that FinancialModelingPrep gives to a later company with the same ticker are left out, and so is the second share class of companies listed twice. In the price data, prices that stand still for two months or more and the jump after them count as missing, and so does a rise of more than 100% in the adjusted price that the unadjusted price doesn't show; these were data errors such as a price of $0.57 for Electronic Arts. A ratio of zero or without a value is left out. The gap between the smoothest and least smooth fifth has a t-value of -0.66 in the main sort, -0.27 within sectors, -0.77 over ten years, -0.78 on earnings volatility alone, -0.74 from July 1995 to 2007 and -0.19 from 2008; after market risk the smoothest fifth has an alpha of 0.7% a year (t 0.71), the least smooth fifth -0.9% (t -1.05) and the gap between them 1.6% (t 1.03), with all members 10.5% a year above Treasury bills.
+**What I did to it:** banks, insurers and real estate companies are left out, because their earnings and cash flows mean something else. Tickers that FinancialModelingPrep gives to a later company with the same ticker are left out, and so is the second share class of companies listed twice. In the price data, prices that stand still for two months or more and the jump after them count as missing, and so does a rise of more than 100% in the adjusted price that the unadjusted price doesn't show; these were data errors such as a price of $0.57 for Electronic Arts. A ratio of zero or without a value is left out. The gap between the smoothest and least smooth fifth has a t-value of -0.90 in the main sort, -0.43 within sectors, -0.95 over ten years, -0.78 on earnings volatility alone, -1.07 from July 1995 to 2007 and -0.22 from 2008. After market risk the smoothest fifth has an alpha of 0.5% a year (t 0.55), the least smooth fifth -0.6% (t -0.75) and the gap between them 1.1% (t 0.77), with all members 10.5% a year above Treasury bills.
 
 **Limits:** in 1994 about 60% of the members outside finance have a smoothness in the data, in 2004 about 80% and from 2014 more than 90%, so the early years lean towards companies with long histories. Companies whose prices stop drop out of the returns. The S&P 500 holds large companies only, the sectors come from the company profiles at the end of the data, and the ratio can't tell smoothing by management from a business with steady earnings and uneven cash flow.
 
