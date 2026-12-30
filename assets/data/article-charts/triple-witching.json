@@ -1,0 +1,448 @@
+{
+ "charts": {
+  "twc-volume": {
+   "type": "bar",
+   "title": "S&P 500 trading volume around expiry days",
+   "subtitle": "Typical volume from five trading days before to five after the expiry day, against the median of the ten trading days before and after it, in %, 1990 to 2025 (143 quarterly and 288 other monthly expiries)",
+   "x": [
+    "-5",
+    "-4",
+    "-3",
+    "-2",
+    "-1",
+    "Expiry day",
+    "+1",
+    "+2",
+    "+3",
+    "+4",
+    "+5"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Quarterly expiry (triple witching)",
+     "data": [
+      -0.0153,
+      -0.0308,
+      0.0362,
+      0.0792,
+      0.0696,
+      0.4225,
+      -0.0693,
+      -0.0386,
+      -0.0417,
+      -0.0697,
+      -0.0426
+     ]
+    },
+    {
+     "name": "Other monthly expiry",
+     "data": [
+      -0.0281,
+      -0.0945,
+      0.0066,
+      0.0335,
+      0.0382,
+      0.036,
+      -0.0541,
+      0.0228,
+      0.0273,
+      -0.0507,
+      -0.0495
+     ]
+    }
+   ],
+   "source": "S&P Dow Jones Indices, S&P 500 (daily prices and volume) via Yahoo Finance, data to 31 December 2025",
+   "note": [
+    "An expiry day is the third Friday of the month, or the Thursday before it when the market was closed on that Friday. Quarterly expiries are those of March, June, September and December, when index futures, index options and stock options expire together.",
+    "Each bar is the geometric mean over all expiries of that day's volume against the median of the 20 trading days around the expiry day. Against other Fridays the quarterly expiry's extra volume is far too large to be chance (t-value 25)."
+   ]
+  },
+  "twc-range": {
+   "type": "bar",
+   "title": "S&P 500 daily high-to-low range around expiry days",
+   "subtitle": "Typical range (high minus low over the previous close) from five trading days before to five after the expiry day, against the median of the ten trading days before and after it, in %, 1990 to 2025",
+   "x": [
+    "-5",
+    "-4",
+    "-3",
+    "-2",
+    "-1",
+    "Expiry day",
+    "+1",
+    "+2",
+    "+3",
+    "+4",
+    "+5"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Quarterly expiry (triple witching)",
+     "data": [
+      0.0165,
+      -0.0507,
+      0.0011,
+      0.0696,
+      0.0001,
+      -0.0744,
+      -0.0286,
+      -0.064,
+      -0.0196,
+      -0.0423,
+      -0.0793
+     ]
+    },
+    {
+     "name": "Other monthly expiry",
+     "data": [
+      0.0416,
+      -0.1083,
+      0.0057,
+      -0.0024,
+      0.0151,
+      -0.0719,
+      -0.0092,
+      -0.0083,
+      -0.0226,
+      -0.0012,
+      -0.0266
+     ]
+    }
+   ],
+   "source": "S&P Dow Jones Indices, S&P 500 (daily prices and volume) via Yahoo Finance, data to 31 December 2025",
+   "note": [
+    "On quarterly expiry days the range was 7% below its normal level, against +2% on other Fridays (t-value -2.6). The close-to-close move was smaller than on other Fridays as well, by a margin that could be chance (t-value -1.6).",
+    "By halves: the range was 11% below normal from 1990 to 2007 (t-value -2.9) and 4% below from 2008 to 2025 (t-value -0.9)."
+   ]
+  },
+  "twc-years": {
+   "type": "bar",
+   "title": "S&P 500 high-to-low range on quarterly expiry days",
+   "subtitle": "Average of the year's four quarterly expiry days against the median of the ten trading days before and after each, in %, 1983 to 2025",
+   "x": [
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Range on quarterly expiry days",
+     "data": [
+      -0.0826,
+      0.6235,
+      0.4429,
+      0.2326,
+      -0.199,
+      0.139,
+      0.7649,
+      -0.1266,
+      -0.0887,
+      0.2263,
+      0.1546,
+      0.0967,
+      -0.301,
+      -0.1818,
+      -0.3089,
+      -0.2893,
+      -0.0767,
+      0.0451,
+      0.032,
+      -0.2104,
+      -0.2056,
+      -0.016,
+      -0.0665,
+      -0.3623,
+      -0.012,
+      0.199,
+      -0.1946,
+      -0.2688,
+      -0.2628,
+      -0.2343,
+      0.1207,
+      -0.2675,
+      0.1283,
+      -0.0992,
+      0.0024,
+      -0.1515,
+      -0.0746,
+      0.4081,
+      0.2565,
+      -0.0447,
+      0.0343,
+      0.0909,
+      -0.0076
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "1987",
+     "label": "Settlement moves to the open"
+    }
+   ],
+   "source": "S&P Dow Jones Indices, S&P 500 (daily prices and volume) via Yahoo Finance, data to 31 December 2025",
+   "note": [
+    "From June 1987 the S&P 500 futures and the main index options settled on a special opening quotation of the index instead of its closing price. The 1987 bar mixes the March expiry, settled at the close, with three settled at the open.",
+    "From March 1983 to March 1987 (17 quarterly expiries) the range was 28% above its normal level, against -9% on other Fridays (t-value 2.8). The return on those expiry days and on the next trading day had a correlation of -0.47, against -0.14 from 1990 to 2025."
+   ]
+  },
+  "twc-volyears": {
+   "type": "line",
+   "title": "S&P 500 trading volume on expiry days",
+   "subtitle": "Average of the year's expiry days against the median of the ten trading days before and after each, in %, 1990 to 2025",
+   "x": [
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Quarterly expiry (triple witching)",
+     "data": [
+      0.5008,
+      0.3916,
+      0.3679,
+      0.3594,
+      0.514,
+      0.3735,
+      0.3266,
+      0.2891,
+      0.124,
+      0.2548,
+      0.2844,
+      0.3849,
+      0.2028,
+      0.2169,
+      0.2034,
+      0.3727,
+      0.2449,
+      0.2016,
+      0.3007,
+      0.2143,
+      0.1095,
+      0.2326,
+      0.3757,
+      0.6359,
+      0.579,
+      0.6005,
+      0.5317,
+      0.5663,
+      0.6554,
+      0.6944,
+      0.5149,
+      0.7813,
+      0.7999,
+      0.9859,
+      1.0029,
+      0.7158
+     ]
+    },
+    {
+     "name": "Other monthly expiry",
+     "data": [
+      0.1715,
+      0.1772,
+      0.147,
+      0.1329,
+      0.0647,
+      0.1111,
+      0.071,
+      0.0245,
+      0.0601,
+      -0.0189,
+      0.0054,
+      0.0448,
+      0.0068,
+      -0.0909,
+      0.0268,
+      0.0191,
+      0.054,
+      0.0491,
+      0.0888,
+      0.0521,
+      0.0772,
+      -0.0936,
+      0.062,
+      0.0447,
+      0.0671,
+      0.0256,
+      -0.0365,
+      0.0222,
+      -0.0131,
+      0.0013,
+      -0.0262,
+      -0.0019,
+      0.0094,
+      -0.0001,
+      0.0082,
+      0.0137
+     ]
+    }
+   ],
+   "source": "S&P Dow Jones Indices, S&P 500 (daily prices and volume) via Yahoo Finance, data to 31 December 2025",
+   "note": [
+    "S&P Dow Jones Indices makes its quarterly changes to the S&P 500 after the close on the same third Friday, so index funds trade on the expiry day as well. The data can't separate the two.",
+    "Volume on quarterly expiry days was 31% above normal from 1990 to 2007 and 55% from 2008 to 2025. The quarterly expiry was the busiest day of its month in 64% of cases from 1990 to 2025."
+   ]
+  },
+  "twc-markets": {
+   "type": "tabs",
+   "title": "Expiry days in five stock markets",
+   "tabs": [
+    {
+     "label": "Volume",
+     "type": "bar",
+     "title": "Trading volume on expiry days in five stock markets",
+     "subtitle": "Typical volume on expiry days against the median of the ten trading days before and after, in %, to 2025 (S&P 500 from 1990, DAX from 2000, FTSE 100 from 2000, Euro Stoxx 50 from 2014, Nikkei 225 from 2003)",
+     "x": [
+      "S&P 500",
+      "DAX",
+      "FTSE 100",
+      "Euro Stoxx 50",
+      "Nikkei 225"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Quarterly expiry",
+       "data": [
+        0.4249,
+        1.4451,
+        0.6966,
+        1.2731,
+        0.4379
+       ]
+      },
+      {
+       "name": "Other monthly expiry",
+       "data": [
+        0.036,
+        0.1938,
+        0.0374,
+        0.1929,
+        0.1315
+       ]
+      }
+     ]
+    },
+    {
+     "label": "High-to-low range",
+     "type": "bar",
+     "title": "Daily high-to-low range on expiry days in five stock markets",
+     "subtitle": "Typical range on expiry days against the median of the ten trading days before and after, in %, to 2025 (S&P 500 from 1990, DAX from 2000, FTSE 100 from 2000, Euro Stoxx 50 from 2014, Nikkei 225 from 2003)",
+     "x": [
+      "S&P 500",
+      "DAX",
+      "FTSE 100",
+      "Euro Stoxx 50",
+      "Nikkei 225"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Quarterly expiry",
+       "data": [
+        -0.0743,
+        0.0791,
+        0.0917,
+        0.0852,
+        0.2865
+       ]
+      },
+      {
+       "name": "Other monthly expiry",
+       "data": [
+        -0.0719,
+        0.0303,
+        -0.0297,
+        0.05,
+        0.133
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "Index publishers (S&P Dow Jones Indices, Deutsche Börse, FTSE Russell, STOXX, Nikkei) via Yahoo Finance, daily prices and volume, data to 31 December 2025",
+   "note": [
+    "Expiry is the third Friday of the month for the S&P 500, DAX, FTSE 100 and Euro Stoxx 50 and the second Friday for the Nikkei 225, whose futures and options settle on the opening prices of that day. Days on which Yahoo Finance repeats the last price because a market was closed are left out.",
+    "t-values of the range on quarterly expiry days against other Fridays: S&P 500 -2.6, DAX 1.5, FTSE 100 1.6, Euro Stoxx 50 1.0, Nikkei 225 6.8."
+   ]
+  }
+ }
+}
