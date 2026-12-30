@@ -4,8 +4,8 @@ seo_title: "Ohlson O-Score Tested on S&P 500 Companies, 1990-2025"
 date: 2036-10-28 15:00:00 +0100
 last_modified_at: 2036-10-28
 permalink: /articles/ohlson-o-score-test
-excerpt: "Among S&P 500 companies from 1990 to 2025, the riskiest fifth of the Ohlson O-Score saw its shares collapse about as often as the average company. The score's profit terms alone caught almost twice as many collapses as the whole score."
-description: "The Ohlson O-Score tested on S&P 500 companies, 1990 to 2025: the riskiest fifth collapsed about as often as average, and its profit terms matched the Z-Score."
+excerpt: "Among S&P 500 companies from 1990 to 2025, those the Ohlson O-Score marked as riskiest saw their shares collapse about as often as the average company. The score's profit terms on their own caught almost twice as many collapses."
+description: "The Ohlson O-Score tested on S&P 500 companies, 1990 to 2025: its riskiest companies collapsed about as often as the average one, while its profit terms alone did as well as the Altman Z-Score."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "James Ohlson's 1980 model turns nine accounting ratios into a probability of bankruptcy. I tested whether that probability picked out the large US companies whose shares later collapsed."
 key_points:
-  - "In the S&P 500 from 1990 to 2025, about 2 in 100 companies in the riskiest fifth of the Ohlson O-Score saw their shares lose 80% or more within two years, almost the same as the average company."
-  - "The four profit terms of the score, on their own, put 41% of all collapses in their riskiest fifth, as many as the Altman Z-Score. The whole O-Score put 23% there, close to the 20% of a random sort."
-  - "The debt ratio moved the score most but said little among large companies, and from 2008 the whole score lost its order. Yum! Brands, whose debts exceeded its assets after buybacks, sat above a 90% probability from 2017 to 2024 without collapsing."
+  - "Among large US companies from 1990 to 2025, the fifth that the Ohlson O-Score marked as riskiest saw their shares collapse about as often as the average company."
+  - "The four profit terms of the score, on their own, picked out almost twice as many of the later collapses as the whole score, about as many as the Altman Z-Score."
+  - "The debt ratio moves the score most, but among large companies it said little about which shares would collapse, and from 2008 the whole score lost its order."
 cover:
   image: /assets/images/articles/ohlson-o-score-test/cover.jpg
   alt: "A long, derelict brick factory with empty window frames behind a field of grass, with a rusted water tower rising above it against a pale evening sky."
@@ -30,15 +30,15 @@ cover:
 
 At the end of 2018 the Ohlson O-Score gave Yum! Brands, the owner of KFC and Pizza Hut, a 99.9% probability of going bankrupt. The company had borrowed heavily to buy back its own shares and had spun off its China business, so its debts were larger than its assets. In the two years that followed, the pandemic crash included, its shares never lost even half of their value.
 
-Did the O-Score pick out the large companies whose shares later collapsed? Among the members of the S&P 500 from 1990 to 2025 it barely did: the fifth of companies with the riskiest score saw their shares collapse about as often as the average company. Most of the warning sat in the score's profit terms, which on their own caught almost twice as many collapses as the whole score. For a credit analyst that means reading the parts of the score rather than its single probability.
+Did the O-Score pick out the large companies whose shares later collapsed? Among the members of the S&P 500 from 1990 to 2025 it barely did: the companies with the riskiest scores saw their shares collapse about as often as the average company. Most of the warning sat in the score's profit terms, which on their own caught almost twice as many collapses as the whole score. For a credit analyst that means reading the parts of the score rather than its single probability.
 
-The textbook view is that companies with losses, thin cash flow and heavy debts are more likely to fail, and nothing here says otherwise. Ohlson predicted bankruptcy filings, but the data misses many of the best-known failures, so I can't count bankruptcies. As in my test of the [Altman Z-Score](/articles/altman-z-score-test), a collapse here is a fall in the share price of 80% or more within two years of the score. I tested it on the members of the S&P 500 from 1990 onwards, including the companies that later left the index, without banks, insurers, real estate and utilities.
+The textbook view is that companies with losses, thin cash flow and heavy debts are more likely to fail, and nothing here says otherwise. Ohlson predicted bankruptcy filings, but the data misses many of the best-known failures, so I count share price collapses instead: a fall of 80% or more within two years of the score, as in my test of the [Altman Z-Score](/articles/altman-z-score-test). The test covers the members of the S&P 500 from 1990 onwards, including the companies that later left the index, without banks, insurers, real estate and utilities.
 
 ## A Probability From Nine Accounting Terms
 
-James Ohlson published the model in 1980, twelve years after Altman's score.[^ohlson] Altman found his weights with discriminant analysis. Ohlson used a logit model, a regression that turns a score into a probability between 0 and 1. His nine terms cover size, debts, working capital and profits, all taken from the annual accounts, and unlike the Z-Score the share price isn't in it. He set the cut-off at a probability of 3.8%, where the share of failed companies his model missed and the share of healthy companies it flagged added up to the least on his own sample.
+James Ohlson published the model in 1980, twelve years after Altman's score.[^ohlson] It takes nine figures from the annual accounts, on size, debts, working capital and profits, adds them up with fixed weights and turns the sum into a probability of bankruptcy between 0 and 1. Unlike the Z-Score, it has no share price in it. Ohlson drew the line at a probability of 3.8%, and a company above it counts as a bankruptcy risk.
 
-In most years about one in twenty large companies sat above that cut-off, and twice as many in the year of the pandemic:
+In most years about one in twenty large companies sat above that line, and twice as many in the year of the pandemic:
 
 {% capture code_flagged %}
 ```python
@@ -136,11 +136,11 @@ flagged = study.groupby("Year")["Ohlson Bankruptcy Probability"].apply(lambda pr
 {% endcapture %}
 {% include ft-chart.html id="ohs-flagged" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial companies with an Ohlson bankruptcy probability above 3.8 percent, fiscal years 1990 to 2024" code=code_flagged mcp="For the S&P 500 members at each year-end from 1990 to 2024, including companies that left the index later, take the Ohlson O-Score on the yearly accounts. Leave out financial companies, real estate and utilities, and give per fiscal year the share of the companies with an Ohlson Bankruptcy Probability above 0.038." %}
 
-**The share above the cut-off rose in the years when many companies reported a loss: 1992, when about one in five did, the years after the dot-com crash, the financial crisis of 2008 and the pandemic.** Because the score has no share price in it, it only moves when the accounts do, after a loss year, a write-down or new debt. That makes it slower than the Z-Score, which falls as soon as the shares do, but it also keeps the swings of the market out of it.
+**The share above the line rose in the years when many companies reported a loss: the recession of the early 1990s, the years after the dot-com crash, the financial crisis of 2008 and the pandemic.** Because the score has no share price in it, it only moves when the accounts do, after a loss, a write-down or new debt. That makes it slower than the Z-Score, which falls as soon as the shares do, but it also keeps the swings of the market out of it.
 
 ## The Riskiest Fifth Collapsed About as Often as Average
 
-To test the warning, I sorted the company-years into fifths of the score and followed the shares for two years from the spring after the accounts came out. The riskiest fifth collapsed only a little more often than the average company:
+To test the warning, I sorted all companies and years by their score into five groups of equal size, from the safest fifth to the riskiest, and followed the shares for two years from the spring after the accounts came out:
 
 {% capture code_collapse %}
 ```python
@@ -243,13 +243,13 @@ return_by_fifth = paid.groupby("Fifth")[["Return", "Average"]].mean()
 {% endcapture %}
 {% include ft-chart.html id="ohs-collapse" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose shares fell 80 percent or more within two years, by fifth of the Ohlson O-Score and of the Altman Z-Score, fiscal years 1990 to 2022" code=code_collapse mcp="For the S&P 500 members from 1990 to 2022, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Ohlson O-Score and the original Altman Z-Score on the yearly accounts. From 1 May of the next year, check whether the total return of each company fell 80 percent or more at any point in the next two years, and give the share of companies that did per fifth of each score." %}
 
-**About 2 in 100 companies in the riskiest fifth of the O-Score saw their shares fall 80% or more within two years, almost the same as the average of all companies.** The companies above Ohlson's cut-off did no better as a warning: about 2 in 100 of them collapsed too. Sorted on the Altman Z-Score, the riskiest fifth of the same companies and years stands out: it collapsed about twice as often as the riskiest fifth of the O-Score.
+**About 2 in 100 companies in the riskiest fifth of the O-Score saw their shares fall 80% or more within two years, almost the same as the average company.** The companies above Ohlson's line did no better. Sorted on the Altman Z-Score instead, the riskiest fifth of the same companies collapsed about twice as often.
 
-Investors weren't paid for holding the riskiest fifth, nor did they lose by it. In the year after the score it earned a little more than the average member, a difference that could simply be chance. That fits the textbook view that investors are paid for the risk of the whole market falling, not for the risk that one company fails, which a portfolio of many companies can absorb.
+Investors weren't paid for holding the riskiest fifth, and they didn't lose by it either. In the year after the score it earned a little more than the average company, a difference that could simply be chance. That fits the textbook view that investors are paid for the risk of the whole market falling, not for the risk that one company fails, which a portfolio of many companies can absorb.
 
 ## The Profit Terms Carried the Warning
 
-The O-Score is a sum of nine terms, so it can be split. Four of them come from profits and cash flow: net income against assets, operating cash flow against debts, two years of losses in a row and the change in net income. The other five are size, three ratios of debts and liquidity, and a sign for debts larger than assets. With Ohlson's own weights, the profit terms on their own caught almost twice as many collapses as the whole score:
+The O-Score is a sum of nine terms, so it can be taken apart. Four of them are about profits: net income and cash flow measured against assets or debts, two years of losses in a row and the change in net income. The other five are about size, debts and liquidity. I sorted the companies on the profit terms alone, with Ohlson's own weights, and counted how many of the later collapses landed in their riskiest fifth:
 
 {% capture code_parts %}
 ```python
@@ -362,13 +362,13 @@ caught_by = pd.Series({
 {% endcapture %}
 {% include ft-chart.html id="ohs-parts" src="/assets/data/article-charts.json" label="Share of all collapses of S&P 500 companies caught by the riskiest fifth of the Ohlson O-Score, its profit terms, its other terms and the Altman Z-Scores, fiscal years 1990 to 2022" code=code_parts mcp="For the S&P 500 members from 1990 to 2022, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Ohlson O-Score with its nine components and the original and non-manufacturing Altman Z-Score on the yearly accounts. Find the companies whose total return fell 80 percent or more within two years from 1 May of the next year, and give the share of them that sat in the riskiest fifth of each score, and of the four profit components of the O-Score weighted with Ohlson's coefficients." %}
 
-**On their own, the profit terms put 41% of all collapses in their riskiest fifth, as many as the Altman Z-Score with the share price in it.** A score that knew nothing would put about 20% there, the whole O-Score put 23% and its other five terms 19%. Losses say most of it: companies that made a loss saw their shares collapse almost three times as often as profitable ones.
+**On their own, the profit terms put about two in five of all collapses in their riskiest fifth, about as many as the Altman Z-Score with the share price in it.** A score that knew nothing would put one in five there, and the whole O-Score did hardly better than that. Losses say most of it: companies that made a loss saw their shares collapse almost three times as often as profitable ones.
 
-Altman's later version of his score without the share price did better than the O-Score as well, though not as well as his original. So the accounts of large companies do hold a warning, and the weights of the O-Score hide most of it.
+Altman's later version of his score, which leaves out the share price, also did better than the O-Score. So the accounts of large companies do hold a warning, and the weights of the O-Score hide most of it.
 
 ## The Debt Term Drowned Out the Losses
 
-Ohlson gave debts over assets a weight of about 6, the largest in the model. Large companies differ a lot in that ratio, so it moves the score almost three times as much as cash flow or size, the next largest terms:
+Ohlson gave the ratio of debts to assets the largest weight in the model. Large companies differ a lot in that ratio, so it moves the score almost three times as much as any other term:
 
 {% capture code_debt %}
 ```python
@@ -473,13 +473,13 @@ by_profit = tested.groupby(pd.qcut(tested["Net Income to Total Assets"], 5, labe
 {% endcapture %}
 {% include ft-chart.html id="ohs-debt" src="/assets/data/article-charts.json" label="How far each term moves the Ohlson O-Score, and the share of S&P 500 companies whose shares collapsed by fifth of debts over assets and of net income over assets, fiscal years 1990 to 2024" code=code_debt mcp="For the S&P 500 members from 1990 to 2024, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Ohlson O-Score with its nine components on the yearly accounts. Give the standard deviation of each component times its coefficient in the O-Score, and the share of companies whose total return fell 80 percent or more within two years from 1 May of the next year, per fifth of Total Liabilities to Total Assets and per fifth of Net Income to Total Assets." %}
 
-**Among S&P 500 companies, the most indebted fifth collapsed about as often as the least indebted.** That doesn't make debt harmless. A company with more debt has less room when its profits fall, which is exactly why the losses matter. But my reading is that the debt of a large company often belongs to a steady business that can carry it, or comes from buying back its own shares. With profits behind it, a high debt ratio said little about which shares would collapse, and in the O-Score it outweighed the terms that did.
+**Among S&P 500 companies, the most indebted fifth collapsed about as often as the least indebted.** That doesn't make debt harmless. A company with more debt has less room when its profits fall, which is exactly why the losses matter. But my reading is that the debt of a large company often belongs to a steady business that can carry it, or comes from buying back its own shares. So a high debt ratio said little about which shares would collapse, and in the O-Score it outweighed the terms that did.
 
 ## Where It Misleads: Buybacks and the Years After 2008
 
-The first trap is a company whose debts are larger than its assets. Ohlson's sign for debts larger than assets lowers the score again, but often not by enough: Yum! Brands sat above a 90% probability in every year from 2017 to 2024. Many such companies, McDonald's and AutoZone among them, got there after years of buying back their own shares. More than a third of their company-years sat above the cut-off, and they made up almost a fifth of all companies above it, yet only two of them were followed by a collapse.
+The first trap is a company whose debts are larger than its assets, often after years of buying back its own shares. Ohlson's model takes a little off the score for such a company, but not enough: Yum! Brands sat above a 90% probability in every year from 2017 to 2024. Such companies, McDonald's and AutoZone among them, sat above the line in more than a third of their years, yet only twice did a collapse follow.
 
-The second trap is time. Before 2008 the riskiest fifth of the O-Score collapsed twice as often as the safest. From 2008 on, the order was gone:
+The second trap is time. Before 2008 the riskiest fifth of the O-Score collapsed twice as often as the safest. From 2008 on, that order was gone:
 
 {% capture code_periods %}
 ```python
@@ -587,15 +587,15 @@ o_caught = (pd.qcut(late["Ohlson O-Score"], 5, labels=False)[late["Collapse"]] =
 {% endcapture %}
 {% include ft-chart.html id="ohs-periods" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose shares collapsed by fifth of the Ohlson O-Score, fiscal years 1990 to 2007 and 2008 to 2022, and falls of half within one year" code=code_periods mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Ohlson O-Score on the yearly accounts. Give per fifth of the score the share of companies whose total return fell 80 percent or more within two years from 1 May of the next year, separately for fiscal years 1990 to 2007 and 2008 to 2022, and the share whose total return fell 50 percent or more within one year." %}
 
-**For scores of 2008 and later, the riskiest fifth of the O-Score collapsed no more often than the safest.** The Z-Score kept its order over the same years, helped by the share price in it, so the collapses didn't simply stop. The profit terms kept part of their warning too: from 2008 their riskiest fifth caught about 3 in 10 collapses, against about 1 in 10 for the whole O-Score.
+**For scores of 2008 and later, the riskiest fifth of the O-Score collapsed no more often than the safest.** The Z-Score kept its order over the same years, helped by the share price in it, so the collapses didn't simply stop. The profit terms kept part of their warning as well.
 
-The third trap is the horizon. Ohlson's first model predicts bankruptcy within one year, not two. With a one-year window and a fall of half the share price as the line, the O-Score sorted no better: in every fifth, between 5 and 7 in 100 companies saw their shares halve. And the test covers large companies only. Many failures of the 1990s are missing from the data, and among small listed companies, where bankruptcies are far more common, the model may well do better.
+The third trap is the horizon. Ohlson's model predicts bankruptcy within one year, not two, but with a one-year window and a fall of half the share price as the line, the O-Score sorted no better. The test also covers large companies only, and the data misses many failures of the 1990s. Among small listed companies, where bankruptcies are far more common, the model may well do better.
 
 ## What This Means for a Credit Analyst
 
-For large US companies from 1990 to 2025, the O-Score as a single probability added little. Its riskiest fifth collapsed about as often as the average member, and its cut-off flagged companies whose debts exceeded their assets after buybacks, such as Yum! Brands, next to companies in trouble. Its profit terms, on their own, did as well as the Altman Z-Score. That fits the idea behind the model, that a company that keeps losing money runs out of room, but among large companies the weight on the debt ratio drowned that out.
+For large US companies from 1990 to 2025, the O-Score as a single probability added little. Its riskiest fifth collapsed about as often as the average company, and its line flagged companies like Yum! Brands, whose debts exceeded their assets after buybacks, next to companies in real trouble. Its profit terms on their own did as well as the Altman Z-Score. That fits the idea behind the model, that a company that keeps losing money runs out of room, but among large companies the weight on the debt ratio drowned it out.
 
-My reading is that the O-Score is most useful taken apart. The losses, the cash flow against debts and two loss years in a row come first, and the debt ratio is read next to how the debt came about. A high probability for a company whose debts exceed its assets after buybacks needs a different check than the same probability for a company that has lost money two years running. Next to that, for a large company the share price itself, which sits inside the Z-Score, carried information that the accounts did not.
+My reading is that the O-Score is most useful taken apart. The losses and the cash flow against debts come first, and the debt ratio is read next to how the debt came about. A high probability for a company that bought back its shares needs a different check than the same probability for a company that has lost money two years running. Next to that, for a large company the share price itself, which sits inside the Z-Score, carried information that the accounts did not.
 
 [^ohlson]: [Ohlson, J. A. (1980). Financial Ratios and the Probabilistic Prediction of Bankruptcy. Journal of Accounting Research, 18(1), 109-131](https://doi.org/10.2307/2490395){:target="_blank"}
 
