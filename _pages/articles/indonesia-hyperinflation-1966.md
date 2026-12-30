@@ -16,7 +16,7 @@ series: history
 standfirst: "Under Sukarno, Indonesia's government spent far more than it collected and the central bank paid the difference. By the time the students took to the streets, nobody knew how fast prices were rising."
 cover:
   image: /assets/images/articles/indonesia-hyperinflation-1966/cover.jpg
-  alt: "The white tiled front of the Bank Indonesia building in Jakarta in 1963, with a covered entrance, a metal fence along the pavement, a red and white flag and trees on the left under a blue sky."
+  alt: "The white tiled front of the Bank Indonesia building in Jakarta in 1963, with a covered entrance, a metal fence along the pavement, two long red and yellow banners and trees on the left under a blue sky."
   credit: "The Bank Indonesia building in Jakarta, April 1963, photo by Sherwin Carlquist, CC BY 4.0 (cropped, Wikimedia Commons)"
   link: "https://commons.wikimedia.org/wiki/File:(White_facade_and_fencing_of_Central_Bank_of_Indonesia,_Indonesia)_-_DPLA_-_90b782fd35107409f66ec5ee5e827201.jpg"
   position: "50% 60%"
@@ -26,11 +26,11 @@ cover:
 
 In November 1965 the government of President Sukarno raised the price of petrol from 4 rupiah a litre to 250, and in December it announced a further rise, together with dearer bus and train tickets and postage. On 10 January 1966 students at the University of Indonesia in Jakarta answered with a protest that spread through the city and on to Bogor, where Sukarno was to meet his ministers. They had three demands: ban the Communist Party, purge the government, and bring prices down.[^vde]
 
-Why did prices in Indonesia rise twelvefold in a single year, and how did they stop? For years the government had spent far more than it collected, and the central bank printed the difference. A new government under General Suharto balanced the budget from 1967, and by 1969 inflation was down to about 15%, but it took about three years, much longer than the [few weeks it took Bolivia in 1985](/articles/bolivia-hyperinflation-1985). It matters because once a government pays its bills with new money, the taxes it collects lose their value before they come in, and the gap gets wider every year. I follow prices, the budget and output in the Global Macro Database from 1955 to 1975, with monthly prices from the Bank for International Settlements for a second episode in 1998.
+Why were prices in Indonesia in 1966 on average twelve times as high as a year before, and how did they stop? For years the government had spent far more than it collected, and the central bank printed the difference. A new government under General Suharto balanced the budget from 1967, and by 1969 inflation was down to about 15%, but it took about three years, much longer than the [few weeks it took Bolivia in 1985](/articles/bolivia-hyperinflation-1985). It matters because once a government pays its bills with new money, the taxes it collects lose their value before they come in, and the gap gets wider every year. I follow prices, the budget and output in the Global Macro Database from 1955 to 1975, with monthly prices from the Bank for International Settlements for a second episode in 1998.
 
-## Prices Rose Twelvefold in One Year
+## Prices Passed 100% a Year in 1962 and Kept Rising
 
-Inflation is the rise in the average level of prices over a year. Through the 1950s Indonesia lived with inflation of a few tens of percent a year. In 1962, the year of Sukarno's campaign to take West New Guinea from the Netherlands, it passed 100% for the first time, and it did not come back below that while he was in power:
+From the mid-1950s Indonesia lived with inflation of a few tens of percent in most years. In 1962, the year of Sukarno's campaign to take West New Guinea from the Netherlands, it passed 100% for the first time since at least 1940, and it did not come back below that while he was in power:
 
 {% capture code_prices %}
 ```python
@@ -56,7 +56,7 @@ in_2025 = inflation.loc["2025"]
 
 **In 1966 the average price level was about twelve times that of 1965.**
 
-Few people knew the figure at the time. The central bank had stopped publishing its annual reports in 1960 and the newspapers printed no inflation rates, so households saw it only in what rice, kerosene and cloth cost at the market. The numbers only came out in the spring of 1966, when the new government told parliament how bad things were.[^vde] Economists keep the word hyperinflation, strictly speaking, for prices that rise by half or more within a month. In 1966 Indonesia's rose by about a fifth a month, which is below that bar, but the name has stuck to this episode.
+Few people knew the figure at the time. The central bank had stopped publishing its annual reports in 1960 and the newspapers printed no inflation rates, so households saw it only in what rice, kerosene and cloth cost at the market. The numbers only came out in the spring of 1966, when the new government told parliament how bad things were.[^vde] Economists keep the word hyperinflation, strictly speaking, for prices that rise by half or more within a month. In 1966 Indonesia's rose by about a fifth a month, roughly eightfold over the year itself, which is below that bar, but the name has stuck to this episode.
 
 Indonesia has not come close to it again. In 2025 consumer prices rose about 2%, less than in any year since the early 1950s except 2021.
 
@@ -82,13 +82,13 @@ spent_per_rupiah_collected = spending / revenue
 {% endcapture %}
 {% include ft-chart.html id="ihi-budget" src="/assets/data/article-charts.json" label="Government revenue and deficit of Indonesia as a share of GDP, yearly, 1955 to 1975" code=code_budget mcp="According to the Global Macro Database, what were the government revenue and the government deficit of Indonesia as a share of GDP in each year from 1955 to 1975?" %}
 
-**By 1965 the government spent almost three rupiah for every rupiah it collected.**
+**Revenue fell from about a tenth of GDP to about 3.5% in the mid-1960s, while spending stayed close to a tenth.**
 
-As a share of the economy, spending even fell a little, but revenue fell much faster, from about a tenth of GDP around 1960 to about 3.5% in the middle of the decade. Taxes are assessed and paid with a delay, and with prices rising a few hundred percent a year, a tax bill had lost most of its value by the time it was paid. Next to that, civil servants whose pay no longer bought enough rice took second jobs or asked for bribes, which made the collection of taxes weaker still. The central bank covered the gap with advances, the new money pushed prices up again, and that ate into the next year's revenue. The data shows the shrinking revenue. The order of cause and effect is the reading of the economic historian Pierre van der Eng, and I agree with it.
+The gap opened on the revenue side. Part of it is simple arithmetic: taxes are assessed and paid with a delay, and with prices rising a few hundred percent a year, a tax bill had lost most of its value by the time it was paid. That part is my own reading of the numbers. The economic historian Pierre van der Eng points to the people who had to collect it. Civil servants whose pay no longer bought enough rice took second jobs or asked for bribes, the income tax brackets were never raised with prices, and evasion was widespread. The central bank covered the gap with advances, and the new money pushed prices up again.
 
 ## The Budget Closed in 1967, Prices Followed in 1969
 
-On the night of 30 September 1965 a group of officers kidnapped and killed six army generals. General Suharto put down the move within a day, and the army blamed the Communist Party for it. In the months after, the army and the militias it backed killed about half a million people accused of being communists.[^cribb] On 11 March 1966 Sukarno handed executive power to Suharto, who put the Sultan of Yogyakarta, Hamengkubuwono IX, in charge of the economy, with economists of the University of Indonesia as his advisers.
+In the early hours of 1 October 1965 a group of officers killed six senior army generals in Jakarta and announced a revolutionary council. General Suharto put down the move within a day, and the army blamed the Communist Party for it. In the five months that followed, anti-communist Indonesians killed about half a million people, nearly all of them linked to the Communist Party or the wider left.[^cribb] On 11 March 1966 Sukarno handed executive power to Suharto, who put the Sultan of Yogyakarta, Hamengkubuwono IX, in charge of the economy, with economists of the University of Indonesia as his advisers.
 
 The first months showed how hard it is to stop. Money still grew "as fast as the printing presses can turn out new notes", a correspondent of the Far Eastern Economic Review wrote in June 1966, and in July the government tripled the pay of civil servants. The turn came in the autumn. The central bank raised its interest rates steeply in October, a tax drive brought in more revenue, building on Sukarno's prestige projects stopped, and at the end of the year parliament passed a balanced budget for 1967. Creditor countries agreed to reschedule about $2.4 billion of foreign debt, and new aid came in.[^vde] With the budget closed, the economy that had stalled for most of the decade started to grow again:
 
@@ -111,7 +111,7 @@ growth = per_person.pct_change()
 
 **In 1968 output per person rose about 8%, the fastest in almost two decades.**
 
-Prices took longer than the budget. Inflation fell in the first half of 1967 but picked up again, and on yearly averages it stayed above 100% in both 1967 and 1968 before it dropped to about 15% in 1969. Bolivia stopped its printing with one decree and saw prices settle within weeks. Indonesia closed its budget first, freed its prices and its exchange rate step by step, and let inflation come down over two years while the economy was already growing again. The stabilisation itself came without a deep slump: at its lowest, in 1967, output per person was about 7% below its level of 1961.
+Prices took longer than the budget. Inflation fell in the first half of 1967 but picked up again, and on yearly averages it stayed above 100% in both 1967 and 1968 before it dropped to about 15% in 1969. Bolivia stopped its printing with one decree and saw prices settle within weeks. Indonesia closed its budget first, phased out its many exchange rates and trade restrictions step by step, and saw inflation come down by 1969 while the economy was already growing again. The stabilisation itself came without a deep slump: at its lowest, in 1967, output per person was about 7% below its level of 1961.
 
 ## Then and Now: In 1998 Prices Jumped Again, With the Budget in Order
 
@@ -135,9 +135,13 @@ monthly_economics = Economics(start_date="1997-01-01", end_date="2000-12-31")
 
 twelve_month = monthly_economics.get_inflation_rate(period="monthly")["Indonesia"]
 rupiah_per_dollar = monthly_economics.get_exchange_rates(period="monthly")["Indonesia"]
+
+# the budget in 1965 and 1998, as a share of GDP
+revenue = economics.get_government_revenue_to_gdp_ratio(countries="Indonesia")
+deficit = economics.get_government_deficit_to_gdp_ratio(countries="Indonesia")
 ```
 {% endcapture %}
-{% include ft-chart.html id="ihi-1998" src="/assets/data/article-charts.json" label="Consumer price inflation in Indonesia per year around 1966 and 1998, and the twelve-month inflation rate and rupiah per US dollar, monthly, 1997 to 2000" code=code_1998 mcp="What was the yearly consumer price inflation rate of Indonesia from 1962 to 1972 and from 1994 to 2004 according to the Global Macro Database, and what were Indonesia's monthly twelve-month inflation rate and rupiah per US dollar exchange rate from January 1997 to December 2000?" %}
+{% include ft-chart.html id="ihi-1998" src="/assets/data/article-charts.json" label="Consumer price inflation in Indonesia per year around 1966 and 1998, and the twelve-month inflation rate and rupiah per US dollar, monthly, 1997 to 2000" code=code_1998 mcp="What was the yearly consumer price inflation rate of Indonesia from 1962 to 1972 and from 1994 to 2004 according to the Global Macro Database, and what were Indonesia's monthly twelve-month inflation rate and rupiah per US dollar exchange rate from January 1997 to December 2000, and its government revenue and deficit as a share of GDP in 1965 and 1998?" %}
 
 **In 1998 prices rose about 58%, and two years later inflation was down to about 4%.**
 

@@ -168,7 +168,7 @@ def charts() -> dict:
         "note": [
             "Year 0 is the year of the highest yearly inflation: 1966, when prices rose 1,136%, and 1998, when they rose 58.4%. The lines end at a fixed year, 1972 and 2004.",
             f"The twelve-month rate is the change in consumer prices on the same month a year earlier. It peaked at {monthly['Inflation'].max():.1%} in September 1998 and was below 2% a year later. The rupiah is the monthly average: {fx['Rupiah'].loc['1997-06']:,.0f} per dollar in June 1997 and {fx['Rupiah'].max():,.0f} in July 1998.",
-            "The government deficit was 1.9% of GDP in 1998, against 6.6% in 1965.",
+            "The government deficit was 1.9% of GDP in 1998, against 6.6% in 1965, and revenue 13.2% of GDP, against 3.5% in 1965 (Global Macro Database).",
         ],
         "source": f"{GMD} (yearly), Bank for International Settlements, consumer prices, and OECD, exchange rates (monthly)",
         "tabs": [
