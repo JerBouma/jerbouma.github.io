@@ -4,8 +4,8 @@ seo_title: "Earnings Season and Stock Returns: S&P 500 Tested, 2000 to 2025"
 date: 2037-05-26 15:00:00 +0200
 last_modified_at: 2037-05-26
 permalink: /articles/earnings-season-stock-returns
-excerpt: "From 2000 to 2025 the S&P 500 earned no more and moved no more in the busy weeks of earnings season than in quiet weeks, even though a company's own shares moved about twice as much around its report."
-description: "Earnings season tested on the S&P 500, 2000 to 2025: index returns and daily moves in busy reporting weeks against quiet weeks, and the announcement premium."
+excerpt: "Four times a year most large US companies report their earnings within a few weeks. A company's own shares moved about twice as much as usual around its report, but the S&P 500 earned and moved no more in those weeks than in quiet ones."
+description: "Earnings season tested on the S&P 500, 2000 to 2025: the index earned and moved no more in busy reporting weeks than in quiet ones, while each company's shares moved twice as much around its own report."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Four times a year most large US companies report within a few weeks, and the market talks of little else. I tested whether the S&P 500 itself behaves differently in those weeks."
 key_points:
-  - "Over four fifths of S&P 500 earnings reports came out in five weeks of each quarter, yet from 2000 to 2025 the index earned a little over 0.1% in the average week, busy or quiet."
-  - "A company's shares moved about twice as much as usual on the day of its report and the day after, but the index's daily moves were the same in busy and quiet weeks."
-  - "From 2000 to 2007 reporting companies beat the other members by about 0.4% over the three days around their report, part of it because the early data leans towards survivors. From 2008 to 2025 that lead was close to zero."
+  - "Over four fifths of S&P 500 earnings reports came out in five busy weeks of each quarter, yet from 2000 to 2025 the index earned about the same in those weeks as in quiet ones."
+  - "A company's shares moved about twice as much as usual on the day of its report and the day after, but the index itself swung no more in the busy weeks."
+  - "Until 2007 companies that reported did a little better than the rest of the index in the days around their report. Since 2008 that lead has been gone."
 cover:
   image: /assets/images/articles/earnings-season-stock-returns/cover.jpg
   alt: "Four tall Art Nouveau panels side by side, each with a young woman standing for one season: spring in pale blossom, summer among sunflowers, autumn with fruit and grapes, and winter wrapped in a white shawl in the snow."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 2000 to 2025, half of all S&P 500 earnings reports came out in just two weeks of each quarter, the fourth and fifth week after the quarter ended.
+Four times a year, most large US companies report their earnings within a few weeks. From 2000 to 2025 over four fifths of all S&P 500 earnings reports came out in just five weeks of each quarter, the busy weeks of earnings season.
 
-That is earnings season, and for those weeks the financial press talks of little else. Does the index behave differently while it lasts? From 2000 to 2025 it hardly did. In the five busiest weeks of each quarter the S&P 500 rose 0.13% in the average week, against 0.15% in the other weeks, and its daily moves were the same size. A company's own shares, however, moved about twice as much as usual around its report. For a portfolio manager that is the line between the risk of one holding and the risk of the index.
+For those weeks the financial press talks of little else. Does the index behave differently while they last? From 2000 to 2025 it hardly did. The S&P 500 earned a little over 0.1% in the average week, busy or quiet, and its daily swings were the same size. A company's own shares, however, moved about twice as much as usual around its report. For a portfolio manager that is the line between the risk of one holding and the risk of the index.
 
-The textbook explains the calm index: most of what a single report says is about that company, and across 500 companies those surprises largely cancel out, which is diversification at work. This test looks at the index as a whole and at the companies around their own report. It doesn't test whether reports move the sectors or the peers of the company that reports. I use the release dates the data holds for the companies that were in the S&P 500 at the time, including some that left the index later: a little over half of the members in 2000 and nearly all of them from 2019. Next to those come the daily prices of the index and its members, all to December 2025.
+The textbook explains the calm index: most of what a single report says is about that company, and across 500 companies those surprises largely cancel out, which is diversification at work. This test looks at the index as a whole and at each company around its own report. It doesn't test whether reports move the sectors or the peers of the company that reports. I use the release dates of the companies that were in the S&P 500 at the time and the daily prices of the index and its members, all to December 2025.
 
 ## Reports Come in a Few Busy Weeks
 
-The study of earnings reports and share prices goes back to William Beaver. In a study published in 1968 he followed 143 companies through their annual reports from 1961 to 1965, and found that trading and price changes both rose in the week of the report.[^beaver] US companies report every quarter, and most of them close their books at the end of March, June, September and December. Their reports bunch up as a result:
+The study of earnings reports and share prices goes back to William Beaver, who found in 1968 that trading and price changes both rose in the week a company published its annual report.[^beaver] US companies report every quarter, and most of them close their books at the end of March, June, September and December. Their reports bunch up as a result:
 
 {% capture code_calendar %}
 ```python
@@ -79,11 +79,11 @@ share = share.loc[1:13]
 
 **Over four fifths of the reports came out in the five busiest weeks of each quarter.**
 
-The season starts in the third week after the quarter end, and by the end of the sixth week most companies have reported. In the rest of the quarter the calendar is quiet, with only the companies whose fiscal quarter ends in another month. For the tests below I call the five weeks of each quarter with the most reports its busy weeks, and the other eight weeks quiet.
+The season starts in the third week after the quarter ends, and by the end of the sixth week most companies have reported. The rest of the quarter is quiet. For the tests below I call the five weeks of each quarter with the most reports the busy weeks, and the other eight the quiet weeks.
 
 ## A Company's Shares Move Twice as Much on Its Report
 
-Beaver's finding held up in the S&P 500. On the day of its report and the day after, a company's shares moved about twice as much as on an ordinary day, up or down. Many companies report after the close, which is why the day after moves as much as the day itself. The index is another matter, as its daily moves were no larger in the busy weeks:
+Beaver's finding held up in the S&P 500. Here a move is the size of a day's price change, up or down. On the day of its report and the day after, a company's shares moved about twice as much as on an ordinary day. Many companies report after the close, which is why the day after moves as much as the day itself. The index is another matter:
 
 {% capture code_moves %}
 ```python
@@ -143,13 +143,13 @@ index_moves = weeks.groupby("Busy")["Move"].mean()
 {% endcapture %}
 {% include ft-chart.html id="ers-moves" src="/assets/data/article-charts.json" label="Average daily move of S&P 500 members from ten trading days before to ten after their earnings release, and of the S&P 500 in busy and quiet reporting weeks, 2000 to 2025" code=code_moves mcp="For every earnings release of the S&P 500 members from 2000 to 2025 (the members at each month-end, including companies that left the index later), what was the average absolute daily return of the company from ten trading days before to ten after the release? And what was the average absolute daily return of the S&P 500 index ^GSPC in the five weeks of each quarter with the most releases, and in the other weeks?" %}
 
-**The S&P 500 moved about 0.8% on the average day in both the busy and the quiet weeks.**
+**A company's shares moved about twice as much around its report, while the S&P 500 moved about 0.8% on the average day in both busy and quiet weeks.**
 
-A report is large news for one company, and a much smaller one for the index. On the average day of a busy week about 14 companies report, each with a small weight in the index, and their surprises point in both directions. Investors also read a report for what it says about other companies and the economy, so part of its news is about the whole market. If that news were large, the index would swing more in the busy weeks, and it didn't. My reading is that most of what a report tells is about the company itself, and that is the part a portfolio of 500 shares spreads out.
+A report is large news for one company and small news for the index, because each company has a small weight and the surprises point in both directions. If reports carried much news about the whole market, the index would swing more in the busy weeks, and it didn't. My reading is that most of what a report tells is about the company itself, and that is the part a portfolio of 500 shares spreads out.
 
 ## The Index Earned No More in the Busy Weeks
 
-The return is the other half of the question. If earnings season brought the market news it had to be paid for, or if a lot of good news came out at once, the index should have done better in the busy weeks. Over the whole period and in each half of it, the two kinds of week ended up close together:
+The return is the other half of the question. If a lot of good news came out at once in earnings season, or if investors wanted to be paid for the extra news, the index should have done better in the busy weeks:
 
 {% capture code_weeks %}
 ```python
@@ -193,13 +193,13 @@ average.columns = ["Other weeks", "Five busiest weeks of each quarter"]
 {% endcapture %}
 {% include ft-chart.html id="ers-weeks" src="/assets/data/article-charts.json" label="Average weekly return of the S&P 500 in the five busiest reporting weeks of each quarter and in the other weeks, 2000 to 2025, 2000 to 2012 and 2013 to 2025" code=code_weeks mcp="Using the earnings calendar of the S&P 500 members (the members at each month-end, including companies that left the index later) and the weekly closing prices of the S&P 500 index ^GSPC from Yahoo Finance, what was the average weekly return of the index in the five weeks of each quarter with the most releases, and in the other weeks, from 2000 to 2025, 2000 to 2012 and 2013 to 2025?" %}
 
-**From 2000 to 2025 the S&P 500 rose 0.13% in the average busy week and 0.15% in the average quiet week, a gap that could simply be chance.**
+**From 2000 to 2025 the S&P 500 earned about the same in busy and quiet weeks, a little over 0.1% a week, and the small gap between them could simply be chance.**
 
-The halves tell the same story. From 2000 to 2012, a period with two bear markets, both kinds of week ended close to zero, and from 2013 to 2025 both rose about a quarter of a percent a week. The index also rose in about as many busy weeks as quiet ones, a little over half of each. Over 26 years, earnings season was neither a good nor a bad time to hold the index.
+Both halves of the period tell the same story, the weak years to 2012 and the strong years after it. Over 26 years, earnings season was neither a good nor a bad time to hold the index.
 
 ## Reporting Companies Beat the Rest Until 2007
 
-The research that made earnings weeks interesting to investors is about single shares. Andrea Frazzini and Owen Lamont found that shares tend to rise around their own scheduled report, a premium they found "strong in large capitalization stocks" and present "consistently since 1927".[^fl] Pavel Savor and Mungo Wilson put the abnormal return of companies about to report at 9.9% a year, and explained it by that link with news about the rest of the market.[^sw] I measured it in the S&P 500 as a company's return from the day before to the day after its report, minus the average return of the members that did not report on those days:
+The research that made earnings weeks interesting to investors is about single shares. Andrea Frazzini and Owen Lamont found that shares tend to rise around their own scheduled report, also in large companies and as far back as 1927.[^fl] Pavel Savor and Mungo Wilson linked that extra return to the news a report gives about the rest of the market.[^sw] To measure it in the S&P 500, I compared each company's return from the day before to the day after its report with the average return of the members that did not report on those days:
 
 {% capture code_premium %}
 ```python
@@ -269,15 +269,15 @@ before, after = by_quarter[by_quarter.index.year <= 2007].mean(), by_quarter[by_
 {% endcapture %}
 {% include ft-chart.html id="ers-premium" src="/assets/data/article-charts.json" label="Average return of S&P 500 members from the day before to the day after their earnings release, minus the other members, per year, 2000 to 2025" code=code_premium mcp="For every earnings release of the S&P 500 members from 2000 to 2025 (the members at each month-end, including companies that left the index later), what was the company's return from the day before to the day after the release minus the average return of the members without a release on those days, averaged per year, and how large was it from 2000 to 2007 and from 2008 to 2025?" %}
 
-**From 2000 to 2007 a company beat the other members by about 0.4% over the three days around its report. From 2008 to 2025 the lead was close to zero.**
+**From 2000 to 2007 a reporting company beat the other members by about 0.4% over the three days around its report. From 2008 to 2025 that lead was gone.**
 
-The early lead was steady. It was there in nine quarters out of ten in those eight years, too often to be chance. After 2007 it came and went, with good years such as 2019 and poor ones such as 2017, and on average there was nothing left. Frazzini and Lamont's paper came out in 2007. Other patterns in share prices have also shrunk after they were published, which David McLean and Jeffrey Pontiff found for almost a hundred of them, and this may be one more.[^mp] That is my reading: the data shows when the lead faded, not why.
+The early lead was steady, and too steady to be chance. After 2007 it came and went from year to year, and on average nothing was left. Frazzini and Lamont's paper came out in 2007, and David McLean and Jeffrey Pontiff found that many patterns in share prices shrank after they were published.[^mp] This may be one more, but that is my reading: the data shows when the lead faded, not why.
 
-The fade has a limit of its own. Only three days around each report count here, and Frazzini and Lamont found that the premium is not confined to those three days. The test covers large companies only as well, and in the same shares the [post-earnings announcement drift](/articles/post-earnings-announcement-drift) faded too.
+Part of the early lead comes from the data. The release dates before 2008 miss many companies that later left the index, so the early years lean towards the survivors, which may also have had better news. That explains a part of the lead, not all of it: among only the companies that reported both before and after 2008, it still went from about 0.4% to nothing. The test also counts only the three days around each report, while Frazzini and Lamont found the premium is not confined to them, and in the same shares the [post-earnings announcement drift](/articles/post-earnings-announcement-drift) faded too.
 
-## A Few Weeks Decide the Gap
+## No Way of Counting the Season Finds a Clear Gap
 
-Twenty-six years of weeks look like a lot of data, but a handful of weeks decide the average. The worst weeks of the financial crisis and the pandemic fell mostly just outside the busy weeks: the week to 10 October 2008, when the index lost almost a fifth, was the second after the quarter end, and most of the fall of March 2020 came in the quiet weeks at the end of the quarter. How the season is counted moves the result as well. The release dates also start in 2000, so for the years before that I use the weeks in which the reports later came, the third to the seventh week after each quarter end. Counted that way, the gap changed from one period to the next and always stayed small:
+A few weeks decide an average of 26 years, so it matters where the worst ones fall. The week of October 2008 in which the index lost almost a fifth came just before the season, and most of the fall of March 2020 came in the quiet weeks at the end of the quarter. The release dates also start in 2000, so to look further back, and as a second way of counting, I took the third to the seventh week after each quarter end, the weeks in which most reports came:
 
 {% capture code_checks %}
 ```python
@@ -311,15 +311,13 @@ checks.columns = ["Other weeks", "Earnings season"]
 {% endcapture %}
 {% include ft-chart.html id="ers-checks" src="/assets/data/article-charts.json" label="Average weekly return of the S&P 500 in and outside earnings season, 1950 to 1974, 1975 to 1999, 2000 to 2025 and 2000 to 2025 without 2008, 2009 and 2020" code=code_checks mcp="Using the weekly closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1950 to 2025, what was the average weekly return in the third to seventh week after the end of each calendar quarter, and in the other weeks, for 1950 to 1974, 1975 to 1999, 2000 to 2025 and 2000 to 2025 without 2008, 2009 and 2020?" %}
 
-**From 2000 to 2025 the third to seventh week after the quarter end did a little better than the other weeks, while the five busiest weeks did a little worse, and both gaps could simply be chance.**
+**Counted this way, the season's weeks did a little better than the other weeks from 2000 to 2025, but the gap could simply be chance.**
 
-So the sign of the gap depends on which weeks you count, which is what a gap that is mostly chance looks like. Without 2008, 2009 and 2020 the season's weeks still did only a little better. The half-century before the release dates shows no pattern either: from 1950 to 1974 the season's weeks did a little worse, from 1975 to 1999 a little better. Those years test a window in the calendar, as companies may have reported later or less evenly then, but they point the same way.
-
-The second trap is in the release dates themselves. The calendar holds dates for a little over half of the members in 2000, and it misses mostly companies that later left the index, so the early years lean towards the survivors. Companies that survived may also have had better news around their reports. The same lean in later years gives an idea of its size: from 2008 to 2015 the companies that still reported in 2024 or 2025 had a lead of about 0.2%, against about 0.1% for all companies. That explains a part of the 0.4% before 2008, not all of it, and with only the 351 companies that reported in both periods the lead still fell from about 0.4% to zero.
+Without 2008, 2009 and 2020 most of that gap disappears, so most of it comes from where the crisis weeks happened to fall. The half-century before 2000 shows no pattern either, with the season a little worse from 1950 to 1974 and a little better from 1975 to 1999. Whichever way the season is counted, the gap stays small and changes sign, which is what a gap that is mostly chance looks like.
 
 ## What This Means for a Portfolio Manager
 
-Earnings season is a time of news for single companies and an ordinary time for the index. From 2000 to 2025 a company's shares moved about twice as much as usual around its report, while the S&P 500 moved and earned about the same in the busy weeks as in the quiet ones, and no other cut of the data or the years before 2000 changed that. So the report date is a risk of each single holding, and it weighs more in a portfolio with a few large positions than in one that holds the whole index. For the index itself the calendar gives no reason to change an allocation. The lead that reporting companies had over the other shares belonged to the years before 2008, and part of it to the data. What would change this reading is a return of that lead in the years after 2025, or busy weeks in which the index starts to move clearly more than in quiet ones.
+Earnings season is a time of news for single companies and an ordinary time for the index. From 2000 to 2025 a company's shares moved about twice as much as usual around its report, while the S&P 500 moved and earned about the same in busy and quiet weeks. So the report date is a risk of each single holding, and it weighs more in a portfolio with a few large positions than in one that holds the whole index. For the index itself the calendar gives no reason to change an allocation. The lead that reporting companies had over the other shares belonged to the years before 2008, and part of it to the data. What would change this reading is that lead coming back after 2025, or busy weeks in which the index starts to swing clearly more than in quiet ones.
 
 [^beaver]: [William Beaver, The Information Content of Annual Earnings Announcements, Journal of Accounting Research, 1968](https://doi.org/10.2307/2490070){:target="_blank"}
 [^sw]: [Pavel Savor and Mungo Wilson, Earnings Announcements and Systematic Risk, Journal of Finance, 2016](https://doi.org/10.1111/jofi.12361){:target="_blank"}
