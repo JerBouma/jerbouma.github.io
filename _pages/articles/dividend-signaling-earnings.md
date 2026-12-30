@@ -4,7 +4,7 @@ seo_title: "Do Dividend Increases Signal Future Earnings? S&P 500 Data"
 date: 2036-11-25 15:00:00 +0100
 last_modified_at: 2036-11-25
 permalink: /articles/dividend-signaling-earnings
-excerpt: "S&P 500 companies that raised their dividend by 10% or more had grown their profits in the two years before and grew them no faster afterwards. What the raise did say was that the profits would hold: 39% saw net income fall the next year, against 49% of comparable companies that kept their dividend."
+excerpt: "S&P 500 companies that raised their dividend by a tenth or more had grown their profits before the raise and grew them no faster afterwards. What the raise did say was that the profits would hold: four in ten raisers saw net income fall the next year, against half of comparable companies."
 description: "Do dividend increases signal future earnings? S&P 500 raises from 1995 to 2023 followed profit growth, did not predict more of it, but the gains held up more often."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The textbook says a board raises the dividend to tell investors it expects higher profits. I tested what S&P 500 raises said about the earnings that came after them."
 key_points:
-  - "S&P 500 companies outside finance that raised their dividend by 10% or more had seen net income grow by about 1% of their assets in each of the two years up to the raise, and by less than 0.2% in the year after."
-  - "What a raise did say was that the profits would hold: 39% of raisers saw net income fall the next year, against 49% of companies with the same change in profits that kept their dividend unchanged."
-  - "The edge lasted one year. In the second year after the raise profits grew no faster than at comparable companies, and the shares did about as well as other companies once the news was out."
+  - "S&P 500 companies that raised their dividend by a tenth or more did so after two years of rising profits, and their profits grew no faster than those of other companies afterwards."
+  - "What a raise did say was that the profits would hold: four in ten raisers saw their net income fall the next year, against half of comparable companies that kept their dividend."
+  - "That edge lasted one year, and the share price took the news in within days."
 cover:
   image: /assets/images/articles/dividend-signaling-earnings/cover.jpg
   alt: "Oil painting of a red and white striped lighthouse on a low rocky point beside a small stone house, with a calm grey-blue sea, a white sail in the distance and rocks in the foreground under a cloudy sky."
@@ -30,7 +30,7 @@ cover:
 
 On 22 September 2008, a week after Lehman Brothers filed for bankruptcy, Microsoft raised its quarterly dividend from 11 to 13 cents a share.[^msft] It had just closed its most profitable year, with net income of about $17.7 billion in the fiscal year to June 2008. In the fiscal year that followed, while the recession took hold, its net income fell by about a sixth, to $14.6 billion.
 
-Does a dividend raise tell investors that profits will grow? For the members of the S&P 500 outside finance from 1995 to 2023, mostly not. Companies that raised their dividend by 10% or more had grown their profits in the two years before, and grew them no faster than other companies afterwards. What a raise did say was that the profits it followed would hold: 39% of raisers saw their net income fall the next year, against 49% of companies with the same change in profits that kept their dividend. That matters for an earnings forecast, since adding growth for a raise counts the same profits twice. I test it on the dividends and annual accounts of companies in the index at the time, including those that left it later.
+Does a dividend raise tell investors that profits will grow? For the members of the S&P 500 outside finance from 1995 to 2023, mostly not. Companies that raised their dividend by a tenth or more had grown their profits in the two years before, and grew them no faster than other companies afterwards. What a raise did say was that the profits it followed would hold. Four in ten raisers saw their net income fall the next year, against half of the companies with the same change in profits that kept their dividend. That matters for an earnings forecast, since adding growth for a raise counts the same profits twice. I test it on the dividends and annual accounts of companies in the index at the time, including those that left it later.
 
 A raise is good news, and this test doesn't say otherwise. What it asks is what kind of news it is. John Lintner interviewed the managers of large American companies in the 1950s and found that they set the dividend as a share of long-run earnings, moved it slowly and raised it only when they were sure they would not have to cut it again.[^lintner] Merton Miller and Franco Modigliani wrote in 1961 that a change in the dividend could therefore carry information about what managers expect.[^mm] In the signalling models that followed, a raise is a costly promise that only a company with good prospects can afford to make.[^mr]
 
@@ -123,13 +123,13 @@ path = table.groupby("Group")[[-2, -1, 0, 1, 2]].mean().loc[["Raise of 10% or mo
 {% endcapture %}
 {% include ft-chart.html id="dsg-path" src="/assets/data/article-charts.json" label="Average yearly change in net income as a share of total assets around a dividend raise of 10% or more, an unchanged dividend and a cut of 10% or more, S&P 500 members outside finance, dividend years 1995 to 2023" code=code_path mcp="For Microsoft, Procter & Gamble, Caterpillar, Exxon Mobil and Target, give every dividend with its declaration date and the net income and total assets of every fiscal year from 2005 to 2012." %}
 
-**Raisers' net income grew by about 1% of their assets in each of the two years up to the raise, and by less than 0.2% in the year after.** Companies that kept their dividend unchanged grew their profits by about 0.4% of their assets in that next year, so the raisers did not pull ahead. The cuts show the same pattern the other way round: profits fell before the board cut, and recovered in the year after.
+**Raisers' net income grew by about 1% of their assets in each of the two years up to the raise, and by only a fraction of that in the year after.** In that year they did not pull ahead of the companies that kept their dividend unchanged. The cuts show the same pattern the other way round: profits fell before the board cut, and recovered in the year after.
 
 That is what Lintner's managers would do. They look at the profits they have already made and raise the dividend once they trust them. Shlomo Benartzi, Roni Michaely and Richard Thaler found the same in American companies in the 1980s: earnings rose in the year of the raise and the year before it, and showed no extra growth after it.[^bmt] Doron Nissim and Amir Ziv came to the opposite answer with a different model of what profits would have done otherwise, which is why the comparison in the next section matters.[^nz]
 
 ## A Raise Said the Profits Would Hold
 
-A strong year in profits often falls back in the next, because part of it is luck. Raisers came out of strong years, so setting them against all other companies is unfair to them. A fairer comparison is with companies that kept their dividend unchanged in the same year after a similar change in profits. Each year I split the companies into five equal groups on that change and compare within each group. Among the companies whose profits had grown, those that kept their dividend saw their net income fall back far more often:
+A strong year in profits often falls back in the next, because part of it is luck. Raisers came out of strong years, so setting them against all other companies is unfair to them. A fairer comparison is with companies that kept their dividend unchanged in the same year after a similar change in profits, so each year I sort the companies into five groups on that change and compare within each group. Among the companies whose profits had grown, those that kept their dividend saw their net income fall back far more often:
 
 {% capture code_stick %}
 ```python
@@ -221,13 +221,13 @@ matched = raisers[["Fell", "Matched"]].mean()
 {% endcapture %}
 {% include ft-chart.html id="dsg-stick" src="/assets/data/article-charts.json" label="Share of S&P 500 members outside finance whose net income fell in the year after the dividend decision, raises of 10% or more against unchanged dividends, by fifth of the change in net income in the year of the decision, 1995 to 2023" code=code_stick mcp="For Microsoft, Home Depot, Caterpillar, Nucor and Intel, give every dividend with its declaration date and the net income of every fiscal year from 2004 to 2012, and say in which years net income fell." %}
 
-**Across all five groups, 39% of raisers saw their net income fall in the next year, against 49% of comparable companies that kept their dividend unchanged.** That difference is too large to be chance, and it held in every part of the data I tried. In the year after, the raisers' profits also changed by about half a percent of their assets more than those of the unchanged payers with the same start.
+**Four in ten raisers saw their net income fall in the next year, against half of the comparable companies that kept their dividend unchanged.** That difference is too large to be chance.
 
-So the raise did carry news, though about the level of profits and not about their growth. A board that raises the dividend by a tenth or more is saying that the gain of the year before is not a one-off, which is the finding Benartzi, Michaely and Thaler called a somewhat permanent increase in earnings. Microsoft in 2008 was among the four in ten whose profits fell anyway. And after a year in which profits had fallen, raisers did no better than other companies.
+So the raise did carry news, about the level of profits. A board that raises the dividend by a tenth or more is saying that the gain of the year before is not a one-off, which Benartzi, Michaely and Thaler called a somewhat permanent increase in earnings. Microsoft in 2008 was among the four in ten whose profits fell anyway. After a year in which profits had fallen, raisers did no better than other companies.
 
-## The Share Price Moved About Half a Percent
+## The Share Price Took the News in Within Days
 
-If investors read a raise this way, the news should move the price a little on the day and then nothing more. About three in ten raises came out within a day of the company's earnings, so the move on those days mixes the two pieces of news. Left out, the price still moved more as the raise was larger:
+If investors read a raise this way, the news should move the price a little when it comes out and then nothing more. Some raises come out on the same days as the company's earnings, which mixes the two pieces of news, but larger raises moved the price more either way:
 
 {% capture code_react %}
 ```python
@@ -311,13 +311,13 @@ reaction = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="dsg-react" src="/assets/data/article-charts.json" label="Return over three days around the declaration of a regular dividend minus that of the equally weighted average S&P 500 member, by size of the change in the dividend, with and without an earnings release in the same days, 1998 to 2025" code=code_react mcp="For Microsoft, Caterpillar, Target, Nucor and Intel, give every dividend with its declaration date from 2005 to 2012 and the daily prices of the shares and of SPY around each declaration." %}
 
-**A raise of 10% or more added about half a percent against the average member over three days, and about 0.4% on days without earnings news.** A raise of less than 5% moved the price by about 0.2%. Cuts moved it far more, as the test of [dividend cuts](/articles/dividend-cut-returns) found.
+**A raise of a tenth or more lifted the shares by about half a percent against the average member over three days.** Smaller raises moved the price less. Cuts moved it far more, as the test of [dividend cuts](/articles/dividend-cut-returns) found.
 
-After that the news was in the price. Over the year after the declaration, raisers did about as well as companies with an unchanged dividend, a difference that could simply be chance. Benartzi, Michaely and Thaler had found modest gains for raisers over the three years after, in the years before their paper. In this data, which starts after it was published, that gain is gone.
+After that the news was in the price. Over the year after the declaration, raisers did about as well as companies with an unchanged dividend, a difference that could simply be chance. In the years before their paper, Benartzi, Michaely and Thaler had found modest gains for raisers in the three years after a raise. In this data, which starts after it was published, that gain is gone.
 
 ## Where It Misleads: Strong Years Fall Back on Their Own
 
-The plain comparison hides the result. Without matching on the change in profits, 39% of raisers saw net income fall the next year against 42% of all companies with an unchanged dividend, which looks like almost nothing. Raisers came out of strong years, and strong years fall back more often. The same trap works the other way for growth: raisers grew their profits more slowly than unchanged payers in the year after, which reads as if a raise were bad news, until the size of the gain before it is taken into account.
+The plain comparison hides the result. Set against all companies with an unchanged dividend, without matching on the change in profits, raisers saw their net income fall almost as often, which looks as if a raise says nothing. The same trap makes a raise look like bad news for growth, because raisers grew their profits more slowly than unchanged payers in the year after, until the size of the gain before it is taken into account.
 
 The edge lasted one year. In the second year after the raise, profits changed by about as much as those of the comparable companies. Whatever a raise told investors, it told them about the next set of accounts only.
 
@@ -420,11 +420,11 @@ checks = pd.Series({
 {% endcapture %}
 {% include ft-chart.html id="dsg-check" src="/assets/data/article-charts.json" label="Percentage points fewer raisers whose net income fell the next year than unchanged payers of the same year and fifth of earnings change, S&P 500 members outside finance, in parts of the data" code=code_check mcp="For Procter & Gamble, Coca-Cola, Johnson & Johnson, 3M and Exxon Mobil, give every dividend with its declaration date and the net income of every fiscal year from 2000 to 2025." %}
 
-**The gap was about 13 percentage points from 1995 to 2008 and about 8 points from 2009 to 2023, and stayed close to 10 points within sectors.** For raises of less than a tenth it was about 4 points. A small raise is often the routine yearly step a company takes anyway, so it says less.
+**In both halves of the data, without the crisis years and within sectors, raisers saw their profits fall back less often than comparable companies that kept their dividend.** For raises of less than a tenth the gap was less than half as large. A small raise is often the routine yearly step a company takes anyway, so it says less.
 
 ## What This Means for an Earnings Forecast
 
-A dividend raise is a statement about the profits a company has already made. In the S&P 500 from 1995 to 2023 it did not forecast faster growth, and an analyst who adds growth for it counts the same profits twice. What it did tell was how far to trust the last year: after a raise of 10% or more the chance that net income fell back the next year was about a fifth lower than for a comparable company that held its dividend.
+A dividend raise is a statement about the profits a company has already made. In the S&P 500 from 1995 to 2023 it did not forecast faster growth, and an analyst who adds growth for it counts the same profits twice. What it did tell was how far to trust the last year: after a raise of a tenth or more, the chance that net income fell back the next year was about a fifth lower than for a comparable company that held its dividend.
 
 In a model that means fading a strong year less after a large raise, for one year, and leaving the growth rate alone. The price took the news in within days, so there was nothing left to earn from it in the shares. Even so, a raise is a judgement by people who know the business, and as Microsoft's next year showed, a recession can undo a gain the board trusted.
 
