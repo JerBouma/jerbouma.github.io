@@ -4,8 +4,8 @@ seo_title: "Earnings Straddles Tested: Implied Move and Actual Move, 2011 to 202
 date: 2037-06-09 15:00:00 +0200
 last_modified_at: 2037-06-09
 permalink: /articles/earnings-straddles
-excerpt: "From 2011 to 2025 the options of five large US companies priced an average move of 4.6% around an earnings report, and the shares moved 4.6%. A straddle held over the report still lost about 3% on average."
-description: "Earnings straddles tested on Apple, Amazon, Alphabet, IBM and Goldman Sachs, 2011 to 2025: the move options priced, the move that came, and the straddle return."
+excerpt: "Before an earnings report, the options of five large US companies priced a move of about 5% in the share price, and that is about how far the shares moved. Buying those options over the report still did not make money."
+description: "Earnings straddles tested on Apple, Amazon, Alphabet, IBM and Goldman Sachs, 2011 to 2025: options priced the size of the move about right, and buying them over the report lost money on average."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Before a company reports, its options get dearer, because the market expects the shares to jump. I tested whether that price was right for five of the largest US companies."
 key_points:
-  - "From 2011 to 2025 the options of Apple, Amazon, Alphabet, IBM and Goldman Sachs priced an average move of 4.6% over the two days around a report, and the shares moved 4.6%."
-  - "A straddle bought the evening before a report and sold the evening after lost 3.2% on average, against 0.3% for the same trade on two ordinary days, and seven in ten lost money."
-  - "The loss could be chance from 2011 to 2018 and was larger from 2019 to 2025, but without its ten best trades it doubles: a few large surprises decide the average."
+  - "Before a report, the options of Apple, Amazon, Alphabet, IBM and Goldman Sachs priced an average move of 4.6% in the share price, up or down, and the shares moved 4.6%."
+  - "A straddle, a pair of options that pays when the share moves far either way, lost about 3% of what it cost when held over a report, and seven in ten lost money."
+  - "That loss could still be chance, and a few large surprises decide it: without the ten best of almost 300 reports, it doubles."
 cover:
   image: /assets/images/articles/earnings-straddles/cover.jpg
   alt: "A black and white photograph of traders crowded together on the floor of the Chicago Board of Trade in 1949, one older man in a light suit and patterned tie talking while the men around him hold up their hands."
@@ -30,11 +30,13 @@ cover:
 
 From 2011 to 2025 the options of Apple, Amazon, Alphabet, IBM and Goldman Sachs priced an average move of 4.6% over the two days around an earnings report. The shares then moved 4.6%, up or down.
 
-Did options price the move right? For these five companies they did, on average. Buying a straddle still cost money: bought the evening before a report and sold the evening after, it lost about 3% of its price on average, against 0.3% for the same trade on two ordinary days. That matters to anyone who sizes positions around report dates or reads an implied move as the market's forecast. The textbook view is that options are priced fairly on average, with a small premium paid to the seller for carrying the risk. A 2018 study found the opposite around earnings, with gains for buyers. This test covers five very large companies with some of the most traded options in the world, priced from the Cboe's volatility index of each share. It doesn't cover smaller companies, where that study found its gains, or traded option quotes. The data runs from 2011 to December 2025.
+Did options price the move right? The textbook view is that options are priced fairly on average, with a small extra paid to the seller for carrying the risk. For these five companies the size of the move was priced about right. A buyer still didn't make money: a straddle, a pair of options that pays when the share moves far in either direction, lost about 3% of what it cost when held over a report. A 2018 study found gains for buyers around reports, mostly in smaller companies.
+
+That matters to anyone who sizes a position around a report date or reads an implied move as the market's forecast. The test covers five very large companies with some of the most traded options in the world, priced from the Cboe's volatility index of each share instead of traded quotes, with data to December 2025. It says nothing about smaller companies.
 
 ## Options Get Dearer Before a Report and Cheaper After It
 
-A straddle is a call and a put with the same strike, usually the current share price. It pays when the share moves far in either direction, so its price is the size of move the market expects. Before a report that price rises, because the next few weeks now hold a known day of news. Andrew Dubinsky, Michael Johannes and their coauthors measured that expected jump in option prices and found it large, and different from one report to the next.[^djks] The Cboe publishes a volatility index for each of these five shares, built from its options in the way the VIX is built for the S&P 500. On average it climbed into a report and fell back the day after:
+A straddle is a call and a put with the same strike, usually the current share price, so its price shows how large a move the market expects. Before a report that price rises, because the weeks ahead now hold a known day of news. Andrew Dubinsky, Michael Johannes and their coauthors measured that expected jump in option prices and found it large, and different from one report to the next.[^djks] The Cboe publishes a volatility index for each of these five shares, built from its options in the way the VIX is built for the S&P 500. It measures how much the options expect the share to swing over the next 30 days, called implied volatility. On average it climbed into a report and fell back the day after:
 
 {% capture code_vol %}
 ```python
@@ -71,11 +73,11 @@ around["Average"] = around.mean(axis=1)
 
 **The day after a report the volatility the options priced was about a fifth lower than the day before.**
 
-On average the five indices stood at 33.9% the evening before a report and at 26.8% the evening after. The rise before the report is small in the weeks shown, because a 30-day index already holds the report from about three weeks before it. A month earlier, when the next 30 days held no report, the indices averaged 28.8%. The drop after the report is the market crossing off the day of news it had priced. How large a move did that day of news stand for?
+The rise before the report looks small in the weeks shown, because a 30-day index already includes the report from about three weeks before it. The fall after it is the market crossing off the day of news it had priced. How large a move did that day of news stand for?
 
 ## The Priced Move Matched the Actual Move
 
-The price of a straddle can be turned into the move it expects. Here I take the variance the options priced for the 30 days before a report, take away the variance of a month without one, and turn what is left into the expected size of a move over the two days around the report. Only prices from before the report go into it. Company by company, the priced move and the actual move were close:
+The price of a straddle can be turned into the move it expects. I compare the options just before a report with those of about a month earlier, when no report was near, and turn the difference into the move the options priced for the report itself. Only prices from before the report go into it. Company by company, the priced move and the actual move were close:
 
 {% capture code_move %}
 ```python
@@ -120,11 +122,11 @@ moves = pd.DataFrame(rows).groupby("Ticker").mean()
 
 **Across all five companies the options priced an average move of 4.6%, and the shares moved 4.6%.**
 
-Apple and Goldman Sachs moved a little less than their options priced, Alphabet and IBM a little more, and none of the gaps is large next to how much single reports vary. The actual move was larger than the priced one in less than half of the reports, but that alone says nothing: even with a fair price most moves fall short of the average, because a few large ones pull the average up. For these shares the implied move was a fair estimate of the size of the move to come, though not of its direction. A report moves a share far more than two ordinary days do, as [the test of earnings season](/articles/earnings-season-stock-returns) found across the S&P 500, and the options had that priced in.
+Apple, Amazon and Goldman Sachs moved a little less than their options priced, Alphabet and IBM a little more, and none of the gaps is large next to how much single reports differ. For these shares the implied move was a fair estimate of how far the share would move, though not of the direction. A report moves a share far more than two ordinary days do, as [the test of earnings season](/articles/earnings-season-stock-returns) found across the S&P 500, and the options had that priced in.
 
-## Buying the Straddle Still Lost About 3%
+## Buying the Straddle Still Lost Money
 
-What a buyer would have earned is the more direct test. I bought a 30-day straddle at the share price at the close before each report and sold it at the close after, with both prices from Black-Scholes at that day's volatility index. On ordinary days the same trade loses a little, because an option loses some of its value every day it is held. Around reports it lost more:
+What a buyer would have earned is the more direct test. I bought a straddle with 30 days to run at the close before each report and sold it at the close after, with both prices calculated with the Black-Scholes model from that day's volatility index. On ordinary days the same trade loses a little, because an option loses some of its value every day it is held. Around reports it lost more:
 
 {% capture code_trade %}
 ```python
@@ -184,15 +186,17 @@ ordinary_days = pd.cut(ordinary.clip(upper=1.01), [*bands, np.inf]).value_counts
 {% endcapture %}
 {% include ft-chart.html id="esd-trade" src="/assets/data/article-charts.json" label="Distribution of the return of a 30-day at-the-money straddle held from the close before to the close after an earnings release, and over two ordinary days, Apple, Amazon, Alphabet, IBM and Goldman Sachs, 2011 to 2025" code=code_trade mcp="Backtest an at-the-money 30-day straddle on AAPL, AMZN, GOOGL, IBM and GS, bought at the close before each earnings release date and sold at the close after it, priced with Black-Scholes at the Cboe volatility indices ^VXAPL, ^VXAZN, ^VXGOG, ^VXIBM and ^VXGS and the 13-week Treasury bill rate, 2011 to 2025. What was the average and median return, what share of the trades lost money, and how does that compare with the same trade on ordinary two-day windows away from releases?" %}
 
-**The straddle lost 3.2% of its price on average over a report, against 0.3% over two ordinary days.**
+**Over a report the straddle lost 3.2% of what it cost on average, against 0.3% over two ordinary days.**
 
-Seven in ten of the straddles lost money, and the typical one lost about 12%. The few that won could win big: the best, Alphabet in July 2015, when the shares rose by a fifth on its results, almost quadrupled. With the priced move and the actual move so close, the loss comes from the weeks after the report. Once the report was out, the options priced less movement for the month ahead than they had a month before it, 26.8% against 28.8%. The buyer paid for the report and for some of the ordinary unrest before it, and both went away when the news came. That is my reading: the data shows that volatility settled lower, not why. A report may simply answer questions that would otherwise have kept the shares moving.
+Seven in ten of the straddles lost money. The few that won could win big: the best, Alphabet in July 2015, when the shares rose by a fifth on its results, almost quadrupled.
 
-Chao Gao, Yuhang Xing and Xiaoyan Zhang found the reverse in a large sample of single shares: at-the-money straddles bought three days before a report and held until it "yield a highly significant 3.34% return", which they read as investors who "underestimate the magnitude of uncertainty".[^gxz] Their gains were larger for smaller and more volatile companies with less trading, which are not the companies tested here.
+How can the move be priced right and the buyer still lose? A straddle that runs for 30 days pays for the report and for the weeks after it. Once the report was out, the options priced less movement for the month ahead than they had a month before the report, when no report was near. The buyer paid for some ordinary unrest that went away with the news. That is my reading: the data shows that volatility settled lower, not why. A report may simply answer questions that would otherwise have kept the shares moving.
+
+Chao Gao, Yuhang Xing and Xiaoyan Zhang found the reverse in a large sample of single shares: straddles bought three days before a report and held until it earned a return of about 3% on average, which they read as investors who "underestimate the magnitude of uncertainty".[^gxz] Their gains were largest for smaller and more volatile companies with less trading, which are not the companies tested here.
 
 ## A Few Large Surprises Decide the Average
 
-Over the whole period the loss is close to the line where it could still be chance. Split in two, the years from 2011 to 2018 lost about 2%, which could be chance, and the years from 2019 to 2025 lost about 4%, too much to be chance. Gao, Xing and Zhang's paper came out in 2018, so in these shares their result didn't show up in either period. Their own window, three days before the price reaction up to its close, lost a little more than mine:
+Over the whole period the loss is close to the line where it could still be chance, so the data shows that buyers didn't profit, and it can't show that they will keep losing. The average also moves with the years and the days that go into it:
 
 {% capture code_checks %}
 ```python
@@ -267,13 +271,13 @@ checks = pd.Series({
 
 **Without its ten best trades the straddle's average loss doubles to 7%.**
 
-That is the first trap of the test. Out of almost 300 reports, ten decide whether the buyer lost 3% or 7%, so the average leans on a handful of surprises that a different 15 years could easily have held more or fewer of. The other side of the trade shows the same thing: a seller of all these straddles made about 3% of their price over two days, and gave a large part of it back on those ten reports.
+Out of almost 300 reports, ten decide whether the buyer lost 3% or 7%, so the average leans on a handful of surprises that another 15 years could easily have held more or fewer of.
 
-The second trap is the price itself. These straddles are priced at the Cboe index, a measure built from many strikes, not at the quotes a trader would have paid. The index sits somewhat above the volatility of the at-the-money options, but the same index prices the purchase and the sale, which is why the ordinary days lose only 0.3%. Trading costs are left out. For a seller, the gain of about 3% is gone at a cost of about 3% of the straddle's price to get in and out.
+The prices are a second limit. These straddles are priced from the Cboe index, a measure built from many strikes, and not at the quotes a trader would have paid, though the same index prices the purchase and the sale. Trading costs are left out, and costs of about 3% of the straddle's price to get in and out would take away all that a seller of these straddles made.
 
 ## What This Means for Pricing Earnings Risk
 
-For five of the largest US companies, the options market priced the size of the earnings move about right from 2011 to 2025: 4.6% priced, 4.6% delivered. That makes the implied move a usable estimate of how far a holding may jump on its report, for sizing a position or setting a risk limit around the date, as long as it is read as a size and not a direction. Holding a straddle over the report lost about 3% on average and seven times in ten, so in these shares the options did not underprice the uncertainty of a report, as the broader evidence of 2018 suggested. The price of a straddle also covers the weeks before the report, and that part fades with the news. The result rests on a few large surprises, on five companies, and on prices from a volatility index instead of traded quotes. What would change the reading is a run of reports that move these shares clearly more than their options priced, or the same test on smaller companies, where Gao, Xing and Zhang found their gains.
+For five of the largest US companies, the options market priced the size of the earnings move about right from 2011 to 2025. That makes the implied move a usable estimate of how far a holding may jump on its report, for sizing a position or setting a risk limit around the date, as long as it is read as a size and not a direction. Buying a straddle over the report didn't pay: it lost about 3% of what it cost on average and seven times in ten, so in these shares options did not underprice a report, although the 2018 study found that they did in a broader set of shares. That loss rests on a few large surprises and could still be chance, and the test covers five companies priced from a volatility index instead of traded quotes. What would change the reading is a run of reports that move these shares clearly more than their options priced, or the same test on smaller companies, where Gao, Xing and Zhang found their gains.
 
 [^djks]: [Andrew Dubinsky, Michael Johannes, Andreas Kaeck and Norman J. Seeger, Option Pricing of Earnings Announcement Risks, Review of Financial Studies, 2019](https://doi.org/10.1093/rfs/hhy060){:target="_blank"}
 [^gxz]: [Chao Gao, Yuhang Xing and Xiaoyan Zhang, Anticipating Uncertainty: Straddles around Earnings Announcements, Journal of Financial and Quantitative Analysis, 2018](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/anticipating-uncertainty-straddles-around-earnings-announcements/7B34877AD5E06304BA3C55FBA3219FDD){:target="_blank"}
