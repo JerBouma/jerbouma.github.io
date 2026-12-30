@@ -4,8 +4,8 @@ seo_title: "Super Bowl Indicator Tested: S&P 500 From 1967 to 2025"
 date: 2037-04-14 15:00:00 +0200
 last_modified_at: 2037-04-14
 permalink: /articles/super-bowl-indicator
-excerpt: "The Super Bowl indicator called 10 of the 11 years before it was noticed in 1978, then 29 of the 48 years from 1978 to 2025, while saying 'up' every year got 37 right."
-description: "The Super Bowl indicator tested on the S&P 500 from 1967 to 2025: a near-perfect record before 1978, a coin flip since 1990, and what 10,000 random coins say about it."
+excerpt: "The Super Bowl indicator called the stock market right in 10 of the 11 years before it was noticed in 1978. Since then it has been right less often than simply saying 'up' every year."
+description: "The Super Bowl indicator tested on the S&P 500 from 1967 to 2025: near perfect before 1978, worse than saying 'up' every year since, and no better than a lucky coin."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "For a decade the winner of an American football game seemed to call the stock market's year. It is the best-known example of a pattern that looks too good to be chance."
 key_points:
-  - "From 1967 to 1977 the Super Bowl indicator called the S&P 500's year right in 10 of 11 years, against 7 for saying 'up' every year."
-  - "From 1978, when the sportswriter Leonard Koppett noticed it, to 2025 it was right in 29 of 48 years, while the index rose in 37 of them; from 1990 it was right in half."
-  - "Of 10,000 random coins, 75 matched its early record. Afterwards they called about half of the years right, and none did as well as saying 'up'."
+  - "Before 1978 the Super Bowl winner called the S&P 500's year right in 10 of 11 years, and three wins by the Colts and the Steelers carried that record."
+  - "After the sportswriter Leonard Koppett noticed it in 1978, the rule was right in about six years out of ten, while saying 'up' every year was right in about three out of four."
+  - "Of 10,000 random coins, 75 matched its early record by luck. Afterwards they called about half of the years right, like any other coin."
 cover:
   image: /assets/images/articles/super-bowl-indicator/cover.jpg
   alt: "Black and white engraving of a college football scrimmage in 1885: players in caps and knee breeches pile onto each other in a tangle on a grass field while spectators in top hats and long coats watch from the sideline."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From the first Super Bowl in January 1967 to the eleventh in January 1977, the league of the winning team matched the direction of the S&P 500 in 10 of 11 years. When a team from the old National Football League won, the index rose that year, and when a team from the old American Football League won, it fell, with one miss in 1970, when the index rose by a tenth of a percent.
+From the first Super Bowl in January 1967 to the eleventh in January 1977, the league of the winning team matched the direction of the S&P 500 in 10 of 11 years. When a team from the old National Football League won, the index rose that year, and when a team from the old American Football League won, it fell. The one miss was 1970, when the index rose by a tenth of a percent.
 
-Did the game keep calling the market after people noticed? From 1978, the year the sportswriter Leonard Koppett pointed it out, to 2025 it was right in only 29 of 48 years, while a forecaster who said "up" every year was right in 37. From 1990, when a test of it appeared in the Journal of Finance, it was right in exactly half of the years.
+Did the game keep calling the market after people noticed? From 1978, the year the sportswriter Leonard Koppett pointed it out, the rule was right in about six years out of ten, while a forecaster who simply said "up" every year was right in about three out of four. Since 1990, when a test of it appeared in the Journal of Finance, it has been right in half of the years, as often as a coin.
 
-The textbook says two things this test touches. Shares rise in most years, because investors are paid for carrying their risk, and a pattern without a reason behind it is most likely luck that someone found by looking at many patterns. This test is about the second, so it looks at how a record this good can come about by chance and at what happened once the rule met new years. I use the S&P 500 from 1966 to 2025 and Kenneth French's US market returns.
+The textbook says two things this test touches. Shares rise in most years, because investors are paid for carrying their risk, and a pattern without a reason behind it is most likely luck, found by someone who looked at many patterns. This test is about the second, so it looks at how a record this good can come about by chance and at what happened once the rule met new years. I use the S&P 500 from 1966 to 2025 and Kenneth French's US market returns.
 
-## Ten of Eleven Years Right When It Was Found
+## Almost Perfect in the Years Before It Was Found
 
-The rule comes from the merger of two football leagues. In 1970 the NFL and the AFL became one league with two conferences: the NFC, made up of the other old NFL teams and, later, some new ones, and the AFC, with the ten old AFL teams and three NFL teams that moved over, among them the Baltimore Colts and the Pittsburgh Steelers. The indicator says the market rises in a year when an NFC team or an old-NFL team from the AFC wins the Super Bowl, and falls when an old-AFL team wins. For short I call the first group old NFL. Over the years before Koppett pointed it out, it looked close to perfect:
+The rule comes from the merger of two football leagues. In 1970 the NFL and the AFL became one league with two conferences, the NFC and the AFC. The AFC took the ten old AFL teams and three NFL teams that moved over, among them the Baltimore Colts and the Pittsburgh Steelers. The indicator says the market rises in a year when an NFC team or one of those old-NFL teams wins the Super Bowl, and falls when an old-AFL team wins. For short I call the first group old NFL, and a year counts as called right when the S&P 500 moved the way the rule said. Over the years before Koppett pointed it out, it looked close to perfect:
 
 {% capture code_years %}
 ```python
@@ -59,13 +59,13 @@ print(called_right.loc["1967":"1977"].sum(), called_right.loc["1978":"2025"].sum
 {% endcapture %}
 {% include ft-chart.html id="sbi-years" src="/assets/data/article-charts.json" label="Price change of the S&P 500 per calendar year by the league of the Super Bowl winner, 1967 to 2025" code=code_years mcp="Using the yearly closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1966 to 2025, what was the price change in each calendar year from 1967 to 2025, and in how many years did it rise? Count a year as called right when the index fell in one of these years and rose in any other: 1969, 1970, 1973, 1974, 1977, 1981, 1984, 1998, 1999, 2001, 2002, 2004, 2005, 2013, 2015, 2016, 2017, 2019, 2020, 2023, 2024." %}
 
-**Before 1978 the rule called 10 of the 11 years right, while saying "up" every year would have called 7.** The gaps were large too: the S&P 500 rose by about 17% in the average year after an old-NFL win and fell by about 14% after an old-AFL win. The Miami Dolphins, an old-AFL team, won in 1973 and 1974, the two years of the bear market around the first oil crisis, when the index lost about two fifths of its value.
+**Before 1978 the rule called 10 of the 11 years right, while saying "up" every year would have called 7.** The moves were large too. The index rose by about 17% in the average year after an old-NFL win and fell by about 14% after an old-AFL win. The Miami Dolphins, an old-AFL team, won in 1973 and 1974, the years of the first oil crisis, when the index lost about two fifths of its value.
 
-In 1990 Thomas Krueger and William Kennedy tested the rule in the [Journal of Finance](https://doi.org/10.1111/j.1540-6261.1990.tb03712.x){:target="_blank"}. They looked at how unlikely its record was and concluded that an investor would clearly have beaten the market by trading on the outcome of the game. In my count, it was right in 21 of the 23 years up to 1989.
+In 1990 Thomas Krueger and William Kennedy tested the rule in the [Journal of Finance](https://doi.org/10.1111/j.1540-6261.1990.tb03712.x){:target="_blank"}. By then it had been right in 21 of the 23 years since the first game, and they concluded that an investor would clearly have beaten the market by trading on the result.
 
 ## Counted by Conference, It Only Matched Saying "Up"
 
-The rule has an exception built in. The Colts and the Steelers play in the AFC, but they count as old-NFL teams. Those two won three of the first eleven Super Bowls, in years the market rose, and counting by conference only gives a different record:
+The rule has an exception built in. The Colts and the Steelers play in the AFC, but they count as old-NFL teams. Those two won three of the first eleven Super Bowls, all in years the market rose. Counted by conference only, without the exception, the record looks quite different:
 
 {% capture code_rules %}
 ```python
@@ -97,13 +97,11 @@ for start, end in [(1967, 1977), (1978, 2025)]:
 {% endcapture %}
 {% include ft-chart.html id="sbi-rules" src="/assets/data/article-charts.json" label="Share of years the Super Bowl rule called the S&P 500's year right, with and without the Colts and Steelers as NFL teams, against saying up every year, 1967 to 1977 and 1978 to 2025" code=code_rules mcp="Using the yearly closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1966 to 2025, in how many calendar years from 1967 to 1977 and from 1978 to 2025 did the index rise, and in which years did it fall?" %}
 
-**Counted by conference only, the rule called 7 of the 11 early years right, the same as saying "up" every year.** The famous record depends on the three wins by the Colts and the Steelers.
+**Counted by conference only, the rule called 7 of the 11 early years right, the same as saying "up" every year.** The exception has its logic, since the Colts and the Steelers really were NFL teams before 1970. Still, it means that three games decide whether the indicator looks brilliant or ordinary.
 
-The exception has its logic, since the Colts and the Steelers really were NFL teams before 1970. Still, it shows how little the record rests on, as three games decide whether the indicator looks brilliant or ordinary.
+## Once It Was Noticed, It Did Worse Than Saying "Up"
 
-## After 1978 It Did Worse Than Saying "Up"
-
-A pattern found in old data has to prove itself in new years. For the Super Bowl indicator those are the years after Koppett pointed it out, and the years after the academic test in 1990. In both, the market did about as well after either league won:
+A pattern found in old data has to prove itself in new years, and for the Super Bowl indicator those are the years after Koppett pointed it out. In them the market did about as well whichever league won:
 
 {% capture code_after %}
 ```python
@@ -125,11 +123,9 @@ for start, end in [(1967, 1977), (1978, 2025), (1990, 2025)]:
 {% endcapture %}
 {% include ft-chart.html id="sbi-after" src="/assets/data/article-charts.json" label="Average calendar-year price change of the S&P 500 after a Super Bowl win by an old-NFL team and by an old-AFL team, 1967 to 1977, 1978 to 2025 and 1990 to 2025" code=code_after mcp="Using the yearly closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1966 to 2025, what was the average calendar-year price change from 1978 to 2025 in these years: 1981, 1984, 1998, 1999, 2001, 2002, 2004, 2005, 2013, 2015, 2016, 2017, 2019, 2020, 2023, 2024, and in the other years?" %}
 
-**From 1978 to 2025 the S&P 500 rose by about 11% in the average year after an old-NFL win and by about 10% after an old-AFL win.** From 1990 the years after an old-AFL win were even a little better, a difference that could simply be chance.
+**From 1978 to 2025 the S&P 500 rose by about 11% in the average year after an old-NFL win and by about 10% after an old-AFL win.** As a forecast it fell behind the simplest one there is. Of the 48 years from 1978 the rule called 29 right, while the index rose in 37 of them. Most misses came in strong years after an AFC win, such as 2023 and 2024, when the Kansas City Chiefs won and the index rose by more than a fifth both times. In 2008, the year of the financial crisis, the rule pointed up after the New York Giants won, and the index lost more than a third.
 
-As a forecast it fell behind the simplest one there is. From 1978 it was right in 29 of 48 years, while the index rose in 37. Most misses came in strong years after an AFC win: the Kansas City Chiefs won in 2023 and 2024, and the index rose by more than 20% in both. In 2008, the year of the financial crisis, the rule pointed up after the New York Giants won, and the index lost more than a third.
-
-## Lucky Coins Matched It, Then Fell to Half
+## Lucky Coins Matched It, Then Fell Back to Chance
 
 How rare is a record of 10 out of 11? To get a feel for it, I let 10,000 coins forecast the market, each tossed once a year, heads for up and tails for down. A few of them matched the indicator's early record, and then went their own way:
 
@@ -159,13 +155,13 @@ print(lucky.sum(), after[lucky].mean(), after[lucky].max(), rose[year >= 1978].s
 {% endcapture %}
 {% include ft-chart.html id="sbi-coins" src="/assets/data/article-charts.json" label="Number of simulated coins by the years they called the S&P 500's direction right, all 10,000 in 1967 to 1977 and the best 75 in 1978 to 2025" code=code_coins mcp="Using the yearly closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1966 to 2025, in how many calendar years from 1967 to 1977 and from 1978 to 2025 did the index rise?" %}
 
-**Of 10,000 coins, 75 called 10 or 11 of the 11 years from 1967 to 1977 right, and from 1978 they called about half of the years right, like any other coin.** Not one of them did as well as saying "up" every year.
+**Of 10,000 coins, 75 matched the rule's early record, and from 1978 they called about half of the years right, like any other coin.** Not one of them did as well as saying "up" every year.
 
-Anyone who compares the market with enough things, from sports results to the length of skirts, will find a few that fit the past almost perfectly. A record of 10 out of 11 sounds impossible for a coin, but among thousands of candidates it is bound to turn up. The football result was noticed because it had worked in the past, with no reason for it to work at all, so the only fair test is on the years that came after. In those years it did no better than chance.
+Anyone who compares the market with enough things, from sports results to the length of skirts, will find a few that fit the past almost perfectly. A record of 10 out of 11 sounds impossible for one coin, but among thousands of candidates it is bound to turn up. The football result was noticed because it had worked, with no reason for it to work at all, so the only fair test is on the years that came after. In those years it did no better than chance.
 
 ## Trading on the Game Paid Until 1990
 
-Krueger and Kennedy's claim was about money, so I tested it the same way: hold the US stock market, and after a win by an old-AFL team move to Treasury bills, short-term loans to the US government that pay about the interest rate of the day, until the end of the year. The rule stays invested in January and February, because the game is played in late January or early February:
+Krueger and Kennedy's claim was about money, so I tested it the same way. The rule holds the US stock market, and after a win by an old-AFL team it moves to Treasury bills until the end of the year. Those are short-term loans to the US government that pay about the interest rate of the day. It stays in shares in January and February, because the game is played in late January or early February:
 
 {% capture code_cash %}
 ```python
@@ -206,17 +202,15 @@ growth = (1 + years[["Held", "Switched"]]).cumprod()
 {% endcapture %}
 {% include ft-chart.html id="sbi-cash" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the US stock market held all year and with Treasury bills from March to December after an old-AFL Super Bowl win, end of 1966 to end of 2025" code=code_cash mcp="Using Kenneth French's monthly US market excess return and one-month Treasury bill rate from 1967 to 2025, what was the yearly return of holding the market every year, against holding bills from March to December in these years: 1969, 1970, 1973, 1974, 1977, 1981, 1984, 1998, 1999, 2001, 2002, 2004, 2005, 2013, 2015, 2016, 2017, 2019, 2020, 2023, 2024?" %}
 
-**From 1967 to 1989 the rule earned about 15% a year against 11% for staying invested, and from 1990 to 2025 about 7% against 11%.** Krueger and Kennedy were right about the years they could see, and those were the only years in which it paid.
+**Until 1989 the rule earned about 15% a year, against 11% for staying invested.** Krueger and Kennedy were right about the years they could see, and those were the only years in which it paid.
 
-Over the whole period from 1967 the rule earned 10.1% a year against 11.0% for holding shares, and a little less after costs. The gap after 1990 came mostly from strong years it sat out, such as 1998 and 1999 during the dot-com boom, and the AFC wins of 2019, 2020, 2023 and 2024, all years of large gains.
+From 1990 it went the other way. The rule earned about 7% a year, while staying invested still earned 11%. The gap came mostly from strong years it sat out, such as 1998 and 1999 during the dot-com boom, and the AFC wins of 2019, 2020, 2023 and 2024.
 
-## Three Choices Behind the Record
+## Other Ways of Counting Don't Rescue It
 
-A record like this depends on how it is counted. The first choice is the calendar year: the S&P 500's year starts weeks before the game, so part of every call covers a stretch before anyone knew who won. Measured from the end of February, after the game, the early record stays at 10 of 11 years and the later one drops by a year.
+A record like this depends on how it is counted, so I checked three choices. The S&P 500's year starts weeks before the game, so part of every call covers a stretch before anyone knew who won. Measured from the end of February instead, the early record stays the same and the later one gets slightly worse.
 
-Dividends are the second. With them included, the market rose in even more years after 1978, so the rule falls further behind saying "up" every year.
-
-The third is which teams count, and published counts can differ with it and with the index used. The Baltimore Ravens, for example, took over the Cleveland Browns' players in 1996. Counting them as an old-NFL team changes nothing here, since they won once in a falling year and once in a rising one.
+With dividends included, the market rose in even more years after 1978, so the rule falls further behind saying "up". Which teams count matters too. The Baltimore Ravens took over the Cleveland Browns' players in 1996, but counting them as an old-NFL team changes nothing here, since they won once in a falling year and once in a rising one.
 
 {% capture code_checks %}
 ```python
@@ -262,11 +256,11 @@ However the year and the teams are counted, the later record stays below saying 
 
 {% include ft-chart.html id="sbi-checks" src="/assets/data/article-charts.json" label="Share of years the Super Bowl rule called right by how the market's year is measured and how the Ravens are counted, against saying up every year, 1967 to 1977 and 1978 to 2025" code=code_checks mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1966 to 2025, what was the price change from the end of February to the end of December in each year from 1967 to 2025, and in how many years was it positive?" %}
 
-**Whichever way it is counted, the rule did worse than saying "up" every year from 1978.** Over all 59 years together, the market did rise by more after an old-NFL win than after an old-AFL win, but that whole gap comes from the years before 1978, and the difference could simply be chance.
+**Whichever way it is counted, the rule did worse than saying "up" every year from 1978.** Over all 59 years together, the market did rise by more after an old-NFL win, but that whole gap comes from the years before 1978, and it could simply be chance.
 
 ## What This Means for a Backtest
 
-The early record of the Super Bowl indicator was real and far better than a coin, and it still had no value as a forecast. It was found because it fit the years people had looked at, three games carried it, and in the 48 years after it was noticed it was right less often than the plain fact that shares rise in most years. For a professional the test applies to any signal, from a valuation ratio to a pattern in a backtest. Ask how many other signals were looked at before this one was picked, whether there is a reason for it to work, and how it did in the years after it was found. The Super Bowl indicator fails all three: it was one of countless things people compared with the market, a football game has nothing to do with company profits, and from 1978 it did worse than saying "up" every year.
+The early record of the Super Bowl indicator was real and far better than a coin, and it still had no value as a forecast. For a professional the same test applies to any signal, from a valuation ratio to a pattern in a backtest. Ask how many other signals were looked at before this one was picked, whether there is a reason for it to work, and how it did in the years after it was found. The Super Bowl indicator fails all three: it was one of countless things people compared with the market, a football game has nothing to do with company profits, and once it was noticed it did worse than saying "up" every year.
 
 ### Data and method
 
