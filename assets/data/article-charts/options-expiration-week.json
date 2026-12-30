@@ -115,7 +115,8 @@
    "note": [
     "Stivers and Sun's first working paper (2010) studied large US stocks with active options from 1996 to 2008; the published version appeared in 2013. The S&P 100 holds the largest US companies, whose options trade most. Index options started in 1983.",
     "S&P 100 from 1983 to 2008: expiry weeks 0.47% against 0.06% in other weeks (t-value 2.6), the week after -0.18% against 0.17% in the remaining weeks (t-value -2.3). From 2009 to 2025: 0.06% against 0.33% (t-value -1.4). For the S&P 500 from 1983 to 2008: 0.37% against 0.10% (t-value 1.9).",
-    "The change in the S&P 100's expiry-week gap after 2008 has a t-value of -2.8 (S&P 500 -2.2), from a regression of weekly returns on 1983 to 2025 with robust standard errors. With the split at 2010, the year of the first working paper, it is -2.4, and at 2013, the year of publication, -1.9."
+    "S&P 100 from 1996 to 2008 alone: t-value 1.7. From 2009 to 2019 expiry weeks gained 0.22% against 0.24%, and from 2020 to 2025 -0.22% against 0.48%.",
+    "The change in the S&P 100's expiry-week gap after 2008 has a t-value of -2.8 (S&P 500 -2.2), from a regression of weekly returns on 1983 to 2025 with robust standard errors, and -2.7 without the crash weeks of September 2001, October 2008 and March 2020 (S&P 500 -2.2). With the split at 2010, the year of the first working paper, it is -2.4, and at 2013, the year of publication, -1.9."
    ]
   },
   "oxw-gap": {
@@ -337,7 +338,7 @@
    "source": "S&P Dow Jones Indices, S&P 500 (weekly closing prices) via Yahoo Finance, data to 31 December 2025",
    "note": [
     "Before the Chicago Board Options Exchange opened in April 1973 there were no listed options, so the third-Friday week was an ordinary week of the month. Index options followed in 1983.",
-    "Before listed options the third-Friday week gained 0.15% against 0.18% in other weeks from 1948 to 1972 (t-value -0.2); over 1928 to 1972, with the crash years of the early 1930s, it was -0.09% against 0.18% (t-value -1.9). Until 1952 the exchange also traded on Saturdays, which count with the week they close."
+    "Before listed options the third-Friday week gained 0.15% against 0.18% in other weeks from 1948 to 1972 (t-value -0.2), and the week after it -0.05% against 0.27% in the remaining weeks (t-value -3.0); over 1928 to 1972, with the crash years of the early 1930s, it was -0.09% against 0.18% (t-value -1.9). Until 1952 the exchange also traded on Saturdays, which count with the week they close."
    ]
   },
   "oxw-markets": {
@@ -430,7 +431,7 @@
   "oxw-rule": {
    "type": "line",
    "log": true,
-   "min": 1,
+   "min": 0.5,
    "title": "Growth of 1 dollar in the US stock market, in expiry weeks only and in Treasury bills",
    "subtitle": "Value at the end of each year of 1 dollar invested at the start of 1990, with dividends, log scale, 1990 to 2025",
    "x": [

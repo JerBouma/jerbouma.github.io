@@ -125,13 +125,15 @@ def charts():
     oex = label(returns["^OEX"].loc["1982-08-14":])
 
     for name, (a, b) in {"1990-2025": ("1990", "2025"), "1928-1972": ("1928", "1972"), "1948-1972": ("1948", "1972"),
-                         "1983-1995": ("1983", "1995"), "1983-2008": ("1983", "2008"), "1996-2008": ("1996", "2008"), "2009-2025": ("2009", "2025")}.items():
+                         "1983-1995": ("1983", "1995"), "1983-2008": ("1983", "2008"), "2009-2019": ("2009", "2019"), "2020-2025": ("2020", "2025"), "1996-2008": ("1996", "2008"), "2009-2025": ("2009", "2025")}.items():
         stats[f"S&P 500 {name}"] = split(sp, a, b)
         if a >= "1983":
             stats[f"S&P 100 {name}"] = split(oex, a, b)
     for at in ["2009", "2010", "2013"]:
         stats[f"change at {at} S&P 500"] = change_t(sp, "1983", "2025", at)
         stats[f"change at {at} S&P 100"] = change_t(oex, "1983", "2025", at)
+    for name, frame in [("S&P 500", sp), ("S&P 100", oex)]:
+        stats[f"change at 2009 {name} without crash weeks"] = change_t(frame.drop(pd.DatetimeIndex(CRASH_WEEKS)), "1983", "2025", "2009")
     modern = sp.loc["1990":"2025"]
     quarterly = modern[modern["expiry"] & modern.index.month.isin([3, 6, 9, 12])]["r"]
     monthly = modern[modern["expiry"] & ~modern.index.month.isin([3, 6, 9, 12])]["r"]
@@ -178,7 +180,8 @@ def charts():
         "note": [
             "Stivers and Sun's first working paper (2010) studied large US stocks with active options from 1996 to 2008; the published version appeared in 2013. The S&P 100 holds the largest US companies, whose options trade most. Index options started in 1983.",
             f"S&P 100 from 1983 to 2008: expiry weeks {o1['expiry']:.2%} against {o1['other']:.2%} in other weeks (t-value {o1['t']:.1f}), the week after {o1['after']:.2%} against {o1['rest']:.2%} in the remaining weeks (t-value {o1['t after']:.1f}). From 2009 to 2025: {o2['expiry']:.2%} against {o2['other']:.2%} (t-value {o2['t']:.1f}). For the S&P 500 from 1983 to 2008: {o0['expiry']:.2%} against {o0['other']:.2%} (t-value {o0['t']:.1f}).",
-            f"The change in the S&P 100's expiry-week gap after 2008 has a t-value of {stats['change at 2009 S&P 100']:.1f} (S&P 500 {stats['change at 2009 S&P 500']:.1f}), from a regression of weekly returns on 1983 to 2025 with robust standard errors. With the split at 2010, the year of the first working paper, it is {stats['change at 2010 S&P 100']:.1f}, and at 2013, the year of publication, {stats['change at 2013 S&P 100']:.1f}.",
+            f"S&P 100 from 1996 to 2008 alone: t-value {stats['S&P 100 1996-2008']['t']:.1f}. From 2009 to 2019 expiry weeks gained {stats['S&P 100 2009-2019']['expiry']:.2%} against {stats['S&P 100 2009-2019']['other']:.2%}, and from 2020 to 2025 {stats['S&P 100 2020-2025']['expiry']:.2%} against {stats['S&P 100 2020-2025']['other']:.2%}.",
+            f"The change in the S&P 100's expiry-week gap after 2008 has a t-value of {stats['change at 2009 S&P 100']:.1f} (S&P 500 {stats['change at 2009 S&P 500']:.1f}), from a regression of weekly returns on 1983 to 2025 with robust standard errors, and {stats['change at 2009 S&P 100 without crash weeks']:.1f} without the crash weeks of September 2001, October 2008 and March 2020 (S&P 500 {stats['change at 2009 S&P 500 without crash weeks']:.1f}). With the split at 2010, the year of the first working paper, it is {stats['change at 2010 S&P 100']:.1f}, and at 2013, the year of publication, {stats['change at 2013 S&P 100']:.1f}.",
         ],
     }
 
@@ -198,7 +201,7 @@ def charts():
         "source": SOURCE_SP,
         "note": [
             "Before the Chicago Board Options Exchange opened in April 1973 there were no listed options, so the third-Friday week was an ordinary week of the month. Index options followed in 1983.",
-            f"Before listed options the third-Friday week gained {p2['expiry']:.2%} against {p2['other']:.2%} in other weeks from 1948 to 1972 (t-value {p2['t']:.1f}); over 1928 to 1972, with the crash years of the early 1930s, it was {p1['expiry']:.2%} against {p1['other']:.2%} (t-value {p1['t']:.1f}). Until 1952 the exchange also traded on Saturdays, which count with the week they close.",
+            f"Before listed options the third-Friday week gained {p2['expiry']:.2%} against {p2['other']:.2%} in other weeks from 1948 to 1972 (t-value {p2['t']:.1f}), and the week after it {p2['after']:.2%} against {p2['rest']:.2%} in the remaining weeks (t-value {p2['t after']:.1f}); over 1928 to 1972, with the crash years of the early 1930s, it was {p1['expiry']:.2%} against {p1['other']:.2%} (t-value {p1['t']:.1f}). Until 1952 the exchange also traded on Saturdays, which count with the week they close.",
         ],
     }
 
@@ -286,7 +289,7 @@ def charts():
     stats["rule share of days"] = float(on.mean())
     growth = (1 + strategies).groupby(strategies.index.year).prod().cumprod()
     out["oxw-rule"] = {
-        "type": "line", "log": True, "min": 1, "title": "Growth of 1 dollar in the US stock market, in expiry weeks only and in Treasury bills",
+        "type": "line", "log": True, "min": 0.5, "title": "Growth of 1 dollar in the US stock market, in expiry weeks only and in Treasury bills",
         "subtitle": "Value at the end of each year of 1 dollar invested at the start of 1990, with dividends, log scale, 1990 to 2025",
         "x": [str(y) for y in growth.index], "format": "number",
         "series": [{"name": k, "data": values(growth[k], 3)} for k in strategies.columns],
