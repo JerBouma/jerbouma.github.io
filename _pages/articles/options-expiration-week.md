@@ -4,7 +4,7 @@ seo_title: "Options Expiration Week Returns: S&P 500 Tested, 1928 to 2025"
 date: 2037-03-17 15:00:00 +0100
 last_modified_at: 2037-03-17
 permalink: /articles/options-expiration-week
-excerpt: "From 1983 to 2008 the S&P 100 gained about 0.5% in the average options expiration week, against less than 0.1% in other weeks. From 2009 to 2025 that lead was gone, and across 1990 to 2025 expiry weeks did about as well as any other."
+excerpt: "From 1983 to 2008 the S&P 100 gained about 0.5% in the average options expiration week, against less than 0.1% in other weeks. From 2009 to 2025 that lead was gone, and across 1990 to 2025 expiry weeks did about as well as other weeks."
 description: "The options expiration week effect tested on the S&P 100 and S&P 500, 1928 to 2025, and eight other markets: a lead in expiry weeks up to 2008 that then went away."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "In the week options expire, the banks that sold them unwind their hedges, and a well-known study found large US stocks did well in those weeks. Up to 2008 the data agrees. After that the lead went away."
 key_points:
-  - "From 1983 to 2008 the S&P 100 gained 0.47% in the average options expiration week against 0.06% in other weeks, a gap too large to be chance."
-  - "From 2009 to 2019 expiry weeks did about as well as other weeks, and from 2020 to 2025 worse, so over 1990 to 2025 the S&P 500 gained 0.23% in expiry weeks against 0.17% in other weeks."
-  - "Before listed options existed the same week of the month was ordinary, and eight other stock markets did no better in their expiry weeks from 2000 to 2025."
+  - "From 1983 to 2008 the largest US stocks did clearly better in the week options expire than in other weeks, by a gap too large to be chance."
+  - "From 2009 that lead was gone, so over 1990 to 2025 as a whole the S&P 500 did about as well in expiry weeks as in other weeks."
+  - "Before listed options existed the same week of the month was an ordinary week, and eight other stock markets, taken as a group, showed no lead in their expiry weeks from 2000 to 2025."
 cover:
   image: /assets/images/articles/options-expiration-week/cover.jpg
   alt: "Seventeenth-century still life of a gilded mirror, a brass candlestick with a burnt-down candle, a vase of flowers, stacked books and a green hourglass with a clock face on a dark table."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1983 to 2008 the S&P 100, the index of the largest US companies, gained 0.47% in the average week in which monthly options expire. In all other weeks it gained 0.06%.
+From 1983 to 2008 the S&P 100, the index of the largest US companies, gained about 0.5% in the average week in which monthly options expire. In all other weeks it gained less than 0.1%.
 
-That week runs up to the third Friday of the month, and a study by Chris Stivers and Licheng Sun made it known as a good week for large stocks with active options. Did it keep paying to own shares that week? Up to 2008 it did, and the gap was too large to be chance. From 2009 to 2025 the lead was gone, and over the whole period from 1990 to 2025 the S&P 500's expiry weeks did about as well as other weeks. A pattern that comes from how options are hedged can fade once enough traders know about it.
+That week runs up to the third Friday of the month, and a study by Chris Stivers and Licheng Sun made it known as a good week for large stocks with active options. Did it keep paying to own shares that week? Up to 2008 it did, by a gap too large to be chance. After that the lead was gone, and over 1990 to 2025 as a whole the S&P 500 did about as well in expiry weeks as in other weeks. A pattern that comes from how options are hedged can fade once enough traders know about it.
 
-The textbook says that a calendar pattern anyone can see should be traded away once it is known, and that over time shares earn more than cash for the risk they carry. This test is about one week of the month. It doesn't test whether options make markets riskier, and nothing in it argues against holding shares. I use the weekly closing prices of the S&P 500 from 1928 and the S&P 100 from 1983, eight other stock indices from 2000 and Kenneth French's US market returns, all to December 2025.
+The textbook says that a calendar pattern anyone can see should be traded away once it is known, and that over time shares earn more than cash for the risk they carry. This test is about one week of the month. It doesn't test whether options make markets riskier, and nothing in it argues against holding shares. I use the weekly prices of the S&P 500 back to 1928, of the S&P 100 from 1983 and of eight other stock markets from 2000, together with Kenneth French's US market returns, all to December 2025.
 
 ## Expiry Weeks Did About as Well as Other Weeks
 
-Stivers and Sun looked at the 100 largest US stocks, and found that their returns were high in the week of the third Friday and a little weak in the week after.[^ss13] Their explanation runs through the banks and trading firms that sell options. To stay neutral they hedge with shares, and as the options run out in the expiry week they unwind those hedges. When that means buying back shares they had sold short, prices get a push. For the S&P 500 as a whole, over 1990 to 2025, the week of the month made little difference:
+Stivers and Sun looked at the 100 largest US stocks and found that they did well in the week of the third Friday and a little worse in the week after.[^ss13] Their explanation runs through the banks and trading firms that sell options. To protect themselves against price moves they buy or sell shares, and in the expiry week, when the options run out, they undo those trades. When that means buying shares back, prices get a push. For the S&P 500 as a whole, over 1990 to 2025, expiry weeks were hardly different from the rest:
 
 {% capture code_weeks %}
 ```python
@@ -62,13 +62,13 @@ print(average, expiry.mean(), other.mean())
 {% endcapture %}
 {% include ft-chart.html id="oxw-weeks" src="/assets/data/article-charts.json" label="S&P 500 average weekly return by the day of the month on which the week ends, 1990 to 2025" code=code_weeks mcp="Using the weekly returns of the S&P 500 index ^GSPC from Yahoo Finance from 1990 to December 2025, what was the average weekly return in the week of the third Friday of each month, in the week after it and in all other weeks?" %}
 
-**From 1990 to 2025 the S&P 500 gained 0.23% in the average expiry week, against 0.17% in other weeks, a gap that could simply be chance.**
+**From 1990 to 2025 the S&P 500 gained about 0.2% in the average expiry week, much the same as in other weeks, and the small gap could simply be chance.**
 
-The week after expiry was a little weaker than the rest, also by a margin that could be chance. The week that did best ends early in the month, at the turn of the month, a pattern usually put down to pension money and salaries coming in. That pattern has [an article of its own](/articles/turn-of-the-month-effect). The quarterly expiry weeks, when index futures expire as well and [trading jumps on the Friday](/articles/triple-witching), did no better than the other months.
+The week after expiry was a little weaker than the rest, also by a margin that could be chance. The best week was the one at the turn of the month, a pattern usually put down to pension money and salaries coming in, which has [an article of its own](/articles/turn-of-the-month-effect). The quarterly expiry weeks, when index futures expire as well and [trading jumps on the Friday](/articles/triple-witching), did no better than the other months.
 
 ## The Lead Belonged to the Years Up to 2008
 
-Stivers and Sun's first version of the study, from 2010, covered 1996 to 2008. The S&P 100 is the closest index to the stocks they studied, as its members have the most traded options. Split at the end of their data, the pattern turns around:
+Stivers and Sun's first version of the study, from 2010, covered 1996 to 2008. The S&P 100 comes closest to the stocks they studied, as its members have the most traded options. Split at the end of their data, the lead is there before and gone after:
 
 {% capture code_periods %}
 ```python
@@ -99,15 +99,15 @@ print(result)
 {% endcapture %}
 {% include ft-chart.html id="oxw-periods" src="/assets/data/article-charts.json" label="S&P 100 and S&P 500 average weekly return in the expiry week, the week after and other weeks, 1983 to 1995, 1996 to 2008 and 2009 to 2025" code=code_periods mcp="Using the weekly returns of the S&P 100 index ^OEX and the S&P 500 index ^GSPC from Yahoo Finance, what was the average weekly return in the week of the third Friday of each month, in the week after it and in all other weeks, for 1983 to 1995, 1996 to 2008 and 2009 to 2025?" %}
 
-**From 1983 to 2008 the S&P 100 gained 0.47% in the average expiry week against 0.06% in other weeks, and from 2009 to 2025 it gained 0.06% against 0.33%.**
+**From 1983 to 2008 the S&P 100 gained about 0.5% in the average expiry week against less than 0.1% in other weeks, and from 2009 to 2025 that lead was gone.**
 
-Over the 26 years to 2008 the expiry week's lead is too large to be chance. The study's own years on their own are too short to say that, and the S&P 500, which also holds companies with less option trading, shows a smaller lead. The week after expiry was weak up to 2008 as well, the study's second prediction. From 2009 to 2019 expiry weeks did about as well as other weeks, and from 2020 to 2025 they did worse, also without the pandemic crash in March 2020. The change itself is too large to be chance when the data is split at the end of the study's sample, also without the crash weeks, and it gets less clear the later the split is put, in 2010 or 2013, when the study came out. So the pattern ended around the time it was studied, but the data can't say whether the study ended it.
+Up to 2008 that lead is too large to be chance, and the week after expiry was weak, as the study also expected. The S&P 500, which also holds companies with less option trading, shows a smaller lead. The change after 2008 is too large to be chance as well, also without the three worst crash weeks of these years. It gets less clear when the split is put later, in 2013, when the study came out. So the pattern ended around the time it was studied, but the data can't say whether the study ended it.
 
-That fits what David McLean and Jeffrey Pontiff found when they followed 97 published return patterns: they earned far less after the paper came out, as investors read the research and traded on it.[^mp16] Another reading is that the way options were traded and hedged changed over these years. The data shows the timing, not the cause.
+That fits what David McLean and Jeffrey Pontiff found in 97 published return patterns, which earned far less after the paper came out because investors read the research and traded on it.[^mp16] Another reading is that the way options were traded and hedged changed over these years. The data shows the timing, not the cause.
 
 ## Before Listed Options, the Third Week Was Ordinary
 
-If the expiry week did well because of options, it should not have done well before there were any. Listed stock options started in 1973, when the Chicago Board Options Exchange opened, and index options followed in 1983. Over the five years to each year, the gap between the third-Friday week and other weeks moved like this:
+If the expiry week did well because of options, it should not have done well before there were any. Listed stock options started in 1973, when the Chicago Board Options Exchange opened, and index options followed in 1983. Going back to 1928, the third-Friday week only built a lead that lasted from the mid-1980s, after index options arrived:
 
 {% capture code_gap %}
 ```python
@@ -133,11 +133,11 @@ gap = pd.Series(gap)
 {% endcapture %}
 {% include ft-chart.html id="oxw-gap" src="/assets/data/article-charts.json" label="S&P 500 average weekly return in the week of the third Friday minus other weeks, over the five years to each year, 1932 to 2025" code=code_gap mcp="Using the weekly returns of the S&P 500 index ^GSPC from Yahoo Finance from 1928 to December 2025, for every year from 1932, what was the average return in the week of the third Friday of the month minus the average of all other weeks over the five years to that year?" %}
 
-**From 1948 to 1972, before listed options, the third-Friday week gained 0.15% against 0.18% in other weeks, about the same.**
+**From 1948 to 1972, before listed options, the third-Friday week did about as well as other weeks.**
 
-The gap swings both ways in every period, as averages over five years of weekly returns do. But only the years from the mid-1980s to 2008 show a lead that lasted, which is what an effect of options trading should look like.
+The gap swings both ways over time, as averages of weekly returns do. Only the years from the mid-1980s to 2008 show a lead that lasted, which is what an effect of options trading should look like.
 
-The week after expiry was weak from 1948 to 1972 as well, by more than it was from 1983 to 2008, so its weakness can't be put down to options. My reading is that it belongs with the turn-of-the-month pattern: the week after expiry is the last full week before the month turns, and it is compared with weeks that hold the strong days around the turn.
+The week after expiry was weak before there were options too, so its weakness can't be put down to options. My reading is that it belongs with the turn-of-the-month pattern. It is the last full week before the month turns, and it is compared with weeks that hold the strong days around the turn.
 
 ## Other Markets Showed No Expiry-Week Lead
 
@@ -168,13 +168,13 @@ results = pd.DataFrame(results).T
 {% endcapture %}
 {% include ft-chart.html id="oxw-markets" src="/assets/data/article-charts.json" label="Average weekly return in expiry weeks and other weeks in the S&P 500, S&P/TSX, FTSE 100, DAX, CAC 40, AEX, SMI, IBEX 35 and Nikkei 225, 2000 to 2025" code=code_markets mcp="Using daily closing prices from Yahoo Finance from 2000 to December 2025, what was the average weekly return in the week of the third Friday of each month against all other weeks for the S&P 500 ^GSPC, S&P/TSX ^GSPTSE, FTSE 100 ^FTSE, DAX ^GDAXI, CAC 40 ^FCHI, AEX ^AEX, SMI ^SSMI and IBEX 35 ^IBEX, and in the week of the second Friday for the Nikkei 225 ^N225?" %}
 
-**Taken together, the eight markets outside the US gained 0.04% in the average expiry week and 0.10% in other weeks, a gap that could simply be chance.**
+**Taken together, the eight markets outside the US did a little worse in their expiry weeks than in other weeks, by a gap that could simply be chance.**
 
-Of the nine markets, three did a little better in expiry weeks and six a little worse, and no single lead or shortfall stands out from chance. These years fall mostly after 2008, so they can't show whether Europe had the pattern when the US did. What they do show is that from 2000 to 2025 owning shares in expiry weeks didn't pay off in these markets as a group.
+No single market stands out from chance either. These years fall mostly after 2008, so they can't show whether Europe had the pattern when the US did, only that owning shares in expiry weeks didn't pay off in these markets as a group from 2000 to 2025.
 
 ## Three Crash Weeks Move the Averages
 
-Weekly averages over 36 years rest more on a few extreme weeks than they seem to. Two of the three worst weeks for the S&P 500 from 1990 to 2025 were expiry weeks: the week the New York Stock Exchange reopened after the attacks of 11 September 2001, and the week of the third Friday of March 2020, when the pandemic shut down economies. The other, in October 2008 after the collapse of Lehman Brothers, was an ordinary week. Without those three weeks, or with the middle week of each group, expiry weeks look a little better:
+An average of weekly returns leans on a few extreme weeks more than it seems to. Two of the three worst weeks for the S&P 500 from 1990 to 2025 were expiry weeks: the week the New York Stock Exchange reopened after the attacks of 11 September 2001, and a week in March 2020, when the pandemic shut down economies. The third, in October 2008 after the collapse of Lehman Brothers, was an ordinary week. Without them, expiry weeks look a little better:
 
 {% capture code_crash %}
 ```python
@@ -209,15 +209,15 @@ print(smb[smb_expiry].mean(), smb[~smb_expiry].mean())
 {% endcapture %}
 {% include ft-chart.html id="oxw-crash" src="/assets/data/article-charts.json" label="S&P 500 average and median weekly return in expiry weeks and other weeks, with and without three crash weeks, 1990 to 2025" code=code_crash mcp="Using the weekly returns of the S&P 500 index ^GSPC from Yahoo Finance from 1990 to December 2025, what were the average and the median weekly return in the week of the third Friday of each month and in all other weeks, and what were the averages without the weeks ending 21 September 2001, 10 October 2008 and 20 March 2020?" %}
 
-**Without the three crash weeks the S&P 500 gained 0.30% in the average expiry week against 0.18% in other weeks, still a gap that could simply be chance.**
+**Without the three crash weeks the S&P 500 gained about 0.3% in the average expiry week against about 0.2% in other weeks, still a gap that could simply be chance.**
 
-So the crash weeks don't decide the verdict over 1990 to 2025, but they do decide how large the gap looks, and a different set of dates could tilt it either way. The median week, which no single crash can move, also favours expiry weeks, by 0.45% against 0.25%.
+So the crash weeks change how large the gap looks, but the verdict stays the same. The median week, the one in the middle when all weeks are ranked from worst to best, can't be moved by a single crash, and it also favours expiry weeks.
 
-The second trap is the index itself. Stivers and Sun compared stocks with a lot of option trading with stocks with little, and an index of 500 companies blends both. Large stocks did a little better than small ones in expiry weeks from 1990 to 2025, as the study would expect, but by a margin that could be chance as well.
+The second trap is the index itself. Stivers and Sun compared stocks with a lot of option trading with stocks with little, and an index of 500 companies blends both. Large stocks did a little better than small ones in expiry weeks, as the study would expect, but by a margin that could be chance as well.
 
 ## A Rule Built on It Earned Less Than the Market
 
-The simplest way to use the pattern is to own shares from the Friday before each expiry week to the expiry Friday, and to hold Treasury bills, short-term loans to the US government, the rest of the time. Over 1990 to 2025 that left the money in cash most of the time:
+The simplest way to use the pattern is to own shares from the Friday before each expiry week to the expiry Friday, and to hold Treasury bills, short-term loans to the US government, the rest of the time. That leaves the money in cash about three quarters of the time:
 
 {% capture code_rule %}
 ```python
@@ -250,13 +250,13 @@ growth = (1 + strategies).groupby(strategies.index.year).prod().cumprod()
 {% endcapture %}
 {% include ft-chart.html id="oxw-rule" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the US stock market all the time, in expiry weeks only with Treasury bills otherwise, before and after costs, and in Treasury bills, 1990 to 2025" code=code_rule mcp="Using Kenneth French's daily US market return and Treasury bill rate from 1990 to December 2025, what was the yearly return of holding the market only from Monday to Friday of the week of the third Friday of each month and Treasury bills on all other days, against holding the market all the time and holding bills?" %}
 
-**Owning shares only in expiry weeks earned 4.8% a year, against 10.9% for holding the market and 2.7% for bills.**
+**From 1990 to 2025, owning shares only in expiry weeks earned about 5% a year, less than half the 11% of simply holding the market.**
 
-The rule beat cash, because it was in shares for about a quarter of the trading days and shares rose over these years. After an assumed cost of 0.1% for each trade in and out, it earned 3.5% a year. And for each unit of risk it took, it earned about half as much as the market did, so the result doesn't rest only on time spent in cash. Most of the market's gains came in the other three quarters of the trading days, which the rule spent in bills.
+The rule did beat Treasury bills, because shares rose over these years, but trading costs would take a further slice off that. Measured as the return above bills for each unit of ups and downs, it also earned only about half what the market did, so the shortfall comes from more than the time spent in cash.
 
 ## What This Means for Trade Timing
 
-In the largest US stocks the options expiration week did clearly better than other weeks from 1983 to 2008. From 2009 the lead was gone, and over 1990 to 2025 as a whole the S&P 500's expiry weeks did about as well as other weeks. The same week was ordinary before listed options, and the other markets did no better in their expiry weeks after 2000. For a professional, the data from 2009 to 2025 gives no reason to time purchases or rebalancing around the expiry week, and a lead that lasted about 25 years and then went away is a good reason to distrust calendar patterns found in older data. What would change that reading is a lead in expiry weeks that returns for several years in a row, across the large stocks with the most option trading.
+In the largest US stocks the options expiration week did clearly better than other weeks up to 2008, and since then it hasn't. The same week was ordinary before listed options, and other markets as a group showed no lead after 2000. For a professional, the years since 2009 give no reason to time purchases or rebalancing around the expiry week. A lead that lasted about 25 years and then went away is also a good reason to distrust calendar patterns found in older data. What would change that reading is a lead that returns for several years in a row in the large stocks with the most option trading.
 
 [^ss13]: [Chris Stivers and Licheng Sun, Returns and Option Activity over the Option-Expiration Week for S&P 100 Stocks, Journal of Banking & Finance, 2013](https://doi.org/10.1016/j.jbankfin.2013.07.030){:target="_blank"}
 [^mp16]: [R. David McLean and Jeffrey Pontiff, Does Academic Research Destroy Stock Return Predictability?, Journal of Finance, 2016](https://doi.org/10.1111/jofi.12365){:target="_blank"}
