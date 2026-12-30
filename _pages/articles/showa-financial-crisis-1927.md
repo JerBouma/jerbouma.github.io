@@ -52,11 +52,11 @@ prices = prices / prices.loc["1920"] * 100
 
 When prices fall, every debt weighs more on the borrower. The firms that had grown fastest in the war, such as the trading house Suzuki Shoten in Kobe, could not pay back what they owed, and their banks kept them going with new loans rather than admit the losses.
 
-On 1 September 1923 the Great Kanto earthquake destroyed much of Tokyo and Yokohama. To keep firms in the ruined region alive, the Bank of Japan took their unpaid bills, the "earthquake bills", off the banks, with the government promising to cover its losses. Many of the bills came from a few firms that had grown fast in the war and were in trouble anyway. By the end of 1926 more than half had been settled, but the Bank of Taiwan, which lent Suzuki Shoten most of its money, still held by far the largest pile, nearly all of it Suzuki's.[^takeda]
+On 1 September 1923 the Great Kanto earthquake destroyed much of Tokyo and Yokohama. To keep firms in the ruined region alive, the Bank of Japan took their unpaid bills, the "earthquake bills", off the banks, with the government promising to cover its losses. Many of the bills came from a few firms that had grown fast in the war and were in trouble anyway. By the end of 1926 more than half had been settled, but the Bank of Taiwan, which lent Suzuki Shoten most of its money, still held by far the largest pile, most of it tied to Suzuki.[^takeda]
 
 ## A Slip in Parliament, Then a Nationwide Run
 
-In early 1927 the government asked parliament for two laws to settle the earthquake bills at last. The opposition attacked them as a rescue paid for by taxpayers for a few merchants with friends in the government, and it was in answering those questions that Kataoka made his slip. Runs followed at small banks, most of them in and around Tokyo, and about a dozen closed in the next two weeks. The first wave calmed once the upper house passed the laws.
+In early 1927 the government asked parliament for two laws to settle the earthquake bills at last. The opposition attacked them as a rescue paid for by taxpayers for a few merchants with friends in the government. The lower house passed them in early March, and Kataoka made his slip a few days later, while the budget committee questioned him about rescuing banks in general. Runs followed at small banks, most of them in and around Tokyo, and about a dozen closed in the next two weeks. The first wave calmed once the upper house passed the laws.
 
 The second wave was far worse. At the end of March the Bank of Taiwan stopped lending to Suzuki Shoten, which failed within days. Banks pulled their short-term loans to the Bank of Taiwan, and the government drew up an emergency decree to let the Bank of Japan lend it up to 200 million yen. On 17 April the Privy Council, the emperor's advisers, turned the decree down, and the cabinet of Wakatsuki Reijiro resigned. The next day the Bank of Taiwan suspended business, and three days later so did the Fifteenth Bank, one of the ten largest in the country and the bank of the imperial household.[^okazaki] By then every bank in Japan faced a queue. For a crisis of that size, Japan was on its own:
 
@@ -65,7 +65,7 @@ The second wave was far worse. At the end of March the Bank of Taiwan stopped le
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+economics = Economics(start_date="1918-01-01", end_date="1935-12-31")
 
 crises = economics.get_banking_crisis()
 
@@ -75,7 +75,7 @@ home = window[["Japan", "Taiwan"]].sum(axis=1)
 others = window.drop(columns=["Japan", "Taiwan"]).sum(axis=1)
 ```
 {% endcapture %}
-{% include ft-chart.html id="sho-crises" src="/assets/data/article-charts.json" label="Countries in a banking crisis, yearly from 1918 to 1935, and Japan's banking crisis years from 1870 to 2025" code=code_crises mcp="In which years between 1918 and 1935 was each country in a banking crisis according to the Global Macro Database, and which countries were in one in 1927?" %}
+{% include ft-chart.html id="sho-crises" src="/assets/data/article-charts.json" label="Countries in a banking crisis, yearly from 1918 to 1935" code=code_crises mcp="In which years between 1918 and 1935 was each country in a banking crisis according to the Global Macro Database, and which countries were in one in 1927?" %}
 
 **In 1927 the database marks only two places in a banking crisis: Japan and its colony Taiwan.**
 
@@ -130,15 +130,15 @@ gdp = gdp / gdp.loc["1926"] * 100
 
 **Output still grew a little in 1927, and by about 8% in 1928.**
 
-The money that left the small banks stayed in Japan. It went to the post office savings banks, which held almost a third more at the end of 1927, and to the five largest banks: Mitsui, Mitsubishi, Sumitomo, Yasuda and Daiichi.[^okazaki] Those banks belonged to the zaibatsu, the family groups that owned large parts of Japanese industry, and the crisis made them stronger still. Suzuki Shoten was wound up, and the firms around it, Kobe Steel among them, had to be rebuilt on their own.
+The money that left the small banks stayed in Japan. It went to the post office savings banks, which held almost a third more at the end of 1927, and to the large banks of the zaibatsu, the family groups that owned large parts of Japanese industry.[^takeda] The crisis left Mitsui, Mitsubishi and Sumitomo stronger than ever. Suzuki Shoten was wound up, and the firms around it, Kobe Steel among them, had to be rebuilt on their own.
 
-The government also changed the rules. A new Bank Law, in force from the start of 1928, made every ordinary bank a joint-stock company with at least one million yen in capital, and gave the small ones seven years to get there.[^okazaki] They merged or closed. Japan had about 1,400 ordinary banks at the end of 1926 and fewer than 800 four years later.[^takeda] The slump that did come, in 1930, had another cause: the return to the gold standard that January, which I wrote about in [the story of Takahashi's reflation](/articles/takahashi-korekiyo-reflation).
+The government also changed the rules. A new Bank Law, in force from 1928, made every ordinary bank a joint-stock company with at least one million yen in capital, and gave the small ones seven years to get there.[^okazaki] They merged or closed. Japan had about 1,400 ordinary banks at the end of 1926 and fewer than 800 four years later.[^takeda] The slump that did come, in 1930, had another cause: the return to the gold standard that January, which I wrote about in [the story of Takahashi's reflation](/articles/takahashi-korekiyo-reflation).
 
 Measured from the year of the panic, the economy grew a long way. In 2025 Japan's real output was about 28 times its level of 1927.
 
 ## Then and Now: The Bank Failures of 1997 Were Followed by Years of Stagnation
 
-Seventy years later Japan went through a second bank panic, with a very different outcome. The bubble of the late 1980s had left the banks with bad loans to property developers, and for years they kept those loans on their books. In November 1997 it caught up with them. A mid-sized broker, Sanyo Securities, failed at the start of the month, the Hokkaido Takushoku Bank two weeks later, and then Yamaichi Securities, one of the four largest brokers, which had hidden losses off its books. Depositors queued at regional banks, and the finance minister and the governor of the Bank of Japan put out a joint statement that every deposit was safe.[^nakaso] Lined up from each crisis year:
+Seventy years later Japan went through another bank panic, with a very different outcome. The bubble of the late 1980s had left the banks with bad loans to property developers, and for years they kept those loans on their books. In November 1997 it caught up with them. A mid-sized broker, Sanyo Securities, failed at the start of the month, the Hokkaido Takushoku Bank two weeks later, and then Yamaichi Securities, one of the four largest brokers, which had hidden losses off its books. Depositors queued at regional banks, and the finance minister and the governor of the Bank of Japan put out a joint statement that every deposit was safe.[^nakaso] Lined up from each crisis year:
 
 {% capture code_then %}
 ```python
@@ -165,7 +165,7 @@ side_gdp = pd.DataFrame(
 
 **A year after the panic of 1927 output was about 8% higher. A year after the failures of 1997 it was about 2% lower.**
 
-Both times the Bank of Japan lent on a large scale, and both times the panic itself passed. The difference is in what happened to the bad loans. In 1927 the weak banks were shut or merged within a few years and their losses taken, if harshly, by depositors and owners. After 1997 many of the bad loans stayed on the books for years more, and prices drifted down for most of the next decade. That is my reading: both paths also run into other events, the return to gold after 1927 and the Asian financial crisis after 1997, so the data shows what came after each crisis, not what caused it.
+Both times the Bank of Japan lent on a large scale, and both times the panic itself passed. The difference is in what happened to the bad loans. In 1927 the weak banks were shut or merged within a few years and their losses taken, if harshly, by depositors and owners. After 1997 many of the bad loans stayed on the books for years more, and prices drifted down for most of the next decade. Prices fell much further after 1927, but most of that came in 1930, after the return to gold. That is my reading: both paths also run into other events, the return to gold after 1927 and the Asian financial crisis after 1997, so the data shows what came after each crisis, not what caused it.
 
 For a professional, the panic of 1927 shows how long the strain can build before anyone runs to a bank: in Japan it took most of a decade. The series I would watch are the ones that show it building: falling prices that make old debts heavier, loans that a bank keeps rolling over to a single borrower, and deposits moving from small banks to large ones.
 

@@ -102,35 +102,23 @@ def charts() -> dict:
             "others": window.drop(columns=home).sum(axis=1),
         }
     )
-    japan = crises.loc["1870":"2025", ["Japan"]]
     out["sho-crises"] = {
-        "type": "tabs",
-        "title": "Banking crises",
-        "subtitle": "Countries with a banking crisis year, 1918 to 1935, and Japan's crisis years, 1870 to 2025",
+        **line(
+            "Countries in a banking crisis",
+            counts,
+            {"home": "Japan and Taiwan", "others": "Other countries"},
+            "plain",
+            0,
+            kind="bar",
+            stack=True,
+            markers=markers(("1927", "Japan's panic")),
+        ),
+        "subtitle": "Number of countries with a banking crisis year, 1918 to 1935",
         "note": [
             "The database marks each year of each country as a banking crisis year or not. Taiwan was a Japanese colony in these years, and its crisis of 1927 is the run on the Bank of Taiwan and the banks around it.",
-            "A yearly marker says nothing about how deep a crisis was or the month it began. After 2001 the database marks no banking crisis in Japan up to 2025.",
+            "A yearly marker says nothing about how deep a crisis was or the month it began. For Japan the database marks six crises between 1871 and 1920, then 1927, then 1990, 1997 and 2001, and none after that up to 2025.",
         ],
         "source": GMD,
-        "tabs": [
-            tab(
-                "All countries, 1918 to 1935",
-                line(
-                    "Countries in a banking crisis",
-                    counts,
-                    {"home": "Japan and Taiwan", "others": "Other countries"},
-                    "plain",
-                    0,
-                    kind="bar",
-                    stack=True,
-                    markers=markers(("1927", "Japan's panic"), ("1931", "Creditanstalt fails")),
-                ),
-            ),
-            tab(
-                "Japan, 1870 to 2025",
-                line("Banking crisis years in Japan", japan, {"Japan": "Banking crisis year"}, "plain", 0, kind="bar"),
-            ),
-        ],
     }
 
     # 3. Cash and money, 1920 to 1932, 1926 = 100, and the short-term interest rate
@@ -144,7 +132,7 @@ def charts() -> dict:
         "subtitle": "Yearly, 1920 to 1932; money 1926 = 100, interest rate in % a year",
         "note": [
             "Base money (M0) is the notes and coins in circulation plus what the banks hold at the Bank of Japan. Broad money (M2) adds the deposits that people and firms hold at the banks.",
-            "The interest rate is the source's yearly short-term rate for Japan, a market rate for loans of a few months.",
+            "The interest rate is the source's yearly short-term interest rate for Japan.",
         ],
         "source": GMD,
         "tabs": [
