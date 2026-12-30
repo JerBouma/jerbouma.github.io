@@ -94,6 +94,16 @@ def releases(members: dict) -> pd.DataFrame:
     return e[(e["Date"] >= "2000-01-01") & (e["Date"] <= "2025-12-31")].reset_index(drop=True)
 
 
+def coverage(e: pd.DataFrame, members: dict, year: int) -> float:
+    """Share of the members (at the month-end before each quarter) with a release in the calendar that quarter, averaged over the year."""
+    shares = []
+    for quarter in pd.period_range(f"{year}Q1", f"{year}Q4", freq="Q"):
+        names = set(members.get(str(quarter.start_time.to_period("M") - 1), []))
+        released = set(e.loc[e["Date"].dt.to_period("Q") == quarter, "Ticker"])
+        shares.append(len(released & names) / len(names))
+    return float(np.mean(shares))
+
+
 def member_returns(members: dict) -> pd.DataFrame:
     path = CACHE / "prices.pkl"
     if not path.exists():
@@ -281,6 +291,24 @@ def charts() -> tuple[dict, dict]:
         q = by_quarter[(by_quarter.index.year >= int(a)) & (by_quarter.index.year <= int(b))]
         check[f"premium {label}"] = {"per_release": q.mean(), "t": q.mean() / q.std() * np.sqrt(len(q)), "quarters": len(q), "positive": (q > 0).mean()}
     by_year = by_quarter.groupby(by_quarter.index.year).mean()
+
+    # checks on the companies the calendar holds: the same companies in both periods, and a survivor placebo
+    tickers_pr = pd.Series([t for t, d in zip(ev["Ticker"], ev["d0"]) if not np.isnan(gap[d - 1 : d + 2, cols[t]]).any()])
+    per_release["Ticker"] = tickers_pr.to_numpy()
+    year = per_release["Date"].dt.year
+
+    def quarter_mean(frame):
+        q = frame.groupby(frame["Date"].dt.to_period("Q"))["gap"].mean()
+        return {"per_release": q.mean(), "t": q.mean() / q.std() * np.sqrt(len(q))}
+
+    both = set(per_release.loc[year <= 2007, "Ticker"]) & set(per_release.loc[year >= 2008, "Ticker"])
+    survivors = set(per_release.loc[year >= 2024, "Ticker"])
+    middle = per_release[(year >= 2008) & (year <= 2015)]
+    check["constant sample"] = {"companies": len(both), "2000 to 2007": quarter_mean(per_release[(year <= 2007) & per_release["Ticker"].isin(both)]), "2008 to 2025": quarter_mean(per_release[(year >= 2008) & per_release["Ticker"].isin(both)])}
+    check["survivor placebo 2008 to 2015"] = {"all": quarter_mean(middle), "reporting in 2024 or 2025": quarter_mean(middle[middle["Ticker"].isin(survivors)])}
+    check["coverage_2000"] = coverage(e, members, 2000)
+    check["coverage_2007"] = coverage(e, members, 2007)
+    check["coverage_2019"] = coverage(e, members, 2019)
     check["premium_by_year"] = by_year.round(4).to_dict()
     check["premium_releases"] = len(per_release)
     pre, post = check["premium 2000 to 2007"], check["premium 2008 to 2025"]
@@ -295,7 +323,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             f"For each of {check['premium_releases']:,} releases, the member's return over the three trading days around it minus the equally weighted return of the members without a release on those days, averaged per quarter and then over the quarters of each year.",
             f"From 2000 to 2007 the gap averaged {pre['per_release']:.2%} per release (t-value {pre['t']:.1f}, positive in {pre['positive']:.0%} of quarters); from 2008 to 2025 {post['per_release']:.2%} (t-value {post['t']:.1f}), which could simply be chance. Frazzini and Lamont's paper on the premium came out in 2007.",
-            "The calendar misses many companies that later left the index in the early years. With only the 351 companies that have releases both before and after 2008, the gap was 0.44% per release from 2000 to 2007 and -0.02% from 2008 to 2025, about the same as with all companies.",
+            f"The calendar holds release dates for about {check['coverage_2000']:.0%} of the members in 2000 and {check['coverage_2007']:.0%} in 2007, and misses mostly companies that later left the index, so the early years lean towards survivors. With only the {check['constant sample']['companies']} companies that have releases both before and after 2008, the gap was {check['constant sample']['2000 to 2007']['per_release']:.2%} per release from 2000 to 2007 and {check['constant sample']['2008 to 2025']['per_release']:.2%} from 2008 to 2025. As a placebo, from 2008 to 2015 the companies that still reported in 2024 or 2025 had a gap of {check['survivor placebo 2008 to 2015']['reporting in 2024 or 2025']['per_release']:.2%} (t-value {check['survivor placebo 2008 to 2015']['reporting in 2024 or 2025']['t']:.1f}), against {check['survivor placebo 2008 to 2015']['all']['per_release']:.2%} for all companies: a survivor lean adds about a tenth of a percentage point, a part of the early lead and not all of it.",
         ],
         "source": SOURCE_MEMBERS,
     }
@@ -309,7 +337,7 @@ def charts() -> tuple[dict, dict]:
         "1950 to 1974": compare(early.loc["1950":"1974"], calendar_busy.loc["1950":"1974"]),
         "1975 to 1999": compare(early.loc["1975":"1999"], calendar_busy.loc["1975":"1999"]),
         "2000 to 2025": compare(weeks, late_calendar),
-        "Without crisis years": compare(weeks[~crisis], busy[~crisis]),
+        "Without crisis years": compare(weeks[~crisis], late_calendar[~crisis]),
     }
     check["checks"] = checks
     check["1950 to 1999"] = compare(early, calendar_busy)
@@ -323,10 +351,10 @@ def charts() -> tuple[dict, dict]:
         ],
         "format": "percent",
         "cards": False,
-        "subtitle": "Average weekly price change of the S&P 500 in earnings season (the third to seventh week after each quarter end, or the five busiest weeks) and in the other weeks, 1950 to 2025; the last pair leaves out 2008, 2009 and 2020",
+        "subtitle": "Average weekly price change of the S&P 500 in earnings season (the third to seventh week after each quarter end) and in the other weeks, 1950 to 2025; the last pair is 2000 to 2025 without 2008, 2009 and 2020",
         "note": [
             "Before 2000 there are no release dates, so earnings season is the third to the seventh week after each quarter end: the five weeks that held 82% of the releases from 2000 to 2025. Companies may have reported later in the 1950s and 1960s, so this is an approximation.",
-            "; ".join(f"{k}: {v['busy']:.2%} against {v['other']:.2%} (t-value {v['t']:.2f})" for k, v in checks.items()) + ". None of the gaps is large enough to rule out chance. The last pair uses the five busiest weeks of each quarter, as in the main test.",
+            "; ".join(f"{k}: {v['busy']:.2%} against {v['other']:.2%} (t-value {v['t']:.2f})" for k, v in checks.items()) + ". None of the gaps is large enough to rule out chance.",
         ],
         "source": SOURCE_SP,
     }

@@ -251,7 +251,7 @@
    "note": [
     "For each of 41,095 releases, the member's return over the three trading days around it minus the equally weighted return of the members without a release on those days, averaged per quarter and then over the quarters of each year.",
     "From 2000 to 2007 the gap averaged 0.43% per release (t-value 5.4, positive in 91% of quarters); from 2008 to 2025 0.00% (t-value 0.0), which could simply be chance. Frazzini and Lamont's paper on the premium came out in 2007.",
-    "The calendar misses many companies that later left the index in the early years. With only the 351 companies that have releases both before and after 2008, the gap was 0.44% per release from 2000 to 2007 and -0.02% from 2008 to 2025, about the same as with all companies."
+    "The calendar holds release dates for about 55% of the members in 2000 and 70% in 2007, and misses mostly companies that later left the index, so the early years lean towards survivors. With only the 351 companies that have releases both before and after 2008, the gap was 0.44% per release from 2000 to 2007 and -0.01% from 2008 to 2025. As a placebo, from 2008 to 2015 the companies that still reported in 2024 or 2025 had a gap of 0.17% (t-value 2.8), against 0.07% for all companies: a survivor lean adds about a tenth of a percentage point, a part of the early lead and not all of it."
    ],
    "source": "S&P 500 members, earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025"
   },
@@ -271,7 +271,7 @@
       0.000545,
       0.002803,
       0.002307,
-      0.000819
+      0.001864
      ]
     },
     {
@@ -280,16 +280,16 @@
       0.001631,
       0.002425,
       0.000918,
-      0.002143
+      0.001493
      ]
     }
    ],
    "format": "percent",
    "cards": false,
-   "subtitle": "Average weekly price change of the S&P 500 in earnings season (the third to seventh week after each quarter end, or the five busiest weeks) and in the other weeks, 1950 to 2025; the last pair leaves out 2008, 2009 and 2020",
+   "subtitle": "Average weekly price change of the S&P 500 in earnings season (the third to seventh week after each quarter end) and in the other weeks, 1950 to 2025; the last pair is 2000 to 2025 without 2008, 2009 and 2020",
    "note": [
     "Before 2000 there are no release dates, so earnings season is the third to the seventh week after each quarter end: the five weeks that held 82% of the releases from 2000 to 2025. Companies may have reported later in the 1950s and 1960s, so this is an approximation.",
-    "1950 to 1974: 0.05% against 0.16% (t-value -1.10); 1975 to 1999: 0.28% against 0.24% (t-value 0.32); 2000 to 2025: 0.23% against 0.09% (t-value 1.04); Without crisis years: 0.08% against 0.21% (t-value -1.04). None of the gaps is large enough to rule out chance. The last pair uses the five busiest weeks of each quarter, as in the main test."
+    "1950 to 1974: 0.05% against 0.16% (t-value -1.10); 1975 to 1999: 0.28% against 0.24% (t-value 0.32); 2000 to 2025: 0.23% against 0.09% (t-value 1.04); Without crisis years: 0.19% against 0.15% (t-value 0.30). None of the gaps is large enough to rule out chance."
    ],
    "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance; S&P 500 earnings release dates via FinancialModelingPrep; data to 31 December 2025"
   }
