@@ -1,0 +1,469 @@
+{
+ "charts": {
+  "qed-index": {
+   "type": "bar",
+   "title": "S&P 500 return on the last trading day of the quarter and of other months",
+   "subtitle": "Average daily price return on the last trading day of March, June, September and December and on the last trading day of the other eight months, in %, by period, 1953 to 2025",
+   "x": [
+    "1953 to 1990",
+    "1991 to 2002",
+    "2003 to 2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Last day of a quarter",
+     "data": [
+      0.000947,
+      -0.001761,
+      0.000504
+     ]
+    },
+    {
+     "name": "Last day of other months",
+     "data": [
+      0.002142,
+      0.000529,
+      -0.000989
+     ]
+    }
+   ],
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025",
+   "note": [
+    "Over 1953 to 2025 as a whole the S&P 500 rose 0.04% on the average last day of a quarter and 0.09% on the last day of other months (t-value -0.8). In none of the three periods is the gap larger than chance would give (t-values -1.7, -1.3, 1.2).",
+    "The test starts in 1953 because the New York Stock Exchange traded on Saturdays until 1952 and Yahoo Finance's history has no Saturdays, so the last trading day of some months would be wrong. Kenneth French's US market return, with dividends and Saturdays, gives the same picture from 1926 to 2025: 0.10% against 0.14%."
+   ]
+  },
+  "qed-days": {
+   "type": "tabs",
+   "title": "Small against large US companies around the end of the month",
+   "tabs": [
+    {
+     "label": "1988 to 2002",
+     "type": "bar",
+     "title": "Russell 2000 minus S&P 500 around the end of the month",
+     "subtitle": "Average daily price return of the Russell 2000 minus that of the S&P 500, on the five days up to and the five days after the last trading day of the month, in percentage points, 1988 to 2002",
+     "x": [
+      "4 days before",
+      "3 days before",
+      "2 days before",
+      "Day before",
+      "Last day",
+      "Next day",
+      "2nd day after",
+      "3rd day after",
+      "4th day after",
+      "5th day after"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "End of a quarter",
+       "data": [
+        0.000627,
+        -0.000284,
+        -0.000552,
+        0.001385,
+        0.007307,
+        -0.006812,
+        -0.001973,
+        -0.000524,
+        -0.000185,
+        -0.001003
+       ]
+      },
+      {
+       "name": "End of other months",
+       "data": [
+        -0.000771,
+        0.000356,
+        5.1e-05,
+        0.000245,
+        0.001049,
+        0.000514,
+        0.00166,
+        0.000986,
+        0.001435,
+        0.000113
+       ]
+      }
+     ]
+    },
+    {
+     "label": "2003 to 2025",
+     "type": "bar",
+     "title": "Russell 2000 minus S&P 500 around the end of the month",
+     "subtitle": "Average daily price return of the Russell 2000 minus that of the S&P 500, on the five days up to and the five days after the last trading day of the month, in percentage points, 2003 to 2025",
+     "x": [
+      "4 days before",
+      "3 days before",
+      "2 days before",
+      "Day before",
+      "Last day",
+      "Next day",
+      "2nd day after",
+      "3rd day after",
+      "4th day after",
+      "5th day after"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "End of a quarter",
+       "data": [
+        8.2e-05,
+        0.000367,
+        -0.000522,
+        0.001648,
+        -2.4e-05,
+        -0.001092,
+        -6.7e-05,
+        -0.001927,
+        -0.000311,
+        -9.8e-05
+       ]
+      },
+      {
+       "name": "End of other months",
+       "data": [
+        0.00064,
+        0.000451,
+        0.000887,
+        5e-06,
+        -0.000239,
+        -0.000115,
+        0.000368,
+        -0.000228,
+        -0.000118,
+        -0.00019
+       ]
+      }
+     ]
+    }
+   ],
+   "source": "FTSE Russell, Russell 2000, and S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025",
+   "note": [
+    "The Russell 2000 holds the 2,000 companies below the largest 1,000 in the US market; the S&P 500 holds 500 of the largest. Both are price indices without dividends, so the gap is the daily return of small companies over large ones. The days after a quarter-end are the first days of January, April, July and October.",
+    "From 1988 to 2002 the gap on the last day of a quarter was 0.73 points against 0.10 at other month-ends (t-value 4.9), and on the next day -0.68 against 0.05 (t-value -5.5). From 2003 to 2025 the last day gave -0.00 against -0.02 (t-value 0.3) and the next day -0.11 against -0.01 (t-value -1.0)."
+   ]
+  },
+  "qed-trend": {
+   "type": "line",
+   "title": "Small minus large US companies on the last trading day of the month",
+   "subtitle": "Average daily return of Fama and French's small-minus-big factor on the last trading day of quarter months and of other months, over the five years to each year, in %, 1967 to 2025",
+   "x": [
+    "1967",
+    "1968",
+    "1969",
+    "1970",
+    "1971",
+    "1972",
+    "1973",
+    "1974",
+    "1975",
+    "1976",
+    "1977",
+    "1978",
+    "1979",
+    "1980",
+    "1981",
+    "1982",
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Last day of a quarter",
+     "data": [
+      0.001617,
+      0.001705,
+      0.00216,
+      0.00128,
+      0.00234,
+      0.001795,
+      0.002285,
+      0.00238,
+      0.003535,
+      0.00323,
+      0.0033,
+      0.00283,
+      0.00288,
+      0.00241,
+      0.002415,
+      0.003055,
+      0.003095,
+      0.002955,
+      0.002295,
+      0.002675,
+      0.00314,
+      0.00397,
+      0.00366,
+      0.00387,
+      0.004305,
+      0.004495,
+      0.00465,
+      0.0056,
+      0.006745,
+      0.007885,
+      0.00837,
+      0.009335,
+      0.009535,
+      0.00944,
+      0.00982,
+      0.008835,
+      0.00598,
+      0.00487,
+      0.003855,
+      0.00173,
+      0.000355,
+      -0.000405,
+      -0.001,
+      -0.001655,
+      -0.001915,
+      -0.001765,
+      -0.000555,
+      0.00012,
+      0.000615,
+      0.000985,
+      0.00113,
+      0.000795,
+      0.00054,
+      0.00059,
+      0.0005,
+      0.001415,
+      0.000905,
+      0.00165,
+      0.00081
+     ]
+    },
+    {
+     "name": "Last day of other months",
+     "data": [
+      0.000961,
+      0.000595,
+      0.00079,
+      0.00095,
+      0.000638,
+      0.000595,
+      0.000568,
+      0.000365,
+      -0.000195,
+      -0.000548,
+      -0.00077,
+      -0.00053,
+      -0.000215,
+      -0.000177,
+      -5.2e-05,
+      8.5e-05,
+      0.00016,
+      -0.00023,
+      -4.5e-05,
+      0.00045,
+      0.00167,
+      0.000685,
+      0.000265,
+      -0.000613,
+      -0.000383,
+      -0.000588,
+      0.00098,
+      0.00196,
+      0.002907,
+      0.002812,
+      0.001897,
+      0.001615,
+      0.001515,
+      0.00165,
+      0.001478,
+      0.000702,
+      0.000215,
+      -0.000247,
+      0.000505,
+      0.000398,
+      0.00084,
+      0.001962,
+      0.002097,
+      0.00069,
+      0.000595,
+      0.00067,
+      -0.000205,
+      -0.00071,
+      -0.000313,
+      -0.000245,
+      -0.000178,
+      -0.000648,
+      -0.000568,
+      -0.002555,
+      -0.002693,
+      -0.002172,
+      -0.001465,
+      -0.00182,
+      -0.000592
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "x": "2002",
+     "label": "Study published"
+    }
+   ],
+   "source": "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025",
+   "note": [
+    "Small minus big (SMB) is the daily return of a portfolio of small US companies minus one of large companies, built by Fama and French from all shares on the NYSE, AMEX and NASDAQ. It starts in July 1963. Each point averages the last trading days of the five years up to that year, so 2002 covers 1998 to 2002.",
+    "The drop after 2002 is too large to be chance: the quarter-end gap shrank by 0.33 percentage points (t-value -3.5, a regression on the last days of all months from 1963 with robust standard errors), and by 0.22 and 0.31 points with the split put in 2000 or 2004.",
+    "In the 2020s the line for quarter-ends sits above the other one mostly because small companies did badly on the last day of other months; on the last day of a quarter they gained 0.08% on average from 2013 to 2025."
+   ]
+  },
+  "qed-regions": {
+   "type": "bar",
+   "title": "Small minus large companies on the last trading day of the month, by region",
+   "subtitle": "Average daily return of the small-minus-big factor on the last trading day of quarter months and of other months, in US dollars, in %, July 1990 to 2025",
+   "x": [
+    "United States",
+    "Europe",
+    "Japan",
+    "Asia Pacific ex Japan"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Last day of a quarter",
+     "data": [
+      0.002849,
+      0.001412,
+      0.001329,
+      0.002182
+     ]
+    },
+    {
+     "name": "Last day of other months",
+     "data": [
+      0.000255,
+      0.001114,
+      0.000354,
+      0.000839
+     ]
+    }
+   ],
+   "source": "Kenneth French Data Library, Fama/French research factors for the US and international regions (daily), data to 31 December 2025",
+   "note": [
+    "Fama and French build the regional factors the same way as the US one, from the shares of each region's developed markets, in US dollars; they start in July 1990. Europe covers 16 markets, Asia Pacific ex Japan Australia, Hong Kong, New Zealand and Singapore.",
+    "t-values of the gap between quarter-ends and other month-ends: United States 3.6, Europe 0.5, Japan 1.4, Asia Pacific ex Japan 2.5. On the day after a quarter-end: United States -3.4, Europe -1.6, Japan -1.5, Asia Pacific ex Japan 2.2."
+   ]
+  },
+  "qed-momentum": {
+   "type": "bar",
+   "title": "Past winners minus past losers in the last week of the month",
+   "subtitle": "Average return of Fama and French's momentum factor over the last five trading days of March, June and September and of the months that don't end a quarter, in %, by period, 1927 to 2025",
+   "x": [
+    "1927 to 1990",
+    "1991 to 2002",
+    "2003 to 2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Last week of March, June, September",
+     "data": [
+      0.003098,
+      0.002722,
+      0.005935
+     ]
+    },
+    {
+     "name": "Last week of other months",
+     "data": [
+      0.002511,
+      0.003064,
+      -0.001688
+     ]
+    }
+   ],
+   "source": "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025",
+   "note": [
+    "The momentum factor is the return of US shares that rose most over the past year (leaving out the last month) minus those that fell most. December is left out of the quarter-ends because selling losers to book a loss for tax before the year ends, and their rebound in January, drive the factor at the turn of the year whatever fund managers report.",
+    "t-values of the gap between the quarter-end weeks and other months: 1927 to 1990 0.5, 1991 to 2002 -0.1, 2003 to 2025 3.1."
+   ]
+  },
+  "qed-checks": {
+   "type": "bar",
+   "title": "Small minus large companies at quarter-ends against other month-ends, four ways",
+   "subtitle": "Average return of the small-minus-big factor at the end of a quarter minus at the end of other months, in percentage points, 1991 to 2002 and 2003 to 2025",
+   "x": [
+    "Last day",
+    "Last day, March and September only",
+    "Last two days",
+    "Last day and next day together"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "1991 to 2002",
+     "data": [
+      0.006542,
+      0.004756,
+      0.007224,
+      0.001371
+     ]
+    },
+    {
+     "name": "2003 to 2025",
+     "data": [
+      0.000523,
+      0.000485,
+      0.002549,
+      -0.00055
+     ]
+    }
+   ],
+   "source": "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025",
+   "note": [
+    "Each bar is the average at quarter-ends minus the average at the end of the other eight months. March and September only leaves out June, when FTSE Russell rebuilt its US indices, and December, the end of the tax year. The last day and the next day together show what was left after the reversal.",
+    "t-values: last day 5.6 and 0.7; March and September 3.2 and 0.4; last two days 4.4 and 2.5; last and next day 0.9 and -0.5 (1991 to 2002 and 2003 to 2025).",
+    "From 1963 to 1990 the last day gave 0.26 points and the last and next day together 0.35, as small companies kept rising on the first day of January."
+   ]
+  }
+ }
+}
