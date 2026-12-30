@@ -78,6 +78,18 @@ def years(table: pd.DataFrame) -> pd.DataFrame:
     return table.T.groupby(level=0).last().T.apply(pd.to_numeric, errors="coerce")
 
 
+def earnings_attributes(toolkit, batch: list, window: int, key: str, start_date: str, end_date: str) -> pd.DataFrame:
+    """One company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so
+    such a batch is calculated one company at a time."""
+    from financetoolkit import Toolkit
+
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=key, start_date=start_date, end_date=end_date, benchmark_ticker=None, progress_bar=False)
+                            .models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
+
 def load() -> dict:
     from financetoolkit import Discovery, Toolkit
 
@@ -94,8 +106,8 @@ def load() -> dict:
             toolkit = Toolkit(tickers[i : i + 40], api_key=key, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
             income, cash_flow, balance = toolkit.get_income_statement(), toolkit.get_cash_flow_statement(), toolkit.get_balance_sheet_statement()
             pd.to_pickle({
-                "fr5": toolkit.models.get_earnings_attributes(window=5),
-                "fr10": toolkit.models.get_earnings_attributes(window=10),
+                "fr5": earnings_attributes(toolkit, tickers[i : i + 40], 5, key, "1985-01-01", "2025-12-31"),
+                "fr10": earnings_attributes(toolkit, tickers[i : i + 40], 10, key, "1985-01-01", "2025-12-31"),
                 "pe": toolkit.ratios.get_price_to_earnings_ratio(),
                 "inc": income[income.index.get_level_values(1).isin(["Net Income", "Net Income from Continuing Operations"])],
                 "cf": cash_flow[cash_flow.index.get_level_values(1).isin(["Cash Flow from Operations", "Operating Cash Flow"])],
@@ -114,7 +126,7 @@ def load() -> dict:
             toolkit = Toolkit(late_tickers[i : i + 40], api_key=key, start_date="2014-01-01", end_date=LATE_END, benchmark_ticker=None, progress_bar=False)
             income, cash_flow, balance = toolkit.get_income_statement(), toolkit.get_cash_flow_statement(), toolkit.get_balance_sheet_statement()
             pd.to_pickle({
-                "fr5": toolkit.models.get_earnings_attributes(window=5),
+                "fr5": earnings_attributes(toolkit, late_tickers[i : i + 40], 5, key, "2014-01-01", LATE_END),
                 "pe": toolkit.ratios.get_price_to_earnings_ratio(),
                 "inc": income[income.index.get_level_values(1).isin(["Net Income", "Net Income from Continuing Operations"])],
                 "cf": cash_flow[cash_flow.index.get_level_values(1).isin(["Cash Flow from Operations", "Operating Cash Flow"])],

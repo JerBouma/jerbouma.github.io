@@ -52,6 +52,13 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# one company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so such a batch is calculated one company at a time
+def earnings_attributes(toolkit, batch, window, end_date):
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=API_KEY, start_date="1985-01-01", end_date=end_date, benchmark_ticker=None).models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
 # tickers whose data now belong to a later company with the same ticker, the second share class of companies listed twice, and two financial companies without a profile
 LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI", "MD", "MEI", "MMI", "NL",
             "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN", "ALTR", "BBBY", "BEAM", "DYN", "FRX", "MI", "POM", "S", "STI", "TE",
@@ -67,7 +74,7 @@ tickers = sorted(set().union(*members.values()))
 attributes, incomes, cash_flows, balances, profiles = [], [], [], [], []
 for i in range(0, len(tickers), 40):
     toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2026-06-30", benchmark_ticker=None)
-    attributes.append(toolkit.models.get_earnings_attributes(window=5))
+    attributes.append(earnings_attributes(toolkit, tickers[i : i + 40], 5, "2026-06-30"))
     incomes.append(toolkit.get_income_statement())
     cash_flows.append(toolkit.get_cash_flow_statement())
     balances.append(toolkit.get_balance_sheet_statement())
@@ -127,6 +134,13 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# one company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so such a batch is calculated one company at a time
+def earnings_attributes(toolkit, batch, window, end_date):
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=API_KEY, start_date="1985-01-01", end_date=end_date, benchmark_ticker=None).models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
 # tickers whose data now belong to a later company with the same ticker, the second share class of companies listed twice, and two financial companies without a profile
 LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI", "MD", "MEI", "MMI", "NL",
             "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN", "ALTR", "BBBY", "BEAM", "DYN", "FRX", "MI", "POM", "S", "STI", "TE",
@@ -141,7 +155,7 @@ tickers = sorted(set().union(*members.values()))
 attributes, profiles, prices = [], [], []
 for i in range(0, len(tickers), 40):
     toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None)
-    attributes.append(toolkit.models.get_earnings_attributes(window=5))
+    attributes.append(earnings_attributes(toolkit, tickers[i : i + 40], 5, "2025-12-31"))
     profiles.append(toolkit.get_profile())
     prices.append(toolkit.get_historical_data(period="monthly"))
 fiscal_years = lambda table: table.pipe(lambda t: t[~t.index.duplicated()]).set_axis([int(str(c)[:4]) for c in table.columns], axis=1).T.groupby(level=0).last().T.apply(pd.to_numeric, errors="coerce")
@@ -212,6 +226,13 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# one company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so such a batch is calculated one company at a time
+def earnings_attributes(toolkit, batch, window, end_date):
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=API_KEY, start_date="1985-01-01", end_date=end_date, benchmark_ticker=None).models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
 # tickers whose data now belong to a later company with the same ticker, the second share class of companies listed twice, and two financial companies without a profile
 LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI", "MD", "MEI", "MMI", "NL",
             "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN", "ALTR", "BBBY", "BEAM", "DYN", "FRX", "MI", "POM", "S", "STI", "TE",
@@ -226,7 +247,7 @@ tickers = sorted(set().union(*members.values()))
 attributes, profiles, prices = [], [], []
 for i in range(0, len(tickers), 40):
     toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None)
-    attributes.append(toolkit.models.get_earnings_attributes(window=5))
+    attributes.append(earnings_attributes(toolkit, tickers[i : i + 40], 5, "2025-12-31"))
     profiles.append(toolkit.get_profile())
     prices.append(toolkit.get_historical_data(period="monthly"))
 fiscal_years = lambda table: table.pipe(lambda t: t[~t.index.duplicated()]).set_axis([int(str(c)[:4]) for c in table.columns], axis=1).T.groupby(level=0).last().T.apply(pd.to_numeric, errors="coerce")
@@ -298,6 +319,13 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# one company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so such a batch is calculated one company at a time
+def earnings_attributes(toolkit, batch, window, end_date):
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=API_KEY, start_date="1985-01-01", end_date=end_date, benchmark_ticker=None).models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
 # tickers whose data now belong to a later company with the same ticker, the second share class of companies listed twice, and two financial companies without a profile
 LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI", "MD", "MEI", "MMI", "NL",
             "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN", "ALTR", "BBBY", "BEAM", "DYN", "FRX", "MI", "POM", "S", "STI", "TE",
@@ -313,7 +341,7 @@ tickers = sorted(set().union(*members.values()))
 attributes, ratios, profiles = [], [], []
 for i in range(0, len(tickers), 40):
     toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2026-06-30", benchmark_ticker=None)
-    attributes.append(toolkit.models.get_earnings_attributes(window=5))
+    attributes.append(earnings_attributes(toolkit, tickers[i : i + 40], 5, "2026-06-30"))
     ratios.append(toolkit.ratios.get_price_to_earnings_ratio())
     profiles.append(toolkit.get_profile())
 fiscal_years = lambda table: table.pipe(lambda t: t[~t.index.duplicated()]).set_axis([int(str(c)[:4]) for c in table.columns], axis=1).T.groupby(level=0).last().T.apply(pd.to_numeric, errors="coerce")
@@ -360,6 +388,13 @@ API_KEY = "FINANCIAL_MODELING_PREP_KEY"
 
 discovery = Discovery(api_key=API_KEY)
 
+# one company without the lines it needs (Charles Schwab) empties the earnings attributes of its whole batch, so such a batch is calculated one company at a time
+def earnings_attributes(toolkit, batch, window, end_date):
+    result = toolkit.models.get_earnings_attributes(window=window)
+    if result.empty:
+        result = pd.concat([Toolkit([t], api_key=API_KEY, start_date="1985-01-01", end_date=end_date, benchmark_ticker=None).models.get_earnings_attributes(window=window) for t in batch])
+    return result
+
 # tickers whose data now belong to a later company with the same ticker, the second share class of companies listed twice, and two financial companies without a profile
 LEFT_OUT = ["AIT", "AN", "ANSS", "AT", "BBI", "BUD", "CBB", "CPN", "CPWR", "CRK", "EP", "FCN", "FNB", "G", "GAP", "HI", "KMG", "LSI", "MD", "MEI", "MMI", "NL",
             "PCLB", "PLL", "REX", "SE", "SII", "SKY", "SNT", "SPLS", "STR", "UN", "ALTR", "BBBY", "BEAM", "DYN", "FRX", "MI", "POM", "S", "STI", "TE",
@@ -374,8 +409,8 @@ tickers = sorted(set().union(*members.values()))
 attributes, attributes_ten, incomes, balances, profiles, prices = [], [], [], [], [], []
 for i in range(0, len(tickers), 40):
     toolkit = Toolkit(tickers[i : i + 40], api_key=API_KEY, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None)
-    attributes.append(toolkit.models.get_earnings_attributes(window=5))
-    attributes_ten.append(toolkit.models.get_earnings_attributes(window=10))
+    attributes.append(earnings_attributes(toolkit, tickers[i : i + 40], 5, "2025-12-31"))
+    attributes_ten.append(earnings_attributes(toolkit, tickers[i : i + 40], 10, "2025-12-31"))
     incomes.append(toolkit.get_income_statement())
     balances.append(toolkit.get_balance_sheet_statement())
     profiles.append(toolkit.get_profile())
