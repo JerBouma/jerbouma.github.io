@@ -31,6 +31,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 
 SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (year-end prices) via Yahoo Finance; Super Bowl results; data to 31 December 2025"
 SOURCE_SIM = "S&P Dow Jones Indices, S&P 500 (year-end prices) via Yahoo Finance; 10,000 simulated coin tosses per year; data to 31 December 2025"
+SOURCE_FRENCH_ONLY = "Kenneth French Data Library, Fama/French research factors (daily); Super Bowl results; data to 31 December 2025"
 SOURCE_FRENCH = "Kenneth French Data Library, Fama/French research factors (daily); S&P 500 via Yahoo Finance; Super Bowl results; data to 31 December 2025"
 COST = 0.0025  # assumed cost per switch, out of the market at the end of February and back in at the end of December
 
@@ -115,7 +116,7 @@ def charts() -> dict:
         "note": [
             f"Old NFL means a team of the NFC or one of the original NFL teams that moved to the AFC in 1970 (the Colts and the Steelers); old AFL means the rest of the AFC. The rule says the market rises after an old-NFL win and falls after an old-AFL win.",
             f"From 1967 to 1977, the years Leonard Koppett could see when he noticed the pattern in 1978, the rule was right in {s['1967 to 1977']['right']} of {s['1967 to 1977']['n']} years. The one miss was 1970, when the S&P 500 rose {years.loc[1970, 'Return']:.1%} after a win by the Kansas City Chiefs.",
-            "Published counts differ by a year or two, depending on the index used and on how teams such as the Ravens are counted.",
+            "Published counts can differ from these, depending on the index used and on how teams are classified.",
         ],
         "source": SOURCE_SP,
         **chart(
@@ -239,7 +240,7 @@ def charts() -> dict:
             f"Per year, 1967 to 1989: {c['1967 to 1989']['Switched']:.1%} for the rule against {c['1967 to 1989']['Held']:.1%} held. 1990 to 2025: {c['1990 to 2025']['Switched']:.1%} against {c['1990 to 2025']['Held']:.1%}. 1967 to 2025: {c['1967 to 2025']['Switched']:.1%} against {c['1967 to 2025']['Held']:.1%}, or {c['1967 to 2025']['After costs']:.1%} for the rule with an assumed cost of 0.25% per switch, which is not a measured cost.",
             "The market is Kenneth French's value-weighted return of all US shares with dividends; bills are one-month Treasury bills. The rule stays in shares in January and February, because the game is played in late January or early February.",
         ],
-        "source": SOURCE_FRENCH,
+        "source": SOURCE_FRENCH_ONLY,
         **chart(
             "line",
             "Trading on the Super Bowl",

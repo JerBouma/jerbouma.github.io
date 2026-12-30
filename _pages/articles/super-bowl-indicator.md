@@ -30,13 +30,13 @@ cover:
 
 From the first Super Bowl in January 1967 to the eleventh in January 1977, the league of the winning team matched the direction of the S&P 500 in 10 of 11 years. When a team from the old National Football League won, the index rose that year, and when a team from the old American Football League won, it fell, with one miss in 1970, when the index rose by a tenth of a percent.
 
-Did the game keep calling the market after people noticed? From 1978, the year the sportswriter Leonard Koppett pointed it out, to 2025 it was right in only 29 of 48 years, while a forecaster who said "up" every year was right in 37. From 1990, when it was first tested in an academic journal, it was right in exactly half of the years.
+Did the game keep calling the market after people noticed? From 1978, the year the sportswriter Leonard Koppett pointed it out, to 2025 it was right in only 29 of 48 years, while a forecaster who said "up" every year was right in 37. From 1990, when a test of it appeared in the Journal of Finance, it was right in exactly half of the years.
 
 The textbook says two things this test touches. Shares rise in most years, because investors are paid for carrying their risk, and a pattern without a reason behind it is most likely luck that someone found by looking at many patterns. This test is about the second, so it looks at how a record this good can come about by chance and at what happened once the rule met new years. I use the S&P 500 from 1966 to 2025 and Kenneth French's US market returns.
 
 ## Ten of Eleven Years Right When It Was Found
 
-The rule comes from the merger of two football leagues. In 1970 the NFL and the AFL became one league with two conferences: the NFC, made up of old NFL teams, and the AFC, with the ten old AFL teams and three NFL teams that moved over, among them the Baltimore Colts and the Pittsburgh Steelers. The indicator says the market rises in a year when an old-NFL team wins the Super Bowl and falls when an old-AFL team wins. Over the years before Koppett wrote about it, it looked close to perfect:
+The rule comes from the merger of two football leagues. In 1970 the NFL and the AFL became one league with two conferences: the NFC, made up of the other old NFL teams and, later, some new ones, and the AFC, with the ten old AFL teams and three NFL teams that moved over, among them the Baltimore Colts and the Pittsburgh Steelers. The indicator says the market rises in a year when an NFC team or an old-NFL team from the AFC wins the Super Bowl, and falls when an old-AFL team wins. For short I call the first group old NFL. Over the years before Koppett pointed it out, it looked close to perfect:
 
 {% capture code_years %}
 ```python
@@ -63,7 +63,7 @@ print(called_right.loc["1967":"1977"].sum(), called_right.loc["1978":"2025"].sum
 
 In 1990 Thomas Krueger and William Kennedy tested the rule in the [Journal of Finance](https://doi.org/10.1111/j.1540-6261.1990.tb03712.x){:target="_blank"}. They looked at how unlikely its record was and concluded that an investor would clearly have beaten the market by trading on the outcome of the game. In my count, it was right in 21 of the 23 years up to 1989.
 
-## Without the Steelers It Matched Saying "Up"
+## Counted by Conference, It Only Matched Saying "Up"
 
 The rule has an exception built in. The Colts and the Steelers play in the AFC, but they count as old-NFL teams. Those two won three of the first eleven Super Bowls, in years the market rose, and counting by conference only gives a different record:
 
@@ -103,7 +103,7 @@ The exception has its logic, since the Colts and the Steelers really were NFL te
 
 ## After 1978 It Did Worse Than Saying "Up"
 
-A pattern found in old data has to prove itself in new years. For the Super Bowl indicator those are the years after Koppett wrote about it, and the years after the academic test in 1990. In both, the market did about as well after either league won:
+A pattern found in old data has to prove itself in new years. For the Super Bowl indicator those are the years after Koppett pointed it out, and the years after the academic test in 1990. In both, the market did about as well after either league won:
 
 {% capture code_after %}
 ```python
@@ -216,27 +216,45 @@ A record like this depends on how it is counted. The first choice is the calenda
 
 Dividends are the second. With them included, the market rose in even more years after 1978, so the rule falls further behind saying "up" every year.
 
-The third is which teams count, and that is why published records differ by a year or two. The Baltimore Ravens, for example, took over the Cleveland Browns' players in 1996. Counting them as an old-NFL team changes nothing here, since they won once in a falling year and once in a rising one.
+The third is which teams count, and published counts can differ with it and with the index used. The Baltimore Ravens, for example, took over the Cleveland Browns' players in 1996. Counting them as an old-NFL team changes nothing here, since they won once in a falling year and once in a rising one.
 
 {% capture code_checks %}
 ```python
 # pip install financetoolkit
+import pandas as pd
 from financetoolkit import Toolkit
 
 toolkit = Toolkit(["^GSPC"], start_date="1966-01-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
 
 monthly = toolkit.get_historical_data(period="monthly")["Close"]
 
+# Kenneth French's daily US market return with dividends, compounded to calendar years
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "RF"]).loc["1967-01-01":"2025-12-31"]
+with_dividends = (1 + factors["Mkt-RF"] + factors["RF"]).groupby(factors.index.year).prod() - 1
+
+years = range(1967, 2026)
+outcomes = pd.DataFrame(
+    {
+        # calendar-year price change, from the end of December to the end of December
+        "Calendar year, price": [monthly.loc[f"{y}-12"] / monthly.loc[f"{y - 1}-12"] - 1 for y in years],
+        # from the end of February, after the game, to the end of December
+        "After the game, price": [monthly.loc[f"{y}-12"] / monthly.loc[f"{y}-02"] - 1 for y in years],
+        "Calendar year, with dividends": [with_dividends.loc[y] for y in years],
+    },
+    index=years,
+)
+
 old_afl_won = [1969, 1970, 1973, 1974, 1977, 1981, 1984, 1998, 1999, 2001, 2002, 2004, 2005, 2013, 2015, 2016, 2017, 2019, 2020, 2023, 2024]
+signal = pd.Series([y not in old_afl_won for y in years], index=years)
+# the Ravens (2001, 2013) counted on the NFL side
+ravens_as_nfl = signal | pd.Series([y in (2001, 2013) for y in years], index=years)
 
 for start, end in [(1967, 1977), (1978, 2025)]:
-    right = rose = 0
-    for year in range(start, end + 1):
-        # the price change from the end of February, after the game, to the end of December
-        change = monthly.loc[f"{year}-12"] / monthly.loc[f"{year}-02"] - 1
-        right += (year not in old_afl_won) == (change > 0)
-        rose += change > 0
-    print(start, end, right, rose, end - start + 1)
+    x = outcomes.loc[start:end] > 0
+    for name in outcomes:
+        print(start, end, name, (signal.loc[start:end] == x[name]).sum(), x[name].sum(), len(x))
+    rose = x["Calendar year, price"]
+    print(start, end, "Ravens counted as NFL", (ravens_as_nfl.loc[start:end] == rose).sum(), rose.sum(), len(x))
 ```
 {% endcapture %}
 
@@ -254,14 +272,14 @@ The early record of the Super Bowl indicator was real and far better than a coin
 
 **Source:** the S&P 500's year-end and month-end prices from December 1966 to December 2025 via Yahoo Finance, which goes back further for this index than FinancialModelingPrep. The daily Fama/French research factors from the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}, January 1967 to December 2025. The Super Bowl winners from Super Bowl I (January 1967) to LIX (February 2025); the game of February 2026 falls outside the data.
 
-**How the series is built:** the index returns are calendar-year price changes, without dividends. French's market is the value-weighted return of all US shares on the NYSE, AMEX and NASDAQ with dividends, and his bill rate is the one-month Treasury bill. A win counts as old NFL for a team of the NFC and for the Baltimore and Indianapolis Colts and the Pittsburgh Steelers, which joined the AFC in 1970; every other AFC team counts as old AFL.
+**How the series is built:** the index returns are calendar-year price changes, without dividends. French's market is the value-weighted return of all US shares on the NYSE, AMEX and NASDAQ with dividends, and his bill rate is the one-month Treasury bill. A win counts as old NFL for a team of the NFC and for the Baltimore and Indianapolis Colts and the Pittsburgh Steelers, which joined the AFC in 1970; every other AFC team counts as old AFL. Every NFC winner counts on the NFL side, including the Tampa Bay Buccaneers and the Seattle Seahawks, which joined the league in 1976, after the merger.
 
 **What I did to it:** a call is right when the market moved the way the winner's league says. I split the years at 1978, the year Leonard Koppett pointed out the pattern, counting that year as one he could not have seen yet, and at 1990, when Krueger and Kennedy published their test. For the average year after each league won I compared the two groups with a t-value that allows for different variances, and call a gap too large to be chance from a t-value of 2; the t-values are in the chart notes. The coins are 10,000 simulated series of one toss a year with a fixed seed. For the trading rule I compounded French's daily returns into months, held bills from March to December after an old-AFL win, and assumed a cost of 0.25% per switch, which is not a measured cost.
 
-**Limits:** 59 years are few, and 11 years before 1978 are very few, so one game more or less moves every share by several points. Published counts differ from mine by a year or two, depending on the index and on how teams are counted. Index returns are before costs and taxes. French updates his library with new versions of the underlying database, which can move earlier figures slightly.
+**Limits:** 59 years are few, and 11 years before 1978 are very few, so one game more or less moves every share by several points. Published counts can differ from mine, depending on the index and on how teams are classified. Index returns are before costs and taxes. French updates his library with new versions of the underlying database, which can move earlier figures slightly.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the index prices and French's files ([performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Thomas Krueger and William Kennedy, [An Examination of the Super Bowl Stock Market Predictor](https://doi.org/10.1111/j.1540-6261.1990.tb03712.x){:target="_blank"} (Journal of Finance, 1990). David Leinweber, [Stupid Data Miner Tricks: Overfitting the S&P 500](https://doi.org/10.3905/joi.2007.681820){:target="_blank"} (Journal of Investing, 2007). Campbell Harvey, Yan Liu and Heqing Zhu, [... and the Cross-Section of Expected Returns](https://doi.org/10.1093/rfs/hhv059){:target="_blank"} (Review of Financial Studies, 2016), on how many tried signals raise the bar for a new one. For another calendar signal tested the same way, [the January barometer](/articles/january-barometer).
+**Further reading:** Thomas Krueger and William Kennedy, [An Examination of the Super Bowl Stock Market Predictor](https://doi.org/10.1111/j.1540-6261.1990.tb03712.x){:target="_blank"} (Journal of Finance, 1990). Campbell Harvey, Yan Liu and Heqing Zhu, [... and the Cross-Section of Expected Returns](https://doi.org/10.1093/rfs/hhv059){:target="_blank"} (Review of Financial Studies, 2016), on how many tried signals raise the bar for a new one. For another calendar signal tested the same way, [the January barometer](/articles/january-barometer).
 
 {% include ft-charts-script.html %}
