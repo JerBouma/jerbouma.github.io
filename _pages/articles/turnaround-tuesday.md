@@ -4,7 +4,7 @@ seo_title: "Turnaround Tuesday Tested: S&P 500, 1953 to 2025"
 date: 2037-02-17 15:00:00 +0100
 last_modified_at: 2037-02-17
 permalink: /articles/turnaround-tuesday
-excerpt: "From 1980 to 2025 the S&P 500 rose 0.20% on the average Tuesday after a falling Monday and fell 0.02% after a rising one. Before 1980 a falling Monday was followed by more falls, and no other weekday turned around the same way."
+excerpt: "From 1980 to 2025 the S&P 500 tended to win some of a Monday fall back on Tuesday. Before 1980 a bad Monday was followed by more falls, and no other weekday turned around the same way."
 description: "Turnaround Tuesday tested on the S&P 500, 1953 to 2025, and in twelve markets: a real bounce after falling Mondays from 1980, but trading it lagged holding."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Traders say that a stock market that falls on Monday tends to win some of it back on Tuesday. From 1980 to 2025 the data agrees, but only on Tuesdays, with much of it after large falls, and by too little to beat holding the market."
+standfirst: "Traders say that a stock market that falls on Monday tends to win some of it back on Tuesday. I tested that on the S&P 500 since 1953 and on twelve other stock markets."
 key_points:
-  - "From 1980 to 2025 the S&P 500 rose 0.20% on the average Tuesday after a falling Monday and fell 0.02% after a rising one; before 1980 it was the other way round."
-  - "The other weekdays showed no such bounce after a fall, and in twelve other stock markets from 2000 to 2025 the Tuesday after a falling Monday also did better than after a rising one."
-  - "Being in the US market only on those Tuesdays, and in Treasury bills otherwise, earned 7.4% a year from 1980 to 2025 before costs, against 12.2% for holding the market all the time."
+  - "From 1980 to 2025 the S&P 500 rose on the average Tuesday after a falling Monday. Before 1980 a bad Monday was usually followed by a bad Tuesday."
+  - "The other weekdays showed no such bounce, and twelve other stock markets showed it too. Much of it came after large falls in a few crisis weeks."
+  - "Being in the market only on those Tuesdays earned 7.4% a year from 1980 to 2025, against 12.2% for holding the market all the time."
 cover:
   image: /assets/images/articles/turnaround-tuesday/cover.jpg
   alt: "Painting of a boxing match under bright lights: one boxer in purple shorts stands at the ropes while the other falls backwards through them onto the spectators at ringside, with the referee leaning on the ropes on the right."
@@ -30,13 +30,13 @@ cover:
 
 On Monday 19 October 1987 the S&P 500 fell 20.5%, its largest fall in a single day. On the Tuesday it rose 5.3%. That is the best-known case of what traders call Turnaround Tuesday: a market that sells off at the start of the week wins part of it back the next day.
 
-Does the stock market turn around on Tuesdays? From 1980 to 2025 it did, on average. The S&P 500 rose 0.20% on the average Tuesday after a falling Monday and fell 0.02% after a rising one, a difference too large to be chance. Before 1980 it was the other way round, and on the other weekdays a fall was never followed by the same bounce. Much of it came after large falls, and someone who was in the market only on those Tuesdays earned far less than someone who stayed in all the time.
+Does the stock market turn around on Tuesdays? From 1980 to 2025 it did, on average: the S&P 500 rose on the typical Tuesday after a falling Monday and slipped after a rising one. Before 1980 it was the other way round, and the other weekdays never showed the same bounce. Much of it came after large falls, and someone who was in the market only on those Tuesdays earned far less than someone who stayed in all the time.
 
 The textbook says that prices should follow something close to a random walk, so a pattern this easy to see should be traded away, and that shares pay a reward for their risk over cash in the long run. This test is about one day of the week. It says nothing against holding shares: the market rose over these years with its bad Mondays included. I use the daily closing prices of the S&P 500 from 1953, Kenneth French's daily US market returns from 1927 and twelve other stock indices from 2000, all to December 2025.
 
 ## A Falling Monday Came Before a Rise From 1980
 
-The name comes from traders. Bloomberg describes it as the days "when markets rebound from a selloff at the start of the week".[^bloomberg] The research behind it is older. Hendrik Bessembinder and Michael Hertzel found in 1993 that the returns on the first and second trading day after a weekend are unusually little related, and in many series move in opposite directions, over more than a century of US share prices.[^bh] In the S&P 500 the answer depends on the decades you look at:
+The name comes from traders. Bloomberg describes it as the days "when markets rebound from a selloff at the start of the week".[^bloomberg] The research behind it is older. Hendrik Bessembinder and Michael Hertzel found in 1993, in more than a century of US share prices, that in many series the first and second trading day after a weekend moved in opposite directions.[^bh] In the S&P 500 the answer depends on the decades you look at:
 
 {% capture code_split %}
 ```python
@@ -65,13 +65,13 @@ for first, last in [("1953", "1979"), ("1980", "2025"), ("1993", "2025")]:
 {% endcapture %}
 {% include ft-chart.html id="ttu-split" src="/assets/data/article-charts.json" label="Average S&P 500 price change on Tuesdays after a falling and after a rising Monday, 1953 to 1979 and 1980 to 2025" code=code_split mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance between 1953 and December 2025, what was the average price change on Tuesdays that followed a falling Monday and on Tuesdays that followed a rising Monday, for 1953 to 1979 and for 1980 to 2025?" %}
 
-**From 1980 to 2025 the S&P 500 rose 0.20% on the average Tuesday after a falling Monday and fell 0.02% after a rising one.** It rose on 56% of those Tuesdays, against 48% after a rising Monday.
+**From 1980 to 2025 the S&P 500 rose 0.20% on the average Tuesday after a falling Monday, and slipped slightly after a rising one.** It rose on more than half of those Tuesdays.
 
-From 1953 to 1979 the Tuesday did the opposite. After a falling Monday it lost 0.07% on average and after a rising one it gained 0.11%, so a bad start to the week tended to get worse. The turnaround also held after Bessembinder and Hertzel published, which is the usual test for a pattern that people can trade on: from 1993 to 2025 the Tuesday after a falling Monday averaged 0.19%.
+From 1953 to 1979 it was the other way round: a bad start to the week tended to get worse on Tuesday. The turnaround also lasted after Bessembinder and Hertzel published it in 1993, which is the usual test for a pattern that people can trade on.
 
 ## Only Tuesday Turned Around
 
-If Tuesday is special, the other days of the week should not show the same thing. A simple way to see that is the gap between the day after a fall and the day after a rise. Above zero, prices turned around, and below zero they kept going the same way. In the US market since 1927, Tuesday broke away from the other weekdays in the 1980s:
+If Tuesday is special, the other days of the week should not show the same thing. A simple way to check is to take the average day after a fall and subtract the average day after a rise. Above zero, prices turned around, and below zero they kept going the same way. In the US market since 1927, Tuesday broke away from the other weekdays in the 1980s:
 
 {% capture code_decades %}
 ```python
@@ -103,9 +103,9 @@ gaps = pd.DataFrame(rows).T
 {% endcapture %}
 {% include ft-chart.html id="ttu-decades" src="/assets/data/article-charts.json" label="US stock market return on the day after a fall minus after a rise, Tuesdays against Wednesdays to Fridays, per decade, 1927 to 2025" code=code_decades mcp="Using Kenneth French's daily US market return from 1927 to December 2025, per decade, what was the average return on Tuesdays after a falling Monday minus after a rising Monday, and the same for Wednesdays to Fridays after a falling day minus after a rising day?" %}
 
-**From 1980 to 2025 the gap was about a quarter of a percentage point larger on Tuesday than on the other weekdays, too large to be chance; before 1980 Tuesday was no different from them.**
+**From the 1980s Tuesday turned around more than the other weekdays in every decade, a difference too large to be chance; before 1980 it was no different from them.**
 
-Up to the 1970s a fall was followed by a weaker day on every weekday, with the 1930s as the one exception for Tuesday. A common explanation is that many shares in the index did not trade every day, so a fall showed up in their prices a day late and the index seemed to keep moving. Andrew Lo and Craig MacKinlay found the same lean in weekly index returns from 1962 to 1985, and showed that infrequent trading alone could not explain all of it. From the 1980s Tuesday did better than Wednesday to Friday in every decade, and it was above zero in all of them apart from a flat 1990s. Why it changed around 1980 the data doesn't say.
+Up to the 1970s a fall was followed by a weaker day on almost every weekday. A common explanation is that many shares in the index did not trade every day, so a fall showed up in their prices a day late and the index seemed to keep moving. Andrew Lo and Craig MacKinlay found the same in weekly index returns, and showed that infrequent trading alone could not explain all of it. Why Tuesday changed around 1980 the data doesn't say.
 
 The bounce is also not the [Monday effect](/articles/monday-effect) seen from the other side. The weak average Monday had largely gone by the 1990s, while the Tuesday after a falling Monday kept doing better.
 
@@ -143,11 +143,11 @@ by_size = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="ttu-size" src="/assets/data/article-charts.json" label="Average S&P 500 price change on Tuesdays and on Wednesdays to Fridays by the size of the change the day before, 1980 to 2025 and 1953 to 1979" code=code_size mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance between 1980 and December 2025, what was the average price change on Tuesdays after Monday falls of 2 percent or more, 1 to 2 percent, 0.5 to 1 percent and less than 0.5 percent, and after a rising Monday?" %}
 
-**From 1980 to 2025 the S&P 500 rose 0.89% on the average Tuesday after a Monday fall of 2% or more, against about 0.16% on the other weekdays after a fall that large.**
+**From 1980 to 2025 the S&P 500 rose almost 0.9% on the average Tuesday after a Monday fall of 2% or more, far more than on the other weekdays after a fall that large.**
 
-There were only 89 such Mondays in 46 years, and their Tuesdays gave about two fifths of all the gains that followed a falling Monday. The smaller falls still mattered, though. After a Monday fall of less than 2% the Tuesday averaged 0.13%, which is small but still too large to be chance against the Tuesdays after a rising Monday. On Wednesday to Friday the bounce after a fall of the same size was much smaller.
+Such large falls were rare, but the Tuesdays after them gave about two fifths of all the gains that followed a falling Monday. After the smaller falls the Tuesday bounce was smaller, but still too large to be chance.
 
-## Twelve Other Markets Showed It Too
+## Other Stock Markets Showed It Too
 
 A pattern that only shows up in one index can be a fluke of that index. From Toronto to Sydney, the Tuesday after a falling Monday did better from 2000 to 2025:
 
@@ -178,9 +178,9 @@ gaps = pd.Series(gaps).sort_values(ascending=False)
 {% endcapture %}
 {% include ft-chart.html id="ttu-markets" src="/assets/data/article-charts.json" label="Tuesday price change after a falling Monday minus after a rising Monday in twelve stock indices, 2000 to 2025" code=code_markets mcp="Using the daily closing prices from Yahoo Finance of the FTSE 100 ^FTSE, the DAX ^GDAXI, the CAC 40 ^FCHI, the AEX ^AEX, the Nikkei 225 ^N225 and the S&P/ASX 200 ^AXJO from 2000 to December 2025, what was the average price change on Tuesdays after the index fell on Monday and after it rose on Monday?" %}
 
-**In all twelve markets the Tuesday after a falling Monday did better than the Tuesday after a rising one, by about 0.12 percentage points on average.**
+**In all twelve markets the Tuesday after a falling Monday did better than the Tuesday after a rising one.**
 
-Twelve out of twelve sounds stronger than it is, because these markets share many of their bad days. On its own the gap was large enough to rule out chance in five of them, among them London, Amsterdam and Sydney. Taken together, with the shared days counted once, it was too large to be chance. The six European markets, which trade at the same hours, give the same answer when they are averaged into one market. On Wednesday to Friday the markets showed no such bounce. In Tokyo, Hong Kong or Seoul the Tuesday session closes before New York opens, so there it follows the US Monday as well as its own.
+Twelve out of twelve sounds stronger than it is, because these markets share many of their bad days. Taken together, with the shared days counted once, the gap was still too large to be chance, and on Wednesday to Friday the same markets showed no bounce. In Tokyo, Hong Kong or Seoul the Tuesday session closes before New York opens, so there it follows the US Monday as well as its own.
 
 ## Trading It Earned Less Than Staying Invested
 
@@ -222,11 +222,11 @@ growth = (1 + strategies).groupby(strategies.index.year).prod().cumprod()
 {% endcapture %}
 {% include ft-chart.html id="ttu-trade" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the US stock market, in the market only on Tuesdays after a falling Monday, and in Treasury bills, 1980 to 2025" code=code_trade mcp="Using Kenneth French's daily US market return and Treasury bill rate and the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance, what was the yearly return from 1980 to December 2025 of holding the market only on Tuesdays after the S&P 500 fell on Monday and bills on all other days, against holding the market all the time?" %}
 
-**From 1980 to 2025 being in the market only on Tuesdays after a falling Monday earned 7.4% a year, against 4.0% for bills and 12.2% for holding the market all the time.**
+**From 1980 to 2025 being in the market only on Tuesdays after a falling Monday earned 7.4% a year, against 12.2% for holding the market all the time.**
 
-The rule beat bills because it was in shares on 22 days a year that did well. But on those days it earned about 0.15 percentage points above bills per trade, which is small enough for trading costs to take a large part of it. With an assumed cost of 0.1% per trade the rule earned 5.1% a year, and before 1980 it fell behind bills even before costs. On the Tuesdays after large falls, which gave much of the gain, the market swung more than twice as much as on an ordinary day, so part of the gain may be pay for that risk. That is my reading. The data shows the return, not what investors were paid for.
+Next to that, the rule beat Treasury bills, which earned 4.0% a year, because it was in shares on about 22 days a year that did well. But the gain per trade was small enough for trading costs to take a large part of it: with an assumed cost of 0.1% per trade the rule earned about 5% a year. On the Tuesdays after large falls the market also swung more than twice as much as on an ordinary day, so part of the gain may be pay for that risk. That is my reading. The data shows the return, not what investors were paid for.
 
-For a long-term investor the comparison that counts is the last one. Holding the market all the time earned almost five percentage points a year more than the rule, because it also collected the return of all the other days.
+For a long-term investor the comparison that counts is with holding the market, which also collected the return of all the other days.
 
 ## A Few Crash Weeks Carry Much of It
 
@@ -263,15 +263,15 @@ for first, last in [("1980", "1989"), ("1990", "1999"), ("2000", "2009"), ("2010
 {% endcapture %}
 {% include ft-chart.html id="ttu-falls" src="/assets/data/article-charts.json" label="S&P 500 price change on the twelve Mondays with the largest falls from 1980 to 2025 and on the Tuesday after each" code=code_falls mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance between 1980 and December 2025, which twelve Mondays had the largest falls, and what was the price change on the Tuesday after each?" %}
 
-**After ten of the twelve largest Monday falls the S&P 500 rose on Tuesday, but without the years 2008 and 2020 the bounce was smaller, 0.15% against 0.20%.**
+**After ten of the twelve largest Monday falls the S&P 500 rose on Tuesday.**
 
-Those twelve include Black Monday in 1987, the crisis weeks of the autumn of 2008, when Lehman Brothers had failed, and two Mondays in March 2020, while the pandemic spread. Without 2008 and 2020 the gap is still too large to be chance, so it does not rest on two years alone. A Tuesday bounce was also no sign that the fall was over. A week after Black Monday the index lost another 8.3% on a Monday, and in 2008 and 2020 the bounces came in the middle of a much larger fall.
+Those twelve include Black Monday in 1987, the weeks in the autumn of 2008 after Lehman Brothers failed, and two Mondays in March 2020, while the pandemic spread. Without 2008 and 2020 the bounce was smaller but still too large to be chance, so it does not rest on two years alone. A Tuesday bounce was also no sign that the fall was over. A week after Black Monday the index lost another 8.3% on a Monday, and in 2008 and 2020 the bounces came in the middle of a much larger fall.
 
-The second trap is time. Decade by decade the gap was large in the 1980s, the 2000s and from 2020, and small in the 1990s and the 2010s, calmer decades for shares. A pattern that depends on how many bad Mondays a decade brings can all but disappear for ten years.
+The other trap is time. The bounce was large in the 1980s, the 2000s and from 2020, and small in the 1990s and the 2010s, which were calmer decades for shares. A pattern that depends on how many bad Mondays a decade brings can all but disappear for ten years.
 
 ## What This Means for Trade Timing
 
-Turnaround Tuesday passed the test. From 1980 to 2025 the S&P 500 did better on the Tuesday after a falling Monday than after a rising one, the other weekdays did not show it, twelve other markets did, and it lasted after Bessembinder and Hertzel published it in 1993. But it was the other way round before 1980, much of it came after large falls in crisis weeks, and the gain per trade was small enough for trading costs to take a large part of it. For a professional it is no reason to change an allocation: holding the market all the time earned far more than holding it only on those Tuesdays. At most it is a fact to know when a planned trade falls in a week that started badly, together with the fact that the days after a large fall swing hard both ways. The figure to watch is the gap per decade, and whether it stays above zero in calm decades as well as in the ones with crashes.
+Turnaround Tuesday passed the test. From 1980 to 2025 the S&P 500 did better on the Tuesday after a falling Monday than after a rising one, the other weekdays did not show it, other stock markets did, and it lasted after it was published in 1993. But before 1980 it was the other way round, and much of the bounce came after large falls in a few crisis weeks. It is no reason to change an allocation: holding the market all the time earned far more than holding it only on those Tuesdays. At most it is worth knowing when a planned trade falls in a week that started badly, together with the fact that the days after a large fall swing hard both ways. The thing to watch is whether the bounce stays in calm decades as well as in the ones with crashes.
 
 [^bloomberg]: [Richard Henderson, 'Turnaround Tuesday' rebound in stocks doesn't mean market meltdown is over, Bloomberg via Fortune, 6 August 2024](https://fortune.com/2024/08/06/textbook-turnaround-tuesday-rebound-stock-prices-market-meltdown-over/){:target="_blank"}
 [^bh]: [Hendrik Bessembinder and Michael Hertzel, Return Autocorrelations around Nontrading Days, Review of Financial Studies, 1993](https://doi.org/10.1093/rfs/6.1.155){:target="_blank"}
