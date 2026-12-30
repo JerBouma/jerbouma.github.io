@@ -1,8 +1,8 @@
 ---
 title: Setting up your Project
 seo_title: "Set Up Python for AI Agents: Rules, Hooks"
-excerpt: "How to set up agentic development for a financial model in Python: instruction files, rules, skills, hooks and MCP servers, and how the practices of a lasting project become part of them."
-description: "Set up a financial modeling project for AI agents with instruction files, rules, skills, hooks and MCP servers, and turn best practices into agent rules."
+excerpt: "How to set up a financial model in Python so the AI agent calculates and collects data with code: tools and MCP servers, instruction files, rules, skills and hooks."
+description: "Set up a financial modeling project where the AI agent calculates with code: Python tools and MCP servers, instruction files, rules, skills and hooks."
 permalink: /modelling/setting-up-your-project
 guide_published: 2023-11-30
 classes: wide-sidebar
@@ -13,23 +13,61 @@ redirect_from:
   - /modelling/working-with-ai
 ---
 
-{% include tip.html t="skill" label="Skills" %} and other instructions only help when there is a project for them to sit in, so start from an empty one. It has the folders, the test setup and the agent's instructions already in place, which saves the agent from inventing its own layout on every task:
+A language model recalls formulas and figures from memory, and the answer can differ from one try to the next. That is why [Getting Started](/modelling/getting-started#ai-or-logic) separates the agent from the logic. In the project the two come together: you give the agent the logic as tools, so it works a formula out with a function and collects the data with code. The agent chooses the tool that fits your question and explains what comes back.
+
+An empty project saves the agent from inventing its own layout on every task, and in this one the Finance Toolkit server is already connected:
 
 <a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
 It is made of four parts:
 
-{% include mf-cards.html cols="2" items="diagram-project~The model~One folder per topic, each with a controller, a model and a view, and sub-folders when a topic grows.|vial~The tests~The same folders again, so every part of the model has its test in the matching place. A run of the whole model and its speed are tested as well.|robot~The agent's instructions~What it reads before writing: an instruction file, rules, skills, hooks and the MCP connection.|shield-halved~The checks~What runs without you: the tests and checks on every change, and the model on a schedule." %}
+{% include mf-cards.html cols="2" items="calculator~The formulas~Each topic has its own folder with the calculations as Python functions. The tests sit in the same folders again, so every formula gets checked.|database~The figures~The controllers collect the data in code. The Finance Toolkit server is connected too, so the agent can look up a ratio while it works.|robot~The agent's instructions~An instruction file, rules and skills tell the agent which tools there are and how you want them used.|shield-halved~The checks~Hooks and tests run on every change without you, and the model itself runs on a schedule." %}
 
 The README in the download explains how to start. You also need a coding agent, such as Claude Code, Codex or GitHub Copilot. Pick one that shows you every change and asks before it runs a command, and start with a small task whose answer you can check by hand.
 
-An agent needs to know the layout, the commands and the habits of your project without being told again in every prompt. Ask one to add a factor to the score without that, and it can easily put the data download inside the scoring function, because that is the shortest route to a number. Besides the folders, five building blocks stop it: an instruction file, rules, {% include tip.html t="skill" label="skills" %}, {% include tip.html t="hook" label="hooks" %} and {% include tip.html t="mcp" label="MCP" %} servers.
+Without tools, memory is the shortest route to a number. Ask an agent to add debt to equity to the score and it can write down the formula it remembers, with a definition your fund does not use. A connected tool does not rule that out, because an agent can still answer without calling it. So four other building blocks come with the tools: an instruction file and rules that say what to use, {% include tip.html t="skill" label="skills" %} for the steps of a job and {% include tip.html t="hook" label="hooks" %} for what always has to happen.
 
 This is where they come in during a single task:
 
 {% include mf-lanes.html %}
 
 Let the agent explain its design choices in the pull request, and keep merging and releasing to yourself. The same discipline applies to the project around the code: a lock file for the packages, the same checks on your machine and on every pull request, and as few core dependencies as you can manage.
+
+## Tools and MCP Servers
+
+An agent knows what its model was trained on, which is neither your data nor today's. A tool gives it something to run. The {% include tip.html t="finance-toolkit" %} is such a set of tools, with 1400+ calculations and the data collection behind them, and both your model and the agent can use it directly:
+
+{% include mf-cards.html cols="3" items="calculator~In the model~The code imports the Python package and calls the calculations itself. It runs on a schedule, without an agent or a chat window.|code~While the agent builds~The coding agent in your project calls the same calculations through an MCP server, for example to compare the outcome of your function with another source.|robot~An agent inside the model~Some models have an agent as one of their steps, for example to explain why a score moved. It connects to the same server and gets its figures there." %}
+
+In the share-picking model, the controller collects the statements and gets both ratios of the score in a few lines:
+
+```python
+# uv add financetoolkit
+import os
+
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["ASML.AS", "SAP.DE", "MC.PA"],
+    api_key=os.environ["FINANCIAL_MODELING_PREP_KEY"],
+    start_date="2020-01-01",
+)
+
+return_on_equity = companies.ratios.get_return_on_equity()
+debt_to_equity = companies.ratios.get_debt_to_equity_ratio()
+```
+
+For the agent, the same calculations sit behind the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The empty project has the connection in `.mcp.json`. In a project of your own it takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
+
+```bash
+claude mcp add --transport http --scope project finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
+```
+
+There are also servers for documents, databases, project tools and market data, and when the one you need does not exist you can turn your own Python package into a server, which is how the Finance Toolkit became one. Colleagues who have never opened a terminal can then use the calculations of the model from a chat as well, which is also a quick way to try a question before you build it in:
+
+<a class="mf-host" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener"><i class="fas fa-plug" aria-hidden="true"></i><span><strong>Finance Toolkit on Claude</strong>The same calculations in a chat, to try a question first</span><em>Connect <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></em></a>
+
+Keys never go in the code or in `.mcp.json`, because both are committed with the project. Where a server needs one, the tool asks you to sign in or reads it from an environment variable. Only connect servers you trust, and be careful with servers that can change data as well as read it, because an agent that can write to a data source can also write the wrong figure into it.
 
 ## Instruction Files
 
@@ -48,6 +86,8 @@ tests/ mirrors those folders.
 - Lint and format: `uv run ruff check --fix && uv run ruff format`
 
 ## Conventions
+- Never take a formula or a figure from memory. Call a function in this project
+  or in the Finance Toolkit, and say which one you used.
 - Percentages are stored as fractions (0.05, not 5).
 - A controller calls models and views, a view may call a model, a model calls neither.
 - Every new function gets a test with expected values from a hand calculation.
@@ -57,7 +97,7 @@ tests/ mirrors those folders.
 - Keys live in environment variables, never in files.
 ```
 
-Each line is a decision the agent would otherwise guess. The commands let it check its own work, and the conventions carry the finance: if one function writes a 5% return as 5 and another as 0.05, nothing crashes and the backtest reports a number a hundred times too large.
+Each line is a decision the agent would otherwise guess. The first convention sends it to the tools, and the commands let it check its own work. The others carry the finance: if one function writes a 5% return as 5 and another as 0.05, nothing crashes and the backtest reports a number a hundred times too large.
 
 Keep the file short, well under the 200 lines that [Claude Code advises](https://code.claude.com/docs/en/memory){: target="_blank"} as a ceiling. Add a line when the agent gets something wrong twice, and remove one that no longer matches how the team works, because a stale instruction does more harm than a missing one.
 
@@ -87,10 +127,12 @@ A rule says what is true, and a skill says how to do a job, step by step. The ag
 name: add-metric
 description: Adds a financial metric with its calculation, controller method and test. Use when the user asks for a new ratio or indicator.
 ---
-1. Write the function in the topic's `_model.py` file with a docstring that states the formula.
-2. Add a method to the controller that gets the inputs and calls it.
-3. Add a test in `tests/` with expected values from a hand calculation.
-4. Run `uv run pytest` and report a failure instead of editing the test.
+1. Look for an existing function first, in this project and in the Finance Toolkit.
+2. If there is none, write it in the topic's `_model.py` file with a docstring that states
+   the formula and its source.
+3. Add a method to the controller that gets the inputs and calls it.
+4. Add a test in `tests/` with expected values from a hand calculation.
+5. Run `uv run pytest` and report a failure instead of editing the test.
 ```
 
 Writing tests is such a job too. This skill keeps the agent from changing a recorded result to make a test pass:
@@ -153,37 +195,6 @@ exit 0
 ```
 
 A check like this stops the obvious cases and is no security boundary. A `PostToolUse` hook works the same way and can format and lint each Python file after an edit, for which {% include tip.html t="ruff" %} does both. A hook that blocks too much pushes the agent into workarounds, so start with one practice you have seen broken.
-
-## MCP Servers
-
-An agent knows what its model was trained on, which is neither your data nor today's. An MCP server gives it a tool to call, so it gets the figure where it would otherwise recall it. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) gives an agent the same 1400+ calculations as the Python package.
-
-Connecting one takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
-
-```bash
-claude mcp add --transport http --scope project finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
-```
-
-It ends up in `.mcp.json` at the root of the project, which you can also write by hand:
-
-```json
-{
-  "mcpServers": {
-    "finance-toolkit": {
-      "type": "http",
-      "url": "https://financetoolkit.jeroenbouma.com/mcp"
-    }
-  }
-}
-```
-
-A server does not have to run on your machine, and you do not even need a project to use one. The Finance Toolkit is hosted and listed in Claude's connector directory, where connecting it is a click:
-
-<a class="mf-host" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener"><i class="fas fa-plug" aria-hidden="true"></i><span><strong>Finance Toolkit on Claude</strong>1400+ financial metrics in an ordinary chat</span><em>Connect <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></em></a>
-
-It is one of many. There are hosted servers for documents, databases, project tools and market data, and when the one you need does not exist you can turn your own Python package into a server, which is how the Finance Toolkit became one. An analyst who has never opened a terminal can then use the same tested calculations as the model does.
-
-Keys never go in this file, because it is committed with the project. Where a server needs one, the tool asks you to sign in or reads it from an environment variable. Only connect servers you trust, and be careful with servers that can change data as well as read it, because an agent that can write to a data source can also write the wrong figure into it.
 
 After each change, review the diff with the [checklist](/modelling/structure-your-model#reviewing-ai-written-code). The next chapter puts the project to work on [three agentic financial models](/modelling/agentic-financial-models).
 

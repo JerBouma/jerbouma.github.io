@@ -51,6 +51,8 @@ If you are unsure where something belongs, ask before writing it.
 
 ## Conventions
 
+- Never take a formula or a figure from memory. Call a function in this project or in the
+  Finance Toolkit (its MCP server is connected in `.mcp.json`), and say which one you used.
 - PEP 8, enforced by the linters. Line length <122>.
 - Type hints on every function signature.
 - Google-style docstrings. For a calculation, the docstring states the formula and, for

@@ -66,7 +66,7 @@ Start at the beginning, or jump to the question you have right now.
       <span class="mi-stop__num" aria-hidden="true">3</span>
       <span class="mi-stop__q">How do I set up the agent?</span>
       <strong class="mi-stop__title">Setting up your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">Instruction files, rules, skills, hooks and MCP servers.</span>
+      <span class="mi-stop__text">The agent gets tools for formulas and data, and the instructions to use them.</span>
       <span class="mi-stop__tilt"><b>In the example</b> A written rule fixes the definition of return on equity, so the score does not move with the agent's habits.</span>
     </a>
   </li>

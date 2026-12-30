@@ -4257,6 +4257,8 @@ modelling:
   - title: "Setting up your Project"
     url: /modelling/setting-up-your-project
     children:
+      - title: "Tools and MCP Servers"
+        url: /modelling/setting-up-your-project#tools-and-mcp-servers
       - title: "Instruction Files"
         url: /modelling/setting-up-your-project#instruction-files
       - title: "Rules"
@@ -4265,8 +4267,6 @@ modelling:
         url: /modelling/setting-up-your-project#skills
       - title: "Hooks"
         url: /modelling/setting-up-your-project#hooks
-      - title: "MCP Servers"
-        url: /modelling/setting-up-your-project#mcp-servers
   - title: "Agentic Financial Models"
     url: /modelling/agentic-financial-models
     children:
