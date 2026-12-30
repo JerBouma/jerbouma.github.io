@@ -353,7 +353,8 @@
    "note": [
     "Small minus big (SMB) is the daily return of a portfolio of small US companies minus one of large companies, built by Fama and French from all shares on the NYSE, AMEX and NASDAQ. It starts in July 1963. Each point averages the last trading days of the five years up to that year, so 2002 covers 1998 to 2002.",
     "The drop after 2002 is too large to be chance: the quarter-end gap shrank by 0.33 percentage points (t-value -3.5, a regression on the last days of all months from 1963 with robust standard errors), and by 0.22 and 0.31 points with the split put in 2000 or 2004.",
-    "In the 2020s the line for quarter-ends sits above the other one mostly because small companies did badly on the last day of other months; on the last day of a quarter they gained 0.08% on average from 2013 to 2025."
+    "In the 2020s the line for quarter-ends sits above the other one mostly because small companies did badly on the last day of other months; on the last day of a quarter they gained 0.08% on average from 2013 to 2025.",
+    "From 1991 to 2002 small companies beat large ones by 0.83% on the average last day of a quarter, and from 2003 to 2025 by 0.01%."
    ]
   },
   "qed-regions": {
@@ -424,7 +425,8 @@
    "source": "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025",
    "note": [
     "The momentum factor is the return of US shares that rose most over the past year (leaving out the last month) minus those that fell most. December is left out of the quarter-ends because selling losers to book a loss for tax before the year ends, and their rebound in January, drive the factor at the turn of the year whatever fund managers report.",
-    "t-values of the gap between the quarter-end weeks and other months: 1927 to 1990 0.5, 1991 to 2002 -0.1, 2003 to 2025 3.1."
+    "t-values of the gap between the quarter-end weeks and other months: 1927 to 1990 0.5, 1991 to 2002 -0.1, 2003 to 2025 3.1.",
+    "From 2003 to 2025 winners beat losers by 0.6% in the last week of March, June and September, against a small loss in other months. Most of that comes from 2008 and 2009: without those two years, and from 2013 to 2025, the gap could simply be chance."
    ]
   },
   "qed-checks": {

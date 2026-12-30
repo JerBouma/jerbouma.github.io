@@ -4,7 +4,7 @@ seo_title: "Quarter-End Window Dressing Tested: S&P 500 and Small Stocks"
 date: 2037-03-31 15:00:00 +0200
 last_modified_at: 2037-03-31
 permalink: /articles/quarter-end-window-dressing
-excerpt: "From 1988 to 2002 small US companies beat the S&P 500 by about 0.7 percentage points on the last day of each quarter and gave it back the next day. From 2003 to 2025 that jump was gone, and the S&P 500 itself never showed one."
+excerpt: "Small US companies used to jump on the last day of each quarter and give it back the next day, the mark of fund managers pushing up prices. That faded after 2002, and the S&P 500 as a whole never showed it."
 description: "Quarter-end window dressing tested on the S&P 500 from 1953, small and large US companies from 1963 and three other regions to 2025: a small-stock jump that faded after 2002."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Fund managers are judged on the prices of the last day of the quarter, and a well-known study caught some of them pushing those prices up. The market as a whole never showed it, small companies did, until about 2002."
 key_points:
-  - "From 1988 to 2002 the Russell 2000 beat the S&P 500 by 0.73 percentage points on the average last trading day of a quarter, and fell 0.68 points behind it on the next day."
-  - "From 2003 to 2025 the jump was gone: small companies did no better on the last day of a quarter than on the last day of other months."
-  - "The S&P 500 itself never rose more on the last day of a quarter than on other month-ends, from 1953 to 2025, and the jump didn't show in Europe or Japan."
+  - "The S&P 500 did no better on the last day of a quarter than at the end of other months, from 1953 to 2025."
+  - "From 1988 to 2002 small US companies beat large ones by about 0.7 percentage points on the last day of a quarter, and lost almost all of it on the next day."
+  - "After 2002 that jump faded, and outside the US no region showed both the jump and the fall."
 cover:
   image: /assets/images/articles/quarter-end-window-dressing/cover.jpg
   alt: "Black-and-white photograph of a 1920s shop window in Berlin with a mannequin in a long tweed coat and cap holding a walking stick, next to a draped display of scarves, shirts and fabrics."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1988 to 2002 the Russell 2000, an index of small US companies, beat the S&P 500 by 0.73 percentage points on the average last trading day of a quarter. On the first trading day of the next quarter it fell behind by almost as much.
+From 1988 to 2002 small US companies had a remarkably good day at the end of every quarter. On the last trading day of March, June, September and December they beat the S&P 500 by almost three quarters of a percentage point, which is a lot for a single day, and on the next day they lost almost all of it again.
 
-Do share prices get a push at the end of a quarter, when fund managers tidy up the portfolios they are about to report? For the market as a whole they didn't: from 1953 to 2025 the S&P 500 did no better on the last day of a quarter than on the last day of other months. Small companies did get a push, which they gave back the next day, but only up to about 2002, the year a study described exactly this. A return measured to a quarter-end close can hold a price bump that is gone a day later, and that matters to anyone who compares fund returns.
+Do share prices get a push at the end of a quarter, when fund managers tidy up the portfolios they are about to report? For the market as a whole they didn't: the S&P 500 did no better on that day than at the end of other months. Small companies did get a push, but only until about 2002, the year a well-known study described it. That matters to anyone who compares funds, because a return measured to a quarter-end price can hold a bump that is gone a day later.
 
-The textbook says prices reflect what is known, so a jump that anyone can predict should be traded away, and that over time shares earn more than cash for the risk they carry. This test is about a few days around the end of each quarter. It doesn't test whether small companies earn more over the long run, and nothing in it argues against holding shares. I use the daily closing prices of the S&P 500 from 1953 and the Russell 2000 from 1987, Kenneth French's returns of small and large companies in the US from 1963 and in three other regions from 1990, all to December 2025.
+The textbook says that a price jump anyone can predict should be traded away, and this test looks at whether that happened. It is about a few days around the end of each quarter, so it says nothing about whether small companies earn more over the long run, and nothing in it argues against holding shares. I use the daily prices of the S&P 500 from 1953 and of the Russell 2000, an index of small US companies, from 1987, and Kenneth French's returns of small and large companies in the US from 1963 and in three other regions from 1990, all to December 2025.
 
 ## The S&P 500's Quarter-End Day Was Ordinary
 
-Window dressing has two versions. The first is the one Josef Lakonishok, Andrei Shleifer, Richard Thaler and Robert Vishny found in 1991 in the trades of 769 pension funds: managers sold the shares that had done badly before the quarter's report, most of all in the last quarter of the year, so the client sees a portfolio of winners.[^lstv91] The second is pushing up the prices of what you already hold. Mark Carhart, Ron Kaniel, David Musto and Adam Reed showed in 2002 that some mutual fund managers bought more of their own holdings in the last minutes of the quarter, which lifted the fund's reported return.[^ckmr02] Either way, if it moves the market, the S&P 500 should do well on the last day of a quarter. It didn't:
+Window dressing comes in two versions. In 1991 Josef Lakonishok, Andrei Shleifer, Richard Thaler and Robert Vishny found in the trades of 769 pension funds that managers sold their worst shares before the quarter's report, so the client saw a portfolio of winners.[^lstv91] In 2002 Mark Carhart, Ron Kaniel, David Musto and Adam Reed showed the second version: some mutual fund managers bought more of what they already held in the last minutes of the quarter, which lifted those prices and the fund's reported return.[^ckmr02] If either moved the whole market, the S&P 500 would rise more on the last day of a quarter than at the end of other months:
 
 {% capture code_index %}
 ```python
@@ -63,13 +63,13 @@ print(result, last_day[quarter].mean(), last_day[~quarter].mean())
 {% endcapture %}
 {% include ft-chart.html id="qed-index" src="/assets/data/article-charts.json" label="S&P 500 average return on the last trading day of the quarter and of other months, 1953 to 1990, 1991 to 2002 and 2003 to 2025" code=code_index mcp="Using the daily returns of the S&P 500 index ^GSPC from Yahoo Finance from 1953 to December 2025, what was the average return on the last trading day of March, June, September and December against the last trading day of the other months, for 1953 to 1990, 1991 to 2002 and 2003 to 2025?" %}
 
-**From 1953 to 2025 the S&P 500 rose 0.04% on the average last day of a quarter and 0.09% on the last day of other months, a gap that could simply be chance.**
+**From 1953 to 2025 the S&P 500 did no better on the last day of a quarter than on the last day of other months, and the small difference could simply be chance.**
 
-In no period did the quarter-end day stand out, which fits with where the trades go. Selling losers and buying winners moves money between shares, not into the market, and the funds that pushed up prices did it in the shares where a small purchase moves the price most. Those are small companies, which barely count in an index weighted by size.
+That fits with where the trades go. Selling losers and buying winners moves money from one share to another, not into the market. The managers who pushed up prices did it where a small purchase moves the price most, in small companies, and those barely count in an index weighted by size.
 
 ## Small Companies Jumped, Then Gave It Back
 
-Carhart and his co-authors estimated that the extra return from these last-minute purchases was about 0.5% a year for funds of large companies and well over 2% for funds of small ones. If that was real, small companies should beat large ones on the last day of each quarter and lose that lead again on the first day of the next. The Russell 2000 against the S&P 500 shows exactly that up to 2002:
+Carhart and his co-authors estimated that the last-minute buying added about 0.5% a year to the reported return of funds of large companies and well over 2% for funds of small ones. If that was real, small companies should beat large ones on the last day of a quarter and lose that lead again on the next day. So I compared the Russell 2000 with the S&P 500 on the days around the end of each month:
 
 {% capture code_days %}
 ```python
@@ -99,13 +99,13 @@ for start, end in [(1988, 2002), (2003, 2025)]:
 {% endcapture %}
 {% include ft-chart.html id="qed-days" src="/assets/data/article-charts.json" label="Russell 2000 minus S&P 500 average daily return on the five days before and after the end of a quarter and of other months, 1988 to 2002 and 2003 to 2025" code=code_days mcp="Using the daily returns of the Russell 2000 ^RUT and the S&P 500 ^GSPC from Yahoo Finance, what was the average daily return of the Russell 2000 minus the S&P 500 on the last trading day of March, June, September and December and on the first trading day after it, against the same days at the end of other months, for 1988 to 2002 and 2003 to 2025?" %}
 
-**From 1988 to 2002 the Russell 2000 beat the S&P 500 by 0.73 percentage points on the average last day of a quarter, and fell 0.68 points behind it on the next day.**
+**From 1988 to 2002 small companies beat large ones by about 0.7 percentage points on the average last day of a quarter, and lost almost all of it on the next day.**
 
-On the last day of other months the gap was about 0.1 points, so the jump belonged to the quarter-end. The size of the jump and of the fall the next morning are both far too large to be chance, and together they look like what the study described: a price that was pushed up for one closing print and then fell back once nobody was buying anymore. On the other days around the turn of the month the differences were far smaller. In the second tab, for 2003 to 2025, the jump and the fall are gone.
+At the end of other months the lead on the last day was far smaller, so the jump belonged to the quarter-end. Both the jump and the fall are far too large to be chance. Together they look like what the study described: a price pushed up for one closing print, which falls back once nobody is buying anymore. From 2003 to 2025 the jump and the fall are both gone.
 
 ## The Jump Faded After 2002
 
-Fama and French's small-minus-big factor, the return of small US companies minus large ones, goes back to 1963 and shows when the jump came and went. Over the five years to each year, small companies did this on the last day of a quarter and on the last day of other months:
+Fama and French's small-minus-big factor, the daily return of small US companies minus large ones, goes back to 1963, so it can show when the jump came and when it went:
 
 {% capture code_trend %}
 ```python
@@ -131,15 +131,15 @@ lines = pd.DataFrame(lines).T
 {% endcapture %}
 {% include ft-chart.html id="qed-trend" src="/assets/data/article-charts.json" label="Small minus large US companies on the last trading day of quarter months and of other months, five-year averages, 1967 to 2025" code=code_trend mcp="Using Fama and French's daily small-minus-big factor SMB for the United States from 1963 to December 2025, what was its average return on the last trading day of March, June, September and December and on the last trading day of the other months, over the five years to each year from 1967?" %}
 
-**From 1991 to 2002 small companies beat large ones by 0.83% on the average last day of a quarter, and from 2003 to 2025 by 0.01%.**
+**In the 1990s small companies beat large ones by more than three quarters of a percentage point on the average last day of a quarter, and after 2002 by almost nothing.**
 
-Quarter-ends were good days for small companies from the 1960s, and from 1963 to 1990 they beat large ones by about a quarter of a percentage point on the last day of a quarter. But in those years they didn't give it back the next day outside January, so that period doesn't carry the full mark of prices being pushed up. The jump grew through the 1990s, when it came with the fall the next day, and the change after 2002 is too large to be chance, wherever between 2000 and 2004 the split is put.
+Quarter-ends were already good days for small companies before 1990. In those years, however, they didn't give the lead back the next day, so that period lacks the mark of prices being pushed up. The drop after 2002 is too large to be chance.
 
-The study came out in April 2002. Itzhak Ben-David and his co-authors later found the same pattern in the shares held by hedge funds from 2000 to 2010, at a smaller size, and a follow-up by Xinyu Cui and Olga Kolokolova found no sign of it from 2011 to 2019.[^bdflm13] Did the publicity, more attention from regulators or cheaper and faster trading end it? The data shows the timing, not the cause.
+The study came out in April 2002. Itzhak Ben-David and his co-authors later found the same pattern, at a smaller size, in the shares held by hedge funds from 2000 to 2010, and a follow-up by Xinyu Cui and Olga Kolokolova found no sign of it from 2011 to 2019.[^bdflm13] Whether the publicity, more attention from regulators or cheaper and faster trading ended it, the data can't tell, as it only shows the timing.
 
-## Outside the US, Quarter-Ends Looked Like Other Month-Ends
+## Only the US Showed the Jump and the Fall
 
-Fund managers in Europe and Asia are also judged on quarter-end prices, so the same push could show there. Fama and French build the same small-minus-big factor for other regions from 1990, in US dollars, and on the last day of the month it did this:
+Fund managers in Europe and Asia are judged on quarter-end prices too, so the same push could show there. Fama and French build the same small-minus-big factor for three other regions from 1990, in US dollars:
 
 {% capture code_regions %}
 ```python
@@ -161,13 +161,13 @@ result = pd.DataFrame(result).T
 {% endcapture %}
 {% include ft-chart.html id="qed-regions" src="/assets/data/article-charts.json" label="Small minus large companies on the last trading day of quarter months and of other months in the United States, Europe, Japan and Asia Pacific ex Japan, 1990 to 2025" code=code_regions mcp="Using Fama and French's daily small-minus-big factor SMB for the United States, Europe, Japan and Asia Pacific ex Japan from July 1990 to December 2025, what was its average return on the last trading day of March, June, September and December against the last trading day of the other months?" %}
 
-**From 1990 to 2025 small companies in Europe beat large ones by 0.14% on the last day of a quarter and by 0.11% on the last day of other months, about the same.**
+**In Europe small companies did about as well on the last day of a quarter as on the last day of other months.**
 
-Outside the US small companies did well at the end of every month, a turn-of-the-month pattern that has [an article of its own](/articles/turn-of-the-month-effect), but quarter-ends added little. Japan's gap could simply be chance. Asia Pacific ex Japan, which is mostly Australia and Hong Kong, does show a larger lead on quarter-ends, but small companies there did better on the next day too, so nothing was given back. Only the US shows both the jump and the fall that the study's explanation needs.
+Outside the US small companies did well at the end of every month, a turn-of-the-month pattern that has [an article of its own](/articles/turn-of-the-month-effect), but quarter-ends added little to it. In Japan the extra lead at quarter-ends could simply be chance. Asia Pacific ex Japan, which is mostly Australia and Hong Kong, does show a larger lead at quarter-ends, but small companies there kept doing well on the next day, so nothing was given back. Only the US shows both the jump and the fall that the study's explanation needs.
 
 ## Selling Losers Left Only a Faint Trace
 
-The first version, selling the shares that did badly before the report, should show up in the momentum factor: the return of shares that rose most over the past year minus those that fell most. If managers dump losers and buy winners in the last week of a quarter, winners should beat losers by more in that week. I leave December out, because selling losers to book a tax loss before the year ends, and their rebound in January, drive that week whatever fund managers report:
+The first version, selling the shares that did badly before the report, should show up in the momentum factor. That is the return of the shares that rose most over the past year minus those that fell most. If managers dump losers and buy winners in the last week of a quarter, the winners should do better than usual in that week. I leave December out, because investors sell losers before the year ends to book a tax loss, whatever fund managers report:
 
 {% capture code_momentum %}
 ```python
@@ -193,13 +193,13 @@ result = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="qed-momentum" src="/assets/data/article-charts.json" label="Momentum factor return over the last five trading days of March, June and September and of other months, 1927 to 1990, 1991 to 2002 and 2003 to 2025" code=code_momentum mcp="Using Fama and French's daily US momentum factor from 1927 to December 2025, what was its average compound return over the last five trading days of March, June and September against the last five trading days of the months that don't end a quarter, for 1927 to 1990, 1991 to 2002 and 2003 to 2025?" %}
 
-**Up to 2002 the last week of a quarter was no better for winners over losers than the last week of other months.**
+**Up to 2002 the last week of a quarter was no better for past winners than the last week of other months.**
 
-From 2003 to 2025 winners did beat losers by more in the last week of a quarter, by 0.6% against a small loss in other months. But most of that comes from the financial crisis of 2008 and 2009, when the momentum factor swung hard, and without those two years the gap could simply be chance. From 2013 to 2025 it could be chance as well. So there is no steady sign that selling losers before the report moved prices, even though the trades Lakonishok and his co-authors saw were real.
+After 2002 the winners did gain more in the last week of a quarter. Most of that comes from the financial crisis of 2008 and 2009, when the momentum factor swung hard, and without those two years the difference could simply be chance. So there is no steady sign that selling losers moved prices, even though the trades Lakonishok and his co-authors saw were real.
 
 ## June and December Don't Explain It
 
-Two months could fake a quarter-end jump. In June FTSE Russell rebuilt its US indices every year of this period, which made small companies trade heavily at the end of the month, and in December small companies are lifted by the turn of the year. Leaving both out, and measuring the jump in two other ways, gives this:
+Two months could fake a quarter-end jump. In June FTSE Russell rebuilt its US indices every year, which made small companies trade heavily at the end of the month, and in December small companies are lifted by the turn of the year. So I left both months out and also measured the jump over different days:
 
 {% capture code_checks %}
 ```python
@@ -243,13 +243,13 @@ checks = pd.DataFrame(checks)
 
 **With June and December left out, the last day of March and September still gave small companies about half a percentage point more than other month-ends from 1991 to 2002.**
 
-So the jump wasn't an index rebuild or a year-end effect. The last bar shows the other side: over the last day and the next day together, only about a fifth of the jump was left from 1991 to 2002, because the next day took most of it back.
+That rules out the index rebuild and the turn of the year as the cause. Taking the last day and the next day together, only a small part of it was left, because the next day took most of it back.
 
-The second trap is the window. On the last day alone the jump is gone after 2002, but over the last two days small companies still did about a quarter of a point better at quarter-ends than at other month-ends from 2003 to 2025, a gap too large to be chance. It came without a clear fall on the next day, so it isn't the old pattern, and my reading is that a smaller part of the quarter-end buying moved a day earlier. Next to that, French's factor is a long-short portfolio rebalanced every day, which nobody could buy at those closing prices, so these are measurements of the pattern, not returns anyone earned from it.
+After 2002 the last day alone shows nothing, but over the last two days of a quarter small companies still did a little better than at other month-ends, by more than chance would give. There was no clear fall on the next day, so this isn't the old pattern, and my reading is that a smaller part of the quarter-end buying moved a day earlier. French's factor is rebalanced every day and can't be bought at its closing prices, so nobody earned these returns: they only measure the pattern.
 
 ## What This Means for Performance Measurement
 
-The S&P 500 did no better on the last day of a quarter than on other month-ends from 1953 to 2025, so the market as a whole gives no reason to time purchases or rebalancing around the quarter-end. Small companies did show a pattern: from 1988 to 2002 they jumped on the last day of each quarter and gave it back the next day, the mark of prices pushed up for the report. That jump faded after 2002 and didn't show in Europe or Japan.
+The S&P 500 did no better on the last day of a quarter than at the end of other months, so the market as a whole gives no reason to time purchases or rebalancing around the quarter-end. Small companies did show a pattern: up to 2002 they jumped on the last day of each quarter and gave it back the next day, the mark of prices pushed up for the report. That jump faded after 2002 and never showed in Europe or Japan.
 
 For a professional the lesson is in how returns are measured. A fund of small or thinly traded shares that is judged on its quarter-end price can show a return that is partly gone a day later, and in the 1990s that was large enough to change a ranking. Checking the return against the next day's price, or against an average of the days around the quarter-end, takes that out. What would bring the old reading back is a quarter-end jump in small companies that again reverses the next day, for several years in a row.
 
