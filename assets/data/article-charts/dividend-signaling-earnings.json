@@ -87,7 +87,7 @@
    ],
    "note": [
     "Each year the companies are split into five equal groups on the change in net income in the year of the dividend decision, measured against total assets. A company counts as falling when its net income in the next fiscal year is below that of the year of the decision.",
-    "Set against the companies with an unchanged dividend in the same year and the same fifth, 39% of the 2,131 raisers saw their net income fall the next year, against 49% of the unchanged payers. Averaged year by year over the 29 years, the gap of 10 percentage points has a t-value of -5.8."
+    "Set against the companies with an unchanged dividend in the same year and the same fifth, 39% of the 2,131 raisers saw their net income fall the next year, against 49% of the unchanged payers. Averaged year by year over the 29 years, the gap of 10 percentage points has a t-value of -5.8. Without the matching, 42% of all unchanged payers saw their net income fall the next year."
    ]
   },
   "dsg-react": {
