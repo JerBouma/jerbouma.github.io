@@ -90,9 +90,9 @@ Step three, the note, is where a language model writes freely. I gave Claude Son
 
 A hedge is a second position that gains when the first one loses. The portfolio here is a bond book of EUR 500 million, and bonds lose value when interest rates rise. The hedge is an interest rate swap: you agree to pay a fixed rate and receive the current one, so you gain when rates go up:
 
-{% include mf-steps.html pick="Book=Bonds, EUR 500 million;Hedge=One 10-year swap, or four of different lengths;Rates=All, only short, only long;Also=Wider credit spreads;Show=What can still go wrong" items="you~What I want to know~The request names the risk, the swaps I allow and the moves I worry about.~How much of the interest rate risk in our EUR 500 million bond book should we hedge? Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Show me what happens when all rates rise, when only the short or only the long ones do, and when credit spreads widen. Tell me what can still go wrong.|logic~The code values the book~It loads the bonds, takes the euro area interest rates of the European Central Bank from the Finance Toolkit and works out what each bond is worth.~~The total has to match the last report, with every bond in it.|logic~The code sizes the swaps~It works out what the book loses when rates rise a little and picks the size at which the swap gains the same. One 10-year swap has to be EUR 407 million for that.~~After the hedge, a small rise in all rates should cost next to nothing.|agent~The agent explains what is left~It says in plain words where each hedge falls short.~What can still go wrong after each hedge, and what would it take to fix that?" %}
+{% include mf-steps.html pick="Book=Bonds, EUR 500 million;Hedge=One 10-year swap, or four of different lengths;Rates=All, only short, only long;Also=Wider credit spreads;Show=What can still go wrong" items="you~What I want to know~The request names the risk, the swaps I allow and the moves I worry about.~How much of the interest rate risk in our EUR 500 million bond book should we hedge? Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Let four things go wrong one after another: all rates rise by 1 point, then only the short ones, then only the long ones, and then credit spreads widen. Tell me what can still go wrong.|logic~The code values the book~It loads the bonds, takes the euro area interest rates of the European Central Bank from the Finance Toolkit and works out what each bond is worth.~~The total has to match the last report, with every bond in it.|logic~The code sizes the swaps~It works out what the book loses when rates rise a little and picks the size at which the swap gains the same. One 10-year swap has to be EUR 407 million for that.~~After the hedge, a small rise in all rates should cost next to nothing.|agent~The agent explains what is left~It says in plain words where each hedge falls short.~What can still go wrong after each hedge, and what would it take to fix that?" %}
 
-When rates rise by 1 point the book loses EUR 32 million, and the swap makes up for it. It works the other way round as well, so with a hedge you also give up the gain when rates fall:
+Here the four things go wrong in turn, each by 1 point. The space between the lines is what the swaps have earned back:
 
 {% capture code_hedge %}
 ```python
@@ -153,26 +153,24 @@ def result(hedge, shift=flat, credit=0.0):
     return book(shift, credit) - book() + swaps
 
 
-scenarios = {
-    "Rates -200bp": move([1], [-2]), "Rates -100bp": move([1], [-1]), "Rates -50bp": move([1], [-0.5]),
-    "Rates +50bp": move([1], [0.5]), "Rates +100bp": move([1], [1]), "Rates +200bp": move([1], [2]),
-    "Steeper": move([1, 30], [0.25, 1]), "Flatter": move([1, 30], [1, 0.25]),
-    "Short end +100bp": move([2, 10], [1, 0]), "Long end +100bp": move([10, 30], [0, 1]),
-    "7 year +100bp": move([2, 7, 15], [0, 1, 0]),
+# Four things go wrong one after another, each by 1 percentage point
+steps = {
+    "All rates": (move([1], [1]), 0), "Short rates": (move([2, 10], [1, 0]), 0),
+    "Long rates": (move([10, 30], [0, 1]), 0), "Credit spreads": (flat, 0.01),
 }
-for name, shift in scenarios.items():
-    print(f"{name:18} {result({}, shift):8.2f} {result(one_swap, shift):8.2f} {result(four_swaps, shift):8.2f}")
-credit = [result(h, credit=0.01) for h in ({}, one_swap, four_swaps)]
-print(f"{'Spreads +100bp':18} {credit[0]:8.2f} {credit[1]:8.2f} {credit[2]:8.2f}")
+shift, credit = flat, 0.0
+for name, (rates, spread) in steps.items():
+    for share in np.arange(0.1, 1.01, 0.1):  # in ten small steps, as in the chart
+        lost = [result(h, shift + share * rates, credit + share * spread) for h in ({}, one_swap, four_swaps)]
+    print(f"{name:15} no hedge {lost[0]:6.1f}  one swap {lost[1]:6.1f}  four swaps {lost[2]:6.1f}")
+    shift, credit = shift + rates, credit + spread
 ```
 {% endcapture %}
-{% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="Gain or loss of the bonds and the swap when rates move" code=code_hedge %}
+{% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="What the bond book loses with no hedge, one swap and four swaps" code=code_hedge %}
 
-Rates do not always move together. One swap hardly helps when only the short rates rise, while four swaps of different lengths cover that too:
+One swap holds when all rates rise together, and slips as soon as only the short or only the long ones move. Four swaps of different lengths hold through all three. Neither helps when credit spreads widen, because a spread is the extra interest a company pays on top of the market rate and a swap only follows the market rate.
 
-{% include ft-chart.html id="model-hedge-moves" src="/assets/data/modelling-charts.json" label="Gain or loss without a hedge, with one swap and with four swaps" code=code_hedge %}
-
-Neither hedge helps when credit spreads widen, which costs EUR 10 million either way. A spread is the extra interest a company pays on top of the market rate, and a swap only follows the market rate.
+In the end the book has lost EUR 54 million without a hedge, 19 million with one swap and 9 million with four. That protection has a price: when all rates fall by 1 point the bonds gain EUR 36 million, and the swap takes that away.
 
 **A hedge covers only the moves it was sized on, so the list of scenarios is part of the request.**
 

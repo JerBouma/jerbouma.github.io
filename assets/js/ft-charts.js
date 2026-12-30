@@ -271,7 +271,7 @@
         // xevery: many narrow bars, close together
         barGap: isBar && spec.xevery ? '0%' : undefined,
         barCategoryGap: isBar && spec.xevery ? '18%' : undefined,
-        lineStyle: { width: s.dots ? 0 : isClose ? 2.2 : 1.8, type: s.dashed ? 'dashed' : 'solid' },
+        lineStyle: { width: s.dots ? 0 : s.width || (isClose ? 2.2 : 1.8), type: s.dashed ? 'dashed' : 'solid' },
         emphasis: { focus: 'series' },
         smooth: !!spec.smooth,
         // area: fill under the line, fading out (drawdowns, cumulative values)
@@ -290,7 +290,7 @@
     if (spec.bands && series.length) {
       series[0].markArea = { silent: true, itemStyle: { color: 'rgba(148, 163, 184, 0.12)' },
         label: { color: muted, fontSize: 11, position: 'insideTop' },
-        data: spec.bands.map(function (b) { return [{ name: b.label || '', xAxis: b.from }, { xAxis: b.to }]; }) };
+        data: spec.bands.map(function (b) { return [{ name: b.label || '', xAxis: b.from, itemStyle: b.color ? { color: b.color } : undefined, label: b.color ? { fontSize: window.innerWidth < 520 ? 11 : 13, lineHeight: 16, color: css('--text-primary', '#f8fafc') } : undefined }, { xAxis: b.to }]; }) };
     }
     // markers: vertical lines at events, labelled
     if (spec.markers && series.length) {
@@ -351,6 +351,13 @@
       series.push({ name: '_low' + k, type: 'line', data: low, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false }, silent: true },
         { name: '_fill' + k, type: 'line', data: band, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: f.color || 'rgba(56, 189, 248, 0.14)', opacity: 1 }, tooltip: { show: false }, silent: true });
     });
+    // texts: a few words inside the plot, such as what a shaded area stands for:
+    // [{"x": "...", "y": -20, "text": "...", "color": "#a78bfa", "wide": true}], wide: not on a phone
+    (spec.texts || []).forEach(function (t, k) {
+      if (t.wide && window.innerWidth < 520) return;
+      series.push({ name: '_text' + k, type: 'scatter', data: [[t.x, t.y]], symbolSize: 0.1, silent: true, tooltip: { show: false }, z: 5, itemStyle: { opacity: 1 },
+        label: { show: true, position: 'inside', formatter: t.text, color: t.color || css('--text-primary', '#f8fafc'), fontSize: window.innerWidth < 520 ? 12 : 16, fontWeight: 600, lineHeight: window.innerWidth < 520 ? 14 : 19 } });
+    });
     var legendNames = spec.series.filter(function (s) { return !s.reference && !s.background; }).map(function (s) { return s.name; });
     // direct labels: a line chart of two to five series names each line at its end,
     // in its colour, instead of a legend to match colours against (FT, Datawrapper).
@@ -367,16 +374,17 @@
         var src = spec.series[i];
         if (!src || src.reference || src.background) return;
         var color = src.color || PALETTE[i % PALETTE.length];
-        se.endLabel = { show: true, formatter: '{a}', color: color, fontSize: 12, fontWeight: 600, distance: 6 };
+        se.endLabel = { show: true, formatter: spec.endValues ? '{a}\n' + fmt(src.data[src.data.length - 1]) : '{a}', color: color, fontSize: spec.endValues ? 14 : 12, lineHeight: spec.endValues ? 18 : undefined, fontWeight: 600, distance: 6 };
         se.labelLayout = { moveOverlap: 'shiftY' };
         se.emphasis = { focus: 'series', endLabel: { show: true } };
       });
-      labelRoom = Math.min(170, 14 + 7 * Math.max.apply(null, lines.map(function (s) { return String(s.name).length; })));
+      labelRoom = Math.min(170, 14 + (spec.siteFont ? 9 : 7) * Math.max.apply(null, lines.map(function (s) { return String(s.name).length; })));
     }
     return {
       animationDuration: 600,
       color: PALETTE,
-      textStyle: { fontFamily: 'inherit', color: text, fontSize: 13 },
+      // a canvas can't read 'inherit' and falls back to 10px; siteFont draws the sizes as set
+      textStyle: { fontFamily: spec.siteFont ? getComputedStyle(document.body).fontFamily : 'inherit', color: text, fontSize: 13 },
       grid: { left: 8, right: direct ? labelRoom : spec.axes && spec.axes.length > 2 ? (window.innerWidth < 520 ? 30 : 64) : 28, top: direct || solo ? 16 : 44, bottom: 12 + (spec.xname ? 26 : 0), containLabel: true },
       legend: { show: !direct && !solo, data: legendNames, top: 0, left: 0, textStyle: { color: text, fontSize: window.innerWidth < 520 ? 12 : 13 }, itemGap: window.innerWidth < 520 ? 8 : 10, icon: 'roundRect', itemWidth: 12, itemHeight: 8, type: 'scroll', pageTextStyle: { color: muted } },
       tooltip: {
