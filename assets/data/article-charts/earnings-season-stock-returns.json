@@ -1,0 +1,297 @@
+{
+ "charts": {
+  "ers-calendar": {
+   "type": "bar",
+   "title": "When S&P 500 companies report their earnings",
+   "x": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "series": [
+    {
+     "name": "Share of the releases",
+     "data": [
+      0.023522,
+      0.014544,
+      0.112958,
+      0.24219,
+      0.256056,
+      0.15058,
+      0.055672,
+      0.049289,
+      0.032197,
+      0.012533,
+      0.009891,
+      0.021231,
+      0.019337
+     ]
+    }
+   ],
+   "format": "percent",
+   "cards": false,
+   "xname": "Week after the end of the quarter",
+   "subtitle": "Share of the earnings releases of S&P 500 members that came out in each week after the end of a calendar quarter, 2000 to 2025",
+   "note": [
+    "Each release of a company that was in the S&P 500 at the month-end before it, 42,768 releases in all. The calendar holds about 278 releases per quarter in 2000 and about 504 in 2025: early on it misses many companies that left the index later, so the earliest years rest on fewer companies.",
+    "Week 1 starts on the day after the quarter ends. Companies whose fiscal quarter ends in another month report in the weeks between the seasons. Week 13 includes the odd day or two at the end of a quarter."
+   ],
+   "source": "S&P 500 members, earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025"
+  },
+  "ers-moves": {
+   "type": "tabs",
+   "title": "Daily moves of S&P 500 shares around their earnings release and of the index",
+   "tabs": [
+    {
+     "label": "A company around its release",
+     "type": "line",
+     "title": "Daily move of a company's shares around its earnings release",
+     "x": [
+      "-10",
+      "-9",
+      "-8",
+      "-7",
+      "-6",
+      "-5",
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Trading days from the release (0 = release day)",
+     "series": [
+      {
+       "name": "Average daily move",
+       "data": [
+        0.014024,
+        0.013727,
+        0.013683,
+        0.013697,
+        0.013798,
+        0.013944,
+        0.013846,
+        0.013712,
+        0.013861,
+        0.01437,
+        0.0282,
+        0.027181,
+        0.01565,
+        0.014387,
+        0.014034,
+        0.013922,
+        0.013691,
+        0.013773,
+        0.013563,
+        0.01358,
+        0.013635
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "0",
+       "label": "Release"
+      }
+     ],
+     "subtitle": "Average size of the daily price change (up or down) of S&P 500 members from ten trading days before to ten after their earnings release, 2000 to 2025",
+     "source": "S&P 500 members, earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025"
+    },
+    {
+     "label": "The index in busy and quiet weeks",
+     "type": "bar",
+     "title": "Daily move of the S&P 500 in busy and quiet reporting weeks",
+     "x": [
+      "Five busiest weeks of each quarter",
+      "Other weeks"
+     ],
+     "series": [
+      {
+       "name": "Average daily move of the S&P 500",
+       "data": [
+        0.008033,
+        0.008076
+       ]
+      }
+     ],
+     "format": "percent",
+     "cards": false,
+     "subtitle": "Average size of the daily price change (up or down) of the S&P 500 in the five weeks of each quarter with the most earnings releases and in the other weeks, 2000 to 2025",
+     "source": "S&P 500 members and earnings release dates via FinancialModelingPrep; S&P Dow Jones Indices, S&P 500 via Yahoo Finance; data to 31 December 2025"
+    }
+   ],
+   "note": [
+    "Day 0 is the first trading day on or after the release date. Many companies report after the close, so the price reacts on day 1. The size of a move is the absolute daily change, without the sign: a company's shares moved 2.7% on average on day 1, against 1.4% on the days furthest from the release.",
+    "Busy weeks are the five weeks of each calendar quarter with the most releases; they held 84% of all releases."
+   ]
+  },
+  "ers-weeks": {
+   "type": "bar",
+   "title": "S&P 500 weekly return in busy and quiet reporting weeks",
+   "x": [
+    "2000 to 2025",
+    "2000 to 2012",
+    "2013 to 2025"
+   ],
+   "series": [
+    {
+     "name": "Five busiest weeks of each quarter",
+     "data": [
+      0.001345,
+      9e-05,
+      0.002601
+     ]
+    },
+    {
+     "name": "Other weeks",
+     "data": [
+      0.001517,
+      0.00042,
+      0.002613
+     ]
+    }
+   ],
+   "format": "percent",
+   "cards": false,
+   "subtitle": "Average weekly price change of the S&P 500 in the five weeks of each quarter with the most earnings releases of its members and in the other weeks, 2000 to 2025, 2000 to 2012 and 2013 to 2025",
+   "note": [
+    "2000 to 2025: 0.13% against 0.15% (t-value -0.13; 520 busy and 836 other weeks); 2000 to 2012: 0.01% against 0.04% (t-value -0.15; 260 busy and 418 other weeks); 2013 to 2025: 0.26% against 0.26% (t-value -0.01; 260 busy and 418 other weeks). A t-value below 2 means the gap could simply be chance.",
+    "The median week gives the same picture: 0.26% in busy weeks and 0.25% in the other weeks from 2000 to 2025. The index rose in 57% of busy weeks and 56% of the others."
+   ],
+   "source": "S&P 500 members and earnings release dates via FinancialModelingPrep; S&P Dow Jones Indices, S&P 500 via Yahoo Finance; data to 31 December 2025"
+  },
+  "ers-premium": {
+   "type": "bar",
+   "title": "S&P 500 shares around their earnings release against the other members",
+   "x": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Return around the release minus the other members",
+     "data": [
+      0.00307,
+      0.003499,
+      0.00715,
+      0.005137,
+      0.005401,
+      0.00538,
+      0.002387,
+      0.00263,
+      0.001675,
+      0.000732,
+      0.000634,
+      -0.001383,
+      -0.001059,
+      0.000673,
+      0.001749,
+      0.002193,
+      0.001818,
+      -0.002651,
+      -0.001902,
+      0.004872,
+      -0.000151,
+      -0.002564,
+      -0.001325,
+      -0.00071,
+      0.001811,
+      -0.004107
+     ]
+    }
+   ],
+   "format": "percent",
+   "cards": false,
+   "subtitle": "Average return of an S&P 500 member from the day before to the day after its earnings release, minus the average return of the other members on those days, per year, 2000 to 2025",
+   "note": [
+    "For each of 41,095 releases, the member's return over the three trading days around it minus the equally weighted return of the members without a release on those days, averaged per quarter and then over the quarters of each year.",
+    "From 2000 to 2007 the gap averaged 0.43% per release (t-value 5.4, positive in 91% of quarters); from 2008 to 2025 0.00% (t-value 0.0), which could simply be chance. Frazzini and Lamont's paper on the premium came out in 2007.",
+    "The calendar holds release dates for about 55% of the members in 2000 and 70% in 2007, and misses mostly companies that later left the index, so the early years lean towards survivors. With only the 351 companies that have releases both before and after 2008, the gap was 0.44% per release from 2000 to 2007 and -0.01% from 2008 to 2025. As a placebo, from 2008 to 2015 the companies that still reported in 2024 or 2025 had a gap of 0.17% (t-value 2.8), against 0.07% for all companies: a survivor lean adds about a tenth of a percentage point, a part of the early lead and not all of it."
+   ],
+   "source": "S&P 500 members, earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025"
+  },
+  "ers-checks": {
+   "type": "bar",
+   "title": "S&P 500 weekly return in and outside earnings season, other periods",
+   "x": [
+    "1950 to 1974",
+    "1975 to 1999",
+    "2000 to 2025",
+    "Without crisis years"
+   ],
+   "series": [
+    {
+     "name": "Earnings season",
+     "data": [
+      0.000545,
+      0.002803,
+      0.002307,
+      0.001864
+     ]
+    },
+    {
+     "name": "Other weeks",
+     "data": [
+      0.001631,
+      0.002425,
+      0.000918,
+      0.001493
+     ]
+    }
+   ],
+   "format": "percent",
+   "cards": false,
+   "subtitle": "Average weekly price change of the S&P 500 in earnings season (the third to seventh week after each quarter end) and in the other weeks, 1950 to 2025; the last pair is 2000 to 2025 without 2008, 2009 and 2020",
+   "note": [
+    "Before 2000 there are no release dates, so earnings season is the third to the seventh week after each quarter end: the five weeks that held 82% of the releases from 2000 to 2025. Companies may have reported later in the 1950s and 1960s, so this is an approximation.",
+    "1950 to 1974: 0.05% against 0.16% (t-value -1.10); 1975 to 1999: 0.28% against 0.24% (t-value 0.32); 2000 to 2025: 0.23% against 0.09% (t-value 1.04); Without crisis years: 0.19% against 0.15% (t-value 0.30). None of the gaps is large enough to rule out chance."
+   ],
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance; S&P 500 earnings release dates via FinancialModelingPrep; data to 31 December 2025"
+  }
+ }
+}
