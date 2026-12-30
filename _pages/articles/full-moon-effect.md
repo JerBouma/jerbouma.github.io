@@ -4,7 +4,7 @@ seo_title: "The Full Moon Effect in Stocks Tested, 1928 to 2025"
 date: 2037-04-28 15:00:00 +0200
 last_modified_at: 2037-04-28
 permalink: /articles/full-moon-effect
-excerpt: "From 1973 to 2001 the S&P 500 rose about 6% a year on the days around the new moon and 3% around the full moon. After the papers on it came out, the gap was gone."
+excerpt: "From 1973 to 2001 the S&P 500 rose about 6% a year on the days around the new moon and 3% around the full moon. In the years after their data ended, the gap was gone."
 description: "The full moon effect tested on the S&P 500 from 1928 to 2025 and twelve other markets: a gap in the years it was found, none after, and no gain from trading it."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Two studies from 2001 found that stocks earned less around the full moon than around the new moon. I tested it on almost a century of S&P 500 prices and on twelve other markets."
+standfirst: "Two studies from the early 2000s found that stocks earned less around the full moon than around the new moon. I tested it on almost a century of S&P 500 prices and on twelve other markets."
 key_points:
   - "From 1973 to July 2001 the S&P 500 rose about 6% a year on the days around the new moon and 3% on the days around the full moon."
   - "From August 2001 to 2025 the full moon days did slightly better, in the S&P 500 and in nine of twelve other stock markets."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2001 two US professors, Ilia Dichev and Troy Janes, reported that US stock returns in the 15 days around a full moon were about half those in the 15 days around a new moon. A team at the University of Michigan, Kathy Yuan, Lu Zheng and Qiaoqiao Zhu, found the same in 48 countries and put the gap at 3% to 5% a year.
+In a working paper of 2001, two US professors, Ilia Dichev and Troy Janes, reported that US stock returns in the 15 days around a full moon were about half those in the 15 days around a new moon. A team at the University of Michigan, Kathy Yuan, Lu Zheng and Qiaoqiao Zhu, found the same in 48 countries and put the gap at 3% to 5% a year.
 
-Do stocks earn less around the full moon? In the years those studies covered, the S&P 500 did: from 1973 to July 2001 its price rose about 6% a year on the days around the new moon and about 3% on the days around the full moon. Before 1973 the gap was close to zero, and after the studies it turned slightly the other way, in the S&P 500 and in most of twelve other stock markets. Trading on it would have earned less than simply holding shares.
+Do stocks earn less around the full moon? In the years those studies covered, the S&P 500 did: from 1973 to July 2001 its price rose about 6% a year on the days around the new moon and about 3% on the days around the full moon. Before 1973 the gap was close to zero, and in the years after their data ended it turned slightly the other way, in the S&P 500 and in most of twelve other stock markets. Trading on it would have earned less than simply holding shares.
 
 The textbook expects this. Prices should follow something close to a random walk, so a pattern that anyone with a calendar can see should not last, and shares pay a reward for their risk over cash in the long run. This test is about the timing within a month. It says nothing against holding shares: the market rose over these years on full moon days too. I use the daily closing prices of the S&P 500 from 1928, Kenneth French's daily US market returns and twelve other stock indices from 2001, all to December 2025.
 
@@ -80,7 +80,7 @@ per_year = pd.DataFrame(per_year).T
 
 **From 1973 to July 2001, the years Yuan, Zheng and Zhu studied, the S&P 500 rose about 6% a year on the new moon days and 3% on the full moon days.**
 
-That is the size of gap they found worldwide. In one index on its own, though, it could simply be chance: daily prices swing too much for 29 years to tell a gap of that size apart from luck. Before 1973 the two halves earned about the same. After the studies came out, the full moon days did slightly better. The narrower periods of the paper, the moon's date and three days on either side, tell the same story: a clear gap in the paper's years and almost none after.
+That is the size of gap they found worldwide. In one index on its own, though, it could simply be chance: daily prices swing too much for 29 years to tell a gap of that size apart from luck. Before 1973 the two halves earned about the same, and from August 2001 the full moon days did slightly better. The narrower periods of the paper, the moon's date and three days on either side, tell the same story: a clear gap in the paper's years and almost none after.
 
 ## The Full Moon Itself Was an Ordinary Day
 
@@ -160,7 +160,7 @@ gaps = pd.Series(gaps).sort_values(ascending=False)
 
 **From August 2001 to 2025 the full moon days did better than the new moon days in ten of the thirteen markets.**
 
-India's Sensex was the clear exception, with a gap of about 3% a year in the direction the theory predicts, and none of the gaps either way was too large to be chance. These are mostly large, developed markets, and Yuan, Zheng and Zhu found the effect larger in emerging ones, so this does not retest all 48 of their countries. But in the markets where most professionals invest, the pattern did not carry on after it was published.
+India's Sensex was the clear exception, with a gap of about 3% a year in the direction the theory predicts, and none of the gaps either way was too large to be chance. These are mostly large, developed markets, and Yuan, Zheng and Zhu found the effect larger in emerging ones, so this does not retest all 48 of their countries. But in the markets where most professionals invest, the pattern did not carry on past the data it was found in.
 
 ## Trading the Moon Earned Less Than Holding Shares
 
@@ -209,9 +209,7 @@ growth = (1 + strategies).groupby(strategies.index.year).prod().cumprod()
 
 **From 1928 to 2025 being in the market only around the new moon earned 7.5% a year, against 10.0% for holding the market all the time.**
 
-Any rule that is out of shares half the time trails the market, so the fairer comparison is with the other half. The full moon days alone, with bills the rest of the time, earned 5.6% a year. In the years Yuan, Zheng and Zhu studied, the new moon half did clearly better than the full moon half, but after them it did slightly worse. With an assumed cost of 0.1% for every switch into shares and back, the new moon rule earned about 6% a year over the whole period, little more than the full moon half without costs.
-
-For a long-term investor the comparison that counts is with holding the market, which collected the return of both halves.
+Any rule that is out of shares half the time trails the market, so the fairer comparison is with the other half. The full moon days alone, with bills the rest of the time, earned 5.6% a year. In the years Yuan, Zheng and Zhu studied, the new moon half did clearly better than the full moon half, but after them it did slightly worse. With an assumed cost of 0.1% for every switch into shares and back, the new moon rule earned about 6% a year over the whole period, little more than the full moon half without costs. A long-term investor who held the market collected the return of both halves.
 
 ## Made-Up Cycles Did as Well as the Moon
 
@@ -252,11 +250,11 @@ share = (gaps.abs() >= 0.0305).mean()
 
 Over the whole period from 1928 it was six in ten. The moon's gap sits well inside the spread that chance produces, which is what a pattern found by looking through many calendars would look like.
 
-The other trap is a few very large days. Ten of the twenty largest daily moves since 1928 fell around a full moon and ten around a new moon. Without those twenty days the gap over the whole period grew from about 1% to 1.5% a year, still a difference that could simply be chance. So the result does not rest on one crash.
+The other trap is a few very large days. Ten of the twenty largest daily moves since 1928 fell around a full moon and ten around a new moon. Without those twenty days the gap over the whole period grew from about 1% to 1.5% a year, so it does not rest on one crash, but it remained a difference that could simply be chance.
 
 ## What This Means for Reading a Calendar Pattern
 
-The full moon effect did not pass the test. In the S&P 500 the days around the new moon did better than those around the full moon from 1973 to 2001, the years in which it was found, by about the size the studies reported. Before then the gap was small, and after them it turned slightly the other way, in the S&P 500 and in most large stock markets. Made-up cycles produced gaps as large as the moon's, and trading on it earned less than holding shares. It is no reason to change an allocation or the timing of a trade. For the next calendar pattern I would ask how many other ways of splitting the calendar could have been tried, whether there is a reason for it that the data can check, and how it did in the years after it was published. The [Monday effect](/articles/monday-effect) and the [September effect](/articles/september-effect) are two more patterns tested that way.
+The full moon effect did not pass the test. The gap was there in the S&P 500 in the years it was found in, at about the size the studies reported, and it was gone in the years after their data ended. That is no reason to change an allocation or the timing of a trade. For the next calendar pattern I would ask how many other ways of splitting the calendar could have been tried, whether there is a reason for it that the data can check, and how it did after the data it was found in. The [Monday effect](/articles/monday-effect) and the [September effect](/articles/september-effect) are two more patterns tested that way.
 
 [^yzz]: [Kathy Yuan, Lu Zheng and Qiaoqiao Zhu, Are Investors Moonstruck? Lunar Phases and Stock Returns, Journal of Empirical Finance, 2006 (author's copy)](https://personal.lse.ac.uk/yuan/papers/lunar.pdf){:target="_blank"}
 [^cfo]: [Theresa Sullivan Barger, Bad Moon Rising?, CFO, 27 December 2006](https://www.cfo.com/news/bad-moon-rising/675658/){:target="_blank"}
