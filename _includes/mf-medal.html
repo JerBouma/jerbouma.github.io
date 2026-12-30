@@ -1,0 +1,7 @@
+{%- comment -%} One figure on its way through the data layers: the raw file, then bronze, silver and gold. items: "icon~name~text~the figure there~small line|..." {%- endcomment -%}
+<ol class="mf-medal">
+  {%- assign items = include.items | split: "|" -%}
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <li class="is-{{ f[1] | downcase }}"><i class="fas fa-{{ f[0] }}" aria-hidden="true"></i><strong>{{ f[1] }}</strong><span>{{ f[2] }}</span><div><small>{{ include.example }}</small><b>{{ f[3] }}</b><em>{{ f[4] }}</em></div></li>
+  {%- endfor %}
+</ol>

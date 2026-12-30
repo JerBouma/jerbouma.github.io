@@ -4285,8 +4285,6 @@ modelling:
         url: /modelling/production#access-and-setup
       - title: "Data Engineering"
         url: /modelling/production#data-engineering
-      - title: "The Model"
-        url: /modelling/production#the-model
       - title: "CI/CD"
         url: /modelling/production#cicd
       - title: "Scheduled Jobs"
@@ -4295,8 +4293,6 @@ modelling:
         url: /modelling/production#agents-and-apps
       - title: "Monitoring and Recovery"
         url: /modelling/production#monitoring-and-recovery
-      - title: "Azure, Databricks and GitHub"
-        url: /modelling/production#azure-databricks-and-github
   - title: "Governance"
     url: /modelling/governance
     children:

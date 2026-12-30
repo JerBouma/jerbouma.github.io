@@ -1357,6 +1357,45 @@ body[class*="modelling"] .page__content figcaption, figure[class*="mf-"] figcapt
   }
 }
 
+// one figure through the data layers (mf-medal), each layer in its own metal
+.mf-medal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin: 1.4em 0 1.6em; padding: 0; list-style: none; font-style: normal;
+  li { position: relative; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 14px; border: 1px solid color-mix(in srgb, var(--m) 55%, transparent); border-top: 5px solid var(--m); border-radius: 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--m) 24%, transparent), color-mix(in srgb, var(--m) 6%, transparent) 70%); }
+  li:not(:last-child)::after { content: "\2192"; position: absolute; top: 50%; right: -23px; width: 20px; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem; text-align: center; }
+  .is-raw { --m: #64748b; border-style: dashed; }
+  .is-bronze { --m: #cd7f32; }
+  .is-silver { --m: #c0c7d0; }
+  .is-gold { --m: #e5b93c; }
+  li > i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--m); color: #0b1220; font-size: 0.95rem; }
+  .is-raw > i { color: #fff; }
+  strong { color: var(--text-primary); font-size: 1.05rem; }
+  span { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.45; }
+  div { display: flex; flex-direction: column; margin-top: auto; padding-top: 9px; border-top: 1px solid color-mix(in srgb, var(--m) 40%, transparent); }
+  small { color: var(--text-muted); font-size: 0.7rem; }
+  b { color: var(--text-primary); font-size: 0.95rem; }
+  em { color: var(--text-muted); font-size: 0.74rem; font-style: normal; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { grid-template-columns: 1fr;
+    li:not(:last-child)::after { content: "\2193"; top: auto; bottom: -25px; right: calc(50% - 10px); transform: none; }
+  }
+}
+html[data-theme="light"] .mf-medal { .is-silver { --m: #9aa5b4; } .is-gold { --m: #d9a520; } }
+
+// the site's own list and table padding is just as strong otherwise
+body .page__content ol.mf-medal, body .page__content ol.mf-tower { padding-left: 0 !important; }
+@media (max-width: 600px) {
+  body:has(.mf-tools) .page__content table th { padding: 9px 6px !important; font-size: 0.6rem !important; letter-spacing: 0 !important; }
+  body:has(.mf-tools) .page__content table td { padding: 9px 6px !important; font-size: 0.76rem !important; }
+}
+
+// the tools worth a look, at the end of a block (mf-tools)
+.mf-tools { margin: 1.6em 0 1.2em; padding: 12px 16px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); font-style: normal;
+  p { margin: 0 0 6px !important; color: var(--text-muted); font-size: 0.74rem !important; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(9em, 0.42fr) 1fr; gap: 2px 14px; margin: 0 !important; padding: 5px 0; font-size: 0.86rem; }
+  a { font-weight: 600; }
+  span { color: var(--text-secondary); }
+  @media (max-width: 600px) { li { grid-template-columns: 1fr; } }
+}
+
 .mf-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; font-style: normal;
   > div { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--card-border); border-top: 3px solid var(--c); border-radius: 8px; }
   small { color: var(--text-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
