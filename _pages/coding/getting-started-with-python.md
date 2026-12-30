@@ -41,7 +41,7 @@ Ask a language model the same question about a share twice and you can get two d
 
 {% include mf-runs.html %}
 
-**Nothing about the prompt changed between tries, and the answer did.** A language model recalls where it should calculate, and nothing in a single answer tells you that the next one will differ. A share's profitability quoted from memory would look plausible, and a backtest built on such figures would look fine until someone ran it again.
+**Nothing about the prompt changed between tries, but the answer did.** A language model recalls where it should calculate, and nothing in a single answer tells you that the next one will differ. A share's profitability quoted from memory would look plausible, and a backtest built on such figures would look fine until someone ran it again.
 
 A function returns the same output for the same input every time, and an agent works with probabilities. So **anything that can be solved with logic should be**, and one question sorts most tasks:
 
