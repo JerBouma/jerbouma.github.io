@@ -4,7 +4,7 @@ seo_title: "Daylight Saving Time and the Stock Market Tested, 1967 to 2025"
 date: 2037-05-12 15:00:00 +0200
 last_modified_at: 2037-05-12
 permalink: /articles/daylight-saving-time-stocks
-excerpt: "From 1967 to 1997 the S&P 500 fell 0.36% on the average weekend the clocks changed, against 0.04% on other weekends. Two crash Mondays made most of that gap, and after 1997 it was gone."
+excerpt: "In the years of a well-known study, the S&P 500 did fall more on the weekends the clocks changed. Two crash Mondays made most of that gap, and after 1997 it was gone."
 description: "The daylight saving time effect tested on the S&P 500 from 1967 to 2025 and thirteen other markets: a gap that rests on two crashes, and none after 1997."
 layout: single
 classes: wide-sidebar article-document
@@ -15,8 +15,8 @@ share: true
 series: ideas
 standfirst: "A well-known study from 2000 found that shares fell on the weekends the clocks changed, and blamed the lost sleep. I tested it on almost sixty years of S&P 500 prices and on thirteen other markets."
 key_points:
-  - "From 1967 to 1997 the S&P 500 fell 0.36% on the average weekend the clocks changed, against 0.04% on other weekends."
-  - "Two Mondays made most of that gap: the second fall after the crash of October 1987 and the Asian crisis sell-off of October 1997. Without them the gap was less than a tenth of a percentage point."
+  - "From 1967 to 1997 the S&P 500 lost about a third of a percent on the average weekend the clocks changed, and almost nothing on other weekends."
+  - "Two crash Mondays, in October 1987 and October 1997, made most of that gap. Without them about three quarters of it disappears."
   - "From 1998 to 2025 none of fourteen stock markets showed a gap too large to be chance, so the pattern did not last."
 cover:
   image: /assets/images/articles/daylight-saving-time-stocks/cover.jpg
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2000 three Canadian economists, Mark Kamstra, Lisa Kramer and Maurice Levi, reported in the American Economic Review that US shares did badly on the two weekends a year the clocks change. On those weekends the market fell two to five times as much as on an ordinary weekend, which they put at a loss of $31 billion in a single day on the New York, American and NASDAQ exchanges.
+In 2000 three Canadian economists, Mark Kamstra, Lisa Kramer and Maurice Levi, reported in the American Economic Review that US shares did badly on the two weekends a year the clocks change. They put the damage at $31 billion in a single day on the New York, American and NASDAQ exchanges.
 
-Do stocks really fall when the clocks change? In the years they studied, the S&P 500 did: from 1967 to 1997 it fell 0.36% on the average clock-change weekend, against 0.04% on other weekends. Two crash Mondays made most of that gap, though, one in the weeks after the crash of October 1987 and one in the Asian financial crisis of 1997, and from 1998 to 2025 there was no gap worth the name in the S&P 500 or in thirteen other markets.
+Do stocks really fall when the clocks change? In the years they studied, the S&P 500 did. Two crash Mondays made most of that gap, though, one a week after Black Monday in October 1987 and one in the Asian financial crisis of 1997. From 1998 to 2025 there was no real gap in the S&P 500 or in thirteen other markets.
 
-The textbook expects that outcome. Share prices should move close to a random walk, so a date anyone can look up in a calendar should not move them in a predictable way. This test looks only at index prices over a weekend. Whether a lost hour of sleep makes people decide worse is a question for sleep research, and nothing here says it doesn't. I use the daily closing prices of the S&P 500 from 1967 and those of thirteen other stock indices from 1998, all to December 2025.
+The textbook expects that outcome. Day-to-day moves in share prices should be close to unpredictable, so a date anyone can look up in a calendar should not move them in a predictable way. This test looks only at index prices over a weekend. Whether a lost hour of sleep makes people decide worse is a question for sleep research, and nothing here says it doesn't. I use the daily closing prices of the S&P 500 from 1967 and those of thirteen other stock indices from 1998, all to December 2025.
 
-## The Clock-Change Weekends Were Weaker in the Years They Studied
+## The Clock-Change Weekends Were Weaker in the Years of the Study
 
 The idea comes from sleep research. A change of the clocks upsets people's sleep for a few days, and studies found more traffic accidents on the days after it. Kamstra, Kramer and Levi argued that the same disruption could make investors more anxious, so that "they may prefer safer investments and shun risk in trades during the trading day following a disturbance in their sleep patterns".[^kkl] They compared the weekends the clocks changed with all other weekends, from Friday's close to Monday's close.
 
-I do the same with the S&P 500. The weekends the clocks changed were clearly weaker in the years of their study, and far less so after them:
+I did the same with the S&P 500, first for the years of their study and then for the years after it:
 
 {% capture code_periods %}
 ```python
@@ -81,13 +81,13 @@ average = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="dst-periods" src="/assets/data/article-charts.json" label="Average S&P 500 price change over the weekends the clocks changed and over all other weekends, 1967 to 1997 and 1998 to 2025" code=code_periods mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance from 1967 to December 2025, what was the average price change from Friday's close to Monday's close on the weekends the clocks changed for daylight saving time in New York, and on all other weekends, from 1967 to 1997 and from 1998 to 2025?" %}
 
-**From 1967 to 1997 the S&P 500 fell 0.36% on the average weekend the clocks changed, against 0.04% on other weekends.**
+**From 1967 to 1997 the S&P 500 lost about a third of a percent on the average weekend the clocks changed, and almost nothing on other weekends.**
 
-That is about what Kamstra, Kramer and Levi found for the same index and the same years. From 1998 to 2025 the clock-change weekends fell 0.04% on average and the other weekends rose 0.02%, a gap far too small to tell apart from chance. With only two clock changes a year, though, even 28 years can't rule out a small effect. The data after 1997 shows no effect, but it can't prove that there is none.
+That is about what Kamstra, Kramer and Levi found for the same index and the same years. With only two clock changes a year, though, even that gap was not quite large enough to rule out chance. After 1997 the two kinds of weekend were almost the same. The data after 1997 can't rule out a small effect, but it shows none.
 
 ## Two Crash Mondays Made Most of the Gap
 
-Two years after the study, Michael Pinegar of Brigham Young University pointed out that two weekends carried its result.[^pin] Taken one by one, almost every clock-change weekend was ordinary, with three falls that stand far apart from the rest:
+Two years after the study, Michael Pinegar of Brigham Young University pointed out that two weekends carried its result.[^pin] Looked at one by one, almost every clock-change weekend was ordinary, and only a few falls stand far apart from the rest:
 
 {% capture code_mondays %}
 ```python
@@ -123,13 +123,13 @@ clock_weekends = pd.DataFrame(rows, columns=["monday", "season", "change"]).set_
 {% endcapture %}
 {% include ft-chart.html id="dst-mondays" src="/assets/data/article-charts.json" label="S&P 500 price change over every weekend the clocks changed, 1967 to 2025" code=code_mondays mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance, what was the price change from the close before to the close after each weekend the clocks changed for daylight saving time in New York, from 1967 to December 2025, and which were the three largest falls?" %}
 
-**Without the Mondays of October 1987 and October 1997, the gap from 1967 to 1997 shrinks from 0.32 to less than 0.08 percentage points.**
+**Without the Mondays of October 1987 and October 1997, about three quarters of the gap from 1967 to 1997 disappears.**
 
-Neither fall had much to do with the clocks. On 26 October 1987 markets around the world dropped again a week after [Black Monday](/articles/black-monday-1987), and the S&P 500 lost 8.3%. On 27 October 1997 the [Asian financial crisis](/articles/asian-financial-crisis-1997) reached Wall Street, and the New York Stock Exchange halted trading twice. The third large fall, in March 2020, came as the pandemic spread and an oil price war broke out. The typical clock-change weekend looked like any other: the index fell on 46% of them, against 49% of other weekends.
+Neither fall had much to do with the clocks. On 26 October 1987 markets around the world dropped again a week after [Black Monday](/articles/black-monday-1987), and the S&P 500 lost 8.3%. On 27 October 1997 the [Asian financial crisis](/articles/asian-financial-crisis-1997) reached Wall Street, and the New York Stock Exchange halted trading twice. The third large fall, in March 2020, came as the pandemic spread. Other than those, the typical clock-change weekend looked like any other: the index fell on a little under half of them, as it did on other weekends.
 
 ## The Hour of Sleep Lost in Spring Did Not Stand Out
 
-Only the spring change costs an hour of sleep. In the autumn the clocks go back and people gain an hour. Kamstra, Kramer and Levi expected both to matter, because sleep researchers find that a change in either direction upsets the body clock, as jet lag does when you fly east or west. Still, if sleep drives the effect, the spring weekends are where it should be easiest to see:
+Only the spring change costs an hour of sleep. In the autumn the clocks go back and people gain an hour. Kamstra, Kramer and Levi expected both to matter, because sleep researchers find that a change in either direction upsets the body clock, as jet lag does. Still, if lost sleep drives the effect, the spring weekends are where it should be easiest to see:
 
 {% capture code_season %}
 ```python
@@ -172,13 +172,13 @@ by_season = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="dst-season" src="/assets/data/article-charts.json" label="Average S&P 500 price change over the weekends the clocks went forward, went back, and all other weekends, 1967 to 1997 and 1998 to 2025" code=code_season mcp="Using the daily closing prices of the S&P 500 index ^GSPC from Yahoo Finance, what was the average price change over the weekends the clocks went forward in spring, the weekends they went back in autumn and all other weekends in New York, from 1967 to 1997 and from 1998 to 2025?" %}
 
-**From 1967 to 1997 the autumn weekends fell 0.53% on average and the spring weekends 0.18%, so the weekend that costs sleep was the milder one.**
+**From 1967 to 1997 the autumn weekends fell about three times as much as the spring ones, so the weekend that costs sleep was the milder one.**
 
-After 1997 the order turned around. The spring weekends fell 0.31% on average and the autumn weekends rose, but the spring figure rests on March 2020 again: without that one weekend it is a fall of 0.04%, the same as a normal weekend. A real sleep effect would show up in the spring weekends of both periods, which it did not.
+After 1997 the spring weekends were the weaker ones, but that rests on one weekend, March 2020. Without it the spring weekends did about the same as any other weekend. A real sleep effect would show up in the spring of both periods, and it did not.
 
 ## Other Markets Showed No Gap After 1997
 
-The study's own check was to look abroad, where the clocks change on other dates. Its data ended in the late 1990s, so the years after it are a fresh test. From 1998 to 2025 the gap was small in all fourteen markets I looked at:
+The study's own check was to look abroad, where the clocks change on other dates. Its data ended in the late 1990s, so the years after it are a fresh test. I compared the clock-change weekends with all other weekends in fourteen markets from 1998 to 2025:
 
 {% capture code_markets %}
 ```python
@@ -226,11 +226,11 @@ gaps = pd.Series(gaps).sort_values()
 
 **None of the fourteen markets showed a gap from 1998 to 2025 that was too large to be chance.**
 
-The clock-change weekends were a little weaker in ten of them, but that is less than it seems. Most European countries change their clocks on the same two weekends, so a bad Monday in Europe counts nine times. Taken as one average per weekend across the markets whose clocks changed, the clock-change weekends did slightly better than the others. The two markets that broke the pattern the most, Mexico and Brazil, did so in the other direction.
+The clock-change weekends were a little weaker in most of them, but that is less than it seems. Most European countries change their clocks on the same two weekends, so one bad Monday in Europe counts nine times. Counting each weekend once across the markets whose clocks changed, the clock-change weekends did slightly better than the others. Mexico and Brazil stood out the most, and they did better on the clock-change weekends.
 
-## A Week Earlier, Black Monday Weighed More
+## Weekends Near the Clock Changes Sometimes Did as Badly
 
-How rare was a gap of 0.36% in the years of the study? To check, I swapped each clock-change weekend for a random weekend from the four weeks around it, and repeated that 10,000 times. Weekends from the same time of year sometimes did just as badly:
+How unusual was the weak result in the years of the study? To check, I swapped each clock-change weekend for a random weekend from the four weeks around it, took the average over those stand-in weekends and repeated that 10,000 times. I call each repeat a draw, and counted how often a draw did as badly as the real clock-change weekends:
 
 {% capture code_random %}
 ```python
@@ -278,13 +278,13 @@ share_as_low = (draws <= actual).mean()
 
 **In the years of the study, about one draw in sixteen did as badly as the clock-change weekends.**
 
-That makes the gap of those years unusual, but it is the same two crashes again. The weekends one week before the clock changes did even worse, a fall of 0.46% on average from 1967 to 1997, because 19 October 1987 was one of them. After 1997 about a third of the draws were as low as the clock-change weekends, which is what you expect when there is no effect at all.
+That is unusual, but not rare enough to rule out chance, and it is the same two crashes again. The weekends one week before the clock changes did even worse on average, because Black Monday, 19 October 1987, was one of them. After 1997 about a third of the draws did as badly, which is what you expect when there is no effect at all.
 
-## What This Means for Reading an Event Study
+## What This Means for Calendar Patterns
 
-The daylight saving effect did not pass the test. The gap was there in the years it was found, at about the size the study reported, but two crash Mondays made most of it, the spring weekends that cost sleep were not the weak ones, and after 1997 no market showed it. That is no reason to change an allocation or the timing of a trade.
+The daylight saving effect did not pass the test. The gap was there in the years it was found, at about the size the study reported, but two crash Mondays made most of it. The spring weekends that cost sleep were not the weak ones, and after 1997 no market showed it. That is no reason to change an allocation or the timing of a trade.
 
-The wider lesson is about events that come only a few times a year. With sixty weekends, one crash decides the average, and which weekend a crash lands on is luck. Before trusting such a result I would look at the median as well as the average, drop the largest move or two, try nearby dates as a placebo and check the years after the study. The [Monday effect](/articles/monday-effect), the [full moon effect](/articles/full-moon-effect) and [Turnaround Tuesday](/articles/turnaround-tuesday) are three more calendar patterns tested that way.
+The wider lesson is about events that come only a few times a year. With about sixty such weekends, one crash decides the average, and which weekend a crash lands on is luck. Before trusting a result like this I would look at the typical weekend as well as the average, drop the largest move or two, try nearby dates and check the years after the study. The [Monday effect](/articles/monday-effect), the [full moon effect](/articles/full-moon-effect) and [Turnaround Tuesday](/articles/turnaround-tuesday) are three more calendar patterns tested that way.
 
 [^kkl]: [Mark J. Kamstra, Lisa A. Kramer and Maurice D. Levi, Losing Sleep at the Market: The Daylight Saving Anomaly, American Economic Review, 2000 (author's copy)](https://www.lisakramer.com/aer-daylightsaving.pdf){:target="_blank"}
 [^pin]: [J. Michael Pinegar, Losing Sleep at the Market: Comment, American Economic Review, 2002 (copy on Lisa Kramer's site)](https://www.lisakramer.com/aer-daylightsaving-comment.pdf){:target="_blank"}
