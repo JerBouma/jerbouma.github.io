@@ -4,8 +4,8 @@ seo_title: "January Barometer Tested: S&P 500 From 1928 to 2025"
 date: 2037-01-06 15:00:00 +0100
 last_modified_at: 2037-01-06
 permalink: /articles/january-barometer
-excerpt: "Since 1950 the January barometer called the S&P 500's year right in 74% of years, exactly as often as saying 'up' every year. A down January came before weak years from 1950 to 2005, but not before 1950, not since 2006 and not in other markets."
-description: "The January barometer tested on the S&P 500 from 1928 to 2025 and in twelve markets: no better than always saying up, and cash after a down January cost return."
+excerpt: "Since 1950 the January barometer called the S&P 500's year right in about three of every four years, exactly as often as saying 'up' every year. A down January only came before weak years from 1950 to 2005."
+description: "The January barometer tested on the S&P 500 from 1928 to 2025 and in twelve other markets: it did no better than always saying up, and moving to cash after a down January cost return."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "As January goes, so goes the year, according to an old market saying. Its record looks impressive until you compare it with the simplest forecast there is."
 key_points:
-  - "From 1950 to 2025 the January barometer called the S&P 500's year right in 74% of years, exactly as often as saying 'up' every year, and for February to December it was right less often (68% against 76%)."
-  - "From 1950 to 2005 the S&P 500 rose 12.7% from February to December after an up January and fell 0.9% after a down one, but before 1950, since 2006 and in twelve other markets the gap could simply be chance."
-  - "After a down January the US market still beat Treasury bills over the rest of the year in about half of the years, and moving to bills after one earned 9.3% a year from 1928 to 2025 against 10.0% for staying invested."
+  - "Since 1950 the January barometer called the S&P 500's year right in about three of every four years, but the index rose in three of every four years anyway, so saying 'up' every year did just as well."
+  - "From 1950 to 2005 a down January did come before a flat rest of the year. Before 1950, since 2006 and in twelve other stock markets the pattern could simply be chance."
+  - "Moving to cash after a down January earned less than staying in the market: about 9.3% a year from 1928 to 2025, against 10.0%."
 cover:
   image: /assets/images/articles/january-barometer/cover.jpg
   alt: "Engraving of the two-faced Roman god Janus in profile, one face looking left and one looking right, wearing a laurel wreath, inside a round medallion framed by ornamental strapwork."
@@ -30,13 +30,13 @@ cover:
 
 From 1950 to 2025 the S&P 500 moved the same way in January as over the full year in 74% of years. The index rose in 74% of those years as well, so a forecaster who said "up" every year without looking at January was right just as often.
 
-Does January tell you where the stock market goes for the rest of the year? For the S&P 500 it did for about half a century, from 1950 to 2005, when a down January came before a flat rest of the year on average. Before 1950, since 2006 and in twelve other stock markets the pattern could simply be chance, and an investor who moved to cash after a down January earned less over the century than one who stayed invested.
+Does January tell you where the stock market goes for the rest of the year? For the S&P 500 it did for about half a century, from 1950 to 2005. Before and after that, and in twelve other stock markets, the pattern could simply be chance, and an investor who moved to cash after a down January earned less over the century than one who stayed invested.
 
-The textbook says that shares pay a reward for their risk over cash, and that a pattern everyone can see should not keep working. This test is about whether January's move says something about the following eleven months. It doesn't question that shares pay off: after down Januaries they still rose on average and still beat cash. I use the month-end prices of the S&P 500 from 1928, Robert Shiller's monthly data from 1871, twelve other stock indices from as far back as Yahoo Finance has them and Kenneth French's US market returns from 1926, all to December 2025.
+The textbook says that shares pay a reward for their risk over cash, and that a pattern everyone can see should not keep working. This test is only about whether January says something about the eleven months after it. It doesn't question that shares pay off: after a down January they still rose on average. I use the S&P 500 from 1928, Robert Shiller's data from 1871, twelve other stock indices and Kenneth French's US market returns, all to December 2025.
 
 ## Saying "Up" Every Year Did as Well
 
-The January barometer comes from Yale Hirsch, who devised it in 1972 for his Stock Trader's Almanac: when the S&P 500 rises in January, the year will be up, and when it falls, the year will be down. The Almanac reports an accuracy of about 86% since 1950, counting only what it calls major errors and leaving out flat years.[^almanac] Counting every year, and setting the barometer against a forecast that always says "up":
+The January barometer comes from Yale Hirsch, who devised it in 1972 for his Stock Trader's Almanac: when the S&P 500 rises in January, the year will be up, and when it falls, the year will be down. The Almanac reports an accuracy of about 86% since 1950, counting only what it calls major errors and leaving out flat years.[^almanac] I counted every year instead, and set the barometer against the simplest forecast there is, one that says "up" every year:
 
 {% capture code_calls %}
 ```python
@@ -70,13 +70,13 @@ for start in [1928, 1950]:
 {% endcapture %}
 {% include ft-chart.html id="jbm-calls" src="/assets/data/article-charts.json" label="Share of years in which the S&P 500's January matched the full year or February to December, against saying up every year, 1928 to 2025" code=code_calls mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025, in what share of years did the sign of the January return match the sign of the full-year return and of the February to December return, and in what share of years did the index rise?" %}
 
-**Since 1950 the barometer called the full year right in 74% of years, the same as saying "up" every year.** From 1928 it did a little better than that, 70% against 67%.
+**Since 1950 the barometer called the full year right in 74% of years, the same as saying "up" every year.** Counted from 1928 it did only slightly better than that.
 
-Part of that record comes for free. The full year includes January, so a January rise of a few percent already pushes the year towards a gain, and the barometer is partly forecasting itself. For the eleven months it is meant to predict, February to December, it was right in 68% of years since 1950, while saying "up" every year was right in 76%. The Almanac's higher figure comes from setting aside the years the index ended close to where it started, which are exactly the years where a call is hardest.
+Part of that record comes for free. The full year includes January, so a good January already pushes the year towards a gain and the barometer is partly forecasting itself. For the eleven months it is meant to predict, February to December, it was right less often than simply saying "up". The Almanac's higher figure comes from setting aside the years in which the index ended close to where it started, which are exactly the years where a call is hardest.
 
-## From 1950 to 2005 a Down January Came Before a Flat Year
+## For Half a Century a Down January Came Before a Flat Year
 
-A forecast can be right less often and still be useful, if the years it warns about turn out much worse. In the S&P 500 that held from 1950 to 2005, and not in the years around it:
+A forecast can be right less often and still be useful, if the years it warns about turn out much worse. So I compared the average change of the S&P 500 from February to December in years when January rose with the years when it fell. That gap was large from 1950 to 2005, and not in the years around it:
 
 {% capture code_periods %}
 ```python
@@ -118,15 +118,13 @@ for first, last in [(1872, 1899), (1900, 1927), (1872, 1927)]:
 {% endcapture %}
 {% include ft-chart.html id="jbm-periods" src="/assets/data/article-charts.json" label="Average price change of the S&P 500 from February to December after up and down Januaries per period, 1928 to 2025, and in Shiller's data, 1872 to 1927" code=code_periods mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025, what was the average return from the end of January to the end of December in years when January rose and in years when it fell, for 1928 to 1949, 1950 to 1971, 1972 to 2005 and 2006 to 2025?" %}
 
-**From 1950 to 2005 the S&P 500 rose 12.7% from February to December after an up January and fell 0.9% after a down one, a gap too large to be chance.** Measured over all the years from 1928 to 2025 the gap is smaller and could simply be chance, because in the 22 years before 1950 it ran the other way and after 2005 it almost disappeared.
+**From 1950 to 2005 the S&P 500 rose about 13% from February to December after an up January and fell about 1% after a down one, a gap too large to be chance.** Before 1950 it ran the other way, so over all the years from 1928 the gap could simply be chance.
 
-So the result rests on where the count starts, and 1950 is where the Almanac starts it. After 1972, when the barometer was published, it kept working for three decades. In 2006 [Michael Cooper, John McConnell and Alexei Ovtchinnikov](https://doi.org/10.1016/j.jfineco.2006.03.001){:target="_blank"} published an academic test that found January's return helped predict the rest of the year, and from then on the gap almost disappeared: the market rose about 11% after an up January and 9% after a down one. Nine down Januaries are too few to say it is gone for good, but they are also no support for it.
+After the barometer was published in 1972 it kept working for three decades. Then in 2006 [Michael Cooper, John McConnell and Alexei Ovtchinnikov](https://doi.org/10.1016/j.jfineco.2006.03.001){:target="_blank"} published an academic test of it, and from then on the gap almost disappeared. There have been too few down Januaries since to say it is gone for good. Shiller's data for the years before 1928 shows a small gap in the same direction, which could also simply be chance.
 
-Shiller's data adds the years before 1928, which played no part in how the barometer was found. From 1872 to 1927 the rest of the year after a down January was a little negative, and after an up one a few percent higher, but the difference could simply be chance and only shows up in the second half of that period.
+## April Said as Much as January
 
-## January Was One of Twelve Tries
-
-If January really carries information about the year ahead, it should do better than any other month as a signal. Doing the same test for every month, the eleven months after a month that rose against those after a month that fell:
+If January really carries information about the year ahead, it should do better than any other month as a signal. So I did the same test for every month: how much better the market did over the eleven months after a month that rose than after a month that fell:
 
 {% capture code_months %}
 ```python
@@ -154,13 +152,13 @@ for start in ["1928-01", "1950-01"]:
 {% endcapture %}
 {% include ft-chart.html id="jbm-months" src="/assets/data/article-charts.json" label="Average S&P 500 price change over the eleven months after a month that rose minus after a month that fell, per calendar month, 1928 to 2025 and 1950 to 2025" code=code_months mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025, for each calendar month, what was the average return over the following eleven months after the month rose minus after it fell?" %}
 
-**From 1928 a rise in April said as much about the next eleven months as a rise in January: about 7 percentage points against 6.** Since 1950 January leads the twelve months by a wide margin, which is the period the barometer was built on.
+**Counted from 1928, a rise in April said about as much about the next eleven months as a rise in January.** Since 1950, the years the barometer was built on, January does lead the other months by a wide margin.
 
-That lead is less special than it looks. With twelve months to choose from, one of them is bound to look like a good signal in hindsight, and January was picked because it had worked in the years people had looked at. Most other months show a small positive gap too, which fits a simpler reading: a good month tends to come in a good stretch for the market, whichever month it is. That is my reading; the data shows the gaps, not why they are there.
+That lead is less special than it looks. With twelve months to choose from, one of them is bound to look like a good signal in hindsight, and January was picked because it had worked in the years people had looked at. Most other months show a small gap too, which fits a simpler reading: a good month tends to come in a good stretch for the market, whichever month it is. That is my reading, since the data does not say why the gaps are there.
 
 ## Other Markets Showed No Barometer
 
-A real pattern in how investors behave should show up outside the US as well. In twelve other stock markets, from Toronto to Sydney, each over all the years Yahoo Finance has for it:
+A real pattern in how investors behave should show up outside the US as well, so I ran the same test on twelve other stock markets, from Toronto to Sydney, each over all the years Yahoo Finance has for it:
 
 {% capture code_markets %}
 ```python
@@ -192,13 +190,13 @@ results = pd.DataFrame(results).T.sort_values("Gap")
 {% endcapture %}
 {% include ft-chart.html id="jbm-markets" src="/assets/data/article-charts.json" label="February to December price change after an up January minus after a down January in twelve stock indices, from each index's first full year to 2025" code=code_markets mcp="Using the monthly closing prices from Yahoo Finance of the FTSE 100 ^FTSE, the DAX ^GDAXI, the Nikkei 225 ^N225, the S&P/TSX ^GSPTSE and the S&P/ASX 200 ^AXJO up to December 2025, what was the average return from the end of January to the end of December after a January rise and after a January fall?" %}
 
-**In seven of the twelve markets the rest of the year did better after an up January, and in none of them was the gap more than chance.** It went the other way most clearly in India and Australia.
+**In seven of the twelve markets the rest of the year did better after an up January, and in none of them was the gap more than chance.** In India and Australia it went the other way.
 
-As a forecast it did worse still. In no market did the sign of January call February to December right more often than simply saying "up" every year, and in Spain it tied. That matches [Martin Bohl and Christian Salm](https://doi.org/10.1080/13518470903037953){:target="_blank"}, who tested 19 markets and found the pattern held up in only two of them. Most of these histories start in the 1980s or 1990s, when the S&P 500 still showed the gap, so the other markets had the same chance to show it and didn't.
+As a forecast it did worse still: in no market did January call the rest of the year right more often than saying "up" every year. That matches [Martin Bohl and Christian Salm](https://doi.org/10.1080/13518470903037953){:target="_blank"}, who tested 19 markets and found the pattern held up in only two of them. Most of these histories start in the 1980s or 1990s, when the S&P 500 still showed the gap, so the other markets had every chance to show it too.
 
 ## Moving to Cash After a Down January Did Not Pay
 
-Someone who acts on a down January sells and holds cash until the end of the year, so the test that counts for them is the market against Treasury bills, short-term loans to the US government that pay close to the interest rate of the day. After a down January shares still came out ahead of bills about as often as not:
+Someone who acts on a down January sells and holds cash until the end of the year. For cash I use Treasury bills, short-term loans to the US government that pay close to the interest rate of the day. Over almost a century, that switch left an investor with less:
 
 {% capture code_cash %}
 ```python
@@ -240,15 +238,15 @@ for start in [1928, 1950, 2006]:
 {% endcapture %}
 {% include ft-chart.html id="jbm-cash" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the US stock market held all year and with Treasury bills from February to December after a down January, 1927 to 2025" code=code_cash mcp="Using Kenneth French's US market return and one-month Treasury bill rate (daily, compounded to months) and the January return of the S&P 500 index ^GSPC from Yahoo Finance, what was the yearly return from 1928 to 2025 of holding the market all year, against holding bills from February to December in years when the S&P 500 fell in January?" %}
 
-**From 1928 to 2025 moving to bills after a down January earned 9.3% a year, against 10.0% for staying in the market all year.** After down Januaries the market still beat bills over the rest of the year in 54% of the years, so the rule gave up the stock market's return in many years where it was there to be had.
+**From 1928 to 2025 moving to bills after a down January earned 9.3% a year, against 10.0% for staying in the market all year.** After about half of the down Januaries the market still beat bills over the rest of the year, and the rule gave that return up.
 
-Two years show both sides of the rule. In 1974, during the bear market that followed the oil embargo, a small January loss came before a fall of almost 30%, and the rule was out of it. In 2009 January fell 8.6%, the rule held bills, and from its low in March the market recovered to end the year about a third higher than at the end of January.
+Two years show both sides of the rule. In 1974, during the bear market that followed the oil embargo, a small January loss came before a fall of almost 30%, and the rule was out of it. In 2009 January fell sharply, the rule held bills and missed the recovery that started in March.
 
-Since 1950, the period the barometer fits best, switching earned the same 11.6% a year as staying invested, with smaller swings from year to year. That is the best case, because the start year was chosen with the result in view. After an assumed cost for selling and buying back, the rule fell slightly behind, and from 2006 to 2025 it earned about 7% a year against 11% for staying invested, with taxes on the sales still to come.
+Counted from 1950, the period the barometer fits best, switching earned the same as staying invested. That is the best case, as the start year was chosen with the result in view, and it leaves out the costs of selling and buying back. Since 2006 the rule fell far behind.
 
 ## What This Means for a Market Outlook
 
-The January barometer looks accurate mainly because the stock market rises in most years and because January is part of the year it forecasts. In the S&P 500 from 1950 to 2005 a down January did come before weak years, but the same test before 1950, after 2006, for the other months and in twelve other markets gives a gap that could simply be chance. For a professional it is no reason to change an allocation or a return assumption after the first month of the year: shares still beat cash on average after a down January, and acting on the signal cost return over the century. The figure to watch is the gap in the rest of the year after down Januaries in each new decade, and whether it ever comes back to what it was before 2006.
+The January barometer looks accurate mainly because the stock market rises in most years and because January is part of the year it forecasts. A down January did come before weak years in the S&P 500 from 1950 to 2005, but outside those years and outside the US the pattern could simply be chance. For a professional it is no reason to change an allocation or a return assumption after the first month of the year, because shares still did better than cash on average after a down January and acting on the signal cost return over the century. What to watch is whether a down January starts to come before weak years again.
 
 [^almanac]: [Jeffrey Hirsch and Christopher Mistal, The Incredible January Barometer: Only 11 Major Errors in 82 Years, Stock Trader's Almanac, 9 January 2020](https://www.stocktradersalmanac.com/Alert/20200109.aspx){:target="_blank"}
 
