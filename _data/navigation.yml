@@ -4296,12 +4296,22 @@ modelling:
   - title: "Governance"
     url: /modelling/governance
     children:
-      - title: "The Nine-Item Checklist"
-        url: /modelling/governance#the-nine-item-checklist
-      - title: "Nine Risks"
-        url: /modelling/governance#nine-risks-each-with-an-owner
+      - title: "How Much Review It Needs"
+        url: /modelling/governance#how-much-review-it-needs
+      - title: "What to Show at Each Stage"
+        url: /modelling/governance#what-to-show-at-each-stage
+      - title: "Who Checks What"
+        url: /modelling/governance#who-checks-what
+      - title: "A Review Worked Out"
+        url: /modelling/governance#a-review-worked-out
+      - title: "A Sign-Off That Means Something"
+        url: /modelling/governance#a-sign-off-that-means-something
+      - title: "What Can Go Wrong"
+        url: /modelling/governance#what-can-go-wrong
       - title: "Testing an Agent"
         url: /modelling/governance#testing-an-agent
+      - title: "When to Look Again"
+        url: /modelling/governance#when-to-look-again
       - title: "Rules from Regulators"
         url: /modelling/governance#rules-from-regulators
 

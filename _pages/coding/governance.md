@@ -1,8 +1,8 @@
 ---
 title: Governance for AI Models
 seo_title: "Model Governance for AI Financial Models"
-excerpt: "What decides whether a model reaches production: a checklist of nine items, nine risks with an owner, guardrails by design, how to test an agent and what SR 26-2 covers."
-description: "Model governance for AI financial models: a nine-item checklist, how much review a model needs, risks with owners, guardrails, SR 26-2 and the EU AI Act."
+excerpt: "Who decides that a model may be used, and on what evidence: how much review it needs, what to show at each stage, a review worked out and when to look again."
+description: "Model governance for AI financial models, worked out on one example: how much review a model needs, who checks what, human sign-off, SR 26-2 and the EU AI Act."
 permalink: /modelling/governance
 guide_published: 2026-12-20
 classes: wide-sidebar
@@ -11,83 +11,95 @@ sidebar:
   nav: "modelling"
 ---
 
-Take the share-picking model from the [business case](/modelling/agentic-financial-models#is-a-model-worth-building). It scores companies on profitability and debt, the fund buys more of those that score well, and on past years that added 1.0% a year before costs. Before a euro of client money follows that score, someone has to decide the model is fit for the purpose, and after launch someone has to keep checking that it still is. That work is governance. It happens while the model is built, and an agent can keep its answers up to date in the repository next to the code.
+Take the share-picking model from the [business case](/modelling/agentic-financial-models#is-a-model-worth-building). It scores companies on profitability and debt, and the fund buys more of those that score well. On past years that added 1.0% a year before costs. Before client money follows that score, someone has to decide that the model is good enough, and after launch someone has to check that it still is. That work is governance, and this chapter follows the model through it.
 
-## The Nine-Item Checklist
+## How Much Review It Needs
 
-A model is ready for production when each of nine questions has an answer you can point to. For the share-picking model:
+Checking every model equally hard means the small ones wait for months and the large ones get too little attention. Two questions tell you how much is needed, and a yes to either one leads to a full review:
 
-{% include mf-cards.html cols="3" tone="logic" items="1~Purpose~The decision the model supports. For this model that is the portfolio manager who sets the weights each month, and nothing else.|2~Data lineage~Every input has a recorded source, so a validator can rebuild the score from the raw statements without asking anyone.|3~Model card~The model card holds the purpose, the data, the limits and the owner on one page.|4~Risk class~The risk class sets how much evidence the other items need. A model that moves a EUR 2 billion fund can do real damage, so it needs more than a model portfolio nobody trades.|5~Validation~The model has to beat a simple benchmark on data it has not seen.|6~Human in the loop~The card names who signs off, and on which cases.|7~Monitoring~The card says what is measured while the model runs, and who sees the numbers.|8~Incident response~The card says what happens when the model is wrong.|9~Retirement~The card says when the model is switched off, and what replaces it." %}
+{% include mf-route.html test1="Does a lot depend on it?" test2="Can it harm someone?" items="Summaries of annual reports for one analyst~No, the analyst reads the report as well~no~No, the reports are public~no~Light~Write down that it exists and who uses it.|A credit score for people~No, each loan is small~no~Yes, a wrong score denies someone a loan~yes~Full~Fair treatment of people comes first.|The share-picking model~Yes, it steers a fund of EUR 2 billion~yes~No personal data, and a person decides~no~Full~An independent validation comes first." %}
 
-A model that cannot answer one of these is not ready, however good its backtest looks.
+The first question is what US guidance on model risk calls materiality. Look at how much money follows the result and at what it is used for. For the second question much is already written down in European law. These are signs that the answer is yes:
 
-### How much review
+{% include mf-cards.html cols="3" tone="agent" items="user-shield~Sensitive data~Health, religion or ethnic origin, for example. The <a href='https://gdpr-info.eu/art-9-gdpr/' target='_blank' rel='noopener'>GDPR</a> bans their use unless an exception applies.|gavel~No person in between~A decision with <a href='https://gdpr-info.eu/art-22-gdpr/' target='_blank' rel='noopener'>large effects on someone</a> may in principle not be left to a computer alone.|triangle-exclamation~A high-risk use~The <a href='https://artificialintelligenceact.eu/annex/3/' target='_blank' rel='noopener'>EU AI Act</a> lists them, such as recruitment and the creditworthiness of people." %}
 
-The nine answers do not need the same weight for every model. US guidance on model risk calls this materiality, which follows from how much money the output touches and what it is used for:
+Ask both questions again when the use changes. The summaries of annual reports become a different case on the day a trading rule starts to read them.
 
-{% include mf-grid2.html xlabel="Exposure" ylabel="Purpose" x1="small" x2="large" y1="analysis" y2="decisions or regulation" cells="List it and watch it~Record that the model exists and note what would make it matter.|Review the drivers~A second person checks the data and the assumptions.|Validate before use~Someone independent tests it against a benchmark.|Full challenge~Independent validation, limits, monitoring and a named owner." %}
+## What to Show at Each Stage
 
-The two ends follow the guidance, and the wording of the four cells is mine. A model that sets the weights of a EUR 2 billion fund sits bottom right.
+You do not need a complete file on the first day. What you have to show grows with what the model is allowed to do, and at each stage someone decides whether it goes on:
 
-### What gets checked
+{% include mf-gates.html items="Idea~Head of the team~Which decision gets better, and what does the model change compared with how you work now?|Trial~Model owner~Does it work on data you may use for this, in a place where nothing can break?|First users~Validator~Does it beat a simple benchmark, and do a few people get the right answer from it?|Live~Head of portfolio management~Are the findings solved, and does someone watch it from the first day?|After a change~Validator~What is different, and which checks have to be done again?" %}
 
-The validator's first question is whether the 1.0% a year is honest, because choices made on the same history it is tested on can produce much of it. Four checks follow, starting with {% include tip.html t="overfitting" label="overfitting" %} and {% include tip.html t="leakage" label="leakage" %}:
+The question at the idea stage is often skipped. Write down the old way of working next to the new one. The share-picking model replaces an analyst who compared the ratios in a spreadsheet, while the choice of the final weights stays with the portfolio manager. The review can then focus on the part that is new.
 
-{% include mf-cards.html cols="2" tone="data" items="layer-group~Variants tried~The more variants were tried, the more the best one looks like skill. The validator asks how many there were and how the chosen one did on data not used to pick it.|clock~Publication dates~Statements come out weeks after the period they describe, so a score built on year-end figures is only usable from the publication date.|coins~Costs~The 0.15% a year of trading costs must match the turnover the backtest really produces.~0.15% a year|filter~Survival~A backtest on today's index members leaves out the companies that failed, which a balance sheet score should have avoided." %}
+The answers fit on one page, the model card. The agent can draft it from the code and the tests, and the owner checks each line:
 
-The validator writes a short report with one verdict: approved, approved with limits or rejected. The limits go straight into the model card.
+{% include mf-rows.html tone="logic" items="Purpose~Scores shares on profitability and debt, to decide what the fund holds more or less of|Data~Financial statements and prices, each with its source and publication date|Validation~Result against the benchmark on years that were not used to build the score|Limits~Not tested for small companies, and the effect fades when many funds use the same score|Decision~The portfolio manager sets the weights and can put the score aside|Watched~Order of the shares, trading costs and complete data, every month|When it is wrong~Back to the previous version, and a message to everyone who used the result|Owner~A portfolio analyst, who answers for all of the above" %}
 
-### Who signs off
+## Who Checks What
 
-{% include mf-rows.html tone="you" items="Model owner~A portfolio analyst, who writes the model card and answers for the monitoring|Validator~Someone who did not build the model, who checks the evidence|Risk function~Confirms the risk class|Head of portfolio management~Decides on the use, because that is where the money moves" %}
+A review goes wrong when everybody gets the same file and is asked for an opinion. Give each reviewer the one question they know most about:
 
-I would not let one person be both owner and validator, even on a small fund. The person who wrote the score is the last one who should judge whether it works.
+{% include mf-rows.html tone="you" items="Validation~Is the 1.0% a year real, or did we find it by trying long enough?|Legal~Do the data contracts allow this use, and may the figures go to a language model?|Privacy~Are there personal data in it, and when are they deleted?|Security~What can the agent reach, and what happens when a document tries to give it orders?|Compliance~Could the combination of sources tell us something the market does not know yet?|Operations~What does the fund do on a day without a ranking?" %}
 
-The model card is the item that is easiest to keep next to the code. The agent can draft it from the code and the tests, and the owner checks every figure against the validation report. For the share-picking model it could read:
+In a small company one person can take several of these. I would never let the builder of the model also validate it. The person who wrote the score is the last one who should judge whether it works.
 
-```markdown
-# Model card: share-picking model
+For the share-picking model the validator has the most work. Choices made on the same history as the test can produce much of that 1.0%, through {% include tip.html t="overfitting" label="overfitting" %} and {% include tip.html t="leakage" label="leakage" %}. So the validator looks at four things:
 
-- **Purpose:** scores shares on profitability and debt, to decide what the fund holds more or less of
-- **Data:** financial statements and prices from the governed data platform
-- **Validation:** excess return over the benchmark on years not used to build the score, next to the full backtest
-- **Limits:** not validated for small caps or after a change in the index, and the edge fades when many funds use the same signal
-- **Owner:** portfolio analytics, reviewed every quarter
-```
+{% include mf-cards.html cols="2" tone="data" items="layer-group~Variants tried~The more you try, the more the best one looks like skill. How many were there, and how did the chosen one do on data nobody had used?|clock~Publication dates~Statements come out weeks after the period they describe. The score may only use them from that day.|coins~Costs~The 0.15% a year of trading costs has to match how much the backtest really trades.|filter~Survival~A test on the companies in the index today leaves out the ones that failed, which this score should have avoided." %}
 
-Write the monitoring thresholds into the card before launch. A threshold agreed after a bad quarter tends to be set wherever that quarter ended, so agree it beforehand.
+## A Review Worked Out
 
-## Nine Risks, Each with an Owner
+A review produces findings, and each finding needs an answer. This is how it could go for the share-picking model:
 
-Beyond the checklist the model can fail in nine ways. Each needs one owner and one thing to watch:
+{% include mf-findings.html items="Validation~The backtest uses figures from before they were published~The score now waits for the publication date, and the test was run again.~closed|Legal~The contract does not mention language models~The supplier confirmed in writing that the figures may be used this way.~closed|Security~A PDF could tell the agent to ignore its rules~The agent can only read. A test file with such a hidden order is now part of the tests.~closed|Validation~Small companies were never tested~They are left out of the ranking until that has been done.~limit|Operations~Nobody has practised going back to the old version~The owner does this before the end of March.~open" verdict="Approved with limits" terms="For what~Large companies in the index|For whom~The portfolio team|Until~30 June|Before then~Practise going back" %}
 
-{% include mf-rows.html tone="agent" items="Model~Watch the error against a simple benchmark, such as equal weights across the same shares~Model validation|Operations~Watch for failed or late runs, such as a trade list that is not ready before the dealing cut-off~Operations|Concentration~Watch the reliance on one data vendor or model provider, and let the design swap either~Architecture|Security~Watch for instructions hidden in what the agent reads, such as a PDF that tells it to ignore its limits~Security|Privacy~Check whether personal data may be sent to a language model at all~Privacy officer|Reputation~Watch for a wrong statement in front of a client~Communications|Fairness~Check whether the model treats groups alike, which needs a chosen criterion~Model owner|Hallucination~Measure the share of statements the data does not back~Model owner|Concept drift~Compare the error on recent data with the error in the past~Model owner" %}
+Closed means that the reviewer has seen the proof. "We will pick this up later" leaves a finding open, with a name and a date behind it. The people who approve then see exactly which risk they accept, and so do you when you read it back a year later.
 
-Fairness involves a real trade-off. When two groups have different base rates, a score cannot be calibrated for both and also have the same false positive and false negative rates for both. A score on shares matters less here than a credit score does, but someone has to pick the criterion and write down why.
+An approval with limits is a useful outcome. The model can start with a small group while the last points are solved. Always give it an end date, because a temporary exception without one tends to become permanent.
 
-A drift metric is only useful next to a yardstick. For the share-picking model that is the break-even of the business case, 0.225% a year of excess return before trading costs. The realised return takes many years to show which side of that line the model is on, so the card also lists what arrives sooner: whether shares with higher scores did better than shares with lower scores each month, whether turnover and trading costs stay near the 0.15% a year of the business case, and whether the inputs still arrive complete and on time. The owner reads these each quarter and writes down beforehand which result leads to a review of the score, a smaller allocation or retirement.
+## A Sign-Off That Means Something
 
-A language model writes the most plausible next words, so a {% include tip.html t="hallucination" label="hallucination" %} is part of how it works. A guardrail is a check around the agent. An instruction in its prompt, such as "do not invent figures", is followed most of the time, while a check in code is followed every time and can be tested. Layered, the checks keep one failure from reaching a decision:
+"A person checks it" is easy to write down, and after fifty correct answers in a row that person stops looking. The [EU AI Act](https://artificialintelligenceact.eu/article/14/){: target="_blank"} names this automation bias, the habit of trusting a system too much. A few choices keep the check real:
 
-{% include mf-steps.html items="logic~Input check~Removes secrets and unexpected instructions before the agent sees the text.|agent~The agent works~Reads, chooses its tools and explains the result.|logic~Output check~Recomputes the figures and checks the format, so a score that does not match the statements is rejected before anyone reads it.|you~Sign-off~A person signs off on what matters." %}
+{% include mf-cards.html cols="2" tone="you" items="eye~Show what it rests on~The portfolio manager sees the score, the figures behind it and what moved since last month.|circle-xmark~Make no a normal answer~Approve, change and reject take the same effort, and a rejection asks for a reason.|chart-column~Count the changes~If nobody has changed anything for a year, the model is very good or nobody is looking.|vial~Test the check~Put a wrong figure in now and then, agreed beforehand, and see whether it gets caught." %}
 
-For the share-picking model, the agent drafts the commentary on this month's ranking, but the scores come from the tested function and the output check recomputes them from the statements. If the two disagree, the portfolio manager sees a flag and not a number that looks clean.
+The person should not be the first line of defence. An instruction to the agent such as "do not invent figures" is followed most of the time, while a check in code runs every time. So put the code around the agent and let the person judge what is left:
 
-Start with tight limits, such as read-only tools and a fixed list of actions, and loosen them only when the evaluation shows it is safe. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) starts from that position, since its tools only read and calculate. The hooks in [Setting up your Project](/modelling/setting-up-your-project#hooks) block commands before they run.
+{% include mf-steps.html items="logic~Input check~Removes passwords and unexpected orders before the agent sees the text.|agent~The agent works~Reads, chooses its tools and explains the result.|logic~Output check~Calculates the figures again, so a score that does not match the statements is stopped before anyone reads it.|you~Sign-off~The portfolio manager decides on the weights." %}
+
+Start with little freedom, such as tools that can only read, and give more when the tests show that it is safe. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) works like that, since its tools only read and calculate. The hooks in [Setting up your Project](/modelling/setting-up-your-project#hooks) stop commands before they run.
+
+## What Can Go Wrong
+
+Give every risk one person who watches it, and one thing to look at. For an agentic model these come up most:
+
+{% include mf-rows.html tone="agent" items="The score stops working~Shares with a high score no longer do better than those with a low one~Model owner|The agent makes up a figure~A number in the text is not in the statements~Model owner|The agent misses a source~The answer is correct but leaves out the restated figures~Model owner|A document gives orders~A hidden text tells the agent to ignore its limits~Security|Data ends up in the wrong place~Someone sees figures the contract does not cover, or old files are never deleted~Legal and privacy|A supplier drops out~One data supplier or language model is down and there is no second one~Operations" %}
+
+For the first one you need a yardstick, agreed before launch. A limit that is chosen after a bad quarter tends to end up just below that quarter. The share-picking model has to earn 0.225% a year before trading costs to pay for itself, but it takes many years before the return shows which side of that line it is on. The order of the shares, the trading costs and the completeness of the data tell you something every month.
 
 ## Testing an Agent
 
-An agent needs the tests a function gets, adapted to answers that vary from run to run. Start the evaluation set small: [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents){: target="_blank"} 20 to 50 tasks taken from real failures.
+An agent needs the tests a function gets, adapted to answers that differ from run to run. Start small: [Anthropic suggests](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents){: target="_blank"} 20 to 50 tasks taken from real failures.
 
-{% include mf-rows.html tone="logic" items="Evaluation set~Cases with figures you checked by hand, rerun after every change to the instructions, tools or model version. For the share-picking model, shares whose scores the analyst worked out on paper.|Repeat the run~The same question several times should give the same figures. The spread shows how far to trust a single answer.|Fail closed~An output that fails a check is flagged and not passed on.|Limited tools~Read-only tools cannot change data by mistake.|Theory as the check~Weights add up to 100% and assets minus liabilities equal the surplus. A figure that breaks an identity has failed, however fluent the explanation." %}
+{% include mf-rows.html tone="logic" items="Known answers~Questions with figures you worked out by hand, asked again after every change to the instructions, the tools or the language model|The same question again~The figures should be the same every time, and the spread shows how far to trust one answer|Misuse~A document with a hidden order, a question outside the purpose and a user without the rights. The right answer is a refusal|Missing data~The agent has to say that it does not know, and not make an estimate|Theory~Weights add up to 100%, and assets minus liabilities equal the surplus. A figure that breaks this is wrong, however good the explanation sounds" %}
 
-An accuracy figure is only worth quoting when it comes from your own evaluation set. It depends on the model, the documents and the question, so a vendor's benchmark tells you little about your statements and your reporting dates.
+A score from a supplier tells you little about your own documents, so only quote one that comes from your own questions.
 
-The reference material is the weakest link. {% include tip.html t="rag" label="Retrieval of your own documents" %} can only be as good as the passages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"}, one model answered 19% of questions about company filings correctly when all filings sat in one shared search index. With one index per filing it answered 50%, and 85% when it was handed the right pages. So test retrieval with questions you know the answers to, and look at which passages came back.
+Finding the right passage is often the hardest part. With {% include tip.html t="rag" label="retrieval of your own documents" %} the answer is only as good as the pages it finds. In the [FinanceBench study](https://arxiv.org/abs/2311.11944){: target="_blank"} one model answered 19% of the questions about company filings correctly when all filings sat in one shared index. With one index per filing that was 50%, and 85% when it was handed the right pages. So look at which pages came back, and not only at the answer.
+
+## When to Look Again
+
+An approval holds for the model as it was that day. Keep a list of all models with their owner, purpose, review and end date, also for the small ones, because a model that nobody knows about is never reviewed. These changes bring a model back to the reviewers:
+
+{% include mf-rows.html tone="data" items="New data~Is it allowed, and does the score still work with it?~Legal, validation|New language model~Ask all test questions again and compare the answers~Model owner|More users~Do the contracts and the rights cover them?~Legal, security|New purpose~Ask the two questions from the start again~Everyone|More freedom~An agent that may write as well as read gets a new review~Security|End date reached~Extend it on purpose, or switch the model off~Head of portfolio management" %}
+
+Write down beforehand what happens when a model stops as well: what replaces it, and how long its results and records are kept.
 
 ## Rules from Regulators
 
-Two frames matter for banks, and are a useful benchmark for anyone else. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026 ([full text](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf){: target="_blank"}). It is written for large banks and sets no enforceable standards. Its central idea is effective challenge: independent experts who can question a model and have the standing to get it changed. What it covers matters for an agentic model:
+Two sets of rules matter for banks, and they are a useful benchmark for anyone else. The first is the US guidance on model risk, [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm){: target="_blank"}, which replaced SR 11-7 in April 2026 ([full text](https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf){: target="_blank"}). It is written for large banks and sets no enforceable standards. Its main idea is effective challenge: independent experts who can question a model and have the standing to get it changed. It covers an agentic model only in part:
 
 | Part of the model | Covered by SR 26-2? |
 |---|---|
@@ -95,8 +107,8 @@ Two frames matter for banks, and are a useful benchmark for anyone else. The fir
 | Simple arithmetic and fixed rules | No, if no statistical, economic or financial theory sits behind them |
 | The language model and the agent | No, the guidance leaves generative and agentic AI out |
 
-Leaving the agent out does not make it free of rules. The guidance says a bank's own risk management should decide the controls for anything it does not cover, which is what the checks in this chapter are for.
+For what it leaves out, the guidance says that a bank's own risk management should decide on the controls. The steps in this chapter are a way to do that.
 
-The second frame is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk: banned practices, high-risk systems with strict requirements, systems that must be transparent and everything else. Credit scoring of people is high-risk, so for a credit model much of the checklist becomes a legal requirement on 2 December 2027, the date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng){: target="_blank"}. For a share-picking model it is good practice. Whether the Act reaches a factor model depends on whether it counts as an AI system, which is a question for your compliance team.
+The second is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk, from banned practices to uses without extra rules. The credit score for people is high-risk, so much of this chapter becomes a legal requirement for it on 2 December 2027, the date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng){: target="_blank"}. For the share-picking model it is good practice. Whether the Act applies to it at all depends on whether it counts as an AI system, which is a question for your compliance team.
 
 {% include tips-script.html %}

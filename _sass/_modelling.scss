@@ -462,6 +462,8 @@
     grid-template-columns: minmax(120px, 0.6fr) 1.6fr auto;
     list-style: none;
     &:has(b) { grid-template-columns: 22px minmax(110px, 0.6fr) 1.6fr auto; }
+    // with a label on the right the names get a fixed width, so the texts line up
+    @media (min-width: 761px) { &:has(em):not(:has(b)) { grid-template-columns: 14.5em minmax(0, 1fr) auto; } }
     gap: 4px 14px;
     align-items: baseline;
     margin: 0;
@@ -649,6 +651,99 @@
 
 @keyframes mf-answer {
   from { opacity: 0; transform: translateY(8px); }
+}
+
+// Cases through two tests (mf-route): a yes on either one leads to the full review
+.mf-route {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 1.4em 0 1.8em;
+
+  &__case {
+    --c: #2dd4bf;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    border-top: 4px solid var(--c);
+    background: linear-gradient(170deg, color-mix(in srgb, var(--c) 13%, var(--card-bg)), var(--card-bg));
+    &.is-full { --c: #f97316; }
+    > strong { font-size: 1rem; line-height: 1.35; color: var(--text-primary); min-height: 2.7em; }
+  }
+
+  &__test {
+    padding-left: 11px;
+    border-left: 3px solid var(--card-border);
+    small { display: block; font-size: 0.7rem; color: var(--text-muted); }
+    span { display: block; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); }
+    &.is-yes { border-left-color: #f97316; span { color: var(--text-primary); font-weight: 600; } }
+  }
+
+  &__out {
+    margin-top: auto;
+    padding-top: 10px;
+    min-height: 5.2em;
+    border-top: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+    b { display: block; font-size: 1.02rem; color: var(--text-primary); }
+    span { font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary); }
+  }
+}
+
+// One review round (mf-findings): findings with their answer, then the verdict
+.mf-findings {
+  margin: 1.4em 0 1.8em;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  overflow: hidden;
+
+  ol { list-style: none; }
+  li {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: start;
+    border-bottom: 1px solid var(--card-border);
+    --s: #22c55e;
+    &.is-limit { --s: #eab308; }
+    &.is-open { --s: #f97316; }
+  }
+  small { font-size: 0.78rem; line-height: 1.6; color: var(--text-muted); }
+  li strong { display: block; font-size: 0.93rem; line-height: 1.4; color: var(--text-primary); }
+  li span { display: block; margin-top: 2px; font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); }
+  em {
+    padding: 2px 11px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--s) 60%, transparent);
+    background: color-mix(in srgb, var(--s) 16%, transparent);
+    font-size: 0.74rem;
+    font-style: normal;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-primary);
+  }
+
+  &__verdict {
+    padding: 15px 18px 16px;
+    background: linear-gradient(165deg, color-mix(in srgb, #22c55e 18%, var(--card-bg)), color-mix(in srgb, #22c55e 6%, var(--card-bg)));
+    > strong { font-size: 1.1rem; color: var(--text-primary); }
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 9px 0 0; }
+    dt, dd { font-family: inherit; }
+    dt { font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
+    dd { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--text-primary); }
+  }
+}
+body .page__content .mf-findings ol { margin: 0 !important; padding: 0 !important; }
+body .page__content .mf-findings li { margin: 0 !important; padding: 12px 18px !important; }
+
+@media (max-width: 760px) {
+  .mf-route { grid-template-columns: 1fr; }
+  .mf-route__case > strong { min-height: 0; }
+  .mf-findings li { grid-template-columns: 1fr auto; > div { grid-column: 1 / -1; grid-row: 2; } }
+  .mf-findings__verdict dl { grid-template-columns: 1fr 1fr; }
 }
 
 // Gates (mf-gates): a vertical route, one stop per gate with its owner
