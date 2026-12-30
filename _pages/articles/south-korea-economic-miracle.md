@@ -46,7 +46,7 @@ per_person = economics.get_real_gross_domestic_product_per_capita(countries=["So
 
 **In 1960 South Korea produced about $1,000 per person a year, a little less than Ghana and the Philippines.**
 
-Ghana had become independent in 1957 as one of the richest countries in Africa, with cocoa that sold all over the world. Fifteen years later its output per person was lower than in 1960, while South Korea's had almost tripled. The two started from about the same place. Next to that, South Korea had some things going for it that these numbers don't show: a land reform around 1950 that had given most farmers their own land, and far more children in school than in most poor countries.[^wb]
+Ghana had become independent in 1957 as one of the richest countries in Africa, with cocoa that sold all over the world. By 1975 its output per person was lower than in 1960, while South Korea's had almost tripled. The two started from about the same place. Next to that, South Korea had some things going for it that these numbers don't show: a land reform around 1950 that had given most farmers their own land, and far more children in school than in most poor countries.
 
 ## Park Turned the Country Toward Exports
 
@@ -87,11 +87,11 @@ investment = economics.get_investment_to_gdp_ratio(countries="South Korea")
 
 **Investment went from about a tenth of South Korea's output in 1960 to about a third by the late 1970s.**
 
-Workers paid a large part of the price. Park ruled as a dictator, and from 1972 with a constitution that let him stay in office for life. Unions were kept weak and wages low. In November 1970 Jeon Tae-il, a 22-year-old tailor in Seoul's Peace Market, set himself on fire in protest against shifts of fifteen hours for teenage girls who sewed clothes for export.[^jeon] The heavy industry drive also went too far. By 1979 there was too much capacity, inflation was high and the oil price doubled again. In October Park was shot dead by his own intelligence chief, and in 1980 the economy shrank for the first time in two decades. How much the drive itself did for growth is a question economists disagree on, and these series show the timing and the scale, not the cause.
+Workers paid a large part of the price. Park ruled as a dictator, and from 1972 with a constitution that let him stay in office for life. Unions were kept weak and wages low. In November 1970 Jeon Tae-il, a 22-year-old tailor in Seoul's Peace Market, set himself on fire in protest against shifts of fifteen hours for the teenage girls who sewed the clothes.[^jeon] The heavy industry drive also went too far. By 1979 there was too much capacity, inflation was high and the oil price doubled again. In October Park was shot dead by his own intelligence chief, and in 1980 the economy shrank for the first time since the Korean War. How much the drive itself did for growth is a question economists disagree on, and these series show the timing and the scale, not the cause.
 
 ## By 1996 South Korea Was a Rich Country
 
-The new military government of Chun Doo-hwan cut back the drive, brought inflation down and let the plants of the 1970s pay off, as the ships, the steel and later the cars and computer chips found buyers abroad. In June 1987 weeks of protests forced the government to allow a free presidential election, and wages, held down for so long, rose quickly from then on, without stopping the growth. Measured against Japan, the country Korea most wanted to catch, the gap closed year after year:
+The new military government of Chun Doo-hwan cut back the drive, brought inflation down and let the plants of the 1970s pay off, as the ships, the steel and later the cars and computer chips found buyers abroad. In June 1987 weeks of protests forced the government to allow a free presidential election, and wages, held down for so long, rose quickly from then on, without stopping the growth. Japan, the country Korea most wanted to catch, grew even faster in the 1960s, and only after Japan's fast years ended in 1973 did the gap start to close:
 
 {% capture code_catchup %}
 ```python
@@ -109,11 +109,11 @@ per_person_to_2025 = per_person.loc["1960":"2025"]
 
 **South Korea's output per person went from about a sixth of Japan's in 1960 to almost half in 1996.**
 
-In December 1996 South Korea joined the Organisation for Economic Co-operation and Development, the club of the rich industrial countries, as its 29th member. A year later it was in the middle of the Asian financial crisis and asked the IMF for help, a story of its own (see [how Korea ran out of dollars in 1997](/articles/korea-imf-crisis-1997)). The chaebol had borrowed too much and the banks had lent without looking, which is the other side of the model that built the country. The setback lasted a year. In 2025 South Korea produced about $37,400 per person, about 36 times its level of 1960 and almost as much as Japan. Japan's own fast years had ended in 1973 (see [Japan's economic miracle](/articles/japan-economic-miracle)), and Korea used the decades after to close the rest of the gap.
+In December 1996 South Korea joined the Organisation for Economic Co-operation and Development, the club of the rich industrial countries, as its 29th member. A year later it was in the middle of the Asian financial crisis and asked the IMF for help, a story of its own (see [how Korea ran out of dollars in 1997](/articles/korea-imf-crisis-1997)). The chaebol had borrowed too much and the banks had lent without looking, which is the other side of the model that built the country. The setback lasted a year. In 2025 South Korea produced about $37,400 per person, about 36 times its level of 1960 and almost as much as Japan. Japan's own fast years are a story of their own (see [Japan's economic miracle](/articles/japan-economic-miracle)), and Korea used the decades after them to close the rest of the gap.
 
 ## Then and Now: Bangladesh Took the Same Road More Slowly
 
-The Korean model also travelled. In 1978 a Bangladeshi firm, Desh Garments, sent about 130 workers to Daewoo's factory in Busan to learn the trade. Within a few years most of them had left to set up garment firms of their own, and Bangladesh grew into one of the world's largest makers of clothes. It is the same first step Korea took in the 1960s, cheap labour sewing for foreign buyers. Set side by side from their starts, Korea's first plan in 1962 and the Desh workers in 1978, the two paths look like this:
+The Korean model also travelled. In 1978 a Bangladeshi firm, Desh Garments, sent about 130 workers to Daewoo's factory in Busan to learn the trade, and the next year it opened its factory in Chittagong. In the decades that followed Bangladesh grew into one of the world's largest makers of clothes. It is the same first step Korea took in the 1960s, cheap labour sewing for foreign buyers. Set side by side from their starts, Korea's first plan in 1962 and the Desh workers in 1978, the two paths look like this:
 
 {% capture code_bangladesh %}
 ```python
@@ -138,7 +138,6 @@ bangladesh_exports = exports["Bangladesh"].loc["1978":"2025"]
 
 Bangladesh did well by most standards, with output per person growing by more than 3% a year for almost half a century. But its exports never went beyond about a fifth of its output, and they stayed mostly clothes, while Korea moved on to ships, cars and chips within twenty years. My reading is that the second step made the difference: a garment industry earns the first dollars, and growth at Korea's pace needs the next industries that earn more per worker. For a country on this road, the series I would watch are exports as a share of output and what those exports are, more than the growth rate of any single year.
 
-[^wb]: [World Bank, The East Asian Miracle: Economic Growth and Public Policy, 1993](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/975081468244550798/main-report){:target="_blank"}
 [^treaty]: [Korea JoongAng Daily, 50 years after Korea-Japan pact, some issues won't go away, 22 June 2015](https://www.koreajoongangdaily.com/korea/50-years-after-koreajapan-pact-some-issues-wont-go-away/11433878){:target="_blank"}
 [^jeon]: [Andrei Lankov, The Korea Times, Labor activist Chon Tae-il's death: a wake-up call, 23 January 2011](https://www.koreatimes.co.kr/southkorea/20110123/century-labor-activist-chon-tae-ils-death-a-wake-up-call){:target="_blank"}
 
