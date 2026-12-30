@@ -5,28 +5,32 @@
    "title": "The Tuesday after a falling and after a rising Monday",
    "x": [
     "1953 to 1979",
-    "1980 to 2025"
+    "1980 to 2025",
+    "1993 to 2025"
    ],
    "series": [
     {
      "name": "After a falling Monday",
      "data": [
       -0.000696,
-      0.00199
+      0.00199,
+      0.001885
      ]
     },
     {
      "name": "After a rising Monday",
      "data": [
       0.001084,
-      -0.000197
+      -0.000197,
+      -0.000162
      ]
     }
    ],
    "format": "percent",
-   "subtitle": "Average price change of the S&P 500 on Tuesdays that followed a Monday session, by the sign of Monday's change, 1953 to 1979 and 1980 to 2025",
+   "cards": false,
+   "subtitle": "Average price change of the S&P 500 on Tuesdays that followed a Monday session, by the sign of Monday's change, 1953 to 1979, 1980 to 2025 and 1993 to 2025",
    "note": [
-    "1953 to 1979: 737 Tuesdays after a falling Monday rose on 46.4% of them, 537 after a rising Monday on 57.2%, and all days on 52.4%; 1980 to 2025: 1005 Tuesdays after a falling Monday rose on 56.4% of them, 1166 after a rising Monday on 47.9%, and all days on 53.5%.",
+    "1953 to 1979: 737 Tuesdays after a falling Monday rose on 46.4% of them, 537 after a rising Monday on 57.2%, and all days on 52.4%; 1980 to 2025: 1005 Tuesdays after a falling Monday rose on 56.4% of them, 1166 after a rising Monday on 47.9%, and all days on 53.5%; 1993 to 2025: 701 Tuesdays after a falling Monday rose on 55.8% of them, 847 after a rising Monday on 49.0%, and all days on 53.9%.",
     "t-values of the difference (Welch): 1953 to 1979 -4.34; 1980 to 2025 4.57; 1993 to 2025 3.37. After Bessembinder and Hertzel's article (1993 to 2025) the Tuesday after a falling Monday averaged 0.19% and after a rising one -0.02%.",
     "Returns are price changes without dividends. Tuesdays after a Monday holiday and Mondays that closed unchanged are left out."
    ],
@@ -96,8 +100,8 @@
    "title": "The day after a fall, by the size of the fall",
    "subtitle": "Average price change of the S&P 500 on Tuesdays by Monday's change, and on Wednesdays to Fridays by the change of the day before",
    "note": [
-    "1980 to 2025: fell 2% or more 89 Tuesdays (rose on 64%), 203 later weekdays; fell 1% to 2% 171 Tuesdays (rose on 58%), 616 later weekdays; fell 0.5% to 1% 240 Tuesdays (rose on 54%), 818 later weekdays; fell less than 0.5% 506 Tuesdays (rose on 56%), 1624 later weekdays; rose 1166 Tuesdays (rose on 48%), 3651 later weekdays.",
-    "1953 to 1979: fell 2% or more 30 Tuesdays (rose on 53%), 25 later weekdays; fell 1% to 2% 129 Tuesdays (rose on 46%), 247 later weekdays; fell 0.5% to 1% 211 Tuesdays (rose on 43%), 499 later weekdays; fell less than 0.5% 380 Tuesdays (rose on 48%), 1085 later weekdays; rose 537 Tuesdays (rose on 57%), 2108 later weekdays.",
+    "1980 to 2025: fell 2% or more 89 Tuesdays (rose on 64%), 203 later weekdays; fell 1% to 2% 171 Tuesdays (rose on 58%), 616 later weekdays; fell 0.5% to 1% 240 Tuesdays (rose on 54%), 818 later weekdays; fell less than 0.5% 506 Tuesdays (rose on 56%), 1624 later weekdays; rose 1166 Tuesdays (rose on 48%), 3651 later weekdays; daily volatility on Tuesdays after a fall of 2% or more 2.41%, on all days 1.12%.",
+    "1953 to 1979: fell 2% or more 30 Tuesdays (rose on 53%), 25 later weekdays; fell 1% to 2% 129 Tuesdays (rose on 46%), 247 later weekdays; fell 0.5% to 1% 211 Tuesdays (rose on 43%), 499 later weekdays; fell less than 0.5% 380 Tuesdays (rose on 48%), 1085 later weekdays; rose 537 Tuesdays (rose on 57%), 2108 later weekdays; daily volatility on Tuesdays after a fall of 2% or more 1.37%, on all days 0.75%.",
     "From 1980 to 2025 the 89 Tuesdays after a Monday fall of 2% or more gave 40% of the summed gains of all 1005 Tuesdays after a falling Monday. After the smaller falls Tuesday still averaged 0.13%, against -0.02% after a rising Monday (t-value 3.43)."
    ],
    "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025",

@@ -129,15 +129,16 @@ def charts() -> dict:
     out["ttu-split"] = {
         "type": "bar",
         "title": "The Tuesday after a falling and after a rising Monday",
-        "x": list(PERIODS),
+        "x": list(stats),
         "series": [
-            {"name": "After a falling Monday", "data": values([stats[k]["fell"] for k in PERIODS])},
-            {"name": "After a rising Monday", "data": values([stats[k]["rose"] for k in PERIODS])},
+            {"name": "After a falling Monday", "data": values([s["fell"] for s in stats.values()])},
+            {"name": "After a rising Monday", "data": values([s["rose"] for s in stats.values()])},
         ],
         "format": "percent",
-        "subtitle": "Average price change of the S&P 500 on Tuesdays that followed a Monday session, by the sign of Monday's change, 1953 to 1979 and 1980 to 2025",
+        "cards": False,
+        "subtitle": "Average price change of the S&P 500 on Tuesdays that followed a Monday session, by the sign of Monday's change, 1953 to 1979, 1980 to 2025 and 1993 to 2025",
         "note": [
-            "; ".join(f"{k}: {s['n_fell']} Tuesdays after a falling Monday rose on {s['hit_fell']:.1%} of them, {s['n_rose']} after a rising Monday on {s['hit_rose']:.1%}, and all days on {s['hit_all']:.1%}" for k, s in stats.items() if k in PERIODS) + ".",
+            "; ".join(f"{k}: {s['n_fell']} Tuesdays after a falling Monday rose on {s['hit_fell']:.1%} of them, {s['n_rose']} after a rising Monday on {s['hit_rose']:.1%}, and all days on {s['hit_all']:.1%}" for k, s in stats.items()) + ".",
             "t-values of the difference (Welch): " + "; ".join(f"{k} {s['t']:.2f}" for k, s in stats.items()) + f". After Bessembinder and Hertzel's article (1993 to 2025) the Tuesday after a falling Monday averaged {stats['1993 to 2025']['fell']:.2%} and after a rising one {stats['1993 to 2025']['rose']:.2%}.",
             "Returns are price changes without dividends. Tuesdays after a Monday holiday and Mondays that closed unchanged are left out.",
         ],
@@ -201,7 +202,9 @@ def charts() -> dict:
             ],
             "format": "percent",
         })
-        size_notes.append(f"{label}: " + "; ".join(f"{n.lower()} {k} Tuesdays (rose on {h:.0%}), {m} later weekdays" for n, k, h, m in counts) + ".")
+        big_tue = t[t["prev"] <= -0.02]["r"]
+        size_notes_sd = f"daily volatility on Tuesdays after a fall of 2% or more {big_tue.std():.2%}, on all days {d['r'].std():.2%}"
+        size_notes.append(f"{label}: " + "; ".join(f"{n.lower()} {k} Tuesdays (rose on {h:.0%}), {m} later weekdays" for n, k, h, m in counts) + f"; {size_notes_sd}.")
     d = sp.loc["1980":"2025"]
     t = tuesdays(d)
     fell = t[t["prev"] < 0]
