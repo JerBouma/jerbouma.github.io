@@ -152,6 +152,7 @@ def charts() -> dict:
     market_daily = factors["Mkt-RF"] + factors["RF"]
     sessions_up = pd.Series({y: (1 + market_daily[str(y)].iloc[:5]).prod() > 1 for y in early.index})
     flipped = [int(y) for y in early.index if sessions_up[y] != early_up[y]]
+    late_saturdays = [y for y in range(FIRST, 1953) if ((1 + market_daily[str(y)].iloc[:5]).prod() > 1) != (sp.loc[y, "First days"] > 0)]
     out["ffd-periods"] = chart(
         "bar",
         "The rest of the year after up and down starts",
@@ -166,7 +167,9 @@ def charts() -> dict:
             + ". A t-value of 2 or more marks a gap too large to be chance.",
             f"Before 1949 the data can't settle it. From 1928 to 1948 the rest of the year averaged {early['Rest'][early_up].mean():.1%} after {int(early_up.sum())} up starts and {early['Rest'][~early_up].mean():.1%} after {int((~early_up).sum())} down ones, but the NYSE also traded on Saturdays until 1952 and Yahoo Finance's history has no Saturday prices. Counting five sessions with Saturdays in Kenneth French's daily market return turns the signal around in {', '.join(map(str, flipped))}, and then a down start came before the weaker years instead: "
             + f"{early['Rest'][sessions_up].mean():.1%} after up starts against {early['Rest'][~sessions_up].mean():.1%} (t-value {welch_t(early['Rest'][sessions_up], early['Rest'][~sessions_up]):.1f}).",
-            "Returns are price changes without dividends.",
+            f"From {FIRST} to 1952 the NYSE still traded on Saturdays as well, but counting five sessions with Saturdays changes the sign of the start in "
+            + (", ".join(map(str, late_saturdays)) if late_saturdays else "none of those years")
+            + ". Returns are price changes without dividends.",
         ],
         source=SOURCE_SP,
     )
@@ -227,8 +230,15 @@ def charts() -> dict:
     markets = pd.DataFrame(market_rows).sort_values("gap", ascending=False)
     pool = pd.concat(pooled)
     pool["Up"] = pool["First days"] > 0
-    pool["Rest within year"] = pool["Rest"] - pool.groupby(level=0)["Rest"].transform("mean")
-    within = pool["Rest within year"][pool["Up"]].mean() - pool["Rest within year"][~pool["Up"]].mean()
+    # within the same year: take out each year's average from both the signal and the return (year fixed effects),
+    # only in years with at least two markets, with t-values clustered by year
+    pool = pool[pool.groupby(level=0)["Rest"].transform("size") >= 2]
+    signal_dm = pool["Up"].astype(float) - pool.groupby(level=0)["Up"].transform("mean")
+    rest_dm = pool["Rest"] - pool.groupby(level=0)["Rest"].transform("mean")
+    within = (signal_dm * rest_dm).sum() / (signal_dm**2).sum()
+    resid = rest_dm - within * signal_dm
+    scores = (signal_dm * resid).groupby(level=0).sum()
+    within_t = within / (np.sqrt((scores**2).sum()) / (signal_dm**2).sum())
     beat = [r["name"] for r in market_rows if r["hit"] > r["always"] + 1e-9]
     tied = [r["name"] for r in market_rows if abs(r["hit"] - r["always"]) < 1e-9]
     out["ffd-markets"] = chart(
@@ -239,7 +249,7 @@ def charts() -> dict:
         subtitle="Average price change from the fifth trading day to the end of December after a rise over the first five trading days, minus after a fall, twelve stock indices, from the first full year of each index's history to 2025",
         note=[
             "First year per index: " + ", ".join(f"{r['name']} {r['from']}" for r in market_rows) + ". Days a market was closed and Yahoo Finance repeats the last price are left out, so the five days are five real sessions.",
-            "t-values: " + ", ".join(f"{r['name']} {r['t']:.1f}" for r in market_rows) + f". Compared within each year, against the other markets in the same year, an up start was followed by a rest of the year {within:.1%} better than a down start, so most of the gaps come from years in which the markets moved together.",
+            "t-values: " + ", ".join(f"{r['name']} {r['t']:.1f}" for r in market_rows) + f". Compared within each year, against the other markets in the same year (from {int(pool.index.min())}, years with at least two markets), an up start was followed by a rest of the year {within:.1%} better than a down start (t-value {within_t:.1f}, clustered by year), so most of the gaps come from years in which the markets moved together.",
             "As a forecast of the rest of the year the first five days did better than saying 'up' every year only in " + ", ".join(beat) + ", and tied in " + ", ".join(tied) + ". Returns are price changes in each index's own currency, apart from the DAX, which reinvests dividends.",
         ],
         source=SOURCE_MARKETS,
@@ -318,7 +328,7 @@ def charts() -> dict:
         [{"name": "Day six to December", "data": values(down["Rest"], 4)}],
         subtitle="Price change of the S&P 500 from the fifth trading day to the end of December in each year its first five trading days fell, 1949 to 2025",
         note=[
-            f"In {int((down['Rest'] > 0).sum())} of the {len(down)} years the rest of the year rose. Without 2008 the gap between up and down starts falls from {rows[f'{FIRST} to 2025']['up'] - rows[f'{FIRST} to 2025']['down']:.1%} to {ex08['Rest'][ex_up].mean() - ex08['Rest'][~ex_up].mean():.1%} (t-value {welch_t(ex08['Rest'][ex_up], ex08['Rest'][~ex_up]):.1f}).",
+            f"In {int((down['Rest'] > 0).sum())} of the {len(down)} years the rest of the year rose. Without 2008 the gap between up and down starts falls from {rows[f'{FIRST} to 2025']['up'] - rows[f'{FIRST} to 2025']['down']:.1%} to {ex08['Rest'][ex_up].mean() - ex08['Rest'][~ex_up].mean():.1%} (t-value {welch_t(ex08['Rest'][ex_up], ex08['Rest'][~ex_up]):.2f}).",
             f"Leaving out the {len(since) - len(small)} years in which the first five days moved less than 1% either way, the first five days called {(small_up == (small['Full year'] > 0)).mean():.0%} of the remaining {len(small)} full years right, against {(small['Full year'] > 0).mean():.0%} for saying 'up' every year.",
             "Returns are price changes without dividends.",
         ],
