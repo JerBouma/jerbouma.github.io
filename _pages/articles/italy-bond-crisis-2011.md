@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the autumn of 2011 the euro crisis reached the third-largest economy of the currency. Within a week Italy had a new prime minister, and the question was whether a change of government would be enough."
+standfirst: "In the summer of 2011 the euro crisis reached the third-largest economy of the currency. By November Italy had a new prime minister, and the question was whether a change of government would be enough."
 cover:
   image: /assets/images/articles/italy-bond-crisis-2011/cover.jpg
   alt: "The pale stone front of Palazzo Chigi in Rome at dusk, with lit windows, the Italian and European flags above the main door and people walking across the square in front."
@@ -30,7 +30,7 @@ How did Italy's borrowing costs rise above 7%, and what brought them down? Inves
 
 ## Italy Paid Five Points More Than Germany
 
-The price a government pays to borrow is the yield on its bonds. Within the euro the clearest way to read it is the gap with Germany, whose bonds investors treat as the safest in the currency. In the first years of the euro Italy paid only about a quarter of a percentage point more. After the Greek crisis began, in 2010, the gap widened to about one and a half points, which worried few people. Then, in the summer of 2011, Italy's yield and Germany's went in opposite directions:
+The price a government pays to borrow is the yield on its bonds. Within the euro the clearest way to read it is the gap with Germany, whose bonds investors treat as the safest in the currency. In the first years of the euro Italy paid only about a quarter of a percentage point more. After the Greek crisis began, in 2010, the gap widened to about one and a half points. Then, in the summer of 2011, Italy's yield and Germany's went in opposite directions:
 
 {% capture code_yields %}
 ```python
@@ -51,7 +51,7 @@ yields_to_2014 = yields.loc["2008-01":"2014-12"]
 
 **In November 2011 Italy paid about 7% to borrow for ten years, and Germany less than 2%.**
 
-The turn came in July. On 21 July the leaders of the euro countries agreed a second rescue for Greece in which private holders of Greek bonds would take a loss, the first time since the euro started that owning the bonds of a member country could cost money. Next to that, Berlusconi's government was arguing in public over its own package of budget cuts. Investors who sold Italian bonds bought German ones, so in the same currency one government's cost of borrowing rose while the other's fell.
+The turn came in July. Berlusconi's government was arguing in public over its own package of budget cuts, while the euro countries were working out a second rescue for Greece. On 21 July they agreed that private holders of Greek bonds would take a loss, the first time since the euro started that owning the bonds of a member country could cost money. Investors who sold Italian bonds bought German ones, so in the same currency one government's cost of borrowing rose while the other's fell.
 
 The gap closed again in the years after the crisis. In December 2025 Italy paid about 3.5% to borrow for ten years, less than a point more than Germany and about the same as France.
 
@@ -78,7 +78,7 @@ real_gdp = real_gdp / real_gdp.iloc[0] * 100
 
 **By 2011 Italy's economy was only about 4% larger than in 2000 after inflation, while Germany's had grown by about 13%.**
 
-A debt is carried by the income of the country that owes it. When the economy grows, the same debt becomes a smaller share of it over time, and when it doesn't, every year of interest adds to the burden. Italy's debt had stayed level because the government kept a small surplus before interest, but with no growth there was no room for error. A higher yield would only reach the budget slowly, as old bonds came due and were replaced by new ones at the higher rate. Even so, a country that rolls over a large debt every year can't live with 7% for long.
+A debt is carried by the income of the country that owes it. When the economy grows, the same debt becomes a smaller share of it over time, and when it doesn't, every year of interest adds to the burden. Italy's debt had fallen from about 119% of GDP in 1995 to about 104% in 2007, and the financial crisis undid that fall in two years. With no growth there was no room for error. A higher yield would only reach the budget slowly, as old bonds came due and were replaced by new ones at the higher rate. Even so, a country that rolls over a large debt every year can't live with 7% for long.
 
 There was a second reason for the worry. Much of the debt was held by Italian banks, so every fall in the price of government bonds weakened the banks, and weaker banks made investors wonder whether the government would have to support them as well. That loop between banks and government had just broken Ireland. The data shows the timing, and the reasons are my reading of what investors and officials said at the time.
 
@@ -131,7 +131,7 @@ real_gdp = real_gdp / real_gdp.iloc[0] * 100
 
 **Unemployment in Italy rose from about 8% of the labour force in mid-2011 to 13% in late 2014.**
 
-Italy went into a second recession in two years, while unemployment in Germany kept falling. Monti's government lasted until the spring of 2013, and its cuts were unpopular by then. I think this is the hardest part of such a crisis, because the measures that calm the bond market in the short run make the economy smaller, and the economy is what carries the debt. Italy's output after inflation only got back above its 2007 level in 2023.
+Italy went into its second recession since 2008, while unemployment in Germany kept falling. Monti's government lasted until the spring of 2013, and its cuts were unpopular by then. I think this is the hardest part of such a crisis, because the measures that calm the bond market in the short run make the economy smaller, and the economy is what carries the debt. Italy's output after inflation only got back above its 2007 level in 2023.
 
 ## Then and Now: In 2018 Italy's Gap Rose on Its Own
 
@@ -157,7 +157,7 @@ gaps_2018 = gap.loc["2017-01":"2019-12"]
 
 **In 2018 Italy's gap with Germany rose to about three percentage points, while Spain's rose by only about half a point.**
 
-In 2011 the fear was about the euro itself, so Spain went with Italy and the yields of both rose together. In 2018 investors saw a quarrel between one government and Brussels, and the ECB had shown in 2012 that it would act if a run spread. Italy's gap narrowed after the deal in December and fell further when that government broke up in the summer of 2019. For a country in Italy's position, the series I would watch are the gap with Germany, whether the gaps of other countries move with it, and the growth of the economy in euros against the interest rate on the debt. In 2011 all three went the wrong way at once, and in 2018 only the first one did.
+In 2011 the fear was about the euro itself, so Spain's gap with Germany widened together with Italy's, by about two points between May and November. In 2018 investors saw a quarrel between one government and Brussels, and the ECB had shown in 2012 that it would act if a run spread. Italy's gap narrowed after the deal in December and fell further when that government broke up in the summer of 2019. For a country in Italy's position, the series I would watch are the gap with Germany, whether the gaps of other countries move with it, and the growth of the economy in euros against the interest rate on the debt. In 2018 only Italy's gap moved, which is what kept it a dispute about one country's budget.
 
 [^ft]: [The Irish Times, Contagion fears as Italian bond sell-off sparks fall, 10 November 2011](https://www.irishtimes.com/news/contagion-fears-as-italian-bond-sell-off-sparks-fall-1.9568){:target="_blank"}
 [^smp]: [European Central Bank, Statement by the President of the ECB, 7 August 2011](https://www.ecb.europa.eu/press/pr/date/2011/html/pr110807.en.html){:target="_blank"}
@@ -167,7 +167,7 @@ In 2011 the fear was about the euro itself, so Spain went with Italy and the yie
 
 ### Data and method
 
-**Source:** the 10-year government bond yields of Italy, Germany, Spain and France are the OECD's monthly long-term interest rates, 2008 to 2025. The ECB policy rate is from the central bank policy rates of the Bank for International Settlements, daily. Real GDP and government debt are from the Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), yearly, and unemployment is the OECD's harmonised monthly rate.
+**Source:** the 10-year government bond yields of Italy, Germany, Spain and France are the OECD's monthly long-term interest rates, 2008 to 2025. The ECB policy rate is from the central bank policy rates of the Bank for International Settlements, daily. Real GDP and government debt are from the Global Macro Database (Müller, Xu, Lehbib and Chen, 2025), yearly, and unemployment is Eurostat's harmonised monthly rate.
 
 **How the series is built:** the yields are monthly averages of daily yields, so single days went higher than the chart shows. The policy rate is the ECB's main refinancing rate in 2010 to 2013, dated from the day each change took effect. Government debt is the gross debt of all levels of government as a share of nominal GDP.
 
@@ -175,7 +175,7 @@ In 2011 the fear was about the euro itself, so Spain went with Italy and the yie
 
 **Limits:** the data shows when yields rose and fell, not why. How much of the fall in the spring of 2012 came from the new government and how much from the ECB's loans can't be told apart in monthly yields, and the explanations in the text are my reading of the events.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the OECD, BIS and Global Macro Database series directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the OECD, BIS, Eurostat and Global Macro Database series directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
 **Further reading:** Fabian Eser and Bernd Schwaab, "[Evaluating the impact of unconventional monetary policy measures: Empirical evidence from the ECB's Securities Markets Programme](https://doi.org/10.1016/j.jfineco.2015.06.003){:target="_blank"}" (Journal of Financial Economics, 2016), on what the bond purchases of 2010 to 2012 did to yields. Arvind Krishnamurthy, Stefan Nagel and Annette Vissing-Jorgensen, "[ECB Policies Involving Government Bond Purchases: Impact and Channels](https://www.nber.org/papers/w23985){:target="_blank"}" (Review of Finance, 2018), which splits the effect of the purchases, the three-year loans and the 2012 promise on Italian and Spanish yields.
 

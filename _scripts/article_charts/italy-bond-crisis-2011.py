@@ -3,7 +3,7 @@
 Writes assets/data/article-charts/italy-bond-crisis-2011.json and nothing else.
 Every series comes from the Finance Toolkit's Economics module: the OECD's 10-year government
 bond yields (monthly), the ECB policy rate from the Bank for International Settlements (daily),
-real GDP and government debt from the Global Macro Database (yearly) and the OECD's monthly
+real GDP and government debt from the Global Macro Database (yearly) and Eurostat's monthly
 unemployment rates. No key is needed.
 
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/italy-bond-crisis-2011.py
@@ -27,7 +27,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 OECD = "OECD, long-term interest rates"
 BIS = "OECD, long-term interest rates; Bank for International Settlements, central bank policy rates"
 GMD = "Global Macro Database, national accounts and government finances"
-JOBS = "Global Macro Database, real GDP; OECD, unemployment rates"
+JOBS = "Global Macro Database, real GDP; Eurostat, unemployment rates"
 
 
 def values(series, digits: int = 4) -> list:
@@ -95,7 +95,7 @@ def charts() -> dict:
                     yields.loc["2008-01":"2014-12", ["Italy", "Germany"]],
                     {"Italy": "Italy", "Germany": "Germany"},
                     "percent",
-                    markers=markers(("2011-08", "ECB buys"), ("2011-11", "Monti"), ("2012-07", "Draghi speech")),
+                    markers=markers(("2011-11", "Monti"), ("2012-07", "Draghi speech")),
                 ),
             ),
             tab(
@@ -224,7 +224,7 @@ def charts() -> dict:
         "subtitle": "Percentage points, monthly average, by months from April 2018 and May 2011, 24 months; and Italy and Spain, 2017 to 2019",
         "note": [
             "The gap is the Italian (or Spanish) 10-year yield minus the German one, both monthly averages. Month 0 is the last calm month before each rise: May 2011 (1.70 points) and April 2018 (1.29 points).",
-            "The 2011 gap peaked at 5.18 points in November 2011, six months in; the 2018 gap at 3.08 points in November 2018, seven months in. Spain's gap went from 0.74 points in April 2018 to 1.27 in November 2018.",
+            "The 2011 gap peaked at 5.18 points in November 2011, six months in; the 2018 gap at 3.08 points in November 2018, seven months in. Spain's gap went from 0.74 points in April 2018 to 1.27 in November 2018, against 2.26 points in May 2011 to 4.32 in November 2011.",
         ],
         "source": OECD,
         "tabs": [
