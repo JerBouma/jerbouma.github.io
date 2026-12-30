@@ -4235,6 +4235,7 @@ financescenarios-docs-architecture:
 modelling:
   - title: "Introduction"
     url: /modelling/introduction
+    question: "What is this guide about?"
     children:
       - title: "Four Ways to Automate a Decision"
         url: /modelling/introduction#four-ways-to-automate-a-decision
@@ -4242,6 +4243,7 @@ modelling:
         url: /modelling/introduction#the-journey-of-a-model
   - title: "Getting Started"
     url: /modelling/getting-started
+    question: "Where do I begin?"
     children:
       - title: "What the Agent Does"
         url: /modelling/getting-started#what-the-agent-does
@@ -4249,6 +4251,7 @@ modelling:
         url: /modelling/getting-started#ai-or-logic
   - title: "Structure your Model"
     url: /modelling/structure-your-model
+    question: "How should a model be designed?"
     children:
       - title: "Orchestration, Logic and Visualisation"
         url: /modelling/structure-your-model#separating-orchestration-logic-and-visualisation
@@ -4256,6 +4259,7 @@ modelling:
         url: /modelling/structure-your-model#testing-and-review
   - title: "Setting up your Project"
     url: /modelling/setting-up-your-project
+    question: "How do I set up the agent?"
     children:
       - title: "Tools and MCP Servers"
         url: /modelling/setting-up-your-project#tools-and-mcp-servers
@@ -4269,6 +4273,7 @@ modelling:
         url: /modelling/setting-up-your-project#hooks
   - title: "Agentic Financial Models"
     url: /modelling/agentic-financial-models
+    question: "How does it work end to end?"
     children:
       - title: "Is a Model Worth Building?"
         url: /modelling/agentic-financial-models#is-a-model-worth-building
@@ -4280,6 +4285,7 @@ modelling:
         url: /modelling/agentic-financial-models#alm-scenario-analysis-can-we-meet-the-liabilities
   - title: "From Project to Production"
     url: /modelling/production
+    question: "How does it run for others?"
     children:
       - title: "Access and Setup"
         url: /modelling/production#access-and-setup
@@ -4295,6 +4301,7 @@ modelling:
         url: /modelling/production#monitoring-and-recovery
   - title: "Governance"
     url: /modelling/governance
+    question: "What has to be signed off?"
     children:
       - title: "How Much Review It Needs"
         url: /modelling/governance#how-much-review-it-needs

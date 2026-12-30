@@ -915,6 +915,39 @@ body .page__content .mf-findings li { margin: 0 !important; padding: 12px 18px !
   }
 }
 
+.mn__title small { display: block; margin-top: 1px; font-size: 0.8rem; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
+
+// beside the text the list uses the height of the screen, with larger names and more air on a tall one
+@media (min-width: 768px) {
+  body.wide-sidebar .sidebar:has(.mn) { min-height: calc(100vh - 80px) !important; }
+  .mn {
+    --gap: clamp(5px, 1.15vh, 15px);
+    &__label { margin-bottom: 14px; font-size: 0.76rem; }
+    &__item > a { align-items: flex-start; gap: 13px; padding: var(--gap) 0; font-size: 0.98rem; }
+    &__item:not(:last-child)::before { left: 16px; top: calc(var(--gap) + 36px); bottom: calc(2px - var(--gap)); }
+    &__num { width: 34px; height: 34px; font-size: 0.86rem; }
+    &__title { padding-top: 1px; }
+    &__heads {
+      margin: 0 0 8px 47px;
+      a { padding: clamp(3px, 0.6vh, 7px) 0 clamp(3px, 0.6vh, 7px) 12px; font-size: 0.88rem; }
+    }
+  }
+}
+// a low or narrow window has no room for the questions
+@media (min-width: 768px) and (max-height: 820px), (min-width: 768px) and (max-width: 1024px) {
+  .mn__title small { display: none; }
+}
+@media (min-width: 1025px) and (max-height: 820px) {
+  .mn .mn__item > a { align-items: center; }
+}
+@media (max-width: 767px) {
+  .mn .mn__item > a { align-items: flex-start; }
+  .mn .mn__item:not(:last-child)::before { top: 36px; bottom: -4px; }
+}
+@media (min-width: 1200px) {
+  body.wide-sidebar .sidebar:has(.mn) { width: 312px !important; min-width: 312px !important; padding: 28px 22px !important; }
+}
+
 @media (max-width: 767px) {
   // the chapter bar stays under the masthead while reading; the list scrolls inside it
   // (overflow: clip hides side overflow without stopping position: sticky)

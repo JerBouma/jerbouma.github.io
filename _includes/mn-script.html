@@ -17,10 +17,17 @@
   var links = [].slice.call(nav.querySelectorAll(".is-current .mn__heads a")), bar = nav.querySelector(".mn__progress i");
   var heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
   links.forEach(function (a) { a.addEventListener("click", function () { if (small.matches) fold.open = false; }); });
+  var last = -1;
   function mark() {
     var on = -1;
     heads.forEach(function (h, i) { if (h && h.offsetParent && h.getBoundingClientRect().top < 160) on = i; });
     links.forEach(function (a, i) { a.classList.toggle("is-on", i === on); });
+    // on a low screen the list scrolls along, so the section being read stays in view
+    if (on !== last && !small.matches && on >= 0) {
+      var box = nav.closest(".sidebar"), r = links[on].getBoundingClientRect(), b = box && box.getBoundingClientRect();
+      if (b && (r.bottom > b.bottom - 40 || r.top < b.top + 40)) box.scrollTop += r.top - b.top - b.height / 2;
+    }
+    last = on;
     var root = document.documentElement, room = root.scrollHeight - window.innerHeight;
     bar.style.width = (room > 0 ? Math.min(100, window.scrollY / room * 100) : 0) + "%";
   }
