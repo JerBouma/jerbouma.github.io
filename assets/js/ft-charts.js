@@ -267,7 +267,10 @@
         connectNulls: false,
         // one series gets wide bars, several share the room of their category
         barMaxWidth: spec.series.filter(function (x) { return !x.reference; }).length === 1 ? 72 : 34,
-        itemStyle: { color: isClose ? css('--text-primary', '#f8fafc') : (s.color || PALETTE[i % PALETTE.length]), borderRadius: isBar && !spec.stack ? [4, 4, 0, 0] : 0 },
+        itemStyle: { color: isClose ? css('--text-primary', '#f8fafc') : (s.color || PALETTE[i % PALETTE.length]), borderRadius: isBar && !spec.stack ? (spec.xevery ? [1, 1, 0, 0] : [4, 4, 0, 0]) : 0 },
+        // xevery: many narrow bars, close together
+        barGap: isBar && spec.xevery ? '0%' : undefined,
+        barCategoryGap: isBar && spec.xevery ? '18%' : undefined,
         lineStyle: { width: s.dots ? 0 : isClose ? 2.2 : 1.8, type: s.dashed ? 'dashed' : 'solid' },
         emphasis: { focus: 'series' },
         smooth: !!spec.smooth,
@@ -396,7 +399,8 @@
         axisTick: { show: false },
         // many bars (the portfolio tickers): show every label, slanted; a long run of
         // years as bars (more than 60) labels only every few years, like a line
-        axisLabel: isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return Math.max.apply(null, String(v).split('\n').map(function (l) { return l.length; })); })) > 12) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: !(isBar && spec.x.length <= 6), interval: isBar && spec.x.length <= 6 ? 0 : 'auto', fontSize: window.innerWidth < 520 ? 11 : 12.5, lineHeight: 15 }
+        // xevery: a label at every fifth (or other) number, for many narrow bars
+        axisLabel: spec.xevery ? { color: muted, interval: function (i, v) { return Number(v) % spec.xevery === 0; }, fontSize: window.innerWidth < 520 ? 11 : 12.5 } : isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return Math.max.apply(null, String(v).split('\n').map(function (l) { return l.length; })); })) > 12) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: !(isBar && spec.x.length <= 6), interval: isBar && spec.x.length <= 6 ? 0 : 'auto', fontSize: window.innerWidth < 520 ? 11 : 12.5, lineHeight: 15 }
       },
       yAxis: spec.axes ? axesFor(spec, grid, muted) : [{
         // log: a log scale, for growth over a long stretch (cumulative returns)

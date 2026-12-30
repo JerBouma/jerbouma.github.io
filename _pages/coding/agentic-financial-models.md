@@ -278,7 +278,7 @@ The hedge level sets how much of the rate risk remains:
 
 The reason for all of this is in the payments, since the bonds mature a little every year for 30 years and the pensions run for 60:
 
-{% include ft-chart.html id="model-alm-cash" src="/assets/data/modelling-charts.json" label="Pensions and bond payments per five years" %}
+{% include ft-chart.html id="model-alm-cash" src="/assets/data/modelling-charts.json" label="Pensions and bond payments per year" %}
 
 **The weakest case is falling rates together with falling markets, and a rate hedge only removes the first.** The last step is yours: hedge more, hold fewer equities or accept the risk. A platform helps most here, because the data comes from several systems, every team needs the same scenarios and others check the report. [From Project to Production](/modelling/production) covers each part of that.
 
