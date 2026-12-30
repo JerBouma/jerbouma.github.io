@@ -205,7 +205,7 @@
         }
         case 'multiple': return v.toFixed(2) + 'x';
         // whole numbers, such as a number of companies or days
-        case 'count': return Math.round(v).toLocaleString('en-US');
+        case 'count': return (Math.round(v) || 0).toLocaleString('en-US'); // || 0: no "-0"
         case 'price': return (v < 0 ? '-$' : '$') + (Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('en-US') : Math.abs(v).toFixed(2));
         case 'ratio': return v.toFixed(2);
         // small values such as daily variances or option Greeks: three significant digits

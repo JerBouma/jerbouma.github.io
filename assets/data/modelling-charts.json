@@ -485,165 +485,101 @@
    ]
   },
   "model-hedge": {
-   "type": "heatmap",
-   "title": "The hedge in twelve scenarios",
-   "subtitle": "Gain or loss on the EUR 500 million portfolio in twelve scenarios, EUR million",
-   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
-   "note": [
-    "Twelve government and corporate bonds of 2 to 30 years with annual coupons. Each cash flow is discounted on the curve plus the spread of its bond, and every scenario is a full repricing."
-   ],
-   "x": [
-    "No hedge",
-    "One 10-year swap",
-    "Four swaps"
-   ],
-   "y": [
-    "Rates -200bp",
-    "Rates -100bp",
-    "Rates -50bp",
-    "Rates +50bp",
-    "Rates +100bp",
-    "Rates +200bp",
-    "Steeper",
-    "Flatter",
-    "Short end +100bp",
-    "Long end +100bp",
-    "7 year +100bp",
-    "Spreads +100bp"
-   ],
-   "values": [
-    [
-     77.29,
-     1.39,
-     -0.16
-    ],
-    [
-     36.3,
-     0.29,
-     -0.03
-    ],
-    [
-     17.61,
-     0.07,
-     -0.01
-    ],
-    [
-     -16.63,
-     0.05,
-     0.0
-    ],
-    [
-     -32.34,
-     0.2,
-     0.0
-    ],
-    [
-     -61.31,
-     0.67,
-     0.03
-    ],
-    [
-     -16.61,
-     -0.96,
-     -0.12
-    ],
-    [
-     -24.51,
-     1.21,
-     0.04
-    ],
-    [
-     -8.91,
-     -6.63,
-     -0.01
-    ],
-    [
-     -4.92,
-     -4.92,
-     -0.22
-    ],
-    [
-     -14.64,
-     6.23,
-     0.66
-    ],
-    [
-     -10.02,
-     -10.02,
-     -10.02
-    ]
-   ],
-   "min": -40,
-   "max": 40,
-   "digits": 1,
-   "format": "number",
-   "height": 560
-  },
-  "model-hedge-keys": {
    "type": "bar",
-   "title": "Where on the curve the risk sits",
-   "subtitle": "Loss when one point of the curve rises by one basis point, EUR thousand",
+   "title": "What the bonds lose, the swap gains",
+   "subtitle": "Gain or loss when all rates move by 1 point, EUR million",
    "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
-   "note": [
-    "The swaps are valued on the same government curve, which leaves out the difference between swap and government rates. A positive key rate figure is a loss when that rate rises."
-   ],
+   "format": "count",
+   "height": 340,
    "x": [
-    "1 year",
-    "2 year",
-    "3 year",
-    "5 year",
-    "7 year",
-    "10 year",
-    "15 year",
-    "20 year",
-    "30 year"
+    "Rates rise",
+    "Rates fall"
    ],
-   "format": "number",
-   "height": 460,
+   "series": [
+    {
+     "name": "Bonds",
+     "data": [
+      -32.3,
+      36.3
+     ],
+     "color": "#38bdf8"
+    },
+    {
+     "name": "10-year swap",
+     "data": [
+      32.5,
+      -36.0
+     ],
+     "color": "#f97316"
+    },
+    {
+     "name": "Together",
+     "data": [
+      0.2,
+      0.3
+     ],
+     "color": "#a78bfa"
+    }
+   ],
+   "note": [
+    "Twelve government and corporate bonds of 2 to 30 years. Every payment is discounted at its own point on the curve plus the spread of its bond, and each scenario is a full recalculation.",
+    "The swap is EUR 407 million, sized on a rise of all rates by 0.01 point, on which the book loses EUR 342,000."
+   ],
+   "valueLabels": true,
+   "cards": false
+  },
+  "model-hedge-moves": {
+   "type": "bar",
+   "title": "What is left after each hedge",
+   "subtitle": "Gain or loss when one thing rises by 1 point, EUR million",
+   "source": "Illustrative portfolio on the ECB euro area curve of 31 December 2025, via the Finance Toolkit",
+   "format": "count",
+   "height": 400,
+   "x": [
+    "All rates",
+    "Short rates",
+    "Long rates",
+    "Spreads"
+   ],
    "series": [
     {
      "name": "No hedge",
      "data": [
-      1.7,
-      10.7,
-      25.6,
-      51.4,
-      63.0,
-      82.9,
-      48.3,
-      34.1,
-      24.2
-     ]
+      -32.3,
+      -8.9,
+      -4.9,
+      -10.0
+     ],
+     "color": "#94a3b8"
     },
     {
-     "name": "One 10-year swap",
+     "name": "One swap",
      "data": [
-      0.4,
-      8.2,
-      19.7,
-      40.2,
-      44.1,
-      -219.1,
-      48.3,
-      34.1,
-      24.2
-     ]
+      0.2,
+      -6.6,
+      -4.9,
+      -10.0
+     ],
+     "color": "#f97316"
     },
     {
      "name": "Four swaps",
      "data": [
-      0.2,
-      -13.5,
-      19.9,
-      -37.7,
-      51.7,
-      -63.3,
-      41.4,
-      23.0,
-      -21.9
-     ]
+      0.0,
+      0.0,
+      -0.2,
+      -10.0
+     ],
+     "color": "#38bdf8"
     }
-   ]
+   ],
+   "note": [
+    "Short rates: 1 point at 2 years, fading out to nothing at 10 years. Long rates: nothing up to 10 years, rising to 1 point at 30 years. Spreads rise for the corporate bonds only.",
+    "The four swaps are EUR 113, 186, 191 and 43 million for 2, 5, 10 and 30 years. The Python code prints twelve scenarios, with steeper and flatter curves as well.",
+    "The swaps are valued on the same government curve, which leaves out the difference between swap and government rates."
+   ],
+   "valueLabels": true,
+   "cards": false
   },
   "model-alm": {
    "type": "bar",

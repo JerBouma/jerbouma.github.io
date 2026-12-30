@@ -1,4 +1,4 @@
-{%- comment -%} The building blocks of a model in production, the first one at the bottom. items: "icon~Title~Line~Link|..." {%- endcomment -%}
+{%- comment -%} The building blocks of a model in production, in the order of the chapter. items: "icon~Title~Line~Link|..." {%- endcomment -%}
 <ol class="mf-tower">
   {%- assign items = include.items | split: "|" -%}
   {%- for it in items %}{% assign f = it | split: "~" %}

@@ -88,11 +88,11 @@ Step three, the note, is where a language model writes freely. I gave Claude Son
 
 ## Interest Rate Hedging: How Much Should We Hedge?
 
-A hedging model sizes a position that removes a risk without leaving a new one behind. The portfolio here is a book of EUR 500 million in twelve government and corporate bonds with 2 to 30 years to run. Rising rates lower its value, and a swap on which you pay a fixed rate gains when that happens:
+A hedge is a second position that gains when the first one loses. The portfolio here is a bond book of EUR 500 million, and bonds lose value when interest rates rise. The hedge is an interest rate swap: you agree to pay a fixed rate and receive the current one, so you gain when rates go up:
 
-{% include mf-steps.html pick="Book=Bonds, EUR 500 million;Hedge=One 10-year swap, or four of 2, 5, 10 and 30 years;Curve moves=Parallel, steeper, flatter, short end, long end, 7 years;Also=Wider credit spreads;Show=Risks still open" items="you~What I want to know~The request names the risk, the instruments I allow and every move of the curve I want to see.~Hedge the interest rate risk of our EUR 500 million bond book. Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Show me parallel moves of up to 2 points, a steeper and a flatter curve, moves at only the short end, only the long end and around 7 years, and wider credit spreads. Tell me which risks stay open.|logic~The code reads the book and the curve~It loads the twelve bonds and takes the euro area curve of the European Central Bank at 31 December 2025 from the Finance Toolkit. Each payment is discounted at its own point on the curve plus the spread of its bond.~~The book is worth EUR 498.5 million here, which has to match the report, with all twelve bonds in it.|logic~The code sizes the swaps~The book loses EUR 342,000 when the whole curve rises by one basis point, its DV01. One 10-year swap needs a notional of EUR 407 million to offset that. With four swaps each covers its own part of the curve, with EUR 113, 186, 191 and 43 million.~~After the hedge the DV01 adds up to zero, and with four swaps it is also zero for each of the four key-rate moves, though not for every single point of the curve.|agent~The agent explains what is left~It says in words a treasurer can use where each hedge fails.~Which risks are still open after each hedge, and what would it take to close them?" %}
+{% include mf-steps.html pick="Book=Bonds, EUR 500 million;Hedge=One 10-year swap, or four of different lengths;Rates=All, only short, only long;Also=Wider credit spreads;Show=What can still go wrong" items="you~What I want to know~The request names the risk, the swaps I allow and the moves I worry about.~How much of the interest rate risk in our EUR 500 million bond book should we hedge? Compare one 10-year swap with four swaps of 2, 5, 10 and 30 years. Show me what happens when all rates rise, when only the short or only the long ones do, and when credit spreads widen. Tell me what can still go wrong.|logic~The code values the book~It loads the bonds, takes the euro area interest rates of the European Central Bank from the Finance Toolkit and works out what each bond is worth.~~The total has to match the last report, with every bond in it.|logic~The code sizes the swaps~It works out what the book loses when rates rise a little and picks the size at which the swap gains the same. One 10-year swap has to be EUR 407 million for that.~~After the hedge, a small rise in all rates should cost next to nothing.|agent~The agent explains what is left~It says in plain words where each hedge falls short.~What can still go wrong after each hedge, and what would it take to fix that?" %}
 
-Full repricing gives the result of every scenario. One swap deals with parallel moves and little else, while four swaps follow the shape of the curve:
+When rates rise by 1 point the book loses EUR 32 million, and the swap makes up for it. It works the other way round as well, so with a hedge you also give up the gain when rates fall:
 
 {% capture code_hedge %}
 ```python
@@ -164,26 +164,15 @@ for name, shift in scenarios.items():
     print(f"{name:18} {result({}, shift):8.2f} {result(one_swap, shift):8.2f} {result(four_swaps, shift):8.2f}")
 credit = [result(h, credit=0.01) for h in ({}, one_swap, four_swaps)]
 print(f"{'Spreads +100bp':18} {credit[0]:8.2f} {credit[1]:8.2f} {credit[2]:8.2f}")
-
-# Where on the curve the risk sits: one point of the curve at a time, in EUR thousand per basis point
-years = [1, 2, 3, 5, 7, 10, 15, 20, 30]
-exposure = []
-for year in years:
-    bump = move(years, [0.01 if y == year else 0 for y in years])
-    loss = book() - book(bump)
-    swaps = [{}, one_swap, four_swaps]
-    exposure.append([1000 * (loss - sum(n * (payer_swap(m, bump) - payer_swap(m)) for m, n in h.items())) for h in swaps])
 ```
 {% endcapture %}
-{% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="Result of the hedge in twelve scenarios" code=code_hedge %}
+{% include ft-chart.html id="model-hedge" src="/assets/data/modelling-charts.json" label="Gain or loss of the bonds and the swap when rates move" code=code_hedge %}
 
-With one swap, a rise at only the short end still costs EUR 6.6 million and a rise around 7 years gains 6.2 million. Four swaps keep every rate scenario within EUR 0.7 million. Neither helps against wider credit spreads, which cost 10 million either way.
+Rates do not always move together. One swap hardly helps when only the short rates rise, while four swaps of different lengths cover that too:
 
-Across parallel moves both hedges stay close to zero. Bumping one point of the curve at a time shows where positions are still open:
+{% include ft-chart.html id="model-hedge-moves" src="/assets/data/modelling-charts.json" label="Gain or loss without a hedge, with one swap and with four swaps" code=code_hedge %}
 
-{% include ft-chart.html id="model-hedge-keys" src="/assets/data/modelling-charts.json" label="Sensitivity of the book per point of the curve" code=code_hedge %}
-
-One swap turns the exposure at 10 years into a large opposite position and leaves 2 to 7 and 15 to 30 years much as they were. Four swaps cancel out around each of their own maturities, but single points in between stay open in opposite directions, so a kink in the curve would still be felt.
+Neither hedge helps when credit spreads widen, which costs EUR 10 million either way. A spread is the extra interest a company pays on top of the market rate, and a swap only follows the market rate.
 
 **A hedge covers only the moves it was sized on, so the list of scenarios is part of the request.**
 

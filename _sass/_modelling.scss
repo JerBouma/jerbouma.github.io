@@ -1343,7 +1343,7 @@ body[class*="modelling"] .page__content figcaption, figure[class*="mf-"] figcapt
 }
 .mf-gates li em a { color: var(--accent-color); }
 
-.mf-tower { display: flex; flex-direction: column-reverse; gap: 4px; margin: 1.4em 0 1.6em; padding: 0; list-style: none; font-style: normal;
+.mf-tower { display: flex; flex-direction: column; gap: 4px; margin: 1.4em 0 1.6em; padding: 0; list-style: none; font-style: normal;
   li { margin: 0; }
   a { display: grid; grid-template-columns: 1.6em 1.6em minmax(9em, 0.8fr) 1.6fr; gap: 10px; align-items: center; padding: 10px 14px; border: 1px solid var(--card-border); border-left: 3px solid var(--accent-color); border-radius: 8px; color: var(--text-primary); text-decoration: none; }
   a:hover { border-color: var(--accent-color); }

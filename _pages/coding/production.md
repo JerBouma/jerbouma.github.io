@@ -11,11 +11,11 @@ sidebar:
   nav: "modelling"
 ---
 
-A model on your laptop answers you. In production it answers other people, and they act on the answer. Sooner or later one of them asks about the ranking of 31 March: which data was it made of, which version of the model made it, who could change either and can you make it again? Each block in this chapter exists because one of these questions, or the daily running of the model, depends on it:
+A model on your laptop answers you. In production it answers other people, and they act on the answer. Sooner or later one of them asks where a result came from: which data went in, which version of the model made it, who could have changed either, and can you make it again? Each block in this chapter answers one of these questions or keeps the model running from day to day:
 
 {% include mf-tower.html items="key~Access and setup~Who may do what, and where it runs~#access-and-setup|database~Data~From raw delivery to a table the model trusts~#data-engineering|cube~The model~One tested package and its settings~#the-model|code-branch~CI/CD~Every change is checked before it goes live~#cicd|clock~Runs~The model runs on its own and records what it did~#scheduled-jobs|robot~Agents and apps~How people reach the answers~#agents-and-apps|gauge-high~Monitoring and recovery~You hear it when something is wrong~#monitoring-and-recovery" %}
 
-Read the figure from the bottom up, as each block rests on the ones below it. Building goes differently: take one source, one formula and one result through all seven first, and widen from there.
+Each block builds on the ones before it. You do not have to finish one before you start on the next: take one source, one formula and one result through all seven first, and widen from there.
 
 ## Access and Setup
 
@@ -35,7 +35,7 @@ Because bronze keeps the original, the other two can always be rebuilt. Between 
 
 Financial figures also get restated, so record when each one became known:
 
-{% include mf-cards.html cols="2" style="figure" tone="data" items="~Published 1 February~Company B reports its equity. A ranking of 31 March uses this figure, also when you make it again in December.~100|~Restated 1 August~B corrects the figure. It is added as a new row and the old one stays.~90" %}
+{% include mf-cards.html cols="2" style="figure" tone="data" items="~Published 1 February~Company B reports its equity. A ranking made in March uses this figure, also when you make it again in December.~100|~Restated 1 August~B corrects the figure. It is added as a new row and the old one stays.~90" %}
 
 Overwrite the 100 and the old ranking can no longer be explained, and a backtest uses knowledge nobody had at the time.
 
