@@ -5,7 +5,7 @@ date: 2036-10-28 15:00:00 +0100
 last_modified_at: 2036-10-28
 permalink: /articles/ohlson-o-score-test
 excerpt: "Among S&P 500 companies from 1990 to 2025, the riskiest fifth of the Ohlson O-Score saw its shares collapse about as often as the average company. The score's profit terms alone caught almost twice as many collapses as the whole score."
-description: "The Ohlson O-Score tested on S&P 500 companies, 1990 to 2025: its riskiest fifth collapsed about as often as average, while its profit terms matched the Z-Score."
+description: "The Ohlson O-Score tested on S&P 500 companies, 1990 to 2025: the riskiest fifth collapsed about as often as average, and its profit terms matched the Z-Score."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -17,13 +17,13 @@ standfirst: "James Ohlson's 1980 model turns nine accounting ratios into a proba
 key_points:
   - "In the S&P 500 from 1990 to 2025, about 2 in 100 companies in the riskiest fifth of the Ohlson O-Score saw their shares lose 80% or more within two years, almost the same as the average company."
   - "The four profit terms of the score, on their own, put 41% of all collapses in their riskiest fifth, as many as the Altman Z-Score. The whole O-Score put 23% there, close to the 20% of a random sort."
-  - "The debt ratio moved the score most but said little among large companies, and from 2008 the score lost its order. Companies with negative equity after buybacks, such as Yum! Brands, sat near a 100% probability for years without collapsing."
+  - "The debt ratio moved the score most but said little among large companies, and from 2008 the whole score lost its order. Yum! Brands, whose debts exceeded its assets after buybacks, sat above a 90% probability from 2017 to 2024 without collapsing."
 cover:
   image: /assets/images/articles/ohlson-o-score-test/cover.jpg
   alt: "A long, derelict brick factory with empty window frames behind a field of grass, with a rusted water tower rising above it against a pale evening sky."
   credit: "Dilapidated Packard Plant, Detroit, Michigan, Ken Lund, 2015, CC BY-SA 2.0 (Wikimedia Commons)"
   link: "https://commons.wikimedia.org/wiki/File:Dilapidated_Packard_Plant,_Detroit,_Michigan_(21559197950).jpg"
-  position: "50% 62%"
+  position: "50% 45%"
   creator: "Ken Lund"
   license: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
@@ -36,7 +36,7 @@ The textbook view is that companies with losses, thin cash flow and heavy debts 
 
 ## A Probability From Nine Accounting Terms
 
-James Ohlson published the model in 1980, twelve years after Altman's score.[^ohlson] Altman found his weights with discriminant analysis. Ohlson used a logit model, a regression that turns a score into a probability between 0 and 1. His nine terms cover size, debts, working capital and profits, all taken from the annual accounts, and unlike the Z-Score the share price isn't in it. A probability above 3.8% was the cut-off at which his model made the fewest mistakes on his own sample.
+James Ohlson published the model in 1980, twelve years after Altman's score.[^ohlson] Altman found his weights with discriminant analysis. Ohlson used a logit model, a regression that turns a score into a probability between 0 and 1. His nine terms cover size, debts, working capital and profits, all taken from the annual accounts, and unlike the Z-Score the share price isn't in it. He set the cut-off at a probability of 3.8%, where the share of failed companies his model missed and the share of healthy companies it flagged added up to the least on his own sample.
 
 In most years about one in twenty large companies sat above that cut-off, and twice as many in the year of the pandemic:
 
@@ -110,7 +110,7 @@ rows = []
 for year in range(1990, 2025):
     i = returns.index.searchsorted(pd.Timestamp(f"{year + 1}-05-01"))
     for ticker in members.get(f"{year + 1}-04", set()):
-        if ticker not in returns.columns or sector.get(ticker) in [None, "", "Financial Services", "Real Estate", "Utilities"]:
+        if ticker not in returns.columns or not isinstance(sector.get(ticker), str) or sector.get(ticker) in ["", "Financial Services", "Real Estate", "Utilities"]:
             continue
         if returns[ticker].iloc[max(0, i - 21) : i].notna().sum() < 10:  # no prices before: a later company with the symbol
             continue
@@ -136,7 +136,7 @@ flagged = study.groupby("Year")["Ohlson Bankruptcy Probability"].apply(lambda pr
 {% endcapture %}
 {% include ft-chart.html id="ohs-flagged" src="/assets/data/article-charts.json" label="Share of S&P 500 non-financial companies with an Ohlson bankruptcy probability above 3.8 percent, fiscal years 1990 to 2024" code=code_flagged mcp="For the S&P 500 members at each year-end from 1990 to 2024, including companies that left the index later, take the Ohlson O-Score on the yearly accounts. Leave out financial companies, real estate and utilities, and give per fiscal year the share of the companies with an Ohlson Bankruptcy Probability above 0.038." %}
 
-**The share above the cut-off rose in the years with many losses: the recession of the early 1990s, the dot-com crash, the financial crisis of 2008 and the pandemic.** Because the score has no share price in it, it only moves when the accounts do, after a loss year, a write-down or new debt. That makes it slower than the Z-Score, which falls as soon as the shares do, but it also keeps the swings of the market out of it.
+**The share above the cut-off rose in the years when many companies reported a loss: 1992, when about one in five did, the years after the dot-com crash, the financial crisis of 2008 and the pandemic.** Because the score has no share price in it, it only moves when the accounts do, after a loss year, a write-down or new debt. That makes it slower than the Z-Score, which falls as soon as the shares do, but it also keeps the swings of the market out of it.
 
 ## The Riskiest Fifth Collapsed About as Often as Average
 
@@ -212,7 +212,7 @@ rows = []
 for year in range(1990, 2025):
     i = returns.index.searchsorted(pd.Timestamp(f"{year + 1}-05-01"))
     for ticker in members.get(f"{year + 1}-04", set()):
-        if ticker not in returns.columns or sector.get(ticker) in [None, "", "Financial Services", "Real Estate", "Utilities"]:
+        if ticker not in returns.columns or not isinstance(sector.get(ticker), str) or sector.get(ticker) in ["", "Financial Services", "Real Estate", "Utilities"]:
             continue
         if returns[ticker].iloc[max(0, i - 21) : i].notna().sum() < 10:  # no prices before: a later company with the symbol
             continue
@@ -243,7 +243,7 @@ return_by_fifth = paid.groupby("Fifth")[["Return", "Average"]].mean()
 {% endcapture %}
 {% include ft-chart.html id="ohs-collapse" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose shares fell 80 percent or more within two years, by fifth of the Ohlson O-Score and of the Altman Z-Score, fiscal years 1990 to 2022" code=code_collapse mcp="For the S&P 500 members from 1990 to 2022, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Ohlson O-Score and the original Altman Z-Score on the yearly accounts. From 1 May of the next year, check whether the total return of each company fell 80 percent or more at any point in the next two years, and give the share of companies that did per fifth of each score." %}
 
-**About 2 in 100 companies in the riskiest fifth of the O-Score saw their shares fall 80% or more within two years, almost the same as the average of all companies.** The companies above Ohlson's cut-off did no better as a warning: about 2 in 100 of them collapsed too. Sorted on the Altman Z-Score, the same companies and years fall into a clear order, and its riskiest fifth collapsed about twice as often as the riskiest fifth of the O-Score.
+**About 2 in 100 companies in the riskiest fifth of the O-Score saw their shares fall 80% or more within two years, almost the same as the average of all companies.** The companies above Ohlson's cut-off did no better as a warning: about 2 in 100 of them collapsed too. Sorted on the Altman Z-Score, the riskiest fifth of the same companies and years stands out: it collapsed about twice as often as the riskiest fifth of the O-Score.
 
 Investors weren't paid for holding the riskiest fifth, nor did they lose by it. In the year after the score it earned a little more than the average member, a difference that could simply be chance. That fits the textbook view that investors are paid for the risk of the whole market falling, not for the risk that one company fails, which a portfolio of many companies can absorb.
 
@@ -321,7 +321,7 @@ rows = []
 for year in range(1990, 2025):
     i = returns.index.searchsorted(pd.Timestamp(f"{year + 1}-05-01"))
     for ticker in members.get(f"{year + 1}-04", set()):
-        if ticker not in returns.columns or sector.get(ticker) in [None, "", "Financial Services", "Real Estate", "Utilities"]:
+        if ticker not in returns.columns or not isinstance(sector.get(ticker), str) or sector.get(ticker) in ["", "Financial Services", "Real Estate", "Utilities"]:
             continue
         if returns[ticker].iloc[max(0, i - 21) : i].notna().sum() < 10:  # no prices before: a later company with the symbol
             continue
@@ -440,7 +440,7 @@ rows = []
 for year in range(1990, 2025):
     i = returns.index.searchsorted(pd.Timestamp(f"{year + 1}-05-01"))
     for ticker in members.get(f"{year + 1}-04", set()):
-        if ticker not in returns.columns or sector.get(ticker) in [None, "", "Financial Services", "Real Estate", "Utilities"]:
+        if ticker not in returns.columns or not isinstance(sector.get(ticker), str) or sector.get(ticker) in ["", "Financial Services", "Real Estate", "Utilities"]:
             continue
         if returns[ticker].iloc[max(0, i - 21) : i].notna().sum() < 10:  # no prices before: a later company with the symbol
             continue
@@ -477,7 +477,7 @@ by_profit = tested.groupby(pd.qcut(tested["Net Income to Total Assets"], 5, labe
 
 ## Where It Misleads: Buybacks and the Years After 2008
 
-The first trap is a company whose debts exceed its assets because it bought back its own shares. Ohlson's sign for debts larger than assets lowers the score again, but not by enough: Yum! Brands sat above a 90% probability in every year from 2017 to 2024. Such companies made up almost a fifth of those above the cut-off, and their shares collapsed less often than the average company's, about 1 in 100.
+The first trap is a company whose debts are larger than its assets. Ohlson's sign for debts larger than assets lowers the score again, but often not by enough: Yum! Brands sat above a 90% probability in every year from 2017 to 2024. Many such companies, McDonald's and AutoZone among them, got there after years of buying back their own shares. More than a third of their company-years sat above the cut-off, and they made up almost a fifth of all companies above it, yet only two of them were followed by a collapse.
 
 The second trap is time. Before 2008 the riskiest fifth of the O-Score collapsed twice as often as the safest. From 2008 on, the order was gone:
 
@@ -551,7 +551,7 @@ rows = []
 for year in range(1990, 2025):
     i = returns.index.searchsorted(pd.Timestamp(f"{year + 1}-05-01"))
     for ticker in members.get(f"{year + 1}-04", set()):
-        if ticker not in returns.columns or sector.get(ticker) in [None, "", "Financial Services", "Real Estate", "Utilities"]:
+        if ticker not in returns.columns or not isinstance(sector.get(ticker), str) or sector.get(ticker) in ["", "Financial Services", "Real Estate", "Utilities"]:
             continue
         if returns[ticker].iloc[max(0, i - 21) : i].notna().sum() < 10:  # no prices before: a later company with the symbol
             continue
@@ -577,19 +577,25 @@ early_fifths = early.groupby(pd.qcut(early["Ohlson O-Score"], 5, labels=False))[
 late_fifths = late.groupby(pd.qcut(late["Ohlson O-Score"], 5, labels=False))["Collapse"].mean()
 one = study[study["Worst one year"].notna()]
 one_year_fifths = (one["Worst one year"] <= -0.5).groupby(pd.qcut(one["Ohlson O-Score"], 5, labels=False)).mean()
+
+# the share of the collapses from 2008 caught by the riskiest fifth of the profit terms and of the whole O-Score
+profit_weights = {"Net Income to Total Assets": -2.37, "Funds from Operations to Total Liabilities": -1.83, "Negative Income Indicator": 0.285, "Change in Net Income": -0.521}
+profit_terms = sum(weight * late[term] for term, weight in profit_weights.items())
+profit_caught = (pd.qcut(profit_terms, 5, labels=False)[late["Collapse"]] == 4).mean()
+o_caught = (pd.qcut(late["Ohlson O-Score"], 5, labels=False)[late["Collapse"]] == 4).mean()
 ```
 {% endcapture %}
 {% include ft-chart.html id="ohs-periods" src="/assets/data/article-charts.json" label="Share of S&P 500 companies whose shares collapsed by fifth of the Ohlson O-Score, fiscal years 1990 to 2007 and 2008 to 2022, and falls of half within one year" code=code_periods mcp="For the S&P 500 members from 1990 to 2023, including companies that left the index later and leaving out financial companies, real estate and utilities, take the Ohlson O-Score on the yearly accounts. Give per fifth of the score the share of companies whose total return fell 80 percent or more within two years from 1 May of the next year, separately for fiscal years 1990 to 2007 and 2008 to 2022, and the share whose total return fell 50 percent or more within one year." %}
 
-**For scores of 2008 and later, the riskiest fifth of the O-Score collapsed no more often than the safest.** The Z-Score kept its order over the same years, helped by the share price in it, so the collapses didn't simply stop. They hit companies whose accounts gave the O-Score little reason to worry.
+**For scores of 2008 and later, the riskiest fifth of the O-Score collapsed no more often than the safest.** The Z-Score kept its order over the same years, helped by the share price in it, so the collapses didn't simply stop. The profit terms kept part of their warning too: from 2008 their riskiest fifth caught about 3 in 10 collapses, against about 1 in 10 for the whole O-Score.
 
 The third trap is the horizon. Ohlson's first model predicts bankruptcy within one year, not two. With a one-year window and a fall of half the share price as the line, the O-Score sorted no better: in every fifth, between 5 and 7 in 100 companies saw their shares halve. And the test covers large companies only. Many failures of the 1990s are missing from the data, and among small listed companies, where bankruptcies are far more common, the model may well do better.
 
 ## What This Means for a Credit Analyst
 
-For large US companies from 1990 to 2025, the O-Score as a single probability added little. Its riskiest fifth collapsed about as often as the average member, and its cut-off flagged companies with negative equity from buybacks as readily as companies in trouble. Its profit terms, on their own, did as well as the Altman Z-Score. That fits the idea behind the model, that a company that keeps losing money runs out of room, but among large companies the weight on the debt ratio drowned that out.
+For large US companies from 1990 to 2025, the O-Score as a single probability added little. Its riskiest fifth collapsed about as often as the average member, and its cut-off flagged companies whose debts exceeded their assets after buybacks, such as Yum! Brands, next to companies in trouble. Its profit terms, on their own, did as well as the Altman Z-Score. That fits the idea behind the model, that a company that keeps losing money runs out of room, but among large companies the weight on the debt ratio drowned that out.
 
-My reading is that the O-Score is most useful taken apart. The losses, the cash flow against debts and two loss years in a row come first, and the debt ratio is read next to how the debt came about. A high probability for a company with negative equity after buybacks needs a different check than the same probability for a company that has lost money two years running. Next to that, for a large company the share price itself, which sits inside the Z-Score, carried information that the accounts did not.
+My reading is that the O-Score is most useful taken apart. The losses, the cash flow against debts and two loss years in a row come first, and the debt ratio is read next to how the debt came about. A high probability for a company whose debts exceed its assets after buybacks needs a different check than the same probability for a company that has lost money two years running. Next to that, for a large company the share price itself, which sits inside the Z-Score, carried information that the accounts did not.
 
 [^ohlson]: [Ohlson, J. A. (1980). Financial Ratios and the Probabilistic Prediction of Bankruptcy. Journal of Accounting Research, 18(1), 109-131](https://doi.org/10.2307/2490395){:target="_blank"}
 

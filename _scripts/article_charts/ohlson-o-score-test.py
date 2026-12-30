@@ -194,6 +194,16 @@ def main():
     debt_fifth = by_fifth(tested, "Total Liabilities to Total Assets")
     profit_fifth = tested.groupby(pd.qcut(tested["Net Income to Total Assets"], 5, labels=False))["Collapse"].mean()
     early, late = tested[tested["Year"] <= 2007], tested[tested["Year"] >= 2008]
+    calm = tested[~tested["Year"].isin([2006, 2007, 2017, 2018])]
+
+    def share_caught(frame, column):
+        return (fifths(frame[column])[frame["Collapse"]] == 4).mean()
+
+    def profit_caught(frame):
+        return share_caught(frame, "Profit part")
+
+    def o_caught(frame):
+        return share_caught(frame, "Ohlson O-Score")
     one = study[study["Worst one year"].notna()].copy()
     one["Fall"] = one["Worst one year"] <= -0.5
     paid = study[study["Return"].notna()].copy()
@@ -219,6 +229,10 @@ def main():
         "loss rate": round(tested.loc[loss, "Collapse"].mean(), 4), "profit rate": round(tested.loc[~loss, "Collapse"].mean(), 4),
         "two losses rate": round(tested.loc[two_losses, "Collapse"].mean(), 4), "loss share": round(loss.mean(), 3),
         "negative equity rate": round(tested.loc[negative, "Collapse"].mean(), 4), "negative equity count": int(negative.sum()),
+        "negative equity collapses": int(tested.loc[negative, "Collapse"].sum()), "negative equity flagged": round(flag[negative].mean(), 3),
+        "profit caught": {"to 2007": round(profit_caught(early), 3), "from 2008": round(profit_caught(late), 3), "calm": round(profit_caught(calm), 3)},
+        "O caught": {"to 2007": round(o_caught(early), 3), "from 2008": round(o_caught(late), 3), "calm": round(o_caught(calm), 3)},
+        "loss share per year": study.groupby("Year")["Net Income to Total Assets"].apply(lambda x: (x < 0).mean()).round(3).to_dict(),
         "term spread": terms.round(2).to_dict(), "debt fifths": debt_fifth.round(4).tolist(), "profit fifths": profit_fifth.round(4).tolist(),
         "to 2007": {"n": len(early), "collapses": int(early["Collapse"].sum()), "O": by_fifth(early, "Ohlson O-Score").round(4).tolist(), "Z": by_fifth(early, "Z", False).round(4).tolist()},
         "from 2008": {"n": len(late), "collapses": int(late["Collapse"].sum()), "O": by_fifth(late, "Ohlson O-Score").round(4).tolist(), "Z": by_fifth(late, "Z", False).round(4).tolist()},
@@ -234,11 +248,11 @@ def main():
     charts["ohs-flagged"] = {
         "title": "S&P 500 companies above Ohlson's cut-off",
         "subtitle": "share of the non-financial members, utilities left out, with an Ohlson bankruptcy probability above 3.8% on the annual accounts, fiscal years 1990 to 2024",
-        "source": SOURCE, "type": "line", "format": "percent", "digits": 0, "area": True, "x": [str(y) for y in flagged.index],
-        "series": [{"name": "Above 3.8%", "data": [round(v, 4) for v in flagged]}],
+        "source": SOURCE, "type": "line", "format": "percent", "digits": 0, "x": [str(y) for y in flagged.index],
+        "series": [{"name": "Above 3.8%", "area": True, "data": [round(v, 4) for v in flagged]}],
         "markers": [{"x": "2008", "label": "Financial crisis"}, {"x": "2020", "label": "Pandemic"}],
         "note": [
-            "The probability is 1 / (1 + e^-O) of the O-Score of Ohlson's first model (1980), from nine terms of the annual accounts. 3.8% is the cut-off at which his model made the fewest classification errors on his own sample.",
+            "The probability is 1 / (1 + e^-O) of the O-Score of Ohlson's first model (1980), from nine terms of the annual accounts. 3.8% is the cut-off at which the two error rates of his model added up to the least on his own sample: the share of failed companies it missed and the share of healthy companies it flagged.",
             "Size enters as the log of total assets over the US GNP price deflator (1968 = 100). The data has no prices or accounts for many members of the 1990s, so the early years rest on fewer companies.",
         ],
     }
@@ -314,6 +328,7 @@ def main():
              "series": [{"name": "Fell 50% or more", "data": [round(v, 4) for v in by_fifth(one, "Ohlson O-Score", outcome="Fall")]}]},
         ],
         "note": [
+            f"The profit terms of the O-Score on their own put {profit_caught(early):.0%} of the collapses of fiscal years up to 2007 in their riskiest fifth and {profit_caught(late):.0%} of those from 2008, against {o_caught(early):.0%} and {o_caught(late):.0%} for the whole O-Score. Without the scores of fiscal years 2006, 2007, 2017 and 2018, which run into the falls of 2008 and 2020: {profit_caught(calm):.0%} against {o_caught(calm):.0%}.",
             f"Fifths are taken within each period. Up to 2007: {len(early):,} company-years with {int(early['Collapse'].sum())} collapses; from 2008: {len(late):,} with {int(late['Collapse'].sum())}. The scores of fiscal years 2006 and 2007 are followed through the fall of 2008, those of 2017 and 2018 through March 2020.",
             "Ohlson's first model predicts bankruptcy within one year, so the last tab uses a one-year window, with a fall of half the value as the threshold because few large companies lose 80% in a single year.",
         ],
