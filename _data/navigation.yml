@@ -4236,19 +4236,14 @@ modelling:
   - title: "Introduction"
     url: /modelling/introduction
     question: "What is this guide about?"
-    children:
-      - title: "About This Guide"
-        url: /modelling/introduction#about-this-guide
-      - title: "Four Ways to Automate a Decision"
-        url: /modelling/introduction#four-ways-to-automate-a-decision
-      - title: "What Each Chapter Covers"
-        url: /modelling/introduction#what-each-chapter-covers
   - title: "Getting Started"
     url: /modelling/getting-started
     question: "Where do I begin?"
     children:
       - title: "What the Agent Does"
         url: /modelling/getting-started#what-the-agent-does
+      - title: "Four Ways to Automate a Decision"
+        url: /modelling/getting-started#four-ways-to-automate-a-decision
       - title: "AI or Logic"
         url: /modelling/getting-started#ai-or-logic
   - title: "Structure your Model"

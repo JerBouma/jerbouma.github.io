@@ -1,4 +1,4 @@
-// Financial Modelling introduction (/modelling/introduction, body.modelling-intro):
+// Financial Modelling introduction and Getting Started (body.modelling-intro):
 // the lead and the seven chapters as a numbered path.
 
 .modelling-intro .page__content {
@@ -1193,7 +1193,8 @@ body .page__content .mi-fit {
     svg { width: 100%; max-width: 130px; height: 70px; align-self: center; }
     strong { color: var(--text-primary); font-size: 1rem; }
     &__who { color: var(--accent-color); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-    &__why { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--card-border); b { display: block; color: var(--text-primary); } }
+    &__why { min-height: 5.6em; // room for two lines of answer, so the dashed lines match
+      margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--card-border); b { display: block; color: var(--text-primary); } }
   }
 
   .mi-axis {
@@ -1250,6 +1251,7 @@ body .page__content {
   .modelling-intro .page__content {
     .mi-banner__panel { padding: 12px 10px 10px; pre { font-size: 7px; } }
     .mi-stages { grid-template-columns: 1fr; }
+    .mi-stage__why { min-height: 0; }
   }
 }
 

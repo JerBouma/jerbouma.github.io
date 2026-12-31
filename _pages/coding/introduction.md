@@ -19,27 +19,13 @@ sidebar:
 
 An agent can write much of the code these days, but you still have to know what a good model looks like. Each chapter therefore explains what a part of the model does and why it is there, and then how you work on it with an agent. The structure, the conventions and the testing approach come from the thousands of hours I have spent building financial models in Python, at financial institutions and in open-source projects like the {% include tip.html t="finance-toolkit" %}, and also from the mistakes I made along the way.
 
-## About This Guide
-
-You do not need any experience with AI agents to follow along:
+Words with a dotted line under them have a short explanation, which you see when you point at them or tap them. You do not need any experience with AI agents to follow along:
 
 {% include mf-cards.html cols="3" tone="you" items="users~Who it is for~Anyone who builds or uses financial models, for example as an analyst, portfolio manager, risk manager or developer.|laptop-code~What you need~Some Python, so that you can read what the agent writes, and the basics of finance. You choose a coding agent in chapter 3.|flag-checkered~What you get~An empty project to start your own model in, three models worked out from question to answer, and the steps to bring a model into use." %}
 
-Every chapter uses the same example, a manager of an equity fund of EUR 2 billion who wonders whether a simple model can pick better shares. The model gives each company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well. On past years this would have earned 1.0% a year more than the market, before costs. The fund and its figures are made up, but you will get the same questions with a model of your own, such as how much of that 1.0% is left after costs.
+I use the same example throughout the guide. The manager of an equity fund of EUR 2 billion wonders whether a simple model can pick better shares. The model gives each company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well. On past years this would have earned 1.0% a year more than the market, before costs. The fund and its figures are made up, but you will get the same questions with a model of your own, such as how much of that 1.0% is left after costs.
 
-Words with a dotted line under them have a short explanation, which you see when you point at them or tap them.
-
-## Four Ways to Automate a Decision
-
-Not every model needs AI. You can automate a decision in four ways, and the main difference is who writes the rules. With each step the model finds more in the data, but it also becomes harder to explain:
-
-{% include mi-stages.html %}
-
-The share-picking model is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
-
-## What Each Chapter Covers
-
-I follow the same rule in all chapters. Anything with one right answer goes into Python code, which returns the same number every time, and the agent does the rest, such as reading filings, choosing a method and explaining a result.
+I also follow the same rule in all chapters. Anything with one right answer goes into Python code, which returns the same number every time, and the agent does the rest, such as reading filings, choosing a method and explaining a result.
 
 You can read the chapters in order, or go straight to the one you need:
 
@@ -49,7 +35,7 @@ You can read the chapters in order, or go straight to the one you need:
     <a href="/modelling/getting-started">
       <span class="mi-stop__num" aria-hidden="true">1</span>
       <strong class="mi-stop__title">Getting Started <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">What an agent does, when plain code is the better choice and when a model should not be built at all.</span>
+      <span class="mi-stop__text">What an agent does, the four ways to automate a decision and when plain code is the better choice.</span>
       <span class="mi-stop__tilt"><b>In the example</b> Is there a licence for the company figures the fund wants to score? Without it the project stops here.</span>
     </a>
   </li>

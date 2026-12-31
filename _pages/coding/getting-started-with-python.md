@@ -5,7 +5,7 @@ excerpt: "What agentic development is, why writing every line by hand no longer 
 description: "Python for financial modeling with AI agents: what agentic development is, where an agent helps, when plain code should decide and what you need to start."
 permalink: /modelling/getting-started
 guide_published: 2023-11-30
-classes: wide-sidebar
+classes: wide-sidebar modelling-intro
 author_profile: false
 sidebar:
   nav: "modelling"
@@ -32,6 +32,14 @@ Getting a demo to work is quite easy with an agent, so first check whether the m
 {% include mf-gates.html items="Data~Data owner~Is the data there, clean and allowed to be used?|Technical~Engineering~Can the model be built and run reliably?|Operational~The team~Does it fit how the team works?|Regulatory~Compliance~Is it allowed, and can it be explained?|Strategic~Management~Does it serve what the firm wants to be good at?" %}
 
 The share-picking model can already fail at the first gate, if the fund has no licence for the fundamentals it wants to score.
+
+## Four Ways to Automate a Decision
+
+Not every model needs AI. You can automate a decision in four ways, and the main difference is who writes the rules. With each step the model finds more in the data, but it also becomes harder to explain:
+
+{% include mi-stages.html %}
+
+The share-picking model is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
 
 ## AI or Logic
 
