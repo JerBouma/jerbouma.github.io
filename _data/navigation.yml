@@ -4237,10 +4237,14 @@ modelling:
     url: /modelling/introduction
     question: "What is this guide about?"
     children:
+      - title: "About This Guide"
+        url: /modelling/introduction#about-this-guide
+      - title: "The Example We Follow"
+        url: /modelling/introduction#the-example-we-follow
       - title: "Four Ways to Automate a Decision"
         url: /modelling/introduction#four-ways-to-automate-a-decision
-      - title: "The Journey of a Model"
-        url: /modelling/introduction#the-journey-of-a-model
+      - title: "What Each Chapter Covers"
+        url: /modelling/introduction#what-each-chapter-covers
   - title: "Getting Started"
     url: /modelling/getting-started
     question: "Where do I begin?"

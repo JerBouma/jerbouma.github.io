@@ -45,7 +45,11 @@ Do not send everybody the same file and ask what they think of it. Give each rev
 
 In a small company one person can take several of these. I would never let the builder of the model also validate it. It is quite hard to be critical about a score you came up with yourself.
 
-For the share-picking model the validator has the most work. Choices made on the same history as the test can produce much of that 1.0%, through {% include tip.html t="overfitting" label="overfitting" %} and {% include tip.html t="leakage" label="leakage" %}. So the validator looks at four things:
+For the share-picking model the validator has the most work, because choices that are made on the same history as the test can produce much of that 1.0%. This is called {% include tip.html t="overfitting" label="overfitting" %}. The more you adapt a model to the past, the smaller its error on those years becomes, while its error on new data starts to rise:
+
+{% include mi-fit.html %}
+
+With {% include tip.html t="leakage" label="leakage" %} a backtest looks too good as well, because it uses information that nobody had at the time. So the validator looks at four things:
 
 {% include mf-cards.html cols="2" tone="data" items="layer-group~Variants tried~If you try a lot of them, one will look good by chance. How many were there, and how did the chosen one do on data nobody had used?|clock~Publication dates~Statements come out weeks after the period they describe. The score may only use them from that day.|coins~Costs~The 0.15% a year of trading costs has to match how much the backtest really trades.|filter~Survival~A test on the companies in the index today leaves out the ones that failed, which this score should have avoided." %}
 

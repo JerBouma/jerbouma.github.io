@@ -370,6 +370,9 @@ readers do not read off random characters that represent icons */
 .fa-fingerprint {
   --fa: "\f577"; }
 
+.fa-flag-checkered {
+  --fa: "\f11e"; }
+
 .fa-comments {
   --fa: "\f086"; }
 
@@ -402,9 +405,6 @@ readers do not read off random characters that represent icons */
 
 .fa-lightbulb {
   --fa: "\f0eb"; }
-
-.fa-sitemap {
-  --fa: "\f0e8"; }
 
 .fa-compress {
   --fa: "\f066"; }
@@ -1153,7 +1153,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("fa-solid-900.woff2?v=688f630b01") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=3535f8ea2e") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -1169,7 +1169,7 @@ readers do not read off random characters that represent icons */
   font-family: 'Font Awesome 5 Free';
   font-display: block;
   font-weight: 900;
-  src: url("fa-solid-900.woff2?v=688f630b01") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=3535f8ea2e") format("woff2"); }
 
 @font-face {
   font-family: 'Font Awesome 5 Free';
@@ -1180,7 +1180,7 @@ readers do not read off random characters that represent icons */
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-solid-900.woff2?v=688f630b01") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=3535f8ea2e") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';
