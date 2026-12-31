@@ -3,7 +3,7 @@
   "hib-yield": {
    "type": "tabs",
    "title": "Yield of foreign government bonds before and after a currency hedge",
-   "source": "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; exchange rates at month ends, data to 31 December 2025",
+   "source": "OECD, ten-year government bond yields and interbank rates; BIS, policy rates, data to 31 December 2025",
    "note": [
     "The foreign yield is the average ten-year yield of the eight other countries. After the hedge it is that yield minus the foreign three-month rate plus the investor's own, which is roughly what a hedge renewed every three months leaves.",
     "The yields and rates are averages over the month. The policy rate stands in where a country has no interbank rate yet (Japan to 2002, Switzerland to 1999).",
@@ -950,7 +950,7 @@
        ]
       },
       {
-       "name": "Treasury hedged into yen",
+       "name": "Hedged into yen",
        "data": [
         0.043,
         0.045,
@@ -1837,7 +1837,7 @@
   "hib-returns": {
    "type": "tabs",
    "title": "Foreign government bonds with and without a currency hedge, and the own bonds",
-   "source": "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; exchange rates at month ends, data to 31 December 2025",
+   "source": "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; Kenneth French Data Library, exchange rates, data to 31 December 2025",
    "note": [
     "Each investor holds an equal mix of the ten-year government bonds of the eight other countries, back to equal weights every January. A bond is bought at par every month and sold a month later at the new yield. Returns are before costs, taxes and inflation.",
     "The monthly difference between hedged foreign bonds and own bonds has t-values from -1.3 (Sweden) to 0.9 (United Kingdom), so in none of the nine countries can it be told apart from chance.",
@@ -2035,10 +2035,11 @@
   "hib-together": {
    "type": "tabs",
    "title": "Hedged foreign government bonds against the own bonds",
-   "source": "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; exchange rates at month ends, data to 31 December 2025",
+   "source": "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; Kenneth French Data Library, exchange rates, data to 31 December 2025",
    "note": [
     "The correlation runs from minus one to one: at one two series always move in the same direction and by the same relative amount, at zero they move independently. It is measured over the past 60 months.",
-    "The second tab is the total return over the calendar year 2022 in the investor's own currency."
+    "The second tab is the total return over the calendar year 2022 in the investor's own currency.",
+    "For a Japanese investor half in own bonds and half in hedged foreign bonds swung 4.3% a year from 1990 to 2007, against 5.8% for own bonds alone, and 3.3% against 2.9% from 2008 to 2025. Over calendar years the mix swung 6.0% against 5.5%."
    ],
    "tabs": [
     {
@@ -3234,7 +3235,7 @@
   "hib-check": {
    "type": "tabs",
    "title": "Volatility of hedged foreign and own government bonds over calendar years",
-   "source": "OECD, BIS and exchange rates to 31 December 2025; Jordà-Schularick-Taylor Macrohistory Database (R6), bond and bill returns to 2020",
+   "source": "OECD, BIS and Kenneth French Data Library to 31 December 2025; Jordà-Schularick-Taylor Macrohistory Database (R6), bond and bill returns to 2020",
    "note": [
     "Volatility here is the standard deviation of the returns of calendar years, so the monthly averages behind the yields matter far less than in monthly returns.",
     "In the second tab the hedge earns the foreign bill rate less the own one, year by year, on eight countries of the Jordà-Schularick-Taylor database (Canada is not in it). Hedged foreign bonds returned 7.5% a year on average against 7.4% for own bonds, 1974 to 2020."

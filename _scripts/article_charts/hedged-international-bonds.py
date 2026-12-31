@@ -28,7 +28,8 @@ logging.disable(logging.CRITICAL)
 
 SLUG = "hedged-international-bonds"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
-SOURCE = "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; exchange rates at month ends, data to 31 December 2025"
+SOURCE = "OECD, ten-year government bond yields and interbank rates; BIS, policy rates; Kenneth French Data Library, exchange rates, data to 31 December 2025"
+YIELD_SOURCE = "OECD, ten-year government bond yields and interbank rates; BIS, policy rates, data to 31 December 2025"
 FILES = {"Austrlia": "Australia", "Canada": "Canada", "Germany": "Germany", "Japan": "Japan", "Norway": "Norway",
          "Sweden": "Sweden", "Swtzrlnd": "Switzerland", "UK": "United Kingdom"}
 US = "United States"
@@ -149,17 +150,17 @@ def charts():
     table = pd.DataFrame({"Foreign bonds": foreign_yield, "After the hedge": after, "Own bonds": own_yield}).sort_values("Own bonds")
     japan = pd.DataFrame({
         "US Treasury": yields.loc[span, US],
-        "Treasury hedged into yen": yields.loc[span, US] - rates.loc[span, US] + rates.loc[span, "Japan"],
+        "Hedged into yen": yields.loc[span, US] - rates.loc[span, US] + rates.loc[span, "Japan"],
         "Japanese bond": yields.loc[span, "Japan"],
     })
     facts["yield"] = {"table": table.T.to_dict(), "average": table.mean().to_dict(), "gap after minus own": (table["After the hedge"] - table["Own bonds"]).to_dict(),
                       "japan 2023-12": japan.loc["2023-12"].to_dict(), "japan 2007-06": japan.loc["2007-06"].to_dict(),
-                      "months hedged below zero": int((japan["Treasury hedged into yen"] < 0).sum()), "first below zero": japan.index[japan["Treasury hedged into yen"] < 0][0]}
+                      "months hedged below zero": int((japan["Hedged into yen"] < 0).sum()), "first below zero": japan.index[japan["Hedged into yen"] < 0][0]}
     out["hib-yield"] = {
-        "type": "tabs", "title": "Yield of foreign government bonds before and after a currency hedge", "source": SOURCE,
+        "type": "tabs", "title": "Yield of foreign government bonds before and after a currency hedge", "source": YIELD_SOURCE,
         "note": ["The foreign yield is the average ten-year yield of the eight other countries. After the hedge it is that yield minus the foreign three-month rate plus the investor's own, which is roughly what a hedge renewed every three months leaves.",
                  "The yields and rates are averages over the month. The policy rate stands in where a country has no interbank rate yet (Japan to 2002, Switzerland to 1999).",
-                 f"In December 2023 a ten-year US Treasury yielded {japan.loc['2023-12', 'US Treasury']:.1%} and {japan.loc['2023-12', 'Treasury hedged into yen']:.1%} hedged into yen, against {japan.loc['2023-12', 'Japanese bond']:.1%} for a ten-year Japanese government bond."],
+                 f"In December 2023 a ten-year US Treasury yielded {japan.loc['2023-12', 'US Treasury']:.1%} and {japan.loc['2023-12', 'Hedged into yen']:.1%} hedged into yen, against {japan.loc['2023-12', 'Japanese bond']:.1%} for a ten-year Japanese government bond."],
         "tabs": [chart("bar", "Nine investors", "Average yield of foreign bonds per investor", table, subtitle=f"Average ten-year yield, in the investor's own currency after the hedge, {PERIOD}"),
                  chart("line", "Japan", "US Treasury yield for a Japanese investor", japan, subtitle=f"Ten-year yield per month, {PERIOD}",
                        markers=[{"x": "2022-03", "label": "Fed starts raising rates"}])],
@@ -190,14 +191,18 @@ def charts():
     # 3. how closely hedged foreign bonds followed the own bonds, and 2022
     five = pd.DataFrame({c: hedged[c].rolling(60).corr(own[c]) for c in COUNTRIES}).dropna()
     together = pd.DataFrame({"Average of 9 investors": five.mean(axis=1), "Japan": five["Japan"]})
+    half = 0.5 * own + 0.5 * hedged
+    half_risk = pd.DataFrame({"Half own, half hedged foreign": [vol(half.loc[a:z]) for a, z in (("1990-01", "2007-12"), ("2008-01", "2025-12"))], "Own bonds": [vol(own.loc[a:z]) for a, z in (("1990-01", "2007-12"), ("2008-01", "2025-12"))]}, index=["1990 to 2007", "2008 to 2025"])
+    half_years = {"half": calendar(half).std().to_dict(), "own": calendar(own).std().to_dict()}
     y2022 = pd.DataFrame({"Hedged foreign bonds": calendar(hedged).loc["2022"], "Own bonds": calendar(own).loc["2022"]}).sort_values("Own bonds")
     facts["together"] = {"monthly corr": {c: hedged[c].corr(own[c]) for c in COUNTRIES}, "monthly corr average": float(np.mean([hedged[c].corr(own[c]) for c in COUNTRIES])),
                          "five-year first": together.iloc[0].to_dict(), "five-year min": [together.iloc[:, 0].idxmin(), together.iloc[:, 0].min()], "five-year max": [together.iloc[:, 0].idxmax(), together.iloc[:, 0].max()],
-                         "five-year end": together.iloc[-1].to_dict(), "2022": y2022.T.to_dict(), "2022 average": y2022.mean().to_dict(), "2022 unhedged": calendar(plain).loc["2022"].to_dict()}
+                         "five-year end": together.iloc[-1].to_dict(), "2022": y2022.T.to_dict(), "2022 average": y2022.mean().to_dict(), "2022 unhedged": calendar(plain).loc["2022"].to_dict(), "japan half": {k: v["Japan"] for k, v in half_risk.to_dict().items()} if False else half_risk["Half own, half hedged foreign"].apply(lambda x: x["Japan"]).to_dict(), "japan own": half_risk["Own bonds"].apply(lambda x: x["Japan"]).to_dict(), "half years": {k: v["Japan"] for k, v in half_years.items()}}
     out["hib-together"] = {
         "type": "tabs", "title": "Hedged foreign government bonds against the own bonds", "source": SOURCE,
         "note": ["The correlation runs from minus one to one: at one two series always move in the same direction and by the same relative amount, at zero they move independently. It is measured over the past 60 months.",
-                 "The second tab is the total return over the calendar year 2022 in the investor's own currency."],
+                 "The second tab is the total return over the calendar year 2022 in the investor's own currency.",
+                 f"For a Japanese investor half in own bonds and half in hedged foreign bonds swung {vol(half.loc['1990-01':'2007-12', 'Japan']):.1%} a year from 1990 to 2007, against {vol(own.loc['1990-01':'2007-12', 'Japan']):.1%} for own bonds alone, and {vol(half.loc['2008-01':'2025-12', 'Japan']):.1%} against {vol(own.loc['2008-01':'2025-12', 'Japan']):.1%} from 2008 to 2025. Over calendar years the mix swung {calendar(half)['Japan'].std():.1%} against {calendar(own)['Japan'].std():.1%}."],
         "tabs": [chart("line", "Five-year correlation", "Correlation of hedged foreign bonds with the own bonds", together, fmt="ratio", subtitle="Correlation of monthly returns over the past five years, December 1994 to December 2025"),
                  chart("bar", "2022", "Return of hedged foreign and own government bonds in 2022", y2022, subtitle="Total return in the investor's own currency, January to December 2022")],
     }
@@ -215,7 +220,7 @@ def charts():
                       "jst countries": list(b.columns), "jst return": [float(long_hedged.apply(growth).mean()), float(b.apply(growth).mean())], "jst swings": long_table.mean().to_dict(),
                       "jst calmer": list(long_table.index[long_table["Hedged foreign bonds"] < long_table["Own bonds"]]), "jst corr": corr_parts}
     out["hib-check"] = {
-        "type": "tabs", "title": "Volatility of hedged foreign and own government bonds over calendar years", "source": "OECD, BIS and exchange rates to 31 December 2025; Jordà-Schularick-Taylor Macrohistory Database (R6), bond and bill returns to 2020",
+        "type": "tabs", "title": "Volatility of hedged foreign and own government bonds over calendar years", "source": "OECD, BIS and Kenneth French Data Library to 31 December 2025; Jordà-Schularick-Taylor Macrohistory Database (R6), bond and bill returns to 2020",
         "note": ["Volatility here is the standard deviation of the returns of calendar years, so the monthly averages behind the yields matter far less than in monthly returns.",
                  f"In the second tab the hedge earns the foreign bill rate less the own one, year by year, on eight countries of the Jordà-Schularick-Taylor database (Canada is not in it). Hedged foreign bonds returned {long_hedged.apply(growth).mean():.1%} a year on average against {b.apply(growth).mean():.1%} for own bonds, 1974 to 2020."],
         "tabs": [chart("bar", "1990 to 2025", "Volatility of yearly returns per investor", years, subtitle="Standard deviation of calendar-year returns in the investor's own currency, 1990 to 2025"),
