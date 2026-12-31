@@ -19,7 +19,7 @@ Each block builds on the ones before it, but you do not have to finish one befor
 
 ## Access and Setup
 
-Every person and every program gets its own identity, with only the rights its work needs. For the share-picking score that could look like this:
+Every person and every program gets its own identity, with only the rights its work needs. For the {% include tip.html t="sharemodel" label="share-picking score" %} that could look like this:
 
 | Who | May read | May change |
 |:--|:--|:--|

@@ -72,13 +72,13 @@ def place(tilt, x, y):
     return a * x + c * y + e, b * x + d * y + f
 
 
-def layer(kind, tilt, depth=9):
+def layer(kind, tilt, depth=9, draw=None):
     a, b, c, d, e, f = tilt
     matrix = lambda down: f"matrix({a:.3f} {b:.3f} {c:.3f} {d:.3f} {e:.1f} {f + down:.1f})"
     card = f'width="{W}" height="{H}" rx="16"'
     out = f'<g class="b-layer k-{kind}"><rect class="b-shadow" {card} transform="{matrix(depth + 13)}"/>'
     out += "".join(f'<rect class="b-side" {card} transform="{matrix(i)}"/>' for i in range(depth, 0, -1))
-    return out + f'<g transform="{matrix(0)}"><rect class="b-base" {card}/><rect class="b-face" {card}/>{CONTENT[kind]()}</g></g>'
+    return out + f'<g transform="{matrix(0)}"><rect class="b-base" {card}/><rect class="b-face" {card}/>{draw(kind) if draw else CONTENT[kind]()}</g></g>'
 
 
 def bubble(cls, x, y, width, lines, size, step):
@@ -104,25 +104,36 @@ def wide():
     return f'  <svg class="mi-banner__wide" viewBox="0 0 1000 {height}" aria-hidden="true">{layers}{lines}{agent}{labels}</svg>\n'
 
 
+def sketch(kind):
+    """What a layer holds, drawn without words: on a phone the words stand beside it."""
+    if kind == "result":
+        return "".join(f'<rect class="{"b-new" if name == "B" else "b-bar"}" x="34" y="{20 + row * 40}" width="{SCORES[name] * 44}" height="28" rx="8"/>'
+                       for row, name in enumerate(RANKED))
+    if kind == "calc":
+        return ('<rect class="b-bar" x="34" y="34" width="150" height="20" rx="10"/><rect class="b-bar" x="34" y="66" width="110" height="20" rx="10"/>'
+                '<rect class="b-new" x="34" y="98" width="70" height="20" rx="10"/>')
+    return "".join(f'<rect class="{"b-new" if row == 1 and column else "b-bar"}" x="{34 + column * 80}" y="{28 + row * 36}" width="56" height="20" rx="10"/>'
+                   for row in range(3) for column in range(3))
+
+
 def small():
-    top, tilts = 262, {}
-    order = list(CONTENT)
-    for i, kind in enumerate(order):
-        tilts[kind] = (.76, -.19, .60, .36, 34, top + 20 + (len(order) - 1 - i) * 106)
-    height, layers, links = 570, "", ""
-    for kind, tilt in tilts.items():
-        layers += layer(kind, tilt, 8)
-        x, y = place(tilt, 0, 24)
-        layers += f'<g class="k-{kind}">' + text(22, f"{tilt[5] - 31:.0f}", LABELS[kind][0], "t-label", 14.5) + "</g>"
-        links += f'<path class="b-link" d="M10 {y - 12:.0f}Q10 {y:.0f} 22 {y:.0f}H{x - 2:.0f}"/><circle class="b-new" cx="{x:.0f}" cy="{y:.0f}" r="4"/>'
-        if kind == "data":
-            lowest = y
-    links = f'<path class="b-link" d="M10 210V{lowest - 12:.0f}"/>' + links
-    agent = (text(4, 18, "The agent", "t-agent", 17) + text(4, 38, "Changes the data, reruns the model", "t-soft", 14)
-             + '<rect class="b-card" x="1.5" y="50" width="357" height="160" rx="16"/>'
-             + bubble("b-ask", 44, 64, 302, ("B sells a division and halves its debt.", "Does our ranking change?"), 15.5, 22)
-             + bubble("b-say", 14, 134, 302, ("Yes, B goes from last to first. It earns", "less, but far less debt weighs on it."), 15.5, 22))
-    return f'  <svg class="mi-banner__small" viewBox="0 0 360 {height}" aria-hidden="true">{links}{layers}{agent}</svg>\n'
+    (_, _, debt0), (_, _, debt1) = OLD_B, FIRMS["B"]
+    (roe, charge), said = parts(*OLD_B), {}
+    said["result"] = "B from last to first"
+    said["calc"] = f"Score of B {roe - charge} &rarr; {SCORES['B']}"
+    said["data"] = f"Debt of B {debt0} &rarr; {debt1}"
+    layers = links = labels = ""
+    for i, kind in enumerate(CONTENT):
+        tilt = (.37, -.09, .32, .18, 24 + i * 8, 172 - i * 43)
+        layers += layer(kind, tilt, 5, sketch)
+        x, y = place(tilt, 0, 20)
+        links += f'<path class="b-link" d="M10 {y - 8:.0f}Q10 {y:.0f} 18 {y:.0f}H{x:.0f}"/>'
+        right, middle = place(tilt, W, H * .5)
+        labels += (f'<g class="k-{kind}"><path class="b-lead" d="M{right + 4:.0f} {middle:.0f}H212"/>'
+                   + text(220, f"{middle - 1:.0f}", LABELS[kind][0], "t-label", 14.5) + text(220, f"{middle + 16:.0f}", said[kind], "", 13.5) + "</g>")
+    links = '<path class="b-link" d="M10 48V168"/>' + links
+    ask = bubble("b-ask", 1, 1, 358, ("B sells a division and halves its debt.", "Does our ranking change?"), 15, 18)
+    return f'  <svg class="mi-banner__small" viewBox="0 0 360 208" aria-hidden="true">{links}{layers}{labels}{ask}</svg>\n'
 
 
 NOTE = ("{%- comment -%} The banner of the guide: the share-picking model as layers with the agent beside it. "

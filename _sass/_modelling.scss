@@ -922,7 +922,9 @@ body.wide-sidebar #main:has(.mn) .page__content :is(h2, h3, h4) { scroll-margin-
   // (overflow: clip hides side overflow without stopping position: sticky)
   body.wide-sidebar #main:has(.mn) { flex-direction: column !important; align-items: stretch !important; width: 100% !important; margin: 0 !important; border-width: 1px 0 !important; border-radius: 0 !important; overflow: clip visible !important; }
   body.wide-sidebar #main:has(.mn) article.page { width: 100% !important; max-width: 100% !important; }
-  body.wide-sidebar .sidebar:has(.mn) { position: sticky !important; top: var(--mn-top, 56px) !important; z-index: 20; overflow: visible !important; width: 100% !important; min-width: 0 !important; max-height: none !important; border-right: none !important; border-bottom: 1px solid var(--card-border) !important; background: var(--masthead-bg) !important; padding: 0 16px !important; }
+  // the space above the bar sits behind the masthead once the bar sticks
+  body.wide-sidebar .sidebar .mn { margin: 16px 0 0 !important; }
+  body.wide-sidebar .sidebar:has(.mn) { position: sticky !important; top: var(--mn-top, 30px) !important; z-index: 20; overflow: visible !important; width: 100% !important; min-width: 0 !important; max-height: none !important; border-right: none !important; border-bottom: 1px solid var(--card-border) !important; background: var(--masthead-bg) !important; padding: 0 16px !important; }
   // clip, because with overflow: hidden a link to a section ignores the margin and ends behind the bar
   body.wide-sidebar #main:has(.mn) .page__content { overflow: clip visible !important; }
   body.wide-sidebar #main:has(.mn) .page__content :is(h2, h3, h4) { scroll-margin-top: 130px !important; }
@@ -947,8 +949,8 @@ body.wide-sidebar #main:has(.mn) .page__content :is(h2, h3, h4) { scroll-margin-
       top: 100%;
       left: 0;
       right: 0;
-      max-height: calc(100vh - var(--mn-top, 56px) - 72px);
-      max-height: calc(100dvh - var(--mn-top, 56px) - 72px);
+      max-height: calc(100vh - var(--mn-top, 30px) - 88px);
+      max-height: calc(100dvh - var(--mn-top, 30px) - 88px);
       padding: 0 16px;
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -983,6 +985,8 @@ body.wide-sidebar #main:has(.mn) .page__content :is(h2, h3, h4) { scroll-margin-
     b { color: var(--text-primary); font-size: 0.98rem; line-height: 1.3; }
     &:hover { border-color: var(--accent-color); transform: translateY(-2px); }
     &--next { text-align: right; align-items: flex-end; }
+    // the first and the last chapter have one card, over the full width
+    &:only-child { grid-column: 1 / -1; }
   }
 }
 
@@ -1218,7 +1222,7 @@ body .page__content {
     // a drawing of its own size, with the rule underneath
     .mi-banner { padding: 14px 10px 10px; }
     .mi-banner__wide { display: none !important; }
-    .mi-banner__small { display: block !important; }
+    .mi-banner__small { display: block !important; overflow: visible; }
     .mi-stages { grid-template-columns: 1fr; }
     .mi-stage__why { min-height: 0; }
   }

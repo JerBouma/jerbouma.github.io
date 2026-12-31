@@ -25,7 +25,7 @@ It is made of four parts:
 
 The README in the download explains how to start. You also need a coding agent, such as Claude Code, Codex or GitHub Copilot. Pick one that shows you every change and asks before it runs a command, and start with a small task whose answer you can check by hand.
 
-Without tools an agent will often rely on its memory. If you ask it to add debt to equity to the score, it can write down the formula it remembers, with a definition your fund does not use. Connecting a tool does not fully solve this, because the agent can still answer without calling it. The project therefore has four other building blocks: an instruction file and rules that say what to use, {% include tip.html t="skill" label="skills" %} for the steps of a job and {% include tip.html t="hook" label="hooks" %} for what always has to happen.
+Without tools an agent will often rely on its memory. If you ask it to add debt to equity to the score of the {% include tip.html t="sharemodel" label="share-picking model" %}, it can write down the formula it remembers, with a definition your fund does not use. Connecting a tool does not fully solve this, because the agent can still answer without calling it. The project therefore has four other building blocks: an instruction file and rules that say what to use, {% include tip.html t="skill" label="skills" %} for the steps of a job and {% include tip.html t="hook" label="hooks" %} for what always has to happen.
 
 This is where they come in during a single task:
 
@@ -39,7 +39,7 @@ The language model behind an agent was trained on older data, so it does not kno
 
 {% include mf-cards.html cols="3" items="calculator~In the model~The code imports the Python package and calls the calculations itself. It runs on a schedule, without an agent or a chat window.|code~While the agent builds~The coding agent in your project calls the same calculations through an MCP server, for example to compare the outcome of your function with another source.|robot~An agent inside the model~Some models have an agent as one of their steps, for example to explain why a score moved. It connects to the same server and gets its figures there." %}
 
-In the share-picking model, the controller passes on which companies and years it needs. The Finance Toolkit collects the financial statements and returns the return on equity and the debt to equity of each company, year by year. The model only has to combine the two into a score. You do not have to copy any figure by hand, and when new statements come out you run the same steps again.
+In the {% include tip.html t="sharemodel" label="share-picking model" %}, the controller passes on which companies and years it needs. The Finance Toolkit collects the financial statements and returns the return on equity and the debt to equity of each company, year by year. The model only has to combine the two into a score. You do not have to copy any figure by hand, and when new statements come out you run the same steps again.
 
 For the agent, the same calculations sit behind the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The empty project has the connection in `.mcp.json`. In a project of your own it takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
 

@@ -25,7 +25,7 @@ This is different from {% include tip.html t="vibecoding" label="vibe coding" %}
 
 {% include mf-split.html ltitle="Agentic development" lsub="The model has to be right next year too" licon="shield-halved" logic="You keep the architecture|You read every change as a diff|Tests and linters check the result" rtitle="Vibe coding" rsub="Fine for a throwaway script" ricon="clock" rtone="you" agent="Whatever runs is accepted|The code often goes unread|Nobody writes a test" %}
 
-An agent can explore the data, make a prediction and build a first version a lot faster than you can. Your own work is then mostly about asking the right statistical question and judging the answer. For the share-picking model it can show which drivers seem to matter for returns in a model you can interpret, propose cases to test with a more flexible one and produce a first version of the calculation in minutes. You still have to decide whether the fund can explain such a driver to its clients.
+An agent can explore the data, make a prediction and build a first version a lot faster than you can. Your own work is then mostly about asking the right statistical question and judging the answer. For the {% include tip.html t="sharemodel" label="share-picking model" %} it can show which drivers seem to matter for returns in a model you can interpret, propose cases to test with a more flexible one and produce a first version of the calculation in minutes. You still have to decide whether the fund can explain such a driver to its clients.
 
 Getting a demo to work is quite easy with an agent, so first check whether the model should be built at all. It has to pass five gates, each with its own owner:
 
@@ -39,7 +39,7 @@ Not every model needs AI. You can automate a decision in four ways, and the main
 
 {% include mi-stages.html %}
 
-The share-picking model is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
+The {% include tip.html t="sharemodel" label="share-picking model" %} is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
 
 ## AI or Logic
 
@@ -61,6 +61,6 @@ For example, this is what happens when you ask it to compare the large Dutch ban
 
 {% include mf-flow.html nodes="you~user~You ask~Compare the large Dutch banks|agent~robot~Agent chooses~Which tools, which measures|data~database~Screen~Finds the banks|logic~calculator~Calculate~Calculates the ratios|agent~robot~Agent explains~What the numbers mean" legend="you~You|agent~AI agent|data~Finance Database|logic~Finance Toolkit" %}
 
-The code that the agent writes is checked by the tests and by your own review, and when it runs an analysis the numbers come from the tools. Before you build any of this, check that the model is worth it. The [business case](/modelling/agentic-financial-models#is-a-model-worth-building) of the share-picking model shows how to do that.
+The code that the agent writes is checked by the tests and by your own review, and when it runs an analysis the numbers come from the tools. Before you build any of this, check that the model is worth it. The [business case](/modelling/agentic-financial-models#is-a-model-worth-building) of the {% include tip.html t="sharemodel" label="share-picking model" %} shows how to do that.
 
 {% include tips-script.html %}
