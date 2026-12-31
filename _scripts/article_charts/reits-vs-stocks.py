@@ -116,9 +116,9 @@ def charts() -> tuple[dict, dict]:
     out["rvs-growth"] = {
         "type": "tabs", "title": "US equity REITs and US stocks", "source": f"{NAREIT}; {FRENCH}, {END}",
         "note": [
-            "REITs are the FTSE Nareit All Equity REITs index: every US equity REIT listed on the New York Stock Exchange, "
-            "the American Stock Exchange or Nasdaq, weighted by market value. Stocks are Kenneth French's US market "
-            "portfolio, all US common shares on the same exchanges weighted by market value, which leaves REITs out. Both "
+            "REITs are the FTSE Nareit All Equity REITs index: the listed US equity REITs, weighted by market value. Stocks "
+            "are Kenneth French's US market portfolio, the US common shares on the New York Stock Exchange, the American "
+            "Stock Exchange and Nasdaq weighted by market value, which leaves REITs out. Both "
             "are total returns with dividends reinvested, before costs and taxes, in US dollars.",
             f"From January 1972 to December 2025 REITs returned {facts['REITs per year']:.1%} a year and stocks "
             f"{facts['Stocks per year']:.1%}. The gap in the average monthly return has a t-value of "
@@ -167,6 +167,10 @@ def charts() -> tuple[dict, dict]:
     down = r["Stocks"] < 0
     facts["correlation stocks down"] = r.loc[down, "REITs"].corr(r.loc[down, "Stocks"])
     facts["correlation stocks up"] = r.loc[~down, "REITs"].corr(r.loc[~down, "Stocks"])
+    calm = r.drop(r.loc["2007-01":"2009-12"].index)
+    falling = calm["Stocks"] < 0
+    facts["correlation stocks down ex crisis"] = calm.loc[falling, "REITs"].corr(calm.loc[falling, "Stocks"])
+    facts["correlation stocks up ex crisis"] = calm.loc[~falling, "REITs"].corr(calm.loc[~falling, "Stocks"])
     excess = r["REITs"] - factors["RF"]
     model = sm.OLS(excess, sm.add_constant(factors[["Mkt-RF", "SMB", "HML"]])).fit()
     ci = model.conf_int()
@@ -184,6 +188,9 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "Correlation runs from -1 to 1: at 1 two series always move up and down together, at 0 they move independently. "
             "Each point uses the monthly total returns of the past five years.",
+            f"Over the whole period the correlation was {facts['correlation stocks down']:.2f} in months when stocks fell and "
+            f"{facts['correlation stocks up']:.2f} in months when they rose. Without 2007 to 2009 it was "
+            f"{facts['correlation stocks down ex crisis']:.2f} and {facts['correlation stocks up ex crisis']:.2f}.",
             f"The exposures come from a regression of the monthly return of equity REITs above Treasury bills on Kenneth "
             f"French's market, size (small minus big) and value (high minus low book-to-market) factors, January 1972 to "
             f"December 2025, with 95% confidence intervals. The three factors explain {facts['r squared']:.0%} of the "

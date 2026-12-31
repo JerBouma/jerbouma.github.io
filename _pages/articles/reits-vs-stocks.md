@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "REITs let anyone own a slice of offices, malls and apartment blocks through the stock market. I wanted to know whether that gives an investor the return of property, or mostly more of the stock market."
+standfirst: "REITs let anyone own a slice of offices, malls and apartment blocks through the stock market. I wanted to know how different that slice really is from the rest of the stock market."
 key_points:
   - "From 1972 to 2025 US equity REITs returned 10.8% a year and US stocks 11.2%, a gap that could simply be chance, but REITs fell further at their worst: 68% against 50%, both by early 2009."
   - "REITs were ahead in about half of all ten-year spans. Their lead swung from 9 percentage points a year behind stocks in the ten years to March 2000 to almost 12 points ahead in the ten years to March 2010."
@@ -23,14 +23,14 @@ cover:
   alt: "Black and white photograph of the Flatiron Building in New York seen from above Madison Square, with streetcars, horse carts and people on Fifth Avenue and Broadway, and a large office building with a flag on its roof on the right."
   credit: "Panorama of Madison Square, New York City (Flatiron building), Detroit Publishing Co., about 1910 to 1915, Library of Congress, public domain (Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Panorama_of_Madison_Square,_New_York_City_(Flatiron_building)_c1910-1915.jpg"
-  position: "50% 40%"
+  position: "50% 5%"
   creator: "Detroit Publishing Co."
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
 A dollar put into US equity REITs in January 1972 had grown to about $257 by December 2025, with the dividends reinvested. The same dollar in US stocks had grown to about $305.
 
-So do REITs give an investor the return of property, or more of the stock market? Over those 54 years they earned about what stocks did, 10.8% a year against 11.2%, and they moved with stocks far more than their buildings would suggest. Next to that, the lead changed hands every decade or so, and in the worst crash of the period REITs fell further than stocks. This matters for anyone who puts real estate in an allocation through listed shares, because the slice is usually sold as both a source of return and a diversifier. I test both on Nareit's index of US equity REITs and Kenneth French's US stock market returns, from 1972 to 2025. The test covers listed REITs in the United States, not buildings owned directly. Whether [housing earned as much as stocks](/articles/housing-vs-stocks) over 150 years is a question of its own.
+So how different are REITs from the rest of the stock market? Over those 54 years they earned about what stocks did, 10.8% a year against 11.2%, and most of the time they moved closely with stocks. Next to that, the lead changed hands every decade or so, and in the worst crash of the period REITs fell further than stocks. This matters for anyone who puts real estate in an allocation through listed shares, because the slice is usually sold as both a source of return and a diversifier. I test both on Nareit's index of US equity REITs and Kenneth French's US stock market returns, from 1972 to 2025. The test covers listed REITs in the United States, not buildings owned directly. Whether [housing earned as much as stocks](/articles/housing-vs-stocks) over 150 years is a question of its own.
 
 ## Over 54 Years REITs Earned About What Stocks Did
 
@@ -67,7 +67,7 @@ t_value = gap.mean() / gap.std() * len(gap) ** 0.5
 {% endcapture %}
 {% include ft-chart.html id="rvs-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar and the fall from the previous high of US equity REITs and US stocks, January 1972 to December 2025" code=code_growth mcp="Using Nareit's FTSE Nareit All Equity REITs index and Kenneth French's US market and risk-free returns, what were the total return per year, the volatility and the largest fall from a high of US equity REITs and US stocks from January 1972 to December 2025?" %}
 
-**Over 54 years REITs returned 10.8% a year and stocks 11.2%, a gap that could simply be chance.** Their swings were a little larger, about 17% a year against 16% for stocks. Part of those swings was their own and cancels out in a portfolio, and theory says investors are only paid for the part that moves with the market, so a return about equal to that of stocks is no surprise.
+**Over 54 years REITs returned 10.8% a year and stocks 11.2%, a gap that could simply be chance.** Their swings were a little larger, about 17% a year against 16% for stocks. Much of those swings was their own, and the part that moved with stocks was smaller than the market's. Their tilt to smaller and cheaper companies, which did better than the rest of the market over these years, cheap ones especially, makes up the rest of the return, as the exposures further down show.
 
 The part of Chan, Hendershott and Sanders' result that didn't last was the lower risk. In the bear market of 1973 and 1974, with the oil embargo and rising inflation, REITs lost about 37% and stocks about 47%, which fits their finding. But in the financial crisis of 2008, which started in property and in the banks that lent against it, REITs fell 68% from their high of early 2007 to February 2009, against 50% for stocks. They needed until the summer of 2012 to get back to that high.
 
@@ -105,7 +105,7 @@ So an investor who judged REITs on one decade, in either direction, would have d
 
 ## REITs Moved With Stocks, Less So Around 2000
 
-Correlation measures how closely two returns move together: at 1 they always move up and down together, at 0 they move independently. Over the whole period the monthly correlation of REITs with stocks was about 0.6. Over five-year windows it went through one long dip:
+Correlation measures how closely two returns move together: at 1 they always move up and down together, at 0 they move independently. Over the whole period the monthly correlation of REITs with stocks was about 0.6. Over five-year windows it moved far from that average, in both directions:
 
 {% capture code_corr %}
 ```python
@@ -137,7 +137,7 @@ exposures, intervals, r_squared = model.params, model.conf_int(), model.rsquared
 {% endcapture %}
 {% include ft-chart.html id="rvs-corr" src="/assets/data/article-charts.json" label="Five-year correlation of US equity REITs with US stocks and their exposure to the market, size and value factors, 1972 to 2025" code=code_corr mcp="Using Nareit's FTSE Nareit All Equity REITs index and Kenneth French's US factor returns, what was the correlation of the monthly returns of US equity REITs with the US stock market over the past five years at the end of every year from 1976 to 2025, and how much of their monthly return did the market, size and value factors explain from 1972 to 2025?" %}
 
-**The correlation was about 0.7 in the 1970s and 1980s, fell to about 0.2 in the years around 2000, and rose above 0.8 after the financial crisis.** The dip came after the REIT boom of the early 1990s, when many property companies came to the stock market as REITs. Jim Clayton and Greg MacKinnon found in 2003, in [The Relative Importance of Stock, Bond and Real Estate Factors in Explaining REIT Returns](https://ideas.repec.org/a/kap/jrefec/v27y2003i1p39-60.html){:target="_blank"}, that REITs moved more with real estate after that boom and less with large stocks. My reading is that the dot-com years did the rest, because REITs rose while technology shares fell. After 2008 the link with stocks came back and stayed.
+**The correlation was about 0.7 in the 1970s and 1980s, fell to about 0.2 in the years around 2000, and swung between about 0.4 and almost 0.9 after that.** The dip came after the REIT boom of the early 1990s, when many property companies came to the stock market as REITs. Jim Clayton and Greg MacKinnon found in 2003, in [The Relative Importance of Stock, Bond and Real Estate Factors in Explaining REIT Returns](https://ideas.repec.org/a/kap/jrefec/v27y2003i1p39-60.html){:target="_blank"}, that REITs moved more with real estate after that boom and less with large stocks. My reading is that the dot-com years did the rest, because REITs rose while technology shares fell. After 2008 it rose above 0.8, fell below 0.5 again in the late 2010s and was above 0.8 once more in the early 2020s, so one fixed number for it can be far off for years.
 
 The second tab asks which kind of stock REITs resembled. They moved with the market at about 0.7 times its swings, and more like small companies and cheap value stocks than like the market as a whole, as James Peterson and Cheng-Ho Hsieh found in [1997](https://ideas.repec.org/a/bla/reesec/v25y1997i2p321-345.html){:target="_blank"}. These stock market factors explain about half of the monthly moves of REITs. The other half is their own, and that is the part that gives a portfolio something it doesn't already have.
 
@@ -188,7 +188,7 @@ The monthly figures show the same thing. In months when stocks fell the correlat
 
 The first trap is the index. A REIT has to pay out most of its income, so most of its return comes as dividends. Without them, the price of equity REITs rose only 3.8% a year from 1972 to 2025, against 10.8% with them. For the S&P 500 the gap is far smaller: its price rose 8.1% a year. A chart of REIT prices next to a stock index therefore makes REITs look much worse than they were.
 
-The second is the kind of REIT. Equity REITs own buildings, while mortgage REITs lend against them or hold mortgage securities. Mortgage REITs returned only 4.9% a year and lost about two thirds of their value in 1973 and 1974, when many of them had lent to builders at short-term rates that then rose fast:
+The second is the kind of REIT. Equity REITs own buildings, while mortgage REITs lend against them or hold mortgage securities. Mortgage REITs returned only 4.9% a year and lost about two thirds of their value in 1973 and 1974, when many of them had funded loans to builders with short-term borrowing, and rising rates and failing projects hit them from both sides:
 
 {% capture code_checks %}
 ```python
@@ -230,7 +230,7 @@ fidelity = pd.concat([funds["FRESX"], kinds["Equity REITs"]], axis=1).loc["1987-
 vanguard = pd.concat([funds["VGSIX"], kinds["Equity REITs"]], axis=1).loc["1996-06":].dropna().apply(per_year)
 ```
 {% endcapture %}
-{% include ft-chart.html id="rvs-checks" src="/assets/data/article-charts.json" label="Growth of 1 dollar in US equity REITs with and without dividends and in mortgage REITs, and the return per year of REITs and stocks from five start years, 1972 to 2025" code=code_checks mcp="What were the total return per year of the Fidelity Real Estate Investment fund (FRESX) from January 1987 and of the Vanguard Real Estate Index fund (VGSIX) from June 1996 to December 2025, and the price return per year of the S&P 500 from 1972 to 2025?" %}
+{% include ft-chart.html id="rvs-checks" src="/assets/data/article-charts.json" label="Growth of 1 dollar in US equity REITs with and without dividends and in mortgage REITs, and the return per year of REITs and stocks from five start years, 1972 to 2025" code=code_checks mcp="Using Nareit's FTSE Nareit All Equity REITs and Mortgage REITs indices and Kenneth French's US market and risk-free returns, what were the total and price return per year of US equity REITs and the total return per year of mortgage REITs from 1972 to 2025, and the total return per year of equity REITs and US stocks from January of 1972, 1981, 1991, 2001 and 2011 to December 2025?" %}
 
 **The end date decided which of the two came out ahead.** Measured to December 2009, REITs were ahead, with 11.6% a year against 10.0% for stocks. Measured to December 2025 they were slightly behind, and from 2011 on they returned 7.8% a year against 13.9%. Every start year in the second tab ends with stocks ahead, but by very different amounts.
 
@@ -240,13 +240,13 @@ The last check is cost. An index has no fees, and a fund does. The Fidelity Real
 
 Over 54 years US equity REITs earned about the return of stocks, with a little more risk, and they moved partly on their own. That fits the textbook: an asset that moves only partly with the rest lowers the swings of a portfolio, and a fifth in REITs did so. What the data adds is that the gain was small and that it disappeared in the one crash that started in property. Most of what a REIT slice brought was a different path through the decades. It added little to the return and gave no protection in the crisis of 2008.
 
-I would treat equity REITs in an allocation as stocks with a tilt to smaller and cheaper companies and to property, and assume a return close to that of stocks. A professional should model them with a correlation to stocks that rises in falling markets, about 0.6 rather than the 0.2 of the years around 2000, and with a crash scenario in which property is the cause. In return comparisons, check that the REIT series includes dividends and holds equity REITs only, and look at how the ten-year gap moved before reading anything into a single decade.
+I would treat equity REITs in an allocation as stocks with a tilt to smaller and cheaper companies and to property, and assume a return close to that of stocks. A professional shouldn't rely on one fixed correlation with stocks. Over five years it ranged from about 0.2 to almost 0.9 and it was higher in falling months, so a stress case should use the 0.8 or more seen after 2008 and in the early 2020s, with a crash in which property is the cause. In return comparisons, check that the REIT series includes dividends and holds equity REITs only, and look at how the ten-year gap moved before reading anything into a single decade.
 
 ### Data and method
 
 **Source:** monthly total and price returns of the [FTSE Nareit U.S. Real Estate Index Series](https://www.reit.com/data-research/reit-indexes/monthly-index-values-returns){:target="_blank"} (All Equity REITs and Mortgage REITs) from Nareit, and the US market and one-month Treasury bill returns of the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}, January 1972 to December 2025. Monthly prices of the Fidelity Real Estate Investment fund (FRESX), the Vanguard Real Estate Index fund (VGSIX) and the S&P 500 come from FinancialModelingPrep and Yahoo Finance.
 
-**How the series is built:** the All Equity REITs index holds every US equity REIT listed on the New York Stock Exchange, the American Stock Exchange or Nasdaq, weighted by market value. Kenneth French's market portfolio holds the US common shares on the same exchanges, weighted by market value, and leaves REITs out, so the two don't overlap. All returns are in US dollars, at the end of each month, with dividends reinvested unless the chart says price only.
+**How the series is built:** the All Equity REITs index holds the listed US equity REITs, weighted by market value. Kenneth French's market portfolio holds the US common shares on the same exchanges, weighted by market value, and leaves REITs out, so the two don't overlap. All returns are in US dollars, at the end of each month, with dividends reinvested unless the chart says price only.
 
 **What I did to it:** Nareit publishes returns in percent, which I turned into decimals, and its file runs past 2025, which I cut at December 2025. US stock returns are the market return over Treasury bills plus the bill rate. Volatility is the standard deviation of monthly returns times the square root of twelve, the worst fall is the largest drop from a high to a later low, and the ten-year and five-year windows move forward one month at a time. The portfolios replace part of the stocks with REITs and go back to their weights every month. The fund returns use prices adjusted for dividends.
 
