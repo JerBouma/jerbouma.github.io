@@ -31,7 +31,7 @@ You do not need a complete file on the first day. The more the model is allowed 
 
 {% include mf-gates.html items="Idea~Head of the team~Which decision gets better, and what does the model change compared with how you work now?|Trial~Model owner~Does it work on data you may use for this, in a place where nothing can break?|First users~Validator~Does it beat a simple benchmark, and do a few people get the right answer from it?|Live~Head of portfolio management~Are the findings solved, and does someone watch it from the first day?|After a change~Validator~What is different, and which checks have to be done again?" %}
 
-The question at the idea stage is often skipped. Write down the old way of working next to the new one. The share-picking model replaces an analyst who compared the ratios in a spreadsheet, while the choice of the final weights stays with the portfolio manager. The review can then focus on the part that is new.
+The question at the idea stage is often skipped. Write down the old way of working next to the new one. The {% include tip.html t="sharemodel" label="share-picking model" %} replaces an analyst who compared the ratios in a spreadsheet, while the choice of the final weights stays with the portfolio manager. The review can then focus on the part that is new.
 
 The answers fit on one page, the model card. The agent can draft it from the code and the tests, and the owner checks each line:
 
@@ -45,7 +45,7 @@ Do not send everybody the same file and ask what they think of it. Give each rev
 
 In a small company one person can take several of these. I would never let the builder of the model also validate it. It is quite hard to be critical about a score you came up with yourself.
 
-For the share-picking model the validator has the most work, because choices that are made on the same history as the test can produce much of that 1.0%. This is called {% include tip.html t="overfitting" label="overfitting" %}. The more you adapt a model to the past, the smaller its error on those years becomes, while its error on new data starts to rise:
+For the {% include tip.html t="sharemodel" label="share-picking model" %} the validator has the most work, because choices that are made on the same history as the test can produce much of that 1.0%. This is called {% include tip.html t="overfitting" label="overfitting" %}. The more you adapt a model to the past, the smaller its error on those years becomes, while its error on new data starts to rise:
 
 {% include mi-fit.html %}
 
@@ -55,7 +55,7 @@ With {% include tip.html t="leakage" label="leakage" %} a backtest looks too goo
 
 ## A Review Worked Out
 
-The reviewers will find things that have to be solved first, and you have to answer each of them. This is how it could go for the share-picking model:
+The reviewers will find things that have to be solved first, and you have to answer each of them. This is how it could go for the {% include tip.html t="sharemodel" label="share-picking model" %}:
 
 {% include mf-findings.html items="Validation~The backtest uses figures from before they were published~The score now waits for the publication date, and the test was run again.~closed|Legal~The contract does not mention language models~The supplier confirmed in writing that the figures may be used this way.~closed|Security~A PDF could tell the agent to ignore its rules~The agent can only read. A test file with such a hidden order is now part of the tests.~closed|Validation~Small companies were never tested~They are left out of the ranking until that has been done.~limit|Operations~Nobody has practised going back to the old version~The owner does this before the end of March.~open" verdict="Approved with limits" terms="For what~Large companies in the index|For whom~The portfolio team|Until~30 June|Before then~Practise going back" %}
 
@@ -81,7 +81,7 @@ Give every risk one person who watches it, and one thing to look at. For an agen
 
 {% include mf-rows.html tone="agent" items="The score stops working~Shares with a high score no longer do better than those with a low one~Model owner|The agent makes up a figure~A number in the text is not in the statements~Model owner|The agent misses a source~The answer is correct but leaves out the restated figures~Model owner|A document gives orders~A hidden text tells the agent to ignore its limits~Security|Data ends up in the wrong place~Someone sees figures the contract does not cover, or old files are never deleted~Legal and privacy|A supplier drops out~One data supplier or language model is down and there is no second one~Operations" %}
 
-For the first one, agree before launch when you will step in, because after a bad quarter it is tempting to move the limit. The share-picking model has to earn 0.225% a year before trading costs to pay for itself, but it takes many years before the return shows which side of that line it is on. You can check the order of the shares, the trading costs and the completeness of the data every month.
+For the first one, agree before launch when you will step in, because after a bad quarter it is tempting to move the limit. The {% include tip.html t="sharemodel" label="share-picking model" %} has to earn 0.225% a year before trading costs to pay for itself, but it takes many years before the return shows which side of that line it is on. You can check the order of the shares, the trading costs and the completeness of the data every month.
 
 ## Testing an Agent
 
@@ -113,6 +113,6 @@ Two sets of rules matter for banks, and they are a useful benchmark for anyone e
 
 For what it leaves out, the guidance says that a bank's own risk management should decide on the controls. The steps in this chapter are a way to do that.
 
-The second is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk, from banned practices to uses without extra rules. The credit score for people is high-risk, so much of this chapter becomes a legal requirement for it on 2 December 2027, the date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng){: target="_blank"}. For the share-picking model it is good practice. Whether the Act applies to it at all depends on whether it counts as an AI system, which is a question for your compliance team.
+The second is the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng){: target="_blank"}, which sorts uses of AI by risk, from banned practices to uses without extra rules. The credit score for people is high-risk, so much of this chapter becomes a legal requirement for it on 2 December 2027, the date set by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng){: target="_blank"}. For the {% include tip.html t="sharemodel" label="share-picking model" %} it is good practice. Whether the Act applies to it at all depends on whether it counts as an AI system, which is a question for your compliance team.
 
 {% include tips-script.html %}

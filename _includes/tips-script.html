@@ -6,7 +6,15 @@
     box.style.setProperty('--tip-shift', '0px');
     var r = box.getBoundingClientRect();
     var pad = 10;
-    var shift = Math.max(pad - r.left, 0) - Math.max(r.right - (window.innerWidth - pad), 0);
+    var left = pad, right = window.innerWidth - pad;
+    // on a phone the text column cuts off what sticks out of it, so the box stays inside the column
+    var column = tip.closest('.page__content');
+    if (column && getComputedStyle(column).overflowX !== 'visible') {
+      var c = column.getBoundingClientRect();
+      left = Math.max(left, c.left);
+      right = Math.min(right, c.right);
+    }
+    var shift = Math.max(left - r.left, 0) - Math.max(r.right - right, 0);
     box.style.setProperty('--tip-shift', shift + 'px');
     box.style.setProperty('--tip-arrow', (0 - shift) + 'px');
     var room = Math.ceil(Math.max(0, Math.min(1, (r.height + 70 - tip.getBoundingClientRect().top) / 1000)));

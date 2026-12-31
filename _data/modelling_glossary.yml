@@ -250,3 +250,8 @@ container:
 cicd:
   name: CI/CD
   text: Continuous integration and continuous delivery. Every change is checked automatically, and the checked version is moved to production by a pipeline.
+sharemodel:
+  name: Share-picking model
+  text: "The example in this guide. The model scores companies on how profitable they are and how much debt they carry, and a made-up fund of EUR 2 billion buys more of the ones that score well."
+  url: /modelling/introduction
+  link: Read more in the introduction
