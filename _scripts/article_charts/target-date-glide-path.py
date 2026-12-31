@@ -8,7 +8,7 @@ its non-commercial licence accepted.
 
 The saver puts away $1,000 a year after inflation at the start of each of 40 years and retires at the end of the
 40th. The glide path holds 90% in shares for the first 15 years and then lowers it in equal steps to 50% in the
-last year (the shape of Vanguard's published Target Retirement path from age 25 to 65). The steady mix holds the
+last year (a typical target-date schedule from age 25 to 65). The steady mix holds the
 same share in shares every year, chosen afterwards so that its median pot equals the glide path's. Both go back to
 their target mix at the start of every year.
 """
@@ -137,14 +137,14 @@ def charts():
         "format": "percent",
         "min": 0,
         "max": 1,
-        "note": ["The glide path holds 90% in shares for 15 years and then lowers the share in equal steps to 50% in the 40th year, close to the path Vanguard publishes for its Target Retirement funds from age 25 to 65. The rest is in ten-year US government bonds.",
+        "note": ["The glide path holds 90% in shares for 15 years and then lowers the share in equal steps to 50% in the 40th year, a typical target-date schedule for a saver from age 25 to 65. The rest is in ten-year US government bonds.",
                  f"The steady share of {steady_share:.0%} was chosen after the fact: of all steady mixes it gives the median pot closest to the glide path's over the {len(starts):,} US starting months. Averaged over the 40 years the glide path holds {path.mean():.0%} in shares, but because the pot is largest in the last years, it holds less than that in most of the money."],
         "source": SOURCE,
     }
 
     # 2. the range of outcomes
     quantiles = [0.1, 0.25, 0.5, 0.75, 0.9]
-    labels = ["Worst tenth", "Lower quarter", "Median", "Upper quarter", "Best tenth"]
+    labels = ["10th percentile", "25th percentile", "Median", "75th percentile", "90th percentile"]
 
     def q(pot):
         return values([np.quantile(pot, x) for x in quantiles], 0)
@@ -163,12 +163,14 @@ def charts():
              "format": "usd", "min": 0},
         ],
         "note": [RULES, BOND,
-                 f"The worst tenth is the pot that nine in ten of the {len(starts):,} retirements (one per starting month) beat. Starting months a month apart share almost all of their years, so the record holds only three separate 40-year periods."],
+                 f"The 10th percentile is the pot that one in ten of the {len(starts):,} retirements (one per starting month) ended below. Starting months a month apart share almost all of their years, so the record holds only three separate 40-year periods."],
         "source": SOURCE,
     }
+    out["tdg-range"]["note"].append(
+        f"With less than $100,000 at retirement: {(glide_pot < 100000).mean():.0%} of glide path savers and {(steady_pot < 100000).mean():.0%} with the steady mix.")
     for name, pot in (("glide", glide_pot), ("steady", steady_pot), ("average", average_pot), ("reverse", reverse_pot), ("all shares", shares_pot)):
         facts[name] = {"p01": round(float(np.quantile(pot, 0.01))), "p05": round(float(np.quantile(pot, 0.05))), "p10": round(float(np.quantile(pot, 0.1))),
-                       "median": round(float(np.median(pot))), "p90": round(float(np.quantile(pot, 0.9))), "min": round(float(pot.min())),
+                       "median": round(float(np.median(pot))), "below 100k": round(float((pot < 100000).mean()), 3), "p90": round(float(np.quantile(pot, 0.9))), "min": round(float(pot.min())),
                        "min at retirement": retire[int(np.argmin(pot))]}
 
     # 3. the worst fall in the last ten years before retirement
@@ -246,7 +248,7 @@ def charts():
     usable = markets[(markets["fit"] - 1).abs() <= 0.01].sort_values("worst tenth", ascending=False)
     out["tdg-markets"] = {
         "type": "hbar",
-        "title": "Worst tenth of savings at retirement, glide path against a steady mix, in 15 markets",
+        "title": "10th percentile of savings at retirement, glide path against a steady mix, in 15 markets",
         "subtitle": "% more (or less) than with the steady mix that has the same median pot, after domestic inflation, 40-year savers retiring by 2020",
         "x": list(usable.index),
         "series": [{"name": "Glide path against steady mix", "data": values(usable["worst tenth"].astype(float))}],

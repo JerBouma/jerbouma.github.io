@@ -188,7 +188,7 @@
    "min": 0,
    "max": 1,
    "note": [
-    "The glide path holds 90% in shares for 15 years and then lowers the share in equal steps to 50% in the 40th year, close to the path Vanguard publishes for its Target Retirement funds from age 25 to 65. The rest is in ten-year US government bonds.",
+    "The glide path holds 90% in shares for 15 years and then lowers the share in equal steps to 50% in the 40th year, a typical target-date schedule for a saver from age 25 to 65. The rest is in ten-year US government bonds.",
     "The steady share of 72% was chosen after the fact: of all steady mixes it gives the median pot closest to the glide path's over the 1,380 US starting months. Averaged over the 40 years the glide path holds 77% in shares, but because the pot is largest in the last years, it holds less than that in most of the money."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
@@ -202,11 +202,11 @@
      "label": "Same median",
      "subtitle": "US, dollars after inflation, retirements from January 1911 to December 2025, by percentile",
      "x": [
-      "Worst tenth",
-      "Lower quarter",
+      "10th percentile",
+      "25th percentile",
       "Median",
-      "Upper quarter",
-      "Best tenth"
+      "75th percentile",
+      "90th percentile"
      ],
      "series": [
       {
@@ -238,11 +238,11 @@
      "label": "Same average by year, reversed",
      "subtitle": "US, dollars after inflation, retirements from January 1911 to December 2025, by percentile",
      "x": [
-      "Worst tenth",
-      "Lower quarter",
+      "10th percentile",
+      "25th percentile",
       "Median",
-      "Upper quarter",
-      "Best tenth"
+      "75th percentile",
+      "90th percentile"
      ],
      "series": [
       {
@@ -283,7 +283,8 @@
    "note": [
     "The saver puts away $1,000 a year after inflation at the start of each of 40 years and retires at the end of the 40th, so $40,000 goes in. Both portfolios go back to their target mix at the start of every year. No costs or taxes.",
     "Shares are Shiller's real total return price of the S&P Composite index. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield.",
-    "The worst tenth is the pot that nine in ten of the 1,380 retirements (one per starting month) beat. Starting months a month apart share almost all of their years, so the record holds only three separate 40-year periods."
+    "The 10th percentile is the pot that one in ten of the 1,380 retirements (one per starting month) ended below. Starting months a month apart share almost all of their years, so the record holds only three separate 40-year periods.",
+    "With less than $100,000 at retirement: 8% of glide path savers and 13% with the steady mix."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
@@ -7267,7 +7268,7 @@
   },
   "tdg-markets": {
    "type": "hbar",
-   "title": "Worst tenth of savings at retirement, glide path against a steady mix, in 15 markets",
+   "title": "10th percentile of savings at retirement, glide path against a steady mix, in 15 markets",
    "subtitle": "% more (or less) than with the steady mix that has the same median pot, after domestic inflation, 40-year savers retiring by 2020",
    "x": [
     "Portugal",
