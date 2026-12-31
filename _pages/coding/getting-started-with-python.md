@@ -21,6 +21,14 @@ Not every model needs AI. You can automate a decision in four ways, and the main
 
 The {% include tip.html t="sharemodel" label="share-picking model" %} is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
 
+## Building with AI or AI in the Model
+
+You can use AI to build a model, and you can use AI as a part of the model. These are two different choices. In agentic development the agent writes the code, and the finished model runs without it. The share-picking model in this guide is built that way, so it gives the same score every time. It is different when the score itself comes from AI, for example from a language model that reads the annual reports. That AI then runs every time you use the model, and its mistakes end up in the score:
+
+{% include mf-split.html ltitle="AI builds the model" lsub="Agentic development" licon="robot" logic="The agent writes the code and the tests|The finished model runs without it|You review the code when it changes" rtitle="AI is in the model" rsub="Machine learning or a language model" ricon="brain" agent="It gives part of the answer in every run|A language model can answer differently the next time|You keep testing the answers while the model is in use" %}
+
+You can do one without the other. An agent can build a model that has no AI in it, and you can write a machine learning model by hand. Most of this guide is about the first kind. An agent can also run a finished model for you and explain what comes out. The calculation then stays in the code, but you still have to check the explanation, and [Governance](/modelling/governance#testing-an-agent) shows how to test that.
+
 ## What the Agent Does
 
 In agentic development the agent does the hands-on work. It is an {% include tip.html t="llm" %} in a loop with access to your files and a terminal, so it carries on until the task is done, where an autocomplete suggestion only finishes the line you are typing:

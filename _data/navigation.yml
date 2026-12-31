@@ -4296,6 +4296,8 @@ modelling:
     children:
       - title: "Four Ways to Automate a Decision"
         url: /modelling/getting-started#four-ways-to-automate-a-decision
+      - title: "Building with AI or AI in the Model"
+        url: /modelling/getting-started#building-with-ai-or-ai-in-the-model
       - title: "What the Agent Does"
         url: /modelling/getting-started#what-the-agent-does
       - title: "AI or Logic"
