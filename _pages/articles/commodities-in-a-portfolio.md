@@ -5,7 +5,7 @@ date: 2038-03-02 15:00:00 +0100
 last_modified_at: 2038-03-02
 permalink: /articles/commodities-in-a-portfolio
 excerpt: "From 1960 to 2025 a fifth in a broad commodity basket made a US portfolio of shares and bonds calmer and softened most of its worst years. With the commodity funds of 2007 to 2025, the same fifth lowered the return."
-description: "Commodities in a portfolio tested: a fifth in a commodity basket made a US 60/40 portfolio calmer from 1960 to 2025, but commodity funds cut its return after 2006."
+description: "Commodities in a portfolio tested: a fifth in a commodity basket made US 60/40 calmer from 1960 to 2025, but commodity funds cut its return after 2006."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Commodities have long been offered to pension funds as the asset that moves when shares and bonds don't. I wanted to know how much a slice of them did for a portfolio, and how much of that an investor could actually get."
 key_points:
   - "From 1960 to 2025 a fifth in a broad commodity basket lowered the swings of a US 60/40 portfolio from 8.2% to 7.1% a year, and made the loss smaller in 9 of its 12 worst years."
-  - "From 2005 the basket moved far more with shares, and the drop in the swings shrank from about a sixth to about a twentieth."
+  - "From 2005 to 2025 the basket moved far more with shares than before, and the drop in the swings of 60/40 shrank from about a sixth to about a twentieth."
   - "With the funds an investor could buy, a fifth in GSG lowered the return of 60/40 after inflation from 5.4% to 3.6% a year from 2007 to 2025, without making it calmer."
 cover:
   image: /assets/images/articles/commodities-in-a-portfolio/cover.jpg
@@ -30,9 +30,9 @@ cover:
 
 In 1973 a US portfolio of 60% shares and 40% government bonds lost 16% after inflation. A broad basket of commodities gained about two thirds after inflation that year, the year of the Arab oil embargo.
 
-So does a slice of commodities make a portfolio of shares and bonds safer? Over the 66 years from 1960 to 2025 it mostly did. A fifth in a broad commodity basket made the classic 60/40 portfolio swing about a seventh less, and in 9 of its 12 worst years it made the loss smaller. Two things took much of that away. From 2005 the basket moved far more with shares, and the commodity funds an investor could buy lost so much on rolling their futures that a fifth in them lowered the portfolio's return without making it calmer.
+So does a slice of commodities make a portfolio of shares and bonds safer? Over the 66 years from 1960 to 2025 it mostly did. A fifth in a broad commodity basket made the classic 60/40 portfolio swing about a seventh less, and in 9 of its 12 worst years it made the loss smaller. Two things took much of that away. From the financial crisis of 2008 the basket moved far more with shares, and the commodity funds an investor could buy lost so much on rolling their futures, and swung so much, that a fifth in them lowered the portfolio's return without making it calmer.
 
-This matters for anyone who sets a strategic allocation, because a commodity weight is usually justified with long histories of price indices, while the investor holds a fund. I use Robert Shiller's US stock and bond data, the World Bank's monthly commodity prices and Treasury bill rates from 1960 to 2025, and the prices of two commodity funds from 2007. What commodities earned on their own is [a question of its own](/articles/commodities-long-term-returns).
+This matters for anyone who sets a strategic allocation, because a commodity weight is usually justified with long histories of price indices, while the investor holds a fund. I use Robert Shiller's US stock and bond data, the World Bank's monthly commodity prices and Treasury bill rates from 1960 to 2025, and the prices of two commodity funds from 2007. [What commodity funds earned on their own](/articles/commodities-long-term-returns) and [the same test with gold](/articles/gold-allocation-portfolio) are in separate articles.
 
 ## A Fifth in Commodities Made 60/40 Calmer
 
@@ -211,13 +211,13 @@ smaller_loss = (worst_years["20% commodities"] > worst_years["60/40"]).sum()
 {% endcapture %}
 {% include ft-chart.html id="cip-years" src="/assets/data/article-charts.json" label="Calendar-year returns after inflation of a US 60/40 portfolio with and without a fifth in commodities, in the years in which 60/40 lost more than 5%, 1960 to 2025" code=code_years mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices of crude oil, copper, maize, sugar and gold, how did US shares and these commodity prices change after inflation in 1969, 1973, 1974, 2002, 2008 and 2022?" %}
 
-**In 9 of the 12 worst years a fifth in commodities made the loss smaller, by about 4 percentage points on average.** The largest help came in 1973 and 1974, when the oil price quadrupled and inflation pushed shares and bonds down together. In 2022, when US inflation reached its highest level in four decades and rates rose fast, the basket held its value while shares and bonds both fell.
+**In 9 of the 12 worst years a fifth in commodities made the loss smaller, and across all 12 the loss was about 4 percentage points smaller on average.** The largest help came in 1973 and 1974, when the oil price quadrupled and inflation pushed shares and bonds down together. It also helped in years without such a shock, such as 1987, the year of the October stock market crash, and in 2022, when US inflation reached its highest level in four decades and the basket held its value while shares and bonds both fell.
 
-The years in which it didn't help say as much. In 2008, in the financial crisis after the collapse of Lehman Brothers, the basket fell about a quarter after inflation and the portfolio with commodities lost slightly more than the one without. In these data commodities helped when the shock came from prices and supply, and didn't when demand collapsed across the world economy.
+The years in which it didn't help say as much. In 2008, in the financial crisis after the collapse of Lehman Brothers, the basket fell about a quarter after inflation and the portfolio with commodities lost slightly more than the one without.
 
-## After 2004 Commodities Moved More With Shares
+## After 2008 Commodities Moved More With Shares
 
-Diversification depends on the correlation, a number from -1 to 1 that says how closely two returns move together: 0 means no relation and 1 means the same moves. For four decades the correlation of the basket with US shares stayed close to zero. Over five-year windows it then rose:
+Diversification depends on the correlation, a number from -1 to 1 that says how closely two returns move together: 0 means no relation and 1 means the same moves. Over five-year windows the correlation of the basket with US shares swung around zero for more than four decades, and then jumped in the financial crisis:
 
 {% capture code_corr %}
 ```python
@@ -303,13 +303,13 @@ before_and_after = returns.loc[:"2004-12", "shares"].corr(returns.loc[:"2004-12"
 {% endcapture %}
 {% include ft-chart.html id="cip-corr" src="/assets/data/article-charts.json" label="Five-year correlation of a commodity basket with US shares, 1965 to 2025, and the volatility of 60/40 with and without commodities before and after 2004" code=code_corr mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices of crude oil, copper, maize and gold, what was the yearly change in US share prices and in these commodity prices from 1990 to 2025?" %}
 
-**The correlation rose from about zero before 2005 to about 0.4 after it, and the drop in the swings of 60/40 shrank from about a sixth to about a twentieth.** The rise is too large to be chance, and it is not only the financial crisis: without 2008 and 2009 the correlation after 2005 was still about 0.35. It peaked in the years after the crisis and was lower again by the end of 2025.
+**The correlation was about zero from 1960 to 2004 and about 0.4 from 2005 to 2025, and the drop in the swings of 60/40 shrank from about a sixth to about a twentieth.** The rise is too large to be chance. It came with the crisis of 2008, when commodities and shares fell together, but it didn't end there: from 2010 to 2025 the correlation was still about 0.4. By the end of 2025 the five-year figure was back at about 0.2, within its range before 2008.
 
-The timing fits a change in who held commodities. Around the time of Gorton and Rouwenhorst's paper, pension funds and other investors started to put large sums into commodity index funds, and China's demand for metals and energy rose with the world economy. That is my reading; the data shows when the correlation rose, not why.
+The data shows when the correlation rose, not why. One possible reason is that far more money was held in commodity index funds in those years, which could tie commodities more closely to other markets, but that is not something these data can test.
 
-## The Funds Lowered the Return and Added Risk
+## The Funds Cost Return Without Making It Calmer
 
-The basket isn't something an investor could buy. Funds hold futures and have to replace each contract before it expires, and when the next contract costs more, every roll loses money. The two best-known US commodity funds are GSG, which follows the energy-heavy S&P GSCI, and DBC, which holds 14 commodities. With their prices, and with funds for the shares and bonds as well, the picture from 2007 to 2025 turns around:
+The basket isn't something an investor could buy. Funds hold futures and have to replace each contract before it expires, and when the next contract costs more, every roll loses money. Two large US commodity funds are GSG, which follows the energy-heavy S&P GSCI, and DBC, which holds 14 commodities. With their prices, and with funds for the shares and bonds as well, the picture from 2007 to 2025 turns around:
 
 {% capture code_funds %}
 ```python
@@ -355,7 +355,7 @@ correlation = monthly.corr()
 {% endcapture %}
 {% include ft-chart.html id="cip-funds" src="/assets/data/article-charts.json" label="Return, volatility and worst fall after inflation of a 60/40 portfolio of SPY and IEF with 0% to 20% in the commodity funds GSG or DBC, January 2007 to December 2025" code=code_funds mcp="What were the yearly returns of GSG, DBC, SPY and IEF from 2007 to 2025, using their adjusted closing prices?" %}
 
-**A fifth in GSG lowered the return of 60/40 after inflation from 5.4% to 3.6% a year, and the portfolio swung slightly more instead of less.** DBC did less damage, and it made the portfolio only a little calmer with a tenth and not at all with a fifth. On its own GSG lost about 5% a year after inflation over these 19 years, and at its worst it was 90% below its high. Why the roll cost so much is in [the article on commodity returns](/articles/commodities-long-term-returns).
+**A fifth in GSG lowered the return of 60/40 after inflation from 5.4% to 3.6% a year, and the portfolio swung slightly more instead of less.** DBC did less damage, and it made the portfolio only a little calmer with a tenth and not at all with a fifth. On its own GSG lost about 5% a year after inflation over these 19 years, and at its worst it was 90% below its high. Why the roll cost so much is in [the article on commodity returns](/articles/commodities-long-term-returns). Over the same years the basket of prices with interest still made the portfolio a little calmer, at about the same return, so the difference lies in what the funds held and how they rolled it.
 
 This doesn't contradict diversification. A fund that swings more than twice as much as the portfolio and has a correlation of about 0.5 with shares adds more risk of its own than it spreads. Diversification lowers risk when the new asset moves on its own, and after 2006 these funds didn't do that enough to make up for their own swings.
 
@@ -458,15 +458,15 @@ weighting = pd.DataFrame({
 }).T
 ```
 {% endcapture %}
-{% include ft-chart.html id="cip-checks" src="/assets/data/article-charts.json" label="Volatility of 60/40 with and without commodities over all years, without 1973 and 1974 and over calendar years, and a fifth in an equally weighted basket against the S&P GSCI from 1984" code=code_checks mcp="Using the World Bank commodity prices and Robert Shiller's US stock market data, what were the prices of crude oil, natural gas, copper, maize and gold and the real total return price of US shares in December of every year from 1984 to 2025?" %}
+{% include ft-chart.html id="cip-checks" src="/assets/data/article-charts.json" label="Volatility of 60/40 with and without commodities over all years, without 1973 and 1974 and over calendar years, and a fifth in an equally weighted basket against the S&P GSCI from 1984" code=code_checks mcp="Using the World Bank commodity prices and Robert Shiller's US stock market data, what were the prices of crude oil, natural gas, copper, maize and gold, the real total return price of US shares and the S&P GSCI (^SPGSCI) in December of every year from 1984 to 2025?" %}
 
-**With the energy-heavy index the worst fall of the portfolio was about 31% instead of 28%, because oil fell with shares in 2008.** So a result for a broad, equal basket says little about an index that is mostly energy, and most commodity funds follow indices of that kind.
+**With the energy-heavy index the worst fall of the portfolio was about 31% instead of 28%, because oil fell with shares in 2008.** So a result for a broad, equal basket says little about an index that is mostly energy, and GSG follows that index.
 
 ## What This Means for a Strategic Allocation
 
-The textbook point holds in these data. An asset that moves largely on its own makes a portfolio calmer, even when it swings a lot by itself, and a broad commodity basket did that for a US 60/40 portfolio over 66 years. The help came mostly in years in which inflation hurt shares and bonds together, such as 1973 and 2022, and not in a crash driven by falling demand, such as 2008.
+The textbook point holds in these data. An asset that moves largely on its own makes a portfolio calmer, even when it swings a lot by itself, and a broad commodity basket did that for a US 60/40 portfolio over 66 years. The largest help came in 1973 and 1974, when inflation hurt shares and bonds together, and there was none in 2008, when commodities fell with shares.
 
-Whether an investor gets that benefit depends on two things. One is the correlation with shares, which was close to zero for four decades and about 0.4 after 2005, so a weight set on the older data assumes more diversification than the later years gave. Next to that, it depends on what the investor actually holds. The price of a broad basket is not the return of a fund that rolls energy futures, and from 2007 to 2025 that difference turned a diversifier into a drag on the return.
+Whether an investor gets that benefit depends on two things. One is the correlation with shares, which was about zero from 1960 to 2004 and about 0.4 from 2005 to 2025, so a weight set on the older data assumes more diversification than the later years gave. The other is what the investor actually holds. The price of a broad basket is not the return of a fund that rolls energy futures, and from 2007 to 2025 that difference turned a diversifier into a drag on the return.
 
 I would judge a commodity allocation on the fund's own history, after its roll and fees, and on its correlation with shares over the last ten years and more, and test the portfolio in a year like 1973 as well as one like 2008. A long price index makes the case for commodities look stronger than the funds that were available to invest in.
 
@@ -480,7 +480,7 @@ I would judge a commodity allocation on the fund's own history, after its roll a
 
 **Limits:** the basket and the S&P GSCI are prices with interest and leave out the result of rolling futures, which was positive for much of the time before 2004 and negative for most of the years after it. Shiller's data and the World Bank prices are monthly averages, which smooth the swings, and the calendar-year check is there for that reason. Returns are before costs and taxes, except for the funds. Restoring the weights every month is more often than most investors rebalance. The data covers one investor in dollars.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which has the [Shiller data](/projects/financetoolkit/docs/economics/shiller-stock-market-data) and the [World Bank commodity prices](/projects/financetoolkit/docs/economics/commodity-prices) used here. The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which has the [Shiller data](/projects/financetoolkit/docs/economics/shiller-stock-market-data) and the [World Bank commodity prices](/projects/financetoolkit/docs/economics/commodity-prices) used here. The Python button on each chart shows the code that rebuilds it, and the MCP button a question that fetches the main series behind it.
 
 **Further reading:** Zvi Bodie and Victor I. Rosansky, [Risk and Return in Commodity Futures](https://rpc.cfainstitute.org/research/financial-analysts-journal/1980/risk-and-return-in-commodity-futures){:target="_blank"} (Financial Analysts Journal, 1980). Gary Gorton and K. Geert Rouwenhorst, [Facts and Fantasies about Commodity Futures](https://www.nber.org/papers/w10595.pdf){:target="_blank"} (NBER Working Paper 10595, 2004). Claude B. Erb and Campbell R. Harvey, [The Strategic and Tactical Value of Commodity Futures](https://people.duke.edu/~charvey/Research/Published_Papers/P91_The_strategic_and.pdf){:target="_blank"} (Financial Analysts Journal, 2006).
 

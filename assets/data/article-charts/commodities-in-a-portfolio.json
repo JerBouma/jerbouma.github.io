@@ -147,7 +147,7 @@
     }
    ],
    "note": [
-    "The 12 calendar years from 1960 to 2025 in which the 60/40 portfolio lost more than 5% after US inflation. In 9 of them a fifth in commodities made the loss smaller, by 4.0 percentage points on average.",
+    "The 12 calendar years from 1960 to 2025 in which the 60/40 portfolio lost more than 5% after US inflation. In 9 of them a fifth in commodities made the loss smaller, and across all 12 the loss was 4.0 percentage points smaller on average.",
     "Commodities are the World Bank basket plus Treasury bill interest, before the roll. The year 1960 runs from February."
    ]
   },
@@ -1641,10 +1641,6 @@
      ],
      "subtitle": "Correlation of monthly returns over the past five years, January 1965 to December 2025",
      "markers": [
-      {
-       "x": "2004-06",
-       "label": "Gorton and Rouwenhorst"
-      },
       {
        "x": "2008-09",
        "label": "Lehman Brothers"

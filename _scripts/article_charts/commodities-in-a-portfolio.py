@@ -144,7 +144,7 @@ def charts():
         "subtitle": "Calendar years in which 60/40 lost more than 5% after inflation, 1960 to 2025",
         "x": list(bad.index), "format": "percent",
         "series": [{"name": c, "data": [round(float(v), 4) for v in bad[c]]} for c in ("60/40", "20% commodities")],
-        "note": [f"The {len(bad)} calendar years from 1960 to 2025 in which the 60/40 portfolio lost more than 5% after US inflation. In {int((bad['20% commodities'] > bad['60/40']).sum())} of them a fifth in commodities made the loss smaller, by {(bad['20% commodities'] - bad['60/40']).mean() * 100:.1f} percentage points on average.",
+        "note": [f"The {len(bad)} calendar years from 1960 to 2025 in which the 60/40 portfolio lost more than 5% after US inflation. In {int((bad['20% commodities'] > bad['60/40']).sum())} of them a fifth in commodities made the loss smaller, and across all {len(bad)} the loss was {(bad['20% commodities'] - bad['60/40']).mean() * 100:.1f} percentage points smaller on average.",
                  "Commodities are the World Bank basket plus Treasury bill interest, before the roll. The year 1960 runs from February."],
     }
 
@@ -181,7 +181,7 @@ def charts():
                  "Commodities are the World Bank basket plus Treasury bill interest, before the roll. Volatility is that of monthly returns after inflation, times the square root of twelve."],
         "tabs": [chart("line", "Correlation", "Correlation of commodities with US shares", five.to_frame("Correlation"), fmt="ratio", digits=3,
                        subtitle="Correlation of monthly returns over the past five years, January 1965 to December 2025",
-                       markers=[{"x": "2004-06", "label": "Gorton and Rouwenhorst"}, {"x": "2008-09", "label": "Lehman Brothers"}]),
+                       markers=[{"x": "2008-09", "label": "Lehman Brothers"}]),
                  chart("bar", "Volatility before and after", "Volatility of 60/40 with and without commodities", drop,
                        subtitle="Volatility per year of returns after inflation, February 1960 to December 2004 and January 2005 to December 2025")],
     }
