@@ -23,7 +23,7 @@ screens the same list sits behind a bar that says where you are.
         {%- if c.url == page.url and c.children %}
         <ol class="mn__heads">
           {%- for h in c.children %}
-          <li><a href="{{ h.url | relative_url }}">{{ h.title }}</a></li>
+          <li><a href="{{ h.url | relative_url }}"><span class="mn__sub">{{ here }}.{{ forloop.index }}</span>{{ h.title }}</a></li>
           {%- endfor %}
         </ol>
         {%- endif %}
