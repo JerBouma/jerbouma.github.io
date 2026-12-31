@@ -1,0 +1,10 @@
+{%- comment -%} The tools worth a look for one building block. items: "Name~Link~What you use it for|..." {%- endcomment -%}
+<div class="mf-tools">
+  <p>Tools to look at</p>
+  <ul>
+    {%- assign items = include.items | split: "|" -%}
+    {%- for it in items %}{% assign f = it | split: "~" %}
+    <li><a href="{{ f[1] }}" target="_blank" rel="noopener">{{ f[0] }}</a><span>{{ f[2] }}</span></li>
+    {%- endfor %}
+  </ul>
+</div>

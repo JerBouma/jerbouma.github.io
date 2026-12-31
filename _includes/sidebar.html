@@ -7,6 +7,7 @@
       {% include article__sidebar.html %}
     {% endif %}
     {% if page.sidebar %}
+      {% if page.sidebar.nav == "modelling" %}{% include mn-nav.html %}{% else %}
       {% for s in page.sidebar %}
         {% if s.image %}
           <img src="{{ s.image | relative_url }}"
@@ -48,6 +49,7 @@
       {% endif %}
       {% if page.sidebar.nav %}
         {% include nav_list nav=page.sidebar.nav %}
+      {% endif %}
       {% endif %}
     {% endif %}
   </div>

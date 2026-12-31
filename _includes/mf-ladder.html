@@ -1,0 +1,10 @@
+{%- comment -%}
+Rising steps for a progression. items: "icon~Title~Text~Chip~tone|..." (2 to 5; tone logic, agent, you or data, optional).
+{%- endcomment -%}
+{%- assign tone = include.tone | default: "logic" -%}
+{%- assign items = include.items | split: "|" -%}
+<div class="mf-ladder mf-t-{{ tone }}" style="--n: {{ items.size }}">
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <div class="mf-ladder__step{% if f[4] %} mf-t-{{ f[4] }}{% endif %}" style="--i: {{ forloop.index }}"><span class="mf-ladder__icon"><i class="fas fa-{{ f[0] }}" aria-hidden="true"></i></span><strong>{{ f[1] }}</strong><span class="mf-ladder__text">{{ f[2] }}</span>{% if f[3] and f[3] != "" %}<em>{{ f[3] }}</em>{% endif %}</div>
+  {%- endfor %}
+</div>

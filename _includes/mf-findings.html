@@ -1,0 +1,14 @@
+{%- comment -%} One review round: what a reviewer found, what the owner did and where it stands.
+items: "Reviewer~Finding~Answer~closed, limit or open|..." then verdict= and terms="Label~Text|..." {%- endcomment -%}
+<div class="mf-findings">
+  <ol>
+    {%- assign items = include.items | split: "|" -%}
+    {%- for it in items %}{% assign f = it | split: "~" %}
+    <li class="is-{{ f[3] }}"><small>{{ f[0] }}</small><div><strong>{{ f[1] }}</strong><span>{{ f[2] }}</span></div><em>{% case f[3] %}{% when "closed" %}Closed{% when "limit" %}Becomes a limit{% else %}Open{% endcase %}</em></li>
+    {%- endfor %}
+  </ol>
+  <div class="mf-findings__verdict">
+    <strong>{{ include.verdict }}</strong>
+    <dl>{% assign terms = include.terms | split: "|" %}{% for t in terms %}{% assign g = t | split: "~" %}<div><dt>{{ g[0] }}</dt><dd>{{ g[1] }}</dd></div>{% endfor %}</dl>
+  </div>
+</div>

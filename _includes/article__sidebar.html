@@ -2,12 +2,11 @@
 {%- include article__related.html %}
 <details class="article-side" open>
 <summary class="article-sidebar__title">Keep reading <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
-<nav class="article-sidebar__list article-sidebar__list--cards">
+<nav class="article-sidebar__list">
   {%- for article in related offset: 3 limit: 3 %}
     <a href="{{ article.url | relative_url }}" class="article-sidebar__item">
-      <span class="article-sidebar__item-tag">{{ article.tags | first }}</span>
       <span class="article-sidebar__item-title">{{ article.title }}</span>
-      <span class="article-sidebar__item-date">{{ article.date | date: "%b %-d, %Y" }}</span>
+      <span class="article-sidebar__item-meta">{{ article.tags | first }} · {{ article.date | date: "%b %-d, %Y" }}</span>
     </a>
   {%- endfor %}
 </nav>

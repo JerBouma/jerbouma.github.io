@@ -66,7 +66,7 @@ There is a growing number of MCP servers for financial data, from the official F
 
 ### The Model Reasons, the Code Calculates
 
-A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. The Finance Toolkit MCP takes the calculating away from the model:
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. My guide on [financial modelling with AI agents](/modelling/getting-started#ai-or-logic) goes into where to draw that line. The Finance Toolkit MCP takes the calculating away from the model:
 
 <div class="mcp-flow">
   <p class="mcp-flow__legend"><span class="mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i> Model</span><span class="mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i> Server</span><span class="mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i> Finance Toolkit</span></p>

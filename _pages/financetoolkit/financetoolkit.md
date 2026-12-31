@@ -57,6 +57,8 @@ Finding what to analyse starts with the [Finance Database 🌎](https://github.c
   <div><dt>Research</dt><dd><span>Kenneth French</span><span>Damodaran</span><span>Shiller</span><span>global-q</span><span>Pastor</span><span>Global Macro Database</span><span>Macrohistory</span><span>NBER</span><span>Policy Uncertainty</span><span>Geopolitical Risk</span><span>NGFS</span></dd></div>
 </dl>
 
+To build a model of your own on top of it, see my guide to [financial modelling with Python](/modelling/introduction).
+
 ## Installation
 
 Before installation, consider starring the project on GitHub which helps others find the project as well. 

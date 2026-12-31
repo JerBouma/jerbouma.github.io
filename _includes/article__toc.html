@@ -1,6 +1,5 @@
-{%- assign toc_count = content | split: '<h2 id=' | size | minus: 1 -%}
 <details class="article-side" open>
-  <summary class="article-sidebar__title">On this page{% if toc_count > 0 %} <span class="article-sidebar__count">{{ toc_count }}</span>{% endif %} <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+  <summary class="article-sidebar__title">On this page <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
   <div class="article-progress" aria-hidden="true"><span class="article-progress__bar"></span></div>
   {% include toc.html sanitize=true html=content h_min=2 h_max=2 class="article-toc__menu" skip_no_ids=true %}
 </details>

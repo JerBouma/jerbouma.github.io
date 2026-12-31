@@ -43,19 +43,19 @@ classes: custom-splash home-v2
     <a class="hp-pillar" href="/resume">
       <i class="fas fa-briefcase" aria-hidden="true"></i>
       <h3>Experience</h3>
-      <p>Investment strategy at a.s.r., ALM at PGGM and product management at OpenBB.</p>
+      <p>Leading AI development at a.s.r. asset management, after investment strategy, ALM at PGGM and product management at OpenBB.</p>
       <span class="hp-more">Resume <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </a>
     <a class="hp-pillar" href="/projects">
       <i class="fas fa-code-branch" aria-hidden="true"></i>
       <h3>Open Source Projects</h3>
-      <p>The Finance Toolkit, Finance Database and an MCP server that brings them to AI assistants.</p>
+      <p>The Finance Toolkit and the Finance Database, each with an MCP server for AI assistants.</p>
       <span class="hp-more">Projects <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </a>
     <a class="hp-pillar" href="/modelling/introduction">
       <i class="fas fa-cubes" aria-hidden="true"></i>
       <h3>Financial Modelling</h3>
-      <p>A practical guide to building financial models in Python that stay maintainable.</p>
+      <p>A practical guide to building financial models in Python together with an AI agent.</p>
       <span class="hp-more">Guide <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </a>
     <a class="hp-pillar" href="/insights">

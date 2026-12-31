@@ -1,0 +1,11 @@
+{%- comment -%} One question with two answers, each a column of examples.
+question, yes_title, yes_items "a|b", no_title, no_items {%- endcomment -%}
+<div class="mf-tree">
+  <p class="mf-tree__q">{{ include.question }}</p>
+  <div class="mf-tree__branches">
+    <div class="mf-tree__branch mf-t-logic"><p class="mf-tree__a"><b>Yes</b> {{ include.yes_title }}</p>
+      <ul>{% assign items = include.yes_items | split: "|" %}{% for it in items %}<li>{{ it }}</li>{% endfor %}</ul></div>
+    <div class="mf-tree__branch mf-t-agent"><p class="mf-tree__a"><b>No</b> {{ include.no_title }}</p>
+      <ul>{% assign items = include.no_items | split: "|" %}{% for it in items %}<li>{{ it }}</li>{% endfor %}</ul></div>
+  </div>
+</div>
