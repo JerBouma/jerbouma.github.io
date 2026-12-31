@@ -208,6 +208,7 @@
    "note": [
     "The position is one sold one-month (21 trading days) at-the-money put on the S&P 500, priced with Black-Scholes at the VIX and the 13-week bill rate, without dividends. On 31 December 2025 it brought in 1.6% of the index level and had a delta of -0.46.",
     "The horizon is ten trading days, as in the Basel rules for market risk capital. The delta-normal method treats the put as 0.46 of the index and applies the normal distribution of the past 250 days. Full revaluation prices the put again in every scenario, at the same volatility: Monte Carlo in 10,000 normal draws, historical simulation in the past 250 daily returns scaled to ten days.",
+    "From 1990 to 2025 the Monte Carlo full-revaluation estimate was on average about one and a half times the delta-normal one.",
     "The test starts a new position on each of the 9,052 trading days from 1990 to 2025 and prices it ten trading days later at the index and VIX of that day. The ten-day windows overlap, so the counts are less certain than their number of days suggests."
    ],
    "tabs": [
