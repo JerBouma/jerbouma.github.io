@@ -126,7 +126,9 @@ def main():
         split[f"{a}-{b}"] = {"roll": part[part_roll].sum() / (len(part) / 252), "other": part[~part_roll].sum() / (len(part) / 252)}
     after_open = np.log(spx_close / spx_open)
     roll_gap = pd.concat([daily_gap[on_roll], after_open], axis=1, keys=["gap", "after_open"], sort=True).dropna()
-    roll_gap = roll_gap[spx_open.reindex(roll_gap.index) != spx_close.shift(1).reindex(roll_gap.index)]  # stale opens
+    stale = spx_open.reindex(roll_gap.index) == spx_close.shift(1).reindex(roll_gap.index)
+    split["stale_before_2007"], split["stale_from_2007"] = int(stale.loc[:"2006"].sum()), int(stale.loc["2007":].sum())
+    roll_gap = roll_gap[~stale]  # stale opens
     split["fell_after_open"] = roll_gap.loc[roll_gap["after_open"] < 0, "gap"].mean()
     split["rose_after_open"] = roll_gap.loc[roll_gap["after_open"] >= 0, "gap"].mean()
     split["fell_n"] = int((roll_gap["after_open"] < 0).sum())
