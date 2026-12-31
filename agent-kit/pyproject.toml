@@ -1,8 +1,8 @@
 [project]
 name = "my-model"
 version = "0.1.0"
-requires-python = ">=3.12"
-dependencies = ["pandas"]
+requires-python = ">=3.12,<3.16"
+dependencies = ["financetoolkit", "pandas"]
 
 [dependency-groups]
 dev = ["mypy", "pandas-stubs", "pip-audit", "pytest", "pytest-timeout", "pytest-xdist", "ruff"]
@@ -11,6 +11,9 @@ dev = ["mypy", "pandas-stubs", "pip-audit", "pytest", "pytest-timeout", "pytest-
 testpaths = ["tests"]
 pythonpath = ["."]
 markers = ["performance: how long a calculation takes on a lot of data"]
+
+[tool.ruff]
+line-length = 100
 
 [tool.ruff.lint]
 # Errors, imports, likely bugs and security checks (S)

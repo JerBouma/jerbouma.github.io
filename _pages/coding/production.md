@@ -77,7 +77,7 @@ That one build then moves through the environments. It is not built again, so wh
 
 {% include mf-ladder.html items="code~Development~Free to break, with sample data|flask~Acceptance~Like production, with a fixed copy of real data|user-check~Approval~Someone other than the author agrees|rocket~Production~Only the pipeline can write here" %}
 
-The [empty project](/modelling/setting-up-your-project) comes with the checks already in place. For a model I would add one more. All tests can pass while every score has changed, so run the old and the new version on the same data and show the approver the difference. Say that leases now count as debt:
+The [starter project](/modelling/setting-up-your-project) comes with the checks already in place. For a model I would add one more. All tests can pass while every score has changed, so run the old and the new version on the same data and show the approver the difference. Say that leases now count as debt:
 
 | Company | Old score | New score | Reason |
 |:--|--:|--:|:--|

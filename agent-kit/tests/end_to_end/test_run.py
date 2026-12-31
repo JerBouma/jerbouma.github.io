@@ -13,6 +13,6 @@ def test_a_run_ends_with_a_complete_file(tmp_path, monkeypatch):
     files = list((tmp_path / "results").glob("*.csv"))
     assert len(files) == 1
 
-    result = pd.read_csv(files[0], index_col=0).squeeze("columns")
-    assert result.index.tolist() == [2024, 2025]
-    assert result[2025] == pytest.approx(0.12)  # 12 / 100
+    result = pd.read_csv(files[0], index_col="company")
+    assert result.index.tolist() == ["A", "C", "B"]
+    assert result.loc["A", "score"] == pytest.approx(0.04)  # 0.12 - 0.2 * 0.4

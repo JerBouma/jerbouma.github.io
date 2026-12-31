@@ -14,6 +14,7 @@ screens the same list sits behind a bar that says where you are.
       <span class="mn__progress" aria-hidden="true"><i></i></span>
     </summary>
     <div class="mn__body">
+    <a class="mn__kit" href="/assets/files/financial-model-starter.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><b>Financial Model Starter</b><small>With the Finance Toolkit built in</small></span></a>
     <p class="mn__label">Financial Modelling</p>
     <ol class="mn__list">
       {%- for c in chapters %}
@@ -29,8 +30,27 @@ screens the same list sits behind a bar that says where you are.
       </li>
       {%- endfor %}
     </ol>
-    <a class="mn__kit" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><b>Download the empty project</b><small>Folders, tests and instructions</small></span></a>
     </div>
   </details>
 </nav>
 <script>(function(){var f=document.querySelector(".mn__fold");if(f&&window.matchMedia("(max-width: 1024px)").matches)f.open=false;})();</script>
+<script>
+(function () {
+  // beside the text the list has to fit the window without scrolling: smaller steps first, and only
+  // when that is not enough the texts under the chapters go
+  var nav = document.querySelector(".mn"), box = nav && nav.closest(".sidebar"), steps = ["mn--compact", "mn--tight", "mn--bare"];
+  if (!box) return;
+  function fit() {
+    steps.forEach(function (s) { nav.classList.remove(s); });
+    if (window.matchMedia("(max-width: 1024px)").matches) return;
+    for (var i = 0; i < steps.length && box.scrollHeight > box.clientHeight; i++) nav.classList.add(steps[i]);
+  }
+  // once more when the window and the 0.2 second transitions stand still, and when the fonts are in
+  var later;
+  function again() { fit(); clearTimeout(later); later = setTimeout(fit, 300); }
+  again();
+  window.addEventListener("resize", again);
+  window.addEventListener("load", again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+})();
+</script>

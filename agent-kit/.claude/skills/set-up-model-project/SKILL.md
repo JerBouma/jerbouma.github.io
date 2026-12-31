@@ -5,9 +5,9 @@ description: Set up a new Python financial modelling project with the standard s
 
 # Setting up a model project
 
-1. **Start from the skeleton** this file came in: `git init`, then `uv sync`.
-2. **Name the first topic** after what it calculates and copy `model/example/` and
-   `tests/example/` for it. Delete the example once the first real topic works.
+1. **Start from the starter project** this file came in: `git init`, then `uv sync`.
+2. **Name the first topic** after what it calculates and copy `model/score/` and
+   `tests/score/` for it. Delete the example once the first real topic works.
 3. **Fill in `AGENTS.md`:** replace every placeholder with the project's own name and domain
    rules.
 4. **Run** `uv run pytest` and `uv run ruff check` to confirm everything works, then make the

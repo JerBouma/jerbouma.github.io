@@ -12,4 +12,4 @@ The most important rules, in short:
   states the formula. Data selection in `*_controller.py`, plots in `*_view.py`.
 - Never decide a financial definition, unit, period or missing-data treatment silently.
 - Every function gets a test; never rewrite recorded test output to make a test pass.
-- Run `uv run pytest tests` and `uv run pre-commit run --all-files` before finishing.
+- Run `uv run pytest`, `uv run ruff check` and `uv run mypy` before finishing.

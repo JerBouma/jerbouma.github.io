@@ -15,15 +15,15 @@ redirect_from:
 
 A language model recalls formulas and figures from memory, and the answer can differ from one try to the next. That is why [Getting Started](/modelling/getting-started#ai-or-logic) separates the agent from the logic. In your project you give the agent that logic as tools. It then works out a formula with a function and collects the data with code, and it explains what comes back.
 
-I made an empty project to start from, so that the agent does not have to come up with its own layout for every task. The Finance Toolkit server is already connected:
+I made a starter project, so that the agent does not have to come up with its own layout for every task. It runs right after you unzip it, on the three made-up companies from the previous chapter, and with a key you can use it on real ones. The ratios come from the Finance Toolkit, and its MCP server is already connected:
 
-<a class="mf-host" href="/assets/files/financial-modelling-agent-kit.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Download the empty project</strong>Folders, tests, instructions, rules, skills, hooks and MCP, ready for your model</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
+<a class="mf-host" href="/assets/files/financial-model-starter.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Financial Model Starter</strong>The share-picking model as a working example, with the Finance Toolkit built in</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
 It is made of four parts:
 
 {% include mf-cards.html cols="2" items="calculator~The formulas~Each topic has its own folder with the calculations as Python functions. The tests sit in the same folders again, so every formula gets checked.|database~The figures~The controllers collect the data in code. The Finance Toolkit server is connected too, so the agent can look up a ratio while it works.|robot~The agent's instructions~An instruction file, rules and skills tell the agent which tools there are and how you want them used.|shield-halved~The checks~Hooks and tests run on every change without you, and the model itself runs on a schedule." %}
 
-The README in the download explains how to start. You also need a coding agent, such as Claude Code, Codex or GitHub Copilot. Pick one that shows you every change and asks before it runs a command, and start with a small task whose answer you can check by hand.
+The README in the download shows how to run it and gives two questions to try with your agent. You also need a coding agent, such as Claude Code, Codex or GitHub Copilot. Pick one that shows you every change and asks before it runs a command, and start with a small task whose answer you can check by hand.
 
 Without tools an agent will often rely on its memory. If you ask it to add debt to equity to the score of the {% include tip.html t="sharemodel" label="share-picking model" %}, it can write down the formula it remembers, with a definition your fund does not use. Connecting a tool does not fully solve this, because the agent can still answer without calling it. The project therefore has four other building blocks: an instruction file and rules that say what to use, {% include tip.html t="skill" label="skills" %} for the steps of a job and {% include tip.html t="hook" label="hooks" %} for what always has to happen.
 
@@ -41,7 +41,7 @@ The language model behind an agent was trained on older data, so it does not kno
 
 In the {% include tip.html t="sharemodel" label="share-picking model" %}, the controller passes on which companies and years it needs. The Finance Toolkit collects the financial statements and returns the return on equity and the debt to equity of each company, year by year. The model only has to combine the two into a score. You do not have to copy any figure by hand, and when new statements come out you run the same steps again.
 
-For the agent, the same calculations sit behind the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The empty project has the connection in `.mcp.json`. In a project of your own it takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
+For the agent, the same calculations sit behind the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The starter project has the connection in `.mcp.json`. In a project of your own it takes a single command in Claude Code, and `--scope project` shares it with everyone who clones the repository:
 
 ```bash
 claude mcp add --transport http --scope project finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
@@ -104,7 +104,7 @@ Rules are a good place for what you know about finance. Without the last line, a
 
 ## Skills
 
-A skill describes how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and the skeleton has a fuller version of this one in `add-metric/SKILL.md`:
+A skill describes how to do a job, step by step. The agent sees only its short description until a task matches, so describe what it does and when, in the words you would use to ask for it. In Claude Code a skill is a folder in `.claude/skills/`, and the starter project has a fuller version of this one in `add-metric/SKILL.md`:
 
 ```markdown
 ---
