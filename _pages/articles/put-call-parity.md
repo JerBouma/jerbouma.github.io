@@ -4,7 +4,7 @@ seo_title: "Put-Call Parity Tested: Covered Calls and Put Writing, 2002 to 2025"
 date: 2037-06-23 15:00:00 +0200
 last_modified_at: 2037-06-23
 permalink: /articles/put-call-parity
-excerpt: "By put-call parity, a covered call and a sold put backed by cash pay the same. From 2002 to 2025 Cboe's S&P 500 indices of the two were within a point of each other in nine of ten months, and the put index's lead of 1.2 points a year came on roll days."
+excerpt: "By put-call parity, a covered call and a sold put backed by cash pay the same. From 2002 to 2025 Cboe's S&P 500 indices of the two ended nine of every ten months within a point of each other, and the put index's small lead came on the one day a month both swap their options."
 description: "Put-call parity tested on Cboe's S&P 500 BuyWrite (BXM) and PutWrite (PUT) indices, 2002 to 2025: nearly the same monthly returns, and a gap on roll days."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Owning the index and selling a call pays the same as selling a put and keeping the cash, so the two should earn the same. I tested that on 24 years of traded S&P 500 options."
 key_points:
-  - "From 2002 to 2025 Cboe's S&P 500 index of covered calls and its index of sold puts were less than one percentage point apart in nine of every ten monthly option cycles."
-  - "The put index earned about 1.2 percentage points a year more, 7.2% against 5.9%, and that lead came on the one day a month when both indices roll their options."
-  - "Most of the lead came from 2007 to 2012. From 2013 to 2025 it was about half a point a year, which could simply be chance."
+  - "From 2002 to 2025 Cboe's S&P 500 index of covered calls and its index of sold puts ended nine of every ten months less than one percentage point apart."
+  - "The put index earned about 1.2 percentage points a year more, and that lead came on the one day a month when both indices swap their old options for new ones."
+  - "Most of the lead came in the crisis years from 2007 to 2012. Since 2013 it has been small enough to be simply chance."
 cover:
   image: /assets/images/articles/put-call-parity/cover.jpg
   alt: "A painting of two women in white lace ruffs and embroidered gowns sitting up side by side in bed, almost identical, each holding a swaddled baby in red."
@@ -30,15 +30,15 @@ cover:
 
 One dollar put into Cboe's S&P 500 PutWrite index in March 2002 grew to about $5.20 by the end of 2025. The same dollar in its BuyWrite index grew to about $3.90. The first index sells a put on the S&P 500 every month and keeps cash to cover it, and the second owns the S&P 500 and sells a call on it.
 
-By the textbook these are the same trade. Put-call parity says a covered call and a sold put backed by cash pay the same at expiry, so they should cost the same and earn the same. If they don't, a trader can buy the cheap one, sell the dear one and lock in a riskless profit. Did the two indices earn the same? Month by month they almost did. In nine of every ten monthly cycles their returns were less than one percentage point apart. The put index's lead of about 1.2 points a year came on the one day a month when both indices swap their old options for new ones. That is the day the two are built differently: for a few hours one holds the shares and the other only its bills.
+By the textbook these are the same trade. Put-call parity says a covered call and a sold put backed by cash pay the same at expiry, so they should cost the same and earn the same. If they don't, a trader can buy the cheap one, sell the dear one and lock in a riskless profit. Did the two indices earn the same? Month by month they almost did: in nine of every ten months their returns were less than one percentage point apart. The put index's lead of about 1.2 points a year came on the one day a month when both indices swap their old options for new ones. That is the day the two are built differently, because for a few hours one holds the shares and the other only its bills.
 
-This matters to anyone who compares a covered call fund with a put writing fund, or reads a backtest of one against the other. The test covers Cboe's two benchmark indices, which are built from options at the prices they really traded at, from March 2002 to December 2025. It doesn't test single option quotes, and the indices have no trading costs.
+This matters to anyone who compares a covered call fund with a put writing fund, or reads a backtest of one against the other. The test covers Cboe's two benchmark indices from March 2002 to December 2025, which are built from the prices at which the options really traded. It doesn't test single option quotes, and the indices leave out trading costs.
 
 ## A Covered Call and a Sold Put Pay the Same
 
-A covered call owns the S&P 500 and sells a call at a strike near the index. At expiry it holds the index, but never worth more than the strike: every gain above it goes to the buyer of the call. A sold put keeps cash equal to the strike and pays out whatever the index ends below it. At expiry that is also the index, capped at the strike. Hans Stoll set out in 1969 why this fixes the price of a put once the call, the share and the interest rate are known.[^stoll] In the form it is usually written in, a call minus a put at the same strike equals the share, less its dividends, minus the present value of the strike. Avraham Kamara and Thomas Miller tested it on options that can only be exercised at expiry, and found breaks much less frequent and smaller than earlier studies had, which reflected the risk of having to trade at once.[^km]
+A covered call owns the S&P 500 and sells a call on it, the right to buy the index at a set price called the strike, close to where the index stands. At expiry it holds the index, but never worth more than the strike, because every gain above it goes to the buyer of the call. A sold put keeps cash equal to the strike and pays out whatever the index ends below it. At expiry that is also the index, capped at the strike. Hans Stoll set out in 1969 why this ties the price of a put to the price of the call, the share and the interest rate.[^stoll] Avraham Kamara and Thomas Miller later tested it on options that can only be exercised at expiry, and found that breaks of it were far rarer and smaller than earlier studies had reported.[^km]
 
-Cboe runs an index of each trade. The BuyWrite index (BXM) holds the S&P 500 with its dividends and sells a one-month call each month, and the PutWrite index (PUT) sells a one-month put and holds Treasury bills worth the strike.[^cboebxm][^cboeput] Both use the prices at which the options really traded. Over the 24 years they stayed close, and both fell well behind the index:
+Cboe runs an index of each trade. The BuyWrite index (BXM) holds the S&P 500 with its dividends and sells a one-month call each month, and the PutWrite index (PUT) sells a one-month put and holds Treasury bills worth the strike.[^cboebxm][^cboeput] Over the 24 years they stayed close, and both fell well behind the index:
 
 {% capture code_growth %}
 ```python
@@ -73,13 +73,13 @@ growth = growth / data.iloc[0]
 {% endcapture %}
 {% include ft-chart.html id="pcp-growth" src="/assets/data/article-charts.json" label="Growth of $1 in Cboe's S&P 500 PutWrite and BuyWrite indices and in the S&P 500 with dividends, 2002 to 2025" code=code_growth mcp="Using Cboe's S&P 500 BuyWrite index BXM and PutWrite index PUT and the S&P 500 total return index ^SP500TR, what was $1 invested on 22 March 2002 worth at each month end to December 2025, and what did each return a year?" %}
 
-**Over almost 24 years the put writing index returned 7.2% a year and the covered call index 5.9%, against 9.9% for the S&P 500.**
+**Both option-selling indices earned less than the S&P 500, and the put index ended ahead of the covered call index.**
 
-That both earned less than the index, with smaller swings, is what the textbook expects. Whoever sells an option on the index gives away its best months for a premium, takes less risk and should expect less return, which is what [the test of covered calls](/articles/covered-call-returns) found over 36 years. The question here is the gap between the two indices: parity says it should be close to zero.
+That both earned less than the index, with smaller swings, is what the textbook expects. Whoever sells an option on the index gives away its best months for a premium, takes less risk and should expect less return, which is also what [the test of covered calls](/articles/covered-call-returns) found. The question here is the gap between the two indices, which parity says should be close to zero.
 
 ## Month by Month the Two Moved Almost as One
 
-The cleanest comparison is one option cycle at a time, from one monthly expiry to the next, when both indices start with a fresh option. If parity holds, the covered call and the sold put should end each cycle with about the same return. Most cycles ended close to level, and the larger gaps went both ways:
+The cleanest comparison is one month at a time, from one monthly expiry of the options to the next, when both indices start with a fresh option. If parity holds, the covered call and the sold put should end each month with about the same return. Most months ended close to level:
 
 {% capture code_cycles %}
 ```python
@@ -119,13 +119,13 @@ within_one_point = (gap.abs() < 0.01).mean()
 
 **In nine of every ten monthly cycles the two returns were less than one percentage point apart.**
 
-Their cycle returns moved together almost perfectly, with a correlation of 0.98 on a scale where 1 means they always move together. In the cycle that ended in the week Lehman Brothers collapsed, in September 2008, the put index came out about two points ahead. In December 2024 the covered call index was about two points ahead. Months like these were rare.
+The larger gaps were rare and went both ways. In the month that ended in the week Lehman Brothers collapsed, in September 2008, the put index came out about two points ahead, and in December 2024 the covered call index did.
 
-The interest rate is a second check. The put index earns interest on its Treasury bills and the covered call index does not, so if call prices left the interest out, the put index would pull ahead by the bill rate every year, and it didn't. In the cycles that began with the bill rate above 2%, the put index's lead was no larger than in the years of rates near zero after 2008, so the interest that parity puts into the call price was there.
+The interest rate is a second check. The put index earns interest on its Treasury bills and the covered call index doesn't, so if call prices left that interest out, the put index would have pulled furthest ahead when rates were high. When the bill rate was above 2%, however, its lead was no larger than in the years of rates near zero after 2008, so the interest that parity puts into the call price was there.
 
 ## The Put Index's Lead Came on Roll Days
 
-Small as the monthly gaps were, they leaned one way. Over all 284 cycles the put index earned about 1.2 points a year more, too much to be simply chance. Splitting the days shows where it came from. On the third Friday of each month the expiring options settle at the morning's opening prices, usually before 11 a.m., and the new option is sold at its average traded price later in the day.[^cboeput] In those hours the put index holds only its bills, while the covered call index holds the shares with no call sold against them.[^cboebxm] The lead was built on those days:
+Small as the monthly gaps were, they leaned one way. Over the whole period the put index earned about 1.2 points a year more, too much to be simply chance, and it came from one day a month. On the third Friday the expiring options settle at the morning's opening prices, and the new option is sold later in the day.[^cboeput] In those hours the put index holds only its bills, while the covered call index holds the shares with no call sold against them.[^cboebxm] The lead was built on those days:
 
 {% capture code_roll %}
 ```python
@@ -171,13 +171,13 @@ lead = np.exp(lead.resample("ME").last()) - 1
 {% endcapture %}
 {% include ft-chart.html id="pcp-roll" src="/assets/data/article-charts.json" label="Cumulative lead of Cboe's S&P 500 PutWrite index over its BuyWrite index, on monthly roll days and on all other days, 2002 to 2025" code=code_roll mcp="Using the daily closes of Cboe's S&P 500 BuyWrite index BXM and PutWrite index PUT from 22 March 2002 to 31 December 2025, what is the cumulative difference between their daily returns on the monthly option roll days, the last trading day on or before each third Friday, and on all other days?" %}
 
-**On the roll days the put index gained about 1.7 points a year on the covered call index, and on all other days it lost about half a point.**
+**The put index built its whole lead on the roll days.**
 
-The half point lost on other days could simply be chance, so the whole lead sits on the roll days. Roni Israelov traced it to the hours between the settlement and the new sale, about four a month, when the put index is out of the market and the covered call index fully in it.[^isr] He found that the S&P 500 fell on average on expiry mornings, which the covered call index took in full and the put index missed. Daily closes can't show those hours, but they fit: on roll days when the S&P 500 fell between the open and the close, the put index came out about a third of a point ahead, and when it rose the two ended about level. Most of the average lead lies in hours that daily data doesn't cover, so I lean on his measurement for it. On ordinary days, when traders can test parity every hour, neither index pulled ahead.
+On all other days the covered call index won a little back, but that could simply be chance. On ordinary days traders can test parity every hour, and neither index pulled ahead. Roni Israelov traced the roll-day lead to the few hours between the settlement and the new sale, when the put index is out of the market and the covered call index fully in it.[^isr] He found that the S&P 500 fell on average on expiry mornings, which the covered call index took in full and the put index missed. Daily closes can't show those hours, but they fit his account: the put index came out ahead mainly on roll days when the S&P 500 fell after the open. Most of the lead lies in hours that daily data doesn't cover, so I lean on his measurement for it.
 
 ## Most of the Lead Came Before 2013
 
-The put index's lead was not spread evenly over the years. It was largest from 2007 to 2012, the years of the financial crisis and the euro crisis, when options were dear. From 2013 to 2025 it shrank to about half a point a year:
+The put index's lead was not spread evenly over the years. It was largest from 2007 to 2012, the years of the financial crisis and the euro crisis, when options were dear, and it shrank after that:
 
 {% capture code_checks %}
 ```python
@@ -228,15 +228,13 @@ checks = pd.Series({
 
 **From 2013 to 2025 the put index led by about half a point a year, a gap that could simply be chance.**
 
-A few extreme months don't make the lead. Without the ten largest gaps in either direction it stays at about 1.3 points a year. But it does depend on the years. Someone who compared the two indices up to 2012 would have seen a lead of almost 3 points a year in the crisis years and might have expected it to last, and from 2013 it mostly didn't.
+A few extreme months don't explain it, because without the largest gaps the lead is about as large. It does depend on the years, though. Someone who compared the two indices up to 2012 would have seen a lead of almost 3 points a year in the crisis years and might have expected it to last, and from 2013 it mostly didn't.
 
-The strikes are a second trap. The covered call index sells the call nearest at or above the index, and the put index the put nearest at or below it, so the two never sell exactly the same strike. Parity holds for the same strike, so the two indices can only be close, not equal. The gaps are small because the strikes are a few points apart on an index in the thousands.
-
-Next to that, both indices are calculated without commissions, fees or the spread between bid and ask, and a fund that follows either one earns less. A difference of a point a year between two indices can disappear in the gap between two funds' fees and trading.
+The comparison can't be exact either. The two indices never sell exactly the same strike, and parity holds for the same strike, so they can only be close, not equal. The gaps stay small because the strikes are a few points apart on an index in the thousands. Next to that, both indices leave out commissions, fees and the spread between bid and ask. A difference of a point a year between two indices can disappear in the gap between two funds' costs.
 
 ## What This Means for Comparing Option-Selling Funds
 
-From 2002 to 2025 put-call parity held up well in Cboe's S&P 500 indices of covered calls and of sold puts. They moved together month after month, the interest that parity puts into the call price was there, and the one lasting difference came on the day the two indices roll their options, in the hours when one holds shares and the other cash. For a portfolio manager choosing between a covered call fund and a put writing fund on the same index, that makes them close to the same exposure. The choice comes down to costs, taxes and how each fund rolls its options, and a backtest that shows put writing ahead of covered calls is mostly showing what happened on roll days. What would change this reading is a lead for one side on the days without a roll that is too large to be chance, or a lead that grows with the interest rate, and neither showed up in these 24 years.
+From 2002 to 2025 put-call parity held up well in Cboe's S&P 500 indices of covered calls and of sold puts. They moved together month after month, the interest that parity puts into the call price was there, and the one lasting difference came on the day both indices swap their options, in the hours when one holds shares and the other cash. For a portfolio manager choosing between a covered call fund and a put writing fund on the same index, that makes them close to the same exposure. The choice comes down to costs, taxes and how each fund swaps its options, and a backtest that shows put writing ahead is mostly showing what happened on those days. A lead on ordinary days that is too large to be chance, or one that grows with the interest rate, would change this reading, and neither showed up in these 24 years.
 
 [^stoll]: [Hans R. Stoll, The Relationship Between Put and Call Option Prices, Journal of Finance, 1969](https://doi.org/10.1111/j.1540-6261.1969.tb01694.x){:target="_blank"}
 [^km]: [Avraham Kamara and Thomas W. Miller Jr., Daily and Intradaily Tests of European Put-Call Parity, Journal of Financial and Quantitative Analysis, 1995](https://doi.org/10.2307/2331275){:target="_blank"}
