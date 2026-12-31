@@ -4447,96 +4447,88 @@ body.article-document {
   }
 }
 
-// The article sidebar: "On this page" and "More insights", styled like the
-// Finance Toolkit docs sidebar (quiet group headings with a count, links on a
-// thin guide line, an accent bar for the section being read)
+// The article sidebar: three blocks that share one heading, one left and right edge, one font
+// and one size for the links; what comes with a link (a number, a topic, a date) is muted
+.article-side {
+  margin: 0 8px;
+  font-family: "Inter", sans-serif;
+  a, p, span, li { font-family: inherit; }
+}
+
 .sidebar .article-sidebar__title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 4px;
-  padding: 6px 8px;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.article-sidebar__count {
-  margin-left: auto;
-  padding: 1px 7px;
-  border-radius: 10px;
-  background: rgba(128, 128, 128, 0.12);
+  margin: 0 0 10px;
+  padding: 0;
   color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-// links hang off a thin guide line
 .article-sidebar__list,
-.article-toc__menu {
+.article-side .article-toc__menu {
   display: flex;
   flex-direction: column;
-  margin: 2px 0 6px 10px !important;
+  margin: 0 !important;
   padding: 0 !important;
-  border-left: 1px solid var(--card-border);
+  border: 0;
   list-style: none;
 }
 
-.article-toc__menu li { margin: 0; }
+.article-side .article-toc__menu li { margin: 0; }
 
 .article-sidebar__item,
-.article-toc__menu a {
+.article-side .article-toc__menu a {
+  position: relative;
   display: block;
-  margin: 0 0 0 -1px;
-  padding: 5px 10px 5px 14px;
-  border-left: 2px solid transparent;
-  border-radius: 0 6px 6px 0;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
   color: var(--text-secondary) !important;
-  font-size: 0.85rem !important;
+  font-size: 0.86rem !important;
+  font-weight: 500;
   line-height: 1.4;
   text-decoration: none !important;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease;
 
-  &:hover {
-    color: var(--text-primary) !important;
-    background: rgba(128, 128, 128, 0.08);
-    border-left-color: rgba(128, 128, 128, 0.35);
-  }
-
-  &.is-active {
-    color: var(--text-primary) !important;
-    font-weight: 600;
-    background: rgba(128, 128, 128, 0.1);
-    border-left-color: var(--accent-color);
-  }
+  &:hover { color: var(--accent-color) !important; }
 }
 
-// numbered sections; those already read keep a faint accent on the guide line
-.article-toc__menu { counter-reset: toc; }
-.article-toc__menu > li > a {
-  position: relative;
-  padding-left: 40px !important;
+// numbered sections: the number stands on the left edge, the one being read gets the accent
+.article-side .article-toc__menu { counter-reset: toc; }
+.article-side .article-toc__menu > li > a {
+  padding-left: 28px;
   &::before {
     counter-increment: toc;
-    content: counter(toc, decimal-leading-zero);
+    content: counter(toc);
     position: absolute;
-    left: 14px;
-    top: 6px;
+    left: 0;
     color: var(--text-muted);
-    font-family: "JetBrains Mono", Consolas, Monaco, monospace;
-    font-size: 0.68rem;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
-  &.is-read { border-left-color: rgba(56, 189, 248, 0.35); color: var(--text-muted) !important; }
+  &::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 7px;
+    bottom: 7px;
+    width: 3px;
+    border-radius: 3px;
+    background: transparent;
+  }
+  &.is-read { color: var(--text-muted) !important; }
+  &.is-active { color: var(--text-primary) !important; font-weight: 600; }
   &.is-active::before { color: var(--accent-color); }
+  &.is-active::after { background: var(--accent-color); }
 }
 
 // reading progress under "On this page"
 .article-progress {
   height: 3px;
-  margin: 2px 8px 10px;
+  margin: 0 0 8px;
   border-radius: 3px;
   background: rgba(128, 128, 128, 0.15);
   overflow: hidden;
@@ -4550,103 +4542,61 @@ body.article-document {
   transition: width 0.15s linear;
 }
 
-// "Keep reading": three small cards instead of a long list
-.article-sidebar__list--cards {
-  gap: 8px;
-  margin: 4px 0 10px !important;
-  border-left: 0 !important;
+.article-sidebar__list { gap: 4px; }
+.article-sidebar__item-title { display: block; color: inherit !important; }
 
-  .article-sidebar__item {
-    margin: 0;
-    padding: 10px 12px;
-    border: 1px solid var(--card-border);
-    border-left: 1px solid var(--card-border);
-    border-radius: 10px;
-    background: rgba(128, 128, 128, 0.04);
-    &:hover { border-color: var(--accent-color); background: rgba(56, 189, 248, 0.06); }
-  }
-}
-.article-sidebar__item-tag {
+.article-sidebar__item-meta,
+.article-side .article-sidebar__tool {
   display: block;
-  margin-bottom: 3px;
-  color: var(--accent-color);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.article-toc__menu ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  a { padding-left: 26px; font-size: 0.8rem !important; color: var(--text-muted) !important; }
-}
-
-.article-sidebar__item-title {
-  display: block;
-  color: inherit !important;
-  font-size: 0.85rem;
-  line-height: 1.4;
-}
-
-.article-sidebar__item-date {
-  display: block;
-  margin-top: 1px;
+  margin: 2px 0 0 !important;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.76rem !important;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .article-sidebar__all {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 2px 0 0 10px;
-  padding: 2px 0;
-  color: var(--text-muted) !important;
-  font-size: 0.75rem;
+  padding: 6px 0 0;
+  color: var(--accent-color) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-decoration: none !important;
 
   i { font-size: 0.8em; transition: transform 0.2s ease; }
-  &:hover { color: var(--accent-color) !important; }
   &:hover i { transform: translateX(3px); }
 }
 
-.article-sidebar__tool {
-  margin: 6px 0 0 10px !important;
-  color: var(--text-muted);
-  font-size: 0.72rem !important;
-  font-weight: 600;
-}
-
 .article-start {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 4px 0 8px 10px;
+  margin: 8px 0 0;
+  & + .article-sidebar__tool { margin-top: 14px !important; }
 }
 
 .sidebar .article-start__btn {
-  flex: 1;
   padding: 7px 0;
-  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+  border: 1px solid var(--card-border);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
   color: var(--text-primary) !important;
   font-size: 0.82rem;
   font-weight: 600;
   text-align: center;
   text-decoration: none !important;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease;
 
   i { margin-right: 4px; color: var(--accent-color); }
-  &:hover { border-color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 22%, transparent); }
+  &:hover { border-color: var(--accent-color); }
 }
 
 // the sidebar sections are <details>: always open on desktop, collapsed
 // by default on phones and tablets where the sidebar sits above the article
-.article-side + .article-side {
-  margin-top: 24px;
-  padding-top: 16px;
+.article-side ~ .article-side {
+  margin-top: 22px;
+  padding-top: 22px;
   border-top: 1px solid var(--card-border);
 }
 
@@ -4658,13 +4608,13 @@ body.article-document {
 }
 
 @media (max-width: 1024px) {
-  .article-side + .article-side { margin-top: 0; padding-top: 0; }
+  .article-side ~ .article-side { margin-top: 0; padding-top: 0; }
   .sidebar .article-side > summary.article-sidebar__title {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin: 0;
-    padding: 14px 4px;
+    padding: 14px 0;
     cursor: pointer;
     i { display: inline-block; font-size: 12px; transition: transform 0.2s ease; }
   }
