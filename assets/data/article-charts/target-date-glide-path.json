@@ -4463,7 +4463,8 @@
    ],
    "note": [
     "The fall is measured on the month-end value of the pot, after inflation, including the new savings that go in at the start of each year, which soften it a little.",
-    "The saver puts away $1,000 a year after inflation at the start of each of 40 years and retires at the end of the 40th, so $40,000 goes in. Both portfolios go back to their target mix at the start of every year. No costs or taxes."
+    "The saver puts away $1,000 a year after inflation at the start of each of 40 years and retires at the end of the 40th, so $40,000 goes in. Both portfolios go back to their target mix at the start of every year. No costs or taxes.",
+    "Holding only shares, the largest fall in the last ten years before retirement was about 36% for the typical saver and more than three quarters in the worst case. In five of the 16 markets the 10th percentile with only shares was also lower than the glide path's."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
@@ -7262,7 +7263,8 @@
    ],
    "note": [
     "The saver puts away $1,000 a year after inflation at the start of each of 40 years and retires at the end of the 40th, so $40,000 goes in. Both portfolios go back to their target mix at the start of every year. No costs or taxes.",
-    "Shares are Shiller's real total return price of the S&P Composite index. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield."
+    "Shares are Shiller's real total return price of the S&P Composite index. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield.",
+    "Split in two, the glide path's 10th percentile was only about 3% higher than the steady mix's for savers who retired before 1969 and about 19% higher for those who retired from 1969. A straight line from 90% to 30% in shares, against its own steady mix of 49%, gave a 10th percentile about 17% higher with almost the same 90th percentile."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
