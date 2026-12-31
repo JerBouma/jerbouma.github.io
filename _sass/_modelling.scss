@@ -924,6 +924,28 @@ body .page__content .mf-findings li { margin: 0 !important; padding: 12px 18px !
   }
 }
 
+.mn__kit {
+  display: none;
+
+  @media (min-width: 768px) and (min-height: 821px) {
+    display: block;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--card-bg);
+    text-decoration: none !important;
+    b { display: block; color: var(--text-primary); font-size: 0.94rem; line-height: 1.35; }
+    small { display: block; margin: 4px 0 10px; color: var(--text-muted); font-size: 0.8rem; line-height: 1.45; }
+    span { color: var(--accent-color); font-size: 0.84rem; font-weight: 700; i { margin-right: 6px; } }
+    &:hover { border-color: var(--accent-color); }
+  }
+}
+
+// no room for it under a long list of sections
+@media (max-height: 1000px) { .mn__body:has(.mn__heads) .mn__kit { display: none; } }
+@media (max-height: 1200px) { .mn__body:has(.mn__heads li:nth-child(6)) .mn__kit { display: none; } }
+
 .mn__title small { display: block; margin-top: 1px; font-size: 0.8rem; font-weight: 400; line-height: 1.35; color: var(--text-muted); }
 
 // beside the text the list uses the height of the screen, with larger names and more air on a tall one
@@ -931,6 +953,10 @@ body .page__content .mf-findings li { margin: 0 !important; padding: 12px 18px !
   body.wide-sidebar .sidebar:has(.mn) { min-height: calc(100vh - 80px) !important; }
   .mn {
     --gap: clamp(5px, 1.15vh, 15px);
+    // the chapters spread over the height of the window and the empty project closes the column
+    &__body { display: flex; flex-direction: column; min-height: calc(100vh - 215px); }
+    &__list { flex: 1; display: flex; flex-direction: column; }
+    &__item { flex: 1 0 auto; max-height: 112px; &:last-child { flex: none; } &:has(.mn__heads) { max-height: none; flex-grow: 0; } }
     &__label { margin-bottom: 14px; font-size: 0.76rem; }
     &__item > a { align-items: flex-start; gap: 13px; padding: var(--gap) 0; font-size: 0.98rem; }
     &__item:not(:last-child)::before { left: 16px; top: calc(var(--gap) + 36px); bottom: calc(2px - var(--gap)); }
@@ -1087,10 +1113,18 @@ html:not([data-theme="light"]) {
   [class*="mf-"], [class*="mf-"]::before, [class*="mf-"]::after, .mn, .mn * { transition: none !important; animation: none !important; }
 }
 
-:root[data-theme="light"] .modelling-intro .page__content .mi-journey { --stop-bg: #f8fafc; }
+:root[data-theme="light"] .modelling-intro .page__content :is(.mi-journey, .mi-banner) { --stop-bg: #f8fafc; }
+:root[data-theme="light"] .modelling-intro .page__content .mi-banner {
+  --agent-text: #b45309;
+  .k-data { --k: #64748b; --k-text: #475569; }
+  .k-calc { --k: #0284c7; --k-text: #0369a1; }
+  .k-result { --k: #16a34a; --k-text: #15803d; }
+  .b-shadow { opacity: 0.16; }
+  .b-side { fill: color-mix(in srgb, var(--k) 72%, #fff); }
+}
 
 // the drawings of the overview page share their colours
-.modelling-intro .page__content :is(.mi-banner, .mi-stages),
+.modelling-intro .page__content .mi-stages,
 body .page__content .mi-fit {
   .s-bar, .s-dot { fill: var(--accent-color); }
   .s-head { fill: var(--accent-color); opacity: 0.35; }
@@ -1106,59 +1140,40 @@ body .page__content .mi-fit {
 }
 
 .modelling-intro .page__content {
+  // the model as three layers, the agent beside it, and in amber what the question changes
   .mi-banner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); // the code needs more room
-    align-items: stretch; // the theme aligns a figure at the top, which puts the captions at different heights
-    gap: 0;
+    --agent: #f59e0b;
+    --agent-text: #fbbf24;
+    display: block;
     margin: 0 0 1.6em;
+    padding: 6px 10px;
     border: 1px solid var(--card-border);
     border-radius: 18px;
-    background: radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.18), transparent 60%), var(--card-bg);
-    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--accent-color) 17%, transparent), transparent 68%), var(--card-bg);
 
-    &__panel {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 20px 18px 14px;
-
-      & + & { border-left: 1px solid var(--card-border); }
-      // the arrow to the next panel
-      & + &::before {
-        content: "\203A";
-        position: absolute;
-        left: -11px;
-        top: 50%;
-        width: 21px;
-        height: 21px;
-        margin-top: -11px;
-        border: 1px solid var(--card-border);
-        border-radius: 50%;
-        background: var(--card-bg);
-        color: var(--accent-color);
-        font-weight: 700;
-        line-height: 17px;
-        text-align: center;
-      }
-
-      svg { display: block; width: 100%; height: auto; margin: auto 0; }
-      pre {
-        margin: auto 0;
-        padding: 0;
-        border: 0;
-        background: none;
-        color: var(--text-secondary);
-        font-size: min(11px, 0.72vw);
-        line-height: 1.7;
-        overflow: hidden;
-        b { color: var(--accent-color); }
-        i { color: var(--text-primary); font-style: normal; font-weight: 700; }
-      }
-      > span { color: var(--text-primary); font-size: 0.82rem; font-weight: 600; text-align: center; }
-    }
+    svg { display: block; width: 100%; height: auto; }
+    &__small { display: none !important; }
+    .k-data { --k: #94a3b8; --k-text: #cbd5e1; }
+    .k-calc { --k: #38bdf8; --k-text: #38bdf8; }
+    .k-result { --k: #22c55e; --k-text: #22c55e; }
+    .b-shadow { fill: #000; opacity: 0.28; filter: blur(9px); }
+    .b-side { fill: color-mix(in srgb, var(--k) 52%, #0b1220); }
+    .b-base { fill: var(--stop-bg, #111c30); }
+    .b-face { fill: var(--k); fill-opacity: 0.17; stroke: var(--k); stroke-width: 2; }
+    .b-bar { fill: var(--k); opacity: 0.8; }
+    .b-new { fill: var(--agent); }
+    .b-rule { stroke: var(--k); stroke-opacity: 0.4; }
+    .b-lead { stroke: var(--k); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+    .b-link { fill: none; stroke: var(--agent); stroke-width: 2; }
+    .b-card { fill: color-mix(in srgb, var(--agent) 13%, var(--stop-bg, #111c30)); stroke: var(--agent); stroke-width: 1.8; }
+    .b-ask { fill: var(--agent); }
+    .b-say { fill: color-mix(in srgb, var(--text-primary) 11%, transparent); }
+    text { fill: var(--text-primary); font-weight: 500; }
+    .t-soft, .t-was { fill: var(--text-muted); font-weight: 500; }
+    .t-bold { font-weight: 700; }
+    .t-label { fill: var(--k-text); font-weight: 700; }
+    .t-agent, .t-new { fill: var(--agent-text); font-weight: 700; }
+    .b-ask-t { fill: #1c1206; font-weight: 700; }
   }
 
   .mi-stages {
@@ -1239,17 +1254,16 @@ body .page__content {
 
 @media (max-width: 1100px) {
   .modelling-intro .page__content {
-    .mi-banner__panel pre { font-size: 11px; }
-    .mi-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mi-banner__panel:nth-child(3) { border-left: 0; &::before { display: none; } }
-    .mi-banner__panel:nth-child(n+3) { border-top: 1px solid var(--card-border); }
     .mi-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
 
 @media (max-width: 600px) {
   .modelling-intro .page__content {
-    .mi-banner__panel { padding: 12px 10px 10px; pre { font-size: 7px; } }
+    // a drawing of its own size, with the rule underneath
+    .mi-banner { padding: 14px 10px 10px; }
+    .mi-banner__wide { display: none !important; }
+    .mi-banner__small { display: block !important; }
     .mi-stages { grid-template-columns: 1fr; }
     .mi-stage__why { min-height: 0; }
   }
