@@ -17,7 +17,7 @@ A language model recalls formulas and figures from memory, and the answer can di
 
 I made a starter project, so that the agent does not have to come up with its own layout for every task. It runs right after you unzip it, on the three made-up companies from the previous chapter, and with a key you can use it on real ones. The ratios come from the Finance Toolkit, and its MCP server is already connected:
 
-<a class="mf-host" href="/assets/files/financial-model-starter.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Financial Model Starter</strong>The share-picking model as a working example, with the Finance Toolkit built in</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
+<a class="mf-host" href="/assets/files/financial-model-starter.zip" download><i class="fas fa-download" aria-hidden="true"></i><span><strong>Financial Model Starter</strong>A working model with tests, instructions, rules, skills, hooks and MCP</span><em>Zip <i class="fas fa-download" aria-hidden="true"></i></em></a>
 
 It is made of four parts:
 
