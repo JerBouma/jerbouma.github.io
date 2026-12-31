@@ -4,8 +4,8 @@ seo_title: "Starting Yield and Bond Returns: 150 Years of Data"
 date: 2038-01-05 15:00:00 +0100
 last_modified_at: 2038-01-05
 permalink: /articles/starting-yield-bond-returns
-excerpt: "From 1871 to 2025, a 10-year US government bond returned on average within about half a point a year of its starting yield over the next ten years. Bought below 3%, it lost money after inflation in two of every three years of purchase."
-description: "Does the starting yield predict bond returns? Since 1871 a US 10-year bond returned on average within half a point of it over ten years, but low yields often lost to inflation."
+excerpt: "Since 1871, a 10-year US government bond earned close to its starting yield over the next ten years. Bought at a yield below 3%, it usually lost money after inflation."
+description: "Does the starting yield predict bond returns? Since 1871 a US 10-year bond earned close to its starting yield over the next ten years, but at low yields it often lost to inflation."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The yield on the day you buy a bond is the best single guess of what it will earn over the next decade. At low yields that guess left almost no room for inflation."
 key_points:
-  - "From 1871 to 2025 a 10-year US government bond, renewed every year, returned on average within about half a point a year of its starting yield over the next ten years."
-  - "Bought at a yield below 3%, it lost money after inflation in two of every three years of purchase, against about one in six at yields of 3% or more."
-  - "The yield says little about inflation: across sixteen countries from 1870 to 2010, low yields lost to inflation about as often as higher ones, and the US bond of December 2020 had lost 28% of its value after inflation five years later."
+  - "Since 1871 a 10-year US government bond, renewed every year, earned close to its starting yield over the next ten years: on average about half a percentage point a year away from it."
+  - "Bought at a yield below 3%, the US bond lost money after inflation in about two of every three years of purchase."
+  - "The yield says nothing about inflation. Across sixteen countries, low yields lost to inflation about as often as higher ones, and the US bond bought in December 2020 had lost more than a quarter of its value after inflation five years later."
 cover:
   image: /assets/images/articles/starting-yield-bond-returns/cover.jpg
   alt: "Painting of fishing boats lying on the wet sand of a wide beach at low tide, with a few more boats further out under a grey sky."
@@ -30,9 +30,9 @@ cover:
 
 In December 1940 a 10-year US government bond yielded 2.0%. Over the next ten years it returned 1.9% a year, almost exactly that, while prices in the shops rose by close to 6% a year.
 
-How much does the yield on the day of purchase say about what a bond will earn? For the next ten years, a lot. From 1871 to 2025 the return of a US government bond over the decade after purchase came on average within about half a point a year of its starting yield. What the yield doesn't tell you is what that money will buy. Bought at a yield below 3%, the bond lost to inflation in two of every three years of purchase.
+How much does the yield on the day of purchase say about what a bond will earn? For the next ten years, a lot: since 1871 a US government bond earned close to its starting yield over the decade after purchase. What the yield doesn't tell you is what that money will buy. Bought at a yield below 3%, the bond usually lost money after inflation.
 
-This matters for every return assumption in a pension plan, a multi-asset fund or a financial plan, because the bond part of it can be read off the market on the day it's made. I test it on Robert Shiller's US data from 1871 to 2025, on the 10-year government bonds of 40 countries bought in December 2015, and on the Jordà-Schularick-Taylor Macrohistory Database for sixteen countries from 1870. The question here is what bonds earn. Whether they protect a portfolio when shares fall is a different question, with [its own answer per period](/articles/stock-bond-correlation).
+This matters for every pension plan, fund or financial plan that assumes a return for bonds, because that part can be read off the market on the day the plan is made. I test it on Robert Shiller's US data from 1871 to 2025, on the government bonds of 40 countries bought in December 2015, and on the Jordà-Schularick-Taylor Macrohistory Database for sixteen countries from 1870. The question here is what bonds earn. Whether they protect a portfolio when shares fall is a different question, with [its own answer per period](/articles/stock-bond-correlation).
 
 ## The Yield at Purchase Came Close to the Next Ten Years
 
@@ -78,13 +78,13 @@ average_miss, within_one_point = miss.mean(), (miss < 0.01).mean()
 {% endcapture %}
 {% include ft-chart.html id="syb-us" src="/assets/data/article-charts.json" label="Yield of a 10-year US government bond at purchase and its return over the next ten years, 1871 to 2025" code=code_us mcp="What were Robert Shiller's long interest rate and consumer price index in December of every year from 1871 to 2025?" %}
 
-**On average the return over the next ten years missed the starting yield by about half a point a year, and in six of every seven years of purchase by less than one point.** The two lines rose together into the early 1980s, when the yield reached almost 14%, and fell together for the four decades after it.
+**On average the return over the next ten years was about half a percentage point a year away from the starting yield.** The two lines rose together into the early 1980s, when the yield reached almost 14%, and fell together for the four decades after it.
 
-The match comes from how a bond works. When yields rise, the price of the bond falls, but the coupons and the money from each sale go into new bonds at the higher yield. Over a long enough holding period the two effects roughly cancel out. Martin Leibowitz, Anthony Bova and Stanley Kogelman [showed in 2014](https://rpc.cfainstitute.org/research/financial-analysts-journal/2014/long-term-bond-returns-under-duration-targeting){:target="_blank"} that for a bond fund that keeps its duration steady, "over multi-year horizons, annualized [duration-targeted] returns converge back to the starting yield, regardless of the rate path". Duration measures, in years, how much a bond's price moves when yields change. For this bond it is [about eight years](/articles/bond-duration-losses-2022) at a yield of 4% to 5%, and shorter when yields are high, which makes ten years about the right horizon.
+The match comes from how a bond works. When yields rise, the price of the bond falls, but the coupons and the money from each sale go into new bonds at the higher yield. Over a long enough holding period the two effects roughly cancel out. Martin Leibowitz, Anthony Bova and Stanley Kogelman [showed in 2014](https://rpc.cfainstitute.org/research/financial-analysts-journal/2014/long-term-bond-returns-under-duration-targeting){:target="_blank"} that for a bond fund that keeps its duration steady, "over multi-year horizons, annualized [duration-targeted] returns converge back to the starting yield, regardless of the rate path". Duration measures, in years, how sensitive a bond's price is to a change in yields, and it is roughly how long the two effects take to cancel out. For this bond it is [about eight years](/articles/bond-duration-losses-2022), which makes ten years about the right horizon.
 
 ## The Misses Came When Yields Moved Most
 
-The rule was least exact in the decades of high inflation. For bonds bought between 1965 and 1985 the miss was about 1.1 points a year on average, against 0.4 points for all the other years:
+The rule was least exact in the decades of high inflation. Bonds bought between 1965 and 1985 missed their yield by more than twice as much as those of other years:
 
 {% capture code_miss %}
 ```python
@@ -125,9 +125,9 @@ without_middle = decades.drop(range(1965, 1986))[["Yield", "Return"]].corr().ilo
 {% endcapture %}
 {% include ft-chart.html id="syb-miss" src="/assets/data/article-charts.json" label="Return of a 10-year US government bond over the next ten years minus its yield at purchase, 1871 to 2025" code=code_miss mcp="What was Robert Shiller's long interest rate in December of every year from 1960 to 1990, and by how much did it change over each ten-year period?" %}
 
-The bond of 1971, bought as inflation was starting to take hold, missed by about two points a year to the downside. Its yield of 5.9% was followed by a decade in which yields more than doubled, and the price losses came faster than the higher coupons could make up for them. The bond of 1976 missed by about three points to the upside: it went through the same rise, but its coupons and its yearly renewals went into new bonds at yields of almost 14% that came with the inflation of 1979 and 1980, and it was sold after yields had started to fall.
+The bond of 1971, bought as inflation was starting to take hold, earned about two points a year less than its yield. In the decade after it yields more than doubled, and the price losses came faster than the higher coupons could make up for them. The bond of 1976 earned about three points more than its yield. It went through the same rise, but its money went into new bonds at the yields of almost 14% of the early 1980s, and it was sold after yields had started to fall.
 
-So the big misses came in the years when yields moved most. Leaving out the purchases of 1965 to 1985 hardly changes how closely the two lines follow each other, which means the rule doesn't depend on those decades.
+So the big misses came in the years when yields moved most. Without the purchases of 1965 to 1985 the two lines follow each other just as closely, which means the rule doesn't depend on those decades.
 
 ## After Inflation, Low Yields Often Lost
 
@@ -176,13 +176,13 @@ lost_middle = (middle["Return after inflation"] < 0).mean()
 {% endcapture %}
 {% include ft-chart.html id="syb-real" src="/assets/data/article-charts.json" label="Yield of a 10-year US government bond at purchase and its return after inflation over the next ten years, 1871 to 2025" code=code_real mcp="What were Robert Shiller's long interest rate and consumer price index in December of every year from 1871 to 2025, and what was the inflation rate over each ten-year period?" %}
 
-**A buyer of December 1940 earned what the yield promised and still lost about a third of what the money could buy in ten years.** In the years of the Second World War and after it, the Federal Reserve kept government bond yields low on purpose, until the [accord of 1951](/articles/fed-treasury-accord-1951) gave it back control of interest rates. Carmen Reinhart and Belen Sbrancia [call this financial repression](https://www.bis.org/publications/working-paper-363-liquidation-government-debt){:target="_blank"}, and find that real interest rates in the advanced economies "were negative roughly ½ of the time during 1945-1980".
+**A buyer of December 1940 earned what the yield promised and still lost about a third of what the money could buy.** In the years of the Second World War and after it, the Federal Reserve kept government bond yields low on purpose, until the [accord of 1951](/articles/fed-treasury-accord-1951) gave it back control of interest rates. Carmen Reinhart and Belen Sbrancia [call this financial repression](https://www.bis.org/publications/working-paper-363-liquidation-government-debt){:target="_blank"}, and find that real interest rates in the advanced economies "were negative roughly ½ of the time during 1945-1980".
 
-Over the whole US history the pattern holds beyond the 1940s. The bond was bought at a yield below 3% in 28 years, all of them between 1934 and 1955 or between 2008 and 2015. In 19 of them, about two in three, it lost money after inflation over the next ten years. At yields of 3% or more, it was about one in six. With a low yield, even modest inflation is enough to take more than the coupon pays.
+It wasn't only the 1940s. In the US the yield was below 3% in two stretches, from the mid-1930s to the mid-1950s and from 2008 to 2015. Bought in those years, the bond lost money after inflation over the next ten years about two times in three. Bought at a higher yield, it did so about one time in six. With a low yield, even modest inflation takes more than the coupon pays.
 
 ## Other Countries Show the Same Link
 
-One country could be a coincidence. The OECD has the 10-year government bond yields of 40 countries for December 2015, when yields in Europe and Japan were close to zero, and for every December up to 2025. The same bond, renewed every year, gives each country's return over that decade:
+One country could be a coincidence. In December 2015 the 10-year government bond yields in Europe and Japan were close to zero, and elsewhere they were far higher. Buying the same bond in 40 countries that month gives each one's return over the decade to 2025:
 
 {% capture code_countries %}
 ```python
@@ -244,13 +244,13 @@ lost_low, lost_other = (low["Real return"] < 0).mean(), (purchases[purchases["Yi
 {% endcapture %}
 {% include ft-chart.html id="syb-countries" src="/assets/data/article-charts.json" label="Yield of 10-year government bonds of 40 countries in December 2015 and their return over the next ten years" code=code_countries mcp="What were the OECD 10-year government bond yields of the United States, Germany, Japan, Italy and South Africa in December of every year from 2015 to 2025, and their consumer price indices in December 2015 and December 2025?" %}
 
-**The higher a country's yield in 2015, the higher its return over the next ten years, and all 22 countries that started below 2% lost money after inflation.** Most of them lost money even before inflation, because yields rose sharply from close to zero in 2022. South Africa and India, which started at yields of about 9% and 8%, ended the decade with a gain after inflation.
+**The higher a country's yield in 2015, the higher its return over the next ten years, and all 22 countries that started below 2% lost money after inflation.** Most of them lost money even before inflation, because yields rose sharply in 2022. South Africa and India, which started at yields of about 9% and 8%, ended the decade with a gain after inflation.
 
-These 40 countries went through one and the same decade, so they count as one test of the rule and not as 40. The Macrohistory Database gives a longer view, with bond returns for sixteen countries from 1870 to 2020. There, bonds bought at a yield below 3% lost to inflation in about a third of the cases, close to how often bonds at higher yields did. Bonds bought at low yields in Japan and Switzerland up to 2010 gained after inflation, because prices there hardly rose and yields kept falling.
+These 40 countries went through one and the same decade, so they count as one test and not as 40. The Macrohistory Database gives a longer view, with bond returns for sixteen countries from 1870 to 2020. There, a low yield was not a worse bet against inflation: bonds bought below 3% lost to inflation in about a third of the cases, about as often as bonds at higher yields. Bonds bought at low yields in Japan and Switzerland up to 2010 gained after inflation, because prices there hardly rose and yields kept falling. Whether a bond beats inflation depends on the inflation that follows, and the yield alone doesn't tell you that.
 
 ## A Low Yield Leaves the Loss Open
 
-The first trap is to read the match as a promise for every year along the way. It holds for the whole decade, and it says nothing about the path. In December 2020, nine months after the Federal Reserve cut its rate to zero as the pandemic spread, the US 10-year yield was 0.9%. A buyer who put $100 in the bond and renewed it every year saw this happen:
+The first trap is to read the match as a promise for every year along the way. It holds for the whole decade and says nothing about the path. In December 2020, nine months after the Federal Reserve cut its rate to zero as the pandemic spread, the US 10-year yield was 0.9%. A buyer who put $100 in the bond and renewed it every year went through this:
 
 {% capture code_2020 %}
 ```python
@@ -286,19 +286,19 @@ at_the_yield = 100 * (1 + level[2020]) ** (value.index - 2020)
 {% endcapture %}
 {% include ft-chart.html id="syb-2020" src="/assets/data/article-charts.json" label="Value of $100 put in a 10-year US government bond in December 2020, before and after inflation" code=code_2020 mcp="What was Robert Shiller's long interest rate and consumer price index in December of every year from 2020 to 2025?" %}
 
-By the end of 2022, after the Federal Reserve had raised rates faster than in four decades, the $100 was worth $82. Higher coupons brought it back to $89 by the end of 2025, five years in, but after inflation it was worth $72. Had yields stayed where they were, the bond would have earned about $5 in those five years. With so little income, there was almost nothing to absorb a rise in yields.
+By the end of 2022, after the Federal Reserve had raised rates faster than in four decades, the $100 was worth $82. Higher coupons brought part of it back, but five years in, after inflation, it was worth $72. With an income of less than 1% a year, there was almost nothing to absorb a rise in yields.
 
-The second trap is to treat the yield as a real return. The bond of 2020 is the same story as the bond of 1940: a low yield that was followed by inflation. Inflation-linked bonds fix the return after inflation instead, and they are the instrument for a liability that rises with prices.
+The second trap is to treat the yield as a return after inflation. The bond of 2020 is the same story as the bond of 1940: a low yield followed by inflation. Inflation-linked bonds fix the return after inflation instead, and they are the instrument for a liability that rises with prices.
 
-The third is to apply the rule to a single bond held to maturity or to a fund with a very different duration. A bond held to maturity earns its yield only if the coupons are reinvested at that same yield, and a fund with a short duration gets close to its yield much sooner. For bonds bought below 5%, the miss over ten years was about 0.4 points a year, close to the half point of all years together, so the rule holds at low yields as well.
+The third is to apply the rule to a single bond held to maturity or to a fund with a very different duration. A bond held to maturity earns its yield only if the coupons are reinvested at that same yield, and a fund with a short duration gets close to its yield much sooner. A low yield is no reason to doubt the rule itself: bonds bought below 5% came as close to their yield as all the others.
 
 ## What This Means for a Return Assumption
 
-For the bond part of a return assumption, the yield on the day it is made is the place to start. Over 150 years of US data the return of the next ten years came on average within about half a point a year of it, and the same link held across 40 countries in the decade after 2015. A forecast of bond returns that is far away from the starting yield needs a reason, such as a view that yields will move a lot.
+For the bond part of a return assumption, the yield on the day it is made is the place to start. Over 150 years of US data the return of the next ten years came close to it, and the same link held across 40 countries in the decade after 2015. A forecast of bond returns far away from the starting yield needs a reason, such as a view that yields will move a lot.
 
-The same history says where the rule stops. The yield fixes the return in money and says little about what that money buys. In the US, two of every three purchases at yields below 3% lost money after inflation over the next ten years, although across sixteen countries low yields lost about as often as higher ones. The 1940s showed that a government that wants low yields can keep them there while prices rise.
+The same history says where the rule stops. The yield fixes the return in money and says nothing about what that money buys. In the US most purchases at yields below 3% lost money after inflation. The 1940s showed that a government that wants low yields can keep them there while prices rise.
 
-For a professional, that leaves two numbers to watch next to each other: the yield, which sets the nominal return, and expected inflation, which decides whether it is enough. When the first is not well above the second, a bond allocation protects against falling yields, but not against inflation, and the assumption should say so.
+That leaves two numbers to watch next to each other: the yield, which sets the return in money, and expected inflation, which decides whether it is enough. When the first is not well above the second, a bond allocation protects against falling yields, but not against inflation, and the assumption should say so.
 
 
 ### Data and method

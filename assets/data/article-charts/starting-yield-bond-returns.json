@@ -468,7 +468,7 @@
    "note": [
     "The bond is a 10-year US government bond bought at par at the December yield, sold a year later with nine years left and replaced by a new one, as a bond fund that keeps its maturity at ten years would do. Coupons twice a year, no costs or taxes. The yield is that of December of the year of purchase, the return the average per year over the ten years after it.",
     "The return comes from the same yields as the yield at purchase, so part of the match is bond arithmetic. Before 1953 Shiller's long rate is a yearly yield on long government bonds, filled in between Januaries, which makes the misses before then look smaller than they were.",
-    "The ten-year periods overlap: the 145 years of purchase hold about 14 separate decades. The correlation between the two lines is 0.96."
+    "The ten-year periods overlap: the 145 years of purchase hold about 14 separate decades. The correlation between the two lines is 0.96. In six of every seven years of purchase the return over the next ten years missed the yield by less than one percentage point a year."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
@@ -789,7 +789,7 @@
    ],
    "note": [
     "The bond is a 10-year US government bond bought at par at the December yield, sold a year later with nine years left and replaced by a new one, as a bond fund that keeps its maturity at ten years would do. Coupons twice a year, no costs or taxes.",
-    "Purchases from 1965 to 1985 missed the yield by 1.1 points a year on average, the others by 0.4. Without the purchases of 1965 to 1985 the correlation between yield and return is 0.95, against 0.96 with them.",
+    "Purchases from 1965 to 1985 missed the yield by 1.1 points a year on average, the others by 0.4. Without the purchases of 1965 to 1985 the correlation between yield and return is 0.95, against 0.96 with them. For bonds bought at a yield below 5% the miss was about 0.4 points a year.",
     "Held for twelve to fifteen years the miss is a little smaller still (10 years 0.50 points, 12 years 0.44 points, 15 years 0.45 points), in line with Leibowitz, Bova and Kogelman (2014), who find that the return of a bond fund with a steady duration converges to its starting yield over horizons of several years."
    ],
    "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
