@@ -30,7 +30,7 @@ How did a fuel that governments and banks had been turning away from end up at a
 
 ## Coal Looked Like a Fuel on Its Way Out
 
-Coal had already had one boom. In the 2000s China built power stations and steel mills at a pace the world had never seen, and in the summer of 2008, just before the financial crisis, the price of coal reached a high that held until 2021. It came back after the crisis, but then China's growth slowed, and in 2015 almost every country signed the Paris Agreement to cut emissions. Many banks and insurers stopped lending to new coal mines. The price slid for years:
+Coal had already had one boom. In the 2000s China built power stations and steel mills at a pace the world had never seen, and in the summer of 2008, just before the financial crisis, the price of coal reached a high that, in dollars of the day, held until 2021. It came back after the crisis, but then China's growth slowed, and in 2015 almost every country agreed in Paris to cut its emissions. The price slid for years:
 
 {% capture code_real %}
 ```python
@@ -52,11 +52,11 @@ december_2025 = real.loc["2025-12", "Coal Australian"]
 
 **Between early 2011 and early 2016 the price of coal fell by almost two thirds.**
 
-It recovered a little after 2016, when China cut back its own mines, and then the pandemic pushed it down again. In August 2020 a tonne cost about $50, with factories closed and fewer ships at sea. Mining companies had little reason to open new pits for a fuel with that price and that future. So when demand came back, there were no spare mines to meet it.
+After 2016, when China cut back its own mines, the price more than doubled again in real terms, and then the pandemic pushed it down once more. In August 2020 a tonne cost about $50 in dollars of the day, with factories closed and fewer ships at sea. Mining companies had little reason to open new pits for a fuel with that price and that future. So when demand came back, there were no spare mines to meet it.
 
 ## China Ran Short, Then the War Came
 
-The first shortage came in China, which burns about half of the world's coal. In 2021 its factories were busy again with orders from abroad, and power demand rose faster than its mines could keep up. Safety checks and new limits on energy use held back output, and China had stopped buying Australian coal during a trade dispute with Canberra. Electricity prices in China are capped, so power stations that had to pay more for coal lost money on every unit they sold. In September 2021 many provinces rationed power, and factories and even homes went dark for hours.[^aljazeera] The world price rose with each step:
+The first shortage came in China, which burns about half of the world's coal. In 2021 its factories were busy again with orders from abroad, and power demand rose faster than its mines could keep up. Supplies had been disrupted during the pandemic, tighter emissions rules held back output, and China had stopped buying Australian coal during a trade dispute with Canberra. Electricity prices in China are capped, so power stations that had to pay more for coal lost money on every unit they sold. In September 2021 many provinces rationed power, and factories and even homes went dark for hours.[^aljazeera] The world price rose with each step:
 
 {% capture code_spike %}
 ```python
@@ -74,13 +74,13 @@ rise = coal.loc["2022-09", "Coal Australian"] / coal.loc["2020-09", "Coal Austra
 {% endcapture %}
 {% include ft-chart.html id="cps-spike" src="/assets/data/article-charts.json" label="Price of Australian coal in US dollars per tonne, monthly, January 2020 to December 2022" code=code_spike mcp="Using the World Bank commodity price data, what was the monthly price of Australian coal from January 2020 to December 2022, and how many times higher was September 2022 than September 2020?" %}
 
-In October 2021 Beijing ordered its mines to dig as much as they could, and the price fell by about a third within a month. It rose again in the new year. On the first day of 2022 Indonesia, the largest seller of coal for power stations, stopped all exports for a month to keep enough for its own plants.[^indonesia] Then Russian troops crossed into Ukraine. In March 2022 the price rose by more than two fifths.
+In October 2021 the authorities told the mines of Inner Mongolia and other coal regions to dig far more,[^caixin] and the world price fell by almost a third within a month. It rose again in the new year. On the first day of 2022 Indonesia, the world's largest coal exporter, banned coal exports for January to keep enough for its own power stations, with exceptions from the middle of the month.[^indonesia] Then Russian troops crossed into Ukraine. In March 2022 the price rose by more than two fifths.
 
 **By September 2022 the price of coal was more than twice its 2008 high, and almost twice that high after inflation.**
 
 ## Gas Made Coal the Cheap Fuel
 
-Most of the coal the war cut off was Russian coal bound for Europe. The larger effect came through gas. Russia cut its pipeline deliveries to Europe through 2022, and the price of gas in Europe rose to many times its normal level (the story of [Europe's 2022 gas price spike](/articles/europe-gas-prices-2022)). Power stations that could burn either fuel moved to coal, and so did Asian buyers who would otherwise have bought shipped gas. Measured by the heat a fuel gives, the gap between the two grew far beyond anything of the years before:
+Most of the coal the war cut off was Russian coal bound for Europe. The larger effect came through gas. Russia cut its pipeline deliveries to Europe through 2022, and the price of gas in Europe rose to many times its normal level (the story of [Europe's 2022 gas price spike](/articles/europe-gas-prices-2022)). Coal had been cheaper than gas for the same heat for years, but in Europe the cost of carbon permits and the lower efficiency of coal plants had cancelled most of that advantage. In 2022 the gap grew too wide for that. Power stations that could burn either fuel moved to coal, and so did Asian buyers who would otherwise have bought shipped gas. Measured by the heat a fuel gives, the gap between the two grew far beyond anything of the years before:
 
 {% capture code_gas %}
 ```python
@@ -102,13 +102,13 @@ gas_to_coal = prices["Natural gas Europe"] / prices["Coal Australian"]
 
 **In August 2022 gas in Europe cost about four times as much as coal for the same heat, against less than twice as much in the years before 2020.**
 
-Europe had also cut itself off from its main supplier of coal. In April 2022 the European Union agreed to stop buying Russian coal, which had made up more than half of its coal imports, with the ban in force from August.[^ec][^eurostat] Power stations in Germany, Italy and the Netherlands had to find coal from South Africa, Colombia, Australia and Indonesia, in competition with buyers in Asia. Over the whole year the world burned more coal than ever before, more than 8 billion tonnes.[^iea]
+Europe had also cut itself off from its main supplier of coal. In April 2022 the European Union agreed to stop buying Russian coal, which had made up more than half of its hard coal imports, with the ban in force from August.[^ec][^eurostat] Its power stations had to find coal elsewhere, in competition with buyers in Asia. Over the whole year the world burned more coal than ever before, more than 8 billion tonnes.[^iea]
 
 Gas doesn't explain all of it, though. It cost most compared with coal in December 2021, before the war began, and after August 2022 European gas fell by almost half in two months while coal stayed above $340 a tonne until the end of the year. My reading is that buyers who had lost Russian coal were still filling their stocks for the winter. The price data shows the timing, not the cause.
 
 ## Then and Now: When Gas Rose Again, Coal Fell
 
-The price of coal came down as fast as it had gone up. China mined more than ever, 4.76 billion tonnes in 2024,[^nbs] and Europe's gas prices settled at a lower level once it had replaced Russian pipeline gas with shipped gas. In the winter of 2024-25 European gas became more expensive again, during cold, windless weeks and after the last Russian gas stopped flowing through Ukraine. The rise was about the same size as the one of early 2021, before China's power cuts. This time coal went the other way:
+The price of coal came down as fast as it had gone up. China mined 4.76 billion tonnes in 2024, slightly more than the year before,[^nbs] and Europe's gas prices settled at a lower level once it had replaced Russian pipeline gas with shipped gas. In the second half of 2024 European gas became more expensive again, and at the end of the year the last Russian gas through Ukraine stopped. The rise was about the same size as the one of early 2021, before China's power cuts. This time coal went the other way:
 
 {% capture code_then_now %}
 ```python
@@ -129,17 +129,18 @@ winter_2024 = prices.loc["2024-07":"2025-02"] / prices.loc["2024-07"] * 100
 
 **Gas rose by about half both times, but coal rose by half in 2021 and fell by about a fifth in the winter of 2024-25.**
 
-In 2021 the world had no spare coal, so a dearer gas price passed straight through to coal. By 2024 China's mines were producing far more, and, as I read it, Europe had fewer coal plants left to switch to. Where does it stand? In December 2025 a tonne of Australian coal cost $108, a quarter of the record. After inflation that is about what it cost in the late 2010s, before the shortage began.
+In 2021 coal was already short, so both fuels rose together. By 2024 China's mines were producing far more, and, as I read it, Europe had fewer coal plants left to switch to. Where does it stand? In December 2025 a tonne of Australian coal cost $108, a quarter of the record. After inflation that is about what it cost in the late 2010s, before the shortage began.
 
-For anyone who follows energy markets, the lesson is to watch coal through the fuels around it: the price of gas per unit of heat compared with coal, China's monthly mine output and imports, and how much coal power stations hold in stock. With room in those, gas can rise without taking coal along, as in the winter of 2024-25. Without it, as in 2021, coal follows gas up.
+For anyone who follows energy markets, the lesson is to watch coal through the fuels around it: the price of gas per unit of heat compared with coal, China's monthly mine output and imports, and how much coal power stations hold in stock. With room in those, gas can rise without taking coal along, as in the winter of 2024-25. Without it, as in 2021 and 2022, the two rise together.
 
-[^bmwk]: [Federal Ministry for Economic Affairs and Climate Action, "Cabinet boosts crisis preparedness for the coming winter", 28 September 2022](https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Pressemitteilungen/2022/09/20220928-cabinet-boosts-crisis-preparedness-for-the-coming-winter.html){:target="_blank"}
+[^bmwk]: [Federal Ministry for Economic Affairs and Climate Action, "Cabinet boosts crisis-preparedness for the coming winter", 28 September 2022](https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Pressemitteilungen/2022/09/20220928-cabinet-boosts-crisis-preparedness-for-the-coming-winter.html){:target="_blank"}
 [^aljazeera]: [Al Jazeera, "'Unprecedented' power cuts in China hits homes, factories", 28 September 2021](https://www.aljazeera.com/news/2021/9/28/chinas-northeast-suffers-power-crunch){:target="_blank"}
-[^indonesia]: [International Energy Agency, "Re-opening of the coal export", policy database](https://www.iea.org/policies/18700-re-opening-of-the-coal-export){:target="_blank"}
+[^caixin]: [Caixin Global, "Inner Mongolia Coal Mines Ordered to Boost Production by 55%", 8 October 2021](https://www.caixinglobal.com/2021-10-08/inner-mongolia-coal-mines-ordered-to-boost-production-by-55-101784148.html){:target="_blank"}
+[^indonesia]: [International Energy Agency, "Re-opening of the Coal Export", policy database](https://www.iea.org/policies/18700-re-opening-of-the-coal-export){:target="_blank"}
 [^ec]: [European Commission, "Ukraine: EU agrees fifth package of restrictive measures against Russia", 8 April 2022](https://enlargement.ec.europa.eu/news/ukraine-eu-agrees-fifth-package-restrictive-measures-against-russia-2022-04-08_en){:target="_blank"}
 [^eurostat]: [Eurostat, "Coal production and consumption see rebound in 2021", 2 May 2022](https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20220502-2){:target="_blank"}
 [^iea]: [International Energy Agency, "Coal Market Update, July 2023: Demand"](https://www.iea.org/reports/coal-market-update-july-2023/demand){:target="_blank"}
-[^nbs]: [National Bureau of Statistics of China, "Energy production in December 2024", 18 January 2025](https://www.stats.gov.cn/english/PressRelease/202501/t20250124_1958444.html){:target="_blank"}
+[^nbs]: [National Bureau of Statistics of China, "Energy Production in December 2024", 18 January 2025](https://www.stats.gov.cn/english/PressRelease/202501/t20250124_1958444.html){:target="_blank"}
 
 ### Data and method
 
@@ -153,6 +154,6 @@ For anyone who follows energy markets, the lesson is to watch coal through the f
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** the International Energy Agency, "[Coal 2022: Analysis and forecast to 2025](https://www.iea.org/reports/coal-2022){:target="_blank"}" (December 2022), on demand, supply and prices in the year of the record. The Eurostat note "[Coal production and consumption see rebound in 2021](https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20220502-2){:target="_blank"}" (May 2022), on how much of Europe's coal came from Russia before the ban.
+**Further reading:** the International Energy Agency, "[Coal 2022](https://www.iea.org/reports/coal-2022){:target="_blank"}" (December 2022), on demand, supply and prices in the year of the record. The Eurostat note "[Coal production and consumption see rebound in 2021](https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20220502-2){:target="_blank"}" (May 2022), on how much of Europe's coal came from Russia before the ban.
 
 {% include ft-charts-script.html %}
