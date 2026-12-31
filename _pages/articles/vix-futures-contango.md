@@ -62,7 +62,7 @@ yearly_returns = long.resample("YE").last().pct_change().dropna()
 
 **From the end of 2005 to the end of 2025, $10,000 in the first two VIX futures fell to about 7 cents before fees, while the VIX rose from 12 to 15.**
 
-The years it rose were the years of a shock: 2008, when Lehman Brothers collapsed in September, 2018, when the VIX more than doubled in a day in February, and 2020, when the pandemic closed the economy, with a smaller gain in 2007 as the credit crisis began. Every other year took it lower, and most took away half its value or more.
+The years it rose were years of a shock: 2007, when the credit crisis began, 2008, when Lehman Brothers collapsed in September, 2018, when the VIX more than doubled in a day in February, and 2020, when the pandemic closed the economy. Every other year took it lower, and most took away half its value or more.
 
 The VIX itself went up and came down in those same years and ended above where it began, so a chart of the VIX says very little about what a VIX fund earned.
 
@@ -105,7 +105,7 @@ flat_average = flat["Futures position"].mean()
 
 **In the months when the VIX ended about where it started, the futures position still lost 5.5% on average.**
 
-It lost in about four of five of those months. When the curve was inverted, with the VIX above the three-month index, the position gained even though the VIX fell on average, because the futures had priced a larger fall than came. After the steepest upward curves the VIX rose by about a sixth in the following month, and even then the position only just broke even. Contango costs money when the VIX rises less than the futures priced, and most of the time it did. [The test of the volatility term structure](/articles/volatility-term-structure) found the same premium in the curve of S&P 500 options: an upward slope priced more volatility than came. Simon and Campasano showed in 2014 that the gap between the futures and the VIX said little about where the VIX went next, and a lot about what the futures would return, and read it as a risk premium.[^simon]
+It lost in about four of five of those months. When the curve was inverted, with the VIX above the three-month index, the position gained about 5% on average, but a few crisis months such as October 2008 and March 2020 carried that. In the typical inverted month it lost too. After the steepest upward curves the VIX rose by about a sixth in the following month, and even then the position only just broke even. Contango costs money when the VIX rises less than the futures priced, and most of the time it did. [The test of the volatility term structure](/articles/volatility-term-structure) found the same premium in the curve of S&P 500 options: an upward slope priced more volatility than came. Simon and Campasano showed in 2014 that the gap between the futures and the VIX said little about where the VIX went next, and a lot about what the futures would return, and read it as a risk premium.[^simon]
 
 ## It Paid in Crashes, Then Gave It Back
 
@@ -190,7 +190,7 @@ results = pd.DataFrame(results).T
 
 **Ten percent in VIX futures cut the worst fall from about half to 37% and cost almost 5 points of return a year. Thirty percent in bills gave about the same worst fall and cost under 3 points.**
 
-The S&P 500 with dividends returned 11.0% a year from 2006 to 2025. With 10% in the futures position the return fell to 6.3%. Holding 30% in bills instead cut the worst fall to 38%, about the same, and kept 8.4% a year. Half in bills did better than the futures mix on both counts. Next to that, the futures mix needed rebalancing into a falling asset every month, which is easy in a backtest and harder with real money. My reading is that over these twenty years a small slice of VIX futures was an expensive way to make a portfolio safer. A hedge that pays off on the day of a sudden crash can still be worth its price to someone who must not be forced to sell then. That argues for holding it for a set period with a clear purpose, rather than year after year.
+The S&P 500 with dividends returned 11.0% a year from 2006 to 2025. With 10% in the futures position the return fell to 6.3%. Holding 30% in bills instead cut the worst fall to 38%, about the same, and kept 8.4% a year. Half in bills earned about the same as the futures mix with a much smaller worst fall. Next to that, the futures mix needed rebalancing into a falling asset every month, which is easy in a backtest and harder with real money. My reading is that over these twenty years a small slice of VIX futures was an expensive way to make a portfolio safer. A hedge that pays off on the day of a sudden crash can still be worth its price to someone who must not be forced to sell then. That argues for holding it for a set period with a clear purpose, rather than year after year.
 
 ## Mid-Term Futures Lost Less, but Still Lost
 
@@ -233,7 +233,7 @@ The start date hardly matters: bought at the end of 2008, in the middle of the f
 From the end of 2005 to the end of 2025 a long position in the first two VIX futures lost almost all of its value, while the VIX ended higher than it started. That is the textbook price of insurance, paid in the form of futures that priced more volatility than came: about 5.5% a month when the VIX stood still, much more when it fell, and a large gain only in the few months of a crash. For a portfolio manager that means judging a volatility fund by its own returns and never by the VIX, and treating it as an insurance premium with a monthly cost. The fair comparison is holding fewer shares, which over these twenty years gave the same protection against a long fall for less. What would change this reading is a long period in which the VIX keeps rising to meet the futures, or a curve that is flat most of the time. The three-month index over the VIX is the series that shows whether that is happening.
 
 [^vxx]: [Barclays Bank PLC, iPath ETNs first day of trading on NYSE Arca, 30 January 2009 (SEC filing)](https://www.sec.gov/Archives/edgar/data/0000312070/000119312509014360/dfwp.htm){:target="_blank"}
-[^whaley]: [Robert E. Whaley, Trading Volatility: At What Cost?, Journal of Portfolio Management, 2013](https://doi.org/10.3905/jpm.2013.40.1.095){:target="_blank"}
+[^whaley]: [Vanderbilt University, on Robert E. Whaley's paper Trading Volatility: At What Cost?, Journal of Portfolio Management, 18 October 2013](https://news.vanderbilt.edu/2013/10/18/volatility-etps/){:target="_blank"}
 [^simon]: [David P. Simon and Jim Campasano, The VIX Futures Basis: Evidence and Trading Strategies, Journal of Derivatives, 2014](https://doi.org/10.3905/jod.2014.2014.1.034){:target="_blank"}
 
 ### Data and method

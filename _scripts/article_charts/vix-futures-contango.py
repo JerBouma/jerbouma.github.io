@@ -132,9 +132,11 @@ def main():
     months["group"] = pd.cut(months["slope"], bins, labels=labels)
     groups = months.groupby("group", observed=True).agg(position=("position", "mean"), vix=("vix", "mean"), n=("position", "size"))
     fit = sm.OLS(months["position"], sm.add_constant(months["vix"])).fit()
+    inverted = months[months["slope"] < 1]
     slope_note = [
         "The ratio of Cboe's 3-month implied volatility index to the VIX stands in for the slope of the futures curve: above 1 the curve slopes upward, below 1 it is inverted. Each group runs up to the next one (1.05+ is 1.05 to 1.10). Months per group: " + ", ".join(f"{k.replace(chr(10), ' ')} {int(v)}" for k, v in groups["n"].items()) + f", {len(months)} in all.",
         f"In the {len(flat)} months in which the VIX ended within 5% of where it started, the position lost {-flat['position'].mean() * 100:.1f}% on average and fell in {(flat['position'] < 0).mean() * 100:.0f}% of them.",
+        f"In the {len(inverted)} months with an inverted curve the average gain of {inverted['position'].mean() * 100:.1f}% comes from a few crisis months (October 2008 {inverted['position'].get(pd.Timestamp('2008-10-31'), float('nan')) * 100:+.0f}%, March 2020 {inverted['position'].get(pd.Timestamp('2020-03-31'), float('nan')) * 100:+.0f}%); the median month lost {-inverted['position'].median() * 100:.1f}% and {(inverted['position'] < 0).mean() * 100:.0f}% of them lost.",
         f"A regression of the monthly return on the VIX change gives {fit.params['vix']:.2f} times the VIX change and {fit.params['const'] * 100:.1f}% a month on top (t-value {fit.tvalues['const']:.1f}); R-squared {fit.rsquared:.2f}.",
     ]
     charts["vfc-slope"] = {
@@ -247,6 +249,22 @@ def main():
         ],
     }
 
+    # the renderer reads the source line and the notes of a tabs chart from the chart itself
+    for chart in charts.values():
+        if chart["type"] != "tabs":
+            continue
+        notes, sources = [], []
+        for tab in chart["tabs"]:
+            for line in tab.pop("note", []):
+                if line not in notes:
+                    notes.append(line)
+            source = tab.pop("source", None)
+            if source and source not in sources:
+                sources.append(source)
+        chart["source"] = sources[0]
+        if notes:
+            chart["note"] = notes
+
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps({"charts": charts}, separators=(",", ":")))
 
@@ -258,13 +276,13 @@ def main():
         g = flat.loc[a:b]
         print(" flat", a, b, len(g), round(g["position"].mean(), 4))
     print(groups.round(4))
+    print("inverted", len(inverted), inverted["position"].median(), (inverted["position"] < 0).mean(), inverted["position"].drop(pd.Timestamp("2020-03-31"), errors="ignore").mean(), inverted["position"].nlargest(3).round(3).to_dict())
     print("upward share of days", ((prices["^VIX3M"] / vix).dropna() > 1).mean())
     print("worst 20", worst["spx"].mean(), worst["position"].mean(), (worst["position"] > 0).sum())
     for k, v in table.items():
         print(k.replace("\n", " "), {a: round(b, 4) for a, b in v.items()})
     print("funds", rates.round(4).to_dict(), fund_flat.round(4).to_dict())
-    for t in tabs:
-        print(t["note"])
+    print(charts["vfc-crash"]["note"])
 
 
 if __name__ == "__main__":
