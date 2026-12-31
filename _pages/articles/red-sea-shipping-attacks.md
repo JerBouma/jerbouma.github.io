@@ -5,7 +5,7 @@ date: 2037-08-11 15:00:00 +0200
 last_modified_at: 2037-08-11
 permalink: /articles/red-sea-shipping-attacks
 excerpt: "After the Houthi attacks of late 2023, the ships passing the Bab el-Mandeb Strait fell from about 75 a day to 35, and many more sailed around Africa. In December 2025 the strait saw 33 a day."
-description: "Red Sea shipping attacks and the Suez Canal: ships through the Bab el-Mandeb fell from about 75 a day to 35 within three months, and container ships went around Africa."
+description: "Red Sea shipping attacks and the Suez Canal: ships through the Bab el-Mandeb fell from 75 a day to 35 in three months, and container ships went around Africa."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
