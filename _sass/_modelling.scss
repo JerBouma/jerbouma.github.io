@@ -1152,6 +1152,8 @@ body .page__content .mi-fit {
     background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--accent-color) 17%, transparent), transparent 68%), var(--card-bg);
 
     svg { display: block; width: 100%; height: auto; }
+    // it does not grow with the page, or it pushes the text off a wide screen
+    &__wide { max-width: 900px; margin: 0 auto; }
     &__small { display: none !important; }
     .k-data { --k: #94a3b8; --k-text: #cbd5e1; }
     .k-calc { --k: #38bdf8; --k-text: #38bdf8; }

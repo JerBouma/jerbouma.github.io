@@ -88,19 +88,19 @@ def bubble(cls, x, y, width, lines, size, step):
 
 
 def wide():
-    height, tilts = 342, {k: (.78, -.21, .60, .35, 330 + i * 22, 257 - i * 92) for i, k in enumerate(CONTENT)}
+    height, tilts = 298, {k: (.78, -.19, .60, .31, 330 + i * 22, 229 - i * 81) for i, k in enumerate(CONTENT)}
     lines, layers, labels = "", "", ""
     for kind, tilt in tilts.items():
         layers += layer(kind, tilt)
         x, y = place(tilt, 0, 26)
-        lines += f'<path class="b-link" d="M270 180C306 180 {x - 44:.0f} {y:.0f} {x - 2:.0f} {y:.0f}"/><circle class="b-new" cx="{x - 1:.0f}" cy="{y:.0f}" r="4.5"/>'
+        lines += f'<path class="b-link" d="M270 160C306 160 {x - 44:.0f} {y:.0f} {x - 2:.0f} {y:.0f}"/><circle class="b-new" cx="{x - 1:.0f}" cy="{y:.0f}" r="4.5"/>'
         x, y = place(tilt, W, H * .5)
         labels += (f'<g class="k-{kind}"><path class="b-lead" d="M{x + 5:.0f} {y:.0f}H740"/>'
                    + text(752, f"{y + 1:.0f}", LABELS[kind][0], "t-label", 18) + text(752, f"{y + 22:.0f}", LABELS[kind][1], "t-soft", 14.5) + "</g>")
-    agent = (text(24, 42, "The agent", "t-agent", 18) + text(24, 63, "Changes the data, reruns the model", "t-soft", 14.5)
-             + '<rect class="b-card" x="24" y="78" width="246" height="199" rx="16"/>'
-             + bubble("b-ask", 44, 92, 214, ("B sells a division and", "halves its debt. Does", "our ranking change?"), 15.5, 21)
-             + bubble("b-say", 36, 184, 214, ("Yes, B goes from last to", "first. It earns less, but", "far less debt weighs on it."), 15, 21))
+    agent = (text(24, 30, "The agent", "t-agent", 18) + text(24, 51, "Changes the data, reruns the model", "t-soft", 14.5)
+             + '<rect class="b-card" x="24" y="64" width="246" height="195" rx="16"/>'
+             + bubble("b-ask", 44, 76, 214, ("B sells a division and", "halves its debt. Does", "our ranking change?"), 15.5, 21)
+             + bubble("b-say", 36, 166, 214, ("Yes, B goes from last to", "first. It earns less, but", "far less debt weighs on it."), 15, 21))
     return f'  <svg class="mi-banner__wide" viewBox="0 0 1000 {height}" aria-hidden="true">{layers}{lines}{agent}{labels}</svg>\n'
 
 
