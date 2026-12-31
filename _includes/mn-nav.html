@@ -18,7 +18,7 @@ screens the same list sits behind a bar that says where you are.
     <ol class="mn__list">
       {%- for c in chapters %}
       <li class="mn__item{% if c.url == page.url %} is-current{% elsif forloop.index0 < here %} is-done{% endif %}">
-        <a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="mn__num">{% if forloop.first %}<i class="fas fa-layer-group" aria-hidden="true"></i>{% else %}{{ forloop.index0 }}{% endif %}</span><span class="mn__title">{{ c.title }}{% if c.question %}<small>{{ c.question }}</small>{% endif %}</span></a>
+        <a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}><span class="mn__num">{% if forloop.first %}<i class="fas fa-layer-group" aria-hidden="true"></i>{% else %}{{ forloop.index0 }}{% endif %}</span><span class="mn__title">{{ c.title }}{% if c.summary %}<small>{{ c.summary }}</small>{% endif %}</span></a>
         {%- if c.url == page.url and c.children %}
         <ol class="mn__heads">
           {%- for h in c.children %}
@@ -33,4 +33,4 @@ screens the same list sits behind a bar that says where you are.
     </div>
   </details>
 </nav>
-<script>(function(){var f=document.querySelector(".mn__fold");if(f&&window.matchMedia("(max-width: 767px)").matches)f.open=false;})();</script>
+<script>(function(){var f=document.querySelector(".mn__fold");if(f&&window.matchMedia("(max-width: 1024px)").matches)f.open=false;})();</script>

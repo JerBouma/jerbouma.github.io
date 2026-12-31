@@ -2,7 +2,7 @@
 (function () {
   var nav = document.querySelector(".mn"), fold = nav && nav.querySelector(".mn__fold");
   if (!nav) return;
-  var small = window.matchMedia("(max-width: 767px)");
+  var small = window.matchMedia("(max-width: 1024px)");
   // closed on small screens (the bar shows where you are), open beside the text on wide ones
   function sync() { fold.open = !small.matches; }
   sync(); small.addEventListener("change", sync);
@@ -10,13 +10,25 @@
   fold.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && small.matches && fold.open) { fold.open = false; fold.querySelector("summary").focus(); }
   });
+  // the list opens over the page: a tap beside it closes it, and it opens at the current chapter
+  document.addEventListener("click", function (e) { if (small.matches && fold.open && !nav.contains(e.target)) fold.open = false; });
+  fold.addEventListener("toggle", function () {
+    var body = nav.querySelector(".mn__body"), now = nav.querySelector(".is-current");
+    if (small.matches && fold.open && now) body.scrollTop = now.offsetTop + now.offsetHeight > body.clientHeight ? now.offsetTop - 12 : 0;
+  });
   // the bar sticks right under the masthead, whatever its height is
   var head = document.querySelector(".masthead");
   if (head) document.documentElement.style.setProperty("--mn-top", head.offsetHeight + "px");
   // the sections of the open chapter: close the list on a tap, and light up the one being read
   var links = [].slice.call(nav.querySelectorAll(".is-current .mn__heads a")), bar = nav.querySelector(".mn__progress i");
   var heads = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
-  links.forEach(function (a) { a.addEventListener("click", function () { if (small.matches) fold.open = false; }); });
+  // the browser scrolls to a section itself, which leaves room for the bar; the theme's script would stop under it
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href*='#']");
+    if (!a || a.hash.length < 2 || a.pathname !== location.pathname || !document.getElementById(decodeURIComponent(a.hash.slice(1)))) return;
+    e.stopPropagation();
+    if (small.matches && nav.contains(a)) fold.open = false;
+  }, true);
   var last = -1;
   function mark() {
     var on = -1;

@@ -27,58 +27,6 @@ I use the same example throughout the guide. The manager of an equity fund of EU
 
 I also follow the same rule in all chapters. Anything with one right answer goes into Python code, which returns the same number every time, and the agent does the rest, such as reading filings, choosing a method and explaining a result.
 
-You can read the chapters in order, or go straight to the one you need:
-
-<ol class="mi-journey">
-  <li class="mi-head" aria-hidden="true"><span>Chapter</span><span>In the example</span></li>
-  <li class="mi-stop">
-    <a href="/modelling/getting-started">
-      <span class="mi-stop__num" aria-hidden="true">1</span>
-      <strong class="mi-stop__title">Getting Started <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">What an agent does, the four ways to automate a decision and when plain code is the better choice.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> Is there a licence for the company figures the fund wants to score? Without it the project stops here.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
-    <a href="/modelling/structure-your-model">
-      <span class="mi-stop__num" aria-hidden="true">2</span>
-      <strong class="mi-stop__title">Structure your Model <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">How to divide a model into data, calculations and charts, and how to test and review it.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> Adding return on equity to the score changes a few named files, in a set order.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
-    <a href="/modelling/setting-up-your-project">
-      <span class="mi-stop__num" aria-hidden="true">3</span>
-      <strong class="mi-stop__title">Setting up your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">The empty project, with the tools, instructions, rules, skills and hooks that the agent works with.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> A written rule fixes the definition of return on equity, so the score is calculated the same way every time.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
-    <a href="/modelling/agentic-financial-models">
-      <span class="mi-stop__num" aria-hidden="true">4</span>
-      <strong class="mi-stop__title">Agentic Financial Models <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">Whether a model is worth building, and then a factor model, an interest rate hedge and a pension fund.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> If half of the backtest repeats, the model is worth EUR 5.5 million a year after all costs.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
-    <a href="/modelling/production">
-      <span class="mi-stop__num" aria-hidden="true">5</span>
-      <strong class="mi-stop__title">From Project to Production <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">What it takes to run a model for other people: access, data, releases, scheduled runs and monitoring.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> The score runs as a job, and the app shows which run a ranking came from.</span>
-    </a>
-  </li>
-  <li class="mi-stop">
-    <a href="/modelling/governance">
-      <span class="mi-stop__num" aria-hidden="true">6</span>
-      <strong class="mi-stop__title">Governance <i class="fas fa-arrow-right" aria-hidden="true"></i></strong>
-      <span class="mi-stop__text">Who reviews a model, how it is approved and what you keep checking afterwards.</span>
-      <span class="mi-stop__tilt"><b>In the example</b> Month by month, the scores show sooner than the return whether the model still works.</span>
-    </a>
-  </li>
-</ol>
+You can read the chapters in order, or go straight to the one you need.
 
 {% include tips-script.html %}
