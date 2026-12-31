@@ -13,6 +13,14 @@ sidebar:
 
 More and more financial models in Python are built with an {% include tip.html t="agent" label="AI agent" %}. The agent writes most of the code, while you decide what it should do and check what it did. Anything with one right answer stays in plain code.
 
+## Four Ways to Automate a Decision
+
+Not every model needs AI. You can automate a decision in four ways, and the main difference is who writes the rules. With each step the model finds more in the data, but it also becomes harder to explain:
+
+{% include mi-stages.html %}
+
+The {% include tip.html t="sharemodel" label="share-picking model" %} is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
+
 ## What the Agent Does
 
 In agentic development the agent does the hands-on work. It is an {% include tip.html t="llm" %} in a loop with access to your files and a terminal, so it carries on until the task is done, where an autocomplete suggestion only finishes the line you are typing:
@@ -32,14 +40,6 @@ Getting a demo to work is quite easy with an agent, so first check whether the m
 {% include mf-gates.html items="Data~Data owner~Is the data there, clean and allowed to be used?|Technical~Engineering~Can the model be built and run reliably?|Operational~The team~Does it fit how the team works?|Regulatory~Compliance~Is it allowed, and can it be explained?|Strategic~Management~Does it serve what the firm wants to be good at?" %}
 
 The share-picking model can already fail at the first gate, if the fund has no licence for the fundamentals it wants to score.
-
-## Four Ways to Automate a Decision
-
-Not every model needs AI. You can automate a decision in four ways, and the main difference is who writes the rules. With each step the model finds more in the data, but it also becomes harder to explain:
-
-{% include mi-stages.html %}
-
-The {% include tip.html t="sharemodel" label="share-picking model" %} is of the second kind. The fund writes down how the score is calculated, and the code applies it to every company. The agent helps you to write and use that code, but it does not decide which shares score well.
 
 ## AI or Logic
 

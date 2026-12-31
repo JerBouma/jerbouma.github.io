@@ -4294,10 +4294,10 @@ modelling:
     url: /modelling/getting-started
     summary: "What an agent does, and when plain code is the better choice."
     children:
-      - title: "What the Agent Does"
-        url: /modelling/getting-started#what-the-agent-does
       - title: "Four Ways to Automate a Decision"
         url: /modelling/getting-started#four-ways-to-automate-a-decision
+      - title: "What the Agent Does"
+        url: /modelling/getting-started#what-the-agent-does
       - title: "AI or Logic"
         url: /modelling/getting-started#ai-or-logic
   - title: "Structure your Model"
