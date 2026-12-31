@@ -4,8 +4,8 @@ seo_title: "How Much Gold in a Portfolio? 0% to 20% Tested, 1971 to 2025"
 date: 2038-02-02 15:00:00 +0100
 last_modified_at: 2038-02-02
 permalink: /articles/gold-allocation-portfolio
-excerpt: "From 1971 to 2025 a fifth in gold made a US 60/40 portfolio swing a tenth less and cut its worst fall by a third, with about the same return. Started at the gold peak of 1980, it lowered the return, to 5.9% a year from 6.8%."
-description: "How much gold in a portfolio? 0% to 20% tested on US 60/40, 1971 to 2025: a tenth in gold lowered the swings in every decade, but its return changed."
+excerpt: "From 1971 to 2025 a fifth in gold made a US portfolio of shares and bonds calmer and cut its worst fall by about a third, with about the same return. Whether gold added to the return depended on when you started."
+description: "How much gold in a portfolio? 0% to 20% tested on a US 60/40 portfolio, 1971 to 2025: gold lowered the risk in every decade, but whether it added return depended on its price."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Gold pays no interest or dividend, and it swings more than shares. Yet it is often said that a small slice of it makes a portfolio safer. I wanted to know how large that slice can be, and what it costs."
 key_points:
-  - "From 1971 to 2025 a fifth in gold made a US 60/40 portfolio swing about a tenth less and cut its worst fall by about a third, to 25% from 37%, with the return still about 5.5% a year after inflation."
-  - "With a tenth in gold the portfolio swung less than 60/40 in every ten-year span since 1971. Its return was higher in only about two in five of them."
-  - "Started at the gold peak of 1980, a fifth in gold still lowered the swings but cut the return to about 5.9% a year from 6.8%. After the 1989 paper that made the case for gold, it lowered the return a little too."
+  - "From 1971 to 2025 a fifth in gold made a US portfolio of 60% shares and 40% bonds calmer and cut its worst fall by about a third, with about the same return."
+  - "With a tenth in gold the portfolio was calmer over every ten years since 1971, but it earned more in fewer than half of them."
+  - "Started at the gold peak of 1980, a fifth in gold still made the portfolio calmer, but it lowered the return by about one percentage point a year."
 cover:
   image: /assets/images/articles/gold-allocation-portfolio/cover.jpg
   alt: "Black and white photograph of a vault at the San Francisco Mint with whitewashed brick walls and a wooden floor, and long rows of shelves stacked with unrefined metal bars."
@@ -30,15 +30,15 @@ cover:
 
 In January 1980 gold averaged $675 an ounce. After US inflation it took until early 2025, 45 years later, before a month's average was higher again.
 
-So how much gold belongs in a portfolio of shares and bonds? For a US investor from 1971 to 2025, a tenth to a fifth in gold made a 60/40 portfolio calmer and left its return about where it was, at roughly 5.5% a year after inflation. With a tenth in gold, the lower risk held in every ten-year span. The return didn't, and gold added to it in some decades and took from it in others, depending on what its price did.
+So how much gold belongs in a portfolio of shares and bonds? I looked at the classic 60/40 portfolio, 60% in US shares and 40% in US government bonds, and moved part of it into gold. From 1971 to 2025 a tenth to a fifth in gold made the portfolio calmer and left its return about where it was, at roughly 5.5% a year after inflation. The lower risk held in every decade. The return didn't, and gold added to it in some decades and took from it in others, depending on what its price did.
 
-This matters for anyone who sets a strategic allocation, because a weight is chosen for decades and gold's price can go nowhere for most of one. I test portfolios with 0% to 20% in gold on Robert Shiller's US stock and bond data and the World Bank's monthly gold price, from September 1971, just after the United States stopped exchanging dollars for gold, to December 2025. What gold did in [stock market crashes](/articles/gold-stock-market-crashes) and how it [moved with shares](/articles/gold-stock-correlation) are questions of their own.
+This matters for anyone who sets a long-term allocation, because a weight is chosen for decades and gold's price can go nowhere for most of one. I use Robert Shiller's US stock and bond data and the World Bank's monthly gold price, from September 1971, just after the United States stopped exchanging dollars for gold, to December 2025. What gold did in [stock market crashes](/articles/gold-stock-market-crashes) and how it [moved with shares](/articles/gold-stock-correlation) are questions of their own.
 
 ## A Fifth in Gold Lowered the Risk and Kept the Return
 
-The textbook reason to hold gold is diversification. An asset that moves on its own lowers the risk of a portfolio, even when it is risky by itself. Jeffrey Jaffe made that case for pension funds and other institutions in 1989, in [Gold and Gold Stocks as Investments for Institutional Portfolios](https://rpc.cfainstitute.org/research/financial-analysts-journal/1989/gold-and-gold-stocks-as-investments-for-institutional-portfolios){:target="_blank"}: gold's "returns are generally independent of those on other assets", and in his tests "the addition of gold in each case increases average return while reducing standard deviation".
+The textbook reason to hold gold is diversification: an asset that moves on its own lowers the risk of a portfolio, even when it is risky by itself. Jeffrey Jaffe made that case for pension funds and other institutions in 1989, in [Gold and Gold Stocks as Investments for Institutional Portfolios](https://rpc.cfainstitute.org/research/financial-analysts-journal/1989/gold-and-gold-stocks-as-investments-for-institutional-portfolios){:target="_blank"}. In his tests "the addition of gold in each case increases average return while reducing standard deviation".
 
-Volatility measures risk here: the usual size of the swings in a year. The worst fall is the largest drop from a high to a later low. Each step up to a fifth in gold lowered the swings, and up to 15% the worst fall too:
+I measure risk in two ways. Volatility is the usual size of the swings in a year, and the worst fall is the largest drop from a high to a later low. Each step up to a fifth in gold made the swings smaller, and up to 15% the worst fall too:
 
 {% capture code_mix %}
 ```python
@@ -87,13 +87,13 @@ correlation = returns[["shares", "bonds", "gold"]].corr()
 {% endcapture %}
 {% include ft-chart.html id="gal-mix" src="/assets/data/article-charts.json" label="Return, volatility and worst fall after inflation of a US 60/40 portfolio with 0% to 20% in gold, September 1971 to December 2025" code=code_mix mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices, what were the real total return price, the long interest rate, the consumer price index and the price of gold in December of every year from 1971 to 2025?" %}
 
-**With a fifth in gold the portfolio swung about a tenth less and its worst fall was about a third smaller, 25% instead of 37%, while the return stayed at about 5.5% a year after inflation.** This is what diversification predicts. From month to month, shares, bonds and gold moved almost independently of each other, so gold's large swings mostly cancelled against those of the rest.
+**With a fifth in gold the portfolio swung about a tenth less and its worst fall was about a third smaller, while the return stayed about the same.** This is what diversification predicts. From month to month shares, bonds and gold moved almost independently of each other, so gold's large swings mostly cancelled against those of the rest.
 
-There is a limit to it, though. Gold by itself swung about twice as much as the 60/40 portfolio, and after inflation it once lost more than four fifths of its value. With 30% in gold the swings rose again, so beyond about a fifth the extra gold added its own risk instead of spreading the risk that was already there.
+There is a limit to it, though. Gold on its own swung about twice as much as the 60/40 portfolio, and with 30% in gold the swings rose again. Beyond about a fifth, the extra gold added its own risk instead of spreading the risk that was already there.
 
 ## A Tenth in Gold Lowered the Risk in Every Decade
 
-A result over 54 years can hide long stretches that went the other way. The swings of the portfolio over every ten years show that, with a tenth in gold, the drop in risk was steady:
+A result over 54 years can hide long stretches that went the other way. Measured over every ten years, the portfolio with a tenth in gold was calmer each time:
 
 {% capture code_risk %}
 ```python
@@ -134,13 +134,13 @@ earned_more = (ten_year_growth[["10% gold", "20% gold"]].gt(ten_year_growth["60/
 {% endcapture %}
 {% include ft-chart.html id="gal-risk" src="/assets/data/article-charts.json" label="Ten-year volatility after inflation of a US 60/40 portfolio with 0%, 10% and 20% in gold, August 1981 to December 2025" code=code_risk mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices, what were the real total return price, the long interest rate, the consumer price index and the price of gold at the end of every quarter from September 1971 to December 2025?" %}
 
-**With a tenth in gold the portfolio swung less than 60/40 in every ten-year span since 1971.** With a fifth it did so in most of them. The exceptions were the spans ending in the early and mid-1980s, which held both gold's climb to its peak of 1980, when inflation was near its high and the Soviet Union had just invaded Afghanistan, and its fall in the years after.
+**With a tenth in gold the portfolio swung less than 60/40 over every ten-year span since 1971.** With a fifth it did so in most of them. The exceptions were the spans that held both gold's climb to its peak of 1980, when inflation was near its high and the Soviet Union had just invaded Afghanistan, and its fall in the years after.
 
-Over the same spans the return was far less steady. A tenth in gold earned more than 60/40 in only about two in five of them. So the steady part of the result was the lower risk, and the return over any ten years depended on the price of gold.
+The return was far less steady. Over the same ten-year spans, a tenth in gold earned more than 60/40 in only about two in five of them. The lower risk was the part of the result you could count on, and the return depended on the price of gold.
 
 ## Whether Gold Added Return Depended on the Decade
 
-Gold's price after inflation ran in long waves. It rose about eightfold in the 1970s, as inflation climbed and the dollar lost its link to gold. Then it fell for two decades, while inflation came down, and by April 2001 it had lost more than four fifths of its value after inflation. From there it rose again. The portfolio followed those waves:
+Gold's price after inflation ran in long waves. It rose about eightfold in the 1970s, as inflation climbed and the dollar lost its link to gold. Then it fell for two decades, while inflation came down, and by 2001 it had lost more than four fifths of its value after inflation. From there it rose again. The portfolio followed those waves:
 
 {% capture code_decades %}
 ```python
@@ -192,15 +192,15 @@ best_share = growth.dropna().idxmax(axis=1).value_counts(normalize=True).sort_in
 {% endcapture %}
 {% include ft-chart.html id="gal-decades" src="/assets/data/article-charts.json" label="Return per decade after inflation of a US 60/40 portfolio with 0%, 10% and 20% in gold, and the gold price after inflation, September 1971 to December 2025" code=code_decades mcp="Using the World Bank commodity prices and Robert Shiller's US stock market data, what were the price of gold and the US consumer price index in January of every year from 1971 to 2025?" %}
 
-**With a fifth in gold the portfolio did better in three of the six periods and worse in the other three.** In the 1970s it turned a small loss after inflation into a small gain. In the 1990s, when shares and bonds did very well and gold fell, it cost the portfolio more than 3 percentage points a year.
+**With a fifth in gold the portfolio did better in three of the six decades and worse in the other three.** In the 1970s it turned a small loss after inflation into a small gain. In the 1990s, when shares and bonds did very well and gold fell, it cost the portfolio more than 3 percentage points a year.
 
-Looking back over every ten years, the share in gold that would have returned the most was almost always either none at all or the most I tested, 30%, and rarely anything in between. So there was no share in gold that was best for return. The best one depended on where in gold's long waves the ten years fell, which nobody knew at the start.
+Looking back over every ten years, the share in gold that would have earned the most was nearly always none at all or the most I tested, and rarely anything in between. Which of the two it was depended on where in gold's waves those ten years fell, and nobody knew that at the start.
 
 ## Where It Misleads: The Start Date and Where the Gold Comes From
 
-The headline depends on starting in 1971, at the bottom of gold's first wave, so the first check moves the start. From February 1980, just after the peak, a fifth in gold lowered the return to about 5.9% a year from 6.8%, and its swings were still smaller. The same goes for an investor who followed Jaffe's paper from the month after it came out, in the spring of 1989. The gold slice made the portfolio calmer, as he found, but the higher return he also found didn't come back. From 1980 to 2025 gold itself earned only about 1% a year after inflation.
+The headline result depends on starting in 1971, at the bottom of gold's first wave. Started in February 1980, just after the peak, a fifth in gold lowered the return by about one percentage point a year, even though the portfolio was still calmer. An investor who followed Jaffe's paper from the spring of 1989 had the same experience. The gold made the portfolio calmer, as he found, but the higher return he also found didn't come back.
 
-The second check is where the gold comes from. Taking it from shares alone lowers the return and the risk further, simply because there are fewer shares, and taking it from bonds raises the return:
+The second check is where the gold comes from. Taking it only from shares makes the portfolio calmer and lowers its return, simply because it holds fewer shares, and taking it only from bonds raises the return:
 
 {% capture code_checks %}
 ```python
@@ -255,15 +255,15 @@ after_costs = per_year(portfolio(0.48, 0.32, 0.20, cost=0.004))
 {% endcapture %}
 {% include ft-chart.html id="gal-checks" src="/assets/data/article-charts.json" label="Return and volatility after inflation of a US 60/40 portfolio with a tenth in gold taken from shares, bonds or both, the return by start date and the volatility of calendar years, 1971 to 2025" code=code_checks mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices, what were the real total return price, the long interest rate, the consumer price index and the price of gold in February 1980, April 1989 and December 2025?" %}
 
-**Gold taken from bonds raised the return to 5.7% a year, but it kept almost all the risk of 60/40, because the portfolio still held 60% in shares.** A comparison of that kind says more about the mix of shares and bonds than about gold. Taking the gold from both, in the same 60 to 40 ratio, keeps that mix the same, which is why I use it everywhere else in this article.
+**Gold taken from bonds raised the return, but it kept almost all the risk of 60/40, because the portfolio still held 60% in shares.** That says more about the mix of shares and bonds than about gold. So everywhere else in this article I take the gold from both, in the same 60 to 40 ratio, which keeps that mix the same.
 
-Monthly figures could also flatter the result, because the World Bank's gold price is an average over each month, which smooths it. Over calendar years the gain held up. The yearly returns of the portfolio with a fifth in gold swung about a fifth less than those of 60/40. The worst year of 60/40 was 1974, during the first oil crisis, with a loss of about 25% after inflation, while the worst year with a fifth in gold was a loss of about 17%. A cost of 0.4% a year for storing and insuring the gold changed the return by less than a tenth of a percentage point.
+Monthly figures could also flatter the result, because the World Bank's gold price is an average over each month, which smooths it. Over calendar years the result held up: with a fifth in gold the yearly returns swung about a fifth less than those of 60/40. A cost of 0.4% a year for storing and insuring the gold hardly changed the return.
 
-## What This Means for a Strategic Allocation
+## What This Means for a Long-Term Allocation
 
-Gold did what diversification says it should. As an asset that moves on its own, a tenth of it made the portfolio calmer in every ten-year span and over whole years, and that part didn't depend on the period. The return did. Gold pays no income, so what it adds to the return comes from the change in its price, and in these data that went one way for ten or twenty years and then the other way.
+Gold did what diversification says it should. A tenth of it made the portfolio calmer over every ten years and over whole years. Whether it added to the return depended on when you held it. Gold pays no income, so all it adds to the return comes from changes in its price, and in these data that price went one way for ten or twenty years and then the other way.
 
-I would size a gold allocation on the risk it takes out, and assume it adds little to the return. In these data a tenth to a fifth lowered the swings and the worst fall, and more than a fifth started to add risk again. A higher return from gold is a view on its price over the horizon, and the data from 1980 and from 1989 shows how long such a view can be wrong. A professional should also check where the gold comes from, because a slice taken only from shares or only from bonds also changes the mix of shares and bonds, and in these data that moved the return more than the gold did.
+I would size a gold allocation on the risk it takes out and assume it adds little to the return. In these data a tenth to a fifth lowered the swings and the worst fall, and more than a fifth started to add risk again. Expecting a higher return from gold is a bet on its price, and the years after 1980 show how long such a bet can be wrong. It is also worth checking where the gold comes from, because a slice taken only from shares or only from bonds changes the mix of shares and bonds, and in these data that moved the return more than the gold did.
 
 ### Data and method
 
