@@ -1,0 +1,26 @@
+{%- comment -%}
+What the model earns a year after costs, for three fund sizes and five shares of the past result that repeat.
+Calculated with the numbers of the table above it.
+{%- endcomment -%}
+<figure class="mf-grid">
+  <details class="mf-info"><summary aria-label="How this is calculated" title="How this is calculated">i</summary><div><b>How this is calculated</b><p>Fund size times (1.0% a year times the share that repeats, minus 0.15% trading costs), minus EUR 1.5 million running costs.</p><pre><code>aum = 2_000_000_000
+backtest, trading, running = 0.010, 0.0015, 1_500_000
+
+def net_gain(share_that_holds):
+    excess = backtest * share_that_holds
+    return aum * (excess - trading) - running
+
+expected = net_gain(0.5)
+best = net_gain(1.0)
+worst = net_gain(0.0)
+print(expected / 1e6, best / 1e6, worst / 1e6)  # 5.5 15.5 -4.5</code></pre></div></details>
+  <figcaption><b>What the model earns a year after costs</b><span>EUR million, by fund size and by how much of the past 1.0% repeats</span></figcaption>
+  <table>
+    <thead><tr><th scope="col">Fund</th><th scope="col">0%</th><th scope="col">25%</th><th scope="col">50%</th><th scope="col">75%</th><th scope="col">100%</th><th scope="col">Break-even</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">EUR 500 million</th><td class="is-loss" style="--k:25%">-2.2</td><td class="is-loss" style="--k:21%">-1.0</td><td class="is-gain" style="--k:18%">+0.2</td><td class="is-gain" style="--k:23%">+1.5</td><td class="is-gain" style="--k:27%">+2.8</td><td class="mf-grid__be">45%</td></tr>
+      <tr class="is-fund"><th scope="row">EUR 2 billion</th><td class="is-loss" style="--k:33%">-4.5</td><td class="is-gain" style="--k:19%">+0.5</td><td class="is-gain" style="--k:37%">+5.5</td><td class="is-gain" style="--k:54%">+10.5</td><td class="is-gain" style="--k:70%">+15.5</td><td class="mf-grid__be">22.5%</td></tr>
+      <tr><th scope="row">EUR 5 billion</th><td class="is-loss" style="--k:49%">-9.0</td><td class="is-gain" style="--k:30%">+3.5</td><td class="is-gain" style="--k:70%">+16.0</td><td class="is-gain" style="--k:70%">+28.5</td><td class="is-gain" style="--k:70%">+41.0</td><td class="mf-grid__be">18%</td></tr>
+    </tbody>
+  </table>
+</figure>

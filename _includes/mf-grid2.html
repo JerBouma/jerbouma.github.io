@@ -1,0 +1,14 @@
+{%- comment -%}
+A two by two: how large the exposure is (across) against what the model is used for (down).
+cells: "low use, small|low use, large|high use, small|high use, large", each "Title~Text".
+{%- endcomment -%}
+{%- assign cells = include.cells | split: "|" -%}
+<div class="mf-grid2">
+  <span class="mf-grid2__y">{{ include.ylabel }}</span>
+  <div class="mf-grid2__cells">
+    {%- for c in cells %}{% assign f = c | split: "~" %}
+    <div class="mf-grid2__cell mf-grid2__cell--{{ forloop.index }}"><em>{% cycle include.x1, include.x2 %} · {% if forloop.index < 3 %}{{ include.y1 }}{% else %}{{ include.y2 }}{% endif %}</em><b>{{ f[0] }}</b><span>{{ f[1] }}</span></div>
+    {%- endfor %}
+  </div>
+  <span class="mf-grid2__x">{{ include.xlabel }}</span>
+</div>

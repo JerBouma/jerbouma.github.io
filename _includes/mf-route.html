@@ -1,0 +1,13 @@
+{%- comment -%} A few cases put through the same two tests, with the review that follows.
+items: "Case~Answer to test 1~yes or no~Answer to test 2~yes or no~Review~What that means|..." {%- endcomment -%}
+<div class="mf-route">
+  {%- assign items = include.items | split: "|" -%}
+  {%- for it in items %}{% assign f = it | split: "~" %}
+  <div class="mf-route__case{% if f[2] == "yes" or f[4] == "yes" %} is-full{% endif %}">
+    <strong>{{ f[0] }}</strong>
+    <div class="mf-route__test is-{{ f[2] }}"><small>{{ include.test1 }}</small><span>{{ f[1] }}</span></div>
+    <div class="mf-route__test is-{{ f[4] }}"><small>{{ include.test2 }}</small><span>{{ f[3] }}</span></div>
+    <div class="mf-route__out"><b>{{ f[5] }}</b><span>{{ f[6] }}</span></div>
+  </div>
+  {%- endfor %}
+</div>
