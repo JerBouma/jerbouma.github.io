@@ -97,9 +97,9 @@ def charts():
         "note": ["The portfolio holds US shares and ten-year US government bonds in a ratio of 60 to 40, with the share in gold taken from both in that ratio. The mix is restored every month. Returns are after inflation and before costs and taxes.",
                  f"Volatility is the standard deviation of monthly returns times the square root of twelve. The worst fall is the largest drop from a high to a later low. With 30% in gold the volatility rose again, to {extra['30%']['vol']:.1%}, and gold alone swung {vol(gold_real):.0%} a year and fell {-worst(gold_real):.0%} after inflation at its worst.",
                  f"Monthly returns of shares, bonds and gold had correlations close to zero with each other over the period ({corr.loc['shares', 'gold']:.2f} for shares and gold, {corr.loc['bonds', 'gold']:.2f} for bonds and gold)."],
-        "tabs": [chart("bar", "Return", "Return per year by share in gold", table[["Return"]], subtitle=f"Compound return per year after US inflation, {PERIOD}"),
-                 chart("bar", "Volatility", "Volatility by share in gold", table[["Volatility"]], subtitle=f"Volatility per year of returns after inflation, {PERIOD}"),
-                 chart("bar", "Worst fall", "Worst fall by share in gold", table[["Worst fall"]], subtitle=f"Largest drop from a high after inflation, {PERIOD}")],
+        "tabs": [chart("bar", "Volatility", "Volatility by share in gold", table[["Volatility"]], subtitle=f"Volatility per year of returns after inflation, {PERIOD}"),
+                 chart("bar", "Worst fall", "Worst fall by share in gold", table[["Worst fall"]], subtitle=f"Largest drop from a high after inflation, {PERIOD}"),
+                 chart("bar", "Return", "Return per year by share in gold", table[["Return"]], subtitle=f"Compound return per year after US inflation, {PERIOD}")],
     }
 
     # 2. risk over every ten years
@@ -117,7 +117,6 @@ def charts():
         "series": [{"name": c, "data": [round(float(v), 4) for v in ten[c]]} for c in ten],
         "note": ["Volatility over each ten-year span of monthly returns, times the square root of twelve. The first span runs from September 1971 to August 1981.",
                  f"With 10% in gold the volatility was lower than that of 60/40 in all {len(ten)} ten-year spans; with 20% in gold in {(ten['20% gold'] < ten['60/40']).mean():.0%} of them. The return over those spans was higher with 10% in gold in {(ten_return['10% gold'] > ten_return['60/40']).mean():.0%} of them."],
-        "markers": [{"x": "2008-10", "label": "Financial crisis"}],
     }
 
     # 3. return by decade, and the real gold price

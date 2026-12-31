@@ -12,32 +12,6 @@
    "tabs": [
     {
      "type": "bar",
-     "label": "Return",
-     "title": "Return per year by share in gold",
-     "x": [
-      "60/40",
-      "5% gold",
-      "10% gold",
-      "15% gold",
-      "20% gold"
-     ],
-     "format": "percent",
-     "series": [
-      {
-       "name": "Return",
-       "data": [
-        0.0536,
-        0.0542,
-        0.0546,
-        0.055,
-        0.0553
-       ]
-      }
-     ],
-     "subtitle": "Compound return per year after US inflation, September 1971 to December 2025"
-    },
-    {
-     "type": "bar",
      "label": "Volatility",
      "title": "Volatility by share in gold",
      "x": [
@@ -87,6 +61,32 @@
       }
      ],
      "subtitle": "Largest drop from a high after inflation, September 1971 to December 2025"
+    },
+    {
+     "type": "bar",
+     "label": "Return",
+     "title": "Return per year by share in gold",
+     "x": [
+      "60/40",
+      "5% gold",
+      "10% gold",
+      "15% gold",
+      "20% gold"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Return",
+       "data": [
+        0.0536,
+        0.0542,
+        0.0546,
+        0.055,
+        0.0553
+       ]
+      }
+     ],
+     "subtitle": "Compound return per year after US inflation, September 1971 to December 2025"
     }
    ]
   },
@@ -2250,12 +2250,6 @@
    "note": [
     "Volatility over each ten-year span of monthly returns, times the square root of twelve. The first span runs from September 1971 to August 1981.",
     "With 10% in gold the volatility was lower than that of 60/40 in all 533 ten-year spans; with 20% in gold in 86% of them. The return over those spans was higher with 10% in gold in 38% of them."
-   ],
-   "markers": [
-    {
-     "x": "2008-10",
-     "label": "Financial crisis"
-    }
    ]
   },
   "gal-decades": {

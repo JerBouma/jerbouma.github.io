@@ -1,11 +1,11 @@
 ---
-title: "How Much Gold in a Portfolio? Less Risk, Same Return"
+title: "How Much Gold in a Portfolio? Less Risk, Uncertain Return"
 seo_title: "How Much Gold in a Portfolio? 0% to 20% Tested, 1971 to 2025"
 date: 2038-02-02 15:00:00 +0100
 last_modified_at: 2038-02-02
 permalink: /articles/gold-allocation-portfolio
-excerpt: "From 1971 to 2025 a fifth in gold made a US 60/40 portfolio swing a tenth less and cut its worst fall by a third, while the return stayed at about 5.5% a year after inflation. Whether gold added return depended on the decade."
-description: "How much gold in a portfolio? 0% to 20% tested on US 60/40 from 1971 to 2025: gold lowered the swings in every decade, while its effect on return changed with the decade."
+excerpt: "From 1971 to 2025 a fifth in gold made a US 60/40 portfolio swing a tenth less and cut its worst fall by a third, with about the same return. Started at the gold peak of 1980, it lowered the return, to 5.9% a year from 6.8%."
+description: "How much gold in a portfolio? 0% to 20% tested on US 60/40, 1971 to 2025: a tenth in gold lowered the swings in every decade, but its return changed."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -17,20 +17,20 @@ standfirst: "Gold pays no interest or dividend, and it swings more than shares. 
 key_points:
   - "From 1971 to 2025 a fifth in gold made a US 60/40 portfolio swing about a tenth less and cut its worst fall by about a third, to 25% from 37%, with the return still about 5.5% a year after inflation."
   - "With a tenth in gold the portfolio swung less than 60/40 in every ten-year span since 1971. Its return was higher in only about two in five of them."
-  - "From the gold peak of 1980, or from the 1989 paper that made the case for gold, the gold slice still lowered the swings but no longer added return."
+  - "Started at the gold peak of 1980, a fifth in gold still lowered the swings but cut the return to about 5.9% a year from 6.8%. After the 1989 paper that made the case for gold, it lowered the return a little too."
 cover:
   image: /assets/images/articles/gold-allocation-portfolio/cover.jpg
-  alt: "Black and white photograph of a vault with whitewashed brick walls and a wooden floor, with long rows of shelves stacked with gold bars."
-  credit: "Photograph of crude bars, about 1935, US National Archives, public domain (Wikimedia Commons, cropped)"
+  alt: "Black and white photograph of a vault at the San Francisco Mint with whitewashed brick walls and a wooden floor, and long rows of shelves stacked with unrefined metal bars."
+  credit: "Photograph of crude bars, US Mint, San Francisco, about 1935, US National Archives, public domain (Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Photograph_of_crude_bars_-_NARA_-_296608.jpg"
   position: "50% 60%"
-  creator: "United States Mint"
+  creator: "U.S. Mint, San Francisco"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
 In January 1980 gold averaged $675 an ounce. After US inflation it took until early 2025, 45 years later, before a month's average was higher again.
 
-So how much gold belongs in a portfolio of shares and bonds? For a US investor from 1971 to 2025, a tenth to a fifth in gold made a 60/40 portfolio calmer and left its return about where it was, at roughly 5.5% a year after inflation. The lower risk held in every ten-year span. The return didn't, and gold added to it in some decades and took from it in others, depending on what its price did.
+So how much gold belongs in a portfolio of shares and bonds? For a US investor from 1971 to 2025, a tenth to a fifth in gold made a 60/40 portfolio calmer and left its return about where it was, at roughly 5.5% a year after inflation. With a tenth in gold, the lower risk held in every ten-year span. The return didn't, and gold added to it in some decades and took from it in others, depending on what its price did.
 
 This matters for anyone who sets a strategic allocation, because a weight is chosen for decades and gold's price can go nowhere for most of one. I test portfolios with 0% to 20% in gold on Robert Shiller's US stock and bond data and the World Bank's monthly gold price, from September 1971, just after the United States stopped exchanging dollars for gold, to December 2025. What gold did in [stock market crashes](/articles/gold-stock-market-crashes) and how it [moved with shares](/articles/gold-stock-correlation) are questions of their own.
 
@@ -93,7 +93,7 @@ There is a limit to it, though. Gold by itself swung about twice as much as the 
 
 ## A Tenth in Gold Lowered the Risk in Every Decade
 
-A result over 54 years can hide long stretches that went the other way. The swings of the portfolio over every ten years show that the gain in risk was steady:
+A result over 54 years can hide long stretches that went the other way. The swings of the portfolio over every ten years show that, with a tenth in gold, the drop in risk was steady:
 
 {% capture code_risk %}
 ```python
@@ -132,7 +132,7 @@ ten_year_growth = (1 + mixes).rolling(120).apply(lambda x: x.prod()).dropna()
 earned_more = (ten_year_growth[["10% gold", "20% gold"]].gt(ten_year_growth["60/40"], axis=0)).mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="gal-risk" src="/assets/data/article-charts.json" label="Ten-year volatility after inflation of a US 60/40 portfolio with 0%, 10% and 20% in gold, August 1981 to December 2025" code=code_risk mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices, what were the real total return price, the long interest rate, the consumer price index and the price of gold in every month from September 1971 to December 2025?" %}
+{% include ft-chart.html id="gal-risk" src="/assets/data/article-charts.json" label="Ten-year volatility after inflation of a US 60/40 portfolio with 0%, 10% and 20% in gold, August 1981 to December 2025" code=code_risk mcp="Using Robert Shiller's US stock market data and the World Bank commodity prices, what were the real total return price, the long interest rate, the consumer price index and the price of gold at the end of every quarter from September 1971 to December 2025?" %}
 
 **With a tenth in gold the portfolio swung less than 60/40 in every ten-year span since 1971.** With a fifth it did so in most of them. The exceptions were the spans ending in the early and mid-1980s, which held both gold's climb to its peak of 1980, when inflation was near its high and the Soviet Union had just invaded Afghanistan, and its fall in the years after.
 
@@ -261,9 +261,9 @@ Monthly figures could also flatter the result, because the World Bank's gold pri
 
 ## What This Means for a Strategic Allocation
 
-Gold did what diversification says it should. As an asset that moves on its own, a tenth of it made the portfolio calmer in every ten-year span and over whole years, and that part didn't depend on the period. The return did. Gold pays no income, so what it adds to the return is only the change in its price, and in these data that went one way for ten or twenty years and then the other way.
+Gold did what diversification says it should. As an asset that moves on its own, a tenth of it made the portfolio calmer in every ten-year span and over whole years, and that part didn't depend on the period. The return did. Gold pays no income, so what it adds to the return comes from the change in its price, and in these data that went one way for ten or twenty years and then the other way.
 
-I would size a gold allocation on the risk it takes out, and assume it adds little to the return. In these data a tenth to a fifth lowered the swings and the worst fall, and more than a fifth started to add risk again. A higher return from gold is a view on its price over the horizon, and the data from 1980 and from 1989 shows how long such a view can be wrong. A professional should also check where the gold comes from, because a slice taken only from shares or only from bonds changes the result through the shares and bonds, not through the gold.
+I would size a gold allocation on the risk it takes out, and assume it adds little to the return. In these data a tenth to a fifth lowered the swings and the worst fall, and more than a fifth started to add risk again. A higher return from gold is a view on its price over the horizon, and the data from 1980 and from 1989 shows how long such a view can be wrong. A professional should also check where the gold comes from, because a slice taken only from shares or only from bonds also changes the mix of shares and bonds, and in these data that moved the return more than the gold did.
 
 ### Data and method
 
@@ -277,6 +277,6 @@ I would size a gold allocation on the risk it takes out, and assume it adds litt
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which has the [Shiller data](/projects/financetoolkit/docs/economics/shiller-stock-market-data) and the [World Bank commodity prices](/projects/financetoolkit/docs/economics/commodity-prices) used here. The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
-**Further reading:** Jeffrey F. Jaffe, [Gold and Gold Stocks as Investments for Institutional Portfolios](https://rpc.cfainstitute.org/research/financial-analysts-journal/1989/gold-and-gold-stocks-as-investments-for-institutional-portfolios){:target="_blank"} (Financial Analysts Journal, 1989). Claude B. Erb and Campbell R. Harvey, [The Golden Dilemma](https://doi.org/10.2469/faj.v69.n4.1){:target="_blank"} (Financial Analysts Journal, 2013). Harry M. Markowitz, [Portfolio Selection](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"} (The Journal of Finance, 1952).
+**Further reading:** Jeffrey F. Jaffe, [Gold and Gold Stocks as Investments for Institutional Portfolios](https://rpc.cfainstitute.org/research/financial-analysts-journal/1989/gold-and-gold-stocks-as-investments-for-institutional-portfolios){:target="_blank"} (Financial Analysts Journal, 1989). Claude B. Erb and Campbell R. Harvey, [The Golden Dilemma](https://people.duke.edu/~charvey/Research/Published_Papers/P113_The_golden_dilemma.pdf){:target="_blank"} (Financial Analysts Journal, 2013).
 
 {% include ft-charts-script.html %}
