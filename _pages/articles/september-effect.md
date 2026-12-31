@@ -4,7 +4,7 @@ seo_title: "September Effect in Stocks: Tested From 1871 to 2025"
 date: 2036-12-23 15:00:00 +0100
 last_modified_at: 2036-12-23
 permalink: /articles/september-effect
-excerpt: "Since 1928 September has been the weakest month of the S&P 500, and most other markets show it too. Before 1928 it was a good month, and since 2003 holding cash in September earned nothing extra after costs."
+excerpt: "Since 1928 September has been the weakest month of the S&P 500, and most other markets show it too. Before 1928 it showed no weakness, and since 2003 holding cash in September earned nothing extra after costs."
 description: "The September effect tested from 1871 to 2025: the S&P 500's weakest month since 1928 and in most markets, absent before 1928, and too small against cash to trade on."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "September has a name as the worst month for stocks. In the S&P 500 
 key_points:
   - "From 1928 to 2025 the S&P 500 fell 1.1% in the average September and rose 0.8% in the average other month, a gap too large to be chance."
   - "From 2000 to 2025 September was weaker than an ordinary month in 12 of 13 stock markets, but these markets tend to fall together, so that agreement counts for less than it seems."
-  - "Before 1928 September was a good month. Someone who sells for September earns the interest on cash instead, and since 2003 that switch earned nothing extra after costs."
+  - "Before 1928 September showed no weakness. Someone who sells for September earns the interest on cash instead, and since 2003 that switch earned nothing extra after costs."
 cover:
   image: /assets/images/articles/september-effect/cover.jpg
   alt: "Painting of herdsmen on horseback and on foot driving cattle down a hill in autumn, past bare and brown trees, with a river valley, rocky hills and dark storm clouds behind them."
@@ -30,13 +30,13 @@ cover:
 
 From 1928 to 2025 the S&P 500 fell 1.1% in the average September. In the average other month it rose 0.8%, and no month did worse than September.
 
-Is September really the worst month for stocks? In the US since 1928 it is, by too much to be chance, and most other stock markets show the same. Before 1928, however, September was a good month. Next to that, for an investor who sells for the month the comparison that counts is with cash: since 2003, holding Treasury bills in September earned nothing extra after costs.
+Is September really the worst month for stocks? In the US since 1928 it is, by too much to be chance. Most other stock markets also had a weak September from 2000 to 2025, though there it could simply be chance. Before 1928, however, September showed no weakness. Next to that, for an investor who sells for the month the comparison that counts is with cash: since 2003, holding Treasury bills in September earned nothing extra after costs.
 
 The textbook says that stocks pay a reward for their risk, with no reason to skip one month of the year, and that a pattern everyone knows about should fade. The test covers calendar months only, so it says nothing about whether stocks pay over a full year, which they did by a wide margin. I use the month-end prices of the S&P 500 from 1928, Robert Shiller's monthly data from 1871, twelve other stock indices from 2000 and Kenneth French's US market returns from 1926, all to December 2025.
 
 ## September Was the Weakest Month of the S&P 500
 
-Market almanacs have called September the worst month for a long time, and in 2003 [Mark Kamstra, Lisa Kramer and Maurice Levi](https://doi.org/10.1257/000282803321455322){:target="_blank"} found US returns at their lowest of the year in September, the month in which autumn begins. In the S&P 500 since 1928, September stands out from every other month:
+In 2003 [Mark Kamstra, Lisa Kramer and Maurice Levi](https://doi.org/10.1257/000282803321455322){:target="_blank"} found US returns at their lowest of the year in September, the month in which autumn begins. In the S&P 500 since 1928, September stands out from every other month:
 
 {% capture code_months %}
 ```python
@@ -80,7 +80,7 @@ no_1930s = returns[(returns.index.year < 1930) | (returns.index.year >= 1940)]
 september_without_1930s = no_1930s[no_1930s.index.month == 9].mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="sep-months" src="/assets/data/article-charts.json" label="Average price return of the S&P 500 in each calendar month, January 1928 to December 2025" code=code_months mcp="Using the monthly closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025, what was the average return in each calendar month, and how often did each month rise?" %}
+{% include ft-chart.html id="sep-months" src="/assets/data/article-charts.json" label="Average price return of the S&P 500 in each calendar month, January 1928 to December 2025" code=code_months mcp="Get the monthly historical closing prices of the S&P 500 index ^GSPC from Yahoo Finance between December 1927 and December 2025. From those month-end closes, what was the average return in each calendar month, and how often did each month rise?" %}
 
 **Over the 98 Septembers from 1928 to 2025 the S&P 500 fell 1.1% on average, against a rise of 0.8% in the average other month.** It fell in more than half of all Septembers, and September was the only month with a clear average loss.
 
@@ -186,7 +186,7 @@ markets_down = (returns[is_september] < 0).sum(axis=1)
 
 That agreement counts for less than it seems, because these markets tend to fall together. Nearly all of them fell in September 2001, after the attacks of 11 September, and in September 2008, when Lehman Brothers went bankrupt. Taken together as one market, their weak September could simply be chance.
 
-Why September? Kamstra, Kramer and Levi link it to the low mood of autumn, but in Australia, where autumn begins in March, September was the worst month too. [Lily Fang, Chunmei Lin and Yuping Shao](https://doi.org/10.1111/fima.12182){:target="_blank"} point instead to the end of the summer school holidays, when investors return to news they missed. The data shows when the weakness came, but not which explanation, if either, is right.
+Why September? Kamstra, Kramer and Levi link it to the low mood of autumn, but in Australia, where autumn begins in March, September was the worst month too. [Lily Fang, Chunmei Lin and Yuping Shao](https://doi.org/10.1111/fima.12182){:target="_blank"} point instead to the summer school holidays: investors pay less attention while they are away, so bad news reaches prices later. The data shows when the weakness came, but not which explanation, if either, is right.
 
 ## Selling for September Earned Nothing Extra Since 2003
 
