@@ -136,7 +136,7 @@ for simulations in [1000, 10000, 100000]:
 
 **Normal draws gave the parametric answer, and draws from a Student t distribution, which has fatter tails, gave the historical one.** Drawing at random from the year's own returns gave a higher figure still, 3.5%. That shows how thin the far tail of one year is: the one-in-a-hundred day falls around the third worst day of the year, so the answer rests on a handful of days.
 
-More draws only make the answer more precise. With 1,000 draws, 200 repeated runs gave anything from 2.4% to 3.0%, and with 100,000 draws they hardly differed. A precise answer is not the same as a right one, though. On a plain index position, that leaves Monte Carlo as a slower way to reach the answer of whichever method chose its distribution.
+More draws only make the answer more precise. With 1,000 draws, 200 repeated runs gave anything from 2.4% to 3.0%, and with 100,000 draws they hardly differed. On a plain index position, that leaves Monte Carlo as a slower way to reach the answer of whichever method chose its distribution.
 
 ## With Options, the Straight Line Fails
 
