@@ -175,7 +175,7 @@ def main():
                     "x": [labels[c] for c in curve.columns],
                     "series": [
                         {"name": "Calm markets", "data": [r(v) for v in calm_avg]},
-                        {"name": "S&P 500 10% or more below its high", "data": [r(v) for v in stress_avg]},
+                        {"name": "S&P 500 in a correction", "data": [r(v) for v in stress_avg]},
                     ],
                 },
                 {
