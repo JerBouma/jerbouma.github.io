@@ -1,0 +1,250 @@
+# How a documentation page is named in search results, where people search for it under
+# another name than the page's own, or together with "python", "by country" and the like.
+# Keyed "module/slug". Everything else gets its title from the page name (seo_title_for in
+# _plugins/docs_metric_pages.rb); the heading and the text of the page stay as they are.
+#
+#   name:    the words people type, in front of the title
+#   python:  true for a page people look for as code ("garch model python")
+#   kind:    metric, test, indicator, series or projection, when the page is another kind than its function suggests
+#   title:   the whole title, where the parts above don't make a good one
+#
+# At most 60 characters, and every title once: the build warns otherwise.
+
+# ---- Options
+options/black-scholes-model: {python: true}
+options/binomial-model: {name: Binomial Option Pricing Model, python: true}
+options/stock-price-simulation: {name: Binomial Tree Stock Price Simulation, python: true}
+options/monte-carlo-option-price: {name: Monte Carlo Option Pricing, python: true}
+options/monte-carlo-asian-option: {name: Monte Carlo Asian Option Pricing, python: true}
+options/implied-volatility: {python: true}
+options/volatility-surface: {name: Implied Volatility Surface, python: true}
+options/surface-svi-parametrization: {name: SVI Volatility Surface (SSVI)}
+options/sabr-model: {python: true}
+options/heston-model-calibration: {python: true}
+options/american-options: {name: American Option Pricing, python: true}
+options/barrier-option: {name: Barrier Option Pricing}
+options/asian-option: {name: Asian Option Pricing}
+options/black-76-model: {python: true}
+options/finite-difference-method: {title: "Finite Difference Method for Option Pricing in Python"}
+options/the-greeks: {name: Option Greeks, python: true}
+options/gamma-exposure: {name: Gamma Exposure (GEX), python: true}
+options/delta-hedging-simulation: {python: true}
+options/strategy-payoff: {name: Option Strategy Payoff}
+options/max-pain: {name: Options Max Pain}
+
+# ---- Models
+models/intrinsic-valuation: {name: Intrinsic Value (DCF), python: true}
+models/monte-carlo-intrinsic-valuation: {name: Monte Carlo DCF Valuation, python: true}
+models/reverse-discounted-cash-flow: {name: Reverse DCF}
+models/weighted-average-cost-of-capital-wacc: {title: "Weighted Average Cost of Capital (WACC): Formula"}
+models/merton-distance-to-default: {title: "Merton Model in Python: Distance to Default Formula"}
+models/piotroski-score: {name: Piotroski F-Score}
+models/altman-z-score: {python: true}
+models/magic-formula: {title: "Greenblatt's Magic Formula: Calculation and Example"}
+models/peer-comparison: {name: Comparable Company Analysis}
+models/tobin-s-q-ratio: {name: "Tobin's Q"}
+models/benford-s-law-score: {name: "Benford's Law in Accounting"}
+
+# ---- Ratios
+ratios/days-of-accounts-payable-outstanding: {name: Days Payable Outstanding (DPO)}
+ratios/sga-to-revenue-ratio: {name: SG&A to Revenue Ratio}
+ratios/research-and-development-ratio: {name: R&D to Sales Ratio}
+ratios/degree-of-operating-leverage-dol: {title: "Degree of Operating Leverage (DOL): Formula and Meaning"}
+ratios/net-debt-to-equity-ratio: {name: Net Debt to Equity Ratio (Net Gearing)}
+ratios/debt-to-assets-ratio: {name: Debt Ratio (Debt to Assets)}
+ratios/forward-price-to-earnings-ratio-forward-pe: {name: Forward P/E Ratio}
+ratios/price-to-earnings-growth-ratio-peg: {name: PEG Ratio}
+ratios/forward-price-to-earnings-growth-ratio-forward-peg: {name: Forward PEG Ratio}
+ratios/ev-to-sales-ratio: {name: EV/Sales Ratio}
+ratios/ev-to-ebitda-ratio: {name: EV/EBITDA Ratio}
+ratios/ev-to-ebit: {name: EV/EBIT Ratio}
+ratios/ev-to-free-cash-flow-ratio: {name: EV/FCF Ratio}
+ratios/price-to-sales-ratio-ps: {name: Price to Sales (P/S) Ratio}
+ratios/cyclically-adjusted-p-e-ratio-cape: {name: CAPE Ratio}
+
+# ---- Risk
+risk/value-at-risk-var: {python: true}
+risk/gaussian-var: {name: Parametric (Gaussian) VaR}
+risk/conditional-value-at-risk-cvar: {title: "Expected Shortfall (CVaR) in Python: Formula and Meaning"}
+risk/value-at-risk-backtest: {name: VaR Backtesting, python: true}
+risk/generalized-pareto-fit-evt: {title: "Extreme Value Theory in Python: Generalized Pareto Fit"}
+risk/maximum-drawdown-mdd: {name: Maximum Drawdown, python: true}
+risk/volatility: {name: Historical Volatility, python: true}
+risk/ewma-volatility: {python: true}
+risk/yang-zhang-volatility: {python: true}
+risk/parkinson-volatility: {python: true}
+risk/garman-klass-volatility: {python: true}
+risk/realized-variance: {name: Realized Volatility and Variance}
+risk/garch-volatility-model: {name: GARCH Model, python: true}
+risk/glosten-jagannathan-runkle-garch: {name: GJR-GARCH Model, python: true}
+risk/exponential-garch: {name: EGARCH Model, python: true}
+risk/garch-volatility-forecast: {python: true}
+risk/garch-simulation: {name: GARCH Monte Carlo Simulation, python: true}
+risk/skewness: {name: Skewness of Returns, python: true}
+risk/kurtosis: {name: Kurtosis of Returns, python: true}
+risk/autocorrelation-acf: {python: true}
+risk/hurst-exponent: {python: true}
+risk/rescaled-range-analysis: {name: Rescaled Range (R/S) Analysis}
+risk/detrended-fluctuation-analysis: {name: Detrended Fluctuation Analysis (DFA), python: true}
+risk/fractal-dimension: {python: true}
+risk/lyapunov-exponent: {python: true}
+risk/copula-parameters: {title: "Copula Fitting in Python: Gaussian, Clayton and Gumbel"}
+risk/copula-simulation: {python: true}
+
+# ---- Performance
+performance/beta: {name: Stock Beta, python: true}
+performance/capital-asset-pricing-model-capm: {title: "CAPM (Capital Asset Pricing Model) in Python: Formula"}
+performance/fama-and-french-model-ff: {name: Fama-French Model, python: true}
+performance/factor-models: {python: true}
+performance/sharpe-ratio: {python: true}
+performance/sortino-ratio: {python: true}
+performance/information-ratio: {python: true}
+performance/probabilistic-sharpe-ratio-psr: {python: true}
+performance/deflated-sharpe-ratio-dsr: {python: true}
+performance/kelly-criterion: {python: true}
+performance/correlation-matrix: {python: true}
+performance/covariance-matrix: {python: true}
+performance/momentum: {name: Momentum Factor (12-1)}
+
+# ---- Econometrics
+econometrics/unit-root-test: {name: Augmented Dickey-Fuller (ADF) Test, python: true}
+econometrics/kpss-test: {python: true}
+econometrics/phillips-perron-test: {python: true}
+econometrics/stationarity: {python: true}
+econometrics/random-walk: {python: true}
+econometrics/engle-granger-cointegration: {name: Engle-Granger Cointegration Test}
+econometrics/johansen-cointegration: {name: Johansen Cointegration Test, python: true}
+econometrics/granger-causality: {name: Granger Causality Test, python: true}
+econometrics/pairs-trading: {python: true}
+econometrics/time-varying-beta: {title: "Kalman Filter Beta in Python: Time-Varying Beta Formula"}
+econometrics/ordinary-least-squares-ols: {name: OLS Regression, python: true}
+econometrics/weighted-least-squares-wls: {python: true}
+econometrics/quantile-regression: {python: true}
+econometrics/fixed-effects: {name: Fixed Effects Panel Regression, python: true}
+econometrics/instrumental-variables-2sls: {python: true}
+econometrics/difference-in-differences-did: {python: true}
+econometrics/synthetic-control: {name: Synthetic Control Method, python: true}
+econometrics/hausman-test: {python: true}
+econometrics/normality-test: {python: true}
+econometrics/anderson-darling-test: {python: true}
+econometrics/ljung-box-test: {python: true}
+econometrics/durbin-watson-test: {python: true}
+econometrics/variance-inflation-factor-vif: {python: true}
+econometrics/chow-test: {python: true}
+econometrics/mann-whitney-u-test: {python: true}
+econometrics/wilcoxon-signed-rank-test: {python: true}
+econometrics/kolmogorov-smirnov-test: {python: true}
+econometrics/likelihood-ratio-test: {python: true}
+econometrics/linear-regression: {name: Rolling Linear Regression, python: true}
+econometrics/correlation: {name: Rolling Correlation, python: true}
+econometrics/z-score: {name: Rolling Z-Score, python: true}
+econometrics/spectral-entropy: {python: true}
+econometrics/welch-method: {python: true}
+econometrics/arima-forecast: {python: true}
+econometrics/holt-winters-method: {python: true}
+econometrics/theta-method: {python: true}
+econometrics/seasonal-decomposition: {python: true}
+econometrics/var-forecast: {name: Vector Autoregression (VAR), python: true}
+econometrics/unobserved-components: {name: Unobserved Components Model}
+econometrics/dcc-garch: {python: true}
+econometrics/diebold-mariano-test: {python: true}
+econometrics/markov-regime-switching: {name: Markov Regime Switching Model, python: true}
+econometrics/structural-breaks-bai-perron: {name: Bai-Perron Structural Breaks, python: true}
+econometrics/fractional-difference: {name: Fractional Differentiation, python: true}
+econometrics/event-study: {python: true}
+econometrics/bubble-test-gsadf: {name: GSADF Bubble Test}
+
+# ---- Portfolio Optimization
+portfolio-optimization/mean-variance: {name: Mean-Variance Optimization, python: true}
+portfolio-optimization/efficient-frontier: {python: true}
+portfolio-optimization/maximum-sharpe-ratio: {name: Maximum Sharpe Ratio Portfolio, python: true}
+portfolio-optimization/minimum-variance: {name: Minimum Variance Portfolio, python: true}
+portfolio-optimization/risk-parity: {name: Risk Parity Portfolio, python: true}
+portfolio-optimization/hierarchical-risk-parity: {name: Hierarchical Risk Parity (HRP), python: true}
+portfolio-optimization/hierarchical-equal-risk-contribution-herc: {title: "Hierarchical Equal Risk Contribution (HERC) in Python"}
+portfolio-optimization/nested-clustered-optimization-nco: {title: "Nested Clustered Optimization (NCO) in Python"}
+portfolio-optimization/black-litterman: {name: Black-Litterman Model, python: true}
+portfolio-optimization/growth-optimal-kelly: {name: Kelly Portfolio Optimization, python: true}
+portfolio-optimization/mean-conditional-value-at-risk-optimization: {name: CVaR Portfolio Optimization, python: true}
+portfolio-optimization/critical-line-weights: {name: Critical Line Algorithm, python: true}
+portfolio-optimization/entropy-pooling: {python: true}
+portfolio-optimization/ledoit-wolf-shrinkage: {name: Ledoit-Wolf Covariance Shrinkage, python: true}
+portfolio-optimization/denoised-covariance: {name: Covariance Matrix Denoising, python: true}
+portfolio-optimization/covariance-estimate: {name: Covariance Matrix Estimation, python: true}
+portfolio-optimization/exponentially-weighted-covariance: {name: EWMA Covariance Matrix, python: true}
+portfolio-optimization/distance-correlation: {python: true}
+portfolio-optimization/mutual-information: {python: true}
+portfolio-optimization/spearman-rank-correlation: {python: true}
+portfolio-optimization/optimization-backtest: {name: Portfolio Backtesting, python: true}
+portfolio-optimization/stress-test: {name: Portfolio Stress Testing, python: true, kind: metric}
+portfolio-optimization/brinson-attribution: {name: Brinson Performance Attribution}
+portfolio-optimization/factor-loadings: {name: Portfolio Factor Loadings}
+
+# ---- Technicals
+technicals/moving-average: {name: Simple Moving Average (SMA), python: true}
+technicals/exponential-moving-average: {name: Exponential Moving Average (EMA), python: true}
+technicals/weighted-moving-average: {python: true}
+technicals/moving-average-convergence-divergence-macd: {name: MACD Indicator, python: true}
+technicals/relative-strength-index-rsi: {name: RSI Indicator, python: true}
+technicals/bollinger-bands: {python: true}
+technicals/stochastic-oscillator: {python: true}
+technicals/average-true-range-atr: {title: "Average True Range (ATR) in Python: Formula and Meaning"}
+technicals/on-balance-volume-obv: {title: "On-Balance Volume (OBV) in Python: Formula and Meaning"}
+technicals/volume-weighted-average-price-vwap: {title: "Volume Weighted Average Price (VWAP) in Python: Formula"}
+technicals/ichimoku-cloud: {python: true}
+technicals/supertrend: {name: Supertrend Indicator, python: true}
+technicals/money-flow-index: {python: true}
+technicals/volume-profile: {python: true}
+technicals/support-resistance-levels: {name: Support and Resistance Levels, python: true}
+technicals/zig-zag: {name: ZigZag Indicator, python: true}
+technicals/candlestick-patterns: {python: true}
+technicals/butterworth-filter: {python: true}
+technicals/gaussian-filter: {python: true}
+technicals/high-pass-filter: {python: true}
+technicals/triple-barrier-labels: {name: Triple Barrier Method, python: true}
+technicals/seasonality: {name: Stock Seasonality, python: true}
+technicals/signals: {name: Trading Signals, python: true}
+
+# ---- Fixed Income
+fixedincome/bond-analytics: {name: Bond Pricing, python: true}
+fixedincome/duration-metrics: {name: Bond Duration, python: true}
+fixedincome/convexity: {name: Bond Convexity}
+fixedincome/nelson-siegel-model: {python: true}
+fixedincome/nelson-siegel-svensson: {name: Nelson-Siegel-Svensson Model, python: true}
+fixedincome/zero-coupon-curve: {title: "Zero-Coupon Yield Curve Bootstrapping in Python"}
+fixedincome/government-bond-yield-curve: {title: "Government Bond Yield Curve: Historical Data by Country"}
+fixedincome/yield-curve-principal-components: {name: Yield Curve PCA, python: true, kind: metric}
+fixedincome/short-rate-model: {title: "Vasicek and CIR Short-Rate Models in Python: Formula"}
+fixedincome/short-rate-simulation: {title: "Hull-White Monte Carlo Short-Rate Simulation in Python", kind: projection}
+fixedincome/implied-default-probability: {kind: metric}
+fixedincome/term-premium: {name: Term Premium (ACM Model)}
+fixedincome/swap-rates: {name: Interest Rate Swap Rates}
+fixedincome/amortization-schedule: {name: Loan Amortization Schedule, python: true}
+
+# ---- Economics
+economics/gross-domestic-product-gdp: {name: GDP by Country}
+economics/consumption-to-gdp: {name: Consumption to GDP by Country}
+economics/current-account-balance: {name: Current Account Balance by Country}
+economics/government-debt: {name: Government Debt by Country}
+economics/debt-to-gdp: {name: Debt-to-GDP Ratio by Country}
+economics/deficit-to-gdp: {name: Deficit to GDP by Country}
+economics/tax-revenue-to-gdp: {name: Tax-to-GDP Ratio by Country}
+economics/revenue-to-gdp: {name: Government Revenue to GDP by Country}
+economics/trade-balance: {name: Trade Balance by Country}
+economics/foreign-exchange-reserves: {title: "Foreign Exchange Reserves by Country: Historical Data"}
+economics/trust-in-government: {name: Trust in Government by Country}
+economics/real-gdp-per-capita: {name: Real GDP per Capita by Country}
+economics/inflation-rate: {name: Inflation Rate by Country}
+economics/unemployment-rates: {name: Unemployment Rate by Country}
+economics/central-bank-policy-rate: {title: "Central Bank Policy Rates by Country: Historical Data"}
+economics/long-term-interest-rate: {title: "Long-Term Interest Rates by Country: Historical Data"}
+economics/household-savings-rate: {name: Household Savings Rate by Country}
+economics/household-debt-to-income-ratio: {title: "Household Debt to Income by Country: Historical Data"}
+economics/credit-to-gdp-ratio: {name: Credit-to-GDP Ratio by Country}
+economics/income-inequality: {name: Income Inequality (Gini) by Country}
+economics/poverty-rate: {name: Poverty Rate by Country}
+economics/carbon-footprint: {name: Carbon Footprint by Country}
+economics/greenhouse-gas-emissions: {title: "Greenhouse Gas Emissions by Country: Historical Data"}
+economics/stress-test-scenarios: {name: Bank Stress Test Scenarios, kind: projection}
+economics/climate-scenarios-ngfs: {name: NGFS Climate Scenarios, kind: projection}
+economics/regulatory-scenario-set: {kind: projection}

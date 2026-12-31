@@ -407,10 +407,12 @@ module DocsMetricPages
   end
 
   # A page changes with its module's docstrings or with its search description and headings,
-  # so its date (sitemap, structured data) is the later of the two files.
-  def changed_at(site, class_page)
-    texts = LastModified.dates(site)["_data/docs_descriptions.yml"]
-    [LastModified.as_time(class_page&.data&.dig("last_modified_at")), texts].compact.max
+  # so its date (sitemap, structured data) is the later of the two files. A page with a title
+  # of its own (_data/docs_titles.yml) changes with that file too.
+  def changed_at(site, class_page, url)
+    dates = LastModified.dates(site)
+    titled = (site.data["docs_titles"] || {}).key?(url.delete_prefix("#{DOCS_ROOT}/"))
+    [LastModified.as_time(class_page&.data&.dig("last_modified_at")), dates["_data/docs_descriptions.yml"], (dates["_data/docs_titles.yml"] if titled)].compact.max
   end
 
   # What people add to a metric's name when they search for it, per kind of
@@ -424,13 +426,15 @@ module DocsMetricPages
 
   # reads: the page's text says how to read the metric (reads?), so the title and the
   # description may promise it.
-  def search_profile(name, key, fn_name, formula, reads = true)
+  # kind: set for a page that is something else than its function suggests (_data/docs_titles.yml)
+  def search_profile(name, key, fn_name, formula, reads = true, kind = nil)
     short = name.sub(/\s*\([^()]*\)\s*\z/, "")
     if key == "options" && short.match?(/\A[A-Z][a-z]+\z/)
       short = "Option #{short}"
       name = "Option #{name}"
     end
-    kind = if DATA_CLASSES.include?(key) then :data
+    kind = if kind then kind.to_sym
+           elsif DATA_CLASSES.include?(key) then :data
            elsif fn_name.to_s.end_with?("_test") || short.match?(/\bTests?\b/) then :test
            elsif key == "technicals" then :indicator
            elsif !formula && %w[economics fixedincome].include?(key) then :series
@@ -444,6 +448,7 @@ module DocsMetricPages
               [name, short].uniq
             end
     hook = if kind == :series then "Definition and Historical Data"
+           elsif kind == :projection then "Definition and Data"
            else "#{formula ? 'Formula' : 'Definition'} and #{reads ? 'Interpretation' : 'Example'}"
            end
     closing = case kind
@@ -454,6 +459,7 @@ module DocsMetricPages
                  ("With the formula and an example in Python." if formula),
                  ("With how to read its signals and an example in Python." if reads && !formula), "With an example in Python."].compact
               when :series then ["With the historical data and an example in Python."]
+              when :projection then ["With the data and an example in Python."]
               else
                 if formula then [("With the formula, how to read it and an example in Python." if reads), "With the formula and an example in Python."].compact
                 else [("With what it means and an example in Python." if reads), "With an example in Python."].compact
@@ -484,11 +490,27 @@ module DocsMetricPages
   # Discovery, Portfolio) get "Name in Python | Finance Toolkit". When a title runs past
   # 60 characters the added word goes first, then the bracketed acronym, then
   # the part after the colon.
-  def seo_title_for(name, key = nil, formula = false, fn_name = nil, reads = true)
+  #
+  # search: the page's entry in _data/docs_titles.yml, for a page people look for under another
+  # name or as code. "GARCH Model in Python: Formula and Interpretation"; when that runs past
+  # 60 characters "Monte Carlo Option Pricing in Python | Finance Toolkit" and then "... in Python: Formula".
+  def seo_title_for(name, key = nil, formula = false, fn_name = nil, reads = true, search = nil)
+    search ||= {}
+    return search["title"] if search["title"]
+    named = search["name"]
+    name = named || name
     short = name.sub(/\s*\([^()]*\)\s*\z/, "")
     candidates = []
     if key && !DATA_CLASSES.include?(key)
-      profile = search_profile(name, key, fn_name, formula, reads)
+      profile = search_profile(name, key, fn_name, formula, reads, search["kind"])
+      # a name that was written for the search result is used as it is
+      profile = profile.merge(:names => [name, short].uniq, :short => short) if named
+      if search["python"]
+        full = [name, short].uniq
+        candidates << "#{name} in Python: #{profile[:hook]}"
+        candidates += full.map { |n| "#{n} in Python | Finance Toolkit" }
+        candidates += full.map { |n| "#{n} in Python: #{profile[:fallback]}" }
+      end
       candidates += profile[:names].map { |n| "#{n}: #{profile[:hook]}" }
       # the acronym is what many people search for ("macd formula"), so a shorter
       # hook that keeps it beats a longer one without it
@@ -1709,7 +1731,8 @@ module DocsMetricPages
         # a variant's page has no MCP question of its own (the function's asks for the default)
         content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
         reads = reads?(content.include?("docs-ill") ? content : content[/<!--terms-->(.*?)<!--\/terms-->/m, 1].to_s, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
-        profile = search_profile(info[:title], key, fn_name, formula, reads)
+        search = (site.data["docs_titles"] || {})[url.delete_prefix("#{DOCS_ROOT}/")] || {}
+        profile = search_profile(info[:title], key, fn_name, formula, reads, search["kind"])
         # a method's own block makes the search description, not the function's opener
         description = unique_description(info[:title], written_description(site, url, profile[:closing]) || description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
         summaries[anchor] = summary_for(parts[:description])
@@ -1718,7 +1741,7 @@ module DocsMetricPages
         page.data.merge!(
           "layout"               => "single",
           "title"                => primes(info[:title]),
-          "seo_title"            => primes(seo_title_for(info[:title], key, formula, fn_name, reads)),
+          "seo_title"            => primes(seo_title_for(info[:title], key, formula, fn_name, reads, search)),
           "seo_title_suffix"     => false,
           "description"          => primes(description),
           "excerpt"              => primes(description),
@@ -1735,10 +1758,10 @@ module DocsMetricPages
           "docs_formula"         => formula,
           "docs_reads"           => reads,
           "docs_code"            => parts[:example].to_s.partition(/^Which returns:/)[0][/```(?:python)?\n(.*?)```/m, 1].to_s.strip,
-          "docs_keywords"        => (profile[:keywords] + also_known_as(parts[:description])).uniq.join(", "),
+          "docs_keywords"        => ([search["name"]].compact + profile[:keywords] + also_known_as(parts[:description])).uniq.join(", "),
           "image"                => "/assets/images/projects/FinanceToolkit.jpg",
           "share"                => true,
-          "last_modified_at"     => changed_at(site, class_page),
+          "last_modified_at"     => changed_at(site, class_page, url),
           "last_modified_at_from_git" => class_page.data["last_modified_at_from_git"]
         )
         site.pages << page
@@ -1829,6 +1852,7 @@ module DocsMetricPages
     end
     generate_concepts(site, function_urls, built, seen_descriptions)
     distinct_titles(built)
+    check_titles(site)
     drawn = built.map { |b| b.first.url.to_s.sub(/\.html\z/, "") }
     lost = (site.data["docs_illustrations"] || {}).flat_map { |m, e| e.keys.map { |s| m == "general" ? s : "#{m}/#{s}" } }.reject { |k| drawn.any? { |u| u.end_with?("/docs/#{k}") } }
     raise "docs_illustrations: no such page: #{lost.join(', ')}" if lost.any?
@@ -1898,13 +1922,16 @@ module DocsMetricPages
       page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
       page.content = out
       reads = reads?(text, url.delete_prefix("#{DOCS_ROOT}/"), site.data["docs_sections"])
-      seo = ["#{c['title']}: Definition and #{reads ? 'Interpretation' : 'Example'}", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }
+      search = (site.data["docs_titles"] || {})[url.delete_prefix("#{DOCS_ROOT}/")] || {}
+      named = search["name"] || c["title"]
+      in_python = search["python"] ? ["#{named} in Python: Definition and #{reads ? 'Interpretation' : 'Example'}", "#{named} in Python | Finance Toolkit"] : []
+      seo = search["title"] || (in_python + ["#{c['title']}: Definition and #{reads ? 'Interpretation' : 'Example'}", "#{c['title']}: Definition", c["title"]]).find { |s| s.length <= 60 }
       description = unique_description(c["title"], written_description(site, url, [(" With how to read it and an example in Python." if reads), " With an example in Python."].compact) || description_for(c["description"].to_s), seen_descriptions)
       class_page = site.pages.find { |pg| pg.url == cls[:url] || pg.url == "#{cls[:url]}.html" }
       page.data.merge!(
         "layout"           => "single",
         "title"            => c["title"],
-        "seo_title"        => seo,
+        "seo_title"        => seo.sub(" | ", " &#124; "),
         "seo_title_suffix" => false,
         "description"      => description,
         "excerpt"          => description,
@@ -1920,7 +1947,7 @@ module DocsMetricPages
         "docs_keywords"    => ([c["title"]] + Array(c["also_known_as"])).join(", "),
         "image"            => "/assets/images/projects/FinanceToolkit.jpg",
         "share"            => true,
-        "last_modified_at" => changed_at(site, class_page)
+        "last_modified_at" => changed_at(site, class_page, url)
       )
       site.pages << page
       GENERATED << page.relative_path
@@ -2069,6 +2096,19 @@ module DocsMetricPages
         page.data["seo_title"] = seo_title_for("#{title} (#{CLASSES[key][:name]})", key, page.data["docs_formula"], page.data["docs_function"], page.data["docs_reads"])
       end
     end
+  end
+
+  # An entry of _data/docs_titles.yml without a page, a title that is too long and a title used
+  # twice go unnoticed on the site, so the build says so.
+  def check_titles(site)
+    root = "#{DOCS_ROOT}/"
+    pages = site.pages.select { |pg| pg.data["seo_title"] && pg.url.to_s.start_with?(root) }
+                .to_h { |pg| [pg.url.delete_prefix(root).delete_suffix(".html"), pg.data["seo_title"].gsub("&#124;", "|")] }
+    (site.data["docs_titles"] || {}).each_key do |slug|
+      Jekyll.logger.warn "Docs titles:", "#{slug} in _data/docs_titles.yml has no page" unless pages.key?(slug)
+    end
+    pages.each { |slug, t| Jekyll.logger.warn "Docs titles:", "#{slug} is over 60 characters: #{t}" if t.length > 60 && (site.data["docs_titles"] || {}).key?(slug) }
+    pages.group_by(&:last).each { |t, same| Jekyll.logger.warn "Docs titles:", "used twice: #{t} (#{same.map(&:first).join(', ')})" if same.size > 1 }
   end
 
   # every sidebar entry that pointed at a function (or, on the Toolkit page, a
