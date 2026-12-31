@@ -5,7 +5,7 @@ date: 2037-11-03 15:00:00 +0100
 last_modified_at: 2037-11-03
 permalink: /articles/denmark-krone-peg-2015
 excerpt: "When Switzerland let its franc go in January 2015, money rushed into Denmark. The central bank cut its rate to -0.75%, bought foreign currency for 275 billion kroner and kept the krone where it was."
-description: "The Danish krone peg in 2015: after the Swiss franc floor ended, Denmark cut rates to -0.75%, bought 275 billion kroner of foreign currency and stopped selling bonds."
+description: "The Danish krone peg in 2015: after the Swiss floor ended, Denmark cut rates to -0.75%, bought 275 billion kroner of foreign currency and stopped selling bonds."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Investors who had just watched Switzerland give up its currency floor bet that Denmark would be next. Copenhagen answered with negative interest rates, a pile of euros and a government that stopped borrowing."
+standfirst: "Investors who had just watched Switzerland give up its currency floor bet that Denmark would be next. Copenhagen answered with negative interest rates, a pile of foreign currency and a government that stopped selling bonds."
 cover:
   image: /assets/images/articles/denmark-krone-peg-2015/cover.jpg
   alt: "The headquarters of Danmarks Nationalbank in Copenhagen, a long block of dark glass with a wall of pale stone columns at one end, standing on a stone base with a row of young trees in front of it."
@@ -30,7 +30,7 @@ How did a small country keep its currency fixed to the euro when investors bet h
 
 ## Switzerland Let Go and Denmark Was Next in Line
 
-For more than three years the Swiss National Bank had promised to sell as many francs as it took to keep a euro worth at least 1.20 francs. On the morning of 15 January 2015 it dropped that promise without warning, and the franc jumped against the euro within minutes ([the Swiss story is told here](/articles/swiss-franc-unpeg-2015)). A week later the European Central Bank announced that it would buy government bonds on a large scale, which pushed euro interest rates down further and weakened the euro. For anyone holding euros, a currency tied to the euro by a promise suddenly looked like a cheap bet.
+For more than three years the Swiss National Bank had promised to sell as many francs as it took to keep a euro worth at least 1.20 francs. On the morning of 15 January 2015 it dropped that promise without warning, and the franc jumped against the euro within minutes, a morning I wrote about in [how Switzerland gave up its franc floor](/articles/swiss-franc-unpeg-2015). A week later the European Central Bank announced that it would buy government bonds on a large scale, which pushed euro interest rates down further and weakened the euro. For anyone holding euros, a currency tied to the euro by a promise suddenly looked like a cheap bet.
 
 Denmark was the obvious one to try. The two currencies took very different paths that winter:
 
@@ -59,7 +59,7 @@ euro = euro / euro.loc["2015-01-14"] * 100
 
 **The euro lost about a seventh of its value in francs in one day, and its price in kroner barely moved.**
 
-Both currencies drew money from investors leaving the euro. Switzerland had decided that holding its floor cost more than it was worth. Denmark said from the first day that its peg would stay, and over the next few weeks it had to show that it meant it.
+Both currencies drew money from investors leaving the euro. Switzerland had decided that holding its floor cost more than it was worth. Denmark said its peg would stay, and over the next few weeks it had to show that it meant it.
 
 ## A Peg Older Than the Euro
 
@@ -92,7 +92,7 @@ Denmark has no inflation target of its own: it keeps prices stable by tying its 
 
 ## Four Rate Cuts in Three Weeks
 
-The first defence was the interest rate. When money flows into a currency, a central bank can make holding it more expensive. The rate that mattered was the one on certificates of deposit, which is what Danish banks earn on the money they park at the central bank. It was already slightly negative, and Danmarks Nationalbank cut it on 19, 22 and 29 January and again on 5 February 2015, until it stood at -0.75%:[^dnrate]
+The first defence was the interest rate. When money flows into a currency, a central bank can make holding it more expensive. The rate that mattered was the one on certificates of deposit, which is what Danish banks earn on the money they park at the central bank. It was already slightly negative, and Danmarks Nationalbank cut it three times in the second half of January and again on 5 February 2015, until it stood at -0.75%:[^dnrate]
 
 {% capture code_rates %}
 ```python
@@ -189,7 +189,7 @@ In 2015 the krone was pushed up and the central bank took in foreign currency, a
 
 **What I did to it:** I averaged the daily krone rate by month for the long view and drew the ERM II central rate of 7.46038 and the band of 2.25% on either side next to it. For the Swiss comparison I set the price of a euro in kroner and in francs to 100 on 14 January 2015. For the comparison with 2020 I turned the krone into its percentage distance from the central rate and counted trading days from 14 January 2015 and from 2 March 2020. Policy rates are carried forward over days without a value, and the long view keeps the rate at the end of each month.
 
-**Limits:** the planned chart of the central bank's reserves is left out, because the yearly reserve figures available end each year in December and miss the build-up of early 2015 and its reversal within the same year. The intervention amounts and reserve levels in the text come from Danmarks Nationalbank's monthly releases, not from the charts. The exchange rate shows how well the peg held, not how much it cost to hold it, and the reasons investors bought or sold kroner come from the sources at the foot of the page.
+**Limits:** the intervention amounts and reserve levels in the text come from Danmarks Nationalbank's monthly releases, not from the charts. The exchange rate shows how well the peg held, not how much it cost to hold it, and the reasons investors bought or sold kroner come from the sources at the foot of the page.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the BIS and OECD data directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

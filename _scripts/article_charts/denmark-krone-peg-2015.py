@@ -118,7 +118,7 @@ def charts() -> dict:
             {"Denmark": "Kroner per euro", "Switzerland": "Swiss francs per euro"},
             "number",
             2,
-            markers=markers(("2015-01-15", "Swiss floor ends"), ("2015-01-22", "ECB bond buying")),
+            markers=markers(("2015-01-15", "Swiss floor ends")),
         ),
         "subtitle": "Price of a euro, 14 January 2015 = 100, daily, December 2014 to June 2015",
         "note": [
@@ -140,8 +140,8 @@ def charts() -> dict:
         "subtitle": "Policy rate in percent, daily from 2014 to 2016 and at the end of each month from 2014 to 2025",
         "note": [
             "For Denmark the BIS policy rate is the rate on Danmarks Nationalbank's certificates of deposit, the rate banks get for parking money at the central bank. For Switzerland it is the SNB's target rate (its policy rate from June 2019).",
-            "For the euro area the BIS series is the ECB's main refinancing rate until September 2024 and its deposit rate after that. Until then the ECB's deposit rate, the one to set next to Denmark's, was lower than the line shows (-0.20% in 2015 against 0.05%), so the euro area is left out of the first tab.",
-            "Denmark cut its rate four times between 19 January and 5 February 2015, from -0.05% to -0.75%. It went back up to -0.65% in January 2016. In December 2025 it was 1.60%, against 2.00% in the euro area.",
+            "For the euro area the BIS series is the ECB's main refinancing rate until September 2024 and its deposit rate after that. Until then the ECB's deposit rate, the one to set next to Denmark's, was lower than the line shows (-0.20% for most of 2015 against 0.05%), so the euro area is left out of the first tab.",
+            "Denmark cut its rate four times, in cuts that took effect between 20 January and 6 February 2015, from -0.05% to -0.75%. It went back up to -0.65% in January 2016. In December 2025 it was 1.60%, against 2.00% in the euro area.",
         ],
         "source": BIS_RATES,
         "tabs": [
@@ -205,12 +205,12 @@ def charts() -> dict:
             {"2015": "From 14 January 2015", "2020": "From 2 March 2020"},
             "number",
             3,
-            markers=markers(("1", "2015: Swiss floor ends"), ("13", "2020: Danish rate rise")),
+            markers=markers(("13", "2020: rate rise")),
         ),
         "subtitle": "Percent above (weaker krone) or below (stronger krone) 7.46038 kroner per euro, by trading days, 90 days",
         "note": [
             "Day 0 is 14 January 2015, the day before the Swiss floor ended, and 2 March 2020, the start of the month in which the pandemic hit markets in Europe. Above zero a euro cost more kroner than the central rate, so the krone was weak; below zero it was strong.",
-            "The 2020 marker sits on 19 March 2020, the day Danmarks Nationalbank announced its rate rise to -0.60%.",
+            "Day 1 of 2015 is 15 January, the day the Swiss floor ended. The marker sits on 19 March 2020, the day Danmarks Nationalbank announced its rate rise to -0.60%.",
         ],
         "source": BIS_FX,
     }
