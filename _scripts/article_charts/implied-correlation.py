@@ -112,10 +112,11 @@ def fetch_baskets():
     return baskets, close, adjusted
 
 
-def realised_correlation(baskets, close, adjusted, window=WINDOW, equal=False):
+def realised_correlation(baskets, close, adjusted, index_returns, window=WINDOW, basket_volatility=False):
     from financetoolkit.options import get_implied_correlation
 
     returns = np.log(adjusted).diff()
+    index_returns = index_returns.reindex(returns.index)
     out = {}
     for i, day in enumerate(returns.index):
         if day.year not in baskets:
@@ -127,13 +128,14 @@ def realised_correlation(baskets, close, adjusted, window=WINDOW, equal=False):
         weights = (close.loc[day, basket["tickers"]] * basket["shares"]).dropna()
         covered = ahead[weights.index].notna().mean() >= 0.95
         weights = weights[covered[covered].index]
-        if equal:
-            weights = weights * 0 + 1
         ahead = ahead[weights.index].fillna(0)
         weights = weights / weights.sum()
         member_volatility = ahead.std() * np.sqrt(252)
-        basket_volatility = (ahead * weights).sum(axis=1).std() * np.sqrt(252)
-        out[day] = get_implied_correlation(basket_volatility, member_volatility, weights)
+        if basket_volatility:
+            whole = (ahead * weights).sum(axis=1).std() * np.sqrt(252)
+        else:
+            whole = index_returns.iloc[i + 1:i + 1 + window].std() * np.sqrt(252)
+        out[day] = get_implied_correlation(whole, member_volatility, weights)
     return pd.Series(out) * 100
 
 
@@ -166,7 +168,7 @@ def main():
         ],
         "note": [
             f"The index gives the average correlation that S&P 500 options price for the 50 largest members over the next three months, times 100: 0 when the shares are expected to move independently, 100 when they are expected to move as one. Its average from 2007 to 2025 was {implied.mean():.0f}.",
-            f"Highest close {implied.max():.1f} on {implied.idxmax():%-d %B %Y}, highest in 2008 {implied.loc['2008'].max():.1f} on {implied.loc['2008'].idxmax():%-d %B %Y}, lowest {implied.min():.1f} on {implied.idxmin():%-d %B %Y}. Cboe published the index family in 2021; the earlier values are calculated back.",
+            f"Highest close {implied.max():.1f} on {implied.idxmax():%-d %B %Y}, highest in 2020 {implied.loc['2020'].max():.1f} on {implied.loc['2020'].idxmax():%-d %B %Y} (the weekly closes plotted are lower), highest in 2008 {implied.loc['2008'].max():.1f} on {implied.loc['2008'].idxmax():%-d %B %Y}, lowest {implied.min():.1f} on {implied.idxmin():%-d %B %Y}. The data runs from 29 January 2007; Cboe describes the index in a factsheet of 2021.",
         ],
     }
 
@@ -200,7 +202,8 @@ def main():
     baskets, member_close, member_adjusted = fetch_baskets()
     for year in (2007, 2016, 2025):
         print(year, baskets[year]["tickers"][:10])
-    realised = realised_correlation(baskets, member_close, member_adjusted)
+    index_returns = np.log(close["^GSPC"]).diff()
+    realised = realised_correlation(baskets, member_close, member_adjusted, index_returns)
     pair = pd.DataFrame({"implied": implied, "realised": realised}).dropna()
     gap = pair["implied"] - pair["realised"]
     first_days = pair.groupby(pair.index.to_period("Q")).head(1)
@@ -211,6 +214,9 @@ def main():
 
     early, late = quarter_gap.loc["2009":"2016"], quarter_gap.loc["2017":"2025"]
     yearly = gap.resample("YE").mean()
+    print("neutral split 2007-2015", r(quarter_gap.loc["2007":"2015"].mean(), 1), r(t_value(quarter_gap.loc["2007":"2015"]), 2),
+          "2016-2025", r(quarter_gap.loc["2016":"2025"].mean(), 1), r(t_value(quarter_gap.loc["2016":"2025"]), 2))
+    print("2020 high", implied.loc["2020"].idxmax().date(), implied.loc["2020"].max())
     print("days", len(pair), pair.index[0].date(), pair.index[-1].date(), "implied", r(pair["implied"].mean(), 1),
           "realised", r(pair["realised"].mean(), 1), "gap", r(gap.mean(), 1), "share above", r((gap > 0).mean(), 2))
     print("quarters 2009-2016", len(early), r(early.mean(), 1), r(t_value(early), 2), r((early > 0).mean(), 2),
@@ -221,13 +227,13 @@ def main():
     charts["imc-gap"] = {
         "type": "tabs",
         "title": "Implied correlation and the correlation that followed",
+        "source": f"Cboe, COR3M; S&P 500 members and their daily prices via FinancialModelingPrep; {END_NOTE}",
         "tabs": [
             {
                 "label": "Month by month",
                 "type": "line",
                 "title": "Implied correlation and the correlation that followed",
                 "subtitle": "COR3M at the end of each month and the realised average correlation of the 50 largest S&P 500 shares over the next 63 trading days, 0 to 100, January 2007 to September 2025",
-                "source": f"Cboe, COR3M; S&P 500 members and their daily prices via FinancialModelingPrep; {END_NOTE}",
                 "format": "number",
                 "x": [d.strftime("%Y-%m") for d in month_end.index],
                 "series": [
@@ -240,15 +246,14 @@ def main():
                 "type": "bar",
                 "title": "Implied minus realised correlation, by year",
                 "subtitle": "Average over the trading days of each year of COR3M minus the realised correlation of the next 63 trading days, in points, 2007 to 2025",
-                "source": f"Cboe, COR3M; S&P 500 members and their daily prices via FinancialModelingPrep; {END_NOTE}",
                 "format": "number",
                 "x": [str(d.year) for d in yearly.index],
                 "series": [{"name": "Implied minus realised", "data": [r(v, 2) for v in yearly]}],
             },
         ],
         "note": [
-            "The realised correlation is measured the way Cboe builds the index: the 50 largest S&P 500 members at the end of the year before, weighted by market value, one share class per company, with the same formula fed with the volatilities of their daily returns over the next 63 trading days. Cboe's basket is reset every day and its weights may differ, so a point or two of the gap can come from the basket.",
-            f"Over all {len(pair):,} days the index averaged {pair['implied'].mean():.0f} and the correlation that followed {pair['realised'].mean():.0f}; the index was the higher of the two on {(gap > 0).mean():.0%} of the days. On the first trading day of each quarter, which avoids overlapping windows, the gap averaged {early.mean():.0f} points from 2009 to 2016 (t-value {t_value(early):.1f}, above zero in {(early > 0).mean():.0%} of {len(early)} quarters) and {late.mean():.0f} from 2017 to 2025 (t-value {t_value(late):.1f}, above zero in {(late > 0).mean():.0%} of {len(late)} quarters).",
+            "The realised correlation uses the formula of the index: the realised volatility of the S&P 500 over the next 63 trading days against the realised volatilities of the 50 largest members at the end of the year before, weighted by market value, one share class per company. Cboe resets its basket every day and uses option volatilities, so a point or two of the gap can come from the construction.",
+            f"Over all {len(pair):,} days the index averaged {pair['implied'].mean():.0f} and the correlation that followed {pair['realised'].mean():.0f}; the index was the higher of the two on {(gap > 0).mean():.0%} of the days. On the first trading day of each quarter, which avoids overlapping windows, the gap averaged {quarter_gap.mean():.1f} points (t-value {t_value(quarter_gap):.1f}), {early.mean():.0f} points from 2009 to 2016 (t-value {t_value(early):.1f}, above zero in {(early > 0).mean():.0%} of {len(early)} quarters) and {late.mean():.0f} from 2017 to 2025 (t-value {t_value(late):.1f}, above zero in {(late > 0).mean():.0%} of {len(late)} quarters). The split at 2017 was chosen after looking at the yearly gaps; split at 2016 instead, the gap was {quarter_gap.loc['2007':'2015'].mean():.1f} points from 2007 to 2015 and {quarter_gap.loc['2016':'2025'].mean():.1f} from 2016 to 2025.",
             "The last 63 trading days of 2025 have no complete window ahead, so the realised series ends on 1 October 2025 and 2025 in the yearly gap covers January to September.",
         ],
     }
@@ -266,13 +271,13 @@ def main():
     charts["imc-returns"] = {
         "type": "tabs",
         "title": "S&P 500 return over the next three months",
+        "source": source_returns,
         "tabs": [
             {
                 "label": "By implied correlation",
                 "type": "bar",
                 "title": "S&P 500 return over the next three months, by implied correlation",
                 "subtitle": "Average total return over the three months after each month-end, month-ends in fifths by COR3M, January 2007 to September 2025",
-                "source": source_returns,
                 "format": "percent",
                 "xname": "Implied correlation at the month-end",
                 "x": FIFTHS,
@@ -283,7 +288,6 @@ def main():
                 "type": "bar",
                 "title": "S&P 500 return over the next three months, by the VIX",
                 "subtitle": "Average total return over the three months after each month-end, month-ends in fifths by the VIX, January 2007 to September 2025",
-                "source": source_returns,
                 "format": "percent",
                 "xname": "VIX at the month-end",
                 "x": FIFTHS,
@@ -297,13 +301,13 @@ def main():
     }
 
     # 5. the gap measured three ways
-    equal = realised_correlation(baskets, member_close, member_adjusted, equal=True)
-    month_ahead = realised_correlation(baskets, member_close, member_adjusted, window=21)
+    basket = realised_correlation(baskets, member_close, member_adjusted, index_returns, basket_volatility=True)
+    month_ahead = realised_correlation(baskets, member_close, member_adjusted, index_returns, window=21)
     one_month = close["^COR1M"].dropna()
     variants = {
-        "Market-weighted, three months": (implied, realised),
-        "Equal-weighted, three months": (implied, equal),
-        "One month": (one_month, month_ahead),
+        "Three months, S&P 500 volatility": (implied, realised),
+        "Three months, basket volatility": (implied, basket),
+        "One month, S&P 500 volatility": (one_month, month_ahead),
     }
     rows = {}
     for name, (imp, real) in variants.items():
@@ -335,7 +339,7 @@ def main():
             {"name": "2017 to 2025", "data": [r(b, 2) for _, b in rows.values()]},
         ],
         "note": [
-            "Market-weighted: the 50 largest shares weighted by market value, as in the index. Equal-weighted: the same 50 shares, each with the same weight. One month: Cboe's one-month index (COR1M) against the realised correlation of the market-weighted basket over the next 21 trading days.",
+            "S&P 500 volatility: the realised volatility of the whole index against those of its 50 largest members, as in the index. Basket volatility: the volatility of the 50 shares held together instead of the whole index, which makes the realised correlation the exact weighted average correlation of the 50. One month: Cboe's one-month index (COR1M) against the realised correlation over the next 21 trading days.",
             f"The one-month index falls in the first month of every quarter, when most companies report: it stood {-season.iloc[0]:.0%} below its own three-month average then, on average, against {season.iloc[1]:.0%} and {season.iloc[2]:.0%} above it in the second and third month. The three-month index hardly shows it.",
         ],
     }
