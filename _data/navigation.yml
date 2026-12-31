@@ -4239,8 +4239,6 @@ modelling:
     children:
       - title: "About This Guide"
         url: /modelling/introduction#about-this-guide
-      - title: "The Example We Follow"
-        url: /modelling/introduction#the-example-we-follow
       - title: "Four Ways to Automate a Decision"
         url: /modelling/introduction#four-ways-to-automate-a-decision
       - title: "What Each Chapter Covers"

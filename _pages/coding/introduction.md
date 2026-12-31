@@ -25,13 +25,9 @@ You do not need any experience with AI agents to follow along:
 
 {% include mf-cards.html cols="3" tone="you" items="users~Who it is for~Anyone who builds or uses financial models, for example as an analyst, portfolio manager, risk manager or developer.|laptop-code~What you need~Some Python, so that you can read what the agent writes, and the basics of finance. You choose a coding agent in chapter 3.|flag-checkered~What you get~An empty project to start your own model in, three models worked out from question to answer, and the steps to bring a model into use." %}
 
+Every chapter uses the same example, a manager of an equity fund of EUR 2 billion who wonders whether a simple model can pick better shares. The model gives each company a score for how profitable it is and how much debt it carries, and the fund buys more of the companies that score well. On past years this would have earned 1.0% a year more than the market, before costs. The fund and its figures are made up, but you will get the same questions with a model of your own, such as how much of that 1.0% is left after costs.
+
 Words with a dotted line under them have a short explanation, which you see when you point at them or tap them.
-
-## The Example We Follow
-
-A fund manager runs an equity fund of EUR 2 billion and wonders whether a simple model can pick better shares. The model gives every company a score for how profitable it is and how much debt it carries. The fund then buys more of the companies that score well and less of those that score badly. Tested on past years, this would have earned 1.0% a year more than the market, before costs.
-
-This share-picking model returns in every chapter, from the first check on the data to the approval at the end. The fund and its figures are made up, but the questions are the ones you will get with a model of your own. How much of that 1.0% is left after costs, for example, and will it come back in later years?
 
 ## Four Ways to Automate a Decision
 
