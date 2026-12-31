@@ -4,8 +4,8 @@ seo_title: "Australian Dollar Float 1983: Why It Happened and What Followed"
 date: 2037-07-14 15:00:00 +0200
 last_modified_at: 2037-07-14
 permalink: /articles/australia-dollar-float-1983
-excerpt: "On 12 December 1983 Australia stopped setting the price of its dollar. Within three years the dollar had lost 38% of its value against the US dollar, and interest rates did the defending."
-description: "The Australian dollar float of December 1983: why the Hawke government let the dollar go, how it fell 38% by July 1986 and what the 'banana republic' slide cost."
+excerpt: "On 12 December 1983 Australia stopped setting the price of its dollar. By the end of July 1986 the dollar had lost more than a third of its value against the US dollar, and interest rates did the defending."
+description: "The Australian dollar float of December 1983: why the Hawke government let the dollar go, how it lost more than a third by July 1986 and what the 'banana republic' slide cost."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For decades a committee of officials in Canberra decided each morning what an Australian dollar was worth. In December 1983 the government handed that decision to the market, and the market soon tested it."
+standfirst: "Until December 1983 a committee of officials decided what an Australian dollar was worth, first each week and later each morning. Then the government handed that decision to the market, and the market soon tested it."
 cover:
   image: /assets/images/articles/australia-dollar-float-1983/cover.jpg
   alt: "The long white front of Old Parliament House in Canberra under a blue sky, with a wide green lawn in front of it, trees on both sides and a hill behind."
@@ -26,7 +26,7 @@ cover:
 
 On Friday 9 December 1983 the Treasurer, Paul Keating, told the press in Canberra that the Australian dollar would float. From the Monday the Reserve Bank would no longer announce each morning what the currency was worth, and most of the rules that kept money from moving in and out of the country would go. Next to Keating sat the governor of the Reserve Bank, Bob Johnston, and not the head of the Treasury, who had argued against it.
 
-Why did a government only nine months in office give up control of its currency? By then it had very little control left. Every dollar that speculators brought into the country had to be bought by the central bank, and with that went its grip on interest rates at home. The float gave that control back, at the price of a currency that could fall without anyone deciding it should, and in 1985 and 1986 it fell by more than a third. The story is told with the Bank for International Settlements' daily exchange rates and cash rates and the Global Macro Database for inflation and the current account.
+Why did a government only nine months in office give up control of its currency? By then it had very little control left. Every dollar that speculators brought into the country had to be bought by the central bank, and with that went its grip on interest rates at home. The float gave that control back, at the price of a currency that could fall without anyone deciding it should, and by the end of July 1986 it had lost more than a third. The story is told with the Bank for International Settlements' daily exchange rates and cash rates and the Global Macro Database for inflation and the current account.
 
 ## A Price Set Every Morning
 
@@ -55,7 +55,7 @@ Bob Hawke's Labor party won the election of 5 March 1983, in the middle of a dee
 
 ## The Reserve Bank Could No Longer Control Its Own Money
 
-Under the crawling peg the Reserve Bank had to buy every foreign dollar that came in at the price it had set, paying with Australian dollars it created. In the words of a later governor, Glenn Stevens, inflows in anticipation of a revaluation "led conditions to become too easy".[^rba] With inflation still around a tenth a year, that was the last thing the bank wanted. It shows in the rate banks paid each other for overnight loans, which the bank would normally keep steady:
+Under the crawling peg the Reserve Bank had to buy every foreign dollar that came in at the price it had set, paying with Australian dollars it created. In the words of a later governor, Glenn Stevens, inflows in anticipation of a revaluation "led conditions to become too easy".[^rba] With inflation still around a tenth a year, that was the last thing the bank wanted. It shows in the rate banks paid each other for overnight loans in the days before the float:
 
 {% capture code_float %}
 ```python
@@ -73,9 +73,9 @@ cash = economics.get_central_bank_policy_rate(period="daily")["Australia"].dropn
 {% endcapture %}
 {% include ft-chart.html id="afl-float" src="/assets/data/article-charts.json" label="The Australian dollar and the overnight cash rate, October 1983 to March 1984" code=code_float mcp="Using the BIS data, what were the daily US dollar exchange rate of the Australian dollar and the overnight cash rate of Australia from October 1983 to March 1984?" %}
 
-**In the first week of December the overnight rate fell from about 11% to below 1%, because the banks were drowning in money from abroad.**
+**In the first week of December the overnight rate fell below 1%, while money from abroad poured into the banks.**
 
-Johnston wrote to Keating on 9 December that the bank recommended a float, given the volume of foreign currency it was having to buy.[^conv] The Treasury secretary, John Stone, preferred direct controls on money coming in and had said so in the cabinet room. The government decided by lunchtime, and on Monday 12 December the market opened without the Reserve Bank making a price for the first time in decades.[^rba]
+The Reserve Bank's own report for that year says the inflows grew strong again in November and particularly in early December, leaving an overhang of cash just before the float.[^ar84] Johnston wrote to Keating on 9 December that the bank recommended a float, given the volume of foreign currency it was having to buy.[^conv] The Treasury secretary, John Stone, preferred direct controls on money coming in and had said so in the cabinet room. The government decided by lunchtime, and on Monday 12 December the market opened without the Reserve Bank making a price for the first time in decades.[^rba]
 
 The dollar was worth about 91 US cents on the last day of the old rate. It dipped in the last weeks of December, then rose over the Australian summer, to close to 97 US cents in March 1984. Keating said at the time that speculators would now be speculating against themselves, and for a while that is what it looked like.
 
@@ -102,13 +102,13 @@ long_run = cents.groupby(cents.index.str[:7]).last()
 
 **From its high in March 1984 to its low at the end of July 1986, the dollar lost 38% against the US dollar.**
 
-The second blow came from Keating himself. On 14 May 1986, a day after figures showed another large deficit with the rest of the world, he told the radio host John Laws that without changes in policy Australia would end up a third-rate economy, "a banana republic".[^keating] The Reserve Bank later wrote that the market probably reacted more to that remark than to the credit rating downgrades of the same period. The dollar lost almost 4% that day and kept falling into the winter, to just under 60 US cents at the end of July.
+The second blow came from Keating himself. On 14 May 1986, a day after figures showed another large deficit with the rest of the world, he told the radio host John Laws that without changes in policy Australia would end up a third-rate economy, "a banana republic".[^keating] The dollar lost about 3.5% that day. It won most of that back within a week, then fell through June and July, to just under 60 US cents at the end of July.
 
 On 31 December 2025 an Australian dollar was worth about 67 US cents, about a quarter less than the 91 cents at which it was floated.
 
 ## Interest Rates Did the Defending
 
-A government that no longer sets its exchange rate still cares where it goes. A falling dollar makes imports dearer, and in a country that buys most of its machines, cars and electronics abroad that goes straight into prices. The Reserve Bank's answer was to make Australian dollars expensive to borrow, so that holding them paid well:
+A government that no longer sets its exchange rate still cares where it goes. A falling dollar makes imports dearer, and that goes straight into prices. Stephen Grenville, later a deputy governor of the Reserve Bank, wrote that the weak exchange rate was "the preoccupation of policy" from February 1985 until around September or October 1986.[^gren] The bank's answer was to make Australian dollars expensive to borrow, so that holding them paid well:
 
 {% capture code_cost %}
 ```python
@@ -158,14 +158,16 @@ then, now = then / then.iloc[0] * 100, now / now.iloc[0] * 100
 
 **Both times the dollar lost about a third from its peak month, but in the 1980s the cash rate went up by about 7 percentage points and after 2011 it went down by 3.**
 
-The difference came from inflation. In the 1980s a falling dollar threatened to set off another round of rising prices, so the bank had to lean against it. By 2011 it had an inflation target, in place since the early 1990s, and people believed it, so a cheaper dollar no longer fed through to prices the same way. The bank could let the currency fall and cut rates at the same time to help the parts of the economy that were not mining. Stevens called the floating dollar a shock absorber that worked "as intended".[^rba] At the end of 2025 the cash rate target was 3.6% and the dollar was worth about 67 US cents.
+In my reading the difference came from inflation. In the 1980s a falling dollar threatened to set off another round of rising prices, so the bank had to lean against it. By 2011 it had an inflation target, in place since the early 1990s, a few years after [New Zealand became the first country to adopt one](/articles/new-zealand-inflation-target-1990), and people believed it, so a cheaper dollar no longer fed through to prices the same way. The bank could let the currency fall and cut rates at the same time to help the parts of the economy that were not mining. Looking back on thirty years of floating in November 2013, in the middle of that fall, Stevens said the dollar had acted as a shock absorber "as intended".[^rba] At the end of 2025 the cash rate target was 3.6% and the dollar was worth about 67 US cents.
 
 For a commodity exporter with a floating currency, the series I would watch are its export prices against the prices it pays for imports, the exchange rate that follows them and the inflation rate after a fall. The first two show when the dollar is likely to move, and the inflation rate shows whether the central bank can let it fall without raising rates.
 
 [^conv]: [Selwyn Cornish and John Hawkins, Happy birthday AUD: how our Australian dollar was floated, 40 years ago this week, The Conversation, 3 December 2023](https://theconversation.com/happy-birthday-aud-how-our-australian-dollar-was-floated-40-years-ago-this-week-217548){:target="_blank"}
 [^rba]: [Glenn Stevens, The Australian Dollar: Thirty Years of Floating, Reserve Bank of Australia, 21 November 2013](https://www.rba.gov.au/speeches/2013/sp-gov-211113.html){:target="_blank"}
-[^keating]: [Paul Keating, 'Banana Republic' statement, 40 years on, 14 May 2026](https://www.paulkeating.net.au/shop/item/banana-republic-statement-40-years-on-remarks-by-pj-keating-in-response-to-requests-for-comment-14-may-2026){:target="_blank"}
-[^cad]: [Reserve Bank of Australia, Research Discussion Paper 2007-02, The History of Australia's Current Account](https://www.rba.gov.au/publications/rdp/2007/2007-02/history-australia-current.html){:target="_blank"}
+[^keating]: [Paul Keating, 'Banana Republic' statement, 40 years on, 14 May 2026](https://www.paulkeating.net.au/persistent/catalogue_files/products/20260514bananarepublic40yearson.pdf){:target="_blank"}
+[^ar84]: [Reserve Bank of Australia, Annual Report 1984, The Economy and the Bank's Policies](https://www.rba.gov.au/publications/annual-reports/rba/1984/eco-bank-pol.html){:target="_blank"}
+[^gren]: [Stephen Grenville, The Evolution of Monetary Policy: From Money Targets to Inflation Targets, Reserve Bank of Australia conference, 1997](https://www.rba.gov.au/publications/confs/1997/grenville.html){:target="_blank"}
+[^cad]: [Rochelle Belkar, Lynne Cockerell and Christopher Kent, The History of Australia's Current Account, Reserve Bank of Australia, Research Discussion Paper 2007-02](https://www.rba.gov.au/publications/rdp/2007/2007-02/history-australia-current.html){:target="_blank"}
 
 ### Data and method
 
@@ -179,6 +181,6 @@ For a commodity exporter with a floating currency, the series I would watch are 
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** Glenn Stevens, "[The Australian Dollar: Thirty Years of Floating](https://www.rba.gov.au/speeches/2013/sp-gov-211113.html){:target="_blank"}" (Reserve Bank of Australia, 2013), on why the float came and how it worked out. Adrian Blundell-Wignall, Jerome Fahrer and Alexandra Heath, "[Major Influences on the Australian Dollar Exchange Rate](https://www.rba.gov.au/publications/confs/1993/blundell-wignall-fahrer-heath.html){:target="_blank"}" (Reserve Bank of Australia conference volume, 1993), on the terms of trade and interest rates behind the dollar's moves. Tim Atkin, Mark Caputo, Tim Robinson and Hao Wang, "[Macroeconomic Consequences of Terms of Trade Episodes, Past and Present](https://www.rba.gov.au/publications/rdp/2014/2014-01.html){:target="_blank"}" (Reserve Bank of Australia, Research Discussion Paper 2014-01), which compares the booms and busts of export prices and how the economy took them.
+**Further reading:** Glenn Stevens, "[The Australian Dollar: Thirty Years of Floating](https://www.rba.gov.au/speeches/2013/sp-gov-211113.html){:target="_blank"}" (Reserve Bank of Australia, 2013), on why the float came and how it worked out. Adrian Blundell-Wignall, Jerome Fahrer and Alexandra Heath, "[Major Influences on the Australian Dollar Exchange Rate](https://www.rba.gov.au/publications/confs/1993/blundell-wignall-fahrer-heath.html){:target="_blank"}" (Reserve Bank of Australia conference volume, 1993), on the terms of trade and interest rates behind the dollar's moves. Tim Atkin, Mark Caputo, Tim Robinson and Hao Wang, "[Macroeconomic Consequences of Terms of Trade Episodes, Past and Present](https://www.rba.gov.au/publications/rdp/2014/pdf/rdp2014-01.pdf){:target="_blank"}" (Reserve Bank of Australia, Research Discussion Paper 2014-01), which compares the booms and busts of export prices and how the economy took them.
 
 {% include ft-charts-script.html %}

@@ -90,7 +90,7 @@ def charts() -> dict:
         "subtitle": "US cents per Australian dollar at the end of each month, January 1976 to December 1983",
         "note": [
             f"The dollar was worth {month_end.loc['1976-10']:.1f} US cents at the end of October 1976 and {month_end.loc['1976-12']:.1f} at the end of December, after the devaluation of November 1976 and the start of the crawling peg. It was {cents.loc['1983-03-07']:.1f} on 7 March 1983 and {cents.loc['1983-03-08']:.1f} on 8 March, after the devaluation that followed the election of 5 March.",
-            "Until December 1983 the rate was set by a committee of officials, from 1976 against a basket of the currencies of Australia's trading partners, so a move against the US dollar can come from the US dollar as well.",
+            "Until December 1983 the rate was set by a committee of officials against a basket of the currencies of Australia's trading partners, so a move against the US dollar can come from the US dollar as well.",
         ],
         "source": BIS_FX,
         "x": list(managed.index),
@@ -112,7 +112,7 @@ def charts() -> dict:
         "title": "The Australian dollar and the overnight cash rate around the float",
         "subtitle": "US cents per Australian dollar and the overnight cash rate, daily, October 1983 to March 1984",
         "note": [
-            f"The cash rate is the rate on overnight loans between banks. It was {policy.loc['1983-11-30']:.1%} on 30 November 1983 and {early_dec.min():.2%} on {day(early_dec.idxmin())}, as the money that came in to buy Australian dollars flooded the banks with cash.",
+            f"The cash rate is the rate on overnight loans between banks. It was {policy.loc['1983-11-30']:.1%} on 30 November 1983 and {early_dec.min():.2%} on {day(early_dec.idxmin())}, while money from abroad poured into the banks just before the float.",
             f"The dollar was worth {cents.loc['1983-12-09']:.1f} US cents on 9 December, the last day of the old rate, and {spring.max():.1f} at its highest after the float, on {day(spring.idxmax())}.",
             "Before 1990 the Reserve Bank did not announce a target for the cash rate, so the series is the market rate of each day and jumps from one day to the next.",
         ],
@@ -182,7 +182,7 @@ def charts() -> dict:
         ],
         "source": f"{BIS_POL} (cash rate) and {GMD} (inflation, current account)",
         "tabs": [
-            tab("Cash rate", line("Overnight cash rate in Australia, average of each month", cash_month, {"Cash": "Cash rate"}, "percent", markers=markers(("1983-12", "Float"), ("1986-05", "Banana republic")))),
+            tab("Cash rate", line("Overnight cash rate in Australia, average of each month", cash_month, {"Cash": "Cash rate"}, "percent", markers=markers(("1983-12", "Float")))),
             tab("Inflation", line("Consumer price inflation in Australia", years, {"Inflation": "Inflation"}, "percent", markers=markers(("1983", "Float")))),
             tab("Current account", line("Current account balance of Australia as a share of GDP", years, {"Account": "Current account"}, "percent", area=True, markers=markers(("1983", "Float")))),
         ],
