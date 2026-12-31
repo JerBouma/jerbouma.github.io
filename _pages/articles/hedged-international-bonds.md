@@ -4,8 +4,8 @@ seo_title: "Hedged International Bonds: Nine Countries, 1990 to 2025"
 date: 2038-01-19 15:00:00 +0100
 last_modified_at: 2038-01-19
 permalink: /articles/hedged-international-bonds
-excerpt: "For investors in nine countries from 1990 to 2025, foreign government bonds with a currency hedge returned 5.1% a year, the same as their own bonds. The higher foreign yield went into the price of the hedge, and the swings were about a fifth smaller."
-description: "Hedged international bonds tested for nine countries, 1990 to 2025: the hedge turned the foreign yield into the home yield, returns matched home bonds and swings were smaller."
+excerpt: "For investors in nine countries from 1990 to 2025, foreign government bonds with the currency hedged earned about 5% a year, the same as bonds at home. The hedge hands the higher yield abroad back, and the swings were only a little smaller."
+description: "Hedged international bonds tested for nine countries, 1990 to 2025: after the hedge a foreign bond yielded and returned about what a bond at home did, and swung a little less."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "A foreign government bond often yields more than the one at home. Once the currency risk is hedged away, the question is what is left of that extra yield, and of the reason to own it."
+standfirst: "A foreign government bond often yields more than the one at home. Once the currency risk is hedged away, I wanted to know how much of that extra yield is left, and whether there is still a reason to own it."
 key_points:
-  - "From 1990 to 2025 hedged foreign government bonds returned 5.1% a year on average for investors in nine countries, the same as their own bonds. In none of the nine could the difference be told apart from chance."
-  - "The hedge turned the foreign yield into roughly the home yield: for a Japanese investor an average foreign yield of 4.1% became 1.5%, close to the 1.7% of Japanese bonds."
-  - "Hedged foreign bonds swung about a fifth less than own bonds from month to month, but over whole years only about a fifteenth less, and in 2022 they lost as much: 13% on average."
+  - "With the currency hedged, foreign government bonds earned about 5% a year from 1990 to 2025 for investors in nine countries, the same as their bonds at home."
+  - "The hedge turns the higher yield abroad into roughly the yield at home. For a Japanese investor, foreign bonds that yielded about 4% came to about 1.5% after the hedge."
+  - "From month to month hedged foreign bonds swung about a fifth less than bonds at home. Over whole years they swung only a little less, and in 2022 they fell just as far."
 cover:
   image: /assets/images/articles/hedged-international-bonds/cover.jpg
   alt: "Painting of a wooden jetty with a tall beacon in a rough grey sea under dark storm clouds, with a sailing boat close to the jetty and other ships further out."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In December 2023 a ten-year US Treasury yielded 4.0%. For a Japanese investor who hedged the dollar, the same bond yielded minus 1.2%, while a ten-year Japanese government bond yielded 0.6%.
+In December 2023 a ten-year US Treasury yielded 4%. A Japanese investor who bought it and hedged the dollar got less than nothing, while a Japanese government bond of the same length yielded a little over half a percent.
 
-Is a foreign bond worth more than one at home once the currency is hedged? For investors in nine countries from 1990 to 2025, hedged foreign bonds returned what their own bonds did, about 5.1% a year, and swung somewhat less. The reason is the hedge itself: it swaps the foreign interest rate for your own, so the higher yield abroad goes into its price.
+Is a foreign bond worth more than one at home once the currency is hedged? For investors in nine countries from 1990 to 2025, it earned about what their own bonds did, roughly 5% a year, and swung a little less. The reason is the hedge itself. It swaps the foreign short-term interest rate for your own, so the higher yield abroad is mostly paid away in the price of the hedge.
 
 This matters for every pension fund and insurer that holds bonds from more than one country, because the yield on the screen is not the yield it earns after the hedge. I test it for an investor in each of nine countries who holds the ten-year government bonds of the other eight, with yields and interest rates of the OECD and the Bank for International Settlements (BIS), and check it on the Jordà-Schularick-Taylor Macrohistory Database from 1974. What a hedge does for foreign shares is a different question, with [its own answer per country](/articles/currency-hedging-foreign-stocks).
 
 ## The Hedge Swaps the Foreign Rate for Your Own
 
-A currency hedge is a contract to sell the foreign currency later at a rate fixed in advance. The bank that writes it can borrow in one currency and lend in the other, so its price follows from the gap between the two short-term interest rates. This is called covered interest parity. An investor with low rates at home, as in Japan, pays that gap, and one with high rates, as in Australia, receives it. What the hedged bond yields is then the foreign yield, minus the foreign short-term rate, plus the one at home.
+A currency hedge is a contract to sell the foreign currency later at a rate fixed today. Its price follows from the gap between the short-term interest rates of the two countries, which is called covered interest parity. An investor with low rates at home, as in Japan, pays that gap, and one with high rates at home, as in Australia, receives it. So a hedged foreign bond yields the foreign yield, minus the foreign short-term rate, plus the short-term rate at home.
 
-The foreign yield looked the same from every country, about 3.9% on average. After the hedge it came close to each investor's own:
+For every investor the hedge brought the foreign yield close to the yield of their own bonds:
 
 {% capture code_yield %}
 ```python
@@ -80,13 +80,13 @@ japan = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="hib-yield" src="/assets/data/article-charts.json" label="Average yield of foreign government bonds before and after a currency hedge and of the own bonds for investors in nine countries, and the US Treasury yield for a Japanese investor, January 1990 to December 2025" code=code_yield mcp="What were the long-term and short-term interest rates of the United States and Japan in December of every year from 1990 to 2025?" %}
 
-**For a Japanese investor an average foreign yield of 4.1% became 1.5% after the hedge, close to the 1.7% that Japanese bonds yielded.** An Australian had it the other way round: the 3.7% abroad became 5.5%, next to 5.4% at home. For all nine investors the hedged yield ended up within about half a percentage point of the home yield.
+**For a Japanese investor, foreign bonds that yielded about 4% on average came to about 1.5% after the hedge, close to the yield of Japanese bonds.** An Australian had it the other way round, and the hedge lifted the foreign yield up to the one at home. For all nine investors the hedged yield ended up within about half a percentage point of the home yield.
 
-For a Japanese buyer of US Treasuries the hedge turned against them. From the spring of 2022, when the Federal Reserve [started raising its rate](/articles/fed-hiking-cycle-2022) to fight inflation while the Bank of Japan kept its own near zero, the gap between the two short-term rates grew larger than the yield on the Treasury itself. The hedged Treasury then yielded less than nothing, for two years from late 2022. Higher Treasury yields didn't help that investor, because the dollar rates behind the hedge rose with them.
+The hedge could even take away more than the bond paid. From the spring of 2022 the Federal Reserve [raised its rate](/articles/fed-hiking-cycle-2022) to fight inflation, while the Bank of Japan kept its own near zero. The gap between the two short-term rates grew larger than the yield on the Treasury itself, so for two years from late 2022 a hedged Treasury yielded less than nothing to a Japanese investor. Higher Treasury yields didn't help, because the dollar rates behind the hedge rose with them.
 
 ## With a Hedge, Foreign Bonds Returned What Home Bonds Did
 
-If the hedge leaves roughly the home yield, it should also leave roughly the home return. Each comparison here puts all of the money in foreign bonds against all of it in home bonds, and over 36 years the returns matched:
+If the hedge leaves roughly the home yield, it should also leave roughly the home return. Over 36 years, all of the money in hedged foreign bonds did about as well as all of it in bonds at home:
 
 {% capture code_returns %}
 ```python
@@ -155,15 +155,15 @@ falls = pd.DataFrame({name: r.apply(worst_fall) for name, r in groups.items()})
 {% endcapture %}
 {% include ft-chart.html id="hib-returns" src="/assets/data/article-charts.json" label="Return, volatility and worst fall of foreign government bonds with and without a currency hedge and of the own bonds for investors in nine countries, January 1990 to December 2025" code=code_returns mcp="What were the long-term and short-term interest rates of Australia, Canada, Germany, Japan, Norway, Sweden, Switzerland, the United Kingdom and the United States in December of every year from 1989 to 2025?" %}
 
-**On average hedged foreign bonds returned 5.1% a year, exactly what the investors' own bonds returned.** The gap was never larger than about 1 percentage point a year, up for the British and down for the Swedes, and in none of the nine countries could it be told apart from chance. Without a hedge foreign bonds returned a little more, 5.3% on average, but the currency decided who gained: the Japanese got 5.6% that way, more than twice their hedged return. The foreign currencies ended the 36 years at about the same level against the yen, so the Japanese kept the higher foreign interest that the hedge would have handed back.
+**On average hedged foreign bonds returned about 5% a year, the same as the investors' own bonds.** In none of the nine countries was the gap more than about 1 percentage point a year, and in each it could simply be chance. Without a hedge the currency decided who gained. A Japanese investor earned more than twice the hedged return that way, because the foreign currencies ended the 36 years about where they started against the yen, so the higher interest abroad was never handed back.
 
-Where they differed was the risk. Volatility measures it: the usual size of the swings over a year. A hedge nearly halved the swings of foreign bonds, as an earlier [test of currency hedging](/articles/currency-hedging-foreign-stocks) also found for bonds, and with it the eight foreign markets together swung less than the investor's own bonds, at 4.5% against 5.7% a year. That held for eight of the nine investors. The worst fall from a high was smaller too, 21% against 23% on average.
+The difference was in the risk, measured by volatility, the usual size of the swings over a year. The hedge nearly halved the swings of foreign bonds, as an earlier [test of currency hedging](/articles/currency-hedging-foreign-stocks) also found. Hedged, the eight foreign markets together swung about a fifth less than the investor's own bonds, and that held for eight of the nine investors.
 
-Lee Thomas found this in 1989 in [The Performance of Currency-Hedged Foreign Bonds](https://rpc.cfainstitute.org/research/financial-analysts-journal/1989/the-performance-of-currency-hedged-foreign-bonds){:target="_blank"}, for a US investor: hedging can "substantially reduce the volatility of foreign bonds and foreign bond portfolios, while having little effect on their returns". Here the hedge lowered the swings of foreign bonds for all nine investors and left the average return almost unchanged, although for a single country, such as Japan, the currency moved the return a lot.
+Lee Thomas found the same in 1989 for a US investor, in [The Performance of Currency-Hedged Foreign Bonds](https://rpc.cfainstitute.org/research/financial-analysts-journal/1989/the-performance-of-currency-hedged-foreign-bonds){:target="_blank"}: hedging can "substantially reduce the volatility of foreign bonds and foreign bond portfolios, while having little effect on their returns".
 
 ## Bonds Moved More Alike, and Fell Together in 2022
 
-Hedged foreign bonds lower risk only when they move differently from the bonds at home. Correlation measures that: at one two series always move together, at zero they move independently. For most investors the correlation with their own bonds was high and rose over time:
+Hedged foreign bonds lower risk only when they move differently from the bonds at home. Correlation measures that: at one two series always move together, at zero they move independently. For most investors foreign and home bonds moved largely alike, and more so over time:
 
 {% capture code_together %}
 ```python
@@ -237,13 +237,13 @@ year_2022 = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="hib-together" src="/assets/data/article-charts.json" label="Five-year correlation of hedged foreign government bonds with the own bonds for investors in nine countries and for Japan, December 1994 to December 2025, and their returns in 2022" code=code_together mcp="What were the long-term interest rates of Australia, Canada, Germany, Japan, Norway, Sweden, Switzerland, the United Kingdom and the United States in December of every year from 2019 to 2025?" %}
 
-**For a Japanese investor the correlation was only about 0.4, yet swapping Japanese bonds for hedged foreign ones didn't lower the risk.** Japanese yields fell for most of the period, and from 2016 the Bank of Japan held its ten-year yield near zero under [yield curve control](/articles/yield-curve-control-japan), so after 2008 Japanese bonds swung far less than the hedged foreign ones. Putting half in each still lowered the monthly swings before 2008, as you would expect from a low correlation, but not after it and not over whole years. For the other eight investors the correlation rose from about 0.7 in the late 1990s to about 0.8 from the mid-2000s, and stayed close to that, so their bonds and the foreign ones moved largely alike.
+**For eight of the nine investors the correlation rose to about 0.8 from the mid-2000s, so their bonds and the foreign ones moved largely alike.** The exception was Japan, with a correlation of only about 0.4. Even so, swapping Japanese bonds for hedged foreign ones didn't lower the risk after 2008. Japanese yields fell for most of the period, and from 2016 the Bank of Japan held its ten-year yield near zero under [yield curve control](/articles/yield-curve-control-japan), so Japanese bonds were simply calmer than any mix of foreign ones.
 
-In 2022 inflation rose in nearly every rich country and central banks raised rates faster than in decades. Hedged foreign bonds lost 13% on average that year, as much as the investors' own bonds. Japanese bonds lost only 3%, because the Bank of Japan kept its cap on the yield, while a Japanese investor's hedged foreign bonds lost 16%. With yields rising everywhere at once, spreading over countries didn't cushion the fall.
+In 2022 inflation rose in nearly every rich country and central banks raised rates faster than in decades. Hedged foreign bonds lost about 13% on average that year, as much as the investors' own bonds. With yields rising everywhere at once, spreading over countries didn't cushion the fall. For a Japanese investor it made things worse: Japanese bonds lost only a little, because the Bank of Japan kept its cap on the yield, while the hedged foreign ones lost about a sixth.
 
 ## The Gain Was Smaller Over Whole Years
 
-Monthly figures make the spreading look larger than it was. The OECD yields are averages over each month, which smooths the returns, and month-to-month noise between countries cancels out in a way that the longer moves of interest rates don't. Over calendar years the picture is plainer:
+Monthly figures make the spreading look larger than it was. The OECD yields are averages over each month, which smooths the returns, and short-lived moves in one country cancel out against the others in a way that the longer moves of interest rates don't. Over calendar years less of the gain was left:
 
 {% capture code_check %}
 ```python
@@ -318,19 +318,19 @@ long_years = pd.DataFrame({"Hedged foreign bonds": long_hedged.std(), "Own bonds
 {% endcapture %}
 {% include ft-chart.html id="hib-check" src="/assets/data/article-charts.json" label="Volatility of yearly returns of hedged and unhedged foreign government bonds and of the own bonds for investors in nine countries, 1990 to 2025, and of hedged foreign and own bonds from 1974 to 2020" code=code_check mcp="Using the Jordà-Schularick-Taylor long-run asset returns, what were the yearly returns of government bonds and bills of Australia, Germany, Japan, Norway, Sweden, Switzerland, the United Kingdom and the United States from 1974 to 2020?" %}
 
-**Over whole years hedged foreign bonds swung 7.8% against 8.4% for own bonds, a gap of about a fifteenth instead of a fifth.** They were calmer in six of the nine countries, and their yearly returns moved almost in step with those at home, at a correlation of about 0.9. The hedge itself still mattered just as much: without it the yearly swings were 11%.
+**Over whole years hedged foreign bonds swung only a little less than bonds at home, about a fifteenth less instead of a fifth.** Their yearly returns moved almost in step with those at home. The hedge itself still mattered just as much, because without it foreign bonds swung far more than either.
 
-The long-run data says the same. In the Macrohistory Database, which has eight of the nine countries, hedged foreign bonds returned 7.5% a year from 1974 to 2020, against 7.4% for own bonds, and swung less in five of the eight. There the correlation rose from about 0.5 before 1990 to about 0.85 after it. So world bond markets have come to move more alike, and the spreading gain of the 1970s and 1980s is not the one to plan on.
+The long-run data, which goes back to 1974 for eight of the nine countries, points the same way. Hedged foreign bonds returned about the same as bonds at home, and the two moved more alike after 1990 than before it. So world bond markets have come to move more alike, and the spreading gain of the 1970s and 1980s is not the one to plan on.
 
-The price of the hedge can mislead too. It is calculated here from interbank rates, as covered interest parity says. Since the financial crisis of 2008, investors who hedged dollars from yen or euros paid more than that, as [the BIS describes](https://www.bis.org/publ/qtrpdf/r_qt1609e.htm){:target="_blank"}. The extra cost doesn't have to be large to matter, because hedged foreign and own bonds were never more than about 1 percentage point a year apart in return.
+The price of the hedge can mislead too. I calculate it from interbank rates, as covered interest parity says, but since the financial crisis of 2008 investors who hedged dollars from yen or euros have paid more than that, as [the BIS describes](https://www.bis.org/publ/qtrpdf/r_qt1609e.htm){:target="_blank"}. Even a small extra cost matters here, because hedged foreign bonds and bonds at home were never more than about 1 percentage point a year apart in return.
 
 ## What This Means for a Bond Allocation
 
-I would read a foreign bond's yield only after the hedge. The extra yield abroad mostly reflects higher short-term rates there, and the hedge hands those back. What is left is the foreign term premium, the extra yield for lending long in that country, and in these data it kept the hedged yield within about half a percentage point of the one at home. Hansson, Liljeblom and Löflund came to a similar view in [International Bond Diversification Strategies](https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2008-Athens/papers/Liljeblom.pdf){:target="_blank"} (2008): on data from 1997 to 2006, neither hedged nor unhedged foreign government bonds gave investors from different countries a diversification benefit that was clearly more than chance.
+I would read a foreign bond's yield only after the hedge. The extra yield abroad mostly reflects higher short-term rates there, and the hedge hands those back. What is left is the extra yield for lending long in that country, and in these data that kept the hedged yield close to the one at home. Hansson, Liljeblom and Löflund came to a similar view in [International Bond Diversification Strategies](https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2008-Athens/papers/Liljeblom.pdf){:target="_blank"} (2008): on data from 1997 to 2006, neither hedged nor unhedged foreign government bonds gave investors from different countries a diversification benefit that was clearly more than chance.
 
-Spreading over countries lowers risk, as the textbook says, and a hedged foreign bond is close to a home bond with its risk spread over more governments and more interest-rate cycles. The gain was clear from month to month and modest over whole years. In a year in which yields rise everywhere, as in 2022, it disappears. Where the home bond market is unusually calm, as Japan's was under its central bank's cap, replacing home bonds with hedged foreign ones can add risk instead of spreading it.
+Spreading over countries does lower risk, as the textbook says. A hedged foreign bond is close to a bond at home, with its risk spread over more governments and more interest-rate cycles. The gain was clear from month to month and modest over whole years, and in a year in which yields rise everywhere, as in 2022, it disappears. Where the home bond market is unusually calm, as Japan's was under its central bank's cap, hedged foreign bonds can add risk instead.
 
-Next to that, unhedged foreign bonds are a different holding. With swings of about 11% a year, they are mostly a currency position with some bonds attached, and should be judged as one. For a fund with liabilities in its own currency, I would hedge foreign bonds close to fully and then check, every year, how the hedged yield compares with the yield at home.
+Next to that, unhedged foreign bonds are a different holding. They swing far more, so they are mostly a currency position with some bonds attached, and should be judged as one. For a fund with liabilities in its own currency, I would hedge foreign bonds close to fully and then check, every year, how the hedged yield compares with the yield at home.
 
 ### Data and method
 
@@ -338,7 +338,7 @@ Next to that, unhedged foreign bonds are a different holding. With swings of abo
 
 **How the series is built:** the OECD yields and interest rates are averages of daily rates over the month. Each investor holds an equal mix of the ten-year bonds of the eight other countries, back to equal weights every January. The nine countries are those with yields, interest rates and exchange rates over the whole period. Canada is not in the Macrohistory Database, so the long-run check has eight.
 
-**What I did to it:** a ten-year bond is bought at par every month at last month's yield and sold a month later at the new one, with two coupons a year. The hedge sells the value at the start of each month forward, at a price calculated from the two interest rates at the end of the month before. The policy rate is used where a country has no interbank rate yet (Japan to 2002, Switzerland to 1999), and the last known one for Japan between March 1999 and July 2001. In the long-run check the hedge earns the gap between the two bill returns each year. When I say that a difference could be chance, its t-value is below 2; the values are in the notes of the second chart.
+**What I did to it:** a ten-year bond is bought at par every month at last month's yield and sold a month later at the new one, with two coupons a year. The hedge sells the value at the start of each month forward, at a price calculated from the two interest rates at the end of the month before. The policy rate is used where a country has no interbank rate yet (Japan to 2002, Switzerland to 1999), and the last known one for Japan between March 1999 and July 2001. In the long-run check the hedge earns the gap between the two bill returns each year. When I say that a difference could be chance, its t-value is below 2; the values are in the notes of the chart on returns.
 
 **Limits:** returns are before costs, taxes and inflation. The monthly averages smooth the bond returns, which is why the calendar-year check matters. Real forward rates can differ from what interest rates imply, which made hedging dollars dearer for yen and euro investors after 2008. A constant ten-year bond is simpler than a bond index, which holds a range of maturities and, in some countries, a different share of long bonds.
 
