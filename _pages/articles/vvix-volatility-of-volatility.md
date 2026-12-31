@@ -4,8 +4,8 @@ seo_title: "VVIX Tested: Does Volatility of Volatility Warn of Stress? 2007 to 2
 date: 2037-08-18 15:00:00 +0200
 last_modified_at: 2037-08-18
 permalink: /articles/vvix-volatility-of-volatility
-excerpt: "From 2007 to 2025 the VVIX, the volatility of the VIX, moved on the same day as the VIX and not before it. On its own a high VVIX made a jump in the VIX no more likely; about 15% of days were followed by one whatever its level."
-description: "The VVIX tested, 2007 to 2025: the volatility of the VIX rose with stress on the same day, gave no warning on its own and added only a little next to the VIX."
+excerpt: "From 2007 to 2025 the VVIX, the volatility of the VIX, rose on the same day as the VIX and not before it. On its own a high VVIX made a sharp jump in the VIX no more likely."
+description: "The VVIX tested, 2007 to 2025: the volatility of the VIX rose with stress on the same day, gave no warning of its own and added only a little next to the VIX."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The VVIX measures how much options expect the VIX itself to swing, and traders often watch it as an early warning that calm markets are about to turn. I tested whether it warned of anything the VIX did not already show."
 key_points:
-  - "The VVIX moved with the VIX on the same day, with a correlation of 0.80, and its move on the day before said nothing about the VIX's next move."
-  - "On its own a high VVIX made a jump in the VIX no more likely: about 15% of days were followed by one, whatever the VVIX's level."
-  - "At the same level of the VIX, a higher VVIX came with more jumps from 2012 (19% of days against 12%), a borderline result, with no such gap before 2012."
+  - "The VVIX rose and fell with the VIX on the same day, and its move on one day said nothing about the VIX's move on the next."
+  - "A sharp jump in the VIX, a rise of at least half within a month, followed about one in seven days, and a high VVIX on its own did not make it more likely."
+  - "At the same level of the VIX, a higher VVIX came with somewhat more jumps from 2012, but that edge is small and could be chance."
 cover:
   image: /assets/images/articles/vvix-volatility-of-volatility/cover.jpg
   alt: "A gilded brass mantel clock built as a small steam locomotive, with a clock face in the cab and a barometer dial on the boiler, on a black stone base in a museum case."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-On 16 March 2020, the day the S&P 500 had its worst fall since the crash of 1987 as the pandemic closed down the economy, the VVIX closed at 207.6. That was its highest close from 2007 to 2025, more than twice its average of 94. The VVIX is the volatility of the VIX: how much options on the VIX expect the VIX itself to swing over the next month.
+On 16 March 2020, the day the S&P 500 had its worst fall since the crash of 1987 as the pandemic closed down the economy, the VVIX closed at 207.6. That was its highest close from 2007 to 2025, more than twice its average. The VVIX is the volatility of the VIX: how much options on the VIX expect the VIX itself to swing over the next month.
 
-Does the VVIX warn of stress before the VIX shows it? Over these 19 years it did not. It moved on the same day as the VIX, and on its own a high VVIX made a jump in the VIX no more likely. Only next to the VIX, and only from 2012, did a higher VVIX come with somewhat more jumps, and even that could be chance. Volatility itself can be forecast to a good degree, because it clusters, and the VIX is a good guide to whether a calm or a turbulent month comes next. The question here is narrower, whether a measure of how unsure the market is about the VIX adds a warning of its own. The test uses Cboe's VVIX and VIX, daily from January 2007 to December 2025.
+Does the VVIX warn of stress before the VIX shows it? Over these 19 years it did not. It rose on the same day as the VIX, and on its own a high VVIX made a jump in the VIX no more likely. Only at the same level of the VIX, and only from 2012, did a higher VVIX come with somewhat more jumps, and even that could be chance. None of this goes against the textbook: volatility clusters, so the VIX itself is a good guide to whether a calm or a turbulent month comes next. The question here is narrower, whether a measure of how unsure the market is about the VIX adds a warning of its own. The test uses Cboe's VVIX and VIX, daily from January 2007 to December 2025.
 
 ## The VVIX Rose in Every Crisis, but Not by the Same Amount
 
-The VIX measures how much S&P 500 options expect the index to swing over the next 30 days, as a rate a year: a VIX of 20 means swings of about 20% a year. The VVIX applies the same calculation to options on the VIX. Cboe introduced it in 2012, in a paper called [Double the Fun with CBOE's VVIX Index](https://cdn.cboe.com/resources/indices/documents/vvix-termstructure.pdf){:target="_blank"}, and calculated its values back to 2006. A VVIX of 100 means the options expect the VIX to swing by about 100% a year, or about 29% in a month. The two moved together, but the size of their peaks did not match:
+The VIX measures how much S&P 500 options expect the index to swing over the next 30 days, given as a rate a year. The VVIX applies the same calculation to options on the VIX, so a VVIX of 100 means those options expect the VIX to swing by about 100% a year. Cboe introduced it in 2012, in a paper called [Double the Fun with CBOE's VVIX Index](https://cdn.cboe.com/resources/indices/documents/vvix-termstructure.pdf){:target="_blank"}, and calculated its values back to 2006. The two rose in the same crises, but not by the same amount:
 
 {% capture code_levels %}
 ```python
@@ -60,13 +60,13 @@ highest = data.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="vvx-levels" src="/assets/data/article-charts.json" label="The VVIX and the VIX, weekly, 2007 to 2025" code=code_levels mcp="Using Cboe's VVIX ^VVIX and the VIX ^VIX from Yahoo Finance, from January 2007 to 31 December 2025, what were the yearly averages of both, and on which days did each reach its highest close in 2008 and over the whole period?" %}
 
-**In 2008 and 2009 the VVIX averaged about 80, lower than in the calm year of 2017, while the VIX averaged about three times its 2017 level.**
+**In the financial crisis of 2008 and 2009 the VVIX was on average lower than in the calm year of 2017.**
 
-In the autumn of 2008, after Lehman Brothers collapsed, the VIX reached 81 and the VVIX only 135. In March 2020 the VIX reached about the same height, and the VVIX went past 200. My reading is that the VVIX measures how unsure the market is about where the VIX goes next, and that is not the same as how high the VIX is. During the long financial crisis the VIX stayed high for months and became, in a way, expected. In a sudden shock that comes out of a calm market, the next move of the VIX is far harder to guess. The data shows the difference in size, not the reason for it.
+The VIX reached about the same height in the autumn of 2008, after Lehman Brothers collapsed, as in March 2020. The VVIX went half as high again in 2020. My reading is that the VVIX measures how unsure the market is about where the VIX goes next, which is not the same as how high the VIX is. In the long financial crisis the VIX stayed high for months and became, in a way, expected. In a sudden shock out of a calm market the next move of the VIX is far harder to guess. The data shows the difference in size, not the reason for it.
 
 ## It Moved on the Same Day as the VIX, Not Before
 
-The idea behind the VVIX as an early warning is that options traders start to pay for protection against a jump in the VIX before the jump comes. If that were so, the VVIX would rise a day or a few days before the VIX. A correlation measures how closely two series move together, from 1 when they always move in step to 0 when they are unrelated. For the daily changes of the two indices, the timing is clear:
+The idea behind the VVIX as an early warning is that options traders start to pay for protection against a jump in the VIX before the jump comes. If that were so, the VVIX would rise a day or a few days before the VIX. A correlation measures how closely two series move together, from 1 when they always move in step to 0 when they are unrelated. For the daily changes of the two indices the timing is clear:
 
 {% capture code_lags %}
 ```python
@@ -91,13 +91,13 @@ correlations = pd.Series({lag: changes["^VVIX"].shift(-lag).corr(changes["^VIX"]
 {% endcapture %}
 {% include ft-chart.html id="vvx-lags" src="/assets/data/article-charts.json" label="Correlation of daily changes in the VVIX with daily changes in the VIX, from five days before to five days after" code=code_lags mcp="Using Cboe's VVIX ^VVIX and the VIX ^VIX from Yahoo Finance, from January 2007 to 31 December 2025, what is the correlation of the daily log changes of the two on the same day, and of the VVIX's change one to five days before the VIX's change?" %}
 
-**On the same day the correlation was 0.80. On the day before, and on each of the five days before, it was about zero.**
+**On the same day the correlation was 0.80, close to moving in step. On each of the five days before, it was about zero.**
 
-So a rise in the VVIX came together with the rise in the VIX, and a rise in the VVIX on one day said nothing about the VIX on the next. The same held from one week to the next. Cboe wrote the same when it introduced the index: the prices behind the VVIX tended to surge at the same time as the VIX.
+So a rise in the VVIX came together with the rise in the VIX, and a rise on one day said nothing about the VIX on the next. Weekly changes show the same. Cboe wrote as much when it introduced the index: the prices behind the VVIX tended to surge at the same time as the VIX.
 
 ## On Its Own, a High VVIX Did Not Make a Jump More Likely
 
-The daily changes could hide a slower warning, a VVIX that sits high for weeks before a jump. To test that, I call it a jump in the VIX when, on some close in the next 21 trading days, about a month, the VIX stands at least 50% above where it was. About 15% of all days were followed by one. Grouped by the level of the VVIX, the share hardly changed:
+The daily changes could hide a slower warning, a VVIX that sits high for weeks before a jump. To test that, I call it a jump in the VIX when, on some close in the next 21 trading days, about a month, the VIX stands at least 50% above where it was. About one in seven days was followed by one. Grouped by the level of the VVIX, that share hardly changed:
 
 {% capture code_alone %}
 ```python
@@ -139,13 +139,13 @@ for _ in range(10):
 {% endcapture %}
 {% include ft-chart.html id="vvx-alone" src="/assets/data/article-charts.json" label="Share of days followed by a jump in the VIX, by the level of the VVIX, and the VVIX before the ten largest jumps" code=code_alone mcp="Using Cboe's VVIX ^VVIX and the VIX ^VIX from Yahoo Finance, January 2007 to 31 December 2025, group the days in fifths by the VVIX close. In each fifth, what share of days was followed within 21 trading days by a VIX close at least 50 percent above that day's close?" %}
 
-**Whatever the level of the VVIX, between 13% and 17% of days were followed by a jump in the VIX.**
+**Whatever the level of the VVIX, about one in seven days was followed by a jump in the VIX.**
 
-The largest jumps tell the same story. Before the ten largest, among them the start of the pandemic in February 2020, the rush out of yen-funded trades after the Bank of Japan raised rates in the summer of 2024 and the tariff shock of April 2025, when the United States announced broad new import tariffs, the VVIX's average over the month before was above its median six times and in its top fifth only once, ahead of the tariff shock. That is about what chance alone would give: five and two. The jump of August 2024 began with the VIX at 12 and the VVIX well below its median, in a market that looked calm by both measures. Leaving out the financial crisis and the spring of 2020 changes nothing: the share stays between 13% and 16% in every fifth.
+The largest jumps tell the same story. In the month before the ten largest, among them the start of the pandemic in February 2020 and the tariff shock of April 2025, when the United States announced broad new import tariffs, the VVIX was high about as often as chance alone would give. The jump of the summer of 2024, when traders rushed out of yen-funded trades after the Bank of Japan raised rates, began in a market that looked calm by both measures. Leaving out the financial crisis and the spring of 2020 does not change the result.
 
 ## Next to the VIX, a Higher VVIX Helped a Little, and Only From 2012
 
-The VVIX and the VIX move together, so the fairer question is whether the VVIX adds something at the same level of the VIX. That matters, because a jump of 50% is far more common from a low VIX than from a high one. Within each fifth of days by the VIX, the days with the higher half of the VVIX can be set against those with the lower half:
+The VVIX and the VIX move together, so the fairer question is whether the VVIX adds something at the same level of the VIX. That matters, because a jump by half is far more common from a low VIX than from a high one. So I grouped the days by the VIX and, within each group, set the days with a higher VVIX against those with a lower one:
 
 {% capture code_paired %}
 ```python
@@ -181,13 +181,13 @@ for period, part in {"2007 to 2025": sample, "From 2012": sample.loc["2012":], "
 {% endcapture %}
 {% include ft-chart.html id="vvx-paired" src="/assets/data/article-charts.json" label="Share of days followed by a jump in the VIX after a higher or lower VVIX, at the same level of the VIX" code=code_paired mcp="Using Cboe's VVIX ^VVIX and the VIX ^VIX from Yahoo Finance, January 2012 to 31 December 2025, group the days in fifths by the VIX close and split each fifth at its median VVIX. What share of days in each half was followed within 21 trading days by a VIX close at least 50 percent above that day's close?" %}
 
-**From 2012 a jump followed 19% of the days with the higher VVIX and 12% of those with the lower, at the same level of the VIX.**
+**From 2012, at the same level of the VIX, a jump followed about one in five days with a higher VVIX and about one in eight with a lower one.**
 
-It is the one place in this test where the VVIX added something, and it is borderline: on daily data it is just large enough not to be chance, on month-end readings alone just short of it. In the five years before, when the VVIX was calculated back and nobody could watch it, there was no such gap. Over the whole period, 18% against 13%, it could simply be chance. From 2012 the gap also disappears when the VVIX is measured against its own average of the year before, which allows for its level drifting from about 80 in the financial crisis to well over 100 in 2020 and 2021: then the days with the higher VVIX were followed by a jump slightly less often, 14% against 17%. So the edge is small and uncertain. It also showed up only after the index was published, where most market patterns go the other way and weaken once they are known.
+It is the one place in this test where the VVIX added something, and it is borderline: on daily data it is just large enough not to be chance, on month-end readings alone just short of it. Before 2012, when the VVIX was calculated back and nobody could watch it, there was no such gap, and over the whole period the difference could simply be chance. From 2012 the gap also disappears when the VVIX is measured against its own average of the year before, which allows for its level drifting up over the years. So the edge is small and uncertain. It also showed up only after the index was published, while most market patterns weaken once they are known.
 
 ## The VVIX-to-VIX Ratio Mostly Measures a Calm VIX
 
-A popular way to read the two together is the ratio of the VVIX to the VIX: a nervous VVIX next to a sleepy VIX would mean that options traders see trouble that the VIX doesn't show yet. The ratio's highest close came on 3 January 2018, with the VIX at 9, a month before the VIX [more than doubled in a day in February 2018](/articles/volmageddon-2018). Grouped by the ratio, the share of days followed by a jump looks very much like the same grouping by the VIX alone, with the order turned around:
+A popular way to read the two together is the ratio of the VVIX to the VIX: a nervous VVIX next to a sleepy VIX would mean that options traders see trouble that the VIX doesn't show yet. The ratio's highest close came on 3 January 2018, with the VIX at 9, a month before the VIX [more than doubled in a day in February 2018](/articles/volmageddon-2018). Sorted by the ratio, the days look very much like the same days sorted by the VIX, only the other way round:
 
 {% capture code_ratio %}
 ```python
@@ -223,13 +223,13 @@ rule = {"Nervous VVIX": calm[nervous]["jump"].mean(), "Other calm days": calm[~n
 {% endcapture %}
 {% include ft-chart.html id="vvx-ratio" src="/assets/data/article-charts.json" label="Share of days followed by a jump in the VIX, by the VVIX-to-VIX ratio and by the VIX" code=code_ratio mcp="Using Cboe's VVIX ^VVIX and the VIX ^VIX from Yahoo Finance, January 2007 to 31 December 2025, group the days in fifths by the ratio of the VVIX to the VIX and, separately, in fifths by the VIX. In each fifth, what share of days was followed within 21 trading days by a VIX close at least 50 percent above that day's close?" %}
 
-**The days with the highest ratio were followed by a jump 23% of the time, and the days with the lowest VIX 22% of the time.**
+**The days with the highest ratio were followed by a jump about as often as the days with the lowest VIX, a little more than one in five.**
 
-The ratio is high mostly because the VIX is low, and a low VIX has more room to jump by half. Next to that, the trader's version of the rule, a VIX below 20 with the VVIX in its top fifth, was followed by a jump on 23% of such days against 18% on the other calm days. That gap could simply be chance. Anyone who backtests the ratio should check it against the VIX alone first, because most of what it finds is already in the VIX.
+The ratio is high mostly because the VIX is low, and a low VIX has more room to jump by half. The traders' version of the rule, a VIX below 20 with the VVIX in its top fifth, did only a little better than the other calm days, and that gap could simply be chance. Anyone who backtests the ratio should check it against the VIX alone first, because most of what it finds is already in the VIX.
 
 ## What This Means for a Risk Manager
 
-From 2007 to 2025 the VVIX was a good record of how unsure the market was about the VIX, and a poor early warning. It rose on the same day as the VIX, before the largest jumps it was about as often high as chance would give, and at the same level of the VIX it added a little, and only from 2012. None of that goes against the textbook: volatility clusters, and the VIX itself said a lot about how turbulent the next month would be, as [the test of the variance risk premium](/articles/variance-risk-premium) showed. The VVIX did show that a crisis like 2008, when the VIX stays high for months, is a different kind of stress from a sudden jump out of calm, as in 2018 or 2020. For a risk manager that makes the VVIX useful to price and hedge positions in VIX options and futures, where it sets the cost, more than as a signal to cut risk in a portfolio of shares. That reading would change if, over more years, a high VVIX at a given VIX kept being followed by more jumps, and the paired comparison above is the test to repeat.
+From 2007 to 2025 the VVIX was a good record of how unsure the market was about the VIX, and a poor early warning. It rose on the same day as the VIX, before the largest jumps it was high about as often as chance would give, and at the same level of the VIX it added a little, only from 2012. None of that goes against the textbook: volatility clusters, and the VIX itself said a lot about how turbulent the next month would be, as [the test of the variance risk premium](/articles/variance-risk-premium) showed. The VVIX did show that a long crisis like 2008, when the VIX stays high for months, is a different kind of stress from a sudden jump out of calm, as in 2018 or 2020. For a risk manager that makes the VVIX useful to price and hedge positions in VIX options and futures, where it sets the cost, more than as a signal to cut risk in a portfolio of shares. That reading would change if, over more years, a higher VVIX at the same VIX kept being followed by more jumps.
 
 ### Data and method
 
