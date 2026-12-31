@@ -4,8 +4,8 @@ seo_title: "Implied Correlation Tested: Did Options Overprice It? 2007 to 2025"
 date: 2037-09-01 15:00:00 +0200
 last_modified_at: 2037-09-01
 permalink: /articles/implied-correlation
-excerpt: "From 2007 to 2025 S&P 500 options priced the largest shares to move together about 5 points more, on a scale of 0 to 100, than they then did. The gap was larger before 2017 than after."
-description: "Cboe's S&P 500 implied correlation index tested, 2007 to 2025: how it rose in sell-offs, whether options priced too much correlation, and what came next."
+excerpt: "From 2007 to 2025 S&P 500 options priced the largest shares to move together about 5 points more, on a scale of 0 to 100, than they then did. The gap was much smaller after 2016."
+description: "Cboe's S&P 500 implied correlation index tested, 2007 to 2025: it rose when shares fell, options priced it too high, and a high reading said little about later returns."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Implied correlation is the price options put on shares moving as one, when spreading money within an index helps least. I tested whether options priced it too high and what a high or low reading said about what came next."
+standfirst: "Implied correlation measures how closely options expect the largest US shares to move together. When they move as one, spreading money over them helps least. I tested whether options priced it too high and what a high or low reading said about what came next."
 key_points:
   - "From 2007 to 2025 options priced the 50 largest S&P 500 shares to move together about 5 points more, on a scale of 0 to 100, than they did over the next three months, on about three days in four."
   - "The gap was about 9 points from 2009 to 2016 and about 3 from 2017 to 2025, small enough after 2016 that it could be chance."
-  - "A high reading came before somewhat better S&P 500 returns, but no more than a high VIX did, and the difference could simply be chance."
+  - "A high reading came before somewhat better S&P 500 returns, but so did a high VIX, the index of how much options expect the market to swing, and the difference could simply be chance."
 cover:
   image: /assets/images/articles/implied-correlation/cover.jpg
   alt: "Two rowing crews on the Charles River in Cambridge, Massachusetts, in silhouette against water lit by a low sun, with a coach's launch behind them and two people sitting on the stone bank in front."
@@ -28,13 +28,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 3 July 2024 Cboe's S&P 500 implied correlation index closed at 7.6, its lowest close from 2007 to 2025. Its average over those 19 years was 42, and its highest close, 90.8, came in December 2011, at the height of the euro crisis. The index measures how closely options expect the 50 largest shares in the S&P 500 to move together over the next three months, on a scale from 0, each share on its own, to 100, all of them as one.
+On 3 July 2024 a measure of how closely the largest US shares were expected to move together fell to its lowest level since its data starts in 2007. The measure is Cboe's S&P 500 implied correlation index, which reads that expectation from option prices. It runs from 0, when options expect each of the 50 largest shares in the S&P 500 to go its own way over the next three months, to 100, when they expect all of them to move as one.
 
-Did options price that correlation correctly? On average they priced it about 5 points too high, on about three days in four, which is what the academic work on a correlation risk premium predicts. The gap was about three times as large from 2009 to 2016 as from 2017 to 2025. This is in line with the textbook. Spreading money over many shares lowers risk, it lowers it less when shares move together, and that is why investors are willing to pay for protection against it. The test covers Cboe's index against the correlation the largest shares then had, daily from January 2007 to December 2025, and what the index said about later returns. It does not test the trading strategies built on it.
+Did options price that correctly? On average they priced it too high, by about 5 points on that scale from 2007 to 2025. This is in line with the textbook. Spreading money over many shares lowers risk, it lowers it less when shares move together, and investors are willing to pay for protection against that. Most of the gap came from 2009 to 2016, and after that it was small enough that it could be chance. The test compares the index with how closely the largest shares then actually moved and with later returns. It does not test the trading strategies built on it.
 
 ## Implied Correlation Peaked in the Euro Crisis, Not in 2008
 
-The idea goes back to Harry Markowitz's [Portfolio Selection](https://doi.org/10.2307/2975974){:target="_blank"} of 1952: the risk of a portfolio depends on how risky each holding is and on how closely the holdings move together. Correlation measures that second part, from 1 when two shares always move in step to 0 when they are unrelated. Options on the S&P 500 and options on its members each carry an expected volatility, and the index's volatility can only be squared with those of its members at one average correlation. That is the implied correlation. Cboe calculates it for the 50 largest members, weighted by market value, and describes it in a factsheet of 2021; the data here starts in January 2007. The index rose in every crisis of these years, though not most in the one people remember best:
+The idea goes back to Harry Markowitz's [Portfolio Selection](https://doi.org/10.2307/2975974){:target="_blank"} of 1952: the risk of a portfolio depends on how risky each holding is and on how closely the holdings move together. Correlation measures that second part, from 1 when two shares always move in step to 0 when they are unrelated. Option prices show what the market expects of it. If options expect the S&P 500 as a whole to swing almost as much as its largest members, they expect those members to move together, and if they expect the index to be much calmer than its members, they expect the shares to offset each other. Cboe turns that into one number for the 50 largest members, times 100. It rose in every crisis of these years, though not most in the one people remember best:
 
 {% capture code_level %}
 ```python
@@ -59,11 +59,11 @@ summary = {"average": implied.mean(), "highest": implied.idxmax(), "highest in 2
 
 **The index reached 75 in the autumn of 2008 and 91 in December 2011.**
 
-In the spring of 2020, when the pandemic closed down economies, it closed at 90 for one day, on 16 March. My reading of why 2008 stayed lower is that the panic started in the banks, and for months bank shares fell far more than the rest, while in 2011, when markets worried that the euro would break up, almost every large share rose and fell on the same headlines. The record low of July 2024 came in a market led by a handful of technology companies, whose shares often went their own way. The data shows the levels, not the reasons.
+In March 2020, when the pandemic closed down economies, it touched 90 for a single day. My reading of why 2008 stayed lower is that the panic started in the banks, and for months bank shares fell far more than the rest, while in 2011, when markets worried that the euro would break up, almost every large share rose and fell on the same headlines. The record low of July 2024 came in a market led by a handful of technology companies, whose shares often went their own way. The data shows the levels, not the reasons.
 
 ## It Rose When Shares Fell
 
-A rise in correlation hurts most when the market falls, because that is when an investor needs the holdings to offset each other. The index did rise in exactly those months:
+A rise in correlation hurts most when the market falls, because that is when an investor needs the holdings to offset each other. So I sorted the months from 2007 to 2025 into five equal groups by how the S&P 500 did, and the index rose in exactly the bad ones:
 
 {% capture code_falls %}
 ```python
@@ -90,13 +90,13 @@ vix_share = data["implied"].corr(data["vix"]) ** 2
 {% endcapture %}
 {% include ft-chart.html id="imc-falls" src="/assets/data/article-charts.json" label="Average monthly change in implied correlation, months in fifths by the S&P 500's return" code=code_falls mcp="Using Cboe's implied correlation index ^COR3M and the S&P 500 total return index ^SP500TR from FinancialModelingPrep, month-end closes from January 2007 to 31 December 2025, group the months in fifths by the S&P 500's return. What was the average change of ^COR3M in points in each fifth?" %}
 
-**In the fifth of months when the S&P 500 did worst, the index rose about 8 points on average; in the best fifth it fell about 6.**
+**In the fifth of months when the S&P 500 did worst, the index rose about 8 points on average, and in the best months it fell.**
 
-This is the pattern behind the saying that correlations go to one in a crisis, and [the test of diversification in a crash](/articles/diversification-in-a-crash) found the same across countries. Implied correlation moves with the VIX, but it measures something narrower. The VIX rises when options expect the index to swing more, which can come from riskier shares or from shares moving together. The level of the VIX accounts for only about a third of the ups and downs of implied correlation. The rest tells whether options price the risk in a few companies or in all of them at once.
+This is the pattern behind the saying that correlations go to one in a crisis, and [the test of diversification in a crash](/articles/diversification-in-a-crash) found the same across countries. Implied correlation also moves with the VIX, the better-known index of how much options expect the S&P 500 to swing, but it measures something narrower. A high VIX can come from risky single shares or from shares moving together, and implied correlation tells which of the two the options price.
 
 ## Options Priced More Correlation Than Came
 
-If investors pay to be protected against shares moving as one, the options price more correlation than later arrives, in the same way that the VIX on average sits above the volatility that follows, as [the test of the variance risk premium](/articles/variance-risk-premium) showed. Joost Driessen, Pascal Maenhout and Grigory Vilkov made this case in [The Price of Correlation Risk](https://doi.org/10.1111/j.1540-6261.2009.01467.x){:target="_blank"} (Journal of Finance, 2009): index options were expensive next to the options on their members, and the difference paid for correlation risk. To test it, I built the index's basket myself, the 50 largest S&P 500 members by market value at the end of each year, and measured with the index's own formula how closely they actually moved together over the three months after each day. The index was higher in most years:
+If investors pay to be protected against shares moving as one, options should price more correlation than later arrives, in the same way that the VIX on average sits above the swings that follow, as [the test of the variance risk premium](/articles/variance-risk-premium) showed. Joost Driessen, Pascal Maenhout and Grigory Vilkov made this case in [The Price of Correlation Risk](https://doi.org/10.1111/j.1540-6261.2009.01467.x){:target="_blank"} (Journal of Finance, 2009): index options were expensive next to the options on their members, and the difference paid for correlation risk. To test it, I rebuilt the index's basket of the 50 largest S&P 500 shares for every year and measured, with the index's own formula, how closely they actually moved together over the three months after each day. The index was higher in most years:
 
 {% capture code_gap %}
 ```python
@@ -170,13 +170,13 @@ periods = {"2009 to 2016": quarter_gap.loc["2009":"2016"], "2017 to 2025": quart
 
 **Over the 19 years the index was on average about 5 points above the correlation that followed, and above it on about three days in four.**
 
-That gap is too large and too steady to be chance. It works like an insurance premium: the seller of correlation earns it in quiet years and pays out when shares suddenly fall together. In 2007, 2018 and 2025 the correlation that followed came out higher than priced, and each of those years held a sudden sell-off: the start of the credit crisis in the summer of 2007, the fall of late 2018 and the tariff shock of April 2025, when the United States announced broad new import tariffs.
+That gap is too large and too steady to be chance. It works like an insurance premium: the seller of correlation earns it in quiet years and pays out when shares suddenly fall together. The three years in which the correlation came out higher than priced each held such a sell-off: the start of the credit crisis in the summer of 2007, the fall of late 2018 and April 2025, when the United States announced broad new import tariffs.
 
-The gap also shrank. It was about 9 points from 2009 to 2016 and about 3 from 2017 to 2025, and in the later years it was small enough that it could simply be chance. I chose the split at 2017 after looking at the years, but a split at 2016 tells the same story, about 7 points before and 4 after. The data does not say why it shrank. More traders selling correlation would lower its price, but these numbers cannot show that.
+The gap also shrank. It was about 9 points from 2009 to 2016 and about 3 from 2017 to 2025, small enough in the later years that it could simply be chance. I chose that split after looking at the years, but a split one year earlier tells the same story. More traders selling correlation would lower its price, but the data cannot show why the gap shrank.
 
 ## A High Reading Came Before Better Returns, but So Did a High VIX
 
-Robert Pollet and Mungo Wilson showed in [Average Correlation and Stock Market Returns](https://doi.org/10.1016/j.jfineco.2010.02.011){:target="_blank"} (Journal of Financial Economics, 2010) that when shares move closely together, the market as a whole tends to earn more over the next quarter. Their reading is that high correlation reveals high market-wide risk, and investors want to be paid for bearing it. If that holds, a high implied correlation should come before better returns. It did, but no more than a high VIX:
+Robert Pollet and Mungo Wilson showed in [Average Correlation and Stock Market Returns](https://doi.org/10.1016/j.jfineco.2010.02.011){:target="_blank"} (Journal of Financial Economics, 2010) that when shares move closely together, the market as a whole tends to earn more over the next quarter. Their reading is that high correlation reveals high market-wide risk, which investors want to be paid for. A high implied correlation did come before better returns, but no more than a high VIX:
 
 {% capture code_returns %}
 ```python
@@ -203,17 +203,15 @@ by_vix = month_end.groupby(pd.qcut(month_end["vix"], 5, labels=fifths), observed
 {% endcapture %}
 {% include ft-chart.html id="imc-returns" src="/assets/data/article-charts.json" label="S&P 500 total return over the next three months, month-ends in fifths by implied correlation and by the VIX" code=code_returns mcp="Using Cboe's implied correlation index ^COR3M, the VIX ^VIX and the S&P 500 total return index ^SP500TR from FinancialModelingPrep, month-ends from January 2007 to September 2025, group the month-ends in fifths by ^COR3M and, separately, by ^VIX. What was the average S&P 500 total return over the next three months in each fifth?" %}
 
-**After the fifth of month-ends with the highest implied correlation, the S&P 500 returned about 5% over the next three months, against 1% to 3% after the middle fifths.**
+**After the month-ends with the highest implied correlation, the S&P 500 returned about 5% over the next three months, more than after any other fifth.**
 
-The VIX sorted the months almost the same way, and with the VIX taken into account the implied correlation adds nothing that can be told apart from chance. The lowest fifth also did better than the middle, so the pattern is not a clean line, and the whole difference could simply be chance in 19 years. The direction fits the textbook, since the market paid more after times of high risk, but the edge is too small and too uncertain to time the market with.
+A high VIX was followed by about the same return, and once the VIX is taken into account, implied correlation adds nothing that can be told apart from chance. The direction fits the textbook, since the market paid more after times of high risk, but the edge is too small and too uncertain to time the market with.
 
 ## A Record Low Was Not a Calm Market
 
-There are three ways the index can be misread. The first is to take a low correlation for low risk. In the three months up to the record low of July 2024, the 50 largest shares each swung by about 25% a year, close to their average over the whole period. The index swung by only 10%, because the shares offset each other. A month later, on 5 August 2024, when traders rushed out of yen-funded trades after the Bank of Japan raised rates, the index jumped to 36 in a day. A low reading means the largest shares offset each other, and that can change within days.
+There are two ways the index can be misread. The first is to take a low correlation for low risk. In the months up to the record low of July 2024 the largest shares swung about as much as usual, and the S&P 500 was calm only because their moves offset each other. A month later, on 5 August 2024, when traders rushed out of yen-funded trades after the Bank of Japan raised rates, implied correlation jumped to 36 in a day. A low reading means the largest shares offset each other, and that can change within days.
 
-The second is the one-month version of the index, which dips in every earnings season. In the first month of each quarter, when most companies report, options on single shares price their own news, and the one-month index stood about 14% below its own three-month average. The three-month index hardly shows it, which is why this test uses it.
-
-The third is how the gap is measured. My basket may not match Cboe's exactly, so I measured it two more ways. All three show a smaller gap after 2016:
+The second is the size of the gap, which depends on how it is measured. My basket may not match Cboe's exactly, so I measured the gap two more ways:
 
 {% capture code_measures %}
 ```python
@@ -291,11 +289,13 @@ season = (one_month / one_month.rolling(63, center=True).mean() - 1).groupby((on
 {% endcapture %}
 {% include ft-chart.html id="imc-measures" src="/assets/data/article-charts.json" label="Implied minus realised correlation in 2009 to 2016 and 2017 to 2025, measured three ways" code=code_measures mcp="Using Cboe's implied correlation indices ^COR3M and ^COR1M, and the options tool's get_implied_correlation fed with realised volatilities of the 50 largest S&P 500 members at each year-end, what was the average gap in points between ^COR3M and the realised correlation over the next 63 trading days, measured with the volatility of the S&P 500 and with that of the 50 shares held together, and between ^COR1M and the realised correlation over the next 21 trading days, in 2009 to 2016 and in 2017 to 2025?" %}
 
-The size of the gap moves with the method. Measured against the volatility of the 50 shares held together instead of the whole S&P 500, it was about 14 points before 2017 and slightly negative after. With the one-month index it fell from about 4 points to zero. Every version shows a smaller gap after 2016 than before, so that part of the result holds, while the size of the premium in any one period depends on how it is measured.
+**On every measure the gap was smaller after 2016 than before.**
+
+On two of them nothing was left in the later years: measured against the 50 shares held together instead of the whole S&P 500, the gap even turned negative, and with Cboe's one-month index it was zero. So the shrinking gap holds up, but its size in any one period depends on the method.
 
 ## What This Means for a Portfolio Manager
 
-From 2007 to 2025 implied correlation was a good gauge of the risk the market priced of its largest shares falling together, and it rose in the months when they did. On average it priced more correlation than followed, as the theory of a correlation risk premium predicts, and the three years when it fell short each held a sudden sell-off, which is the risk the premium pays for. The gap was clearly smaller from 2017 than before. Diversification lowers risk even when correlation rises, only by less, and the index shows how much less the market expects. For a portfolio manager that makes it a useful reading of how much of the market's risk sits in shares falling together, next to the VIX, more than a signal for timing the market, since a high reading added little to later returns beyond what the VIX said. A low reading did not mean calm either, as July 2024 showed. The series to watch is the gap between Cboe's three-month index and the correlation the largest shares then show: if it widens again for several years, the premium is back.
+From 2007 to 2025 implied correlation was a good gauge of how much the market feared its largest shares falling together, and it rose in the months when they did. Diversification still lowered risk in those months, only by less, and the index shows how much less the market expects. Options priced more correlation than came, as the theory predicts, but that premium was much smaller after 2016. A high reading said little about later returns beyond what the VIX said, and a low one did not mean calm. For a portfolio manager that makes it a useful reading of risk next to the VIX, and too weak a signal to time the market with. The series to watch is the gap between the index and the correlation the largest shares then show: if it widens again for several years, the premium is back.
 
 ### Data and method
 
