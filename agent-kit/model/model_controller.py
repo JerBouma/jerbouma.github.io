@@ -2,13 +2,13 @@
 
 import pandas as pd
 
-from model.example.example_controller import Example
+from model.score.score_controller import Score
 
 
 class Model:
-    def __init__(self, data: pd.DataFrame):
-        self._data = data
+    def __init__(self, statements: pd.DataFrame):
+        self._statements = statements
 
     @property
-    def example(self) -> Example:
-        return Example(self._data)
+    def score(self) -> Score:
+        return Score(self._statements)

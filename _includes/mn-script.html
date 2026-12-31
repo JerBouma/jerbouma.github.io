@@ -37,7 +37,7 @@
     // on a low screen the list scrolls along, so the section being read stays in view
     if (on !== last && !small.matches && on >= 0) {
       var box = nav.closest(".sidebar"), r = links[on].getBoundingClientRect(), b = box && box.getBoundingClientRect();
-      if (b && (r.bottom > b.bottom - 120 || r.top < b.top + 40)) box.scrollTop += r.top - b.top - b.height / 2;
+      if (b && (r.bottom > b.bottom - 40 || r.top < b.top + 110)) box.scrollTop += r.top - b.top - b.height / 2;
     }
     last = on;
     var root = document.documentElement, room = root.scrollHeight - window.innerHeight;

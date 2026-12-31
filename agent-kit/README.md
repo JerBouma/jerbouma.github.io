@@ -1,53 +1,82 @@
-# Financial Model Skeleton
+# Financial Model Starter
 
-An empty project for a financial model: folders, tests, instructions, rules, skills and hooks,
-so an AI coding agent builds on them instead of inventing them again. It follows the [Financial Modelling with Python](https://www.jeroenbouma.com/modelling/introduction)
-guide.
+A small, working financial model in Python to build your own on, together with an AI coding
+agent. The calculations come from the [Finance Toolkit](https://www.jeroenbouma.com/projects/financetoolkit),
+my open-source package with 1400+ financial metrics, and the structure is the one from my guide
+[Financial Modelling with Python](https://www.jeroenbouma.com/modelling/introduction).
 
-## Getting started
+Made by [Jeroen Bouma](https://www.jeroenbouma.com).
 
-1. Unzip into an empty folder, run `git init` and then `uv sync`.
-2. Run `uv run pytest`. The example topic comes with its tests, and they all pass.
-3. Open `AGENTS.md` and replace every `<placeholder>` with your own project's details.
-4. Ask your agent for the first calculation of your model.
+## Run the example
+
+The example is the share-picking model from the guide. It scores companies on how profitable they
+are and takes something off for the debt they carry. Unzip the project into an empty folder,
+[install uv](https://docs.astral.sh/uv/) and run:
+
+```bash
+git init
+uv sync
+uv run run.py
+```
+
+It starts with three made-up companies, so you don't need a key:
+
+```
+   Company     Return on equity  Debt to equity   Score
+1  A                        12%             0.4     4.0
+2  C                         5%             0.1     3.0
+3  B                        30%             1.5     0.0
+```
+
+B earns the most and still ends last, because its debt takes all of it away.
+
+## Three things to try
+
+**1. Use real companies.** Copy `.env.example` to `.env`, fill in your key from
+[FinancialModelingPrep](https://www.jeroenbouma.com/fmp) (affiliate link) and name the companies:
+
+```bash
+uv run --env-file .env run.py AAPL MSFT KO
+```
+
+**2. Ask your agent a question.** Open the folder in Claude Code, Codex or another agent. The
+Finance Toolkit MCP server is connected in `.mcp.json`, so the agent can calculate instead of
+guessing:
+
+> Compare the return on equity of Apple, Microsoft and Coca-Cola over the last five years with the
+> Finance Toolkit. Which of them owes it to debt?
+
+**3. Let the agent change the model.** Ask for a small change whose answer you can check by hand:
+
+> Add the operating margin to the score with a weight of 0.1. Use the function from the Finance
+> Toolkit, write the tests and show me one score worked out by hand.
+
+## Make it your own
+
+1. Open `AGENTS.md` and replace every `<placeholder>` with the details of your project.
+2. Copy `model/score/` and `tests/score/` for your own topic, and delete the example once yours works.
+3. Run `uv run pytest`. The tests need no connection.
 
 Adding it to an existing project instead? Copy the hidden folders and `AGENTS.md`, and merge
 files that already exist.
 
 ## What is in it
 
-`AGENTS.md` holds all instructions. Every other file points to it, so you only maintain one set
-of rules.
-
-| File | Used by |
+| File | What it does |
 |:--|:--|
-| `AGENTS.md` | The instructions themselves. Read natively by Codex, Cursor, GitHub Copilot, Windsurf, Zed, Jules, Aider and many other agents |
-| `CLAUDE.md` | Claude Code (imports `AGENTS.md`) |
-| `GEMINI.md` | Gemini CLI (points to `AGENTS.md`) |
-| `.github/copilot-instructions.md` | GitHub Copilot in VS Code, JetBrains and on github.com |
-| `.github/instructions/model-layer.instructions.md` | GitHub Copilot, for `*_model.py` files only |
-| `.cursor/rules/project.mdc` | Cursor, always on |
-| `.cursor/rules/model-layer.mdc` | Cursor, for `*_model.py` files only |
-| `.claude/skills/*/SKILL.md` | Agent Skills: loaded automatically by tools that support them (such as Claude Code and GitHub Copilot); `AGENTS.md` tells other agents where to find them |
-| `.claude/rules/model-layer.md` | Claude Code, for `*_model.py` files only |
-| `.claude/settings.json`, `.claude/hooks/` | Claude Code hooks: block `pip install`, format and lint every edit |
-| `.mcp.json` | Connects the Finance Toolkit MCP server |
-| `model/`, `tests/` | One example topic with a controller, model, view and sub-folder, and the same tree in tests, plus an end-to-end and a performance test |
-| `run.py`, `.github/workflows/` | Runs the model on a schedule, and checks every pull request for secrets, lint, format, types, tests and vulnerable packages |
+| `model/score/` | The example: a controller, three calculations, a view and the file that collects the statements |
+| `tests/` | The same folders again, plus an end-to-end and a performance test |
+| `run.py` | Runs the model and saves the ranking in `results/` |
+| `AGENTS.md` | All instructions for the agent. The files for Claude Code, Gemini, GitHub Copilot and Cursor point to it, so there is one set of rules |
+| `.claude/skills/` | Steps for recurring jobs: add a metric, write tests, review a change and set up a project |
+| `.claude/rules/`, `.claude/hooks/` | Rules for the calculation files, and hooks that block `pip install` and format every edit |
+| `.mcp.json` | The connection to the Finance Toolkit MCP server |
+| `.github/workflows/` | Checks every pull request, and runs the model on a schedule |
 
-## Skills
+## Learn more
 
-| Skill | What it does |
-|:--|:--|
-| `add-metric` | Adds a ratio, indicator or model: definition, model function, controller method, test and documentation |
-| `write-model-tests` | Writes tests that mirror the model and record expected outputs, verified by hand |
-| `review-model-change` | Reviews a change on formula, units, periods, missing data, hidden assumptions, structure and tests |
-| `set-up-model-project` | Sets up a new project with the structure, uv, linters, tests and these instructions |
+- [The guide](https://www.jeroenbouma.com/modelling/introduction) explains why the project looks like this
+- [Finance Toolkit documentation](https://www.jeroenbouma.com/projects/financetoolkit/docs), with the formula of every metric
+- [Finance Toolkit MCP server](https://www.jeroenbouma.com/projects/financetoolkit/mcp), for the same calculations in a chat
 
-## Keep in mind
-
-Tools and their file conventions change quickly; check the documentation of the agent you use.
-The instructions are a starting point: the more of your own model's rules you add, the better
-an agent follows them. Read the guide for the reasoning behind every rule.
-
-MIT licensed. Use, adapt and share freely.
+MIT licensed, so you can use, adapt and share it. The figures are examples and not investment advice.

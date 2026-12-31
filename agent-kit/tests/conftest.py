@@ -1,8 +1,9 @@
 import socket
-from pathlib import Path
 
 import pandas as pd
 import pytest
+
+from model.score import statements
 
 
 def pytest_addoption(parser):
@@ -18,10 +19,9 @@ def no_network(monkeypatch):
 
 
 @pytest.fixture
-def example_data():
+def sample():
     """Saved input for the controller tests, so they never depend on a provider."""
-    path = Path(__file__).parent / "datasets" / "example.csv"
-    return pd.read_csv(path, index_col="period")
+    return statements.read_sample()
 
 
 @pytest.fixture
@@ -34,7 +34,7 @@ def recorder(request):
             folder.mkdir(parents=True, exist_ok=True)
             result.to_csv(path)
 
-        recorded = pd.read_csv(path, index_col=0).squeeze("columns")
-        pd.testing.assert_series_equal(result, recorded, check_names=False)
+        recorded = pd.read_csv(path, index_col=0)
+        pd.testing.assert_frame_equal(result, recorded, check_names=False)
 
     return check

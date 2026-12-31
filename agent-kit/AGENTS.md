@@ -1,7 +1,7 @@
 # Financial Model: Agent Instructions
 
 <!--
-Part of the Financial Modelling Agent Kit from https://www.jeroenbouma.com/modelling/introduction.
+Part of the Financial Model Starter by Jeroen Bouma: https://www.jeroenbouma.com/modelling/introduction.
 Replace everything in <angle brackets> with the details of your own project, delete what does
 not apply, and keep this file short: it is read at the start of every session.
 -->
@@ -15,6 +15,7 @@ noticing. Optimize for that over cleverness or brevity.
 ## Commands
 
 - Install: `uv sync`
+- Run the model on the sample: `uv run run.py`
 - Run all tests: `uv run pytest`
 - Run the performance tests only: `uv run pytest -m performance`
 - Run one test file: `uv run pytest tests/<topic>/test_<topic>_model.py`
@@ -26,19 +27,19 @@ Run the tests and the linters before you consider a task done.
 
 ## Structure
 
-`model/example/` shows the shape of a topic. Copy it for a new one and delete it once the
-first real topic works.
+`model/score/` is a working example of a topic: it ranks companies on return on equity and debt.
+Copy it for a new one and delete it once the first real topic works.
 
 The model follows a Model-View-Controller structure. Put code in the right layer:
 
-- `model/<topic>/<topic>_model.py`: calculations only. Pure functions that take
+- `model/<topic>/*_model.py`, one per subject: calculations only. Pure functions that take
   `pd.Series`, `pd.DataFrame` or floats and return the same. No data loading, no plotting,
   no printing, no knowledge of column names.
 - `model/<topic>/<topic>_view.py`: plots and tables. Takes results, returns figures.
 - `model/<topic>/<topic>_controller.py`: selects the right data, calls model
   functions and helpers, and returns the result. No calculations in the controller.
-- A topic that grows gets a sub-folder, such as `model/example/growth/`, with its own
-  controller, model and view. The topic's controller inherits the sub-folder's controller.
+- `model/<topic>/statements.py`: collects the figures. The only file that knows the data provider.
+- A topic that grows is split into sub-folders, each with its own controller, models and view.
 - `model/model_controller.py` is the entry point that hands out the topics.
 - `model/helpers.py`: shared utilities (growth, data reading, error handling). Reuse these
   instead of writing a new version.
@@ -53,7 +54,7 @@ If you are unsure where something belongs, ask before writing it.
 
 - Never take a formula or a figure from memory. Call a function in this project or in the
   Finance Toolkit (its MCP server is connected in `.mcp.json`), and say which one you used.
-- PEP 8, enforced by the linters. Line length <122>.
+- PEP 8, enforced by the linters. Line length 100.
 - Type hints on every function signature.
 - Google-style docstrings. For a calculation, the docstring states the formula and, for
   non-standard definitions, the source.
