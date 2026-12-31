@@ -4,8 +4,8 @@ seo_title: "New Zealand Inflation Targeting 1990: The First Inflation Target"
 date: 2035-11-20 15:00:00 +0100
 last_modified_at: 2035-11-20
 permalink: /articles/new-zealand-inflation-target-1990
-excerpt: "In March 1990 New Zealand gave its central bank a single number to hit: inflation of 0 to 2%. Inflation had been in double figures for most of 15 years, and by the end of 1991 it was 1%."
-description: "New Zealand's 1990 inflation target was the world's first. How the Reserve Bank Act and a contract with the governor took inflation under 2%, and what it cost."
+excerpt: "In March 1990 New Zealand gave its central bank a single number to hit: inflation of 0 to 2%. Tight money had already cut inflation from about 16% to 5%, and the target took it under 2% by the end of 1991."
+description: "New Zealand's 1990 inflation target was the world's first. It came after most of the fall in inflation, took it the last steps under 2%, and the slump that came with it."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "After fifteen years of high inflation, New Zealand wrote a number into a contract with its central bank governor, who could lose his job if he missed it. Most of the world's central banks later copied the idea."
+standfirst: "After fifteen years of high inflation, New Zealand wrote a number into a contract with its central bank governor, who could lose his job if he missed it. Within three years Canada, Britain, Sweden and Australia had targets of their own."
 cover:
   image: /assets/images/articles/new-zealand-inflation-target-1990/cover.jpg
   alt: "The tower of the Reserve Bank of New Zealand in Wellington at night, its office windows lit against a black sky, with a street lamp glowing at the bottom right."
@@ -26,7 +26,7 @@ cover:
 
 On 2 March 1990 the Finance Minister of New Zealand, David Caygill, and the Governor of the Reserve Bank, Don Brash, signed a short document in Wellington. It said that the Bank should bring inflation down to between 0 and 2% a year by the end of 1992 and keep it there. It was the first agreement of its kind anywhere, and under the law that came with it the government could dismiss the governor if the Bank failed.[^frbny]
 
-Did a number in a contract bring inflation down? Only in part, because inflation was already falling when the agreement was signed. The target took it the last few steps: by the end of 1991 prices were rising by 1% a year, a year before the first deadline. It also made one person answer for inflation in public, and that lasted far longer than the first deadline. The price was the deepest slump New Zealand had seen in decades, with unemployment above 11%. I follow it in consumer prices, unemployment and output from 1965 to 2025, from the Global Macro Database, the Bank for International Settlements and the OECD.
+Did a number in a contract bring inflation down? Only in part, because most of the fall came before it: years of tight money had taken inflation from about 16% in 1987 to an underlying rate of about 5% by the end of 1989. The target took inflation the last steps and kept it there, and it made one person answer for it in public. The cost was a long slump, with unemployment above 11% in 1991. I follow it in consumer prices, unemployment and output from 1965 to 2025, from the Global Macro Database, the Bank for International Settlements and the OECD.
 
 ## Fifteen Years of Double-Digit Inflation
 
@@ -49,7 +49,7 @@ inflation = inflation.loc["1965":"2025"]
 
 **From 1974 to 1987 inflation in New Zealand averaged about 13.5% a year.**
 
-The one break came from a freeze. In June 1982 the Prime Minister, Robert Muldoon, who was also his own Minister of Finance, froze wages, prices, rents and dividends by law. Inflation fell to about 6% while the freeze lasted, but the pressure behind it did not go away, and when the controls were lifted after Labour won the election of July 1984 it went straight back above 15%. Interest rates had been frozen as well.
+The one break came from a freeze. In June 1982 the Prime Minister, Robert Muldoon, who was also his own Minister of Finance, froze wages, prices, rents and dividends by law. Inflation fell to about 6% while the freeze lasted, but the pressure behind it did not go away, and once the controls came off in 1984, after Labour won the election of July that year, it went back above 15%. Interest rates had been frozen as well.
 
 The new Labour government, with Roger Douglas as Finance Minister, took the opposite route. It floated the New Zealand dollar in March 1985, removed farm subsidies and price controls, and let interest rates find their own level. The Reserve Bank kept money tight for years, and by the end of the decade underlying inflation had come down to about 5%.[^frbny]
 
@@ -57,7 +57,7 @@ The new Labour government, with Roger Douglas as Finance Minister, took the oppo
 
 The next step was to make that last. The Reserve Bank of New Zealand Act passed Parliament in December 1989 and took effect on 1 February 1990. It gave the Bank one aim, "stability in the general level of prices", and left the Bank free to choose how to get there.[^frbny] The number itself was left to a Policy Targets Agreement between the Minister and the Governor, published for everyone to see. If the Bank missed it, the Governor had to explain why in public, and he could be dismissed.
 
-The first agreement asked for 0 to 2% by December 1992. It was not an easy start: a rise in the goods and services tax in July 1989 had pushed up prices at the very moment the target was announced, and it took a year to drop out of the yearly rate:
+The first agreement asked for 0 to 2% by December 1992. It started from a higher figure than the Bank's underlying 5%: a rise in the goods and services tax eight months before the signing was still in the yearly rate, and it only dropped out in the second half of 1990:
 
 {% capture code_target %}
 ```python
@@ -72,11 +72,11 @@ inflation = economics.get_inflation_rate(countries="New Zealand", period="monthl
 inflation = inflation.dropna()
 ```
 {% endcapture %}
-{% include ft-chart.html id="nzt-target" src="/assets/data/article-charts.json" label="Consumer price inflation in New Zealand by quarter, 1987 to 1994, with the top of the 0 to 2% target from 1990" code=code_target mcp="What was the yearly consumer price inflation of New Zealand in each quarter from 1987 to 1994?" %}
+{% include ft-chart.html id="nzt-target" src="/assets/data/article-charts.json" label="Consumer price inflation in New Zealand by quarter, 1987 to 1994, with the top of the 0 to 2% target from 1990" code=code_target mcp="What was the 12-month consumer price inflation of New Zealand in March, June, September and December of each year from 1987 to 1994?" %}
 
 **Inflation was 1% at the end of 1991, below the top of the target a year before the first deadline.**
 
-That came faster than anyone had planned. The Labour government lost the election of October 1990, and the new National government thought the original pace too costly and moved the deadline back a year, to December 1993.[^frbny] Inflation got there anyway, two years early. The Bank itself said it was surprised by how quickly prices slowed in 1991. Wage settlements were low, the world economy was in recession and the slump at home was deeper than the Bank had expected.
+That came faster than anyone had planned. The Labour government lost the election of October 1990, and the new National government thought the original pace too costly and moved the deadline back a year, to December 1993.[^frbny] So inflation reached the range two years ahead of the new deadline. The Bank itself said it was surprised by how quickly prices slowed in 1991. Wage settlements were low, the world economy was in recession and the slump at home was deeper than the Bank had expected.
 
 The tie between the target and the Governor's job had its first real test in 1995, when underlying inflation went just over 2%. Brash took "full responsibility" and said he would not resign, and the Finance Minister backed him.[^frbny] He kept his job. In practice the threat of dismissal counted for less than having to explain a miss in public. In December 1996 the range was widened to 0 to 3%, and in 2002 it became 1 to 3% on average over the medium term.
 
@@ -105,11 +105,11 @@ cost = cost.loc["1986Q1":"1995Q4"]
 
 Not all of that was the Reserve Bank's doing. The share crash of October 1987 hit New Zealand's market harder than most, and the reforms closed farms, factories and government departments that had lived on subsidies or protection. The high interest rates and the strong currency needed to squeeze out inflation came on top of it. My reading is that monetary policy made a deep slump deeper and longer, which is why the new government slowed the timetable; the data shows the timing, not how much of the cost came from each cause.
 
-When growth did return, it came fast. From 1993 the economy grew by 5% to 7% a year, and unemployment fell back below 7% by 1995 without inflation running away again. For the Bank that was the real result: for the first time in decades, a boom did not end in an inflation or currency crisis.[^frbny]
+When growth did return, it came fast. From the middle of 1993 the economy grew by about 4% to 7% a year, and unemployment fell back below 7% by 1995 without inflation running away again. Observers in New Zealand saw that as the real result: for the first time in decades, a boom did not end in an inflation or balance-of-payments crisis.[^frbny]
 
 ## Canada and Australia Followed
 
-Other central banks watched closely. Canada announced its own targets for reducing inflation in February 1991, in a joint statement of the Finance Minister and the Governor of the Bank of Canada on the day of the budget.[^frbnyca] Britain set a target in October 1992, after the pound left the European exchange rate mechanism, and Sweden in January 1993 ([which had tried a price-level goal once before, in the 1930s](/articles/sweden-price-level-target-1930s)). Australia began aiming for 2 to 3% on average in 1993, at first without a law or a formal agreement.[^rba] Inflation in the three countries ended up in much the same place:
+Other central banks watched closely. Canada announced its own targets for reducing inflation in February 1991, in a joint statement of the Finance Minister and the Governor of the Bank of Canada on the day of the budget.[^frbnyca] Britain set a target in October 1992, after the pound left the European exchange rate mechanism, and Sweden in January 1993 ([which had tried a price-level goal once before, in the 1930s](/articles/sweden-price-level-target-1930s)). Australia began aiming for 2 to 3% on average in 1993, at first without a law or a formal agreement.[^rba] Inflation in New Zealand, Canada and Australia ended up in much the same place:
 
 {% capture code_peers %}
 ```python
@@ -124,13 +124,13 @@ inflation = inflation.loc["1985":"2000"]
 {% endcapture %}
 {% include ft-chart.html id="nzt-peers" src="/assets/data/article-charts.json" label="Yearly consumer price inflation in New Zealand, Canada and Australia, 1985 to 2000" code=code_peers mcp="What was the yearly consumer price inflation of New Zealand, Canada and Australia in each year from 1985 to 2000?" %}
 
-**By 1993 inflation was below 2% in all three countries, and it stayed close to that level for the rest of the decade.**
+**By 1993 inflation was below 2% in all three countries, and from 1993 to 1999 it averaged about 2% a year or less in each.**
 
 This limits how much credit the target can take. Inflation fell across the rich world in the early 1990s, helped by a world recession and cheaper oil, and it fell in Australia before its central bank had a formal target. Next to that, the target gave the public a number to judge the central bank by, and a reason to expect that low inflation would last. In New Zealand it held: from 1992 to 2020 inflation averaged about 2% a year and stayed below 3% in all but five of those years.
 
 ## Then and Now: The Target's Hardest Test Came in 2021
 
-The target was tested again after the Covid-19 pandemic, when prices rose across the world as economies reopened with supply chains still tangled. In New Zealand inflation went above 7% in 2022, the highest in more than 30 years. The Reserve Bank moved earlier than most central banks of rich countries, with its first rise in the Official Cash Rate, the rate it sets for overnight money, in October 2021:
+The target was tested again after the Covid-19 pandemic, when prices rose across the world as economies reopened with supply chains still tangled. In New Zealand inflation went above 7% in 2022, the highest in more than 30 years. The Reserve Bank began to raise the Official Cash Rate, the rate it sets for overnight money, in October 2021:
 
 {% capture code_then_now %}
 ```python
@@ -148,16 +148,18 @@ cash_rate = cash_rate[cash_rate.index.month % 3 == 0]
 then_now = pd.concat([inflation["New Zealand"].rename("Inflation"), cash_rate["New Zealand"].rename("Official Cash Rate")], axis=1)
 ```
 {% endcapture %}
-{% include ft-chart.html id="nzt-2021" src="/assets/data/article-charts.json" label="Consumer price inflation by quarter and the Official Cash Rate at the end of each quarter in New Zealand, 2019 to 2025" code=code_then_now mcp="What were the yearly consumer price inflation of New Zealand in each quarter and the Official Cash Rate of the Reserve Bank of New Zealand at the end of each quarter from 2019 to 2025?" %}
+{% include ft-chart.html id="nzt-2021" src="/assets/data/article-charts.json" label="Consumer price inflation by quarter and the Official Cash Rate at the end of each quarter in New Zealand, 2019 to 2025" code=code_then_now mcp="What were the 12-month consumer price inflation of New Zealand and the Official Cash Rate of the Reserve Bank of New Zealand in March, June, September and December of each year from 2019 to 2025?" %}
 
 **The cash rate went from 0.25% to 5.5% in under two years, and inflation was back below 3% by the third quarter of 2024.**
 
-The trade-off of 1990 came back with it, but smaller. Unemployment rose from about 3% at the end of 2021 to just over 5% at the end of 2025, and output shrank in the middle of 2024 while the Bank held its rate at 5.5% for more than a year. That is a rise of about two percentage points, against about seven from 1987 to 1991. My reading is that the difference lies in what people expected: after three decades of inflation near 2%, households and firms assumed prices would calm down again, so the Bank did not have to break those expectations first. In December 2025 inflation was 3.1%, just above the top of the 1 to 3% range, and the cash rate was 2.25%.
+The trade-off of 1990 came back with it, but it was smaller. The Bank held its rate at the peak for more than a year, output shrank in the middle of 2024, and unemployment rose by about two percentage points, against about seven from 1987 to 1991. My reading is that the difference lies in what people expected. After three decades of inflation near 2%, households and firms assumed prices would calm down again, so the Bank did not first have to convince them.
+
+In December 2025 inflation was 3.1%, just above the top of the 1 to 3% range, and the cash rate was 2.25%.
 
 For a test like this, the series I would watch is inflation against the top of the range, next to unemployment. A target works when inflation comes back inside it without unemployment rising the way it did in 1991, and in New Zealand that took about two years from the peak of 2022.
 
-[^frbny]: [Ben Bernanke, Thomas Laubach, Frederic Mishkin and Adam Posen, Inflation Targeting: Lessons from the International Experience, Part IV: New Zealand, Federal Reserve Bank of New York Economic Policy Review, August 1997](https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part4.pdf){:target="_blank"}
-[^frbnyca]: [Ben Bernanke, Thomas Laubach, Frederic Mishkin and Adam Posen, Part V: Canada, Federal Reserve Bank of New York Economic Policy Review, August 1997](https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part5.pdf){:target="_blank"}
+[^frbny]: [Frederic Mishkin and Adam Posen, Inflation Targeting: Lessons from Four Countries, Part IV: New Zealand, Federal Reserve Bank of New York Economic Policy Review, August 1997](https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part4.pdf){:target="_blank"}
+[^frbnyca]: [Frederic Mishkin and Adam Posen, Inflation Targeting: Lessons from Four Countries, Part V: Canada, Federal Reserve Bank of New York Economic Policy Review, August 1997](https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part5.pdf){:target="_blank"}
 [^rba]: [Glenn Stevens, Six Years of Inflation Targeting, Reserve Bank of Australia, 20 April 1999](https://www.rba.gov.au/speeches/1999/sp-ag-200499.html){:target="_blank"}
 
 ### Data and method
@@ -172,6 +174,6 @@ For a test like this, the series I would watch is inflation against the top of t
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Global Macro Database, the BIS and the OECD directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
-**Further reading:** Ben Bernanke, Thomas Laubach, Frederic Mishkin and Adam Posen, "[Inflation Targeting: Lessons from the International Experience](https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part4.pdf){:target="_blank"}" (1997), whose New Zealand chapter follows each agreement and Monetary Policy Statement from 1990 to 1996. Glenn Stevens, "[Six Years of Inflation Targeting](https://www.rba.gov.au/speeches/1999/sp-ag-200499.html){:target="_blank"}" (1999), on how Australia came to a target without a law.
+**Further reading:** Frederic Mishkin and Adam Posen, "[Inflation Targeting: Lessons from Four Countries](https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part4.pdf){:target="_blank"}" (1997), whose New Zealand chapter follows each agreement and Monetary Policy Statement from 1990 to 1996. Glenn Stevens, "[Six Years of Inflation Targeting](https://www.rba.gov.au/speeches/1999/sp-ag-200499.html){:target="_blank"}" (1999), on how Australia came to a target without a law.
 
 {% include ft-charts-script.html %}

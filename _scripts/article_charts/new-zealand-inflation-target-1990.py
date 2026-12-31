@@ -69,7 +69,7 @@ def charts() -> dict:
     # 1. Yearly consumer price inflation, 1965 to 1995 and to 2025
     yearly = economics.get_inflation_rate(countries=NZ, period="yearly")
     yearly.index = [int(str(i)[:4]) for i in yearly.index]
-    marks = markers(("1974", "Oil shock"), ("1982", "Wage and price freeze"), ("1990", "First target"))
+    marks = markers(("1974", "Oil shock"), ("1982", "Freeze"), ("1990", "First target"))
     out["nzt-inflation"] = {
         "type": "tabs",
         "title": "Consumer price inflation in New Zealand",
@@ -115,7 +115,7 @@ def charts() -> dict:
             "Unemployment and economic growth in New Zealand",
             cost,
             {"u": "Unemployment", "g": "GDP growth"},
-            markers=markers(("1987 Q4", "Share crash"), ("1990 Q1", "First target"), ("1991 Q4", "Inflation below 2%")),
+            markers=markers(("1987 Q4", "Share crash"), ("1990 Q1", "First target"), ("1991 Q4", "Below 2%")),
         ),
         "subtitle": "Share of the labour force and change in real GDP over four quarters, 1986 to 1995",
         "note": [
@@ -153,7 +153,7 @@ def charts() -> dict:
             "Consumer price inflation and the Official Cash Rate in New Zealand",
             now,
             {"cpi": "Inflation", "ocr": "Official Cash Rate"},
-            markers=markers(("2021 Q4", "First rise"), ("2022 Q2", "Inflation peak"), ("2024 Q3", "Back below 3%")),
+            markers=markers(("2021 Q4", "First rise"), ("2022 Q2", "Peak"), ("2024 Q3", "Back below 3%")),
         ),
         "subtitle": "Change in consumer prices over the past year and the cash rate at the end of each quarter, 2019 to 2025",
         "note": [
