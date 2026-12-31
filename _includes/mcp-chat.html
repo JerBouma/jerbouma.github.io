@@ -84,6 +84,9 @@
     <div class="mcp-show__result">{{ c.table | markdownify }}</div>
     {%- endif %}
   </template>
+  {%- comment -%} the same answer in Python; "# [2] ..." marks the lines that go with the second tool call {%- endcomment -%}
+  {%- capture mcpc_py %}playground-python/{{ c.id }}.py{% endcapture %}
+  <template id="mcpc-py-{{ c.id }}">{% highlight python %}{% include {{ mcpc_py }} %}{% endhighlight %}</template>
   {%- endfor %}
 </div>
 {%- comment -%} Without JavaScript (and for crawlers that don't run it): what the chat holds, as text and links {%- endcomment -%}

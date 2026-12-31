@@ -19,6 +19,10 @@
  *
  * The conversations that use both servers are woven into either server's list.
  *
+ * Next to the tool calls of an answer stands the same in Python: a script per featured
+ * conversation (_includes/playground-python), the example of the method's page, or the code
+ * saved with a Finance Database question.
+ *
  * A typed question is matched to the nearest prepared question by the words they share,
  * each word weighted by how rare it is among all questions.
  */
@@ -32,6 +36,7 @@
   };
   var FD_TOPICS = { equities: 'Companies', search_instruments: 'Tickers and ISINs', etfs: 'ETFs', indices: 'Indices',
     currencies: 'Currencies', cryptos: 'Cryptocurrencies', show_options: 'Categories', search_categories: 'Categories' };
+  var CLASS_TOOLS = ['equities', 'etfs', 'indices', 'currencies', 'cryptos'];
   var MODULE_ICONS = { Toolkit: 'fa-table', Discovery: 'fa-compass', Ratios: 'fa-percent', Models: 'fa-diagram-project',
     Options: 'fa-chart-gantt', Technicals: 'fa-chart-line', 'Fixed Income': 'fa-file-invoice-dollar', Risk: 'fa-shield-halved',
     Performance: 'fa-trophy', Econometrics: 'fa-square-root-variable', Economics: 'fa-earth-europe', ETF: 'fa-layer-group',
@@ -515,31 +520,114 @@
     return { name: SERVERS[it.server].name + ' MCP', icon: SERVERS[it.server].icon };
   }
 
-  // the tool calls, one after the other, folded away once done
-  function runTools(body, calls) {
+  // The same answer in Python, next to the tool calls. In the code of a full analysis a comment
+  // "# [2] ..." starts the lines that go with the second tool call: they get its number.
+  function python(source) {
+    var code = source && (source.nodeType === 1 && source.matches('code') ? source : source.querySelector('td.rouge-code code, td.code code, td.rouge-code pre, td.code pre, code'));
+    if (!code) return null;
+    var box = el('div', 'mcpc-code', '<div class="mcpc-code__bar"><i class="fab fa-python" aria-hidden="true"></i> <span>In Python</span>' +
+      '<button type="button" class="mcpc-action"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button></div><pre class="highlight" tabindex="0"><code></code></pre>');
+    var into = box.querySelector('code'), part = into;
+    Array.prototype.slice.call(code.childNodes).forEach(function (n) {
+      var m = n.nodeType === 1 && n.textContent.match(/^# \[(\d+)\] /);
+      n = document.importNode(n, true);
+      if (m) {
+        part = el('span', 'mcpc-code__step');
+        part.setAttribute('data-step', m[1]);
+        into.appendChild(part);
+        n.textContent = n.textContent.replace(m[0], '# ');
+      }
+      part.appendChild(n);
+    });
+    var button = box.querySelector('button');
+    button.addEventListener('click', function () {
+      var label = button.querySelector('span');
+      (navigator.clipboard ? navigator.clipboard.writeText(into.textContent.trim() + '\n') : Promise.reject()).then(function () {
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = 'Copy'; }, 1600);
+      }, function () {});
+    });
+    return box;
+  }
+
+  // what carries over from one to the other: the names of the calculations and of the filters
+  function samename(calls, code) {
+    var method = code.querySelector('pre').textContent.match(/\bget_\w+/);
+    var filter = calls.some(function (t) { return CLASS_TOOLS.indexOf(t.tool) >= 0 && !/\bquery\b/.test(t.detail); });
+    if (!method && !filter) return null;
+    return el('p', 'mcpc-pair__note', method
+      ? 'Both use the same names: <code>' + method[0] + '</code> is an indicator on the server and a method in Python. The parameters match too, so what you learn in one works in the other.'
+      : 'Both use the same names: every filter on the server is an argument in Python, so what you learn in one works in the other.');
+  }
+
+  // the tool calls, one after the other, with the same steps in Python beside them;
+  // without Python they are folded away once done
+  function runTools(body, calls, source) {
+    var code = python(source);
     var tools = el('details', 'mcpc-tools');
     tools.open = true;
     tools.innerHTML = '<summary><i class="fas fa-wrench" aria-hidden="true"></i> <span>Calling tools…</span></summary><ol></ol>';
     var ol = tools.querySelector('ol');
-    body.appendChild(tools);
+    var parts = code ? Array.prototype.slice.call(code.querySelectorAll('.mcpc-code__step')) : [];
+    var partOf = function (n) { return parts.filter(function (x) { return +x.getAttribute('data-step') === n; })[0]; };
+    var mark = function (n, on) {
+      var part = partOf(n), li = ol.children[n - 1];
+      if (!part || !li) return;
+      part.classList.toggle('is-on', on);
+      li.classList.toggle('is-on', on);
+    };
+    if (code) {
+      var pair = el('div', 'mcpc-pair');
+      pair.appendChild(tools);
+      pair.appendChild(code);
+      body.appendChild(pair);
+      if (parts.length) code.classList.add('is-running');
+      parts.forEach(function (x) {
+        var n = +x.getAttribute('data-step');
+        x.addEventListener('mouseenter', function () { mark(n, true); });
+        x.addEventListener('mouseleave', function () { mark(n, false); });
+      });
+    } else body.appendChild(tools);
+    var pre = code && code.querySelector('pre');
+    var show = function (part) { pre.scrollTo({ top: Math.max(0, part.offsetTop - 12), behavior: calm || instant ? 'auto' : 'smooth' }); };
     var steps = Promise.resolve();
-    calls.forEach(function (t) {
+    calls.forEach(function (t, i) {
       steps = steps.then(function () {
         var li = el('li', 'is-running', '<i class="fas fa-circle-notch" aria-hidden="true"></i><code></code><span></span>');
         li.querySelector('code').textContent = t.tool;
         li.querySelector('span').innerHTML = t.detail;
         ol.appendChild(li);
+        var part = partOf(i + 1);
+        if (part) {
+          part.classList.add('is-done');
+          show(part);
+          li.classList.add('has-code');
+          li.addEventListener('mouseenter', function () { mark(i + 1, true); });
+          li.addEventListener('mouseleave', function () { mark(i + 1, false); });
+          li.addEventListener('click', function () { show(part); });
+        }
         follow();
         return wait(calls.length > 2 ? 480 : 700).then(function () {
-          li.className = 'is-done';
-          li.querySelector('i').className = 'fas fa-check';
+          li.classList.replace('is-running', 'is-done');
+          if (part) li.replaceChild(el('b', 'mcpc-step', String(i + 1)), li.querySelector('i'));
+          else li.querySelector('i').className = 'fas fa-check';
         });
       });
     });
+    var end = function () {
+      if (!code) return;
+      code.classList.remove('is-running');
+      if (parts.length) pre.scrollTo({ top: 0, behavior: calm || instant ? 'auto' : 'smooth' });
+    };
     return steps.then(function () {
-      tools.querySelector('summary span').textContent = 'Used ' + calls.length + ' tool' + (calls.length === 1 ? '' : 's');
+      var used = calls.length + ' tool' + (calls.length === 1 ? '' : 's');
+      tools.querySelector('summary').innerHTML = code
+        ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>With the MCP server</span> <small>' + used + ' used</small>'
+        : '<i class="fas fa-wrench" aria-hidden="true"></i> <span>Used ' + used + '</span>';
+      var note = code && samename(calls, code);
+      if (note) { tools.appendChild(note); follow(); }
       return wait(250);
-    }).then(function () { tools.open = false; });
+    }).then(function () { if (code) end(); else tools.open = false; }, function (e) { end(); throw e; });
   }
 
   function play(text, it, switched) {
@@ -657,7 +745,8 @@
   // charts, then the conclusion
   function playFeatured(body, c, docs) {
     var measures = (docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; });
-    return runTools(body, c.tools).then(function () {
+    var py = document.getElementById('mcpc-py-' + c.id);
+    return runTools(body, c.tools, py && py.content).then(function () {
       if (!c.intro) return;
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
@@ -955,7 +1044,8 @@
       var shown = content.querySelector('.docs-ill-chart');
       if (shown) result = { chart: shown.querySelector('.ft-chart'), table: shown.querySelector('.docs-ill-table__result') || shown.querySelector('.docs-output') };
       var h1 = page.querySelector('.page__title');
-      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result };
+      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result,
+        code: content.querySelector('[data-panel="python"].ft-chart-panel .highlight') };
     });
   }
 
@@ -963,7 +1053,7 @@
     var d = it.doc;
     var asof = 'Saved answer from the documentation';
     var args = d.a ? ', ' + esc(d.a) : '';
-    return runTools(body, [{ tool: d.tool || 'search_metrics', detail: 'indicator=' + esc(d.i) + args }]).then(function () {
+    return runTools(body, [{ tool: d.tool || 'search_metrics', detail: 'indicator=' + esc(d.i) + args }], doc.code).then(function () {
       // the documentation's own text, in its order, each formula where the text introduces it
       var flow = doc.flow || [];
       var first = flow[0] && flow[0].html ? flow[0] : null;
@@ -1232,7 +1322,7 @@
     return out;
   }
   function playFd(body, a) {
-    return runTools(body, [{ tool: a.tool, detail: esc(argText(a.args)) || 'every asset class' }]).then(function () {
+    return runTools(body, [{ tool: a.tool, detail: esc(argText(a.args)) || 'every asset class' }], a.py && el('code', null, a.py)).then(function () {
       var step = body.querySelector('.mcpc-tools li span');
       var n = a.total || (a.values && a.values.length);
       if (step && n) step.appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' +

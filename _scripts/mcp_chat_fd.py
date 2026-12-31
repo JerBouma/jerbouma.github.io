@@ -5,15 +5,22 @@
 Runs every question below through the server's own tools, in-process (no model and no
 network beyond the database download), and writes the questions, the tool calls and the
 results to assets/data/mcp-chat-fd.json, with a chart per answer that counts all matches
-by one column (market cap tier, country, sector, issuer or currency). The chat (/projects/mcp-chat)
+by one column (market cap tier, country, sector, issuer or currency) and the same lookup in
+Python with the financedatabase package. The chat (/projects/mcp-chat)
 plays them back when a typed question is close to one of them. Rerun it to refresh
 the counts after a database update.
+
+With --python only the Python code is written again, and the saved answers stay as they are.
 """
 import asyncio
 import datetime
 import json
 import sys
 from pathlib import Path
+
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
 
 from financedatabase.mcp_server.mcp_controller import _build_mcp_app
 
@@ -159,6 +166,51 @@ def chart(counts, by):
             "series": [{"name": "Matches", "data": [v for _, v in ranked]}]}
 
 
+CLASSES = {"equities": "Equities", "etfs": "ETFs", "indices": "Indices", "currencies": "Currencies", "cryptos": "Cryptos"}
+# values the server finds from a part of the name, written out in full in Python
+FULL = {"iShares": "BlackRock Asset Management", "Nestle": "Nestl[eé]"}
+
+
+def call(target, method, arguments):
+    """One call, on one line when it fits and with an argument per line when it doesn't."""
+    pairs = []
+    for name, value in arguments.items():
+        if isinstance(value, str) and "," in value:
+            value = value.split(",")
+        value = FULL.get(value, value) if isinstance(value, str) else value
+        pairs.append(f"{name}={json.dumps(value, ensure_ascii=False) if not isinstance(value, bool) else value}")
+    line = f"{target}.{method}({', '.join(pairs)})"
+    return line if len(line) <= 66 else f"{target}.{method}(\n" + "".join(f"    {p},\n" for p in pairs) + ")"
+
+
+def python(tool, args):
+    """The same lookup with the financedatabase package, highlighted; None where it has no single call."""
+    args = dict(args)
+    columns = [c for c in args.pop("show_columns", "").split(",") if c and c != "symbol"]
+    args.pop("limit", None)
+    code = "# pip install financedatabase\nimport financedatabase as fd\n\n"
+    if tool == "show_options":
+        name = args["asset_class"]
+        code += f"{name} = fd.{CLASSES[name]}()\n\n# Every value of this column\n"
+        code += "options = " + call(name, "show_options", {"selection": args["selection"], **args.get("filters", {})})
+    elif tool == "search_instruments":
+        query = args["query"]
+        isin = len(query) == 12 and query[:2].isalpha() and query[2:].isdigit()
+        code += f"equities = fd.Equities()\n\n# Every listing with this {'ISIN' if isin else 'name'}\n"
+        code += "matches = " + call("equities", "search", {"isin" if isin else "name": query})
+        code += '\nmatches[["name", "exchange", "currency"]]'
+    elif tool in CLASSES:
+        query = args.pop("query", None)
+        code += f"{tool} = fd.{CLASSES[tool]}()\n\n"
+        code += "# Every match on the name\n" if query else "# Every match on these filters\n"
+        code += "matches = " + (call(tool, "search", {"name": query, **args}) if query else call(tool, "select", args))
+        if columns:
+            code += "\n\n# The columns shown here\nmatches[" + json.dumps(columns) + "]"
+    else:
+        return None
+    return highlight(code + "\n", PythonLexer(), HtmlFormatter(nowrap=True)).strip()
+
+
 async def main(out):
     mcp, _ = _build_mcp_app()
     entries = []
@@ -179,6 +231,8 @@ async def main(out):
             failed.append(question)
             continue
         entry = {"id": f"fd-{i + 1}", "q": question, "tool": tool, "args": args, "k": keywords}
+        if code := python(tool, args):
+            entry["py"] = code
         if "rows" in data:
             entry.update(total=data["total"], columns=data["columns"], rows=data["rows"][:15])
         elif "values" in data:
@@ -200,5 +254,13 @@ async def main(out):
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-    asyncio.run(main(root / "assets/data/mcp-chat-fd.json"))
+    paths = [a for a in sys.argv[1:] if not a.startswith("--")]
+    target = Path(paths[0] if paths else ".") / "assets/data/mcp-chat-fd.json"
+    if "--python" in sys.argv:
+        saved = json.loads(target.read_text())
+        for answer in saved["answers"]:
+            if code := python(answer["tool"], answer["args"]):
+                answer["py"] = code
+        target.write_text(json.dumps(saved, ensure_ascii=False, separators=(",", ":")))
+    else:
+        asyncio.run(main(target))
