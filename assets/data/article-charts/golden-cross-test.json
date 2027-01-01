@@ -11156,7 +11156,7 @@
    "source": "S&P Dow Jones Indices, daily closes of the S&P 500 via Yahoo Finance; Kenneth French Data Library, data to 31 December 2025",
    "note": [
     "In the first two tabs each bar is a rule's compound return per year minus holding the US stock market, with dividends and one-month Treasury bills as cash. The first tab starts in September 1929, when the longest average (300 days) has a value, so every pair of averages is tested over the same days.",
-    "Without its exit from November 1929 to September 1932, when the market lost 61%, the golden cross rule would have been 1.3 percentage points a year behind holding from 1928, with a largest fall of 84%.",
+    "Without its exit from November 1929 to September 1932, when the market lost 61%, the golden cross rule would have been 1.3 percentage points a year behind holding from 1928, with a largest fall of 84%. Measured from 1940 it was about 1 percentage point a year behind holding, with a largest fall of about a third against more than half for holding, and the largest fall of the 200-day rule was about a fifth.",
     "In the third tab each market is in US dollars with dividends, from July 1991, and the averages are those of its own value. Each switch costs 0.1%."
    ],
    "tabs": [
