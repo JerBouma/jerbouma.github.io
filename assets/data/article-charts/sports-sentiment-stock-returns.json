@@ -18,19 +18,19 @@
       {
        "name": "After a loss",
        "data": [
-        -0.001168,
+        -0.001157,
         -0.000805,
-        -0.001446,
-        0.001014
+        -0.001419,
+        0.000971
        ]
       },
       {
        "name": "After a win",
        "data": [
-        -0.000322,
+        -0.000302,
         0.000383,
-        -0.000735,
-        -0.000121
+        -0.0007,
+        -0.000402
        ]
       }
      ],
@@ -71,7 +71,7 @@
    "source": "National stock index publishers, daily closing prices via Yahoo Finance and FinancialModelingPrep; match results from Mart Jürisoo, International football results (CC0); data to 31 December 2025; Edmans, García and Norli, Sports Sentiment and Stock Returns, Journal of Finance, 2007, Table II",
    "note": [
     "Abnormal returns as in the study: each index's daily log return minus a fit on its own previous day, the average of the other markets on the day before, the day itself and the day after, and the day of the week, estimated for each market from 1984 to 2025. Knockout games leave out the third-place play-offs, and a knockout game decided on penalties counts as a win and a loss.",
-    "2005 to 2025: 30 national teams with a stock index; the study: 39 countries, 1973 to 2004, and its knockout losses gave a t-value of -3.2. Standard errors here are clustered by trading day. Knockout games: 120 losses (t-value -1.2), 157 wins (-0.3); World Cup knockout: 52 losses (t-value -1.0), 58 wins (0.3); Continental cup knockout: 68 losses (t-value -0.9), 99 wins (-0.4); Group games: 173 losses (t-value 1.5), 270 wins (-0.2)."
+    "2005 to 2025: 31 national teams with a stock index; the study: 39 countries, 1973 to 2004, and its knockout losses gave a t-value of -3.2. Standard errors here are clustered by trading day. Knockout games: 122 losses (t-value -1.2), 158 wins (-0.3); World Cup knockout: 52 losses (t-value -1.0), 58 wins (0.3); Continental cup knockout: 70 losses (t-value -0.9), 100 wins (-0.4); Group games: 177 losses (t-value 1.5), 277 wins (-0.5)."
    ]
   },
   "sps-losses": {
@@ -355,6 +355,12 @@
      "label": false
     },
     {
+     "name": "China v Australia, Asian Cup 2015",
+     "x": 2015.06,
+     "y": -0.001781,
+     "label": false
+    },
+    {
      "name": "South Korea v Uruguay, World Cup 2010",
      "x": 2010.484,
      "y": -0.001714,
@@ -448,6 +454,12 @@
      "name": "Italy v Spain, Euro 2008",
      "x": 2008.475,
      "y": 0.000722,
+     "label": false
+    },
+    {
+     "name": "China v Iran, Asian Cup 2019",
+     "x": 2019.066,
+     "y": 0.000766,
      "label": false
     },
     {
@@ -805,16 +817,9 @@
      "label": false
     }
    ],
-   "lines": [
-    {
-     "axis": "y",
-     "value": -0.001168,
-     "label": "Average"
-    }
-   ],
    "source": "National stock index publishers, daily closing prices via Yahoo Finance and FinancialModelingPrep; match results from Mart Jürisoo, International football results (CC0); data to 31 December 2025",
    "note": [
-    "120 knockout losses of 26 national teams in the World Cup, European Championship, Copa América and Asian Cup. The average is -0.12%, the median 0.06%; without Ireland on 27 June 2016 the average is -0.05%, and with the highest and lowest 5% set to the 5th and 95th percentile it is -0.04%.",
+    "122 knockout losses of 27 national teams in the World Cup, European Championship, Copa América and Asian Cup. The average is -0.12%, the median 0.06%; without Ireland on 27 June 2016 the average is -0.05%, and with the highest and lowest 5% set to the 5th and 95th percentile it is -0.04%.",
     "Ireland lost 2-1 to France on Sunday 26 June 2016. The next trading day was the second after the United Kingdom voted to leave the European Union, and the Irish index lost about a tenth that day."
    ]
   },
@@ -849,22 +854,22 @@
     {
      "name": "Draws with random days",
      "data": [
+      1,
       2,
-      5,
-      4,
-      13,
-      18,
-      42,
-      93,
-      227,
-      552,
-      911,
-      1196,
-      1023,
-      602,
-      225,
-      75,
-      11,
+      8,
+      16,
+      7,
+      37,
+      92,
+      221,
+      558,
+      981,
+      1164,
+      969,
+      608,
+      254,
+      66,
+      15,
       1,
       0,
       0,

@@ -36,8 +36,8 @@ SOURCE = ("National stock index publishers, daily closing prices via Yahoo Finan
           f"match results from Mart Jürisoo, International football results (CC0); {END}")
 PAPER = "Edmans, García and Norli, Sports Sentiment and Stock Returns, Journal of Finance, 2007, Table II"
 
-# each national team with its stock index and the source of the prices; the other markets only count in the
-# world average (Hong Kong, Singapore, India, Malaysia, Indonesia, Israel, New Zealand, Canada, China)
+# each national team with its stock index and the source of the prices; every index also counts in the world
+# average of the other markets
 MARKETS = {
     "United States": ("^GSPC", "YahooFinance"), "England": ("^FTSE", "YahooFinance"), "Germany": ("^GDAXI", "YahooFinance"),
     "France": ("^FCHI", "YahooFinance"), "Spain": ("^IBEX", "YahooFinance"), "Italy": ("FTSEMIB.MI", "YahooFinance"),
@@ -48,7 +48,7 @@ MARKETS = {
     "Poland": ("WIG20.WA", "FinancialModelingPrep"), "Russia": ("IMOEX.ME", "FinancialModelingPrep"),
     "Brazil": ("^BVSP", "YahooFinance"), "Argentina": ("^MERV", "FinancialModelingPrep"), "Mexico": ("^MXX", "YahooFinance"),
     "Japan": ("^N225", "YahooFinance"), "South Korea": ("^KS11", "YahooFinance"), "Australia": ("^AXJO", "YahooFinance"),
-    "China PR": ("000001.SS", "YahooFinance"), "Hong Kong": ("^HSI", "YahooFinance"), "Singapore": ("^STI", "YahooFinance"),
+    "China": ("000001.SS", "YahooFinance"), "Hong Kong": ("^HSI", "YahooFinance"), "Singapore": ("^STI", "YahooFinance"),
     "India": ("^BSESN", "YahooFinance"), "Malaysia": ("^KLSE", "YahooFinance"), "Indonesia": ("^JKSE", "YahooFinance"),
     "Israel": ("TA35.TA", "YahooFinance"), "New Zealand": ("^NZ50", "YahooFinance"), "Canada": ("^GSPTSE", "YahooFinance"),
 }
@@ -261,7 +261,6 @@ def main() -> None:
         "xname": "Year", "yname": "Next-day abnormal return", "yformat": "percent",
         "highlight": highlight,
         "points": points,
-        "lines": [{"axis": "y", "value": round(mean, 6), "label": "Average"}],
         "source": SOURCE,
         "note": [f"{len(knockout)} knockout losses of {knockout['team'].nunique()} national teams in the World Cup, European Championship, Copa América and Asian Cup. The average is {mean:.2%}, the median {knockout['abnormal'].median():.2%}; without Ireland on 27 June 2016 the average is {without['abnormal'].mean():.2%}, and with the highest and lowest 5% set to the 5th and 95th percentile it is {trimmed:.2%}.",
                  "Ireland lost 2-1 to France on Sunday 26 June 2016. The next trading day was the second after the United Kingdom voted to leave the European Union, and the Irish index lost about a tenth that day."],
