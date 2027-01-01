@@ -6,9 +6,9 @@
    "source": "S&P Dow Jones Indices, daily closes of the S&P 500 via Yahoo Finance; Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
     "The rule buys the US stock market the day after the 14-day RSI of the S&P 500 closed below 30 and sells it for one-month Treasury bills the day after it closed above 70. In between it keeps what it has. Each switch costs 0.1%. Returns include dividends and are before taxes and inflation.",
-    "The fixed mix holds 41% shares and 59% Treasury bills every day, the same average amount in shares as the rule, without costs.",
+    "The fixed mix holds 41% shares and 59% Treasury bills every day, the same average amount in shares as the rule, without costs. Over the whole period the rule earned 3.8% a year, holding shares 10.0% and the fixed mix 6.3%. From 1979 the rule earned 7.9% a year and the mix 7.5%, and measured from 1940 5.3% and 6.8%.",
     "The rule's gap to the fixed mix has a t-value of -2.5 over the whole period and 0.3 from 1979.",
-    "The lines show the last day of each month. The largest falls in the text are between daily values."
+    "The lines show the last day of each month. The largest falls in the text are between daily values: 80% for the rule and 84% for holding shares, against about half for the fixed mix. From 1979 the rule fell about half at its worst and the mix about a fifth."
    ],
    "tabs": [
     {
@@ -9643,7 +9643,7 @@
    "title": "The RSI with other settings and in other markets",
    "source": "S&P Dow Jones Indices, daily closes of the S&P 500, Nikkei 225, FTSE 100, DAX and Hang Seng via Yahoo Finance; Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
-    "In the first tab each version of the rule is compared with a fixed mix that holds the same average amount in shares, and each switch costs 0.1%. The numbers are the rule's return minus the mix, in percentage points a year.",
+    "In the first tab each version of the rule is compared with a fixed mix that holds the same average amount in shares, and each switch costs 0.1%. The numbers are the rule's return minus the mix, in percentage points a year. The two 25-day versions that beat the mix by the most switched only 4 and 20 times over half a century.",
     "In the second tab the returns are of the price indices without dividends, in their own currency, over the next 20 trading days, from January 1990.",
     "A first close below 30 is one after at least 20 closes at or above 30."
    ],

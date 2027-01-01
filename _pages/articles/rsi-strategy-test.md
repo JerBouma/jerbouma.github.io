@@ -4,8 +4,8 @@ seo_title: "RSI Strategy Tested on the S&P 500 Since 1928"
 date: 2038-03-30 15:00:00 +0200
 last_modified_at: 2038-03-30
 permalink: /articles/rsi-strategy-test
-excerpt: "Buying US shares when the RSI fell below 30 and selling when it rose above 70 earned 3.8% a year from 1928 to 2025, against 10.0% for holding them. Readings above 70 were followed by ordinary or better months, not by falls."
-description: "The RSI rule tested on the S&P 500 from 1928 to 2025, after costs: buying oversold and selling overbought earned 3.8% a year, against 10.0% for holding."
+excerpt: "Buying US shares when the RSI fell below 30 and selling when it rose above 70 earned less than half as much as holding them from 1928 to 2025. After a reading above 70 shares usually kept rising."
+description: "The RSI rule tested on the S&P 500 from 1928 to 2025, after costs: buying oversold and selling overbought earned about 4% a year, against 10% for holding."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Welles Wilder's Relative Strength Index says when a market has risen or fallen too far, too fast. Almost a century of the S&P 500 shows what his most quoted reading was worth to someone who traded on it."
 key_points:
-  - "Buying US shares below an RSI of 30 and selling above 70 earned 3.8% a year from 1928 to 2025 after costs, against 10.0% for holding and 6.3% for a fixed mix with as much in shares."
-  - "A reading above 70 was followed by a month at least as good as usual, so selling there mostly meant missing a calm, rising market."
-  - "Since 1979 the rule did about as well as the fixed mix, a difference that could simply be chance, but with a worst fall of about half its value against a fifth for the mix."
+  - "Buying US shares below an RSI of 30 and selling above 70 earned about 4% a year from 1928 to 2025 after costs, against 10% for simply holding them."
+  - "After a reading above 70 the market usually kept rising, and calmly, so selling there mostly meant missing good months."
+  - "Since 1979 the rule did about as well as a fixed mix of shares and bills that needed no signal, but at its worst it lost about half its value, against a fifth for the mix."
 cover:
   image: /assets/images/articles/rsi-strategy-test/cover.jpg
   alt: "Painting of two boxers locked together in a dark ring, one bleeding, with a crowd of shouting men pressed against the ropes below them."
@@ -28,11 +28,11 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In 1995 the Relative Strength Index of the S&P 500 was above 70, the level its inventor called overbought, on 90 trading days, more than one in three. An investor who sold at that signal had left the market in August 1994 and stayed in Treasury bills, short loans to the US government, until July 1996, while US shares gained 37%. In 2008, the year Lehman Brothers failed, the same rule held shares almost all year and lost 30%.
+In 1995 the Relative Strength Index of the S&P 500 was above 70, the level its inventor called overbought, on more than one trading day in three. Someone who sold each time it rose above 70 and bought back only once it fell below 30 had sold in August 1994 and sat in Treasury bills, short loans to the US government, until July 1996, missing a 37% rise in US shares.
 
-Has it paid to buy when the RSI says oversold and sell when it says overbought? On the US stock market it has not. From 1928 to 2025 the rule earned 3.8% a year after costs, against 10.0% for simply holding shares, and less than a fixed mix of shares and bills that needed no signal at all. That fits the textbook view that past prices say little about the next month, and the well-known finding that markets which have risen tend to keep rising for a while.
+Has it paid to buy when the RSI says oversold and sell when it says overbought? On the US stock market it has not. From 1928 to 2025 the rule earned less than half as much a year as simply holding shares, and less than a fixed mix of shares and bills that needed no signal at all. That fits the textbook view that past prices say little about the next month, and the well-known finding that markets which have risen tend to keep rising for a while.
 
-The RSI is on almost every trading screen, so it matters whether its most quoted reading carries information. The test uses the S&P 500's daily closes from 1928 and the return of the US stock market with dividends, with one-month Treasury bills as cash and a cost of 0.1% for each switch.
+The RSI is on almost every trading screen, so it matters whether its most quoted reading carries information. I use the S&P 500's daily closes from 1928 and the return of the US stock market with dividends, with one-month Treasury bills as cash and a small cost for each switch.
 
 ## Wilder's Rule Earned Less Than Half of Holding Shares
 
@@ -93,13 +93,13 @@ summary = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="rsr-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with the RSI rule and in a fixed mix of shares and Treasury bills, and the fall of each from its previous peak, March 1928 to December 2025" code=code_value mcp="Using Kenneth French's daily US market return and Treasury bill rate, what were the compound return per year and the largest fall of the US stock market from March 1928 to December 2025, and of holding it only from the day after the 14-day RSI of the S&P 500 closed below 30 until the day after it closed above 70, with Treasury bills in between?" %}
 
-**The rule earned 3.8% a year and holding shares 10.0%.** Part of that gap is simply time out of the market: the rule held shares only two days in five. A fairer yardstick is a fixed mix that always keeps two fifths in shares and the rest in bills. That mix earned 6.3% a year, so the signal itself cost about two and a half percentage points a year, a shortfall too large to be chance.
+**The rule earned just under 4% a year and holding shares 10%.** Part of that gap is simply time out of the market, because the rule held shares only two days in five. A fairer yardstick is a fixed mix that always keeps two fifths in shares and the rest in bills, with no signal at all. The rule trailed that mix too, by more than chance can explain.
 
-Nor did the rule buy much safety. Its worst fall was 80%, close to the 84% of holding shares through the Depression, while the fixed mix lost about half. A rule that buys after a sharp fall and waits for a strong rise before it sells can end up holding shares through an entire bear market, which is what it did in 2008.
+Nor did the rule buy much safety. At its worst it had lost four fifths of its value, about as much as holding shares through the Depression. A rule that buys after a sharp fall and waits for a strong rise before it sells can hold shares through an entire bear market, which is what it did in 2008, the year Lehman Brothers failed.
 
 ## After a Reading Above 70 Shares Kept Rising
 
-The rule's biggest cost came from its sales. Once it had sold above 70, it waited for a reading below 30 before buying back, and that took about half a year in the typical case. In six of ten of those stays in bills the market rose, and in the longest ones, such as the two years from August 1994, it rose by a third or more. After a reading above 70 the market usually went on rising:
+Most of the rule's cost came from its sales. After selling above 70 it waited for a reading below 30 before buying back, typically about half a year, and more often than not the market rose in the meantime:
 
 {% capture code_after %}
 ```python
@@ -149,13 +149,13 @@ volatility = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="rsr-after" src="/assets/data/article-charts.json" label="Average return of the US stock market over the 20 trading days after the RSI of the S&P 500 was below 30, between 30 and 70 or above 70, and the volatility of the next day, 1928 to 1978 and 1979 to 2025" code=code_after mcp="On how many trading days of each year from 1990 to 2025 was the 14-day RSI of the S&P 500 ^GSPC above 70, and what was the index's return in each of those years?" %}
 
-**Up to 1978 the month after a reading above 70 earned almost twice as much as an ordinary month, and from 1979 just as much.** In neither period did an overbought market tend to fall. It was also the calmest state the market was in: after a close above 70 the next day swung at least a third less than usual. A high RSI mostly picked out steady rises, and selling into them meant giving up the part of the market with the best return for its risk.
+**Up to 1978, when Wilder's book came out, the month after a reading above 70 earned almost twice as much as an ordinary month, and since then about the same.** In neither period did an overbought market tend to fall. It was also the calmest the market got. Volatility, how much the market swings from one day to the next, was at least a third lower than usual after a close above 70. A high RSI mostly picked out steady rises, and selling into them gave up the part of the market with the best return for its risk.
 
-That is what the research on momentum would lead you to expect. Markets that have gone up over the past weeks and months have tended to keep going up for a while, as the [history of trend following](/articles/trend-following-history) shows, and a reading above 70 is simply a strong recent rise. My [guide to the RSI](/articles/find-overbought-and-oversold-stocks-with-rsi) found a slightly weaker month after a crossing above 70 for most of ten large US companies from 2015 to 2025. That was a short period and mostly single shares. For the index over almost a century, the month after was not weaker.
+That is what the research on momentum would lead you to expect. Markets that have gone up over the past weeks and months have tended to keep going up for a while, as the [history of trend following](/articles/trend-following-history) shows, and a reading above 70 is simply a strong recent rise. My [guide to the RSI](/articles/find-overbought-and-oversold-stocks-with-rsi) found a slightly weaker month after 70 for most of ten large US companies, but that covered single shares over ten years. For the index over almost a century, the month after was not weaker.
 
 ## The First Oversold Signal Came Too Early
 
-Wilder's other half says to buy when the RSI falls below 30. Counted day by day, that looks like it worked after his book came out: from 1979 the month after a day below 30 earned more than twice as much as an ordinary month. But a fall that pushes the RSI below 30 often keeps it there for weeks, and every one of those days counts. A trader can only act on the first close below 30, so it matters how those first signals did:
+Wilder's other half says to buy when the RSI falls below 30. A fall that pushes it below 30 often keeps it there for weeks, so counting every one of those days makes the signal look better than it was. A trader can only act on the first close below 30, so what matters is how those first signals did:
 
 {% capture code_oversold %}
 ```python
@@ -194,9 +194,9 @@ per_signal = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="rsr-oversold" src="/assets/data/article-charts.json" label="Average return of the US stock market over the 20 trading days after any day, every day with the RSI of the S&P 500 below 30 and the first close below 30, 1928 to 1978 and 1979 to 2025" code=code_oversold mcp="On which days from January 1979 to December 2025 did the 14-day RSI of the S&P 500 ^GSPC first close below 30 after at least 20 days above it, and what was the index's return over the 20 trading days after each of those days?" %}
 
-**Since 1979 the month after a first oversold signal earned 0.8%, slightly less than the 1.0% of an ordinary month.** That difference could simply be chance, so the first signal carried no edge. Before 1979 it was worse: the month after a first close below 30 lost money on average, and the gap with an ordinary month was too large to be chance. In the Depression and in the spring of 1940, when German troops overran France, the first oversold reading came near the start of the fall.
+**Since 1979 the month after a first oversold signal earned slightly less than an ordinary month, so the signal carried no edge.** Before 1979 it was worse, as the month after a first close below 30 lost money on average. In the Depression and in the spring of 1940, when German troops overran France, the first oversold reading came near the start of the fall.
 
-The bounce that the day-by-day count shows came later in a fall, after the RSI had been low for weeks, and often only after the worst days. In February 2020, as the pandemic reached Europe and the United States, the first close below 30 came with a fifth still to lose. From 1979, days below 30 were also the wildest ones, with the next day swinging more than twice as much as usual. The higher average return after them came with a much higher risk, which is what the textbook trade-off between risk and return predicts.
+Since 1979 the month after any day below 30 did earn more than usual, but that bounce came later in a fall, after the RSI had been low for weeks and often only after the worst days. In February 2020, as the pandemic reached Europe and the United States, the first close below 30 came with a fifth still to lose. Days below 30 were also the wildest ones, with the next day swinging about twice as much as usual, so the higher return came with a much higher risk, as the textbook trade-off between risk and return predicts.
 
 ## The Two-Day Version Lost Its Edge to Costs
 
@@ -248,15 +248,15 @@ by_cost = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="rsr-costs" src="/assets/data/article-charts.json" label="Return per year of the two-day RSI rule by the cost of a switch, against a fixed mix of shares and Treasury bills, January 1979 to December 2025" code=code_costs mcp="What was the 2-day RSI of the S&P 500 ^GSPC on every trading day of March 2020, and on which days was it below 10 or above 90?" %}
 
-**Without costs the two-day rule beat the fixed mix by about two percentage points a year from 1979, and at 0.1% per switch the lead was almost gone.** It breaks even with the mix at a cost of about 0.12% per switch, and in the years after the book came out it only matched it. Before 1979 the same rule lost money even without costs. In those decades a day's move in the market tended to carry on a little the next day, which is the worst case for a rule that buys after a fall.
+**Without costs the two-day rule beat the fixed mix by about two percentage points a year from 1979, and at a cost of 0.1% per switch almost all of that lead was gone.** Since their book came out in 2008 it only matched the mix, and before 1979 it lost money even without costs.
 
-The [random walk](/articles/random-walk-stock-prices) of stock prices was never perfect: in the market as a whole, daily moves tended to carry on a little before 1979 and tended to partly reverse from about 2000 to 2025, much like the [short-term reversal](/articles/short-term-reversal) in single shares. A rule that bets on a quick bounce did well before costs only after 1979. That is my reading. The data shows when the change happened, not why.
+Day-to-day moves of the market as a whole were never a perfect [random walk](/articles/random-walk-stock-prices). Before 1979 a day's move tended to carry on a little the next day, which is the worst case for a rule that buys after a fall. From about 2000 daily moves tended to partly reverse, much like the [short-term reversal](/articles/short-term-reversal) in single shares. That would explain why a rule that bets on a quick bounce did well before costs only after 1979. That is my reading. The data shows when the change happened, not why.
 
-## Holding Fewer Shares Explains Most of the Gap
+## Other Settings and Markets Gave the Same Answer
 
-The first trap is the yardstick. Against holding shares every version of the rule looks poor, because it sits in bills more than half the time and bills earn less than shares. Against the fixed mix the picture since 1979 is much closer: 7.9% a year for the rule and 7.5% for the mix, a difference that could simply be chance. The mix got there with far less risk, though. Its worst fall was about a fifth, against about half for the rule. The Depression doesn't explain the result either: measured from 1940 the rule earned 5.3% a year, against 6.8% for the mix.
+The first trap is the yardstick. Against holding shares every version of the rule looks poor, because it sits in bills more than half the time and bills earn less than shares. Against the fixed mix the rule did about as well since 1979, a difference that could simply be chance, but the mix got there with far less risk. At its worst it had lost about a fifth of its value, against about half for the rule.
 
-The second trap is the choice of 14 days and of 30 and 70, which could have been picked to make the rule look good or bad:
+The second trap is the choice of 14 days and of 30 and 70, which could have been picked to make the rule look good or bad. Other windows and levels give much the same result:
 
 {% capture code_checks %}
 ```python
@@ -321,17 +321,17 @@ markets = pd.DataFrame(markets).T
 {% endcapture %}
 {% include ft-chart.html id="rsr-checks" src="/assets/data/article-charts.json" label="Return of the RSI rule minus a fixed mix for windows of 9, 14 and 25 days and four pairs of levels, and the average return over the 20 trading days after a reading above 70 or a first close below 30 in five stock markets, to December 2025" code=code_checks mcp="What was the 14-day RSI of the Nikkei 225 ^N225 at the end of each month of 2025, and on how many trading days of that year was it above 70?" %}
 
-**Before 1979 eleven of the twelve versions trailed the fixed mix, and from 1979 most of them were within about a percentage point of it.** The two exceptions are 25-day versions that traded only a handful of times, four and twenty switches over half a century, so a single lucky sale carries them.
+**Before 1979 almost every version trailed the fixed mix, and from 1979 most of them were within about a percentage point of it.** The two exceptions are 25-day versions that traded only a handful of times over half a century, so a single lucky sale carries them.
 
-Outside the United States the pattern is much the same. From 1990 to 2025 the month after a reading above 70 was better than an ordinary month in Japan, Germany and Hong Kong, and slightly lower in the United Kingdom and the United States. The first close below 30 did better than an ordinary month in the United Kingdom, Germany and Hong Kong, and about the same in Japan and the United States. In no market did an overbought reading come before a fall.
+Outside the United States the overbought reading pointed the same way. From 1990 the month after a reading above 70 was better than an ordinary month in Japan, Germany and Hong Kong and only slightly weaker in Britain and the United States. The oversold reading did better abroad. In Britain, Germany and Hong Kong the month after a first close below 30 beat an ordinary month, so that half of the US result does not carry over everywhere.
 
 ## What This Means for a Timing Signal
 
-I would read the RSI as a description of the recent move and would not use 70 and 30 as a reason to trade the index. Over almost a century, selling above 70 gave up calm, rising markets, and buying at the first reading below 30 was usually too early. Since 1979 the rule did no better than a fixed mix of shares and bills that needed no signal, with much deeper falls.
+I would read the RSI as a description of the recent move and would not use 70 and 30 as a reason to trade the US index. Over almost a century, selling above 70 gave up calm, rising markets, and buying at the first reading below 30 was usually too early.
 
-This test covers the common reading of the RSI on a whole market, not everything Wilder wrote. He also looked for divergences, when the price makes a new high and the RSI doesn't, and for what he called failure swings, and neither is tested here. Single shares and other markets may behave differently. [Park and Irwin](https://ideas.repec.org/a/bla/jecsur/v21y2007i4p786-826.html){:target="_blank"}, who reviewed almost a hundred studies, found that technical rules more often showed a profit in currency and futures markets than in stocks, and that many of those results depend on which rules were tried.
+This test covers the common reading of the RSI on a whole market, not everything Wilder wrote. He also looked for divergences, when the price makes a new high and the RSI doesn't, and for what he called failure swings, and neither is tested here. Single shares may behave differently, and the oversold signal did better in some other markets. [Park and Irwin](https://ideas.repec.org/a/bla/jecsur/v21y2007i4p786-826.html){:target="_blank"}, who reviewed almost a hundred studies, found that technical rules showed a profit more often in currency and futures markets than in stocks, and that many of those results depend on which rules were tried.
 
-The RSI does say something about risk. A reading below 30 came with daily swings about twice the usual size, and a reading above 70 with the calmest markets. For a risk manager that makes it a quick gauge of how stressed a market is. What would change my mind is a period in which the first close below 30, counted once per fall, clearly beats an ordinary month after costs.
+The RSI does say something about risk. A reading below 30 came with daily swings about twice the usual size, and a reading above 70 with the calmest markets, which makes it a quick gauge of how stressed a market is. What would change my mind is a period in which the first close below 30, counted once per fall, clearly beats an ordinary month after costs.
 
 ### Data and method
 
