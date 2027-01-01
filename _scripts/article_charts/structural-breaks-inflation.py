@@ -159,7 +159,7 @@ def main():
         "source": SOURCE,
         "note": [
             "For every year from 1966, the test was run on the years from 1950 up to that year only, and the line shows the average of the last regime it found. The dashed line is the same test on all years to 2025. The number of breaks is chosen by the BIC, and each regime has to last at least two years, or at least 11 years (15% of the 76 years from 1950 to 2025, the default).",
-            "With at least 11 years per regime, the test at the end of 1983 still put the US in a regime that began in 1973 and averaged 8.2%, with inflation at 3.2%, and it found the fall of the early 1980s only with the data up to 1991. With at least two years it found that fall at the end of 1983 and the rise after 2021 at the end of 2022, but on all years to 2025 it finds eight breaks, where simulated series with the persistence of US inflation and no breaks get a median of seven.",
+            "With at least 11 years per regime, the test at the end of 1983 still put the US in a regime that began in 1973 and averaged 8.2%, with inflation at 3.2%, and it found the fall of the early 1980s only with the data up to 1991. With at least two years it found that fall at the end of 1983 and the rise after 2021 at the end of 2022, but on all years to 2025 it finds eight breaks, where simulated series with the persistence of US inflation and no breaks get a median of seven. With at least three years it finds six breaks, one of them in 2021, against a median of six in the simulated series, and with at least 11 years two, against a median of two.",
         ],
         "tabs": tabs,
     }
@@ -238,7 +238,7 @@ def main():
         ],
         "note": [
             "Persistence is the first-order autocorrelation of yearly inflation: 1 would mean a year's inflation carries over in full into the next, 0 that it says nothing about it. Around its regimes means after subtracting the average of the regime each year belongs to, with the regimes of the chart above.",
-            "Each simulation draws 16 series without any breaks, each with its country's persistence and average, and with shocks that are as volatile and as correlated across countries as those of 1950 to 2025. The test still found at least one break in about 85% of the simulated series. In the median country, taking out the regimes lowered persistence by 0.38, against 0.18 in the median simulation, and only 1 of the 300 simulations gave a fall as large. For the US on its own (0.74 to 0.42), single simulated series with its persistence gave a fall at least as large in 16% of the runs.",
+            "Each simulation draws 16 series without any breaks, each with its country's persistence and average, and with shocks that are as volatile and as correlated across countries as those of 1950 to 2025. The test still found at least one break in about 85% of the simulated series. In the median country, taking out the regimes lowered persistence by 0.38, against 0.18 in the median simulation, and only 1 of the 300 simulations gave a fall as large. For the US on its own (0.74 to 0.42), single simulated series with its persistence gave a fall at least as large in 16% of the runs. Under the gold standard, from 1870 to 1913, the persistence of yearly inflation was 0.39 in the US and 0.28 in the UK.",
         ],
     }
 
