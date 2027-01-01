@@ -4,8 +4,8 @@ seo_title: "Volatility Seasonality: S&P 500 Volatility by Month, 1928 to 2025"
 date: 2038-08-17 15:00:00 +0200
 last_modified_at: 2038-08-17
 permalink: /articles/volatility-seasonality
-excerpt: "From 1928 to 2025 October was about 14% more volatile than the rest of its year for the S&P 500, but without the crashes of 1929, 1987 and 2008 that lead could be chance. December was the calm month, and the year mattered far more than the month."
-description: "Volatility seasonality tested on the S&P 500, 1928 to 2025: October ran about 14% above the rest of its year, December was calmer, and the year mattered far more."
+excerpt: "From 1928 to 2025 October was the S&P 500's stormiest month, about 14% more volatile than the rest of its year, but without the crashes of 1929, 1987 and 2008 that lead could be chance. December was the calm month, and a calm or stormy year mattered far more than the month."
+description: "Volatility seasonality tested on the S&P 500, 1928 to 2025: October ran about 14% above the rest of its year, December was calmer, and a calm or stormy year mattered far more."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,8 +16,8 @@ series: ideas
 standfirst: "Three of the four most volatile months of the S&P 500 since 1928 were Octobers. Traders speak of stormy autumns and quiet summers. I tested whether the calendar really sets how much the market swings."
 key_points:
   - "From 1928 to 2025 October was about 14% more volatile than the other months of the same year, and December about 9% calmer."
-  - "Without the crashes of 1929, 1987 and 2008, October's lead fell to about a tenth and could simply be chance. December's calm held."
-  - "The VIX was lower in July and higher in October in most years, but which year it was explained more than 60 times as much of the swings as the month, and the month did not improve a forecast."
+  - "Without the crashes of 1929, 1987 and 2008 October's lead could simply be chance. December's calm held."
+  - "Options priced a calmer July and a stormier October, but whether a year was calm or stormy mattered far more than the month, and knowing the month did not improve a forecast."
 cover:
   image: /assets/images/articles/volatility-seasonality/cover.jpg
   alt: "A Japanese woodblock print of travellers on a path through fields bent over by a sudden gust of wind, which blows their hats and papers into the sky, with Mount Fuji drawn faintly behind."
@@ -30,11 +30,11 @@ cover:
 
 Three of the four most volatile months of the S&P 500 since 1928 were Octobers: October 1929, when Wall Street crashed, October 1987, with Black Monday, and October 2008, the month after Lehman Brothers collapsed. The fourth was March 2020, when the pandemic reached the United States. Mark Twain had a line for it in 1894: "October. This is one of the peculiarly dangerous months to speculate in stocks in. The others are July, January, September, April, November, May, March, June, December, August, and February."[^twain]
 
-Does the market have a stormy season? From 1928 to 2025 it had one, though a small one. October was about 14% more volatile than the rest of its year, and December about 9% calmer. However, without the three crash years October's lead fell to about a tenth and could simply be chance, and which year it was mattered far more than the month. This matters to anyone who sets risk limits, sells options or plans a hedge by the calendar. The textbook says that volatility comes in spells set off by news, with no reason to follow the calendar, and that options already price whatever is known. The test covers how much the market swings in each month. What it returns in each month is a different question, [the September effect](/articles/september-effect). I use the daily closes of the S&P 500 from 1928 to 2025, three other stock markets from 1990 and Cboe's VIX from 1990.
+Does the market have a stormy season? From 1928 to 2025 it had a small one. October was about 14% more volatile than the rest of its year and December about 9% calmer. However, without the three crash years October's lead could simply be chance, and whether a year was calm or stormy mattered far more than the month. This matters to anyone who sets risk limits, sells options or plans a hedge by the calendar. The textbook says that volatility comes in spells set off by news, with no reason to follow the calendar. The test covers how much the market swings in each month. What it returns in each month is a different question, [the September effect](/articles/september-effect). I use the daily closes of the S&P 500 from 1928 to 2025, three other stock markets from 1990 and Cboe's VIX from 1990.
 
 ## The Average October Was the Stormiest Month
 
-Volatility measures how much the market swings. For each month I take the daily returns of the S&P 500 in that month and work out how widely they spread, scaled to a year, so a volatility of 15% means swings of about 15% a year. Over 98 years October stood out, as long as you look at the average:
+Volatility measures how much the market swings. For each month I take the daily returns of the S&P 500 in that month and work out how widely they spread, scaled to a year, so a volatility of 15% means swings of about 15% a year. On average, October stood out:
 
 {% capture code_months %}
 ```python
@@ -60,11 +60,11 @@ stormiest = volatility.sort_values(ascending=False).head(4)
 
 **From 1928 to 2025 the average October had a volatility of 19% a year, against about 15% for the other months.**
 
-The median October, with half the Octobers calmer and half stormier, was a different matter. At about 12.6% it was no different from the median of most other months, so the typical October was an ordinary month. A handful of very wild ones lifted the average, with 1929, 1987 and 2008 far ahead of the rest. Volatility is lopsided in that way. A calm month can't get much calmer, while a crash month can be six or seven times the typical level.
+The typical October was a different matter. The October in the middle, with half the Octobers calmer and half stormier, was an ordinary month, at about 13% like most others. A handful of very wild Octobers lifted the average, with 1929, 1987 and 2008 far ahead of the rest. Volatility is lopsided in that way. A calm month can't get much calmer, while a crash month can be six or seven times the usual level.
 
-## October Ran About 14% Above the Rest of Its Year
+## Against Its Own Year, October Was Still the Stormiest
 
-A fairer test compares each month with the other eleven months of the same year. That takes out whether a year was calm or stormy as a whole, so one wild year can't make its month look stormy. I compare them as ratios, so that October 1987 counts as a month several times its year and not as a number of points. On that measure October still came first:
+A fairer test compares each month with the other eleven months of the same year. That takes out whether a year was calm or stormy as a whole, so one wild year can't make its month look stormy. On that measure October still came first:
 
 {% capture code_relative %}
 ```python
@@ -109,13 +109,13 @@ share_as_high = (np.array(highest) >= against_rest_of_year(logs).mean()[10]).mea
 
 **From 1928 to 2025 October was about 14% more volatile than the rest of its year, and December about 9% calmer.**
 
-Both gaps are too large to be chance. Next to that, autumn as a whole, September to November, was about a tenth stormier than the summer months of the same year. Summer itself was hardly calm, though. July was a little quieter than the average month, but by too little to tell from chance, and June and August were ordinary. The quiet month was December, when the year winds down and many traders are away for Christmas.
+Both gaps are too large to be chance. Summer was hardly the quiet season, though. July and August were only a little calmer than the rest of their year, by too little to tell from chance. The quiet month was December, when the year winds down and many traders are away for Christmas.
 
-The October result rests on its crashes. Without 1929, 1987 and 2008 its lead fell to about a tenth, a gap that could simply be chance. In almost half of all years October was calmer than the rest of its year. December's calm held without the crash years, at about a tenth.
+The October result rests on its crashes. Without 1929, 1987 and 2008 its lead fell to about a tenth, which could simply be chance, and in almost half of all years October was calmer than the rest of its year. December's calm held without the crash years.
 
-## After 1990 the Pattern Could Be Chance
+## After 1990 the Autumn Storms Could Be Chance
 
-A pattern that is real should show up in both halves of the data and in other markets. Split at 1990, the S&P 500's autumn was stormier than its summer in both halves, by less in the second:
+A pattern that is real should show up in both halves of the data and in other markets. Here I compare autumn, September to November, with the summer months of the same year. The S&P 500's autumn was stormier than its summer before 1990 and after it, though by less in recent decades:
 
 {% capture code_seasons %}
 ```python
@@ -151,11 +151,11 @@ by_market = {ticker: autumn_against_summer(volatility[ticker], 1990, 2025) for t
 
 **From 1990 to 2025 the S&P 500's autumn was about 9% stormier than its summer, a gap that could simply be chance.**
 
-Before 1990 the gap was about 12%, and too large to be chance. After 1990 it shrank to about 5% without 2008. Other months took over some of October's role, such as March, with the pandemic crash of 2020. London, Frankfurt and Tokyo also had a stormier autumn than summer from 1990 to 2025, by 3% to 8%, and in none of them was it more than chance. Those markets fall together in a crisis, so four markets with the same autumn storms are closer to one test than to four.
+Before 1990 the gap was too large to be chance, and after 1990 much of it came from the autumn of 2008. Other months took over some of October's role, such as March, with the pandemic crash of 2020. London, Frankfurt and Tokyo also had a slightly stormier autumn than summer after 1990, and in none of them was it more than chance. Those markets fall together in a crisis, so four markets with the same autumn storms are closer to one test than to four.
 
 ## The VIX Priced a Calm July and a Stormy October
 
-The VIX is the volatility that options on the S&P 500 price for the next 30 days, and a VIX of 20 means the market expects swings of about 20% a year. Guy Kaplanski and Haim Levy found that the extra that options charge for risk, the variance risk premium, moves with the seasons, and linked its size to how many people suffer from seasonal depression.[^kaplanski] From 1990 the VIX rose into the autumn and dipped in the summer:
+The VIX is the volatility that options on the S&P 500 price for the next 30 days, and a VIX of 20 means the market expects swings of about 20% a year. Guy Kaplanski and Haim Levy found that the extra that options charge for risk moves with the seasons, and linked its size to how many people suffer from seasonal depression.[^kaplanski] From 1990 options priced a stormier autumn and a calmer summer:
 
 {% capture code_vix %}
 ```python
@@ -205,13 +205,13 @@ gap_by_month = gap.groupby(gap.index.month).agg(["median", "mean"])
 
 **From 1990 to 2025 the VIX was about 10% higher in October than in the rest of its year, and about 8% lower in July.**
 
-July's VIX was below the rest of its year in four years out of five, more often than the index's own July. Over the 36 years both gaps are too large to be chance, unlike those of the index. The VIX prices the month ahead, which smooths out single wild days. Both halves of the data, 1990 to 2007 and 2008 to 2025, pointed the same way, with a quieter July in the second, although each half on its own is too short to rule out chance.
+Unlike the gaps in the index itself, both are too large to be chance, and July's VIX was below the rest of its year in four years out of five. The VIX prices the whole month ahead, which smooths out single wild days.
 
-On a typical day the VIX stood about 4 to 5 points above the volatility of the month that followed, in every calendar month. That gap is [the variance risk premium](/articles/variance-risk-premium), what option buyers pay to insure against a crash. On average it was thinner after days in February and July, at about 3 points against about 5 from October to December, a difference that could simply be chance. It came from the odd calm month that ran into a storm, such as July 2011, when the VIX priced a fairly ordinary month just before S&P downgraded the United States' credit rating, and February 2020, a few weeks before the pandemic crash. Kaplanski and Levy measured the premium more carefully and did find a seasonal one, while this simple check shows little of it on a typical day.
+On a typical day the VIX stood about 4 to 5 points above the volatility of the month that followed, whatever the month. That gap is [the variance risk premium](/articles/variance-risk-premium), what option buyers pay to insure against a crash. It was thinner on average in July, because a calm July now and then ran into a storm, such as in 2011, when S&P downgraded the United States' credit rating in early August. That difference could simply be chance. Kaplanski and Levy measured the premium more carefully and did find a seasonal one, while this simple check shows little of it.
 
 ## Which Year It Was Mattered Far More Than the Month
 
-The seasonal gaps look large in a bar chart, but they are small next to the swings from one year to the next. From 1928 to 2025 the S&P 500's average volatility ran from about 5% in 1964, its calmest year, to about 52% in 1932, at the bottom of the Great Depression:
+The seasonal gaps are small next to the swings from one year to the next. The S&P 500's average volatility ran from about 5% in 1964, its calmest year, to about 52% in 1932, at the bottom of the Great Depression:
 
 {% capture code_years %}
 ```python
@@ -255,15 +255,15 @@ improvement = 1 - np.sqrt(np.mean(np.square(errors_month))) / np.sqrt(np.mean(np
 {% endcapture %}
 {% include ft-chart.html id="vsn-years" src="/assets/data/article-charts.json" label="S&P 500 volatility per year, average of the twelve months, 1928 to 2025" code=code_years mcp="Using the monthly volatility of ^GSPC from January 1966 to December 2025, scaled to a year by multiplying with the square root of 12, what was the average of the twelve months in each year, and which years were the calmest and the stormiest?" %}
 
-**Which year it was explained more than 60 times as much of the differences between months as the calendar month.**
+**Whether a year was calm or stormy mattered far more than which month it was.**
 
-Volatility comes in spells that last months or years, such as the 1930s, the early 2000s after the dot-com bubble burst, and 2008, the year of Lehman's collapse. A month takes most of its level from the spell it falls in. That is why a forecast is better off with last month's volatility than with the calendar. I forecast each month's volatility from 1950 to 2025 from the month before, fitted only on the data up to then, and adding the calendar month did not make the forecast any better.
+Volatility comes in spells that last months or years, such as the 1930s, the early 2000s after the dot-com bubble burst, and 2008, the year of Lehman's collapse. A month takes most of its level from the spell it falls in, so last month's volatility is a far better guide than the calendar. When I forecast each month's volatility from 1950 to 2025 from the month before, adding the calendar month did not make the forecast any better.
 
-The October average also rests on a few crashes. A risk model that adds a fixed October premium books most of it in years without a crash, while in a crash year it would still be far too low.
+A risk model that adds a fixed October premium would book most of it in years without a crash, while in a crash year it would still be far too low.
 
 ## What This Means for a Risk Manager
 
-From 1928 to 2025 the S&P 500 had a small stormy season and a calm one. October was about 14% more volatile than the rest of its year and December about 9% calmer, and the VIX priced a higher October and a lower July from 1990 to 2025. However, October's lead rests largely on 1929, 1987 and 2008, after 1990 the pattern in the index could be chance, and the month added nothing to a forecast once last month's volatility was known. For a risk manager, the level of volatility is set by the spell the market is in, and a model that follows recent volatility captures far more than one that follows the calendar. For an option seller, a cheap VIX in July left the usual cushion on a typical day, but a thinner one on average, because a calm summer month now and then ran into a storm. The crashes that gave October its name were real, but on this data the calendar is a weak basis for holding more risk in summer or less in autumn. What would change that reading is a run of stormy Octobers without a crash behind them, or a calendar month that starts to improve a volatility forecast.
+From 1928 to 2025 the S&P 500 was a little stormier in October and calmer in December than in the rest of the year, and options priced a higher October and a lower July. However, October's lead rests largely on 1929, 1987 and 2008, after 1990 the pattern in the index could be chance, and the month added nothing to a forecast once last month's volatility was known. For a risk manager, the level of volatility is set by the spell the market is in, and a model that follows recent volatility captures far more than one that follows the calendar. For an option seller, a cheap VIX in July left the usual cushion on a typical day. The crashes that gave October its name were real, but on this data the calendar is a weak reason to hold more risk in summer or less in autumn. That is my reading, and a run of stormy Octobers without a crash behind them would change it.
 
 [^twain]: [Mark Twain, The Tragedy of Pudd'nhead Wilson, 1894, chapter 13 (Project Gutenberg)](https://www.gutenberg.org/ebooks/102){:target="_blank"}
 [^kaplanski]: [Guy Kaplanski and Haim Levy, Seasonality in Perceived Risk: A Sentiment Effect, Quarterly Journal of Finance, 2017](https://doi.org/10.1142/S2010139216500154){:target="_blank"}
