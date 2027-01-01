@@ -70,7 +70,7 @@ module DocsValueTable
     list = terms(ill).sort_by { |term, _| order.index(term) || order.size }.map do |term, tone|
       word = term[/\A\\text\{([^{}]*)\}\z/, 1] || (term unless term.match?(/[\\_^{}(]/) || term.size < 3)
       name, value = (given[term] || word).to_s.split("|").map(&:strip)
-      value ||= found[term]&.map { |v| readable(v) }&.then { |v| v.size > 4 ? "#{v.first(2).join(', ')} to #{v.last}" : v.size > 1 ? "#{v[0..-2].join(', ')} and #{v.last}" : v.first }
+      value ||= found[term]&.map { |v| readable(v) }&.then { |v| v.size > 4 ? "#{v.first(2).join(', ')}, ..., #{v.last}" : v.size > 1 ? "#{v[0..-2].join(', ')} and #{v.last}" : v.first }
       [word == term || word ? nil : term, tone, name, value]
     end
     list + Array(ill["also"]).map { |row| name, value = row.split("|").map(&:strip); [nil, "m", name, value] }
