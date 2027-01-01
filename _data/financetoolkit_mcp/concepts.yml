@@ -187,10 +187,10 @@ backtesting:
   tool: portfolio
   arguments: {tickers: "XLK,XLV,XLF,XLE,XLP,XLU,XLI", start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "Sharpe Ratio,In-Sample Sharpe Ratio"}
 volatility_smile:
-  question: What does the implied volatility of JPMorgan options look like across strike prices for the next four expiration dates?
+  question: What does the implied volatility of Amazon options look like across strike prices for the next six expiration dates?
   indicator: get_volatility_surface
   tool: options
-  arguments: {tickers: JPM, number_of_expirations: 4}
+  arguments: {tickers: AMZN, number_of_expirations: 6}
 cointegration:
   question: Were Mastercard and Visa cointegrated from 2021 to 2025, and were PepsiCo and Coca-Cola, by the Engle-Granger test?
   indicator: get_engle_granger_cointegration

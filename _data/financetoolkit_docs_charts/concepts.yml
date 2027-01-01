@@ -290,7 +290,7 @@ volatility_smile:
   format: percent
   xname: Strike price
   title: Implied Volatility by Strike Price
-  subtitle: JPMorgan, one expiration date
+  subtitle: Amazon, by expiration date in 2027
 cointegration:
   chart: bar
   columns: [Engle-Granger Statistic, Critical Value 5%]

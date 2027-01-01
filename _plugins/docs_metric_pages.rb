@@ -1863,13 +1863,33 @@ module DocsMetricPages
   end
 
   # Concept pages: terms the docs use that have no metric of their own (backwardation,
-  # the risk-free rate), from the Finance Toolkit's concepts.yaml via docs.py
-  # (_data/financetoolkit_concepts.yml). Each explains the term, shows an example built
+  # the risk-free rate), from _data/financetoolkit_concepts.yml. Each explains the term, shows an example built
   # from the Toolkit's metrics, cites its sources and links the related metrics and
   # concepts. They sit in a Concepts group at the end of their module's sidebar.
+  CONCEPT_FIELDS = %w[title module also_known_as description example references related].freeze
+  EXPLAINER_SITES = /wikipedia|investopedia|stockcharts|chartschool/i
+
+  # a mistake in an entry stops the build, with the entry and what is wrong with it
+  def check_concept(id, c, concepts, methods)
+    wrong = ->(what) { raise "financetoolkit_concepts: #{id} #{what}" }
+    wrong.("has the fields #{c.keys.join(', ')}") unless c.keys == CONCEPT_FIELDS
+    wrong.("has no description") if c["description"].to_s.strip.empty?
+    sources = c["references"].to_s.scan(/^- /).size
+    wrong.("has #{sources} references, not one to five") unless sources.between?(1, 5)
+    wrong.("cites an explainer site") if "#{c['references']} #{c['description']}".match?(EXPLAINER_SITES)
+    code, table = c["example"].to_s.split("Which returns:", 2)
+    wrong.("has no Python code in its example") unless code.to_s.include?("```python")
+    wrong.("has no table under its example") unless table.to_s.strip.start_with?("|")
+    wrong.("has an API key that isn't the placeholder") if code.scan(/api_key="([^"]*)"/).flatten.any? { |k| k != "FINANCIAL_MODELING_PREP_KEY" }
+    lost = Array(c["related"]).reject { |r| r.start_with?("concept:") ? concepts.key?(r.delete_prefix("concept:")) : methods.include?(r.downcase) }
+    wrong.("links to #{lost.join(', ')}, which has no page") if lost.any?
+  end
+
   def generate_concepts(site, function_urls, built, seen_descriptions)
     concepts = site.data["financetoolkit_concepts"] || {}
     return if concepts.empty?
+    methods = function_urls.values.flat_map(&:keys).to_set
+    concepts.each { |id, c| check_concept(id, c, concepts, methods) }
     titles = built.to_h { |pg, _, title| [pg.url.sub(/\.html\z/, ""), title] }
     taken = function_urls.values.flat_map(&:values).to_set
     urls = {}

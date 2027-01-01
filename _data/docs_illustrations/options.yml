@@ -1529,4 +1529,5 @@ volatility-smile:
   draw: true
   alt: Implied volatility by strike price as a smile, as a skew that is high at the low strikes, and as a flat line.
   chart: >-
-    The implied volatility of JPMorgan is lowest at a strike of 330, with 24.7%, and rises to more than 31% at both ends:
+    The options on Amazon that expire first have the clearest smile. Their implied volatility is 25% at a strike of 280,
+    close to the share price of 270, and 39% at 310. For later dates the line is flatter:
