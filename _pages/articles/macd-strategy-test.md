@@ -4,8 +4,8 @@ seo_title: "MACD Crossover Strategy Tested on the S&P 500 Since 1928"
 date: 2038-04-13 15:00:00 +0200
 last_modified_at: 2038-04-13
 permalink: /articles/macd-strategy-test
-excerpt: "Holding US shares only while the MACD line was above its signal line earned 8.3% a year from 1928 to 2025, against 10% for holding them. Its lead over a fixed mix of shares and bills was gone from the 1990s."
-description: "The MACD crossover tested on the S&P 500 from 1928 to 2025, after costs: it sat out Black Monday, but trailed a mix of shares and bills from the 1990s."
+excerpt: "Trading US shares on the MACD sold before Black Monday and the 2020 crash, but from 1928 to 2025 it earned less than simply holding them. It beat a plain mix of shares and cash only until the 1980s."
+description: "The MACD crossover tested on the S&P 500 from 1928 to 2025, after costs: it sat out Black Monday, but trailed a plain mix of shares and cash from the 1990s."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Gerald Appel's MACD turns two moving averages into a signal that is on almost every trading screen. A century of the S&P 500 shows what trading its crossovers was worth, and when that changed."
 key_points:
-  - "Holding US shares only while the MACD line was above its signal line earned 8.3% a year from 1928 to 2025 after costs, against 10.0% for holding them all the time."
-  - "The rule had sold before Black Monday in 1987 and the pandemic crash of 2020, and lost less than 2% in each, while the market lost more than a fifth."
-  - "Against a fixed mix of shares and bills its lead lasted through the 1980s. From the 1990s it was behind in every decade, even before costs."
+  - "Trading US shares on the MACD earned 8.3% a year from 1928 to 2025 after costs, against 10% for simply holding them."
+  - "The rule sold before Black Monday in 1987 and the pandemic crash of 2020, but a plain mix of half shares and half cash gave much of that protection without any signal."
+  - "The rule beat that mix until the 1980s. From the 1990s it was behind in every decade, even before costs."
 cover:
   image: /assets/images/articles/macd-strategy-test/cover.jpg
   alt: "Impressionist painting of railway tracks running into a station under clouds of steam, with a round signal on a tall post and a railway worker in the foreground."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On Black Monday, 19 October 1987, the S&P 500 lost a fifth of its value in a single day. Someone who traded on the MACD, one of the most widely used trend signals, was already out. Its two lines had crossed downwards on 8 October, seven trading days earlier, and a rule that followed them lost less than 2% that October while the US stock market lost 23%.
+On Black Monday, 19 October 1987, the S&P 500 lost a fifth of its value in a single day. Someone who traded on the MACD, one of the most widely used trend signals, was already out. Its two lines had crossed downwards on 8 October, and a rule that followed them lost less than 2% that October, while the US stock market lost almost a quarter.
 
-Did it pay to trade on those crossings? Over almost a century it did not beat simply holding shares. From 1928 to 2025 the rule earned 8.3% a year after costs, against 10.0% for holding. It also spent half its time in Treasury bills, so the fairer yardstick is a fixed mix of shares and bills with the same average amount in shares. Against that mix the rule was ahead through the 1980s and behind it in every decade since. That fits two textbook ideas: holding fewer shares means less risk and a lower return, and a pattern in the prices of a large, cheap-to-trade market is hard to turn into a profit once it is well known.
+Did it pay to trade on those crossings? Over almost a century it did not. From 1928 to 2025 the rule earned 8.3% a year after costs, and simply holding shares 10%. Part of that gap is what the textbook predicts, because the rule spent half its time in cash, and holding fewer shares means less risk and a lower return. So the fairer test is a fixed mix of half shares and half Treasury bills, which needs no signal at all. The rule beat that mix until the 1980s and has trailed it in every decade since. That fits a second textbook idea: a pattern in the prices of a large market that is cheap to trade is hard to profit from once everyone knows it.
 
 Because so many traders watch the MACD, it matters whether its crossings carry information. I use the S&P 500's daily closes from 1928 and the return of the US stock market with dividends, with one-month Treasury bills as cash and a cost of 0.1% for each switch.
 
 ## The Rule Stepped Aside in the Fastest Crashes
 
-Gerald Appel, an American money manager, developed the Moving Average Convergence Divergence in the late 1970s and later set out an advanced version of his method in a trading manual. The MACD line is the gap between a 12-day and a 26-day exponential moving average of the price, averages that give the most weight to the latest days. It rises while a trend gains speed. The signal line is a 9-day average of the MACD line, and the usual trading rule follows their crossings: in shares while the MACD line is above the signal line, out while it is below. The rule I test switches at the close of the day the lines cross, about 19 times a year, and holds shares half of the time. The crashes it avoided stand out:
+Gerald Appel, an American money manager, developed the Moving Average Convergence Divergence, or MACD, in the late 1970s. The MACD line is the gap between a fast and a slow average of the price, over 12 and 26 trading days, and it rises while a rally gains speed. The signal line is a smoothed version of it. The usual rule holds shares while the MACD line is above the signal line and sells when it drops below. I let the rule switch at the close of the day the lines cross, which it did about 19 times a year, and it held shares half of the time. The crashes it avoided stand out:
 
 {% capture code_value %}
 ```python
@@ -90,13 +90,13 @@ in_falls = pd.DataFrame({name: (1 + returns.loc[a:z]).prod() - 1 for name, (a, z
 {% endcapture %}
 {% include ft-chart.html id="mcx-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with the MACD rule and in a fixed mix of shares and Treasury bills, the fall of each from its previous peak, and their returns in six large falls, March 1928 to December 2025" code=code_value mcp="What were the MACD line and the signal line of the S&P 500 ^GSPC on each trading day from 1 October to 20 October 1987, using the Close, and on which day did the MACD line cross below the signal line?" %}
 
-**In the pandemic crash of early 2020 the rule lost less than 1%, while the US stock market lost a third.** From the autumn of 1929 to the summer of 1932 it lost about an eighth, while the market lost more than four fifths. It held shares on about half of those days, but it was out on most of the worst ones. The MACD reacts to a few weeks of prices, so in 1987 it sold a week before the slower [200-day moving average](/articles/200-day-moving-average) did.
+**In the pandemic crash of early 2020 the rule lost less than 1%, while the US stock market lost a third.** It was out of the market on most of the worst days. In the great crash from 1929 to 1932 it lost about an eighth, while the market lost more than four fifths.
 
-The mix is the yardstick that matters here, because much of the rule's safety came simply from holding bills half of the time. A mix with half in shares lost about half as much as the market in 1987 and 2020, with no signal at all. In the long fall after the dot-com bubble, from 2000 to 2002, the rule did worse than that mix, about 30% against 25%. It kept buying back into short rallies and selling again lower down. At its worst the rule had lost 40%, from early 1999 to the summer of 2002, and it only got back to its earlier peak in 2013.
+Much of that safety came simply from holding cash half of the time. The fixed mix, with half in shares, lost about half as much as the market in 1987 and in 2020, without any signal. In the long, slow fall after the dot-com bubble, from 2000 to 2002, the rule did worse than that mix, because it kept buying back into short rallies and selling again lower down. It only got back to its earlier peak in 2013.
 
 ## Its Lead Over a Fixed Mix Ended in the 1990s
 
-Over the whole century the rule earned about a percentage point a year more than the fixed mix, a difference that could simply be chance. That average hides two very different periods. Up to 1978, before Appel's MACD was widely known, the rule earned almost twice as much a year as the mix in the broad US market, far too much to be chance. What happened after that is easier to see decade by decade:
+Over the whole century the rule earned about a percentage point a year more than the fixed mix, a difference that could simply be chance. That average hides two very different periods, which are easiest to see decade by decade:
 
 {% capture code_decades %}
 ```python
@@ -141,13 +141,13 @@ by_decade = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mcx-decades" src="/assets/data/article-charts.json" label="Return per year of the MACD rule minus a fixed mix of shares and Treasury bills, before and after the cost of each switch, by decade, March 1928 to December 2025" code=code_decades mcp="What was the yearly return of Kenneth French's US market factor plus the risk-free rate, and the risk-free rate itself, from 1928 to 2025?" %}
 
-**The rule stayed ahead of the mix through the 1980s, and from the 1990s it was behind in every decade, even before costs.** From 1979 to 2025 as a whole it earned the same as the mix before costs, 8.7% a year. Costs then turned that tie into a shortfall of about two percentage points a year, because a rule that switches 19 times a year pays for every switch. That shortfall could still be chance, but the lead before costs was gone.
+**The rule stayed ahead of the mix through the 1980s, and from the 1990s it was behind in every decade, even before costs.** From 1979 the rule earned the same as the mix before costs. Because it switched so often, its costs then left it about two percentage points a year behind. That shortfall could still be chance, but the early lead was gone.
 
-The break came about a decade after Appel developed the MACD. Those were the years in which index funds and index futures made it cheap to trade the whole market in one go, and in which anyone with a personal computer could calculate a moving average. That is my reading. The data shows when the lead went, not why.
+The break came about a decade after Appel developed the MACD. In those years index funds and index futures made it cheap to trade the whole market in one go, and anyone with a personal computer could calculate a moving average. That is my reading. The data shows when the lead went, not why.
 
 ## The Early Lead Needed a Trade at the Very Close
 
-Before 1979 the US market as a whole tended to carry a day's move on into the next day. Many smaller shares traded only now and then, so their prices caught up with the news a day late, and a rule that follows the recent trend picks that up. That is the usual explanation. On paper the rule captures it best when it trades at the very close of the day the lines cross, which few people could do before index funds existed. Trading one day later, at the next close, took most of the early lead away:
+Before 1979 the US market as a whole tended to carry a day's move on into the next day. Many smaller shares traded only now and then, so their prices caught up with the news a day late, and a rule that follows the recent trend picks that up. That is the usual explanation. The rule only catches it by trading at the very close of the day the lines cross, which few people could do before index funds existed. Trading one day later took most of the early lead away:
 
 {% capture code_timing %}
 ```python
@@ -213,15 +213,15 @@ on_the_index = {
 {% endcapture %}
 {% include ft-chart.html id="mcx-timing" src="/assets/data/article-charts.json" label="Return per year of the MACD rule trading at the close of the signal and one day later, against a fixed mix, and its lead over the mix by the cost of a switch, 1928 to 1978 and 1979 to 2025" code=code_timing mcp="On which trading days of 2025 did the MACD of the S&P 500 ^GSPC cross its signal line, using the Close, and in which direction?" %}
 
-**Up to 1978 the rule earned about 10% a year trading at the close of the signal, but only about 6% trading a day later, close to the 5.6% of the fixed mix.** That smaller lead could simply be chance. Traded on the S&P 500's own price, where this carry-over was much weaker, the rule's lead was smaller even at the close and could be chance, and one day later it fell behind the mix. The rule's edge was also thin against costs. Trading at the close it came out equal to the mix at about 0.3% a switch, and a day later at about 0.15%. Buying and selling a whole market's worth of shares cost far more than that before index funds and futures.
+**Up to 1978 the rule earned about 10% a year trading at the close of the signal, but only about 6% trading a day later, hardly more than the fixed mix.** The early lead was also thin against costs. Even trading at the close, the rule only kept up with the mix as long as a switch cost less than about 0.3%, and before index funds and futures, buying and selling a whole market's worth of shares cost far more than that.
 
-From 1979 neither version beat the mix, although a weaker carry-over lasted into the 1990s, so it can't be the whole story. From about 2000 the market's daily moves tended to partly reverse, as in the [short-term reversal](/articles/short-term-reversal) of single shares. For a rule that buys after a few good days, that is the worst case.
+From 1979 neither version beat the mix. A weaker carry-over lasted into the 1990s, so it is not the whole story. From about 2000 the market's daily moves even tended to partly reverse, as in the [short-term reversal](/articles/short-term-reversal) of single shares, and for a rule that buys after a few good days that is the worst case.
 
 ## Other Settings Gave the Same Answer
 
-The first trap is the one day the rule is best known for. Black Monday alone was worth about a fifth of a percentage point a year against the mix from 1979. Without that one day, the tie before costs turns into a small shortfall. The rule's best-known day is what keeps it level with the mix since 1979.
+The first trap is the one day the rule is best known for. Since 1979, Black Monday alone is what keeps the rule level with the mix before costs. Without it, the rule is slightly behind.
 
-The second trap is the setting. Appel's 12, 26 and 9 days are the standard, but they could have been picked to make the rule look good or bad. Other settings, and trading on the MACD line crossing zero, which is the same as the two averages crossing, give much the same result. Four other stock markets give a more mixed one:
+The second trap is the setting. Appel's 12, 26 and 9 days are the standard, but other choices could make the rule look better or worse. So I also tried three other settings, and a version that trades when the MACD line crosses zero, which is the same as the two averages crossing. Four other stock markets were a second check:
 
 {% capture code_checks %}
 ```python
@@ -286,9 +286,9 @@ markets = pd.DataFrame(markets).T
 {% endcapture %}
 {% include ft-chart.html id="mcx-checks" src="/assets/data/article-charts.json" label="Return of the MACD rule minus a fixed mix for four settings, trading on the signal line or on zero, and in five stock markets from 1990, to December 2025" code=code_checks mcp="What were the MACD line and the signal line of the Hang Seng ^HSI at the end of each month of 2025, using the Close?" %}
 
-**All eight versions were ahead of the mix up to 1978 and behind it from 1979, after costs.** The fastest one, with 5- and 35-day averages, switched more than 30 times a year and did worst of all from 1979. The zero line trades less often, but it gave up its lead as well.
+**All eight versions were ahead of the mix up to 1978 and behind it from 1979, after costs.** The fastest one switched more than 30 times a year and did worst of all from 1979.
 
-From 1990 the rule trailed the mix after costs in the United States, Britain and Germany, by three to four percentage points a year. In Japan it was about level, and in Hong Kong it was ahead by almost two points a year, a difference that could simply be chance.
+Other markets gave a more mixed answer. From 1990 the rule trailed the mix after costs in the United States, Britain and Germany, by three to four percentage points a year. In Japan it was about level, and in Hong Kong it was ahead by a margin that could simply be chance.
 
 ## What This Means for a Trend Signal
 
