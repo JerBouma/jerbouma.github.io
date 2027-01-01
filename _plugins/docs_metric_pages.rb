@@ -1879,7 +1879,7 @@ module DocsMetricPages
       url = "#{url}-concept" if taken.include?(url)
       urls[id] = url
     end
-    pill = ->(title, url, extra = "") { %(<a href="#{url}" class="ft-module-pill#{extra}">#{CGI.escapeHTML(title)}</a>) }
+    pill = ->(title, url) { %(<a href="#{url}" class="ft-module-pill">#{CGI.escapeHTML(title)}</a>) }
     concepts.each do |id, c|
       key = c["module"]
       cls = CLASSES[key]
@@ -1905,18 +1905,14 @@ module DocsMetricPages
       Array(c["related"]).each do |name|
         if name.start_with?("concept:")
           other = name.delete_prefix("concept:")
-          related << pill.call(concepts.dig(other, "title"), urls[other], " ft-module-pill--concept") if urls[other]
+          related << pill.call(concepts.dig(other, "title"), urls[other]) if urls[other]
         else
           target = function_urls.dig(key, name.downcase) || function_urls.values.filter_map { |m| m[name.downcase] }.first
           metrics << pill.call(titles[target] || name, target) if target
         end
       end
-      # one list, the concepts set apart by their colour
-      pills = metrics + related
-      unless pills.empty?
-        heading = metrics.empty? ? "Related Concepts" : related.empty? ? "Related Metrics" : "Related Concepts and Metrics"
-        out << "## #{heading}\n\n"
-        out << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
+      unless (metrics + related).empty?
+        out << related_list("Related Metrics", metrics) << related_list(RELATED_CONCEPTS, related)
         out << "<!--terms-->\n\n#{pages}\n\n<!--/terms-->\n\n" unless pages.empty?
       end
       version = site.time.to_i
@@ -2045,31 +2041,40 @@ module DocsMetricPages
     end
   end
 
-  # Everything the text links to is also in the page's Related list, in the order the
-  # text mentions it and before the neighbours from the sidebar; concepts carry their
-  # own colour, and with any concept in it the heading is "Related Concepts and Metrics".
-  RELATED = /^## ([^\n]+)\n\n<div class="ft-module-switcher docs-related">\n(.*?)\n<\/div>\n/m
+  # Everything the text links to is also in the page's related lists, in the order the
+  # text mentions it and before the neighbours from the sidebar. Metrics and concepts each
+  # have their own list, so the heading says what a link is.
+  RELATED = /^## ([^\n]+)\n\n<div class="ft-module-switcher docs-related">\n(.*?)\n<\/div>\n\n?/m
+  RELATED_CONCEPTS = "Related Concepts"
+
+  def related_list(heading, pills)
+    return "" if pills.empty?
+    "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{pills.join("\n  ")}\n</div>\n\n"
+  end
 
   def add_text_links_to_related(page, targets, titles)
-    pills = targets.filter_map do |url|
-      title, concept = titles[url]
-      next unless title
-      %(<a href="#{url}" class="ft-module-pill#{concept ? ' ft-module-pill--concept' : ''}">#{CGI.escapeHTML(title)}</a>)
+    concepts, metrics = targets.select { |url| titles[url]&.first }.partition { |url| titles[url][1] }.map do |urls|
+      urls.map { |url| %(<a href="#{url}" class="ft-module-pill">#{CGI.escapeHTML(titles[url].first)}</a>) }
     end
-    return if pills.empty?
-    if (m = page.content.match(RELATED))
-      heading, list = m[1], m[2]
-      existing = list.scan(/href="([^"]+)"/).flatten
-      fresh = pills.reject { |pl| existing.include?(pl[/href="([^"]+)"/, 1]) }
-      all = fresh + list.split("\n").map(&:strip).reject(&:empty?)
-      heading = "Related Concepts and Metrics" if all.any? { |pl| pl.include?("--concept") }
-      page.content = page.content.sub(RELATED) { "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{all.join("\n  ")}\n</div>\n" }
-    else
-      heading = pills.any? { |pl| pl.include?("--concept") } ? "Related Concepts and Metrics" : "Related Metrics"
-      block = "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{pills.join("\n  ")}\n</div>\n\n"
-      at = page.content.index(/^<script /)
-      page.content = at ? page.content.insert(at, block) : page.content + "\n\n" + block
+    return if concepts.empty? && metrics.empty?
+    heading = "Related Metrics"
+    address = ->(link) { link[/href="([^"]+)"/, 1] }
+    at = page.content.index(RELATED)
+    page.content = page.content.gsub(RELATED) do
+      name, list = Regexp.last_match(1), Regexp.last_match(2).split("\n").map(&:strip).reject(&:empty?)
+      if name == RELATED_CONCEPTS
+        concepts = (concepts + list).uniq(&address)
+      else
+        # a group's own heading stays as long as the text adds no metric from elsewhere
+        fresh = metrics.map(&address) - list.map(&address)
+        heading = fresh.empty? ? name : "Related #{name.end_with?('Functions') ? 'Functions' : 'Metrics'}"
+        metrics = (metrics + list).uniq(&address)
+      end
+      ""
     end
+    block = related_list(heading, metrics) + related_list(RELATED_CONCEPTS, concepts)
+    at ||= page.content.index(/^<script /)
+    page.content = at ? page.content.insert(at, block) : "#{page.content}\n\n#{block}"
   end
 
   # the page a term names: the only one, one in the same module, or the one whose title it is
