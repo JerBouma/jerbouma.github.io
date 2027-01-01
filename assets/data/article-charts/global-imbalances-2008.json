@@ -1,0 +1,482 @@
+{
+ "charts": {
+  "gim-balances": {
+   "type": "line",
+   "title": "Current account balance of the United States, China and Germany",
+   "subtitle": "Percent of GDP per year, 1996 to 2008; below zero a deficit, above zero a surplus",
+   "note": [
+    "The current account is the trade balance in goods and services plus the income and transfers a country receives from abroad, minus those it pays. A deficit means the country spends more than it earns and borrows the difference from the rest of the world.",
+    "The American deficit was largest in 2006, at 5.9% of GDP. China's surplus peaked at 9.8% in 2007 and Germany's at 6.6% in the same year."
+   ],
+   "source": "Global Macro Database",
+   "x": [
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008"
+   ],
+   "series": [
+    {
+     "name": "United States",
+     "data": [
+      -0.0155,
+      -0.0164,
+      -0.0237,
+      -0.0298,
+      -0.0392,
+      -0.0372,
+      -0.0417,
+      -0.0456,
+      -0.052,
+      -0.0575,
+      -0.0591,
+      -0.0509,
+      -0.0472
+     ]
+    },
+    {
+     "name": "China",
+     "data": [
+      0.0093,
+      0.0283,
+      0.0304,
+      0.0191,
+      0.0167,
+      0.0128,
+      0.0238,
+      0.0256,
+      0.0348,
+      0.0571,
+      0.0829,
+      0.098,
+      0.0901
+     ]
+    },
+    {
+     "name": "Germany",
+     "data": [
+      -0.0078,
+      -0.006,
+      -0.008,
+      -0.0145,
+      -0.0182,
+      -0.0041,
+      0.0183,
+      0.0134,
+      0.0424,
+      0.0441,
+      0.0552,
+      0.0662,
+      0.055
+     ]
+    }
+   ],
+   "format": "percent",
+   "markers": [
+    {
+     "x": "1997",
+     "label": "Asian crisis"
+    },
+    {
+     "x": "2001",
+     "label": "China joins the WTO"
+    }
+   ]
+  },
+  "gim-lenders": {
+   "type": "bar",
+   "title": "Current account balances in billions of dollars",
+   "x": [
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008"
+   ],
+   "series": [
+    {
+     "name": "United States",
+     "data": [
+      -125.1,
+      -140.7,
+      -214.8,
+      -287.0,
+      -401.8,
+      -393.6,
+      -455.7,
+      -522.4,
+      -635.3,
+      -749.8,
+      -816.5,
+      -736.7,
+      -697.1
+     ]
+    },
+    {
+     "name": "China",
+     "data": [
+      8.1,
+      27.3,
+      31.4,
+      21.1,
+      20.4,
+      17.3,
+      35.5,
+      43.1,
+      69.0,
+      132.4,
+      231.4,
+      353.3,
+      420.5
+     ]
+    },
+    {
+     "name": "Japan, Germany",
+     "data": [
+      49.7,
+      82.0,
+      97.1,
+      83.0,
+      94.9,
+      79.0,
+      147.3,
+      173.0,
+      302.8,
+      297.4,
+      344.7,
+      443.3,
+      350.9
+     ]
+    },
+    {
+     "name": "Oil exporters",
+     "data": [
+      22.5,
+      9.3,
+      -13.5,
+      33.5,
+      88.1,
+      71.3,
+      65.4,
+      91.2,
+      147.6,
+      230.6,
+      259.4,
+      229.2,
+      329.2
+     ]
+    }
+   ],
+   "format": "billions",
+   "stack": true,
+   "subtitle": "Billions of US dollars per year, 1996 to 2008; the American deficit below zero, the surpluses above",
+   "note": [
+    "Each balance is its share of GDP times GDP in current US dollars. The oil exporters are Saudi Arabia, Russia and Norway. The four groups don't add up to zero: other countries ran surpluses and deficits too, and the world's balances never quite match in the statistics.",
+    "In 2006 the American deficit was about $817 billion. Saudi Arabia, Russia and Norway together had a surplus of about $259 billion that year, and China about $231 billion."
+   ],
+   "source": "Global Macro Database"
+  },
+  "gim-dollar": {
+   "type": "line",
+   "title": "Real effective exchange rate of the US dollar",
+   "subtitle": "Index, 2010 = 100, yearly average, 1995 to 2012; higher is a stronger dollar",
+   "note": [
+    "The real effective exchange rate is the dollar against the currencies of America's trading partners, weighted by trade and adjusted for the difference in inflation.",
+    "From its high in 2001 to 2008 the dollar lost 20%. In 2009 it was 4% higher than in 2008; the yearly average hides that the rise came in the months after September 2008."
+   ],
+   "source": "Global Macro Database",
+   "x": [
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012"
+   ],
+   "series": [
+    {
+     "name": "US dollar",
+     "data": [
+      91.5,
+      94.3,
+      98.9,
+      105.9,
+      104.9,
+      108.3,
+      114.4,
+      114.2,
+      107.2,
+      102.2,
+      100.8,
+      99.9,
+      95.4,
+      91.3,
+      95.2,
+      91.0,
+      86.6,
+      88.8
+     ]
+    }
+   ],
+   "format": "number",
+   "markers": [
+    {
+     "x": "2001",
+     "label": "Dollar high"
+    },
+    {
+     "x": "2008",
+     "label": "Lehman Brothers fails"
+    }
+   ]
+  },
+  "gim-position": {
+   "type": "tabs",
+   "title": "Net international investment position of the United States",
+   "subtitle": "What Americans own abroad minus what foreigners own in America, percent of GDP at the end of each year, 1996 to 2008 and 1996 to 2025",
+   "note": [
+    "From 2002 to 2007 the current account deficits added up to 31% of a year's GDP, while the net position went from -22% to -9% of GDP. The difference is the change in the value of what was already owned: foreign shares that rose, and foreign assets worth more in dollars as the dollar fell.",
+    "At the end of 2025 the position was -71% of GDP."
+   ],
+   "source": "International Monetary Fund, International Investment Position statistics",
+   "tabs": [
+    {
+     "type": "line",
+     "label": "1996 to 2008",
+     "title": "",
+     "x": [
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008"
+     ],
+     "series": [
+      {
+       "name": "Net foreign assets",
+       "data": [
+        -0.0407,
+        -0.0919,
+        -0.1141,
+        -0.1041,
+        -0.1499,
+        -0.2168,
+        -0.2205,
+        -0.2001,
+        -0.1934,
+        -0.1425,
+        -0.1309,
+        -0.0884,
+        -0.2705
+       ],
+       "area": "down"
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Crisis"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "label": "1996 to 2025",
+     "title": "",
+     "x": [
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Net foreign assets",
+       "data": [
+        -0.0407,
+        -0.0919,
+        -0.1141,
+        -0.1041,
+        -0.1499,
+        -0.2168,
+        -0.2205,
+        -0.2001,
+        -0.1934,
+        -0.1425,
+        -0.1309,
+        -0.0884,
+        -0.2705,
+        -0.1814,
+        -0.1669,
+        -0.2856,
+        -0.2811,
+        -0.3225,
+        -0.3987,
+        -0.4149,
+        -0.4392,
+        -0.3993,
+        -0.4742,
+        -0.5416,
+        -0.5565,
+        -0.6473,
+        -0.546,
+        -0.6154,
+        -0.7531,
+        -0.7088
+       ],
+       "area": "down"
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2008",
+       "label": "Crisis"
+      }
+     ]
+    }
+   ]
+  },
+  "gim-now": {
+   "type": "bar",
+   "title": "Current account balances in billions of dollars",
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "United States",
+     "data": [
+      -441.6,
+      -594.2,
+      -858.9,
+      -992.7,
+      -928.9,
+      -1186.6,
+      -1116.7
+     ]
+    },
+    {
+     "name": "China",
+     "data": [
+      88.8,
+      222.0,
+      296.7,
+      403.1,
+      253.9,
+      462.7,
+      735.3
+     ]
+    },
+    {
+     "name": "Japan, Germany",
+     "data": [
+      496.0,
+      395.8,
+      497.3,
+      253.8,
+      415.3,
+      467.5,
+      442.3
+     ]
+    },
+    {
+     "name": "Oil exporters",
+     "data": [
+      119.3,
+      15.6,
+      254.2,
+      558.0,
+      160.4,
+      120.8,
+      83.9
+     ]
+    }
+   ],
+   "format": "billions",
+   "stack": true,
+   "subtitle": "Billions of US dollars per year, 2019 to 2025; the American deficit below zero, the surpluses above",
+   "note": [
+    "Built the same way as the chart for 1996 to 2008: each balance is its share of GDP times GDP in current US dollars, and the oil exporters are Saudi Arabia, Russia and Norway.",
+    "As a share of GDP the American deficit was 3.6% in 2025, China's surplus 3.8% and Germany's 4.5%. The figures for 2025 are first estimates and may still be revised."
+   ],
+   "source": "Global Macro Database",
+   "markers": [
+    {
+     "x": "2020",
+     "label": "Pandemic"
+    }
+   ]
+  }
+ }
+}
