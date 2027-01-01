@@ -2897,3 +2897,83 @@ cointegration:
     "\\alpha": o
     "\\beta": g
     "x_{t}": v
+normal-distribution:
+  title: 68% of the returns lie within one standard deviation of the mean
+  lead: >-
+    Take monthly returns with a mean of 1% and a standard deviation of 4%. Most months end close to the mean, and the
+    curve gets lower the further a return is from it:
+  draw: true
+  alt: A bell curve around a mean of 1%, with the areas within one and within two standard deviations shaded.
+  formula: 0
+  numbers: "\\frac{1}{[o:4] \\cdot \\sqrt{2 \\pi}} \\cdot \\exp\\left(-\\frac{([v:5] - [a:1])^{2}}{2 \\cdot [o:4]^{2}}\\right) = 0.0605"
+  chart: >-
+    The monthly returns of the S&P 500 have roughly the same shape. Most of them lie between -1% and 5%, but the worst
+    months lie further from the middle than the best ones:
+  color:
+    "\\sigma": o
+    "\\mu": a
+    x: v
+p-value:
+  title: A test statistic of 2 has a p-value of 4.6%
+  lead: >-
+    Take a test that gives a statistic of 2. If there were no real effect, a result that far from zero on either side
+    would still turn up in 4.6% of the cases:
+  draw: true
+  alt: A bell curve of test statistics without an effect, with the two tails beyond -2 and 2 shaded.
+  formula: 0
+  numbers: "2 \\cdot \\left(1 - \\Phi\\left(\\left|[v:2]\\right|\\right)\\right) = 4.6\\%"
+  chart: >-
+    From 2016 to 2025 Apple returned 2.4% a month on average and Microsoft 2.1%, a difference that chance easily explains.
+    Only Apple against Coca-Cola stays just under 5%, and with six pairs tested that is weak evidence:
+  color:
+    t: v
+confidence-interval:
+  title: Of twenty 95% intervals, one misses the true average
+  lead: >-
+    Take 100 monthly returns with an average of 1.5% and a standard deviation of 4%. The true average is 1%, but nobody
+    knows that. The interval of this sample contains it, and so do those of 18 of the 19 other samples:
+  draw: true
+  alt: Twenty vertical intervals around a true average of 1%, one of which does not reach it.
+  formula: 0
+  numbers: "[a:1.5\\%] \\pm [v:1.96] \\cdot \\frac{[o:4\\%]}{\\sqrt{[g:100]}} = 0.72\\% \\text{ to } 2.28\\%"
+  chart: >-
+    When Microsoft returned 1% more in a month, Apple returned between 0.50% and 0.93% more. The intervals of Coca-Cola and
+    JPMorgan contain zero, so their link with Apple could be chance:
+  color:
+    "\\bar{x}": a
+    z: v
+    s: o
+    n: g
+bayesian-inference:
+  title: A belief of 6% and data of 12% give 7.2%
+  lead: >-
+    Take a stock that is believed to return 6% a year, give or take 2%. The data says 12%, but with an uncertainty of 4%.
+    The belief is the more certain of the two, so the new estimate stays close to it:
+  draw: true
+  alt: Three bell curves, a narrow one at 6% before the data, a wide one at 12% for the data and the new one at 7.2%.
+  formula: 0
+  numbers: "\\frac{\\frac{[a:6]}{[o:2]^{2}} + \\frac{[v:12]}{[g:4]^{2}}}{\\frac{1}{[o:2]^{2}} + \\frac{1}{[g:4]^{2}}} = 7.2"
+  chart: >-
+    The market implied a return of 7.3% for Coca-Cola and an investor expected 12%, which gives 9.6%. The other three
+    estimates rise as well, because their returns move together with those of Coca-Cola:
+  color:
+    "\\mu_{0}": a
+    "\\tau": o
+    "\\bar{x}": v
+    s: g
+maximum-likelihood-estimation:
+  title: A chance of 54% explains 54 rises in 100 days best
+  lead: >-
+    Take a stock that rose on 54 of 100 days. Every possible chance of a rise explains that to some degree, and the
+    log-likelihood is highest at 54%:
+  draw: true
+  alt: A curve of the log-likelihood for each chance of a rise, with its top at 54%.
+  formula: 0
+  numbers: "[o:54] \\cdot \\ln\\left([a:0.54]\\right) + ([g:100] - [o:54]) \\cdot \\ln\\left(1 - [a:0.54]\\right) = -69"
+  chart: >-
+    These are the values that explain ten years of weekly returns best. Alpha is how strongly volatility reacts to the last
+    return, beta how long it lasts, and Coca-Cola reacts the most of the four:
+  color:
+    p: a
+    k: o
+    n: g

@@ -196,3 +196,33 @@ cointegration:
   indicator: get_engle_granger_cointegration
   tool: statistical_tests
   arguments: {tickers: "MA,V,KO,PEP", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None}
+normal_distribution:
+  question: How were the monthly returns of SPY from 2016 to 2025 spread over bins of two percentage points, as a share of all months?
+  indicator: get_return_distribution
+  tool: risk
+  arguments: {tickers: SPY, start_date: "2016-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: monthly, bin_width: 0.02, relative: true}
+p_value:
+  question: Were the average monthly returns of Apple, Microsoft, Coca-Cola and JPMorgan different from each other from 2016 to 2025, and what is the p-value of each pair?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31", period: monthly, show_columns: "Mean A,Mean B,t-Statistic,P-Value"}
+overfitting:
+  question: If I picked the best of Apple, Microsoft, Coca-Cola and JPMorgan on 2016 to 2025 data, how likely is it that the choice was overfitted?
+  indicator: get_probability_of_backtest_overfitting
+  tool: performance
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31"}
+bayesian_inference:
+  question: What do the Black-Litterman expected returns of Apple, Microsoft, Coca-Cola and JPMorgan become with the view that Coca-Cola returns 12%, against the returns the market implies, based on 2016 to 2025?
+  indicator: get_black_litterman_weights
+  tool: portfolio
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31", views: {KO: 0.12}, show_columns: "Implied Return,Black-Litterman Return"}
+maximum_likelihood_estimation:
+  question: Which GARCH(1,1) parameters fit the weekly returns of Apple, Microsoft, Coca-Cola and JPMorgan from 2016 to 2025 best, and how high is the log-likelihood?
+  indicator: get_garch_parameters
+  tool: volatility_models
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: weekly, diagnostics: true}
+bootstrapping:
+  question: Across bootstrapped resamples of the daily returns of Apple, Microsoft, Coca-Cola and JPMorgan from 2016 to 2025, what are the 5th percentile, median and 95th percentile of the annualized return?
+  indicator: get_bootstrap_statistics
+  tool: performance
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31"}

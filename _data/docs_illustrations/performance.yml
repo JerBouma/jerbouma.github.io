@@ -1983,3 +1983,33 @@ log-normal-distribution-and-log-returns:
   color:
     "P_{t}": a
     "P_{t-1}": o
+overfitting:
+  title: The error on known data keeps falling while the error on new data rises
+  lead: >-
+    Take a model that is made more and more flexible. On the data it was built on, its error falls to 2%. On new data the
+    error is lowest halfway and ends at 7%:
+  draw: true
+  alt: Two curves against the flexibility of a model, one error that keeps falling and one that falls and then rises.
+  formula: 0
+  numbers: "[v:7\\%] - [a:2\\%] = 5\\%"
+  chart: >-
+    The stock with the best Sharpe ratio in one half of the history ended up in the bottom half of the other 69% of the
+    time. Picking a winner by its past result would have been worse than a coin toss here:
+  color:
+    "E_{\\text{new}}": v
+    "E_{\\text{known}}": a
+bootstrapping:
+  title: The average of five returns, drawn again and again
+  lead: >-
+    Take five monthly returns of 2%, -1%, 3%, 1% and 0%, with an average of 1%. Draw five of them at random, where the same
+    one can come up twice, and the average is a little different every time:
+  draw: true
+  alt: A histogram of the averages of all new samples, centred on 1%, with the samples between 0% and 2% in colour.
+  formula: 0
+  numbers: "\\frac{[a:3 + 3 - 1 + 0 + 1]}{[o:5]} = 1.2"
+  chart: >-
+    Apple returned about 27% a year from 2016 to 2025, but the same days drawn at random give anything from 9% to 50%.
+    For Coca-Cola even a small loss is possible:
+  color:
+    "x_{i}^{*}": a
+    n: o

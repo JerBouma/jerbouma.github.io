@@ -254,3 +254,10 @@ performance/log-normal-distribution-and-log-returns: {title: "Log Returns vs Sim
 portfolio/modern-portfolio-theory: {title: "Modern Portfolio Theory (MPT): Formula and Example"}
 portfolio/backtesting: {title: "Backtesting in Python: Definition and Interpretation"}
 risk/hedging: {title: "Hedging and the Hedge Ratio: Formula and Example"}
+econometrics/normal-distribution: {title: "Normal Distribution in Python: Formula and Example"}
+econometrics/p-value: {title: "P-Value in Python: Formula and Interpretation"}
+econometrics/confidence-interval: {title: "Confidence Interval in Python: Formula and Example"}
+econometrics/bayesian-inference: {title: "Bayesian Inference in Finance: Formula and Example"}
+econometrics/maximum-likelihood-estimation: {title: "Maximum Likelihood Estimation (MLE): Formula"}
+performance/overfitting: {title: "Overfitting in Trading and Backtests: Definition"}
+performance/bootstrapping: {title: "Bootstrapping in Python: Resampling Stock Returns"}

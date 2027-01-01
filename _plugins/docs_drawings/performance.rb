@@ -401,4 +401,27 @@ module DocsIllustrations
     end
     d.given(y, ["Price before: 100", :o, :dot], ["Price doubled to 200", :a, :dot], ["Price halved to 50", :m, :dot])
   end
+
+  # the error on known and on new data for models that get more flexible
+  DRAWINGS["performance/overfitting"] = lambda do |d|
+    known = ->(x) { 10 * Math.exp(-0.16094 * x) }
+    fresh = ->(x) { known.(x) + 5 * (x / 10.0)**3 }
+    d.given(d.plot(["Error of the model (%)", "Error (%)"], [0, 11.4], [0, 11],
+                   [[:line, (0..50).map { |i| [i / 5.0, known.(i / 5.0)] }, :a], [:line, (0..50).map { |i| [i / 5.0, fresh.(i / 5.0)] }, :v], [:gap, 10, 2, 7, :o, ["Gap: 5%", "5%"], :left],
+                    [:dot, 10, 2, :a, "2%", :right], [:dot, 10, 7, :v, "7%", :right], [:dot, 6.25, fresh.(6.25), :g, ["Best model", "Best model"], :up]],
+                   :ticks => [[0.02, ["Simple model", "Simple"]], [10, ["Flexible model", "Flexible"]]], :high => d.s(220, 200)),
+            ["Error on new data", :v, :line], ["Error on known data", :a, :line], ["Overfitting gap", :o, :line])
+  end
+
+  # the average of every sample that can be drawn from five returns
+  DRAWINGS["performance/bootstrapping"] = lambda do |d|
+    counts = { 0 => 1 }
+    5.times { counts = counts.each_with_object(Hash.new(0)) { |(sum, n), h| [2, -1, 3, 1, 0].each { |v| h[sum + v] += n } } }
+    total = counts.values.sum.to_f
+    bars = counts.sort.map { |sum, n| [:bar, sum / 5.0, 0, n / total * 100, sum == 6 ? :a : sum.between?(0, 10) ? :g : :n, 0.085] }
+    d.given(d.plot(["Share of the new samples with each average", "Share of the new samples"], [-1.2, 3.2], [0, 15.5],
+                   [*bars, [:line, [[1.2, counts[6] / total * 100], [1.2, 13.6]], :a], [:text, 1.25, 14.2, ["The sample 3, 3, -1, 0, 1: average 1.2%", "3, 3, -1, 0, 1: 1.2%"], :a, :start]],
+                   :ticks => [[-1, "-1%"], [0, "0%"], [1, "1%"], [2, "2%"], [3, "3%"]], :high => d.s(210, 190)),
+            ["Original returns: 2, -1, 3, 1 and 0, average 1%", :t], ["92% of the samples: 0% to 2%", :g])
+  end
 end

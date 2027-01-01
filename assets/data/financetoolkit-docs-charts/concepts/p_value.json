@@ -1,0 +1,1 @@
+{"charts":{"p_value":{"title":"P-Value of the Difference in Average Return","type":"bar","x":["AAPL \u00b7 MSFT","AAPL \u00b7 KO","AAPL \u00b7 JPM","MSFT \u00b7 KO","MSFT \u00b7 JPM","KO \u00b7 JPM"],"series":[{"name":"P-Value","data":[0.725,0.0499,0.5705,0.0525,0.7835,0.149]}],"format":"percent","subtitle":"Monthly returns, 2016 to 2025"}}}
