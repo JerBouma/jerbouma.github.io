@@ -4,7 +4,7 @@ seo_title: "Weather and Stock Returns: The Sunshine Effect Tested, 1940 to 2025"
 date: 2038-08-31 15:00:00 +0200
 last_modified_at: 2038-08-31
 permalink: /articles/weather-stock-returns
-excerpt: "From 1940 to 1997 the S&P 500 rose about 0.08% a day more on New York's sunniest days than on its cloudiest. After 1997 the gap in New York was about a fifth as large, and across nine markets it was too small to trade on."
+excerpt: "From 1940 to 1997 the S&P 500 did better on sunny days in New York than on cloudy ones, by more than chance can explain. After a 2003 study made the pattern famous it became much smaller, and trading on it never paid after costs."
 description: "The sunshine effect tested on the S&P 500 and New York weather from 1940 to 2025 and on nine markets after 1997: a real effect, too small to trade on."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A well-known study from 2003 found that stock markets did better on sunny mornings in the city of the exchange. I tested it on 86 years of New York weather and on nine markets in the years after the study."
 key_points:
-  - "From 1940 to 1997 the S&P 500 rose about 0.08% more on the sunniest fifth of days in New York than on the cloudiest, a gap too large to be chance."
-  - "From 1998 to 2025 none of nine stock markets showed a clear gap on its own. Compared on the same day, markets under sunnier skies still did slightly better, at less than half the study's size."
-  - "A rule that traded on the morning sky needed more than 100 trades a year, and even in the years it worked a cost of about 0.02% per trade used up its gain."
+  - "From 1940 to 1997 the S&P 500 did better on sunny days in New York than on cloudy ones, by more than chance can explain."
+  - "After the study the gap became much smaller: no single market showed it clearly, and only a faint trace was left when markets were compared on the same day."
+  - "A rule that traded on the morning sky had to trade more than 100 times a year, and a small trading cost used up its gain."
 cover:
   image: /assets/images/articles/weather-stock-returns/cover.jpg
   alt: "An oil sketch of a pale blue sky with white and grey cumulus clouds drifting across it, the lower clouds heavier and darker than the wisps above."
@@ -30,11 +30,11 @@ cover:
 
 In 2003 two finance professors, David Hirshleifer and Tyler Shumway, reported in the Journal of Finance that stock markets did better on sunny days. At 26 stock exchanges from 1982 to 1997, the market index rose more often on days when the morning in the exchange's city was clear than on days when it was overcast. An early version of the paper opened with the lyrics of the Beatles' Good Day Sunshine.[^hswp]
 
-Do stocks really do better when the sun shines? In New York they did for a long time. From 1940 to 1997 the S&P 500 rose about 0.08% more on the average day among the sunniest fifth of days than among the cloudiest fifth, a gap too large to be chance. After 1997 the gap in New York was about a fifth as large. Across nine stock markets a faint effect remained, too small to earn anything after trading costs. The textbook says that the weather, which everyone can see, should not give anyone a way to beat the market, and on that point the data agrees. This test looks only at index returns. Psychologists find that sunshine lifts people's mood, and nothing here says it doesn't. I use the cloud cover at each stock exchange from the European Centre for Medium-Range Weather Forecasts' ERA5 dataset, the S&P 500 from 1940 and eight other stock markets from 1998, all to December 2025.
+Do stocks really do better when the sun shines? In New York they did for a long time. From 1940 to 1997 the S&P 500 rose about 0.08% a day more on the sunniest fifth of days than on the cloudiest fifth, a gap too large to be chance. After 1997 the gap became much smaller, in New York and in eight other stock markets, and it was never large enough to earn anything after trading costs. The textbook says that the weather, which everyone can see, should not give anyone a way to beat the market, and on that point the data agrees. Psychologists find that sunshine lifts people's mood, and nothing here says it doesn't, because this test looks only at index returns. I use the cloud cover at each stock exchange from the European Centre for Medium-Range Weather Forecasts' ERA5 dataset, the S&P 500 from 1940 and eight other stock markets from 1998, all to December 2025.
 
 ## Sunny Days Did Better in the Years of the Study
 
-The idea comes from psychology. People in a good mood judge their prospects more optimistically, and they often credit the mood to the wrong cause. If sunshine puts traders in a good mood, Hirshleifer and Shumway argued, they may see their investments more favourably on sunny days, and prices would rise. They wrote that their findings were "difficult to reconcile with fully rational price setting".[^hs] They measured the weather as the share of the sky covered by cloud between 6 a.m. and 4 p.m., minus the usual cover for that week of the year, because winters are cloudier and stock returns have seasons of their own.
+The idea comes from psychology. People in a good mood judge their prospects more optimistically, and they often credit the mood to the wrong cause. If sunshine puts traders in a good mood, Hirshleifer and Shumway argued, they may see their investments more favourably on sunny days, and prices would rise. They wrote that their findings were "difficult to reconcile with fully rational price setting".[^hs] They measured the weather as the share of the sky covered by cloud during the working day, compared with what is usual for that week of the year, because winters are cloudier and stock returns have seasons of their own.
 
 I did the same for Lower Manhattan, where the New York Stock Exchange stands, and split the trading days of 1982 to 1997 into five equal groups, from the sunniest for the time of year to the cloudiest:
 
@@ -69,9 +69,9 @@ by_fifth = days.groupby("fifth")["change"].agg(average="mean", share_up=lambda c
 
 **From 1982 to 1997 the S&P 500 rose about 0.08% on the average day in the sunniest fifth, and was flat on the average day in the cloudiest fifth.**
 
-The difference sat in the two cloudiest fifths: the three sunnier groups did about equally well. The difference sat in the two cloudiest fifths: the three sunnier groups did about equally well. The index rose on 57% of the sunniest days and on 51% of the cloudiest, a difference too large to be chance, and the paper found the same for New York. The gap in the average daily change is noisier: on its own, 16 years of one market could not rule out chance there. The paper's strength came from the 26 cities together: in 25 of them the index rose less often on cloudier days.[^hswp]
+The index rose on 57% of the sunniest days and on 51% of the cloudiest, a difference too large to be chance, and the study found the same for New York. The gap in the average daily change is less certain, because 16 years of a single market leave a lot of room for chance. The study's strength came from its 26 cities together: in 25 of them the index rose less often on cloudier days.[^hswp]
 
-## New York Went Back to 1940, and the Gap Shrank After 1997
+## Almost All of New York's Rise Came on Sunnier Days Until 1997
 
 Hirshleifer and Shumway were not the first. Ten years earlier Edward Saunders had found that New York Stock Exchange indices tended to fall on cloudy days in New York, in decades of data that ended in 1989.[^saunders] The cloud data I use starts in 1940, so I can follow the pattern from then to 2025. A simple way to see it is to hold the S&P 500 only on the days that were sunnier than usual, and compare that with holding it only on the cloudier days:
 
@@ -112,11 +112,11 @@ growth = pd.DataFrame({
 
 **By 1997 a dollar held only on the sunnier days had grown to about $42, against less than $2 for a dollar held only on the cloudier days.**
 
-Both dollars sat in the index about half the time, so the difference comes from the sorting by weather alone: almost all of the index's rise from 1940 to 1997 came on the sunnier days. After 1997 the two grew at a similar pace, about 4% a year on the sunnier days and 3% on the cloudier ones, a lead small enough to be chance. New York alone can't prove that the effect ended, though. One market's daily returns are so noisy that 28 years could still hide an effect of the size the study found. Neither dollar was ever a strategy either: whether a day was sunnier than usual was only known during that day, and the price change is counted from the close the evening before.
+Both dollars sat in the index about half the time, so the difference comes from the weather alone. After 1997 the two grew at about the same pace, about 4% a year on the sunnier days against 3% on the cloudier ones, a lead small enough to be chance. That does not prove the effect ended, because one market's daily returns are so noisy that 28 years could still hide an effect of the size the study found. Neither dollar was ever a strategy either, since nobody knew whether a day was sunnier than usual until the day was under way.
 
 ## Nine Markets Kept Only a Faint Sunshine Effect
 
-The years after the study are the fresh test, because nobody had looked at them when the idea was found. I took nine markets with daily prices from 1998: New York, London, Paris, Frankfurt, Zurich, Madrid, Tokyo, Hong Kong and Sydney. Tokyo, Hong Kong and Frankfurt were left out of the study, because their weather records from those years were too incomplete. One market at a time, the sunniest days mostly still did a little better:
+The years after the study are the fresh test, because nobody had looked at them when the idea was found. I took nine markets with daily prices from 1998: New York, London, Paris, Frankfurt, Zurich, Madrid, Tokyo, Hong Kong and Sydney. In most of them the sunniest days still did a little better than the cloudiest:
 
 {% capture code_markets %}
 ```python
@@ -169,11 +169,11 @@ growth = pd.DataFrame(growth)
 
 **After the study, no single market showed a gap too large to be chance, but on the same day the markets under sunnier skies still did slightly better than those under cloudier ones.**
 
-Seven of the nine leaned the way the study found, Frankfurt and London the most, but none by enough to rule out chance. That count also says less than it seems, because the European cities often share the same weather and the same news. The stronger test, which Hirshleifer and Shumway used as well, compares markets on the same day. Holding the markets whose sky was sunnier than usual and selling those where it was cloudier gained about 0.03% a day before costs from 1998 to 2025, too steady to be chance. Measured as the study did, by how far the daily change moved with the cloud cover, that is less than half the size it found, and most of it came before 2012. It also uses the weather during the day, which nobody knows before the day has started.
+Seven of the nine leaned the way the study found, but none by enough to rule out chance, and the European cities often share the same weather and the same news. The stronger test, which Hirshleifer and Shumway used as well, compares markets on the same day: hold the markets where the sky was sunnier than usual and sell those where it was cloudier. That gained about 0.03% a day before costs from 1998 to 2025, which is too steady to be chance, but it is less than half the effect the study found, and most of it came before 2012. It also uses the weather during the day, which nobody knows before the day has started.
 
-## One Decade Carried the Study's New York Result
+## The Long-Run Gap Was Real, but Trading on It Did Not Pay
 
-The years of the study were not all alike. From 1982 to 1989 there was no gap in New York at all, which Saunders had already noticed for the 1980s. From 1990 to 1997, the long bull market of the 1990s, it was about 0.2% a day, more than twice the gap from 1940 to 1997. With half of its 16 years showing nothing, the study's New York result rests on eight good years, so I checked how easily chance makes such a gap. I gave every trading day the weather of the same date in a randomly chosen other year, measured the gap between the sunniest and cloudiest fifth of the days, and repeated that 2,000 times. I call each repeat a draw:
+Sixteen years of one market is a short record, and most of the study's New York result came from the 1990s, so I checked how easily chance makes a gap like this. I gave every trading day the weather of the same date in a randomly chosen other year, measured the gap between the sunniest and cloudiest fifth of the days, and repeated that 2,000 times. I call each repeat a draw:
 
 {% capture code_placebo %}
 ```python
@@ -227,15 +227,15 @@ results = pd.DataFrame(results).T
 
 **From 1940 to 1997 none of the 2,000 draws came close to the gap with the real weather. From 1998 to 2025 about a third of them were as large.**
 
-So over the long run in New York the gap was real, and it did not rest on the 1990s alone: it was about as large from 1940 to 1981, before the study's years. It also did not rest on a few wild days. Without the 1% of days with the largest rises and falls, the gap from 1940 to 1997 was a little smaller and still far from chance.
+So over the long run in New York the gap was real. It was about as large from 1940 to 1981, before the study's years, and it did not rest on a few wild days either.
 
-The trade is where the result misleads most. Hirshleifer and Shumway found that trading on the weather paid only for someone with very low costs: "fairly modest costs eliminate the gains", they wrote. A real rule has to decide before the market opens, so I used the sky from 5 to 8 a.m., as they did, and held the S&P 500 on mornings sunnier than usual and sold it short on cloudier ones. Even that flatters the rule, because it is paid the change from the previous evening's close. From 1940 to 1997 it earned about 4% a year before costs, but it switched more than 100 times a year, and a cost of about 0.02% per trade used up the whole gain. Across the nine markets after 1997 the morning sky did even less: the gain before costs was about half that of the weather during the day, a cost of less than 0.01% per trade was enough to erase it, and from 2012 it lost money.
+Trading on it is where the result misleads most. Hirshleifer and Shumway already wrote that "fairly modest costs eliminate the gains". A real rule has to decide before the market opens, so I used the sky from 5 to 8 a.m., as they did, and held the S&P 500 on mornings sunnier than usual and sold it short on cloudier ones. From 1940 to 1997 that earned about 4% a year before costs, but it had to trade more than 100 times a year, and a cost of about 0.02% per trade used up the whole gain. Across the nine markets after 1997 the morning sky did even less, and from 2012 it lost money.
 
 ## What This Means for Reading Behavioural Anomalies
 
-The sunshine effect was real for a long time. In New York the S&P 500 did better on sunnier days than on cloudier ones from 1940 to 1997, by enough that chance can't explain it, and the study found the same in 26 cities from 1982 to 1997. After the study it became much smaller. No single market showed it clearly, and what remained across markets on the same day was less than half the original size, weaker after 2011 and gone after trading costs.
+The sunshine effect was real for a long time. In New York the S&P 500 did better on sunnier days than on cloudier ones from 1940 to 1997, by more than chance can explain, and the study found the same in 26 cities from 1982 to 1997. After the study it became much smaller. No single market showed it clearly, and what was left when markets were compared on the same day was small, weaker after 2011 and gone after trading costs.
 
-For a professional, the sunshine effect shows how a pattern driven by mood can be real, as psychology suggests, and still give no reason to trade or to change an allocation. The gap is a few hundredths of a percent a day and takes more than 100 trades a year to collect, while the morning sky, the only one known in time, says less than the sky during the day. Next to that, Goetzmann and Zhu found that individual investors did not trade differently on cloudy days, while the spreads quoted at the New York Stock Exchange widened, which points to the market makers on the floor.[^gz] My reading is that fewer of the trades are made by people under the New York sky than in the 1990s, which would explain why the effect shrank. The data shows the timing, not the cause. The [daylight saving time effect](/articles/daylight-saving-time-stocks) and the [full moon effect](/articles/full-moon-effect) are two more mood patterns tested the same way.
+For a professional, the sunshine effect shows how a pattern driven by mood can be real, as psychology suggests, and still give no reason to trade or to change an allocation. The gap is a few hundredths of a percent a day and takes more than 100 trades a year to collect. Next to that, Goetzmann and Zhu found that individual investors did not trade differently on cloudy days, while the spreads quoted at the New York Stock Exchange widened, which points to the market makers on the floor.[^gz] My reading is that fewer of the trades are made by people under the New York sky than in the 1990s, which would explain why the effect shrank, but the data shows the timing, not the cause. The [daylight saving time effect](/articles/daylight-saving-time-stocks) and the [full moon effect](/articles/full-moon-effect) are two more mood patterns tested the same way.
 
 [^hs]: [David Hirshleifer and Tyler Shumway, Good Day Sunshine: Stock Returns and the Weather, Journal of Finance, 2003](https://doi.org/10.1111/1540-6261.00556){:target="_blank"}
 [^hswp]: [David Hirshleifer and Tyler Shumway, Good Day Sunshine: Stock Returns and the Weather, working paper, March 2001 (EconWPA)](https://econwpa.ub.uni-muenchen.de/econ-wp/fin/papers/0412/0412004.pdf){:target="_blank"}
