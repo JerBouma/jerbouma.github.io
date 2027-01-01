@@ -815,6 +815,7 @@
    "note": [
     "A value of -0.8% means that after a month in which oil rose 10%, the S&P 500 returned 0.8 percentage points less the next month than after a month in which oil did not move. Each point on the first tab covers the 120 months up to it.",
     "Robust t-values of the slope: 1973 to 1985 -0.8, 1986 to April 2003 -2.8, May 2003 to 2025 0.9. The change in the slope from the first period since 1986 to the second has a t-value of 2.4.",
+    "Over the paper's whole window, October 1973 to April 2003, the slope in this data is -0.029 (t-value -1.5), and the change at May 2003 measured from 1973 has a t-value of 1.5. From May 2003 to August 2008, before the crash, it is 0.013 (t-value 0.2); from April 2009 to 2025, after it, 0.008 (t-value 0.2). The ten-year windows stay negative until 2008 because each still holds mostly months from before 2003.",
     "Driesprong, Jacobsen and Maat estimated -0.086 for the US from October 1973 to April 2003, with month-end prices of Arab Light crude and MSCI's US index with dividends."
    ]
   },
@@ -870,7 +871,7 @@
    ],
    "note": [
     "The indices are price indices without dividends. Those with a shorter history start later: Germany 1988, France 1990, Switzerland 1990, the Netherlands and Australia 1992, Hong Kong 1987.",
-    "Robust t-values before May 2003: US -2.8, UK -2.9, Germany -2.2, France -2.2, Netherlands -1.6, Switzerland -2.5, Japan -2.1, Hong Kong -0.2, Canada -1.9, Australia -1.9. After: US 0.9, UK 0.7, Germany 0.7, France 0.8, Netherlands 0.5, Switzerland 1.9, Japan 0.0, Hong Kong 2.2, Canada 1.2, Australia 0.9."
+    "Robust t-values before May 2003: US -2.8, UK -2.9, Germany -2.2, France -2.2, Netherlands -1.6, Switzerland -2.5, Japan -2.1, Hong Kong -0.2, Canada -1.9, Australia -1.9. After: US 0.9, UK 0.7, Germany 0.7, France 0.8, Netherlands 0.5, Switzerland 1.9, Japan 0.0, Hong Kong 2.2, Canada 1.2, Australia 0.9. The change between the two periods: US 2.4, UK 2.6, Germany 2.3, France 2.3, Netherlands 1.7, Switzerland 3.1, Japan 1.8, Hong Kong 1.1, Canada 2.2, Australia 2.0."
    ]
   },
   "gco-crashes": {
@@ -1010,7 +1011,7 @@
    ],
    "note": [
     "The 12 crash months are September 2008 to March 2009, after Lehman Brothers failed, and February to June 2020, when the pandemic spread.",
-    "Granger test, shares to oil, month-end future: F = 8.61 (p = 0.0036) with every month and F = 0.03 (p = 0.8706) without the crash months. With the monthly average: F = 20.43 (p below 0.0001)."
+    "Granger test, shares to oil, month-end future: F = 8.61 (p = 0.0036) with every month and F = 0.03 (p = 0.8706) without the crash months. With the monthly average: F = 20.43 (p below 0.0001). With errors that allow for the large swings of the crash months, the slope of next month's oil on this month's shares has a t-value of 2.0 with every month and 0.4 without the crash months."
    ]
   }
  }

@@ -182,6 +182,21 @@ def main():
     fit = Econometrics(data=z[["Shares next month", "Oil", "After", "Oil after"]], changes="none").get_ols(dependent_ticker="Shares next month", independent_tickers=["Oil", "After", "Oil after"], cov_type="HC1")
     log["change"] = ols_values(fit, "Oil after")
     log["ols table"] = str(fit)
+
+    def change_t(d, start):
+        """t-value of the change in the slope at May 2003, in one regression from start to 2025."""
+        z = d.loc[start:"2025-11"].dropna().copy()
+        z["After"] = (z.index >= SPLIT).astype(float)
+        z["Oil after"] = z["Oil"] * z["After"]
+        f = Econometrics(data=z[["Shares next month", "Oil", "After", "Oil after"]], changes="none").get_ols(dependent_ticker="Shares next month", independent_tickers=["Oil", "After", "Oil after"], cov_type="HC1")
+        return ols_values(f, "Oil after")[1]
+
+    extra = {}
+    for name, (a_, b_) in {"paper window": ("1973-10", "2003-04"), "before the crash": ("2003-05", "2008-08"), "after the crash": ("2009-04", "2025-11")}.items():
+        f, n = slope(us.loc[a_:b_].dropna())
+        extra[name] = ols_values(f, "Oil")
+    extra["change from 1973"] = change_t(us, "1973-10")
+    log["extra"] = extra
     roll_chart = {
         "type": "tabs",
         "title": "Next month's S&P 500 return after a 10% rise in oil",
@@ -210,6 +225,7 @@ def main():
         "note": [
             "A value of -0.8% means that after a month in which oil rose 10%, the S&P 500 returned 0.8 percentage points less the next month than after a month in which oil did not move. Each point on the first tab covers the 120 months up to it.",
             "Robust t-values of the slope: 1973 to 1985 {t73}, 1986 to April 2003 {t86}, May 2003 to 2025 {t03}. The change in the slope from the first period since 1986 to the second has a t-value of {tchg}.",
+            "Over the paper's whole window, October 1973 to April 2003, the slope in this data is {c73} (t-value {tp}), and the change at May 2003 measured from 1973 has a t-value of {tc73}. From May 2003 to August 2008, before the crash, it is {c0308} (t-value {t0308}); from April 2009 to 2025, after it, {c09} (t-value {t09}). The ten-year windows stay negative until 2008 because each still holds mostly months from before 2003.",
             "Driesprong, Jacobsen and Maat estimated -0.086 for the US from October 1973 to April 2003, with month-end prices of Arab Light crude and MSCI's US index with dividends.",
         ],
     }
@@ -224,7 +240,8 @@ def main():
         c2, t2 = ols_values(f2, "Oil")
         before.append(r(0.10 * c1, 4))
         after.append(r(0.10 * c2, 4))
-        log["markets"][name] = {"first": str(z1.index[0]), "before": c1, "t before": t1, "after": c2, "t after": t2}
+        log["markets"][name] = {"first": str(z1.index[0]), "before": c1, "t before": t1, "after": c2, "t after": t2, "t change": change_t(d, "1986-01"),
+                                "before the crash": ols_values(slope(d.loc["2003-05":"2008-08"].dropna())[0], "Oil")}
     markets_chart = {
         "type": "bar",
         "title": "Next month's stock market return after a 10% rise in oil, by market",
@@ -235,7 +252,7 @@ def main():
         "series": [{"name": "1986 to April 2003", "data": before}, {"name": "May 2003 to 2025", "data": after}],
         "note": [
             "The indices are price indices without dividends. Those with a shorter history start later: Germany 1988, France 1990, Switzerland 1990, the Netherlands and Australia 1992, Hong Kong 1987.",
-            "Robust t-values before May 2003: " + ", ".join(f"{k.split(' (')[0]} {v['t before']:.1f}" for k, v in log["markets"].items()) + ". After: " + ", ".join(f"{k.split(' (')[0]} {v['t after']:.1f}" for k, v in log["markets"].items()) + ".",
+            "Robust t-values before May 2003: " + ", ".join(f"{k.split(' (')[0]} {v['t before']:.1f}" for k, v in log["markets"].items()) + ". After: " + ", ".join(f"{k.split(' (')[0]} {v['t after']:.1f}" for k, v in log["markets"].items()) + ". The change between the two periods: " + ", ".join(f"{k.split(' (')[0]} {v['t change']:.1f}" for k, v in log["markets"].items()) + ".",
         ],
     }
 
@@ -292,7 +309,7 @@ def main():
         "series": [{"name": "Correlation", "data": [r(v, 3) for v in lead.values()]}],
         "note": [
             "The 12 crash months are September 2008 to March 2009, after Lehman Brothers failed, and February to June 2020, when the pandemic spread.",
-            "Granger test, shares to oil, month-end future: F = {gf} ({gp}) with every month and F = {gfn} ({gpn}) without the crash months. With the monthly average: F = {gw} ({gwp}).",
+            "Granger test, shares to oil, month-end future: F = {gf} ({gp}) with every month and F = {gfn} ({gpn}) without the crash months. With the monthly average: F = {gw} ({gwp}). With errors that allow for the large swings of the crash months, the slope of next month's oil on this month's shares has a t-value of {rt} with every month and {rtn} without the crash months.",
         ],
     }
 
@@ -304,9 +321,11 @@ def main():
         f1c=p["1960 to 2025"]["oil to shares F"], p1c=p["1960 to 2025"]["oil to shares p"],
         f2c=p["1960 to 2025"]["shares to oil F"], p2c=p["1960 to 2025"]["shares to oil p"])
     periods_chart["note"][2] = periods_chart["note"][2].format(flat60=round(100 * p["1960 to 1985"]["flat oil months"]), flat86=round(100 * p["1986 to April 2003"]["flat oil months"]))
+    ex = log["extra"]
+    roll_chart["note"][2] = roll_chart["note"][2].format(c73=f"{ex['paper window'][0]:.3f}", tp=f"{ex['paper window'][1]:.1f}", tc73=f"{ex['change from 1973']:.1f}", c0308=f"{ex['before the crash'][0]:.3f}", t0308=f"{ex['before the crash'][1]:.1f}", c09=f"{ex['after the crash'][0]:.3f}", t09=f"{ex['after the crash'][1]:.1f}")
     roll_chart["note"][1] = roll_chart["note"][1].format(t73=f"{by_period['1973 to 1985'][1]:.1f}", t86=f"{by_period['1986 to April 2003'][1]:.1f}", t03=f"{by_period['May 2003 to 2025'][1]:.1f}", tchg=f"{log['change'][1]:.1f}")
     gf, gn, gw = log["granger futures"], log["granger futures no crisis"], log["granger wb after"]
-    lead_chart["note"][1] = lead_chart["note"][1].format(gf=gf["shares to oil F"], gp=gf["shares to oil p"], gfn=gn["shares to oil F"], gpn=gn["shares to oil p"], gw=gw["shares to oil F"], gwp=gw["shares to oil p"])
+    lead_chart["note"][1] = lead_chart["note"][1].format(gf=gf["shares to oil F"], gp=gf["shares to oil p"], gfn=gn["shares to oil F"], gpn=gn["shares to oil p"], gw=gw["shares to oil F"], gwp=gw["shares to oil p"], rt=f"{log['slope shares->oil fut'][1]:.1f}", rtn=f"{log['slope shares->oil fut no crisis'][1]:.1f}")
 
     charts = {"gco-periods": periods_chart, "gco-roll": roll_chart, "gco-markets": markets_chart, "gco-crashes": crash_chart, "gco-lead": lead_chart}
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
