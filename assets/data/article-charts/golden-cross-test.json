@@ -1667,7 +1667,7 @@
    "note": [
     "The golden cross rule holds the US stock market from the day after a golden cross of the S&P 500 until the day after the next death cross, and one-month Treasury bills in between. The 200-day rule holds shares the day after a close above the 200-day average. Each switch costs 0.1%. Returns include dividends and are before taxes and inflation.",
     "From November 1928 the golden cross rule earned 9.7% a year, holding 9.8% and the 200-day rule 10.4%. The rule held shares on 67% of days; a fixed mix with that share in shares earned 8.0%. The gap with holding has a t-value of -0.1.",
-    "From 1987 the rule earned 9.8% a year against 11.2% for holding (t-value -0.7) and 9.5% for a fixed mix with 76% in shares. Its largest fall from 1987 was 34%, against 55% for holding and 22% for the 200-day rule.",
+    "From 1987 the rule earned 9.8% a year against 11.2% for holding (t-value -0.7) and 9.5% for a fixed mix with 76% in shares. Its largest fall from 1987 was 34%, against 55% for holding and 22% for the 200-day rule. From 1987 the daily returns of the market had a volatility of 16% a year on days the rule held shares and 25% on days it held bills.",
     "The lines show the last day of each month. The largest falls in the text are between daily values."
    ],
    "tabs": [

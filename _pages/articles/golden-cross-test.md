@@ -1,11 +1,11 @@
 ---
-title: "The Golden Cross Tested: Safer in Slow Falls, Late in Fast Ones"
+title: "Golden Cross Tested: Safer in Slow Falls, Late in Fast Ones"
 seo_title: "Golden Cross Strategy Tested on the S&P 500 Since 1928"
 date: 2038-05-11 15:00:00 +0200
 last_modified_at: 2038-05-11
 permalink: /articles/golden-cross-test
 excerpt: "Holding US shares only between a golden cross and the next death cross of the S&P 500 earned 9.7% a year from 1928 to 2025 after costs, against 9.8% for holding them, with a worst fall of 45% instead of 84%. From 1987 it earned less than holding, and in 2020 the death cross came a week after the low."
-description: "The golden cross tested on the S&P 500 from 1928 to 2025, after costs: it matched holding shares with half the worst fall, but lagged after 1987 and in fast crashes."
+description: "The golden cross tested on the S&P 500 from 1928 to 2025, after costs: it matched holding with half the worst fall, but lagged after 1987 and in fast crashes."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -30,7 +30,7 @@ cover:
 
 The S&P 500 reached the low of the pandemic crash on 23 March 2020, a third below the record it had set five weeks earlier. A week later, with the index already 17% above that low, its 50-day average fell below its 200-day average. Traders call that a death cross and read it as a warning of worse to come. An investor who sold on it bought back at the next golden cross in July, 20% higher.
 
-Did the two crosses tell investors anything over a longer stretch? Over the whole century they kept the return about the same as holding shares and made the losses far smaller. Holding the US stock market from each golden cross to the next death cross, with Treasury bills in between, earned 9.7% a year from 1928 to 2025 after costs, against 9.8% for holding all the time, and its worst fall was about half as deep. From 1987, though, it earned less than holding, and in the fastest crashes it came too late.
+Did the two crosses tell investors anything over a longer stretch? Over the whole century they kept the return about the same as holding shares and made the losses far smaller. Holding the US stock market from each golden cross to the next death cross, with Treasury bills in between, earned 9.7% a year from 1928 to 2025 after costs, against 9.8% for holding all the time, and its worst fall was about half as deep. From 1987, though, it earned less than holding, and in the crashes of 1987 and 2020 it came too late.
 
 That fits the textbook. Holding shares less of the time lowers the risk and usually the return, and a signal built on past prices of a large market rarely adds return for long. The cross is also a slower version of the [200-day moving average rule](/articles/200-day-moving-average), so the question is what waiting for a second average adds. I use the daily closes of the S&P 500 from 1928 for the signal and the return of the whole US stock market with dividends, with one-month Treasury bills as cash and a cost of 0.1% for each switch.
 
@@ -127,7 +127,7 @@ after = pd.DataFrame(after)
 
 **Up to 1986 the year after a death cross returned 6% on average, against 11% after any day. From 1987 it returned 15%, against 12%.** The year after a golden cross was better than an ordinary year in both periods. With about 30 crosses of each kind before 1987 and 17 after, none of these gaps is large enough to rule out chance.
 
-They do point the same way as the 200-day rule, which lost its edge in the same year. From 1987 the US market was higher a year later after 14 of the 17 death crosses. A death cross said that the past ten weeks had been bad, and little about the year ahead.
+From 1987 the crosses behaved like the 200-day average, which said little about returns from then on either. In those years the US market was higher a year later after 14 of the 17 death crosses. A death cross said that the past ten weeks had been bad, and little about the year ahead.
 
 ## The Rule Earned What Holding Did, With Half the Worst Fall
 
@@ -204,11 +204,13 @@ in_and_out = pd.DataFrame({
 
 **From 1928 the rule earned 9.7% a year after costs, against 9.8% for holding, and its worst fall was 45% against 84%.** That is as deep as the worst fall of the 200-day rule, which earned a little more, a difference that could simply be chance. Holding fewer shares lowers the risk by itself, without any signal. But a fixed mix with two thirds in shares and the rest in bills still lost more than two thirds of its value in the Depression, so the smaller fall also came from the timing of the signal.
 
-From 1987 the result is less kind. The rule earned about 1.5 percentage points a year less than holding, about the same as a fixed mix with three quarters in shares, and it still lost less at its worst, about a third against more than half. Shares earned about as much after a death cross as after a golden cross in those years, but they swung far more after a death cross. So the rule kept lowering the risk after it had stopped adding return.
+From 1987 the result is less kind. The rule earned about 1.5 percentage points a year less than holding, a gap that could simply be chance, and about the same as a fixed mix with three quarters in shares. It still lost less at its worst, about a third against more than half for holding. The 200-day rule, which sells sooner, lost only about a fifth.
+
+Shares earned about as much after a death cross as after a golden cross in those years, but they swung far more after a death cross: about 25% a year against 16%, measured as the volatility of daily returns. So the rule kept lowering the risk after it had stopped adding return.
 
 ## The Death Cross Came Too Late for a Fast Crash
 
-At the median death cross the S&P 500 was already about a tenth below its highest close of the year before. How much that delay cost depended on how fast the market fell. Since 1928 the US market lost more than a fifth of its value 16 times, and the rule did well in the slow falls and badly in the quick ones:
+At the median death cross the S&P 500 was already about a tenth below its highest close of the year before. How much that delay cost depended on how fast the market fell. Since 1928 the US market lost more than a fifth of its value 16 times, and the rule helped far more in the slow falls than in the quick ones:
 
 {% capture code_falls %}
 ```python
@@ -270,15 +272,15 @@ higher_at_next_golden = sum(close[crosses[i + 1][0]] > close[d] for i, (d, s) in
 
 **In the six falls that took more than a year the market lost about half its value on average, and the rule 6%.** They run from the Depression to the financial crisis of 2007 to 2009, and in each of them the rule sold well before the low and sat out most of the fall.
 
-In the quick falls it was too slow. In 1987 the market lost a third in just over three months, with Black Monday, the day the S&P 500 fell by a fifth, in the middle of them, and the rule lost a quarter. In 2020 it took the full fall of about a third. The 200-day rule, which reacts to the price itself, lost a tenth in 1987 and about a sixth in 2020.
+In the ten shorter falls it lost about 14% on average, against 25% for the market, but in two of them it came too late. In 1987 the market lost a third in just over three months, with Black Monday, the day the S&P 500 fell by a fifth, in the middle of them, and the rule lost a quarter. In 2020 it took the full fall of about a third. The 200-day rule, which reacts to the price itself, lost a tenth in 1987 and about a sixth in 2020.
 
 The delay also has a cost in ordinary years. After 37 of the 50 death crosses the index was higher at the next golden cross than on the day the rule sold. The rule paid for its protection in the long falls by selling low and buying back higher most of the other times.
 
-## The Lead Rests on the Depression, the Lower Risk Does Not
+## The Tie With Holding Rests on the Depression, the Lower Risk Does Not
 
-The first trap is the starting year. From November 1929, a month after the crash, to September 1932 the rule was out of shares while the market lost three fifths of its value. Without that one exit the rule would have been about 1.3 percentage points a year behind holding from 1928. Measured from 1940 it was about one point behind, with a worst fall of about a third against more than half for holding, so the lower risk does not depend on the Depression.
+The first trap is the starting year. From November 1929, a month after the crash, to September 1932 the rule was out of shares while the market lost three fifths of its value. Without that one exit the rule would have been about 1.3 percentage points a year behind holding from 1928. Measured from 1940 it was about one point behind, with a worst fall of about a third against more than half for holding, so the lower risk does not depend on the Depression. The comparison with the single average does: from 1940 the worst fall of the 200-day rule was only about a fifth, so outside the Depression the cross protected less.
 
-The second trap is the choice of 50 and 200 days, which could have been picked because they worked. Other pairs of averages did no better, and the cost of a switch hardly mattered for any rule that trades once a year:
+The second trap is the choice of 50 and 200 days, which could have been picked because they worked. No pair of averages stood out, and the cost of a switch hardly mattered for a rule that trades once a year:
 
 {% capture code_checks %}
 ```python
@@ -373,15 +375,15 @@ markets = pd.DataFrame(markets).T
 
 The cost of trading is the trap that matters least here. At 1% a switch, which is far above what trading a whole market costs with index funds or futures, the golden cross rule would have been about one point a year behind holding. The 200-day rule's lead over holding was gone at 0.2% a switch, and at 1% it was five points behind.
 
-The third check is the market. From the middle of 1991 the rule lost about 35% at its worst in the United States, Europe, Japan and Asia Pacific outside Japan, against about 55% to 60% for holding. It earned a little less than holding in three of them and a little more in Japan, where shares went nowhere for decades after [the bubble of the 1980s](/articles/japan-bubble-economy-1989).
+The third check is the market. From the middle of 1991 the rule lost about 35% at its worst in the United States, Europe, Japan and Asia Pacific outside Japan, against 55% to 62% for holding. It earned a little less than holding in three of them and a little more in Japan, where shares went nowhere for decades after [the bubble of the 1980s](/articles/japan-bubble-economy-1989).
 
 ## What This Means for a Trend Signal
 
-I would read the golden and death cross as a slow switch for risk. Over 97 years it lowered the worst fall about as much as the 200-day rule with a sixth of the trades, and from 1987 it gave up about 1.5 percentage points a year of return for that. That is the trade-off the textbook describes: less time in shares means less risk, and less return once the signal stopped adding any of its own.
+I would read the golden and death cross as a slow switch for risk. Over 97 years it lowered the worst fall with a sixth of the trades of the 200-day rule, although from 1940 it protected less than that rule did. From 1987 it earned about 1.5 percentage points a year less than holding, a gap too small to be sure of, and about what a fixed mix with the same amount in shares earned. That is the trade-off the textbook describes: less time in shares means less risk, and less return once the signal stopped adding any of its own.
 
-Next to that, the rule is slow by design, which makes it useful against a bear market that takes a year or more and of no use against a crash of a few weeks. In a stress test I would not count on it in a fall like those of 1987 or 2020, when the death cross came after most of the loss.
+Next to that, the rule is slow by design, which makes it useful against a bear market that takes a year or more and of little use when a market falls by a third within weeks, as it did in 2020. In a stress test I would not count on it in a fall like those of 1987 or 2020, when the death cross came after most of the loss.
 
-What would change my mind is new data in which the year after a death cross is clearly worse than the year after a golden cross again, as it was before 1987. Until then, the part of the signal I would build on is the difference in how much the market swings on either side of the cross.
+What would change my mind is a long stretch of new data in which the year after a death cross is clearly worse than the year after a golden cross. Before 1987 it was worse, but with too few crosses to rule out chance. Until then, the part of the signal I would build on is the difference in how much the market swings on either side of the cross.
 
 ### Data and method
 
