@@ -4,7 +4,7 @@ seo_title: "Bollinger Bands Strategy Tested on the S&P 500 Since 1928"
 date: 2038-04-27 15:00:00 +0200
 last_modified_at: 2038-04-27
 permalink: /articles/bollinger-bands-strategy
-excerpt: "Buying US shares when the S&P 500 closed below its lower Bollinger Band earned 2.3% a year from 1928 to 2025 after costs, against 10% for holding them. From 1983 it kept pace with a fixed mix of shares and bills, with more than three times the swings of the mix."
+excerpt: "Buying US shares when the S&P 500 closed below its lower Bollinger Band earned far less than holding them from 1928 to 2025. From 1983 it kept pace with a fixed mix of shares and cash, but its value swung more than three times as much."
 description: "Bollinger Bands tested on the S&P 500 from 1928 to 2025, after costs: buying at the lower band lost before 1983 and only kept pace with a fixed mix after it."
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "John Bollinger's bands say when a price is high or low against its own recent swings, and trading guides read a close below the lower band as a reason to buy. A century of the S&P 500 shows what that reading, and its opposite, were worth."
 key_points:
-  - "Buying US shares at a close below the lower Bollinger Band and selling at the middle band earned 2.3% a year from 1928 to 2025 after costs, against 10.0% for holding them all the time."
-  - "Before 1983, when the bands were introduced, a close above the upper band came before gains; after it a close below the lower band did, and trading on the upper band fell behind."
-  - "From 1983 the lower band rule earned 6.1% a year against 5.3% for a fixed mix of shares and bills, a gap that could be chance, with more than three times the mix's volatility."
+  - "Over the whole century, buying US shares at a close below the lower Bollinger Band earned 2.3% a year after costs, against 10% for holding them all the time."
+  - "What followed a close outside the bands turned around in 1983, when the bands became known: before it a close above the upper band came before gains, after it a close below the lower band did."
+  - "From 1983 buying at the lower band kept pace with a fixed mix of shares and cash, but its value swung more than three times as much."
 cover:
   image: /assets/images/articles/bollinger-bands-strategy/cover.jpg
   alt: "Black and white photograph of a flooded riverfront in St. Louis, with men on a wooden landing, planks running into the water and a horse and cart standing in the river."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 1928 to 2025 the S&P 500 closed outside its Bollinger Bands on about one trading day in nine. A price that moves completely at random, with each day's move independent of the last, would close outside bands built the same way just as often. So a close outside the bands is an ordinary event, and the question is whether it tells you anything about what comes next.
+From 1928 to 2025 the S&P 500 closed outside its Bollinger Bands on about one trading day in nine. A price that moves completely at random would do so just as often. So a close outside the bands is an ordinary event, and the question is whether it tells you anything about what comes next.
 
-Does it pay to buy when the index closes below its lower band, as many trading guides suggest? Over the whole century it did not. A rule that bought at a close below the lower band and sold once the price was back above the middle band earned 2.3% a year after costs, against 10.0% for holding shares all the time and 5.0% for a fixed mix of shares and Treasury bills with the same average amount in shares. From 1983, the year John Bollinger introduced the bands, it did better and kept pace with that mix. But it needed far more risk to do so. The opposite reading, buying after a close above the upper band, worked before 1983 and fell behind after it.
+Many trading guides say it does, and read a close below the lower band as a reason to buy. Over the whole century that did not pay. A rule that bought at a close below the lower band earned 2.3% a year after costs, against 10% for holding shares all the time. From 1983, the year John Bollinger introduced the bands, it did better, but only as well as a fixed mix of shares and cash, and with far more risk. The opposite reading, buying after a close above the upper band, worked before 1983 and fell behind after it.
 
-Both results fit two textbook ideas. Holding shares less of the time means less risk and a lower return, and a pattern in the prices of a large, cheap-to-trade market is hard to turn into a profit once many people trade on it. I use the S&P 500's daily closes from 1928 and the return of the whole US stock market with dividends, with one-month Treasury bills as cash and a cost of 0.1% for each switch.
+Both results fit the textbook. Holding shares less of the time earns less, and a pattern in the prices of a large market that is cheap to trade is hard to turn into a profit once many people trade on it. I use the S&P 500's daily closes from 1928 and the return of the whole US stock market with dividends, with one-month Treasury bills as cash and a cost of 0.1% for each switch.
 
-## A Close Outside the Bands Happens One Day in Nine
+## A Close Outside the Bands Is an Ordinary Event
 
-John Bollinger, an American analyst, developed the bands in the early 1980s to answer a question a fixed percentage band cannot: is a price high or low against how much it usually moves? The middle band is the average close of the last 20 days. The upper and lower bands lie two standard deviations above and below it, where the standard deviation measures how far the last 20 closes spread around their average. When the market swings more the bands widen, and when it calms down they narrow. In the pandemic crash of early 2020 the index broke through the lower band again and again:
+John Bollinger, an American analyst, developed the bands in the early 1980s to show whether a price is high or low against how much it usually moves. The middle band is the average close of the last 20 days. The upper and lower bands lie two standard deviations above and below it, where the standard deviation measures how far those 20 closes spread around their average. When the market swings more the bands widen, and when it calms down they narrow. In the pandemic crash of early 2020 the index broke through the lower band again and again:
 
 {% capture code_bands %}
 ```python
@@ -69,13 +69,13 @@ random_walk = np.mean(walk)
 {% endcapture %}
 {% include ft-chart.html id="bbt-bands" src="/assets/data/article-charts.json" label="The S&P 500 and its Bollinger Bands from January to June 2020, and the share of closes outside the bands by decade against a random walk, 1928 to 2025" code=code_bands mcp="What were the Bollinger Bands of the S&P 500 ^GSPC on each trading day from 9 March to 16 March 2020, using the Close, and on which days did it close below the lower band?" %}
 
-**About 11% of closes since 1928 fell outside the bands, against almost 12% for a random walk.** That may seem a lot, as two standard deviations sounds like a rare event. The reason is that the newest close is always the last point of the 20-day window, so after a run of rises or falls it is often the one furthest from the average. The share was much the same in every decade, a little lower from 2000.
+**A close outside the bands came about as often as it would for a price that moves at random, on about one day in nine.** Two standard deviations sounds like a rare event, but the newest close is always the last point of the 20-day window, so after a run of rises or falls it is often the one furthest from the average. The share was much the same in every decade.
 
-That means a close outside the bands is not a sign in itself that the market has gone too far. Bollinger says as much in his own [rules for the bands](https://www.bollingerbands.com/bollinger-band-rules){:target="_blank"}: a touch of the lower band is not in itself a buy signal, and a close outside the bands is at first a sign that the move will continue, not that it will reverse. The popular trading reading is the opposite, so it is worth testing both.
+So a close outside the bands is not in itself a sign that the market has gone too far. Bollinger says as much in his own [rules for the bands](https://www.bollingerbands.com/bollinger-band-rules){:target="_blank"}: a touch of the lower band is not in itself a buy signal, and a close outside the bands at first suggests that the move will continue. The popular trading reading is the opposite, so it is worth testing both.
 
 ## What Followed a Close Outside the Bands Changed After 1983
 
-Bollinger first showed his bands on the Financial News Network, an American business television channel, in 1983, so I split the data at the start of that year. Before that year a close above the upper band was on average followed by four good weeks and a close below the lower band by four flat ones, as Bollinger's own rule would have it. From 1983 the pattern ran the other way:
+Bollinger first showed his bands on the Financial News Network, an American business television channel, in 1983, so I split the data at the start of that year and looked at the four weeks after each close outside the bands. Before 1983 the good weeks came after a close above the upper band, as Bollinger's own rule would have it. From 1983 the pattern ran the other way:
 
 {% capture code_after %}
 ```python
@@ -112,13 +112,13 @@ after = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="bbt-after" src="/assets/data/article-charts.json" label="Average return of the US stock market in the 20 trading days after a close of the S&P 500 below its lower band, after any day and after a close above its upper band, 1928 to 1982 and 1983 to 2025" code=code_after mcp="What was the yearly return of Kenneth French's US market factor plus the risk-free rate, and the risk-free rate itself, from 1983 to 2025?" %}
 
-**From 1983 the four weeks after a close below the lower band returned 1.9% on average, almost twice the 1.0% after any day.** Before 1983 they returned nothing, while four weeks after a close above the upper band returned 1.6%, twice the average. Each of these gaps on its own is borderline, because closes outside the bands come in clusters during a few turbulent months. But the direction stays the same without 1987, 2008 and 2020, the years of Black Monday, the financial crisis and the pandemic crash, and on the S&P 500's own price.
+**From 1983 the four weeks after a close below the lower band returned almost twice as much as four ordinary weeks.** Before 1983 those same weeks returned nothing. Each of these gaps on its own is at the edge of what chance could explain, because closes outside the bands come in clusters during a few turbulent months. But the direction stays the same without the three worst crashes, Black Monday in 1987, the financial crisis of 2008 and the pandemic of 2020.
 
-Jiali Fang, Ben Jacobsen and Yafeng Qin [tested the bands in 14 stock markets](https://www.tias.edu/en/item/popularity-versus-profitability){:target="_blank"}. A rule that bought on a close above the upper band was profitable everywhere before 1983, and its profits shrank after 1983 and again after 2001, as the bands became better known.
+Jiali Fang, Ben Jacobsen and Yafeng Qin [tested the bands in 14 stock markets](https://www.tias.edu/en/item/popularity-versus-profitability){:target="_blank"}. Buying on a close above the upper band was profitable everywhere before 1983, and the profits shrank as the bands became better known.
 
 ## Buying at the Lower Band Only Kept Pace With a Fixed Mix
 
-The rule that follows the popular reading buys the US stock market at the close of a day on which the S&P 500 closed below its lower band, and sells at the first close back above the middle band. In between it holds Treasury bills. It switches about nine times a year and from 1983 held shares on only a fifth of the days, so the fair yardstick is a fixed mix with a fifth in shares and the rest in bills. Against holding shares all the time it fell far behind:
+The rule that follows the popular reading buys the US stock market at the close of a day on which the S&P 500 closed below its lower band, and sells at the first close back above the middle band. In between it holds Treasury bills. From 1983 it held shares on only a fifth of the days, so the fair yardstick is a fixed mix with a fifth in shares and the rest in bills. Against holding shares all the time it fell far behind:
 
 {% capture code_rules %}
 ```python
@@ -200,15 +200,15 @@ by_decade = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="bbt-rules" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with the lower band rule and in a fixed mix from 1983, the fall of each from its previous peak, and the lead of the lower band and breakout rules over their fixed mix by decade from 1928" code=code_rules mcp="What were the Bollinger Bands of the S&P 500 ^GSPC at the end of each month of 2008, using the Close?" %}
 
-**From 1983 the lower band rule earned 6.1% a year after costs, against 5.3% for the fixed mix and 11.9% for holding shares.** The gap with the mix could simply be chance.
+**From 1983 the lower band rule earned 6.1% a year after costs, a little more than the 5.3% of the fixed mix, and that gap could simply be chance.**
 
-And the rule was far from a calm fifth in shares. It bought when the market was falling hard and held on through the most turbulent weeks, so its value swung more than three times as much as the mix's, and at its worst it lost a third, against a tenth for the mix. A mix that swung as much as the rule, with far more in shares, earned 9.4% a year.
+The rule was far from a calm fifth in shares, though. It bought when the market was falling hard and held on through the most turbulent weeks, so its value swung more than three times as much as the mix's, and at its worst it was down by more than a quarter. A mix that swung as much as the rule, with two thirds in shares, earned far more, 9.4% a year.
 
-Before 1983 the rule lost money after costs, in a market that tended to carry a day's move on into the next. It bought into falls that kept going. The breakout rule, its mirror image, was ahead of its own mix by about three percentage points a year up to 1982 and behind it by about four from 1983, both far too large to be chance. Part of that early lead came from the way the broad market's prices caught up a day late, as in the [MACD test](/articles/macd-strategy-test): traded on the S&P 500's own price, the breakout rule's early lead shrinks to about one point a year. The turn was also not sudden. From 1983 to the end of the 1980s neither rule was clearly ahead of its mix or behind it, while the broad market still carried a day's move on into the next, and the breakout rule only fell clearly behind from the 1990s.
+Before 1983 the rule lost money after costs. The broad US market then tended to carry a day's move on into the next, so the rule bought into falls that kept going. For the same reason the breakout rule, which buys after a close above the upper band, was well ahead of its own fixed mix up to 1982, and it fell well behind from 1983. Part of that early lead came from the way the broad market's prices caught up a day late, as in the [MACD test](/articles/macd-strategy-test): traded on the S&P 500's own price, the lead shrinks to about a third. The turn was not sudden either, as the breakout rule only fell clearly behind from the 1990s.
 
 ## A Squeeze Was Followed by Calm, Not a Big Move
 
-The second use of the bands is what Bollinger calls the squeeze: bands that narrow sharply, which traders commonly read as the calm before a larger move, in either direction. Their width, the distance between the upper and the lower band as a share of the middle band, follows the market's volatility: the typical size of its daily moves, scaled to a year. What came after narrow bands was mostly more of the same:
+The second use of the bands is what Bollinger calls the squeeze: bands that narrow sharply, which traders read as the calm before a larger move. The width of the bands follows the market's volatility, the typical size of its daily moves, scaled to a year. What came after narrow bands was mostly more of the same:
 
 {% capture code_squeeze %}
 ```python
@@ -241,13 +241,13 @@ after_squeeze = {"Volatility next 20 days": next_20[first].mean(), "After any da
 {% endcapture %}
 {% include ft-chart.html id="bbt-squeeze" src="/assets/data/article-charts.json" label="Annualised volatility of the S&P 500 in the 20 trading days before and after, by tenth of the width of its Bollinger Bands, 1928 to 2025" code=code_squeeze mcp="What were the percent B and BandWidth of the S&P 500 ^GSPC at the end of each month of 2025, using the Close?" %}
 
-**In the narrowest tenth of days, the next four weeks had a volatility of about 9% a year, against about a third in the widest tenth.** Narrow bands were followed by slightly wider ones, since calm spells end sooner or later, but the market stayed calmer than usual. After the 172 squeezes since 1928, with the bands at their narrowest in six months, volatility rose a little, yet stayed below its level after an average day. A move of more than 5% within four weeks came just as often after a squeeze as after any other day.
+**When the bands were at their narrowest, the next four weeks were less than a third as volatile as when they were at their widest.** Narrow bands were followed by slightly wider ones, since calm spells end sooner or later, but the market stayed calmer than usual. Even after a squeeze, with the bands at their narrowest in six months, a large move within four weeks came no more often than after any other day.
 
 That is the [clustering of volatility](/articles/volatility-clustering-garch) that GARCH models describe: calm weeks tend to follow calm weeks. A squeeze tells you the market has been quiet, and on the S&P 500 it did not tell you a large move was coming.
 
 ## The Result Depends on the Setting, the Cost and the Market
 
-The first trap is the setting. Bollinger's 20 days and two standard deviations are a default, and he suggests 1.9 standard deviations for 10 days and 2.1 for 50. From 1983 the lower band rule ended up anywhere between about half a point a year behind its mix and almost one point ahead, depending on the setting. A result that changes sign with the setting is not a steady edge. The breakout rule was behind in all five versions:
+The first trap is the setting. Bollinger's 20 days and two standard deviations are a default, and he suggests slightly different widths for shorter and longer windows. With other settings the lower band rule ended up anywhere from a little behind its mix to a little ahead, and a result that changes sign with the setting is not a steady edge. The breakout rule was behind in every version:
 
 {% capture code_checks %}
 ```python
@@ -321,15 +321,15 @@ markets = pd.DataFrame(markets).T
 {% endcapture %}
 {% include ft-chart.html id="bbt-checks" src="/assets/data/article-charts.json" label="Return of the lower band and breakout rules minus a fixed mix for five settings, by the cost of a switch, and in five stock markets from 1990, to December 2025" code=code_checks mcp="What were the Bollinger Bands of the Hang Seng ^HSI at the end of each month of 2025, using the Close?" %}
 
-**The lower band rule's lead over its mix from 1983 was gone at a cost of about 0.2% a switch.** The backtest charges 0.1%, which is cheap for the 1980s, when buying a whole market's worth of shares in one go was far more expensive than it became with index funds and futures.
+**The lower band rule's lead over its mix was gone at a cost of about 0.2% a switch.** The backtest charges 0.1%, which is cheap for the 1980s, when buying a whole market's worth of shares in one go cost far more than it did once index funds and futures arrived.
 
-The second trap is the market. From 1990, and without interest on cash, the rule was ahead of its mix after costs in the United States and, barely, in Britain, and behind it in Japan, Germany and Hong Kong. In all five markets the four weeks after a close below the lower band were on average better than an ordinary four weeks. Turning that into a trading rule still did not beat a mix with the same amount in shares in most of them, as the rule holds shares in exactly the weeks when prices swing the most.
+The second trap is the market. From 1990 the rule beat a mix with the same amount in shares after costs only in the United States and, barely, in Britain. In all five markets I tested, the four weeks after a close below the lower band were better than ordinary weeks. Turning that into a trading rule still did not beat the mix in most of them, as the rule holds shares in exactly the weeks when prices swing the most.
 
 ## What This Means for a Mean-Reversion Signal
 
-I would not use a close outside the Bollinger Bands on its own as a reason to buy or sell a stock index. On the US market, buying at the lower band lost money before 1983 and from then on only kept pace with a fixed mix of shares and bills, while carrying far more risk than that mix. That fits the textbook view: the higher return of holding shares is the reward for bearing their risk all the time, and a rule that holds them a fifth of the time earns far less.
+I would not use a close outside the Bollinger Bands on its own as a reason to buy or sell a stock index. On the US market, buying at the lower band lost money before 1983 and from then on only kept pace with a fixed mix of shares and bills, with far more risk. That fits the textbook view: the higher return of shares is the reward for bearing their risk all the time, and a rule that holds them a fifth of the time earns far less.
 
-The change after 1983 interests me most. The US market went from carrying its daily moves forward to partly reversing them, as in the [short-term reversal](/articles/short-term-reversal) of single shares, and the [RSI](/articles/rsi-strategy-test) and the MACD show a similar change. In the trading rules it came in full only in the 1990s. My reading is that the bands becoming well known played a part, as Fang, Jacobsen and Qin argue, next to index funds, index futures and personal computers spreading in the same decades. The data shows when the pattern changed, not why.
+The change after 1983 interests me most. The US market went from carrying its daily moves forward to partly reversing them, as in the [short-term reversal](/articles/short-term-reversal) of single shares, and the [RSI](/articles/rsi-strategy-test) and the MACD show a similar change. My reading is that the bands becoming well known played a part, as Fang, Jacobsen and Qin argue, next to index funds, index futures and personal computers spreading in the same decades. The data shows when the pattern changed, not why.
 
 For a risk model, the width of the bands is the more useful half: it is a plain measure of recent volatility, and narrow bands on the S&P 500 came before calm weeks more often than before a large move. What would change my mind on the trading rule is a setting and a market in which buying at the lower band beats a mix with the same risk after realistic costs, for more than one decade.
 
