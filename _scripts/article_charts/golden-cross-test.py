@@ -126,7 +126,7 @@ def charts():
                  f"From November 1928 to December 2025 the index had {facts['crosses']['golden']} golden crosses and {facts['crosses']['death']} death crosses. In 2020 the index reached its low on {pd.Period(low).strftime('%d %B').lstrip('0')}, the death cross came on {pd.Period(death_2020).strftime('%d %B').lstrip('0')} and the golden cross on {pd.Period(golden_2020).strftime('%d %B').lstrip('0')}.",
                  "The second tab counts the switches into and out of shares per year: for the golden cross rule a cross of the two averages, for the 200-day rule a close on the other side of the 200-day average. The first decade shown is the 1930s; the 14 months from November 1928 are left out."],
         "tabs": [chart("line", "2019 to 2020", "The S&P 500 and its 50-day and 200-day averages", window, "price", 2, subtitle="Daily close and simple moving averages of the past 50 and 200 closes, July 2019 to December 2020",
-                       markers=[{"x": str(low), "label": "Low"}, {"x": str(death_2020), "label": "Death cross"}, {"x": str(golden_2020), "label": "Golden cross"}]),
+                       markers=[{"x": str(death_2020), "label": "Death cross"}, {"x": str(golden_2020), "label": "Golden cross"}]),
                  chart("bar", "Switches per year", "Switches per year of the golden cross rule and the 200-day rule", per_decade, "number", 2, subtitle="Average number of switches between shares and Treasury bills per year, by decade, November 1928 to December 2025")],
     }
 

@@ -1561,10 +1561,6 @@
      "subtitle": "Daily close and simple moving averages of the past 50 and 200 closes, July 2019 to December 2020",
      "markers": [
       {
-       "x": "2020-03-23",
-       "label": "Low"
-      },
-      {
        "x": "2020-03-30",
        "label": "Death cross"
       },

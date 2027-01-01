@@ -73,9 +73,9 @@ switches_per_year = pd.DataFrame({
 
 **Since 1928 the two averages crossed about once a year, while the price crossed its 200-day average about six times a year.** That held in every decade, the 1930s and the dot-com years included, with 50 golden and 50 death crosses in 97 years. Fewer switches mean lower trading costs and fewer false alarms, and that is the main thing the second average adds.
 
-The price is delay. When the market turns, the 50-day average still holds ten weeks of older prices, so the cross comes after the turn, sometimes long after it.
+What the second average costs is time. When the market turns, the 50-day average still holds ten weeks of older prices, so the cross comes after the turn, and sometimes long after it.
 
-## After 1987 a Death Cross Came Before Good Years
+## After 1987 a Death Cross Did Not Warn of Bad Years
 
 Can two averages of old prices say anything about what comes next? In 1992 William Brock, Josef Lakonishok and Blake LeBaron [found on the Dow from 1897 to 1986](https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html){:target="_blank"} that returns after the buy signals of simple moving average rules were higher than after their sell signals. Their rules set a short average of one to five days against a long one of 50 to 200 days, so the golden cross itself was not among them, but the idea is the same. Their data ends in 1986, so I split at the start of 1987. Before that year the crosses pointed the right way:
 
@@ -200,7 +200,7 @@ in_and_out = pd.DataFrame({
 })
 ```
 {% endcapture %}
-{% include ft-chart.html id="gc-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with the golden cross rule and with the 200-day rule, and the fall of each from its previous peak, November 1928 to December 2025" code=code_value mcp="Using Kenneth French's daily US market return and Treasury bill rate, what were the compound return per year and the largest fall of the US stock market from January 1987 to December 2025?" %}
+{% include ft-chart.html id="gc-value" src="/assets/data/article-charts.json" label="Value of 100 dollars in the US stock market held all the time, with the golden cross rule and with the 200-day rule, and the fall of each from its previous peak, November 1928 to December 2025" code=code_value mcp="What were the yearly returns of Kenneth French's US market factor and the risk-free rate from 1987 to 2025?" %}
 
 **From 1928 the rule earned 9.7% a year after costs, against 9.8% for holding, and its worst fall was 45% against 84%.** That is as deep as the worst fall of the 200-day rule, which earned a little more, a difference that could simply be chance. Holding fewer shares lowers the risk by itself, without any signal. But a fixed mix with two thirds in shares and the rest in bills still lost more than two thirds of its value in the Depression, so the smaller fall also came from the timing of the signal.
 
@@ -369,7 +369,7 @@ markets = pd.DataFrame(markets).T
 {% endcapture %}
 {% include ft-chart.html id="gc-checks" src="/assets/data/article-charts.json" label="Lead of the moving average crossover rule over holding the US stock market for eight pairs of averages and by the cost of a switch, and the return and largest fall of the golden cross rule in the United States, Europe, Japan and Asia Pacific ex Japan, to December 2025" code=code_checks mcp="On which days from January 2019 to December 2025 did the Nikkei 225 ^N225 have a golden cross or a death cross of its 50-day and 200-day moving averages, using the Close?" %}
 
-**From 1987 every one of the eight pairs of averages earned less than holding, by about one to four percentage points a year.** Before 1987 they were spread around zero, and 50 and 200 days was among the better pairs. So the standard setting looks good partly because it is the one people remember.
+**From 1987 every one of the eight pairs of averages earned less than holding, by about one to four percentage points a year.** Before 1987 they were spread around zero, and 50 and 200 days was among the better pairs. So the usual setting was one of the luckier choices before 1987, and no setting helped after it.
 
 The cost of trading is the trap that matters least here. At 1% a switch, which is far above what trading a whole market costs with index funds or futures, the golden cross rule would have been about one point a year behind holding. The 200-day rule's lead over holding was gone at 0.2% a switch, and at 1% it was five points behind.
 
@@ -377,9 +377,9 @@ The third check is the market. From the middle of 1991 the rule lost about 35% a
 
 ## What This Means for a Trend Signal
 
-I would read the golden and death cross as a slow switch for risk, not as a forecast of returns. Over 97 years it lowered the worst fall about as much as the 200-day rule with a sixth of the trades, and from 1987 it gave up about 1.5 percentage points a year of return for that. That is the trade-off the textbook describes: less time in shares means less risk, and less return once the signal stopped adding any of its own.
+I would read the golden and death cross as a slow switch for risk. Over 97 years it lowered the worst fall about as much as the 200-day rule with a sixth of the trades, and from 1987 it gave up about 1.5 percentage points a year of return for that. That is the trade-off the textbook describes: less time in shares means less risk, and less return once the signal stopped adding any of its own.
 
-The rule is slow by design, which makes it useful against a bear market that takes a year or more and of no use against a crash of a few weeks. In a stress test I would not count on it in a fall like those of 1987 or 2020. A death cross in the news says more about the past ten weeks than about the year ahead, and from 1987 the market was higher a year later after most of them.
+Next to that, the rule is slow by design, which makes it useful against a bear market that takes a year or more and of no use against a crash of a few weeks. In a stress test I would not count on it in a fall like those of 1987 or 2020, when the death cross came after most of the loss.
 
 What would change my mind is new data in which the year after a death cross is clearly worse than the year after a golden cross again, as it was before 1987. Until then, the part of the signal I would build on is the difference in how much the market swings on either side of the cross.
 
