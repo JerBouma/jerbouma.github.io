@@ -4,8 +4,8 @@ seo_title: "Are Interest Rates Mean Reverting? Unit Root Tests, 1870 to 2025"
 date: 2038-07-20 15:00:00 +0200
 last_modified_at: 2038-07-20
 permalink: /articles/interest-rates-mean-reverting
-excerpt: "From 1870 to 2025, a standard test could not tell the bond yields of 15 countries from a random walk. If yields do revert to a normal level, a gap halves in about 20 years, and forecasts that counted on it did no better than assuming no change."
-description: "Unit root tests on bond yields of 15 countries, 1870 to 2025: how fast interest rates revert to the mean, why tests can't tell, and what it means for forecasts."
+excerpt: "Do interest rates return to a normal level? In 156 years of bond yields in 15 countries, the data cannot tell. If there is a pull back to the average, it is slow: a gap takes about two decades to halve, and ten-year forecasts that counted on it did no better than assuming no change."
+description: "Are interest rates mean reverting? Bond yields of 15 countries from 1870 to 2025 show a pull back to the average too slow for the data to prove, and forecasts that counted on it did no better than no change."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Macroeconomics, Tested on Data]
 share: true
 series: ideas
-standfirst: "Interest rate models assume that rates are pulled back towards a normal level. Two centuries of government bond yields show how strong that pull is, and whether anyone could have used it."
+standfirst: "Interest rate models assume that rates are pulled back towards a normal level. I looked at how strong that pull is in a century and a half of government bond yields, and whether a forecaster could have used it."
 key_points:
-  - "From 1870 to 2025, the standard test could not rule out a random walk for the long-term bond yield of any of 15 countries, and the opposite test could not rule out a return to a normal level in 13 of them. On their full records, four countries, among them Britain from 1727, tipped towards mean reversion."
-  - "If yields revert, they do it slowly: a gap from the average halves in about 18 years in the US and 21 in the median country, a speed at which 150 years of data reveal it fewer than one time in five."
-  - "Ten-year forecasts made at the time that counted on a return to the average did no better than assuming no change, with slightly more error in 14 of 15 countries: a little better before 1950, worse from 1950 to 1980 as yields rose, and about even from 1981."
+  - "Since 1870, the standard test could not tell the long-term bond yield of any of 15 countries apart from one that simply wanders with no normal level. In most of them, the data does not rule out a pull back to the average either."
+  - "If the pull is there, it is slow: a gap from the average takes about two decades to halve. At that speed even 150 years of data shows it in fewer than one case in five."
+  - "Ten-year forecasts that counted on yields returning to their average did no better than assuming no change at all."
 cover:
   image: /assets/images/articles/interest-rates-mean-reverting/cover.jpg
   alt: "Coloured aquatint of a crowded hall with high arched walls, a large clock and a board on the back wall, and brokers in top hats and long coats standing in groups on the floor."
@@ -28,15 +28,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-The yield on US government bonds averaged 4.5% from 1870 to 2025. In those 156 years it crossed that average only seven times. It stayed below it for 45 years in a row, from 1921 to 1965, and then above it for 37 years, from 1966 to 2002, with a peak of 13.9% in 1981 on the way.
+The yield on US government bonds averaged 4.5% from 1870 to 2025, but it rarely stayed close to that. It was below the average for 45 years in a row, from 1921 to 1965, and then above it until 2002, with a peak of 13.9% in 1981.
 
-Do interest rates return to a normal level? Over 156 years of bond yields, the data can hardly tell. A standard test could not rule out that long-term yields simply wander, in any of 15 countries from 1870 to 2025, and a test built the other way round could not rule out that they return either, in 13 of them. On their full records, which reach back to the 18th and early 19th century, four countries lean towards a return. It matters because many rate models, scenario sets and long-run return assumptions build in that pull towards a normal level, and its strength decides how far rates can drift. If the pull is there, it is weak: a gap from the average takes about two decades to halve, and forecasts that counted on it did no better than assuming no change at all. I use yearly long-term government bond yields of 15 countries from the Global Macro Database, from 1870 to 2025 and for most of them from the early 1800s.
+Do interest rates return to a normal level? Over a century and a half of bond yields in 15 countries, the data cannot tell. A yield that is pulled back to its average and a yield that simply wanders with no normal level look almost the same in the data, because the pull, if it is there, is very slow. A gap from the average takes about two decades to halve, and forecasts that counted on the gap closing did no better than assuming no change at all. This matters because many rate models, scenario sets and long-run return assumptions build in that pull, and its strength decides how far rates can drift. I use yearly long-term government bond yields of 15 countries from the Global Macro Database, from 1870 to 2025 and for most of them from the early 1800s.
 
 ## Rate Models Assume a Pull Towards the Average
 
-Oldrich Vasicek published the model in 1977 that made the idea standard.[^vasicek] In it, the short-term interest rate moves at random but is pulled back towards a long-run mean, harder the further away it is. John Cox, Jonathan Ingersoll and Stephen Ross kept that pull in their model of 1985, which also keeps rates from going below zero.[^cir] The reasoning behind it is that rates can't keep rising or falling forever, because borrowers, savers and central banks react long before that.
+Oldrich Vasicek published the model in 1977 that made the idea standard.[^vasicek] In it, the short-term interest rate moves at random but is pulled back towards a long-run average, harder the further away it is. John Cox, Jonathan Ingersoll and Stephen Ross kept that pull in their model of 1985, which also keeps rates from going below zero.[^cir] The reasoning behind it is that rates can't keep rising or falling forever, because borrowers, savers and central banks react long before that.
 
-The alternative is a random walk, in which every shock to a rate moves its level for good and there is no normal level at all. Statisticians call such a series one with a unit root. David Dickey and Wayne Fuller gave the test that tells the two apart in 1979,[^df] and in 1982 Charles Nelson and Charles Plosser ran it on 14 long US series. Only for the unemployment rate could they reject a random walk, and the bond yield was one of the series that looked like one.[^np] The US yield since 1870 shows why the question is hard:
+The alternative is what statisticians call a random walk: every move in the rate sticks, and there is no normal level to return to. David Dickey and Wayne Fuller gave the test that tells the two apart in 1979.[^df] It starts from the random walk and only gives it up when the data clearly shows high yields falling back and low yields rising. When Charles Nelson and Charles Plosser ran it on long US series in 1982, the bond yield looked like a random walk.[^np] The US yield since 1870 shows why the question is hard:
 
 {% capture code_us %}
 ```python
@@ -51,11 +51,11 @@ average = yields["United States"].mean()
 {% endcapture %}
 {% include ft-chart.html id="irm-us" src="/assets/data/article-charts.json" label="US long-term government bond yield and its average, 1870 to 2025" code=code_us mcp="What was the yearly US long-term government bond yield from 1870 to 2025 according to the Global Macro Database, what was its average over the whole period, and in which years was it highest and lowest?" %}
 
-**The US yield spent 45 years below its average and then 37 years above it.** The low years run from the 1920s through the Depression and the Second World War, when the Federal Reserve capped bond yields to help finance the war, a cap that ended with its accord with the Treasury in 1951, and on into the 1960s. The high years are the inflation that began in the late 1960s and peaked in the 1970s, and the long, slow fall after Paul Volcker's rate increases of 1979 to 1981. A yield that returns to its mean but takes decades to do so looks very much like one that wanders.
+**The US yield stayed on one side of its average for decades at a time.** The low years run from the 1920s through the Depression and the Second World War, when the Federal Reserve capped bond yields to help pay for the war, and on into the 1960s. The high years are the inflation that began in the late 1960s and the long, slow fall after Paul Volcker's rate increases of 1979 to 1981. A yield that returns to its average but takes decades to do so looks very much like one that wanders.
 
-## Since 1870, No Country's Yield Passed the Test
+## Since 1870, No Country's Yield Clearly Returned to Its Average
 
-The test asks whether a yield's changes depend on how far it is from its average. If high yields tend to fall and low yields tend to rise, by more than chance would give, the test rejects the random walk. I ran it on each of the 15 countries:
+If yields are pulled back, high yields should tend to fall and low yields should tend to rise, by more than chance would give. That is what the test looks for, and I ran it on each of the 15 countries from 1870 to 2025:
 
 {% capture code_test %}
 ```python
@@ -80,15 +80,15 @@ unit_root_full_record = econometrics_full.get_unit_root_test(period="yearly", me
 {% endcapture %}
 {% include ft-chart.html id="irm-test" src="/assets/data/article-charts.json" label="Unit root test on the long-term government bond yields of 15 countries, 1870 to 2025 and each country's full record" code=code_test mcp="Run the Augmented Dickey-Fuller unit root test on the yearly long-term government bond yields from the Global Macro Database of the United States, United Kingdom, Japan, Canada and Sweden from 1870 to 2025. Which of them reject a unit root at the 5 percent level?" %}
 
-**From 1870 to 2025, the test rejected the random walk in none of the 15 countries.** Sweden, Canada, Australia and Spain came close, and Switzerland and Japan were furthest away. On each country's full record, four of them pass: the UK, whose record starts in 1727 and is the longest, France, Spain and Norway. France's very strong result comes from its first three years, 1798 to 1800, when yields of 20% to 34% followed the state's default on two thirds of its debt; without them it passes only narrowly. That the longest record is the one that passes fits the next section.
+**In none of the 15 countries did the test find clear evidence of a pull back to the average.** Sweden, Canada, Australia and Spain came close. On each country's full record, which reaches further back, four countries do pass, among them Britain, whose record starts in 1727 and is the longest of all.
 
-That does not make yields random walks. A second test, by Denis Kwiatkowski and co-authors, starts from the other side and assumes a yield that returns to its mean unless the data says otherwise. From 1870 it rejected that for the UK and Japan. For the other 13 countries neither answer can be ruled out. The countries also shared the same wars, the same inflation of the 1970s and the same fall in yields after 1981, so 15 results are closer to a handful of independent ones.
+That does not make yields random walks. A second test, by Denis Kwiatkowski and co-authors, starts from the other side: it assumes that a yield returns to its average and only gives that up on clear evidence. From 1870 it did so for Britain and Japan. For the other 13 countries, neither answer can be ruled out. The countries also went through the same wars, the same inflation of the 1970s and the same fall in yields after 1981, so they are really fewer independent tests than 15.
 
-## A Gap Takes About 20 Years to Halve
+## If There Is a Pull, It Takes Decades
 
-The speed of the pull can still be measured, with the same regression that sits inside the test. A convenient way to say it is the half-life, the number of years in which a gap between the yield and its average halves on average. For the US it is about 18 years, and in the median country about 21. The least squares fit tends to make a slow series look faster than it is, so the true half-lives may well be longer.
+The speed of the pull can still be measured. A simple way to say it is the half-life, the number of years in which a gap between the yield and its average closes halfway. For the US and for a typical country it is about two decades, and the true figure may well be longer.
 
-At that speed, a test on 150 years of data has little chance. To see how little, I simulated yields that revert at a known speed, with the size of the US yield's yearly moves, and ran the same test on each:
+At that speed, even a long record has little chance of showing the pull. To see how little, I simulated yields that are pulled back at a known speed, with yearly moves as large as those of the US yield, and ran the same test on each:
 
 {% capture code_power %}
 ```python
@@ -143,13 +143,13 @@ share_found = pd.Series(share_found).unstack(0)
 {% endcapture %}
 {% include ft-chart.html id="irm-power" src="/assets/data/article-charts.json" label="Share of simulated mean-reverting yields in which the unit root test finds reversion, by years of data and half-life" code=code_power mcp="Run the KPSS stationarity test on the yearly long-term government bond yields from the Global Macro Database of the United States, United Kingdom, Japan, Canada and Sweden from 1870 to 2025. Which of them reject stationarity at the 5 percent level, and does that settle whether their yields revert to a mean?" %}
 
-**A yield that reverts at the US speed was found to revert in fewer than one of five samples of 150 years.** A random walk was wrongly found to revert in about 6% of them, so the test does only a little better than a false alarm. With a half-life of five years, 150 years would have been enough in four samples out of five. The US result fits a slow pull just as well as no pull at all.
+**A yield pulled back as slowly as the US one was found to revert in fewer than one in five runs of 150 years.** With a half-life of five years, the same 150 years would have been enough in about four runs out of five. So the US result fits a slow pull just as well as no pull at all.
 
-Robert Shiller and Pierre Perron showed in 1985 why more frequent data doesn't help: what counts is the number of years, not the number of observations.[^sp] It is also why Britain's record from 1727, seven decades longer than any other, shows the pull where its record from 1870 does not. Monthly yields give 12 times as many numbers but hardly more information about a pull that works over decades, and Shiller's monthly US yield from 1871 gives the same verdict as the yearly one.
+Robert Shiller and Pierre Perron showed in 1985 that more frequent data doesn't help, because what counts is the number of years and not the number of observations.[^sp] That is also why Britain's record from 1727, seven decades longer than any other, shows the pull where its record from 1870 does not.
 
 ## Betting on the Return Did No Better Than No Change
 
-For a professional, the more useful question is whether the pull helped a forecast. So I put myself at the end of every year from 1900 and forecast each country's yield ten years ahead with only the years known then. One forecast expected the gap from the average to close at the speed fitted up to that year, and the other expected no change at all. The result depended on when the forecast was made:
+For an investor or a risk manager, the more useful question is whether the pull helped a forecast. So I put myself at the end of every year from 1900 and forecast each country's yield ten years ahead, with only the years known then. One forecast expected the gap from the average to close at the speed measured up to that year, and the other expected no change at all:
 
 {% capture code_forecast %}
 ```python
@@ -195,15 +195,15 @@ extra_error = pd.DataFrame(extra_error)
 {% endcapture %}
 {% include ft-chart.html id="irm-forecast" src="/assets/data/article-charts.json" label="Extra error of a ten-year forecast that counts on a return to the mean, against no change, 15 countries, by period in which the forecast was made" code=code_forecast mcp="What were the yearly long-term government bond yields of the United States, the United Kingdom, Spain and Japan in the Global Macro Database from 1870 to 2025, and how much did each change over the ten years to 1925, 1950, 1975, 2000 and 2025?" %}
 
-**Over all forecasts since 1900, counting on the return did no better than no change: it had slightly more error in 14 of the 15 countries.** The gap was small, about 2% more error in the median country, and could simply be chance. The periods differ, though. Made before 1950 the return helped a little, in ten countries. Made from 1950 to 1980, it did worse in 12, because it kept pulling forecasts down towards an old average while inflation drove yields up for three decades. Made from 1981 it was about even, worse in seven countries and better in eight.
+**Counting on the return did no better than no change: it was slightly worse in 14 of the 15 countries.** The difference was small and could simply be chance. It did depend on when the forecast was made. Before 1950 the return helped a little. From 1950 to 1980 it did worse, because it kept pulling forecasts down towards an old average while inflation drove yields up for three decades. Since 1981 it has been about even.
 
-Betting on the historical average itself was clearly worse, with about a fifth more error ten years ahead in the median country. No change is not a good forecast either: ten years ahead its typical miss on the US yield was about 2.3 percentage points. But the average a forecaster knew at the time kept moving, and the pull was too weak to improve on it over ten years.
+No change is not a good forecast either, as ten years ahead it typically missed the US yield by about 2 percentage points. But the average a forecaster knew at the time kept moving, and the pull was too weak to do better than that.
 
-## Where It Misleads: Start at a Peak, or Subtract Inflation
+## A Peak or Inflation Can Fake a Return to the Average
 
-The first trap is the start date. Run from 1870 or from 1951, the test does not reject the random walk for the US. Run from 1981, it does, and so it does from 1982, but from no other start year between 1870 and 1990. A sample that opens at the peak and then falls for four decades looks like a yield returning to its mean, when it is only one long fall. The result of a unit root test on a few decades says more about the chosen years than about rates.
+The first trap is the start date. From 1870, the test does not find a pull in the US yield. Started at the peak of 1981 it does, because a sample that opens at the top and then falls for four decades looks like a yield returning to its average, when it is only one long fall. A test on a few decades of yields says more about the years chosen than about rates.
 
-The second trap is in real yields. Yields minus inflation, the real yield, passed the test in all 15 countries from 1870 to 2025, which would suggest that real rates return to a normal level even if nominal ones don't. To check it, I built random walks from each country's own yearly yield changes, drawn at random, and subtracted the country's actual inflation:
+The second trap is inflation. The real yield, which is the yield minus inflation, passed the test in all 15 countries, which would suggest that real rates do return to a normal level. To check that, I made up yields that wander by construction, built from each country's own yearly yield changes in random order, and subtracted the country's actual inflation:
 
 {% capture code_traps %}
 ```python
@@ -248,15 +248,15 @@ for country in countries:
 {% endcapture %}
 {% include ft-chart.html id="irm-traps" src="/assets/data/article-charts.json" label="Unit root test on the US yield by start year, and on random walks minus inflation in 15 countries" code=code_traps mcp="Run the Augmented Dickey-Fuller unit root test on the yearly US long-term government bond yield from the Global Macro Database, once from 1951 to 2025 and once from 1981 to 2025. Does either reject a unit root at the 5 percent level?" %}
 
-**In the median country, 97% of the random walks minus inflation passed the test.** Inflation jumps around from one year to the next far more than bond yields do, and those jumps, which reverse quickly, make almost any series look mean-reverting to the test. Even in Spain, where the fewest did, about a third passed. So the real yield passing this test says nothing about the pull on real rates. That question needs a measure of expected inflation or far longer data.
+**In a typical country almost all of these made-up yields passed the test as well.** Inflation jumps around from one year to the next far more than bond yields do, and those jumps, which quickly reverse, make almost any series look as if it returns to an average. Even in Spain, where the fewest did, about a third passed. So the real yield passing this test says nothing about a pull on real rates.
 
 ## What This Means for a Rate Model
 
-The textbook assumption holds up: since 1870 the data argues against a normal level only for the UK and Japan, and over Britain's full record from 1727 it points the other way, towards one. With seven centuries of data, Kenneth Rogoff, Barbara Rossi and Paul Schmelzing found a pull in long-term real rates too, back towards a trend that has been falling since the Renaissance.[^rrs] What the data speaks against is a fast pull. A half-life of around five years would have shown up clearly in 150 years of data, and the fitted ones are about two decades in most countries. At that speed, the pull did not improve a ten-year forecast overall.
+The textbook idea holds up: since 1870 the data argues against a normal level only for Britain and Japan, and over Britain's full record from 1727 it points towards one. With seven centuries of data, Kenneth Rogoff, Barbara Rossi and Paul Schmelzing found a pull in long-term real rates too, back towards a trend that has been falling since the Renaissance.[^rrs] What the data speaks against is a fast pull. A gap that halved in five years would have shown up clearly in 150 years of data, and the measured half-lives are about two decades. At that speed, the pull did not improve a ten-year forecast.
 
-For a scenario set or an asset-liability model, I would therefore calibrate the speed of mean reversion to half-lives of one to three decades, and treat the long-run level itself as uncertain, since the average known at any one time kept moving. The forecasts of 1950 to 1980 show the cost of getting that level wrong. A model that brings yields back to a "normal" 4% or 5% within a decade has more pull in it than the data since 1870 supports. I would also not read much into a unit root test on a few decades of yields, whichever way it comes out: starting the sample at a peak is enough to change the verdict.
+For a scenario set or an asset-liability model, I would therefore let a gap from the average close over one to three decades, and treat the normal level itself as uncertain, since the average known at any one time kept moving. The forecasts of 1950 to 1980 show the cost of getting that level wrong. A model that brings yields back to a "normal" 4% or 5% within a decade has more pull in it than the data since 1870 supports. I would also not read much into a test on a few decades of yields, whichever way it comes out.
 
-What would change my mind is a forecast that, with only the years known at the time, beat no change ten years ahead across most countries, or a long record of expected inflation on which real yields pass the test where the placebo fails.
+What would change my mind is a forecast that, with only the years known at the time, beat no change ten years ahead in most countries, or a long record of expected inflation on which real yields still pass the test where the made-up yields fail.
 
 [^vasicek]: [Oldrich Vasicek, An Equilibrium Characterization of the Term Structure, Journal of Financial Economics 5(2), 1977](https://doi.org/10.1016/0304-405X(77)90016-2){:target="_blank"}
 [^cir]: [John C. Cox, Jonathan E. Ingersoll and Stephen A. Ross, A Theory of the Term Structure of Interest Rates, Econometrica 53(2), 1985](https://doi.org/10.2307/1911242){:target="_blank"}
