@@ -1,0 +1,60 @@
+{%- comment -%}
+  The chart wall of the Finance Toolkit page: a row per module with its six charts in miniature, drawn from the
+  same data as the charts themselves (assets/js/toolkit-wall.js). A miniature opens its chart below its row.
+{%- endcomment -%}
+<div class="tk-wall" data-wall>
+  <div class="tk-wall__rows">
+    <div class="tk-wall__row" data-key="discovery" style="--h: 232">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/discovery">Discovery <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Screens, sectors and index changes</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="historical" style="--h: 243">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/technicals">Prices <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Prices, returns and indicators</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="ratios" style="--h: 254">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/ratios">Ratios <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Margins, valuation and cash flow</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="models" style="--h: 265">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/models">Models <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Quality, distress and cost of capital</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="risk" style="--h: 276">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/risk">Risk <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Drawdowns, tails and volatility</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="performance" style="--h: 287">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/performance">Performance <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Risk-adjusted returns and factors</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="options" style="--h: 298">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/options">Options <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Greeks, volatility and live chains</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="economics" style="--h: 309">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/fixedincome">Rates <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Yield curves, policy and credit</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="econometrics" style="--h: 320">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/econometrics">Econometrics <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Betas, regimes and spillovers</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="etf" style="--h: 331">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/etf">ETFs <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Holdings, sectors and valuation</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="optimization" style="--h: 342">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/portfolio-optimization">Optimization <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Frontier, weights and stress tests</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+    <div class="tk-wall__row" data-key="portfolio" style="--h: 353">
+      <div class="tk-wall__module"><a href="/projects/financetoolkit/docs/portfolio">Attribution <i class="fas fa-arrow-right" aria-hidden="true"></i></a><span>Positions, sectors and factors</span></div>
+      <div class="tk-wall__minis"></div>
+    </div>
+  </div>
+  <div class="tk-wall__stage" hidden>
+    {% include toolkit-panels.html %}
+  </div>
+</div>
+<script src="{{ '/assets/js/toolkit-wall.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

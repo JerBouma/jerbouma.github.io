@@ -103,7 +103,7 @@
     // the MCP card's Copy button copies the question
     var copy = box.querySelector('.ft-chart-panel__copy');
     if (copy) copy.addEventListener('click', function () {
-      var q = box.querySelector('.ft-chart-panel__question').textContent.trim();
+      var q = box.querySelector('.ft-chart-panel__question:not([hidden])').textContent.trim();
       var label = copy.querySelector('span');
       (navigator.clipboard ? navigator.clipboard.writeText(q) : Promise.reject()).then(function () {
         label.textContent = 'Copied';
@@ -1199,6 +1199,17 @@
   }
 
 
+  // a chart whose views each have their own code and question (parts= in _includes/ft-chart.html):
+  // the Python and MCP buttons show those of the open view
+  function showPart(box, label) {
+    var around = box.closest('.ft-chart-box');
+    if (!around) return;
+    Array.prototype.forEach.call(around.querySelectorAll('[data-part]'), function (p) {
+      p.hidden = p.getAttribute('data-part') !== label;
+    });
+    Array.prototype.forEach.call(around.querySelectorAll('.ft-chart-panel'), function (p) { p.scrollTop = 0; });
+  }
+
   // tabs with their own subtitle: one line under the title that follows the active tab
   function tabSubtitle(title, chart, specs) {
     if (chart.subtitle || !specs.some(function (s) { return s.subtitle; })) return function () {};
@@ -1285,6 +1296,7 @@
     var drawn = [];
     function show(i) {
       subtitle(i);
+      showPart(box, chart.panels[i].label);
       subs.forEach(function (sub, j) { sub.hidden = j !== i; });
       Array.prototype.forEach.call(tabs.children, function (x, j) { x.classList.toggle('is-active', j === i); });
       if (!drawn[i]) { drawn[i] = true; render(subs[i], Object.assign({}, chart.panels[i], { title: '', subtitle: '' })); }
