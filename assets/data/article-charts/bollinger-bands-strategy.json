@@ -768,10 +768,11 @@
    "title": "Trading at the Bollinger Bands against holding US shares",
    "source": "S&P Dow Jones Indices, daily closes of the S&P 500 via Yahoo Finance; Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
+    "From March 1928 to December 2025 the lower band rule earned 2.3% a year after costs, a fixed mix with its average share in shares (22%) 5.0% and holding shares 10.0%. Up to 1982 the breakout rule earned 8.2% a year against 5.1% for its mix, and from 1983 2.5% against 6.5%.",
     "The lower band rule buys the US stock market at the close of a day on which the S&P 500 closed below its lower band and sells at the first close above the middle band, holding one-month Treasury bills in between. The breakout rule buys at a close above the upper band and sells at the first close below the middle band. Both earn from the day after the signal, and each switch costs 0.1%. Returns include dividends and are before taxes and inflation.",
     "From 1983 the lower band rule held shares on 19% of days, and the fixed mix holds that share every day without costs. The rule earned 6.1% a year after costs, the mix 5.3% (t-value of the gap 0.5) and holding shares 11.9%. The rule's volatility was 11.8% a year, the mix's 3.4%; a mix with the rule's volatility, 67% in shares, earned 9.4% a year.",
-    "In the third tab each decade has its own fixed mix. Up to 1982 the breakout rule's lead over its mix has a t-value of 3.0 and from 1983 -3.5; the lower band rule's -4.0 and 0.5. John Bollinger introduced the bands in 1983.",
-    "Up to 1982 the broad US market carried a day's move into the next far more than the S&P 500 did (a correlation of 0.11 between one day's return and the next, against 0.01). Traded on the S&P 500's own price, the breakout rule's lead over its mix up to 1982 is +1.1% a year and the lower band rule's -3.9%."
+    "In the third tab each decade has its own fixed mix. Up to 1982 the breakout rule's lead over its mix has a t-value of 3.0 and from 1983 -3.5; the lower band rule's -4.0 and 0.5. John Bollinger introduced the bands in 1983. From 1983 to 1989 the lower band rule was -2.4% a year against its mix and the breakout rule -0.7%; from 1990 +1.4% and -4.5%.",
+    "Up to 1982 the broad US market carried a day's move into the next far more than the S&P 500 did (a correlation of 0.11 between one day's return and the next, against 0.01). For the broad market it was 0.12 from 1983 to 1989 and -0.06 from 1990. Traded on the S&P 500's own price, the breakout rule's lead over its mix up to 1982 is +1.1% a year and the lower band rule's -3.9%."
    ],
    "tabs": [
     {
@@ -5104,6 +5105,7 @@
    "source": "S&P Dow Jones Indices, FTSE Russell, Nikkei, Deutsche B\u00f6rse and Hang Seng Indexes, daily closes via Yahoo Finance; Kenneth French Data Library, data to 31 December 2025",
    "note": [
     "Each bar is a rule's compound return per year minus a fixed mix of shares and cash with the rule's average share in shares. Bollinger suggests 1.9 standard deviations for 10 days and 2.1 for 50 days.",
+    "From 1990 the 20 trading days after a close below the lower band returned more on average than 20 days after any day in all five markets, for example 1.8% against 0.8% for the S&P 500 and 1.0% against 0.7% for the DAX, price returns without dividends.",
     "In the first two tabs the rules trade the US stock market with Treasury bills as cash, from January 1983. In the third the lower band rule trades each index's own price, in its own currency and without dividends, from January 1990, with cash that earns no interest."
    ],
    "tabs": [
