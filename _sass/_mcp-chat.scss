@@ -189,13 +189,13 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   }
   .mcpc-tools {
     border: 1px solid var(--mcpc-line); border-radius: 12px;
-    summary {
+    > summary {
       cursor: pointer; padding: 8px 12px; list-style: none; color: var(--text-secondary); font-size: 0.84rem;
       &::-webkit-details-marker { display: none; }
       i { margin-right: 4px; color: var(--text-muted); }
       &::after { content: "\f078"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; float: right; font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s ease; }
     }
-    &[open] summary::after { transform: rotate(180deg); }
+    &[open] > summary::after { transform: rotate(180deg); }
     ol { margin: 0 !important; padding: 0 12px 10px !important; list-style: none; }
     li { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 !important; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.45; animation: mcpc-fade 0.3s ease both; }
     li > i { flex: none; width: 14px; font-size: 0.72rem; color: #34d399; }
@@ -207,7 +207,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-scroll { container: mcpc / inline-size; }
   .mcpc-pair {
     display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
-    .mcpc-tools summary {
+    .mcpc-tools > summary {
       color: var(--text-primary); font-weight: 600;
       i { color: var(--accent-color); }
       small { margin-left: 4px; color: var(--text-muted); font-size: 0.76rem; font-weight: 400; }
@@ -215,7 +215,6 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-tools li { margin: 0 -6px !important; padding: 5px 6px; border-radius: 8px; }
     .mcpc-tools li.has-code { cursor: pointer; }
     .mcpc-tools li.is-on { background: var(--mcpc-hover); }
-    .mcpc-pair__note { margin: 4px 12px 12px; padding-top: 10px; border-top: 1px solid var(--mcpc-line); color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; code { font-size: 0.74rem; } }
   }
   .mcpc-step, .mcpc-code__step::before {
     flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
@@ -316,6 +315,21 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     code { padding: 1px 6px; font-size: 0.78rem; }
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
+  // every argument of a call, behind "Full call"
+  .mcpc-call {
+    margin-top: 2px;
+    > summary {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 0; list-style: none; cursor: pointer; color: var(--text-muted); font-size: 0.76rem;
+      &::-webkit-details-marker { display: none; }
+      &::after { content: "\f078"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; font-size: 0.58rem; transition: transform 0.2s ease; }
+      &:hover { color: var(--text-primary); }
+    }
+    &[open] > summary::after { transform: rotate(180deg); }
+    dl { font-family: inherit; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 4px 0 2px; font-size: 0.76rem; line-height: 1.5; }
+    dl dt, dl dd { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+    dt { color: var(--text-muted); font-weight: 400; }
+    dd { color: var(--text-secondary); overflow-wrap: anywhere; }
+  }
   .mcpc-returned { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.76rem; i { margin-right: 4px; font-size: 0.68rem; } }
   .mcpc-result {
     .mcp-show__grid { margin-top: 4px; }
