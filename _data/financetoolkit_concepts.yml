@@ -3001,7 +3001,7 @@ systematic_and_idiosyncratic_risk:
   description: |-
     Systematic risk is the part of a stock's movement that comes from the market as a whole, such as a recession or a change in interest rates. Idiosyncratic risk is the part that belongs to the company itself, such as a failed product or a lawsuit.
 
-    The return of a stock splits into the two as follows:
+    The formula for the return of a stock is as follows:
 
     $$
     r_{i} = \beta \cdot r_{m} + \epsilon_{i}
@@ -3146,23 +3146,23 @@ credit_risk:
 
     default_rates = fixed_income.get_default_rates()
 
-    default_rates[["BBB", "BB", "B", "CCC"]]
+    default_rates[["BB", "B", "CCC"]]
     ```
 
     Which returns:
 
-    |      |    BBB |     BB |      B |    CCC |
-    |:-----|-------:|-------:|-------:|-------:|
-    | 2016 | 0.0005 | 0.0076 | 0.0376 | 0.3289 |
-    | 2017 | 0      | 0.0015 | 0.0116 | 0.2294 |
-    | 2018 | 0      | 0      | 0.0094 | 0.2617 |
-    | 2019 | 0.0016 | 0      | 0.0182 | 0.3534 |
-    | 2020 | 0      | 0.0097 | 0.038  | 0.4661 |
-    | 2021 | 0      | 0      | 0.0039 | 0.0895 |
-    | 2022 | 0      | 0.0046 | 0.0115 | 0.1402 |
-    | 2023 | 0.0006 | 0.001  | 0.0138 | 0.3116 |
-    | 2024 | 0      | 0.0021 | 0.0188 | 0.2842 |
-    | 2025 | 0      | 0.0011 | 0.0146 | 0.2549 |
+    |      |     BB |      B |    CCC |
+    |:-----|-------:|-------:|-------:|
+    | 2016 | 0.0076 | 0.0376 | 0.3289 |
+    | 2017 | 0.0015 | 0.0116 | 0.2294 |
+    | 2018 | 0      | 0.0094 | 0.2617 |
+    | 2019 | 0      | 0.0182 | 0.3534 |
+    | 2020 | 0.0097 | 0.038  | 0.4661 |
+    | 2021 | 0      | 0.0039 | 0.0895 |
+    | 2022 | 0.0046 | 0.0115 | 0.1402 |
+    | 2023 | 0.001  | 0.0138 | 0.3116 |
+    | 2024 | 0.0021 | 0.0188 | 0.2842 |
+    | 2025 | 0.0011 | 0.0146 | 0.2549 |
   references: |-
     **References:**
 
@@ -3243,7 +3243,7 @@ stochastic_volatility:
   description: |-
     Stochastic volatility means that the volatility of a stock moves at random over time, just like its price. The Black-Scholes model assumes one fixed volatility, while in reality quiet months and turbulent months alternate.
 
-    The best-known model is that of Heston (1993), in which the variance, the square of the volatility, changes as follows over a short period:
+    The best-known model is that of Heston (1993), in which the variance, the square of the volatility, follows a path of its own:
 
     $$
     v_{t + \Delta t} = v_{t} + \kappa \cdot (\theta - v_{t}) \cdot \Delta t + \sigma \cdot \sqrt{v_{t} \cdot \Delta t} \cdot \epsilon
@@ -3315,7 +3315,7 @@ risk_aversion:
 
     People are less consistent than the formula. They dislike a loss more than they like an equal gain, and their risk aversion tends to rise after a crash, when expected returns are often higher.
 
-    The number is hard to measure. A questionnaire asks for it directly, and the maximum loss an investor can carry without selling often says more.
+    The number is hard to measure. A questionnaire asks for it directly, and the largest loss an investor can carry without selling often says more.
 
     The Finance Toolkit uses it in the mean-variance optimization, where it sets the balance between return and risk.
   example: |-
@@ -3599,13 +3599,13 @@ carry_trade:
   description: |-
     A carry trade borrows money in a currency with a low interest rate and invests it in a currency with a high one. The investor earns the difference for as long as the exchange rate doesn't move against the trade.
 
-    The return is approximately as follows:
+    The formula for the return is as follows:
 
     $$
     R = i_{\text{high}} - i_{\text{low}} + \Delta S
     $$
 
-    Where $$i_{\text{high}}$$ is the interest rate received, $$i_{\text{low}}$$ the interest rate paid and $$\Delta S$$ the change in the value of the currency invested in, measured in the currency that was borrowed.
+    Where $$i_{\text{high}}$$ is the interest rate received, $$i_{\text{low}}$$ the interest rate paid and $$\Delta S$$ the change in the value of the currency invested in, measured in the currency that was borrowed. It is an approximation, as the interest earned also changes in value with the currency.
 
     In theory it shouldn't pay. The currency with the high rate is expected to fall by just enough to take away the difference. Fama (1984) finds that this often doesn't happen, and that such currencies have at times even risen.
 
@@ -3787,7 +3787,7 @@ trailing_twelve_months:
   description: |-
     Trailing twelve months, or TTM, is the total of the last four quarters. It gives a full year of figures that ends at the latest report, without waiting for the end of the financial year.
 
-    For the revenue it is calculated as follows:
+    The formula for the revenue is as follows:
 
     $$
     \text{TTM} = Q_{1} + Q_{2} + Q_{3} + Q_{4}

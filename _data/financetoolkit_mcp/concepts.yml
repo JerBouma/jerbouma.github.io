@@ -237,10 +237,10 @@ systemic_risk:
   tool: systemic_risk
   arguments: {tickers: "JPM,BAC,C,GS", start_date: "2016-01-01", end_date: "2025-12-31", show_columns: SRISK, limit: -5}
 credit_risk:
-  question: Which share of the companies rated BBB, BB, B and CCC by S&P defaulted in each year from 2016 to 2025?
+  question: Which share of the companies rated BB, B and CCC by S&P defaulted in each year from 2016 to 2025?
   indicator: get_default_rates
   tool: rates
-  arguments: {start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "BBB,BB,B,CCC", limit: 0}
+  arguments: {start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "BB,B,CCC", limit: 0}
 extreme_value_theory:
   question: How heavy are the loss tails of Apple, Coca-Cola, JPMorgan and Tesla from 2016 to 2025 according to a generalized Pareto fit?
   indicator: get_generalized_pareto_fit
