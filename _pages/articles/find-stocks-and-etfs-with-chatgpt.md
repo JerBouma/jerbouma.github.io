@@ -207,7 +207,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="ca-nums"><span><b>238 vs 173</b>DAX with and without dividends</span><span><b>177 and 174</b>CAC 40 and FTSE 100</span><span><b>2.3 to 4.0 points</b>the dividend gap per year</span></div>
 </div>
 
-Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. For questions that only need the Finance Toolkit server, from a cost of capital to macro data, see [How to Connect ChatGPT to Live Financial Data for Stock Analysis](/articles/connect-chatgpt-to-financial-data). The [Playground](/projects/mcp-chat?server=fd) has the answers the Finance Database server gave to many more searches.
+Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. For questions that only need the Finance Toolkit server, from a cost of capital to macro data, see [How to Connect ChatGPT to Live Financial Data for Stock Analysis](/articles/connect-chatgpt-to-financial-data). The [Playground](/playground?server=fd) has the answers the Finance Database server gave to many more searches.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>

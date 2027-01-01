@@ -6,7 +6,7 @@ Runs every question below through the server's own tools, in-process (no model a
 network beyond the database download), and writes the questions, the tool calls and the
 results to assets/data/mcp-chat-fd.json, with a chart per answer that counts all matches
 by one column (market cap tier, country, sector, issuer or currency) and the same lookup in
-Python with the financedatabase package. The chat (/projects/mcp-chat)
+Python with the financedatabase package. The chat (/playground)
 plays them back when a typed question is close to one of them. Rerun it to refresh
 the counts after a database update.
 

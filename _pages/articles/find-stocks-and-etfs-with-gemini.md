@@ -210,7 +210,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="ca-nums"><span><b>240 vs 234</b>S&amp;P 600 vs Russell 2000 since 2015</span><span><b>11.6 points</b>the gap in 2021</span><span><b>345</b>the S&amp;P 500</span></div>
 </div>
 
-Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. The Finance Toolkit server answers many more questions on its own, from bank returns to the yield curve, in [How to Connect Gemini to Live Financial Data for Stock Analysis](/articles/connect-gemini-to-financial-data). The [Playground](/projects/mcp-chat?server=fd) has the answers the Finance Database server gave to many more searches.
+Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. The Finance Toolkit server answers many more questions on its own, from bank returns to the yield curve, in [How to Connect Gemini to Live Financial Data for Stock Analysis](/articles/connect-gemini-to-financial-data). The [Playground](/playground?server=fd) has the answers the Finance Database server gave to many more searches.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>

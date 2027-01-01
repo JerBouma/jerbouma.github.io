@@ -1,5 +1,5 @@
 /*
- * The playground on /projects/mcp-chat (?server=ft or fd picks the server it starts
+ * The playground on /playground (?server=ft or fd picks the server it starts
  * with; the MCP pages of the two projects link to it with their own).
  *
  * It replays real answers of the Finance Toolkit and Finance Database MCP servers; nothing
@@ -342,6 +342,10 @@
     var both = shuffle(f.filter(function (it) { return it.server !== server; }));
     return mine.slice(0, Math.max(n - 1, n - both.length)).concat(both).concat(mine.slice(Math.max(n - 1, n - both.length))).slice(0, n);
   }
+  // the two ways to get live data: the MCP server or the Python package
+  function live() {
+    return '<a href="' + mcpPage(server) + '">connect the MCP server</a> or <a href="' + (server === 'fd' ? '/projects/financedatabase' : '/projects/financetoolkit') + '">use Python</a>';
+  }
   function renderWelcome() {
     var p = pool();
     var list = topic ? p.filter(function (it) { return it.topic === topic; }) : p;
@@ -349,9 +353,9 @@
     renderRoles();
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
     $('.mcpc-welcome__sub').innerHTML = (topic
-      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
-      : (function () { var n = p.filter(function (it) { return it.kind === 'featured'; }).length; return n + ' full analyses and ' + (p.length - n) + ' quick lookups'; })() + ', with answers saved from the real server. Type your own and I will find the closest one.') +
-      ' <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.';
+      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', in Python and with AI.'
+      : (function () { var n = p.filter(function (it) { return it.kind === 'featured'; }).length; return n + ' full analyses and ' + (p.length - n) + ' quick lookups'; })() + ', in Python and with AI. Type your own question and I will find the closest one.') +
+      ' For live data, ' + live() + '.';
     var box = $('.mcpc-chips');
     box.innerHTML = '';
     var picks;
@@ -497,27 +501,27 @@
   }
 
   function miss(near, elsewhere) {
-    var body = assistant(SERVERS[server].name + ' MCP', SERVERS[server].icon);
+    var body = assistant(SERVERS[server].name, SERVERS[server].icon);
     var p = el('p');
     if (elsewhere) {
-      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' server has a saved answer that comes close:';
+      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' has a saved answer that comes close:';
       body.appendChild(p);
       body.appendChild(chip(elsewhere, 'mcpc-chip mcpc-chip--wide'));
     } else {
-      p.textContent = "There is no saved answer for that one. Connected to your own assistant, the server answers questions like it with live data. These example prompts come closest:";
+      p.textContent = "There is no saved answer for that one. These example prompts come closest:";
       body.appendChild(p);
       var list = el('div', 'mcpc-chips mcpc-chips--inline');
       var picks = near.filter(function (m) { return m.score > 0; }).slice(0, 3).map(function (m) { return m.it; });
       (picks.length ? picks : featured().slice(0, 3)).forEach(function (x) { list.appendChild(chip(x)); });
       body.appendChild(list);
     }
-    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.'));
+    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> For live data, ' + live() + '.'));
     scrollDown();
   }
 
   function who(it) {
     if (it.server === 'both') return { name: 'Finance Toolkit + Finance Database', icon: 'fa-link' };
-    return { name: SERVERS[it.server].name + ' MCP', icon: SERVERS[it.server].icon };
+    return { name: SERVERS[it.server].name, icon: SERVERS[it.server].icon };
   }
 
   // The same answer in Python, next to the tool calls. In the code of a full analysis a comment
@@ -550,6 +554,33 @@
     return box;
   }
 
+  // on a narrow screen the two stand in the same place, with a switch between them that
+  // remembers the choice; side by side on a wide one (the switch is hidden there)
+  var VIEW = 'mcpc-view';
+  function pairSwitch(pair) {
+    var box = el('div', 'mcpc-view');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Show the MCP calls or the Python code');
+    var saved = null;
+    try { saved = localStorage.getItem(VIEW); } catch (e) {}
+    var pick = function (view) {
+      pair.setAttribute('data-view', view);
+      Array.prototype.forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
+    };
+    [['mcp', 'fas fa-plug', 'MCP'], ['python', 'fab fa-python', 'Python']].forEach(function (v) {
+      var b = el('button', null, '<i class="' + v[1] + '" aria-hidden="true"></i> ' + v[2]);
+      b.type = 'button';
+      b.setAttribute('data-view', v[0]);
+      b.addEventListener('click', function () {
+        pick(v[0]);
+        try { localStorage.setItem(VIEW, v[0]); } catch (e) {}
+      });
+      box.appendChild(b);
+    });
+    pick(saved === 'python' ? 'python' : 'mcp');
+    return box;
+  }
+
   // what carries over from one to the other: the names of the calculations and of the filters
   function samename(calls, code) {
     var method = code.querySelector('pre').textContent.match(/\bget_\w+/);
@@ -578,6 +609,7 @@
     };
     if (code) {
       var pair = el('div', 'mcpc-pair');
+      pair.appendChild(pairSwitch(pair));
       pair.appendChild(tools);
       pair.appendChild(code);
       body.appendChild(pair);
@@ -638,7 +670,7 @@
     try { history.replaceState(null, '', '#' + it.id); } catch (e) {}
     var w = who(it);
     var body = assistant(w.name, w.icon);
-    if (switched) body.appendChild(el('p', 'mcpc-matched', '<i class="fas fa-shuffle" aria-hidden="true"></i> Switched to the ' + esc(SERVERS[it.server].name) + ' server, which has the closer answer.'));
+    if (switched) body.appendChild(el('p', 'mcpc-matched', '<i class="fas fa-shuffle" aria-hidden="true"></i> Switched to the ' + esc(SERVERS[it.server].name) + ', which has the closer answer.'));
     if (!same(text, it.q)) {
       var n = el('p', 'mcpc-matched', '<i class="fas fa-route" aria-hidden="true"></i> Closest example prompt: <q></q>');
       n.querySelector('q').textContent = it.q;
@@ -731,8 +763,8 @@
     if (extra) row.appendChild(extra);
     if (asof) row.appendChild(el('span', 'mcpc-asof', '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> ' + asof));
     var name = srv === 'both' ? 'the Finance Toolkit and Finance Database MCP servers' : 'the ' + SERVERS[srv].name + ' MCP server';
-    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This answer was saved from the real server. Connect ' + name +
-      ' to Claude, ChatGPT or Cursor to ask this, or anything else, with live data.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
+    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This is a saved answer. For live data, run the Python code yourself or connect ' + name +
+      ' to Claude, ChatGPT or Cursor.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
     live.href = mcpPage(srv === 'fd' ? 'fd' : 'ft');
     var wrap = el('div', 'mcpc-end');
     wrap.appendChild(row);
@@ -1426,6 +1458,9 @@
       menuBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
     });
   });
+  // a tap next to the open list, or Escape, closes it
+  root.addEventListener('click', function (e) { if (e.target === root) closeSide(); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSide(); });
   $('[data-act="new"]').addEventListener('click', function () {
     clear();
     topic = null;

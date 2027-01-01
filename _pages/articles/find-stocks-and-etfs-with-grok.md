@@ -222,7 +222,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="ca-nums"><span><b>566 vs 355</b>the index vs equal weight since 2015</span><span><b>611 vs 244</b>tech vs the rest, equal weight</span><span><b>24.9% vs 6.3%</b>index vs equal weight in 2024</span></div>
 </div>
 
-Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. The Finance Toolkit server answers many more questions on its own, from telecom debt to the Taylor rule, in [How to Connect Grok to Live Financial Data for Stock Analysis](/articles/connect-grok-to-financial-data). The [Playground](/projects/mcp-chat?server=fd) has the answers the Finance Database server gave to many more searches.
+Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. The Finance Toolkit server answers many more questions on its own, from telecom debt to the Taylor rule, in [How to Connect Grok to Live Financial Data for Stock Analysis](/articles/connect-grok-to-financial-data). The [Playground](/playground?server=fd) has the answers the Finance Database server gave to many more searches.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
