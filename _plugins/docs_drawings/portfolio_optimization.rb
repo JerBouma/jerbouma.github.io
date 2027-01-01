@@ -24,7 +24,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/capm-expected-return"] = lambda do |d|
-    d.given(d.plot(["Expected return for each beta (%)","Expected return (%)"],[0,1.6],[-1.4,9.6],[[:line,[[0,1],[1.6,9]],:m],[:dot,0,1,:g,["Risk free rate: 1%","Risk free: 1%"],:downright],[:dot,1,6,:a,["The market: 6%","Market: 6%"],:upleft],[:line,[[1.2,0],[1.2,7]],:o,true],[:dot,1.2,7,:o,["The stock: 7%","Stock: 7%"],:downright]],:ticks=>[[0,"0"],[1,"1"]],:xname=>"Beta"), [["Beta: 1.2","Beta: 1.2"],:o], [["Market: 0.5% a month, 6% a year","Market: 0.5% a month"],:a], [["12 months in a year","12 months"],:v])
+    d.given(d.plot(["Expected return for each beta (%)","Expected return (%)"],[0,1.6],[-1.4,9.6],[[:line,[[0,1],[1.6,9]],:m],[:dot,0,1,:g,["Risk-free rate: 1%", "Risk-free: 1%"],:downright],[:dot,1,6,:a,["The market: 6%","Market: 6%"],:upleft],[:line,[[1.2,0],[1.2,7]],:o,true],[:dot,1.2,7,:o,["The stock: 7%","Stock: 7%"],:downright]],:ticks=>[[0,"0"],[1,"1"]],:xname=>"Beta"), [["Beta: 1.2","Beta: 1.2"],:o], [["Market: 0.5% a month, 6% a year","Market: 0.5% a month"],:a], [["12 months in a year","12 months"],:v])
   end
 
   DRAWINGS["portfolio-optimization/centroid-expected-return"] = lambda do |d|
@@ -40,7 +40,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/covariance-estimate"] = lambda do |d|
-    d.given(d.plot(["Return of Stock B, up (%)","Return of Stock B, up (%)"],[-27,24],[-9.5,10.5],[[:level,1.6,:o,["Average of B: 1.6","1.6"],:start],[:at,3.1,:a,nil],[:dots,[[12,4],[-18,-8],[9,3],[22,9],[-25,-5],[14,6],[6,2],[-9,-3],[17,7],[3,1]],:m],[:line,[[22,1.6],[22,9]],:o],[:line,[[3.1,9],[22,9]],:a]],:ticks=>[[-25,"-25"],[3.1,["Average of Stock A: 3.1","3.1"]],[20,"20"]],:xname=>"Return of Stock A (%)"), [["Year 4: 18.9 above A's average, 7.4 above B's","Year 4: +18.9, +7.4"],:a], [["Stock B's part: 7.4 above","B: +7.4"],:o], [["Ten years, one dot each","10 years"],:g])
+    d.given(d.plot(["Return of Stock B, up (%)","Return of Stock B, up (%)"],[-27,24],[-9.5,10.5],[[:level,1.6,:o,["Average of B: 1.6","1.6"],:start],[:at,3.1,:a,nil],[:dots,[[12,4],[-18,-8],[9,3],[22,9],[-25,-5],[14,6],[6,2],[-9,-3],[17,7],[3,1]],:m],[:line,[[22,1.6],[22,9]],:o],[:line,[[3.1,9],[22,9]],:a]],:ticks=>[[-25,"-25"],[3.1,["Average of Stock A: 3.1","3.1"]],[20,"20"]],:xname=>"Return of Stock A (%)"), [["Year 4: 18.9 above A's average, 7.4 above B's","Year 4: +18.9, +7.4"],:a], [["Stock B's deviation: +7.4", "B: +7.4"],:o], [["Ten years, one dot each","10 years"],:g])
   end
 
   DRAWINGS["portfolio-optimization/critical-line-weights"] = lambda do |d|
@@ -132,7 +132,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/maximum-sharpe-ratio"] = lambda do |d|
-    d.given(d.plot(["Return for each level of risk (%)","Return for each risk (%)"],[0,21],[-1.2,9.6],[[:line,FRONTIER,:m],[:line,[[0,1],[17,8.963]],:v,true],[:dot,0,1,:g,["Risk free: 1%","1%"],:downright],[:dot,8.67,5.06,:v,["Best mix","Best mix"],:upleft],[:dot,20,8,:n,["Only Stock A","Only A"],:down],[:dot,8,4,:n,["Only Stock B","Only B"],:down]],:ticks=>[[0,"0"],[8.67,"8.7"],[20,"20"]],:xname=>"Volatility (%)"), [["Best mix: return 5.06%","Best: 5.06%"],:a], [["Risk free rate: 1%","Risk free: 1%"],:g], [["Dashed: lines from the risk free rate","Dashed: from 1%"],:v], [["Volatility: 8.67%","Volatility: 8.67%"],:o])
+    d.given(d.plot(["Return for each level of risk (%)","Return for each risk (%)"],[0,21],[-1.2,9.6],[[:line,FRONTIER,:m],[:line,[[0,1],[17,8.963]],:v,true],[:dot,0,1,:g,["Risk-free: 1%", "1%"],:downright],[:dot,8.67,5.06,:v,["Best mix","Best mix"],:upleft],[:dot,20,8,:n,["Only Stock A","Only A"],:down],[:dot,8,4,:n,["Only Stock B","Only B"],:down]],:ticks=>[[0,"0"],[8.67,"8.7"],[20,"20"]],:xname=>"Volatility (%)"), [["Best mix: return 5.06%","Best: 5.06%"],:a], [["Risk-free rate: 1%", "Risk-free: 1%"],:g], [["Dashed: lines from the risk-free rate", "Dashed: from 1%"],:v], [["Volatility: 8.67%","Volatility: 8.67%"],:o])
   end
 
   DRAWINGS["portfolio-optimization/mean-variance"] = lambda do |d|

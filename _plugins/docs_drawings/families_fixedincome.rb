@@ -15,7 +15,7 @@ module DocsIllustrations
     second = ->(t) { 0.6 * hump.(t, 9.0) }
     rate = ->(t) { level.(t) + slope.(t) + bulge.(t) + second.(t) }
     items = [[:at, 7, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:line, second, :g], [:dots, [[0.6, 0.12], [1.5, -0.1], [2.4, 0.1], [3.5, -0.12], [4.6, 0.1], [5.8, -0.1], [8.4, 0.13], [9.6, -0.11], [11, 0.1], [12.6, -0.12], [14.2, 0.09]].map { |t, gap| [t, rate.(t) + gap] }, :n], [:line, rate, :m], [:dot, 7, rate.(7), :m]]
-    items += [[:text, 0.2, 4.72, ["Level: 4.5", "Level: 4.5"], :a, :start], [:text, 7.3, -0.95, ["Slope at seven years: -0.33", "Slope: -0.33"], :o, :start], [:text, 3.2, 0.62, ["First bulge: +0.20", "Bulge 1: +0.20"], :v, :mid], [:text, 15, 0.62, ["Second bulge: +0.14", "Bulge 2: +0.14"], :g, :end], [:text, 7.3, 3.75, ["Rate at seven years: 4.51", "Rate: 4.51"], :m, :start]]
+    items += [[:text, 0.2, 4.72, ["Level: 4.5", "Level: 4.5"], :a, :start], [:text, 7.3, -0.95, ["Slope at seven years: -0.33", "Slope: -0.33"], :o, :start], [:text, 3.2, 0.62, ["First curvature: +0.20", "Curvature 1: +0.20"], :v, :mid], [:text, 15, 0.62, ["Second curvature: +0.14", "Curvature 2: +0.14"], :g, :end], [:text, 7.3, 3.75, ["Rate at seven years: 4.51", "Rate: 4.51"], :m, :start]]
     d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-1.4, 5.2], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Yield of one bond", "Yield of one bond"], :n, :dot], [["Fitted curve: the four added up", "Curve: the four added up"], :m, :line])
   end
 
@@ -25,7 +25,7 @@ module DocsIllustrations
     level, slope, bulge = ->(_) { 4.3 }, ->(t) { -1.0 * first.(t, 2.0) }, ->(t) { 1.0 * hump.(t, 2.0) }
     rate = ->(t) { level.(t) + slope.(t) + bulge.(t) }
     items = [[:at, 5, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:dots, [[0.6, 0.12], [1.5, -0.1], [2.4, 0.1], [3.5, -0.12], [6.3, 0.12], [7.4, -0.11], [8.8, 0.1], [10.4, -0.12], [12, 0.1], [13.8, -0.09]].map { |t, gap| [t, rate.(t) + gap] }, :n], [:line, rate, :m], [:dot, 5, rate.(5), :m]]
-    items += [[:text, 0.2, 4.52, ["Level: 4.3", "Level: 4.3"], :a, :start], [:text, 5.3, -0.95, ["Slope at five years: -0.37", "Slope: -0.37"], :o, :start], [:text, 5.3, 0.55, ["Bulge at five years: +0.29", "Bulge: +0.29"], :v, :start], [:text, 5.3, 3.45, ["Rate at five years: 4.22", "Rate: 4.22"], :m, :start]]
+    items += [[:text, 0.2, 4.52, ["Level: 4.3", "Level: 4.3"], :a, :start], [:text, 5.3, -0.95, ["Slope at five years: -0.37", "Slope: -0.37"], :o, :start], [:text, 5.3, 0.55, ["Curvature at five years: +0.29", "Curvature: +0.29"], :v, :start], [:text, 5.3, 3.45, ["Rate at five years: 4.22", "Rate: 4.22"], :m, :start]]
     d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-1.2, 5.0], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Yield of one bond", "Yield of one bond"], :n, :dot], [["Fitted curve: the three added up", "Curve: the three added up"], :m, :line])
   end
 

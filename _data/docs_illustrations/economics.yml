@@ -5,6 +5,9 @@ gross-domestic-product-gdp:
     Germany's GDP peaked at 3.35 trillion in 2022, and the Netherlands' reached 845 billion in 2025, in
     national currency:
 gdp-growth:
+  names:
+    "Real GDP": "Real GDP this quarter"
+    "\\text{Real GDP}_{t-1}": "Real GDP of the quarter before"
   lead: >-
     Take an economy whose real GDP is 100 in one quarter and 110 in the next. The growth is the extra
     10 on the earlier 100:
@@ -359,9 +362,11 @@ reserves-import-cover:
     from 1.4 months in 2016 to 2.8 months in 2025:
   title: Reserves of 300 cover three months of imports of 100 a month
 underlying-inflation:
-  lead: >-
-    Take a price index without food and energy, whose prices swing the most. What is left moves slowly
-    and shows better where inflation is going. The index stood at 100 a year ago and stands at 103 now:
+  names:
+    "I_{t}": "Price index this month"
+    "I_{t-12}": "Price index a year ago"
+  yaxis: "Price index | "
+  lead: "Take a price index without food and energy, whose prices change the most. What is left changes slowly and shows better where inflation is going. The index stood at 100 a year ago and stands at 103 now:"
   draw: true
   alt: A price index over thirteen months, from 100 a year ago to 103 now.
   formula: 0
@@ -373,6 +378,9 @@ underlying-inflation:
 consumer-price-index:
   chart: 'Germany''s consumer price index rose from 91.9 in 2008 to 105.8 in 2020:'
 inflation-rate:
+  names:
+    "CPI": "Consumer price index now"
+    "\\text{CPI}_{t-1}": "Consumer price index a year ago"
   lead: 'Take a basket of goods that cost 100 a year ago and costs 110 now. Together, the prices rose by 10%:'
   draw: true
   alt: The price of the basket a year ago, 100, above the price now, 110.
@@ -384,6 +392,9 @@ inflation-rate:
     CPI: o
   title: 'Same basket costs 10% more: 110 now against 100 a year ago'
 purchasing-power:
+  names:
+    "\\text{CPI}_{\\text{Start}}": "Consumer price index at the start"
+    "CPI": "Consumer price index now"
   lead: >-
     Take prices that rose from an index of 100 at the start to 125 now. Cash of 100 from the start then buys 80
     of the start's goods:
@@ -409,6 +420,7 @@ business-confidence-index:
 composite-leading-indicator:
   chart: 'The United Kingdom''s index rose from 98.3 in June 2023 to 99.4 in December:'
 house-prices:
+  yaxis: "Index, start = 100 | "
   lead: >-
     Take a country in which houses became 80% more expensive in 15 years, while incomes rose by 50%. A buyer with
     an average income now has to pay a fifth more of it than at the start. Above 100 houses have become harder to
@@ -466,6 +478,7 @@ household-savings-rate:
   chart: 'The US household savings rate peaked at 21% in 2020 and fell to 10% in 2022:'
   title: 'Saving 25% of income: housing 30, food 25, other 20 and 25 saved'
 household-debt-to-income-ratio:
+  title: "Debts of 190 against income of 100: almost two years of income"
   lead: >-
     Take the households of a country whose gross disposable income is 100 in a year and whose debts come
     to 190. It would take almost two years of all their income to repay them:
@@ -487,6 +500,10 @@ misery-index:
     rose to 5.8% in 2023:
   title: 'Misery index of 8: 5% unemployment plus 3% inflation'
 retail-sales:
+  names:
+    "Retail Sales": "Retail sales a year ago"
+    "\\text{CPI}_{\\text{Latest}}": "Consumer price index, latest"
+    "CPI": "Consumer price index a year ago"
   reword:
     The formula is as follows: Where $$\text{CPI}_{\text{Latest}}$$ is the index of the latest month.
   lead: >-
@@ -521,6 +538,10 @@ commodity-forward-curve:
     In late October 2026, the front crude oil contract traded at 103.27 and the contract three months
     out at 95.68:
 commodity-term-structure:
+  names:
+    "Front": "Front contract price"
+    "Far": "Far contract price"
+  yaxis: "Futures price | "
   lead: >-
     Take a front futures contract at 80 and a contract twelve months further out at 72. The front trades 8 above
     the far one, which is backwardation:
@@ -579,6 +600,9 @@ balanced-approach-rule:
   chart: 'The balanced approach rule peaked at 12.3% in 2022 and fell to -1.3% in 2020:'
   title: 'Balanced rate of 8%: the full output gap counts, not half'
 inertial-taylor-rule:
+  names:
+    "\\rho": "Persistence of the rate per quarter | 0.85"
+    "\\text{Policy Rate}_{t-1}": "Old policy rate | 5%"
   lead: >-
     Take a central bank with a rate of 5%, while the ordinary rule says 3%. It does not go there at once, as large
     steps upset markets and the data can still change. Each quarter keeps 85% of the old rate, so after a year the
@@ -614,6 +638,8 @@ global-supply-chain-pressure-index:
     Global supply chain pressure was 1.8 standard deviations above average in May 2026 and eased to 1.0
     in July, before rising to 1.4 in September:
 national-activity-index:
+  names:
+    "\\text{Weight}_{i} \\cdot \\text{Indicator}_{i}": "Contribution of each group"
   lead: >-
     Take a month in which production adds 0.30 to the index and employment 0.15, while consumption and housing take
     off 0.10 and sales 0.05. Each of these four groups holds a part of the 85 indicators. Zero is growth at the
@@ -679,6 +705,11 @@ excess-money-growth:
 central-bank-policy-rate:
   chart: 'The US policy rate rose from 0.1% in 2021 to 5.4% in 2023:'
 overnight-rate:
+  names:
+    "\\text{Growth}_{t-1}": "Index of all interest so far"
+    "\\text{Overnight Rate}_{t-1}": "Overnight rate | 4%"
+    "\\text{Days}_{t-1}": "Days of interest | 3"
+    "Day Count": "Days in a year | 360"
   lead: >-
     Take money that is lent out anew each night at 4%. A loan of Friday runs until Monday, so it earns three days
     of interest. Each day the interest is added and earns interest itself. One euro had grown to 1.0200, and after
@@ -780,10 +811,10 @@ natural-rate-of-interest:
   formula: 1
   title: 'Natural rate of interest of 2%: growth of 1.5 plus 0.5 from other causes'
 laubach-williams-natural-rate:
-  lead: >-
-    Take an economy that can grow by 1.8% a year. Fast growth makes companies want to invest, and that keeps interest
-    rates up. Other causes, such as people who save more for a longer life, pull the rate down by 1%. The rate after
-    inflation at which the economy is in balance:
+  names:
+    "c": "Weight on trend growth | 1"
+  yaxis: "Rate | %"
+  lead: "Take an economy that can grow by 1.8% a year. Fast growth makes companies want to invest, and that keeps interest rates up. Other causes, such as people who save more for a longer life, lower the rate by 1%. The rate after inflation at which the economy is in balance:"
   draw: true
   alt: 'Two falling lines over 40 years: trend growth to 1.8% and the natural rate to 0.8%.'
   chart: >-
@@ -830,6 +861,11 @@ credit-to-gdp-ratio:
     China's credit to the private sector was the largest of the four at 202% of GDP in the first quarter
     of 2025 and 201% by the fourth, while the United States stayed near 140%:
 credit-impulse:
+  names:
+    "New Credit": "New credit this year"
+    "GDP": "GDP this year"
+    "\\text{New Credit}_{t-4}": "New credit a year earlier"
+    "\\text{GDP}_{t-4}": "GDP a year earlier"
   lead: >-
     Take an economy with a GDP of 100 in both years. New credit is 8 this year, against 5 a year earlier. The credit
     impulse is 3 points:
@@ -849,6 +885,7 @@ credit-to-gdp-gap:
 debt-service-ratio:
   chart: 'The US debt service ratio was 14.0% in the first quarter of 2025 and 13.9% by the fourth:'
 outstanding-mortgage-rates:
+  yaxis: "Share of the loans | -"
   lead: >-
     Take a mortgage market where the average rate on outstanding loans is 4.5%, while new loans carry 6%. The market
     rate sits 1.5 points above:
@@ -874,6 +911,7 @@ climate-scenarios-ngfs:
 greenhouse-gas-emissions:
   chart: 'Germany''s emissions per person fell from 11.0 tonnes in 2015 to 8.0 in 2023:'
 energy-intensity:
+  yaxis: "Index, start = 100 | "
   lead: >-
     Take a country that uses less energy than 20 years ago, although its economy is 40% larger. Better
     machines and homes play a part, and so does the move from factories to services. It now uses 100 billion
@@ -991,6 +1029,10 @@ labour-productivity:
   numbers: "\\frac{[a:1000]}{[o:500]} = 2"
   chart: 'Bulgaria''s GDP per hour worked rose from 17.1 dollars in 1995 to 34.8 in 2024:'
 income-inequality:
+  names:
+    "A": "Area A, between the equal line and the curve | 0.18"
+    "B": "Area B, under the curve | 0.32"
+  yaxis: "Share of income of the poorest | %"
   lead: >-
     Take all people of a country in order of income. If everyone earned the same, the poorest half would have half
     of the income, the dashed line. Here it has 23%. The further the curve hangs below the line, the larger area
@@ -1113,6 +1155,7 @@ job-vacancy-rate:
     The US job vacancy rate fell from 5.1% in the first quarter of 2024 to a low of 4.1% in the fourth
     quarter of 2025:
 okun-s-law:
+  yaxis: "Change in unemployment, in points | "
   lead: >-
     Take a country where unemployment rises by 0.5 points in a year without growth, with an Okun coefficient of
     -0.5. At 2% growth the line says that unemployment falls by 0.5 points. It fell by 0.3, so the error is 0.2:
@@ -1143,6 +1186,7 @@ labour-market-tightness:
     Employed per Unemployed: o
   title: 'Vacancies per unemployed person: 1, with 950 people in work'
 wage-growth:
+  yaxis: "Index, start = 100 | "
   lead: >-
     Take a worker who gets a raise of 5%, while prices went up by 3% in the same year. A part of the raise only
     makes up for the higher prices. What is left is how much more can be bought with the wage:
@@ -1291,6 +1335,11 @@ sahm-rule:
   chart: 'The Sahm rule indicator rose from 0.23 percentage points in January 2024 to 0.57 in August:'
   title: 'Sahm rule: unemployment 1 point above its low, past the signal of 0.5'
 millennium-of-uk-macro-data:
+  names:
+    "Value": "Money of its own year"
+    "\\text{CPI}_{\\text{Latest}}": "Consumer price index, latest"
+    "CPI": "Consumer price index then"
+  title: "Money of 100 in a year of prices at 50 is worth 200 at prices of 100"
   reword:
     "The formula is as follows": "Where $$\\text{CPI}_{\\text{Latest}}$$ is the index of the latest year."
   lead: >-
@@ -1356,6 +1405,7 @@ geopolitical-risk-index:
 regulatory-scenario-set:
   chart: 'The median simulated rate falls from 3.7% to 2.0%, and the upper band ends at 4.3%:'
 backwardation:
+  yaxis: "Futures price | "
   lead: >-
     Take a commodity that costs 80 for delivery now and 72 for delivery in twelve months. The curve slopes
     down, and someone who keeps rolling into the cheaper contract earns the gap when prices do not move:
@@ -1370,6 +1420,7 @@ backwardation:
     Far: a
     Months: v
 contango:
+  yaxis: "Futures price | "
   lead: >-
     Take a commodity that costs 100 today. Someone who buys it now and keeps it for a year pays 3 in interest
     and 2 for storage, so delivery in twelve months is worth 105. The futures curve rises with those costs:
@@ -1384,6 +1435,10 @@ contango:
     Far: a
     Front: o
 cost-of-carry:
+  names:
+    "r": "Risk-free rate | 4%"
+    "u": "Storage cost | 2%"
+    "y": "Convenience yield | 1%"
   lead: >-
     Take a commodity that costs 100 today. Holding it for a year costs 4% in interest and 2% in storage, and having
     it at hand is worth 1%. That leaves a net cost of 5%, so the futures price for next year is 105.1:
@@ -1416,6 +1471,11 @@ real-and-nominal-interest-rates:
 economic-calendar:
   chart: 'The releases with a high impact for the United States and the euro area in September 2026, with the estimate and the outcome:'
 futures-contracts:
+  names:
+    "F_{1}": "Futures price at sale | 66"
+    "F_{0}": "Futures price at purchase | 60"
+    "Q": "Contract size, in barrels | 1,000"
+  yaxis: "Futures price | $"
   title: "A rise of 6 per barrel earns the buyer 6,000"
   lead: "Take a futures contract on oil that is bought at 60 and sold at 66. It covers 1,000 barrels, so every dollar counts a thousand times:"
   draw: true
@@ -1428,6 +1488,11 @@ futures-contracts:
     "F_{0}": o
     "Q": g
 carry-trade:
+  names:
+    "i_{\\text{high}}": "Interest rate in the high-rate currency | 5%"
+    "i_{\\text{low}}": "Interest rate in the low-rate currency | 1%"
+    "\\Delta S": "Change in the exchange rate | -6%"
+  yaxis: "Return of the trade | %"
   title: "A falling currency turns a gain of 4% into a loss of 2%"
   lead: "Take an investor who borrows at 1% in one currency and earns 5% in another. That is a gain of 4%, until the other currency falls by 6%:"
   draw: true
@@ -1440,6 +1505,10 @@ carry-trade:
     "i_{\\text{low}}": o
     "\\Delta S": v
 recession:
+  names:
+    "\\text{GDP}_{t}": "Size of the economy this quarter"
+    "\\text{GDP}_{t-1}": "Size of the economy the quarter before"
+  yaxis: "Size of the economy | "
   title: "An economy that shrinks by 2% in a quarter"
   lead: "Take an economy with a size of 100 at its peak. The next quarter it is 98 and after that it shrinks once more, which makes it a recession:"
   draw: true

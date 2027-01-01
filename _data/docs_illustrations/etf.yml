@@ -1,6 +1,9 @@
 # See ratios.yml for how an entry works.
 
 active-share:
+  names:
+    "\\text{Weight Fund}_{i}": "Weight of each holding in fund A"
+    "\\text{Weight Other Fund}_{i}": "Weight of each holding in fund B"
   reword:
     The formula for the active share is as follows: Where the sum runs over the N holdings of either fund.
   lead: >-
@@ -20,6 +23,8 @@ active-share:
     "\\text{Weight Other Fund}_{i}": o
   title: Two funds hold the same three shares, but 30% of the money differs
 concentration:
+  names:
+    "Herfindahl Hirschman Index": "Herfindahl-Hirschman index"
   lead: >-
     Take a fund with four holdings of 50%, 25%, 12.5% and 12.5%. The squares of these weights add up to 0.34, the
     Herfindahl-Hirschman Index. One over it is the number of equal holdings that would spread the money as well:
@@ -53,6 +58,8 @@ etf-holders:
     The funds that hold the most of this ETF are listed below, each with the share of its own portfolio
     that the ETF makes up:
 holdings:
+  names:
+    "\\text{Weight}_{j}": "Weight of each holding"
   lead: >-
     Take a fund whose holdings weigh 40%, 30%, 20% and 10%. The cumulative weight of the third holding adds up the
     first three, so they cover 90% of the fund:
@@ -67,6 +74,10 @@ holdings:
     "\\text{Weight}_{j}": a
   title: The three largest holdings make up 90% of the fund
 liquidity:
+  names:
+    "\\operatorname{mean}\\left(\\text{Dollar Volume}_{t}\\right)": "Average daily dollar volume | 2 billion"
+    "Assets Under Management": "Assets under management | 40 billion"
+  title: "A fund with 40 billion of assets trades 2 billion a day: a ratio of 5%"
   lead: >-
     Take a fund with 40 billion of assets, of which 2 billion is traded on an average day. A higher share
     means that its units are easier to buy and sell:
@@ -103,6 +114,7 @@ sector-weightings:
     Technology makes up 58.01% of the Nasdaq 100 fund and 35.9% of the total US market fund, the largest
     sector in each:
 tracking:
+  title: "A fund that trails its index by 0.1 point in total but varies by month"
   lead: >-
     Take a fund and the index it follows. In three of six months the fund did a little better, in the
     other three a little worse. The gaps add up to 0.1 point. How much they vary from month to month is

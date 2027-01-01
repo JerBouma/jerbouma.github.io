@@ -45,7 +45,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/asset-tangibility"] = lambda do |d|
-    d.given(d.haircut(["Together 66.6 of the 100 on the books", "Together 66.6 of the 100"], [[20, 20, :a, ["Cash", "Cash"], "100%"], [20, 14.3, :o, ["Receivables", "Owed"], "71.5%"], [20, 10.9, :v, ["Inventory", "Inventory"], "54.7%"], [40, 21.4, :g, ["Fixed assets", "Fixed"], "53.5%"]]), ["Dashed box: book value of each asset", :m], ["Coloured: the part lenders count", :a, :bar])
+    d.given(d.haircut(["Together 66.6 of the 100 on the books", "Together 66.6 of the 100"], [[20, 20, :a, ["Cash", "Cash"], "100%"], [20, 14.3, :o, ["Receivables", "Receivables"], "71.5%"], [20, 10.9, :v, ["Inventory", "Inventory"], "54.7%"], [40, 21.4, :g, ["Fixed assets", "Fixed"], "53.5%"]]), ["Dashed box: book value of each asset", :m], ["Coloured: the part lenders count", :a, :bar])
   end
 
   DRAWINGS["ratios/ball-operating-profitability"] = lambda do |d|
@@ -145,7 +145,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/current-ratio"] = lambda do |d|
-    d.pillars(["Current assets: 150", :a, [[60, :b, nil, "Stock 60"], [50, :a, nil, "Owed 50"], [40, :a, nil, "Cash 40"]]], ["Due within a year: 100", :o, [[100, :o, nil, "Due 100"]]], line_at: 100)
+    d.pillars(["Current assets: 150", :a, [[60, :b, nil, "Stock 60"], [50, :a, nil, "Receivables 50"], [40, :a, nil, "Cash 40"]]], ["Due within a year: 100", :o, [[100, :o, nil, "Due 100"]]], line_at: 100)
   end
 
   DRAWINGS["ratios/debt-service-coverage-ratio"] = lambda do |d|
@@ -342,7 +342,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/revenue-growth-rank"] = lambda do |d|
-    d.given(d.areas("Rank", [1, 0.5, :a, "0.5", ["1", "1"], :o], [2, 0.7, :a, "0.7", ["2", "2"], :o], [3, 0.6, :a, "0.6", ["3", "3"], :o], [4, 0.8, :a, "0.8", ["4", "4"], :o], [5, 0.9, :a, "0.9", ["Weight 5", "Weight 5"], :o]), ["Height: rank in growth, 1 is the fastest grower", :a], ["Width: weight of the year, the latest on the right", :o], ["All weights together: 15", :v])
+    d.given(d.areas("Rank", [1, 0.5, :a, "0.5", ["1", "1"], :o], [2, 0.7, :a, "0.7", ["2", "2"], :o], [3, 0.6, :a, "0.6", ["3", "3"], :o], [4, 0.8, :a, "0.8", ["4", "4"], :o], [5, 0.9, :a, "0.9", ["Weight 5", "Weight 5"], :o]), ["Growth rank, 1 is the fastest grower", :a], ["Weight of the year, the latest on the right", :o], ["All weights together: 15", :v])
   end
 
   DRAWINGS["ratios/leverage-component-of-book-to-price"] = lambda do |d|

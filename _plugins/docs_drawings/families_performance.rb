@@ -14,7 +14,6 @@ module DocsIllustrations
       ends = [kept.map(&:first).min - 0.3, kept.map(&:first).max + 0.3].map { |x| [x, my + slope * (x - mx)] }
       items = [[:level, 0, :n, "0%"], [:at, 0, :n, nil], [:dots, left, :n], [:dots, kept, :m], [:line, ends, :m]]
       items << [:text, tones == :down ? -2.9 : 0.12, tones == :down ? 1.2 : 3.9, ["Slope, the Beta: #{num(slope.round(2))}", "Beta: #{num(slope.round(2))}"], :m, :start]
-      items << [:text, -3.1, 4.6, ["Stock return (%)", "Stock (%)"], :m, :start]
       given(plot(["Stock return, for each market return (%)", "Stock, for the market (%)"], [-3.2, 3.6], [-4.4, 5], items,
                  :ticks => [[-2.5, "-2.5%"], [0, "0%"], [3, "3%"]], :xname => ["Market return (%)", "Market (%)"]), *notes)
     end
@@ -107,7 +106,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/adjusted-sortino-ratio"] = lambda do |d|
-    d.flow([1.2, :a, ["Sortino Ratio", "Sortino"]], [-0.35, :n, ["Cut by 0.35: the square root of 2", "Cut by 0.35"]], [nil, :m, ["Adjusted, next to a Sharpe Ratio", "Adjusted"]])
+    d.flow([1.2, :a, ["Sortino Ratio", "Sortino"]], [-0.35, :n, ["Reduction of 0.35", "Less 0.35"]], [nil, :m, ["Adjusted Sortino Ratio", "Adjusted ratio"]])
   end
 
   DRAWINGS["performance/probabilistic-sharpe-ratio-psr"] = lambda do |d|
@@ -115,7 +114,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/deflated-sharpe-ratio-dsr"] = lambda do |d|
-    d.true_ratio(0.5, 0.3, 0.25, "80%", ["Best of 20 by luck: 0.25", "Luck: 0.25"])
+    d.true_ratio(0.5, 0.3, 0.25, "80%", ["Expected best of 20 by chance: 0.25", "Best by chance: 0.25"])
   end
 
   DRAWINGS["performance/probabilistic-sortino-ratio"] = lambda do |d|
@@ -143,15 +142,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/appraisal-ratio"] = lambda do |d|
-    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Swings beyond the market (%)", "Own swings (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
+    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Residual volatility (%)", "Own swings (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
   end
 
   DRAWINGS["performance/modified-jensen-alpha"] = lambda do |d|
-    d.above_line(1.2, [["Beta: 1.2", "Beta: 1.2"], :o, :dash], [["Line: the return that each Beta calls for", "Line: return for each Beta"], :m, :line], xname: ["Beta", "Beta"], ticks: [[0, "0"], [0.5, "0.5"], [1.2, "1.2"], [2, "2"]])
+    d.above_line(1.2, [["Beta: 1.2", "Beta: 1.2"], :o, :dash], [["Line: expected return for each Beta", "Line: expected return"], :m, :line], xname: ["Beta", "Beta"], ticks: [[0, "0"], [0.5, "0.5"], [1.2, "1.2"], [2, "2"]])
   end
 
   DRAWINGS["performance/alternative-jensen-alpha"] = lambda do |d|
-    d.above_line(18.0, [["Beta: 1.2", "Beta: 1.2"], :o], [["times market swings of 15%", "times market swings of 15%"], :v], [["= 18% market risk", "= 18% market risk"], :o, :dash], [["Line: the return that each risk calls for", "Line: return for each risk"], :m, :line], xname: ["Market risk of the fund", "Market risk"], ticks: [[0, "0%"], [9, "9%"], [18, "18%"], [27, "27%"]])
+    d.above_line(18.0, [["Beta: 1.2", "Beta: 1.2"], :o], [["times market volatility of 15%", "x volatility of 15%"], :v], [["= 18% systematic risk", "= 18% systematic risk"], :o, :dash], [["Line: expected return for each level of risk", "Line: expected return"], :m, :line], xname: ["Systematic risk of the fund", "Systematic risk"], ticks: [[0, "0%"], [9, "9%"], [18, "18%"], [27, "27%"]])
   end
 
   DRAWINGS["performance/farinelli-tibiletti-ratio"] = lambda do |d|

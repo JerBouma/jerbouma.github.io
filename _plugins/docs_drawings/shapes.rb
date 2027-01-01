@@ -419,7 +419,8 @@ module DocsIllustrations
     # What a drawing says under itself. The value of a term of the formula stands in the table under the
     # drawing (DocsValueTable), so here remain the samples of lines and bars, and what is no term
     def given(from, *items)
-      kept = items.reject { |label, tone, sample| !sample && @terms&.include?(ink(tone)) && Array(label).first.match?(/: [^ ]*\d|\A[\d.,]+ \w+\z/) }
+      items = items.reject { |label, _, sample| !sample && @terms && Array(label).first.match?(/\ANo dividends?\z/) }
+      kept = items.reject { |label, tone, sample| !sample && @terms&.include?(ink(tone)) && Array(label).first.match?(/: [^ ]*\d|\A[-+]?[\d.,]+%?( \w+)?\z/) }
       kept.empty? ? from + 4 : legend(from, *kept)
     end
 
@@ -476,9 +477,15 @@ module DocsIllustrations
       line(from, base, from + wide, base, "l")
       line(from, y.(0), from + wide, y.(0), "s-m thin") if zero
       line(x.(0), top, x.(0), base, "s-m thin") if zero == :both
+      # a label that would run over the vertical axis starts beside it
+      beside = lambda do |px, py, label, tone, at|
+        long = (label.is_a?(Array) ? s(*label) : label).to_s.split("|").map { |l| width_of(l) * 1.06 }.max.to_f
+        over = axis ? from + 6 - px + { :mid => long / 2, :end => long }.fetch(at, 0) : 0
+        over.positive? && over < 90 ? lab(from + 6, py, label, tone, :start) : lab(px, py, label, tone, at)
+      end
       place = lambda do |px, py, label, tone, where|
         dx, dy, at = { :up => [0, -11, :mid], :down => [0, 21, :mid], :right => [11, 5, :start], :left => [-11, 5, :end], :upleft => [-9, -9, :end], :upright => [9, -9, :start], :downright => [9, 18, :start], :downleft => [-9, 18, :end] }[where || :up]
-        lab(px + dx, py + dy, label, tone, at)
+        beside.(px + dx, py + dy, label, tone, at)
       end
       items.each do |kind, *q|
         case kind
@@ -496,10 +503,10 @@ module DocsIllustrations
         when :under then shape([[x.(q[1]), base], *points.(sample.(q[0], q[1], q[2])), [x.(q[2]), base]], FILLS[q[3]])
         when :dots then points.(q[0]).each { |a, b| circle(a, b, s(6, 4.5), TONES[q[1]]) }
         when :dot then circle(x.(q[0]), y.(q[1]), s(7, 5.5), TONES[q[2]]); place.(x.(q[0]), y.(q[1]), q[3], q[2], q[4]) if q[3]
-        when :level then line(from, y.(q[0]), from + wide, y.(q[0]), "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(q[3] == :start ? from : from + wide, y.(q[0]) - 7, q[2], q[1], q[3] || :end) if q[2]
+        when :level then line(from, y.(q[0]), from + wide, y.(q[0]), "s-#{STROKES.fetch(q[1], q[1])} dash"); beside.(q[3] == :start ? from : from + wide, y.(q[0]) - 7, q[2], q[1], q[3] || :end) if q[2]
         when :at then line(x.(q[0]), top, x.(q[0]), base, "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(x.(q[0]), base + 20, q[2], q[1]) if q[2]
         when :gap then line(x.(q[0]), y.(q[1]), x.(q[0]), y.(q[2]), "s-#{STROKES.fetch(q[3], q[3])}"); place.(x.(q[0]), (y.(q[1]) + y.(q[2])) / 2, q[4], q[3], q[5] || :right) if q[4]
-        when :text then lab(x.(q[0]), y.(q[1]), q[2], q[3] || :t, q[4] || :mid)
+        when :text then beside.(x.(q[0]), y.(q[1]), q[2], q[3] || :t, q[4] || :mid)
         when :bar then half = wide * (q[4] || 0.36) / (xs[1] - xs[0]); bar(x.(q[0]) - half, y.([q[1], q[2]].max), half * 2, [(y.(q[1]) - y.(q[2])).abs, 1.5].max, TONES[q[3]])
         when :candle # day, open, high, low, close, tone
           half = wide * 0.32 / (xs[1] - xs[0])

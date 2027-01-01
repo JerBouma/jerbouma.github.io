@@ -51,7 +51,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/operating-cash-flow-sales-ratio"] = lambda do |d|
-    d.donut(["Sales|100", "Sales|100"], [40, :o, ["Cash from operations: 40", "Cash: 40"]], [60, :a, ["Costs and unpaid invoices: 60", "The rest: 60"]])
+    d.donut(["Revenue|100", "Revenue|100"], [40, :o, ["Cash from operations: 40", "Cash: 40"]], [60, :a, ["Costs and unpaid invoices: 60", "The rest: 60"]])
   end
 
   # a maturity wall: the cash of this year laid over the debt that falls due first

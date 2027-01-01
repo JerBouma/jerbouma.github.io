@@ -5,7 +5,7 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   DRAWINGS["models/economic-value-added-eva"] = lambda do |d|
-    d.rows(100, [["Invested capital", "Invested capital"], :g, [[100, :g]]], [["Operating profit after tax", "Operating profit after tax"], :a, [[11, :a]], nil, ["3 more than the capital costs", "3 more than the cost"]], [["Cost of the capital", "Cost of the capital"], :o, [[8, :o]], nil, ["8% of 100", "8% of 100"]], :high => d.s(46, 42))
+    d.rows(100, [["Invested capital", "Invested capital"], :g, [[100, :g]]], [["Operating profit after tax", "Operating profit after tax"], :a, [[11, :a]], nil, ["Left over: 3, the economic value added", "Left over: 3"]], [["Weighted average cost of capital", "Cost of capital"], :o, [[8, :o]], nil, ["8% of 100", "8% of 100"]], :high => d.s(46, 42))
   end
 
   DRAWINGS["models/internal-growth-rate-igr"] = lambda do |d|
@@ -17,7 +17,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/free-cash-flow-to-firm-fcff"] = lambda do |d|
-    d.flow([80, :a, ["NOPAT", "NOPAT"]], [20, :o, ["Depreciation", "Depr."]], [-60, :v, ["Capital expenditure", "Capex"]], [-10, :g, ["Working capital", "Working"]], [nil, :m, ["Free cash flow", "Free"]])
+    d.flow([80, :a, ["NOPAT", "NOPAT"]], [20, :o, ["Depreciation", "Depr."]], [-60, :v, ["Capital expenditure", "Capex"]], [-10, :g, ["Change in working capital", "Working"]], [nil, :m, ["Free cash flow", "Free"]])
   end
 
   DRAWINGS["models/free-cash-flow-to-equity-fcfe"] = lambda do |d|

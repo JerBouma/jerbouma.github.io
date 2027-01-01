@@ -90,7 +90,7 @@ module DocsIllustrations
 
   # the weights that drift and the trade that brings them back
   DRAWINGS["portfolio/rebalancing"] = lambda do |d|
-    d.given(d.plot(["Value of the stocks and the bonds (in thousands)", "Value (in thousands)"], [0.4, 3.6], [0, 126],
+    d.given(d.plot(["Value of the stocks and the bonds", "Value of the stocks and the bonds"], [0.4, 3.6], [0, 126],
                    [[:bar, 1, 0, 60, :a, 0.32], [:bar, 1, 60, 100, :n, 0.32], [:bar, 2, 0, 72, :a, 0.32], [:bar, 2, 72, 112, :n, 0.32], [:bar, 3, 0, 67.2, :a, 0.32], [:bar, 3, 67.2, 112, :n, 0.32],
                     [:text, 1, 27, ["Stocks: 60%", "60%"], :t], [:text, 1, 77, ["Bonds: 40%", "40%"], :t], [:text, 2, 27, ["Stocks: 64.3%", "64.3%"], :t], [:text, 2, 89, ["Bonds: 35.7%", "35.7%"], :t],
                     [:text, 3, 27, ["Stocks: 60%", "60%"], :t], [:text, 3, 87, ["Bonds: 40%", "40%"], :t], [:text, 1, 104, "100", :o], [:text, 2, 116, "112", :o], [:text, 3, 116, "112", :o],

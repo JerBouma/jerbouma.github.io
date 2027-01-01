@@ -22,7 +22,7 @@ module DocsIllustrations
     d.rect(0, y.(20), w, y.(0) - y.(20), "u-m", 0)
     d.path(d.poly(pts), "p-a", :width => 3)
     d.t(w / 2, y.(8), "Interest: 20, every year", "t", :mid)
-    d.t(w * d.s(0.8, 0.79), y.(44), ["Income left before tax", "Before tax"], "t", :mid)
+    d.t(w * d.s(0.8, 0.79), y.(44), ["Income before tax", "Before tax"], "t", :mid)
     d.t(pts[1][0], y.(27), ["Bad year: 40, and 20 is left", "Bad year: 40"], "t", :mid)
     d.t(d.s(w + 14, w), d.s(y.(100) + 6, 16), ["Operating|income: 100", "Operating income: 100"], "a-t", d.s(:start, :end))
     d.line(w - 4, y.(100), w - 4, y.(20), "s-t dash") if d.big?
@@ -85,7 +85,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/return-on-capital-employed-roce"] = lambda do |d|
-    d.given(d.flow([200,:a,["Total assets", "Assets"]],[-50,:v,["Due within a year", "Short debts"]],[nil,:m,["Capital employed", "Capital"]]), [["Operating profit: 30", "EBIT: 30"],:o])
+    d.given(d.flow([200,:a,["Total assets", "Assets"]],[-50,:v,["Current liabilities", "Current"]],[nil,:m,["Capital employed", "Capital"]]), [["Operating profit: 30", "EBIT: 30"],:o])
   end
 
   DRAWINGS["ratios/free-cash-flow-operating-cash-flow-ratio"] = lambda do |d|

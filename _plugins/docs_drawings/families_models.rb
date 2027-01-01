@@ -87,11 +87,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/walter-model"] = lambda do |d|
-    d.given(d.rows(20, [["Earnings per share: 10", "Earnings: 10"], :o, [[4, :a, nil, ["Paid out: 4", "Paid: 4"]], [6, :o, nil, ["Kept: 6", "Kept: 6"]]]], [["Return on the kept part: 20%", "Kept earns 20%"], :v, [[20, :v, nil, "20%"]]], [["Required return: 10%, so the kept part counts twice", "Required: 10%"], :g, [[10, :g, nil, "10%"]]], :high => d.s(46, 42)), ["The 6 kept counts twice: 4 + 12 = 16", :m], ["Value: 16 / 10% = 160", :m])
+    d.given(d.rows(20, [["Earnings per share: 10", "Earnings: 10"], :o, [[4, :a, nil, ["Paid out: 4", "Paid: 4"]], [6, :o, nil, ["Kept: 6", "Kept: 6"]]]], [["Return on the kept earnings: 20%", "Kept earns 20%"], :v, [[20, :v, nil, "20%"]]], [["Required return: 10%, so the kept part counts twice", "Required: 10%"], :g, [[10, :g, nil, "10%"]]], :high => d.s(46, 42)), ["The 6 kept counts twice: 4 + 12 = 16", :m], ["Value: 16 / 10% = 160", :m])
   end
 
   DRAWINGS["models/present-value-of-growth-opportunities-pvgo"] = lambda do |d|
-    d.rows(100, [["Share price: 100", "Share price"], :a, [[100, :a]]], [["Earnings per share: 5", "Earnings: 5"], :o, [[5, :o]]], [["Required return: 8%", "Required: 8%"], :v, [[8, :v, nil, "8%"]]], [["Earnings at 8%, without growth: 62.5", "No growth: 62.5"], :m, [[62.5, :m]], 100, ["Growth: 37.5", "Growth: 37.5"]], :high => d.s(34, 32))
+    d.rows(100, [["Share price: 100", "Share price"], :a, [[100, :a]]], [["Earnings per share: 5", "Earnings: 5"], :o, [[5, :o]]], [["Required return: 8%", "Required: 8%"], :v, [[8, :v, nil, "8%"]]], [["Value without growth: 62.5", "No growth: 62.5"], :m, [[62.5, :m]], 100, ["Growth: 37.5", "Growth: 37.5"]], :high => d.s(34, 32))
   end
 
   DRAWINGS["models/sustainable-growth-rate-sgr"] = lambda do |d|
@@ -155,7 +155,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/dupont-analysis"] = lambda do |d|
-    d.dupont_clear([["Equity multiplier: assets / equity = 2", "Multiplier: 2"], :y, :bar], [["Asset turnover: revenue / assets = 1.25", "Turnover: 1.25"], :g, :bar], [["Net margin: 18 / 100 = 18%", "Margin: 18%"], :v, :bar], [18, :v, ["Net income", "Net income"]])
+    d.dupont_clear([["Equity multiplier: assets / equity = 2", "Multiplier: 2"], :y, :bar], [["Asset turnover: revenue / assets = 1.25", "Turnover: 1.25"], :g, :bar], [["Net profit margin: 18 / 100 = 18%", "Margin: 18%"], :v, :bar], [18, :v, ["Net income", "Net income"]])
   end
 
   DRAWINGS["models/factor-analysis"] = lambda do |d|
@@ -163,7 +163,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/five-variable-beneish-m-score"] = lambda do |d|
-    d.terms(["What each index adds to the score", "What each index adds"], [-6.065, :n, ["Constant", "Constant"]], [0.823, :a, ["Receivables", "Receivables"]], [0.906, :o, ["Gross margin", "Margin"]], [0.593, :v, ["Asset quality", "Assets"]], [0.717, :g, ["Sales growth", "Sales"]], [0.107, :y, ["Depreciation", "Depreciation"]], [-2.92, :m, ["Score", "Score"]])
+    d.terms(["What each index adds to the score", "What each index adds"], [-6.065, :n, ["Constant", "Constant"]], [0.823, :a, ["Receivables index", "Receivables"]], [0.906, :o, ["Gross margin index", "Margin"]], [0.593, :v, ["Asset quality index", "Assets"]], [0.717, :g, ["Sales growth index", "Sales"]], [0.107, :y, ["Depreciation index", "Depreciation"]], [-2.92, :m, ["Score", "Score"]])
   end
 
   DRAWINGS["models/ohlson-o-score"] = lambda do |d|
@@ -175,7 +175,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/fulmer-h-score"] = lambda do |d|
-    d.terms(["What each ratio adds to the score", "What each ratio adds"], [1.11, :a, ["V1: Retained earnings to assets", "Retained profit"]], [0.32, :o, ["V2: Sales to assets", "Sales"]], [0.01, :v, ["V3: EBT to equity", "EBT to equity"]], [0.25, :g, ["V4: Cash flow to liabilities", "Cash flow"]], [-0.04, :y, ["V5: Debt to assets", "Debt"]], [0.82, :e, ["V6: Current liabilities to assets", "Current debts"]], [2.88, :a, ["V7: Size, log of assets", "Size (log)"]], [0.11, :o, ["V8: Working capital to liabilities", "Working capital"]], [0.89, :v, ["V9: Interest cover, log", "Interest cover"]], [-6.075, :n, ["Constant", "Constant"]], [0.27, :m, ["Score", "Score"]])
+    d.terms(["What each ratio adds to the score", "What each ratio adds"], [1.11, :a, ["V1: Retained earnings to assets", "Retained earnings"]], [0.32, :o, ["V2: Sales to assets", "Sales"]], [0.01, :v, ["V3: EBT to equity", "EBT to equity"]], [0.25, :g, ["V4: Cash flow to liabilities", "Cash flow"]], [-0.04, :y, ["V5: Debt to assets", "Debt"]], [0.82, :e, ["V6: Current liabilities to assets", "Current liab."]], [2.88, :a, ["V7: Size, log of assets", "Size (log)"]], [0.11, :o, ["V8: Working capital to liabilities", "Working capital"]], [0.89, :v, ["V9: Interest cover, log", "Interest cover"]], [-6.075, :n, ["Constant", "Constant"]], [0.27, :m, ["Score", "Score"]])
   end
 
   DRAWINGS["models/kaplan-zingales-index"] = lambda do |d|
@@ -239,7 +239,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/earnings-attributes"] = lambda do |d|
-    d.given(d.plot(["Earnings per share, for those of the year before", "Earnings, for the year before"], [0.4, 5.8], [0.6, 5.4], [[:dots, [[1.024,1.38],[1.112,1.245],[1.274,1.825],[2.205,2.152],[2.836,3.115],[3.037,2.842],[3.533,3.367],[4.008,3.371],[4.266,4.428],[4.489,4.07],[4.614,4.106],[4.655,4.402],[4.845,4.18],[4.857,4.554],[5.13,4.346]], :n], [:line, [[0.5, 0.9], [5.6, 4.98]], :o], [:gap, 4, 3.7, 4, :g, nil], [:dot, 4, 4, :m, ["This year: 4.00", "4.00"], :upleft], [:text, 0.45, 5.5, ["Earnings this year", "This year"], :m, :start]], ticks: [[1, ["1", "1"]], [4, ["Last year: 4", "4"]], [5.4, ["5.4", "5.4"]]], xname: ["Last year's earnings per share", "Last year"]), [["Constant: 0.50", "Constant: 0.50"], :a], [["Persistence: 0.80", "Persistence: 0.80"], :o], [["Last year: 4", "Last year: 4"], :v], [["Not explained: 0.30", "The rest: 0.30"], :g])
+    d.given(d.plot(["Earnings per share, for those of the year before", "Earnings, for the year before"], [0.4, 5.8], [0.6, 5.4], [[:dots, [[1.024,1.38],[1.112,1.245],[1.274,1.825],[2.205,2.152],[2.836,3.115],[3.037,2.842],[3.533,3.367],[4.008,3.371],[4.266,4.428],[4.489,4.07],[4.614,4.106],[4.655,4.402],[4.845,4.18],[4.857,4.554],[5.13,4.346]], :n], [:line, [[0.5, 0.9], [5.6, 4.98]], :o], [:gap, 4, 3.7, 4, :g, nil], [:dot, 4, 4, :m, ["This year: 4.00", "4.00"], :upleft]], ticks: [[1, ["1", "1"]], [4, ["Last year: 4", "4"]], [5.4, ["5.4", "5.4"]]], xname: ["Last year's earnings per share", "Last year"]), [["Constant: 0.50", "Constant: 0.50"], :a], [["Persistence: 0.80", "Persistence: 0.80"], :o], [["Last year: 4", "Last year: 4"], :v], [["Not explained: 0.30", "The rest: 0.30"], :g])
   end
 
   DRAWINGS["models/leuz-earnings-management-measures"] = lambda do |d|
@@ -300,7 +300,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/taffler-z-score"] = lambda do |d|
-    d.flow([3.2, :n, ["Constant", "Constant"]], [1.22, :a, ["Profit", "Profit"]], [1.25, :o, ["Current assets", "Current assets"]], [-2.67, :v, ["Current debts", "Current debts"]], [2.9, :g, ["Days without credit", "Days"]], [nil, :m, ["Score", "Score"]])
+    d.flow([3.2, :n, ["Constant", "Constant"]], [1.22, :a, ["Profit", "Profit"]], [1.25, :o, ["Current assets", "Current assets"]], [-2.67, :v, ["Current liabilities", "Liabilities"]], [2.9, :g, ["Days without credit", "Days"]], [nil, :m, ["Score", "Score"]])
   end
 
   DRAWINGS["models/campbell-hilscher-szilagyi-score"] = lambda do |d|
@@ -325,7 +325,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/enterprise-value-breakdown"] = lambda do |d|
-    d.flow([100, :a, ["Market value", "Market value"]], [60, :o, ["Debt", "Debt"]], [20, :v, ["Preferred", "Preferred equity"]], [15, :g, ["Minority", "Minority interest"]], [-25, :y, ["Cash", "Cash"]], [-10, :e, ["Short-term", "Short-term investments"]], [nil, :m, ["Enterprise value", "Enterprise value"]])
+    d.flow([100, :a, ["Market capitalization", "Market cap"]], [60, :o, ["Total debt", "Debt"]], [20, :v, ["Preferred", "Preferred equity"]], [15, :g, ["Minority", "Minority interest"]], [-25, :y, ["Cash", "Cash"]], [-10, :e, ["Short-term", "Short-term investments"]], [nil, :m, ["Enterprise value", "Enterprise value"]])
   end
 
   DRAWINGS["models/extended-dupont-analysis"] = lambda do |d|
@@ -368,6 +368,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/beneish-m-score"] = lambda do |d|
-    d.given(d.terms(["What each index adds to the score", "What each index adds"], [-4.84, :n, ["Constant", "Constant"]], [0.92, :a, ["Receivables", "Receivables"]], [0.528, :o, ["Gross margin", "Margin"]], [0.404, :v, ["Asset quality", "Assets"]], [0.892, :g, ["Sales growth", "Sales"]], [0.115, :y, ["Depreciation", "Depreciation"]], [-0.172, :e, ["Overhead", "Overhead"]], [0.094, :m, ["Accruals", "Accruals"]], [-0.327, :a, ["Leverage", "Leverage"]], [-2.39, :m, ["Score", "Score"]]), [["Cut-off: -1.78, where manipulation becomes likely", "Cut-off: -1.78"], :m])
+    d.given(d.terms(["What each index adds to the score", "What each index adds"], [-4.84, :n, ["Constant", "Constant"]], [0.92, :a, ["Receivables index", "Receivables"]], [0.528, :o, ["Gross margin index", "Margin"]], [0.404, :v, ["Asset quality index", "Assets"]], [0.892, :g, ["Sales growth index", "Sales"]], [0.115, :y, ["Depreciation index", "Depreciation"]], [-0.172, :e, ["Overhead index", "Overhead"]], [0.094, :m, ["Total accruals to assets", "Accruals"]], [-0.327, :a, ["Leverage index", "Leverage"]], [-2.39, :m, ["Score", "Score"]]), [["Cut-off: -1.78, where manipulation becomes likely", "Cut-off: -1.78"], :m])
   end
 end

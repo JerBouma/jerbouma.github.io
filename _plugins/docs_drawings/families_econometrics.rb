@@ -85,11 +85,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/wright-rank-score-test"] = lambda do |d|
-    d.given(d.signed(["Score of each day by its rank, on a normal curve", "Score of each day"], [0.61, 0.91, -0.35, -1.34, 0.11, 1.34, -0.91, -0.11, 0.35, -0.61], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Over two days: 0.72", "Two days: 0.72"], :a], [["Over one day: 0.69", "One day: 0.69"], :o], [["Variance of the ratio: 0.1", "Its variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
+    d.given(d.signed(["Score of each day by its rank, on a normal curve", "Score of each day"], [0.61, 0.91, -0.35, -1.34, 0.11, 1.34, -0.91, -0.11, 0.35, -0.61], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Variance over two days: 0.72", "Two days: 0.72"], :a], [["Variance over one day: 0.69", "One day: 0.69"], :o], [["Asymptotic variance: 0.1", "Variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
   end
 
   DRAWINGS["econometrics/wright-sign-test"] = lambda do |d|
-    d.given(d.signed(["Above (+1) or below (-1) the median return", "Above or below the median"], [1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, -1.0], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Over two days: 1.11", "Two days: 1.11"], :a], [["Over one day: 1.11", "One day: 1.11"], :o], [["Variance of the ratio: 0.1", "Its variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
+    d.given(d.signed(["Above (+1) or below (-1) the median return", "Above or below the median"], [1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, -1.0], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Variance over two days: 1.11", "Two days: 1.11"], :a], [["Variance over one day: 1.11", "One day: 1.11"], :o], [["Asymptotic variance: 0.1", "Variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
   end
 
   DRAWINGS["econometrics/singular-value-decomposition-entropy"] = lambda do |d|

@@ -1,7 +1,11 @@
 # See ratios.yml for how an entry works.
 
 mcclellan-oscillator:
-  title: "Rising less falling stocks: the fast average is 0.7 above the slow one"
+  yaxis: "Advancing less declining stocks | "
+  title: "Advancing less declining stocks: the 19-day average is 0.7 above the 39-day one"
+  names:
+    "\\text{EMA}(\\text{Advance-Decline Signal}, n_{\\text{EMA},\\text{short}})": "Fast moving average of the signal"
+    "\\text{EMA}(\\text{Advance-Decline Signal}, n_{\\text{EMA},\\text{long}})": "Slow moving average of the signal"
   lead: >-
     Take the number of rising less falling stocks in an index on 60 days. The fast average turns before
     the slow one does. The oscillator is the gap between the two, and above zero the breadth of the market
@@ -17,6 +21,8 @@ mcclellan-oscillator:
     "\\text{EMA}(\\text{Advance-Decline Signal}, n_{\\text{EMA},\\text{long}})": o
   formula: 0
 advancers-decliners-ratio:
+  names:
+    "\\text{Close}_{t-1}": "Close the day before"
   title: "Seven of ten stocks rose and three fell: 2.3 risers for each faller"
   lead: >-
     Take ten stocks on one day. Each counts as 1 when it closes higher than the day before and as -1 when
@@ -33,6 +39,9 @@ advancers-decliners-ratio:
     Close: a
   formula: 0
 on-balance-volume-obv:
+  names:
+    "\\text{OBV}_{t-1}": "On balance volume the day before"
+    "\\text{Close}_{t-1}": "Close the day before"
   draw: true
   color:
     "\\text{OBV}_{t-1}": a
@@ -49,7 +58,8 @@ on-balance-volume-obv:
   alt: "A price with the on balance volume below it. The two rise and fall together, and today the total goes from 45 to 70."
 
 accumulation-distribution-line-adl:
-  title: "Money flow added up: today takes off 21.8, which leaves 19.2 million"
+  yaxis: "Running total of money flow, in millions | "
+  title: "The running total of money flow falls by 21.8 today, from 41 to 19.2 million"
   lead: >-
     Take a stock over 30 days. A close near the high of the day counts most of the volume as bought, and
     a close near the low as sold. The line adds that up. When it rises while the price stands still, buyers
@@ -65,7 +75,11 @@ accumulation-distribution-line-adl:
     Previous ADL: a
     Money Flow Volume: o
 chaikin-oscillator:
-  title: "Money flow turns down: the 3-day average is 1.5 below the 10-day one"
+  yaxis: "Accumulation distribution line | "
+  title: "The 3-day average of the money flow is 1.5 below the 10-day average"
+  names:
+    "\\text{EMA}(\\text{ADL}, n_{\\text{short}})": "Fast moving average of the line"
+    "\\text{EMA}(\\text{ADL}, n_{\\text{long}})": "Slow moving average of the line"
   lead: >-
     Take the accumulation line of a stock, the dashed line, with an average over 3 and over 10 days. When
     money starts to flow in, the fast average moves first. The oscillator is the gap between the two:
@@ -98,6 +112,7 @@ trin-arms-index:
     Declining Volume: g
   formula: 0
 new-highs-new-lows:
+  yaxis: "Number of stocks | "
   lead: >-
     Take the stocks of an index on 12 days, and count those at their highest and at their lowest price
     in a year. When an index rises with ever more new highs, many stocks take part. On the last day:
@@ -110,7 +125,11 @@ new-highs-new-lows:
   chart: 'Net new highs ranged from -11 in April 2025 to 8 in May 2025, and ended 2025 at 0:'
   formula: 0
 chaikin-money-flow-cmf:
-  title: "Slightly more sold than bought: a net 6% of ten days of volume"
+  yaxis: "Volume and money flow | "
+  title: "Money flow over ten days is -6% of the volume: slightly more selling than buying"
+  names:
+    "\\text{Sum}(\\text{Money Flow Volume}, n)": "Sum of the money flow volume"
+    "\\text{Sum}(\\text{Volume}, n)": "Sum of the volume"
   lead: >-
     Take ten days of volume, the wide bars. The narrow bars show the net part that was bought, or sold
     when they point down, judged by where the price closed between the high and the low of the day. The
@@ -126,7 +145,11 @@ chaikin-money-flow-cmf:
     "\\text{Sum}(\\text{Volume}, n)": o
   formula: 2
 twiggs-money-flow:
-  title: "Buyers lead: the average net flow is 0.29 of the average volume"
+  yaxis: "Money flow and volume | "
+  title: "Average money flow is 0.29 of the average volume: more buying than selling"
+  names:
+    "\\text{Wilder MA}(\\text{Twiggs Money Flow Volume}, n)": "Wilder average of the net flow"
+    "\\text{Wilder MA}(\\text{Volume}, n)": "Wilder average of the volume"
   lead: >-
     Take the net flow of each day, the grey bars, where a gap from the close of the day before counts
     too. Both the flow and the volume are smoothed with a slow average, so that no day drops out of the
@@ -142,6 +165,9 @@ twiggs-money-flow:
     "\\text{Wilder MA}(\\text{Volume}, n)": o
   formula: 3
 ease-of-movement-emv:
+  names:
+    "Raw EMV": "Ease of movement of each day | -0.2 to 0.9"
+    "n": "Number of days"
   title: "The price moved up with ease: 0.5 on average over five days"
   lead: >-
     Take five days. For each one the distance the price moved is divided by the volume it took. A large
@@ -176,6 +202,10 @@ market-breadth:
     The net advances of the Dow's 30 members reached 30 in April 2025 and -30 in August 2024, and they
     ended 2025 at -24:
 time-segmented-volume:
+  names:
+    "\\text{Close}_{t}": "Close today"
+    "\\text{Close}_{t-1}": "Close the day before"
+    "\\text{Volume}_{t}": "Volume today"
   lead: >-
     Take five days that start from a close of 100. Each price change is multiplied by the volume of that
     day, so a move with much trading counts for more. Added up over the window, a positive value means
@@ -194,6 +224,10 @@ time-segmented-volume:
     "\\text{Volume}_{t}": v
   formula: 0
 price-volume-trend-pvt:
+  names:
+    "\\text{PVT}_{t-1}": "Price-volume trend the day before"
+    "\\text{Close}_{t-1}": "Close the day before"
+  yaxis: "Price-volume trend | "
   lead: >-
     Take a stock that rises from 100 to 102 on a volume of 1,200. On balance volume would add all of that
     volume. This line adds only 2% of it, the size of the return, so a small move adds little even on
@@ -211,7 +245,13 @@ price-volume-trend-pvt:
     Close: v
   formula: 0
 negative-and-positive-volume-index:
-  title: "An index that moves only when volume falls: up 2% to 1,020 today"
+  title: "The index changes only when volume falls: up 2% to 1,020 today"
+  names:
+    "\\text{NVI}_{t-1}": "Negative volume index the day before"
+    "\\text{Close}_{t-1}": "Close the day before"
+    "Volume": "Volume today | 12"
+    "\\text{Volume}_{t-1}": "Volume the day before | 20"
+  yaxis: "Negative volume index | "
   lead: >-
     Take an index that only follows the price on days with less volume than the day before, the blue bars.
     On all other days it stays flat. The idea is that informed investors trade on quiet days. Today the
@@ -230,7 +270,13 @@ negative-and-positive-volume-index:
     Volume: g
   formula: 0
 positive-volume-index:
-  title: "An index that moves only when volume rises: up 4% to 1,040 today"
+  title: "The index changes only when volume rises: up 4% to 1,040 today"
+  names:
+    "\\text{PVI}_{t-1}": "Positive volume index the day before"
+    "\\text{Close}_{t-1}": "Close the day before"
+    "Volume": "Volume today | 20"
+    "\\text{Volume}_{t-1}": "Volume the day before | 12"
+  yaxis: "Positive volume index | "
   lead: >-
     Take an index that only follows the price on days with more volume than the day before, the blue bars.
     On all other days it stays flat. The idea is that the crowd trades on busy days. Today the volume
@@ -249,7 +295,11 @@ positive-volume-index:
     Volume: g
   formula: 0
 klinger-volume-oscillator-kvo:
-  title: "Selling force: the fast average is 3.8 below the slow one"
+  title: "The fast average of the volume force is 3.8 below the slow one: selling pressure"
+  names:
+    "\\text{EMA}(\\text{Volume Force}, n_{\\text{short}})": "Fast moving average of the volume force"
+    "\\text{EMA}(\\text{Volume Force}, n_{\\text{long}})": "Slow moving average of the volume force"
+  yaxis: "Volume force | "
   lead: >-
     Take the volume force of a stock, which is the volume of each day with a plus in a rising trend and
     a minus in a falling one. The oscillator is the gap between a fast and a slow average of it. When
@@ -265,6 +315,7 @@ klinger-volume-oscillator-kvo:
     "\\text{EMA}(\\text{Volume Force}, n_{\\text{long}})": o
   formula: 5
 market-facilitation-index-bw-mfi:
+  yaxis: "Price | "
   title: "On day 3 the price moved 4 on 200 million shares: 2 for each 100 million"
   lead: >-
     Take a day on which a stock moves between 100 and 104 on a volume of 200 million shares. The index
@@ -283,7 +334,11 @@ market-facilitation-index-bw-mfi:
     Volume: v
   formula: 0
 williams-accumulation-distribution-wad:
-  title: "Daily buying and selling added up: today adds 1.3, to 6.3"
+  yaxis: "Accumulation and running total | "
+  title: "Accumulation of each day, added up: today adds 1.3, for a total of 6.3"
+  names:
+    "\\text{WAD}_{t-1}": "Williams accumulation the day before"
+    "AD": "Accumulation or distribution of the day"
   lead: >-
     Take a stock over 24 days. On a day up the distance from the low to the close is added, and on a day
     down the distance from the high is taken off. The volume plays no part. The bars are the days and
@@ -299,6 +354,8 @@ williams-accumulation-distribution-wad:
     "\\text{WAD}_{t-1}": a
     AD: o
 relative-volume-rvol:
+  names:
+    "\\text{SMA}(\\text{Volume}_{t-1}, n)": "Average volume of the days before"
   title: "Volume today is 30, twice the usual 15"
   lead: >-
     Take a stock that trades 15 million shares on an average day and 30 million today. The relative volume
@@ -315,7 +372,10 @@ relative-volume-rvol:
     Volume: a
   formula: 0
 volume-flow-indicator-vfi:
-  title: "More volume on rising days: a total of 60 is 5 times the average day"
+  title: "Signed volume adds up to 60, 5 times the volume of an average day"
+  names:
+    "\\text{Sum}(\\text{Signed Volume}, n)": "Sum of the signed volume"
+    "n_{\\text{smooth}}": "Smoothing window | 3 days"
   lead: >-
     Take ten days of volume. It counts as bought when the price rises clearly and as sold when it falls
     clearly. Days with a very small move do not count, as on day 2, and extreme volumes are capped. The
@@ -332,6 +392,9 @@ volume-flow-indicator-vfi:
     n_{\text{smooth}}: v
   formula: 5
 finite-volume-elements-fve:
+  names:
+    "\\text{Sum}(\\text{Signed Volume}, n)": "Sum of the signed volume | 30 million shares"
+    "\\text{Sum}(\\text{Volume}, n)": "Sum of the volume | 120 million shares"
   title: "Buyers took 75 of 120 million shares and sellers 45: a quarter more bought"
   lead: >-
     Take a window in which 120 million shares are traded. On days when the money flow of a day is clearly
@@ -348,7 +411,11 @@ finite-volume-elements-fve:
     "\\text{Sum}(\\text{Volume}, n)": o
   formula: 5
 volume-zone-oscillator-vzo:
-  title: "Volume leans to rising days: 8.2 of an average 17.9, or 46%"
+  yaxis: "Volume, negative on falling days | "
+  title: "Average signed volume of 8.2 against an average volume of 17.9: 46%"
+  names:
+    "\\text{EMA}(\\text{Signed Volume}, n)": "Exponential average of the signed volume"
+    "\\text{EMA}(\\text{Volume}, n)": "Exponential average of the volume"
   lead: >-
     Take the volume of each day, with a minus when the price fell. The blue line is its average and the
     orange line the average of all volume. If every day were a day up the two would be equal and the result
@@ -364,6 +431,8 @@ volume-zone-oscillator-vzo:
     "\\text{EMA}(\\text{Volume}, n)": o
   formula: 1
 price-volume-dollar-volume:
+  names:
+    "\\text{Close}_{t-1}": "Close the day before | $100"
   title: "15 million shares at $102: $1.53 billion changed hands"
   lead: >-
     Take a stock that closes at $102 with 15 million shares traded. The area of the rectangle is the money
@@ -381,6 +450,7 @@ price-volume-dollar-volume:
     Volume: o
   formula: 1
 price-volume-rank-pvr:
+  yaxis: "Price change | -"
   title: "The price fell while volume rose: rank 3 of 4"
   lead: >-
     Take a day on which the price falls while the volume rises. There are four combinations, from the
@@ -397,6 +467,10 @@ price-volume-rank-pvr:
     Lower Volume: o
   formula: 4
 buying-and-selling-pressure-basp:
+  names:
+    "\\text{EMA}(\\text{Close} - \\text{Low}, n)": "Usual distance from the low | 2"
+    "n_{\\text{smooth}}": "Smoothing window | 3 days"
+  yaxis: "Price | "
   title: "Buyers closed the day at 104, far above the low of 100"
   lead: >-
     Take a day that closes at 104, 4 above its low, where 2 is usual, on 1.2 times the usual volume. The
@@ -414,7 +488,10 @@ buying-and-selling-pressure-basp:
     n_{\text{smooth}}: "y"
   formula: 1
 archer-on-balance-volume-aobv:
-  title: "Volume backs the rise: the fast average gained 10.2 in two days"
+  title: "The fast average of on balance volume gained 10.2 in two days, which confirms the rise"
+  names:
+    "\\text{Fast Average}_{t-n_{\\text{run}}}": "Fast average some days earlier"
+  yaxis: "On balance volume | "
   lead: >-
     Take the on balance volume of a stock, the dashed line, with a fast and a slow average. When both
     have risen over the last two days, the volume supports a rise, and when both have fallen a decline.
@@ -430,6 +507,9 @@ archer-on-balance-volume-aobv:
     Fast Average: a
   formula: 5
 volume-profile:
+  names:
+    "\\text{Volume}_{t}": "Volume of the day"
+    "I_{t,k}": "Close lies in this band (1 if yes)"
   lead: >-
     Take ten days in which a stock closed between 100 and 110. The range is cut into five bands, and the volume
     of each day goes to the band in which it closed. Three days closed between 104 and 106, which makes that the
@@ -487,6 +567,8 @@ williams-r:
   alt: "A price that closes at 51, near the lowest low of 50, with Williams %R below it at -83, in the shaded zone below -80."
 
 aroon-indicator:
+  names:
+    "n": "Number of days"
   lead: >-
     Take a price over the last ten days. Its high was three days ago and its low seven days ago. The indicator
     does not look at how high the price is, only at how long ago the high was. A recent high means a strong
@@ -503,7 +585,9 @@ aroon-indicator:
   alt: "A price with its high three days ago, and below it the lines Aroon up, at 70, and Aroon down, at 30."
 
 commodity-channel-index:
-  title: "The price stands 3 above its average: a channel index of 125"
+  title: "The typical price is 3 above its average: a channel index of 125"
+  names:
+    "\\text{SMA}(\\text{Typical Price})": "Average typical price over the window"
   draw: true
   chart: >-
     The CCI of crude oil peaked at 288 in March 2022 and fell to -264 in March 2023, and it ended 2025
@@ -519,7 +603,11 @@ commodity-channel-index:
   alt: "Typical prices with the commodity channel index below them, which mostly stays between -100 and 100 and ends above it at 125."
 
 relative-vigor-index:
-  title: "Closes sit above the opens by 0.7 of a 2-point daily range: 0.35"
+  title: "The close is 0.7 above the open on average, in a daily range of 2: an index of 0.35"
+  names:
+    "\\text{SMA}(\\text{Numerator}, n)": "Average close less open"
+    "\\text{SMA}(\\text{Denominator}, n)": "Average high less low"
+  yaxis: "Price | "
   lead: >-
     Take ten days. In a rising market a stock tends to close higher than it opens. The body of each candle
     is that difference, and the whole candle the range of the day. The index compares the average body,
@@ -535,6 +623,8 @@ relative-vigor-index:
     "\\text{SMA}(\\text{Denominator}, n)": o
   formula: 2
 force-index:
+  names:
+    "\\text{Close}_{t-1}": "Close the day before"
   title: "Today the price rose 3 on a volume of 15: a force of 45"
   draw: true
   formula: 0
@@ -550,7 +640,11 @@ force-index:
   alt: "A price with the force index below it as bars around zero. The last bar, for a rise from 101 to 104 on a volume of 15, is 45."
 
 cumulative-force-index:
-  title: "The force of each day added up: today adds 3, to 378"
+  yaxis: "Force index and its running total | "
+  title: "The force of each day, added up: today adds 3, for a total of 378"
+  names:
+    "\\text{CFI}_{t-1}": "Running total the day before"
+    "\\text{EMA}(\\text{Force}, n)": "Smoothed force of the day"
   lead: >-
     Take the force of each day, the price change times the volume, smoothed over five days. The bars swing
     around zero. Added up they draw a line that rises as long as buyers are the stronger side:
@@ -565,6 +659,10 @@ cumulative-force-index:
     "\\text{EMA}(\\text{Force}, n)": o
   formula: 1
 ultimate-oscillator:
+  names:
+    "\\text{Average}_{1}": "Buying share over 7 days"
+    "\\text{Average}_{2}": "Buying share over 14 days"
+    "\\text{Average}_{3}": "Buying share over 28 days"
   title: "Buying pressure over 7, 14 and 28 days, weighted 4, 2 and 1: 54.3"
   lead: >-
     Take the buying pressure, the part of the daily range that buyers win, over 7, 14 and 28 days. One
@@ -582,7 +680,11 @@ ultimate-oscillator:
   alt: "A price with the ultimate oscillator below it, between shaded zones above 70 and below 30, which ends at 54.3."
 
 detrended-price-oscillator:
-  title: "The price a week ago, 55, was 0.8 below the average of today"
+  title: "The close of 7 days ago, 55, is 0.8 below the 12-day average of today"
+  names:
+    "\\text{Close}_{t-\\text{Displacement}}": "Close shifted back by the displacement"
+    "\\text{SMA}(\\text{Close}, n)": "Simple moving average of the close"
+  yaxis: "Price | "
   lead: >-
     Take a price that swings up and down in a rhythm. The average over 12 days lags, so it belongs to
     the middle of its window. That is why it is compared with the price of seven days ago. The trend drops
@@ -598,6 +700,10 @@ detrended-price-oscillator:
     "\\text{SMA}(\\text{Close}, n)": o
   formula: 1
 average-directional-index-adx:
+  names:
+    "DX": "Directional index of the day"
+    "n": "Number of days"
+  yaxis: "Directional index | "
   title: "ADX slips from 19.5 to 18.2: the trend is losing strength"
   lead: >-
     Take the directional index of each day, which is high when the moves go one way, up or down. It jumps
@@ -614,6 +720,9 @@ average-directional-index-adx:
     "n": o
   formula: 10
 average-directional-movement-index-rating:
+  names:
+    "\\text{ADX}_{t-n+1}": "ADX at the start of the window"
+  yaxis: "ADX | "
   lead: >-
     Take an ADX that stands at 30 today and stood at 18 at the start of a window of 14 days. The rating
     is the middle of the two. It moves more slowly than the ADX itself, so a short burst of trend hardly
@@ -627,6 +736,9 @@ average-directional-movement-index-rating:
     ADX: a
   formula: 1
 chande-momentum-oscillator-cmo:
+  names:
+    "\\text{Sum}(\\text{Upward Change}, n)": "Sum of the rises"
+    "\\text{Sum}(\\text{Downward Change}, n)": "Sum of the falls"
   lead: >-
     Take the price changes of eight days. The rises add up to 6 and the falls to 4. The oscillator sets
     the balance against all movement, so it runs from -100, when every day fell, to 100, when every day
@@ -642,6 +754,10 @@ chande-momentum-oscillator-cmo:
   title: "The oscillator ends at 20: the rises of the last 8 days outweigh the falls"
 
 ichimoku-cloud:
+  names:
+    "\\text{Max}(\\text{High}, n_{\\text{conversion}})": "Highest high of the conversion window"
+    "\\text{Min}(\\text{Low}, n_{\\text{conversion}})": "Lowest low of the conversion window"
+  yaxis: "Price | "
   title: "The price ends above the cloud, a sign of a rising trend"
   lead: >-
     Take the daily ranges of a stock. The conversion line lies halfway between the highest and the lowest
@@ -703,6 +819,7 @@ stochastic-rsi:
   alt: "The RSI of a stock, which stands at 55 between 40 and 70, with the stochastic RSI below it at 50."
 
 moving-average-convergence-divergence-macd:
+  yaxis: "MACD | "
   title: "MACD is 0.83 above its signal line: momentum is up"
   lead: >-
     Take the MACD line, the gap between a fast and a slow average of the price, and the signal line, an average
@@ -719,6 +836,7 @@ moving-average-convergence-divergence-macd:
     Signal Line: o
   formula: -1
 percentage-price-oscillator:
+  yaxis: "PPO | %"
   title: "PPO is 0.47 points below its signal line: momentum is fading"
   lead: >-
     Take the gap between a 12-day and a 26-day average of a price, as a percentage of the slow one. Because it is
@@ -751,6 +869,10 @@ relative-strength-index-rsi:
   alt: "A price with its RSI below it, which moves between shaded zones above 70 and below 30 and ends at 63.6."
 
 connorsrsi:
+  names:
+    "\\text{RSI}(\\text{Close}, n)": "RSI of the price"
+    "\\text{RSI}(\\text{Streak}, s)": "RSI of the streak"
+    "\\text{Percent Rank}(\\text{Return}, r)": "Share of recent returns below today | 0.40"
   title: "Three momentum scores of 70, 55 and 40 average 55"
   lead: >-
     Take three short measures of momentum. The first is the relative strength index of the price, the
@@ -766,6 +888,9 @@ connorsrsi:
     "\\text{Percent Rank}(\\text{Return}, r)": v
   formula: -1
 laguerre-rsi:
+  names:
+    "CU": "Sum of the upward filter differences"
+    "CD": "Sum of the downward filter differences"
   draw: true
   chart: >-
     The Laguerre RSI of Bitcoin fell to 0 in January 2021 and reached 100 in November 2025, and it ended 2025 at
@@ -780,6 +905,9 @@ laguerre-rsi:
   numbers: "\\frac{100 \\cdot [a:1.9]}{[a:1.9] + [o:0.9]} = 67.9"
 
 dynamic-momentum-index:
+  names:
+    "\\text{Sum}(\\text{Gain}, P)": "Sum of the gains in the window"
+    "\\text{Sum}(\\text{Loss}, P)": "Sum of the losses in the window"
   title: "Over the last five days: rises of 6 against falls of 3, an index of 66.7"
   lead: >-
     Take the daily changes of a stock that has become more volatile. An ordinary relative strength index always
@@ -795,6 +923,9 @@ dynamic-momentum-index:
   alt: "A price that starts to swing more, with the dynamic momentum index below it. It moves faster towards the end and closes at 66.7."
 
 intraday-momentum-index:
+  names:
+    "\\text{Sum}(\\text{Intraday Gain}, n)": "Sum of the intraday gains"
+    "\\text{Sum}(\\text{Intraday Loss}, n)": "Sum of the intraday losses"
   title: "From open to close: gains of 4 against losses of 6, an index of 40"
   draw: true
   numbers: "\\frac{100 \\cdot [a:4]}{[a:4] + [o:6]} = 40"
@@ -807,6 +938,8 @@ intraday-momentum-index:
   alt: "Daily candles with the intraday momentum index below them, which moves between shaded zones above 70 and below 30 and ends at 40."
 
 relative-momentum-index:
+  names:
+    "Momentum RS": "Average rise divided by average fall"
   title: "Changes over 5 days: rises are 1.5 times the falls, an index of 60"
   lead: >-
     Take the change of a price over five days, measured again each day. An ordinary relative strength index looks
@@ -821,6 +954,7 @@ relative-momentum-index:
   alt: "A price with the relative momentum index below it, which moves between shaded zones above 70 and below 30 and ends at 60."
 
 balance-of-power-bop:
+  yaxis: "Price | "
   lead: >-
     Take one day on which a stock opens at 100, moves between 96 and 108 and closes at 104. Buyers pushed
     the price up 4 over the day, out of a range of 12. At 1 it opens at the low and closes at the high,
@@ -847,6 +981,9 @@ balance-of-power-bop:
   title: "The price rose 4 in a daily range of 12: buyers won, with a balance of 0.33"
 
 awesome-oscillator-ao:
+  names:
+    "\\text{SMA}(\\text{Median Price}, m)": "Fast moving average of the median price"
+    "\\text{SMA}(\\text{Median Price}, n)": "Slow moving average of the median price"
   title: "The 5-day average is 2.5 below the 34-day one: momentum is down"
   lead: >-
     Take the middle of the range of each day, the dashed line, with an average over 5 and over 34 days.
@@ -864,7 +1001,11 @@ awesome-oscillator-ao:
   alt: "The middle price of each day with a fast and a slow average, and below it the gap between the two as bars around zero, which ends at -2.5."
 
 accelerator-oscillator:
-  title: "The oscillator is 0.58 above its average: the fall is slowing down"
+  title: "The awesome oscillator is 0.58 above its 5-day average: the fall is slowing down"
+  names:
+    "AO": "Awesome oscillator today"
+    "\\text{SMA}(\\text{AO}, s)": "Average of the oscillator over 5 days"
+  yaxis: "Awesome oscillator | "
   lead: >-
     Take the awesome oscillator, the blue bars, which measures momentum. Its average over five days lags
     a little. The gap between the two says whether the momentum speeds up or slows down, and it usually
@@ -880,6 +1021,8 @@ accelerator-oscillator:
     AO: a
   formula: -1
 rate-of-change-roc:
+  names:
+    "\\text{Close}_{t-n}": "Close n days earlier"
   title: "The price fell from 53 to 50 in ten days: a change of -6%"
   lead: >-
     Take a stock at 50 today that stood at 53 ten days ago. The rate of change is simply the return over that period.
@@ -894,6 +1037,8 @@ rate-of-change-roc:
   alt: "A price that was 53 ten days ago and is 50 today, with the rate of change below it, which moves around zero and ends at -6%."
 
 momentum:
+  names:
+    "\\text{Close}_{t-n}": "Close n days earlier"
   title: "The price fell from 53 to 50 in ten days: a momentum of -3"
   lead: >-
     Take a stock that stands at 50 today and stood at 53 ten days ago. Momentum is the plain difference, in the
@@ -909,6 +1054,9 @@ momentum:
   alt: "A price that was 53 ten days ago and is 50 today, with the momentum below it, which moves around zero and ends at -3."
 
 know-sure-thing-kst:
+  names:
+    "\\text{RCMA}_{i}": "Smoothed rate of change of each window"
+    "\\text{Weight}_{i}": "Weight of each window"
   title: "Returns over four periods, each times its weight, add up to 20"
   lead: >-
     Take the return of a stock over 10, 15, 20 and 30 days, each smoothed. The longer the window, the
@@ -923,7 +1071,10 @@ know-sure-thing-kst:
     "\\text{Weight}_{i}": o
   formula: 1
 elder-ray-index:
-  title: "Buyers pushed the high of today 2 above the 13-day average"
+  title: "Bull power: the high of today is 2 above the 13-day average"
+  names:
+    "\\text{EMA}(\\text{Close}, n)": "Exponential average of the close"
+  yaxis: "Price | "
   lead: >-
     Take the daily ranges of a stock and the average of its price. The average stands for what the market
     agrees on. The high shows how far buyers could push the price above it, and the low how far sellers
@@ -942,7 +1093,11 @@ elder-ray-index:
     "\\text{EMA}(\\text{Close}, n)": o
     High: a
 vortex-indicator:
-  title: "Upward moves of 19.2 against ranges of 18.2: a rising vortex of 1.05"
+  title: "Upward moves of 19.2 divided by true ranges of 18.2: a positive vortex of 1.05"
+  names:
+    "\\text{Sum}(\\text{VM Plus}, n)": "Sum of the upward moves"
+    "\\text{Sum}(\\text{True Range}, n)": "Sum of the true ranges"
+  yaxis: "Price | "
   lead: >-
     Take the daily ranges of a rising stock. Each blue line runs from the low of a day to the high of
     the next. In a rise those lines are long. The indicator divides them by the ranges of the days, and
@@ -956,7 +1111,13 @@ vortex-indicator:
     "\\text{Sum}(\\text{True Range}, n)": o
   formula: 2
 choppiness-index:
-  title: "A choppy market: ten daily ranges of 56 together cover only 10"
+  title: "Ten true ranges add up to 56 while the price stays within a range of 10: a choppy market"
+  names:
+    "\\text{Sum}(\\text{True Range}, n)": "Sum of the true ranges"
+    "\\text{Max}(\\text{High}, n)": "Highest high of the window"
+    "\\text{Min}(\\text{Low}, n)": "Lowest low of the window"
+    "n": "Number of days"
+  yaxis: "Price | "
   lead: >-
     Take ten days on which a price jumps up and down. The daily ranges, with the jumps between the days,
     add up to 56, but the price stays between 102 and 112. In a clean trend the two would be about the
@@ -1005,6 +1166,10 @@ relative-strength:
     On the last day of 2025 Alphabet's rating of 99 was the highest of the five and Microsoft's 1 the
     lowest, with 80 as the cut-off for leaders:
 midpoint-price:
+  names:
+    "\\text{Max}(\\text{High}, n)": "Highest high of the window"
+    "\\text{Min}(\\text{Low}, n)": "Lowest low of the window"
+  yaxis: "Price | "
   title: "Halfway between the highest high and the lowest low of 20 days: 111.65"
   lead: >-
     Take 20 days of a stock with their daily ranges. The midpoint price takes the highest high and the lowest low
@@ -1019,7 +1184,10 @@ midpoint-price:
   chart: 'The Midpoint Price of Amazon bottomed at 85.39 in January 2023 and peaked at 240.68 in November 2025:'
   formula: -1
 holt-winters-channel:
-  title: "A smoothed price of 112.6, with an upper limit of 114.73"
+  title: "A smoothed price of 112.6 with an upper band of 114.73"
+  names:
+    "\\text{Var}_{t-1}": "Variance the day before"
+  yaxis: "Price | "
   lead: >-
     Take a price with a smooth line that follows its level and its trend. The variance is that of the
     misses of the line, and recent misses count more. After a calm period the channel is narrow and after
@@ -1036,6 +1204,9 @@ holt-winters-channel:
     Multiplier: v
     "\\text{Var}_{t-1}": o
 gann-hilo-activator:
+  names:
+    "\\text{High Average}_{t-1}": "Average of the highs the day before"
+  yaxis: "Price | "
   title: "The close of 108.2 is above the average high of 107.1: a rise"
   cut:
     - "A close above the activator means the trend is up and the line is the stop beneath the price, and a close below it means the trend is down and the line is the stop above it."
@@ -1054,6 +1225,7 @@ gann-hilo-activator:
     Close: a
   formula: 2
 zig-zag:
+  yaxis: "Price | "
   title: "Only turns of at least 10% count: from 60 the price had to reach 54"
   lead: >-
     Take a price that rises to 60 and then falls. Small moves do not count. Only when it drops 10% from
@@ -1070,6 +1242,10 @@ zig-zag:
     The Zig Zag line for silver ran from a swing low of 17.40 in September 2022 to a swing high of 82.67
     in December 2025:
 guppy-multiple-moving-averages-gmma:
+  names:
+    "\\operatorname{mean}\\left(\\text{Short EMA}_{n}\\right)": "Average of the six fast averages"
+    "\\operatorname{mean}\\left(\\text{Long EMA}_{n}\\right)": "Average of the six slow averages"
+  yaxis: "Price | "
   title: "Six fast averages lie 4.1 above six slow ones: a clear rise"
   cut:
     - "The Group Spread is positive when the short group lies above the long group, and its sign changes where the groups cross."
@@ -1088,6 +1264,10 @@ guppy-multiple-moving-averages-gmma:
     "\\operatorname{mean}\\left(\\text{Long EMA}_{n}\\right)": o
   formula: 4
 williams-alligator:
+  title: "Three averages of the price: spread apart in a trend, close together without one"
+  names:
+    "n_{\\text{jaw}}": "Number of days in the jaw"
+  yaxis: "Price | "
   lead: >-
     Take a price with three averages: the slow jaw, the teeth in rose and the fast lips in green. When the lines
     lie on top of each other the alligator sleeps and there is no trend. When they open up, there is. The jaw takes
@@ -1100,9 +1280,11 @@ williams-alligator:
   color:
     Median Price: a
     n_{\text{jaw}}: o
-  title: "Three averages of a price: they fan out in a trend and tangle without one"
 true-range-tr:
-  title: "After a jump the true range counts from the close of yesterday: 10"
+  title: "The price opened above yesterday's close, so the true range counts from that close: 10"
+  names:
+    "\\text{Close}_{t-1}": "Close the day before"
+  yaxis: "Price | "
   lead: >-
     Take a stock that closed at 100 and trades between 104 and 110 the next day. The range of the day
     is only 6, but someone who held it overnight saw a move of 10. The true range includes the jump, by
@@ -1121,7 +1303,11 @@ true-range-tr:
     High: a
     Low: o
 average-true-range-atr:
-  title: "An average true range of 3.94: how far the price moves on a usual day"
+  title: "The average true range is 3.94: how far the price moves on an average day"
+  names:
+    "TR": "True range of the day"
+    "n": "Number of days"
+  yaxis: "True range | "
   lead: >-
     Take the true range of a stock on 40 days, with much wilder days after day 23. The average follows more slowly,
     as each day counts for one part in 14. It says how much a stock usually moves in a day, and is often used to
@@ -1137,7 +1323,8 @@ average-true-range-atr:
     TR: a
     "n": o
 normalized-average-true-range:
-  title: "A usual daily range of 3.94 is 4% of a price of 98.50"
+  title: "An average true range of 3.94 is 4% of the price of 98.50"
+  yaxis: "True range | "
   lead: >-
     Take a stock whose average true range is 3.94 today, with a price of $98.50. In dollars a stock of $400 that
     moves $4 a day looks just as wild, but as a share of the price it moves four times less. Dividing by the price
@@ -1153,7 +1340,10 @@ normalized-average-true-range:
     lowest point:
   formula: -1
 average-day-range:
-  title: "From low to high, a day covers 6 on average"
+  title: "The difference between high and low is 6 on average"
+  names:
+    "n": "Number of days"
+  yaxis: "Daily range | "
   lead: >-
     Take five days with their high and low. The range of a day is the distance between them, and the average says
     how much the price usually moves from low to high. Jumps between the days do not count:
@@ -1169,6 +1359,10 @@ average-day-range:
     "n": v
   formula: -1
 keltner-channels:
+  names:
+    "k": "Width in average true ranges"
+    "\\text{ATR}(a)": "Average true range"
+  yaxis: "Price | "
   title: "A channel 2 average true ranges wide on each side, up to 115.2"
   lead: >-
     Take a price with a 20-day average. The channel lies two average true ranges above and below it. In a strong
@@ -1186,6 +1380,10 @@ keltner-channels:
     "\\text{ATR}(a)": o
     k: v
 original-keltner-channels:
+  names:
+    "k": "Multiplier of the average range"
+    "\\text{SMA}(\\text{High} - \\text{Low}, n)": "Average daily range"
+  yaxis: "Price | "
   title: "A channel one average daily range on each side, up to 114.9"
   cut:
   - >-
@@ -1207,6 +1405,9 @@ original-keltner-channels:
     "\\text{SMA}(\\text{High} - \\text{Low}, n)": o
     k: v
 aberration-bands:
+  names:
+    "\\text{ATR}(a)": "Average true range"
+  yaxis: "Price | "
   title: "Bands one average true range from the middle, up to 115.9"
   lead: >-
     Take a stock with its typical price averaged over only five days, so the middle band stays close to the price.
@@ -1223,7 +1424,11 @@ aberration-bands:
     Middle Band: a
     "\\text{ATR}(a)": o
 bollinger-bands:
-  title: "Bands 2 standard deviations from the average, wide when prices swing"
+  title: "Bands 2 standard deviations from the average: wider when volatility rises"
+  names:
+    "k": "Number of standard deviations"
+    "\\text{StdDev}(\\text{Close}, n)": "Standard deviation of the close"
+  yaxis: "Price | "
   lead: >-
     Take a price with its 20-day average. The bands lie two standard deviations away. In calm weeks they come together,
     and after a large move they spread out, so what counts as far depends on how much the stock has been moving.
@@ -1238,6 +1443,10 @@ bollinger-bands:
     "\\text{StdDev}(\\text{Close}, n)": o
     k: v
 price-bands:
+  names:
+    "k": "Multiplier of the width"
+    "Width": "Average gap of the two averages"
+  yaxis: "Price | "
   title: "Bands at a set width around the average, up to 114.2"
   lead: >-
     Take a stock with its 20-day average. The width of the bands is not taken from the price itself, but from how
@@ -1255,6 +1464,9 @@ price-bands:
     k: v
     Width: o
 moving-average-envelope:
+  names:
+    "p": "Distance from the middle | 2.5%"
+  yaxis: "Price | "
   title: "An envelope 2.5% above and below the average, up to 114.3"
   lead: >-
     Take a stock with its 20-day average. The envelope lies a fixed 2.5% above and below it. Unlike Bollinger Bands
@@ -1271,6 +1483,10 @@ moving-average-envelope:
     The upper band of the moving average envelope for USD/JPY peaked at 164.44 in July 2024 and was at 160.08 at
     the end of 2025:
 donchian-channels:
+  names:
+    "\\text{High}_{t-1}": "High of each of the last days"
+    "n": "Number of days"
+  yaxis: "Price | "
   title: "A channel from the lowest low to the highest high of 12 days"
   lead: >-
     Take a price with the highest and the lowest price of the twelve days before. The channel moves in
@@ -1285,6 +1501,9 @@ donchian-channels:
     "\\text{High}_{t-1}": a
     "n": o
 volatility-cone:
+  names:
+    "\\text{StdDev}(\\text{Log Return}, \\text{Window})": "Standard deviation of the log returns"
+  yaxis: "Volatility, a year | %"
   title: "Volatility today lies midway in its past range, for each window"
   lead: >-
     Take the volatility of a stock over windows of 10 to 250 days. The bars show the lowest and highest
@@ -1301,7 +1520,11 @@ volatility-cone:
     "\\text{StdDev}(\\text{Log Return}, \\text{Window})": a
     Periods per Year: o
 supertrend:
-  title: "A band below the price in a rise, which flips above it in a fall"
+  title: "The band runs below the price in an uptrend and above it in a downtrend"
+  names:
+    "\\text{Final Lower Band}_{t-1}": "Final lower band the day before"
+    "\\text{Close}_{t-1}": "Close the day before"
+  yaxis: "Price | "
   lead: >-
     Take a price with a line at a distance of 2.5 average true ranges. In a rise the blue line runs below
     the price, and it may go up but never down. When the price closes below it, the trend flips and the
@@ -1318,7 +1541,10 @@ supertrend:
     "\\text{Close}_{t-1}": g
   formula: 4
 profit-maximizer:
-  title: "A stop follows the average up and never down: it stays at 104.3"
+  title: "The stop follows the average up but never down: it stays at 104.3"
+  names:
+    "\\text{Long Stop}_{t-1}": "Long stop the day before"
+  yaxis: "Price | "
   lead: >-
     Take a price, the dashed line, with its average in green. The stop follows the average instead of
     the price, so a single bad day does not trigger it. In a rise it only moves up. On the marked day
@@ -1335,7 +1561,11 @@ profit-maximizer:
     Average: g
   formula: 3
 atr-trailing-stop:
-  title: "A trailing stop sits 7.8 below a rising price"
+  title: "A trailing stop 7.8 below the price: 3 average true ranges of 2.6"
+  names:
+    "k": "Multiplier of the range"
+    "\\text{ATR}(n)": "Average true range"
+  yaxis: "Price | "
   lead: >-
     Take a rising stock. The stop follows it at three average true ranges, far enough to survive normal
     days. It moves up with the price and never down, so it locks in the gain. The distance is the loss
@@ -1373,7 +1603,10 @@ bollinger-b-and-bandwidth:
   alt: "A price between its Bollinger Bands, with %B below it. It is 1 at the upper band, 0 at the lower one, and ends at 0.75."
 
 mass-index:
-  title: "The gap between two smoothed ranges peaks: a mass index of 10.31"
+  title: "The ratio of two smoothed ranges, summed over 9 days, peaks at 10.31"
+  names:
+    "\\texttt{sum\\_window}": "Number of days summed"
+  yaxis: "Daily range | "
   lead: >-
     Take the range of each day. When days become wider, the line that is smoothed once rises before the
     one smoothed twice, and their ratio goes above 1. The index adds up that ratio over nine days here.
@@ -1390,7 +1623,11 @@ mass-index:
     "\\texttt{sum\\_window}": v
   formula: -1
 chandelier-exit:
-  title: "Exit at 14: three average ranges below the highest high of 20"
+  title: "Exit level of 14: three average true ranges below the highest high of 20"
+  names:
+    "\\text{Highest High}(n)": "Highest high of the window"
+    "k": "Multiplier of the range"
+  yaxis: "Price | "
   lead: >-
     Take a stock that rose to 20 and moves 2 on a usual day. The exit hangs three of those ranges below
     the highest point, like a chandelier from a ceiling. It rises with each new high. Someone who holds
@@ -1407,7 +1644,11 @@ chandelier-exit:
     The long exit of Tesla's Chandelier Exit climbed to 447.64 at the end of 2025 from 221.15 in April
     2025, while its short exit peaked at 474.71 in late December:
 safezone-stop:
-  title: "A stop at 103.4: twice the usual drop below the low of yesterday"
+  title: "A stop at 103.4: yesterday's low less twice the average drop of the low"
+  names:
+    "\\text{Low}_{t-1}": "Low the day before"
+    "k": "Multiplier of the average drop"
+  yaxis: "Price | "
   lead: >-
     Take the lows of a rising stock. Now and then the low drops below that of the day before, here by
     0.6, 1.2 and 0.6, or 0.8 on average. That is the noise of the trend. The stop is placed two of those
@@ -1424,6 +1665,9 @@ safezone-stop:
     k: v
     Average Downside Penetration: o
 chaikin-volatility:
+  names:
+    "\\text{Range Average}_{t-n_{\\text{ROC}}}": "Range average n days earlier"
+  yaxis: "Average high less low | "
   lead: >-
     Take the distance between the high and the low of each day, averaged. Ten days ago it was 10 and now
     it is 15. The indicator is the change over that time, so it does not say how volatile the stock is,
@@ -1437,6 +1681,10 @@ chaikin-volatility:
     "\\text{Range Average}_{t-n_{\\text{ROC}}}": o
     Range Average: a
 relative-volatility-index-rvi:
+  title: "An index of 69.1: most of the volatility of the last ten days was on rising days"
+  names:
+    "\\text{Wilder MA}(\\text{Up}, n)": "Average volatility on days up"
+    "\\text{Wilder MA}(\\text{Down}, n)": "Average volatility on days down"
   lead: >-
     Take the standard deviation of the price on ten days. It counts for the rises when the price went
     up that day and for the falls when it went down. The index looks like the relative strength index,
@@ -1450,11 +1698,11 @@ relative-volatility-index-rvi:
   color:
     "\\text{Wilder MA}(\\text{Up}, n)": a
     "\\text{Wilder MA}(\\text{Down}, n)": o
-  title: "At 69.1, most of the volatility of the last ten days was on days up"
   alt: "A price with the relative volatility index below it, which moves around 50 and ends at 69.1."
 
 acceleration-bands:
-  title: "Bands that widen as daily ranges widen, here to 8% from the price"
+  title: "The bands widen with the daily range, here to 8% from the price"
+  yaxis: "Price | "
   lead: >-
     Take a day between 100 and 104. The range is set against the price, which gives a ratio of 0.08. Each
     high is raised and each low is lowered by its ratio, and the bands are the averages of those over
@@ -1471,6 +1719,10 @@ acceleration-bands:
     Low: o
     Multiplier: v
 chande-kroll-stop:
+  names:
+    "\\text{Highest High}(n)": "Highest high of the window"
+    "\\text{ATR}(n)": "Average true range"
+  yaxis: "Price | "
   title: "Two stops trail the price: 107.7 for a long trade, one for a short trade"
   lead: >-
     Take a price with two stops. A first stop lies 1.5 average true ranges below the highest price of
@@ -1488,7 +1740,8 @@ chande-kroll-stop:
     "\\text{ATR}(n)": o
   formula: 0
 adaptive-price-zone-apz:
-  title: "A zone around the price that widens with its swings, up to 101.55"
+  title: "A zone around the price that widens with volatility, up to 101.55"
+  yaxis: "Price | "
   lead: >-
     Take a price that moves sideways, with a middle band that is smoothed twice but over a few days only.
     The zone hugs the price. When the price steps out of it in a market without a trend, it tends to come
@@ -1505,6 +1758,7 @@ adaptive-price-zone-apz:
     Range: o
     Multiplier: v
 price-distance:
+  yaxis: "Price | "
   lead: >-
     Take a stock that closed at 100, opens at 103, falls to 99, rises to 108 and closes at 105. From the
     open to the close it rose only 2, but it covered far more ground. The formula estimates the whole
@@ -1523,7 +1777,8 @@ price-distance:
     Close: v
     Open: g
 market-thermometer:
-  title: "The high of today sticks out 3 above that of yesterday"
+  title: "Today's high is 3 above yesterday's high"
+  yaxis: "Price | "
   cut:
     - "Elder (2002) uses it to manage trades: a temperature far above its average, he uses three times, is a burst of volatility in which to take profits, and several quiet periods below the average a calm that often precedes an explosive move."
   lead: >-
@@ -1543,7 +1798,12 @@ market-thermometer:
     High: a
     Low: o
 squeeze-momentum-ttm-squeeze:
-  title: "The close is 3.85 above the middle of its range: momentum turned up"
+  yaxis: "Close less the middle of the range | "
+  title: "The close is 3.85 above the middle of its range: momentum has turned positive"
+  names:
+    "\\text{Max}(\\text{High}, n)": "Highest high of the window"
+    "\\text{Min}(\\text{Low}, n)": "Lowest low of the window"
+    "n": "Number of days | 20"
   lead: >-
     Take the close of 20 days, each less the middle of the range and the average of the window. A straight
     line through those distances ends at the momentum. The squeeze itself is the calm before it, when
@@ -1561,7 +1821,11 @@ squeeze-momentum-ttm-squeeze:
     "n": "y"
   formula: 3
 standard-deviation-channel:
-  title: "A straight line through the price, with a channel up to 117.6"
+  title: "A regression line through the price, with an upper band at 117.6"
+  names:
+    "k": "Number of standard deviations"
+    "\\text{StdDev}(\\text{Close})": "Standard deviation of the close"
+  yaxis: "Price | "
   lead: >-
     Take a price with the straight line that fits it best. The channel runs parallel to that line, one
     standard deviation of the price above and below. It is as wide on the first day as on the last, and
@@ -1578,7 +1842,8 @@ standard-deviation-channel:
     k: v
     "\\text{StdDev}(\\text{Close})": o
 signal-to-noise-ratio-snr:
-  title: "A climb of 10 against a usual day of 2: the signal is 5 times the noise"
+  title: "A price change of 10 against an average daily range of 2: a ratio of 5"
+  yaxis: "Price | "
   lead: >-
     Take a stock that climbs from 100 to 110 in ten days, while it moves 2 on a usual day. The distance
     is the signal and the daily movement the noise. A high ratio is a clean trend, and below about 1 the
@@ -1592,6 +1857,9 @@ signal-to-noise-ratio-snr:
   formula: 2
   chart: 'The Signal-to-Noise Ratio of Apple peaked at 7.22 in May 2024 and touched zero in April 2023:'
 hilbert-transform-dominant-cycle-period-ht-dcperiod:
+  names:
+    "\\text{Dominant Cycle Period}_{t-1}": "Dominant cycle period the day before"
+  yaxis: "Price | "
   cut:
     - "A short Dominant Cycle Period means the price swings quickly and a long one that it moves in slow waves or trends."
   lead: >-
@@ -1609,6 +1877,7 @@ hilbert-transform-dominant-cycle-period-ht-dcperiod:
     Period: a
   formula: 8
 hilbert-transform-dominant-cycle-phase-ht-dcphase:
+  yaxis: "Sine of the phase | "
   lead: >-
     Take one swing of a price as a full circle of 360 degrees: the top is at 90 and the bottom at 270.
     The phase says where in its swing the price is today. The last part corrects for the delay of the
@@ -1624,6 +1893,9 @@ hilbert-transform-dominant-cycle-phase-ht-dcphase:
     Dominant Cycle Period: o
   formula: 4
 hilbert-transform-phasor-components-ht-phasor:
+  names:
+    "\\text{Detrender}_{t-3}": "Detrended price three days earlier"
+  yaxis: "Detrended price | "
   title: "A price wave split into two parts, a quarter of a cycle apart"
   lead: >-
     Take a price without its trend, the dashed wave. The first component is that wave three days later.
@@ -1639,7 +1911,8 @@ hilbert-transform-phasor-components-ht-phasor:
     "\\text{Detrender}_{t-3}": a
   formula: 3
 hilbert-transform-sine-wave-ht-sine:
-  title: "The two waves cross in a market that swings and stay apart in a trend"
+  title: "The two lines cross in a market that moves sideways and stay apart in a trend"
+  yaxis: "Sine | "
   lead: >-
     Take the place of a price in its cycle, in degrees. The grey line is the sine of it and the rose one
     the sine 45 degrees further on. While the price swings, the two cross just before each turn. In a
@@ -1655,6 +1928,7 @@ hilbert-transform-sine-wave-ht-sine:
     Angle: a
     Dominant Cycle Period: o
 mesa-sine-wave:
+  yaxis: "Sine | "
   title: "The lead sine runs ahead: 0.97 at 30 degrees, against 0.5 for the sine"
   lead: >-
     Take a price that is 30 degrees into its cycle, on its way up. The sine gives its height within the
@@ -1670,6 +1944,7 @@ mesa-sine-wave:
   color:
     Phase: a
 hilbert-transform-trend-vs-cycle-mode-ht-trendmode:
+  yaxis: "Price | "
   title: "The price is 3.0% from its trendline, over the 1.5% limit: a trend"
   lead: >-
     Take a price that first swings around its trendline and then moves away from it. In the first part,
@@ -1686,7 +1961,10 @@ hilbert-transform-trend-vs-cycle-mode-ht-trendmode:
     Trendline: o
   formula: 2
 mesa-adaptive-moving-average-mama:
-  title: "After a jump the fast average closes half the gap at once, to 102"
+  title: "After a sudden rise the average closes half the gap to the price at once, to 102"
+  names:
+    "\\text{MAMA}_{t-1}": "MAMA the day before"
+  yaxis: "Price | "
   cut:
     - "MAMA is read against the price and against FAMA, whose crossings Ehlers takes as changes of direction."
   lead: >-
@@ -1705,7 +1983,14 @@ mesa-adaptive-moving-average-mama:
     "\\text{MAMA}_{t-1}": a
   formula: 4
 swiss-army-knife-filter:
-  title: "Set as a band pass, the filter keeps only the 20-day waves"
+  yaxis: "Price, and the filter around zero | 92=0, 100, 105"
+  title: "Set as a band-pass filter, it keeps only the 20-day cycle"
+  names:
+    "\\alpha": "Bandwidth factor"
+    "\\text{Price}_{t-2}": "Price two days before"
+    "\\beta": "Cosine of the cycle angle"
+    "\\text{Band Pass}_{t-1}": "Band pass the day before"
+    "\\text{Band Pass}_{t-2}": "Band pass two days before"
   lead: >-
     Take a price with a trend, waves of 20 days and daily noise. One formula with other constants can keep each
     of these. Set as a band pass it keeps the waves of 20 days and drops the rest. It uses the prices of today and
@@ -1725,7 +2010,12 @@ swiss-army-knife-filter:
     "\\text{Band Pass}_{t-2}": e
   formula: 3
 high-pass-filter:
-  title: "With the slow waves taken out, only quick moves around zero are left"
+  yaxis: "Price, and the filter around zero | 92=0, 100, 105"
+  title: "The slow movements are removed: only the fast ones around zero are left"
+  names:
+    "\\alpha": "Smoothing factor"
+    "\\text{Price}_{t-1}": "Price the day before"
+    "\\text{High Pass}_{t-1}": "High pass the day before"
   lead: >-
     Take a price that rises in waves. This filter keeps what changes from day to day and slowly forgets the rest,
     so everything that takes longer than 40 days drops out. What is left swings around zero and can be compared
@@ -1742,7 +2032,14 @@ high-pass-filter:
     Price: o
     "\\text{High Pass}_{t-1}": a
 two-pole-high-pass-filter:
-  title: "A stricter filter: slow waves are gone and quick moves are left"
+  yaxis: "Price, and the filter around zero | 92=0, 100, 105"
+  title: "A stricter filter: the slow movements are removed and only the fast ones are left"
+  names:
+    "\\alpha": "Smoothing factor"
+    "\\text{Price}_{t-1}": "Price the day before"
+    "\\text{Price}_{t-2}": "Price two days before"
+    "\\text{Two Pole High Pass}_{t-1}": "Two-pole high pass the day before"
+    "\\text{Two Pole High Pass}_{t-2}": "Two-pole high pass two days before"
   cut:
   - >-
     Its steeper cut keeps fewer of the longer cycles than the one-pole High-Pass Filter, so the two differ at the
@@ -1767,7 +2064,14 @@ two-pole-high-pass-filter:
     "\\text{Two Pole High Pass}_{t-1}": "y"
     "\\text{Two Pole High Pass}_{t-2}": e
 butterworth-filter:
-  title: "The daily jumps are gone, and the line trails the price a little"
+  title: "The daily noise is removed, and the filtered line follows the price with a short delay"
+  names:
+    "\\alpha": "Smoothing factor"
+    "\\text{Price}_{t-1}": "Price the day before"
+    "\\text{Price}_{t-2}": "Price two days before"
+    "\\text{Butterworth}_{t-1}": "Butterworth filter the day before"
+    "\\text{Butterworth}_{t-2}": "Butterworth filter two days before"
+  yaxis: "Price | "
   lead: >-
     Take a price that rises in waves. The filter lets the slow waves through and stops those shorter than about
     12 days. The line therefore follows the trend and the waves of 20 days without the daily noise. It weighs three
@@ -1787,11 +2091,13 @@ butterworth-filter:
     "\\text{Butterworth}_{t-1}": "y"
     "\\text{Butterworth}_{t-2}": e
 gaussian-filter:
-  title: "The daily jumps are gone, with only a short delay to the price"
-  lead: >-
-    Take a price that rises in waves, and a limit of 12 days. The filter is an exponential average of an exponential
-    average, written in one step. It uses only the price of today, so it responds a little sooner than the Butterworth
-    filter and does not overshoot, but it lets a bit more noise through:
+  title: "The daily noise is removed, with only a short delay to the price"
+  names:
+    "\\alpha": "Smoothing factor"
+    "\\text{Gaussian}_{t-1}": "Filtered price yesterday"
+    "\\text{Gaussian}_{t-2}": "Filtered price two days ago"
+  yaxis: "Price | "
+  lead: "Take a price that rises in waves, and a period of 12 days. The filter is an exponential average of an exponential average, written in one step. It uses only the price of today, so it responds a little sooner than the Butterworth filter and does not overshoot, but it lets a bit more noise through:"
   draw: true
   alt: A rising price, with a smooth line that follows its waves a little sooner.
   formula: 2
@@ -1804,7 +2110,10 @@ gaussian-filter:
     "\\text{Gaussian}_{t-2}": g
     Price: o
 decycler:
-  title: "With its short waves removed, the price shows its trend: 103.92"
+  title: "With the short cycles removed, the price shows its trend: 103.92"
+  names:
+    "High Pass": "High-pass filtered price"
+  yaxis: "Price | "
   lead: >-
     Take a price that rises in waves, and filter out everything faster than about 60 days, which here includes the
     waves. Subtracting them from the price leaves the trend. That hardly lags, since only the fast part is taken
@@ -1818,11 +2127,16 @@ decycler:
     Price: a
     High Pass: o
 roofing-filter:
-  title: "Slow trend and daily noise both taken out: only the waves are left"
-  lead: >-
-    Take a price that rises in waves. First a high pass filter removes everything slower than 48 days, and then
-    a smoother removes what is faster than 10. The waves in between are left, without the trend and without the
-    noise, so an oscillator fed with the result reacts to the swings only. The second step for today:
+  yaxis: "Price, and the filter around zero | 92=0, 100, 105"
+  title: "The slow trend and the daily noise are both removed: only the cycle is left"
+  names:
+    "b": "Coefficient on yesterday's filter output"
+    "a": "Smoothing constant of the filter"
+    "High Pass": "High-pass filtered price"
+    "\\text{High Pass}_{t-1}": "High-pass filtered price yesterday"
+    "\\text{Roofing Filter}_{t-1}": "Roofing filter yesterday"
+    "\\text{Roofing Filter}_{t-2}": "Roofing filter two days ago"
+  lead: "Take a price that rises in waves. First a high pass filter removes everything slower than 48 days, and then a smoother removes what is faster than 10. The waves in between are left, without the trend and without the noise, so an oscillator fed with the result reacts to the waves only. The second step for today:"
   draw: true
   alt: A rising price, with below it smooth waves around zero.
   formula: 4
@@ -1839,13 +2153,14 @@ roofing-filter:
     a: "y"
     b: e
 even-better-sinewave:
-  title: "A wave that fades is scaled to full size, between -1 and 1"
-  lead: >-
-    Take the waves in a price, the dashed line, which are sometimes small and sometimes large. Dividing
-    the wave of the last three days by its own strength makes each swing as high as the next, between
-    -1 and 1. In a trend the line stays near one of the ends:
+  title: "A wave that gets smaller is rescaled to move between -1 and 1"
+  names:
+    "Wave": "Average wave over the last 3 days"
+    "Power": "Average squared wave over the last 3 days"
+  yaxis: "Wave | "
+  lead: "Take the waves in a price, the dashed line, which are sometimes small and sometimes large. Dividing the average wave of the last three days by the square root of the average squared wave makes each wave as high as the next, between -1 and 1. In a trend the line stays near one of the ends:"
+  alt: "A wave of changing size, dashed, and the same wave with every wave equally high."
   draw: true
-  alt: A wave of changing size, dashed, and the same wave with every swing equally high.
   chart: >-
     The Even Better Sinewave of Apple touched 1.00 in December 2024 and -1.00 in January 2023, and ended
     2025 at -0.98:
@@ -1855,13 +2170,14 @@ even-better-sinewave:
     Power: o
   formula: 5
 detrended-synthetic-price:
+  names:
+    "\\text{EMA}\\left(\\text{Price}, \\frac{\\text{Window}}{4}\\right)": "Exponential average over 6 days"
+    "\\text{EMA}\\left(\\text{Price}, \\frac{\\text{Window}}{2}\\right)": "Exponential average over 12 days"
+  yaxis: "Price | "
+  lead: "Take a price that moves in a cycle of about 24 days, averaged over a quarter and over half of that cycle. The trend is in both, so it drops out of the difference. What is left rises and falls along with the cycle, with little delay. On the last day:"
   title: "The 6-day average is 1.2 above the 12-day one: the price is rising"
   cut:
     - "Above zero the price is in the rising half of the cycle and below zero in the falling half."
-  lead: >-
-    Take a price that swings in a cycle of about 24 days, averaged over a quarter and over half of that
-    cycle. The trend is in both, so it drops out of the difference. What is left rises and falls along
-    with the cycle, with little delay. On the last day:
   draw: true
   alt: Two averages of a price, joined by vertical lines that swing from plus to minus.
   chart: >-
@@ -1873,7 +2189,12 @@ detrended-synthetic-price:
     "\\text{EMA}\\left(\\text{Price}, \\frac{\\text{Window}}{2}\\right)": o
   formula: 0
 center-of-gravity-oscillator-cg:
-  title: "The balance point of five prices lies near the middle of the window"
+  title: "The centre of gravity of five prices lies near the middle of the window"
+  names:
+    "Window": "Number of days | 5 days"
+    "(i + 1)": "Weight of the price (1 for today)"
+    "\\text{Price}_{t-i}": "Median price i periods ago"
+  yaxis: "Price | "
   reword:
     "The oscillator is minus the average": "The oscillator is minus the average position of the prices in the window, weighted by the prices themselves, counting back from the latest one. For flat prices it is -(Window + 1) / 2, -5.5 with the default window; when the latest prices are higher, they pull the balance point towards position 1 and the oscillator rises above that level. Ehlers (2002) designed it as a smoothed oscillator with essentially no lag, and its turns, the oscillator crossing its trigger, mark the turns of the cycle."
   lead: >-
@@ -1894,11 +2215,12 @@ center-of-gravity-oscillator-cg:
     "(i + 1)": o
     Window: v
 reflex-oscillator:
-  title: "The price bulged above the straight line: a reflex of 1.6"
-  lead: >-
-    Take a smoothed price and draw a straight line between the first and the last day of the window. The
-    shaded distance to that line is the part of the move that is not trend. Its average is divided by
-    its usual size, so the oscillator has the same scale for every stock:
+  title: "The smoothed price rose above the straight line: a reflex of 1.6"
+  names:
+    "Reflex Sum": "Average distance to the straight line"
+    "Mean Square": "Average of the squared distances"
+  yaxis: "Smoothed price | "
+  lead: "Take a smoothed price and draw a straight line between the first and the last day of the window. The shaded distance to that line is the part of the move that is not trend. Its average is divided by the square root of the average of the squared distances, so the oscillator has the same scale for every stock:"
   draw: true
   alt: >-
     A smooth price line with a straight line between two of its points, and the area between them shaded.
@@ -1910,11 +2232,12 @@ reflex-oscillator:
     Reflex Sum: a
     Mean Square: o
 trendflex:
+  names:
+    "Trendflex Sum": "Average distance from today to earlier days"
+    "Mean Square": "Average of the squared distances"
+  yaxis: "Smoothed price | "
+  lead: "Take a smoothed price and compare today with each earlier day of the window. In a rise all of those distances point the same way, so their average is large. Unlike the reflex oscillator, no trend is taken out first. Divided by the square root of the average of the squared distances:"
   title: "The price today is above every earlier day: a trendflex of 1.5"
-  lead: >-
-    Take a smoothed price and compare today with each earlier day of the window. In a rise all of those
-    distances point the same way, so their average is large. Unlike the reflex oscillator, no trend is
-    taken out first. Divided by its usual size:
   draw: true
   alt: A smooth price line that rises, with vertical lines from each earlier day up to the level of today.
   formula: 3
@@ -1924,7 +2247,15 @@ trendflex:
     Trendflex Sum: a
     Mean Square: o
 cyber-cycle:
-  title: "The cycle, 0.92, is below its trigger of 1.63: it has turned down"
+  title: "The cycle, 0.39 today, is below its trigger, yesterday's 0.92: it has turned down"
+  names:
+    "Alpha": "Smoothing factor of the high-pass filter"
+    "Smooth": "Four-period triangular average of the price"
+    "\\text{Smooth}_{t-1}": "Triangular average of the price yesterday"
+    "\\text{Smooth}_{t-2}": "Triangular average of the price two days ago"
+    "\\text{Cycle}_{t-1}": "Cycle value yesterday"
+    "\\text{Cycle}_{t-2}": "Cycle value two days ago"
+  yaxis: "Cycle | "
   lead: >-
     Take a price from which the trend is removed, so that only its cycle is left. The dashed line is the
     same cycle one day later. The two cross at each turn, which gives the signal. The cycle is built from
@@ -1948,6 +2279,11 @@ seasonality:
     Averaged over the years of the example, October was the strongest month at 5.27% and September the
     weakest at -2.52%:
 calendar-effects:
+  names:
+    "a": "Average return on other days"
+    "b": "Extra return on turn-of-month days"
+    "D_{t}": "Turn-of-month dummy variable"
+    "e_{t}": "Error term, the unexplained return"
   title: "Turn-of-month days return 0.07% on average, other days 0.03%"
   lead: >-
     Take the daily returns of an index and mark the days around the turn of the month with a 1. On all other days
@@ -1965,7 +2301,11 @@ calendar-effects:
     D_{t}: v
     e_{t}: g
 indicator-summary:
-  title: "A value of 65 today is as high as or higher than 84% of the past"
+  title: "Today's value of 65 is higher than or equal to 84% of the past values"
+  names:
+    "\\text{Count}_{t}": "Count of values at or below today"
+    "N_{t}": "Number of values so far"
+  yaxis: "Times the value occurred | "
   lead: >-
     Take all earlier values of an indicator and count how many were at or below the value of today. That
     says more than the value itself: a strength index of 65 is ordinary for one stock and rare for another.
@@ -1979,7 +2319,11 @@ indicator-summary:
     N_{t}: o
   chart: 'Where Nvidia''s RSI stands in its own history, and what the shares did after it fell below 30:'
 factor-analysis:
-  title: "Stocks with a high score mostly did better afterwards: a rank link of 0.89"
+  names:
+    "f_{i,t}": "Factor score of each ticker"
+    "R_{i,t}": "Forward return of each ticker"
+  yaxis: "Rank of the forward return | "
+  title: "Stocks with a high score mostly did better afterwards: a rank correlation of 0.89"
   lead: >-
     Take six stocks, ranked by an indicator, such as momentum, and again by what they returned afterwards. Every
     dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here only
@@ -1995,7 +2339,8 @@ factor-analysis:
     f_{i,t}: a
     R_{i,t}: o
 heikin-ashi-candles:
-  title: "Averaged candles: a run of blue shows the rise, grey the pause"
+  title: "Averaged candles: blue while the price rises, grey while it falls"
+  yaxis: "Price | "
   lead: >-
     Take the candles of 18 days, with the ordinary close as the dashed line. Each new candle starts halfway
     the one before and ends at the average price of the day. Small steps back disappear, so a trend is
@@ -2013,6 +2358,10 @@ heikin-ashi-candles:
     Low: o
     Close: v
 williams-fractals:
+  names:
+    "\\text{High}_{t-\\text{Right Bars}}": "High of the candidate day"
+    "Other High": "Highest high of the other days"
+  yaxis: "Price | "
   lead: >-
     Take five days in a row. When the middle one has the highest high, it is marked as an up fractal,
     a small peak. That is only known two days later, when the right side is complete. A rise above the
@@ -2030,6 +2379,7 @@ td-sequential:
     Apple's buy setup reached 9 only once, in January 2025, and its sell setup reached 9 in February 2025
     and again in later months, the last in December 2025:
 liquidity-sweep:
+  yaxis: "Price | "
   title: "The price dips to 98.2, below an earlier low of 100, and closes above it"
   lead: >-
     Take a stock with a low of 100 on day 3. Many sell orders wait just below such a level. On day 6 the
@@ -2051,11 +2401,12 @@ liquidity-sweep:
     Close: a
     Low: o
 fair-value-gaps:
+  names:
+    "Gap Top": "Upper edge of the gap"
+    "Gap Bottom": "Lower edge of the gap"
+  yaxis: "Price | "
+  lead: "Take three days, of which the second rises fast. The low of day 3 lies above the high of day 1, so the price jumped over the range between 102 and 105 and no trades took place there. Prices often return to such a gap later, and traders watch whether it holds:"
   title: "No trades between 102 and 105: a gap of 3 left by a fast rise"
-  lead: >-
-    Take three days, of which the second rises fast. The low of day 3 lies above the high of day 1, so
-    between 102 and 105 the price passed only once and hardly anybody could trade. Prices often return
-    to such a gap later, and traders watch whether it holds:
   draw: true
   alt: Three rising candles, where the low of the third lies above the high of the first.
   numbers: "[a:105] - [o:102] = 3"
@@ -2065,11 +2416,12 @@ fair-value-gaps:
     Gap Bottom: o
   chart: 'The fair value gaps of Apple in 2025. A 1 is a gap upwards and a -1 a gap downwards:'
 event-filter:
+  yaxis: "Running sum of the changes | "
+  names:
+    "\\text{Upper Sum}_{t-1}": "Upper sum of the changes yesterday"
+    "y_{t}": "Log return today"
+  lead: "Take the daily changes of a price and add them up, never below zero. When the sum passes the threshold of 2, the day is marked as an event and the sum starts again from zero. So a model gets a day to learn from only when something has happened. On the first violet day:"
   title: "An event is marked when the changes add up to 2, here 2.2"
-  lead: >-
-    Take the daily changes of a price and add them up, never below zero. When the sum passes the threshold
-    of 2, the day is marked as an event and the count starts again. So a model gets a day to learn from
-    only when something has happened. On the first violet day:
   draw: true
   alt: Bars that add up the changes until they pass a line, after which the count starts again.
   chart: >-
@@ -2081,10 +2433,11 @@ event-filter:
     y_{t}: o
   formula: 0
 triple-barrier-labels:
-  lead: >-
-    Take a position that is closed at a profit of 3%, at a loss of 1.5% or after ten days, whatever comes
-    first. Here the price touches the upper line on day 8, so the label is 1. The two levels are set in
-    steps of the volatility, so a wild stock gets more room. The upper one:
+  names:
+    "Profit Taking": "Profit-taking multiple of the volatility | 2x"
+    "\\sigma_{t}": "Volatility of the returns up to today"
+  yaxis: "Price | "
+  lead: "Take a position that is closed at a profit of 3%, at a loss of 1.5% or after ten days, whatever comes first. Here the price touches the upper line on day 8, so the label is 1. The two levels are set in steps of the volatility, so a volatile stock gets more room. The upper one:"
   draw: true
   alt: A price inside a box, which leaves it through the top.
   formula: 1
@@ -2096,6 +2449,10 @@ triple-barrier-labels:
     Profit Taking: a
     "\\sigma_{t}": v
 fixed-horizon-labels:
+  names:
+    "p_{t+h}": "Price at the end of the horizon"
+    "p_{t}": "Price today"
+  yaxis: "Price | "
   title: "Up 4% after nine days, over the 3% threshold: labelled a rise"
   lead: >-
     Take a price today and nine days later. The label is 1 when the return in between is above a threshold,
@@ -2110,7 +2467,13 @@ fixed-horizon-labels:
     p_{t+h}: a
     p_{t}: o
 trend-scanning-labels:
-  title: "The line over 10 days fits the prices best, so it sets the label"
+  title: "The line over 10 days has the most significant slope, so it sets the label"
+  names:
+    "b_{1}": "Slope of the straight line"
+    "SSR": "Sum of squared residuals"
+    "L": "Number of days in the window | 10 days"
+    "\\sum_{l=0}^{L - 1} \\left(l - \\operatorname{mean}\\left(l\\right)\\right)^{2}": "Sum of squared deviations of the day numbers"
+  yaxis: "Price | "
   lead: >-
     Take the prices that follow today and draw a straight line through the first 5, 10 or 14 of them.
     The window whose slope is clearest, measured by its t-value, gives the label: 1 for a rise and -1
@@ -2128,7 +2491,12 @@ trend-scanning-labels:
     "\\sum_{l=0}^{L - 1} \\left(l - \\operatorname{mean}\\left(l\\right)\\right)^{2}": g
     L: v
 tail-set-labels:
-  title: "Only the two best and the two worst of twelve stocks get a label"
+  title: "Only the two highest and the two lowest scores of twelve stocks get a label"
+  names:
+    "p_{t+h}": "Price at the end of the horizon"
+    "p_{t}": "Price today"
+    "\\sigma_{t}": "Volatility of the returns up to today"
+  yaxis: "Score | "
   lead: >-
     Take twelve stocks and rank them by their return over the next days, measured in their own volatility.
     Only the two at the top and the two at the bottom get a label, and the unclear cases in the middle
@@ -2145,6 +2513,10 @@ tail-set-labels:
     p_{t}: o
     "\\sigma_{t}": v
 matrix-flag-labels:
+  names:
+    "W_{d,j}": "Template weight of the cell"
+    "D_{d,j}": "Share of the prices in the cell"
+  yaxis: "Price decile of the window | 1=low, 10=high"
   title: "A price that follows the weighted cells of a flag pattern"
   cut:
     - "The Label is 1 when the Score reaches the threshold, else 0."
@@ -2163,6 +2535,9 @@ matrix-flag-labels:
     W_{d,j}: a
     D_{d,j}: o
 label-uniqueness:
+  names:
+    "c_{t}": "Number of labels open on the day"
+  yaxis: "none"
   title: "Label 1 shares its days with others, so 58% of it is unique"
   lead: >-
     Take three labels that each look a few days ahead. On the days where they overlap they are based on
@@ -2178,6 +2553,11 @@ label-uniqueness:
   color:
     c_{t}: a
 sample-weights:
+  names:
+    "\\text{Raw Weight}_{i}": "Raw weight of observation i"
+    "N": "Number of observations"
+    "\\text{Raw Weight}_{j}": "Raw weight of each observation"
+  yaxis: "Raw weight | "
   title: "Observation 1 counts for 6 of a total of 12, twice an average one"
   lead: >-
     Take four observations for a model. The raw weight is the return that belongs to an observation alone,
@@ -2194,7 +2574,11 @@ sample-weights:
     "\\text{Raw Weight}_{j}": v
     N: o
 bet-sizes:
-  title: "The surer the forecast, the larger the bet: 0.34 at a chance of 70%"
+  title: "The higher the probability, the larger the bet: 0.34 at 70%"
+  names:
+    "\\text{Side}_{i}": "Side of the bet, 1 for a purchase"
+    "z_{i}": "Score of the probability"
+  yaxis: "Size of the bet | "
   lead: >-
     Take a model that says a stock will rise with a probability of 70%. At 50% it knows nothing and the
     position is zero, and at nearly 100% it is full size. The probability is turned into a score and then
@@ -2208,7 +2592,11 @@ bet-sizes:
     z_{i}: a
   formula: 5
 percentage-volume-oscillator-pvo:
-  title: "Volume picks up: the fast average is 37% above the slow one"
+  title: "Volume is rising: its fast average is 37% above the slow one"
+  names:
+    "\\text{MA}(\\text{Volume}, n_{\\text{short}})": "Fast exponential average of the volume"
+    "\\text{MA}(\\text{Volume}, n_{\\text{long}})": "Slow exponential average of the volume"
+  yaxis: "Volume | "
   lead: >-
     Take the volume of each day, with an average over 5 and over 20 days. When more people start to trade,
     the fast average rises above the slow one. A move of the price with a positive value has more support
@@ -2224,7 +2612,11 @@ percentage-volume-oscillator-pvo:
     "\\text{MA}(\\text{Volume}, n_{\\text{short}})": a
     "\\text{MA}(\\text{Volume}, n_{\\text{long}})": o
 true-strength-index-tsi:
-  title: "Most moves went up: the net move is 84% of all movement"
+  title: "The smoothed price change is 84% of the smoothed absolute change"
+  names:
+    "\\text{EMA}(\\text{EMA}(\\text{Momentum}, r), s)": "Smoothed price change"
+    "\\text{EMA}\\left(\\text{EMA}\\left(\\left\\lvert \\text{Momentum}\\right\\rvert, r\\right), s\\right)": "Smoothed size of the price change"
+  yaxis: "Daily change | "
   lead: >-
     Take the daily price changes, the grey bars, smoothed twice. The blue line keeps the plus and minus
     signs, and the orange one only looks at the size. When nearly all moves go up the two are close and
@@ -2239,6 +2631,7 @@ true-strength-index-tsi:
     "\\text{EMA}\\left(\\text{EMA}\\left(\\left\\lvert \\text{Momentum}\\right\\rvert, r\\right), s\\right)": o
     "\\text{EMA}(\\text{EMA}(\\text{Momentum}, r), s)": a
 smi-ergodic-indicator:
+  yaxis: "Indicator | "
   title: "The indicator is 11.1 below its signal line: momentum is falling"
   lead: >-
     Take the smoothed momentum of a price, between -100 and 100, and an average of it as the signal line.
@@ -2255,6 +2648,11 @@ smi-ergodic-indicator:
     SMI Ergodic Indicator: a
     Signal Line: o
 coppock-curve:
+  yaxis: "Return and Coppock curve | %"
+  names:
+    "\\text{ROC}(\\text{Close}, n_{\\text{ROC},\\text{long}})": "Return over 14 months | 6%, 7% and 8%"
+    "\\text{ROC}(\\text{Close}, n_{\\text{ROC},\\text{short}})": "Return over 11 months | 4%, 4% and 5%"
+    "n_{\\text{WMA}}": "Number of months in the average | 3 months"
   title: "Returns over 14 and 11 months, added and smoothed: 11.83"
   lead: >-
     Take the return of an index over the last 14 and the last 11 months, updated each month. The curve
@@ -2272,7 +2670,11 @@ coppock-curve:
     "\\text{ROC}(\\text{Close}, n_{\\text{ROC},\\text{short}})": o
     n_{\text{WMA}}: v
 directional-movement-index-dmi:
-  title: "Upward movement is twice the downward one: an index of 33.3"
+  title: "The positive indicator is twice the negative one: an index of 33.3"
+  names:
+    "Plus DI": "Positive directional indicator"
+    "Minus DI": "Negative directional indicator"
+  yaxis: "Directional indicator | "
   lead: >-
     Take the strength of the upward and of the downward moves in a stock. When the blue line lies above
     the orange one, the price sets more new highs than new lows. The index looks at the distance between
@@ -2286,7 +2688,8 @@ directional-movement-index-dmi:
     Minus DI: o
   formula: 4
 internal-bar-strength-ibs:
-  title: "The close lies at 80% of its daily range, near the high"
+  title: "The close is at 80% of the daily range, near the high"
+  yaxis: "Price | "
   lead: >-
     Take five days with their range and their close. A close at the low gives 0 and a close at the high
     1. In stock indices, days that ended near their low were often followed by a better one, and the other
@@ -2307,7 +2710,10 @@ internal-bar-strength-ibs:
     High: v
   formula: 0
 qstick:
-  title: "Closes sit above opens by 1.4 on average over five days"
+  title: "The close is 1.4 above the open on average over five days"
+  names:
+    "n": "Number of days | 5 days"
+  yaxis: "Price | "
   lead: >-
     Take five days with their open and close. The indicator is the average distance between the two, so
     a positive value means that buyers were stronger than sellers during most days. What happens between
@@ -2324,7 +2730,11 @@ qstick:
     "n": v
   formula: 0
 efficiency-ratio-er:
-  title: "The price walked 13 to get 6 ahead: an efficiency of 0.46"
+  title: "Daily moves of 13 in total for a net change of 6: an efficiency ratio of 0.46"
+  names:
+    "Change": "Net change of the price"
+    "Volatility": "Total of the daily moves"
+  yaxis: "Price | "
   lead: >-
     Take a price that goes from 100 to 106 in ten days, with a few steps back. All daily moves together
     cover 13, while the straight way is 6. A ratio of 1 means that each day went in the same direction,
@@ -2338,11 +2748,13 @@ efficiency-ratio-er:
     Volatility: o
   formula: 2
 polarized-fractal-efficiency:
-  title: "A path of 26.3 where a straight line is 11.7: 44% efficient"
-  lead: >-
-    Take the chart of a price as a map. In ten days it rose 6, so the straight line is the long side of
-    a triangle of 10 by 6. The path itself is much longer. The sign is a plus as the price rose, and the
-    ratio is smoothed over a few days. Before that:
+  title: "The straight line of 11.7 is 44% of the length of the price path, 26.3"
+  names:
+    "Distance": "Straight-line distance"
+    "Path": "Length of the price path"
+    "m": "Number of days | 5 days"
+  yaxis: "Price | "
+  lead: "Take the chart of a price over ten days. It rose 6, so the straight line from start to end is the long side of a triangle of 10 by 6. The path itself is much longer. The sign is a plus as the price rose, and the ratio is smoothed over a few days. Before that:"
   draw: true
   alt: A price path with the straight line from its first to its last point, 10 days long and 6 high.
   chart: >-
@@ -2355,7 +2767,12 @@ polarized-fractal-efficiency:
     m: v
   formula: 2
 vertical-horizontal-filter-vhf:
-  title: "Steps of 17 together cover a range of 10: a trend of 0.59"
+  title: "Daily changes of 17 in total cover a range of 10: a filter value of 0.59"
+  names:
+    "\\text{Max}(\\text{Close}, n)": "Highest close of the window"
+    "\\text{Min}(\\text{Close}, n)": "Lowest close of the window"
+    "\\text{Sum}\\left(\\left\\lvert \\text{Close}(i) - \\text{Close}(i - 1)\\right\\rvert, n\\right)": "Sum of the absolute daily changes"
+  yaxis: "Price | "
   cut:
     - "White (1991) used it to choose between indicators: trend-following ones when the VHF is high or rising, oscillators when it is low or falling."
   lead: >-
@@ -2374,7 +2791,11 @@ vertical-horizontal-filter-vhf:
     "\\text{Sum}\\left(\\left\\lvert \\text{Close}(i) - \\text{Close}(i - 1)\\right\\rvert, n\\right)": v
   formula: 0
 fisher-transform:
-  title: "Values near the ends are stretched the most: 0.8 becomes 1.1"
+  yaxis: "Fisher transform | "
+  title: "Values near -1 and 1 are enlarged the most: 0.8 becomes 1.1"
+  names:
+    "Value": "Position in the range, from -1 to 1"
+    "\\text{Fisher Transform}_{t-1}": "Fisher transform yesterday"
   lead: >-
     Take the place of a price in its recent range, on a scale from -1 to 1. The curve leaves values in
     the middle as they are and stretches those near the ends. So a price at the edge of its range stands
@@ -2393,7 +2814,10 @@ fisher-transform:
     Value: a
   formula: 2
 inverse-fisher-transform-of-the-rsi:
-  title: "Every value is pressed between -1 and 1: 1 becomes 0.76"
+  title: "Every value is brought between -1 and 1: 1 becomes 0.76"
+  names:
+    "\\text{Value}_{2}": "Scaled and smoothed RSI"
+  yaxis: "Transformed RSI | "
   lead: >-
     Take a relative strength index of 60, which is 10 above the middle and becomes a value of 1 after
     scaling. The curve pushes most values towards -1 or 1 and leaves few in between. So a signal is either
@@ -2406,7 +2830,11 @@ inverse-fisher-transform-of-the-rsi:
     "\\text{Value}_{2}": a
   formula: 2
 kdj-indicator:
-  title: "J stands at 90, ahead of K at 70 and D at 60: overbought"
+  yaxis: "K, D and J lines | "
+  title: "The J line, 90, is above K at 70 and D at 60: overbought"
+  names:
+    "K": "Stochastic K line"
+    "D": "Average of K, the D line"
   lead: >-
     Take a stochastic oscillator, the blue K line, and its average, the orange D line. The J line starts
     at D and goes three times as far in the direction of K. So it turns first and can go above 100 or
@@ -2424,6 +2852,7 @@ kdj-indicator:
     D: o
   formula: 3
 premier-stochastic-oscillator-pso:
+  yaxis: "Stochastic and oscillator | "
   title: "A stochastic of 1.5 becomes 0.64, on a scale from -1 to 1"
   lead: >-
     Take a stochastic oscillator that is scaled and smoothed twice, the blue line. The grey line is the
@@ -2443,7 +2872,11 @@ premier-stochastic-oscillator-pso:
     Smoothed Stochastic: a
   formula: 3
 stochastic-momentum-index-smi:
-  title: "The price is 2.8 above the middle of its range: an index of 66.7"
+  title: "The close is 2.8 above the middle of its range: an index of 66.7"
+  names:
+    "\\text{EMA}(\\text{EMA}(\\text{Distance}, n_{\\text{long}}), n_{\\text{short}})": "Smoothed distance from the middle of the range"
+    "\\text{EMA}(\\text{EMA}(\\text{Range}, n_{\\text{long}}), n_{\\text{short}})": "Smoothed range of the prices"
+  yaxis: "Price | "
   lead: >-
     Take a price within the range of its last ten days. An ordinary stochastic measures from the bottom
     of the range, this one from the middle, the dashed line. Both the distance and the range are smoothed
@@ -2463,7 +2896,11 @@ stochastic-momentum-index-smi:
     "\\text{EMA}(\\text{EMA}(\\text{Distance}, n_{\\text{long}}), n_{\\text{short}})": a
     "\\text{EMA}(\\text{EMA}(\\text{Range}, n_{\\text{long}}), n_{\\text{short}})": o
 schaff-trend-cycle-stc:
-  title: "The smoothed line closes half the gap to 100 at once: from 15.2 to 57.6"
+  yaxis: "Position in the cycle | %"
+  title: "The smoothed line closes half the gap to 100 in one day: from 15.2 to 57.6"
+  names:
+    "\\text{STC}_{t-1}": "Smoothed line yesterday"
+    "\\text{Fraction}_{2}": "Second smoothed fraction of the cycle"
   lead: >-
     Take the MACD line, and each day its place in its own recent range. That is done twice, so the result
     jumps between 0 and 100, the dashed line. The indicator closes half of the gap each day. It stays
@@ -2480,7 +2917,11 @@ schaff-trend-cycle-stc:
     "\\text{Fraction}_{2}": o
   formula: 4
 wavetrend-oscillator:
-  title: "The wave climbs from -25.9 to -19.5, out of its oversold low"
+  title: "The wave rises from -25.9 to -19.5, after an oversold low"
+  names:
+    "CI": "Channel index"
+    "n_{\\text{average}}": "Number of days in the average | 9 days"
+  yaxis: "Channel index and wave | "
   lead: >-
     Take the distance of a price to its average, measured in the usual distance. Those values jump from
     day to day, the blue bars. The exponential average turns them into a wave. Above 60 the market is
@@ -2494,7 +2935,10 @@ wavetrend-oscillator:
     n_{\text{average}}: o
   formula: 4
 derivative-oscillator:
-  title: "The strength index is 3.6 below its average: momentum is falling"
+  title: "The smoothed RSI is 3.6 below its 9-day average: momentum is falling"
+  names:
+    "\\text{SMA}(\\text{Double Smoothed RSI}, n_{\\text{signal}})": "Nine-day average of the smoothed RSI"
+  yaxis: "Smoothed RSI | "
   lead: >-
     Take a relative strength index that is smoothed twice, with its nine-day average. The grey lines between
     them are the oscillator. It is widest halfway a move and shrinks before the top, so it warns earlier
@@ -2509,7 +2953,13 @@ derivative-oscillator:
     Double Smoothed RSI: a
   formula: 1
 swing-index:
-  title: "A move of 4 from close to close gives a swing index of 28.75"
+  title: "The close rose by 4 from yesterday: a swing index of 28.75"
+  names:
+    "N": "Weighted move of the price"
+    "R": "Range of the day"
+    "K": "Largest distance from yesterday's close"
+    "Limit Move": "Largest move allowed in one period"
+  yaxis: "Price | "
   cut:
     - "Read the Accumulative Swing Index for the direction of the price: a breakout of the ASI through a previous high or low swing point confirms a breakout of the price, as Wilder (1978) describes."
   lead: >-
@@ -2529,7 +2979,11 @@ swing-index:
     Limit Move: g
   formula: 4
 quantitative-qualitative-estimation-qqe:
-  title: "The trail follows the strength index up, 6 points behind: 68.5"
+  title: "The QQE line follows the smoothed RSI up, 6 points below it: 68.5"
+  names:
+    "\\text{QQE}_{t-1}": "QQE line yesterday"
+    "Distance": "Distance of the trail | 6 points"
+  yaxis: "Smoothed RSI | "
   lead: >-
     Take a relative strength index that is smoothed, in orange. A second line trails it at a distance
     that depends on how much the index usually moves, here 6. It follows upwards but does not give way,
@@ -2544,6 +2998,9 @@ quantitative-qualitative-estimation-qqe:
     RSI Moving Average: o
     Distance: v
 bias:
+  names:
+    "\\text{MA}(\\text{Close}, n)": "Moving average of the close"
+  yaxis: "Price | "
   title: "The price is 8% above its average"
   lead: >-
     Take a price that runs ahead of its average. The shaded area is the distance between them. Prices
@@ -2558,7 +3015,10 @@ bias:
     Close: a
   formula: 0
 ar-and-br-sentiment-brar:
-  title: "Ups of 8 above the open against downs of 5 below it: 160"
+  title: "Highs 8 above the open in total, lows 5 below it: an AR of 160"
+  names:
+    "n": "Number of days | 3 days"
+  yaxis: "Distance from the open | "
   lead: >-
     Take three days, measured from the open. The way up to the high shows how far buyers could push the
     price, and the way down to the low what sellers could do. Together that is 8 against 5. Around 100
@@ -2576,7 +3036,11 @@ ar-and-br-sentiment-brar:
     Low: v
     "n": g
 pretty-good-oscillator-pgo:
-  title: "The price is three usual daily moves above its average"
+  title: "The close is three average true ranges above its average"
+  names:
+    "\\text{SMA}(\\text{Close}, n)": "Simple moving average of the close"
+    "\\text{EMA}(\\text{ATR}(n), n)": "Smoothed average true range"
+  yaxis: "Price | "
   lead: >-
     Take a price that stands 6 above its average, while it moves 2 on a usual day. The oscillator counts
     how many of those daily moves fit in the distance. It was designed for breakouts: above 3 is a signal
@@ -2592,6 +3056,10 @@ pretty-good-oscillator-pgo:
     Close: a
   formula: 0
 psychological-line-psl:
+  title: "The price rose on eight of the last twelve days: a psychological line of 66.7"
+  names:
+    "\\text{Sum}(\\text{Up}, n)": "Number of days up"
+    "n": "Number of days | 12 days"
   lead: >-
     Take twelve days and only look at whether the price rose or fell. How large the moves were does not
     matter. Above 75 almost every day was a rise, which people rarely keep believing in for long, and
@@ -2603,11 +3071,15 @@ psychological-line-psl:
   color:
     "\\text{Sum}(\\text{Up}, n)": a
     "n": o
-  title: "Eight of the last twelve days went up, which puts the line at 66.7"
   alt: "A price with the psychological line below it, which moves between shaded zones above 75 and below 25 and ends at 66.7."
 
 volatility-based-momentum-vbm:
-  title: "A rise of 10 in ten days is 4 times a usual daily range"
+  title: "A rise of 10 in ten days is 4 times the average true range of 2.5"
+  names:
+    "\\text{Close}_{t}": "Close today"
+    "\\text{Close}_{t-n}": "Close n periods ago"
+    "\\text{ATR}(n_{\\text{ATR}})": "Average true range"
+  yaxis: "Price | "
   lead: >-
     Take a stock that gained 10 in ten days and has a range of 2.5 on a usual day, the violet band. A
     gain of 10 means little for a stock that moves that much every day, and a lot for a calm one. Divided
@@ -2624,6 +3096,10 @@ volatility-based-momentum-vbm:
     "\\text{ATR}(n_{\\text{ATR}})": v
   formula: 0
 archer-moving-averages-trends-amat:
+  names:
+    "Short MA": "Fast average today"
+    "\\text{Short MA}_{t-\\text{Lookback}}": "Fast average two days ago"
+  yaxis: "Price | "
   title: "The fast average rose 1.1 in two days and is above the slow one"
   lead: >-
     Take a price with a fast average in green and a slow one in grey. The indicator does not wait until
@@ -2640,7 +3116,8 @@ archer-moving-averages-trends-amat:
     "\\text{Short MA}_{t-\\text{Lookback}}": o
     Short MA: a
 ttm-trend:
-  title: "The close of 100.5 is above the six-day middle of 99.4: a rise"
+  title: "The close of 100.5 is above the average middle of six days, 99.4: an uptrend"
+  yaxis: "Price | "
   lead: >-
     Take each day together with the middle of the ranges of the six days before it. A close above that
     line colours the day blue and counts as a trend up, one below it grey. The idea is to stay in as long
@@ -2654,6 +3131,7 @@ ttm-trend:
     Close: a
   formula: 1
 forecast-oscillator:
+  yaxis: "Price | "
   title: "The close is 0.85% above the straight line through 15 days"
   lead: >-
     Take the closes of 15 days and the straight line that fits them best. The last point of the line is
@@ -2668,7 +3146,11 @@ forecast-oscillator:
     Time Series Forecast: o
   formula: 1
 trend-detection-index-tdi:
-  title: "Momentum of 30 now beats the 20 of the period before: a trend"
+  title: "Net momentum of 30 is more than the 20 of the period before: a trend"
+  names:
+    "Direction Indicator": "Net momentum over the window"
+    "\\text{Sum}\\left(\\left\\lvert \\text{Momentum}\\right\\rvert, \\text{Multiple} \\cdot n\\right)": "Sum of the absolute momentum, longer window"
+    "\\text{Sum}\\left(\\left\\lvert \\text{Momentum}\\right\\rvert, n\\right)": "Sum of the absolute momentum, window"
   lead: >-
     Take the momentum of a price. Over the last 20 days it adds up to 30, all in one direction. Its size
     was 50 over 40 days, of which 30 in the last 20, so 20 before that. The index is above zero when the
@@ -2685,7 +3167,11 @@ trend-detection-index-tdi:
     "\\text{Sum}\\left(\\left\\lvert \\text{Momentum}\\right\\rvert, n\\right)": v
   formula: 2
 elder-impulse:
-  title: "Green days: trend and momentum both rise. Rose days: both fall"
+  title: "Green days: average and MACD both rise. Pink days: both fall"
+  names:
+    "EMA": "Exponential average today"
+    "\\text{EMA}_{t-1}": "Exponential average yesterday"
+  yaxis: "Price | "
   lead: >-
     Take the daily ranges of a stock with its 13-day average. A day is green when both that average and
     the MACD histogram rise, so when the trend and the momentum agree. When both fall it is rose, and
@@ -2700,7 +3186,10 @@ elder-impulse:
     "\\text{EMA}_{t-1}": o
     EMA: a
 trend-intensity-index:
-  title: "Days above the average weigh 47, days below 15: 76% above"
+  title: "Distances above the average add up to 47, those below it to 15: 76% above"
+  names:
+    "Positive Sum": "Sum of the distances above the average"
+    "Negative Sum": "Sum of the distances below the average"
   lead: >-
     Take the distance of a price to its average on 18 days. The distances above it add up to 47 and those
     below it to 15. The index is the part that lies above, so it goes from 0 to 100. It tells a strong
@@ -2716,7 +3205,11 @@ trend-intensity-index:
   alt: "A price around its average, with the trend intensity index below it. It ends at 75.8, as most distances of the last 18 days are above the average."
 
 wilder-moving-average:
-  title: "After a jump of 10 the average moves only 0.71 on the first day"
+  title: "After a price rise of 10 the average moves only 0.71 on the first day"
+  names:
+    "\\text{RMA}_{t-1}": "Wilder average yesterday"
+    "n": "Number of days | 14 days"
+  yaxis: "Price | "
   lead: >-
     Take a price that jumps from 100 to 110 and stays there. Each day the average closes one fourteenth
     of the gap that is left. An exponential average with the same window would close about twice as much.
@@ -2732,7 +3225,11 @@ wilder-moving-average:
     "n": v
   formula: 0
 double-exponential-moving-average:
-  title: "Doubling the average and taking off its own lag gives 114.5"
+  title: "Twice the average, less the average of that average: 114.5"
+  names:
+    "\\text{EMA}_{1}": "Average of the price"
+    "\\text{EMA}_{2}": "Average of that average"
+  yaxis: "Price | "
   lead: >-
     Take a price that starts to rise by 0.5 a day. The blue average lags behind it, and the average of
     that average lags twice as far. The distance between them is an estimate of the lag, so adding it
@@ -2748,7 +3245,12 @@ double-exponential-moving-average:
     "\\text{EMA}_{2}": o
   formula: 2
 triple-exponential-moving-average:
-  title: "Three averages combined follow the price through its turn"
+  title: "Three averages combined stay close to the price, also when it turns"
+  names:
+    "\\text{EMA}_{1}": "Average of the price"
+    "\\text{EMA}_{2}": "Average smoothed twice"
+    "\\text{EMA}_{3}": "Average smoothed three times"
+  yaxis: "Price | "
   lead: >-
     Take a price that falls and then turns. Each extra round of smoothing makes the line turn later. By
     combining the three, the lag drops out while most of the smoothness stays, so the grey line turns
@@ -2765,6 +3267,11 @@ triple-exponential-moving-average:
     "\\text{EMA}_{3}": v
   formula: 3
 zero-lag-exponential-moving-average:
+  title: "The price plus its change over 4 days: 112 becomes 114"
+  names:
+    "\\text{Close}_{t-\\text{Lag}}": "Close lag periods ago"
+    "n": "Number of days | 9 days"
+  yaxis: "Price | "
   lead: >-
     Take a rising price. An average over 9 days runs about four days behind. So before averaging, the price is raised
     by what it gained in the last four days, the dashed line. What the average loses in lag was added beforehand.
@@ -2780,8 +3287,10 @@ zero-lag-exponential-moving-average:
     Close: a
     "n": v
   formula: 1
-  title: "The price is raised by its gain of 4 days, from 112 to 114"
 hull-moving-average:
+  names:
+    "\\left\\lfloor \\sqrt{n}\\right\\rfloor": "Number of days in the final average | 4 days"
+  yaxis: "Price | "
   title: "The Hull average, 111.4, stays close to the price and is still smooth"
   lead: >-
     Take a price with a fast average of 8 days, doubled, less a slow one of 16. That blue line hardly
@@ -2799,7 +3308,11 @@ hull-moving-average:
     "\\left\\lfloor \\sqrt{n}\\right\\rfloor": o
   formula: 1
 kaufman-adaptive-moving-average:
-  title: "Flat while the price goes sideways, fast once it rises"
+  title: "The average stays flat in a sideways market and moves fast in a trend"
+  names:
+    "\\text{KAMA}_{t-1}": "KAMA yesterday"
+    "SC": "Smoothing constant"
+  yaxis: "Price | "
   lead: >-
     Take a price that jumps around without getting anywhere, and then rises in a straight line. The average
     looks at how efficiently the price moves. In the first part it barely responds, and in the rise it
@@ -2816,7 +3329,13 @@ kaufman-adaptive-moving-average:
     Close: o
   formula: 6
 tillson-t3-moving-average:
-  title: "Four smoothed lines combine into T3, which stays closer to the price"
+  title: "Four smoothed lines combine into the T3 average, which stays closer to the price"
+  names:
+    "E_{6}": "Price smoothed six times"
+    "E_{5}": "Price smoothed five times"
+    "E_{4}": "Price smoothed four times"
+    "E_{3}": "Price smoothed three times"
+  yaxis: "Price | "
   lead: >-
     Take a price that is smoothed again and again. Three to six rounds give the four coloured lines, which
     lag more and more. The T3 line combines them with fixed weights that add up to 1 and are chosen so
@@ -2835,6 +3354,11 @@ tillson-t3-moving-average:
     E_{3}: g
   formula: 6
 mcginley-dynamic:
+  names:
+    "\\text{MD}_{t-1}": "McGinley line yesterday"
+    "k": "Speed constant of the line"
+    "n": "Number of days | 10 days"
+  yaxis: "Price | "
   title: "The price falls fast to 86.1 and the line follows, from 94 to 92.1"
   cut:
     - "The McGinley Dynamic slows down when the price moves above it and speeds up when the price falls below it, so it follows falls more closely than rises."
@@ -2855,7 +3379,11 @@ mcginley-dynamic:
     "n": g
   formula: 0
 variable-index-dynamic-average:
-  title: "With strong momentum the average speeds up: from 104.4 to 105.35"
+  title: "With strong momentum the average moves faster: from 104.4 to 105.35"
+  names:
+    "\\alpha": "Smoothing factor"
+    "\\text{VIDYA}_{t-1}": "Average yesterday"
+  yaxis: "Price | "
   lead: >-
     Take a price with, below it, the strength of its momentum between 0 and 1. That strength decides how
     fast the average may move. When rises and falls cancel out it stands almost still, and in the steep
@@ -2873,6 +3401,8 @@ variable-index-dynamic-average:
     "\\text{VIDYA}_{t-1}": a
   formula: 4
 elastic-volume-weighted-moving-average:
+  names:
+    "\\text{EVWMA}_{t-1}": "Average yesterday"
   title: "A fifth of the volume traded today, so the average moves to 101"
   lead: >-
     Take the shares traded in the last days, 100 million, of which 20 million today. The average treats them as
@@ -2891,7 +3421,10 @@ elastic-volume-weighted-moving-average:
     Close: g
   formula: 1
 volume-adjusted-moving-average:
-  title: "Days with more volume count for more: an average of 102.69"
+  title: "Days with more volume get a larger weight: an average of 102.69"
+  names:
+    "\\text{Weight}_{t-i}": "Weight of the day i periods ago"
+    "\\text{Close}_{t-i}": "Close i periods ago"
   lead: >-
     Take three days. The weight of a day is its close times its volume against the average volume: 100 on half the
     usual volume, 104 on one and a half times and 102 on the usual volume. A busy day pulls the average towards
@@ -2907,6 +3440,10 @@ volume-adjusted-moving-average:
     "\\text{Close}_{t-i}": o
   formula: 1
 triple-exponential-moving-average-trix:
+  names:
+    "\\text{EMA}_{3}": "Triple average today"
+    "\\text{EMA}_{3,t-1}": "Triple average yesterday"
+  yaxis: "Price | "
   title: "The price, smoothed three times, rose 0.19% today"
   cut:
     - "Hutson (1983) read the crossings of its signal line as signals."
@@ -2924,6 +3461,7 @@ triple-exponential-moving-average-trix:
     "\\text{EMA}_{3,t-1}": o
     "\\text{EMA}_{3}": a
 volume-weighted-average-price-vwap:
+  yaxis: "Price | "
   title: "60 million shares traded at an average price of 101.67"
   lead: >-
     Take three periods with their typical price and volume. The average price of all shares that changed
@@ -2940,6 +3478,11 @@ volume-weighted-average-price-vwap:
     Typical Price: a
     Volume: o
 pivot-points:
+  names:
+    "H": "High of yesterday"
+    "L": "Low of yesterday"
+    "C": "Close of yesterday"
+  yaxis: "Price | "
   title: "The high, low and close of yesterday average 106: the pivot for today"
   lead: >-
     Take a day with a high of 110, a low of 100 and a close of 108. Their average is the pivot for the next day.
@@ -2955,7 +3498,13 @@ pivot-points:
     L: o
     C: v
 fibonacci-pivot-points:
-  title: "From a pivot of 106, levels at Fibonacci shares of the range"
+  title: "From a pivot of 106: levels at Fibonacci ratios of yesterday's range"
+  names:
+    "P": "Pivot point"
+    "\\text{Ratio}_{n}": "Fibonacci ratio of the range"
+    "H": "High of yesterday"
+    "L": "Low of yesterday"
+  yaxis: "Price | "
   lead: >-
     Take a day that moved between 100 and 110 and has its pivot at 106. The levels lie at fixed parts of that range
     above and below it, 0.382, 0.618 and 1, the ratios that follow from the Fibonacci numbers. For the first resistance:
@@ -2970,7 +3519,13 @@ fibonacci-pivot-points:
     H: o
     L: g
 camarilla-pivot-points:
-  title: "Eight levels close around the close of 108, R3 at 110.75"
+  title: "Eight levels around the close of 108, with R3 at 110.75"
+  names:
+    "C": "Close of yesterday"
+    "H": "High of yesterday"
+    "L": "Low of yesterday"
+    "\\text{Divisor}_{n}": "Divisor of the level | 4"
+  yaxis: "Price | "
   lead: >-
     Take a day that closed at 108 and moved between 100 and 110. The levels lie around the close instead of the
     pivot, much closer together than ordinary ones. At the third, traders expect the price to turn back, and past
@@ -2986,6 +3541,11 @@ camarilla-pivot-points:
     L: v
     "\\text{Divisor}_{n}": g
 woodie-pivot-points:
+  names:
+    "H": "High of yesterday"
+    "L": "Low of yesterday"
+    "C": "Close of yesterday"
+  yaxis: "Price | "
   title: "With the close counted twice, the pivot for today is 106.5"
   lead: >-
     Take a day, with a high of 110, a low of 100 and a close of 108. Woodie counts the close twice, since it is
@@ -3001,6 +3561,12 @@ woodie-pivot-points:
     L: o
     C: v
 demark-pivot-points:
+  names:
+    "H": "High of yesterday"
+    "L": "Low of yesterday"
+    "C": "Close of yesterday"
+    "O": "Open of yesterday"
+  yaxis: "Price | "
   title: "After a day that closed higher, the high counts twice: a pivot of 107"
   lead: >-
     Take a day that opened at 104 and closed at 108. After a rise the high counts twice, after a fall the low, and
@@ -3017,6 +3583,7 @@ demark-pivot-points:
     C: v
     O: g
 support-resistance-levels:
+  yaxis: "Price | "
   title: "The price turns back at 104 and 105: resistance at 104.5"
   lead: >-
     Take a price that turned back at 104 and later at 105. The two peaks lie within a few percent of each
@@ -3031,7 +3598,10 @@ support-resistance-levels:
     Existing Level: a
     Extreme: o
 fibonacci-retracement-levels:
-  title: "A rise from 50 to 100 falls back to 80.9: the 38.2% level"
+  title: "After a rise from 50 to 100 the price falls back to 80.9, the 38.2% level"
+  names:
+    "Ratio": "Fibonacci ratio"
+  yaxis: "Price | "
   lead: >-
     Take a stock that rises from 50 to 100 and then gives back a part. The levels lie at fixed parts of
     the rise: 23.6%, 38.2%, 50% and 61.8%. Traders watch whether the price finds support at one of them,
@@ -3047,6 +3617,10 @@ fibonacci-retracement-levels:
     Low: o
     Ratio: v
 moving-average:
+  names:
+    "n": "Number of days | 5 days"
+    "\\text{Close}_{t-i}": "Close i periods ago"
+  yaxis: "Price | "
   lead: >-
     Take the closing prices of five days. Each day counts equally, whatever its price. Tomorrow the first day drops
     out and a new one comes in, so the average moves along with the price:
@@ -3061,6 +3635,11 @@ moving-average:
   alt: "A price with a smoother line through it, the average of five days. The last five closes are marked."
 
 exponential-moving-average:
+  title: "The average moves a quarter of the distance to the price each day: from 100 to 101"
+  names:
+    "\\alpha": "Weight of today's close | 25%"
+    "\\text{EMA}_{t-1}": "Average yesterday"
+  yaxis: "Price | "
   lead: >-
     Take an average in which today counts for 25%. The other 75% goes to the average of yesterday, in which older
     days are already included. So the weight of a day shrinks by a quarter with every day that passes, and no day
@@ -3073,10 +3652,12 @@ exponential-moving-average:
     Close: o
     "\\text{EMA}_{t-1}": a
   formula: 1
-  title: "The average moves a quarter of the way to the price each day: from 100 to 101"
   alt: "A price with a smoother line through it. Today the price is 104 and the line moves from 100 to 101."
 
 triangular-moving-average:
+  names:
+    "\\text{SMA}(\\text{Close}, n_{1})": "Simple averages of five days each"
+    "n_{2}": "Number of averages | 5"
   lead: >-
     Take nine days. First the average is taken of each five days in a row, which gives five averages, and then the
     average of those. The days in the middle are part of all five and the outer ones of only one, so the weights
@@ -3090,6 +3671,9 @@ triangular-moving-average:
     n_{2}: o
   formula: 0
 weighted-moving-average:
+  names:
+    "i": "Position of the day, 1 for the oldest"
+    "\\text{Close}_{i}": "Close of the day in position i"
   lead: >-
     Take five closing prices. The oldest day counts once, the next twice and today five times. So the average follows
     a turn in the price sooner than an ordinary one, and every day that ages loses the same amount of weight:
@@ -3104,6 +3688,9 @@ weighted-moving-average:
     "\\text{Close}_{i}": o
   formula: 0
 sine-weighted-moving-average:
+  names:
+    "w_{i}": "Sine weight of the day"
+    "\\text{Close}_{i}": "Close of the day in position i"
   lead: >-
     Take five closing prices. Their weights follow the arch of a sine wave: the day in the middle counts most, and
     the first and last day half as much. No single day entering or leaving the window can move the average much,
@@ -3120,6 +3707,9 @@ sine-weighted-moving-average:
     "\\text{Close}_{i}": o
   formula: 1
 fibonacci-weighted-moving-average:
+  names:
+    "F_{i}": "Fibonacci weight of the day"
+    "\\text{Close}_{i}": "Close of the day in position i"
   lead: >-
     Take five closing prices and give them the Fibonacci numbers as weights: 1, 1, 2, 3 and 5, where each number
     is the sum of the two before it. Today counts for 5 of the 12. With longer windows, the last few days get almost
@@ -3137,6 +3727,9 @@ fibonacci-weighted-moving-average:
     "\\text{Close}_{i}": o
   formula: 0
 pascal-weighted-moving-average:
+  names:
+    "B_{i}": "Binomial weight of the day"
+    "\\text{Close}_{i}": "Close of the day in position i"
   lead: >-
     Take five closing prices and give them the fifth row of the triangle of Pascal as weights, in which each number
     is the sum of the two above it. The middle day counts six times and the outer days once. It is a very smooth
@@ -3154,6 +3747,9 @@ pascal-weighted-moving-average:
     "\\text{Close}_{i}": o
   formula: 0
 arnaud-legoux-moving-average:
+  names:
+    "w_{i}": "Bell-curve weight of the day"
+    "\\text{Close}_{i}": "Close of the day in position i"
   lead: >-
     Take five closing prices with weights from a bell curve. Its top does not lie in the middle but towards the
     end of the window, here on day 4. So the average is nearly as smooth as one with the top in the middle, and
@@ -3171,6 +3767,9 @@ arnaud-legoux-moving-average:
     "\\text{Close}_{i}": o
   formula: 3
 volume-weighted-moving-average:
+  names:
+    "\\text{Close}_{t-i}": "Close i periods ago"
+    "\\text{Volume}_{t-i}": "Volume i periods ago"
   title: "Day 3 has half of the volume and counts the most: average close 103.4"
   lead: >-
     Take four closing prices with their volume in millions of shares, which is the weight of each day. A day with
@@ -3188,7 +3787,12 @@ volume-weighted-moving-average:
     "\\text{Volume}_{t-i}": a
   formula: 0
 random-walk-index:
-  title: "A rise of 12 is twice what a random walk usually covers in 9 days"
+  title: "A rise of 12 in 9 days is twice the move expected from a random walk"
+  names:
+    "\\text{Low}_{t-k}": "Low k periods ago"
+    "\\text{ATR}_{k}": "Average true range over k periods"
+    "k": "Number of days | 9 days"
+  yaxis: "Price | "
   lead: >-
     Take a stock that moves 2 on a usual day. If each day went up or down at random, after 9 days it would
     be about 2 times the square root of 9, or 6, away from its start: the grey area. It rose 12, twice
@@ -3206,6 +3810,7 @@ random-walk-index:
     "\\text{ATR}_{k}": v
     k: g
 price-transform:
+  yaxis: "Price | "
   title: "Typical price of one day, the mean of high, low and close: 106"
   lead: >-
     Take a day that moved between 100 and 110 and closed at 108. The close is only the price of the last moment.
@@ -3227,6 +3832,7 @@ price-transform:
     Close: v
   formula: 0
 average-price:
+  yaxis: "Price | "
   title: "Average price of one day: the mean of its four prices, 105"
   lead: >-
     Take a day, with the four prices that are recorded for it: the open at 102, the high at 110, the low at 100
@@ -3247,6 +3853,7 @@ average-price:
     Close: v
   formula: 0
 median-price:
+  yaxis: "Price | "
   title: "Median price of one day, halfway between high and low: 105"
   lead: >-
     Take a day that moved between 100 and 110. The median price is the middle of that range, whatever the open and
@@ -3265,6 +3872,7 @@ median-price:
     Low: o
   formula: 0
 weighted-close-price:
+  yaxis: "Price | "
   title: "Weighted close of one day, with the close counted twice: 106.5"
   lead: >-
     Take a day, between 100 and 110 with a close at 108. The high and the low each count for a quarter and the close
@@ -3284,6 +3892,10 @@ weighted-close-price:
     Close: v
   formula: 0
 midpoint:
+  names:
+    "\\text{Max}(\\text{Close}, n)": "Highest close of the window"
+    "\\text{Min}(\\text{Close}, n)": "Lowest close of the window"
+  yaxis: "Price | "
   title: "Halfway between the highest and the lowest close of 20 days: 111.65"
   lead: >-
     Take the closing prices of 20 days. The midpoint lies halfway between the highest and the lowest close, and
@@ -3297,7 +3909,11 @@ midpoint:
     "\\text{Min}(\\text{Close}, n)": o
   formula: 0
 price-zone-oscillator-pzo:
-  title: "Falling days weigh more: the average with signs is -23% of the plain one"
+  yaxis: "Close, negative on falling days | "
+  title: "The average of the signed closes is -23% of the average close: more falling days"
+  names:
+    "\\text{EMA}(\\text{Signed Close}, n)": "Smoothed close with signs"
+    "\\text{EMA}(\\text{Close}, n)": "Smoothed close"
   lead: >-
     Take the close of each day, with a minus when the price fell. The orange line is the ordinary average,
     and the blue one the average with signs. If each day were a day up the two would be equal and the
@@ -3312,6 +3928,9 @@ price-zone-oscillator-pzo:
     "\\text{EMA}(\\text{Close}, n)": o
   formula: 1
 inertia:
+  names:
+    "n": "Number of days | 20 days"
+  yaxis: "Relative volatility index | "
   title: "The straight line through 20 days of the index ends at 57.7"
   lead: >-
     Take the relative volatility index of 20 days, which jumps from day to day. The indicator draws the
@@ -3326,6 +3945,10 @@ inertia:
     "n": o
   formula: 6
 correlation-trend-indicator-cti:
+  names:
+    "\\text{Close}_{t-i}": "Close i periods ago"
+    "n - 1 - i": "Day number of each close"
+  yaxis: "Close | "
   title: "Ten closes lie almost on a rising line: a correlation of 0.97"
   lead: >-
     Take ten closes and number the days from 0 to 9. When the price rises in a straight line, the two
@@ -3341,6 +3964,7 @@ correlation-trend-indicator-cti:
     n - 1 - i: o
   formula: 0
 projection-oscillator:
+  yaxis: "Price | "
   title: "The close is 67% of the way from the lower to the upper line"
   lead: >-
     Take the daily ranges of 14 days. The highs and lows are moved along with the slope of the price,
@@ -3356,7 +3980,8 @@ projection-oscillator:
     Close: a
   formula: 2
 dv-intermediate-oscillator-dvi:
-  title: "Two scores, 0.6 and 0.3, weighted 80% and 20%: 0.54"
+  title: "Magnitude of 0.6 and stretch of 0.3, weighted 80% and 20%: 0.54"
+  yaxis: "Score | "
   lead: >-
     Take two scores of the last weeks between 0 and 1. The magnitude says how large the moves were and
     the stretch how many days went up. The first counts for 80%. Above 0.5 the price is stretched upwards,
@@ -3373,7 +3998,14 @@ dv-intermediate-oscillator-dvi:
     DVI Stretch: o
   formula: 3
 supersmoother:
-  title: "The jumps are filtered out and the line stays close to the price"
+  title: "The daily noise is removed and the smoothed line stays close to the price"
+  names:
+    "b_{2}": "Coefficient on yesterday's filter output"
+    "a_{2}": "Smoothing constant of the filter"
+    "\\text{Price}_{t-1}": "Price yesterday"
+    "\\text{Two Pole Filter}_{t-1}": "Two-pole filter yesterday"
+    "\\text{Two Pole Filter}_{t-2}": "Two-pole filter two days ago"
+  yaxis: "Price | "
   lead: >-
     Take a jumpy price. The filter mixes the prices of today and yesterday with its own values of the
     last two days. Because it remembers two values instead of one, it removes swings shorter than ten
@@ -3395,7 +4027,11 @@ supersmoother:
     b_{2}: e
   formula: 2
 fractal-adaptive-moving-average:
-  title: "Once the price turns rough, the average hardly moves: 107.9"
+  title: "When the price becomes irregular the average hardly moves: 107.9"
+  names:
+    "\\alpha": "Smoothing factor"
+    "\\text{FRAMA}_{t-1}": "FRAMA yesterday"
+  yaxis: "Price | "
   lead: >-
     Take a price that first rises almost in a straight line and then becomes rough. The average measures
     that roughness as a fractal dimension, from 1 for a straight line to 2 for a price that fills the
@@ -3414,6 +4050,11 @@ fractal-adaptive-moving-average:
     "\\text{FRAMA}_{t-1}": a
   formula: 6
 holt-winters-moving-average:
+  names:
+    "F": "Level of the price"
+    "V": "Trend per day"
+    "A": "Change in the trend"
+  yaxis: "Price | "
   title: "A level of 100 plus its trend of 2 and half of the change: 102.8"
   lead: >-
     Take a price that rises faster and faster. The average keeps three things up to date: the level, the
@@ -3431,6 +4072,11 @@ holt-winters-moving-average:
     A: v
   formula: 3
 hilbert-transform-instantaneous-trendline:
+  names:
+    "\\text{Average}_{t-1}": "Average yesterday"
+    "\\text{Average}_{t-2}": "Average two days ago"
+    "\\text{Average}_{t-3}": "Average three days ago"
+  yaxis: "Price | "
   lead: >-
     Take the average of the price over exactly one cycle, whose length is measured first. The swings within
     the cycle cancel out, so what is left is the trend. The last four of those averages are then smoothed,
@@ -3448,7 +4094,11 @@ hilbert-transform-instantaneous-trendline:
     Average: a
   formula: -1
 parabolic-sar:
-  title: "The stop climbs towards the price each day, now to 102.36"
+  title: "The stop moves towards the price each day, now to 102.36"
+  names:
+    "\\text{SAR}_{t-1}": "Stop the day before"
+    "AF": "Acceleration factor"
+  yaxis: "Price | "
   lead: >-
     Take the daily ranges of a stock with a stop for each day. In the rise the dots lie below the price
     and move towards the highest point so far, faster with each new high. When the price touches a dot,

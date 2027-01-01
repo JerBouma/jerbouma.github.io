@@ -1,6 +1,10 @@
 # See ratios.yml for how an entry works.
 
 historical-mean:
+  names:
+    "P": "Periods in a year | 1 a year"
+    "T": "Number of periods in the sample | 10 years"
+    "r_{i,t}": "Sum of the yearly returns of Stock A"
   title: "Yearly return of Stock A (%), and the average of 3.1% a year"
   lead: >-
     Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. They add up to 31%.
@@ -15,6 +19,11 @@ historical-mean:
     P: g
   formula: 0
 geometric-mean:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "r_{i,t}": "Growth factor over all periods | 1.214 times"
+    "P": "Periods in a year | 1 a year"
+  yaxis: "Value of 100 invested | "
   title: 100 in Stock A grows to 121.4 in ten years, 2.0% a year
   lead: >-
     Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. Their average is 3.1%, but 100
@@ -32,6 +41,9 @@ geometric-mean:
     P: g
   formula: 0
 exponentially-weighted-mean:
+  names:
+    "P": "Periods in a year | 1 a year"
+    "m_{i}": "Exponentially weighted mean return of Stock A | 4.9% a year"
   title: "Yearly return of Stock A (%), and its weighted average of 4.9%"
   lead: >-
     Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The last year gets a weight of
@@ -46,6 +58,10 @@ exponentially-weighted-mean:
     P: g
   formula: 2
 exponentially-weighted-geometric-mean:
+  names:
+    "m_{i}": "Weighted average return a month | 3% a month"
+    "P": "Periods in a year | 12 months"
+  yaxis: "Return since the start | %"
   title: "Return after each month (%), with and without compounding"
   lead: >-
     Take a stock whose weighted average return is 3% a month. Each month also earns a return on the months
@@ -63,14 +79,16 @@ exponentially-weighted-geometric-mean:
     P: g
   formula: 2
 capm-expected-return:
-  title: "Expected return (%) for each beta, on a line from the risk free rate"
-  lead: >-
-    Take a stock with a beta of 1.2, a risk free rate of 1% a year and a market that returns 0.5% a month,
-    or 6% a year. The stock should earn the risk free rate and 1.2 times what the market pays above it:
+  names:
+    "r_{f}": "Risk-free rate | 1% a year"
+    "\\beta_{i}": "Beta of the stock | 1.2"
+    "P": "Periods in a year | 12 months"
+    "\\operatorname{mean}\\left(r_{m}\\right)": "Average return of the market | 0.5% a month"
+  yaxis: "Expected return | %"
+  title: "Expected return (%) for each beta, on a line from the risk-free rate"
+  lead: "Take a stock with a beta of 1.2, a risk-free rate of 1% a year and a market that returns 0.5% a month, or 6% a year. The stock should earn the risk-free rate and 1.2 times what the market pays above it:"
+  alt: "The expected return for each beta, a line from the risk-free rate of 1% that passes the market at 6% and the stock at 7%."
   draw: true
-  alt: >-
-    The expected return for each beta, a line from the risk free rate of 1% that passes the market at
-    6% and the stock at 7%.
   numbers: "[g:1\\%] + [o:1.2] \\cdot \\left([v:12] \\cdot [a:0.5\\%] - [g:1\\%]\\right) = 7\\%"
   chart: 'Apple''s CAPM return is the highest at 18.0%, while Johnson & Johnson''s is 5.9%:'
   color:
@@ -80,11 +98,13 @@ capm-expected-return:
     "\\operatorname{mean}\\left(r_{m}\\right)": a
   formula: 1
 bayes-stein-shrinkage:
-  title: "Average return a year (%) of three stocks, before and after the pull"
-  lead: >-
-    Take three stocks that returned 3.1%, 1.6% and 2.2% a year on average. Over ten years these averages are mostly
-    noise, so the method pulls them 89% of the way to 1.16%, the return of the mix with the lowest risk. For Stock
-    A that leaves:
+  names:
+    "P": "Periods in a year | 1 a year"
+    "\\phi": "Shrinkage intensity | 89%"
+    "m": "Historical mean return of Stock A | 3.1% a year"
+    "\\mu_{0}": "Return of the minimum-variance mix | 1.16% a year"
+  title: "Average return a year (%) of three stocks, before and after shrinking"
+  lead: "Take three stocks that returned 3.1%, 1.6% and 2.2% a year on average. Over ten years these averages are mostly noise, so the method moves them 89% of the way to 1.16%, the return of the mix with the lowest risk. For Stock A that leaves:"
   draw: true
   alt: 'Two columns for each of three stocks: the average return, and one much closer to a level of 1.16%.'
   chart: 'Bayes-Stein pulls Exxon Mobil down to 19.4% and Johnson & Johnson up to 14.1%:'
@@ -96,10 +116,13 @@ bayes-stein-shrinkage:
     P: g
   formula: 4
 james-stein-shrinkage:
-  title: "Average return a year (%) of three stocks, before and after the pull"
-  lead: >-
-    Take three stocks that returned 3.1%, 1.6% and 2.2% a year, on average 2.3%. With a pull of one half each moves
-    halfway to that average, so high ones come down and low ones go up. For Stock A:
+  names:
+    "P": "Periods in a year | 1 a year"
+    "\\beta": "Shrinkage intensity | 50%"
+    "m_{i}": "Historical mean return of Stock A | 3.1% a year"
+    "g": "Average return of all three stocks | 2.3% a year"
+  title: "Average return a year (%) of three stocks, before and after shrinking"
+  lead: "Take three stocks that returned 3.1%, 1.6% and 2.2% a year, on average 2.3%. With shrinkage of one half each moves halfway to that average, so high ones come down and low ones go up. For Stock A:"
   draw: true
   alt: 'Two columns for each of three stocks: the average return, and one halfway to a level of 2.3%.'
   numbers: "[g:1] \\cdot ((1 - [v:0.5]) \\cdot [a:3.1\\%] + [v:0.5] \\cdot [o:2.3\\%]) = 2.7\\%"
@@ -111,6 +134,12 @@ james-stein-shrinkage:
     P: g
   formula: 2
 bodnar-okhrin-parolya-shrinkage:
+  names:
+    "P": "Periods in a year | 12 months"
+    "a": "Weight of the stock's own mean | 0.4"
+    "m": "Historical mean return of Stock A | 1.2% a month"
+    "c": "Weight of the target mean | 0.55"
+    "b": "Target mean return | 0.6% a month"
   title: "Average return a month (%) of three stocks, before and after shrinking"
   lead: >-
     Take three stocks. The one that did best over a few years was partly lucky, so its average says too much. The
@@ -128,6 +157,11 @@ bodnar-okhrin-parolya-shrinkage:
     b: o
   formula: 5
 covariance-estimate:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "(r_{i,t} - m_{i})": "Deviation of Stock A's return from its average | 18.9%"
+    "(r_{j,t} - m_{j})": "Deviation of Stock B's return from its average | 7.4%"
+  yaxis: "Return of Stock B | %"
   title: "Ten years of Stock A and Stock B: years above both averages add up"
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. The covariance
@@ -147,6 +181,10 @@ covariance-estimate:
     T: g
   formula: 0
 ledoit-wolf-shrinkage:
+  names:
+    "\\delta": "Shrinkage intensity | 23%"
+    "S": "Sample variance of Stock B | 26.8"
+    "F": "Average variance of all stocks | 122.1"
   title: "Variances and covariance, before and after shrinking to a target"
   lead: >-
     Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. The target is a matrix
@@ -162,6 +200,10 @@ ledoit-wolf-shrinkage:
     F: o
   formula: 6
 ledoit-wolf-constant-correlation-shrinkage:
+  names:
+    "\\delta": "Shrinkage intensity | 57%"
+    "S": "Sample covariance of Stock A and B | 73.7"
+    "F": "Target covariance of Stock A and B | 53.7"
   title: "Variances and covariance, before and after the constant correlation target"
   lead: >-
     Take three stocks, of which Stock A and Stock B have a covariance of 73.7. The three correlations are 0.97,
@@ -181,6 +223,10 @@ ledoit-wolf-constant-correlation-shrinkage:
     F: o
   formula: 10
 ledoit-wolf-single-factor-shrinkage:
+  names:
+    "\\delta": "Shrinkage intensity | 30%"
+    "S": "Sample covariance of the pair | 0.04"
+    "F": "Covariance from the market model | 0.03"
   title: "Covariance of three pairs of stocks, before and after shrinking"
   lead: >-
     Take three pairs of stocks. The market model says that stocks move together only because both follow the market.
@@ -196,6 +242,11 @@ ledoit-wolf-single-factor-shrinkage:
     F: o
   formula: 6
 oracle-approximating-shrinkage:
+  names:
+    "\\delta": "Shrinkage intensity | 37%"
+    "S": "Sample variance of Stock B | 26.8"
+    "\\nu": "Average variance of all stocks | 122.1"
+    "I": "Diagonal entry of the identity matrix | 1"
   title: "Variances and covariance, before and after shrinking by 37%"
   lead: >-
     Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. The method moves both variances
@@ -212,6 +263,11 @@ oracle-approximating-shrinkage:
     I: g
   formula: 4
 fixed-shrinkage:
+  names:
+    "\\delta": "Shrinkage intensity | 20%"
+    "S": "Sample variance of Stock B | 26.8"
+    "\\nu": "Average variance of all stocks | 122.1"
+    "I": "Diagonal entry of the identity matrix | 1"
   title: "Variances and covariance, before and after shrinking by 20%"
   lead: >-
     Take Stock A and Stock B, with variances of 217.3 and 26.8 and a covariance of 73.7. With a shrinkage of 20%,
@@ -229,6 +285,11 @@ fixed-shrinkage:
     I: g
   formula: 0
 semicovariance:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "\\min\\left(r_{i,t}, 0\\right)": "Loss of Stock A in the years both lost | -18%, -25% and -9%"
+    "\\min\\left(r_{j,t}, 0\\right)": "Loss of Stock B in the years both lost | -8%, -5% and -3%"
+  yaxis: "Return of Stock B | %"
   title: "Yearly returns of Stock B against Stock A: the years both lost money"
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. Only the years
@@ -248,6 +309,10 @@ semicovariance:
     T: g
   formula: 0
 exponentially-weighted-covariance:
+  names:
+    "w_{t}": "Weight of the year in the covariance | 24.1%"
+    "(r_{i,t} - m_{i})": "Deviation of Stock A's return from its average | 12.1%"
+    "(r_{j,t} - m_{j})": "Deviation of Stock B's return from its average | 4.8%"
   title: "Weight of each year (%) in the covariance: the last years count most"
   lead: >-
     Take the returns of Stock A and Stock B over ten years. Each year weighs 60% of the year after it,
@@ -265,6 +330,12 @@ exponentially-weighted-covariance:
     "(r_{j,t} - m_{j})": o
   formula: 2
 denoised-covariance:
+  names:
+    "G_{i,j}": "Correlation of Stock A and B left after denoising | 0.808"
+    "s_{i}": "Volatility of Stock A | 15.54%"
+    "s_{j}": "Volatility of Stock B | 5.46%"
+    "G_{i,i}": "Diagonal entry for Stock A | 1.096"
+    "G_{j,j}": "Diagonal entry for Stock B | 1.096"
   title: "Strength of three patterns in the returns, before and after denoising"
   lead: >-
     Take three stocks over ten years. Their correlations hold three patterns, and pure noise could already make
@@ -284,6 +355,12 @@ denoised-covariance:
     G_{j,j}: o
   formula: 4
 spectral-denoised-covariance:
+  names:
+    "G_{i,j}": "Correlation of Stock A and B left after denoising | 0.917"
+    "s_{i}": "Volatility of Stock A | 15.54%"
+    "s_{j}": "Volatility of Stock B | 5.46%"
+    "G_{i,i}": "Diagonal entry for Stock A | 0.917"
+    "G_{j,j}": "Diagonal entry for Stock B | 0.917"
   title: "Strength of three patterns in the returns, before and after spectral denoising"
   lead: >-
     Take three stocks over ten years. Their correlations hold three patterns, of which only the first is stronger
@@ -304,6 +381,10 @@ spectral-denoised-covariance:
     G_{j,j}: o
   formula: 4
 targeted-shrinkage-covariance:
+  names:
+    "C_{s}": "Kept part of the correlation of Stock A and B | 0.917"
+    "a": "Share of the noise that stays | 30%"
+    "C_{n}": "Noise part of the correlation | 0.049 and 0"
   title: "Strength of three patterns in the returns, before and after shrinking"
   lead: >-
     Take three stocks over ten years. The first pattern in their correlations is stronger than noise could make
@@ -320,6 +401,11 @@ targeted-shrinkage-covariance:
     a: v
   formula: 3
 gerber-covariance:
+  names:
+    "g_{i,j}": "Gerber statistic of Stock A and B | 0.444"
+    "s_{i}": "Volatility of Stock A | 15.54%"
+    "s_{j}": "Volatility of Stock B | 5.46%"
+  yaxis: "Return of Stock B | %"
   title: "Yearly returns of Stock B against Stock A: only moves beyond 5% count"
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. Moves smaller
@@ -339,6 +425,12 @@ gerber-covariance:
     s_{j}: g
   formula: 6
 detoned-covariance:
+  names:
+    "G_{i,j}": "Correlation of Stock A and B after detoning | 0.0487"
+    "s_{i}": "Volatility of Stock A | 15.54%"
+    "s_{j}": "Volatility of Stock B | 5.46%"
+    "G_{i,i}": "Diagonal entry for Stock A after detoning | 0.0833"
+    "G_{j,j}": "Diagonal entry for Stock B after detoning | 0.083"
   title: "Strength of three patterns in the returns, before and after detoning"
   lead: >-
     Take three stocks. Stock A and Stock B have a correlation of 0.97, and most of it comes from the first pattern,
@@ -358,6 +450,12 @@ detoned-covariance:
     G_{j,j}: o
   formula: 1
 factor-model-covariance:
+  names:
+    "B": "Beta of Stock A to the market | 1.98"
+    "\\Sigma_{f}": "Variance of the market return | 60.0"
+    "\\cdot B'": "Beta of Stock C to the market | 0.33"
+    "D": "Variance not explained by the market | 0"
+  yaxis: "Return of Stock A | %"
   title: "Return of Stock A (%) against the market (%), with the fitted slope"
   lead: >-
     Take Stock A and Stock C, and the average of three stocks as the market. The model assumes that two
@@ -377,6 +475,7 @@ factor-model-covariance:
     D: g
   formula: 1
 minimum-covariance-determinant:
+  yaxis: "Return of Stock B | %"
   title: "Ten years of Stock A and B: seven years are used, three left out"
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. The method looks
@@ -394,6 +493,10 @@ minimum-covariance-determinant:
     S_{1}: a
   formula: 3
 j-logo-covariance:
+  names:
+    "\\sum_{c=1}^{K} \\text{Inv}(S_{c})": "Score of the groups kept | 1.9 and 1.6"
+    "\\sum_{c=1}^{M} \\text{Inv}(S_{c})": "Score of the three shared stocks | 1.2"
+  yaxis: "none"
   title: "Links between five stocks that are kept, in two groups of four"
   lead: >-
     Take five stocks. Stock A and Stock E only move together through B, C and D, so no link between them
@@ -409,6 +512,12 @@ j-logo-covariance:
     "\\sum_{c=1}^{M} \\text{Inv}(S_{c})": o
   formula: 0
 geodesic-shrinkage:
+  names:
+    "\\lambda_{k}": "Eigenvalue of the first pattern | 242.5"
+    "\\delta": "Shrinkage intensity | 50%"
+    "\\nu": "Average variance of all stocks | 122.1"
+    "v_{k}": "Eigenvector of the first pattern | unit length"
+    "v'_{k}": "Transpose of the eigenvector | unit length"
   title: "Strength of the two patterns, before and after shrinking to a target"
   lead: >-
     Take Stock A and Stock B, whose returns hold a strong pattern of 242.5 and a weak one of 1.6. Halfway
@@ -431,6 +540,9 @@ geodesic-shrinkage:
   formula: 3
   separate: true
 regime-adjusted-exponentially-weighted-covariance:
+  names:
+    "\\phi": "Volatility scale factor | 1.3 times"
+    "P_{T}": "Expected variance of the portfolio | 0.04"
   title: "Size of each week's moves against what was expected (1 = as expected)"
   lead: >-
     Take a portfolio with an expected volatility of 20%, a variance of 0.04. In the latest weeks its moves
@@ -449,6 +561,12 @@ regime-adjusted-exponentially-weighted-covariance:
     P_{T}: o
   formula: 4
 denoised-and-detoned-covariance:
+  names:
+    "G_{i,j}": "Correlation of the pair after denoising and detoning | -0.109"
+    "s_{i}": "Volatility of Stock A | 15.54%"
+    "s_{j}": "Volatility of Stock B | 5.46%"
+    "G_{i,i}": "Diagonal entry for Stock A | 0.179"
+    "G_{j,j}": "Diagonal entry for Stock B | 0.179"
   title: "Strength of three patterns in the returns, after denoising and detoning"
   lead: >-
     Take three stocks whose correlations hold one strong and two weak patterns. The two weak ones are replaced by
@@ -468,6 +586,9 @@ denoised-and-detoned-covariance:
     G_{j,j}: o
   formula: 1
 nonparametric-eigenvalue-regularized-covariance-matrix-estimator:
+  names:
+    "\\sum_{s=1}^{M} \\Sigma_{s}": "Sum of the covariances of the five splits | 0.200"
+    "M": "Number of splits | 5"
   title: "Covariance of two stocks in five random splits of the data"
   lead: >-
     Take two years of returns and cut them in two at random. The first part shows which patterns there
@@ -484,6 +605,11 @@ nonparametric-eigenvalue-regularized-covariance-matrix-estimator:
     M: o
   formula: 1
 constant-conditional-correlation-garch-covariance:
+  names:
+    "\\sigma_{i,T+1}": "Volatility of Stock A tomorrow | 25%"
+    "\\sigma_{j,T+1}": "Volatility of Stock B tomorrow | 15%"
+    "R_{i,j}": "Correlation of Stock A and B, fixed | 0.6"
+  yaxis: "Expected volatility | %"
   title: "Expected volatility (%) of two stocks each day, with a fixed correlation"
   lead: >-
     Take two stocks whose volatility changes every day, with calm and restless weeks. A model for each
@@ -501,6 +627,10 @@ constant-conditional-correlation-garch-covariance:
     R_{i,j}: v
   formula: 3
 mm-estimator:
+  names:
+    "d": "Distance from the average | 2"
+    "c": "Distance where the weight stops rising | 4"
+  yaxis: "Weight of the day | "
   title: "How much a day counts for each distance from the average"
   lead: >-
     Take the daily returns of a few stocks, in which one crash can decide the whole covariance. Here a
@@ -518,6 +648,10 @@ mm-estimator:
     c: o
   formula: 0
 rocke-s-estimator:
+  names:
+    "x": "Squared distance of the day | 0.8"
+    "\\gamma": "Width of the rise | 0.6"
+  yaxis: "Weight of the day | "
   title: "How much a day counts for each squared distance from the average"
   lead: >-
     Take a portfolio of many stocks. With so many, the days all lie at about the same distance from the
@@ -536,6 +670,10 @@ rocke-s-estimator:
     "\\gamma": o
   formula: 1
 random-matrix-statistics:
+  names:
+    "\\sigma^{2}": "Variance of each stock | 1"
+    "q": "Years of data per stock | 3.33 years"
+  yaxis: "Density of the eigenvalues | -"
   title: "Eigenvalues from pure noise, with one pattern above the edge"
   lead: >-
     Take the correlations of three stocks over ten years, so 3.33 years for each stock. Returns without
@@ -560,6 +698,9 @@ expected-returns-estimate:
   alt: 'Three estimates of the return of Stock A: 3.1%, 2.0% and 4.9%.'
   chart: 'Exxon Mobil''s mean is the highest at 29.1%, and Bayes-Stein brings it down to 19.4%:'
 codependence-matrix:
+  names:
+    "\\rho_{i,j}": "Correlation of Stock A and B | 0.966"
+  yaxis: "Distance | "
   title: "Distance for each correlation: 0 for stocks that move together"
   lead: >-
     Take Stock A and Stock B, with a correlation of 0.966. Many methods that group stocks need a distance,
@@ -577,6 +718,11 @@ codependence-matrix:
     "\\rho_{i,j}": a
   formula: 1
 spearman-rank-correlation:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "R_{i,t}": "Rank of Stock A in the years that differ | 1 and 2"
+    "R_{j,t}": "Rank of Stock B in the years that differ | 2 and 1"
+  yaxis: "Rank of the year | 1=worst, 10=best"
   lead: >-
     Take the yearly returns of Stock A and Stock B, ranked from the worst year to the best. The ranks
     are the same in eight years. In the two worst years they are one apart, so the squared differences
@@ -597,6 +743,13 @@ spearman-rank-correlation:
     R_{j,t}: o
     T: g
 kendall-rank-correlation:
+  names:
+    "n_{c}": "Pairs of years in the same order | 44"
+    "n_{d}": "Pairs of years in the opposite order | 1"
+    "n_{0}": "Number of pairs of years | 45"
+    "n_{1}": "Ties in Stock A | 0"
+    "n_{2}": "Ties in Stock B | 0"
+  yaxis: "Return of Stock B | %"
   title: "Ten years of Stock B against Stock A: pairs in the same order"
   lead: >-
     Take the yearly returns of Stock A and Stock B over ten years, each year as one dot. Ten years make
@@ -618,6 +771,13 @@ kendall-rank-correlation:
     n_{1}: v
     n_{2}: v
 gerber-statistic:
+  names:
+    "n_{c}": "Years both moved the same way | 4"
+    "n_{d}": "Years both moved opposite ways | 0"
+    "T": "Number of periods in the sample | 10 years"
+    "n_{n}": "Years neither moved much | 1"
+  yaxis: "Return of Stock B | %"
+  title: "Stock B against Stock A: in four of ten years both moved over 5% the same way"
   lead: >-
     Take ten years of returns of Stock A and Stock B, and call a move of more than 5% large. Small moves
     are treated as noise. A year in which neither stock moved much is left out, so nine years count:
@@ -632,10 +792,13 @@ gerber-statistic:
     n_{d}: o
     T: g
     n_{n}: m
-  title: "Yearly returns of Stock B against Stock A: in four of ten years both moved more than 5% the same way"
   alt: "Ten dots in a grid cut at moves of 5%. Four lie in the corners where both stocks moved the same way, none in the opposite corners."
 
 detoned-correlation:
+  names:
+    "G_{i,j}": "Correlation of Stock A and C after detoning | -0.164"
+    "G_{i,i}": "Diagonal entry for Stock A | 0.083"
+    "G_{j,j}": "Diagonal entry for Stock C | 0.410"
   title: "Strength of three patterns in the returns, before and after detoning"
   lead: >-
     Take three stocks, of which Stock A and Stock C have a correlation of 0.571. The first pattern, which all stocks
@@ -653,6 +816,11 @@ detoned-correlation:
     G_{i,i}: o
     G_{j,j}: v
 distance-correlation:
+  names:
+    "V_{x,y}": "Distance covariance of X and Y | 6.97"
+    "V_{x,x}": "Distance variance of X | 6.50"
+    "V_{y,y}": "Distance variance of Y | 96.5"
+  yaxis: "Square of X | "
   title: "Y, the square of X (%), against X: a link a straight line misses"
   lead: >-
     Take a value X and its square, Y. Both a large fall and a large rise in X give a large Y, so an ordinary
@@ -670,6 +838,11 @@ distance-correlation:
     V_{x,x}: o
     V_{y,y}: v
 mutual-information:
+  names:
+    "p_{a,b}": "Chance of each group of X and Y together | 0.3 and 0.4"
+    "p_{a}": "Chance of each group of X | 0.3 and 0.4"
+    "p_{b}": "Chance of each size of Y | 0.6 and 0.4"
+  yaxis: "Square of X | "
   title: "Y, the square of X, in three groups of X: the group tells Y"
   lead: >-
     Take a value X and its square, Y, over ten years. X falls in three years, hardly moves in four and
@@ -690,6 +863,10 @@ mutual-information:
     p_{b}: v
   formula: 1
 lower-tail-dependence:
+  names:
+    "\\sum_{t=1}^{T} L_{i,t} \\cdot L_{j,t}": "Worst years of both stocks | 2 years"
+    "\\sum_{t=1}^{T} L_{i,t}": "Worst years of Stock B | 3 years"
+  yaxis: "Return of Stock C | %"
   lead: >-
     Take the returns of Stock B and Stock C over ten years, and mark the three worst years of each. Two
     of the three worst years of Stock B are also among the worst of Stock C. That share tells how often
@@ -707,6 +884,9 @@ lower-tail-dependence:
     "\\sum_{t=1}^{T} L_{i,t} \\cdot L_{j,t}": a
     "\\sum_{t=1}^{T} L_{i,t}": o
 absolute-angular-codependence:
+  names:
+    "\\rho_{i,j}": "Correlation of Stock A and D | -0.97"
+  yaxis: "Codependence | "
   title: "Codependence for each correlation, with the sign dropped"
   lead: >-
     Take Stock A and Stock D, which rises when Stock A falls, with a correlation of -0.97. For a hedge or for grouping
@@ -719,6 +899,9 @@ absolute-angular-codependence:
   color:
     "\\rho_{i,j}": a
 squared-angular-codependence:
+  names:
+    "\\rho_{i,j}": "Correlation of Stock A and D | -0.97"
+  yaxis: "Codependence | "
   title: "Codependence for each correlation, after squaring"
   lead: >-
     Take Stock A and Stock D, which rises when Stock A falls, with a correlation of -0.97. Squaring drops the sign
@@ -731,6 +914,11 @@ squared-angular-codependence:
   color:
     "\\rho_{i,j}": a
 generic-non-parametric-representation-codependence:
+  names:
+    "\\theta": "Weight of the rank distance | 0.5"
+    "d_{1}^{2}": "Rank distance of the two stocks | 0.12"
+    "d_{0}^{2}": "Shape distance of the two stocks | 0.30"
+  yaxis: "Share of the days | -"
   title: "How often each return occurs for two stocks, and the shape of their curves"
   lead: >-
     Take two stocks that rise and fall on the same days, but one of them moves twice as much. A correlation
@@ -746,6 +934,11 @@ generic-non-parametric-representation-codependence:
     d_{0}^{2}: v
   formula: 2
 coskewness-matrix:
+  names:
+    "m_{i,j,k}": "Average of the cubed distances | -2,169 thousand"
+    "\\sigma_{i}": "Volatility of Stock A | 14.74%"
+    "\\sigma_{j}": "Volatility of Stock A | 14.74%"
+    "\\sigma_{k}": "Volatility of Stock A | 14.74%"
   title: "Distance from the average to the third power, in thousands, by year"
   lead: >-
     Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The third power keeps
@@ -765,6 +958,12 @@ coskewness-matrix:
     "\\sigma_{j}": o
     "\\sigma_{k}": o
 cokurtosis-matrix:
+  names:
+    "m_{i,j,k,l}": "Average of the fourth-power distances | 102,973 thousand"
+    "\\sigma_{i}": "Volatility of Stock A | 14.74%"
+    "\\sigma_{j}": "Volatility of Stock A | 14.74%"
+    "\\sigma_{k}": "Volatility of Stock A | 14.74%"
+    "\\sigma_{l}": "Volatility of Stock A | 14.74%"
   title: "Distance from the average to the fourth power, in thousands, by year"
   lead: >-
     Take ten yearly returns of Stock A: 12, -18, 9, 22, -25, 14, 6, -9, 17 and 3%. The fourth power counts
@@ -787,6 +986,7 @@ entropy-pooling:
   chart: 'Entropy pooling moves Apple''s expected return from 19.3% to 5.0%, the largest change of the
     four:'
 minimum-variance:
+  yaxis: "Volatility of the mix | %"
   title: "Volatility of the mix (%) for each share in Stock A"
   lead: >-
     Take Stock A with a volatility of 20% and Stock B with 8%, and a correlation of 0.2. A little of the
@@ -796,18 +996,15 @@ minimum-variance:
   alt: The volatility of the mix for each share of Stock A, a curve that is lowest at 8%, with 7.84%.
   chart: 'The lowest-risk mix puts 40% in Johnson & Johnson and the least, 12%, in Apple:'
 maximum-sharpe-ratio:
-  title: "Return (%) for each volatility (%), and the line from the risk free rate"
-  lead: >-
-    Take Stock A, with an expected return of 8% and a volatility of 20%, and Stock B, with 4% and 8%.
-    Their correlation is 0.2 and the risk free rate is 1%. The steepest line from the risk free rate touches
-    the curve of mixes at 26.5% in Stock A. Its slope is the highest Sharpe ratio there is:
+  yaxis: "Return of the mix | %"
+  title: "Return (%) for each volatility (%), and the line from the risk-free rate"
+  lead: "Take Stock A, with an expected return of 8% and a volatility of 20%, and Stock B, with 4% and 8%. Their correlation is 0.2 and the risk-free rate is 1%. The steepest line from the risk-free rate touches the curve of mixes at 26.5% in Stock A. Its slope is the highest Sharpe ratio there is:"
+  alt: "The curve of possible mixes of two stocks, touched by a line from the risk-free rate of 1% at a volatility of 8.7% and a return of 5.1%."
   draw: true
-  alt: >-
-    The curve of possible mixes of two stocks, touched by a line from the risk free rate of 1% at a volatility
-    of 8.7% and a return of 5.1%.
   chart: 'The highest return per unit of risk puts 40% in Exxon Mobil and 3% in Apple:'
   numbers: "\\frac{[a:5.06\\%] - [g:1\\%]}{[o:8.67\\%]} = 0.47"
 mean-variance:
+  yaxis: "Return of the mix | %"
   lead: >-
     Take Stock A, with an expected return of 8% and a volatility of 20%, and Stock B, with 4% and 8%.
     Out of all mixes that are expected to return 6%, the method picks the one with the lowest risk. With
@@ -821,6 +1018,9 @@ mean-variance:
   alt: "The efficient frontier of two stocks, with the mix of half in each marked where it crosses a return of 6%."
 
 risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "\\sigma_{p}": "Volatility of the mix | 8.01%"
   draw: true
   chart: >-
     The 30% Healthcare cap in the example holds Johnson & Johnson at 30% of the money, which leaves it 16% of the
@@ -835,6 +1035,9 @@ risk-parity:
   lead: "Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. That is little, but Stock A moves almost three times as much. Both stocks bring half of the volatility of 8.0%, so each adds the same risk:"
 
 mean-absolute-deviation-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "MAD": "Mean absolute deviation of the mix | 6.35%"
   draw: true
   chart: 'The 30% Healthcare cap holds Johnson & Johnson at 30% of the money and at 16% of the mean absolute deviation:'
   numbers: "[g:0.5] \\cdot [v:6.35\\%] = 3.2\\%"
@@ -847,6 +1050,9 @@ mean-absolute-deviation-risk-parity:
   lead: "Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. In a typical year the mix lies 6.35 points from its own average. Over the ten years both stocks cause half of that distance:"
 
 semideviation-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "SD": "Semideviation of the mix | 4.70%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. Only the
     three years in which the mix lost money count, and larger losses count more than in proportion. Both stocks
@@ -863,6 +1069,9 @@ semideviation-risk-parity:
   alt: "Two bars. The money is split 24 to 76 between Stock A and Stock B, the semideviation of 4.70% is split in equal halves."
 
 lower-partial-moment-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "LPM": "Lower partial moment of the mix | 2.45%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. The mix
     lost money in three years, 24.5 points in all, or 2.45 a year over ten years. Added up over the three years
@@ -878,6 +1087,9 @@ lower-partial-moment-risk-parity:
   alt: "Two bars. The money is split 24 to 76 between Stock A and Stock B, the average shortfall of 2.45% is split in equal halves."
 
 gini-mean-difference-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "GMD": "Gini mean difference of the mix | 9.50%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock A. Compare
     every year with every other year. The returns of the mix are 9.5 points apart on average, and both stocks cause
@@ -893,6 +1105,9 @@ gini-mean-difference-risk-parity:
   alt: "Two bars. The money is split 27 to 73 between Stock A and Stock B, the average gap between years of 9.50% is split in equal halves."
 
 tail-gini-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "\\text{TG}": "Tail Gini of the mix | 9.67%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 25% of the money in Stock A. The tail
     Gini averages the losses of the worst year, the worst two and the worst three, 10.5%, 10.2% and 8.3%. Stock
@@ -909,6 +1124,9 @@ tail-gini-risk-parity:
   alt: "Two bars. The money is split 25 to 75 between Stock A and Stock B, the tail Gini of 9.67% is split in equal halves."
 
 conditional-value-at-risk-range-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "CVaR Range": "Range of the conditional value at risk | 21.4%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 26% of the money in Stock A. Only the
     two best and the two worst years count. The best two average 11.0% and the worst two -10.4%, a range of 21.4
@@ -924,6 +1142,9 @@ conditional-value-at-risk-range-parity:
   alt: "Two bars. The money is split 26 to 74 between Stock A and Stock B, the range between best and worst years of 21.4% is split in equal halves."
 
 tail-gini-range-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "\\text{TG Range}": "Tail Gini range of the mix | 21.05%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 27% of the money in Stock A. The range
     counts both ends: the worst three years, 9.9% down on the scale of the tail Gini, and the best three, 11.1%
@@ -939,6 +1160,9 @@ tail-gini-range-risk-parity:
   alt: "Two bars. The money is split 27 to 73 between Stock A and Stock B, the tail Gini range of 21.05% is split in equal halves."
 
 ulcer-index-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "UI": "Ulcer Index of the mix | 5.13%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 24% of the money in Stock A. The Ulcer
     Index looks at how far the mix lies below its highest point, and how long. It is 5.13%, and both stocks cause
@@ -954,6 +1178,9 @@ ulcer-index-risk-parity:
   alt: "Two bars. The money is split 24 to 76 between Stock A and Stock B, the Ulcer Index of 5.13% is split in equal halves."
 
 conditional-value-at-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "CVaR": "Conditional value at risk of the mix | 9.98%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock A. The conditional
     value at risk is the average loss in the two worst years, here 9.98%. Stock B caused most of the first loss
@@ -969,6 +1196,9 @@ conditional-value-at-risk-parity:
   alt: "Two bars. The money is split 23 to 77 between Stock A and Stock B, the loss in the worst years of 9.98% is split in equal halves."
 
 conditional-drawdown-at-risk-parity:
+  names:
+    "b_{i}": "Share of the risk from the stock | 50%"
+    "CDaR": "Conditional drawdown at risk of the mix | 9.98%"
   lead: >-
     Take ten yearly returns of a volatile Stock A and a calmer Stock B, with 23% of the money in Stock A. The measure
     takes the average of the two deepest falls below the highest point so far, 10.3 and 9.6 points. Both stocks
@@ -986,6 +1216,9 @@ conditional-drawdown-at-risk-parity:
 hierarchical-risk-parity:
   chart: 'Exxon Mobil gets the largest weight, 42%, and Apple the smallest, 13%:'
 inverse-volatility:
+  names:
+    "\\sigma_{i}": "Volatility of Stock A | 20%"
+    "\\sigma_{j}": "Volatility of Stock B | 8%"
   title: "Width is the weight of each stock, height its volatility (%)"
   lead: >-
     Take Stock A, with a volatility of 20%, and Stock B, with 8%. Each gets a weight in proportion to
@@ -999,6 +1232,11 @@ inverse-volatility:
     "\\sigma_{j}": o
   formula: 0
 black-litterman:
+  names:
+    "\\Pi": "Return implied by the market | 7% a year"
+    "\\tau \\cdot \\Sigma \\cdot P' \\cdot (P \\cdot \\tau \\cdot \\Sigma \\cdot P' + \\Omega)^{-1}": "Weight of the own view | 50%"
+    "Q": "Own view of the return | 10% a year"
+  yaxis: "Probability density | -"
   lead: >-
     Take Stock A. Its price implies a return of 7% a year, and an investor expects 10%. How far the result
     moves depends on how sure the investor is. With a confidence of 50% it ends halfway:
@@ -1014,6 +1252,11 @@ black-litterman:
   alt: "Three bell curves: the return implied by the market around 7%, an own view around 10%, and a narrower one for the result around 8.5%."
 
 bayesian-black-litterman-model:
+  names:
+    "\\alpha": "Alpha, the return with no market | 1%"
+    "B": "Sensitivity to the market | 1.2"
+    "\\Pi_{\\text{hat}}": "Expected return of the market, with the view | 5%"
+  yaxis: "Expected return of the stock | %"
   title: "Expected return (%) of a stock for each sensitivity to the market"
   lead: >-
     Take an investor who has no opinion on single stocks, but thinks that the market will do better than
@@ -1029,6 +1272,11 @@ bayesian-black-litterman-model:
     B: o
     "\\Pi_{\\text{hat}}": v
 augmented-black-litterman-model:
+  names:
+    "\\Pi_{a}": "Return implied by the market for the stock | 7% a year"
+    "\\tau \\cdot \\Sigma_{a} \\cdot P'_{a} \\cdot (P_{a} \\cdot \\tau \\cdot \\Sigma_{a} \\cdot P'_{a} + \\Omega)^{-1}": "Share of the difference taken by the view | 40%"
+    "Q": "View on the value factor | 3% a year"
+    "P_{a} \\cdot \\Pi_{a}": "Market-implied return of the value factor | 1% a year"
   title: "Expected return a year (%): the view moves the stock from 7% to 7.8%"
   lead: >-
     Take an investor who expects cheap stocks to earn 3% more a year than expensive ones, while market
@@ -1045,6 +1293,7 @@ augmented-black-litterman-model:
     Q: o
   formula: 3
 hierarchical-equal-risk-contribution-herc:
+  yaxis: "none"
   lead: >-
     Take Stock A and Stock B, which move together, and Stock C, which goes its own way. The method first
     divides the risk between the two groups and then within each group. So Stock C carries half of the
@@ -1079,6 +1328,7 @@ maximum-diversification:
   chart: 'The maximum diversification mix puts 42% in Johnson & Johnson and 9% in Apple:'
   numbers: "\\frac{[a:11.43\\%]}{[o:8.85\\%]} = 1.29"
 minimum-tracking-error:
+  yaxis: "Tracking error | %"
   title: "Tracking error (%) for each share in Stock A, against the benchmark"
   lead: >-
     Take a benchmark with 60% in Stock A and 40% in Stock B, with volatilities of 20% and 8%. The further
@@ -1090,6 +1340,7 @@ minimum-tracking-error:
     80%.
   chart: 'Microsoft gets the largest weight, 36%, and Exxon Mobil the smallest, 17%:'
 growth-optimal-kelly:
+  yaxis: "Growth a year | %"
   title: "Growth a year (%) for each share held in the stock"
   lead: >-
     Take a stock with an expected return of 6% and a volatility of 20%, and cash that earns 1%. More in
@@ -1102,6 +1353,10 @@ growth-optimal-kelly:
 resampled-efficient-frontier:
   chart: 'Exxon Mobil still gets the largest weight, 43%, but Apple gets only 10%:'
 schur-complementary-allocation:
+  names:
+    "\\text{Var}_{\\text{IV}}(\\tilde{A})": "Variance of the first group | 0.04"
+    "\\text{Var}_{\\text{IV}}(\\tilde{D})": "Variance of the second group | 0.01"
+  yaxis: "none"
   lead: >-
     Take stocks that are sorted into two groups. The group with four times the variance gets a quarter of the money
     of the other. The variances are first corrected for how much the two groups move together, which an ordinary
@@ -1117,6 +1372,9 @@ schur-complementary-allocation:
   alt: "A tree with two branches. Group 1 has a variance of 0.04 and gets 20% of the money, Group 2 has 0.01 and gets 80%."
 
 stacking-weights:
+  names:
+    "W": "Weight of Stock A in each method | 0.5 and 0.2"
+    "v": "Money given to each method | 0.6 and 0.4"
   title: "Share of each stock in two methods, and the combined weight"
   lead: >-
     Take two methods that each make a portfolio of the same three stocks. Nobody knows in advance which
@@ -1131,6 +1389,10 @@ stacking-weights:
     v: o
   formula: 0
 mean-risk-weights:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "X_{t}": "Return of the mix in each year | 8.8% and -14%"
+    "\\mu_{p}": "Average return of the mix | 2.5% a year"
   title: "Each year's return of the mix (%), against the average of 2.5%"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1146,6 +1408,10 @@ mean-risk-weights:
     "\\mu_{p}": o
     T: g
 mean-semideviation-optimization:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "X_{t}": "Return of the mix in the four years below average | -14%, -17%, -6.6%, 2.2%"
+    "\\mu_{p}": "Average return of the mix | 2.5% a year"
   title: "Yearly return of the mix (%): four years lie below the average of 2.5%"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1163,6 +1429,10 @@ mean-semideviation-optimization:
     T: g
   formula: 2
 mean-lower-partial-moment-optimization:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "\\tau": "Threshold return | 0%"
+    "X_{t}": "Losses of the mix in the three years | -14%, -17% and -6.6%"
   title: "Yearly return of the mix (%): the three losses count from zero"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1178,6 +1448,8 @@ mean-lower-partial-moment-optimization:
     T: g
   formula: 1
 mean-worst-realization-optimization:
+  names:
+    "X_{t}": "Return of the mix in each year | 8.8%, -14%, ..., 2.2%"
   title: "Yearly return of the mix (%): the worst year is year 5, at -17%"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1191,6 +1463,10 @@ mean-worst-realization-optimization:
     X_{t}: a
   formula: 1
 mean-gini-mean-difference-optimization:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "X_{s}": "Return of the mix in one year | -17%"
+    "X_{t}": "Return of the mix in another year | 16.8%"
   title: "Yearly return of the mix (%): the best and worst years are 33.8 points apart"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1207,6 +1483,9 @@ mean-gini-mean-difference-optimization:
     T: g
   formula: 1
 mean-tail-gini-optimization:
+  names:
+    "c_{j}": "Weight of each depth | 50%"
+    "\\text{CVaR}(\\alpha_{j})": "Average loss in the worst years | 17% and 15.5%"
   title: "Yearly return of the mix (%): the worst years make up the measure"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1222,6 +1501,9 @@ mean-tail-gini-optimization:
     c_{j}: o
     "\\text{CVaR}(\\alpha_{j})": a
 mean-range-optimization:
+  names:
+    "\\max\\left(X_{t}\\right)": "Best year of the mix | 16.8%"
+    "\\min\\left(X_{t}\\right)": "Worst year of the mix | -17%"
   title: "Yearly return of the mix (%): the range runs from the best to the worst year"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1236,6 +1518,9 @@ mean-range-optimization:
     "\\min\\left(X_{t}\\right)": o
   formula: 1
 mean-conditional-value-at-risk-range-optimization:
+  names:
+    "\\sum_{t=1}^{T} q_{t} \\cdot X_{t}": "Average of the two best years | 16.8% and 13%"
+    "\\sum_{t=1}^{T} p_{t} \\cdot X_{t}": "Average of the two worst years | -14% and -17%"
   title: "Yearly return of the mix (%): the two best and the two worst years count"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1250,6 +1535,10 @@ mean-conditional-value-at-risk-range-optimization:
     "\\sum_{t=1}^{T} p_{t} \\cdot X_{t}": o
   formula: 1
 mean-tail-gini-range-optimization:
+  names:
+    "c_{j}": "Weight of each depth | 50%"
+    "\\text{CVaR}(X, \\alpha_{j})": "Average loss in the worst years | 17% and 15.5%"
+    "\\text{CVaR}(-X, \\alpha_{j})": "Average gain in the best years | 16.8% and 14.9%"
   title: "Yearly return of the mix (%): the best and worst years, at two depths"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1266,6 +1555,10 @@ mean-tail-gini-range-optimization:
     "\\text{CVaR}(X, \\alpha_{j})": v
     "\\text{CVaR}(-X, \\alpha_{j})": a
 mean-ulcer-index-optimization:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "D_{t}": "Distance below the highest point in a year | 14 to 8.4 points"
+  yaxis: "Distance below the highest point | "
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     The Ulcer Index squares the distance below the highest point in each year, takes the average and then the root.
@@ -1282,6 +1575,11 @@ mean-ulcer-index-optimization:
   alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5."
 
 mean-conditional-value-at-risk-optimization:
+  names:
+    "\\zeta_{0}": "Edge of the tail, as a loss | 14%"
+    "\\sum_{t=1}^{T} \\max\\left(0, -X_{t} - \\zeta_{0}\\right)": "Losses beyond the edge, summed | 3 points"
+    "\\alpha": "Share of the years in the tail | 20%"
+    "T": "Number of periods in the sample | 10 years"
   title: "Yearly return of the mix (%): the tail starts at a loss of 14%"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
@@ -1301,6 +1599,12 @@ mean-conditional-value-at-risk-optimization:
     T: g
   formula: 1
 mean-conditional-drawdown-at-risk-optimization:
+  names:
+    "\\zeta_{0}": "Edge of the tail | 14 points"
+    "\\sum_{t=1}^{T} \\max\\left(0, D_{t} - \\zeta_{0}\\right)": "Distances beyond the edge, summed | 3 points"
+    "\\alpha": "Share of the years in the tail | 20%"
+    "T": "Number of periods in the sample | 10 years"
+  yaxis: "Distance below the highest point | "
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     Each year has a distance to the highest point so far. The tail holds the two largest, 14 and 17 points, and
@@ -1318,6 +1622,9 @@ mean-conditional-drawdown-at-risk-optimization:
   alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5, with a level at 14 where the tail starts."
 
 mean-maximum-drawdown-optimization:
+  names:
+    "D_{t}": "Distance below the highest point in a year | 0 to 17 points"
+  yaxis: "Distance below the highest point | "
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     The maximum drawdown only looks at the largest distance below the highest point so far, 17 points in year 5.
@@ -1332,6 +1639,10 @@ mean-maximum-drawdown-optimization:
   alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5. Only the deepest point is coloured."
 
 mean-average-drawdown-optimization:
+  names:
+    "T": "Number of periods in the sample | 10 years"
+    "D_{t}": "Distance below the highest point in a year | 14 to 8.4 points"
+  yaxis: "Distance below the highest point | "
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.
     The average drawdown is the average distance below the highest point so far, with a zero for each year at a
@@ -1347,6 +1658,10 @@ mean-average-drawdown-optimization:
   alt: "A line that falls from zero with the distance of the mix below its highest point over ten years, 14 points in year 2 and 17 in year 5, with a level at the average of 5.5."
 
 worst-case-mean-variance-weights:
+  names:
+    "\\mu' \\cdot w": "Estimated return of the mix | 2.5% a year"
+    "\\kappa": "Factor for 95% certainty | 2.45 times"
+    "w' \\cdot \\Sigma_{\\mu} \\cdot w": "Uncertainty of the estimate | 3.62 points"
   title: 'Return a year (%): the estimate of 2.5 could be as low as -6.4'
   lead: >-
     Take a mix that returned 2.5% a year over ten years with a volatility of 11.4%. An average over only ten years
@@ -1364,6 +1679,11 @@ worst-case-mean-variance-weights:
 distributionally-robust-cvar-weights:
   chart: 'The robust mean-CVaR mix gives Johnson & Johnson 41% and Apple 6%:'
 efficient-frontier:
+  names:
+    "w^{T}": "Weights of the two stocks | 0.5 and 0.5"
+    "\\Sigma": "Variances and covariance of the stocks | 400, 64 and 32"
+    "w": "Weights of the two stocks | 0.5 and 0.5"
+  yaxis: "Return of the mix | %"
   title: "Return (%) for each volatility (%) of the best mixes of two stocks"
   lead: >-
     Take Stock A, with an expected return of 8% and a volatility of 20%, and Stock B, with 4% and 8%,
@@ -1385,6 +1705,10 @@ efficient-frontier:
     "\\Sigma": a
   formula: 0
 critical-line-weights:
+  names:
+    "e' \\cdot w_{F}": "Share of the free weights | 40%"
+    "e' \\cdot w_{B}": "Share of the weight at its limit | 60%"
+  yaxis: "Weight of the stock | %"
   title: "Weight of each stock for each target return (%), up to a 60% limit"
   lead: >-
     Take Stock A, with an expected return of 8%, and Stock B, with 4%, where no stock may be more than
@@ -1403,6 +1727,9 @@ critical-line-weights:
   formula: 1
   numbers: "1 - [o:0.6] = [a:0.4]"
 risk-contributions:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Risk added by each unit of Stock A | 15.52%"
   title: "Yearly distance from the average, by stock: Stock A brings 81% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The mix has a volatility of 11.4%. Each
@@ -1418,6 +1745,9 @@ risk-contributions:
     "\\text{MC}_{i}": a
   formula: 3
 conditional-value-at-risk-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Loss of Stock A in the worst years, on average | 21.5%"
   title: "Yearly returns of the mix, by stock: Stock A brings 83% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The two worst years of the mix, year 2
@@ -1432,6 +1762,9 @@ conditional-value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 semideviation-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Semideviation of Stock A alone | 10.13%"
   title: "Yearly returns of the mix, by stock: Stock A brings 84% of the downside"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its semideviation is 7.27%. Only the three
@@ -1446,6 +1779,9 @@ semideviation-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 mean-absolute-deviation-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Average distance of Stock A from its average | 12.28%"
   title: "Yearly distance from the average, by stock: Stock A brings 81% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. It lies 9.08 points from its average in
@@ -1460,6 +1796,9 @@ mean-absolute-deviation-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 conditional-drawdown-at-risk-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Fall of Stock A in the deepest years, on average | 21.5 points"
   title: "Fall below the highest point, by stock: Stock A brings 83% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The two deepest falls below its highest
@@ -1477,6 +1816,9 @@ conditional-drawdown-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 6
 worst-realization-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Loss of Stock A in the worst year | 25%"
   title: "Yearly returns of the mix, by stock: Stock A causes 15 of the 17 points"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its worst year was year 5, with a loss
@@ -1490,6 +1832,9 @@ worst-realization-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 gini-mean-difference-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Gap added by each unit of Stock A | 18.07 points"
   title: "Yearly returns of the mix, by stock: Stock A brings 81% of the gap"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Two of its years lie 13.4 points apart
@@ -1504,6 +1849,9 @@ gini-mean-difference-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 lower-partial-moment-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Average shortfall of Stock A a year | 5.2 points"
   title: "Yearly returns of the mix, by stock: Stock A brings 83% of the shortfall"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. It lost money in three years, on average
@@ -1518,6 +1866,9 @@ lower-partial-moment-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 maximum-drawdown-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Fall of Stock A in the deepest stretch | 25 points"
   title: "Fall below the highest point, by stock: Stock A brings 88% of the fall"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its largest fall runs from its highest
@@ -1535,6 +1886,9 @@ maximum-drawdown-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 average-drawdown-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Average fall of Stock A below its high | 8.2 points"
   title: "Fall below the highest point each year, by stock: Stock A brings 90%"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. On average it lies 5.48 points below its
@@ -1551,6 +1905,9 @@ average-drawdown-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 ulcer-index-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Risk added by each unit of Stock A | 11.62 points"
   title: "Fall below the highest point each year, by stock: Stock A brings 86%"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its Ulcer Index is 8.07. Each year below
@@ -1567,6 +1924,9 @@ ulcer-index-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 value-at-risk-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Loss of Stock A in the second-worst year | 18%"
   title: "Yearly returns of the mix, by stock: Stock A brings 77% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its value at risk is the loss in the second-worst
@@ -1582,6 +1942,9 @@ value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 entropic-value-at-risk-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Weighted loss of Stock A in the worst years | 22.7%"
   title: "Yearly returns of the mix, by stock: Stock A brings 86% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B over ten years. The entropic Value at Risk
@@ -1598,6 +1961,9 @@ entropic-value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 tail-gini-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Risk added by each unit of Stock A | 20.9%"
   title: "Yearly returns of the mix, by stock: Stock A brings 84% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. The tail Gini looks at the worst year,
@@ -1612,6 +1978,9 @@ tail-gini-contribution:
     "\\text{MC}_{i}": a
   formula: 6
 kurtosis-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Fourth-power distance added per unit of Stock A | 464"
   title: "Yearly distance from the average, by stock: Stock A brings 82% of it"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. This measure raises the distance from the
@@ -1629,6 +1998,9 @@ kurtosis-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 drawdown-at-risk-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Fall of Stock A in that year | 18%"
   title: "Fall below the highest point, by stock: Stock A brings 77% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. In nine out of ten years its drawdown was
@@ -1645,6 +2017,9 @@ drawdown-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 entropic-drawdown-at-risk-contribution:
+  names:
+    "w_{i}": "Weight of Stock A | 60%"
+    "\\text{MC}_{i}": "Weighted fall of Stock A in the deepest years | 23.1%"
   title: "Fall below the highest point, by stock: Stock A brings 86% of the risk"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Every drawdown counts here, but the deepest
@@ -1661,6 +2036,11 @@ entropic-drawdown-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 stress-test:
+  names:
+    "W": "Share of the money invested | 100%"
+    "w_{i}": "Weight of each stock | 60% and 40%"
+    "r_{i}": "Fall of each stock in the crash | -20% and -10%"
+    "r_{\\text{cash}}": "Return of cash over the crash | 0%"
   title: "Effect of a past crash on the portfolio, in points"
   lead: >-
     Take a portfolio with 60% in Stock A and 40% in Stock B, and a crisis of the past in which they fell
@@ -1679,6 +2059,9 @@ stress-test:
     r_{i}: a
     r_{\text{cash}}: m
 look-through-exposure:
+  names:
+    "w_{i}": "Weight of each holding | 50%"
+    "e_{i,k}": "Share in technology of each holding | 20% and 60%"
   title: "Share in technology of each half of the portfolio: 20% and 60%"
   lead: >-
     Take a portfolio with half in a fund and half in one stock. The fund has 20% of its money in technology,
@@ -1693,6 +2076,13 @@ look-through-exposure:
     w_{i}: o
     e_{i,k}: a
 brinson-attribution:
+  names:
+    "w_{b,t}": "Weight of the sector in the benchmark | 20%"
+    "r_{p,t}": "Return of the sector in the portfolio | 10%"
+    "r_{b,t}": "Return of the sector in the benchmark | 5%"
+    "w_{p,t}": "Weight of the sector in the portfolio | 30%"
+    "B_{t}": "Return of the whole benchmark | -1%"
+  yaxis: "Return of the sector | %"
   title: "Weight and return of a sector, for selection and allocation (%)"
   lead: >-
     Take a sector that is 30% of a portfolio and 20% of its benchmark, in a month in which the whole benchmark
@@ -1724,6 +2114,8 @@ factor-risk-contributions:
     The market factor accounts for 87% of the portfolio's volatility, while the next largest, RMW, reaches
     5.1%:
 return-contributions:
+  names:
+    "c_{i,t}": "Contribution of each stock to the return | 6%"
   lead: >-
     Take a portfolio with half of the money in Stock A and half in Stock B, which both rose 12%. Each
     adds its weight times its return, 6 points. The contributions add up to the return of the portfolio:
@@ -1737,6 +2129,9 @@ return-contributions:
   color:
     c_{i,t}: a
 factor-attribution:
+  names:
+    "\\text{Exposure}_{f,t}": "Exposure to the market, the beta | 1.2"
+    "\\text{Factor Return}_{f,t}": "Return of the market that month | 2.5%"
   title: "Return of a portfolio in a month, in % from each factor"
   lead: >-
     Take a portfolio that returned 4.1% in a month in which the market returned 2.5%. It moves 1.2 times
@@ -1766,11 +2161,13 @@ optimization-backtest:
     Out of sample, Equal Weight had the highest Sharpe ratio, 0.65, while Maximum Sharpe ended lowest
     at 0.29:
 portfolio-risk-metrics:
+  names:
+    "\\operatorname{mean}\\left(\\text{Excess}_{t}\\right)": "Average return above the risk-free rate | 2.5% a year"
+    "\\operatorname{std}\\left(\\text{Excess}_{t}\\right)": "Volatility of the return above the risk-free rate | 11.45%"
+    "P": "Periods in a year | 1 a year"
+  yaxis: "Return of the mix | %"
+  lead: "Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years. Their standard deviation, the width of the band on either side, is 11.45%. With a risk-free rate of zero the Sharpe ratio sets the one against the other:"
   title: "Yearly return of the mix (%), with one standard deviation band"
-  lead: >-
-    Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over
-    ten years. Their standard deviation, the width of the band on either side, is 11.45%. With a risk
-    free rate of zero the Sharpe ratio sets the one against the other:
   draw: true
   alt: >-
     Ten yearly returns of the mix as dots around an average of 2.5%, with a band of 11.4 points on either
@@ -1783,6 +2180,10 @@ portfolio-risk-metrics:
     P: g
   chart: 'A portfolio of Apple, Microsoft, Johnson & Johnson and ExxonMobil next to the S&P 500, from 2021 to 2025:'
 centroid-expected-return:
+  names:
+    "c_{j}": "Place of the stock on the normal curve | 1.034"
+    "\\sigma_{i}": "Volatility of the stock | 20%"
+  yaxis: "Density of the normal curve | -"
   title: "Where each stock ranks on a normal curve, from best to worst"
   lead: >-
     Take four stocks, each with a volatility of 20%, of which an investor only knows the order, from the

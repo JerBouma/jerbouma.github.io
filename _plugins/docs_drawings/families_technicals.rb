@@ -65,11 +65,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/moving-average-convergence-divergence-macd"] = lambda do |d|
-    d.crossing(["MACD line and signal line, with their gap as bars", "MACD and signal line"], Market::MACD, Market::MACD_SIGNAL, [["MACD line: 3.57", "MACD: 3.57"], :a, :line], [["Signal line: 2.74", "Signal: 2.74"], :o, :line], [["Gap between them, as bars", "Gap: bars"], :n, :bar])
+    d.crossing(["MACD line and signal line, with their gap as bars", "MACD and signal line"], Market::MACD, Market::MACD_SIGNAL, [["MACD line: 3.57", "MACD: 3.57"], :a, :line], [["Signal line: 2.74", "Signal: 2.74"], :o, :line], [["Histogram: line less signal line", "Histogram: line less signal line"], :n, :bar])
   end
 
   DRAWINGS["technicals/percentage-price-oscillator"] = lambda do |d|
-    d.crossing(["Oscillator and signal line (%), with their gap as bars", "Oscillator, signal line (%)"], Market::PPO, Market::PPO_SIGNAL, [["Oscillator: 0.8%", "Oscillator: 0.8%"], :a, :line], [["Signal line: 1.27%", "Signal: 1.27%"], :o, :line], [["Gap between them, as bars", "Gap: bars"], :n, :bar])
+    d.crossing(["Oscillator and signal line (%), with their gap as bars", "Oscillator, signal line (%)"], Market::PPO, Market::PPO_SIGNAL, [["Oscillator: 0.8%", "Oscillator: 0.8%"], :a, :line], [["Signal line: 1.27%", "Signal: 1.27%"], :o, :line], [["Histogram: line less signal line", "Histogram: line less signal line"], :n, :bar])
   end
 
   DRAWINGS["technicals/rate-of-change-roc"] = lambda do |d|
@@ -93,15 +93,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/average-true-range-atr"] = lambda do |d|
-    d.day_ranges(["True range of each day, and its average", "True range, and average"], Market::RANGES, Market::RANGE_LINE, [[0, %w[Start Start]], [20, %w[20 20]], [39, ["Day 40", "40"]]], [["True range of each day", "Each day"], :b, :bar], [["ATR, the average: 3.91 yesterday", "ATR yesterday: 3.91"], :m, :line], [["True range today: 4.4", "True range today: 4.4"], :a], [["Averaged over 14 days", "14 days"], :o])
+    d.day_ranges(["True range of each day, and its average", "True range, and average"], Market::RANGES, Market::RANGE_LINE, [[0, %w[Start Start]], [20, %w[20 20]], [39, ["Day 40", "40"]]], [["True range of each day", "Each day"], :b, :bar], [["ATR, the average: 3.91 yesterday", "ATR yesterday: 3.91"], :m, :line], [["True range today: 4.4", "True range today: 4.4"], :a], [["Average over 14 days", "Average over 14 days"], :o])
   end
 
   DRAWINGS["technicals/normalized-average-true-range"] = lambda do |d|
-    d.given(d.day_ranges(["True range of each day, and its average", "True range, and average"], Market::RANGES, Market::RANGE_LINE, [[0, %w[Start Start]], [20, %w[20 20]], [39, ["Day 40", "40"]]], [["Range of each day", "Range"], :b, :bar], [["Average true range: 3.94", "Range: 3.94"], :m, :line], [["Close: 98.50", "Close: 98.50"], :o]), ["Share of the price: 3.94 / 98.50 = 4%", :m])
+    d.given(d.day_ranges(["True range of each day, and its average", "True range, and average"], Market::RANGES, Market::RANGE_LINE, [[0, %w[Start Start]], [20, %w[20 20]], [39, ["Day 40", "40"]]], [["True range of each day", "True range of each day"], :b, :bar], [["Average true range: 3.94", "Range: 3.94"], :m, :line], [["Close: 98.50", "Close: 98.50"], :o]), ["Share of the price: 3.94 / 98.50 = 4%", :m])
   end
 
   DRAWINGS["technicals/average-day-range"] = lambda do |d|
-    d.day_ranges(["Range from low to high of each day, and the average", "Daily range, and average"], [6, 4, 8, 5, 7], 6, [[0, ["Day 1", "Day 1"]], [1, "2"], [2, "3"], [3, "4"], [4, ["Day 5", "Day 5"]]], [["Daily range, high less low", "Daily range"], :b, :bar], [["Average range: 6", "Average: 6"], :m, :line], [["Highs: 104, 104, 107, 108, 109", "Highs: 104 to 109"], :a], [["Lows: 98, 100, 99, 103, 102", "Lows: 98 to 102"], :o], [["Averaged over 5 days", "5 days"], :v])
+    d.day_ranges(["Range from low to high of each day, and the average", "Daily range, and average"], [6, 4, 8, 5, 7], 6, [[0, ["Day 1", "Day 1"]], [1, "2"], [2, "3"], [3, "4"], [4, ["Day 5", "Day 5"]]], [["Daily range, high less low", "Daily range"], :b, :bar], [["Average range: 6", "Average: 6"], :m, :line], [["Highs: 104, 104, 107, 108, 109", "Highs: 104 to 109"], :a], [["Lows: 98, 100, 99, 103, 102", "Lows: 98 to 102"], :o], [["Average over 5 days", "Average over 5 days"], :v])
   end
 
   DRAWINGS["technicals/relative-strength-index-rsi"] = lambda do |d|
@@ -119,7 +119,7 @@ module DocsIllustrations
   DRAWINGS["technicals/dynamic-momentum-index"] = lambda do |d|
     price = [58.33, 57.23, 56.27, 55.5, 54.93, 54.88, 55.42, 55.63, 56.48, 56.54, 56.76, 57.37, 57.73, 57.5, 56.87, 56.31, 56.15, 55.46, 54.93, 54.52, 54.73, 55.04, 55.55, 55.15, 54.79, 55.53, 57.8, 57.32, 59.2, 62.18, 64.96, 66.84, 67.29, 69.29, 67.59, 69.09, 67.79, 70.29]
     d.under_price(0, price, [[[37.41, 31.45, 28.09, 23.01, 19.78, 20.06, 23.68, 18.91, 18.43, 18.38, 21.92, 29.22, 33.22, 38.66, 39.82, 43.08, 48.96, 55.07, 50.44, 39.55, 31.33, 31.71, 30.26, 23.46, 24.93, 42.51, 70.33, 76.53, 82.14, 86.37, 92.71, 96.12, 95.45, 100, 80.71, 77.44, 56.84, 66.67], :e]], [0, 100], [70, 30],
-                  [["Rises of the last 5 days: 6", "Rises of the last 5 days: 6"], :a, :line], [["Falls of the last 5 days: 3", "Falls of the last 5 days: 3"], :o, :line], [["Window: 14 days when calm, now 5", "Window: 14 when calm, now 5"], :m], [["Shaded: overbought above 70, oversold below 30", "Above 70 overbought, below 30 oversold"], :m, :bar], :name => ["Dynamic momentum index", "Dynamic momentum index"], :top => d.last_moves(0, price, 5), :zones => true, :last => "66.7")
+                  [["Rises of the last 5 days: 6", "Rises of the last 5 days: 6"], :a, :line], [["Falls of the last 5 days: 3", "Falls of the last 5 days: 3"], :o, :line], [["Window: 14 days at low volatility, now 5", "Window now: 5 days"], :m], [["Shaded: overbought above 70, oversold below 30", "Above 70 overbought, below 30 oversold"], :m, :bar], :name => ["Dynamic momentum index", "Dynamic momentum index"], :top => d.last_moves(0, price, 5), :zones => true, :last => "66.7")
   end
 
   DRAWINGS["technicals/intraday-momentum-index"] = lambda do |d|
@@ -135,7 +135,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/moving-average"] = lambda do |d|
-    d.given(d.plot(["Price", "Price"], [-0.6, 36.6], [92.8, 107.5], [[:line, [[0, 100.11], [1, 100.85], [2, 100.64], [3, 101.17], [4, 101.83], [5, 102.49], [6, 102.85], [7, 103.63], [8, 103.21], [9, 102.82], [10, 102.10], [11, 102.39], [12, 102.58], [13, 102.36], [14, 101.38], [15, 100.62], [16, 100.24], [17, 99.75], [18, 100.93], [19, 102.62], [20, 100.49], [21, 97.34], [22, 95.58], [23, 94.23], [24, 93.79], [25, 93.81], [26, 96.15], [27, 96.10], [28, 95.66], [29, 97.68], [30, 99.41], [31, 101.00], [32, 100.00], [33, 102.00], [34, 101.00], [35, 104.00], [36, 106.00]], :m, true], [:line, [[0, 99.71], [1, 100.16], [2, 100.36], [3, 100.47], [4, 100.92], [5, 101.39], [6, 101.79], [7, 102.39], [8, 102.80], [9, 103.00], [10, 102.92], [11, 102.83], [12, 102.62], [13, 102.45], [14, 102.16], [15, 101.87], [16, 101.44], [17, 100.87], [18, 100.58], [19, 100.83], [20, 100.81], [21, 100.23], [22, 99.39], [23, 98.05], [24, 96.29], [25, 94.95], [26, 94.71], [27, 94.82], [28, 95.10], [29, 95.88], [30, 97.00], [31, 97.97], [32, 98.75], [33, 100.02], [34, 100.68], [35, 101.60], [36, 102.60]], :e], [:dots, [[32, 100], [33, 102], [34, 101], [35, 104], [36, 106]], :o], [:dot, 36, 102.6, :e]], :ticks => [[0, ["Start", "Start"]], [18, "19"], [36, ["Day 37", "37"]]]), [["Price", "Price"], :m, :dash], [["5-day average, today 102.6", "5-day average: 102.6"], :e, :line], [["Last closes: 100, 102, 101, 104, 106", "Last closes: 100 to 106"], :o, :dot], [["Averaged over 5 days", "Averaged over 5 days"], :a])
+    d.given(d.plot(["Price", "Price"], [-0.6, 36.6], [92.8, 107.5], [[:line, [[0, 100.11], [1, 100.85], [2, 100.64], [3, 101.17], [4, 101.83], [5, 102.49], [6, 102.85], [7, 103.63], [8, 103.21], [9, 102.82], [10, 102.10], [11, 102.39], [12, 102.58], [13, 102.36], [14, 101.38], [15, 100.62], [16, 100.24], [17, 99.75], [18, 100.93], [19, 102.62], [20, 100.49], [21, 97.34], [22, 95.58], [23, 94.23], [24, 93.79], [25, 93.81], [26, 96.15], [27, 96.10], [28, 95.66], [29, 97.68], [30, 99.41], [31, 101.00], [32, 100.00], [33, 102.00], [34, 101.00], [35, 104.00], [36, 106.00]], :m, true], [:line, [[0, 99.71], [1, 100.16], [2, 100.36], [3, 100.47], [4, 100.92], [5, 101.39], [6, 101.79], [7, 102.39], [8, 102.80], [9, 103.00], [10, 102.92], [11, 102.83], [12, 102.62], [13, 102.45], [14, 102.16], [15, 101.87], [16, 101.44], [17, 100.87], [18, 100.58], [19, 100.83], [20, 100.81], [21, 100.23], [22, 99.39], [23, 98.05], [24, 96.29], [25, 94.95], [26, 94.71], [27, 94.82], [28, 95.10], [29, 95.88], [30, 97.00], [31, 97.97], [32, 98.75], [33, 100.02], [34, 100.68], [35, 101.60], [36, 102.60]], :e], [:dots, [[32, 100], [33, 102], [34, 101], [35, 104], [36, 106]], :o], [:dot, 36, 102.6, :e]], :ticks => [[0, ["Start", "Start"]], [18, "19"], [36, ["Day 37", "37"]]]), [["Price", "Price"], :m, :dash], [["5-day average, today 102.6", "5-day average: 102.6"], :e, :line], [["Last closes: 100, 102, 101, 104, 106", "Last closes: 100 to 106"], :o, :dot])
   end
 
   DRAWINGS["technicals/exponential-moving-average"] = lambda do |d|
@@ -179,15 +179,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/swiss-army-knife-filter"] = lambda do |d|
-    d.given(d.filtered(:band, :prices => { 0 => :a, 2 => :o }, :outputs => { 1 => :y, 2 => :e }, :notes => [[["Price", "Price"], :n, :dash], [["Filtered line", "Filtered line"], :m, :line], [["Price today: 105.3", "Today: 105.3"], :a, :dot], [["2 days ago: 104.1", "2 days ago: 104.1"], :o, :dot], [["Filter yesterday: -1.06", "Filter: -1.06"], :y, :dot], [["Filter 2 days ago: -1.57", "Filter: -1.57"], :e, :dot], [["Alpha: 0.94", "Alpha: 0.94"], :v], [["Beta: 0.95", "Beta: 0.95"], :g]]), ["The filter swings around the straight line, zero", :m])
+    d.given(d.filtered(:band, :prices => { 0 => :a, 2 => :o }, :outputs => { 1 => :y, 2 => :e }, :notes => [[["Price", "Price"], :n, :dash], [["Filtered line", "Filtered line"], :m, :line], [["Price today: 105.3", "Today: 105.3"], :a, :dot], [["2 days ago: 104.1", "2 days ago: 104.1"], :o, :dot], [["Filter yesterday: -1.06", "Filter: -1.06"], :y, :dot], [["Filter 2 days ago: -1.57", "Filter: -1.57"], :e, :dot], [["Alpha: 0.94", "Alpha: 0.94"], :v], [["Beta: 0.95", "Beta: 0.95"], :g]]))
   end
 
   DRAWINGS["technicals/high-pass-filter"] = lambda do |d|
-    d.given(d.filtered(:high, :prices => { 0 => :o, 1 => :v }, :outputs => { 1 => :a }, :notes => [[["Price", "Price"], :n, :dash], [["Filtered line", "Filtered line"], :m, :line], [["Price today: 105.3", "Today: 105.3"], :o, :dot], [["Yesterday: 104.8", "Yesterday: 104.8"], :v, :dot], [["Filter yesterday: 0.99", "Filter: 0.99"], :a, :dot], [["Alpha: 0.15", "Alpha: 0.15"], :g]]), ["The filter swings around the straight line, zero", :m])
+    d.given(d.filtered(:high, :prices => { 0 => :o, 1 => :v }, :outputs => { 1 => :a }, :notes => [[["Price", "Price"], :n, :dash], [["Filtered line", "Filtered line"], :m, :line], [["Price today: 105.3", "Today: 105.3"], :o, :dot], [["Yesterday: 104.8", "Yesterday: 104.8"], :v, :dot], [["Filter yesterday: 0.99", "Filter: 0.99"], :a, :dot], [["Alpha: 0.15", "Alpha: 0.15"], :g]]))
   end
 
   DRAWINGS["technicals/two-pole-high-pass-filter"] = lambda do |d|
-    d.given(d.filtered(:two_high, :prices => { 0 => :a, 1 => :o, 2 => :g }, :outputs => { 1 => :y, 2 => :e }, :notes => [[["Price", "Price"], :n, :dash], [["Filtered line", "Filtered line"], :m, :line], [["Price today: 105.3", "Today: 105.3"], :a, :dot], [["Yesterday: 104.8", "Yesterday: 104.8"], :o, :dot], [["2 days ago: 104.1", "2 days ago: 104.1"], :g, :dot], [["Filter yesterday: 1.34", "Filter: 1.34"], :y, :dot], [["Filter 2 days ago: 1.15", "Filter: 1.15"], :e, :dot], [["Alpha: 0.22", "Alpha: 0.22"], :v]]), ["The filter swings around the straight line, zero", :m])
+    d.given(d.filtered(:two_high, :prices => { 0 => :a, 1 => :o, 2 => :g }, :outputs => { 1 => :y, 2 => :e }, :notes => [[["Price", "Price"], :n, :dash], [["Filtered line", "Filtered line"], :m, :line], [["Price today: 105.3", "Today: 105.3"], :a, :dot], [["Yesterday: 104.8", "Yesterday: 104.8"], :o, :dot], [["2 days ago: 104.1", "2 days ago: 104.1"], :g, :dot], [["Filter yesterday: 1.34", "Filter: 1.34"], :y, :dot], [["Filter 2 days ago: 1.15", "Filter: 1.15"], :e, :dot], [["Alpha: 0.22", "Alpha: 0.22"], :v]]))
   end
 
   DRAWINGS["technicals/butterworth-filter"] = lambda do |d|
@@ -203,7 +203,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/roofing-filter"] = lambda do |d|
-    d.given(d.filtered(:roofing, :outputs => { 1 => :v, 2 => :g }, :notes => [[["Price", "Price"], :n, :dash], [["Roofing filter, around zero", "Roofing filter"], :m, :line], [["Filter yesterday: -0.96", "Filter: -0.96"], :v, :dot], [["Filter 2 days ago: -1.62", "Filter 2: -1.62"], :g, :dot], [["High pass: 0.93", "High pass: 0.93"], :a], [["Yesterday: 0.62", "Yesterday: 0.62"], :o], [["Constants: 0.64", "Constants: 0.64"], :y], [["1.16", "1.16"], :e]]), ["The filter swings around the straight line, zero", :m])
+    d.given(d.filtered(:roofing, :outputs => { 1 => :v, 2 => :g }, :notes => [[["Price", "Price"], :n, :dash], [["Roofing filter, around zero", "Roofing filter"], :m, :line], [["Filter yesterday: -0.96", "Filter: -0.96"], :v, :dot], [["Filter 2 days ago: -1.62", "Filter 2: -1.62"], :g, :dot], [["High pass: 0.93", "High pass: 0.93"], :a], [["Yesterday: 0.62", "Yesterday: 0.62"], :o], [["Constants: 0.64", "Constants: 0.64"], :y], [["1.16", "1.16"], :e]]))
   end
 
   DRAWINGS["technicals/volume-profile"] = lambda do |d|
@@ -222,12 +222,12 @@ module DocsIllustrations
 
   DRAWINGS["technicals/williams-alligator"] = lambda do |d|
     d.given(d.plot("Price", [-0.6, 59.6], [88.79, 108.47], [[:line, [[0,100.05],[1,100.35],[2,100.9],[3,101.55],[4,102.15],[5,102.45],[6,101.55],[7,100.85],[8,100.35],[9,100.05],[10,102.1],[11,104.5],[12,105.75],[13,106.1],[14,105.7],[15,105.45],[16,105.35],[17,106.15],[18,106.5],[19,105.75],[20,103.25],[21,102.4],[22,101.8],[23,100.7],[24,99.8],[25,99.25],[26,97.2],[27,97.7],[28,97.8],[29,95.9],[30,95.55],[31,94.2],[32,93.55],[33,92.7],[34,91.4],[35,90.95],[36,91.55],[37,92.1],[38,92.15],[39,91.85],[40,90.95],[41,90.6],[42,90.1],[43,90.45],[44,91.15],[45,90.3],[46,90.5],[47,90.65],[48,91.6],[49,92.05],[50,92.55],[51,92.35],[52,93],[53,95.15],[54,97.7],[55,99.4],[56,100.4],[57,100.4],[58,101.3],[59,101.5]], :a, true], [:line, [[0,100.05],[1,100.11],[2,100.268],[3,100.524],[4,100.85],[5,101.17],[6,101.246],[7,101.167],[8,101.003],[9,100.813],[10,101.07],[11,101.756],[12,102.555],[13,103.264],[14,103.751],[15,104.091],[16,104.343],[17,104.704],[18,105.063],[19,105.201],[20,104.811],[21,104.328],[22,103.823],[23,103.198],[24,102.519],[25,101.865],[26,100.932],[27,100.285],[28,99.788],[29,99.011],[30,98.319],[31,97.495],[32,96.706],[33,95.905],[34,95.004],[35,94.193],[36,93.664],[37,93.352],[38,93.111],[39,92.859],[40,92.477],[41,92.102],[42,91.701],[43,91.451],[44,91.391],[45,91.173],[46,91.038],[47,90.961],[48,91.088],[49,91.281],[50,91.535],[51,91.698],[52,91.958],[53,92.597],[54,93.617],[55,94.774],[56,95.899],[57,96.799],[58,97.699],[59,98.459]], :g], [:line, [[0,100.05],[1,100.087],[2,100.189],[3,100.359],[4,100.583],[5,100.816],[6,100.908],[7,100.901],[8,100.832],[9,100.734],[10,100.905],[11,101.354],[12,101.904],[13,102.428],[14,102.837],[15,103.164],[16,103.437],[17,103.776],[18,104.117],[19,104.321],[20,104.187],[21,103.964],[22,103.693],[23,103.319],[24,102.879],[25,102.426],[26,101.772],[27,101.263],[28,100.83],[29,100.214],[30,99.631],[31,98.952],[32,98.277],[33,97.58],[34,96.807],[35,96.075],[36,95.51],[37,95.083],[38,94.717],[39,94.358],[40,93.932],[41,93.516],[42,93.089],[43,92.759],[44,92.558],[45,92.276],[46,92.054],[47,91.878],[48,91.843],[49,91.869],[50,91.954],[51,92.004],[52,92.128],[53,92.506],[54,93.155],[55,93.936],[56,94.744],[57,95.451],[58,96.182],[59,96.847]], :e], [:line, [[0,100.05],[1,100.073],[2,100.137],[3,100.245],[4,100.392],[5,100.55],[6,100.627],[7,100.644],[8,100.622],[9,100.578],[10,100.695],[11,100.987],[12,101.354],[13,101.719],[14,102.025],[15,102.289],[16,102.524],[17,102.803],[18,103.087],[19,103.292],[20,103.289],[21,103.221],[22,103.111],[23,102.926],[24,102.685],[25,102.421],[26,102.019],[27,101.687],[28,101.388],[29,100.966],[30,100.549],[31,100.061],[32,99.56],[33,99.032],[34,98.445],[35,97.869],[36,97.383],[37,96.976],[38,96.605],[39,96.239],[40,95.832],[41,95.43],[42,95.02],[43,94.668],[44,94.398],[45,94.083],[46,93.807],[47,93.564],[48,93.413],[49,93.308],[50,93.25],[51,93.181],[52,93.167],[53,93.319],[54,93.656],[55,94.098],[56,94.583],[57,95.03],[58,95.513],[59,95.973]], :m], [:dot, 59, 101.5, :a, "101.5", :upleft], [:dot, 58, 95.51, :m, "95.5", :down]], ticks: [[0, "Day 1"], [30, "Day 31"], [59, "Day 60"]]),
-    ["Price", :a, :dash], ["Lips, the fastest", :g, :line], ["Teeth", :e, :line], ["Jaw, the slowest", :m, :line], ["Jaw averages 13 days", :o])
+    ["Price", :a, :dash], ["Lips, the fastest", :g, :line], ["Teeth", :e, :line], ["Jaw, the slowest", :m, :line], ["Jaw: average of 13 days", :o])
   end
 
   DRAWINGS["technicals/zero-lag-exponential-moving-average"] = lambda do |d|
     d.given(d.plot("Price", [-0.6, 28.6], [98.0, 116.0], [[:line, [[0,100],[1,100],[2,100],[3,100],[4,100],[5,100],[6,100.8],[7,101],[8,101.7],[9,101.8],[10,102.6],[11,102.9],[12,103.4],[13,103.9],[14,104.8],[15,104.7],[16,105.7],[17,106.1],[18,106.5],[19,106.8],[20,107.3],[21,107.9],[22,108.4],[23,108.7],[24,110],[25,110.2],[26,110.6],[27,111.1],[28,112]], :m], [:line, [[0,100],[1,100],[2,100],[3,100],[4,100],[5,100],[6,101.6],[7,102],[8,103.4],[9,103.6],[10,104.4],[11,104.8],[12,105.1],[13,106],[14,107],[15,106.5],[16,108],[17,108.3],[18,108.2],[19,108.9],[20,108.9],[21,109.7],[22,110.3],[23,110.6],[24,112.7],[25,112.5],[26,112.8],[27,113.5],[28,114]], :m, true], [:dot, 28, 112, :a, "112", :down], [:dot, 24, 110, :o, "110", :down], [:dot, 28, 114, :m, "114", :up]], ticks: [[0, "Day 1"], [14, "Day 15"], [28, "Day 29"]]),
-    ["Price", :m, :line], ["Raised price", :m, :dash], ["Today", :a, :dot], ["4 days ago", :o, :dot], ["Averaged over 9 days", :v])
+    ["Price", :m, :line], [["Price plus its 4-day change", "Price plus change"], :m, :dash], ["Today", :a, :dot], ["4 days ago", :o, :dot], ["Average over 9 days", :v])
   end
 
   class Pen

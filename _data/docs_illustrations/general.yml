@@ -186,6 +186,7 @@ clear-cache:
 look-ahead-bias:
   chart: 'Apple''s price-to-earnings ratio falls from 45 to 36 on 31 October 2025, the day its annual report was filed. Before that day nobody could have used the new earnings:'
 short-selling:
+  yaxis: "Profit of the short seller | $"
   title: "A fall from 100 to 80 earns the short seller 180"
   lead: "Take an investor who borrows 10 shares and sells them at 100. They buy them back at 80 and pay 20 for the loan:"
   draw: true

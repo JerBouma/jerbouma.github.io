@@ -9,6 +9,7 @@ require "cgi"
 #   names:
 #     S: Stock price
 #     t: Time to expiry | 1 year
+# "-" leaves a term out whose value stands in the row of another one (Mkt - RF as one number).
 # also: lists values that the example needs but the formula doesn't show ("Volatility of the stock | 20%").
 module DocsValueTable
   module_function
@@ -73,6 +74,7 @@ module DocsValueTable
       value ||= found[term]&.map { |v| readable(v) }&.then { |v| v.size > 4 ? "#{v.first(2).join(', ')}, ..., #{v.last}" : v.size > 1 ? "#{v[0..-2].join(', ')} and #{v.last}" : v.first }
       [word == term || word ? nil : term, tone, name, value]
     end
+    list.reject! { |_, _, name, _| name == "-" } # a term that the row of another one covers
     list + Array(ill["also"]).map { |row| name, value = row.split("|").map(&:strip); [nil, "m", name, value] }
   end
 

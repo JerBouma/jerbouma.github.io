@@ -26,7 +26,7 @@ module DocsIllustrations
   STOCK = [100, 103, 99, 104, 109, 106, 112, 108, 113, 117, 114, 111, 115, 110, 112, 107, 109, 104, 106, 103, 105].freeze
 
   DRAWINGS["options/american-options"] = lambda do |d|
-    d.given(d.plot(["Value of an American and a European put","American and European put"],[70,120],[-0.5,31],[[:fill,(70..120).map{|x|[x,AMERICAN.(x.to_f)]}+(70..120).map{|x|[x,OPTION.(:put,:s=>x.to_f)]}.reverse,:o],[:line,->(x){OPTION.(:put,:s=>x)},:a],[:line,->(x){AMERICAN.(x)},:o],[:dot,81.2,18.8,:m,["Exercised at 81 and lower","Exercise: 81"],:upright]],:ticks=>[[70,"70"],[100,"100"],[120,"120"]]), [["European put: 5.57","European put: 5.57"],:a],[["Right to exercise early: 0.52","Early exercise: 0.52"],:o])
+    d.given(d.plot(["Value of an American and a European put","American and European put"],[70,120],[-0.5,31],[[:fill,(70..120).map{|x|[x,AMERICAN.(x.to_f)]}+(70..120).map{|x|[x,OPTION.(:put,:s=>x.to_f)]}.reverse,:o],[:line,->(x){OPTION.(:put,:s=>x)},:a],[:line,->(x){AMERICAN.(x)},:o],[:dot,81.2,18.8,:m,["Early exercise at a price of 81 and lower", "Early exercise"],:upright]],:ticks=>[[70,"70"],[100,"100"],[120,"120"]]), [["European put: 5.57","European put: 5.57"],:a],[["Right to exercise early: 0.52","Early exercise: 0.52"],:o])
   end
 
   DRAWINGS["options/barrier-option"] = lambda do |d|
@@ -58,7 +58,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/gamma"] = lambda do |d|
-    d.given(d.slope_at(["Delta of the call against the stock price","Delta against the stock price"], [60,140], ->(x) { OPTION.(:delta, :s=>x) }, 100, ["Slope at 100: 0.019","Slope: 0.019"], :a, :place=>:upleft,:ticks=>[[60,"60"],[100,"100"],[140,"140"]]), [["Stock: 100","Stock: 100"],:a], [["Volatility: 20%","Vol: 20%"],:v], [["1 year","1 year"],:g], [["No dividend","No dividend"],:m], [["Normal density at d1: 0.375","Density: 0.375"],:e])
+    d.given(d.slope_at(["Delta of the call against the stock price","Delta against the stock price"], [60,140], ->(x) { OPTION.(:delta, :s=>x) }, 100, ["Slope at 100: 0.019","Slope: 0.019"], :a, :place=>:upleft,:ticks=>[[60,"60"],[100,"100"],[140,"140"]]), [["Stock: 100","Stock: 100"],:a], [["Volatility: 20%","Vol: 20%"],:v], [["1 year","1 year"],:g], [["No dividend","No dividend"],:m], [["Standard normal density at d1: 0.375", "Standard normal density at d1: 0.375"],:e])
   end
 
   DRAWINGS["options/gamma-exposure"] = lambda do |d|
@@ -70,7 +70,7 @@ module DocsIllustrations
     edge = ->(side) { (0..20).map { |i| [i / 2.0, 100 + side * 8 * Math.sqrt(i / 20.0)] } }
     items = [[:fill, edge.(1) + edge.(-1).reverse, :n], [:line, edge.(1), :m], [:line, edge.(-1), :m], [:line, past, :m], [:line, [[0, 100], [10, 100]], :v, true], [:dot, 0, 100, :v, ["Stock: 100", "Stock: 100"], :upleft],
              [:text, 9.8, 109.3, ["8% higher: 108", "108"], :m, :end], [:text, 9.8, 89.6, ["8% lower: 92", "92"], :m, :end]]
-    d.given(d.plot(["Price of the stock", "Price of the stock"], [-9, 10], [87, 112], items, :ticks => [[0, "Today"], [10, "Expiry"]]), [["Call: 4", "Call: 4"], :a], [["Put: 4", "Put: 4"], :o], [["Shaded: the move that both together pay for", "Shaded: the move they price"], :m, :bar])
+    d.given(d.plot(["Price of the stock", "Price of the stock"], [-9, 10], [87, 112], items, :ticks => [[0, "Today"], [10, "Expiry"]]), [["Call: 4", "Call: 4"], :a], [["Put: 4", "Put: 4"], :o], [["Shaded: the implied range until expiry", "Shaded: the implied range"], :m, :bar])
   end
 
   DRAWINGS["options/implied-volatility"] = lambda do |d|
@@ -82,7 +82,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/jarrow-rudd-tree"] = lambda do |d|
-    d.given(d.plot(["Stock price after one step of a year","Stock price after a year"],[0,1],[69,143],[[:line,[[0,100],[1,125.9]],:a],[:line,[[0,100],[1,84.4]],:o],[:dot,0,100,:m,["Today: 100","100"],:up],[:dot,1,125.9,:a,["Up: 125.9","Up: 125.9"],:upleft],[:dot,1,84.4,:o,["Down: 84.4","Down: 84.4"],:downleft],[:text,0.42,117.9,"50%",:t,:end],[:text,0.42,82.4,"50%",:t,:end]],:left=>16), [["Volatility: 20%","Vol: 20%"],:v], [["1 year","1 year"],:g], [["Drift: 3%","Drift: 3%"],:y])
+    d.given(d.plot(["Stock price after one step of a year","Stock price after a year"],[0,1],[69,143],[[:line,[[0,100],[1,125.9]],:a],[:line,[[0,100],[1,84.4]],:o],[:dot,0,100,:m,["Today: 100", "Today: 100"],:up],[:dot,1,125.9,:a,["Up: 125.9","Up: 125.9"],:upleft],[:dot,1,84.4,:o,["Down: 84.4","Down: 84.4"],:downleft],[:text,0.42,117.9,"50%",:t,:end],[:text,0.42,82.4,"50%",:t,:end]],:left=>16), [["Volatility: 20%","Vol: 20%"],:v], [["1 year","1 year"],:g], [["Drift: 3%","Drift: 3%"],:y])
   end
 
   DRAWINGS["options/lookback-options"] = lambda do |d|
@@ -96,7 +96,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/monte-carlo-asian-option"] = lambda do |d|
-    d.given(d.plot(["Payoff on the ordinary average, up","Payoff on the ordinary average"],[0,40],[0,44],[[:line,[[0,0],[40,41.4]],:v],[:dots,[2,4,5,7,9,10,12,14,15,17,19,21,23,26,28,31,34,37].each_with_index.map{|x,i|[x,x*1.035+1.6*Math.sin(i*2.1)]},:a],[:text,1,43,["Payoff on the ordinary average","On the ordinary average"],:m,:start]],:xname=>["Payoff on the geometric average","On the geometric average"]), [["Ordinary average, simulated: 5.90","Ordinary: 5.90"],:a,:dot],["They move together, 1.03 for 1", :v, :line],[["Geometric average, simulated: 5.66","Geometric: 5.66"],:o],[["Its exact price: 5.55, so 0.11 too high","Exact: 5.55"],:g],["Corrected: 5.90 less 1.03 x 0.11 = 5.79", :m])
+    d.given(d.plot(["Payoff on the ordinary average, up","Payoff on the ordinary average"],[0,40],[0,44],[[:line,[[0,0],[40,41.4]],:v],[:dots,[2,4,5,7,9,10,12,14,15,17,19,21,23,26,28,31,34,37].each_with_index.map{|x,i|[x,x*1.035+1.6*Math.sin(i*2.1)]},:a],[:text,1,43,["Payoff on the ordinary average","On the ordinary average"],:m,:start]],:xname=>["Payoff on the geometric average","On the geometric average"]), [["Ordinary average, simulated: 5.90","Ordinary: 5.90"],:a,:dot],[["Slope of the line: 1.03", "Slope: 1.03"], :v, :line],[["Geometric average, simulated: 5.66","Geometric: 5.66"],:o],[["Its exact price: 5.55, so 0.11 too high","Exact: 5.55"],:g],["Corrected: 5.90 less 1.03 x 0.11 = 5.79", :m])
   end
 
   DRAWINGS["options/monte-carlo-option-price"] = lambda do |d|
@@ -116,7 +116,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/risk-neutral-density"] = lambda do |d|
-    d.given(d.plot(["Density of the stock price at expiry","Density at expiry"],[50,170],[0,0.0236],[[:under,->(x){PDF.((Math.log(100/x)+0.03)/0.2)/(x*0.2)},50,170,:m],[:line,->(x){PDF.((Math.log(100/x)+0.03)/0.2)/(x*0.2)},:m],[:line,[[100,0],[100,0.01972]],:a,true],[:dot,100,0.01972,:a,["At 100: 0.0197","0.0197"],:upright]],:ticks=>[[50,"50"],[100,"100"],[170,"170"]]), [["Bend of the call prices at 100: 0.01876","Bend at 100: 0.01876"],:a], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y])
+    d.given(d.plot(["Density of the stock price at expiry","Density at expiry"],[50,170],[0,0.0236],[[:under,->(x){PDF.((Math.log(100/x)+0.03)/0.2)/(x*0.2)},50,170,:m],[:line,->(x){PDF.((Math.log(100/x)+0.03)/0.2)/(x*0.2)},:m],[:line,[[100,0],[100,0.01972]],:a,true],[:dot,100,0.01972,:a,["At 100: 0.0197","0.0197"],:upright]],:ticks=>[[50,"50"],[100,"100"],[170,"170"]]), [["Curvature at 100: 0.01876", "Curvature: 0.01876"],:a], [["1 year","1 year"],:g], [["Rate: 5%","Rate: 5%"],:y])
   end
 
   DRAWINGS["options/risk-neutral-pricing"] = lambda do |d|
@@ -124,7 +124,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/sabr-model"] = lambda do |d|
-    d.given(d.plot(["Implied volatility for each strike (%)","Implied volatility (%)"],[75,130],[18,25],[[:line,[75,80,85,90,95,100,105,110,115,120,125,130].map{|k| f=100.0; l=Math.log(f/k); m=(f*k)**0.25; z=0.2*m*l; x=Math.log((Math.sqrt(1+0.6*z+z*z)+z+0.3)/1.3); [k,100*2/m*(k==100 ? 1 : z/x)*(1+0.25/24*4/(m*m)-0.3*0.5*0.4*2/4/m+1.73/24*0.16)]},:m],[:dot,90,21.47,:o,["Strike of 90: 21.5%","90: 21.5%"],:upright]],:ticks=>[[75,"75"],[100,"100"],[130,"130"]]), [["Level: 2","Level: 2"],:a],[["Price part: 9.74","Price part: 9.74"],:o],[["D: 1.000","D: 1"],:m],[["Smile: 1.036","Smile: 1.036"],:v],[["Drift: 0.0089","Drift: 0.0089"],:y],[["1 year","1 year"],:g])
+    d.given(d.plot(["Implied volatility for each strike (%)","Implied volatility (%)"],[75,130],[18,25],[[:line,[75,80,85,90,95,100,105,110,115,120,125,130].map{|k| f=100.0; l=Math.log(f/k); m=(f*k)**0.25; z=0.2*m*l; x=Math.log((Math.sqrt(1+0.6*z+z*z)+z+0.3)/1.3); [k,100*2/m*(k==100 ? 1 : z/x)*(1+0.25/24*4/(m*m)-0.3*0.5*0.4*2/4/m+1.73/24*0.16)]},:m],[:dot,90,21.47,:o,["Strike of 90: 21.5%","90: 21.5%"],:upright]],:ticks=>[[75,"75"],[100,"100"],[130,"130"]]), [["Initial volatility: 2", "Alpha: 2"],:a],[["Price part: 9.74","Price part: 9.74"],:o],[["D: 1.000","D: 1"],:m],[["Smile: 1.036","Smile: 1.036"],:v],[["Second-order term, I: 0.0089", "I: 0.0089"],:y],[["1 year","1 year"],:g])
   end
 
   DRAWINGS["options/skew-index"] = lambda do |d|
@@ -132,11 +132,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/stock-price-simulation"] = lambda do |d|
-    d.given(d.plot(["Stock price over three steps","Stock price over three steps"],[0,3],[48,184],[[:line,[[0,100],[1,83.3]],:m,true],[:line,[[1,120],[2,100]],:m,true],[:line,[[1,83.3],[2,100]],:m,true],[:line,[[1,83.3],[2,69.4]],:m,true],[:line,[[2,144],[3,172.8]],:m,true],[:line,[[2,100],[3,120]],:m,true],[:line,[[2,100],[3,83.3]],:m,true],[:line,[[2,69.4],[3,83.3]],:m,true],[:line,[[2,69.4],[3,57.9]],:m,true],[:line,[[0,100],[1,120],[2,144]],:g],[:line,[[2,144],[3,120]],:o],[:dots,[[1,120],[1,83.3],[2,144],[2,100],[2,69.4],[3,172.8],[3,120],[3,83.3],[3,57.9]],:n],[:dot,0,100,:a,["Start: 100","100"],:up],[:dot,1,120,:g,"120",:up],[:dot,2,144,:g,"144",:up],[:text,1.05,170,["Other paths, grey","Other paths"],:m,:start],[:dot,3,120,:o,["End: 120","120"],:upleft]],:left=>10,:ticks=>[[1,["Step 1","1"]],[2,["Step 2","2"]],[3,["Step 3","3"]]]), [["Rise: times 1.2, up 20% each step","Rise: times 1.2"],:g],[["Fall: divided by 1.2, down 17%","Fall: 0.833"],:o],[["Two of the three steps are rises","Two rises"],:e],[["Three steps","3 steps"],:v])
+    d.given(d.plot(["Stock price over three steps","Stock price over three steps"],[0,3],[48,184],[[:line,[[0,100],[1,83.3]],:m,true],[:line,[[1,120],[2,100]],:m,true],[:line,[[1,83.3],[2,100]],:m,true],[:line,[[1,83.3],[2,69.4]],:m,true],[:line,[[2,144],[3,172.8]],:m,true],[:line,[[2,100],[3,120]],:m,true],[:line,[[2,100],[3,83.3]],:m,true],[:line,[[2,69.4],[3,83.3]],:m,true],[:line,[[2,69.4],[3,57.9]],:m,true],[:line,[[0,100],[1,120],[2,144]],:g],[:line,[[2,144],[3,120]],:o],[:dots,[[1,120],[1,83.3],[2,144],[2,100],[2,69.4],[3,172.8],[3,120],[3,83.3],[3,57.9]],:n],[:dot,0,100,:a,["Start: 100","100"],:up],[:dot,1,120,:g,"120",:up],[:dot,2,144,:g,"144",:up],[:text,1.05,170,["Other possible paths", "Other possible paths"],:m,:start],[:dot,3,120,:o,["End: 120","120"],:upleft]],:left=>10,:ticks=>[[1,["Step 1","1"]],[2,["Step 2","2"]],[3,["Step 3","3"]]]), [["Rise: times 1.2, up 20% each step","Rise: times 1.2"],:g],[["Fall: divided by 1.2, down 17%","Fall: 0.833"],:o],[["Two of the three steps are rises","Two rises"],:e],[["Three steps","3 steps"],:v])
   end
 
   DRAWINGS["options/strategy-payoff"] = lambda do |d|
-    d.plot(["Result at expiry for each stock price","Result at expiry"],[80,120],[-13,17],[[:line,[[80,-5],[100,-5],[120,15]],:a,true],[:line,[[80,15],[100,-5],[120,-5]],:o,true],[:line,[[80,10],[100,-10],[120,10]],:m],[:dot,115,10,:a,["Call: 10","Call: 10"],:upleft],[:dot,115,-5,:o,["Put: -5","Put: -5"],:down],[:dot,115,5,:m,["Both together: 5","Total: 5"],:down],[:text,81,1.5,["Zero: no gain or loss","Zero"],:m,:start]],:ticks=>[[80,"80"],[100,"100"],[115,"115"]],:zero=>true,:xname=>"Stock price at expiry")
+    d.plot(["Result at expiry for each stock price","Result at expiry"],[80,120],[-13,17],[[:line,[[80,-5],[100,-5],[120,15]],:a,true],[:line,[[80,15],[100,-5],[120,-5]],:o,true],[:line,[[80,10],[100,-10],[120,10]],:m],[:dot,115,10,:a,["Call: 10","Call: 10"],:upleft],[:dot,115,-5,:o,["Put: -5","Put: -5"],:down],[:dot,115,5,:m,["Call and put, less their cost: 5", "Result: 5"],:down],[:text,81,1.5,["Zero: no gain or loss","Zero"],:m,:start]],:ticks=>[[80,"80"],[100,"100"],[115,"115"]],:zero=>true,:xname=>"Stock price at expiry")
   end
 
   DRAWINGS["options/surface-svi-parametrization"] = lambda do |d|
@@ -152,7 +152,7 @@ module DocsIllustrations
     call = ->(t) { u = [t, 0.0001].max; a = (0.07 * u) / (0.2 * Math.sqrt(u)); 100 * cdf.(a) - 100 * Math.exp(-0.05 * u) * cdf.(a - 0.2 * Math.sqrt(u)) }
     slope = ->(v) { call.(1) - 6.41 * v }
     line = (0..80).map { |i| [i / 80.0, call.(1 - i / 80.0)] }
-    items = [[:line, [[0, slope.(0)], [0.62, slope.(0.62)]], :v, true], [:line, line, :m], [:dot, 0, call.(1), :m, ["Today: 10.45", "Today: 10.45"], :upright], [:text, 0.6, 3.6, ["Pace of today: 6.41 a year", "Pace: 6.41 a year"], :v, :end], [:text, 0.98, 6.6, ["Falls fastest at the end", "Fastest at the end"], :m, :end]]
+    items = [[:line, [[0, slope.(0)], [0.62, slope.(0.62)]], :v, true], [:line, line, :m], [:dot, 0, call.(1), :m, ["Today: 10.45", "Today: 10.45"], :upright], [:text, 0.6, 3.6, ["Loss at the rate of today: 6.41 a year", "Rate today: 6.41 a year"], :v, :end], [:text, 0.98, 6.6, ["Largest loss just before expiry", "Largest loss"], :m, :end]]
     d.given(d.plot(["Value of the call", "Value of the call"], [0, 1], [0, 12.6], items, :left => 8, :ticks => [[0, "Today"], [0.5, "Half a year"], [1, "Expiry"]]),
             [["Stock: 100", "Stock: 100"], :a], [["Strike: 100", "Strike: 100"], :o], [["Volatility: 20%", "Vol.: 20%"], :v], [["1 year left", "1 year left"], :g], [["Rate: 5%", "Rate: 5%"], :y], [["Density 0.375, N(d2) 0.560", "Density 0.375, N(d2) 0.560"], :e], [["No dividend", "No dividend"], :m])
   end
@@ -177,7 +177,7 @@ module DocsIllustrations
     implied, realized = [18.5, 18.0, 18.8, 19.6, 19.0, 18.4, 18.9, 20.4, 21.2, 20.1, 19.2, 18.7, 19.0, 19.5, 20.0], [15.2, 14.6, 15.0, 16.1, 16.4, 15.3, 14.8, 17.2, 22.4, 19.0, 15.6, 14.2, 14.0, 14.6, 15.0]
     line = ->(q) { q.each_with_index.map { |v, i| [i - 14, v] } }
     items = [[:fill, line.(implied) + line.(realized).reverse, :n], [:line, line.(realized), :o], [:line, line.(implied), :a], [:dot, 0, 20, :a, ["Implied: 20%", "Implied: 20%"], :right], [:dot, 0, 15, :o, ["Realized: 15%", "Realized: 15%"], :right], [:gap, 0, 15, 20, :m, ["5 points", "5 points"], :right]]
-    d.given(d.plot(["Volatility", "Volatility"], [-14, 0], [12.5, 23.5], items, :right => [150, 104], :ticks => [[-12, "A year ago"], [0, "Now"]]), [["Priced in the options beforehand", "Priced in the options"], :a, :line], [["What the stock did afterwards", "What the stock did"], :o, :line])
+    d.given(d.plot(["Volatility", "Volatility"], [-14, 0], [12.5, 23.5], items, :right => [150, 104], :ticks => [[-12, "A year ago"], [0, "Now"]]), [["Implied volatility, from option prices", "Implied volatility"], :a, :line], [["Realized volatility afterwards", "Realized volatility afterwards"], :o, :line])
   end
 
   DRAWINGS["options/volatility-skew"] = lambda do |d|
@@ -189,7 +189,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/heston-nandi-garch-model"] = lambda do |d|
-    d.given(d.plot(["Variance of tomorrow, for each surprise of today", "Variance, for each surprise"],[-3.1, 3.1],[0.6, 1.42],[[:line,[[-3,1.312],[-2.925,1.287],[-2.85,1.261],[-2.775,1.236],[-2.7,1.212],[-2.625,1.188],[-2.55,1.165],[-2.475,1.143],[-2.4,1.121],[-2.325,1.099],[-2.25,1.078],[-2.175,1.058],[-2.1,1.038],[-2.025,1.019],[-1.95,1],[-1.875,0.982],[-1.8,0.964],[-1.725,0.948],[-1.65,0.931],[-1.575,0.915],[-1.5,0.9],[-1.425,0.885],[-1.35,0.871],[-1.275,0.858],[-1.2,0.845],[-1.125,0.832],[-1.05,0.82],[-0.975,0.809],[-0.9,0.798],[-0.825,0.788],[-0.75,0.778],[-0.675,0.769],[-0.6,0.76],[-0.525,0.753],[-0.45,0.745],[-0.375,0.738],[-0.3,0.732],[-0.225,0.726],[-0.15,0.721],[-0.075,0.717],[0,0.712],[0.075,0.709],[0.15,0.706],[0.225,0.704],[0.3,0.702],[0.375,0.701],[0.45,0.7],[0.525,0.7],[0.6,0.7],[0.675,0.702],[0.75,0.703],[0.825,0.705],[0.9,0.708],[0.975,0.711],[1.05,0.715],[1.125,0.72],[1.2,0.724],[1.275,0.73],[1.35,0.736],[1.425,0.743],[1.5,0.75],[1.575,0.758],[1.65,0.766],[1.725,0.775],[1.8,0.784],[1.875,0.795],[1.95,0.805],[2.025,0.816],[2.1,0.828],[2.175,0.84],[2.25,0.853],[2.325,0.867],[2.4,0.88],[2.475,0.895],[2.55,0.91],[2.625,0.926],[2.7,0.942],[2.775,0.959],[2.85,0.976],[2.925,0.994],[3,1.012]],:m],[:dot,-2,1.0125,:y,["Fall of 2: 1.01", "Fall: 1.01"],:upright],[:dot,2,0.8125,:n,["Rise of 2: 0.81", "Rise: 0.81"],:downright],[:text,3,1.36,["Variance tomorrow","Variance tomorrow"],:m,:end]],:ticks=>[[-2,["Fall of 2", "Fall of 2"]],[0,["None", "None"]],[2,["Rise of 2", "Rise of 2"]]],:xname=>"Surprise today"), [["Base level, omega: 0.1", "Base: 0.1"],:a], [["Weight on today, beta: 0.6", "Weight: 0.6"],:o], [["Variance today: 1", "Today: 1"],:v], [["Weight of the surprise, alpha: 0.05", "Surprise: 0.05"],:g], [["Lean after a fall, gamma: 0.5", "Lean: 0.5"],:e])
+    d.given(d.plot(["Variance of tomorrow, for each surprise of today", "Variance, for each surprise"],[-3.1, 3.1],[0.6, 1.42],[[:line,[[-3,1.312],[-2.925,1.287],[-2.85,1.261],[-2.775,1.236],[-2.7,1.212],[-2.625,1.188],[-2.55,1.165],[-2.475,1.143],[-2.4,1.121],[-2.325,1.099],[-2.25,1.078],[-2.175,1.058],[-2.1,1.038],[-2.025,1.019],[-1.95,1],[-1.875,0.982],[-1.8,0.964],[-1.725,0.948],[-1.65,0.931],[-1.575,0.915],[-1.5,0.9],[-1.425,0.885],[-1.35,0.871],[-1.275,0.858],[-1.2,0.845],[-1.125,0.832],[-1.05,0.82],[-0.975,0.809],[-0.9,0.798],[-0.825,0.788],[-0.75,0.778],[-0.675,0.769],[-0.6,0.76],[-0.525,0.753],[-0.45,0.745],[-0.375,0.738],[-0.3,0.732],[-0.225,0.726],[-0.15,0.721],[-0.075,0.717],[0,0.712],[0.075,0.709],[0.15,0.706],[0.225,0.704],[0.3,0.702],[0.375,0.701],[0.45,0.7],[0.525,0.7],[0.6,0.7],[0.675,0.702],[0.75,0.703],[0.825,0.705],[0.9,0.708],[0.975,0.711],[1.05,0.715],[1.125,0.72],[1.2,0.724],[1.275,0.73],[1.35,0.736],[1.425,0.743],[1.5,0.75],[1.575,0.758],[1.65,0.766],[1.725,0.775],[1.8,0.784],[1.875,0.795],[1.95,0.805],[2.025,0.816],[2.1,0.828],[2.175,0.84],[2.25,0.853],[2.325,0.867],[2.4,0.88],[2.475,0.895],[2.55,0.91],[2.625,0.926],[2.7,0.942],[2.775,0.959],[2.85,0.976],[2.925,0.994],[3,1.012]],:m],[:dot,-2,1.0125,:y,["Fall of 2: 1.01", "Fall: 1.01"],:upright],[:dot,2,0.8125,:n,["Rise of 2: 0.81", "Rise: 0.81"],:downright],[:text,3,1.36,["Variance tomorrow","Variance tomorrow"],:m,:end]],:ticks=>[[-2,["Fall of 2", "Fall of 2"]],[0,["None", "None"]],[2,["Rise of 2", "Rise of 2"]]],:xname=>["Unexpected return today", "Unexpected return"]), [["Base level, omega: 0.1", "Base: 0.1"],:a], [["Weight on today, beta: 0.6", "Weight: 0.6"],:o], [["Variance today: 1", "Today: 1"],:v], [["Weight of the surprise, alpha: 0.05", "Surprise: 0.05"],:g], [["Asymmetry, gamma: 0.5", "Gamma: 0.5"],:e])
   end
 
   DRAWINGS["options/local-volatility-surface"] = lambda do |d|
@@ -248,7 +248,7 @@ module DocsIllustrations
                    rest.map { |q| [:line, q, :n, true] } + [[:line, one, :e], [:line, (0..40).map { |i| [i / 4.0, 100 * Math.exp(0.02 * i)] }, :o], [:line, (0..40).map { |i| [i / 4.0, 100 * Math.exp(0.00875 * i)] }, :t],
                     [:dot, 0, 100, :a], [:text, 0, 40, ["Now: 100", "Now: 100"], :a, :start], [:dot, 10, 258.6, :e, "259", :right], [:dot, 10, 222.6, :o, "223", :right], [:text, 10.3, 134, "142", :t, :start]],
                    :ticks => [[0, "Now"], [5, "Year 5"], [10, "Year 10"]], :high => d.s(230, 210)),
-            ["Average of all paths, 8% a year", :o, :line], ["Middle path, 3.5% a year", :t, :line], ["One path, with a random part of 2", :e, :line], ["Other paths", :n, :dash], ["Volatility: 30%", :v], ["10 years", :g])
+            ["Average of all paths, 8% a year", :o, :line], [["Median path, 3.5% a year", "Median: 3.5% a year"], :t, :line], ["One path, with a random part of 2", :e, :line], ["Other paths", :n, :dash], ["Volatility: 30%", :v], ["10 years", :g])
   end
 
   # the implied volatility of each strike: a smile, a skew and the flat line of the model
@@ -268,7 +268,7 @@ module DocsIllustrations
                    [[:line, walk, :t], [:line, [[0, 20], [48, 20]], :g, true],
                     [:dot, 0, 30, :a, ["Now: 30%", "Now: 30%"], :left], [:dot, 1, 34.1, :m, ["Next month: 34%", "34%"], :right]],
                    :ticks => [[0, ["Start", "Start"]], [12, ["Year 1", "1"]], [24, ["Year 2", "2"]], [36, ["Year 3", "3"]], [48, ["Year 4", "4"]]], :high => d.s(220, 200)),
-            ["Long-term level: 20%", :g, :dash], ["Speed of the return: 2", :o], ["Movement of the variance: 0.4", :v], ["One month: 1/12", :e], ["Random draw: 1", :m])
+            ["Long-term level: 20%", :g, :dash], ["Speed of the pull: 2", :o], ["Size of the swings: 0.4", :v], ["One month: 1/12", :e], ["Random draw: 1", :m])
   end
 
   # what a call and a put are worth at expiration

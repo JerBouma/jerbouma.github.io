@@ -270,13 +270,13 @@ module DocsIllustrations
   DRAWINGS["portfolio-optimization/bayes-stein-shrinkage"] = lambda do |d|
     d.shrunk(["Average return a year (%) of three stocks, before and after the pull", "Average return a year (%) of three stocks, before and after the pull"], [["Stock A", "A"], ["Stock B", "B"], ["Stock C", "C"]],
              [[3.1, 1.37], [1.6, 1.21], [2.2, 1.27]], [1.16, :o, nil], [["Dashed: the lowest-risk mix, 1.16%", "Dashed: lowest risk 1.16%"], :o],
-             [["Pulled 89% toward it", "Pulled 89%"], :v], [["One return a year", "One a year"], :g])
+             [["Moved 89% toward it", "Moved 89%"], :v], [["One return a year", "One a year"], :g])
   end
 
   DRAWINGS["portfolio-optimization/james-stein-shrinkage"] = lambda do |d|
     d.shrunk(["Average return a year (%) of three stocks, before and after the pull", "Average return a year (%) of three stocks, before and after the pull"], [["Stock A", "A"], ["Stock B", "B"], ["Stock C", "C"]],
              [[3.1, 2.7], [1.6, 1.95], [2.2, 2.25]], [2.3, :o, nil], [["Dashed: the average of all three, 2.3%", "Dashed: average 2.3%"], :o],
-             [["Pulled halfway toward it", "Pulled halfway"], :v], [["One return a year", "One a year"], :g])
+             [["Moved halfway toward it", "Moved halfway"], :v], [["One return a year", "One a year"], :g])
   end
 
   DRAWINGS["portfolio-optimization/bodnar-okhrin-parolya-shrinkage"] = lambda do |d|

@@ -9,6 +9,9 @@ from-a-classic-portfolio:
     The gold fund returned 175.3% since its first purchase and the long-term Treasury fund lost 5.3%,
     with the total US market fund at 166.5% and the short-term Treasury fund at 15.5%:
 gross-leverage:
+  names:
+    "\\left\\lvert \\text{Value}_{i}\\right\\rvert": "Absolute value of each position"
+    "\\text{Value}_{i}": "Value of each position, long and short | 150 and -50"
   lead: >-
     Take a portfolio with 150 of long positions and a short position of 50. The gross value adds the two up, the
     net value takes the short position off:
@@ -27,6 +30,10 @@ load-into-the-toolkit:
     was -2110%, and Monolithic Power Systems (MPWR) reached 81% in 2024, while the portfolio as a whole
     reached 30.0% in 2024:
 money-weighted-return:
+  names:
+    "\\text{CF}_{k}": "Cash flow of each payment"
+    "MWR": "Money-weighted return | 7.59%"
+    "\\text{Days}_{k}": "Days since the first cash flow"
   lead: >-
     Take an investor who puts in 100 today, receives 10 after a year and sells for 105 after two years. The money-weighted
     return is the yearly rate at which these cash flows, valued today, add up to zero:
@@ -45,6 +52,10 @@ money-weighted-return:
     "\\text{Days}_{k}": g
   title: 'Money-weighted return: 7.6% a year on the money put in'
 portfolio-overview:
+  names:
+    "Return": "Portfolio return | 12%"
+    "Benchmark Return": "Benchmark return | 10%"
+  title: "A 12% return against a benchmark's 10%: an alpha of 2%"
   lead: >-
     Take a portfolio that returned 12% since the first purchase. The same money put into the benchmark
     on the same days would have returned 10%. The alpha is the difference:
@@ -59,6 +70,11 @@ portfolio-overview:
     Return: a
     Benchmark Return: o
 portfolio-performance:
+  names:
+    "Current Value": "Current value of the units held"
+    "Realized Proceeds": "Received from sales"
+    "Dividends": "Dividends received"
+    "Invested Amount": "Amount invested"
   lead: >-
     Take a position bought for 100. A part was sold for 15, it paid 5 in dividends, and what is left is worth 90.
     The return compares all it has given back with what was put in:
@@ -74,6 +90,9 @@ portfolio-performance:
   title: 'Given back 110 on 100 invested: a return of 10%'
   chart: 'The positions of the example portfolio per week, with what was invested and what they are worth:'
 position-timing:
+  names:
+    "(t - \\text{Average Entry Time}_{t-1})": "Days held before each sale"
+    "\\text{Closed}_{t}": "Units closed on each date"
   lead: >-
     Take a position that was sold in two steps: two units after 10 days and three units after 4 days. The average
     holding period weighs the days by the number of units, so the larger sale counts for more:
@@ -89,6 +108,12 @@ position-timing:
     "\\text{Closed}_{t}": o
   title: The two sales are held 6.4 days on average, weighted by units
 positions-overview:
+  names:
+    "Current Value": "Current value of the units held"
+    "Realized Proceeds": "Received from sales"
+    "Dividends": "Dividends received"
+    "Invested Amount": "Amount invested"
+  title: "Value of 120 plus 20 of dividends on 100 invested: a gain of 40%"
   lead: >-
     Take a position that cost 100 and is now worth 120. It has paid 20 in dividends and nothing has been sold yet,
     so it has gained 40 on the 100 invested:
@@ -104,8 +129,10 @@ positions-overview:
   chart: >-
     The value of the whole portfolio grew from 444.34 dollars in January 2000 to a high of 1,210,560 in June 2026,
     and stood at 892,993 at the end of November 2026:
-  title: 'Value of 120 plus 20 of dividends on 100 invested: a gain of 40'
 return-contributions:
+  names:
+    "w_{i,t-1}": "Weight at the previous close | 30%"
+    "r_{i,t}": "Return of the holding"
   lead: >-
     Take a holding that made up 30% of a portfolio at the end of last year and returned 7% this year. What it adds
     to the return of the portfolio is its weight times its own return:
@@ -121,6 +148,12 @@ return-contributions:
     r_{i,t}: a
   title: 'Width is the weight, height the return: the first adds 2.1 points'
 trade-list:
+  names:
+    "PnL": "Profit and loss | 200"
+    "Size": "Number of shares | 10"
+    "Entry Price": "Entry price"
+  yaxis: "Price of the share | $"
+  title: "Ten shares bought at 100 and sold at 120: a profit of 200, or 20%"
   lead: >-
     Take a trade of 10 shares, bought at 100 and sold at 120. It earns 20 on each share, or 200, on the
     1,000 paid for them:
@@ -134,6 +167,11 @@ trade-list:
   numbers: "\\frac{[a:200]}{[v:10] \\cdot [o:100]} = 20\\%"
   chart: 'The trades of the example portfolio, where each sale closes the oldest purchase first:'
 trade-statistics:
+  names:
+    "\\max\\left(\\text{PnL}_{i}, 0\\right)": "Gain of each trade, zero if a loss"
+    "\\min\\left(\\text{PnL}_{i}, 0\\right)": "Loss of each trade, zero if a gain"
+  yaxis: "Result of each trade | $"
+  title: "Five trades gain 300 and lose 100: a profit factor of 3"
   lead: >-
     Take five closed trades: three that made 100, 120 and 80, and two that lost 60 and 40. The profit
     factor sets all gains against all losses:
@@ -146,6 +184,9 @@ trade-statistics:
     "\\min\\left(\\text{PnL}_{i}, 0\\right)": o
   chart: 'The trades of the example portfolio summed up. All of them are long:'
 transactions-overview:
+  names:
+    "Return": "Gain on the purchase"
+    "Invested Amount": "Amount invested"
   lead: >-
     Take a purchase of 80 of shares with 20 of costs, so 100 is invested. The shares are now worth 120, a return
     of 20. As a percentage of what was invested, that is:
@@ -159,6 +200,11 @@ transactions-overview:
   title: 'Value of 120 on 100 invested, costs included: a return of 20%'
   chart: 'The transactions of the example portfolio, with what each of them has returned so far:'
 transactions-performance:
+  names:
+    "Return": "Return of the purchases | 8%"
+    "Benchmark Return": "Benchmark return | 5%"
+  yaxis: "Return since the purchases | %"
+  title: "Purchases that returned 8% against 5% for the benchmark: an alpha of 3%"
   lead: >-
     Take the purchases of one period, which have returned 8% since. The same amounts put into the benchmark
     on the same days would have returned 5%, so choosing these shares added:
@@ -171,6 +217,10 @@ transactions-performance:
     Benchmark Return: o
   chart: 'The transactions of the example portfolio per quarter, next to the return of the benchmark:'
 turnover:
+  names:
+    "\\text{Traded Value}_{t}": "Traded value today"
+    "\\text{Gross Value}_{t}": "Gross value today"
+    "\\text{Gross Value}_{t-1}": "Gross value yesterday"
   lead: >-
     Take a portfolio with a gross value of 100 yesterday and 110 today, in which 21 was bought and sold during the
     day. The turnover compares the trades with the average of the two values:
@@ -185,6 +235,13 @@ turnover:
     "\\text{Gross Value}_{t-1}": v
   title: 'Trades of 21 on an average value of 105: a turnover of 20%'
 diversification:
+  names:
+    "w_{i}": "Weight of each share | 0.5"
+    "w_{j}": "Weight of each share | 0.5"
+    "\\sigma_{i}": "Volatility of each share | 20%"
+    "\\sigma_{j}": "Volatility of each share | 20%"
+    "\\rho_{\\text{ij}}": "Correlation between two shares"
+  yaxis: "Volatility of the portfolio | %"
   lead: >-
     Take shares that each have a volatility of 20% and a correlation of 0.3 with one another. With half the money
     in each of two shares, the variance is 0.026, a volatility of 16%. Every share that is added lowers it by
@@ -212,6 +269,13 @@ classic-portfolios:
 historical-data:
   chart: 'The daily prices of every stock in the example portfolio:'
 modern-portfolio-theory:
+  names:
+    "w_{1}": "Weight of the stocks | 0.5"
+    "\\sigma_{1}": "Volatility of the stocks | 20%"
+    "w_{2}": "Weight of the bonds | 0.5"
+    "\\sigma_{2}": "Volatility of the bonds | 10%"
+    "\\rho": "Correlation of stocks and bonds"
+  yaxis: "Expected return | %"
   title: Half in each has a volatility of 12%, not the average of 15%
   lead: >-
     Take stocks with a volatility of 20%, bonds with one of 10% and a correlation of 0.2 between them. With half the
@@ -232,6 +296,11 @@ modern-portfolio-theory:
     "\\sigma_{2}": g
     "\\rho": e
 backtesting:
+  names:
+    "w_{i,t-1}": "Weight of each investment, chosen on past years"
+    "R_{i,t}": "Return of each investment in the test"
+    "c": "Cost per trade | 0.1%"
+    "\\text{Turnover}_{t}": "Share of the portfolio traded | 20%"
   title: Each round chooses the weights on past years and tests them on the next
   lead: >-
     Take a portfolio of two investments whose weights follow from the three years before, here 60% and 40%. In the first
@@ -249,6 +318,11 @@ backtesting:
     "c": o
     "\\text{Turnover}_{t}": g
 risk-aversion:
+  names:
+    "E(r)": "Expected return | 8%"
+    "A": "Risk aversion | 2"
+    "\\sigma": "Volatility of the portfolio | 20%"
+  yaxis: "Return wanted | %"
   title: "An uncertain 8% is worth a certain 4% to this investor"
   lead: "Take a portfolio with an expected return of 8% and a volatility of 20%. An investor with a risk aversion of 2 likes it just as much as 4% without any risk:"
   draw: true
@@ -261,6 +335,11 @@ risk-aversion:
     "A": a
     "\\sigma": o
 rebalancing:
+  names:
+    "w_{\\text{target}}": "Target weight of the stocks | 60%"
+    "w_{\\text{now}}": "Weight of the stocks now | 64.3%"
+    "V": "Portfolio value | 112"
+  yaxis: "Value of the holdings | "
   title: "Selling 4.8 of stocks brings the weight back to 60%"
   lead: "Take a portfolio of 100 with 60% in stocks and 40% in bonds. The stocks rise by 20%, which makes the portfolio worth 112 and the stocks 64.3% of it:"
   draw: true
