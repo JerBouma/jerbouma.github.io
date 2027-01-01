@@ -377,7 +377,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/hilbert-transform-instantaneous-trendline"] = lambda do |d|
-    d.given(d.signed(["Weight of the average on each of the last four days", "Weight of the last 4 days"],[1.0, 2.0, 3.0, 4.0],[:g,:v,:o,:a],:labels=>[d.s("3 days ago", "3 ago"),d.s("2 days ago", "2 ago"),d.s("Yesterday", "1 ago"),d.s("Today", "Today")]), [["Average today: 104", "Today: 104"],:a], [["Yesterday: 103", "1 ago: 103"],:o], [["2 days ago: 102", "2 ago: 102"],:v], [["3 days ago: 101", "3 ago: 101"],:g])
+    d.given(d.signed(["Weight of the average on each of the last four days", "Weight of the last 4 days"],[1.0, 2.0, 3.0, 4.0],[:g,:v,:o,:a],:labels=>[d.s("3 days ago", "3 days|ago"),d.s("2 days ago", "2 days|ago"),d.s("Yesterday", "1 day|ago"),d.s("Today", "Today")]), [["Average today: 104", "Today: 104"],:a], [["Yesterday: 103", "1 ago: 103"],:o], [["2 days ago: 102", "2 ago: 102"],:v], [["3 days ago: 101", "3 ago: 101"],:g])
   end
 
   DRAWINGS["technicals/holt-winters-moving-average"] = lambda do |d|
@@ -545,7 +545,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/center-of-gravity-oscillator-cg"] = lambda do |d|
-    d.given(d.plot(["Five prices as weights on a beam, with the point of balance", "Prices on a beam"],[-0.7, 4.7],[97.5, 106.0],[[:bar,0,97.5,100,:b,0.3],[:bar,1,97.5,102,:b,0.3],[:bar,2,97.5,101,:b,0.3],[:bar,3,97.5,102,:b,0.3],[:bar,4,97.5,104,:b,0.3],[:at,2.01572,:m,nil]],:ticks=>[[0,["4 days ago", "4 ago"]],[1,["3", "3"]],[2,["2", "2"]],[3,["1", "1"]],[4,["Today", "Today"]]]), [["Price of each day", "Price of each day"], :b, :bar], [["Centre of gravity", "Centre of gravity"], :m, :dash], [["Prices: 104, 102, 101, 102, 100", "Prices: 104 to 100"],:a], [["Weights 1 to 5: 1 is today", "Weights: 1 to 5"],:o], [["Window: 5 days", "Window: 5 days"],:v])
+    d.given(d.plot(["Five prices as weights on a beam, with the point of balance", "Prices on a beam"],[-0.7, 4.7],[97.5, 106.0],[[:bar,0,97.5,100,:b,0.3],[:bar,1,97.5,102,:b,0.3],[:bar,2,97.5,101,:b,0.3],[:bar,3,97.5,102,:b,0.3],[:bar,4,97.5,104,:b,0.3],[:at,2.01572,:m,nil]],:ticks=>[[0,["4 days ago", "4 days ago"]],[1,["3", "3"]],[2,["2", "2"]],[3,["1", "1"]],[4,["Today", "Today"]]]), [["Price of each day", "Price of each day"], :b, :bar], [["Centre of gravity", "Centre of gravity"], :m, :dash], [["Prices: 104, 102, 101, 102, 100", "Prices: 104 to 100"],:a], [["Weights 1 to 5: 1 is today", "Weights: 1 to 5"],:o], [["Window: 5 days", "Window: 5 days"],:v])
   end
 
   DRAWINGS["technicals/cyber-cycle"] = lambda do |d|
@@ -569,7 +569,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/fair-value-gaps"] = lambda do |d|
-    d.given(d.plot(["Three days, with the prices that were skipped","Three days, with a gap"],[-0.8,4.2],[97.5,111],[[:fill,[[0.35,102],[3.3,102],[3.3,105],[0.35,105]],:v],[:candle,0,99,102,98.4,101.4,:n],[:candle,1,101.4,107.6,101,107,:n],[:candle,2,107,109.6,105,109,:n],[:text,3.4,104.6,["Top: low of day 3","Top: 105"],:a,:start],[:text,3.4,101.6,["Bottom: high of day 1","Bottom: 102"],:o,:start]],:ticks=>[[0,["Day 1","Day 1"]],[1,["Day 2","2"]],[2,["Day 3","3"]]]), [["Gap: no trades between 102 and 105", "Gap"], :v, :bar], [["Candles of the three days", "Three days"], :n, :bar], ["Low of day 3: 105", :a], ["High of day 1: 102", :o])
+    d.given(d.plot(["Three days, with the prices that were skipped","Three days, with a gap"],[-0.8,4.6],[97.5,111],[[:fill,[[0.35,102],[3.1,102],[3.1,105],[0.35,105]],:v],[:candle,0,99,102,98.4,101.4,:n],[:candle,1,101.4,107.6,101,107,:n],[:candle,2,107,109.6,105,109,:n],[:text,3.2,104.6,["Top: low of day 3","Top: 105"],:a,:start],[:text,3.2,101.6,["Bottom: high of day 1","Bottom: 102"],:o,:start]],:ticks=>[[0,["Day 1","Day 1"]],[1,["Day 2","2"]],[2,["Day 3","3"]]]), [["Gap: no trades between 102 and 105", "Gap"], :v, :bar], [["Candles of the three days", "Three days"], :n, :bar], ["Low of day 3: 105", :a], ["High of day 1: 102", :o])
   end
 
   DRAWINGS["technicals/fixed-horizon-labels"] = lambda do |d|

@@ -153,7 +153,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/return-seasonality"] = lambda do |d|
-    d.given(d.signed(["Return of a stock in January, for each of five years (%)", "Return in January, five years (%)"],[2.0, -6.0, 3.0, 5.0, -1.0],[:a,:a,:a,:a,:n],:labels=>[d.s("5 years ago", "5 ago"),"4","3","2",d.s("Last year", "Last")]), [["First year that counts: 2", "First year: 2"],:o], [["Last year that counts: 5", "Last year: 5"],:v])
+    d.given(d.signed(["Return of a stock in January, for each of five years (%)", "Return in January, five years (%)"],[2.0, -6.0, 3.0, 5.0, -1.0],[:a,:a,:a,:a,:n],:labels=>[d.s("5 years ago", "5 years|ago"),"4","3","2",d.s("Last year", "Last")]), [["First year that counts: 2", "First year: 2"],:o], [["Last year that counts: 5", "Last year: 5"],:v])
   end
 
   DRAWINGS["performance/off-season-return"] = lambda do |d|

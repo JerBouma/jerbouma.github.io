@@ -163,7 +163,10 @@ module DocsIllustrations
         t(0, y - 10, label, INKS[tone])
         at = segments(y, high, unit, parts)
         rect(at + 1, y, rest * unit - at - 2, high, "g", 3) if rest
-        t(at + 14, y + high / 2 + 5, note, "t") if note
+        next unless note
+        # a note that does not fit in the open part stands after it
+        open = rest ? rest * unit - at : w
+        t(width_of(note.is_a?(Array) ? s(*note) : note) * 1.06 + 20 > open ? rest * unit + 12 : at + 14, y + high / 2 + 5, note, "t")
       end
       bottom = 24 + list.size * (high + 34) - 28
       too_small(bottom, list.flat_map { |q| q[2] }, unit)

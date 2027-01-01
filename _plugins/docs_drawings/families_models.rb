@@ -312,7 +312,7 @@ module DocsIllustrations
     yy = hi + 22 - 100 * hi / 120.0
     d.line(0, yy, d.w, yy, "s-o dash")
     d.t(0, yy - 6, ["Price: 100", "Price: 100"], "o-t")
-    hi + 52
+    hi + d.s(52, 70)
   end
 
   DRAWINGS["models/organization-capital"] = lambda do |d|

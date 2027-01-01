@@ -161,7 +161,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/underlying-inflation"] = lambda do |d|
-    d.plot(["Price index without food and energy, by month", "Price index without food and energy"],[-0.3, 12.6],[99.4, 103.9],[[:line,[[0,100],[1,100.4],[2,100.5],[3,100.9],[4,101.1],[5,101.2],[6,101.7],[7,101.9],[8,102.1],[9,102.5],[10,102.6],[11,102.8],[12,103]],:m],[:dot,0,100,:o,["A year ago: 100", "100"],:upright],[:dot,12,103,:a,["Now: 103", "103"],:upleft]],:ticks=>[[0,["12 months ago", "12 ago"]],[6,["6 months ago", "6 ago"]],[12,["Now", "Now"]]])
+    d.plot(["Price index without food and energy, by month", "Price index without food and energy"],[-0.3, 12.6],[99.4, 103.9],[[:line,[[0,100],[1,100.4],[2,100.5],[3,100.9],[4,101.1],[5,101.2],[6,101.7],[7,101.9],[8,102.1],[9,102.5],[10,102.6],[11,102.8],[12,103]],:m],[:dot,0,100,:o,["A year ago: 100", "100"],:upright],[:dot,12,103,:a,["Now: 103", "103"],:upleft]],:ticks=>[[0,["12 months ago", "12 months"]],[6,["6 months ago", "6 months"]],[12,["Now", "Now"]]])
   end
 
   DRAWINGS["economics/inflation-rate"] = lambda do |d|
@@ -258,7 +258,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/maternal-mortality-ratio"] = lambda do |d|
-    d.given(d.signed(["Mothers who died, by year", "Mothers who died, by year"],[24.0, 20.0, 17.0, 14.0, 12.0],[:n,:n,:n,:n,:a],:labels=>[["20 years ago", "20 ago"],["15 years ago", "15 ago"],["10 years ago", "10 ago"],["5 years ago", "5 ago"],["Now", "Now"]]), [["Live births in the year: 150,000", "Live births: 150,000"],:o], ["12 / 150,000 births = 8 per 100,000", :m])
+    d.given(d.signed(["Mothers who died, by year", "Mothers who died, by year"],[24.0, 20.0, 17.0, 14.0, 12.0],[:n,:n,:n,:n,:a],:labels=>[["20 years ago", "-20 years"],["15 years ago", "-15"],["10 years ago", "-10"],["5 years ago", "-5"],["Now", "Now"]]), [["Live births in the year: 150,000", "Live births: 150,000"],:o], ["12 / 150,000 births = 8 per 100,000", :m])
   end
 
   DRAWINGS["economics/overnight-rate"] = lambda do |d|

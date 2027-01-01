@@ -112,7 +112,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/composite-debt-issuance"] = lambda do |d|
-    d.signed(["Total debt, by year (million)", "Total debt (million)"],[100.0, 104.0, 118.0, 115.0, 137.0, 150.0],[:o,:n,:n,:n,:n,:a],:labels=>[d.s("Five years ago", "5 ago"),"4","3","2","1",d.s("Today", "Now")])
+    d.signed(["Total debt, by year (million)", "Total debt (million)"],[100.0, 104.0, 118.0, 115.0, 137.0, 150.0],[:o,:n,:n,:n,:n,:a],:labels=>[d.s("Five years ago", "5 years|ago"),"4","3","2","1",d.s("Today", "Now")])
   end
 
   DRAWINGS["ratios/composite-equity-issuance"] = lambda do |d|
