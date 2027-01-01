@@ -5880,28 +5880,22 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
 
 // Docs: make it clear, quietly, that the sidebar is how you move through the
 // documentation (see _plugins/docs_metric_pages.rb and _includes/nav_list).
-// On wide screens a line at the top of the sidebar and plain lines in the
-// class page point at it; below $large the theme folds the sidebar behind the
+// On wide screens plain lines in the class page point at it; below $large the theme folds the sidebar behind the
 // "Documentation menu" button, so the lines link to that menu instead.
-// a boxed callout at the top of the docs sidebar: this is where every
-// function has its own page
-.nav__list .nav__hint {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 12px;
-  background: rgba(56, 189, 248, 0.08);
-  color: var(--text-primary);
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.45;
-
-  i { margin-top: 2px; color: var(--accent-color); font-size: 13px; }
-
-  @media (max-width: 1023px) { display: none; }
+// the "Get started" block of the articles at the foot of the docs sidebar: the list scrolls to
+// the page being read, the block stays in view. On phones, where the sidebar is folded away, the
+// line under the chart points to the Finance Toolkit
+.sidebar .docs-start {
+  position: sticky;
+  bottom: -24px; // over the sidebar's own padding
+  z-index: 2;
+  margin: 18px -16px -24px;
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--card-border);
+  background: #151e30;
+  html[data-theme="light"] & { background: #fbfcfe; }
+  .article-sidebar__title { margin-bottom: 4px; }
+  @media (max-width: 1024px) { display: none; }
 }
 
 // a quiet line under it: the same functions in Claude or ChatGPT, without code,
