@@ -25,7 +25,7 @@ options/american-options: {name: American Option Pricing, python: true}
 options/barrier-option: {name: Barrier Option Pricing}
 options/asian-option: {name: Asian Option Pricing}
 options/black-76-model: {python: true}
-options/finite-difference-method: {title: "Finite Difference Method for Option Pricing in Python"}
+options/finite-difference-method: {title: "Finite Difference Method in Python: Option Pricing Formula"}
 options/the-greeks: {name: Option Greeks, python: true}
 options/gamma-exposure: {name: Gamma Exposure (GEX), python: true}
 options/delta-hedging-simulation: {python: true}
@@ -46,7 +46,7 @@ models/tobin-s-q-ratio: {name: "Tobin's Q"}
 models/benford-s-law-score: {name: "Benford's Law in Accounting"}
 
 # ---- Ratios
-ratios/days-of-accounts-payable-outstanding: {name: Days Payable Outstanding (DPO)}
+ratios/days-of-accounts-payable-outstanding: {title: "Days Payable Outstanding (Accounts Payable Days): Formula"}
 ratios/sga-to-revenue-ratio: {name: SG&A to Revenue Ratio}
 ratios/research-and-development-ratio: {name: R&D to Sales Ratio}
 ratios/degree-of-operating-leverage-dol: {title: "Degree of Operating Leverage (DOL): Formula and Meaning"}
@@ -65,9 +65,9 @@ ratios/cyclically-adjusted-p-e-ratio-cape: {name: CAPE Ratio}
 # ---- Risk
 risk/value-at-risk-var: {python: true}
 risk/gaussian-var: {name: Parametric (Gaussian) VaR}
-risk/conditional-value-at-risk-cvar: {title: "Expected Shortfall (CVaR) in Python: Formula and Meaning"}
+risk/conditional-value-at-risk-cvar: {python: true}
 risk/value-at-risk-backtest: {name: VaR Backtesting, python: true}
-risk/generalized-pareto-fit-evt: {title: "Extreme Value Theory in Python: Generalized Pareto Fit"}
+risk/generalized-pareto-fit-evt: {title: "Extreme Value Theory (Generalized Pareto) in Python: Formula"}
 risk/maximum-drawdown-mdd: {name: Maximum Drawdown, python: true}
 risk/volatility: {name: Historical Volatility, python: true}
 risk/ewma-volatility: {python: true}
@@ -75,7 +75,7 @@ risk/yang-zhang-volatility: {python: true}
 risk/parkinson-volatility: {python: true}
 risk/garman-klass-volatility: {python: true}
 risk/realized-variance: {name: Realized Volatility and Variance}
-risk/garch-volatility-model: {name: GARCH Model, python: true}
+risk/garch-volatility-model: {title: "GARCH Volatility Model in Python: Formula and Interpretation"}
 risk/glosten-jagannathan-runkle-garch: {name: GJR-GARCH Model, python: true}
 risk/exponential-garch: {name: EGARCH Model, python: true}
 risk/garch-volatility-forecast: {python: true}
@@ -88,7 +88,7 @@ risk/rescaled-range-analysis: {name: Rescaled Range (R/S) Analysis}
 risk/detrended-fluctuation-analysis: {name: Detrended Fluctuation Analysis (DFA), python: true}
 risk/fractal-dimension: {python: true}
 risk/lyapunov-exponent: {python: true}
-risk/copula-parameters: {title: "Copula Fitting in Python: Gaussian, Clayton and Gumbel"}
+risk/copula-parameters: {title: "Copula Fitting in Python: Formula and Interpretation"}
 risk/copula-simulation: {python: true}
 
 # ---- Performance
@@ -121,7 +121,7 @@ econometrics/ordinary-least-squares-ols: {name: OLS Regression, python: true}
 econometrics/weighted-least-squares-wls: {python: true}
 econometrics/quantile-regression: {python: true}
 econometrics/fixed-effects: {name: Fixed Effects Panel Regression, python: true}
-econometrics/instrumental-variables-2sls: {python: true}
+econometrics/instrumental-variables-2sls: {title: "Instrumental Variables (2SLS) in Python: Formula"}
 econometrics/difference-in-differences-did: {python: true}
 econometrics/synthetic-control: {name: Synthetic Control Method, python: true}
 econometrics/hausman-test: {python: true}
@@ -184,7 +184,6 @@ portfolio-optimization/factor-loadings: {name: Portfolio Factor Loadings}
 technicals/moving-average: {name: Simple Moving Average (SMA), python: true}
 technicals/exponential-moving-average: {name: Exponential Moving Average (EMA), python: true}
 technicals/weighted-moving-average: {python: true}
-technicals/moving-average-convergence-divergence-macd: {name: MACD Indicator, python: true}
 technicals/relative-strength-index-rsi: {name: RSI Indicator, python: true}
 technicals/bollinger-bands: {python: true}
 technicals/stochastic-oscillator: {python: true}
@@ -211,7 +210,7 @@ fixedincome/duration-metrics: {name: Bond Duration, python: true}
 fixedincome/convexity: {name: Bond Convexity}
 fixedincome/nelson-siegel-model: {python: true}
 fixedincome/nelson-siegel-svensson: {name: Nelson-Siegel-Svensson Model, python: true}
-fixedincome/zero-coupon-curve: {title: "Zero-Coupon Yield Curve Bootstrapping in Python"}
+fixedincome/zero-coupon-curve: {title: "Zero-Coupon Curve Bootstrapping in Python: Formula"}
 fixedincome/government-bond-yield-curve: {title: "Government Bond Yield Curve: Historical Data by Country"}
 fixedincome/yield-curve-principal-components: {name: Yield Curve PCA, python: true, kind: metric}
 fixedincome/short-rate-model: {title: "Vasicek and CIR Short-Rate Models in Python: Formula"}

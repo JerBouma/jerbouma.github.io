@@ -507,8 +507,8 @@ module DocsMetricPages
       profile = profile.merge(:names => [name, short].uniq, :short => short) if named
       if search["python"]
         full = [name, short].uniq
-        candidates << "#{name} in Python: #{profile[:hook]}"
-        candidates += full.map { |n| "#{n} in Python | Finance Toolkit" }
+        # "formula" is searched far more often than "python", so it is never given up for it
+        candidates += full.map { |n| "#{n} in Python: #{profile[:hook]}" }
         candidates += full.map { |n| "#{n} in Python: #{profile[:fallback]}" }
       end
       candidates += profile[:names].map { |n| "#{n}: #{profile[:hook]}" }
