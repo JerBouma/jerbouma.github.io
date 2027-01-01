@@ -4,8 +4,8 @@ seo_title: "High-Volume Return Premium: Do Volume Spikes Predict Returns?"
 date: 2038-05-25 15:00:00 +0200
 last_modified_at: 2038-05-25
 permalink: /articles/high-volume-return-premium
-excerpt: "From 1991 to the middle of 2001, S&P 500 shares that had just had one of their busiest days beat those that had one of their quietest by about 0.3% over the next month. After the idea was published that lead shrank to about 0.1%, and trading costs took more than it paid in both periods."
-description: "The high-volume return premium tested on the S&P 500, 1991 to 2025: busy days came before a small lead until 2001 that faded and never covered costs."
+excerpt: "Until the middle of 2001, S&P 500 shares that had just had one of their busiest trading days beat those that had one of their quietest by about 0.3% over the next month. After the idea was published the lead shrank to less than a third of that, and trading on it cost more than it paid in both periods."
+description: "The high-volume return premium tested on the S&P 500 from 1991 to 2025: a busy trading day came before a small lead until 2001, which then faded and never covered the cost of trading."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A share that suddenly trades far more than usual gets noticed, and a 2001 study found that such shares went on to rise in the month after. I looked at whether that held for the largest US companies, and whether it lasted."
 key_points:
-  - "From 1991 to June 2001, S&P 500 members that had one of their busiest days of the past ten weeks beat those that had one of their quietest by about 0.3% over the next month, nearly all of it in the first week."
-  - "From July 2001, after the study was published, the lead shrank to about 0.1% a month, small enough to be chance. The fall was clearest in the first week after a busy day."
-  - "A portfolio that bought the busy shares and sold the quiet ones traded about 60 times its size a year, so a cost of 0.1% a trade took about 6% a year, more than it earned in either period."
+  - "Until the middle of 2001, S&P 500 shares that had just had one of their busiest days beat those that had one of their quietest by about 0.3% over the next month, most of it in the first week."
+  - "After a study made the pattern public in 2001, the lead shrank to less than a third of that, small enough to be chance."
+  - "Collecting the lead meant trading all the time, and the trading costs took more than it paid, before 2001 and after."
 cover:
   image: /assets/images/articles/high-volume-return-premium/cover.jpg
   alt: "Black-and-white photo of a dense crowd of men in shirts and ties packed around one trader on the floor of the Amsterdam stock exchange, with telephones and papers at a trading post in the top left."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-From 1991 to the middle of 2001, shares in the S&P 500 that had just had one of their busiest trading days of the past ten weeks went on to beat the shares that had one of their quietest by about 0.3% over the next month. That is close to 4% a year, from a signal anyone could read in the daily volume figures.
+From 1991 to the middle of 2001, shares in the S&P 500 that had just had one of their busiest trading days in about ten weeks went on to beat the shares that had one of their quietest by about 0.3% over the next month. That is close to 4% a year, from a signal anyone could read in the daily volume figures.
 
-Do volume spikes predict returns? For the largest US companies they did, a little, until 2001. In June 2001 Simon Gervais, Ron Kaniel and Dan Mingelgrin published the pattern as the high-volume return premium, and from then on the lead shrank to about 0.1% a month, small enough to be chance. In neither period did it cover the cost of trading on it. That fits what the textbook expects of public information in heavily traded shares: it can carry a small edge for a while, but rarely one that is left after costs.
+Do volume spikes predict returns? For the largest US companies they did, a little, until 2001. In June 2001 Simon Gervais, Ron Kaniel and Dan Mingelgrin published the pattern as the high-volume return premium, and from then on the lead was less than a third as large, small enough to be chance. In neither period did it cover the cost of trading on it. That is what the textbook expects of public information in heavily traded shares: it can carry a small edge for a while, but rarely one that is left after costs.
 
-The test covers the members of the S&P 500 only, the companies that are easiest to trade and most closely watched, so it says little about smaller companies, where a burst of trading adds more to how visible a share is. I use the daily volume and return of the members of the index from 1991 to 2025 that are in the data, about a third of them in the early 1990s and nearly all from 2016, including companies that later left it.
+The test covers only the members of the S&P 500, the companies that are easiest to trade and most closely watched, so it says little about smaller companies. I use the daily volume and return of the members from 1991 to 2025, including companies that later left the index.
 
 ## A Busy Day Came Before a Better Month, Until 2001
 
-The idea is about attention. Gervais, Kaniel and Mingelgrin found that "stocks experiencing unusually high (low) trading volume over a day or a week tend to appreciate (depreciate) over the course of the following month", and argued that a burst of trading makes a share more visible, so that more investors consider buying it afterwards.[^gkm] A day of unusual volume says that something drew traders to the share, without saying whether the news was good or bad.
+The idea is about attention. Gervais, Kaniel and Mingelgrin found that "stocks experiencing unusually high (low) trading volume over a day or a week tend to appreciate (depreciate) over the course of the following month", and argued that a burst of trading makes a share more visible, so that more investors consider buying it afterwards.[^gkm] A busy day says that something drew traders to the share, without saying whether the news was good or bad.
 
-I call a day high-volume when a member's volume was among the highest tenth of the 50 trading days ending with it, about ten weeks, and low-volume when it was among the lowest tenth. Comparing a share with its own recent past means a busy day for a quiet company counts as much as one for Apple. Before 2001 the gap between the two opened within days, and after it opened far less:
+I call a day high-volume when a share's volume was among the highest tenth of the 50 trading days ending with it, about ten weeks, and low-volume when it was among the lowest tenth. Comparing a share with its own recent past means a busy day for a quiet company counts as much as one for Apple. Before 2001 the busy shares pulled ahead within days, and after it far less:
 
 {% capture code_path %}
 ```python
@@ -109,15 +109,13 @@ path = pd.DataFrame({name: {h: g.loc[start:end].mean() for h, g in gap.items()} 
 {% endcapture %}
 {% include ft-chart.html id="hvp-path" src="/assets/data/article-charts.json" label="Average return of high-volume minus low-volume S&P 500 members in the 50 trading days after the day, 1991 to June 2001 and July 2001 to 2025" code=code_path mcp="What was the percentile of the daily volume of Apple AAPL, Microsoft MSFT and JPMorgan JPM within the last 50 trading days on each trading day of December 2025, using the transform percentile:50, and on which days was it in the top tenth?" %}
 
-**Before July 2001, a high-volume day came before a lead of about 0.3% over the next 20 trading days against a low-volume day.** About two thirds of it came from the busy shares beating the others and a third from the quiet shares falling behind, much as the study described. With about ten years of daily data, that is too large to be chance.
+**Until the middle of 2001, the busy shares beat the quiet ones by about 0.3% over the next month, and most of that lead came in the first week.** The busy shares rising did more of it than the quiet shares falling behind, much as the study described, and over ten years of daily data the lead is too large to be chance.
 
-But nearly all of it came in the first week. After five trading days the gap was about as large as it would be a month later, and it did not grow after that.
-
-From July 2001 the lead over the next month was about 0.1%, less than a third of what it had been and small enough to be chance. The fall in the first week is far too large to be chance, while over the whole month it is less certain, because a month of returns is much noisier than a week. The split at the paper is also close to the switch of the US exchanges to prices in cents, completed in April 2001, which made trading cheaper, so the data shows when the lead faded but not why.
+From July 2001 the lead over the month was less than a third as large, small enough to be chance. The study came out just after the US exchanges switched to prices in cents, in April 2001, which made trading cheaper, so the data shows when the lead faded but not why.
 
 ## Trading Costs Took More Than the Lead Paid
 
-A lead that comes within a week has to be traded often to be collected. I built a portfolio that each day buys the members that just had a high-volume day and sells those that had a low-volume day, with equal amounts in each, and holds every pick for 20 trading days. Before costs a dollar in it grew to about $1.55 by the middle of 2001, and after that it gained mostly in one jump during the financial crisis:
+A lead that comes within a week has to be collected by trading often. I built a portfolio that each day buys the shares that just had a high-volume day and sells those that just had a low-volume day, in equal amounts, and holds every pick for about a month. Before costs it grew steadily until 2001, and after that it gained mostly in one jump during the financial crisis:
 
 {% capture code_value %}
 ```python
@@ -203,13 +201,13 @@ times_traded_a_year = turnover.mean() * 252
 {% endcapture %}
 {% include ft-chart.html id="hvp-value" src="/assets/data/article-charts.json" label="Value of one dollar in a portfolio that buys S&P 500 members after a high-volume day and sells them after a low-volume day, before and after costs, and its return a year before and after July 2001, 1991 to 2025" code=code_value mcp="What were the daily close and volume of Microsoft MSFT, Exxon Mobil XOM and Procter and Gamble PG from October to December 2025, and on which days was the volume of each in the top tenth of its last 50 trading days, using the transform percentile:50?" %}
 
-**Before costs the portfolio earned about 4% a year until June 2001 and about 2% a year after it.** The second figure rests on the financial crisis. It gained about 28% in 2008, the year Lehman Brothers failed, and 15% in 2009, and without those two years it earned less than half a percent a year. In those years most shares were busy at once, so the portfolio held few names, and a handful of banks and insurers whose shares swung hard, such as CIT and AIG, made most of the gain.
+**Before costs the portfolio earned about 4% a year until June 2001 and about 2% a year after it.** Nearly all of the later gain came in 2008 and 2009, the years of the financial crisis, and a few banks and insurers whose shares swung hard, such as CIT and AIG, made most of it. Without those two years it earned almost nothing.
 
-Because every pick is replaced within a month, the portfolio traded about 60 times its own size a year on its long and short side together. At 0.1% of every amount bought or sold, a modest cost for shares as liquid as these, that took about 6% a year. After those costs the portfolio lost money in both periods, about 2% a year before July 2001 and 4% after, so even in the years when the premium was real, trading on it cost more than it paid.
+Because every pick is replaced within a month, the portfolio bought and sold about 60 times its own size a year. At a cost of 0.1% on every trade, modest for shares as liquid as these, that took about 6% a year, more than the portfolio earned in either period, so it lost money even in the years when the premium was real.
 
 ## A Week Instead of a Day Gave a Smaller Lead
 
-The first trap is the choice of rule. The study tested a busy day and a busy week, and I picked a window of 50 days. Measured on weeks instead, against the 50 or the 10 weeks before, the lead before 2001 over the next four weeks was about half as large, and small enough to be chance. After 2001 it was close to zero in both versions:
+Three things could change this result. The first is the rule itself: the study tested a busy day and a busy week, and I compared a day with the 50 days before it. Counted in weeks instead, the lead before 2001 was about half as large:
 
 {% capture code_checks %}
 ```python
@@ -285,19 +283,19 @@ coverage = covered.groupby(covered.index.year).mean().loc[1991:2025]
 {% endcapture %}
 {% include ft-chart.html id="hvp-checks" src="/assets/data/article-charts.json" label="Return of high-volume minus low-volume S&P 500 members over about a month, for a day against 50 days and a week against 50 or 10 weeks, before and after July 2001, and the share of members covered by the data, 1991 to 2025" code=code_checks mcp="What was the percentile of the weekly volume of Apple AAPL within its last 50 weeks for each week of 2025, using period weekly and the transform percentile:50?" %}
 
-**Every version gave a smaller lead after 2001 than before, and none gave a lead after 2001 that is more than chance.** The daily rule gave the largest lead before 2001, which is what one would expect from a signal that works within a week: a busy week mixes the busy day with quieter days around it.
+**Every version gave a smaller lead after 2001 than before, and none gave a lead after 2001 that is more than chance.** The weekly versions were small enough to be chance even before 2001. That fits a signal that works within a week, because a busy week mixes the busy day with quieter days around it.
 
-The second trap is the early data. In the early 1990s only about a third of the members had prices and volumes in the data, rising to half by 2001 and above 90% from 2016. The missing companies are mostly those that left the index long ago, through a takeover, a failure or a change of name, and they may have behaved differently. So the lead before 2001 rests on the companies that survived long enough to be in the data, and I would treat its size with some caution.
+The second is the early data. In the early 1990s only about a third of the members are in the data, because prices are missing for many companies that left the index long ago, through a takeover or a failure. The lead before 2001 rests on the companies that stayed in the data, so I would treat its size with some caution.
 
-The third trap is the market. The S&P 500 holds the largest and most closely followed US companies, where a burst of trading adds the least to how visible a share already is. Kaniel, Ozoguz and Starks examined 41 countries and found the premium in both developed and emerging markets, with its size tied to the company and country traits that decide how much a burst of attention matters.[^kos] The visibility argument expects a larger lead in smaller companies and in markets with fewer analysts, which this test does not cover.
+The third is the market. The S&P 500 holds the largest and most closely followed US companies, where a burst of trading adds the least to how visible a share already is. Kaniel, Ozoguz and Starks examined 41 countries and found the premium in developed and emerging markets alike, larger where a burst of attention matters more.[^kos] Smaller companies and markets with fewer analysts are where the idea expects the largest lead, and this test does not cover them.
 
 ## What This Means for a Trading Signal
 
-I would read a volume spike in a large US share as a sign that traders paid attention, and little more. Its lead over the next month shrank from about 0.3% before July 2001 to 0.1% after, and in both periods trading on it cost more than it paid. That is what the textbook expects in the most heavily traded shares: a pattern in public data may carry a small edge until it is published and traded, and little after that.
+I would read a volume spike in a large US share as a sign that traders paid attention, and little more. Its lead over the next month shrank to less than a third after the study was published, and in both periods trading on it cost more than it paid. That is what the textbook expects in the most heavily traded shares: a pattern in public data may carry a small edge until it is published and traded, and little after that.
 
 Next to that, volume belongs in a risk or liquidity model as a measure of how much attention and trading a share gets. In the largest US companies it said little about the return that followed.
 
-What would change my mind is a lead of this size that survives costs in smaller companies, where the visibility argument expects it to be larger but trading is also more expensive. A third of a percent in a month matters only if it can be collected for less than it costs to trade.
+What would change my mind is a lead like this that survives costs in smaller companies, where the idea expects it to be larger but trading is also more expensive.
 
 [^gkm]: [Simon Gervais, Ron Kaniel and Dan H. Mingelgrin, The High-Volume Return Premium, Journal of Finance 56(3), 2001](https://ideas.repec.org/a/bla/jfinan/v56y2001i3p877-919.html){:target="_blank"}
 [^kos]: [Ron Kaniel, Arzu Ozoguz and Laura Starks, The High Volume Return Premium: Cross-Country Evidence, Journal of Financial Economics 103(2), 2012](https://ideas.repec.org/a/eee/jfinec/v103y2012i2p255-279.html){:target="_blank"}
