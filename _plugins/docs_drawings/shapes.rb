@@ -475,6 +475,15 @@ module DocsIllustrations
         case kind
         when :line then path(poly(points.(q[0])), "#{PENS[q[1]]}#{' p-dash' if q[2]}", :width => q[2] ? 2 : 3)
         when :fill then shape(points.(q[0]), FILLS[q[1]])
+        when :block then shape(points.(q[0]), TONES[q[1]])
+        when :cloud # hundreds of thin paths over each other, darkest where most of them pass: paths, tone, shares of x
+          q[0].each_slice(50) do |some|
+            d = some.map do |values|
+              spots = values.each_with_index.map { |v, i| [x.(q[2][i]).round, y.(v).round] }
+              "M#{spots[0].join(' ')}l#{spots.each_cons(2).map { |(a, b), (e, f)| "#{e - a} #{f - b}" }.join(' ').gsub(' -', '-')}"
+            end
+            out << %(<path d="#{d.join}" class="#{PENS[q[1]]}" style="stroke-width:#{s(0.8, 0.6)};opacity:.13"/>)
+          end
         when :under then shape([[x.(q[1]), base], *points.(sample.(q[0], q[1], q[2])), [x.(q[2]), base]], FILLS[q[3]])
         when :dots then points.(q[0]).each { |a, b| circle(a, b, s(6, 4.5), TONES[q[1]]) }
         when :dot then circle(x.(q[0]), y.(q[1]), s(7, 5.5), TONES[q[2]]); place.(x.(q[0]), y.(q[1]), q[3], q[2], q[4]) if q[3]

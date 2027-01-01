@@ -1,0 +1,1 @@
+{"charts": {"volatility_smile": {"title": "Implied Volatility by Strike Price", "type": "line", "x": ["300", "310", "320", "330", "340", "350", "360", "370", "380"], "series": [{"name": "18 December 2026", "data": [0.3137, 0.28, 0.2574, 0.2467, 0.2476, 0.2582, 0.2764, 0.2997, 0.3263]}], "format": "percent", "subtitle": "JPMorgan, one expiration date", "xname": "Strike price"}}}

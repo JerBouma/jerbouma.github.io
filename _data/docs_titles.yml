@@ -240,3 +240,17 @@ economics/greenhouse-gas-emissions: {title: "Greenhouse Gas Emissions by Country
 economics/stress-test-scenarios: {name: Bank Stress Test Scenarios, kind: projection}
 economics/climate-scenarios-ngfs: {name: NGFS Climate Scenarios, kind: projection}
 economics/regulatory-scenario-set: {kind: projection}
+
+# ---- Concepts
+options/monte-carlo-simulation: {title: "Monte Carlo Simulation in Python: Formula and Example"}
+options/geometric-brownian-motion: {title: "Geometric Brownian Motion (GBM) in Python: Formula"}
+options/volatility-smile: {title: "Volatility Smile and Skew: Definition and Interpretation"}
+econometrics/markov-chains-and-hidden-markov-models: {title: "Hidden Markov Models and Markov Chains in Python"}
+econometrics/kalman-filter: {title: "Kalman Filter in Python: Formula and Example"}
+econometrics/principal-component-analysis: {title: "Principal Component Analysis (PCA) in Python: Formula"}
+econometrics/ornstein-uhlenbeck-process: {title: "Ornstein-Uhlenbeck Process: Formula and Half-Life"}
+econometrics/cointegration: {title: "Cointegration in Python: Definition and Interpretation"}
+performance/log-normal-distribution-and-log-returns: {title: "Log Returns vs Simple Returns in Python: Formula"}
+portfolio/modern-portfolio-theory: {title: "Modern Portfolio Theory (MPT): Formula and Example"}
+portfolio/backtesting: {title: "Backtesting in Python: Definition and Interpretation"}
+risk/hedging: {title: "Hedging and the Hedge Ratio: Formula and Example"}

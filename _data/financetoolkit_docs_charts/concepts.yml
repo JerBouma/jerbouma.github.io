@@ -204,3 +204,96 @@ look_ahead_bias:
   expr: toolkit.ratios.get_price_to_earnings_ratio(show_daily=True).loc["2025-07-01":]
   title: Point-in-Time P/E Ratio
   subtitle: Daily; it changes on the day each earnings report is published
+monte_carlo_simulation:
+  chart: tabs
+  title: Monte Carlo Call Price
+  tabs:
+    - label: Price
+      chart: line
+      columns: [Price]
+      format: price
+      xname: Strike price
+      subtitle: Average of 10,000 simulated payoffs, discounted
+    - label: Standard Error
+      chart: line
+      columns: [Standard Error]
+      format: ratio
+      xname: Strike price
+      subtitle: Uncertainty from the limited number of simulations, in dollars
+markov_chains:
+  chart: line
+  columns: [{Regime 2: Turbulent}]
+  area: [Turbulent]
+  format: percent
+  title: Probability of the Turbulent Regime
+  subtitle: S&P 500, weekly returns
+kalman_filter:
+  chart: line
+  levels: [1]
+  format: ratio
+  title: Time-Varying Beta
+  subtitle: Against the S&P 500, updated every month by a Kalman filter
+principal_component_analysis:
+  chart: line
+  drop: [Explained Variance]
+  levels: [0]
+  format: decimal
+  title: Yield Curve Principal Components
+  subtitle: Loading per maturity, German government bonds
+log_returns:
+  chart: bar
+  format: percent
+  title: Simple and Log Returns
+  subtitle: NVIDIA, per year
+ornstein_uhlenbeck_process:
+  chart: none
+  reason: five parameters in different units
+modern_portfolio_theory:
+  chart: tabs
+  title: Efficient Frontier
+  tabs:
+    - label: Risk and Return
+      chart: scatter
+      xcol: Volatility
+      ycol: Expected Return
+      xformat: percent
+      yformat: percent
+      xname: Volatility
+      yname: Expected return
+      subtitle: Each point is a mix, numbered from the lowest risk
+    - label: Weights
+      chart: bar
+      columns: [SPY, TLT, GLD]
+      stack: true
+      format: percent
+      xname: Portfolio
+      subtitle: Stocks (SPY), government bonds (TLT) and gold (GLD)
+hedging:
+  chart: bar
+  format: ratio
+  title: Hedge Ratio Against the Market
+  subtitle: Value of the S&P 500 to sell short for each 1 of the stock
+backtesting:
+  chart: bar
+  columns: [In-Sample Sharpe Ratio, {Sharpe Ratio: Out-of-Sample Sharpe Ratio}]
+  format: ratio
+  title: Sharpe Ratio In and Out of Sample
+  subtitle: Seven US sector funds, weights refitted every month
+geometric_brownian_motion:
+  chart: bar
+  columns: [Average Return, Average Less Half the Variance, Actual Growth]
+  format: percent
+  title: Average Return and Actual Growth
+  subtitle: A year, from monthly returns
+volatility_smile:
+  chart: line
+  format: percent
+  xname: Strike price
+  title: Implied Volatility by Strike Price
+  subtitle: JPMorgan, one expiration date
+cointegration:
+  chart: bar
+  columns: [Engle-Granger Statistic, Critical Value 5%]
+  format: ratio
+  title: Engle-Granger Statistic
+  subtitle: Below the critical value, the pair is cointegrated

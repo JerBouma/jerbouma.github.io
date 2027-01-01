@@ -141,3 +141,58 @@ survivorship_bias:
   indicator: get_delisted_stocks
   tool: discovery
   arguments: {show_columns: "Exchange,IPO Date,Delisted Date", limit: 8}
+monte_carlo_simulation:
+  question: What is a 30-day call on Costco worth at the end of 2025 with 10,000 Monte Carlo simulations, for strikes from 810 to 910, and how large is the standard error?
+  indicator: get_monte_carlo_option_price
+  tool: options
+  arguments: {tickers: COST, start_date: "2025-01-01", end_date: "2025-12-31", strike_price_range: 0.05, strike_step_size: 10, days_to_expiration: 30, simulations: 10000, seed: 42, show_standard_error: true}
+markov_chains:
+  question: How likely was a turbulent regime for the S&P 500 in each week of January to March 2020, with a Markov regime switching model on weekly returns from 2015 to 2025?
+  indicator: get_markov_regime_switching
+  tool: econometrics
+  arguments: {tickers: "^GSPC", start_date: "2015-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: weekly, probabilities: true}
+kalman_filter:
+  question: How did the beta of NVIDIA and Coca-Cola change from year to year between 2017 and 2025, estimated with a Kalman filter on monthly returns since 2015?
+  indicator: get_time_varying_beta
+  tool: econometrics
+  arguments: {tickers: "NVDA,KO", start_date: "2015-01-01", end_date: "2025-12-31", period: monthly, show_columns: Beta}
+principal_component_analysis:
+  question: What are the first three principal components of the German yield curve from 2016 to 2025 with monthly data, and how much of its movement does each explain?
+  indicator: get_yield_curve_principal_components
+  tool: rates
+  arguments: {country: Germany, start_date: "2016-01-01", end_date: "2025-12-31", period: monthly}
+log_returns:
+  question: What was the log return of NVIDIA in each year from 2021 to 2025?
+  indicator: get_historical_data
+  tool: market_data
+  arguments: {tickers: NVDA, start_date: "2020-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: yearly, show_columns: Adj Close, transform: log_diff}
+ornstein_uhlenbeck_process:
+  question: How fast does the three-month interest rate of the United States return to its long-run mean in the Vasicek model, with data from 2000 to 2025, and what is the half-life?
+  indicator: get_short_rate_model
+  tool: rates
+  arguments: {start_date: "2000-01-01", end_date: "2025-12-31", short_rate: 3M, show_columns: Vasicek}
+modern_portfolio_theory:
+  question: What does the efficient frontier of SPY, TLT and GLD look like with data from 2016 to 2025, in eight portfolios from the lowest risk to the highest return?
+  indicator: get_efficient_frontier
+  tool: portfolio
+  arguments: {tickers: "SPY,TLT,GLD", start_date: "2016-01-01", end_date: "2025-12-31", benchmark_ticker: None, points: 8}
+hedging:
+  question: How much of the S&P 500 would have hedged the market risk of Apple, JPMorgan, Coca-Cola and NVIDIA in each year from 2021 to 2025, measured by their beta?
+  indicator: get_beta
+  tool: performance
+  arguments: {tickers: "AAPL,JPM,KO,NVDA", start_date: "2021-01-01", end_date: "2025-12-31", period: yearly}
+backtesting:
+  question: How did portfolios of seven US sector funds do out of sample from 2016 to 2025, compared with the Sharpe ratio they had on the data behind their weights?
+  indicator: get_optimization_backtest
+  tool: portfolio
+  arguments: {tickers: "XLK,XLV,XLF,XLE,XLP,XLU,XLI", start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "Sharpe Ratio,In-Sample Sharpe Ratio"}
+volatility_smile:
+  question: What does the implied volatility of JPMorgan options look like across strike prices for the next four expiration dates?
+  indicator: get_volatility_surface
+  tool: options
+  arguments: {tickers: JPM, number_of_expirations: 4}
+cointegration:
+  question: Were Mastercard and Visa cointegrated from 2021 to 2025, and were PepsiCo and Coca-Cola, by the Engle-Granger test?
+  indicator: get_engle_granger_cointegration
+  tool: statistical_tests
+  arguments: {tickers: "MA,V,KO,PEP", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None}

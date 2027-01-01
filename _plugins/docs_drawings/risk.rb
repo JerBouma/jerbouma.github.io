@@ -345,4 +345,14 @@ module DocsIllustrations
     d.given(d.plot(["Shares still to sell (thousands)", "Shares still to sell (thousands)"], [0, 5], [0, 166], items, :left => 8, :right => 8, :ticks => (0..5).map { |i| [i, i.zero? ? "Start" : i == 5 ? "Day 5" : i.to_s] }),
             [["S for 4 days: 7.25", "S for 4 days: 7.25"], :o, :line], [["S for 5 days: 12.10", "S for 5 days: 12.10"], :v, :line])
   end
+
+  # the risk that is left for every size of the hedge, lowest at the hedge ratio
+  DRAWINGS["risk/hedging"] = lambda do |d|
+    left = ->(h) { Math.sqrt(9 - 2 * h * 0.8 * 3 * 1.5 + (h * 1.5)**2) }
+    d.given(d.plot(["Volatility of the two together, per day (%)", "Volatility of the two, per day (%)"], [0, 3.4], [0, 4],
+                   [[:under, left, 0, 3.4, :n], [:line, left, :m], [:line, [[1.6, 0], [1.6, 1.8]], :g, true], [:dot, 0, 3, :o, "No hedge: 3%", :upright], [:dot, 1.6, 1.8, :g, "Hedge of 1.6: 1.8%", :up],
+                    [:dot, 3.2, 3, :m, "Too large: 3%", :upleft]],
+                   :ticks => [[0, "0"], [1, "1"], [1.6, "1.6"], [2, "2"], [3, "3"]], :xname => ["Value of the hedge for each 1 of the position", "Hedge for each 1 of the position"]),
+            ["Volatility of the position: 3%", :o, :dot], ["Volatility of the hedge: 1.5%", :v], ["Correlation: 0.8", :a])
+  end
 end

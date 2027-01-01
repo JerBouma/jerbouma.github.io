@@ -1968,3 +1968,18 @@ factor-models:
     "\\text{Beta}_{5}": "y"
     CMA: "y"
     Residual: m
+log-normal-distribution-and-log-returns:
+  title: In logs, doubling and halving a price are equally large moves
+  lead: >-
+    Take a price of 100. If it doubles to 200 the simple return is 100%, and if it halves to 50 it is -50%, although one
+    undoes the other. The log return is 69.3% in both directions:
+  draw: true
+  alt: A log-normal distribution of prices that leans to the right, above the symmetrical normal distribution of their log returns.
+  formula: 0
+  numbers: "\\ln\\left(\\frac{[a:200]}{[o:100]}\\right) = 0.693"
+  chart: >-
+    The simple returns of NVIDIA in 2021 and 2022 add up to a gain of 75%, while the stock had gained 12% over the two
+    years. The log returns add up to 0.1139, which is that 12%:
+  color:
+    "P_{t}": a
+    "P_{t-1}": o

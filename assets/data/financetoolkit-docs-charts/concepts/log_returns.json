@@ -1,0 +1,1 @@
+{"charts":{"log_returns":{"title":"Simple and Log Returns","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"Simple Return","data":[1.2539,-0.5028,2.391,1.7126,0.3892]},{"name":"Log Return","data":[0.8127,-0.6988,1.2211,0.9979,0.3287]}],"format":"percent","subtitle":"NVIDIA, per year"}}}

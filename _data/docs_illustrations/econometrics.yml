@@ -2816,3 +2816,84 @@ heteroskedasticity:
     R^{2}: o
   formula: 0
   chart: 'Apple''s daily returns explained by those of the S&P 500 fund SPY from 2021 to 2025. The p-value is just below 5%, so the spread of the residuals is not constant:'
+markov-chains-and-hidden-markov-models:
+  title: A market that is 20% likely to be calm now is 27% likely to be calm next week
+  lead: >-
+    Take a market that is either calm or turbulent. A calm week is followed by another calm one 96% of the time, and a
+    turbulent week by a calm one 10% of the time. After a few large moves the chance that it is calm is 20%:
+  draw: true
+  alt: Two states, calm and turbulent, with arrows for the chances of staying, 96% and 90%, and of moving, 4% and 10%.
+  formula: 0
+  numbers: "[a:0.2] \\cdot [o:0.96] + [v:0.8] \\cdot [g:0.1] = 0.272"
+  chart: >-
+    The probability of the turbulent state, regime 2, comes close to 1 in the spring of 2020 and for most of 2022:
+  color:
+    "\\pi_{1,t}": a
+    "p_{1,1}": o
+    "\\pi_{2,t}": v
+    "p_{2,1}": g
+kalman-filter:
+  title: The estimate moves a quarter of the way to the new measurement
+  lead: >-
+    Take a value that can only be measured with noise. The filter expects 52 on day 40, and then a measurement of 60
+    comes in. Measurements are less reliable than the prediction here, so the gain is 0.25:
+  draw: true
+  alt: Forty noisy measurements with a smooth estimate that moves from 52 to 54 after a measurement of 60.
+  formula: 0
+  numbers: "[a:52] + [o:0.25] \\cdot ([v:60] - [a:52]) = 54"
+  chart: >-
+    The beta of NVIDIA moves between about 1 and 2.3 once the first two years have passed, while that of Coca-Cola stays
+    below 1:
+  color:
+    "\\text{Prediction}_{t}": a
+    "K_{t}": o
+    "z_{t}": v
+principal-component-analysis:
+  title: One component explains 90% of the movement of two yields
+  lead: >-
+    Take the daily changes of a two-year and a ten-year yield, both scaled to a variance of 1, with a correlation of 0.8.
+    Together they have a variance of 2, and most of it lies along one line:
+  draw: true
+  alt: A cloud of points that stretches along a rising line, the first component, with a short second one across it.
+  formula: 1
+  numbers: "\\frac{[a:1.8]}{[a:1.8] + [o:0.2]} = 0.9"
+  chart: >-
+    For German government bonds the first component moves every maturity the same way, and the second moves short and long
+    yields in opposite directions:
+  color:
+    "\\lambda_{j}": a
+    "\\lambda_{k}": o
+ornstein-uhlenbeck-process:
+  title: An interest rate of 8% is expected to be back at 4.84% in two years
+  lead: >-
+    Take an interest rate of 8% with a long-run mean of 3% and a speed of 0.5 a year. Chance decides the exact path, but
+    on average 37% of the gap is left after two years:
+  draw: true
+  alt: Two random paths that start at 8% and at 0% and end up moving around the long-run mean of 3%.
+  formula: 0
+  numbers: "[o:3\\%] + ([a:8\\%] - [o:3\\%]) \\cdot e^{-[v:0.5] \\cdot [g:2]} = 4.84\\%"
+  chart: >-
+    Since 2000 the three-month rate of the United States was pulled to 1.31% so slowly that closing half the gap takes
+    more than six years:
+  color:
+    b: o
+    "X_{0}": a
+    a: v
+    t: g
+cointegration:
+  title: Two prices wander, but the gap between them keeps closing
+  lead: >-
+    Take two stocks whose prices move up and down without a fixed level. Price A tends to be 8 plus 1.2 times price B. On
+    the last day the prices are 58 and 40, so A is 2 above the level that fits B:
+  draw: true
+  alt: Two prices that wander over 120 days, above the gap between them, which keeps returning to zero.
+  formula: 0
+  numbers: "[a:58] - [o:8] - [g:1.2] \\cdot [v:40] = 2"
+  chart: >-
+    For Mastercard and Visa the statistic of -3.89 is below the critical value of -3.34, which points to cointegration.
+    For PepsiCo and Coca-Cola it isn't:
+  color:
+    "y_{t}": a
+    "\\alpha": o
+    "\\beta": g
+    "x_{t}": v

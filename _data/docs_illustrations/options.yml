@@ -1487,3 +1487,46 @@ autocallable-note:
     Annuity: v
 option-chains:
   chart: 'The bid and ask of Microsoft''s call options around the current price. A call costs less the higher its strike:'
+monte-carlo-simulation:
+  title: 1,000 simulated years take 100 to 106.2 on average
+  lead: >-
+    Take an investment of 100 that is expected to grow 6% a year, with a volatility of 15%. Nobody knows where it ends,
+    so let a model draw 1,000 possible years. Their final values add up to 106,184:
+  draw: true
+  alt: A cloud of 1,000 simulated paths that start at 100 and end between about 65 and 168 after a year, with a histogram of the final values and their average of 106.2.
+  formula: 0
+  numbers: "\\frac{[a:106{,}184]}{[o:1{,}000]} = 106.2"
+  chart: >-
+    With 10,000 simulations, the call on Costco with a strike of 850 is worth 29.18, and that estimate may be off by a
+    standard error of 0.37:
+  color:
+    "N": o
+    "X_{i}": a
+geometric-brownian-motion:
+  title: A few high paths lift the average above the path in the middle
+  lead: >-
+    Take a stock at 100 with an expected return of 8% a year and a volatility of 30%. On one of the possible paths the
+    random part W adds up to 2 after ten years:
+  draw: true
+  alt: Random paths of a stock price over ten years, with an average that reaches 223 and a middle path that reaches 142.
+  formula: 0
+  numbers: >-
+    [a:100] \cdot e^{\left([o:0.08] - [v:0.3]^{2}/2\right) \cdot [g:10] + [v:0.3] \cdot [e:2]} = 258.6
+  chart: >-
+    The average return less half the variance comes close to the growth that investors really had. For Bitcoin, the most
+    volatile of the four, the average of 81% shrinks to 55%:
+  color:
+    "S_{0}": a
+    "\\mu": o
+    "\\sigma": v
+    t: g
+    "W_{t}": e
+volatility-smile:
+  title: Options far from the current price have a higher implied volatility
+  lead: >-
+    Take options on the same stock that expire on the same day. The volatility that explains the price of each of them is
+    lowest around the current price, and the shape on both sides depends on the market:
+  draw: true
+  alt: Implied volatility by strike price as a smile, as a skew that is high at the low strikes, and as a flat line.
+  chart: >-
+    The implied volatility of JPMorgan is lowest at a strike of 330, with 24.7%, and rises to more than 31% at both ends:
