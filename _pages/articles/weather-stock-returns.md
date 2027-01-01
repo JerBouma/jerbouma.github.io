@@ -5,7 +5,7 @@ date: 2038-08-31 15:00:00 +0200
 last_modified_at: 2038-08-31
 permalink: /articles/weather-stock-returns
 excerpt: "From 1940 to 1997 the S&P 500 rose about 0.08% a day more on New York's sunniest days than on its cloudiest. After 1997 the gap in New York was about a fifth as large, and across nine markets it was too small to trade on."
-description: "The sunshine effect tested on the S&P 500 and New York weather from 1940 to 2025 and on nine markets after 1997: a real effect that shrank below trading costs."
+description: "The sunshine effect tested on the S&P 500 and New York weather from 1940 to 2025 and on nine markets after 1997: a real effect, too small to trade on."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,7 +16,7 @@ series: ideas
 standfirst: "A well-known study from 2003 found that stock markets did better on sunny mornings in the city of the exchange. I tested it on 86 years of New York weather and on nine markets in the years after the study."
 key_points:
   - "From 1940 to 1997 the S&P 500 rose about 0.08% more on the sunniest fifth of days in New York than on the cloudiest, a gap too large to be chance."
-  - "From 1998 to 2025 none of nine stock markets showed a clear gap on its own. Compared on the same day, markets under sunnier skies still did slightly better, at about a third of the study's size."
+  - "From 1998 to 2025 none of nine stock markets showed a clear gap on its own. Compared on the same day, markets under sunnier skies still did slightly better, at less than half the study's size."
   - "A rule that traded on the morning sky needed more than 100 trades a year, and even in the years it worked a cost of about 0.02% per trade used up its gain."
 cover:
   image: /assets/images/articles/weather-stock-returns/cover.jpg
@@ -108,7 +108,7 @@ growth = pd.DataFrame({
 }).groupby(days.index.year).last()
 ```
 {% endcapture %}
-{% include ft-chart.html id="sun-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the S&P 500 held only on days sunnier or cloudier than usual in New York, 1940 to 2025" code=code_growth mcp="Using ERA5 cloud cover at the New York Stock Exchange (latitude 40.706, longitude -74.009) averaged from 6 a.m. to 4 p.m. New York time and minus its average for the same week of the year, and the daily closing prices of the S&P 500 ^GSPC from Yahoo Finance, how much did 1 dollar grow from 1940 to 1997 and from 1998 to 2025 when held only on the days sunnier than usual, against only on the days cloudier than usual?" %}
+{% include ft-chart.html id="sun-growth" src="/assets/data/article-charts.json" label="Growth of 1 dollar in the S&P 500 held only on days sunnier or cloudier than usual in New York, 1940 to 2025" code=code_growth mcp="Using ERA5 cloud cover at the New York Stock Exchange (latitude 40.706, longitude -74.009) averaged from 6 a.m. to 4 p.m. New York time and minus its average for the same week of the year, and the daily closing prices of the S&P 500 ^GSPC from Yahoo Finance, how much did 1 dollar grow from 1966 to 1997 and from 1998 to 2025 when held only on the days sunnier than usual, against only on the days cloudier than usual?" %}
 
 **By 1997 a dollar held only on the sunnier days had grown to about $42, against less than $2 for a dollar held only on the cloudier days.**
 
@@ -148,24 +148,32 @@ for index, (city, lat, lon) in markets.items():
     fifth = pd.qcut(days["cloud"].rank(method="first"), 5, labels=False)
     gaps[city] = days["change"][fifth == 0].mean() - days["change"][fifth == 4].mean()
 
-# each day: long the markets sunnier than usual, short the cloudier ones, equal weights
+# each day: long the markets sunnier than usual, short the cloudier ones, equal weights,
+# by the weather during the day and by the sky from 5 to 8 a.m.
+morning = economics.get_weather(locations={city: (lat, lon) for city, lat, lon in markets.values()}, variable="cloud_cover", hours="05:00-08:00")
+morning.index = morning.index.to_timestamp()
+morning = morning - morning.groupby(morning.index.isocalendar().week.clip(upper=52)).transform("mean")
+
 returns = pd.DataFrame(returns)
-sky = cloud.reindex(returns.index)
-sunnier, cloudier = (sky < 0) & returns.notna(), (sky > 0) & returns.notna()
-weights = sunnier.div(sunnier.sum(axis=1), axis=0) - cloudier.div(cloudier.sum(axis=1), axis=0)
-spread = (weights.fillna(0) * returns.fillna(0)).sum(axis=1)[(sunnier.sum(axis=1) > 0) & (cloudier.sum(axis=1) > 0)]
-growth = (1 + spread).cumprod()
+growth = {}
+for label, weather in {"By the weather during the day": cloud, "By the morning sky": morning}.items():
+    sky = weather.reindex(returns.index)
+    sunnier, cloudier = (sky < 0) & returns.notna(), (sky > 0) & returns.notna()
+    weights = sunnier.div(sunnier.sum(axis=1), axis=0) - cloudier.div(cloudier.sum(axis=1), axis=0)
+    spread = (weights.fillna(0) * returns.fillna(0)).sum(axis=1)[(sunnier.sum(axis=1) > 0) & (cloudier.sum(axis=1) > 0)]
+    growth[label] = (1 + spread).cumprod().groupby(spread.index.year).last()
+growth = pd.DataFrame(growth)
 ```
 {% endcapture %}
-{% include ft-chart.html id="sun-markets" src="/assets/data/article-charts.json" label="Sunniest minus cloudiest fifth of days in nine stock indices, and a daily position in the sunnier markets against the cloudier ones, 1998 to 2025" code=code_markets mcp="Using ERA5 cloud cover from 6 a.m. to 4 p.m. local time at the stock exchanges of New York, London, Paris, Frankfurt, Zurich, Madrid, Tokyo, Hong Kong and Sydney, minus its average for the same week of the year, and the daily closing prices of the S&P 500 ^GSPC, FTSE 100 ^FTSE, CAC 40 ^FCHI, DAX ^GDAXI, SMI ^SSMI, IBEX 35 ^IBEX, Nikkei 225 ^N225, Hang Seng ^HSI and S&P/ASX 200 ^AXJO from Yahoo Finance, what was the gap in average daily price change between the sunniest and the cloudiest fifth of days in each market from 1998 to 2025?" %}
+{% include ft-chart.html id="sun-markets" src="/assets/data/article-charts.json" label="Sunniest minus cloudiest fifth of days in nine stock indices, and a daily position in the sunnier markets against the cloudier ones, 1998 to 2025" code=code_markets mcp="Using ERA5 cloud cover from 6 a.m. to 4 p.m. local time at the stock exchanges of New York, London, Paris, Frankfurt, Zurich, Madrid, Tokyo, Hong Kong and Sydney, minus its average for the same week of the year, and the daily closing prices of the S&P 500 ^GSPC, FTSE 100 ^FTSE, CAC 40 ^FCHI, DAX ^GDAXI, SMI ^SSMI, IBEX 35 ^IBEX, Nikkei 225 ^N225, Hang Seng ^HSI and S&P/ASX 200 ^AXJO from Yahoo Finance, what was the gap in average daily price change between the sunniest and the cloudiest fifth of days in each market from 1998 to 2025, and how did 1 dollar grow when held each day in the markets sunnier than usual against those cloudier than usual?" %}
 
 **After the study, no single market showed a gap too large to be chance, but on the same day the markets under sunnier skies still did slightly better than those under cloudier ones.**
 
-Seven of the nine leaned the way the study found, Frankfurt and London the most, but none by enough to rule out chance. That count also says less than it seems, because the European cities often share the same weather and the same news. The stronger test, which Hirshleifer and Shumway used as well, compares markets on the same day. Holding the markets whose sky was sunnier than usual and selling those where it was cloudier gained about 0.03% a day before costs from 1998 to 2025, too steady to be chance. Measured as the study did, by how far the daily change moved with the cloud cover, that is about a third of the size it found, and most of it came before 2012.
+Seven of the nine leaned the way the study found, Frankfurt and London the most, but none by enough to rule out chance. That count also says less than it seems, because the European cities often share the same weather and the same news. The stronger test, which Hirshleifer and Shumway used as well, compares markets on the same day. Holding the markets whose sky was sunnier than usual and selling those where it was cloudier gained about 0.03% a day before costs from 1998 to 2025, too steady to be chance. Measured as the study did, by how far the daily change moved with the cloud cover, that is less than half the size it found, and most of it came before 2012. It also uses the weather during the day, which nobody knows before the day has started.
 
 ## One Decade Carried the Study's New York Result
 
-The years of the study were not all alike. From 1982 to 1989 there was no gap in New York at all, which Saunders had already noticed for the 1980s. From 1990 to 1997, the long bull market of the 1990s, it was about 0.2% a day, more than twice the gap from 1940 to 1997. A result from 16 years, half of them without an effect, says less than its average suggests. So I checked how easily chance makes such a gap. I gave every trading day the weather of the same date in a randomly chosen other year, measured the gap between the sunniest and cloudiest fifth of the days, and repeated that 2,000 times. I call each repeat a draw:
+The years of the study were not all alike. From 1982 to 1989 there was no gap in New York at all, which Saunders had already noticed for the 1980s. From 1990 to 1997, the long bull market of the 1990s, it was about 0.2% a day, more than twice the gap from 1940 to 1997. With half of its 16 years showing nothing, the study's New York result rests on eight good years, so I checked how easily chance makes such a gap. I gave every trading day the weather of the same date in a randomly chosen other year, measured the gap between the sunniest and cloudiest fifth of the days, and repeated that 2,000 times. I call each repeat a draw:
 
 {% capture code_placebo %}
 ```python
@@ -174,59 +182,65 @@ import numpy as np
 import pandas as pd
 from financetoolkit import Economics, Toolkit
 
-toolkit = Toolkit(["^GSPC"], start_date="1939-12-01", end_date="1997-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
+toolkit = Toolkit(["^GSPC"], start_date="1939-12-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
 
 close = toolkit.get_historical_data(period="daily")["Close"].squeeze().dropna()
 close.index = close.index.to_timestamp()
-returns = close.pct_change().loc["1940":"1997"]
+returns = close.pct_change()
 
-economics = Economics(start_date="1940-01-01", end_date="1997-12-31")
+economics = Economics(start_date="1940-01-01", end_date="2025-12-31")
 
-cloud = economics.get_weather(locations={"New York": (40.706, -74.009)}, variable="cloud_cover", hours="06:00-16:00")["New York"]
-cloud.index = cloud.index.to_timestamp()
-week = cloud.index.isocalendar().week.clip(upper=52)
-cloud = cloud - cloud.groupby(week).transform("mean")
+weather = economics.get_weather(locations={"New York": (40.706, -74.009)}, variable="cloud_cover", hours="06:00-16:00")["New York"]
+weather.index = weather.index.to_timestamp()
 
 def gap(change, sky):
     fifth = pd.qcut(sky.rank(method="first"), 5, labels=False)
     return change[fifth == 0].mean() - change[fifth == 4].mean()
 
-days = pd.concat([returns.rename("change"), cloud.rename("cloud")], axis=1, join="inner").dropna()
-actual = gap(days["change"], days["cloud"])
+results = {}
+for first, last in [("1940", "1997"), ("1998", "2025")]:
+    rng = np.random.default_rng(1940)
+    # minus the usual cover for that week of the year in the period
+    cloud = weather.loc[first:last]
+    week = cloud.index.isocalendar().week.clip(upper=52)
+    cloud = cloud - cloud.groupby(week).transform("mean")
 
-# give each trading day the weather of the same date in a random other year, 2,000 times
-table = pd.DataFrame({"day": cloud.index.strftime("%m-%d"), "year": cloud.index.year, "cloud": cloud.values}).pivot_table(index="day", columns="year", values="cloud")
-grid, years = table.reindex(days.index.strftime("%m-%d")).values, table.columns.values
-rng = np.random.default_rng(1940)
-draws = []
-for _ in range(2000):
-    pick = rng.choice(len(years), len(days))
-    while (same := years[pick] == days.index.year.values).any():
-        pick[same] = rng.choice(len(years), same.sum())
-    sky = pd.Series(grid[np.arange(len(days)), pick])
-    draws.append(gap(pd.Series(days["change"].values)[sky.notna()], sky.dropna()))
-draws = np.array(draws)
-share_as_large = (draws >= actual).mean()
+    days = pd.concat([returns.loc[first:last].rename("change"), cloud.rename("cloud")], axis=1, join="inner").dropna()
+    actual = gap(days["change"], days["cloud"])
+
+    # give each trading day the weather of the same date in a random other year of the period, 2,000 times
+    table = pd.DataFrame({"day": cloud.index.strftime("%m-%d"), "year": cloud.index.year, "cloud": cloud.values}).pivot_table(index="day", columns="year", values="cloud")
+    grid, years = table.reindex(days.index.strftime("%m-%d")).values, table.columns.values
+    draws = []
+    for _ in range(2000):
+        pick = rng.choice(len(years), len(days))
+        while (same := years[pick] == days.index.year.values).any():
+            pick[same] = rng.choice(len(years), same.sum())
+        sky = pd.Series(grid[np.arange(len(days)), pick])
+        draws.append(gap(pd.Series(days["change"].values)[sky.notna()], sky.dropna()))
+    draws = np.array(draws)
+    results[f"{first} to {last}"] = {"real gap": actual, "share of draws as large": (draws >= actual).mean()}
+results = pd.DataFrame(results).T
 ```
 {% endcapture %}
-{% include ft-chart.html id="sun-placebo" src="/assets/data/article-charts.json" label="Gap between the sunniest and cloudiest fifth of days in the S&P 500 with the real weather and with another year's weather, 1940 to 1997 and 1998 to 2025" code=code_placebo mcp="Using ERA5 cloud cover at the New York Stock Exchange (latitude 40.706, longitude -74.009) averaged from 6 a.m. to 4 p.m. New York time and minus its average for the same week of the year, and the daily closing prices of the S&P 500 ^GSPC from Yahoo Finance from 1940 to 1997, how large was the gap in average daily price change between the sunniest and the cloudiest fifth of the days, and how large is it when each day gets the cloud cover of the same date in a different year?" %}
+{% include ft-chart.html id="sun-placebo" src="/assets/data/article-charts.json" label="Gap between the sunniest and cloudiest fifth of days in the S&P 500 with the real weather and with another year's weather, 1940 to 1997 and 1998 to 2025" code=code_placebo mcp="Using ERA5 cloud cover at the New York Stock Exchange (latitude 40.706, longitude -74.009) averaged from 6 a.m. to 4 p.m. New York time and minus its average for the same week of the year, and the daily closing prices of the S&P 500 ^GSPC from Yahoo Finance, how large was the gap in average daily price change between the sunniest and the cloudiest fifth of the days from 1966 to 1997 and from 1998 to 2025, and how large is it when each day gets the cloud cover of the same date in a different year?" %}
 
 **From 1940 to 1997 none of the 2,000 draws came close to the gap with the real weather. From 1998 to 2025 about a third of them were as large.**
 
 So over the long run in New York the gap was real, and it did not rest on the 1990s alone: it was about as large from 1940 to 1981, before the study's years. It also did not rest on a few wild days. Without the 1% of days with the largest rises and falls, the gap from 1940 to 1997 was a little smaller and still far from chance.
 
-The second trap is the trade. Hirshleifer and Shumway found that trading on the weather paid only for someone with very low costs: "fairly modest costs eliminate the gains", they wrote. A real rule has to decide before the market opens, so I used the sky from 5 to 8 a.m., as they did, and held the S&P 500 on mornings sunnier than usual and sold it short on cloudier ones. Even that flatters the rule, because it is paid the change from the previous evening's close. From 1940 to 1997 it earned about 4% a year before costs, but it switched more than 100 times a year, and a cost of about 0.02% per trade used up the whole gain. Across the nine markets after 1997 the morning sky did even less: the gain before costs was about half that of the weather during the day, a cost of less than 0.01% per trade was enough to erase it, and from 2012 it lost money.
+The trade is where the result misleads most. Hirshleifer and Shumway found that trading on the weather paid only for someone with very low costs: "fairly modest costs eliminate the gains", they wrote. A real rule has to decide before the market opens, so I used the sky from 5 to 8 a.m., as they did, and held the S&P 500 on mornings sunnier than usual and sold it short on cloudier ones. Even that flatters the rule, because it is paid the change from the previous evening's close. From 1940 to 1997 it earned about 4% a year before costs, but it switched more than 100 times a year, and a cost of about 0.02% per trade used up the whole gain. Across the nine markets after 1997 the morning sky did even less: the gain before costs was about half that of the weather during the day, a cost of less than 0.01% per trade was enough to erase it, and from 2012 it lost money.
 
 ## What This Means for Reading Behavioural Anomalies
 
-The sunshine effect was real for a long time. In New York the S&P 500 did better on sunnier days than on cloudier ones from 1940 to 1997, by enough that chance can't explain it, and the study found the same in 26 cities from 1982 to 1997. After the study it became much smaller. No single market showed it clearly, and what remained across markets on the same day was about a third of the original size, weaker after 2011 and gone after trading costs.
+The sunshine effect was real for a long time. In New York the S&P 500 did better on sunnier days than on cloudier ones from 1940 to 1997, by enough that chance can't explain it, and the study found the same in 26 cities from 1982 to 1997. After the study it became much smaller. No single market showed it clearly, and what remained across markets on the same day was less than half the original size, weaker after 2011 and gone after trading costs.
 
-For a professional, that is the usual life of an anomaly driven by mood. The pattern can be real, as psychology suggests, and still be no reason to trade or to change an allocation: the gap a day is a few hundredths of a percent, the trades are many, and the sky in the morning says less than the sky during the day. Goetzmann and Zhu found that individual investors did not trade differently on cloudy days, while the spreads quoted at the New York Stock Exchange widened, which points to the market makers on the floor.[^gz] My reading is that fewer of the trades are made by people under the New York sky than in the 1990s, which would explain why the effect shrank. The data shows the timing, not the cause. The [daylight saving time effect](/articles/daylight-saving-time-stocks) and the [full moon effect](/articles/full-moon-effect) are two more mood patterns tested the same way.
+For a professional, the sunshine effect shows how a pattern driven by mood can be real, as psychology suggests, and still give no reason to trade or to change an allocation. The gap is a few hundredths of a percent a day and takes more than 100 trades a year to collect, while the morning sky, the only one known in time, says less than the sky during the day. Next to that, Goetzmann and Zhu found that individual investors did not trade differently on cloudy days, while the spreads quoted at the New York Stock Exchange widened, which points to the market makers on the floor.[^gz] My reading is that fewer of the trades are made by people under the New York sky than in the 1990s, which would explain why the effect shrank. The data shows the timing, not the cause. The [daylight saving time effect](/articles/daylight-saving-time-stocks) and the [full moon effect](/articles/full-moon-effect) are two more mood patterns tested the same way.
 
 [^hs]: [David Hirshleifer and Tyler Shumway, Good Day Sunshine: Stock Returns and the Weather, Journal of Finance, 2003](https://doi.org/10.1111/1540-6261.00556){:target="_blank"}
 [^hswp]: [David Hirshleifer and Tyler Shumway, Good Day Sunshine: Stock Returns and the Weather, working paper, March 2001 (EconWPA)](https://econwpa.ub.uni-muenchen.de/econ-wp/fin/papers/0412/0412004.pdf){:target="_blank"}
 [^saunders]: [Edward M. Saunders Jr., Stock Prices and Wall Street Weather, American Economic Review, 1993](https://ideas.repec.org/a/aea/aecrev/v83y1993i5p1337-45.html){:target="_blank"}
-[^gz]: [William N. Goetzmann and Ning Zhu, Rain or Shine: Where is the Weather Effect?, European Financial Management, 2005](https://doi.org/10.1111/j.1354-7798.2005.00298.x){:target="_blank"}
+[^gz]: [William N. Goetzmann and Ning Zhu, Rain or Shine: Where is the Weather Effect?, NBER working paper 9465, 2003 (published in European Financial Management, 2005)](https://www.nber.org/papers/w9465){:target="_blank"}
 
 ### Data and method
 
@@ -236,10 +250,10 @@ For a professional, that is the usual life of an anomaly driven by mood. The pat
 
 **What I did to it:** following Hirshleifer and Shumway, I subtracted from each day's cloud cover the average for the same week of the year in the period tested (1940 to 1997, 1982 to 1997 or 1998 to 2025), and split the trading days into five equal groups by the result. The regressions of the daily change on cloud cover use robust standard errors; the nine markets together use a constant per market and standard errors clustered by date, because markets fall and rise together, and the daily position in sunnier against cloudier markets uses Newey-West standard errors. I call a result too large to be chance from a t-value of about 2; the t-values are in the charts' notes. The random draws use a fixed seed.
 
-**Limits:** ERA5 is a weather model fitted to observations, not the sky seen from the exchange; the check against LaGuardia suggests that changes little. The study used the Datastream indices of 26 markets, several of which Yahoo Finance does not have from 1982, so the years of the study are tested in New York only. Index returns are before costs and taxes. One market's daily returns are noisy, so each market alone can't rule out a small effect. The Finance Toolkit doesn't have weather data yet; the function in the code is being built, so the Python and MCP buttons use it as it will be called, and the numbers come from the same ERA5 data fetched directly. The MCP server's S&P 500 history starts in 1965, so its questions that reach back to 1940 cover 1966 onwards.
+**Limits:** ERA5 is a weather model fitted to observations, not the sky seen from the exchange; the check against LaGuardia suggests that changes little. The study used the Datastream indices of 26 markets, several of which Yahoo Finance does not have from 1982, so the years of the study are tested in New York only. Index returns are before costs and taxes. One market's daily returns are noisy, so each market alone can't rule out a small effect. The MCP server's S&P 500 history starts in 1965, so its questions about New York start in 1966; the Python code covers 1940 onwards.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the index prices ([historical data docs](/projects/financetoolkit/docs/toolkit)) and the cloud cover. The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
-**Further reading:** William N. Goetzmann and Ning Zhu, [Rain or Shine: Where is the Weather Effect?](https://doi.org/10.1111/j.1354-7798.2005.00298.x){:target="_blank"} (European Financial Management, 2005), on who traded on cloudy days, and the [working paper version of Hirshleifer and Shumway](https://econwpa.ub.uni-muenchen.de/econ-wp/fin/papers/0412/0412004.pdf){:target="_blank"} (2001), with the results for each of the 26 cities.
+**Further reading:** William N. Goetzmann and Ning Zhu, [Rain or Shine: Where is the Weather Effect?](https://www.nber.org/papers/w9465){:target="_blank"} (NBER working paper, 2003; European Financial Management, 2005), on who traded on cloudy days, and the [working paper version of Hirshleifer and Shumway](https://econwpa.ub.uni-muenchen.de/econ-wp/fin/papers/0412/0412004.pdf){:target="_blank"} (2001), with the results for each of the 26 cities.
 
 {% include ft-charts-script.html %}

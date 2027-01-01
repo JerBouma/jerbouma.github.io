@@ -211,13 +211,13 @@ def charts() -> tuple:
         stats[f"placebo {first}-{last}"] = (gap(part), draws.mean(), draws.std(), (draws >= gap(part)).mean())
         stats[f"draws {first}-{last}"] = draws
     tabs = []
-    edges = np.arange(-0.0015, 0.00151, 0.0001)
+    edges = np.arange(-0.0015, 0.00151, 0.0002)
     for first, last in [("1940", "1997"), ("1998", "2025")]:
         draws = np.clip(stats.pop(f"draws {first}-{last}"), edges[0], edges[-1] - 1e-9)
         counts, _ = np.histogram(draws, bins=edges)
         actual = stats[f"placebo {first}-{last}"][0]
         centres = (edges[:-1] + edges[1:]) / 2
-        labels = [f"{c * 100:.3f}%" for c in centres]
+        labels = [f"{c * 100:.2f}%" for c in centres]
         tabs.append({"label": f"{first} to {last}", "type": "bar", "x": labels,
                      "series": [{"name": "Draws with another year's weather", "data": [int(v) for v in counts]}],
                      "format": "number", "markers": [{"x": labels[int(np.clip(np.digitize(actual, edges) - 1, 0, len(centres) - 1))], "label": "Real weather"}]})
@@ -285,22 +285,24 @@ def charts() -> tuple:
     out["sun-markets"] = {
         "type": "tabs",
         "title": "Sunny days against cloudy days in nine stock markets",
-        "subtitle": "Nine stock indices and the cloud cover at their exchanges for the time of year, 1998 to 2025",
         "tabs": [
             {"label": "Each market", "type": "bar",
-             "x": [f"{name} ({city})" for name in order for city, m in MARKETS.items() if m[4] == name],
+             "subtitle": "Average daily price change on the sunniest fifth of days minus the cloudiest fifth, by cloud cover at the exchange for the time of year, 1998 to 2025",
+             "x": [city for name in order for city, m in MARKETS.items() if m[4] == name],
              "series": [{"name": "Sunniest fifth minus cloudiest fifth", "data": values([rows[k][0] for k in order])}],
              "format": "percent"},
-            {"label": "Sunnier markets against cloudier ones", "type": "line", "x": [str(y) for y in spreads["Cloud cover 6 a.m. to 4 p.m."].index],
+            {"label": "Sunnier markets against cloudier ones", "type": "line",
+             "subtitle": "Growth of $1 held each day in the markets sunnier than usual against those cloudier than usual, before costs, 1998 to 2025",
+             "x": [str(y) for y in spreads["Cloud cover 6 a.m. to 4 p.m."].index],
              "series": [{"name": "By the weather during the day", "data": values(spreads["Cloud cover 6 a.m. to 4 p.m."], 4)},
                         {"name": "By the morning sky", "data": values(spreads["Morning sky, 5 to 8 a.m."], 4)}],
              "format": "usd"},
         ],
         "source": SOURCE_ALL,
         "note": [
-            "Cloud cover from 6 a.m. to 4 p.m. local time at each exchange, minus its average for the same week of the year in 1998 to 2025. Each index in its own currency, price changes only, on its own trading days.",
+            "The nine indices are the S&P 500 (New York), FTSE 100 (London), CAC 40 (Paris), DAX (Frankfurt), SMI (Zurich), IBEX 35 (Madrid), Nikkei 225 (Tokyo), Hang Seng (Hong Kong) and S&P/ASX 200 (Sydney), each in its own currency, price changes only, on its own trading days. Cloud cover from 6 a.m. to 4 p.m. local time at each exchange, minus its average for the same week of the year in 1998 to 2025.",
             f"{['None', 'One', 'Two', 'Three'][sum(abs(rows[k][2]) >= 2 for k in rows)]} of the nine regressions of the daily change on cloud cover had a t-value beyond 2 (robust standard errors). All nine together, with a constant per market and standard errors clustered by date, the slope is {stats['pooled'][0] * 100:.3f}% a day from a clear to an overcast sky (t {stats['pooled'][1]:.1f}; 95% range {(stats['pooled'][0] - 1.96 * stats['pooled'][2]) * 100:.3f}% to {(stats['pooled'][0] + 1.96 * stats['pooled'][2]) * 100:.3f}%), against -0.08% in Hirshleifer and Shumway's pooled test of 1982 to 1997 (working paper). With a constant per date as well, which compares the markets on the same day, it is {stats['pooled date effects'][0] * 100:.3f}% (t {stats['pooled date effects'][1]:.1f}).",
-            f"The second tab grows $1 in a daily position long the markets whose sky was sunnier than usual and short those where it was cloudier, equal weights, before costs: {day[0] * 100:.3f}% a day by the weather during the day (t {day[1]:.1f}, Newey-West with 10 lags; {day[6]:.1f} in 1998 to 2011 and {day[7]:.1f} in 2012 to 2025) and {morning[0] * 100:.3f}% by the sky from 5 to 8 a.m. (t {morning[1]:.1f}). The morning version trades about {morning[2]:.1f} times its size a day, so a cost of {morning[3] * 100:.4f}% per unit traded uses up its gain.",
+            f"The second tab grows $1 in a daily position long the markets whose sky was sunnier than usual and short those where it was cloudier, equal weights, before costs: {day[0] * 100:.3f}% a day by the weather during the day, which is only known once the day is under way, (t {day[1]:.1f}, Newey-West with 10 lags; {day[6]:.1f} in 1998 to 2011 and {day[7]:.1f} in 2012 to 2025) and {morning[0] * 100:.3f}% by the sky from 5 to 8 a.m. (t {morning[1]:.1f}). The morning version trades about {morning[2]:.1f} times its size a day, so a cost of {morning[3] * 100:.4f}% per unit traded uses up its gain.",
         ],
     }
 
