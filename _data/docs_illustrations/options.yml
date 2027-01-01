@@ -1531,3 +1531,29 @@ volatility-smile:
   chart: >-
     The options on Amazon that expire first have the clearest smile. Their implied volatility is 25% at a strike of 280,
     close to the share price of 270, and 39% at 310. For later dates the line is flatter:
+stochastic-volatility:
+  title: "A volatility that wanders around 20%"
+  lead: "Take a stock with a volatility of 30%, so a variance of 0.09, and a long-term level of 20%, a variance of 0.04. The next month is pulled down a little and then pushed up by chance:"
+  draw: true
+  alt: "A jagged line of the volatility over four years around a dashed line at 20%."
+  formula: 0
+  numbers: "[a:0.09] + [o:2] \\cdot ([g:0.04] - [a:0.09]) \\cdot [e:\\frac{1}{12}] + [v:0.4] \\cdot \\sqrt{[a:0.09] \\cdot [e:\\frac{1}{12}]} \\cdot [m:1] = 0.116"
+  chart: "These are the values that the option prices imply. The link with the stock price (rho) is the most negative for the S&P 500, where a fall of the market and a rise in volatility nearly always go together:"
+  color:
+    "v_{t}": a
+    "\\kappa": o
+    "\\theta": g
+    "\\sigma": v
+    "\\Delta t": e
+    "\\epsilon": m
+call-and-put-options:
+  title: "At a stock price of 120 the call is worth 20 and the put nothing"
+  lead: "Take a call and a put on the same stock, both with a strike price of 100. At expiration the stock stands at 120, so the right to buy it for 100 is worth 20:"
+  draw: true
+  alt: "Two lines that meet at the strike price, one rising to the right for the call and one rising to the left for the put."
+  formula: 0
+  numbers: "\\max([a:120] - [o:100], 0) = 20"
+  chart: "With a strike price of 270 and a premium of 10, the call on Apple earns money above 280 and the put below 260. In between, the buyer of either one loses:"
+  color:
+    "S": a
+    "K": o

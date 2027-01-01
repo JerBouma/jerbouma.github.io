@@ -248,3 +248,27 @@ backtesting:
     "R_{i,t}": a
     "c": o
     "\\text{Turnover}_{t}": g
+risk-aversion:
+  title: "An uncertain 8% is worth a certain 4% to this investor"
+  lead: "Take a portfolio with an expected return of 8% and a volatility of 20%. An investor with a risk aversion of 2 likes it just as much as 4% without any risk:"
+  draw: true
+  alt: "Two rising curves of the return wanted for each volatility, the steeper one for a higher risk aversion."
+  formula: 0
+  numbers: "[v:8\\%] - \\frac{[a:2]}{2} \\cdot [o:20\\%]^{2} = 4\\%"
+  chart: "An investor who barely minds risk owns mostly Apple and Microsoft. With a risk aversion of 20 more than half goes to Coca-Cola, the calmest of the four:"
+  color:
+    "E(r)": v
+    "A": a
+    "\\sigma": o
+rebalancing:
+  title: "Selling 4.8 of stocks brings the weight back to 60%"
+  lead: "Take a portfolio of 100 with 60% in stocks and 40% in bonds. The stocks rise by 20%, which makes the portfolio worth 112 and the stocks 64.3% of it:"
+  draw: true
+  alt: "Three stacked bars of stocks and bonds: at the start, after the rise of the stocks and after rebalancing."
+  formula: 0
+  numbers: "([g:60\\%] - [a:64.3\\%]) \\cdot [o:112] = -4.8"
+  chart: "A portfolio that started with half in US stocks (SPY) and half in long-term government bonds (TLT) at the end of 2015 had 81% in stocks ten years later:"
+  color:
+    "w_{\\text{target}}": g
+    "w_{\\text{now}}": a
+    "V": o

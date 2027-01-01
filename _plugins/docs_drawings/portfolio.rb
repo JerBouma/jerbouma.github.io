@@ -77,4 +77,25 @@ module DocsIllustrations
     end
     d.given(28 + 4 * 36, ["Weights: 60% and 40%", :v, :bar], ["Returns in the test: 2% and -1%", :a, :bar], ["Cost of a trade: 0.1%", :o], ["Share traded: 20%", :g])
   end
+
+  # portfolios that one investor likes equally well
+  DRAWINGS["portfolio/risk-aversion"] = lambda do |d|
+    same = ->(a) { ->(x) { 4 + a / 2.0 * x * x / 100.0 } }
+    d.given(d.plot(["Return an investor wants for each volatility", "Return wanted"], [-0.6, 30], [0, 17],
+                   [[:line, (0..60).map { |i| [i / 2.0, same.(2).(i / 2.0)] }, :a], [:line, (0..45).map { |i| [i / 2.0, same.(5).(i / 2.0)] }, :n, true],
+                    [:line, [[20, 0], [20, 8]], :o, true], [:dot, 0, 4, :e, ["Just as good: 4% for certain", "4% for certain"], :downright], [:dot, 20, 8, :v, ["Portfolio: 8%", "Portfolio: 8%"], :downright]],
+                   :ticks => [[0, "0%"], [10, "10%"], [20, "20%"], [30, "30%"]], :xname => ["Volatility", "Volatility"], :high => d.s(220, 200)),
+            ["Risk aversion 2", :a, :line], ["Risk aversion 5, which asks for more", :n, :dash], ["Volatility of the portfolio: 20%", :o, :line])
+  end
+
+  # the weights that drift and the trade that brings them back
+  DRAWINGS["portfolio/rebalancing"] = lambda do |d|
+    d.given(d.plot(["Value of the stocks and the bonds (in thousands)", "Value (in thousands)"], [0.4, 3.6], [0, 126],
+                   [[:bar, 1, 0, 60, :a, 0.32], [:bar, 1, 60, 100, :n, 0.32], [:bar, 2, 0, 72, :a, 0.32], [:bar, 2, 72, 112, :n, 0.32], [:bar, 3, 0, 67.2, :a, 0.32], [:bar, 3, 67.2, 112, :n, 0.32],
+                    [:text, 1, 27, ["Stocks: 60%", "60%"], :t], [:text, 1, 77, ["Bonds: 40%", "40%"], :t], [:text, 2, 27, ["Stocks: 64.3%", "64.3%"], :t], [:text, 2, 89, ["Bonds: 35.7%", "35.7%"], :t],
+                    [:text, 3, 27, ["Stocks: 60%", "60%"], :t], [:text, 3, 87, ["Bonds: 40%", "40%"], :t], [:text, 1, 104, "100", :o], [:text, 2, 116, "112", :o], [:text, 3, 116, "112", :o],
+                    [:line, [[2.33, 72], [2.67, 67.2]], :e], [:text, 2.5, 77, "-4.8", :e]],
+                   :ticks => [[1, ["Start", "Start"]], [2, ["Stocks rise 20%", "Stocks +20%"]], [3, ["Rebalanced", "Rebalanced"]]], :high => d.s(220, 210)),
+            ["Stocks", :a, :bar], ["Bonds", :n, :bar], ["Chosen weight of the stocks: 60%", :g])
+  end
 end

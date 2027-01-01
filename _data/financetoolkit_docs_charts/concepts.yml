@@ -297,3 +297,109 @@ cointegration:
   format: ratio
   title: Engle-Granger Statistic
   subtitle: Below the critical value, the pair is cointegrated
+normal_distribution:
+  chart: bar
+  format: percent
+  title: Share of the Months per Return
+  subtitle: S&P 500 (SPY), monthly returns, 2016 to 2025
+p_value:
+  chart: bar
+  columns: [P-Value]
+  format: percent
+  title: P-Value of the Difference in Average Return
+  subtitle: Monthly returns, 2016 to 2025
+confidence_interval:
+  chart: bar
+  columns: [Lower Bound, Coefficient, Upper Bound]
+  format: ratio
+  title: Link of Apple With Three Other Stocks
+  subtitle: Regression on monthly returns, with 95% intervals
+bayesian_inference:
+  chart: bar
+  format: percent
+  title: Expected Return Before and After the View
+  subtitle: Yearly, with the view that Coca-Cola returns 12%
+maximum_likelihood_estimation:
+  chart: bar
+  rows: [Alpha, Beta]
+  format: ratio
+  title: Most Likely GARCH Parameters
+  subtitle: Weekly returns, 2016 to 2025
+bootstrapping:
+  chart: bar
+  format: percent
+  title: Range of the Annualized Return
+  subtitle: 1,000 samples drawn from the daily returns, 2016 to 2025
+systematic_and_idiosyncratic_risk:
+  chart: bar
+  columns: [Systematic Risk, Specific Risk]
+  format: percent
+  title: Systematic and Specific Risk
+  subtitle: Yearly volatility in 2025, against the S&P 500
+systemic_risk:
+  chart: bar
+  format: number
+  title: Capital Shortfall in a Crisis
+  subtitle: Billions of US dollars, end of the year
+credit_risk:
+  chart: line
+  format: percent
+  title: Share of Companies That Defaulted
+  subtitle: S&P ratings, within one year
+extreme_value_theory:
+  chart: bar
+  rows: [Shape (xi)]
+  format: ratio
+  title: Shape of the Loss Tail
+  subtitle: Daily returns, 2016 to 2025, worst 10% of the days
+risk_aversion:
+  chart: bar
+  format: percent
+  title: Optimal Weight per Risk Aversion
+  subtitle: Mean-variance portfolio, daily returns, 2016 to 2025
+call_and_put_options:
+  chart: line
+  xname: Price of Apple
+  format: number
+  title: Profit at Expiration
+  subtitle: Strike price 270, premium 10, per share
+futures_contracts:
+  chart: line
+  format: price
+  title: Price of Crude Oil Futures
+  subtitle: WTI, dollars per barrel, end of the month
+short_selling:
+  chart: line
+  format: percent
+  title: Short Interest
+  subtitle: Share of the freely traded shares
+carry_trade:
+  chart: line
+  format: percent
+  title: Policy Rates
+  subtitle: End of the year, 2015 to 2025
+rebalancing:
+  chart: line
+  format: percent
+  title: Weights Without Rebalancing
+  subtitle: Half in each at the end of 2015
+basis_points:
+  chart: bar
+  format: number
+  title: Change in US Treasury Rates
+  subtitle: Basis points, January 2024 to December 2025
+trailing_twelve_months:
+  chart: bar
+  format: price
+  title: Earnings per Share of Apple
+  subtitle: US dollars, calendar quarters
+terminal_value:
+  chart: bar
+  format: number
+  title: Value of the Forecast Years and of All Later Years
+  subtitle: Billions of US dollars, growth of 5%, then 2.5%
+recession:
+  chart: bar
+  format: number
+  title: Months in Recession per Decade
+  subtitle: United States, 1970 to 2025

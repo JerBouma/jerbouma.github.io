@@ -637,4 +637,57 @@ module DocsIllustrations
     end
     d.given(y, ["Price A", :a, :line], ["Price B", :v, :line], ["Units of B for each A: 1.2", :g], ["Constant: 8", :o])
   end
+
+  # the bell with the share of the values within one and two standard deviations
+  DRAWINGS["econometrics/normal-distribution"] = lambda do |d|
+    bell = ->(x) { Math.exp(-((x - 1)**2) / 32.0) / (4 * Math.sqrt(2 * Math::PI)) }
+    d.given(d.plot(["Height of the curve", "Height of the curve"], [-13, 15], [0, 0.118],
+                   [[:under, bell, -7, 9, :g], [:under, bell, -3, 5, :g], [:line, bell, :t], [:line, [[1, 0], [1, bell.(1)]], :a, true],
+                    [:gap, 1, 0.0605, 0.0605, :o], [:line, [[1, 0.0605], [5, 0.0605]], :o], [:dot, 5, 0.0605, :v, ["Return of 5%: 0.0605", "5%: 0.0605"], :right],
+                    [:text, -1, 0.03, "68%", :t], [:text, 1, 0.107, ["Mean: 1%", "Mean: 1%"], :a]],
+                   :ticks => [[-11, "-11%"], [-7, "-7%"], [-3, "-3%"], [1, "1%"], [5, "5%"], [9, "9%"], [13, "13%"]], :high => d.s(220, 200)),
+            ["One standard deviation: 4%", :o, :line], ["Within two: 95%", :g])
+  end
+
+  # the two tails of the distribution without an effect
+  DRAWINGS["econometrics/p-value"] = lambda do |d|
+    bell = ->(x) { Math.exp(-(x**2) / 2.0) / Math.sqrt(2 * Math::PI) }
+    d.given(d.plot(["Test statistics when there is no effect", "When there is no effect"], [-4, 4], [0, 0.44],
+                   [[:under, bell, -4, -2, :o], [:under, bell, 2, 4, :o], [:line, bell, :t], [:line, [[2, 0], [2, 0.25]], :v, true], [:line, [[-2, 0], [-2, 0.25]], :v, true],
+                    [:text, 2, 0.27, ["Found: 2", "Found: 2"], :v], [:text, -2, 0.27, ["As extreme: -2", "-2"], :v],
+                    [:text, 3, 0.07, "2.3%", :o], [:text, -3, 0.07, "2.3%", :o], [:text, 0, 0.16, "95.4%", :t]],
+                   :ticks => [[-4, "-4"], [-2, "-2"], [0, "0"], [2, "2"], [4, "4"]], :high => d.s(210, 190)),
+            ["P-value: both tails, 4.6%", :o])
+  end
+
+  # the intervals of twenty samples around the same true average
+  DRAWINGS["econometrics/confidence-interval"] = lambda do |d|
+    found = [1.5, 0.62, 0.82, 0.76, 0.87, 1.29, 0.31, 0.87, 0.81, 0.65, 0.95, 1.0, 1.99, 1.12, 1.0, 1.35, 0.58, 0.76, 1.22, 0.8]
+    lines = found.each_with_index.map { |v, i| [:line, [[i + 1, v - 0.784], [i + 1, v + 0.784]], i.zero? ? :g : (v - 1).abs > 0.784 ? :o : :n] }
+    dots = found.each_with_index.map { |v, i| [:dot, i + 1, v, i.zero? ? :a : (v - 1).abs > 0.784 ? :o : :n] }
+    d.given(d.plot(["Average return of 20 samples (%)", "Average of 20 samples (%)"], [0, 21], [-1.1, 3.1],
+                   [[:level, 1, :t], *lines, *dots, [:text, 20.8, 2.75, ["True average: 1%", "True average: 1%"], :t, :end]],
+                   :ticks => [[1, ["Sample 1", "1"]], [10, ["Sample 10", "10"]], [20, ["Sample 20", "20"]]], :high => d.s(220, 200)),
+            ["Average of sample 1: 1.5%", :a, :dot], ["Its interval: 0.72% to 2.28%", :g, :line], ["The one sample that misses the true average", :o, :line])
+  end
+
+  # a belief, the data and what follows from both
+  DRAWINGS["econometrics/bayesian-inference"] = lambda do |d|
+    bell = ->(m, s) { ->(x) { Math.exp(-((x - m)**2) / (2.0 * s * s)) / (s * Math.sqrt(2 * Math::PI)) } }
+    d.given(d.plot(["How likely each expected return is", "Likelihood of each return"], [-3, 25], [0, 0.262],
+                   [[:under, bell.(7.2, 1.789), 1, 13.5, :e], [:line, bell.(6, 2), :a], [:line, bell.(12, 4), :v], [:line, bell.(7.2, 1.789), :e],
+                    [:text, 4.6, 0.207, ["Before: 6%", "Before: 6%"], :a, :end], [:text, 15.5, 0.085, ["Data: 12%", "Data: 12%"], :v, :start], [:text, 9, 0.207, ["New: 7.2%", "New: 7.2%"], :e, :start]],
+                   :ticks => [[0, "0%"], [6, "6%"], [12, "12%"], [18, "18%"], [24, "24%"]], :high => d.s(220, 200)),
+            ["Uncertainty before: 2%", :o], ["Uncertainty of the data: 4%", :g])
+  end
+
+  # the log-likelihood of every chance of a rise, with its top
+  DRAWINGS["econometrics/maximum-likelihood-estimation"] = lambda do |d|
+    fit = ->(p) { 54 * Math.log(p) + 46 * Math.log(1 - p) }
+    d.given(d.plot(["Log-likelihood of each chance", "Log-likelihood"], [0.38, 0.70], [-75, -67.6],
+                   [[:line, fit, :t], [:line, [[0.54, -75], [0.54, fit.(0.54)]], :a, true], [:dot, 0.54, fit.(0.54), :a, ["Best fit, 54%: -69", "54%: -69"], :up],
+                    [:dot, 0.44, fit.(0.44), :n, ["44%: -71", "44%: -71"], :upleft]],
+                   :ticks => [[0.4, "40%"], [0.5, "50%"], [0.6, "60%"], [0.7, "70%"]], :xname => ["Chance that the stock rises on a day", "Chance of a rise"], :high => d.s(210, 190)),
+            ["Days with a rise: 54", :o], ["Days in total: 100", :g])
+  end
 end

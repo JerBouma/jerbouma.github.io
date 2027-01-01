@@ -1557,3 +1557,15 @@ creditgrades-model:
     R: o
     t: e
   title: Chance of 89.3% that the company still pays after five years
+terminal-value:
+  title: "All years after the fifth are worth 1,700"
+  lead: "Take a company with a cash flow of 100 in the fifth year. After that it grows by 2% a year, and investors ask for 8%:"
+  draw: true
+  alt: "Five small bars for the yearly cash flows and one very large bar for the terminal value."
+  formula: 0
+  numbers: "\\frac{[a:100] \\cdot (1 + [g:2\\%])}{[o:8\\%] - [g:2\\%]} = 1{,}700"
+  chart: "The terminal value is 78% of the total for all three companies. They share the same growth rate and cost of capital, and only those decide how large that part is:"
+  color:
+    "\\text{FCF}": a
+    "g": g
+    "\\text{WACC}": o

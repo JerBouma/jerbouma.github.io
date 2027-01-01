@@ -2549,3 +2549,1429 @@ cointegration:
     - concept:stationarity
     - concept:random_walk
     - concept:mean_reversion
+
+normal_distribution:
+  title: Normal Distribution
+  module: econometrics
+  also_known_as:
+    - Gaussian distribution
+    - bell curve
+  description: |-
+    The normal distribution describes values that lie around an average, with small deviations common and large ones rare. Its shape is a symmetrical bell, and two numbers fix it completely: the mean says where the middle is and the standard deviation how wide the bell is. About 68% of the values lie within one standard deviation of the mean, 95% within two and 99.7% within three.
+
+    The formula is as follows:
+
+    $$
+    f(x) = \frac{1}{\sigma \sqrt{2 \pi}} \cdot \exp\left(-\frac{(x - \mu)^{2}}{2 \sigma^{2}}\right)
+    $$
+
+    Where $$f(x)$$ is the height of the curve at the value $$x$$, $$\mu$$ the mean and $$\sigma$$ the standard deviation.
+
+    The distribution is found so often because of the central limit theorem: the sum of many independent effects tends to a normal distribution, whatever the effects themselves look like. This is also why monthly stock returns, which add up many daily moves, are closer to normal than daily ones.
+
+    Much of finance leans on it, from the Gaussian Value at Risk to the Black-Scholes model. Stock returns have more extreme losses than it allows, so a risk measure that assumes it is too optimistic in a crash. The daily fall of October 1987 would not be expected once in the life of the universe if returns were normal.
+
+    The Finance Toolkit shows how returns are spread with the return distribution, and the normality test and the Jarque-Bera test check whether a normal distribution fits them.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["SPY"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    toolkit.risk.get_return_distribution(period="monthly", bin_width=0.02, relative=True)
+    ```
+
+    Which returns:
+
+    |   Bin Center |    SPY |
+    |-------------:|-------:|
+    |        -0.12 | 0.0084 |
+    |        -0.1  | 0.0084 |
+    |        -0.08 | 0.0336 |
+    |        -0.06 | 0.042  |
+    |        -0.04 | 0.0504 |
+    |        -0.02 | 0.0924 |
+    |         0    | 0.1765 |
+    |         0.02 | 0.2437 |
+    |         0.04 | 0.1681 |
+    |         0.06 | 0.1176 |
+    |         0.08 | 0.0252 |
+    |         0.1  | 0.0252 |
+    |         0.12 | 0.0084 |
+  references: |-
+    **References:**
+
+    - book | Gauss, C.F. (1809). "Theoria Motus Corporum Coelestium in Sectionibus Conicis Solem Ambientium." Perthes and Besser.
+    - paper | Fama, E.F. (1965). "The Behavior of Stock-Market Prices." The Journal of Business, 38(1), 34-105.
+  related:
+    - get_return_distribution
+    - get_normality_test
+    - get_jarque_bera_test
+    - get_skewness
+    - get_kurtosis
+    - concept:fat_tails
+    - concept:log_returns
+
+p_value:
+  title: P-Value
+  module: econometrics
+  also_known_as:
+    - probability value
+    - statistical significance
+  description: |-
+    The p-value is the probability of a result at least as extreme as the one found, if there were no real effect. The assumption that nothing is going on is called the null hypothesis. A low p-value says that the data would be unusual under that assumption, which counts as evidence against it.
+
+    The formula for a test that looks at both sides is as follows:
+
+    $$
+    p = 2 \cdot \left(1 - \Phi\left(\left|t\right|\right)\right)
+    $$
+
+    Where $$t$$ is the test statistic, the estimate divided by its standard error, and $$\Phi$$ the cumulative normal distribution. With few observations the Student's t-distribution takes the place of the normal one.
+
+    The usual threshold is 5%. Below it a result is called statistically significant, above it the data doesn't rule out chance. The threshold is a convention, so a p-value of 4.9% and one of 5.1% say nearly the same.
+
+    A p-value is not the probability that the null hypothesis is true, and it says nothing about the size of an effect. With enough data a tiny, useless effect is significant as well.
+
+    It also loses its meaning when many things are tested. Out of twenty strategies that do nothing, one is expected to pass the 5% threshold by chance. Harvey, Liu and Zhu (2016) therefore ask for a much higher hurdle for a newly found factor in stock returns.
+
+    The Finance Toolkit reports a p-value with each of its statistical tests and regressions, and the data snooping test corrects for the number of strategies that were tried.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    t_test = toolkit.econometrics.get_two_sample_t_test(period="monthly")
+
+    t_test[["Mean A", "Mean B", "t-Statistic", "P-Value"]]
+    ```
+
+    Which returns:
+
+    |                  |   Mean A |   Mean B |   t-Statistic |   P-Value |
+    |:-----------------|---------:|---------:|--------------:|----------:|
+    | ('AAPL', 'MSFT') |   0.0244 |   0.0213 |        0.3522 |    0.725  |
+    | ('AAPL', 'KO')   |   0.0244 |   0.0078 |        1.9733 |    0.0499 |
+    | ('AAPL', 'JPM')  |   0.0244 |   0.019  |        0.5681 |    0.5705 |
+    | ('MSFT', 'KO')   |   0.0213 |   0.0078 |        1.9496 |    0.0525 |
+    | ('MSFT', 'JPM')  |   0.0213 |   0.019  |        0.2751 |    0.7835 |
+    | ('KO', 'JPM')    |   0.0078 |   0.019  |       -1.4486 |    0.149  |
+  references: |-
+    **References:**
+
+    - book | Fisher, R.A. (1925). "Statistical Methods for Research Workers." Oliver and Boyd.
+    - paper | Wasserstein, R.L. & Lazar, N.A. (2016). "The ASA Statement on p-Values: Context, Process, and Purpose." The American Statistician, 70(2), 129-133.
+    - paper | Harvey, C.R., Liu, Y. & Zhu, H. (2016). "... and the Cross-Section of Expected Returns." The Review of Financial Studies, 29(1), 5-68.
+  related:
+    - get_two_sample_t_test
+    - get_ols
+    - get_data_snooping_test
+    - concept:confidence_interval
+    - concept:normal_distribution
+    - concept:overfitting
+
+confidence_interval:
+  title: Confidence Interval
+  module: econometrics
+  also_known_as:
+    - confidence bounds
+    - margin of error
+  description: |-
+    A confidence interval is a range around an estimate that shows how precise the estimate is. An average return over ten years is one draw of what could have happened, and another ten years would have given another average. The interval says how far apart those outcomes can reasonably be.
+
+    The formula for the interval around an average is as follows:
+
+    $$
+    \text{Interval} = \bar{x} \pm z \cdot \frac{s}{\sqrt{n}}
+    $$
+
+    Where $$\bar{x}$$ is the average, $$s$$ the standard deviation, $$n$$ the number of observations and $$z$$ the number of standard errors that belongs to the level of confidence, 1.96 for 95%.
+
+    The 95% is about the method. If the calculation is repeated on many samples, about 95% of the intervals contain the true value and 5% miss it. For a single interval there is no way to tell which of the two it is.
+
+    The width falls with the square root of the number of observations, so half the width takes four times the data. This is why average returns stay uncertain even after decades, while volatility can be estimated well from a few years of daily data.
+
+    An interval that contains zero means that the estimate could just as well be zero, which is the same conclusion as a p-value above 5%. The interval shows more, as it also gives the size of the effects that fit the data. It does assume that the future resembles the sample, and in a crisis it usually doesn't.
+
+    The Finance Toolkit gives the standard errors from which an interval follows, for example with its regressions and with the standard error of the Sharpe ratio.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    regression = toolkit.econometrics.get_ols(
+        dependent_ticker="AAPL",
+        independent_tickers=["MSFT", "KO", "JPM"],
+        period="monthly",
+    )
+
+    interval = regression[["Coefficient"]].copy()
+    interval["Lower Bound"] = regression["Coefficient"] - 1.96 * regression["Standard Error"]
+    interval["Upper Bound"] = regression["Coefficient"] + 1.96 * regression["Standard Error"]
+
+    interval.drop("Intercept").round(4)
+    ```
+
+    Which returns:
+
+    |      |   Coefficient |   Lower Bound |   Upper Bound |
+    |:-----|--------------:|--------------:|--------------:|
+    | MSFT |        0.7119 |        0.4979 |        0.9259 |
+    | KO   |        0.1963 |       -0.0726 |        0.4652 |
+    | JPM  |        0.046  |       -0.1388 |        0.2308 |
+  references: |-
+    **References:**
+
+    - paper | Neyman, J. (1937). "Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability." Philosophical Transactions of the Royal Society of London. Series A, 236(767), 333-380.
+    - paper | Merton, R.C. (1980). "On Estimating the Expected Return on the Market: An Exploratory Investigation." Journal of Financial Economics, 8(4), 323-361.
+  related:
+    - get_ols
+    - get_sharpe_ratio_standard_error
+    - get_bootstrap_statistics
+    - concept:p_value
+    - concept:bootstrapping
+    - concept:normal_distribution
+
+overfitting:
+  title: Overfitting
+  module: performance
+  also_known_as:
+    - curve fitting
+    - data mining bias
+  description: |-
+    Overfitting happens when a model learns the noise in its data together with the pattern. It then explains the past very well and fails on data it hasn't seen. A trading strategy that was tuned until its backtest looked perfect is the usual example.
+
+    The difference between the error on new data and the error on the data it was built on shows how much was overfitted:
+
+    $$
+    \text{Overfitting Gap} = E_{\text{new}} - E_{\text{known}}
+    $$
+
+    Where $$E_{\text{known}}$$ is the error on the data the model was built on and $$E_{\text{new}}$$ the error on data that was kept apart.
+
+    A more flexible model always fits the known data better. The error on new data falls at first as well, as the model picks up the real pattern, and then rises again when it starts to follow the noise. The best model is at the lowest point of that second line.
+
+    Trying many strategies has the same effect as one that is too flexible. The best of a hundred random strategies has a good backtest by luck alone. Bailey, Borwein, López de Prado and Zhu (2014) show that with five years of data, no more than 45 independent variations can be tried before a Sharpe ratio of 1 is expected from strategies without any skill.
+
+    Keeping part of the data apart helps, as long as it is used only once. Each time the strategy is changed after a look at that part, it becomes known data as well. Fewer parameters and an economic reason for the rule help too.
+
+    The Finance Toolkit calculates the probability of backtest overfitting for a set of strategies, and the out-of-sample validation compares a forecast with data that the model hasn't seen.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    overfitting = toolkit.performance.get_probability_of_backtest_overfitting()
+
+    overfitting.to_frame("Value")
+    ```
+
+    Which returns:
+
+    |                                     |      Value |
+    |:------------------------------------|-----------:|
+    | Probability of Backtest Overfitting |     0.6864 |
+    | Average Out-of-Sample Rank          |     0.424  |
+    | Probability of Loss                 |     0.0045 |
+    | Performance Degradation             |    -0.912  |
+    | Combinations                        | 12870      |
+  references: |-
+    **References:**
+
+    - paper | Bailey, D.H., Borwein, J.M., López de Prado, M. & Zhu, Q.J. (2014). "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance." Notices of the American Mathematical Society, 61(5), 458-471.
+    - paper | Bailey, D.H., Borwein, J.M., López de Prado, M. & Zhu, Q.J. (2017). "The Probability of Backtest Overfitting." Journal of Computational Finance, 20(4), 39-69.
+  related:
+    - get_probability_of_backtest_overfitting
+    - get_out_of_sample_validation
+    - get_data_snooping_test
+    - concept:backtesting
+    - concept:look_ahead_bias
+    - concept:p_value
+
+bayesian_inference:
+  title: Bayesian Inference
+  module: econometrics
+  also_known_as:
+    - Bayesian statistics
+    - Bayesian updating
+  description: |-
+    Bayesian inference combines what was believed before with what the data shows. The belief before is called the prior, and the result after seeing the data the posterior. The more certain of the two sources gets the larger weight.
+
+    When both the prior and the data are described by a normal distribution, the formula for the new estimate is as follows:
+
+    $$
+    \mu_{\text{new}} = \frac{\frac{\mu_{0}}{\tau^{2}} + \frac{\bar{x}}{s^{2}}}{\frac{1}{\tau^{2}} + \frac{1}{s^{2}}}
+    $$
+
+    Where $$\mu_{0}$$ is the prior estimate and $$\tau$$ its uncertainty, $$\bar{x}$$ the average in the data and $$s$$ the standard error of that average.
+
+    The outcome always lies between the prior and the data. With little data it stays close to the prior, and as the data grows its standard error falls, so the prior matters less and less.
+
+    This is useful in finance because average returns are so uncertain. An optimizer that trusts them fully puts nearly everything in the stocks that happened to do well. Pulling the estimates towards a sensible starting point gives calmer portfolios.
+
+    The weak spot is the prior, as somebody has to choose it. Two people with the same data and another prior reach another conclusion, so a prior should be stated openly and its effect tested.
+
+    The Finance Toolkit uses this idea in the Black-Litterman model, where the market's implied returns are the prior and an investor's views play the part of the data. The Bayes-Stein shrinkage and the Vasicek beta work in the same way.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    black_litterman = toolkit.portfolio.get_black_litterman_weights(views={"KO": 0.12})
+
+    black_litterman[["Implied Return", "Black-Litterman Return"]]
+    ```
+
+    Which returns:
+
+    |      |   Implied Return |   Black-Litterman Return |
+    |:-----|-----------------:|-------------------------:|
+    | AAPL |           0.1923 |                   0.2051 |
+    | MSFT |           0.167  |                   0.1793 |
+    | KO   |           0.0727 |                   0.0963 |
+    | JPM  |           0.117  |                   0.132  |
+  references: |-
+    **References:**
+
+    - paper | Bayes, T. (1763). "An Essay towards Solving a Problem in the Doctrine of Chances." Philosophical Transactions of the Royal Society of London, 53, 370-418.
+    - paper | Black, F. & Litterman, R. (1992). "Global Portfolio Optimization." Financial Analysts Journal, 48(5), 28-43.
+  related:
+    - get_black_litterman_weights
+    - get_expected_returns_estimate
+    - get_beta
+    - concept:kalman_filter
+    - concept:confidence_interval
+
+maximum_likelihood_estimation:
+  title: Maximum Likelihood Estimation
+  module: econometrics
+  also_known_as:
+    - MLE
+    - maximum likelihood
+  description: |-
+    Maximum likelihood estimation picks the parameters under which the observed data was most likely. It turns the question around: the data is fixed, and each possible value of the parameter is judged by how well it explains that data.
+
+    Take the chance that a stock rises on a day. The formula for the log-likelihood of that chance is as follows:
+
+    $$
+    \ell(p) = k \cdot \ln\left(p\right) + (n - k) \cdot \ln\left(1 - p\right)
+    $$
+
+    Where $$p$$ is the chance of a rise, $$n$$ the number of days and $$k$$ the number of days with a rise. The estimate is the value of $$p$$ with the highest log-likelihood, which here is simply $$\frac{k}{n}$$.
+
+    The logarithm is there for convenience. The likelihood of many days is a product of many small numbers, and the logarithm turns it into a sum with the same highest point.
+
+    Most models have no such simple answer, so the computer searches for the top step by step. How sharp the top is says how certain the estimate is: a flat top means that many values explain the data almost equally well.
+
+    The method needs an assumption about the distribution of the data. If that is wrong, the best parameters of a wrong model come out. Adding parameters always raises the likelihood, so criteria such as the AIC subtract a penalty for each of them.
+
+    The Finance Toolkit uses it for the GARCH models, among others, where it finds the parameters that fit the changing volatility of a stock best.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    garch = toolkit.risk.get_garch_parameters(period="weekly", diagnostics=True)
+
+    garch.loc[["Alpha", "Beta", "Log-Likelihood"]]
+    ```
+
+    Which returns:
+
+    |                |     AAPL |      MSFT |        KO |       JPM |
+    |:---------------|---------:|----------:|----------:|----------:|
+    | Alpha          |   0.0761 |    0.1223 |    0.1482 |    0.1345 |
+    | Beta           |   0.8228 |    0.7989 |    0.7176 |    0.7003 |
+    | Log-Likelihood | 964.95   | 1070.38   | 1230.81   | 1007.62   |
+  references: |-
+    **References:**
+
+    - paper | Fisher, R.A. (1922). "On the Mathematical Foundations of Theoretical Statistics." Philosophical Transactions of the Royal Society of London. Series A, 222, 309-368.
+    - paper | Bollerslev, T. (1986). "Generalized Autoregressive Conditional Heteroskedasticity." Journal of Econometrics, 31(3), 307-327.
+  related:
+    - get_garch_parameters
+    - get_markov_regime_switching
+    - concept:volatility_clustering
+    - concept:bayesian_inference
+
+bootstrapping:
+  title: Bootstrapping
+  module: performance
+  also_known_as:
+    - bootstrap resampling
+    - resampling with replacement
+  description: |-
+    Bootstrapping shows how uncertain a result is by drawing new samples from the data itself. Each new sample is as long as the original and is drawn with replacement, so some observations appear twice and others not at all. Calculating the result on each of them gives a whole range of outcomes instead of one.
+
+    The formula for the average of one such sample is as follows:
+
+    $$
+    \bar{x}^{*} = \frac{1}{n} \sum_{i=1}^{n} x_{i}^{*}
+    $$
+
+    Where $$x_{i}^{*}$$ is an observation drawn at random from the original data, $$n$$ the number of observations and $$\bar{x}^{*}$$ the average of the new sample. Repeating this a thousand times or more gives the distribution of the average.
+
+    The middle 90% of the outcomes is an interval for the result. No formula for the standard error is needed and no normal distribution has to be assumed, so it also works for a median, a Sharpe ratio or a drawdown.
+
+    It only reshuffles what is in the data. A crash that isn't in the sample is not in any of the new samples either, so a short, calm history gives an interval that is too narrow.
+
+    Drawing one day at a time also breaks the order of the days, and with it the tendency of volatile days to come together. The block bootstrap of Politis and Romano (1994) draws series of days to keep that order. The same word is used in fixed income for deriving a zero-coupon curve from bond prices, which is a different technique.
+
+    The Finance Toolkit resamples the returns of a stock with the bootstrap statistics, which give the range for the annualized return, the volatility and the drawdown.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    bootstrap = toolkit.performance.get_bootstrap_statistics()
+
+    bootstrap.loc["Annualized Return"].unstack()[["5%", "Median", "95%"]]
+    ```
+
+    Which returns:
+
+    |      |      5% |   Median |    95% |
+    |:-----|--------:|---------:|-------:|
+    | AAPL |  0.0881 |   0.2694 | 0.4984 |
+    | MSFT |  0.0914 |   0.2553 | 0.4581 |
+    | KO   | -0.0147 |   0.0869 | 0.1912 |
+    | JPM  |  0.0499 |   0.2135 | 0.4001 |
+  references: |-
+    **References:**
+
+    - paper | Efron, B. (1979). "Bootstrap Methods: Another Look at the Jackknife." The Annals of Statistics, 7(1), 1-26.
+    - paper | Politis, D.N. & Romano, J.P. (1994). "The Stationary Bootstrap." Journal of the American Statistical Association, 89(428), 1303-1313.
+  related:
+    - get_bootstrap_statistics
+    - get_sharpe_ratio_standard_error
+    - get_data_snooping_test
+    - concept:confidence_interval
+    - concept:monte_carlo_simulation
+    - concept:volatility_clustering
+
+systematic_and_idiosyncratic_risk:
+  title: Systematic and Idiosyncratic Risk
+  module: performance
+  also_known_as:
+    - market risk and specific risk
+    - undiversifiable and diversifiable risk
+  description: |-
+    Systematic risk is the part of a stock's movement that comes from the market as a whole, such as a recession or a change in interest rates. Idiosyncratic risk is the part that belongs to the company itself, such as a failed product or a lawsuit.
+
+    The formula for the return of a stock is as follows:
+
+    $$
+    r_{i} = \beta \cdot r_{m} + \epsilon_{i}
+    $$
+
+    Where $$r_{i}$$ is the return of the stock, $$r_{m}$$ the return of the market, $$\beta$$ how strongly the stock reacts to the market and $$\epsilon_{i}$$ the return that the market doesn't explain. The spread of $$\beta \cdot r_{m}$$ is the systematic risk and the spread of $$\epsilon_{i}$$ the idiosyncratic risk.
+
+    The difference matters because only one of the two can be avoided. The bad news of one company is offset by the good news of another, so in a portfolio of many stocks the idiosyncratic risk mostly disappears. A fall of the whole market hits them all.
+
+    Sharpe (1964) concludes that only systematic risk earns a higher expected return. Nobody has to be paid for a risk that disappears by buying more stocks.
+
+    The split is an estimate. It depends on the index that stands for the market and on the years used, and risks that a group of companies shares, such as the oil price, end up in the idiosyncratic part.
+
+    The Finance Toolkit measures the two with the risk decomposition. The idiosyncratic volatility does the same with the factors of Fama and French in place of a single market.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "KO", "JPM", "TSLA"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    risk = toolkit.performance.get_risk_decomposition(period="yearly")
+
+    risk.loc["2025"].unstack()
+    ```
+
+    Which returns:
+
+    |      |   Systematic Risk |   Specific Risk |   Total Risk |
+    |:-----|------------------:|----------------:|-------------:|
+    | AAPL |            0.2446 |          0.2142 |       0.3251 |
+    | KO   |            0.0092 |          0.1749 |       0.1751 |
+    | JPM  |            0.1847 |          0.1662 |       0.2485 |
+    | TSLA |            0.4354 |          0.4621 |       0.6349 |
+  references: |-
+    **References:**
+
+    - paper | Sharpe, W.F. (1964). "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk." The Journal of Finance, 19(3), 425-442.
+    - paper | Evans, J.L. & Archer, S.H. (1968). "Diversification and the Reduction of Dispersion: An Empirical Analysis." The Journal of Finance, 23(5), 761-767.
+  related:
+    - get_risk_decomposition
+    - get_beta
+    - get_idiosyncratic_volatility
+    - concept:diversification
+    - concept:factor_models
+    - concept:risk_premium
+
+systemic_risk:
+  title: Systemic Risk
+  module: risk
+  also_known_as:
+    - financial contagion
+  description: |-
+    Systemic risk is the risk that trouble at one institution spreads and damages the whole financial system. Banks lend to each other and own the same assets, so the failure of one of them can bring down others that looked healthy.
+
+    One measure is the capital a bank would be short of in a crisis:
+
+    $$
+    \text{SRISK} = k \cdot D - (1 - k) \cdot E \cdot (1 - \text{LRMES})
+    $$
+
+    Where $$D$$ is the debt of the bank, $$E$$ its market value, $$k$$ the share of its assets that it has to hold as capital, often 8%, and $$\text{LRMES}$$ the part of its market value that is expected to be lost in a crisis. A positive outcome is a shortfall and a negative one a surplus.
+
+    A bank scores high if it is large, has a lot of debt and falls along with the market. Brownlees and Engle (2017) show that the measure pointed to Fannie Mae, Freddie Mac, Morgan Stanley, Bear Stearns and Lehman Brothers well before 2008.
+
+    The name resembles systematic risk, which is something else. Systematic risk is the movement of the whole market that every stock takes part in, while systemic risk is about the financial system no longer working.
+
+    The outcome rests on the market value, and markets can be calm right before a crisis. The crisis itself is also an assumption, often a fall of the market by 40% in six months.
+
+    The Finance Toolkit calculates SRISK and the Delta CoVaR, which measures how much the risk of the system rises when one institution is in distress.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["JPM", "BAC", "C", "GS"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    srisk = toolkit.risk.get_srisk(show_columns="SRISK")
+
+    srisk.tail(5) / 1e9
+    ```
+
+    Which returns:
+
+    | Date   |       JPM |     BAC |        C |       GS |
+    |:-------|----------:|--------:|---------:|---------:|
+    | 2021   |  -11.7088 | 12.8325 |  95.5767 | 32.2633  |
+    | 2022   |   36.3091 | 70.0994 | 127.278  | 36.6449  |
+    | 2023   |  -11.2455 | 95.1447 | 124.078  | 50.6962  |
+    | 2024   | -129.147  | 28.787  | 100.894  | 26.7     |
+    | 2025   | -183.022  | 14.3085 |  88.6712 |  4.29144 |
+  references: |-
+    **References:**
+
+    - paper | Brownlees, C. & Engle, R.F. (2017). "SRISK: A Conditional Capital Shortfall Measure of Systemic Risk." The Review of Financial Studies, 30(1), 48-79.
+    - paper | Adrian, T. & Brunnermeier, M.K. (2016). "CoVaR." American Economic Review, 106(7), 1705-1741.
+  related:
+    - get_srisk
+    - get_covar
+    - get_marginal_expected_shortfall
+    - concept:leverage
+    - concept:systematic_and_idiosyncratic_risk
+    - concept:credit_risk
+
+credit_risk:
+  title: Credit Risk
+  module: fixedincome
+  also_known_as:
+    - default risk
+    - counterparty risk
+  description: |-
+    Credit risk is the risk that a borrower doesn't pay back what it owes. Every loan and bond carries it, and so does a contract with a counterparty that could fail before it pays.
+
+    The loss to expect is as follows:
+
+    $$
+    \text{EL} = \text{PD} \cdot \text{LGD} \cdot \text{EAD}
+    $$
+
+    Where $$\text{PD}$$ is the probability that the borrower defaults within a year, $$\text{LGD}$$ the share of the loan that is lost if it does and $$\text{EAD}$$ the amount outstanding at that moment. A default rarely costs the full amount, as part of it is recovered from what the borrower owns.
+
+    The expected loss is a cost of lending, which a bank adds to the interest it charges. The risk lies in the years that are much worse, and for these a bank holds capital. Defaults come together in a recession, so many loans don't spread this risk as well as many stocks spread theirs.
+
+    A bond investor earns a credit spread for taking the risk. The spread is usually higher than the expected loss, because it also pays for that uncertainty and for bonds that are hard to sell.
+
+    The probability of default comes from a rating, from the market price of a bond or from a model. Merton (1974) sees a company as being in default when its assets are worth less than its debt.
+
+    The Finance Toolkit has the default rates per rating, the implied default probability that follows from a spread and the Merton distance to default.
+  example: |-
+    ```python
+    from financetoolkit import FixedIncome
+
+    fixed_income = FixedIncome(start_date="2016-01-01", end_date="2025-12-31")
+
+    default_rates = fixed_income.get_default_rates()
+
+    default_rates[["BB", "B", "CCC"]]
+    ```
+
+    Which returns:
+
+    |      |     BB |      B |    CCC |
+    |:-----|-------:|-------:|-------:|
+    | 2016 | 0.0076 | 0.0376 | 0.3289 |
+    | 2017 | 0.0015 | 0.0116 | 0.2294 |
+    | 2018 | 0      | 0.0094 | 0.2617 |
+    | 2019 | 0      | 0.0182 | 0.3534 |
+    | 2020 | 0.0097 | 0.038  | 0.4661 |
+    | 2021 | 0      | 0.0039 | 0.0895 |
+    | 2022 | 0.0046 | 0.0115 | 0.1402 |
+    | 2023 | 0.001  | 0.0138 | 0.3116 |
+    | 2024 | 0.0021 | 0.0188 | 0.2842 |
+    | 2025 | 0.0011 | 0.0146 | 0.2549 |
+  references: |-
+    **References:**
+
+    - paper | Merton, R.C. (1974). "On the Pricing of Corporate Debt: The Risk Structure of Interest Rates." The Journal of Finance, 29(2), 449-470.
+    - source | Basel Committee on Banking Supervision (2005). "An Explanatory Note on the Basel II IRB Risk Weight Functions."
+  related:
+    - get_default_rates
+    - get_implied_default_probability
+    - get_merton_distance_to_default
+    - get_credit_default_swap_spread
+    - concept:credit_spread
+    - concept:systemic_risk
+
+extreme_value_theory:
+  title: Extreme Value Theory
+  module: risk
+  also_known_as:
+    - EVT
+    - peaks over threshold
+  description: |-
+    Extreme value theory describes how large the rarest events can be. An ordinary model is fitted to all days and mostly learns what a normal day looks like. This theory only uses the worst days, which is where the risk is.
+
+    The usual approach takes every loss above a high threshold. The chance that such a loss goes a further distance beyond the threshold is as follows:
+
+    $$
+    P(X > u + y \mid X > u) = \left(1 + \xi \cdot \frac{y}{\beta}\right)^{-1/\xi}
+    $$
+
+    Where $$u$$ is the threshold, $$y$$ the distance beyond it, $$\beta$$ the scale and $$\xi$$ the shape of the tail. The scale says how far the losses beyond the threshold usually go, and the shape how quickly the chance fades for larger ones. At a shape of zero it fades as fast as for a normal distribution, and daily stock returns usually give a value between 0.1 and 0.4.
+
+    Pickands (1975) shows why one formula is enough: beyond a high threshold nearly every distribution looks like this one, the generalized Pareto distribution. It also gives a chance for losses larger than any in the data.
+
+    The choice of the threshold is the difficult part. If it is too low, ordinary days get in, and if it is too high, there are too few losses left to estimate anything. The days are also assumed to be independent, while large losses come close together.
+
+    The Finance Toolkit estimates the tail with the generalized Pareto fit, and the Hill estimator measures how heavy the tail is from the largest losses alone.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "KO", "JPM", "TSLA"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    tail = toolkit.risk.get_generalized_pareto_fit()
+
+    tail.loc[["Threshold", "Shape (xi)", "Scale (beta)"]]
+    ```
+
+    Which returns:
+
+    |              |   AAPL |     KO |    JPM |   TSLA |   Benchmark |
+    |:-------------|-------:|-------:|-------:|-------:|------------:|
+    | Threshold    | 0.0191 | 0.0107 | 0.0161 | 0.0381 |      0.0109 |
+    | Shape (xi)   | 0.1048 | 0.263  | 0.1608 | 0.0808 |      0.1782 |
+    | Scale (beta) | 0.0119 | 0.007  | 0.0113 | 0.0235 |      0.0079 |
+  references: |-
+    **References:**
+
+    - paper | Balkema, A.A. & de Haan, L. (1974). "Residual Life Time at Great Age." The Annals of Probability, 2(5), 792-804.
+    - paper | Pickands, J. (1975). "Statistical Inference Using Extreme Order Statistics." The Annals of Statistics, 3(1), 119-131.
+  related:
+    - get_generalized_pareto_fit
+    - get_hill_estimator
+    - get_value_at_risk
+    - get_conditional_value_at_risk
+    - concept:fat_tails
+    - concept:normal_distribution
+
+stochastic_volatility:
+  title: Stochastic Volatility
+  module: options
+  also_known_as:
+    - random volatility
+    - Heston model
+  description: |-
+    Stochastic volatility means that the volatility of a stock moves at random over time, just like its price. The Black-Scholes model assumes one fixed volatility, while in reality quiet months and turbulent months alternate.
+
+    The best-known model is that of Heston (1993), in which the variance, the square of the volatility, follows a path of its own:
+
+    $$
+    v_{t + \Delta t} = v_{t} + \kappa \cdot (\theta - v_{t}) \cdot \Delta t + \sigma \cdot \sqrt{v_{t} \cdot \Delta t} \cdot \epsilon
+    $$
+
+    Where $$v_{t}$$ is the variance now, $$\theta$$ its long-term level, $$\kappa$$ how fast it returns to that level, $$\sigma$$ how strongly the variance itself moves, $$\Delta t$$ the length of the period in years and $$\epsilon$$ a random draw from the standard normal distribution.
+
+    The first part pulls the variance back to its long-term level and the second part pushes it up or down at random. The random draws are linked to those of the stock price. For stocks the link is negative: volatility tends to rise when the price falls.
+
+    That link is why the model is used. It gives large falls a higher chance than Black-Scholes does, which explains why options that protect against a fall are expensive, a pattern known as the volatility smile.
+
+    The values can't be observed and have to be derived from option prices. Different combinations often fit nearly equally well, and the result changes from day to day. A GARCH model also lets volatility move, but there the next value follows from past returns without a random part of its own.
+
+    The Finance Toolkit derives the values from the current option prices with the Heston parameters.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["SPY", "AAPL", "TSLA"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    heston = toolkit.options.get_heston_parameters()
+
+    heston[["v0", "theta", "kappa", "sigma", "rho"]]
+    ```
+
+    Which returns:
+
+    | Ticker   |     v0 |   theta |   kappa |   sigma |     rho |
+    |:---------|-------:|--------:|--------:|--------:|--------:|
+    | AAPL     | 0.0762 |  0.0943 |  6.4319 |  1.4701 | -0.5683 |
+    | SPY      | 0.023  |  0.0609 |  3.3822 |  1.2185 | -0.7536 |
+    | TSLA     | 0.2818 |  0.2392 | 11.0705 |  3.3094 | -0.3966 |
+  references: |-
+    **References:**
+
+    - paper | Heston, S.L. (1993). "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options." The Review of Financial Studies, 6(2), 327-343.
+  related:
+    - get_heston_parameters
+    - get_black_scholes_model
+    - get_garch
+    - concept:volatility_smile
+    - concept:volatility_clustering
+    - concept:mean_reversion
+
+risk_aversion:
+  title: Risk Aversion
+  module: portfolio
+  also_known_as:
+    - risk tolerance
+    - mean-variance utility
+  description: |-
+    Risk aversion is how much return an investor wants in exchange for taking risk. Somebody who is offered 4% for certain or an uncertain 8% makes a choice that depends on it, and both answers can be right.
+
+    Portfolio theory gives it a number. The value of a portfolio to an investor, its utility, is as follows:
+
+    $$
+    U = E(r) - \frac{A}{2} \cdot \sigma^{2}
+    $$
+
+    Where $$E(r)$$ is the expected return, $$\sigma$$ the volatility and $$A$$ the risk aversion. The outcome can be read as the certain return that the investor likes just as much as the risky one. A higher $$A$$ takes more off for the same volatility.
+
+    Values between 2 and 5 are common. At zero only the return counts, and the optimal portfolio is everything in the stock with the highest expected return.
+
+    People are less consistent than the formula. They dislike a loss more than they like an equal gain, and their risk aversion tends to rise after a crash, when expected returns are often higher.
+
+    The number is hard to measure. A questionnaire asks for it directly, and the largest loss an investor can carry without selling often says more.
+
+    The Finance Toolkit uses it in the mean-variance optimization, where it sets the balance between return and risk.
+  example: |-
+    ```python
+    import pandas as pd
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "KO", "JPM", "MSFT"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    weights = {
+        f"Risk Aversion {aversion}": toolkit.portfolio.get_mean_variance_weights(
+            risk_aversion=aversion
+        )["Weight"]
+        for aversion in [2, 5, 20]
+    }
+
+    pd.DataFrame(weights).drop("Portfolio")
+    ```
+
+    Which returns:
+
+    |      |   Risk Aversion 2 |   Risk Aversion 5 |   Risk Aversion 20 |
+    |:-----|------------------:|------------------:|-------------------:|
+    | AAPL |            0.5204 |            0.3246 |             0.1303 |
+    | KO   |            0      |            0.0316 |             0.5335 |
+    | JPM  |            0.1047 |            0.2812 |             0.142  |
+    | MSFT |            0.3749 |            0.3626 |             0.1942 |
+  references: |-
+    **References:**
+
+    - paper | Pratt, J.W. (1964). "Risk Aversion in the Small and in the Large." Econometrica, 32(1/2), 122-136.
+    - paper | Markowitz, H. (1952). "Portfolio Selection." The Journal of Finance, 7(1), 77-91.
+  related:
+    - get_mean_variance_weights
+    - get_kelly_criterion
+    - concept:modern_portfolio_theory
+    - concept:risk_premium
+    - concept:diversification
+
+call_and_put_options:
+  title: Call and Put Options
+  module: options
+  also_known_as:
+    - option contract
+    - calls and puts
+  description: |-
+    A call option gives the right to buy a stock at a fixed price, and a put option the right to sell it at a fixed price. The buyer pays a premium for that right and can let it expire, so the premium is the most that can be lost.
+
+    At expiration the two are worth the following:
+
+    $$
+    \text{Call} = \max(S - K, 0)
+    $$
+
+    $$
+    \text{Put} = \max(K - S, 0)
+    $$
+
+    Where $$S$$ is the price of the stock at expiration and $$K$$ the strike price, the fixed price in the contract. The profit is this value minus the premium that was paid.
+
+    A call gains when the stock rises and a put when it falls. An investor who owns the stock can buy a put as insurance: below the strike price, the put gains what the stock loses.
+
+    Before expiration an option is usually worth more than this, because the price can still move. That extra part grows with the volatility and the time that is left, and it shrinks a little every day.
+
+    The seller is on the other side. The premium is all the seller can earn, while the loss on a call has no limit if the stock keeps rising. An American option can be exercised on any day and a European one only at expiration, wherever it is traded.
+
+    The Finance Toolkit values options with the Black-Scholes model, shows the profit of any combination with the strategy payoff and links the prices of a call and a put through the put-call parity.
+  example: |-
+    ```python
+    import pandas as pd
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2025-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    payoff = {
+        name: toolkit.options.get_strategy_payoff(
+            legs=[
+                {
+                    "instrument": "option",
+                    "strike_price": 270,
+                    "put_option": put,
+                    "position": "long",
+                    "premium": 10,
+                }
+            ],
+            stock_price_step_size=10,
+        ).loc["AAPL"]["Profit and Loss"]
+        for name, put in [("Call", False), ("Put", True)]
+    }
+
+    pd.DataFrame(payoff).loc[210:330]
+    ```
+
+    Which returns:
+
+    |   Stock Price |   Call |   Put |
+    |--------------:|-------:|------:|
+    |           210 |    -10 |    50 |
+    |           220 |    -10 |    40 |
+    |           230 |    -10 |    30 |
+    |           240 |    -10 |    20 |
+    |           250 |    -10 |    10 |
+    |           260 |    -10 |     0 |
+    |           270 |    -10 |   -10 |
+    |           280 |      0 |   -10 |
+    |           290 |     10 |   -10 |
+    |           300 |     20 |   -10 |
+    |           310 |     30 |   -10 |
+    |           320 |     40 |   -10 |
+    |           330 |     50 |   -10 |
+  references: |-
+    **References:**
+
+    - paper | Black, F. & Scholes, M. (1973). "The Pricing of Options and Corporate Liabilities." Journal of Political Economy, 81(3), 637-654.
+    - paper | Stoll, H.R. (1969). "The Relationship Between Put and Call Option Prices." The Journal of Finance, 24(5), 801-824.
+  related:
+    - get_strategy_payoff
+    - get_black_scholes_model
+    - get_put_call_parity
+    - concept:moneyness
+    - concept:the_greeks
+    - concept:hedging
+
+futures_contracts:
+  title: Futures Contracts
+  module: economics
+  also_known_as:
+    - futures
+    - forward contract
+  description: |-
+    A futures contract is an agreement to buy or sell something at a fixed price on a later date. It is traded on an exchange, for oil, grain and metals as well as for stock indices and government bonds.
+
+    The profit for the buyer is as follows:
+
+    $$
+    \text{Profit} = (F_{1} - F_{0}) \cdot Q
+    $$
+
+    Where $$F_{0}$$ is the futures price at the purchase, $$F_{1}$$ the price at the sale and $$Q$$ the size of the contract, which is 1,000 barrels for US crude oil. The seller earns the opposite, so the two results add up to zero.
+
+    An airline buys futures to know what its fuel will cost, and an oil producer sells them to know what it will earn. Most contracts are closed before the end date, so the oil itself rarely changes hands.
+
+    The buyer pays a deposit, the margin, which is a fraction of the value. The profit or loss is settled every day, and if the deposit runs low it has to be topped up. A small move in the price is therefore a large move on the money put in.
+
+    A contract ends, so an investor who wants to hold on sells it and buys the next one. That costs money when later contracts are more expensive, which is called contango, and earns money in backwardation. The price of oil in the news usually is that of the contract that expires first, and its change isn't what such an investor earned.
+
+    A forward contract is the same agreement made directly between two parties, without an exchange or a daily settlement.
+
+    The Finance Toolkit has the prices of futures for each end date in the commodity forward curve.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["CL=F"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2025-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    history = toolkit.get_historical_data(period="monthly")
+
+    history["Close"]
+    ```
+
+    Which returns:
+
+    | Date    |   Close |
+    |:--------|--------:|
+    | 2025-01 |   72.53 |
+    | 2025-02 |   69.76 |
+    | 2025-03 |   71.48 |
+    | 2025-04 |   58.21 |
+    | 2025-05 |   60.79 |
+    | 2025-06 |   65.11 |
+    | 2025-07 |   69.26 |
+    | 2025-08 |   64.01 |
+    | 2025-09 |   62.37 |
+    | 2025-10 |   60.98 |
+    | 2025-11 |   58.55 |
+    | 2025-12 |   57.42 |
+  references: |-
+    **References:**
+
+    - paper | Black, F. (1976). "The Pricing of Commodity Contracts." Journal of Financial Economics, 3(1-2), 167-179.
+    - paper | Gorton, G. & Rouwenhorst, K.G. (2006). "Facts and Fantasies about Commodity Futures." Financial Analysts Journal, 62(2), 47-68.
+  related:
+    - get_commodity_forward_curve
+    - get_commodity_term_structure
+    - get_treasury_futures_basis
+    - concept:contango
+    - concept:backwardation
+    - concept:hedging
+    - concept:leverage
+
+short_selling:
+  title: Short Selling
+  module: toolkit
+  also_known_as:
+    - shorting a stock
+    - short position
+  description: |-
+    Short selling is a way to earn money from a falling price. The investor borrows a stock, sells it right away and buys it back later to return it. If the price has fallen in between, the difference is the profit.
+
+    The profit is as follows:
+
+    $$
+    \text{Profit} = (P_{0} - P_{1}) \cdot N - C
+    $$
+
+    Where $$P_{0}$$ is the price at which the stock is sold, $$P_{1}$$ the price at which it is bought back, $$N$$ the number of shares and $$C$$ the cost of borrowing them. Dividends paid in between also go to the lender.
+
+    The risk is larger than that of owning a stock. A price can't fall by more than 100%, which limits the profit, but it can rise without a limit and so can the loss.
+
+    If many investors are short and the price rises, they all have to buy at the same time and push it up further. That is a short squeeze, and GameStop in January 2021 is the best-known example.
+
+    Short sellers help prices to reflect bad news as well. Miller (1977) argues that a stock that is hard to short becomes too expensive, because only the optimists take part.
+
+    The Finance Toolkit has the short interest of US stocks, the number of shares sold short, also as a share of those that are freely traded and as the number of days it would take to buy them back.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "TSLA", "GME"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2023-01-01",
+        end_date="2025-12-31",
+    )
+
+    short_interest = toolkit.get_short_interest(show_columns="Short Interest to Float")
+
+    short_interest.iloc[::6]
+    ```
+
+    Which returns:
+
+    | Date       |   AAPL |   TSLA |    GME |
+    |:-----------|-------:|-------:|-------:|
+    | 2023-01-13 | 0.0084 | 0.0321 | 0.143  |
+    | 2023-04-14 | 0.0079 | 0.0314 | 0.1329 |
+    | 2023-07-14 | 0.0087 | 0.0329 | 0.1224 |
+    | 2023-10-13 | 0.0064 | 0.03   | 0.1388 |
+    | 2024-01-12 | 0.007  | 0.0285 | 0.1424 |
+    | 2024-04-15 | 0.007  | 0.0378 | 0.1421 |
+    | 2024-07-15 | 0.0093 | 0.037  | 0.0956 |
+    | 2024-10-15 | 0.0097 | 0.0281 | 0.0852 |
+    | 2025-01-15 | 0.0093 | 0.0224 | 0.0762 |
+    | 2025-04-15 | 0.0078 | 0.0288 | 0.1185 |
+    | 2025-07-15 | 0.0065 | 0.0248 | 0.1616 |
+    | 2025-10-15 | 0.0075 | 0.0257 | 0.1661 |
+  references: |-
+    **References:**
+
+    - paper | Miller, E.M. (1977). "Risk, Uncertainty, and Divergence of Opinion." The Journal of Finance, 32(4), 1151-1168.
+    - paper | D'Avolio, G. (2002). "The Market for Borrowing Stock." Journal of Financial Economics, 66(2-3), 271-306.
+  related:
+    - get_short_interest
+    - get_beta
+    - concept:hedging
+    - concept:leverage
+    - concept:arbitrage
+
+carry_trade:
+  title: Carry Trade
+  module: economics
+  also_known_as:
+    - currency carry trade
+  description: |-
+    A carry trade borrows money in a currency with a low interest rate and invests it in a currency with a high one. The investor earns the difference for as long as the exchange rate doesn't move against the trade.
+
+    The formula for the return is as follows:
+
+    $$
+    R = i_{\text{high}} - i_{\text{low}} + \Delta S
+    $$
+
+    Where $$i_{\text{high}}$$ is the interest rate received, $$i_{\text{low}}$$ the interest rate paid and $$\Delta S$$ the change in the value of the currency invested in, measured in the currency that was borrowed. It is an approximation, as the interest earned also changes in value with the currency.
+
+    In theory it shouldn't pay. The currency with the high rate is expected to fall by just enough to take away the difference. Fama (1984) finds that this often doesn't happen, and that such currencies have at times even risen.
+
+    The gains are small and steady and the losses sudden. When markets panic, many investors close the trade at the same time, and the borrowed currency jumps. Brunnermeier, Nagel and Pedersen (2009) describe it as going up by the stairs and down by the elevator.
+
+    The Japanese yen has been the usual currency to borrow, with interest rates near zero for decades. When it rose quickly in the summer of 2024, the trade unwound within weeks and stock markets fell along with it.
+
+    The Finance Toolkit has the policy rates of central banks and the FX forward rates, in which the interest difference is already part of the price.
+  example: |-
+    ```python
+    from financetoolkit import Economics
+
+    economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
+
+    policy_rates = economics.get_central_bank_policy_rate(period="yearly")
+
+    policy_rates[["Japan", "Switzerland", "United States", "Mexico"]]
+    ```
+
+    Which returns:
+
+    |      |   Japan |   Switzerland |   United States |   Mexico |
+    |:-----|--------:|--------------:|----------------:|---------:|
+    | 2015 |  0.001  |       -0.0075 |          0.0038 |   0.0325 |
+    | 2016 | -0.001  |       -0.0075 |          0.0062 |   0.0575 |
+    | 2017 | -0.001  |       -0.0075 |          0.0138 |   0.0725 |
+    | 2018 | -0.001  |       -0.0075 |          0.0238 |   0.0825 |
+    | 2019 | -0.001  |       -0.0075 |          0.0162 |   0.0725 |
+    | 2020 | -0.001  |       -0.0075 |          0.0012 |   0.0425 |
+    | 2021 | -0.001  |       -0.0075 |          0.0012 |   0.055  |
+    | 2022 | -0.001  |        0.01   |          0.0438 |   0.105  |
+    | 2023 | -0.001  |        0.0175 |          0.0538 |   0.1125 |
+    | 2024 |  0.0025 |        0.005  |          0.0438 |   0.1    |
+    | 2025 |  0.0075 |        0      |          0.0362 |   0.07   |
+  references: |-
+    **References:**
+
+    - paper | Fama, E.F. (1984). "Forward and Spot Exchange Rates." Journal of Monetary Economics, 14(3), 319-338.
+    - paper | Brunnermeier, M.K., Nagel, S. & Pedersen, L.H. (2009). "Carry Trades and Currency Crashes." NBER Macroeconomics Annual, 23, 313-348.
+  related:
+    - get_central_bank_policy_rate
+    - get_fx_forward_rates
+    - concept:cost_of_carry
+    - concept:arbitrage
+    - concept:leverage
+    - concept:real_and_nominal_interest_rates
+
+rebalancing:
+  title: Rebalancing
+  module: portfolio
+  also_known_as:
+    - portfolio rebalancing
+  description: |-
+    Rebalancing brings a portfolio back to the weights that were chosen at the start. Prices move, so what has risen becomes a larger part of the portfolio and what has fallen a smaller one.
+
+    The amount to trade is as follows:
+
+    $$
+    \text{Trade} = (w_{\text{target}} - w_{\text{now}}) \cdot V
+    $$
+
+    Where $$w_{\text{target}}$$ is the chosen weight, $$w_{\text{now}}$$ the current weight and $$V$$ the value of the portfolio. A negative outcome is an amount to sell.
+
+    The purpose is to keep the risk where it was. Without rebalancing, a portfolio of stocks and bonds slowly turns into one of mostly stocks, as these tend to rise faster, and it is then hit harder by a crash.
+
+    Whether it raises the return depends on the market. It sells what has risen, which helps if prices go up and down and hurts if one of the two keeps rising. Perold and Sharpe (1988) compare both cases.
+
+    Each trade costs money and can lead to taxes. Many investors therefore rebalance once or twice a year, or only when a weight is more than a few percentage points off. New money can also go to whatever is below its weight.
+
+    The Finance Toolkit tests a portfolio that is rebalanced at a fixed interval, including the trading costs, with the optimization backtest.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["SPY", "TLT"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2015-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    prices = toolkit.get_historical_data(period="yearly")["Adj Close"]
+    value = prices / prices.iloc[0]
+
+    value.div(value.sum(axis=1), axis=0)
+    ```
+
+    Which returns:
+
+    | Date   |      SPY |      TLT |
+    |:-------|---------:|---------:|
+    | 2015   | 0.5      | 0.5      |
+    | 2016   | 0.525392 | 0.474608 |
+    | 2017   | 0.552371 | 0.447629 |
+    | 2018   | 0.544815 | 0.455185 |
+    | 2019   | 0.579182 | 0.420818 |
+    | 2020   | 0.580525 | 0.419475 |
+    | 2021   | 0.651254 | 0.348746 |
+    | 2022   | 0.689639 | 0.310361 |
+    | 2023   | 0.731774 | 0.268226 |
+    | 2024   | 0.787486 | 0.212514 |
+    | 2025   | 0.807116 | 0.192884 |
+  references: |-
+    **References:**
+
+    - paper | Perold, A.F. & Sharpe, W.F. (1988). "Dynamic Strategies for Asset Allocation." Financial Analysts Journal, 44(1), 16-27.
+  related:
+    - get_optimization_backtest
+    - get_mean_variance_weights
+    - get_risk_parity_weights
+    - concept:diversification
+    - concept:modern_portfolio_theory
+    - concept:backtesting
+
+basis_points:
+  title: Basis Points
+  module: fixedincome
+  also_known_as:
+    - bps
+    - bips
+  description: |-
+    A basis point is one hundredth of a percentage point, so 100 basis points are 1%. It is the usual unit for changes in interest rates, credit spreads and fund fees, which are often too small to express comfortably in percentages.
+
+    The change between two rates in basis points is as follows:
+
+    $$
+    \text{Basis Points} = (r_{1} - r_{0}) \cdot 10{,}000
+    $$
+
+    Where $$r_{0}$$ is the old rate and $$r_{1}$$ the new one, both as a decimal number, so 4% is 0.04.
+
+    The unit also prevents a misunderstanding. If a rate of 4% "rises by 1%", it could mean 4.04% or 5%. A rise of 100 basis points can only mean 5%.
+
+    Small numbers add up. On a mortgage of 300,000 a difference of 25 basis points is 750 a year, and for a bond with a duration of 10 a rise of 25 basis points lowers the price by about 2.5%.
+
+    Central banks usually change their rate in steps of 25 basis points. Traders measure their risk with the DV01, the amount a bond gains or loses when its yield moves by a single basis point.
+
+    The Finance Toolkit returns rates as decimal numbers, so multiplying a difference by 10,000 gives basis points, for example with the treasury rates.
+  example: |-
+    ```python
+    from financetoolkit import FixedIncome
+
+    fixed_income = FixedIncome(start_date="2024-01-01", end_date="2025-12-31")
+
+    treasury_rates = fixed_income.get_treasury_rates()
+    change = (treasury_rates.iloc[-1] - treasury_rates.iloc[0]) * 10000
+
+    change[["3 Month", "1 Year", "2 Year", "5 Year", "10 Year", "30 Year"]].to_frame("Basis Points")
+    ```
+
+    Which returns:
+
+    |         |   Basis Points |
+    |:--------|---------------:|
+    | 3 Month |           -179 |
+    | 1 Year  |           -132 |
+    | 2 Year  |            -86 |
+    | 5 Year  |            -20 |
+    | 10 Year |             23 |
+    | 30 Year |             76 |
+  references: |-
+    **References:**
+
+    - book | Tuckman, B. & Serrat, A. (2011). "Fixed Income Securities: Tools for Today's Markets." Wiley.
+  related:
+    - get_treasury_rates
+    - get_duration
+    - get_central_bank_policy_rate
+    - concept:credit_spread
+    - concept:term_structure_of_interest_rates
+
+trailing_twelve_months:
+  title: Trailing Twelve Months
+  module: ratios
+  also_known_as:
+    - TTM
+    - last twelve months (LTM)
+  description: |-
+    Trailing twelve months, or TTM, is the total of the last four quarters. It gives a full year of figures that ends at the latest report, without waiting for the end of the financial year.
+
+    The formula for the revenue is as follows:
+
+    $$
+    \text{TTM} = Q_{1} + Q_{2} + Q_{3} + Q_{4}
+    $$
+
+    Where $$Q_{1}$$ to $$Q_{4}$$ are the four most recent quarters, with $$Q_{4}$$ the latest. With each new report the oldest quarter drops out.
+
+    Four quarters always hold one of each season. Apple sells the most around Christmas, so that quarter says little about the rest of the year, and multiplying it by four would give far too much.
+
+    It also makes companies comparable. One financial year ends in June and another in December, while the trailing twelve months end at most a few months apart.
+
+    It only works for amounts that build up over time, such as revenue, earnings and cash flow. The debt and the cash on the balance sheet are measured on one day, so for these the latest quarter is used. One large write-off stays in the total for four quarters and then suddenly drops out.
+
+    The figures look back. A price-to-earnings ratio can also use the expected earnings of the next twelve months, which is then called the forward ratio.
+
+    In the Finance Toolkit the trailing argument adds up the last four quarters, for the financial statements and for ratios such as the earnings per share.
+  example: |-
+    ```python
+    import pandas as pd
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2023-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+        quarterly=True,
+    )
+
+    quarter = toolkit.get_income_statement().loc["EPS"]
+    trailing = toolkit.get_income_statement(trailing=4).loc["EPS"]
+
+    pd.DataFrame({"Quarter": quarter, "Trailing Twelve Months": trailing})
+    ```
+
+    Which returns:
+
+    | date   |   Quarter |   Trailing Twelve Months |
+    |:-------|----------:|-------------------------:|
+    | 2023Q1 |      1.53 |                     5.91 |
+    | 2023Q2 |      1.27 |                     5.98 |
+    | 2023Q3 |      1.47 |                     6.16 |
+    | 2023Q4 |      2.19 |                     6.46 |
+    | 2024Q1 |      1.53 |                     6.46 |
+    | 2024Q2 |      1.4  |                     6.59 |
+    | 2024Q3 |      0.97 |                     6.09 |
+    | 2024Q4 |      2.41 |                     6.31 |
+    | 2025Q1 |      1.65 |                     6.43 |
+    | 2025Q2 |      1.57 |                     6.6  |
+    | 2025Q3 |      1.85 |                     7.48 |
+    | 2025Q4 |      2.85 |                     7.92 |
+  references: |-
+    **References:**
+
+    - book | Damodaran, A. (2012). "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset." Wiley.
+  related:
+    - get_earnings_per_share
+    - get_price_to_earnings_ratio
+    - concept:annualization
+    - concept:look_ahead_bias
+
+terminal_value:
+  title: Terminal Value
+  module: models
+  also_known_as:
+    - continuing value
+    - horizon value
+  description: |-
+    The terminal value is what a company is worth at the end of the years that a valuation forecasts one by one. Nobody can forecast every year for ever, so after five or ten years one number stands for everything that follows.
+
+    The most common formula assumes that the cash flow grows at a constant rate from then on:
+
+    $$
+    \text{TV} = \frac{\text{FCF} \cdot (1 + g)}{\text{WACC} - g}
+    $$
+
+    Where $$\text{FCF}$$ is the free cash flow of the last forecast year, $$g$$ the growth rate after that year and $$\text{WACC}$$ the weighted average cost of capital, the return that investors ask for. The result is a value at the end of the forecast and still has to be discounted to today.
+
+    It is often the largest part of a valuation. With a forecast of five years, more than half of the value usually comes from the years after it.
+
+    Small changes matter a lot. With a cost of capital of 8%, a growth rate of 3% in place of 2% raises the terminal value by about a fifth, as the growth rate appears twice in the formula.
+
+    The growth rate has to stay below that of the economy, as a company that grows faster for ever would become larger than the economy itself. A rate of 2% to 3% is common, close to inflation.
+
+    Another method takes a multiple, such as ten times EBITDA, from similar companies. It is simpler, but brings the mood of the market into the valuation.
+
+    The Finance Toolkit shows the terminal value as a separate line in the intrinsic valuation. The Gordon growth model uses the same formula for dividends.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["MSFT", "GOOGL", "JNJ"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    valuation = toolkit.models.get_intrinsic_valuation(
+        growth_rate=0.05,
+        perpetual_growth_rate=0.025,
+        weighted_average_cost_of_capital=0.08,
+    )
+
+    valuation.iloc[:, 0].unstack()[
+        ["Present Value of Cash Flows", "Present Value of Terminal Value"]
+    ] / 1e9
+    ```
+
+    Which returns:
+
+    |       |   Present Value of Cash Flows |   Present Value of Terminal Value |
+    |:------|------------------------------:|----------------------------------:|
+    | GOOGL |                      251.242  |                           884.442 |
+    | JNJ   |                       50.6313 |                           178.237 |
+    | MSFT  |                      322.448  |                          1135.11  |
+  references: |-
+    **References:**
+
+    - paper | Gordon, M.J. & Shapiro, E. (1956). "Capital Equipment Analysis: The Required Rate of Profit." Management Science, 3(1), 102-110.
+    - book | Damodaran, A. (2012). "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset." Wiley.
+  related:
+    - get_intrinsic_valuation
+    - get_gordon_growth_model
+    - get_weighted_average_cost_of_capital
+    - get_two_stage_dividend_discount_model
+    - concept:time_value_of_money
+    - concept:compounding
+
+recession:
+  title: Recession
+  module: economics
+  also_known_as:
+    - economic downturn
+  description: |-
+    A recession is a period in which the economy shrinks across the board: companies produce less, people lose their jobs and incomes fall. It starts after the peak of the economy and ends at its lowest point.
+
+    The size of the economy is measured by the gross domestic product, of which the change per quarter is as follows:
+
+    $$
+    \text{Growth} = \frac{\text{GDP}_{t}}{\text{GDP}_{t-1}} - 1
+    $$
+
+    Where $$\text{GDP}_{t}$$ is the gross domestic product of this quarter and $$\text{GDP}_{t-1}$$ that of the quarter before, both corrected for inflation. A rule of thumb speaks of a recession after two quarters in a row with a negative outcome.
+
+    In the United States a committee of the National Bureau of Economic Research decides, and it also looks at employment, income and production. The recession of 2020 lasted only two months but was so deep that it counts.
+
+    That decision often takes a year, so it is of no use as a warning. The Sahm rule reacts faster, as it compares the unemployment rate with its lowest point of the past year. The yield curve looks ahead: Estrella and Mishkin (1998) find that short-term rates above long-term rates point to a recession up to a year and a half later.
+
+    The stock market usually falls before a recession starts and recovers before it ends, so waiting for the official announcement means missing both.
+
+    The Finance Toolkit has the recession indicator with the official US periods, the Sahm rule and the recession probability from the yield curve.
+  example: |-
+    ```python
+    from financetoolkit import Economics
+
+    economics = Economics(start_date="1970-01-01", end_date="2025-12-31")
+
+    recessions = economics.get_recession_indicator()
+    decade = recessions.index.year // 10 * 10
+
+    recessions.groupby(decade).sum()
+    ```
+
+    Which returns:
+
+    |   Date |   United States |
+    |-------:|----------------:|
+    |   1970 |              27 |
+    |   1980 |              22 |
+    |   1990 |               8 |
+    |   2000 |              26 |
+    |   2010 |               0 |
+    |   2020 |               2 |
+  references: |-
+    **References:**
+
+    - book | Burns, A.F. & Mitchell, W.C. (1946). "Measuring Business Cycles." National Bureau of Economic Research.
+    - paper | Estrella, A. & Mishkin, F.S. (1998). "Predicting U.S. Recessions: Financial Variables as Leading Indicators." The Review of Economics and Statistics, 80(1), 45-61.
+  related:
+    - get_recession_indicator
+    - get_sahm_rule
+    - get_yield_curve_recession_probability
+    - get_gross_domestic_product_growth
+    - get_unemployment_rate
+    - concept:term_structure_of_interest_rates

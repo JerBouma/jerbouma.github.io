@@ -344,4 +344,30 @@ module DocsIllustrations
   DRAWINGS["economics/contango"] = lambda do |d|
     d.plot(["Futures price", "Futures price"], [0, 12], [97, 107], [[:line, [[0, 100], [12, 105]], :m], [:line, [[0, 100], [12, 100]], :o, true], [:dot, 0, 100, :o, ["Front: 100", "Front: 100"], :downright], [:gap, 12, 100, 105, :a], [:dot, 12, 105, :a, ["Far: 105", "Far: 105"], :upleft], [:text, 11.7, 101.5, ["5 for interest and storage", "Interest and storage"], :t, :end]], :ticks => [[0, "0"], [6, "6"], [12, "12"]], :xname => ["Months to delivery", "Months to delivery"])
   end
+
+  # the price of a futures contract between the purchase and the sale
+  DRAWINGS["economics/futures-contracts"] = lambda do |d|
+    price = [60, 60.8, 60.2, 59.1, 58.4, 59.3, 60.9, 62.2, 61.7, 63.1, 64.4, 63.8, 65.2, 66].each_with_index.map { |v, i| [i, v] }
+    d.given(d.plot(["Futures price of a barrel of oil", "Futures price of oil"], [-1.8, 16], [56.5, 68.4],
+                   [[:line, price, :t], [:line, [[0, 60], [13, 60]], :o, true], [:gap, 13, 60, 66, :e, ["Gain: 6", "6"], :right], [:dot, 0, 60, :o, ["Bought at 60", "Bought: 60"], :down], [:dot, 13, 66, :a, ["Sold at 66", "Sold: 66"], :up]],
+                   :ticks => [[0, ["Purchase", "Purchase"]], [13, ["Sale", "Sale"]]], :high => d.s(210, 190)),
+            ["Size of the contract: 1,000 barrels", :g], ["Buyer earns 6,000, seller loses 6,000", :e])
+  end
+
+  # the interest earned, the interest paid and the currency
+  DRAWINGS["economics/carry-trade"] = lambda do |d|
+    d.given(d.plot(["Return of the trade in one year", "Return in one year"], [0.4, 4.6], [-3.4, 6.2],
+                   [[:bar, 1, 0, 5, :a, 0.32], [:bar, 2, 4, 5, :o, 0.32], [:bar, 3, -2, 4, :v, 0.32], [:bar, 4, -2, 0, :e, 0.32], [:line, [[1.32, 5], [1.68, 5]], :n], [:line, [[2.32, 4], [2.68, 4]], :n], [:line, [[3.32, -2], [3.68, -2]], :n],
+                    [:text, 1, 5.3, "5%", :a], [:text, 2, 5.3, "-1%", :o], [:text, 3, 4.3, "-6%", :v], [:text, 4, 0.3, "-2%", :e]],
+                   :ticks => [[1, ["Interest received", "Received"]], [2, ["Interest paid", "Paid"]], [3, ["Change of the currency", "Currency"]], [4, ["Result", "Result"]]], :zero => true, :high => d.s(220, 200)))
+  end
+
+  # the size of the economy around a recession
+  DRAWINGS["economics/recession"] = lambda do |d|
+    size = [97, 98.1, 99.2, 100, 98, 96.6, 97.3, 98.6, 99.9, 101, 102].each_with_index.map { |v, i| [i, v] }
+    d.given(d.plot(["Size of the economy per quarter", "Size of the economy"], [0, 10], [94, 104],
+                   [[:fill, [[3, 94], [5, 94], [5, 102.6], [3, 102.6]], :g], [:line, size, :t], [:dot, 3, 100, :o, ["Peak: 100", "100"], :upleft], [:dot, 4, 98, :a, ["Next quarter: 98", "98"], :upright], [:dot, 5, 96.6, :n, ["Lowest point", "Lowest"], :downright],
+                    [:text, 4, 103, ["Recession", "Recession"], :g]],
+                   :ticks => [[0, ["Year 1", "1"]], [4, ["Year 2", "2"]], [8, ["Year 3", "3"]]], :high => d.s(210, 190)))
+  end
 end

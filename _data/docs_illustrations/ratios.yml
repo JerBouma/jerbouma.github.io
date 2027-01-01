@@ -2721,3 +2721,16 @@ leverage:
     Change in Operating Income: o
     Change in Revenue: a
   title: Revenue up 10% lifts operating income 20% and net income 30%
+trailing-twelve-months:
+  title: "The last four quarters add up to 114"
+  lead: "Take a company that sells the most in the last quarter of each year. The last four quarters together hold each season once:"
+  draw: true
+  alt: "Eight bars for the revenue per quarter, of which the last four are coloured and added up."
+  formula: 0
+  numbers: "[a:26] + [o:24] + [v:25] + [g:39] = 114"
+  chart: "The earnings per share of Apple jump up every winter. The trailing twelve months take out that pattern and show the actual growth:"
+  color:
+    "Q_{1}": a
+    "Q_{2}": o
+    "Q_{3}": v
+    "Q_{4}": g

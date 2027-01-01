@@ -260,4 +260,23 @@ module DocsIllustrations
                    :ticks => [[75, "75"], [100, "100"], [125, "125"]], :xname => ["Strike price", "Strike price"]),
             ["Smile, usual for currencies", :a, :line], ["Skew, usual for stock indices", :o, :line], ["Black-Scholes: the same at every strike", :m, :line])
   end
+
+  # a volatility that moves at random around its long-term level
+  DRAWINGS["options/stochastic-volatility"] = lambda do |d|
+    walk = [[0, 30.0], [1, 34.1], [2, 26.0], [3, 26.7], [4, 29.9], [5, 26.0], [6, 18.2], [7, 18.2], [8, 20.5], [9, 24.7], [10, 17.8], [11, 11.4], [12, 15.7], [13, 18.3], [14, 24.3], [15, 27.6], [16, 26.1], [17, 23.9], [18, 32.8], [19, 29.7], [20, 24.5], [21, 18.0], [22, 18.8], [23, 19.6], [24, 18.1], [25, 18.2], [26, 19.6], [27, 22.5], [28, 26.5], [29, 26.4], [30, 15.5], [31, 19.0], [32, 11.5], [33, 12.7], [34, 8.9], [35, 11.6], [36, 10.0], [37, 13.0], [38, 24.0], [39, 23.2], [40, 26.2], [41, 18.4], [42, 17.4], [43, 20.4], [44, 20.0], [45, 21.5], [46, 21.7], [47, 16.4], [48, 19.3]]
+    d.given(d.plot(["Volatility of the stock over four years", "Volatility over four years"], [d.s(-6, -14), 48], [0, 42],
+                   [[:line, walk, :t], [:line, [[0, 20], [48, 20]], :g, true],
+                    [:dot, 0, 30, :a, ["Now: 30%", "Now: 30%"], :left], [:dot, 1, 34.1, :m, ["Next month: 34%", "34%"], :right]],
+                   :ticks => [[0, ["Start", "Start"]], [12, ["Year 1", "1"]], [24, ["Year 2", "2"]], [36, ["Year 3", "3"]], [48, ["Year 4", "4"]]], :high => d.s(220, 200)),
+            ["Long-term level: 20%", :g, :dash], ["Speed of the return: 2", :o], ["Movement of the variance: 0.4", :v], ["One month: 1/12", :e], ["Random draw: 1", :m])
+  end
+
+  # what a call and a put are worth at expiration
+  DRAWINGS["options/call-and-put-options"] = lambda do |d|
+    d.given(d.plot(["Value at expiration for each stock price", "Value at expiration"], [60, 140], [0, 46],
+                   [[:line, [[60, 0], [100, 0], [140, 40]], :g], [:line, [[60, 40], [100, 0], [140, 0]], :v], [:line, [[100, 0], [100, 38]], :o, true], [:text, 100, 41, ["Strike price: 100", "Strike: 100"], :o],
+                    [:line, [[120, 0], [120, 20]], :a, true], [:dot, 120, 20, :a, ["Stock at 120, call worth 20", "At 120: 20"], :upleft], [:text, 133, 24, "Call", :g], [:text, 67, 24, "Put", :v]],
+                   :ticks => [[60, "60"], [80, "80"], [100, "100"], [120, "120"], [140, "140"]], :xname => ["Price of the stock", "Price of the stock"], :high => d.s(220, 200)),
+            ["Call, the right to buy", :g, :line], ["Put, the right to sell", :v, :line])
+  end
 end

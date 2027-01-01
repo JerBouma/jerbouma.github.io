@@ -1,0 +1,1 @@
+{"charts":{"systematic_and_idiosyncratic_risk":{"title":"Systematic and Specific Risk","type":"bar","x":["AAPL","KO","JPM","TSLA"],"series":[{"name":"Systematic Risk","data":[0.2446,0.0092,0.1847,0.4354]},{"name":"Specific Risk","data":[0.2142,0.1749,0.1662,0.4621]}],"format":"percent","subtitle":"Yearly volatility in 2025, against the S&P 500"}}}

@@ -1,0 +1,1 @@
+{"charts":{"confidence_interval":{"title":"Link of Apple With Three Other Stocks","type":"bar","x":["MSFT","KO","JPM"],"series":[{"name":"Lower Bound","data":[0.4979,-0.0726,-0.1388]},{"name":"Coefficient","data":[0.7119,0.1963,0.046]},{"name":"Upper Bound","data":[0.9259,0.4652,0.2308]}],"format":"ratio","subtitle":"Regression on monthly returns, with 95% intervals"}}}

@@ -254,4 +254,27 @@ module DocsIllustrations
     d.given(d.plot(["Fixed rate (%)", "Fixed rate (%)"], [0.6, 5.4], [4.5, 4.9], items, :ticks => { 1 => "1 year", 2 => "2", 3 => "5", 4 => "10", 5 => "30" }.to_a, :xname => ["Length of the swap in years", "Length of the swap in years"]),
             [["One swap traded that day", "One swap traded that day"], :o, :dot], [["Middle rate of each length", "Middle rate of each length"], :a, :line])
   end
+
+  # a hundred equal loans, two of which default
+  DRAWINGS["fixedincome/credit-risk"] = lambda do |d|
+    columns = d.s(25, 20)
+    rows = 100 / columns
+    failed = d.s([32, 69], [27, 74])
+    loans = (0..99).flat_map do |i|
+      x, y = i % columns + 1, rows - 1 - i / columns
+      failed.include?(i) ? [[:bar, x, y + 0.1, y + 0.58, :v, 0.4], [:bar, x, y + 0.58, y + 0.9, :o, 0.4]] : [[:bar, x, y + 0.1, y + 0.9, :n, 0.4]]
+    end
+    d.given(d.plot(["A hundred loans of 1,000 each", "A hundred loans of 1,000"], [0.4, columns + 0.6], [0, rows], loans, :ticks => [], :high => d.s(150, 110)),
+            ["Two loans default: 2%", :o, :bar], ["Lost on each of them: 60%", :v, :bar], ["Lent in total: 100,000", :g])
+  end
+
+  # the step from one rate to the next, counted in hundredths of a percentage point
+  DRAWINGS["fixedincome/basis-points"] = lambda do |d|
+    marks = (0..25).map { |i| [:line, [[i % 5 == 0 ? 5.55 : 5.75, 4 + i / 100.0], [6.25, 4 + i / 100.0]], i % 5 == 0 ? :g : :n] }
+    d.given(d.plot(["Interest rate", "Interest rate"], [0, 10], [3.95, 4.31],
+                   [*marks, [:line, [[0, 4], [5, 4], [5, 4.25], [10, 4.25]], :t], [:text, 2, 4.02, ["Before: 4.00%", "Before: 4%"], :o], [:text, 8, 4.27, ["After: 4.25%", "After: 4.25%"], :a],
+                    [:text, 6.5, 4.12, ["25 basis points", "25 basis points"], :g, :start]],
+                   :ticks => [], :high => d.s(210, 190)),
+            ["Each small mark is one basis point, 0.01%", :g, :line])
+  end
 end

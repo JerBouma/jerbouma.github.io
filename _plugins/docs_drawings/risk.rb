@@ -355,4 +355,24 @@ module DocsIllustrations
                    :ticks => [[0, "0"], [1, "1"], [1.6, "1.6"], [2, "2"], [3, "3"]], :xname => ["Value of the hedge for each 1 of the position", "Hedge for each 1 of the position"]),
             ["Volatility of the position: 3%", :o, :dot], ["Volatility of the hedge: 1.5%", :v], ["Correlation: 0.8", :a])
   end
+
+  # the market value of a bank in a crisis against the capital it needs
+  DRAWINGS["risk/systemic-risk"] = lambda do |d|
+    d.given(d.plot(["Market value of the bank against the capital it needs", "Value and needed capital"], [0.4, 3.6], [0, 118],
+                   [[:bar, 1, 0, 100, :a, 0.3], [:text, 1, 104, "100", :a], [:bar, 2, 0, 60, :a, 0.3], [:bar, 2, 60, 100, :v, 0.3], [:text, 2, 104, ["Lost: 40%", "Lost: 40%"], :v], [:text, 2, 27, "60", :t],
+                    [:bar, 3, 0, 60, :a, 0.3], [:bar, 3, 60, 84.8, :e, 0.3], [:text, 3, 89, ["Needed: 84.8", "84.8"], :t], [:text, 3, 69, ["Shortfall: 24.8", "24.8"], :t], [:text, 3, 27, "60", :t]],
+                   :ticks => [[1, ["Today", "Today"]], [2, ["In a crisis", "In a crisis"]], [3, ["Capital needed", "Needed"]]], :high => d.s(210, 200)),
+            ["Debt: 1,000", :o], ["Capital needed: 8% of the assets", :g])
+  end
+
+  # the chance that a loss above the threshold goes even further
+  DRAWINGS["risk/extreme-value-theory"] = lambda do |d|
+    tail = ->(x) { 100 * (1 + 0.2 * (x - 2))**-5.0 }
+    thin = ->(x) { 100 * Math.exp(-(x - 2)) }
+    d.given(d.plot(["Chance that a loss above 2% is even larger", "Chance of an even larger loss"], [1.4, 8], [0, 112],
+                   [[:under, tail, 2, 8, :b], [:line, (0..60).map { |i| [2 + i / 10.0, tail.(2 + i / 10.0)] }, :g], [:line, (0..60).map { |i| [2 + i / 10.0, thin.(2 + i / 10.0)] }, :n, true],
+                    [:line, [[2, 0], [2, 100]], :a, true], [:dot, 2, 100, :a, ["Threshold: 2%", "Threshold: 2%"], :right], [:dot, 5, tail.(5), :v, ["3% further: 9.5%", "3% further: 9.5%"], :upright]],
+                   :ticks => [[2, "2%"], [3, "3%"], [4, "4%"], [5, "5%"], [6, "6%"], [7, "7%"], [8, "8%"]], :xname => ["Loss in one day", "Loss in one day"], :high => d.s(220, 200)),
+            ["Heavy tail, shape 0.2", :g, :line], ["Shape 0: 5% at the same point", :n, :dash], ["Scale: 1%", :o])
+  end
 end

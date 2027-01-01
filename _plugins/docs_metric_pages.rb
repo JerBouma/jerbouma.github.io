@@ -244,12 +244,12 @@ module DocsMetricPages
 
   # docs.py ends a description with "**References:**" and one line per source:
   # "- paper | <citation>" or "- library | Referenced against X's [Y](url)".
-  REFERENCES = /\n*\*\*References:\*\*\n\n(?:- (?:paper|library|source) \| .*(?:\n|\z))+/
+  REFERENCES = /\n*\*\*References:\*\*\n\n(?:- (?:paper|book|library|source) \| .*(?:\n|\z))+/
 
   # The papers and libraries as one labelled list, for the method pages (with
   # a heading) and for the functions left on the module pages (without).
   def references_list(refs)
-    items = refs.scan(/^- (paper|library|source) \| (.*)$/).map do |kind, text|
+    items = refs.scan(/^- (paper|book|library|source) \| (.*)$/).map do |kind, text|
       %(- <span class="docs-refs__kind">#{kind.capitalize}</span> #{title_link(text)})
     end
     items.join("\n") + "\n{: .docs-refs}\n\n"
@@ -1449,7 +1449,7 @@ module DocsMetricPages
         close = math.find { |j| j > nxt }
         text += "\n\n" + lines[nxt..close].join("\n")
       end
-      bullet = text.start_with?("- ") && !text.match?(/\A- (paper|library|source) \| /)
+      bullet = text.start_with?("- ") && !text.match?(/\A- (paper|book|library|source) \| /)
       text = text.sub(/\A- (?:paper \| )?(.+\(\d{4}\)\..*)\z/m, 'Source: \\1')
                  .sub(/\A- (?:`"[^"]+"`|[A-Z][\w-]*(?: [A-Z][\w-]*)*) - /, "")
                  .sub(/\A- /, "")
