@@ -2764,7 +2764,8 @@
    "note": [
     "IVV, VOO and SPY hold the S&P 500, VTWO and IWM the Russell 2000. Each fund is tested from its first full day of trading: SPY 1993, IVV 2000, VOO 2010, DIA 1998, QQQ 1999, IWM 2000, VTWO 2010. VOO and VTWO started in 2010.",
     "From 2008 the t-values of the average day are SPY 5.3, IVV 0.5, VOO -0.3, DIA -0.6, QQQ 0.1, IWM 3.3, VTWO -0.8; to 2007 SPY 3.6, IVV -0.7, DIA 3.8, QQQ 3.5, IWM 0.0.",
-    "Counting only gaps where the open lay beyond the previous day's high or low, SPY got back to its previous close the same day on 53% of 2,980 days and reached the mirror level on 44%."
+    "Counting only gaps where the open lay beyond the previous day's high or low, SPY got back to its previous close the same day on 53% of 2,980 days and reached the mirror level on 44%.",
+    "From 2000, the recorded low or high of SPY touched its previous close while that of IVV did not on 348 days, against 69 days the other way round. On 15 September 2008, the day Lehman Brothers filed for bankruptcy, SPY's recorded high came back to within 0.4% of its previous close, and IVV's only to within 1.2%."
    ]
   }
  }
