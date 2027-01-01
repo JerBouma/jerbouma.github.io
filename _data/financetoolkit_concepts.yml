@@ -2557,7 +2557,7 @@ normal_distribution:
     - Gaussian distribution
     - bell curve
   description: |-
-    The normal distribution describes values that lie around an average, with small deviations common and large ones rare. Its shape is a symmetrical bell, and two numbers fix it completely: the mean says where the middle is and the standard deviation how wide the bell is.
+    The normal distribution describes values that lie around an average, with small deviations common and large ones rare. Its shape is a symmetrical bell, and two numbers fix it completely: the mean says where the middle is and the standard deviation how wide the bell is. About 68% of the values lie within one standard deviation of the mean, 95% within two and 99.7% within three.
 
     The formula is as follows:
 
@@ -2566,8 +2566,6 @@ normal_distribution:
     $$
 
     Where $$f(x)$$ is the height of the curve at the value $$x$$, $$\mu$$ the mean and $$\sigma$$ the standard deviation.
-
-    About 68% of the values lie within one standard deviation of the mean, 95% within two and 99.7% within three. A value more than three standard deviations away should therefore turn up about once in 370 times.
 
     The distribution is found so often because of the central limit theorem: the sum of many independent effects tends to a normal distribution, whatever the effects themselves look like. This is also why monthly stock returns, which add up many daily moves, are closer to normal than daily ones.
 

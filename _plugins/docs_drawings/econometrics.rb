@@ -686,7 +686,7 @@ module DocsIllustrations
     fit = ->(p) { 54 * Math.log(p) + 46 * Math.log(1 - p) }
     d.given(d.plot(["Log-likelihood of each chance", "Log-likelihood"], [0.38, 0.70], [-75, -67.6],
                    [[:line, fit, :t], [:line, [[0.54, -75], [0.54, fit.(0.54)]], :a, true], [:dot, 0.54, fit.(0.54), :a, ["Best fit, 54%: -69", "54%: -69"], :up],
-                    [:dot, 0.44, fit.(0.44), :n, ["44%: -71", "44%: -71"], :upleft], [:dot, 0.64, fit.(0.64), :n, ["64%: -71.1", "64%: -71.1"], :right]],
+                    [:dot, 0.44, fit.(0.44), :n, ["44%: -71", "44%: -71"], :upleft]],
                    :ticks => [[0.4, "40%"], [0.5, "50%"], [0.6, "60%"], [0.7, "70%"]], :xname => ["Chance that the stock rises on a day", "Chance of a rise"], :high => d.s(210, 190)),
             ["Days with a rise: 54", :o], ["Days in total: 100", :g])
   end
