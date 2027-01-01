@@ -1726,8 +1726,11 @@
   // data-tab (its number), with the chart's own title, subtitle and source when the tab has none
   function oneView(box, spec) {
     var n = box.getAttribute('data-tab');
-    if (n === null || spec.type !== 'tabs' || !spec.tabs) return spec;
-    var tab = spec.tabs[Math.min(Math.max(parseInt(n, 10) || 0, 0), spec.tabs.length - 1)];
+    var views = spec.type === 'panels' ? spec.panels : spec.type === 'tabs' ? spec.tabs : null;
+    if (n === null || !views) return spec;
+    var tab = views[Math.min(Math.max(parseInt(n, 10) || 0, 0), views.length - 1)];
+    // one of several charts next to each other (the wall on the Finance Toolkit page): its own name as the title
+    if (box.hasAttribute('data-tab-title')) return Object.assign({}, tab, { title: tab.label });
     return Object.assign({}, tab, {
       title: tab.title || spec.title,
       subtitle: tab.subtitle || spec.subtitle,

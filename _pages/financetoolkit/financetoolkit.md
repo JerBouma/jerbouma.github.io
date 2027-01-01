@@ -61,6 +61,73 @@ Finding what to analyse starts with the [Finance Database](/projects/financedata
 
 To build a model of your own on top of it, see my guide to [financial modelling with Python](/modelling/introduction).
 
+## What It Covers
+
+Each module below is shown with one of its charts, calculated with the Finance Toolkit. The name leads to its documentation.
+
+<div class="ft-wall">
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/discovery">Discovery <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Screen for companies, follow sectors and see what enters and leaves an index</p>
+    <div class="ft-chart" data-chart="home-discovery" data-tab="1" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Discovery: Screen for companies, follow sectors and see what enters and leaves an index"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/technicals">Prices and Technicals <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Historical prices and returns with 150+ indicators on top</p>
+    <div class="ft-chart" data-chart="home-historical" data-tab="5" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Prices and Technicals: Historical prices and returns with 150+ indicators on top"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/ratios">Ratios <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">130+ ratios on profitability, valuation, liquidity, solvency and efficiency</p>
+    <div class="ft-chart" data-chart="home-ratios" data-tab="1" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Ratios: 130+ ratios on profitability, valuation, liquidity, solvency and efficiency"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/models">Models <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Intrinsic value, cost of capital, quality scores and bankruptcy risk</p>
+    <div class="ft-chart" data-chart="home-models" data-tab="0" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Models: Intrinsic value, cost of capital, quality scores and bankruptcy risk"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/risk">Risk <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Volatility, drawdowns and tail risk such as Value at Risk</p>
+    <div class="ft-chart" data-chart="home-risk" data-tab="3" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Risk: Volatility, drawdowns and tail risk such as Value at Risk"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/performance">Performance <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Risk-adjusted returns, capture ratios and factor exposure</p>
+    <div class="ft-chart" data-chart="home-performance" data-tab="1" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Performance: Risk-adjusted returns, capture ratios and factor exposure"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/options">Options <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Prices, Greeks and implied volatility, from live option chains</p>
+    <div class="ft-chart" data-chart="home-options" data-tab="2" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Options: Prices, Greeks and implied volatility, from live option chains"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/economics">Rates and Economics <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Yield curves, policy rates, inflation and growth by country</p>
+    <div class="ft-chart" data-chart="home-economics" data-tab="1" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Rates and Economics: Yield curves, policy rates, inflation and growth by country"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/econometrics">Econometrics <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">Regressions, changing betas, volatile regimes and spillovers</p>
+    <div class="ft-chart" data-chart="home-econometrics" data-tab="1" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Econometrics: Regressions, changing betas, volatile regimes and spillovers"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/etf">ETFs <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">What a fund holds, where it invests and how much it overlaps with another</p>
+    <div class="ft-chart" data-chart="home-etf" data-tab="1" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="ETFs: What a fund holds, where it invests and how much it overlaps with another"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/portfolio-optimization">Portfolio Optimization <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">The efficient frontier, risk parity and other ways to set the weights</p>
+    <div class="ft-chart" data-chart="home-optimization" data-tab="0" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Portfolio Optimization: The efficient frontier, risk parity and other ways to set the weights"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+  <div class="ft-wall__card">
+    <p class="ft-wall__name"><a href="/projects/financetoolkit/docs/portfolio">Portfolio Attribution <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="ft-wall__desc">What each position, sector and factor added to the return</p>
+    <div class="ft-chart" data-chart="home-portfolio" data-tab="0" data-tab-title data-src="/assets/data/home-charts.json?v={{ site.time | date: '%s' }}" role="figure" aria-label="Portfolio Attribution: What each position, sector and factor added to the return"><div class="ft-chart__loading" aria-hidden="true"></div></div>
+  </div>
+</div>
+
 ## Installation
 
 Before installation, consider starring the project on GitHub which helps others find the project as well. 
