@@ -7,10 +7,10 @@
    "source": "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
    "format": "ratio",
    "x": [
-    "Classic, 1950 to 1988",
-    "Corrected, 1950 to 1988",
-    "Classic, 1928 to 2025",
-    "Corrected, 1928 to 2025"
+    "Classic 1950-88",
+    "Corrected 1950-88",
+    "Classic 1928-2025",
+    "Corrected 1928-2025"
    ],
    "series": [
     {
@@ -34,7 +34,7 @@
    ],
    "note": [
     "The classic rescaled range of Hurst and Peters gives 0.71 for the S&P 500's monthly returns from January 1950 to June 1988, the period of Peters (1989). The same monthly moves, in the same order but each given a random sign, 1,000 times, average 0.60: that part of the exponent comes from the method and the short sample, not from memory.",
-    "The corrected version subtracts what independent normal returns would give (Anis and Lloyd, 1976, as modified by Peters, 1994). It gives 0.59 for 1950 to 1988 and 0.56 for 1928 to 2025, against 0.48 and 0.49 for the memory-free moves; only about 5 in 1,000 of those reached the S&P 500's value, so a little short-term persistence in the monthly returns lifts the rescaled range. The generalized Hurst exponent (0.49 and 0.53) and detrended fluctuation analysis (0.57 and 0.55) stay inside the range of the memory-free moves.",
+    "The corrected version subtracts what independent normal returns would give (Anis and Lloyd, 1976, as modified by Peters, 1994). It gives 0.59 for 1950 to 1988 and 0.56 for 1928 to 2025, against 0.48 and 0.49 for the memory-free moves; only about 5 in 1,000 of those reached the S&P 500's value. The rescaled range also reacts to short-term correlation (Lo, 1991). The generalized Hurst exponent (0.49 and 0.53) and detrended fluctuation analysis (0.57 and 0.55) stay inside the range of the memory-free moves.",
     "Lo's modified rescaled range test, which allows for correlation over a few months, finds no long memory in either period (p-values 0.90 and 0.46)."
    ]
   },
@@ -59,7 +59,7 @@
      ]
     },
     {
-     "name": "Same moves, random direction",
+     "name": "Random signs",
      "data": [
       0.497,
       0.498,
@@ -80,14 +80,14 @@
    "source": "Daily index closes (S&P Dow Jones Indices, FTSE Russell, Deutsche Börse, Nikkei, Hang Seng Indexes, Euronext, S&P/ASX) via Yahoo Finance; data to 31 December 2025",
    "format": "ratio",
    "x": [
-    "S&P 500, 1928 to 2025",
-    "S&P 500, 1990 to 2025",
-    "FTSE 100, 1990 to 2025",
-    "DAX, 1990 to 2025",
-    "CAC 40, 1990 to 2025",
-    "Nikkei 225, 1990 to 2025",
-    "Hang Seng, 1990 to 2025",
-    "S&P/ASX 200, 1990 to 2025"
+    "S&P 1928",
+    "S&P 1990",
+    "FTSE 100",
+    "DAX",
+    "CAC 40",
+    "Nikkei 225",
+    "Hang Seng",
+    "ASX 200"
    ],
    "series": [
     {

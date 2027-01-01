@@ -16,7 +16,7 @@ series: ideas
 standfirst: "The Hurst exponent promises to tell a trending market from one that reverts to the mean. A century of S&P 500 returns shows what it measures in stock prices, and where the memory really is."
 key_points:
   - "Over 98 years of daily returns, the S&P 500's Hurst exponent was 0.51, inside the range that the same moves give with a random direction. Its returns showed no long memory."
-  - "The high readings of the early studies came largely from the method: the classic measure gives about 0.6 for monthly returns that have no memory at all."
+  - "About half of the high readings of the early studies came from the method: the classic measure gives about 0.6 for monthly returns that have no memory at all."
   - "The memory is in the size of the moves, with an exponent of about 0.95 in the S&P 500 and between 0.76 and 0.99 in seven markets, which is what volatility models are built on."
 cover:
   image: /assets/images/articles/hurst-exponent/cover.jpg
@@ -32,7 +32,7 @@ Harold Edwin Hurst spent decades measuring the Nile for the Egyptian government.
 
 Do stock prices have that kind of memory? Measured properly, the S&P 500's daily returns from 1928 to 2025 did not: their Hurst exponent was 0.51, as close to 0.5 as the same moves in a random order of up and down. The memory was in the size of the moves instead, with an exponent of about 0.95. It matters because the exponent is sold as a way to tell a trending market from one that reverts, and because the memory of volatility sets how long risk stays high after a shock. I use the daily closes of the S&P 500 from 1928 to 2025 and of seven stock markets from 1990 to 2025.
 
-## The Early Readings Came Largely From the Method
+## About Half of the Early Readings Came From the Method
 
 The Hurst exponent asks how fast the range of a series grows as you look at longer stretches of it. If each return is independent of the last, the range grows with the square root of the length, which gives 0.5. Above 0.5 a rise tends to be followed by more rises, so the price trends, and below 0.5 it tends to be taken back.
 
@@ -70,9 +70,9 @@ classic_memory_free = memory_free.risk.get_hurst_exponent(method="rescaled_range
 corrected_memory_free = memory_free.risk.get_hurst_exponent(method="rescaled_range", corrected=True).mean()
 ```
 {% endcapture %}
-{% include ft-chart.html id="hst-peters" src="/assets/data/article-charts.json" label="Hurst exponent of the S&P 500's monthly returns, classic and corrected, against the same moves without memory, 1950 to 1988 and 1928 to 2025" code=code_peters mcp="What was the Hurst exponent of the S&P 500 (^GSPC) from its monthly returns between January 1950 and June 1988, with the classic rescaled range method both uncorrected and corrected, and does Lo's modified rescaled range test find long memory in those returns?" %}
+{% include ft-chart.html id="hst-peters" src="/assets/data/article-charts.json" label="Hurst exponent of the S&P 500's monthly returns, classic and corrected, against the same moves without memory, 1950 to 1988 and 1928 to 2025" code=code_peters mcp="What was the Hurst exponent of the S&P 500 (^GSPC) from its monthly returns between January 1966 and December 2025, with the classic rescaled range method both uncorrected and corrected?" %}
 
-**The classic measure gave 0.71 for the S&P 500 from 1950 to 1988, and 0.60 for the same moves without any memory.** About half of the distance above 0.5 came from the method itself. The corrected version, which subtracts what independent returns would give, narrows the gap but still leaves the index a little above the memory-free moves. Andrew Lo showed in 1991 where most of the rest comes from: the rescaled range also picks up correlation over a few months, which is short-term and dies out long before the decades Hurst had in mind. Once his test allows for it, there was "no evidence of long-range dependence" in US stock returns.[^lo] On the period of Peters, his test finds none either.
+**The classic measure gave 0.71 for the S&P 500 from 1950 to 1988, and 0.60 for the same moves without any memory.** About half of the distance above 0.5 came from the method itself. The corrected version, which subtracts what independent returns would give, lowers both by about the same amount, and the index stays above nearly all of the memory-free paths. Andrew Lo showed in 1991 that the rescaled range also reacts to correlation over a few months, which is short-term and dies out long before the decades Hurst had in mind. Once his test allowed for it, he found "no evidence of long-range dependence" in US stock returns.[^lo] On the period of Peters, his test finds none either.
 
 ## Over a Century of Days, No Long Memory
 
@@ -92,7 +92,7 @@ detrended_fluctuation = toolkit.risk.get_hurst_exponent(method="detrended_fluctu
 lo_test = toolkit.econometrics.get_long_memory_test(method="modified_rescaled_range")
 ```
 {% endcapture %}
-{% include ft-chart.html id="hst-daily" src="/assets/data/article-charts.json" label="Hurst exponent of the S&P 500's daily returns in three ways, against the same moves without memory, 1928 to 2025" code=code_daily mcp="What was the Hurst exponent of the daily returns of the S&P 500 (^GSPC) from 30 December 1927 to 31 December 2025 with the rescaled range, generalized and detrended fluctuation methods, and does Lo's modified rescaled range test find long memory?" %}
+{% include ft-chart.html id="hst-daily" src="/assets/data/article-charts.json" label="Hurst exponent of the S&P 500's daily returns in three ways, against the same moves without memory, 1928 to 2025" code=code_daily mcp="What was the Hurst exponent of the daily returns of the S&P 500 (^GSPC) from January 1966 to December 2025 with the rescaled range, generalized and detrended fluctuation methods, and does Lo's modified rescaled range test find long memory?" %}
 
 **The three measures gave 0.51, 0.50 and 0.52, each inside the range of the same daily moves with a random direction.** The memory-free version keeps every calm and stormy year where it was, so the comparison is fair, and at least one in six of those paths read as high as the S&P 500 or higher. Lo's test finds no long memory either. Over a century, a rise in the S&P 500 said nothing about the direction of the market weeks or months later.
 
@@ -166,15 +166,15 @@ memory_free_years = Toolkit(tickers=list(paths.columns), historical=pd.concat({"
 one_year_memory_free = memory_free_years.risk.get_hurst_exponent(method="rescaled_range")
 ```
 {% endcapture %}
-{% include ft-chart.html id="hst-year" src="/assets/data/article-charts.json" label="Hurst exponent of the S&P 500 over the past year at each year end, against the same moves without memory, 1929 to 2025" code=code_year mcp="What was the rolling Hurst exponent of the S&P 500 (^GSPC) over 252 trading days with the rescaled range method, at each year end from 1929 to 2025, and what were its lowest, highest and average values?" %}
+{% include ft-chart.html id="hst-year" src="/assets/data/article-charts.json" label="Hurst exponent of the S&P 500 over the past year at each year end, against the same moves without memory, 1929 to 2025" code=code_year mcp="What was the rolling Hurst exponent of the S&P 500 (^GSPC) over 252 trading days with the rescaled range method, at each year end from 1966 to 2025, and what were its lowest, highest and average values?" %}
 
-**A year of moves without any memory read 0.47 on average and anywhere from 0.23 to 0.70, about as widely as the S&P 500 itself.** On one year of data, a market without memory reads below 0.5, and four years in ten it falls under the usual 0.45 line for a reverting market. The readings of the S&P 500 spread no more than that. They did carry a little information, as years with higher readings tended to be followed by years in which a day's move carried on slightly more, but the simple correlation between one day's return and the next predicted that better on its own.
+**A year of moves without any memory read 0.47 on average and anywhere from 0.23 to 0.70, about as widely as the S&P 500 itself.** On one year of data, a market without memory reads below 0.5, and four years in ten it falls under the usual 0.45 line for a reverting market. The readings of the S&P 500 spread about as much. They did carry a little information, as years with higher readings tended to be followed by years in which a day's move carried on slightly more, but the simple correlation between one day's return and the next predicted that better on its own.
 
-The second trap is the frequency. On monthly returns from 1928 to 2025, the corrected rescaled range gave 0.56, higher than almost every memory-free path. Monthly returns before 1970 carried on a little from one month to the next, and the rescaled range reads that as memory. The two other measures and Lo's test, which are less sensitive to it, put the same data within chance. A high reading from one method on one frequency is therefore a reason to check it with the other methods first.
+The second trap is the frequency. On monthly returns from 1928 to 2025, the corrected rescaled range gave 0.56, higher than almost every memory-free path. Monthly returns before 1970 carried on a little from one month to the next, and the rescaled range reacts to that kind of short-term correlation. The two other measures and Lo's test, which are less sensitive to it, put the same data within chance. A high reading from one method on one frequency is therefore a reason to check it with the other methods first.
 
 ## What This Means for a Risk Manager
 
-The result agrees with the textbook view of markets: the direction of stock returns is close to unpredictable from their own past, and their volatility comes in spells. Over a century of daily data the S&P 500's returns had no long memory in the sense Hurst found in the Nile, and neither did seven other markets since 1990. The long memory of the early studies came largely from the classic method and from short-term correlation that it mistook for memory. This is a test of long memory in index returns. It does not rule out effects over a few days, or patterns in single stocks, factors or other assets.
+The result agrees with the textbook view of markets: the direction of stock returns is close to unpredictable from their own past, and their volatility comes in spells. Over a century of daily data the S&P 500's returns had no long memory in the sense Hurst found in the Nile, and neither did six other markets since 1990. About half of the memory in the early readings came from the classic method, and Lo's test, which allows for short-term correlation, found no long memory in the rest. This is a test of long memory in index returns. It does not rule out effects over a few days, or patterns in single stocks, factors or other assets.
 
 For a trading rule I would therefore not use the exponent to decide whether a market trends or reverts. On a year of data its readings are as wide for a market without memory as for the real one, and they sit below 0.5 on average, so the usual lines at 0.45 and 0.55 mislead. Where the exponent helps is risk. The size of the moves had an exponent of about 0.95, so a volatility forecast should let a shock fade over months, and a stress scenario should assume that a rough quarter is more likely to be followed by another one.
 
@@ -182,8 +182,10 @@ What would change my mind is an exponent of the returns that stays above the mem
 
 [^hurst]: [Harold Edwin Hurst, Long-Term Storage Capacity of Reservoirs, Transactions of the American Society of Civil Engineers 116, 1951](https://doi.org/10.1061/TACEAT.0006518){:target="_blank"}
 [^peters]: [Edgar E. Peters, Fractal Structure in the Capital Markets, Financial Analysts Journal 45(4), 1989](https://doi.org/10.2469/faj.v45.n4.32){:target="_blank"}
-[^lo]: [Andrew W. Lo, Long-Term Memory in Stock Market Prices, NBER Working Paper 2984, 1989, published in Econometrica 59(5), 1991](https://www.nber.org/papers/w2984){:target="_blank"}
+[^lo]: [Andrew W. Lo, Long-Term Memory in Stock Market Prices, Econometrica 59(5), 1991](https://web.mit.edu/Alo/www/Papers/lo-91.html){:target="_blank"}
 [^dge]: [Zhuanxin Ding, Clive W. J. Granger and Robert F. Engle, A Long Memory Property of Stock Market Returns and a New Model, Journal of Empirical Finance 1(1), 1993](https://doi.org/10.1016/0927-5398(93)90006-D){:target="_blank"}
+
+[^gh]: [Clive W. J. Granger and Namwon Hyung, Occasional Structural Breaks and Long Memory with an Application to the S&P 500 Absolute Stock Returns, Journal of Empirical Finance 11(3), 2004](https://doi.org/10.1016/j.jempfin.2003.03.001){:target="_blank"}
 
 ### Data and method
 
@@ -198,7 +200,5 @@ What would change my mind is an exponent of the returns that stays above the mem
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the index prices and calculates the [Hurst exponent](/projects/financetoolkit/docs/risk/hurst-exponent) and the long memory tests. The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
 **Further reading:** Lo's paper above, for the modified rescaled range and why the classic one overstates memory. Granger and Hyung, [Occasional Structural Breaks and Long Memory with an Application to the S&P 500 Absolute Stock Returns](https://doi.org/10.1016/j.jempfin.2003.03.001){:target="_blank"} (Journal of Empirical Finance, 2004). On this site, [Are Stock Prices a Random Walk?](/articles/random-walk-stock-prices), on the short-term carry-on and reversal of daily moves.
-
-[^gh]: [Clive W. J. Granger and Namwon Hyung, Occasional Structural Breaks and Long Memory with an Application to the S&P 500 Absolute Stock Returns, Journal of Empirical Finance 11(3), 2004](https://doi.org/10.1016/j.jempfin.2003.03.001){:target="_blank"}
 
 {% include ft-charts-script.html %}

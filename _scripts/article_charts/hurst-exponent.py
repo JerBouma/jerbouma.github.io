@@ -32,7 +32,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 SOURCE = "S&P Dow Jones Indices, S&P 500 daily closes via Yahoo Finance; data to 31 December 2025"
 SOURCE_MARKETS = "Daily index closes (S&P Dow Jones Indices, FTSE Russell, Deutsche Börse, Nikkei, Hang Seng Indexes, Euronext, S&P/ASX) via Yahoo Finance; data to 31 December 2025"
-MARKETS = {"^GSPC": "S&P 500", "^FTSE": "FTSE 100", "^GDAXI": "DAX", "^FCHI": "CAC 40", "^N225": "Nikkei 225", "^HSI": "Hang Seng", "^AXJO": "S&P/ASX 200"}
+MARKETS = {"^GSPC": "S&P 500", "^FTSE": "FTSE 100", "^GDAXI": "DAX", "^FCHI": "CAC 40", "^N225": "Nikkei 225", "^HSI": "Hang Seng", "^AXJO": "ASX 200"}
 RNG = np.random.default_rng(0)
 
 
@@ -106,7 +106,7 @@ def main():
     lo_peters = toolkit_peters.econometrics.get_long_memory_test(method="modified_rescaled_range", period="monthly")
     lo_monthly = toolkit.econometrics.get_long_memory_test(method="modified_rescaled_range", period="monthly")
 
-    labels = ["Classic, 1950 to 1988", "Corrected, 1950 to 1988", "Classic, 1928 to 2025", "Corrected, 1928 to 2025"]
+    labels = ["Classic 1950-88", "Corrected 1950-88", "Classic 1928-2025", "Corrected 1928-2025"]
     real = [peters_result["Classic"]["real"], peters_result["Corrected"]["real"], monthly_result["Classic"]["real"], monthly_result["Corrected"]["real"]]
     flip = [peters_result["Classic"]["flip"], peters_result["Corrected"]["flip"], monthly_result["Classic"]["flip"], monthly_result["Corrected"]["flip"]]
     charts["hst-peters"] = {
@@ -120,7 +120,7 @@ def main():
                    {"name": "Same moves, random direction", "data": [r(v) for v in flip]}],
         "note": [
             f"The classic rescaled range of Hurst and Peters gives {real[0]:.2f} for the S&P 500's monthly returns from January 1950 to June 1988, the period of Peters (1989). The same monthly moves, in the same order but each given a random sign, 1,000 times, average {flip[0]:.2f}: that part of the exponent comes from the method and the short sample, not from memory.",
-            f"The corrected version subtracts what independent normal returns would give (Anis and Lloyd, 1976, as modified by Peters, 1994). It gives {real[1]:.2f} for 1950 to 1988 and {real[3]:.2f} for 1928 to 2025, against {flip[1]:.2f} and {flip[3]:.2f} for the memory-free moves; only about {max(peters_result['Corrected']['share_above'], monthly_result['Corrected']['share_above']) * 1000:.0f} in 1,000 of those reached the S&P 500's value, so a little short-term persistence in the monthly returns lifts the rescaled range. The generalized Hurst exponent ({peters_result['Generalized']['real']:.2f} and {monthly_result['Generalized']['real']:.2f}) and detrended fluctuation analysis ({peters_result['Detrended']['real']:.2f} and {monthly_result['Detrended']['real']:.2f}) stay inside the range of the memory-free moves.",
+            f"The corrected version subtracts what independent normal returns would give (Anis and Lloyd, 1976, as modified by Peters, 1994). It gives {real[1]:.2f} for 1950 to 1988 and {real[3]:.2f} for 1928 to 2025, against {flip[1]:.2f} and {flip[3]:.2f} for the memory-free moves; only about {max(peters_result['Corrected']['share_above'], monthly_result['Corrected']['share_above']) * 1000:.0f} in 1,000 of those reached the S&P 500's value. The rescaled range also reacts to short-term correlation (Lo, 1991). The generalized Hurst exponent ({peters_result['Generalized']['real']:.2f} and {monthly_result['Generalized']['real']:.2f}) and detrended fluctuation analysis ({peters_result['Detrended']['real']:.2f} and {monthly_result['Detrended']['real']:.2f}) stay inside the range of the memory-free moves.",
             f"Lo's modified rescaled range test, which allows for correlation over a few months, finds no long memory in either period (p-values {float(lo_peters.loc['P-Value'].iloc[0]):.2f} and {float(lo_monthly.loc['P-Value'].iloc[0]):.2f}).",
         ],
     }
@@ -139,7 +139,7 @@ def main():
         "format": "ratio",
         "x": list(daily_methods),
         "series": [{"name": "S&P 500", "data": [r(v["real"]) for v in d.values()]},
-                   {"name": "Same moves, random direction", "data": [r(v["flip"]) for v in d.values()]}],
+                   {"name": "Random signs", "data": [r(v["flip"]) for v in d.values()]}],
         "note": [
             "The memory-free comparison keeps the S&P 500's 24,616 daily moves in their order, so calm and stormy years stay where they were, and gives each a random sign, 500 times. It has no memory of direction by construction.",
             "The range of 95% of those paths: " + "; ".join(f"{k[0].lower() + k[1:]} {v['low']:.2f} to {v['high']:.2f}" for k, v in d.items()) + ". The S&P 500 lies inside each range; " + ", ".join(f"{v['share_above']:.0%}" for v in d.values()) + " of the paths (in that order) had a value at least as high.",
@@ -153,7 +153,7 @@ def main():
     returns_sp.index = returns_sp.index.to_timestamp()
     econometrics = Econometrics(data=pd.DataFrame({"RET": returns_sp, "ABS": returns_sp.abs()}), changes="none")
     lw = econometrics.get_long_memory_test(method="local_whittle")
-    rows["S&P 500, 1928 to 2025"] = (lw.loc["Hurst Exponent", "RET"], lw.loc["Hurst Exponent", "ABS"], lw.loc["P-Value", "RET"], lw.loc["P-Value", "ABS"])
+    rows["S&P 1928"] = (lw.loc["Hurst Exponent", "RET"], lw.loc["Hurst Exponent", "ABS"], lw.loc["P-Value", "RET"], lw.loc["P-Value", "ABS"])
     for ticker, name in MARKETS.items():
         market = Toolkit([ticker], api_key=KEY, start_date="1989-12-29", end_date="2025-12-31",
                          benchmark_ticker=None, enforce_source="YahooFinance")
@@ -163,7 +163,7 @@ def main():
         returns.index = returns.index.to_timestamp()
         econometrics = Econometrics(data=pd.DataFrame({"RET": returns, "ABS": returns.abs()}), changes="none")
         lw = econometrics.get_long_memory_test(method="local_whittle")
-        rows[f"{name}, 1990 to 2025"] = (lw.loc["Hurst Exponent", "RET"], lw.loc["Hurst Exponent", "ABS"], lw.loc["P-Value", "RET"], lw.loc["P-Value", "ABS"])
+        rows[name if name != "S&P 500" else "S&P 1990"] = (lw.loc["Hurst Exponent", "RET"], lw.loc["Hurst Exponent", "ABS"], lw.loc["P-Value", "RET"], lw.loc["P-Value", "ABS"])
     size = pd.DataFrame(rows, index=["Returns", "Size", "p_returns", "p_size"]).T
     charts["hst-size"] = {
         "type": "bar",
