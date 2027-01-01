@@ -4,8 +4,8 @@ seo_title: "Do Opening Gaps Fill? SPY Gap Fill Statistics, 1993 to 2025"
 date: 2038-06-08 15:00:00 +0200
 last_modified_at: 2038-06-08
 permalink: /articles/gap-fill-test
-excerpt: "From 1993 to 2025, SPY got back to its previous close the same day after about two in three opening gaps. A level just as far away on the other side was reached on three days in five, and fading every gap of a fund that holds the same shares turned $100 into about $89 before costs."
-description: "Gap fill statistics for SPY, 1993 to 2025: two in three opening gaps closed the same day, mostly from the size of a day's range, and fading them did not pay."
+excerpt: "From 1993 to 2025, SPY got back to its previous close the same day after about two in three opening gaps. Prices moved just as far the other way almost as often, so most fills came from the ordinary ups and downs of a day, and trading on the rule lost money."
+description: "Gap fill statistics for SPY, 1993 to 2025: two in three opening gaps closed the same day, mostly because prices move that far on most days, and fading them did not pay."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Traders say that a gap in the price has to be filled: when the market opens above or below its last close, it will come back to it. Three decades of the oldest US exchange-traded fund show how often that happened, and why."
 key_points:
-  - "From 1993 to 2025, SPY got back to its previous close on the same day after about two in three opening gaps, and after more than nine in ten gaps smaller than 0.1%."
-  - "A level just as far from the open on the other side was reached on about three days in five, so most fills came from the size of a day's range. The small extra pull back was too large to be chance."
-  - "Fading every gap of IVV, a fund with the same shares, won on 63% of the days from 2000 to 2025 and still turned $100 into about $89 before costs. A gain in SPY itself came from its price record."
+  - "From 1993 to 2025, SPY got back to its previous close on the same day after about two in three opening gaps, and after nearly every very small one."
+  - "Prices moved just as far in the other direction almost as often, so most fills came from the ordinary ups and downs of a day. A small extra pull back to the close was real, but it was gone within a week."
+  - "Betting on the fill in a fund with the same shares won on almost two days in three and still lost money, because the losing days cost more than the winning days brought in."
 cover:
   image: /assets/images/articles/gap-fill-test/cover.jpg
   alt: "Coloured photograph of Tower Bridge in London around 1895, with both halves of the road deck raised and a crowded paddle steamer passing beneath on the Thames."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From February 1993 to December 2025, SPY, the oldest US exchange-traded fund on the S&P 500, opened above or below its previous close on 8,128 trading days. On about two in three of them the price got back to that close before the end of the same day. To a trader that looks like proof of an old rule: a gap has to be filled.
+From February 1993 to December 2025, SPY, the oldest US exchange-traded fund on the S&P 500, opened above or below its previous close on almost every trading day. On about two in three of those days the price got back to that close before the end of the same day. To a trader that looks like proof of an old rule: a gap has to be filled.
 
-Do opening gaps fill? Most of them do, but mostly because a day's prices move around a lot. A level just as far from the open on the other side, one the rule says nothing about, was reached on about three days in five. The pull back to the previous close was a little stronger than that, too strong to be chance, and still too weak to trade. Fading every gap in a fund that holds the same shares as SPY earned nothing from 2000 to 2025, because the losing days cost more than the winning days brought in.
+Do opening gaps fill? Most of them do, but mostly because prices move a lot in a day. A level just as far from the open in the other direction, one the rule says nothing about, was reached almost as often. The pull back to the previous close was a little stronger than that, too strong to be chance, but too weak to trade on. Betting on every gap in a fund that holds the same shares as SPY lost money from 2000 to 2025, because the losing days cost more than the winning days brought in.
 
 That fits the textbook. A price in a heavily traded market already carries what is known, and a rule that is right most of the time is not the same as a rule that makes money. I use the daily open, high, low and close of SPY from 1993 to 2025, and of six other US index funds from their first years of trading.
 
 ## The Smaller the Gap, the More Often It Closed
 
-The rule is older than the fund. In their 1948 book on chart reading, Robert Edwards and John Magee called it "the most common superstition": the belief that "a gap must be closed", and that a trend is not to be trusted until it is.[^em] Their gaps were ranges on a chart where no trade took place. Day traders use the word for any open above or below the previous close, and that is the gap I test.
+The rule is older than the fund. In their 1948 book on chart reading, Robert Edwards and John Magee called the belief that "a gap must be closed" "the most common superstition".[^em] Their gaps were ranges on a chart where no trade took place. Day traders use the word for any open above or below the previous close, and that is the gap I test.
 
-A gap up is filled when the day's low reaches the previous close, and a gap down when the day's high does. The typical gap of SPY was about a quarter of a percent. Small gaps were nearly always filled, and the larger a gap was, the less often the price got back the same day:
+A gap up is filled when the day's low reaches the previous close, and a gap down when the day's high does. A typical gap in SPY was about a quarter of a percent. Small gaps were nearly always filled, and the larger a gap was, the less often the price got back the same day:
 
 {% capture code_size %}
 ```python
@@ -70,13 +70,13 @@ filled_by_size = filled.groupby(size, observed=True).mean()
 {% endcapture %}
 {% include ft-chart.html id="gfl-size" src="/assets/data/article-charts.json" label="Share of SPY's opening gaps filled the same day, by size of the gap, February 1993 to December 2025" code=code_size mcp="What were the daily Open, High, Low and Close of SPY from 2 March to 31 March 2020?" %}
 
-**Gaps smaller than 0.1% were filled the same day more than nine times in ten, and gaps of 1% or more only about a third of the time.** Over all days it was 68%, and gaps down were filled a little more often than gaps up.
+**Gaps smaller than a tenth of a percent were filled the same day more than nine times in ten, and gaps of 1% or more only about a third of the time.**
 
-That pattern already says where most of the rule comes from. A small gap sits close to the open, and on most days the price travels further than that in the course of the day. Whether it travels back toward the previous close for a reason is the next question.
+That already says where most of the rule comes from. A small gap sits close to the open, and on most days the price moves further than that in the course of the day. Whether it moves back toward the previous close for a reason is the next question.
 
 ## A Level Just as Far the Other Way Was Reached Almost as Often
 
-To test that, I need a level the rule says nothing about. I call it the mirror level: as far from the open as the previous close, but on the other side. After a gap up of 0.5%, it lies 0.5% above the open. If prices only wandered, the day's range would reach the previous close and the mirror level about equally often. If gaps really pull prices back, the previous close should be reached clearly more often:
+To test that, I need a level the rule says nothing about. I call it the mirror level: as far from the open as the previous close, but on the other side. After a gap up of 0.5%, it lies 0.5% above the open. If prices only wandered, they would reach the previous close and the mirror level about equally often. If gaps really pull prices back, the previous close should be reached clearly more often:
 
 {% capture code_mirror %}
 ```python
@@ -113,13 +113,13 @@ by_year = reached.groupby(reached.index.year).mean()
 {% endcapture %}
 {% include ft-chart.html id="gfl-mirror" src="/assets/data/article-charts.json" label="Share of SPY's opening gaps whose previous close and whose mirror level were reached the same day, by size of the gap and by year, 1993 to 2025" code=code_mirror mcp="What were the daily Open, High, Low and Close of SPY from 1 to 31 October 2008?" %}
 
-**SPY got back to its previous close on 68% of the days with a gap, and reached the mirror level on 61%.** So about nine tenths of the rule's success would have come anyway, from the simple fact that a day's range is wider than a typical gap.
+**SPY got back to its previous close on about two in three days with a gap, and reached the mirror level on about three in five.** So about nine tenths of the rule's success would have come anyway, because on most days prices move further than a typical gap.
 
-The difference of about seven percentage points that remains is real. It showed up in 31 of the 33 years and in every gap size, and it is far too large to be chance. The six other funds showed the same, with a smaller difference of about three points, and five in QQQ. My reading is that the opening price is a noisy one: the first trades of the day overshoot a little and then settle back. The data shows the pull, not its cause.
+The small difference that remains is real. It showed up in almost every year and for every size of gap, and it is far too large to be chance. The six other funds showed it too, a little smaller. My reading is that the opening price is a noisy one: the first trades of the day overshoot a little and then settle back. The data shows the pull, not its cause.
 
 ## Eventually, the Price Went Everywhere Nearby
 
-Edwards and Magee also gave the longer version of the rule a fair hearing. Will a gap be closed eventually? "Probably yes," they wrote, though "that may be years later".[^em] The mirror level shows what that is worth. I took every gap with at least a year of trading after it and counted how long it took until the price got back to the previous close, and until it reached the mirror level:
+Edwards and Magee also asked whether a gap will be closed eventually. "Probably yes," they wrote, though "that may be years later".[^em] The mirror level shows what that is worth. For every gap with at least a year of trading after it, I counted how long it took until the price got back to the previous close, and until it reached the mirror level:
 
 {% capture code_later %}
 ```python
@@ -160,13 +160,13 @@ gaps_down = pd.DataFrame({name: [(later.loc[later["Gap"] < 0, name] <= n).mean()
 {% endcapture %}
 {% include ft-chart.html id="gfl-later" src="/assets/data/article-charts.json" label="Share of SPY's opening gaps up and down whose previous close and whose mirror level were reached within a number of trading days, gaps from 1993 to 2024" code=code_later mcp="What were the daily Low, High and Close of SPY from 1 January to 30 June 2022?" %}
 
-**Within a month, the price got back to the previous close after 93% of all gaps, and it reached the mirror level after 93% as well.** The pull of the first day was gone after about a week. What remained is that prices wander, and a level close by is reached in either direction sooner or later.
+**Within a month, the price had got back to the previous close after more than nine in ten gaps, and it had reached the mirror level just as often.** The extra pull of the first day was gone after about a week. What remained is that prices wander, and a level close by is reached in either direction sooner or later.
 
-The two kinds of gap show how the trend of the market decides the rest. Shares rose over these decades, so the mirror level above a gap up was reached more often than the previous close below it, and after a gap down it was the other way round. Of the gaps up, 98 were never filled by the end of 2025, because the fund never traded that low again. So whether a gap closes in the long run depends on where the market goes next, and the gap itself tells little about that.
+In the long run the trend of the market decides the rest. Shares rose over these decades, so after a gap up the price reached the mirror level above it more often than the previous close below it, and after a gap down it was the other way round. Whether a gap closes in the long run depends on where the market goes next, and the gap itself tells little about that.
 
-## Two Wins in Three Did Not Make a Profit
+## Winning Most Days Did Not Make a Profit
 
-The natural trade is to fade the gap: sell at the open after a gap up, buy after a gap down, and take the profit at the previous close. If the price does not get there, the trade is closed at the end of the day. I tested it on IVV, a fund that holds the same S&P 500 shares as SPY. Winning most days was not enough:
+The natural trade is to fade the gap: sell at the open after a gap up, buy after a gap down, and take the profit at the previous close, or else close the trade at the end of the day. I tested it on IVV, a fund that holds the same S&P 500 shares as SPY, from its start in 2000 to the end of 2025:
 
 {% capture code_trade %}
 ```python
@@ -203,15 +203,13 @@ win_rate, average_win, average_loss = filled.mean(), trade[filled].mean(), trade
 {% endcapture %}
 {% include ft-chart.html id="gfl-trade" src="/assets/data/article-charts.json" label="Value of 100 dollars that faded every opening gap of IVV, before costs and after a cost of a hundredth of a percent a round trip, May 2000 to December 2025" code=code_trade mcp="What were the daily Open, High, Low and Close of IVV from 3 to 31 August 2015?" %}
 
-**The trade won on 63% of the days, and $100 put into it in May 2000 was worth about $89 at the end of 2025 before any costs.** A win was capped at the size of the gap, about 0.3% on average. A loss had no such cap and averaged about 0.5%, because the days on which the price did not come back were often days on which it kept moving away.
-
-With a cost of just 0.01% for each round trip, about the bid-ask spread of the fund, the $100 shrank to about $47. Its worst month was March 2020, while the pandemic spread and the fund opened more than 2% away from its previous close on more than half the trading days. The trade lost a tenth of its value that month.
+**The trade won on almost two days in three, and $100 put into it in 2000 was worth about $89 at the end of 2025, before any costs.** A win was capped at the size of the gap. A loss had no such cap and was on average much larger, because the days on which the price did not come back were often days on which it kept moving away. A cost of just 0.01% for each trade, about the gap between the fund's buying and selling price, left less than half of the $100.
 
 This is the textbook point about hit rates. How often a trade wins says little until it is set against how much it wins and loses, and here the extra pull back was too small to pay for the days that ran the other way.
 
 ## The Busiest Funds' Price Records Flattered the Trade
 
-The first trap is the fund. Run on SPY itself, the same trade earned about 14% a year from 2008, the year the financial crisis broke, to 2025 before costs, a result that would make anyone look twice. IVV and VOO hold the same shares and earned about nothing. The same happened with the Russell 2000: IWM, the busier fund, earned about 10% a year, and VTWO, the quieter one with the same index, lost money:
+The first trap is the fund. Run on SPY itself, the same trade earned about 14% a year from 2008 to 2025 before costs, a result that would make anyone look twice. IVV and VOO, which hold the same shares, earned about nothing. The two funds on the Russell 2000, an index of smaller companies, split the same way:
 
 {% capture code_funds %}
 ```python
@@ -253,17 +251,17 @@ result = pd.DataFrame(result).T
 {% endcapture %}
 {% include ft-chart.html id="gfl-funds" src="/assets/data/article-charts.json" label="Return a year of fading every opening gap, before costs, in seven US index funds, to 2007 and from 2008 to 2025" code=code_funds mcp="What were the daily Open, High, Low and Close of SPY and IVV from 15 to 19 September 2008?" %}
 
-**Only the two busiest funds made the trade look profitable, and their quieter twins with the same shares did not.** Funds that hold the same shares cannot really move apart by that much within a day. What differs is the record: on 348 days from 2000 the recorded low or high of SPY touched its previous close while that of IVV did not, against 69 days the other way round. On 15 September 2008, the day Lehman Brothers filed for bankruptcy, SPY's recorded high came back to within 0.4% of its previous close, and IVV's only to within 1.2%. My reading is that the busiest funds collect stray trades at odd prices, which a backtest counts as fills and a trader could hardly have had.
+**Only the two busiest funds made the trade look profitable, and their quieter twins with the same shares did not.** Funds that hold the same shares cannot really move apart by that much within a day. What differs is the record: SPY's recorded low or high touched its previous close while IVV's did not about five times as often as the other way round. My reading is that the busiest funds collect stray trades at odd prices, which a backtest counts as fills and a trader could hardly have had.
 
-The second trap is the period. Before 2008 the funds disagreed widely: DIA and QQQ earned 12% and 22% a year on paper, while IVV lost 3%. Those were years of wide spreads, and until 2001 prices moved in eighths and sixteenths of a dollar, so a round trip cost far more than 0.01%. A result that swings that much from one fund to the next is not one to build on.
+The second trap is the period. Before 2008 the results swung widely from one fund to the next, from a loss in IVV to large gains on paper in DIA and QQQ, in years when trading cost far more than 0.01%. A result that swings that much is not one to build on.
 
-The third trap is the definition. Edwards and Magee meant a true gap, with the open beyond the whole range of the day before. Counted that way, SPY got back to its previous close the same day on 53% of such days, against 44% for the mirror level. The pull is a little larger, but the picture is the same. Tests on index levels need the most care of all: in the S&P 500 index data the opening value equalled the previous close on nearly every day from 1996 to 2005, so a gap there is often an artefact of how the open was recorded. A study of the Dow, the S&P 500 and the Nasdaq from 1928 found that index prices on a gap day tended to move further in the direction of the gap, and that gaps did not tend to get filled.[^psgw]
+The third trap is the definition. Edwards and Magee meant a true gap, with the open beyond the whole range of the day before. Counted that way the pull back was a little larger, but the picture is the same. A study of the main US indices from 1928 also found that gaps did not tend to get filled.[^psgw]
 
 ## What This Means for a Trader
 
-I would read a gap fill as mostly the size of a day's range. From 1993 to 2025, SPY got back to its previous close after about two in three gaps, and a level just as far away on the other side was reached after three in five. The difference, a small pull back on the day of the gap, showed up in every fund I tested. It did not make money once the days on which the price kept going were counted, and in a fund with a clean price record the trade lost money even before costs.
+I would read a gap fill as mostly the ordinary ups and downs of a day. The small extra pull back to the previous close showed up in every fund I tested, but it did not make money once the days on which the price kept going were counted, and in a fund with a clean price record the trade lost money even before costs.
 
-For execution that is still useful to know. A limit order at the previous close will be filled on most gap days, about as often as the day's volatility says it should, and a little more. Next to that, anyone testing an intraday rule on the busiest funds should run it on a twin that holds the same shares as well. If the result only shows up in one of them, it is in the data, not in the market.
+For execution that is still useful to know. A limit order at the previous close will be filled on most gap days, a little more often than the day's ups and downs alone would say. Next to that, anyone testing an intraday rule on the busiest funds should run it on a twin that holds the same shares as well. If the result only shows up in one of them, it comes from the price record.
 
 What would change my mind is a fund with a clean record in which the trade keeps earning more than its costs for a decade. In the funds I tested, the pull back was too small for that, and it was gone within a week.
 
