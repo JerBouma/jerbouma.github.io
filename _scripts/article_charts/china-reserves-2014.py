@@ -104,7 +104,7 @@ def charts() -> dict:
         "note": [
             "Reserves are the foreign currency, gold, special drawing rights and IMF position that the People's Bank of China and the State Administration of Foreign Exchange hold, valued in dollars at the end of each year. The dollar value also moves with exchange rates and bond and gold prices.",
             "Year-end points miss the highest month: China's foreign currency reserves alone peaked at $3.99 trillion at the end of June 2014 and were lowest, at $2.998 trillion, at the end of January 2017.",
-            "The rise in 2025 is largely the gold price. Without gold, China's foreign currency reserves were $3.36 trillion at the end of December 2025.",
+            "The rise in 2025 is partly the gold price. Without gold, China's foreign currency reserves were $3.36 trillion at the end of December 2025.",
         ],
         "source": WORLD_BANK,
         "tabs": [
@@ -151,8 +151,7 @@ def charts() -> dict:
         {
             "subtitle": "Yuan per US dollar, daily, 2012 to 2017 (a higher line is a weaker yuan)",
             "note": [
-                "A higher line means a dollar cost more yuan. The yuan was strongest on 14 January 2014, at 6.04 per dollar, and weakest on 3 January 2017, at 6.96, about 15% weaker.",
-                "The rate is the BIS daily series, based on the People's Bank of China's central parity rate.",
+                "A higher line means a dollar cost more yuan. The yuan was strongest on 14 January 2014, at 6.04 per dollar, and weakest on 3 January 2017, at 6.96, when a dollar cost about 15% more yuan.",
             ],
             "source": BIS_FX,
         }
@@ -187,7 +186,6 @@ def charts() -> dict:
             {"Cover": "Months of imports"},
             "number",
             1,
-            markers=markers(("2016", "Low of the drain")),
             min=0,
         ),
         "subtitle": "Total reserves including gold divided by a month of imports of goods and services, 2000 to 2025",

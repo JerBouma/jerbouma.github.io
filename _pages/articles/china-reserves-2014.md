@@ -28,9 +28,9 @@ In November 2013 Yi Gang, the deputy governor of the People's Bank of China who 
 
 Where did a trillion dollars go in a country that kept selling far more to the world than it bought? Part of it was lost in value as the dollar rose, but most of it was sold, to Chinese companies and households who wanted dollars and to foreign lenders who wanted to be repaid. Reserves are a country's buffer for exactly that moment, when money that came in starts to leave. I follow the episode with the World Bank's figures for reserves, the Global Macro Database's current account and the Bank for International Settlements' daily exchange rates, 2000 to 2025.
 
-## A Pile Built From Dollars Nobody Was Allowed to Keep
+## A Pile Built by Holding the Yuan Down
 
-After China joined the World Trade Organization in 2001, its exports grew faster than almost anyone had expected, and [exports rose to more than a third of its economy](/articles/china-wto-accession). Each container that left a port like Yangshan brought dollars back. Chinese exporters could not hold on to most of them: they sold them to their banks for yuan, and the banks sold them on to the central bank. Until July 2005 the yuan was pegged to the dollar, and after that it was allowed to rise only slowly. To keep it there, the People's Bank of China bought every dollar the market did not want, and from the middle of the decade money from abroad, betting on a stronger yuan, came on top of the trade surplus:
+After China joined the World Trade Organization in 2001, its exports grew faster than almost anyone had expected, and [exports rose to more than a third of its economy](/articles/china-wto-accession). Each container that left a port like Yangshan brought dollars back, and exporters changed most of them into yuan at their banks. Until July 2005 the yuan was pegged to the dollar, and after that it was allowed to rise only slowly. To keep it there, the People's Bank of China bought the dollars that nobody else wanted at its rate. From the middle of the decade money from abroad, betting on a stronger yuan, came on top of what trade brought in, and the central bank bought that too:
 
 {% capture code_build %}
 ```python
@@ -47,7 +47,7 @@ reserves = economics.get_foreign_exchange_reserves(countries="China") * 1_000_00
 
 **In fourteen years China's reserves grew more than twentyfold, to almost $4 trillion.**
 
-Most of the pile was invested in safe government bonds, above all American Treasuries, at low interest. That is what Yi Gang meant. The central bank paid for the dollars with yuan it created, and then had to pull that money back out of the economy by selling its own bills and by making banks hold more in reserve, which cost it more than the Treasuries earned. On top of that, the pile lost value in yuan every time the yuan rose. By 2013 the reserves had become less a safety margin and more a side effect of holding the yuan down.
+Most of the pile was invested in safe government bonds, above all American Treasuries, at low interest. That is what Yi Gang meant. The central bank paid for the dollars with yuan it created, and then had to pull that money back out of the economy by selling its own bills and by making banks hold more in reserve, which cost it more than the Treasuries earned. On top of that, the pile lost value in yuan every time the yuan rose. By 2013 the pile was far larger than any emergency would need, and it kept growing only because the central bank kept holding the yuan down.
 
 At the end of 2025 China's reserves including gold were worth $3.75 trillion, helped by a gold price that climbed sharply that year. Its foreign currency alone stood at $3.36 trillion in December 2025, still about a sixth below the peak of June 2014.[^safe2025]
 
@@ -70,15 +70,15 @@ yuan = rates["China"].dropna()
 {% endcapture %}
 {% include ft-chart.html id="crf-yuan" src="/assets/data/article-charts.json" label="Yuan per US dollar, daily, 2012 to 2017" code=code_yuan mcp="How many yuan did one US dollar cost on each day from January 2012 to December 2017 according to the BIS daily exchange rates?" %}
 
-**The yuan was at its strongest in January 2014 and about 15% weaker three years later.**
+**The yuan was at its strongest in January 2014, and three years later a dollar cost about 15% more yuan.**
 
-Three things turned at once. China's economy slowed, and its property market with it. The American economy recovered faster than Europe and Japan, and investors expected the Federal Reserve to raise its interest rate first, which pulled money into the dollar. Next to that, in the spring of 2014 the central bank let the yuan slip for a few months, as a warning to those who thought it could only go up. For a company with dollar debts and yuan income, the safe bet had become a risk, and the sensible thing to do was to pay the dollars back.
+In 2014 China's economy slowed, and its property market with it. The American economy recovered faster than Europe and Japan, and investors expected the Federal Reserve to be the first to raise its interest rate, which pulled money into the dollar. Next to that, in the spring of 2014 the central bank let the yuan slip for a few months, as a warning to those who thought it could only go up. For a company with dollar debts and yuan income, the safe bet had become a risk, and the sensible thing to do was to pay the dollars back.
 
-The best-known moment came a year and a half later. In August 2015 the central bank changed how it set the yuan's daily rate, and the yuan fell by almost 2% in a day, [a small step that shook markets around the world](/articles/china-devaluation-2015). It turned a slow flow out of the country into a rush.
+The best-known moment came a year and a half later. In August 2015 the central bank changed how it set the yuan's daily rate, and the yuan fell by almost 2% in a day, [a small step that shook markets around the world](/articles/china-devaluation-2015). After that, money left the country far faster than before.
 
 ## The Trade Surplus Kept Coming and the Reserves Still Fell
 
-The strange thing about China's reserves in 2015 and 2016 is that the country was still earning dollars. It sold far more goods than it bought in both years. When reserves fall while a country earns a surplus, the money must be leaving through other doors: loans repaid, deposits moved abroad, companies and families buying assets outside the country. The surplus and the change in the reserves, year by year:
+The strange thing about China's reserves in 2015 and 2016 is that the country was still earning dollars. Its current account, which adds up what a country earns from the rest of the world through trade, income and transfers and subtracts what it pays, was in surplus in both years. When reserves fall while a country earns a surplus, the money must be leaving through other doors: loans repaid, deposits moved abroad, companies and families buying assets outside the country. In 2015 the two went in opposite directions, and the reserves fell for the first time since at least the mid-1990s:
 
 {% capture code_flows %}
 ```python
@@ -98,13 +98,13 @@ change = reserves.diff()
 
 **In 2015 China earned a surplus of close to $300 billion, and its reserves still fell by about $500 billion.**
 
-Some of that fall was not spending at all. The reserves are counted in dollars, and the euros and yen in them were worth fewer dollars as the dollar rose. But the agency that manages the reserves, which counts only actual sales, put them at about $340 billion in 2015, and in 2016 they were larger still.[^safe2015] Economists at the Bank for International Settlements followed the money that left through the banks in the second half of 2015. Chinese firms paid down their dollar debts, and deposits in yuan outside the mainland, most of them in Hong Kong, shrank. Both mattered more, in their reading, than investors selling Chinese assets in a panic.[^bis]
+Some of that fall was not spending at all. The reserves are counted in dollars, and the euros and yen in them were worth fewer dollars as the dollar rose. But the agency that manages the reserves, which counts only actual sales, put them at about $340 billion in 2015[^safe2015] and about $440 billion in 2016.[^safe2017] Economists at the Bank for International Settlements followed the money that left through the banks in the summer of 2015, around the devaluation. Chinese firms paid down their dollar debts, and deposits in yuan outside the mainland, most of them in Hong Kong, shrank. Both mattered more, in their reading, than investors selling Chinese assets in a panic.[^bis]
 
-That makes the drain easier to understand. The money that had come in to bet on the yuan was now going home, and it left in dollars that only the central bank could supply. Every dollar it sold kept the yuan from falling faster, and every dollar sold made the next buyer a little more nervous.
+Much of the money that had come in to bet on the yuan was going home, and it needed dollars that in the end only the central bank could supply. Selling them kept the yuan from falling faster, but each month of falling reserves also told the market that the pressure had not eased, which gave the next company or family a reason to move its money as well.
 
-## Closing the Doors Stopped the Drain
+## Closing the Doors Slowed the Drain
 
-By the end of 2016 Beijing changed tactics. Instead of selling ever more dollars, it made them harder to get. According to reports, the foreign exchange agency began to check transfers abroad of $5 million or more, regulators looked hard at Chinese companies buying firms overseas, and from January 2017 anyone changing yuan into dollars had to state what the money was for, even within the yearly allowance of $50,000.[^controls] The reserves had never been close to running out:
+By the end of 2016 Beijing changed tactics. Instead of selling ever more dollars, it made them harder to get. Regulators looked hard at large transfers abroad and at Chinese companies buying firms overseas, and from January 2017 anyone changing yuan into dollars had to state what the money was for, even within the yearly allowance of $50,000.[^controls] The reserves had never been close to running out:
 
 {% capture code_cover %}
 ```python
@@ -120,7 +120,7 @@ cover = economics.get_reserves_import_cover(countries="China")
 
 **At the end of 2016 China's reserves could still pay for about 17 months of imports, more than five times the usual rule of thumb.**
 
-Import cover is the simplest test of whether a country can pay its way if foreign money dries up, and the usual rule asks for three months. By that test China was in no danger. But imports were never what the reserves had to cover. Chinese households and companies held trillions of yuan in bank deposits, and if even a small part of that had tried to leave, the pile would have shrunk far faster. That is my reading of why Beijing stopped near $3 trillion. It still had plenty, and it did not want to find out how quickly the rest could go. The controls worked. In 2017 the reserves grew again and the yuan rose.
+Import cover is the simplest test of whether a country can pay its way if foreign money dries up, and the usual rule asks for three months. By that test China was in no danger. But imports were never what the reserves had to cover. Chinese households and companies held trillions of yuan in bank deposits, and if even a small part of that had tried to leave, the pile would have shrunk far faster. That is my reading of why Beijing stopped near $3 trillion. It still had plenty, and it did not want to find out how quickly the rest could go. In 2017 the reserves grew again and the yuan rose. The controls helped, but so did the dollar, which lost more than a tenth of its value against the euro that year and made the euros in the reserves worth more. The data shows the timing, not which of the two mattered more.
 
 ## Then and Now: In 2022 the Yuan Fell as Far and the Reserves Held
 
@@ -153,17 +153,17 @@ both = pd.DataFrame(
 
 **The yuan lost about as much as it had after 2014, and this time China's reserves ended 2023 higher than two years before.**
 
-The central bank defended the yuan with quieter tools. In September 2022 it cut the share of their foreign currency deposits that banks had to set aside, which put dollars into the market,[^rrr] and the large state-owned banks were seen selling dollars in the autumn when the yuan was weakest.[^banks] The reserves fell by about $120 billion in 2022, much of it the lower value of bonds as interest rates rose around the world, and they were back above the level of the end of 2021 a year later. Flat reserves do not prove that nobody sold dollars, since the state banks hold dollars of their own. Even so, the drain of 2015 did not come back. The controls of 2017 were still in place, and this time everyone could see the cause, higher American interest rates, instead of wondering what China knew about its own economy.
+The central bank defended the yuan with quieter tools. In September 2022 it cut the share of their foreign currency deposits that banks had to set aside, which put dollars into the market, and the large state-owned banks were seen selling dollars in the autumn when the yuan was weakest.[^banks] The reserves fell by about $120 billion in 2022, much of it a fall in the value of the bonds and currencies it held as rates rose and the dollar climbed, and they were back above the level of the end of 2021 a year later. Flat reserves do not prove that nobody sold dollars, since the state banks hold dollars of their own. Even so, the drain of 2015 did not come back. The controls of 2017 were still in place, and the reason for the fall, higher American interest rates, was clear to everyone. In 2015 investors had wondered what China knew about its own economy that they did not.
 
-A pile built by holding a currency down is spent quickly once the people who brought the money in want it back, and it is the expectation of where the currency goes that decides how fast. For a managed currency I would watch the gap between the current account and the change in reserves first, since a surplus with falling reserves means money is leaving, and then the rules on moving money out, which in China's case decided when the drain stopped.
+Reserves built by holding a currency down can go quickly once the people who brought the money in want it back, and how quickly depends mostly on where they expect the currency to go. For a managed currency I would watch the gap between the current account and the change in reserves first, since a surplus with falling reserves means money is leaving, and then the rules on moving money out, which in China's case came just before the drain stopped.
 
 [^yi]: [Euromoney, FX investors should look east: China could taper before the Fed, November 2013](https://www.euromoney.com/article/b12kjqy6385jwd/fx-investors-should-look-east-china-could-taper-before-the-fed){:target="_blank"}
 [^cnbc]: [CNBC, A $3 trillion burden or a blessing? Beijing changes its attitude about its forex stockpile, 30 November 2016](https://www.cnbc.com/2016/11/30/a-3-trillion-burden-or-a-blessing-beijing-changes-its-attitude-about-its-forex-stockpile.html){:target="_blank"}
 [^safe2025]: [State Administration of Foreign Exchange, China's foreign exchange reserves at the end of December 2025, 7 January 2026](https://www.safe.gov.cn/en/2026/0107/2382.html){:target="_blank"}
 [^safe2015]: [State Administration of Foreign Exchange, spokesperson on the balance of payments in 2015, 14 March 2016](https://www.safe.gov.cn/en/2016/0314/1193.html){:target="_blank"}
+[^safe2017]: [State Administration of Foreign Exchange, spokesperson on the balance of payments in 2017, 8 February 2018](https://www.safe.gov.cn/en/2018/0208/1417.html){:target="_blank"}
 [^bis]: [Robert McCauley and Chang Shu, Dollars and renminbi flowed out of China, BIS Quarterly Review, March 2016](https://www.bis.org/publ/qtrpdf/r_qt1603u.htm){:target="_blank"}
 [^controls]: [Caixin, Five things to know about personal forex purchases in China, 3 January 2017](https://www.caixinglobal.com/2017-01-03/five-things-to-know-about-personal-forex-purchases-in-china-101032939.html){:target="_blank"}
-[^rrr]: [People's Daily, China's central bank to cut forex reserve requirement ratio by 2 percentage points, 6 September 2022](https://en.people.cn/n3/2022/0906/c90000-10143718.html){:target="_blank"}
 [^banks]: [Reuters via The Star, Chinese banks sell US dollars to support yuan, 27 October 2022](https://www.thestar.com.my/business/business-news/2022/10/27/chinese-banks-sell-us-dollars-to-support-yuan){:target="_blank"}
 
 ### Data and method
