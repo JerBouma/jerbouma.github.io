@@ -1,0 +1,21 @@
+---
+# The Playground's first address: links in articles and elsewhere name a server (?server=fd) or a
+# conversation (#asml-case), which a plain redirect_from would drop
+permalink: /projects/mcp-chat
+layout: null
+redirect: true
+sitemap: false
+noindex: true
+search: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playground</title>
+<link rel="canonical" href="{{ '/playground' | absolute_url }}">
+<script>location.replace('/playground' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=/playground"></noscript>
+</head>
+<body><p>The Playground is now at <a href="/playground">jeroenbouma.com/playground</a>.</p></body>
+</html>

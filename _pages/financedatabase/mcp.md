@@ -25,7 +25,7 @@ sidebar:
   cta:
     - label: See It in Action
       note: Example chats
-      url: /projects/mcp-chat?server=fd
+      url: /playground?server=fd
       icon: fas fa-comments
       color: "#0284c7"
     - label: Database Explorer
@@ -36,7 +36,7 @@ sidebar:
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 ---
 
-<div class="page-header-action"><a href="/projects/mcp-chat?server=fd"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financedatabase/explorer"><i class="fas fa-magnifying-glass"></i> Database Explorer</a><a href="https://github.com/JerBouma/FinanceDatabase#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action"><a href="/playground?server=fd"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financedatabase/explorer"><i class="fas fa-magnifying-glass"></i> Database Explorer</a><a href="https://github.com/JerBouma/FinanceDatabase#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 <div class="ft-hero ft-hero--compact">
   <div class="mcp-video-wrapper ft-hero__video">
@@ -122,7 +122,7 @@ The model still decides what to ask and writes the answer. The Database makes su
 
 ## Installation
 
-The hosted server needs nothing installed and asks for no API key: pick your assistant below and add the server URL. To run it on your own machine instead, choose [Local Clients](#local-clients). The server and the Finance Database are open source under the MIT license, and the [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} describes what the hosted server processes. To see what it does before setting anything up, the [Playground](/projects/mcp-chat?server=fd) replays real answers.
+The hosted server needs nothing installed and asks for no API key: pick your assistant below and add the server URL. To run it on your own machine instead, choose [Local Clients](#local-clients). The server and the Finance Database are open source under the MIT license, and the [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} describes what the hosted server processes. To see what it does before setting anything up, the [Playground](/playground?server=fd) replays real answers.
 
 Each assistant below connects to the same server URL:
 

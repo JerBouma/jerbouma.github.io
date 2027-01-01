@@ -1,20 +1,20 @@
 ---
-permalink: /projects/mcp-chat
+permalink: /playground
 title: Playground
-seo_title: "Playground: Finance AI with Financial Data MCP Servers"
+seo_title: "Playground: Financial Analysis in Python and with AI (MCP)"
 seo_title_suffix: false
-excerpt: "Finance AI with real data: see how Claude, ChatGPT and other LLMs answer finance questions with the Finance Toolkit and Finance Database MCP servers. 900+ example prompts on ratios, risk, the economy, stocks and ETFs, with the tool calls, formulas and charts."
-description: "Finance AI with real data: see how Claude, ChatGPT and other LLMs answer finance questions through two free financial data MCP servers. 900+ example prompts."
+excerpt: "Financial analysis in Python and with AI: 1,400+ questions on ratios, risk, the economy, stocks and ETFs, each answered with real data from the Finance Toolkit and Finance Database. See the Python code, the calls an AI assistant makes, the formulas and the charts."
+description: "Financial analysis in Python and with AI: 1,400+ questions answered with real data, with the Python code and the MCP calls Claude or ChatGPT makes."
 classes: mcpc-app
 author_profile: false
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2027-01-01
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 
-{%- comment -%} Only the chat: the MCP pages of the Finance Toolkit and Finance Database link here with their own server (?server=ft or fd). {%- endcomment -%}
+{%- comment -%} Only the chat, with every answer in Python and through the MCP servers: the MCP pages of the Finance Toolkit and Finance Database link here with their own server (?server=ft or fd). {%- endcomment -%}
 <div class="page__content mcpc-page">
-  <h1 class="visually-hidden">Playground: finance AI with the Finance Toolkit and Finance Database financial data MCP servers, and how Claude, ChatGPT and other LLMs answer finance questions with them</h1>
+  <h1 class="visually-hidden">Playground: financial analysis in Python and with AI, using the Finance Toolkit and Finance Database</h1>
   {% include mcp-chat.html %}
 </div>
 
@@ -27,9 +27,9 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
   "@type": "WebApplication",
   "name": {{ page.title | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }},
-  "alternateName": "Finance AI Playground",
+  "alternateName": "Finance Playground",
   "description": {{ page.description | jsonify }},
-  "keywords": "finance AI, AI for finance, LLM finance, financial data MCP server, finance MCP, financial data API, Model Context Protocol, Claude, ChatGPT, stock analysis, ETF screener",
+  "keywords": "financial analysis in Python, Python finance library, finance AI, AI for finance, LLM finance, financial data MCP server, finance MCP, financial data API, Model Context Protocol, Claude, ChatGPT, stock analysis, ETF screener",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",

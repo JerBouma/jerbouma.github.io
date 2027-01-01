@@ -1052,9 +1052,14 @@
         var box = left ? [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7] : [p[0] + 9, p[1] - 7, p[0] + 9 + w, p[1] + 7];
         if (box[2] > inst.getWidth()) box = [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7], left = true;
         if (clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = left ? 'left' : 'right'; }
+        else if (data.length <= 8) {
+          // with a few points every name counts: under the point, ending at it
+          box = [p[0] + 8 - w, p[1] + 9, p[0] + 8, p[1] + 23];
+          if (box[0] > 0 && clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = 'under'; }
+        }
       });
       inst.setOption({ series: [{ data: data.map(function (d, i) {
-        return Object.assign({}, d, { label: shown[i] ? { show: true, position: shown[i] } : { show: false } });
+        return Object.assign({}, d, { label: shown[i] === 'under' ? { show: true, position: 'bottom', align: 'right', offset: [8, 0] } : shown[i] ? { show: true, position: shown[i] } : { show: false } });
       }) }] });
     }
     draw();

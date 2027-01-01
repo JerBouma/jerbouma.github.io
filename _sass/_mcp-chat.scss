@@ -243,9 +243,23 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &.is-running .mcpc-code__step:not(.is-done) { opacity: 0.3; }
   }
   @container mcpc (max-width: 560px) {
-    .mcpc-pair .mcpc-tools li { flex-wrap: wrap; > span { flex: 1 0 100%; } }
+    .mcpc-pair .mcpc-tools li { flex-wrap: wrap; gap: 2px 8px; padding: 3px 6px; > span { flex: 1 0 100%; padding-left: 26px; } }
+  }
+  // too narrow for both next to each other: one at a time, with a switch
+  .mcpc-view {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--mcpc-hover);
+    button {
+      min-height: 36px; margin: 0; padding: 4px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text-secondary); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      i { margin-right: 4px; color: var(--text-muted); }
+      &[aria-pressed="true"] { background: var(--mcpc-bg); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); i { color: var(--accent-color); } }
+    }
+  }
+  @container mcpc (max-width: 979.9px) {
+    .mcpc-pair { gap: 8px; }
+    .mcpc-pair[data-view="mcp"] .mcpc-code, .mcpc-pair[data-view="python"] .mcpc-tools { display: none; }
   }
   @container mcpc (min-width: 980px) {
+    .mcpc-view { display: none; }
     .mcpc-pair { width: 930px; margin-left: calc(50% - 465px); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
   @container mcpc (min-width: 1180px) {
@@ -436,10 +450,16 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
       transform: translateX(-102%); visibility: hidden; transition: transform 0.25s ease, visibility 0s linear 0.25s;
       box-shadow: 12px 0 40px -20px rgba(0, 0, 0, 0.6);
     }
+    // the page behind the open list is dimmed, and a tap on it closes the list
+    &::after { content: ""; position: absolute; inset: 0; z-index: 5; background: rgba(2, 6, 23, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    &.mcpc--side-open::after { opacity: 1; pointer-events: auto; }
     &.mcpc--side-open .mcpc-side { transform: none; visibility: visible; transition: transform 0.25s ease; }
     .mcpc-side .mcpc-side__close, .mcpc-bar .mcpc-bar__menu { display: grid; }
     .mcpc-switch { margin: 0 auto; button { padding: 6px 8px; } }
-    .mcpc-bar__live { padding: 5px 10px; }
+    .mcpc-bar__live { min-height: 36px; padding: 5px 12px; }
+    .mcpc-icon { width: 40px; height: 40px; }
+    .mcpc-role, .mcpc-shuffle, .mcpc-action { min-height: 36px; }
+    .mcpc-role { padding: 4px 13px; }
     .mcpc-switch__long { display: none; }
     .mcpc-switch__short { display: inline; }
     .mcpc-thread { padding: 6px 14px 18px; }
@@ -465,7 +485,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .page__content .mcpc * { animation: none !important; transition: none !important; }
 }
 
-// /projects/mcp-chat holds only the chat, which fills the window under the site header
+// /playground holds only the chat, which fills the window under the site header
 // (assets/js/mcp-chat.js sets the exact height), like an app: no footer, no page scroll
 body.mcpc-app {
   .page__footer, .back-to-top { display: none !important; }
