@@ -5,23 +5,19 @@ the Dutch semiconductor companies from those examples into the Finance Toolkit,
 and writes the results to assets/data/financedatabase-charts.json, which the
 page draws with ECharts. Rerun it to refresh the charts:
 
-    pip install financedatabase financetoolkit
+    pip install "financetoolkit>=2.5.0"
     FINANCIAL_MODELING_PREP_KEY=... python _scripts/financedatabase_charts.py
 
 The Finance Database needs no key. The Finance Toolkit charts (cumulative
 returns and profitability ratios) read the Financial Modeling Prep key from
 the environment (FINANCIAL_MODELING_PREP_KEY, or FINANCIAL_MODELING_PREP_API_KEY);
 without one the Toolkit falls back to Yahoo Finance, which covers the last
-five years of financial statements. Set FINANCEDATABASE_CACHE_DIR to choose
-where the database files are cached. The asset classes are loaded one at a
-time to keep memory use low.
+five years of financial statements.
 """
 
-import gc
 import json
 import logging
 import os
-import re
 import warnings
 from datetime import date
 from pathlib import Path
@@ -29,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import financedatabase as fd
+from financetoolkit import Discovery, Toolkit
 
 warnings.filterwarnings("ignore")
 logging.disable(logging.CRITICAL)
@@ -69,74 +65,28 @@ def counts(series: pd.Series, title: str, name: str) -> dict:
     }
 
 
-def website(url) -> str | None:
-    """A website without scheme, www. or trailing slash, so variants match."""
-    if not isinstance(url, str):
-        return None
-    url = re.sub(r"^https?://", "", url.strip().lower())
-    return re.sub(r"^www\.", "", url).strip("/") or None
-
-
-def companies(frame: pd.DataFrame) -> pd.DataFrame:
-    """One row per company: listings that share an ISIN, share class FIGI,
-    website or the first word of their name are combined."""
-    parent = list(range(len(frame)))
-
-    def find(i: int) -> int:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
-    seen = {}
-    for i, row in enumerate(frame.itertuples(index=False)):
-        first_word = row.name.split()[0].lower().strip(",.") if isinstance(row.name, str) and row.name else None
-        for key in [("isin", row.isin), ("figi", row.shareclass_figi), ("web", website(row.website)), ("name", first_word)]:
-            if not isinstance(key[1], str) or not key[1]:
-                continue
-            if key in seen:
-                parent[find(i)] = find(seen[key])
-            else:
-                seen[key] = i
-    grouped = frame.assign(company=[find(i) for i in range(len(frame))]).groupby("company")
-    return grouped.agg(name=("name", "first"), industry=("industry", lambda s: s.mode().iloc[0]))
-
-
 def database_charts() -> dict:
     charts = {}
 
-    equities = fd.Equities()
-    charts["sectors"] = counts(equities.select()["sector"], "Actively listed equities per sector", "Equities")
+    discovery = Discovery()
+    charts["sectors"] = counts(discovery.get_stock_list()["Sector"], "Actively listed equities per sector", "Equities")
 
-    dutch = equities.select(sector="Financials", country="Netherlands")
-    dutch = dutch[dutch["industry"].notna()]
+    dutch = discovery.get_stock_list(sector="Financials", country="Netherlands", primary_only=True)
     charts["options"] = counts(
-        companies(dutch)["industry"], "Financial companies in the Netherlands per industry", "Companies"
+        dutch["Industry"].dropna(), "Financial companies in the Netherlands per industry", "Companies"
     )
 
-    found = equities.search(summary=["Robotics", "Education"], industry="Equipment", market="Frankfurt", index=".F")
-    charts["search"] = counts(
-        found["industry"], "Frankfurt listings with robotics or education in their summary, per industry", "Listings"
-    )
-    del equities, dutch, found
-    gc.collect()
-
-    etfs = fd.ETFs()
-    charts["etfs"] = counts(etfs.select()["category_group"], "Actively listed ETFs per category group", "ETFs")
-    del etfs
-    gc.collect()
+    etfs = discovery.get_etf_list()
+    charts["etfs"] = counts(etfs["Category Group"], "Actively listed ETFs per category group", "ETFs")
     return charts
 
 
 def toolkit_charts() -> tuple[dict, str]:
     """The Dutch semiconductor companies from the page's example, loaded into the Finance Toolkit."""
-    equities = fd.Equities()
-    semiconductors = equities.select(
-        country="Netherlands", industry="Semiconductors & Chip Equipment", market="Euronext Amsterdam"
+    semiconductors = Discovery().get_stock_list(
+        country="Netherlands", industry="Semiconductors & Chip Equipment", exchange="Euronext Amsterdam"
     )
-    del equities
-    gc.collect()
-    toolkit = semiconductors.to_toolkit(api_key=API_KEY, progress_bar=False)
+    toolkit = Toolkit(semiconductors.index.to_list(), api_key=API_KEY, progress_bar=False)
 
     # daily cumulative returns, as in the page's table, up to the last full
     # trading day (today's session may still be running) with a benchmark close

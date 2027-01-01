@@ -1,21 +1,21 @@
-# pip install financedatabase
-import financedatabase as fd
+# pip install financetoolkit
+from financetoolkit import Discovery
 
-equities = fd.Equities()
+discovery = Discovery()
 
 # [1] Which industry groups are there among these companies?
-industry_groups = equities.show_options(
-    selection="industry_group",
+companies = discovery.get_stock_list(
     country="Netherlands",
     sector=["Information Technology", "Communication Services"],
     exchange="AMS",
 )
+industry_groups = companies["Industry Group"].unique()
 
 # [2] The large ones, with what each company does
-companies = equities.select(
+large_companies = discovery.get_stock_list(
     country="Netherlands",
     sector=["Information Technology", "Communication Services"],
-    market_cap=["Large Cap", "Mega Cap"],
+    market_cap_size=["Large Cap", "Mega Cap"],
     exchange="AMS",
+    show_columns=["Name", "Industry", "Market Cap Size"],
 )
-companies[["name", "industry", "market_cap"]]

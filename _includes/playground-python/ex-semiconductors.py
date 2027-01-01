@@ -1,7 +1,7 @@
-# pip install financedatabase
-import financedatabase as fd
+# pip install financetoolkit
+from financetoolkit import Discovery
 
-equities = fd.Equities()
+discovery = Discovery()
 
 countries = [
     "Netherlands", "Germany", "France", "Switzerland", "Italy",
@@ -11,13 +11,13 @@ countries = [
 filters = {
     "country": countries,
     "industry": "Semiconductors & Chip Equipment",
-    "market_cap": ["Large Cap", "Mega Cap"],
+    "market_cap_size": ["Large Cap", "Mega Cap"],
 }
 
 # [1] On which exchanges are these companies listed?
-exchanges = equities.show_options(selection="exchange", **filters)
+listings = discovery.get_stock_list(**filters)
+exchanges = listings["Exchange"].unique()
 
 # [2] Every listing, then only the ones on a European exchange
-listings = equities.select(**filters)
 european = ["AMS", "GER", "PAR", "MIL", "VIE", "EBS", "WSE"]
-listings = listings[listings["exchange"].isin(european)]
+listings = listings[listings["Exchange"].isin(european)]

@@ -6,7 +6,7 @@ Runs every question below through the server's own tools, in-process (no model a
 network beyond the database download), and writes the questions, the tool calls and the
 results to assets/data/mcp-chat-fd.json, with a chart per answer that counts all matches
 by one column (market cap tier, country, sector, issuer or currency) and the same lookup in
-Python with the financedatabase package. The chat (/playground)
+Python with the Finance Toolkit. The chat (/playground)
 plays them back when a typed question is close to one of them. Rerun it to refresh
 the counts after a database update.
 
@@ -166,49 +166,70 @@ def chart(counts, by):
             "series": [{"name": "Matches", "data": [v for _, v in ranked]}]}
 
 
-CLASSES = {"equities": "Equities", "etfs": "ETFs", "indices": "Indices", "currencies": "Currencies", "cryptos": "Cryptos"}
+# the function of the Finance Toolkit's Discovery class, and its name for the asset class
+LISTS = {
+    "equities": ("get_stock_list", "stocks"),
+    "etfs": ("get_etf_list", "etfs"),
+    "indices": ("get_index_list", "indices"),
+    "currencies": ("get_forex_list", "currencies"),
+    "cryptos": ("get_crypto_list", "cryptocurrencies"),
+}
+# arguments and columns with another name in the Finance Toolkit
+NAMES = {"only_primary_listing": "primary_only", "market_cap": "market_cap_size"}
 # values the server finds from a part of the name, written out in full in Python
-FULL = {"iShares": "BlackRock Asset Management", "Nestle": "Nestl[eé]"}
+FULL = {"iShares": "BlackRock Asset Management"}
 
 
-def call(target, method, arguments):
+def call(method, positional, arguments):
     """One call, on one line when it fits and with an argument per line when it doesn't."""
-    pairs = []
+    parts = [json.dumps(value, ensure_ascii=False) for value in positional]
     for name, value in arguments.items():
         if isinstance(value, str) and "," in value:
             value = value.split(",")
         value = FULL.get(value, value) if isinstance(value, str) else value
-        pairs.append(f"{name}={json.dumps(value, ensure_ascii=False) if not isinstance(value, bool) else value}")
-    line = f"{target}.{method}({', '.join(pairs)})"
-    return line if len(line) <= 66 else f"{target}.{method}(\n" + "".join(f"    {p},\n" for p in pairs) + ")"
+        parts.append(f"{NAMES.get(name, name)}={value if isinstance(value, bool) else json.dumps(value, ensure_ascii=False)}")
+    line = f"discovery.{method}({', '.join(parts)})"
+    return line if len(line) <= 66 else f"discovery.{method}(\n" + "".join(f"    {p},\n" for p in parts) + ")"
 
 
-def python(tool, args):
-    """The same lookup with the financedatabase package, highlighted; None where it has no single call."""
+def source(tool, args):
+    """The same lookup with the Finance Toolkit; None where it has no single call."""
     args = dict(args)
     columns = [c for c in args.pop("show_columns", "").split(",") if c and c != "symbol"]
     args.pop("limit", None)
-    code = "# pip install financedatabase\nimport financedatabase as fd\n\n"
+    code = "# pip install financetoolkit\nfrom financetoolkit import Discovery\n\ndiscovery = Discovery()\n\n"
     if tool == "show_options":
-        name = args["asset_class"]
-        code += f"{name} = fd.{CLASSES[name]}()\n\n# Every value of this column\n"
-        code += "options = " + call(name, "show_options", {"selection": args["selection"], **args.get("filters", {})})
+        code += "# Every value of this column, with the number of instruments\n"
+        code += "options = " + call(
+            "get_instrument_categories", [LISTS[args["asset_class"]][1]],
+            {"category": NAMES.get(args["selection"], args["selection"]), **args.get("filters", {})},
+        )
     elif tool == "search_instruments":
         query = args["query"]
         isin = len(query) == 12 and query[:2].isalpha() and query[2:].isdigit()
-        code += f"equities = fd.Equities()\n\n# Every listing with this {'ISIN' if isin else 'name'}\n"
-        code += "matches = " + call("equities", "search", {"isin" if isin else "name": query})
-        code += '\nmatches[["name", "exchange", "currency"]]'
-    elif tool in CLASSES:
+        code += f"# Every listing with this {'ISIN' if isin else 'name'}\n"
+        code += "matches = " + call("search_instruments", [query], {"limit": 50})
+    elif tool in LISTS:
         query = args.pop("query", None)
-        code += f"{tool} = fd.{CLASSES[tool]}()\n\n"
-        code += "# Every match on the name\n" if query else "# Every match on these filters\n"
-        code += "matches = " + (call(tool, "search", {"name": query, **args}) if query else call(tool, "select", args))
-        if columns:
-            code += "\n\n# The columns shown here\nmatches[" + json.dumps(columns) + "]"
+        method, asset_class = LISTS[tool]
+        shown = [NAMES.get(c, c).replace("_", " ").title() for c in columns]
+        if query and not args:
+            code += "# Every match on the name\n"
+            code += "matches = " + call("search_instruments", [query], {"asset_class": asset_class, "limit": 200})
+        else:
+            code += "# Every match on these words\n" if query else "# Every match on these filters\n"
+            code += "matches = " + call(method, [], {**({"description": query} if query else {}), **args})
+            if shown:
+                code += "\n\n# The columns shown here\nmatches[" + json.dumps(shown) + "]"
     else:
         return None
-    return highlight(code + "\n", PythonLexer(), HtmlFormatter(nowrap=True)).strip()
+    return code + "\n"
+
+
+def python(tool, args):
+    """The code of source(), highlighted."""
+    code = source(tool, args)
+    return highlight(code, PythonLexer(), HtmlFormatter(nowrap=True)).strip() if code else None
 
 
 async def main(out):

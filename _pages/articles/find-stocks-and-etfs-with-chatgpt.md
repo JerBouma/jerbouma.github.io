@@ -43,7 +43,7 @@ It works well together with the [Finance Toolkit MCP server](/projects/financeto
 <div class="article-cta">
   <p class="article-cta__title">Free, hosted and open source</p>
   <p>One URL gives ChatGPT, Claude, Cursor and other AI assistants a searchable, categorized database of 300,000+ financial instruments, with no API key needed. Add the Finance Toolkit server next to it to analyze the results.</p>
-  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financedatabase/mcp#remote-chatgpt" class="hp-btn hp-btn--ghost">Install guide</a></p>
+  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#remote-chatgpt" class="hp-btn hp-btn--ghost">Install guide</a></p>
 </div>
 
 ## What You Need
@@ -56,7 +56,7 @@ It works well together with the [Finance Toolkit MCP server](/projects/financeto
 
 You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
-If you would rather run them yourself, both servers also install locally with one `uvx` command, which you can find on the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
+If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and from version 2.5.0 it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
 
 ## Connecting ChatGPT
 
@@ -77,7 +77,7 @@ You add two plugins in the web app. The Finance Database is a custom MCP server 
 
 The Finance Database server follows the database itself, which is updated every week, so the lists stay current and you don't have to update anything yourself.
 
-In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Database](/projects/financedatabase/mcp#remote-chatgpt) and [Finance Toolkit](/projects/financetoolkit/mcp#remote-chatgpt) server pages keep these steps current when ChatGPT's menus change.
+In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Toolkit](/projects/financetoolkit/mcp#remote-chatgpt) server page keeps these steps current when ChatGPT's menus change.
 
 ## Connecting Codex
 
@@ -212,7 +212,7 @@ Every list comes from the open [Finance Database](/projects/financedatabase) and
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These six examples use a fraction of what the two servers can do together. Add them to ChatGPT and ask for any market, sector, issuer or fund, and then for the numbers behind it.</p>
-  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp#remote-chatgpt" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#remote-chatgpt" class="hp-btn hp-btn--ghost">Finance Toolkit server</a></p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-chatgpt" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financedatabase" class="hp-btn hp-btn--ghost">Finance Database</a></p>
 </div>
 
 ## Tips for Better Answers
@@ -232,11 +232,11 @@ Both servers work with any MCP-compatible client. The links below go to the step
 
 <div class="ca-clients">
   <a href="/articles/find-stocks-and-etfs-with-claude"><i class="fas fa-comments" aria-hidden="true"></i>Claude<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
-  <a href="/projects/financedatabase/mcp#remote-vs-code"><i class="fab fa-microsoft" aria-hidden="true"></i>VS Code and GitHub Copilot<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
-  <a href="/projects/financedatabase/mcp#remote-cursor"><i class="fas fa-i-cursor" aria-hidden="true"></i>Cursor<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
-  <a href="/projects/financedatabase/mcp#remote-windsurf"><i class="fas fa-wind" aria-hidden="true"></i>Windsurf<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
-  <a href="/projects/financedatabase/mcp#remote-codex"><i class="fas fa-code" aria-hidden="true"></i>Codex CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
-  <a href="/projects/financedatabase/mcp#remote-gemini"><i class="fab fa-google" aria-hidden="true"></i>Gemini CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
+  <a href="/projects/financetoolkit/mcp#remote-vs-code"><i class="fab fa-microsoft" aria-hidden="true"></i>VS Code and GitHub Copilot<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
+  <a href="/projects/financetoolkit/mcp#remote-cursor"><i class="fas fa-i-cursor" aria-hidden="true"></i>Cursor<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
+  <a href="/projects/financetoolkit/mcp#remote-windsurf"><i class="fas fa-wind" aria-hidden="true"></i>Windsurf<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
+  <a href="/projects/financetoolkit/mcp#remote-codex"><i class="fas fa-code" aria-hidden="true"></i>Codex CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
+  <a href="/projects/financetoolkit/mcp#remote-gemini"><i class="fab fa-google" aria-hidden="true"></i>Gemini CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
 If you would rather skip the assistant, the [Finance Database](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financedatabase`. If you spot a wrong classification or a missing symbol, an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"} is welcome.

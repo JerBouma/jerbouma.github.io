@@ -18,7 +18,6 @@ import json
 import os
 from pathlib import Path
 
-import financedatabase as fd
 import numpy as np
 import pandas as pd
 from financetoolkit import Discovery, Econometrics, Economics, Toolkit
@@ -246,8 +245,8 @@ def main():
     tickers = sorted(set().union(*snapshots.values()))
     prices.index = prices.index.to_timestamp()
     prices = prices.where(prices > 0)
-    equities = fd.Equities().select()
-    industry = equities[~equities.index.duplicated()]["industry"].reindex(tickers).dropna()
+    stocks = discovery.get_stock_list()
+    industry = stocks[~stocks.index.duplicated()]["Industry"].reindex(tickers).dropna()
 
     # a fresh seed per window length, so that every shuffle can be reproduced on its own
     results = {years: persistence(prices, snapshots, industry, years, np.random.default_rng(0)) for years in WINDOWS}

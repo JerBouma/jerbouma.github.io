@@ -46,7 +46,7 @@ maintained:
       url: /projects/financedatabase/mcp
       image: "/assets/images/projects/FinanceDatabaseMCP.jpg"
       since: "2026"
-      lead: "The Finance Database for AI assistants. Ask for every company, ETF or index that fits a description and the assistant searches all 300,000+ instruments, with no API key needed."
+      lead: "The Finance Database for AI assistants. Ask for every company, ETF or index that fits a description and the assistant searches all 300,000+ instruments, then continues with the metrics of the Finance Toolkit."
       links:
         - { label: "See it in action", url: "/playground?server=fd" }
 

@@ -112,8 +112,7 @@ A pass said little about the next three years:
 
 {% capture code_repeat %}
 ```python
-# pip install financetoolkit financedatabase
-import financedatabase as fd
+# pip install financetoolkit
 import numpy as np
 import pandas as pd
 
@@ -133,8 +132,8 @@ prices = toolkit.get_historical_data(period="weekly")["Adj Close"]
 prices.index = prices.index.to_timestamp()
 prices = prices.where(prices > 0)
 
-equities = fd.Equities().select()
-industry = equities[~equities.index.duplicated()]["industry"].reindex(tickers).dropna()
+stocks = discovery.get_stock_list()
+industry = stocks[~stocks.index.duplicated()]["Industry"].reindex(tickers).dropna()
 second_class = {"GOOG", "FOX", "NWS", "DISCK", "DISCB", "UA", "CMCSK", "VIA", "LBTYK", "ZG", "BF.A", "HEI.A", "LEN.B", "MOG.B", "BRK.A"}
 
 
@@ -272,8 +271,7 @@ With more years the test should find more links, so I reran it on two-year and f
 
 {% capture code_window %}
 ```python
-# pip install financetoolkit financedatabase
-import financedatabase as fd
+# pip install financetoolkit
 import numpy as np
 import pandas as pd
 
@@ -292,8 +290,8 @@ prices = toolkit.get_historical_data(period="weekly")["Adj Close"]
 prices.index = prices.index.to_timestamp()
 prices = prices.where(prices > 0)
 
-equities = fd.Equities().select()
-industry = equities[~equities.index.duplicated()]["industry"].reindex(tickers).dropna()
+stocks = discovery.get_stock_list()
+industry = stocks[~stocks.index.duplicated()]["Industry"].reindex(tickers).dropna()
 second_class = {"GOOG", "FOX", "NWS", "DISCK", "DISCB", "UA", "CMCSK", "VIA", "LBTYK", "ZG", "BF.A", "HEI.A", "LEN.B", "MOG.B", "BRK.A"}
 
 

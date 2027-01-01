@@ -43,14 +43,14 @@ Search and filter the Finance Database without installing anything. Pick an asse
   </div>
   <div class="fdx-code-panel" id="fdx-code-panel" hidden>
     <p class="fdx-code-lead">The same selection in Python:</p>
-    <div class="language-python highlighter-rouge fdx-code"><div class="highlight"><pre class="highlight"><code>import financedatabase as fd</code></pre></div></div>
+    <div class="language-python highlighter-rouge fdx-code"><div class="highlight"><pre class="highlight"><code>from financetoolkit import Discovery</code></pre></div></div>
   </div>
   <div class="fdx-code-panel fdx-mcp-panel" id="fdx-mcp-panel" hidden>
-    <p class="fdx-code-lead">The same selection as a question for Claude, ChatGPT or any other assistant with the Finance Database MCP server:</p>
+    <p class="fdx-code-lead">The same selection as a question for Claude, ChatGPT or any other assistant with the Finance Toolkit MCP server:</p>
     <button type="button" class="mcp-copy mcp-copy--wide fdx-mcp-prompt" data-copy="" title="Copy the prompt"><code></code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-    <p class="fdx-code-lead">The server needs no sign-in or API key. Add it with this URL:</p>
-    <button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financedatabase.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financedatabase.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-    <p class="fdx-mcp-links">Steps for <a href="https://claude.ai/directory/finance-database">Claude</a>, <a href="/projects/financedatabase/mcp#remote-chatgpt">ChatGPT</a> and <a href="/projects/financedatabase/mcp#installation">other assistants</a>.</p>
+    <p class="fdx-code-lead">Add the server with this URL and sign in once with an <a href="/fmp">API key from FinancialModelingPrep</a>, for which the free plan is enough:</p>
+    <button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+    <p class="fdx-mcp-links">Steps for <a href="https://claude.ai/directory/financetoolkit">Claude</a>, <a href="/projects/financetoolkit/mcp#remote-chatgpt">ChatGPT</a> and <a href="/projects/financetoolkit/mcp#installation">other assistants</a>.</p>
   </div>
   <p class="fdx-status">Loading…</p>
   <div class="fdx-insights" aria-label="Breakdown of the selection"></div>
@@ -58,6 +58,6 @@ Search and filter the Finance Database without installing anything. Pick an asse
   <button type="button" class="fdx-more" hidden>Show more</button>
 </div>
 
-A company is often listed on many exchanges. ASML has 23 listings, from Amsterdam and NASDAQ to Frankfurt, Milan and Mexico City. With "Only primary listings" checked, each company shows up once, under its primary listing (ASML.AS for ASML). Uncheck it to see every listing. The [Getting Started](/projects/financedatabase/getting-started) page explains the `select` and `search` functions, and the [MCP server](/projects/financedatabase/mcp) answers the same questions in plain English from Claude or ChatGPT.
+A company is often listed on many exchanges. ASML has 23 listings, from Amsterdam and NASDAQ to Frankfurt, Milan and Mexico City. With "Only primary listings" checked, each company shows up once, under its primary listing (ASML.AS for ASML). Uncheck it to see every listing. The [Getting Started](/projects/financedatabase/getting-started) page shows how to do this in Python with the Finance Toolkit, and its [MCP server](/projects/financedatabase/mcp) answers the same questions in plain English from Claude or ChatGPT.
 
 <script src="{{ '/assets/js/fd-explorer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

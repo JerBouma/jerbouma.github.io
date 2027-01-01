@@ -18,19 +18,19 @@
   var PAGE = 50;
 
   var CLASSES = {
-    equities: { label: 'Equities', py: 'Equities', variable: 'equities',
+    equities: { label: 'Equities', method: 'get_stock_list', asset: 'stocks', words: true, variable: 'equities',
       filters: ['country', 'sector', 'industry_group', 'industry', 'market_cap', 'market', 'currency'],
       table: ['country', 'sector', 'industry', 'market_cap', 'market'] },
-    etfs: { label: 'ETFs', py: 'ETFs', variable: 'etfs',
+    etfs: { label: 'ETFs', method: 'get_etf_list', asset: 'etfs', words: true, variable: 'etfs',
       filters: ['category_group', 'category', 'family', 'exchange', 'currency'],
       table: ['category', 'family', 'exchange', 'currency'] },
-    indices: { label: 'Indices', py: 'Indices', variable: 'indices',
+    indices: { label: 'Indices', method: 'get_index_list', asset: 'indices', words: true, variable: 'indices',
       filters: ['category_group', 'category', 'exchange', 'currency'],
       table: ['category_group', 'category', 'exchange', 'currency'] },
-    currencies: { label: 'Currencies', py: 'Currencies', variable: 'currencies',
+    currencies: { label: 'Currencies', method: 'get_forex_list', asset: 'currencies', words: false, variable: 'currencies',
       filters: ['base_currency', 'quote_currency'],
       table: ['base_currency', 'quote_currency'] },
-    cryptos: { label: 'Cryptocurrencies', py: 'Cryptos', variable: 'cryptos',
+    cryptos: { label: 'Cryptocurrencies', method: 'get_crypto_list', asset: 'cryptocurrencies', words: true, variable: 'cryptos',
       filters: ['cryptocurrency', 'currency'],
       table: ['cryptocurrency', 'currency', 'exchange'] }
   };
@@ -273,26 +273,40 @@
     el.download.hidden = !matches.length;
   }
 
-  // the same selection with the financedatabase package
+  // the same selection with the Discovery class of the Finance Toolkit
   function renderCode() {
     var conf = CLASSES[state.cls];
-    var args = [];
-    var q = state.q.trim();
-    if (q) args.push('name="' + q.replace(/["\\]/g, '\\$&') + '"');
+    var quote = function (v) { return '"' + v.replace(/["\\]/g, '\\$&') + '"'; };
+    var names = { market: 'exchange', market_cap: 'market_cap_size' };
+    var args = [], method = conf.method, variable = conf.variable;
     conf.filters.forEach(function (c) {
-      if (state.filters[c] !== undefined) args.push(c + '="' + data.values[c][state.filters[c]].replace(/["\\]/g, '\\$&') + '"');
+      if (state.filters[c] !== undefined) args.push((names[c] || c) + '=' + quote(data.values[c][state.filters[c]]));
     });
-    if (state.primary && data.primaryAt >= 0) args.push('only_primary_listing=True');
-    var method = q ? 'search' : 'select';
+    var q = state.q.trim();
+    var after = '';
+    // a name, symbol or ISIN on its own is a search, and next to filters the lists look for its words
+    if (q && !args.length) {
+      args = [quote(q), 'asset_class=' + quote(conf.asset)];
+      method = 'search_instruments';
+      variable = 'matches';
+    } else if (q && conf.words) args.push('description=' + quote(q));
+    else if (q) after = q; // the currency pairs have no description, so their names are filtered afterwards
+    if (method === 'search_instruments' && matches.length > 25) args.push('limit=' + matches.length); // 25 by default
+    if (state.primary && data.primaryAt >= 0) args.push('primary_only=True');
     var span = function (cls, t) { return '<span class="' + cls + '">' + esc(t) + '</span>'; };
     var argHtml = args.map(function (a) {
-      var k = a.slice(0, a.indexOf('=')), v = a.slice(a.indexOf('=') + 1);
-      return span('n', k) + span('o', '=') + (v === 'True' ? span('bp', v) : span('s2', v));
+      var at = a.charAt(0) === '"' ? -1 : a.indexOf('=');
+      var v = a.slice(at + 1);
+      return (at < 0 ? '' : span('n', a.slice(0, at)) + span('o', '=')) + (v === 'True' ? span('bp', v) : span('s2', v));
     }).join(span('p', ',') + ' ');
     el.code.innerHTML =
-      span('kn', 'import') + ' ' + span('nn', 'financedatabase') + ' ' + span('k', 'as') + ' ' + span('nn', 'fd') + '\n\n' +
-      span('n', conf.variable) + ' ' + span('o', '=') + ' ' + span('n', 'fd') + span('p', '.') + span('nc', conf.py) + span('p', '()') + '\n\n' +
-      span('n', conf.variable) + span('p', '.') + span('nf', method) + span('p', '(') + argHtml + span('p', ')');
+      span('kn', 'from') + ' ' + span('nn', 'financetoolkit') + ' ' + span('kn', 'import') + ' ' + span('nc', 'Discovery') + '\n\n' +
+      span('n', 'discovery') + ' ' + span('o', '=') + ' ' + span('nc', 'Discovery') + span('p', '()') + '\n\n' +
+      span('n', variable) + ' ' + span('o', '=') + ' ' + span('n', 'discovery') + span('p', '.') + span('nf', method) + span('p', '(') + argHtml + span('p', ')');
+    if (after) {
+      el.code.innerHTML += '\n' + span('n', variable) + ' ' + span('o', '=') + ' ' + span('n', variable) + span('p', '[') + span('n', variable) + span('p', '[') + span('s2', '"Name"') + span('p', '].') +
+        span('n', 'str') + span('p', '.') + span('nf', 'contains') + span('p', '(') + span('s2', quote(after)) + span('p', ', ') + span('n', 'case') + span('o', '=') + span('bp', 'False') + span('p', ')]');
+    }
   }
 
   // the same selection as a plain-English question for an assistant with the MCP server
@@ -327,7 +341,7 @@
     }
     text = text.replace(/\s+/g, ' ').replace(' ,', ',');
     if (state.primary && data.primaryAt >= 0) text += ' Show only the primary listing of each.';
-    text = 'Using the Finance Database, ' + text;
+    text = 'Using the Finance Toolkit, ' + text;
     el.prompt.dataset.copy = text;
     el.prompt.querySelector('code').textContent = text;
   }

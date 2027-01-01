@@ -1,15 +1,14 @@
-# pip install financetoolkit financedatabase
-import financedatabase as fd
-from financetoolkit import Toolkit
+# pip install financetoolkit
+from financetoolkit import Discovery, Toolkit
 
-equities = fd.Equities()
+discovery = Discovery()
 
 # [1] Find the luxury companies in the Finance Database
-companies = equities.select(
+companies = discovery.get_stock_list(
     country=["France", "Italy", "Switzerland", "Germany", "United Kingdom"],
     industry="Apparel & Luxury Goods",
-    market_cap=["Large Cap", "Mega Cap"],
-    only_primary_listing=True,
+    market_cap_size=["Large Cap", "Mega Cap"],
+    primary_only=True,
 )
 
 # Six of them have their main listing in Europe

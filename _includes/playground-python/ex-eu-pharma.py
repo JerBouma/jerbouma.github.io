@@ -1,8 +1,7 @@
-# pip install financetoolkit financedatabase
-import financedatabase as fd
-from financetoolkit import Toolkit
+# pip install financetoolkit
+from financetoolkit import Discovery, Toolkit
 
-equities = fd.Equities()
+discovery = Discovery()
 
 countries = [
     "Netherlands", "Germany", "France", "Switzerland", "Italy",
@@ -11,11 +10,11 @@ countries = [
 ]
 
 # [1] Find the companies in the Finance Database
-companies = equities.select(
+companies = discovery.get_stock_list(
     country=countries,
     industry_group="Pharma, Biotech & Life Sciences",
-    market_cap=["Large Cap", "Mega Cap"],
-    only_primary_listing=True,
+    market_cap_size=["Large Cap", "Mega Cap"],
+    primary_only=True,
 )
 
 # Seven of them have their main listing in Europe
