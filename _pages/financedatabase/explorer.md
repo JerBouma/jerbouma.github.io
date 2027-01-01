@@ -14,7 +14,7 @@ sidebar:
 image: /assets/images/projects/FinanceDatabase.jpg
 ---
 
-Search and filter the Finance Database without installing anything. Pick an asset class, type a ticker, name or ISIN, and narrow it down by country, sector, industry or category. Each dropdown shows how many matches a value would leave, and the bars break the selection down further: click one to filter on it. The Python code button shows the same selection with the `financedatabase` package, the MCP prompt button turns it into a question for Claude or ChatGPT, and the CSV button downloads it. <span class="fdx-updated"></span>
+Search and filter the Finance Database without installing anything. Pick an asset class, type a ticker, name or ISIN, and narrow it down by country, sector, industry or category. Each dropdown shows how many matches a value would leave, and the bars break the selection down further: click one to filter on it. The Python code button shows the same selection with the Finance Toolkit, the MCP prompt button turns it into a question for Claude or ChatGPT, and the CSV button downloads it. <span class="fdx-updated"></span>
 
 <div class="fdx-stats" aria-label="The Finance Database in numbers">
   <div class="fdx-stat"><span class="fdx-stat__n" data-stat="countries">110</span><span class="fdx-stat__l">countries</span></div>
