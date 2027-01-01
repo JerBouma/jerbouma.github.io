@@ -192,29 +192,37 @@ def main():
     hl20 = (path[20].H - path[20].L)[since_2008]
     stats["since_2008_20"] = {"H-L": float(hl20.mean()), "t": newey_west_t(hl20, 20)}
 
+    # is the fall from before to after July 2001 more than chance, and does the minimum of ten names matter
+    for h in (5, 20):
+        b_, a_ = stats[f"Before_{h}"], stats[f"After_{h}"]
+        se = np.sqrt((b_["H-L"] / b_["t H-L"]) ** 2 + (a_["H-L"] / a_["t H-L"]) ** 2)
+        stats[f"fall_t_{h}"] = float((b_["H-L"] - a_["H-L"]) / se)
+    trading_days = {name: int((in_period(days, name) & (np.arange(len(days)) < len(days) - 50)).sum()) for name in PERIODS}
+    stats["trading_days"] = trading_days
+    stats["minimum"] = {}
+    for minimum in (5, 3):
+        keep = (days >= pd.Timestamp("1991-01-01")) & (np.arange(len(days)) < len(days) - 50) & (nh >= minimum).values & (nl >= minimum).values
+        ahead = level.shift(-20) / level - 1
+        hl = (ahead.where(base & high).mean(axis=1) - ahead.where(base & low).mean(axis=1))[keep]
+        stats["minimum"][minimum] = {name: float(hl[in_period(hl.index, name)].mean()) for name in PERIODS}
+
     b, a = stats["Before_20"], stats["After_20"]
+    m5, m3 = stats["minimum"][5], stats["minimum"][3]
     charts["hvp-path"] = {
-        "type": "tabs",
-        "title": "Return after a high-volume and a low-volume day, against the other S&P 500 members",
+        "type": "line",
+        "title": "Return of high-volume minus low-volume S&P 500 members after the day",
+        "subtitle": "Average cumulative return gap, trading days after the day, before costs",
         "source": SOURCE,
         "note": [
-            f"A high-volume day is a day on which a member's volume was among the 5 highest of the 50 trading days ending with it; a low-volume day among the 5 lowest. On an average day {stats['names']['Before'][0]:.0f} members had a high-volume day and {stats['names']['Before'][1]:.0f} a low-volume day before July 2001, {stats['names']['After'][0]:.0f} and {stats['names']['After'][1]:.0f} after. Days with fewer than ten names in either group are left out.",
-            f"Over the 20 trading days after the day, high-volume members beat low-volume ones by {b['H-L']:.2%} before July 2001 (t-value {b['t H-L']:.1f}) and by {a['H-L']:.2%} after it (t-value {a['t H-L']:.1f}); from 2008 the gap was {stats['since_2008_20']['H-L']:.2%} (t-value {stats['since_2008_20']['t']:.1f}). The t-values use Newey-West standard errors for the overlapping windows.",
+            f"A high-volume day is a day on which a member's volume was among the 5 highest of the 50 trading days ending with it, a low-volume day among the 5 lowest. Formation days run from January 1991 to June 2001 and from July 2001 to October 2025. Only days with at least ten names in each group count: {stats['formation_days']['Before']:,} of {trading_days['Before']:,} trading days before July 2001 and {stats['formation_days']['After']:,} of {trading_days['After']:,} after. With a minimum of five names the 20-day gap is {m5['Before']:.2%} before and {m5['After']:.2%} after, with three names {m3['Before']:.2%} and {m3['After']:.2%}.",
+            f"Over 20 trading days the gap was {b['H-L']:.2%} before July 2001 (t-value {b['t H-L']:.1f}) and {a['H-L']:.2%} after (t-value {a['t H-L']:.1f}); from 2008 {stats['since_2008_20']['H-L']:.2%} (t-value {stats['since_2008_20']['t']:.1f}). Against the other members, high-volume members were {b['H-N']:.2%} ahead before July 2001 and low-volume members {stats['Before_20']['N'] - stats['Before_20']['L']:.2%} behind. The fall in the gap from before to after has a t-value of {stats['fall_t_5']:.1f} over 5 days and {stats['fall_t_20']:.1f} over 20 days. The t-values use Newey-West standard errors for the overlapping windows.",
             "Returns are equal-weighted averages of the members in each group, from the close of the day, with dividends and before costs. A company that left the data during the 50 days counts as cash for the days after.",
         ],
-        "tabs": [
-            {
-                "label": LABELS[name],
-                "type": "line",
-                "subtitle": f"Average cumulative return minus that of the other members, trading days after the day, formation days {'January 1991 to June 2001' if name == 'Before' else 'July 2001 to October 2025'}",
-                "format": "percent",
-                "xname": "Trading days after",
-                "x": [str(h) for h in range(1, 51)],
-                "series": [
-                    {"name": "High-volume day", "data": [r(v, 5) for v in gaps[name]["high_vs_others"]]},
-                    {"name": "Low-volume day", "data": [r(v, 5) for v in gaps[name]["low_vs_others"]]},
-                ],
-            }
+        "format": "percent",
+        "xname": "Trading days after",
+        "x": [str(h) for h in range(1, 51)],
+        "series": [
+            {"name": LABELS[name], "data": [r(gaps[name]["high"][h - 1] - gaps[name]["low"][h - 1], 5) for h in range(1, 51)]}
             for name in PERIODS
         ],
     }
@@ -242,6 +250,10 @@ def main():
 
     yearly_gap = {name: {"Before costs": per_year(long_short[in_period(long_short.index, name)]), "After costs": per_year(after_cost[in_period(after_cost.index, name)])} for name in PERIODS}
     stats["long_short"] = {"per_year": yearly_gap, "turnover_a_year": float(turnover.mean() * 252), "value_2001": value.loc[:PUBLISHED].iloc[-1].to_dict(), "value_2025": value.iloc[-1].to_dict(), "peak": str(value["Before costs"].idxmax().date()), "t_before": newey_west_t(long_short[in_period(long_short.index, "Before")], 20), "t_after": newey_west_t(long_short[in_period(long_short.index, "After")], 20), "2001_2007": per_year(long_short.loc["2001-07-01":"2007-12-31"]), "since_2008": per_year(long_short.loc["2008-01-01":]), "t_since_2008": newey_west_t(long_short.loc["2008-01-01":], 20), "since_2008_after_costs": per_year(after_cost.loc["2008-01-01":]), "value_2007": float(value.loc[:"2007-12-31"].iloc[-1]["Before costs"]), "value_2019": float(value.loc[:"2019-12-31"].iloc[-1]["Before costs"])}
+    stats["long_short"]["break_even"] = {name: float(long_short[in_period(long_short.index, name)].mean() / turnover[in_period(turnover.index, name)].mean()) for name in PERIODS}
+    crisis = ((legs["H"] - legs["L"]) * daily).loc["2008-01-01":"2009-12-31"].sum()
+    stats["long_short"]["crisis_names"] = {k: round(float(v), 4) for k, v in crisis.sort_values(ascending=False).head(6).items()}
+    stats["long_short"]["crisis_days"] = {y: (int(valid.loc[str(y)].sum()), int(len(valid.loc[str(y)]))) for y in (2008, 2009)}
     after = long_short[in_period(long_short.index, "After")]
     stats["long_short"]["after_without_2008_2009"] = per_year(after[~after.index.year.isin([2008, 2009])])
     stats["long_short"]["by_year"] = {int(k): round(float(v), 4) for k, v in ((1 + long_short).groupby(long_short.index.year).prod() - 1).items()}
@@ -253,6 +265,8 @@ def main():
             "Each day the portfolio buys, with equal weights, the members that had a high-volume day and sells the members that had a low-volume day, and holds each for the next 20 trading days, so it holds the picks of the last 20 days at once. It is rebalanced daily; returns include dividends.",
             f"After costs: {COST:.1%} of the amount traded for every purchase and every sale. The portfolio trades about {stats['long_short']['turnover_a_year']:.0f} times its size a year, long and short side together, so the costs take about {COST * stats['long_short']['turnover_a_year']:.0%} a year.",
             f"Before costs it earned {yearly_gap['Before']['Before costs']:.1%} a year to June 2001 (t-value {stats['long_short']['t_before']:.1f}) and {yearly_gap['After']['Before costs']:.1%} a year from July 2001 (t-value {stats['long_short']['t_after']:.1f}), or {stats['long_short']['after_without_2008_2009']:.1%} a year without 2008 and 2009, when it gained {stats['long_short']['by_year'][2008]:.0%} and {stats['long_short']['by_year'][2009]:.0%}. From 2008 to 2025 it earned {stats['long_short']['since_2008']:.1%} a year (t-value {stats['long_short']['t_since_2008']:.1f}).",
+            f"In 2008 only {stats['long_short']['crisis_days'][2008][0]} of {stats['long_short']['crisis_days'][2008][1]} trading days had ten names in each group, because in the crisis most members traded far more than usual, so the portfolio held few names. Its largest gains in 2008 and 2009 came from a few shares that swung hard in the crisis, led by {', '.join(list(stats['long_short']['crisis_names'])[:3])}.",
+            f"The cost a trade at which the portfolio would have broken even: {stats['long_short']['break_even']['Before']:.2%} before July 2001 and {stats['long_short']['break_even']['After']:.2%} after.",
         ],
         "tabs": [
             {
