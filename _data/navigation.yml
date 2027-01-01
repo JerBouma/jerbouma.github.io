@@ -89,6 +89,8 @@ financedatabase:
 financetoolkit:
   - title: Introduction
     url: /projects/financetoolkit#site-nav
+  - title: "What It Covers"
+    url: /projects/financetoolkit#what-it-covers
   - title: "Installation"
     url: /projects/financetoolkit#installation
   - title: <font color="#8b5cf6">MCP Server</font>
