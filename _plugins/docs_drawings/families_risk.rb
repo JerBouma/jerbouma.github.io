@@ -16,18 +16,19 @@ module DocsIllustrations
     def day_columns(values, tones, labels: nil, levels: [], xname: nil, unit: "", high: s(176, 156), size: s(15, 11), pad: 0)
       tones = [tones] * values.size if tones.is_a?(Symbol)
       lo, hi = [0, *values.compact, *levels.map(&:first)].minmax
+      axis, every = column_axis(values, [lo, hi], unit, size, :pad => pad.positive?)
+      from = axis ? axis[:room] : 0
       room = 20
       top = 4 + (hi.positive? || values.compact.any?(&:zero?) ? room : 6)
+      top = axis[:lines].size * (@size + 4) + s(18, 16) if axis
       u = high / (hi - lo).to_f
       y = ->(v) { top + (hi - v) * u }
-      slot = (w - pad) / values.size.to_f
-      bottom = y.(lo) + (lo.negative? ? room : 0)
-      # the numbers stand at all columns, or only at the largest when they don't fit next to each other
-      tall = values.compact.max_by(&:abs)
-      every = values.compact.reject(&:zero?).all? { |v| width_of("#{num(v)}#{unit}", size) * 1.06 < slot * 1.1 }
+      slot = (w - from - pad) / values.size.to_f
+      bottom = y.(lo) + (lo.negative? && !axis ? room : 0)
+      axis_of(axis, from, top, y.(lo), y) if axis
       values.each_with_index do |v, i|
         next if v.nil?
-        x, h = i * slot + slot * 0.1, v.abs * u
+        x, h = from + i * slot + slot * 0.1, v.abs * u
         bar(x, v.positive? ? y.(v) : y.(0), slot * 0.8, h, TONES[tones[i]]) unless v.zero?
         label = "#{num(v)}#{unit}"
         at = v.negative? ? y.(v) + size + 2 : y.(v) - 6
@@ -36,19 +37,19 @@ module DocsIllustrations
         inside = !free.(at) && fits
         at = (0..40).map { |k| at + (v.negative? ? k : -k) }.find(&free) || at unless inside
         at = v.negative? ? y.(v) - 7 : y.(v) + size + 5 if inside
-        t((x + slot * 0.4).clamp(width_of(label, size) * 0.53, w - width_of(label, size) * 0.53), at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if !v.zero? && (every || v == tall)
+        t((x + slot * 0.4).clamp(width_of(label, size) * 0.53, w - width_of(label, size) * 0.53), at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if !v.zero? && every
         l = labels && labels[i] or next
-        t((i + 0.5) * slot, bottom + 18, l, ink(tones[i]), :mid, :bold => labels.size < 8)
+        t(from + (i + 0.5) * slot, bottom + 18, l, ink(tones[i]), :mid, :bold => labels.size < 8)
       end
-      line(0, y.(0), w, y.(0), "l")
+      line(from, y.(0), w, y.(0), "l")
       levels.each do |v, tone, l, at, side|
-        line(0, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash")
+        line(from, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash")
         next unless l
         txt = l.is_a?(Array) ? s(*l) : l
         n = txt.split("|").size
         base = side == :above ? y.(v) - 6 - (n - 1) * (size + 4) : y.(v) + size + 4
         if pad.positive? then t(w - pad + 6, base, txt, ink(tone), :start, :size => size)
-        else t(at == :end ? w : 0, base, txt, ink(tone), at == :end ? :end : :start, :size => size)
+        else t(at == :end ? w : from + (axis ? clear[0] : 0), base, txt, ink(tone), at == :end ? :end : :start, :size => size)
         end
       end
       lines = labels ? labels.compact.map { |l| l.to_s.count("|") }.max.to_i : 0
@@ -241,7 +242,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/average-drawdown"] = lambda do |d|
-    d.given(d.day_columns(FALLS, [:o] * 20, levels: [[-5.0, :v, ["Average: -5.0%", "Average|-5.0%"], :start, :below]], xname: ["Day, in time order", "Day"]), [["Fall below the high that day (%); 0 at a new high", "Fall that day (%)"], :o, :bar], [["The average of the 14 falls, -5.0%", "Average -5.0%"], :v, :dash])
+    d.given(d.day_columns(FALLS, [:o] * 20, levels: [[-5.0, :v, ["Average: -5.0%", "Average|-5.0%"], :end, :below]], xname: ["Day, in time order", "Day"]), [["Fall below the high that day (%); 0 at a new high", "Fall that day (%)"], :o, :bar], [["The average of the 14 falls, -5.0%", "Average -5.0%"], :v, :dash])
   end
 
   DRAWINGS["risk/conditional-drawdown-at-risk-cdar"] = lambda do |d|

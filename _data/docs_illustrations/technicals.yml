@@ -354,6 +354,7 @@ williams-accumulation-distribution-wad:
     "\\text{WAD}_{t-1}": a
     AD: o
 relative-volume-rvol:
+  yaxis: "Volume, in million shares | "
   names:
     "\\text{SMA}(\\text{Volume}_{t-1}, n)": "Average volume of the days before"
   title: "Volume today is 30, twice the usual 15"
@@ -372,6 +373,7 @@ relative-volume-rvol:
     Volume: a
   formula: 0
 volume-flow-indicator-vfi:
+  yaxis: "Signed volume | "
   title: "Signed volume adds up to 60, 5 times the volume of an average day"
   names:
     "\\text{Sum}(\\text{Signed Volume}, n)": "Sum of the signed volume"
@@ -1139,28 +1141,7 @@ relative-strength:
   lead: >-
     Take five stocks, each ranked from 1 to 99 against the others by its weighted 12-month return. Stocks
     at 80 and above count as leaders:
-  columns:
-    title: Relative strength rating of each stock
-    values:
-    - 35
-    - 62
-    - 81
-    - 94
-    - 12
-    below:
-    - at: 0.5
-      label: Stock A
-    - at: 1.5
-      label: Stock B
-    - at: 2.5
-      label: Stock C
-    - at: 3.5
-      label: Stock D
-    - at: 4.5
-      label: Stock E
-    level:
-      at: 80
-      label: 80 or more
+  draw: true
   alt: Five columns for stocks A to E with ratings of 35, 62, 81, 94 and 12, and a dashed level at 80.
   chart: >-
     On the last day of 2025 Alphabet's rating of 99 was the highest of the five and Microsoft's 1 the
@@ -1445,7 +1426,7 @@ bollinger-bands:
 price-bands:
   names:
     "k": "Multiplier of the width"
-    "Width": "Average gap of the two averages"
+    "Width": "Average distance between the 5-day and 20-day average"
   yaxis: "Price | "
   title: "Bands at a set width around the average, up to 114.2"
   lead: >-
@@ -1543,6 +1524,8 @@ supertrend:
 profit-maximizer:
   title: "The stop follows the average up but never down: it stays at 104.3"
   names:
+    "Average": "Moving average of the price"
+    "Basic Long Stop": "New long stop, before the comparison"
     "\\text{Long Stop}_{t-1}": "Long stop the day before"
   yaxis: "Price | "
   lead: >-
@@ -4073,6 +4056,7 @@ holt-winters-moving-average:
   formula: 3
 hilbert-transform-instantaneous-trendline:
   names:
+    "Average": "Average price over one cycle, today"
     "\\text{Average}_{t-1}": "Average yesterday"
     "\\text{Average}_{t-2}": "Average two days ago"
     "\\text{Average}_{t-3}": "Average three days ago"

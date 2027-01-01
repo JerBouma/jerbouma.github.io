@@ -131,7 +131,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/d-agostino-pearson-test"] = lambda do |d|
-    d.given(d.signed(["Squared statistic for each departure from normal", "Squared statistic"],[4.41, 3.24],[:a,:o],:labels=>[d.s(["Skewness score: -2.1", "Skewness: -2.1"],"Lean"),d.s(["Kurtosis score: 1.8", "Kurtosis: 1.8"],"Extremes")],:levels=>[[5.99,:e,["Limit: 5.99","Limit: 5.99"]]],:high=>d.s(150,140)), [["Lean squared: 4.41", "Lean: 4.41"],:a], [["Extremes squared: 3.24", "Extremes: 3.24"],:o], [["Total 7.65, above the limit of 5.99", "Total: 7.65"],:m])
+    d.given(d.signed(["Squared statistic for each departure from normal", "Squared statistic"],[4.41, 3.24],[:a,:o],:labels=>[d.s(["Skewness score: -2.1", "Skewness: -2.1"],"Skewness"),d.s(["Kurtosis score: 1.8", "Kurtosis: 1.8"],"Kurtosis")],:levels=>[[5.99,:e,["Limit: 5.99","Limit: 5.99"]]],:high=>d.s(150,140)), [["Lean squared: 4.41", "Lean: 4.41"],:a], [["Extremes squared: 3.24", "Extremes: 3.24"],:o], [["Total 7.65, above the limit of 5.99", "Total: 7.65"],:m])
   end
 
   DRAWINGS["econometrics/connectedness-diebold-yilmaz"] = lambda do |d|

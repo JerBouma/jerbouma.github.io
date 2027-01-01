@@ -2678,6 +2678,7 @@ expected-dividend-yield:
   formula: 2
   title: This month's expected dividend of 0.50 on a price of 100 is a yield of 0.5%
 cyclically-adjusted-p-e-ratio-cape:
+  yaxis: "Real earnings per share | "
   title: "Price of 30 times the ten-year average of real earnings"
   names:
     "Share Price": "Share Price"

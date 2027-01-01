@@ -43,7 +43,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/ers-point-optimal-test"] = lambda do |d|
-    d.given(d.signed(["Sum of the squared errors for each assumption", "Sum of the squared errors"],[52.0, 58.0],[:a,:o],:labels=>[d.s("The level returns a little", "Returns a little"),d.s("Random walk", "Random walk")]), [["Slope that is tested: 0.86", "Slope: 0.86"],:v], [["Long-run variance: 1.2", "Variance: 1.2"],:g])
+    d.given(d.signed(["Sum of the squared errors for each assumption", "Sum of the squared errors"],[52.0, 58.0],[:a,:o],:labels=>[d.s("The level returns a little", "Mean-reverting"),d.s("Random walk", "Random walk")]), [["Slope that is tested: 0.86", "Slope: 0.86"],:v], [["Long-run variance: 1.2", "Variance: 1.2"],:g])
   end
 
   DRAWINGS["econometrics/fama-macbeth-regression"] = lambda do |d|

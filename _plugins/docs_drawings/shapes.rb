@@ -388,26 +388,40 @@ module DocsIllustrations
       t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold, :size => size)
     end
 
+    # The axis of a column graph, and whether every column has its number. Without room for all numbers
+    # on a phone or a wide screen the graph needs an axis, which is left out where the numbers do fit
+    def column_axis(values, range, unit, size, show = true, pad: false)
+      fit = lambda do |wide, high|
+        slot = wide / values.size.to_f
+        values.compact.reject(&:zero?).all? { |v| width_of("#{num(v)}#{unit}", high) * 1.06 < slot * 1.1 }
+      end
+      every = show && fit.(w - (pad ? s(200, 64) : 0), size)
+      return [nil, every] if show && fit.(340 - (pad ? 64 : 0), 11) && every
+      axis = next_axis(range)
+      [every ? nil : axis, every]
+    end
+
     # columns above and below zero. tones is one tone or one for each value, nil leaves a gap, under is the tone of the labels, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
     def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11), under: nil, xname: nil)
       tones = [tones] * values.size if tones.is_a?(Symbol)
       lo, hi = [0, *values.compact, *levels.map(&:first)].minmax
+      axis, every = column_axis(values, [lo, hi], unit, size, show)
+      from = axis ? axis[:room] : 0
       room = 20
       top = (title ? 26 : 4) + (hi.positive? || values.compact.any?(&:zero?) ? room : 6)
+      top = axis[:lines].size * (@size + 4) + s(18, 16) if axis
       u = high / (hi - lo).to_f
       y = ->(v) { top + (hi - v) * u }
-      slot = w / values.size.to_f
-      bottom = y.(lo) + (lo.negative? ? room : 0)
-      lab(0, 14, title, :t, :start) if title
-      hits = { :segs => [[0, y.(0), w, y.(0)], *levels.map { |l| [0, y.(l[0]), w, y.(l[0])] }], :dots => [] }
-      taken = title ? [box_of(0, 14, title.is_a?(Array) ? s(*title) : title, :start)] : []
-      # the numbers stand at all columns, or only at the largest when they don't fit next to each other
-      tall = values.compact.max_by(&:abs)
-      every = values.compact.reject(&:zero?).all? { |v| width_of("#{num(v)}#{unit}", size) * 1.06 < slot * 1.1 }
+      slot = (w - from) / values.size.to_f
+      bottom = y.(lo) + (lo.negative? && !axis ? room : 0)
+      axis ? axis_of(axis, from, top, y.(lo), y) : title && lab(0, 14, title, :t, :start)
+      hits = { :segs => [[from, y.(0), w, y.(0)], *levels.map { |l| [from, y.(l[0]), w, y.(l[0])] }], :dots => [] }
+      hits[:segs] << [from, top, from, y.(lo)] if axis
+      taken = title && !axis ? [box_of(0, 14, title.is_a?(Array) ? s(*title) : title, :start)] : []
       values.each_with_index do |v, i|
         next if v.nil?
         inside = false
-        x, h = i * slot + slot * 0.1, v.abs * u
+        x, h = from + i * slot + slot * 0.1, v.abs * u
         bar(x, v.positive? ? y.(v) : y.(0), slot * 0.8, h, TONES[tones[i]]) unless v.zero?
         label = "#{num(v)}#{unit}"
         at = v.negative? ? y.(v) + size + 2 : y.(v) - 6
@@ -419,17 +433,17 @@ module DocsIllustrations
           at = inside ? within : (0..40).map { |i| at + (v.negative? ? i : -i) }.find(&free) || at
         end
         hits[:segs].push([x, y.(0), x, y.(v)], [x, y.(v), x + slot * 0.8, y.(v)], [x + slot * 0.8, y.(v), x + slot * 0.8, y.(0)])
-        if show && (every || v == tall)
+        if every
           t((x + slot * 0.4).clamp(width_of(label, size) * 0.53, w - width_of(label, size) * 0.53), at, label, inside ? "t" : ink(tones[i]), :mid, :size => size)
           taken << box_of(x + slot * 0.4, at, label, :mid, :size => size)
         end
         l = labels && labels[i] or next
-        t((i + 0.5) * slot, bottom + 18, l, ink(under || tones[i]), :mid, :bold => labels.size < 8)
+        t(from + (i + 0.5) * slot, bottom + 18, l, ink(under || tones[i]), :mid, :bold => labels.size < 8)
       end
-      line(0, y.(0), w, y.(0), "l")
-      levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash") }
-      texts = levels.select { |q| q[2] }.map { |v, tone, l, at| [at == :start ? 0 : w, y.(v) + (v.negative? ? clear[0] + size : -clear[0] - 1), l, tone, at || :end] }
-      settle(texts + notes.map { |fx, v, l, tone, at| [fx * w, y.(v), l, tone, at || :mid] }, hits, taken, [0, 0, w, bottom + 2])
+      line(from, y.(0), w, y.(0), "l")
+      levels.each { |v, tone, l, at| line(from, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash") }
+      texts = levels.select { |q| q[2] }.map { |v, tone, l, at| [at == :start ? from + (axis ? clear[0] : 0) : w, y.(v) + (v.negative? ? clear[0] + size : -clear[0] - 1), l, tone, at || :end] }
+      settle(texts + notes.map { |fx, v, l, tone, at| [from + fx * (w - from), y.(v), l, tone, at || :mid] }, hits, taken, [axis ? from + clear[0] : 0, axis ? 6 : 0, w, bottom + 2])
       lines = labels ? labels.compact.map { |l| (l.is_a?(Array) ? s(*l) : l).to_s.count("|") }.max.to_i : 0
       named(bottom + (labels ? 26 + lines * (size + 8) : 6), xname, labels)
     end
@@ -446,21 +460,24 @@ module DocsIllustrations
       sums = list.map { |a, b, *| [[a, 0].min + [b, 0].min, [a, 0].max + [b, 0].max] }
       lo, hi = [sums.map(&:first).min, 0].min, [sums.map(&:last).max, 0].max
       u = high / (hi - lo).to_f
-      y = ->(v) { 28 + (hi - v) * u }
-      slot = w / list.size.to_f
-      lab(0, 14, title, :t, :start)
+      axis = next_axis([lo, hi])
+      left = axis ? axis[:room] : 0
+      top = axis ? axis[:lines].size * (size + 4) + s(18, 16) : 28
+      y = ->(v) { top + (hi - v) * u }
+      slot = (w - left) / list.size.to_f
+      axis ? axis_of(axis, left, top, y.(lo), y) : lab(0, 14, title, :t, :start)
       list.each_with_index do |(a, b, counts, label), i|
         up = down = 0
         [[a, tones[0]], [b, tones[1]]].each_with_index do |(v, tone), k|
           next if v.zero?
           from = v.positive? ? up : down
-          shown = counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), s(15, 11))
-          bar(i * slot + slot * 0.12, y.([from, from + v].max), slot * 0.76, v.abs * u - (k.zero? ? 1.5 : 0), TONES[counts ? tone : :n], shown ? num(v.round(1)) : nil, :size => s(15, 11))
+          shown = big? && counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), s(15, 11))
+          bar(left + i * slot + slot * 0.12, y.([from, from + v].max), slot * 0.76, v.abs * u - (k.zero? ? 1.5 : 0), TONES[counts ? tone : :n], shown ? num(v.round(1)) : nil, :size => s(15, 11))
           v.positive? ? up += v : down += v
         end
-        t((i + 0.5) * slot, y.(lo) + 18, label, counts ? "t" : "m", :mid, :bold => counts) if label
+        t(left + (i + 0.5) * slot, y.(lo) + 18, label, counts ? "t" : "m", :mid, :bold => counts) if label
       end
-      line(0, y.(0), w, y.(0), "l")
+      line(left, y.(0), w, y.(0), "l")
       named(y.(lo) + (list.any? { |x| x[3] } ? 24 : 6), xname, list.any? { |x| x[3] })
     end
 

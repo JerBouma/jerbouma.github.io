@@ -330,8 +330,8 @@ carhart-four-factor-model:
     Residuals: m
 factor-asset-correlations:
   names:
-    "Excess Return": "Daily excess return of the share | share"
-    "Factor Return": "Daily return of the size factor | size factor"
+    "Excess Return": "Daily excess return of the share | 30 days"
+    "Factor Return": "Daily return of the size factor | 30 days"
   yaxis: "Return of the share | %"
   lead: >-
     Take the daily returns of a small company, less the risk-free rate, next to the size factor, which
@@ -351,8 +351,8 @@ factor-asset-correlations:
 
 factor-correlations:
   names:
-    "Factor A Return": "Daily return of the value factor | value"
-    "Factor B Return": "Daily return of the momentum factor | momentum"
+    "Factor A Return": "Monthly return of the value factor | 6 months"
+    "Factor B Return": "Monthly return of the momentum factor | 6 months"
   yaxis: "Return of value | %"
   lead: >-
     Take six months of two factors, value and momentum. In most months one earns money when the other
@@ -1280,6 +1280,7 @@ probabilistic-momentum:
     N: o
   formula: 1
 maximum-daily-return:
+  yaxis: "Daily return | %"
   names:
     "\\texttt{top}": "Number of largest days averaged | 5"
     "R_{k}": "Return of the k-th largest day | 6%, 4%, 3%, 3% and 2%"
@@ -1493,6 +1494,7 @@ short-term-reversal:
     R_{t-1}: a
   formula: 0
 medium-term-reversal:
+  yaxis: "Monthly return | %"
   names:
     "R_{t-m}": "Monthly return, m months before | 4%, -2% and 5%"
   title: "Eighteen monthly returns: the six oldest, from 18 to 13 months back, count"
@@ -1509,6 +1511,7 @@ medium-term-reversal:
     R_{t-m}: a
   formula: 0
 long-term-reversal:
+  yaxis: "Monthly return | %"
   names:
     "R_{t-m}": "Monthly return, m months before | -5%, 4% and -5%"
   lead: >-
@@ -2000,8 +2003,8 @@ compound-growth-rate:
   chart: 'Ethereum grew at 32% a year, ahead of Bitcoin at 24% and the benchmark at 15%:'
 correlation-matrix:
   names:
-    "\\text{Return}_{A}": "Monthly return of stock A | stock A"
-    "\\text{Return}_{B}": "Monthly return of stock B | stock B"
+    "\\text{Return}_{A}": "Monthly return of stock A | 12 months"
+    "\\text{Return}_{B}": "Monthly return of stock B | 12 months"
     "\\sigma_{A}": "Volatility of stock A | 1.13"
     "\\sigma_{B}": "Volatility of stock B | 1.13"
   draw: true
@@ -2043,6 +2046,7 @@ covariance-matrix:
   alt: "A grid of the covariances of three assets, with 3.25 for stocks A and B outlined."
 
 return-statistics:
+  yaxis: "Result of the trade | %"
   title: "Eleven wins of 3% and nine losses of 2% give 0.75% per trade"
   lead: >-
     Take 20 trades. Eleven of them win 3% on average and nine lose 2%, the dashed lines. The win rate
@@ -2125,8 +2129,8 @@ cokurtosis:
 stability-of-returns:
   title: "A straight line explains 85% of the path of the total return"
   names:
-    "\\text{Cumulative Log Return}_{t}": "Cumulative log return up to each month | total return"
-    "t": "Month counted from the start | month"
+    "\\text{Cumulative Log Return}_{t}": "Cumulative log return up to each month | 10 months"
+    "t": "Month, counted from the start | 1 to 10"
   yaxis: "Total return since the start | %"
   lead: >-
     Take a fund that earns a little under 1% a month, some months more and some less. If it earned exactly

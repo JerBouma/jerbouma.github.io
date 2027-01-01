@@ -517,8 +517,8 @@ geodesic-shrinkage:
     "\\lambda_{k}": "Eigenvalue of the first pattern | 242.5"
     "\\delta": "Shrinkage intensity | 50%"
     "\\nu": "Average variance of all stocks | 122.1"
-    "v_{k}": "Eigenvector of the first pattern | unit length"
-    "v'_{k}": "Transpose of the eigenvector | unit length"
+    "v_{k}": "Eigenvector of the first pattern | length 1"
+    "v'_{k}": "Transpose of the eigenvector | length 1"
   lead: >-
     Take Stock A and Stock B, whose returns hold a strong pattern of 242.5 and a weak one of 1.6. Halfway
     to the target, each strength becomes the geometric average of itself and 122.1. The correlation falls
@@ -1680,9 +1680,9 @@ distributionally-robust-cvar-weights:
   chart: 'The robust mean-CVaR mix gives Johnson & Johnson 41% and Apple 6%:'
 efficient-frontier:
   names:
-    "w^{T}": "Weights of the two stocks | 0.5 and 0.5"
+    "w^{T}": "Weights of the stocks, as a row | 0.5 and 0.5"
     "\\Sigma": "Variances and covariance of the stocks | 400, 64 and 32"
-    "w": "Weights of the two stocks | 0.5 and 0.5"
+    "w": "Weights of the stocks, as a column | 0.5 and 0.5"
   yaxis: "Return of the mix | %"
   title: "Return (%) for each volatility (%) of the best mixes of two stocks"
   lead: >-
@@ -1727,6 +1727,7 @@ critical-line-weights:
   formula: 1
   numbers: "1 - [o:0.6] = [a:0.4]"
 risk-contributions:
+  yaxis: "Distance from the average | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Risk added by each unit of Stock A | 15.52%"
@@ -1745,6 +1746,7 @@ risk-contributions:
     "\\text{MC}_{i}": a
   formula: 3
 conditional-value-at-risk-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Loss of Stock A in the worst years, on average | 21.5%"
@@ -1762,6 +1764,7 @@ conditional-value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 semideviation-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Semideviation of Stock A alone | 10.13%"
@@ -1779,6 +1782,7 @@ semideviation-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 mean-absolute-deviation-contribution:
+  yaxis: "Distance from the average | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Average distance of Stock A from its average | 12.28%"
@@ -1796,6 +1800,7 @@ mean-absolute-deviation-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 conditional-drawdown-at-risk-contribution:
+  yaxis: "Fall below the highest point | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Fall of Stock A in the deepest years, on average | 21.5 points"
@@ -1816,6 +1821,7 @@ conditional-drawdown-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 6
 worst-realization-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Loss of Stock A in the worst year | 25%"
@@ -1832,6 +1838,7 @@ worst-realization-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 gini-mean-difference-contribution:
+  yaxis: "Return of the mix | %"
   title: "Yearly returns of the mix, by stock: Stock A brings 81% of the Gini mean difference"
   names:
     "w_{i}": "Weight of Stock A | 60%"
@@ -1849,6 +1856,7 @@ gini-mean-difference-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 lower-partial-moment-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Average shortfall of Stock A a year | 5.2 points"
@@ -1866,6 +1874,7 @@ lower-partial-moment-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 maximum-drawdown-contribution:
+  yaxis: "Fall below the highest point | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Fall of Stock A in the deepest drawdown | 25 points"
@@ -1886,6 +1895,7 @@ maximum-drawdown-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 average-drawdown-contribution:
+  yaxis: "Fall below the highest point | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Average fall of Stock A below its high | 8.2 points"
@@ -1905,6 +1915,7 @@ average-drawdown-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 ulcer-index-contribution:
+  yaxis: "Fall below the highest point | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Risk added by each unit of Stock A | 11.62 points"
@@ -1924,6 +1935,7 @@ ulcer-index-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 value-at-risk-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Loss of Stock A in the second-worst year | 18%"
@@ -1942,6 +1954,7 @@ value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 entropic-value-at-risk-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Weighted loss of Stock A in the worst years | 22.7%"
@@ -1961,6 +1974,7 @@ entropic-value-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 tail-gini-contribution:
+  yaxis: "Return of the mix | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Risk added by each unit of Stock A | 20.9%"
@@ -1978,6 +1992,7 @@ tail-gini-contribution:
     "\\text{MC}_{i}": a
   formula: 6
 kurtosis-contribution:
+  yaxis: "Distance from the average | %"
   title: "Yearly distance from the average, by stock: Stock A brings 82% of the kurtosis"
   names:
     "w_{i}": "Weight of Stock A | 60%"
@@ -1998,6 +2013,7 @@ kurtosis-contribution:
     "\\text{MC}_{i}": a
   formula: 3
 drawdown-at-risk-contribution:
+  yaxis: "Fall below the highest point | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Fall of Stock A in that year | 18%"
@@ -2017,6 +2033,7 @@ drawdown-at-risk-contribution:
     "\\text{MC}_{i}": a
   formula: 4
 entropic-drawdown-at-risk-contribution:
+  yaxis: "Fall below the highest point | %"
   names:
     "w_{i}": "Weight of Stock A | 60%"
     "\\text{MC}_{i}": "Weighted fall of Stock A in the deepest years | 23.1%"

@@ -2,6 +2,10 @@
 module DocsIllustrations
   DRAWINGS ||= {}
 
+  DRAWINGS["technicals/relative-strength"] = lambda do |d|
+    d.given(d.signed(["Relative strength rating", "Relative strength rating"], [35, 62, 81, 94, 12], [:n, :n, :a, :a, :n], :labels => %w[A B C D E].map { |n| d.s("Stock #{n}", n) }, :levels => [[80, :o, nil]]), ["Leaders, rated 80 or more", :a, :bar], ["The level of 80", :o, :dash])
+  end
+
   DRAWINGS["technicals/accumulation-distribution-line-adl"] = lambda do |d|
     d.given(d.plot(["Money flow added up day by day", "Money flow, added up"],[-0.6, 29.6],[-7.33, 54.59],[[:line,[[0,33.8],[1,36.3],[2,39.1],[3,36.6],[4,27.6],[5,24.6],[6,16.2],[7,10.8],[8,-3.2],[9,11.8],[10,4.1],[11,4.5],[12,11.7],[13,21.5],[14,15.5],[15,5.5],[16,10.9],[17,16.8],[18,12.1],[19,17.8],[20,21.5],[21,29.2],[22,16.3],[23,27.6],[24,46],[25,48.4],[26,44.4],[27,37],[28,41],[29,19.2]],:m],[:dot,28,41,:a],[:dot,29,19.2,:o]],:ticks=>[[0,["Start", "Start"]],[15,["15", "15"]],[29,["Day 30", "30"]]]), [["Running total of money flow", "Running total"], :m, :line], [["Yesterday: 41", "Yesterday: 41"],:a,:dot], [["Today: 41 - 21.8 = 19.2", "Today: 41 - 21.8 = 19.2"],:o,:dot])
   end

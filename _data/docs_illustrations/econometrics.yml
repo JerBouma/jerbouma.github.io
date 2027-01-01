@@ -1078,6 +1078,7 @@ synthetic-control:
     "\\text{Gap}_{\\text{post}}": a
   chart: 'Boeing after the grounding of the 737 MAX 9 in January 2024, against a mix of five other aerospace companies:'
 arch-lm-test:
+  yaxis: "Squared return | "
   title: "Large squared returns follow other large squared returns"
   names:
     "T": "Number of returns | 500 days"
@@ -1214,6 +1215,7 @@ d-agostino-pearson-test:
     Z_{1}: a
     Z_{2}: o
 runs-test:
+  yaxis: "Direction of the day | 1=Up, -1=Down"
   names:
     "R": "Number of runs | 7"
     "\\mathbb{E}\\left[R\\right]": "Expected number of runs"
@@ -1714,6 +1716,7 @@ rainbow-test:
     k: "y"
   chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is close to 1, so nothing points to a curve:'
 harvey-collier-test:
+  yaxis: "Forecast error | "
   title: "Forecast errors are mostly positive: the relation is not a straight line"
   names:
     "m": "Number of recursive residuals | 28"
@@ -2844,6 +2847,8 @@ out-of-sample-validation:
   title: Forecasts for the last four days, which the model never saw
   chart: 'The forecast errors for Bitcoin and Ethereum over the last year of the data, which the model had not seen, in dollars:'
 diebold-mariano-test:
+  yaxis: "Error of A less error of B | "
+  title: "Difference in error between two forecasts on 40 days, mostly above zero"
   names:
     "\\operatorname{mean}\\left(d\\right)": "Average difference in loss | 0.3"
     "\\gamma_{0}": "Variance of the loss differences | 1.2"
@@ -3165,6 +3170,7 @@ event-study:
   chart: 'Nvidia''s return around its earnings release of May 2023, beyond what its beta to the market explains:'
 
 markov-regime-switching:
+  yaxis: "Daily return | %"
   title: "Daily returns are far more volatile from day 25 to day 40"
   names:
     "\\mu(S_{t})": "Average return in the volatile regime | -0.5%"
@@ -3290,6 +3296,7 @@ move-significance:
     "\\sigma_{t}": o
   title: A 4.65% fall is about three times the stock's usual daily move
 streaks:
+  yaxis: "Direction of the day | 1=Up, -1=Down"
   lead: >-
     Take the direction of a share over 16 days. The longest streak runs from day 9 to day 14, six days up in a row.
     The first and the last day both belong to it, so 1 is added to the difference:

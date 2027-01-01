@@ -592,6 +592,7 @@ hill-estimator:
   alt: "The Hill shape for one to six of the largest losses, falling from 0.9 to 0.5."
 
 pickands-estimator:
+  yaxis: "Loss of the day | %"
   title: "The 4th, 8th and 16th largest losses give the shape of the tail: 8%, 5% and 3%"
   names:
     "X_{k}": "Loss at rank k, the 4th here | 8%"
@@ -742,6 +743,7 @@ financial-turbulence:
     d' \cdot \Sigma^{-1} \cdot d: a
     N: o
 entropic-risk-measure-erm:
+  yaxis: "Weight of the return | "
   names:
     "z": "Risk aversion | 1"
     "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": "Average of the exponentials of the returns | 4.95"
@@ -781,6 +783,7 @@ higher-moment-coherent-risk-hmcr:
     "\\alpha": v
   title: Risk at each level of the tail, lowest at a level of 2.86
 expected-quadratic-shortfall-eqs:
+  yaxis: "Squared loss | "
   title: "Squared losses of 20 days: the worst 10% are at 9 or higher"
   names:
     "\\zeta": "Level of the squared losses | 9"
@@ -936,8 +939,9 @@ conditional-expected-drawdown-ced:
     "\\alpha": g
     k: "y"
 drawdown-at-risk-dar:
+  yaxis: "Fall below the highest value so far | %"
   names:
-    "Drawdown": "Drawdown from the running peak"
+    "Drawdown": "Drawdown from the running peak | 20 days"
     "\\alpha": "Tail probability | 10%"
   lead: >-
     Take the value of a fund over twenty days and its fall below the highest value so far on each day, sorted from
@@ -985,6 +989,7 @@ drawdown-statistics:
     "\\text{Drawdown}_{T}": a
     "\\text{Drawdown}_{\\text{Trough}}": o
 average-drawdown:
+  yaxis: "Fall below the highest value so far | %"
   names:
     "\\text{Drawdown}_{t}": "Sum of the falls below the high | -69.7%"
     "m": "Number of days below the high | 14"
@@ -1958,8 +1963,8 @@ best-fitting-copula:
 copula-parameters:
   title: "Ranks of two shares over 20 days"
   names:
-    "\\Phi_{\\text{inv}}(u)": "Normal score of share A | Φ⁻¹(u)"
-    "\\Phi_{\\text{inv}}(v)": "Normal score of share B | Φ⁻¹(v)"
+    "\\Phi_{\\text{inv}}(u)": "Normal score of share A | 20 days"
+    "\\Phi_{\\text{inv}}(v)": "Normal score of share B | 20 days"
   yaxis: "Rank of share B | "
   lead: >-
     Take twenty days of two shares that move together, and replace each return by its rank within its own share,
@@ -1975,7 +1980,7 @@ copula-parameters:
 copula-simulation:
   title: "A random number of 0.9 gives a return of 1.8% for Stock A"
   names:
-    "A": "Past returns of Stock A | its history"
+    "A": "Past returns of Stock A | 20 days"
     "U": "Drawn number for Stock A | 0.9"
   yaxis: "Share of past days below | "
   lead: >-
@@ -2321,8 +2326,8 @@ amihud-illiquidity:
 roll-spread:
   title: "Trade prices that alternate between a bid of 99.9 and an ask of 100.1"
   names:
-    "\\Delta P_{t}": "Price change of a trade"
-    "\\Delta P_{t-1}": "Price change of the trade before"
+    "\\Delta P_{t}": "Price change of a trade | 12 trades"
+    "\\Delta P_{t-1}": "Price change of the trade before | 12 trades"
   yaxis: "Price | "
   lead: >-
     Take twelve trades that bounce between a bid of 99.9 and an ask of 100.1. A fall is often followed by a rise,
@@ -2861,7 +2866,7 @@ execution-schedule:
 hedging:
   title: "A hedge of 1.6 for each 1 of the position gives the lowest volatility"
   names:
-    "\\rho": "Correlation of the two | 0.8"
+    "\\rho": "Correlation of the stock and the fund | 0.8"
     "\\sigma_{S}": "Volatility of the stock | 3%"
     "\\sigma_{F}": "Volatility of the index fund | 1.5%"
   yaxis: "Volatility of the two together | %"
