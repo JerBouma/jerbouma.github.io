@@ -28,6 +28,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 # average weekly earnings of Great Britain, whole economy, total pay, seasonally adjusted (KAB9)
 EARNINGS = "employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms"
 ONS = "Office for National Statistics, average weekly earnings (KAB9)"
+CPI = "Office for National Statistics, consumer price index (D7BT)"
 BOE = "Bank of England, A millennium of macroeconomic data (v3.1)"
 OECD = "OECD, GDP per hour worked"
 
@@ -87,7 +88,7 @@ def charts() -> dict:
             + ", ".join(behind[:-1]) + f" and {behind[-1]}.",
             "Each year is the average of its twelve months against the average of the year before. Earnings are total pay including bonuses, for Great Britain; prices are the consumer price index of the United Kingdom.",
         ],
-        "source": ONS + "; consumer price index of the United Kingdom",
+        "source": "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
         "x": list(growth.index),
         "series": [
             {"name": "Pay", "data": values(growth["Pay"])},
@@ -108,7 +109,7 @@ def charts() -> dict:
             f"Real pay was highest in March 2008 and lowest in {month_name(low)}, {100 - real.loc[low]:.1f}% lower. In December 2019 it was still {100 - real.loc['2019-12']:.1f}% below March 2008.",
             "Earnings are total pay including bonuses, seasonally adjusted. The Office for National Statistics deflates them with a price index that includes housing costs (CPIH), which gives slightly different figures.",
         ],
-        "source": ONS + "; consumer price index of the United Kingdom",
+        "source": "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
         "x": list(part.index),
         "series": [{"name": "Real weekly pay", "data": values(part, 2)}],
         "format": "number",
@@ -169,7 +170,7 @@ def charts() -> dict:
             + ", ".join(f"{a} to {b}, {-d:.0%}" for a, b, _, d in spells) + ".",
             "Yearly averages. The Bank of England's series ends in 2016 and is carried on with average weekly earnings divided by consumer prices. The year 2021 is lifted by the pandemic, when many of the lowest paid were out of work or on furlough, which raised the average of those still paid; on the monthly figures real pay only stayed above its level of March 2008 from July 2025.",
         ],
-        "source": BOE + "; " + ONS,
+        "source": BOE + "; " + "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
         "x": names,
         "series": [{"name": "Years", "data": [s[2] for s in spells]}],
         "format": "count",
@@ -195,7 +196,7 @@ def charts() -> dict:
             f"The first high is March 2008 and the second {month_name(second_peak)}. After the first, real pay was lowest {100 - first.min():.1f}% below it, after {int(first.values.argmin())} months; after the second {100 - second.min():.1f}% below, after {int(second.values.argmin())} months. It stayed above the high of {month_name(second_peak)} from {month_name(back_second)}, {gap(second_peak, back_second)} months later, and above that of March 2008 from {month_name(back_first)}, {gap('2008-03', back_first)} months later.",
             f"In December 2025 real weekly pay was {real.loc['2025-12'] - 100:.1f}% above March 2008.",
         ],
-        "source": ONS + "; consumer price index of the United Kingdom",
+        "source": "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
         "tabs": [
             {
                 "type": "line",

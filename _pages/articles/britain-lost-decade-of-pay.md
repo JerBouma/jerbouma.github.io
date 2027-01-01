@@ -4,7 +4,7 @@ seo_title: "UK Real Wages Since 2008: Britain's Lost Decade of Pay"
 date: 2037-12-01 15:00:00 +0100
 last_modified_at: 2037-12-01
 permalink: /articles/britain-lost-decade-of-pay
-excerpt: "After the financial crisis, a week's pay in Britain bought about a tenth less by 2014 than in the spring of 2008. It took until 2025 to buy more again, the longest wait for real wages since the wars with Napoleon."
+excerpt: "After the financial crisis, a week's pay in Britain bought about a tenth less by 2014 than in the spring of 2008. Only from 2025 did it stay above that level, after the longest wait for real wages since the wars with Napoleon."
 description: "How UK real wages fell after 2008 and took 17 years to recover: pay growth against inflation, the productivity puzzle and the longest squeeze since 1822."
 layout: single
 classes: wide-sidebar article-document
@@ -16,8 +16,8 @@ series: history
 standfirst: "The financial crisis of 2008 hit Britain's banks first and its workers for much longer. Pay kept rising on paper, but for years it bought less than before, and a whole generation started work in that time."
 cover:
   image: /assets/images/articles/britain-lost-decade-of-pay/cover.jpg
-  alt: "Two cyclists and people on foot cross a bridge over the Thames in London on an April evening, blurred by their speed, with office blocks and towers on the far bank under a grey sky."
-  credit: "Commuters, London, 10 April 2012, by jacme31, CC BY-SA 2.0 (Flickr via Wikimedia Commons, cropped)"
+  alt: "Two cyclists and people on foot cross Waterloo Bridge in London on an April evening, blurred by their speed, with office blocks and towers on the far bank under a grey sky."
+  credit: "Commuters on Waterloo Bridge, London, 10 April 2012, by jacme31, CC BY-SA 2.0 (Flickr via Wikimedia Commons, cropped)"
   link: "https://commons.wikimedia.org/wiki/File:Commuters_(6970826924).jpg"
   position: "50% 60%"
   creator: "jacme31"
@@ -26,7 +26,7 @@ cover:
 
 On 22 June 2010 George Osborne, chancellor for six weeks, stood up in the House of Commons with what he called an emergency budget. The crisis had left a hole in the public finances, and he set out the cuts to close it. One of them was a pay freeze of two years for most people who worked for the state, from nurses to civil servants, with only a small rise for those on the lowest pay.[^budget] When the freeze ended, rises were held to 1% a year until 2018. Pay in the private sector went much the same way, without any freeze.
 
-How far did British pay fall behind prices after 2008, and why did it take so long to come back? A week's pay bought about a tenth less in the spring of 2014 than in the spring of 2008, and it was not back at its old level until 2025, seventeen years later. On yearly figures it is the longest wait since the wars with Napoleon. It matters because over the long run pay can only grow as fast as what a worker produces in an hour, and after 2008 that stopped growing as well. I use the Office for National Statistics' average weekly earnings and consumer prices, monthly from 2000 to 2025, the OECD's figures for output per hour, and the Bank of England's millennium dataset for the wages of the two centuries before.
+How far did British pay fall behind prices after 2008, and why did it take so long to come back? A week's pay bought about a tenth less in the spring of 2014 than in the spring of 2008, and it only stayed above its old level from 2025, seventeen years later. On yearly figures it is the longest wait since the wars with Napoleon. It matters because over the long run pay can only grow as fast as what a worker produces in an hour, and after 2008 that stopped growing as well. I use the Office for National Statistics' average weekly earnings and consumer prices, monthly from 2000 to 2025, the OECD's figures for output per hour, and the Bank of England's millennium dataset for the wages of the two centuries before.
 
 ## Prices Ran Ahead of Pay for Seven Years
 
@@ -55,7 +55,7 @@ fall = pound.loc["2009"] / pound.loc["2007"] - 1
 
 **Pay growth fell from more than 4% a year before the crisis to about 1%, well below inflation.**
 
-The gap was never large in one year, a point or two, which is why it took a while before people called it a squeeze. In 2011 prices rose more than 4% while pay rose a little over 2%. Pay growth did not pick up when inflation came down either. Pay only caught up with prices in 2015, when cheap oil brought inflation down to almost nothing.
+The gap was never large in one year, a point or two, which is why it took a while before people called it a squeeze. In 2011 prices rose more than 4% while pay rose a little over 2%. Pay growth did not pick up when inflation came down either, and pay only caught up with prices in 2015, when cheap oil brought inflation down to almost nothing.
 
 ## A Week's Pay Bought a Tenth Less
 
@@ -75,17 +75,24 @@ prices = economics.get_consumer_price_index(countries="United Kingdom", period="
 real_pay = (pay / prices).rolling(3).mean()
 real_pay = real_pay / real_pay.loc["2008-03"] * 100
 real_pay = real_pay.loc["2000-01":"2019-12"]
+
+# the rise in unemployment after 2007 and after 1979, yearly
+history = Economics(start_date="1700-01-01")
+unemployment = history.get_millennium_of_macroeconomic_data(series="Unemployment rate")["Unemployment rate"]
+unemployment.index = unemployment.index.year
+rise_after_2007 = unemployment.loc[2008:2013].max() - unemployment.loc[2007]
+rise_after_1979 = unemployment.loc[1980:1986].max() - unemployment.loc[1979]
 ```
 {% endcapture %}
 {% include ft-chart.html id="lwp-real" src="/assets/data/article-charts.json" label="Real average weekly earnings in Britain, March 2008 = 100, January 2000 to December 2019" code=code_real mcp="What were the average weekly earnings of the United Kingdom divided by its consumer price index in each month from January 2000 to December 2019, with March 2008 at 100?" %}
 
 **Even at the end of 2019, just before the pandemic, real pay was still about 4% below its level of 2008.**
 
-On the payslip it didn't look like a cut, as the amount still went up a little every year. What changed was how much of the weekly shopping it paid for. Next to that, the loss was spread over many people. Unemployment rose far less than in the recessions of the early 1980s and 1990s, and economists at the Institute for Fiscal Studies found that real pay had fallen for people who stayed in the same job, not because cheaper workers had taken the place of dearer ones.[^ifs] My reading is that employers held on to their staff and paid them less in real terms, instead of letting them go.
+On the payslip the amount still went up a little in most years, so it never looked like a cut, but each year it paid for a little less of the weekly shopping. Next to that, the loss was spread over many people. Unemployment rose by less than half as much as in the recession of the early 1980s, and economists at the Institute for Fiscal Studies found that real pay had fallen for people who stayed in the same job, not because cheaper workers had taken the place of dearer ones.[^ifs] I think employers held on to their staff and paid them less in real terms, where in earlier recessions they would have let them go.
 
 ## Output per Hour Stopped Growing
 
-Over the long run a worker's pay follows what that worker produces. Output per hour is the value of everything the economy makes, after inflation, divided by the hours everyone worked. For almost thirty years before the crisis it grew a little over 2% a year in Britain, with only a dip in each recession:
+Over the long run a worker's pay follows what that worker produces. Output per hour is the value of everything the economy makes, after inflation, divided by the hours everyone worked. For almost thirty years before the crisis it grew a little over 2% a year in Britain, and after 2008 it more or less stopped:
 
 {% capture code_productivity %}
 ```python
@@ -117,7 +124,7 @@ In 2025 output per hour was about 6% higher than in 2007, after eighteen years. 
 
 ## The Longest Wait Since Napoleon
 
-Real wages have fallen before, and the Bank of England's dataset, which carries them back for centuries, shows how often.[^boe] On yearly figures a fall usually lasted a few years before pay bought more again. The spells below an earlier high that lasted longest were these:
+Real wages have fallen before, and the Bank of England's dataset, which carries them back for centuries, shows how often.[^boe] I followed [eight centuries of English real wages](/articles/english-real-wages-800-years) in a separate article. On yearly figures a fall usually lasted a few years before pay bought more again. The spells below an earlier high that lasted longest were these:
 
 {% capture code_spells %}
 ```python
@@ -150,13 +157,13 @@ longest = sorted(spells, key=lambda spell: -spell[2])[:6]
 {% endcapture %}
 {% include ft-chart.html id="lwp-spells" src="/assets/data/article-charts.json" label="The six longest spells of British real wages below an earlier high, 1800 to 2025" code=code_spells mcp="Using the Bank of England's millennium of macroeconomic data, in which years from 1800 to 2016 was the real consumption wage of the United Kingdom below its highest level of the years before, and which spells lasted longest?" %}
 
-**The fall after 2007 was smaller than those of the nineteenth century, but it lasted longer than all but one.**
+**Of the long spells since 1800, the one after 2007 had one of the smallest falls, but only one spell lasted longer.**
 
-The one longer spell ran from 1803 to 1822, the years of the wars with Napoleon and their aftermath. They brought war taxes, bad harvests and the Corn Laws of 1815, which kept the price of bread high, and real wages fell by almost a fifth. After 2007 the fall was less than a tenth on yearly figures, but it dragged on. Even the slump between the two world wars, with mass unemployment in the north of England, was over sooner. When Mark Carney, then governor of the Bank of England, spoke in Liverpool in December 2016, he said real earnings had grown "at the slowest rate since the mid-19th Century" and called it "the first lost decade since the 1860s".[^carney]
+The one longer spell ran from 1803 to 1822, the years of the wars with Napoleon and their aftermath. They brought war taxes, bad harvests and the Corn Laws of 1815, which kept the price of bread high, and real wages fell by almost a fifth. After 2007 the fall was less than a tenth on yearly figures, but it dragged on: real wages stayed below their high of 2007 for thirteen years, until 2021, a year lifted by the pandemic. Even the slump between the two world wars, with mass unemployment in the north of England, was over sooner. When Mark Carney, then governor of the Bank of England, spoke in Liverpool in December 2016, he said real earnings had grown "at the slowest rate since the mid-19th Century" and called it "the first lost decade since the 1860s".[^carney]
 
 ## Then and Now: Pay Fought Back After 2022
 
-Pay had barely recovered when the next squeeze came. After Russia's invasion of Ukraine in February 2022, gas and food prices rose sharply, and by the autumn British inflation was above 10%. This time pay did respond. Nurses in England went on strike for the first time, next to rail workers, teachers and junior doctors, and pay rose 6% to 7% a year, faster than at any time since at least 2000. Side by side, the two falls look very different:
+Real pay had only just reached its old level when the next squeeze came. On the monthly figures it touched the high of March 2008 early in 2022, fell back, and was above it again at the end of 2024. After Russia's invasion of Ukraine in February 2022, gas and food prices rose sharply, and by the autumn British inflation was above 10%. This time pay did respond. Nurses, rail workers, teachers and junior doctors went on strike, and pay rose 6% to 7% a year, faster than at any time since at least 2000. Side by side, the two falls look very different:
 
 {% capture code_then_now %}
 ```python
@@ -187,7 +194,7 @@ since_2000 = real_pay.loc["2000-03":] / real_pay.loc["2008-03"] * 100
 
 My reading is that the labour market made the difference: in 2022 employers were short of staff and workers pushed for rises, while after 2008 many were glad to keep their job. The high of early 2022 is a little flattering, as the lowest paid had lost their jobs or were on furlough in the pandemic, which lifted the average of those still paid. In December 2025 a week's pay in Britain bought about 1% more than in March 2008, close to where it had started seventeen years earlier.
 
-For anyone who has to assume real wage growth, in a pension, a wage settlement or a valuation, the series I would watch is output per hour. Pay can rise faster than prices for a few years after a squeeze, as it did after 2022, but only output per hour decides whether it keeps doing so, and at 2025 it had barely grown since 2007.
+For anyone who has to assume real wage growth, in a pension, a wage settlement or a valuation, the series I would watch is output per hour. Pay can rise faster than prices for a few years after a squeeze, as it did after 2022, but in the end output per hour decides whether it keeps doing so, and by 2025 it had barely grown since 2007.
 
 [^budget]: [HM Government, "Government accepts pay review body recommendations" (21 March 2011), on the two-year freeze for public sector workers earning over £21,000 announced in the Budget of June 2010](https://www.gov.uk/government/news/government-accepts-pay-review-body-recommendations--4){:target="_blank"}
 [^vat]: [HM Revenue and Customs, VAT rates: "The standard rate of VAT increased to 20% on 4 January 2011 (from 17.5%)"](https://www.gov.uk/vat-rates){:target="_blank"}
@@ -198,13 +205,13 @@ For anyone who has to assume real wage growth, in a pension, a wage settlement o
 
 ### Data and method
 
-**Source:** average weekly earnings of Great Britain (whole economy, total pay, seasonally adjusted, series KAB9) from the Office for National Statistics and the consumer price index of the United Kingdom, monthly from January 2000 to December 2025; GDP per hour worked from the OECD, yearly from 1980 to 2025; and real consumption wages from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1800 to 2016.
+**Source:** average weekly earnings of Great Britain (whole economy, total pay, seasonally adjusted, series KAB9) from the Office for National Statistics and the consumer price index of the United Kingdom (series D7BT), also from the Office for National Statistics, monthly from January 2000 to December 2025; GDP per hour worked from the OECD, yearly from 1980 to 2025; and real consumption wages from the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1800 to 2016.
 
 **How the series is built:** real pay is average weekly earnings divided by consumer prices. Earnings include bonuses, which makes the months around bonus season noisy, and they are an average over everyone in work, so they rise when low-paid jobs disappear, as in 2020 and 2021. Output per hour is real GDP divided by the total hours worked, in US dollars at 2020 prices and purchasing power. The Bank of England's real consumption wage is earnings per head divided by the price of a household basket.
 
 **What I did to it:** for the monthly charts I took a three-month average of real pay and set March 2008, its highest point before the crisis, to 100. The yearly changes in the first chart compare the average of a year's twelve months with the year before. The trend of output per hour is a straight line through its logarithm from 1980 to 2007, carried forward. For the long spells I carried the Bank of England's series on after 2016 with yearly average weekly earnings divided by consumer prices, and counted the years between each high and the first year the wage was higher again.
 
-**Limits:** the Office for National Statistics' own measure of real pay uses a price index that includes housing costs (CPIH), which gives slightly different figures. Yearly figures say real wages were back above 2007 in 2021, a year lifted by the pandemic; the monthly figures put the recovery in 2025. Average pay says nothing about how the loss was shared between workers. The figures before the twentieth century are reconstructions.
+**Limits:** the Office for National Statistics' own measure of real pay uses a price index that includes housing costs (CPIH), which gives slightly different figures. Yearly figures say real wages were back above 2007 in 2021, a year lifted by the pandemic. The monthly figures reached the old level briefly in early 2022, and stayed above it from 2025. Average pay says nothing about how the loss was shared between workers. The figures before the twentieth century are reconstructions.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads the Office for National Statistics, the OECD and the Bank of England dataset directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 

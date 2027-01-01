@@ -8,7 +8,7 @@
     "Pay rose 4.3% a year on average from 2001 to 2007 and 1.3% from 2009 to 2014. Prices rose faster than pay in 2008, 2009, 2010, 2011, 2012, 2013, 2014 and 2017.",
     "Each year is the average of its twelve months against the average of the year before. Earnings are total pay including bonuses, for Great Britain; prices are the consumer price index of the United Kingdom."
    ],
-   "source": "Office for National Statistics, average weekly earnings (KAB9); consumer price index of the United Kingdom",
+   "source": "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
    "x": [
     "2001",
     "2002",
@@ -100,7 +100,7 @@
     "Real pay was highest in March 2008 and lowest in May 2014, 10.8% lower. In December 2019 it was still 4.3% below March 2008.",
     "Earnings are total pay including bonuses, seasonally adjusted. The Office for National Statistics deflates them with a price index that includes housing costs (CPIH), which gives slightly different figures."
    ],
-   "source": "Office for National Statistics, average weekly earnings (KAB9); consumer price index of the United Kingdom",
+   "source": "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
    "x": [
     "2000-01",
     "2000-02",
@@ -784,7 +784,7 @@
     "Each bar counts the years between a high of the real wage and the first year it was higher again. The deepest fall within each: 1803 to 1822, 19%, 2007 to 2021, 8%, 1822 to 1833, 11%, 1921 to 1931, 8%, 1835 to 1843, 12%, 1843 to 1850, 13%.",
     "Yearly averages. The Bank of England's series ends in 2016 and is carried on with average weekly earnings divided by consumer prices. The year 2021 is lifted by the pandemic, when many of the lowest paid were out of work or on furlough, which raised the average of those still paid; on the monthly figures real pay only stayed above its level of March 2008 from July 2025."
    ],
-   "source": "Bank of England, A millennium of macroeconomic data (v3.1); Office for National Statistics, average weekly earnings (KAB9)",
+   "source": "Bank of England, A millennium of macroeconomic data (v3.1); Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
    "x": [
     "1803 to 1822",
     "2007 to 2021",
@@ -817,7 +817,7 @@
     "The first high is March 2008 and the second February 2022. After the first, real pay was lowest 10.8% below it, after 74 months; after the second 4.8% below, after 10 months. It stayed above the high of February 2022 from August 2025, 42 months later, and above that of March 2008 from July 2025, 208 months later.",
     "In December 2025 real weekly pay was 1.1% above March 2008."
    ],
-   "source": "Office for National Statistics, average weekly earnings (KAB9); consumer price index of the United Kingdom",
+   "source": "Office for National Statistics, average weekly earnings (KAB9) and consumer price index (D7BT)",
    "tabs": [
     {
      "type": "line",
