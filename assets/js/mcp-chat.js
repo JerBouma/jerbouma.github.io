@@ -36,7 +36,6 @@
   };
   var FD_TOPICS = { equities: 'Companies', search_instruments: 'Tickers and ISINs', etfs: 'ETFs', indices: 'Indices',
     currencies: 'Currencies', cryptos: 'Cryptocurrencies', show_options: 'Categories', search_categories: 'Categories' };
-  var CLASS_TOOLS = ['equities', 'etfs', 'indices', 'currencies', 'cryptos'];
   var MODULE_ICONS = { Toolkit: 'fa-table', Discovery: 'fa-compass', Ratios: 'fa-percent', Models: 'fa-diagram-project',
     Options: 'fa-chart-gantt', Technicals: 'fa-chart-line', 'Fixed Income': 'fa-file-invoice-dollar', Risk: 'fa-shield-halved',
     Performance: 'fa-trophy', Econometrics: 'fa-square-root-variable', Economics: 'fa-earth-europe', ETF: 'fa-layer-group',
@@ -583,14 +582,32 @@
     return box;
   }
 
-  // what carries over from one to the other: the names of the calculations and of the filters
-  function samename(calls, code) {
-    var method = code.querySelector('pre').textContent.match(/\bget_\w+/);
-    var filter = calls.some(function (t) { return CLASS_TOOLS.indexOf(t.tool) >= 0 && !/\bquery\b/.test(t.detail); });
-    if (!method && !filter) return null;
-    return el('p', 'mcpc-pair__note', method
-      ? 'Both use the same names: <code>' + method[0] + '</code> is an indicator on the server and a method in Python. The parameters match too, so what you learn in one works in the other.'
-      : 'Both use the same names: every filter on the server is an argument in Python, so what you learn in one works in the other.');
+  // a call in a few words ("Gross Margin of AAPL, MSFT and KO, 2016 to 2025"), with every
+  // argument behind "Full call"; args is a list of [name, value]
+  function callLine(line, args) {
+    return esc(line) + (args.length ? '<details class="mcpc-call"><summary>Full call</summary><dl>' + args.map(function (a) {
+      // (a long list of tickers wraps after a comma)
+      return '<dt>' + esc(a[0]) + '</dt><dd>' + esc(a[1]).replace(/,(?=\S)/g, ',<wbr>') + '</dd>';
+    }).join('') + '</dl></details>' : '');
+  }
+  function callArgs(text) {
+    return (text || '').split(/, (?=[a-z_]+=)/).filter(Boolean).map(function (x) { var at = x.indexOf('='); return [x.slice(0, at), x.slice(at + 1)]; });
+  }
+  function names(text) {
+    var all = text.split(/,\s*/), shown = all.length > 4 ? all.slice(0, 3) : all;
+    if (all.length > 4) return shown.join(', ') + ' and ' + (all.length - 3) + ' more';
+    return shown.length > 1 ? shown.slice(0, -1).join(', ') + ' and ' + shown[shown.length - 1] : shown[0];
+  }
+  function docLine(title, args) {
+    var get = function (k) { return (args.filter(function (a) { return a[0] === k; })[0] || [])[1]; };
+    var about = get('tickers') || get('countries') || get('country');
+    var from = (get('start_date') || '').slice(0, 4), to = (get('end_date') || '').slice(0, 4);
+    return title + (about ? ' of ' + names(about) : '') + (from && to ? (from === to ? ', ' + to : ', ' + from + ' to ' + to) : from ? ', since ' + from : to ? ', until ' + to : '');
+  }
+  // what a call returned, above its full arguments
+  function addReturned(step, text) {
+    var span = step.querySelector('span');
+    span.insertBefore(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + text), span.querySelector('.mcpc-call'));
   }
 
   // the tool calls, one after the other, with the same steps in Python beside them;
@@ -659,8 +676,6 @@
       tools.querySelector('summary').innerHTML = code
         ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>With the MCP server</span> <small>' + used + ' used</small>'
         : '<i class="fas fa-wrench" aria-hidden="true"></i> <span>Used ' + used + '</span>';
-      var note = code && samename(calls, code);
-      if (note) { tools.appendChild(note); follow(); }
       return wait(250);
     }).then(function () { if (code) end(); else tools.open = false; }, function (e) { end(); throw e; });
   }
@@ -1087,8 +1102,8 @@
   function playDoc(body, it, doc) {
     var d = it.doc;
     var asof = 'Saved answer from the documentation';
-    var args = d.a ? ', ' + esc(d.a) : '';
-    return runTools(body, [{ tool: d.tool || 'search_metrics', detail: 'indicator=' + esc(d.i) + args }], doc.code).then(function () {
+    var args = callArgs(d.a);
+    return runTools(body, [{ tool: d.tool || 'search_metrics', detail: callLine(docLine(doc.title || d.t, args), [['indicator', d.i]].concat(args)) }], doc.code).then(function () {
       // the documentation's own text, in its order, each formula where the text introduces it
       var flow = doc.flow || [];
       var first = flow[0] && flow[0].html ? flow[0] : null;
@@ -1141,7 +1156,7 @@
       if (doc.result.chart) return chartSpec(doc.result.chart).then(function (spec) {
         var got = spec && returned(spec);
         var step = body.querySelector('.mcpc-tools li');
-        if (got && got.text && step) step.querySelector('span').appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + esc(got.text)));
+        if (got && got.text && step) addReturned(step, esc(got.text));
         if (got && got.to) asof = 'Saved answer, data to ' + got.to;
         var said = spec && takeaway(spec, doc.title || d.i);
         if (!said) return;
@@ -1309,11 +1324,16 @@
   }
 
   // ---- Finance Database answers ----------------------------------------------------------------------
-  function argText(args) {
-    return Object.keys(args).filter(function (k) { return k !== 'show_columns'; }).map(function (k) {
+  function argList(args) {
+    return Object.keys(args).map(function (k) {
       var v = args[k];
-      return k + '=' + (typeof v === 'object' ? JSON.stringify(v) : v);
-    }).join(', ');
+      return [k, typeof v === 'object' ? JSON.stringify(v) : String(v)];
+    });
+  }
+  // the filters of a search in words: "Netherlands, Semiconductors, primary listings only"
+  function fdLine(args) {
+    if (args.selection) return 'The values of ' + args.selection.replace(/_/g, ' ') + (args.asset_class ? ' for ' + args.asset_class : '');
+    return fdFilters(args).map(function (f) { return f.replace(/^\w+ = /, ''); }).join(', ') || 'Every asset class';
   }
   // what the database holds for the asset class searched, before the result
   function fdIntro(a) {
@@ -1357,11 +1377,11 @@
     return out;
   }
   function playFd(body, a) {
-    return runTools(body, [{ tool: a.tool, detail: esc(argText(a.args)) || 'every asset class' }], a.py && el('code', null, a.py)).then(function () {
+    return runTools(body, [{ tool: a.tool, detail: callLine(fdLine(a.args), argList(a.args)) }], a.py && el('code', null, a.py)).then(function () {
       var step = body.querySelector('.mcpc-tools li span');
       var n = a.total || (a.values && a.values.length);
-      if (step && n) step.appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' +
-        n.toLocaleString('en-US') + (a.total ? (n === 1 ? ' match' : ' matches') : ' values') + (a.rows && a.total > a.rows.length ? ', the first ' + a.rows.length + ' on this page' : '')));
+      if (step && n) addReturned(step.parentNode, n.toLocaleString('en-US') + (a.total ? (n === 1 ? ' match' : ' matches') : ' values') +
+        (a.rows && a.total > a.rows.length ? ', the first ' + a.rows.length + ' on this page' : ''));
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
       return type(p, esc(fdIntro(a)));
