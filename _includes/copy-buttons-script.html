@@ -1,0 +1,16 @@
+<script>
+(function () {
+  // copy buttons with something to copy: an install command, a server URL
+  document.querySelectorAll(".mcp-copy[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var label = b.querySelector(".mcp-copy__label");
+      var done = function () {
+        b.classList.add("is-copied");
+        if (label) { label.dataset.text = label.dataset.text || label.innerHTML; label.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied'; }
+        setTimeout(function () { b.classList.remove("is-copied"); if (label) label.innerHTML = label.dataset.text; }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
+    });
+  });
+})();
+</script>

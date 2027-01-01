@@ -1,3 +1,4 @@
+{% include copy-buttons-script.html %}
 {% comment %}
   Behaviour shared by the MCP server pages (Finance Toolkit and Finance Database):
   the client cards in each .ft-tabs group become horizontal tabs, links to a card
@@ -193,19 +194,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (d) activateTab(d);
     var intro = el && el.closest(".ft-tabs__intro");
     if (intro) intro.parentNode.ftSetMode(intro.dataset.mode);
-  });
-
-  // copy buttons on the install cards
-  document.querySelectorAll(".mcp-copy[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var label = b.querySelector(".mcp-copy__label");
-      var done = function () {
-        b.classList.add("is-copied");
-        if (label) { label.dataset.text = label.dataset.text || label.innerHTML; label.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied'; }
-        setTimeout(function () { b.classList.remove("is-copied"); if (label) label.innerHTML = label.dataset.text; }, 1600);
-      };
-      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
-    });
   });
 
   window.addEventListener("hashchange", revealHashTarget);

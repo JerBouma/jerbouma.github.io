@@ -19,11 +19,15 @@ sidebar:
 image: assets/images/projects/FinanceToolkit.jpg
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
-
 {%- assign ft = site.data.projects.maintained | where: "name", "Finance Toolkit" | first %}
 {%- assign ft_stars = ft.stats | where: "icon", "fa-star" | first %}
 {%- assign ft_dl = ft.stats | where: "icon", "fa-download" | first %}
+<div class="ft-start">
+  <p class="ft-start__lead">The Finance Toolkit is a free, open-source Python package with 1400+ financial metrics, from ratios and valuation models to risk, options and the economy. Every formula is written out in code that you can read, so you know how each number is calculated.</p>
+  <button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="pip install financetoolkit -U" title="Copy the install command"><span class="mcp-copy__tag"><i class="fab fa-python" aria-hidden="true"></i> Install</span><code>pip install financetoolkit -U</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+  <div class="hp-actions"><a href="/projects/financetoolkit/docs" class="hp-btn hp-btn--primary"><i class="fas fa-book" aria-hidden="true"></i> Documentation</a><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost"><i class="fas fa-plug" aria-hidden="true"></i> Use It in Claude or ChatGPT</a><a href="https://github.com/JerBouma/FinanceToolkit" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a></div>
+</div>
+
 <div class="ft-hero">
   <div class="mcp-video-wrapper ft-hero__video">
     <video class="mcp-demo-video" autoplay muted playsinline controls preload="auto" width="1920" height="1080"
@@ -39,15 +43,13 @@ image: assets/images/projects/FinanceToolkit.jpg
   </div>
 </div>
 
-While browsing a variety of websites, I kept finding that the same financial metric can vary a lot per source, and so do the reported financial statements, while little information is given on how the metric was calculated.
+While browsing a variety of websites, I kept finding that the same financial metric can vary a lot per source, while little information is given on how it was calculated. For example, Microsoft's Price-to-Earnings (PE) ratio on the 6th of May, 2023 is reported to be anything from 28.93 (Stockopedia) to 34.4 (Companies Market Cap). These calculations are all correct, but each source applies a different method, and often that method is hidden behind a paid subscription.
 
-For example, Microsoft's Price-to-Earnings (PE) ratio on the 6th of May, 2023 is reported to be 28.93 (Stockopedia), 32.05 (Morningstar), 32.66 (Macrotrends), 33.09 (Finance Charts), 33.66 (Y Charts), 33.67 (Wall Street Journal), 33.80 (Yahoo Finance) and 34.4 (Companies Market Cap). All of these calculations are correct, but each source applies a different method, which leads to different results. Collecting data from multiple sources can therefore lead to a wrong interpretation of the results, since one source could be using a different calculation method than another. That is, if the method is freely available at all; often it is hidden behind a paid subscription.
-
-**This is why I designed the FinanceToolkit**, an open-source toolkit in which all relevant financial methods ([1400+](/projects/financetoolkit/docs)) are written down in the simplest way possible so that the calculation method is completely transparent ([proof](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/valuation_model.py){:target="_blank"}). This way you don't have to depend on metrics from providers that don't share their methods. Given a set of financial statements, you can do the calculations yourself with one consistent set of formulas that anyone can read and understand.
+**This is why I designed the FinanceToolkit**, in which all relevant financial methods ([1400+](/projects/financetoolkit/docs)) are written down in the simplest way possible so that the calculation method is completely transparent ([proof](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/ratios/valuation_model.py){:target="_blank"}). Given a set of financial statements, you can do the calculations yourself with one consistent set of formulas.
 
 Beyond Equities, it supports Options, Currencies, Cryptocurrencies, ETFs, Mutual Funds, Indices, Money Markets, Commodities, Key Economic Indicators and more, allowing you to obtain historical data as well as important performance and risk measurements such as the Sharpe Ratio and Value at Risk.
 
-Finding what to analyse starts with the [Finance Database 🌎](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}, a database of 300,000+ symbols covering Equities, ETFs, Indices, Currencies and Cryptocurrencies, whose tickers go straight into the Finance Toolkit for a full competitive analysis. Company data then comes from Financial Modeling Prep or Yahoo Finance; economic, rates and market data come from the institutions that publish them:
+Finding what to analyse starts with the [Finance Database](/projects/financedatabase), a database of 300,000+ symbols covering Equities, ETFs, Indices, Currencies and Cryptocurrencies, whose tickers go straight into the Finance Toolkit for a full competitive analysis. Company data then comes from Financial Modeling Prep or Yahoo Finance; economic, rates and market data come from the institutions that publish them:
 
 <dl class="ft-sources" aria-label="Data sources of the Finance Toolkit">
   <div><dt>Companies &amp; Markets</dt><dd><span>Financial Modeling Prep</span><span>Yahoo Finance</span><span>Finance Database</span><span>FINRA</span><span>Cboe</span><span>STOXX</span><span>EEX</span><span>ESMA</span><span>DTCC</span></dd></div>
@@ -583,4 +585,5 @@ Generally, it should take less than 15 seconds to retrieve the historical data o
 
 *No, I am not*. I've merely picked them as the primary data provider given that they have a generous free tier and fair pricing compared to other providers. Therefore, any questions related to the data should go through [their contact form](https://site.financialmodelingprep.com/contact){:target="_blank"}. When it comes to any type of ratios, performance metrics, risk metrics, technical indicators or economic indicators, feel free to reach out to me as this is my own work.
 
+{% include copy-buttons-script.html %}
 {% include ft-charts-script.html %}
