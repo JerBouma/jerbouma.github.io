@@ -525,7 +525,8 @@
   }
 
   // The same answer in Python, next to the tool calls. In the code of a full analysis a comment
-  // "# [2] ..." starts the lines that go with the second tool call: they get its number.
+  // "# [2] ..." starts the lines that go with the second tool call. Both show the same number,
+  // counted over the calls that have code, so a lookup in between leaves no gap.
   function python(source) {
     var code = source && (source.nodeType === 1 && source.matches('code') ? source : source.querySelector('td.rouge-code code, td.code code, td.rouge-code pre, td.code pre, code'));
     if (!code) return null;
@@ -538,6 +539,7 @@
       if (m) {
         part = el('span', 'mcpc-code__step');
         part.setAttribute('data-step', m[1]);
+        part.setAttribute('data-no', into.querySelectorAll('.mcpc-code__step').length + 1);
         into.appendChild(part);
         n.textContent = n.textContent.replace(m[0], '# ');
       }
@@ -641,7 +643,8 @@
         follow();
         return wait(calls.length > 2 ? 480 : 700).then(function () {
           li.classList.replace('is-running', 'is-done');
-          if (part) li.replaceChild(el('b', 'mcpc-step', String(i + 1)), li.querySelector('i'));
+          if (part) li.replaceChild(el('b', 'mcpc-step', part.getAttribute('data-no')), li.querySelector('i'));
+          else if (parts.length) li.replaceChild(el('b', 'mcpc-step mcpc-step--extra', '<i class="fas fa-check" aria-hidden="true"></i>'), li.querySelector('i'));
           else li.querySelector('i').className = 'fas fa-check';
         });
       });

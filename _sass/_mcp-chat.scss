@@ -221,6 +221,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
     background: var(--accent-color); color: var(--mcpc-bg, #0b1220); font-family: inherit; font-size: 0.66rem; font-weight: 700; line-height: 1;
   }
+  // a call without Python code beside it, such as a lookup
+  .mcpc-step.mcpc-step--extra { background: var(--mcpc-hover); color: var(--text-muted); font-size: 0.56rem; }
   .mcpc-code {
     display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--mcpc-line); border-radius: 12px; overflow: hidden;
     .mcpc-code__bar {
@@ -236,7 +238,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
     .mcpc-code__step {
       position: relative; display: block; margin: 0 -14px 0 -36px; padding: 0 14px 0 36px; transition: opacity 0.3s ease, background 0.2s ease;
-      &::before { content: attr(data-step); position: absolute; left: 10px; top: 1px; }
+      &::before { content: attr(data-no); position: absolute; left: 10px; top: 1px; }
       &.is-on { background: rgba(148, 163, 184, 0.14); }
       &::before { background: #38bdf8; color: #0b1220; }
     }
