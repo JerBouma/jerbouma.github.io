@@ -367,6 +367,10 @@
   // centred over the chart, scrolling inside when it is taller than the chart
   > * { width: 100%; margin: auto !important; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
   > .highlighter-rouge, > div.language-python { margin: auto !important; }
+  // the code of one view of the chart
+  > .ft-chart-part { border-radius: 12px; }
+  > .ft-chart-part[hidden] { display: none; }
+  .ft-chart-part > .highlighter-rouge, .ft-chart-part > div.language-python { margin: 0 !important; }
 
   // a code panel, not a desktop window: no traffic-light dots
   .code-header::before { display: none; }

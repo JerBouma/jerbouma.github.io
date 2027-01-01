@@ -63,7 +63,7 @@ To build a model of your own on top of it, see my guide to [financial modelling 
 
 ## What It Covers
 
-These are 72 charts from the 12 modules of the Finance Toolkit, all drawn from real data. Select one to open it, with the Python code and the MCP question behind it. The name of a module leads to its documentation.
+The Finance Toolkit calculates **1400+ metrics**, far more than fit on one page. The 72 charts below are a small selection, six from each of its 12 modules. Select one to open it, with the Python code and the MCP question behind it, or select the name of a module to see everything it can calculate.
 
 {% include toolkit-wall.html %}
 
