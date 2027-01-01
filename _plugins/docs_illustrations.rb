@@ -24,7 +24,7 @@ module DocsIllustrations
     kind = kind(spec)
     raise "docs_illustrations: #{name} has no figure" if kind.nil? || (kind == "draw" && own.nil?)
     svgs = [[WIDE, "wide"], [NARROW, "narrow"]].map do |width, cls|
-      pen = Pen.new(width)
+      pen = Pen.new(width, name, spec["color"], spec["numbers"])
       heading, down = pen.heading(spec["title"])
       height = own ? own.call(pen) : send(kind, pen, spec)
       down -= 20 if pen.untitled
@@ -37,8 +37,13 @@ module DocsIllustrations
   class Pen
     attr_reader :out, :w, :size, :untitled
 
-    def initialize(width)
+    # page, letters (the colours of the formula's terms) and numbers (the worked formula) let a value
+    # name its letter in the formula
+    def initialize(width, page = nil, letters = nil, numbers = nil)
       @w = width
+      @page = page
+      @letters = letters
+      @numbers = numbers
       @out = +""
       @size = big? ? 15 : 12
     end
