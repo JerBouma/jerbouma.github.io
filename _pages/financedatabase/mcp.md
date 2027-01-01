@@ -137,7 +137,7 @@ Do you use Gemini, Grok, Microsoft Copilot, Cursor, VS Code or another assistant
 
 ### Moving from the Finance Database Server
 
-Before version 2.5.0 of the Finance Toolkit, the database had an MCP server of its own. The Finance Toolkit server replaces it and searches the same data. If you still use the separate server, add the Finance Toolkit server with the URL above and remove the old one from your assistant, so that it doesn't have to choose between two servers with the same data.
+The database used to have an MCP server of its own. The Finance Toolkit server replaces it and searches the same data. If you still use the separate server, add the Finance Toolkit server with the URL above and remove the old one from your assistant, so that it doesn't have to choose between two servers with the same data.
 
 <script type="application/ld+json">
 {

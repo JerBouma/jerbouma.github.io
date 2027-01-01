@@ -56,7 +56,7 @@ Next to that, I use the [Finance Toolkit MCP server](/projects/financetoolkit/mc
   <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
 </div>
 
-If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and from version 2.5.0 it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page.
+If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page.
 
 ## Connecting Claude Desktop or claude.ai
 

@@ -56,7 +56,7 @@ Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit
 
 A custom app is connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
 
-If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and from version 2.5.0 it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. The Gemini app itself only connects to servers over a public URL, so the local route is for the CLI and other clients.
+If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. The Gemini app itself only connects to servers over a public URL, so the local route is for the CLI and other clients.
 
 ## Connecting Gemini
 

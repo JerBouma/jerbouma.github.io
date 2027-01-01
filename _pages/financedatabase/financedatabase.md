@@ -67,10 +67,10 @@ Before installation, consider starring the project on GitHub which helps others 
 
 <a href="https://github.com/JerBouma/FinanceDatabase" target="_blank"><img width="1353" alt="image" src="https://github.com/JerBouma/FinanceDatabase/assets/46355364/4132edde-72f9-4e32-adfe-8872207f46ff"></a>
 
-The database is used through the [Finance Toolkit](/projects/financetoolkit), version 2.5.0 or higher (Python 3.11 or newer). It finds the instruments in this database and analyses them in the same package:
+The database is used through the [Finance Toolkit](/projects/financetoolkit), which needs Python 3.11 or newer. It finds the instruments in this database and analyses them in the same package:
 
 ```bash
-pip install "financetoolkit>=2.5.0" -U
+pip install financetoolkit -U
 ```
 
 Then within Python use:

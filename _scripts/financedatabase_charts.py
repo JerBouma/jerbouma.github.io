@@ -5,7 +5,7 @@ the Dutch semiconductor companies from those examples into the Finance Toolkit,
 and writes the results to assets/data/financedatabase-charts.json, which the
 page draws with ECharts. Rerun it to refresh the charts:
 
-    pip install "financetoolkit>=2.5.0"
+    pip install financetoolkit
     FINANCIAL_MODELING_PREP_KEY=... python _scripts/financedatabase_charts.py
 
 The Finance Database needs no key. The Finance Toolkit charts (cumulative

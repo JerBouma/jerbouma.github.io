@@ -56,7 +56,7 @@ It works well together with the [Finance Toolkit MCP server](/projects/financeto
 
 You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
-If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and from version 2.5.0 it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
+If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
 
 ## Connecting ChatGPT
 
