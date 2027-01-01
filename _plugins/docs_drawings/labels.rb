@@ -58,6 +58,16 @@ module DocsIllustrations
       hits[:segs].count { |q| crosses?(box, q, a) } + hits[:dots].count { |q| touches?(box, q, b) } * 3 + taken.count { |q| box.near?(q, c, c * 0.7) } * 5
     end
 
+    # is there a line between the middle of one box and that of another
+    def past_a_line?(from, to, segs)
+      a, b = [from, to].map { |q| [(q.l + q.r) / 2.0, (q.t + q.b) / 2.0] }
+      side = ->(p, q, o) { (q[0] - p[0]) * (o[1] - p[1]) - (q[1] - p[1]) * (o[0] - p[0]) }
+      segs.any? do |x1, y1, x2, y2|
+        c, e = [x1, y1], [x2, y2]
+        side.(a, b, c) * side.(a, b, e) <= 0 && side.(c, e, a) * side.(c, e, b) <= 0 && a != b
+      end
+    end
+
     # the moves to try, nearest first; a move sideways counts for less than one up or down, labels are wide
     def moves
       @moves ||= begin
@@ -80,15 +90,17 @@ module DocsIllustrations
         y0 = [[0, frame[3] - box.b].min, frame[1] - box.t].max
         start = box.shift(x0, y0)
         near = { :segs => hits[:segs], :dots => hits[:dots] }
-        best = nil
+        best = other = nil
         moves.each do |dx, dy|
           spot = start.shift(dx, dy)
           next if spot.l < frame[0] - 0.01 || spot.r > frame[2] + 0.01 || spot.t < frame[1] - 0.01 || spot.b > frame[3] + 0.01
           n = clashes(spot, near, taken)
           best = [n, spot, dx, dy] if best.nil? || n < best[0]
-          break if n.zero?
+          next unless n.zero?
+          # a free place on the same side of the lines is better than a nearer one past a line
+          break if best && !past_a_line?(start, spot, hits[:segs]) && (other = [n, spot, dx, dy])
         end
-        n, spot, dx, dy = best || [9, start, 0, 0]
+        n, spot, dx, dy = other || best || [9, start, 0, 0]
         CROWDED << [@page, w, label, n] if n.positive?
         taken << spot
         t(x + x0 + dx, y + y0 + dy, label, ink(tone), at)

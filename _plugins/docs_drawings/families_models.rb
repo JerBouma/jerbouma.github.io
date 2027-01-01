@@ -41,7 +41,7 @@ module DocsIllustrations
     # the required return, the growth and the part that is paid out, for the payout models
     def payout_clear(paid_label, *paid)
       rows(10, [["Required return: 10%", "Required: 10%"], :v, [[10, :v, nil, "10%"]]],
-           [["Growth: 4%, which leaves 6% for the payout", "Growth: 4%"], :o, [[4, :o, nil, "4%"]], 10, ["6% left over", "6% left"]],
+           [["Growth: 4%, which leaves 6% for the payout", "Growth: 4%"], :o, [[4, :o, nil, "4%"]], 10, ["Payout: 6%", "Payout: 6%"]],
            [paid_label, :a, paid], :high => s(46, 42))
     end
 
@@ -291,7 +291,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/justified-multiples"] = lambda do |d|
-    d.given(d.rows(13, [["Price: 13 times earnings of 1", "Price: 13 times earnings of 1"], :m, [[1, :m, nil, "1", 13]]], [["Earnings of 1: half paid out", "Earnings: 1"], :a, [[0.5, :a, nil, "0.5"]], 1, ["Kept: 0.5", "Kept: 0.5"]], :high => d.s(34, 32)), [["Required return: 8%", "Required return: 8%"], :v, :bar], [["Earnings growth: 4% a year", "Growth: 4%"], :o, :bar])
+    d.given(d.rows(13, [["Price: 13 times earnings of 1", "Price: 13 times earnings of 1"], :m, [[1, :m, nil, "1", 13]]], [["Earnings of 1: half paid out", "Earnings: 1"], :a, [[0.5, :a, nil, "0.5"]], 1, ["Retained: 0.5", "Retained"]], :high => d.s(34, 32)), [["Required return: 8%", "Required return: 8%"], :v, :bar], [["Earnings growth: 4% a year", "Growth: 4%"], :o, :bar])
   end
 
   DRAWINGS["models/taffler-z-score"] = lambda do |d|

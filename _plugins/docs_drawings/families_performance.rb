@@ -142,7 +142,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/appraisal-ratio"] = lambda do |d|
-    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Residual volatility (%)", "Own swings (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
+    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Residual volatility (%)", "Residual volatility (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
   end
 
   DRAWINGS["performance/modified-jensen-alpha"] = lambda do |d|

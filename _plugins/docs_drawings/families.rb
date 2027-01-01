@@ -184,7 +184,7 @@ module DocsIllustrations
     # twenty returns as dots under the curve that smooths them, with the worst tenth and a loss
     def smoothed(curve, returns, loss, tone, name, *notes)
       items = [[:under, curve, -6.2, -2.56, :o], [:line, curve, :m], [:line, [[loss, -0.1], [loss, 0.9]], tone, tone == :t], [:dots, returns.map { |r| [r, 0.0] }, :g],
-               [:text, loss - 0.14, 0.98, ["#{name}: #{num(loss)}", "#{name}: #{num(loss)}"], tone, :end], [:text, 2.4, 1.2, ["Width of the smoothing: 0.8", "Width: 0.8"], :v, :start]]
+               [:text, loss - 0.14, 0.98, ["#{name}: #{num(loss)}", "#{name}: #{num(loss)}"], tone, :end], [:text, 2.4, 1.2, ["Bandwidth: 0.8", "Bandwidth: 0.8"], :v, :start]]
       given(plot(["Twenty daily returns, smoothed (%)", "Twenty returns, smoothed (%)"], [-6.2, 5.4], [-0.1, 1.75], items, :ticks => [[-4, "-4"], [-2, "-2"], [0, "0"], [2, "2"], [4, "4"]]), *notes)
     end
 

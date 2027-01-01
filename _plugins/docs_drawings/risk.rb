@@ -58,7 +58,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/hasbrouck-lambda"] = lambda do |d|
-    d.signed(["Return, times its sign and the root of the volume", "Return, sign and root of volume"], E8.zip([50, 40, 60, 30, 80, 20, 45, 55]).map { |r, v| (r.abs * Math.sqrt(v)).round(1) }, :m, :labels => E8.map { |v| "#{v}%" }, :xname => ["Return of each day (%)", "Return (%)"], :notes => [[0.99, 14.2, ["Return: 1.2% on the first day", "Return: 1.2%"], :a, :end], [0.99, 11.9, ["More buyers than sellers: sign 1", "More buyers: sign 1"], :v, :end], [0.99, 9.6, ["Dollars traded that day: 50 million", "Traded: 50 million"], :o, :end]])
+    d.signed(["Return, times its sign and the root of the volume", "Return, sign and root of volume"], E8.zip([50, 40, 60, 30, 80, 20, 45, 55]).map { |r, v| (r.abs * Math.sqrt(v)).round(1) }, :m, :labels => E8.map { |v| "#{v}%" }, :xname => ["Return of each day (%)", "Return (%)"], :notes => [[0.99, 14.2, ["Return: 1.2% on the first day", "Return: 1.2%"], :a, :end], [0.99, 11.9, ["More buyers than sellers: sign 1", "Sign: 1"], :v, :end], [0.99, 9.6, ["Dollars traded that day: 50 million", "Traded: 50 million"], :o, :end]])
   end
 
   DRAWINGS["risk/higher-moment-coherent-risk-hmcr"] = lambda do |d|

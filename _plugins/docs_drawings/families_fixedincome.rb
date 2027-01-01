@@ -36,7 +36,7 @@ module DocsIllustrations
     rate = ->(t) { level.(t) + slope.(t) + bulge.(t) }
     items = [[:at, 5, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:line, rate, :m], [:dot, 5, rate.(5), :m]]
     items += [[:text, 15, 3.72, ["Level: 3.5", "Level: 3.5"], :a, :end], [:text, 5.3, 0.62, ["Slope at five years: +0.29", "Slope: +0.29"], :o, :start], [:text, 5.3, -0.74, ["Curvature at five years: -0.25", "Curvature: -0.25"], :v, :start], [:text, 5.3, 2.95, ["Rate at five years: 3.54", "Rate: 3.54"], :m, :start]]
-    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-0.95, 4.7], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Curve: the three added up", "Curve: the three added up"], :m, :line])
+    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-1.9, 4.7], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Curve: the three added up", "Curve: the three added up"], :m, :line])
   end
 
   DRAWINGS["fixedincome/affordable-loan"] = lambda do |d|
@@ -101,7 +101,7 @@ module DocsIllustrations
 
 
   DRAWINGS["fixedincome/issuer-spreads"] = lambda do |d|
-    d.plot(["Spread of the issuer (points)", "Spread (points)"], [0, 12], [0.3, 1.18], [[:line, [[2, 0.5], [10, 1.0]], :m], [:line, [[5, 0.3], [5, 0.6875]], :v, true], [:dot, 2, 0.5, :a, ["2-year bond: 0.5", "2 years: 0.5"], :downright], [:dot, 10, 1.0, :o, ["10-year bond: 1.0", "10 years: 1.0"], :upleft], [:dot, 5, 0.6875, :m, ["At 5 years: 0.69", "5 years: 0.69"], :downright], [:at, 2, :g, ["2 years", "2"]], [:at, 5, :v, ["5 years", "5"]], [:at, 10, :y, ["10 years", "10"]]], )
+    d.plot(["Spread of the issuer (points)", "Spread (points)"], [0, 12], [0.3, 1.18], [[:line, [[2, 0.5], [10, 1.0]], :m], [:line, [[5, 0.3], [5, 0.6875]], :v, true], [:dot, 2, 0.5, :a, ["2-year bond: 0.5", "0.5"], :downright], [:dot, 10, 1.0, :o, ["10-year bond: 1.0", "10 years: 1.0"], :upleft], [:dot, 5, 0.6875, :m, ["At 5 years: 0.69", "5 years: 0.69"], :downright], [:at, 2, :g, ["2 years", "2"]], [:at, 5, :v, ["5 years", "5"]], [:at, 10, :y, ["10 years", "10"]]], )
   end
 
   DRAWINGS["fixedincome/par-yield"] = lambda do |d|

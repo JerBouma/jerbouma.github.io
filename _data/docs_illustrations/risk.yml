@@ -335,7 +335,7 @@ kernel-cvar:
   names:
     "\\text{Return}_{i} \\cdot \\text{NormalCDF}(u_{i})": "Average of the returns weighted by the tail"
     "h": "Width of the smoothing | 0.8%"
-    "\\text{NormalPDF}(u_{i})": "Average height of the smoothing curve"
+    "\\text{NormalPDF}(u_{i})": "Smoothing kernel, averaged"
     "\\alpha": "Tail probability | 10%"
   yaxis: "Probability density | -"
   lead: >-
@@ -1749,7 +1749,7 @@ news-impact-curve:
     "\\gamma": "Weight of the news | 0.3"
     "\\tau_{1}": "Tilt for the sign of the shock | -0.1"
     "z": "Shock in standard deviations | -2"
-    "\\tau_{2}": "Bend for the size of the shock | 0.07"
+    "\\tau_{2}": "Coefficient of the squared shock | 0.07"
   yaxis: "Next day's variance | "
   lead: >-
     Take a share with a long-run variance of 1.25 and a day with a shock of -2 standard deviations. Two parameters
@@ -1852,7 +1852,7 @@ coefficient-of-variation-cv:
     "\\text{Mean}(\\text{Daily Returns})": "Average of the daily returns | 0.1%"
   lead: "Take two stocks. Stock B is more volatile, at 1.5% a day against 1.2%, but it also earns three times as much. Per point of return it has the lower risk: 5 against 12 for Stock A. For Stock A:"
   draw: true
-  alt: Two stocks with a bar for the swings and one for the average return each.
+  alt: Two stocks with a bar for the volatility and one for the average return each.
   chart: 'Oracle''s coefficient of variation was 28.31 in 2025, the highest of the four series that year:'
   numbers: "\\frac{[a:1.2\\%]}{[o:0.1\\%]} = 12"
   color:

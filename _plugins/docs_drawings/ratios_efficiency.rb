@@ -116,21 +116,10 @@ module DocsIllustrations
 
   # a slope that reaches the ground
   DRAWINGS["ratios/remaining-life-of-fixed-assets"] = lambda do |d|
-    top, h, left = 34, d.s(200, 176), d.s(250, 80)
-    w = d.w - left - 12
-    x, y = ->(v) { left + v * w / 10.0 }, ->(v) { top + h - v * h / 100.0 }
-    d.shape([[0, y.(136)], [x.(0), y.(100)], [x.(0), y.(0)], [0, y.(0)]].map { |a, b| [a, [b, 4].max] }, "f-m")
-    d.shape([[x.(0), y.(100)], [x.(10), y.(0)], [x.(0), y.(0)]], "f-a f-more")
-    d.path(d.poly([[x.(0), y.(100)], [x.(10), y.(0)]]), "p-a", :width => 3)
-    d.path("M#{x.(3)} #{y.(70)}H#{x.(4)}V#{y.(60)}", "p-o", :width => 2.5)
-    d.t(x.(4) + 8, y.(66), ["10 a year", "10 a year"], "o-t")
-    d.circle(x.(0), y.(100), 7, "a-t")
-    d.t(x.(0) + 18, y.(100) - 4, ["Worth 100 now", "100 now"], "a-t")
-    d.t(x.(5), y.(16), ["10 years left", "10 years left"], "t", d.s(:mid, :end))
-    d.t(d.s(20, 6), y.(24), ["Already|depreciated", "Past"], "m", :start, :bold => false)
-    [0, 5, 10].each { |v| d.t(x.(v), top + h + 20, v.zero? ? "Now" : ["Year #{v}", v.to_s], "m", v == 10 ? :end : :mid, :bold => false) }
-    d.line(0, top + h, d.w, top + h, "l")
-    top + h + 26
+    d.plot(["Value of the assets", "Value of the assets"], [-4, 10], [0, 150], [[:fill, [[-4, 140], [0, 100], [0, 0], [-4, 0]], :m], [:fill, [[0, 100], [10, 0], [0, 0]], :a], [:line, [[-4, 140], [0, 100]], :m], [:line, [[0, 100], [10, 0]], :a],
+                                                                               [:line, [[3, 70], [4, 70], [4, 60]], :o], [:text, 4.2, 69, ["Depreciation: 10 a year", "10 a year"], :o, :start], [:dot, 0, 100, :a, ["Worth 100 now", "Now: 100"], :upright],
+                                                                               [:text, 3.6, 22, ["10 years left", "10 years left"], :t], [:text, -2, 40, ["Past years", "Past"], :m]],
+           :ticks => [[0, "Now"], [5, ["Year 5", "5"]], [10, ["Year 10", "10"]]])
   end
 
   DRAWINGS["ratios/net-long-term-asset-turnover"] = lambda do |d|
@@ -138,18 +127,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/fundamental-signals"] = lambda do |d|
-    wd = d.w - d.s(220, 84)
-    x, y = d.axes(0, 16, wd, d.s(184, 164), [0, 4], [94, 133])
-    a, o = [[100, 102, 105, 107, 110], [100, 107, 114, 122, 130]].map { |l| l.each_with_index.map { |v, i| [x.(i), y.(v)] } }
-    d.shape(o + a.reverse, "f-o")
-    d.path(d.poly(a), "p-a", :width => 4)
-    d.path(d.poly(o), "p-o", :width => 4)
-    d.t(wd + 12, y.(130) + 5, ["Change in receivables: +30%", "Receivables|+30%"], "o-t")
-    d.t(wd + 12, y.(120) + 5, ["Difference: 20 points", "20 points"], "t")
-    d.t(wd + 12, y.(110) + 5, ["Revenue: +10%", "Sales|+10%"], "a-t")
-    d.t(0, y.(94) + 20, "A year ago", "m", :start, :bold => false)
-    d.t(wd, y.(94) + 20, "Now", "m", :end, :bold => false)
-    y.(94) + 28
+    a, o = [[100, 102, 105, 107, 110], [100, 107, 114, 122, 130]].map { |l| l.each_with_index.map { |v, i| [i, v] } }
+    d.plot(["Level, a year ago = 100", "Level, a year ago = 100"], [0, 4], [94, 136], [[:fill, o + a.reverse, :o], [:line, a, :a], [:line, o, :o], [:gap, 4, 110, 130, :t, ["20 points", "20 points"], :right],
+                                                                                     [:dot, 4, 130, :o, ["Receivables: +30%", "Receivables: +30%"], :right], [:dot, 4, 110, :a, ["Revenue: +10%", "Sales: +10%"], :right]],
+           :ticks => [[0, ["A year ago", "A year ago"]], [4, "Now"]], :right => [190, 130])
   end
 
   DRAWINGS["ratios/net-capital-expenditure"] = lambda do |d|
@@ -157,7 +138,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/capex-to-operating-cash-flow-ratio"] = lambda do |d|
-    d.share(["Cash from operations: 100", "Cash: 100"], [60, :o, ["Capital expenditure", "Capex"]], [40, :a, ["Left over", "Left over"]])
+    d.share(["Cash from operations: 100", "Cash: 100"], [60, :o, ["Capital expenditure", "Capex"]], [40, :a, ["Free cash flow", "Free cash flow"]])
   end
 
   DRAWINGS["ratios/revenue-per-employee"] = lambda do |d|

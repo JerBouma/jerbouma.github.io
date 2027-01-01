@@ -1760,15 +1760,15 @@ lookback-options:
 heston-model-calibration:
   title: "Variance returns to 0.04 at a speed of 2, with a Feller ratio of 4"
   names:
-    "\\kappa": "Speed of the pull, kappa"
+    "\\kappa": "Mean reversion speed, kappa"
     "\\theta": "Level the variance returns to"
-    "\\sigma": "Size of the swings in variance"
+    "\\sigma": "Volatility of variance"
   yaxis: "Variance of the stock | "
   lead: >-
     Take a stock whose variance is drawn back to a level of 0.04 at a speed of 2, while its own swings have a volatility
     of 0.2. The Feller ratio sets the pull against the swings. Above 1 the variance never reaches zero:
   draw: true
-  alt: A variance that starts at 0.09 and is drawn back to its long-run level of 0.04, with swings around it.
+  alt: A variance that starts at 0.09 and is drawn back to its long-run level of 0.04, with random shocks around it.
   formula: 3
   numbers: "\\frac{2 \\cdot [a:2] \\cdot [o:0.04]}{[v:0.2]^{2}} = 4"
   color:
@@ -2087,10 +2087,10 @@ stochastic-volatility:
   title: "Volatility that changes over time around a long-term level of 20%"
   names:
     "v_{t}": "Variance today"
-    "\\kappa": "Speed of the pull | 2"
+    "\\kappa": "Mean reversion speed | 2"
     "\\theta": "Long-term variance | 0.04"
     "\\Delta t": "Length of one step | 1/12 year"
-    "\\sigma": "Size of the swings in variance | 0.4"
+    "\\sigma": "Volatility of variance | 0.4"
     "\\epsilon": "Random draw | 1"
   yaxis: "Volatility of the stock | %"
   lead: "Take a stock with a volatility of 30%, so a variance of 0.09, and a long-term level of 20%, a variance of 0.04. The next month is pulled down a little and then pushed up by chance:"

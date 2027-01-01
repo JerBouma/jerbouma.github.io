@@ -33,21 +33,10 @@ module DocsIllustrations
   # the year's cash climbs month by month and stops halfway to the line of what is due
   DRAWINGS["ratios/operating-cash-flow-ratio"] = lambda do |d|
     paid = [3, 8, 11, 17, 20, 24, 27, 33, 36, 42, 45, 50]
-    top, h, w = 34, d.s(200, 170), d.w - d.s(190, 84)
-    y = ->(v) { top + h - v * h / 100.0 }
-    x = ->(i) { i * w / 12.0 }
-    pts = [[0, y.(0)]] + paid.each_with_index.flat_map { |v, i| [[x.(i + 0.6), y.(i.zero? ? 0 : paid[i - 1])], [x.(i + 1), y.(v)]] }
-    d.path(d.poly(pts) + "L#{w} #{top + h}Z", "f-a f-more")
-    d.path(d.poly(pts), "p-a", :width => 3)
-    d.line(0, top, d.w, top, "s-o dash")
-    d.t(0, top - 10, ["Falls due within the year: 100", "Due this year: 100"], "o-t")
-    d.arrow(w + 14, y.(50), w + 14, top + 4, "o")
-    d.t(w + 26, y.(74), "50|short", "o-t")
-    d.circle(w, y.(50), 6, "a-t")
-    d.t(w - 12, y.(50) - 12, ["Cash from operations: 50", "Cash: 50"], "a-t", :end)
-    %w[J F M A M J J A S O N D].each_with_index { |m, i| d.t(x.(i + 0.5), top + h + 20, m, "m", :mid, :bold => false) }
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 26
+    pts = [[0, 0]] + paid.each_with_index.flat_map { |v, i| [[i + 0.6, i.zero? ? 0 : paid[i - 1]], [i + 1, v]] }
+    d.plot(["Amount so far", "Amount so far"], [0, 12], [0, 118], [[:fill, [*pts, [12, 0]], :a], [:line, pts, :a], [:level, 100, :o, ["Current liabilities: 100", "Current liabilities: 100"], :start], [:gap, 12, 50, 100, :o, ["50 short", "50 short"], :left],
+                                                                  [:dot, 12, 50, :a, ["Cash from operations: 50", "Cash: 50"], :upleft]],
+           :ticks => [[0, ["January", "January"]], [6, "July"], [12, "December"]])
   end
 
   DRAWINGS["ratios/operating-cash-flow-sales-ratio"] = lambda do |d|
@@ -83,20 +72,10 @@ module DocsIllustrations
 
   # growth bends the payback line: 30 years at a standstill, 12 with growth
   DRAWINGS["ratios/price-to-earnings-growth-ratio-peg"] = lambda do |d|
-    top, h, w = 34, d.s(220, 180), d.w - d.s(20, 6)
-    x = ->(v) { v * w / 30.0 }
-    y = ->(v) { top + h - v * h / 30.0 }
-    grown = (0..60).map { |i| i / 5.0 }.push(12.2).map { |n| [x.(n), y.((1.15**n - 1) / 0.15)] }.select { |_, b| b >= top - 1 }
-    d.shape(grown + [[x.(30), y.(30)]], "f-o")
-    d.path(d.poly([[0, y.(0)], [x.(30), y.(30)]]), "p-m", :width => 2)
-    d.path(d.poly(grown), "p-o", :width => 3.5)
-    d.line(0, top, d.w, top, "s-a")
-    d.t(0, top - 10, ["Price: 30 times the earnings of a year", "Price: 30 years of earnings"], "a-t")
-    d.t(x.(d.s(8.2, 7.4)), y.(19), ["Earnings added up,|growing 15% a year", "Growing|15% a year"], "o-t", :end)
-    d.t(x.(d.s(21, 19)), y.(d.s(16, 12)), ["Earnings added up, without growth", "No growth"], "m")
-    [[12.2, "12 years", "o-t"], [30, "30 years", "m"]].each { |v, l, c| d.line(x.(v), top, x.(v), top + h, "s-m thin"); d.t(v == 30 ? d.w : x.(v), top + h + 20, l, c, v == 30 ? :end : :mid) }
-    d.line(0, top + h, d.w, top + h, "l")
-    top + h + 26
+    grown = [*(0..60).map { |i| i / 5.0 }, 12.2].map { |n| [n, [(1.15**n - 1) / 0.15, 30].min] }
+    d.plot(["Earnings added up", "Earnings added up"], [0, 31], [0, 35], [[:fill, grown + [[30, 30]], :o], [:line, [[0, 0], [30, 30]], :m], [:line, grown, :o], [:level, 30, :a, ["Price: 30 times earnings", "Price: 30"], :start],
+                                                                        [:at, 12.2, :o, ["12 years", "12 years"]], [:at, 30, :m, ["30 years", "30 years"]], [:text, 8, 19, ["Growth of 15% a year", "15% growth"], :o, :end], [:text, 22, 15, ["Without growth", "No growth"], :m, :start]],
+           :ticks => [[0, "0"]])
   end
 
   # a map of growth and price: every ray is one PEG

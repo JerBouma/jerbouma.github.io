@@ -105,7 +105,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/heston-model-calibration"] = lambda do |d|
-    d.given(d.plot(["Variance of the stock over three years","Variance over three years"],[0,3],[0,0.1],[[:level,0.04,:o],[:text,3,0.02,["Long-run level: 0.04","Long run: 0.04"],:o,:end],[:line,(0..60).map{|i| t=i/20.0; [t,0.04+0.05*Math.exp(-2*t)+0.007*Math.sin(i*1.3)*Math.sin(i*0.47)]},:m],[:text,0.42,0.078,["Mean reversion speed: 2", "Mean reversion speed: 2"],:a,:start],[:text,1.6,0.095,["Variance over time","Variance"],:m,:start]],:ticks=>[[0,["Today","Today"]],[1,["1 year","1 year"]],[2,["2 years","2 years"]],[3,["3 years","3 years"]]],:xname=>"Time"), [["Speed of the pull, kappa: 2","Speed: 2"],:a],[["Level it returns to, theta: 0.04","Level: 0.04"],:o],[["Size of the swings, sigma: 0.2","Swings: 0.2"],:v])
+    d.given(d.plot(["Variance of the stock over three years","Variance over three years"],[0,3],[0,0.1],[[:level,0.04,:o],[:text,3,0.02,["Long-run level: 0.04","Long run: 0.04"],:o,:end],[:line,(0..60).map{|i| t=i/20.0; [t,0.04+0.05*Math.exp(-2*t)+0.007*Math.sin(i*1.3)*Math.sin(i*0.47)]},:m],[:text,0.42,0.078,["Mean reversion speed: 2", "Mean reversion speed: 2"],:a,:start],[:text,1.6,0.095,["Variance over time","Variance"],:m,:start]],:ticks=>[[0,["Today","Today"]],[1,["1 year","1 year"]],[2,["2 years","2 years"]],[3,["3 years","3 years"]]],:xname=>"Time"), [["Mean reversion speed, kappa: 2","Speed: 2"],:a],[["Level it returns to, theta: 0.04","Level: 0.04"],:o],[["Size of the swings, sigma: 0.2","Swings: 0.2"],:v])
   end
 
   DRAWINGS["options/ju-zhong-approximation"] = lambda do |d|

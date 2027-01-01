@@ -177,6 +177,8 @@ expenditure-to-gdp:
   chart: 'The United States, Japan and the Netherlands all peaked in 2020, at 47%, 45% and 48% of GDP:'
   title: Government spending of 40% of output, split by what it pays for
 government-deficit:
+  yaxis: "Amount a year | "
+  title: "Spending of 100 and revenue of 80: a deficit of 20"
   lead: >-
     Take a government that spends 100 in a year and collects 80 in revenue. The gap of 20 is its deficit:
   draw: true
@@ -246,6 +248,8 @@ expenditure-by-function-to-gdp:
   formula: 0
   title: Health spending of 8% of GDP, out of 45 of government spending
 government-debt-dynamics:
+  yaxis: "Debt, now = 100 | "
+  title: "A primary balance below the debt-stabilizing one lets debt rise"
   lead: >-
     Take a country whose primary balance is 1% of GDP, while the balance that keeps debt stable is 2%.
     The gap of -1 point means debt keeps rising:
@@ -274,6 +278,8 @@ real-gdp-per-capita:
     In constant national currency, real GDP per person in the Netherlands peaked at 46,652 in 2022 and
     was 46,647 in 2025, while Germany's peaked at 40,642 that year:
 output-gap:
+  yaxis: "Output, potential now = 100 | "
+  title: "Actual output of 97 against a potential of 100: a gap of -3%"
   reword:
     "The formula is as follows": "Where both GDP measures are in real terms."
   lead: >-
@@ -453,6 +459,8 @@ import-price-index:
     Japan's import prices peaked at 30.4% above a year earlier in June 2026, while the US rate reached
     8.1% in September 2026:
 terms-of-trade:
+  yaxis: "Price index | "
+  title: "Export prices of 110 against import prices of 100: terms of trade of 110"
   cut:
     - "The terms of trade show in the current account and, for commodity exporters, in the exchange rate, so read a fall beside those."
   lead: >-
@@ -488,6 +496,7 @@ household-debt-to-income-ratio:
     Australian households owed the most, peaking at about 199% of their income in 2018, while US households'
     debt was 103% in 2015 and fell to 94% in 2020:
 misery-index:
+  yaxis: "Rate | %"
   lead: 'Take an economy with 5% unemployment and 3% inflation. Its misery index is 8, the two added together:'
   draw: true
   alt: Unemployment and inflation stacked over time, 5% and 3% now, together 8%.
@@ -620,6 +629,7 @@ inertial-taylor-rule:
     Balanced Approach Rate: v
   formula: 1
 yield-curve-recession-probability:
+  yaxis: "Probability of a recession | %"
   title: "Probability of a recession of 19.8% at a yield spread of 0.5 points"
   lead: >-
     Take a spread of 0.5 points between the 10-year and 3-month yields. The model turns it into a 19.8% chance of
@@ -761,6 +771,8 @@ real-yield-curve-tips:
 breakeven-inflation-expectations:
   chart: 'The US ten-year breakeven inflation fell from 2.5% in April 2026 to 2.2% in June:'
 yield-decomposition:
+  yaxis: "Yield | %"
+  title: "Yield by maturity: inflation-linked bond plus expected inflation"
   lead: >-
     Take a five-year government bond that yields 4.7%. Of that yield, 2.3% is the real return of an inflation-linked
     bond with the same maturity and 2.4% is breakeven inflation:
@@ -1243,6 +1255,8 @@ unit-labour-costs:
     Total Employment: g
   title: "Pay of 60 an employee for 100 of output a worker: a labour cost of 0.6"
 continuing-jobless-claims:
+  yaxis: "Continued claims, in millions | "
+  title: "Continued claims over four weeks, 1.95 million on average"
   cut:
     - "Rising continued claims with steady initial claims means that people who lose their jobs take longer to find new ones, since the level is a stock of insured unemployed and not a flow of new claims."
   lead: >-
@@ -1293,6 +1307,8 @@ implied-equity-risk-premium:
   chart: 'The implied equity risk premium ranged from 3.7% in October 2026 to 4.8% in April:'
   title: 'Implied premium of 4%: shares return 8%, the 10-year Treasury 4%'
 excess-cape-yield:
+  yaxis: "Yield | %"
+  title: "CAPE yield of 5% against a real bond yield of 2%: an excess of 3 points"
   lead: >-
     Take a market whose CAPE yield is 5% and whose real 10-year bond yields 2%. The excess CAPE yield
     is the gap of 3 points:
@@ -1322,6 +1338,7 @@ equity-bond-yield-gap:
     to zero at -0.21% in April:
   title: 'Yield gap of -0.5 points: shares earn 4%, the 10-year bond 4.5%'
 sahm-rule:
+  yaxis: "Unemployment rate, three-month average | %"
   title: "Unemployment is 1 point above its low, more than the signal of 0.5"
   lead: >-
     Take a three-month average unemployment rate that fell to 4.0% and has climbed to 5.0% since. It crossed the

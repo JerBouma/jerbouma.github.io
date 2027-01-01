@@ -32,28 +32,11 @@ module DocsIllustrations
 
   # two layers of one curve
   DRAWINGS["economics/yield-decomposition"] = lambda do |d|
-    top, h, w = 24, d.s(200, 176), d.w - d.s(200, 6)
-    m = [5, 7, 10, 20, 30]
-    real = [2.3, 2.38, 2.45, 2.6, 2.65]
-    all = [4.7, 4.75, 4.8, 5.0, 4.95]
-    x = ->(i) { 8 + i * (w - 16) / 4.0 }
-    y = ->(v) { top + h - v * h / 5.3 }
-    a, b = all.each_with_index.map { |v, i| [x.(i), y.(v)] }, real.each_with_index.map { |v, i| [x.(i), y.(v)] }
-    d.shape(b + [[x.(4), y.(0)], [x.(0), y.(0)]], "u-a")
-    d.shape(a + b.reverse, "u-o")
-    d.path(d.poly(a), "p-t", :width => 3)
-    d.line(x.(0), y.(4.7), x.(0), y.(0), "s-t")
-    d.circle(x.(0), y.(4.7), 6, "t")
-    d.t(x.(0) + 14, y.(1.05), ["Real return: 2.3%", "Real: 2.3%"], "t")
-    d.t(x.(0) + 14, y.(3.35), ["Expected inflation: 2.4%", "Inflation: 2.4%"], "t")
-    d.t(x.(0), 14, ["Yield of the five-year bond: 4.7%", "Five-year yield: 4.7%"], "t")
-    m.each_with_index { |v, i| d.t(x.(i), top + h + 20, v == 5 ? "5 years" : v.to_s, v == 5 ? "t" : "m", i.zero? ? :start : i == 4 ? :end : :mid, :bold => v == 5) }
-    if d.big?
-      d.t(w + 12, y.(3.8), "Ordinary bond less the|inflation-linked bond", "o-t")
-      d.t(w + 12, y.(1.4), "Inflation-linked bond", "a-t")
-    end
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 28
+    m, real, all = [0, 1, 2, 3, 4], [2.3, 2.38, 2.45, 2.6, 2.65], [4.7, 4.75, 4.8, 5.0, 4.95]
+    d.plot(["Yield", "Yield"], [0, 4], [0, 5.6], [[:block, [[0, 0], *m.zip(real), [4, 0]], :a], [:block, [*m.zip(real), *m.zip(all).reverse], :o], [:line, m.zip(all), :t],
+                                                 [:dot, 0, 4.7, :m], [:text, 0.15, 1.1, ["Real return: 2.3%", "Real: 2.3%"], :t, :start], [:text, 0.15, 3.35, ["Expected inflation: 2.4%", "Inflation: 2.4%"], :t, :start],
+                                                 [:text, 0.05, 5.25, ["Yield of the five-year bond: 4.7%", "Five-year bond: 4.7%"], :t, :start]],
+           :ticks => [[0, "5"], [1, "7"], [2, "10"], [3, "20"], [4, "30"]], :xname => ["Years to maturity", "Years to maturity"])
   end
 
   # countries by their credit rating
@@ -232,16 +215,10 @@ module DocsIllustrations
 
   # everyone on benefits, week by week
   DRAWINGS["economics/continuing-jobless-claims"] = lambda do |d|
-    wd = d.w - d.s(210, 0)
-    x, y = d.axes(0, d.s(20, 40), wd, d.s(180, 152), [0, 3], [1.5, 2.2])
-    v = [1.8, 1.9, 2.0, 2.1]
-    pts = v.each_with_index.map { |q, i| [x.(i * 0.92 + 0.12), y.(q)] }
-    d.shape(pts + [[pts.last[0], y.(1.5)], [pts[0][0], y.(1.5)]], "f-a f-more")
-    d.path(d.poly(pts), "p-a", :width => 4)
-    d.line(0, y.(1.95), wd, y.(1.95), "s-o dash")
-    v.each_with_index { |q, i| d.circle(*pts[i], 6, "a-t"); d.t(pts[i][0], pts[i][1] + (q < 1.95 ? 26 : -14), q.to_s, "a-t", :mid); d.mid(pts[i][0], y.(1.5) + 20, ["Week #{i + 1}", "Wk #{i + 1}"], "m", :bold => false) }
-    d.t(d.s(wd + 12, 0), d.s(y.(1.95) + 5, 16), ["Average: 1.95 million", "Average: 1.95 million"], "o-t")
-    y.(1.5) + 28
+    v = [1.8, 1.9, 2.0, 2.1].each_with_index.map { |q, i| [i + 1, q] }
+    d.plot(["Continued claims", "Continued claims"], [0.9, 4.1], [1.6, 2.2], [[:fill, [[1, 1.6], *v, [4, 1.6]], :a], [:level, 1.95, :o, ["Average: 1.95 million", "Average: 1.95"], :start], [:line, v, :a],
+                                                                            *v.map { |x, q| [:dot, x, q, :a, q.to_s, q < 1.95 ? :down : :up] }],
+           :ticks => [[1, ["Week 1", "Week 1"]], [2, "2"], [3, "3"], [4, "4"]])
   end
 
   # insured workers, some of them on benefits
@@ -269,24 +246,12 @@ module DocsIllustrations
 
   # two yields through the years and the room between them
   DRAWINGS["economics/excess-cape-yield"] = lambda do |d|
-    cape = [6.2, 5.4, 4.6, 3.6, 2.6, 2.3, 3.4, 4.0, 3.8, 5.8, 4.8, 4.6, 5.0]
-    bond = [3.6, 3.4, 3.2, 3.6, 3.4, 4.0, 3.0, 2.2, 2.4, 1.6, 0.8, 1.2, 2.0]
-    top, h, w = 20, d.s(200, 178), d.w - d.s(200, 72)
-    y = ->(v) { top + h - v * h / 6.6 }
-    x = ->(i) { i * w / 12.0 }
-    a, b = [cape, bond].map { |l| l.each_with_index.map { |v, i| [x.(i), y.(v)] } }
-    12.times { |i| up = cape[i] + cape[i + 1] > bond[i] + bond[i + 1]; d.shape([a[i], a[i + 1], b[i + 1], b[i]], up ? "f-a" : "f-o") }
-    d.path(d.poly(a), "p-a", :width => 3.5)
-    d.path(d.poly(b), "p-o", :width => 3.5)
-    d.path("M#{w + 6} #{y.(5)}V#{y.(2)}", "p-t", :width => 2)
-    d.t(w + 14, y.(5) + 5, ["CAPE yield: 5%", "Shares|5%"], "a-t")
-    d.t(w + 14, y.(3.5) + 5, ["Excess: 3 points", "3 points"], "t")
-    d.t(w + 14, y.(2) + 5, ["Real bond yield: 2%", "Bond|2%"], "o-t")
-    d.t(x.(4.6), y.(1.4), ["Bonds paid more here", "Bonds paid more"], "m", :mid, :bold => false)
-    d.line(0, top + h, w, top + h, "l")
-    d.t(0, top + h + 20, "Years ago", "m", :start, :bold => false)
-    d.t(w, top + h + 20, "Now", "m", :end, :bold => false)
-    top + h + 28
+    cape = [6.2, 5.4, 4.6, 3.6, 2.6, 2.3, 3.4, 4.0, 3.8, 5.8, 4.8, 4.6, 5.0].each_with_index.map { |v, i| [i, v] }
+    bond = [3.6, 3.4, 3.2, 3.6, 3.4, 4.0, 3.0, 2.2, 2.4, 1.6, 0.8, 1.2, 2.0].each_with_index.map { |v, i| [i, v] }
+    areas = (0..11).map { |i| [:fill, [cape[i], cape[i + 1], bond[i + 1], bond[i]], cape[i][1] + cape[i + 1][1] > bond[i][1] + bond[i + 1][1] ? :a : :o] }
+    d.plot(["Yield", "Yield"], [0, 12], [0, 6.8], [*areas, [:line, cape, :a], [:line, bond, :o], [:gap, 12, 2, 5, :t, ["Excess: 3 points", "3 points"], :right],
+                                                  [:dot, 12, 5, :a, ["CAPE yield: 5%", "CAPE: 5%"], :right], [:dot, 12, 2, :o, ["Real bond yield: 2%", "Bond: 2%"], :right], [:text, 4.5, 1.2, ["Bonds yield more", "Bonds yield more"], :m]],
+           :ticks => [[0, ["12 years ago", "12 years ago"]], [12, "Now"]], :right => [190, 78])
   end
 
   # two yields from zero, the bond a little further
@@ -305,20 +270,10 @@ module DocsIllustrations
 
   # unemployment through a turning point, with the line of the signal
   DRAWINGS["economics/sahm-rule"] = lambda do |d|
-    v = [4.6, 4.5, 4.35, 4.25, 4.12, 4.05, 4.0, 4.02, 4.1, 4.24, 4.45, 4.7, 4.88, 5.0]
-    wd = d.w - d.s(200, 6)
-    x, y = d.axes(0, 20, wd, d.s(190, 168), [0, 13], [3.7, 5.15])
-    pts = v.each_with_index.map { |q, i| [x.(i), y.(q)] }
-    d.rect(0, 20, wd, y.(4.5) - 20, "f-o", 0)
-    d.line(0, y.(4.5), wd, y.(4.5), "s-o dash")
-    d.path(d.poly(pts), "p-a", :width => 4)
-    d.path("M#{x.(6)} #{y.(4)}H#{wd}", "p-m p-dash")
-    d.circle(x.(6), y.(4), 7, "o-t")
-    d.circle(wd - d.s(0, 6), y.(5), 7, "a-t")
-    d.t(x.(1.9), y.(4.5) - 12, ["Signal: half a point above the low", "Signal: 0.5 above low"], "o-t")
-    d.t(x.(6), y.(4) + 24, "Low: 4.0%", "o-t", :mid)
-    d.big? ? d.t(wd + 14, y.(5) + 5, "Now: 5.0%, so 1 point|above the low", "a-t") : d.t(wd - 18, y.(5) + 4, "Now: 5.0%", "a-t", :end)
-    y.(3.7) + 8
+    v = [4.6, 4.5, 4.35, 4.25, 4.12, 4.05, 4.0, 4.02, 4.1, 4.24, 4.45, 4.7, 4.88, 5.0].each_with_index.map { |q, i| [i, q] }
+    d.plot(["Unemployment rate", "Unemployment rate"], [0, 13], [3.7, 5.3], [[:fill, [[0, 4.5], [13, 4.5], [13, 5.3], [0, 5.3]], :o], [:level, 4.5, :o, nil], [:text, 2, 4.72, ["Signal: 0.5 points above the low", "Signal: 4.5%"], :o, :start],
+                                                                           [:line, [[6, 4], [13, 4]], :m, true], [:line, v, :a], [:dot, 6, 4, :o, ["Low: 4.0%", "Low: 4.0%"], :down], [:dot, 13, 5, :a, ["Now: 5.0%, 1 point above the low", "Now: 5.0%"], :upleft]],
+           :ticks => [[0, ["13 months ago", "13 months ago"]], [13, "Now"]])
   end
 
   DRAWINGS["economics/millennium-of-uk-macro-data"] = lambda do |d|

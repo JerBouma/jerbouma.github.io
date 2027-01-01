@@ -955,7 +955,7 @@ appraisal-ratio:
   lead: >-
     Take a stock whose Jensen Alpha is 3% a year, and whose returns the market does not explain swing by 6% a year:
   draw: true
-  alt: Two bars, an alpha of 3% and swings of 6% that the market does not explain.
+  alt: Two bars, an alpha of 3% and a residual volatility of 6%.
   numbers: "\\frac{[a:3\\%]}{[o:6\\%]} = 0.5"
   chart: >-
     Salesforce's Appraisal Ratio reached 2.72 in 2023, the highest value in the chart, while Adobe's fell to -1.69:
@@ -1263,12 +1263,12 @@ risk-measure-ratio:
 probabilistic-momentum:
   title: "Share and benchmark over 61 days: an 88% probability that the share is really ahead"
   names:
-    "\\text{Information Ratio x SQRT}": "Lead over its swings, per day | 0.15"
+    "\\text{Information Ratio x SQRT}": "Excess return divided by volatility, per day | 0.15"
     "N": "Number of return differences | 61"
   yaxis: "Return against the benchmark | %"
   lead: >-
-    Take a share that gets ahead of its benchmark, the dashed line. The lead is divided by how much it
-    swings, and multiplied by the root of the number of days. A small lead that lasts can be more certain
+    Take a share that gets ahead of its benchmark, the dashed line. The lead is divided by its
+    volatility and multiplied by the root of the number of days. A small lead that lasts can be more certain
     than a large one of a week. The result is the chance that the lead is real:
   draw: true
   alt: A share and its benchmark over sixty days, with the area between the two shaded.
@@ -1584,14 +1584,14 @@ variability-weighted-return-vwr:
   title: "A return of 20% counts as 19.7% after a penalty for its variability"
   names:
     "\\texttt{maximum\\_deviation}": "Largest possible deviation | 20%"
-    "\\texttt{tau}": "Penalty for the swings (tau) | 2"
+    "\\texttt{tau}": "Variability limit (tau) | 2"
   yaxis: "Value of the fund | "
   lead: >-
     Take a fund that ends a year at 1.2 times its start. The dashed line is the steady growth path, and
     the fund deviates from it with a standard deviation of 2.3%. That is little against the maximum of
     20%, so it keeps almost all of its return:
   draw: true
-  alt: A steady dashed path and a swinging fund that both end at 1.2.
+  alt: A steady dashed path and the value of a fund, which both end at 1.2.
   chart: 'Microsoft''s variability-weighted return was 54% in 2021 and -26% in 2022, the lowest of the
     three:'
   numbers: "[a:20\\%] \\cdot \\left(1 - \\left(\\frac{[o:2.3\\%]}{[v:20\\%]}\\right)^{[g:2]}\\right) =

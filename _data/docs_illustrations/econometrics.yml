@@ -316,7 +316,7 @@ bubble-episodes:
     from the week in which the statistic rises above that value to the week in which it falls below it, here from
     week 136 to week 177. In week 149 the statistic is far above it:
   draw: true
-  alt: The test statistic for each week, with a shaded stretch in which it lies above its critical value.
+  alt: The test statistic for each week, with the weeks shaded in which it lies above its critical value.
   formula: 1
   chart: >-
     Over 2016 to 2025 Nvidia's explosive episodes differ a lot in length: the last one lasts 52 weeks, against 6
@@ -348,14 +348,14 @@ long-memory-test:
   names:
     "c": "Intercept of the line"
     "d": "Long-memory parameter"
-    "\\left(-\\ln\\left(4 \\cdot \\sin\\left(\\frac{\\lambda_{j}}{2}\\right)^{2}\\right)\\right)": "Regressor: log frequency of the swing"
-    "u_{j}": "Regression error of the swing"
+    "\\left(-\\ln\\left(4 \\cdot \\sin\\left(\\frac{\\lambda_{j}}{2}\\right)^{2}\\right)\\right)": "Regressor: log of the frequency"
+    "u_{j}": "Regression error of the frequency"
   lead: >-
     Take a series that remembers its past for a long time. Split into fast and slow swings, the slow ones are the
     strongest. The slope of the line through them is the memory, here 0.39, where 0 would mean no memory and 1 a
     random walk. For the violet dot the line gives:
   draw: true
-  alt: Dots of the strength of the slow swings of a series, with a rising line.
+  alt: Dots of the log spectral density of a series at low frequencies, with a rising line.
   formula: 3
   chart: >-
     Over 2016 to 2025 both estimates fall below zero, so the two series mean-revert slightly rather than keep long
@@ -1236,7 +1236,7 @@ runs-test:
   title: Seven runs of up and down days, where 11 would be expected by chance
 bds-test:
   names:
-    "n_{m}": "Number of stretches of m returns | 400"
+    "n_{m}": "Number of sequences of m returns | 400"
     "C_{m}": "Share of pairs that look alike"
     "C_{1,m}^{m}": "Single-return share alike, to the power m"
     "\\sigma_{m}": "Standard deviation of the statistic"
@@ -2202,13 +2202,13 @@ entropy:
   title: "Of 30 pairs of similar patterns, only 12 are still similar a day later"
   names:
     "A": "Pairs that still look alike a day later | 12"
-    "B": "Pairs of stretches that look alike | 30"
+    "B": "Pairs of similar sequences | 30"
   lead: >-
     Take a series of returns and look for stretches of two days that resemble each other. There are 30 such pairs.
     In a regular series they would also resemble each other on the next day. Here only 12 do. The fewer do, the
     harder the series is to predict and the higher the entropy:
   draw: true
-  alt: Thirty blocks for the pairs of stretches that look alike, of which twelve still do a day later.
+  alt: Thirty blocks for the pairs of similar sequences, of which twelve still do a day later.
   formula: 2
   chart: >-
     Over 2022 to 2025 the permutation entropy of Apple and Microsoft stays close to 1 at all times, so their price
@@ -2228,7 +2228,7 @@ approximate-entropy:
     it, and do the same for three days. In a regular series, stretches that are alike stay alike a day longer. Here
     the shares fall, and the drop in their average logarithm is the entropy:
   draw: true
-  alt: Paired columns for four stretches. The share that looks alike falls when the stretches become a day longer.
+  alt: Paired columns for four patterns. The share of similar patterns falls when the patterns become a day longer.
   formula: 4
   chart: 'Over 2022 to 2025 Apple''s approximate entropy stays between 0.96 and 1.17, a little above Microsoft''s:'
   numbers: "[a:-0.83] - ([o:-1.28]) = 0.45"
@@ -2263,7 +2263,7 @@ spectral-entropy:
     speed held everything, the series would be a pure cycle and the result 0. With equal shares it would
     be noise and the result 1:
   draw: true
-  alt: 'Four columns with the share of the swings at each speed: 50%, 25%, 12.5% and 12.5%.'
+  alt: 'Four columns with the share of each frequency in the spectrum: 50%, 25%, 12.5% and 12.5%.'
   formula: 2
   chart: >-
     Over 2022 to 2025 the normalized spectral entropy of Apple and Microsoft sits between 0.88 and 0.94,
@@ -2331,13 +2331,13 @@ lempel-ziv-entropy:
 kontoyiannis-entropy:
   names:
     "i": "Starting day"
-    "L_{i}": "Length of the shortest new stretch"
+    "L_{i}": "Length of the shortest new sequence"
   lead: >-
     Take a series of days up and down. From each day, look how many days it takes until a stretch appears that was
     not there before. In a series that repeats itself that takes long. The estimator sets the number of days seen
     so far against that length and takes the average:
   draw: true
-  alt: 'Four columns with the length of the shortest new stretch from each day: 1, 2, 2 and 3 days.'
+  alt: 'Four columns with the length of the shortest new sequence from each day: 1, 2, 2 and 3 days.'
   formula: 0
   chart: >-
     Over 2022 to 2025 Apple's Kontoyiannis entropy stays between 0.80 and 0.94; the lower it falls, the more its
@@ -2413,14 +2413,14 @@ hjorth-parameters:
 spectral-density:
   yaxis: "Spectral density | "
   names:
-    "\\left\\lvert X_{k}\\right\\rvert": "Size of the swing at that speed | 10"
+    "\\left\\lvert X_{k}\\right\\rvert": "Amplitude at that frequency | 10"
     "n": "Number of weeks | 52 weeks"
   lead: >-
     Take 52 weeks of a series that goes up and down about every four weeks, hidden in noise. The spectral
     density measures how strong the swings are at each speed. The cycle shows up as a peak. For the swing
     of four weeks:
   draw: true
-  alt: The strength of the swings at each speed, with a high peak at a cycle of four weeks.
+  alt: The spectral density at each frequency, with a high peak at a cycle of four weeks.
   formula: 2
   chart: >-
     Over 2016 to 2025 Apple's weekly return variance peaks at 0.0092 at one frequency, against 0.0071
@@ -2439,7 +2439,7 @@ welch-method:
     in each and takes the average, so that the noise cancels out. A cycle that fits 13 times in a stretch has a
     frequency of a quarter, so it takes four weeks:
   draw: true
-  alt: Three overlapping stretches of 52 weeks in a series of 104 weeks.
+  alt: Three overlapping segments of 52 weeks in a series of 104 weeks.
   formula: 2
   chart: 'Over 2016 to 2025 the Welch estimate of Apple''s power peaks at 0.0092 and Microsoft''s at 0.0071:'
   numbers: "\\frac{[a:13]}{[o:52]} = 0.25"

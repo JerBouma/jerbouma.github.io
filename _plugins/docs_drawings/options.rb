@@ -268,7 +268,7 @@ module DocsIllustrations
                    [[:line, walk, :t], [:line, [[0, 20], [48, 20]], :g, true],
                     [:dot, 0, 30, :a, ["Now: 30%", "Now: 30%"], :left], [:dot, 1, 34.1, :m, ["Next month: 34%", "34%"], :right]],
                    :ticks => [[0, ["Start", "Start"]], [12, ["Year 1", "1"]], [24, ["Year 2", "2"]], [36, ["Year 3", "3"]], [48, ["Year 4", "4"]]], :high => d.s(220, 200)),
-            ["Long-term level: 20%", :g, :dash], ["Speed of the pull: 2", :o], ["Size of the swings: 0.4", :v], ["One month: 1/12", :e], ["Random draw: 1", :m])
+            ["Long-term level: 20%", :g, :dash], ["Mean reversion speed: 2", :o], ["Size of the swings: 0.4", :v], ["One month: 1/12", :e], ["Random draw: 1", :m])
   end
 
   # what a call and a put are worth at expiration

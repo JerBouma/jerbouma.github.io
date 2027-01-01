@@ -1868,7 +1868,7 @@ lower-partial-moment-contribution:
 maximum-drawdown-contribution:
   names:
     "w_{i}": "Weight of Stock A | 60%"
-    "\\text{MC}_{i}": "Fall of Stock A in the deepest stretch | 25 points"
+    "\\text{MC}_{i}": "Fall of Stock A in the deepest drawdown | 25 points"
   title: "Fall below the highest point, by stock: Stock A brings 88% of the fall"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B. Its largest fall runs from its highest

@@ -157,20 +157,10 @@ module DocsIllustrations
     v = [150.0]
     59.times { |i| v << v.last + (100 - 150) / 59.0 + (rnd.rand - 0.5) * 16 + (i == 24 ? 14 : 0) - (i == 40 ? 14 : 0) }
     k = (100 - v.last) / 59.0
-    v = v.each_with_index.map { |a, i| a + k * i }
-    top, h, w = 26, d.s(214, 184), d.w - d.s(170, 0)
-    y = ->(a) { top + h - a * h / 185.0 }
-    x = ->(i) { i * w / 59.0 }
-    pts = v.each_with_index.map { |a, i| [x.(i), y.(a)] }
-    d.path(d.poly(pts) + "L#{w} #{y.(0)}L0 #{y.(0)}Z", "f-a")
-    d.path(d.poly(pts), "p-a", :width => 2.5)
-    d.rect(0, y.(50), w, y.(0) - y.(50), "u-o", 0)
-    d.t(12, y.(25), ["Debt: 50, the same all the time", "Debt: 50"], "t")
-    d.circle(w - (d.big? ? 0 : 5), y.(100), 6, "a-t")
-    d.t(d.s(w + 14, w), d.s(y.(100) + 5, y.(68)), ["Market value now: 100", "Now: 100"], "a-t", d.s(:start, :end))
-    d.t(d.s(12, 0), 16, ["Market value at the start: 150", "Start: 150"], "m")
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 6
+    pts = v.each_with_index.map { |a, i| [i, a + k * i] }
+    d.plot(["Amount", "Amount"], [0, 59], [0, 188], [[:fill, [[0, 50], *pts, [59, 50]], :a], [:block, [[0, 0], [0, 50], [59, 50], [59, 0]], :o], [:line, pts, :a], [:text, 2, 21, ["Debt: 50 all year", "Debt: 50"], :t, :start],
+                                                     [:text, 1, 168, ["Market value at the start: 150", "Market value: 150"], :a, :start], [:dot, 59, 100, :a, ["Market value now: 100", "Now: 100"], :upleft]],
+           :ticks => [[0, ["A year ago", "A year ago"]], [59, "Now"]])
   end
 
   DRAWINGS["ratios/defensive-interval-ratio"] = lambda do |d|
@@ -326,7 +316,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/research-and-development-surprise"] = lambda do |d|
-    d.signed(["Research measures, in %", "Research measures (%)"], [12, 6, 30, 8], [:a, :o, :v, :g], :labels => [["Research to revenue", "To revenue"], ["Research to assets", "To assets"], ["Growth of research", "Growth"], ["Growth relative to assets", "Vs assets"]], :unit => "%", :levels => [[5, :t, ["Dashed: the usual 5%", "5%"], :start]])
+    d.signed(["Research measures, in %", "Research measures (%)"], [12, 6, 30, 8], [:a, :o, :v, :g], :labels => [["Research to revenue", "To revenue"], ["Research to assets", "To assets"], ["Growth of research", "Growth"], ["Growth relative to assets", "Vs assets"]], :unit => "%", :levels => [[5, :t, nil]], :xname => ["Dashed: threshold of 5%", "Dashed: 5%"])
   end
 
   DRAWINGS["ratios/return-on-invested-capital-roic"] = lambda do |d|

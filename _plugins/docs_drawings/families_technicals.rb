@@ -247,7 +247,6 @@ module DocsIllustrations
         line = [:line, [[1, v], [7.9, v]], tone || :n, !solid]
         name ? [line, [:text, 8.2, v - 0.012 * (range[1] - range[0]), name.include?(",") ? name : "#{name}: #{num(v.round(2))}", tone || :t, :start]] : [line]
       end
-      items << [:text, 8.2, 109.2, "R1, R2", :m, :start] << [:text, 8.2, 106.45, "S1, S2", :m, :start] if range[0] == 99
       from = plot(["Yesterday, and the levels it gives for today", "Yesterday and today"], [-0.8, 12.5], range, [[:candle, 0, 104, 110, 100, 108, :n], *items], :ticks => [[0, ["Yesterday", "Yesterday"]], [5.3, ["Today", "Today"]]])
       given(from, *notes)
     end

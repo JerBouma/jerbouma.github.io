@@ -820,6 +820,8 @@ useful-life-of-fixed-assets:
     Exxon Mobil writes off its fixed assets over about 22 years, more than twice as long as Microsoft
     with 9.5 years in 2025:
 remaining-life-of-fixed-assets:
+  yaxis: "Value of the assets | "
+  title: "Assets of 100 that lose 10 a year last another 10 years"
   lead: >-
     Take a company with 100 of net property, plant and equipment at the end of the year, which depreciates
     10 of it each year. The assets have 10 years of depreciation left:
@@ -847,6 +849,8 @@ net-long-term-asset-turnover:
     Apple turned its net long-term assets over the most, between 2.3 and 2.5 times, while Microsoft's
     fell from 2.0 in 2021 to 0.9 in 2025:
 fundamental-signals:
+  yaxis: "Level, a year ago = 100 | "
+  title: "Receivables grow 20 points faster than revenue"
   lead: >-
     Take a company whose revenue grows 10% in a year while its receivables grow 30%. Receivables that
     outgrow sales by 20 points are a warning sign:
@@ -956,6 +960,8 @@ working-capital:
     Qualcomm's working capital rose every year, from 8.1 billion dollars in 2021 to 16.6 billion in 2025,
     while Analog Devices fell to 1.2 billion in 2023 before rising to 3.9 billion:
 operating-cash-flow-ratio:
+  yaxis: "Amount since the start of the year | "
+  title: "Cash from operations covers half of the current liabilities"
   lead: >-
     Take a company with 100 of current liabilities that fall due within a year. Its operations bring in
     50 of cash in that year, which covers half of them:
@@ -1077,6 +1083,7 @@ operating-margin:
     Booking's operating margin rose from 23% in 2021 to 33% in 2025, while Airbnb's went from 7% in 2021
     to 23% in 2024 and Expedia's from 2% to 13%:
 interest-burden-ratio:
+  yaxis: "Operating income | "
   lead: >-
     Take a company with 100 of operating income. Interest costs 20 of that, which leaves 80 before taxes. The interest
     is the same in every year, so in a bad year with an income of 40 it takes half:
@@ -1150,6 +1157,8 @@ return-on-invested-capital-roic:
   chart: 'Caterpillar''s return on invested capital peaked at 19% in 2023, while Deere''s ranged from 7.5% to 14%:'
   title: After 25% tax, 30 of profit on 200 of capital is 15%
 income-quality-ratio:
+  yaxis: "Amount a year | "
+  title: "Cash from operations is 1.5 times net income"
   lead: >-
     Take a company with 100 of net income in a year, but 150 of cash from its operations. Its earnings
     are backed by cash 1.5 times over:
@@ -1543,6 +1552,7 @@ continuing-operations-profit-margin:
     General Electric's margin moved from -9% in 2021 to 27% in 2023, while Danaher's fell from 22% in
     2021 to 15% in 2025:
 operating-return-on-assets:
+  yaxis: "Income | "
   title: "Operating income of 20 on 100 of assets, the same at every level of debt"
   lead: >-
     Take a company with 100 of average total assets that earns 20 of operating income. That is counted before interest,
@@ -1690,6 +1700,7 @@ preferred-dividend-coverage-ratio:
     Capital One's coverage fell from 44 times in 2021 to 9 times in 2025, while U.S. Bancorp's stayed
     between 15 and 25 times:
 interest-paid-to-interest-expense-ratio:
+  yaxis: "Interest since the start of the year | "
   lead: >-
     Take a company that reports 100 of interest expense, but pays only 90 of interest in cash. Its cash interest
     is 0.9 of what it reports:
@@ -1878,6 +1889,8 @@ degree-of-operating-leverage-dol:
     Operating Income Growth: o
     Revenue Growth: a
 degree-of-financial-leverage-dfl:
+  yaxis: "Net income | "
+  title: "Operating income up 10%, net income up 20%"
   lead: >-
     Take a company whose operating income grows 10%, from 100 to 110. Its net income grows 20%, from 50
     to 60, because its interest costs do not grow with it. The financial leverage is 2:
@@ -1944,6 +1957,7 @@ long-term-debt-to-capitalization-ratio:
     Verizon's long-term debt was 63% of its long-term capital in 2021, falling to 57% in 2025, while AT&T's
     was between 45% and 55% and T-Mobile's rose from 50% in 2021 to 58% in 2025:
 debt-to-market-cap-ratio:
+  yaxis: "Amount | "
   lead: 'Take a company with a market capitalization of 100 and 50 of total debt:'
   draw: true
   alt: A market value that moves from 150 down to 100 above a flat band of 50 in debt.
@@ -1982,6 +1996,7 @@ revenue-per-share-rps:
     rose from 553 to 920 and McKesson's from 1,713 to 2,803 in 2024:
   numbers: "\\frac{[a:50]}{[o:10]} = 5"
 price-to-earnings-growth-ratio-peg:
+  yaxis: "Earnings added up, first year = 1 | "
   lead: >-
     Take a share that costs 30 times its earnings, which grow 15% a year. At a standstill those earnings would take
     30 years to add up to the price, and with the growth it takes 12. The PEG sets the two against each other, 30
@@ -2196,6 +2211,8 @@ ev-to-operating-cashflow-ratio:
     Elevance's enterprise value was 24 times its operating cash flow in 2025, up from 16 in 2021, while
     UnitedHealth's was 23 in 2021 and 18 in 2025:
 earnings-yield:
+  yaxis: "Earnings yield | %"
+  title: "A P/E of 10 is an earnings yield of 10%"
   lead: >-
     Take a share that costs 100 and earns 10 per share in a year. The earnings yield is 10%, the inverse
     of a P/E of 10:

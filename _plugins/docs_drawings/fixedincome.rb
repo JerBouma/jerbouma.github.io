@@ -45,7 +45,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["fixedincome/federal-reserve-svensson-parameters"] = lambda do |d|
-    d.plot(["Yield by maturity (%)", "Yield by maturity (%)"], [0, 30], [-1.2, 5.4], [[:line, ->(m) { 4.2 }, :a, true], [:line, ->(m) { -d.slope(2.5).(m) }, :o], [:line, ->(m) { 1.5 * d.hump(2.5).(m) }, :v], [:line, ->(m) { d.hump(10).(m) }, :g], [:line, ->(m) { 4.2 - d.slope(2.5).(m) + 1.5 * d.hump(2.5).(m) + d.hump(10).(m) }, :m], [:dot, 10, 4.56, :m, ["Yield at ten years: 4.56%", "4.56%"], :up], [:text, 29.8, 3.65, ["Level: 4.2", "Level"], :a, :end], [:text, 4, -0.95, ["Slope", "Slope"], :o, :start], [:text, 4, 0.85, ["First curvature", "Curvature 1"], :v, :mid], [:text, 25, 0.68, ["Second curvature", "Curvature 2"], :g, :mid]], :ticks => [[0, ["0 years", "0"]], [10, "10"], [20, "20"], [30, "30"]], :zero => true)
+    d.plot(["Yield by maturity (%)", "Yield by maturity (%)"], [0, 30], [-2.3, 5.4], [[:line, ->(m) { 4.2 }, :a, true], [:line, ->(m) { -d.slope(2.5).(m) }, :o], [:line, ->(m) { 1.5 * d.hump(2.5).(m) }, :v], [:line, ->(m) { d.hump(10).(m) }, :g], [:line, ->(m) { 4.2 - d.slope(2.5).(m) + 1.5 * d.hump(2.5).(m) + d.hump(10).(m) }, :m], [:dot, 10, 4.56, :m, ["Yield at ten years: 4.56%", "4.56%"], :up], [:text, 29.8, 3.65, ["Level: 4.2", "Level"], :a, :end], [:text, 4, -0.95, ["Slope", "Slope"], :o, :start], [:text, 4, 0.85, ["First curvature", "Curvature 1"], :v, :mid], [:text, 25, 0.68, ["Second curvature", "Curvature 2"], :g, :mid]], :ticks => [[0, ["0 years", "0"]], [10, "10"], [20, "20"], [30, "30"]], :zero => true)
   end
 
   DRAWINGS["fixedincome/federal-reserve-yield-curve"] = lambda do |d|
@@ -122,7 +122,7 @@ module DocsIllustrations
     rate = ->(t) { level.(t) + slope.(t) + bulge.(t) + second.(t) }
     items = [[:at, 5, :m, nil], [:line, level, :a, true], [:line, slope, :o], [:line, bulge, :v], [:line, second, :g], [:line, rate, :m], [:dot, 5, rate.(5), :m]]
     items += [[:text, 15, 4.25, ["Level: 4", "Level: 4"], :a, :end], [:text, 5.3, -1.2, ["Slope at five years: -0.55", "Slope: -0.55"], :o, :start], [:text, 5.3, 0.85, ["First curvature at five years: +0.57", "Curvature 1: +0.57"], :v, :start], [:text, 15, -0.8, ["Second curvature: -0.21", "Curvature 2: -0.21"], :g, :end], [:text, 5.3, 3.25, ["Rate at five years: 3.81", "Rate: 3.81"], :m, :start]]
-    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-1.6, 4.6], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Curve: the four added up", "Curve: the four added up"], :m, :line])
+    d.given(d.plot(["Rate (%)", "Rate (%)"], [0, 15], [-2.6, 4.6], items, :zero => true, :ticks => [[0, "0"], [5, "5"], [10, "10"], [15, "15"]], :xname => ["Years to maturity", "Years to maturity"]), [["Curve: the four added up", "Curve: the four added up"], :m, :line])
   end
 
   DRAWINGS["fixedincome/present-value"] = lambda do |d|
