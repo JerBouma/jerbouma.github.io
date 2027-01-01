@@ -2549,3 +2549,447 @@ cointegration:
     - concept:stationarity
     - concept:random_walk
     - concept:mean_reversion
+
+normal_distribution:
+  title: Normal Distribution
+  module: econometrics
+  also_known_as:
+    - Gaussian distribution
+    - bell curve
+  description: |-
+    The normal distribution describes values that lie around an average, with small deviations common and large ones rare. Its shape is a symmetrical bell, and two numbers fix it completely: the mean says where the middle is and the standard deviation how wide the bell is.
+
+    The formula is as follows:
+
+    $$
+    f(x) = \frac{1}{\sigma \sqrt{2 \pi}} \cdot \exp\left(-\frac{(x - \mu)^{2}}{2 \sigma^{2}}\right)
+    $$
+
+    Where $$f(x)$$ is the height of the curve at the value $$x$$, $$\mu$$ the mean and $$\sigma$$ the standard deviation.
+
+    About 68% of the values lie within one standard deviation of the mean, 95% within two and 99.7% within three. A value more than three standard deviations away should therefore turn up about once in 370 times.
+
+    The distribution is found so often because of the central limit theorem: the sum of many independent effects tends to a normal distribution, whatever the effects themselves look like. This is also why monthly stock returns, which add up many daily moves, are closer to normal than daily ones.
+
+    Much of finance leans on it, from the Gaussian Value at Risk to the Black-Scholes model. Stock returns have more extreme losses than it allows, so a risk measure that assumes it is too optimistic in a crash. The daily fall of October 1987 would not be expected once in the life of the universe if returns were normal.
+
+    The Finance Toolkit shows how returns are spread with the return distribution, and the normality test and the Jarque-Bera test check whether a normal distribution fits them.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["SPY"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    toolkit.risk.get_return_distribution(period="monthly", bin_width=0.02, relative=True)
+    ```
+
+    Which returns:
+
+    |   Bin Center |    SPY |
+    |-------------:|-------:|
+    |        -0.12 | 0.0084 |
+    |        -0.1  | 0.0084 |
+    |        -0.08 | 0.0336 |
+    |        -0.06 | 0.042  |
+    |        -0.04 | 0.0504 |
+    |        -0.02 | 0.0924 |
+    |         0    | 0.1765 |
+    |         0.02 | 0.2437 |
+    |         0.04 | 0.1681 |
+    |         0.06 | 0.1176 |
+    |         0.08 | 0.0252 |
+    |         0.1  | 0.0252 |
+    |         0.12 | 0.0084 |
+  references: |-
+    **References:**
+
+    - book | Gauss, C.F. (1809). "Theoria Motus Corporum Coelestium in Sectionibus Conicis Solem Ambientium." Perthes and Besser.
+    - paper | Fama, E.F. (1965). "The Behavior of Stock-Market Prices." The Journal of Business, 38(1), 34-105.
+  related:
+    - get_return_distribution
+    - get_normality_test
+    - get_jarque_bera_test
+    - get_skewness
+    - get_kurtosis
+    - concept:fat_tails
+    - concept:log_returns
+
+p_value:
+  title: P-Value
+  module: econometrics
+  also_known_as:
+    - probability value
+    - statistical significance
+  description: |-
+    The p-value is the probability of a result at least as extreme as the one found, if there were no real effect. The assumption that nothing is going on is called the null hypothesis. A low p-value says that the data would be unusual under that assumption, which counts as evidence against it.
+
+    The formula for a test that looks at both sides is as follows:
+
+    $$
+    p = 2 \cdot \left(1 - \Phi\left(\left|t\right|\right)\right)
+    $$
+
+    Where $$t$$ is the test statistic, the estimate divided by its standard error, and $$\Phi$$ the cumulative normal distribution. With few observations the Student's t-distribution takes the place of the normal one.
+
+    The usual threshold is 5%. Below it a result is called statistically significant, above it the data doesn't rule out chance. The threshold is a convention, so a p-value of 4.9% and one of 5.1% say nearly the same.
+
+    A p-value is not the probability that the null hypothesis is true, and it says nothing about the size of an effect. With enough data a tiny, useless effect is significant as well.
+
+    It also loses its meaning when many things are tested. Out of twenty strategies that do nothing, one is expected to pass the 5% threshold by chance. Harvey, Liu and Zhu (2016) therefore ask for a much higher hurdle for a newly found factor in stock returns.
+
+    The Finance Toolkit reports a p-value with each of its statistical tests and regressions, and the data snooping test corrects for the number of strategies that were tried.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    t_test = toolkit.econometrics.get_two_sample_t_test(period="monthly")
+
+    t_test[["Mean A", "Mean B", "t-Statistic", "P-Value"]]
+    ```
+
+    Which returns:
+
+    |                  |   Mean A |   Mean B |   t-Statistic |   P-Value |
+    |:-----------------|---------:|---------:|--------------:|----------:|
+    | ('AAPL', 'MSFT') |   0.0244 |   0.0213 |        0.3522 |    0.725  |
+    | ('AAPL', 'KO')   |   0.0244 |   0.0078 |        1.9733 |    0.0499 |
+    | ('AAPL', 'JPM')  |   0.0244 |   0.019  |        0.5681 |    0.5705 |
+    | ('MSFT', 'KO')   |   0.0213 |   0.0078 |        1.9496 |    0.0525 |
+    | ('MSFT', 'JPM')  |   0.0213 |   0.019  |        0.2751 |    0.7835 |
+    | ('KO', 'JPM')    |   0.0078 |   0.019  |       -1.4486 |    0.149  |
+  references: |-
+    **References:**
+
+    - book | Fisher, R.A. (1925). "Statistical Methods for Research Workers." Oliver and Boyd.
+    - paper | Wasserstein, R.L. & Lazar, N.A. (2016). "The ASA Statement on p-Values: Context, Process, and Purpose." The American Statistician, 70(2), 129-133.
+    - paper | Harvey, C.R., Liu, Y. & Zhu, H. (2016). "... and the Cross-Section of Expected Returns." The Review of Financial Studies, 29(1), 5-68.
+  related:
+    - get_two_sample_t_test
+    - get_ols
+    - get_data_snooping_test
+    - concept:confidence_interval
+    - concept:normal_distribution
+    - concept:overfitting
+
+confidence_interval:
+  title: Confidence Interval
+  module: econometrics
+  also_known_as:
+    - confidence bounds
+    - margin of error
+  description: |-
+    A confidence interval is a range around an estimate that shows how precise the estimate is. An average return over ten years is one draw of what could have happened, and another ten years would have given another average. The interval says how far apart those outcomes can reasonably be.
+
+    The formula for the interval around an average is as follows:
+
+    $$
+    \text{Interval} = \bar{x} \pm z \cdot \frac{s}{\sqrt{n}}
+    $$
+
+    Where $$\bar{x}$$ is the average, $$s$$ the standard deviation, $$n$$ the number of observations and $$z$$ the number of standard errors that belongs to the level of confidence, 1.96 for 95%.
+
+    The 95% is about the method. If the calculation is repeated on many samples, about 95% of the intervals contain the true value and 5% miss it. For a single interval there is no way to tell which of the two it is.
+
+    The width falls with the square root of the number of observations, so half the width takes four times the data. This is why average returns stay uncertain even after decades, while volatility can be estimated well from a few years of daily data.
+
+    An interval that contains zero means that the estimate could just as well be zero, which is the same conclusion as a p-value above 5%. The interval shows more, as it also gives the size of the effects that fit the data. It does assume that the future resembles the sample, and in a crisis it usually doesn't.
+
+    The Finance Toolkit gives the standard errors from which an interval follows, for example with its regressions and with the standard error of the Sharpe ratio.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    regression = toolkit.econometrics.get_ols(
+        dependent_ticker="AAPL",
+        independent_tickers=["MSFT", "KO", "JPM"],
+        period="monthly",
+    )
+
+    interval = regression[["Coefficient"]].copy()
+    interval["Lower Bound"] = regression["Coefficient"] - 1.96 * regression["Standard Error"]
+    interval["Upper Bound"] = regression["Coefficient"] + 1.96 * regression["Standard Error"]
+
+    interval.drop("Intercept").round(4)
+    ```
+
+    Which returns:
+
+    |      |   Coefficient |   Lower Bound |   Upper Bound |
+    |:-----|--------------:|--------------:|--------------:|
+    | MSFT |        0.7119 |        0.4979 |        0.9259 |
+    | KO   |        0.1963 |       -0.0726 |        0.4652 |
+    | JPM  |        0.046  |       -0.1388 |        0.2308 |
+  references: |-
+    **References:**
+
+    - paper | Neyman, J. (1937). "Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability." Philosophical Transactions of the Royal Society of London. Series A, 236(767), 333-380.
+    - paper | Merton, R.C. (1980). "On Estimating the Expected Return on the Market: An Exploratory Investigation." Journal of Financial Economics, 8(4), 323-361.
+  related:
+    - get_ols
+    - get_sharpe_ratio_standard_error
+    - get_bootstrap_statistics
+    - concept:p_value
+    - concept:bootstrapping
+    - concept:normal_distribution
+
+overfitting:
+  title: Overfitting
+  module: performance
+  also_known_as:
+    - curve fitting
+    - data mining bias
+  description: |-
+    Overfitting happens when a model learns the noise in its data together with the pattern. It then explains the past very well and fails on data it hasn't seen. A trading strategy that was tuned until its backtest looked perfect is the usual example.
+
+    The difference between the error on new data and the error on the data it was built on shows how much was overfitted:
+
+    $$
+    \text{Overfitting Gap} = E_{\text{new}} - E_{\text{known}}
+    $$
+
+    Where $$E_{\text{known}}$$ is the error on the data the model was built on and $$E_{\text{new}}$$ the error on data that was kept apart.
+
+    A more flexible model always fits the known data better. The error on new data falls at first as well, as the model picks up the real pattern, and then rises again when it starts to follow the noise. The best model is at the lowest point of that second line.
+
+    Trying many strategies has the same effect as one that is too flexible. The best of a hundred random strategies has a good backtest by luck alone. Bailey, Borwein, López de Prado and Zhu (2014) show that with five years of data, no more than 45 independent variations can be tried before a Sharpe ratio of 1 is expected from strategies without any skill.
+
+    Keeping part of the data apart helps, as long as it is used only once. Each time the strategy is changed after a look at that part, it becomes known data as well. Fewer parameters and an economic reason for the rule help too.
+
+    The Finance Toolkit calculates the probability of backtest overfitting for a set of strategies, and the out-of-sample validation compares a forecast with data that the model hasn't seen.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    overfitting = toolkit.performance.get_probability_of_backtest_overfitting()
+
+    overfitting.to_frame("Value")
+    ```
+
+    Which returns:
+
+    |                                     |      Value |
+    |:------------------------------------|-----------:|
+    | Probability of Backtest Overfitting |     0.6864 |
+    | Average Out-of-Sample Rank          |     0.424  |
+    | Probability of Loss                 |     0.0045 |
+    | Performance Degradation             |    -0.912  |
+    | Combinations                        | 12870      |
+  references: |-
+    **References:**
+
+    - paper | Bailey, D.H., Borwein, J.M., López de Prado, M. & Zhu, Q.J. (2014). "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance." Notices of the American Mathematical Society, 61(5), 458-471.
+    - paper | Bailey, D.H., Borwein, J.M., López de Prado, M. & Zhu, Q.J. (2017). "The Probability of Backtest Overfitting." Journal of Computational Finance, 20(4), 39-69.
+  related:
+    - get_probability_of_backtest_overfitting
+    - get_out_of_sample_validation
+    - get_data_snooping_test
+    - concept:backtesting
+    - concept:look_ahead_bias
+    - concept:p_value
+
+bayesian_inference:
+  title: Bayesian Inference
+  module: econometrics
+  also_known_as:
+    - Bayesian statistics
+    - Bayesian updating
+  description: |-
+    Bayesian inference combines what was believed before with what the data shows. The belief before is called the prior, and the result after seeing the data the posterior. The more certain of the two sources gets the larger weight.
+
+    When both the prior and the data are described by a normal distribution, the formula for the new estimate is as follows:
+
+    $$
+    \mu_{\text{new}} = \frac{\frac{\mu_{0}}{\tau^{2}} + \frac{\bar{x}}{s^{2}}}{\frac{1}{\tau^{2}} + \frac{1}{s^{2}}}
+    $$
+
+    Where $$\mu_{0}$$ is the prior estimate and $$\tau$$ its uncertainty, $$\bar{x}$$ the average in the data and $$s$$ the standard error of that average.
+
+    The outcome always lies between the prior and the data. With little data it stays close to the prior, and as the data grows its standard error falls, so the prior matters less and less.
+
+    This is useful in finance because average returns are so uncertain. An optimizer that trusts them fully puts nearly everything in the stocks that happened to do well. Pulling the estimates towards a sensible starting point gives calmer portfolios.
+
+    The weak spot is the prior, as somebody has to choose it. Two people with the same data and another prior reach another conclusion, so a prior should be stated openly and its effect tested.
+
+    The Finance Toolkit uses this idea in the Black-Litterman model, where the market's implied returns are the prior and an investor's views play the part of the data. The Bayes-Stein shrinkage and the Vasicek beta work in the same way.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    black_litterman = toolkit.portfolio.get_black_litterman_weights(views={"KO": 0.12})
+
+    black_litterman[["Implied Return", "Black-Litterman Return"]]
+    ```
+
+    Which returns:
+
+    |      |   Implied Return |   Black-Litterman Return |
+    |:-----|-----------------:|-------------------------:|
+    | AAPL |           0.1923 |                   0.2051 |
+    | MSFT |           0.167  |                   0.1793 |
+    | KO   |           0.0727 |                   0.0963 |
+    | JPM  |           0.117  |                   0.132  |
+  references: |-
+    **References:**
+
+    - paper | Bayes, T. (1763). "An Essay towards Solving a Problem in the Doctrine of Chances." Philosophical Transactions of the Royal Society of London, 53, 370-418.
+    - paper | Black, F. & Litterman, R. (1992). "Global Portfolio Optimization." Financial Analysts Journal, 48(5), 28-43.
+  related:
+    - get_black_litterman_weights
+    - get_expected_returns_estimate
+    - get_beta
+    - concept:kalman_filter
+    - concept:confidence_interval
+
+maximum_likelihood_estimation:
+  title: Maximum Likelihood Estimation
+  module: econometrics
+  also_known_as:
+    - MLE
+    - maximum likelihood
+  description: |-
+    Maximum likelihood estimation picks the parameters under which the observed data was most likely. It turns the question around: the data is fixed, and each possible value of the parameter is judged by how well it explains that data.
+
+    Take the chance that a stock rises on a day. The formula for the log-likelihood of that chance is as follows:
+
+    $$
+    \ell(p) = k \cdot \ln\left(p\right) + (n - k) \cdot \ln\left(1 - p\right)
+    $$
+
+    Where $$p$$ is the chance of a rise, $$n$$ the number of days and $$k$$ the number of days with a rise. The estimate is the value of $$p$$ with the highest log-likelihood, which here is simply $$\frac{k}{n}$$.
+
+    The logarithm is there for convenience. The likelihood of many days is a product of many small numbers, and the logarithm turns it into a sum with the same highest point.
+
+    Most models have no such simple answer, so the computer searches for the top step by step. How sharp the top is says how certain the estimate is: a flat top means that many values explain the data almost equally well.
+
+    The method needs an assumption about the distribution of the data. If that is wrong, the best parameters of a wrong model come out. Adding parameters always raises the likelihood, so criteria such as the AIC subtract a penalty for each of them.
+
+    The Finance Toolkit uses it for the GARCH models, among others, where it finds the parameters that fit the changing volatility of a stock best.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+        benchmark_ticker=None,
+    )
+
+    garch = toolkit.risk.get_garch_parameters(period="weekly", diagnostics=True)
+
+    garch.loc[["Alpha", "Beta", "Log-Likelihood"]]
+    ```
+
+    Which returns:
+
+    |                |     AAPL |      MSFT |        KO |       JPM |
+    |:---------------|---------:|----------:|----------:|----------:|
+    | Alpha          |   0.0761 |    0.1223 |    0.1482 |    0.1345 |
+    | Beta           |   0.8228 |    0.7989 |    0.7176 |    0.7003 |
+    | Log-Likelihood | 964.95   | 1070.38   | 1230.81   | 1007.62   |
+  references: |-
+    **References:**
+
+    - paper | Fisher, R.A. (1922). "On the Mathematical Foundations of Theoretical Statistics." Philosophical Transactions of the Royal Society of London. Series A, 222, 309-368.
+    - paper | Bollerslev, T. (1986). "Generalized Autoregressive Conditional Heteroskedasticity." Journal of Econometrics, 31(3), 307-327.
+  related:
+    - get_garch_parameters
+    - get_markov_regime_switching
+    - concept:volatility_clustering
+    - concept:bayesian_inference
+
+bootstrapping:
+  title: Bootstrapping
+  module: performance
+  also_known_as:
+    - bootstrap resampling
+    - resampling with replacement
+  description: |-
+    Bootstrapping shows how uncertain a result is by drawing new samples from the data itself. Each new sample is as long as the original and is drawn with replacement, so some observations appear twice and others not at all. Calculating the result on each of them gives a whole range of outcomes instead of one.
+
+    The formula for the average of one such sample is as follows:
+
+    $$
+    \bar{x}^{*} = \frac{1}{n} \sum_{i=1}^{n} x_{i}^{*}
+    $$
+
+    Where $$x_{i}^{*}$$ is an observation drawn at random from the original data, $$n$$ the number of observations and $$\bar{x}^{*}$$ the average of the new sample. Repeating this a thousand times or more gives the distribution of the average.
+
+    The middle 90% of the outcomes is an interval for the result. No formula for the standard error is needed and no normal distribution has to be assumed, so it also works for a median, a Sharpe ratio or a drawdown.
+
+    It only reshuffles what is in the data. A crash that isn't in the sample is not in any of the new samples either, so a short, calm history gives an interval that is too narrow.
+
+    Drawing one day at a time also breaks the order of the days, and with it the tendency of volatile days to come together. The block bootstrap of Politis and Romano (1994) draws series of days to keep that order. The same word is used in fixed income for deriving a zero-coupon curve from bond prices, which is a different technique.
+
+    The Finance Toolkit resamples the returns of a stock with the bootstrap statistics, which give the range for the annualized return, the volatility and the drawdown.
+  example: |-
+    ```python
+    from financetoolkit import Toolkit
+
+    toolkit = Toolkit(
+        ["AAPL", "MSFT", "KO", "JPM"],
+        api_key="FINANCIAL_MODELING_PREP_KEY",
+        start_date="2016-01-01",
+        end_date="2025-12-31",
+    )
+
+    bootstrap = toolkit.performance.get_bootstrap_statistics()
+
+    bootstrap.loc["Annualized Return"].unstack()[["5%", "Median", "95%"]]
+    ```
+
+    Which returns:
+
+    |      |      5% |   Median |    95% |
+    |:-----|--------:|---------:|-------:|
+    | AAPL |  0.0881 |   0.2694 | 0.4984 |
+    | MSFT |  0.0914 |   0.2553 | 0.4581 |
+    | KO   | -0.0147 |   0.0869 | 0.1912 |
+    | JPM  |  0.0499 |   0.2135 | 0.4001 |
+  references: |-
+    **References:**
+
+    - paper | Efron, B. (1979). "Bootstrap Methods: Another Look at the Jackknife." The Annals of Statistics, 7(1), 1-26.
+    - paper | Politis, D.N. & Romano, J.P. (1994). "The Stationary Bootstrap." Journal of the American Statistical Association, 89(428), 1303-1313.
+  related:
+    - get_bootstrap_statistics
+    - get_sharpe_ratio_standard_error
+    - get_data_snooping_test
+    - concept:confidence_interval
+    - concept:monte_carlo_simulation
+    - concept:volatility_clustering
