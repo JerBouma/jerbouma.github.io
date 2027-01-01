@@ -124,7 +124,7 @@ def charts():
     out["mcx-value"] = {
         "type": "tabs", "title": "The MACD rule against holding US shares", "source": SOURCE,
         "note": [f"The rule holds the US stock market while the MACD line of the S&P 500 (12- and 26-day exponential averages) closed above its 9-day signal line, and one-month Treasury bills otherwise. It switches at the close of the day the lines cross and earns the return from the next day. Each switch costs {COST:.1%}. Returns include dividends and are before taxes and inflation.",
-                 f"The fixed mix holds {share:.0%} shares and {1 - share:.0%} Treasury bills every day, the same average amount in shares as the rule, without costs. Over the whole period the rule earned {facts['value']['all']['rule']:.1%} a year, holding shares {facts['value']['all']['hold']:.1%} and the fixed mix {facts['value']['all']['mix']:.1%}; the rule's gap to the mix has a t-value of {facts['value']['all']['t net-mix']:.1f}.",
+                 f"The fixed mix holds {share:.0%} shares and {1 - share:.0%} Treasury bills every day, the same average amount in shares as the rule, without costs. Over the whole period the rule earned {facts['value']['all']['rule']:.1%} a year, holding shares {facts['value']['all']['hold']:.1%} and the fixed mix {facts['value']['all']['mix']:.1%}; the rule's gap to the mix has a t-value of {facts['value']['all']['t net-mix']:.1f}, and from 1979 {facts['value']['after']['t net-mix']:.1f}.",
                  f"The largest falls are between daily values: {-facts['value']['all']['fall rule']:.0%} for the rule, {-facts['value']['all']['fall hold']:.0%} for holding shares and {-facts['value']['all']['fall mix']:.0%} for the mix. From 1979 the rule fell {-facts['value']['after']['fall rule']:.0%} at its worst and the mix {-facts['value']['after']['fall mix']:.0%}.",
                  "In the third tab each fall runs from the S&P 500's peak to its low, and the returns are those of the US stock market, the rule and the mix over those days."],
         "tabs": [chart("line", "Value of $100", "Value of $100", value.groupby(month).last(), "price", 2, subtitle=f"Dividends reinvested, logarithmic scale, end of month, {PERIOD}", log=True, markers=markers),
@@ -162,6 +162,12 @@ def charts():
             for _ in range(50):
                 lo, hi = ((lo + hi) / 2, hi) if lead(h, m, b, (lo + hi) / 2) > 0 else (lo, (lo + hi) / 2)
             facts["timing"][name][f"break-even {label}"] = lo
+    index_return = close.pct_change().reindex(all_market.index)
+    for name, (a, z) in spans.items():
+        m, b = index_return[a:z].fillna(0), bills[a:z]
+        h0, h1 = held[a:z], late[a:z]
+        facts["timing"][name]["on the S&P 500's price"] = {"at close": yearly(follow(h0, m, b)), "a day later": yearly(follow(h1, m, b)), "mix": yearly(h0.mean() * m + (1 - h0.mean()) * b),
+                                                            "t at close": t_gap(follow(h0, m, b), h0.mean() * m + (1 - h0.mean()) * b)}
     timing = pd.DataFrame(rows)
     costs = [step / 2000 for step in range(9)]
     by_cost = pd.DataFrame({f"{c:.2%}": {name: lead(held[a:z], market[a:z], bills[a:z], c) for name, (a, z) in spans.items()} for c in costs}).T
@@ -169,7 +175,8 @@ def charts():
         "type": "tabs", "title": "The MACD rule by the moment of the trade and the cost of a switch", "source": SOURCE,
         "note": [f"At the close of the signal, the rule switches at the close of the day the lines cross. One day later, it switches at the next day's close. Each switch costs {COST:.1%} in the first tab. The fixed mix holds the rule's average share in shares, without costs.",
                  f"Up to 1978 the rule trading one day later was ahead of the mix by a gap with a t-value of {facts['timing'][BEFORE]['t a day later vs mix']:.1f}, which could be chance. The rule at the close of the signal came out equal to the mix at a cost of {facts['timing'][BEFORE]['break-even at close']:.2%} a switch up to 1978, and one day later at {facts['timing'][BEFORE]['break-even a day later']:.2%}.",
-                 f"The day-to-day moves of French's market return had a correlation of {facts['timing'][BEFORE]['autocorrelation French']:.2f} with the day before up to 1978 and {facts['timing'][AFTER]['autocorrelation French']:.2f} from 1979."],
+                 f"The day-to-day moves of French's market return had a correlation of {facts['timing'][BEFORE]['autocorrelation French']:.2f} with the day before up to 1978 and {facts['timing'][AFTER]['autocorrelation French']:.2f} from 1979. For the S&P 500's own price it was {facts['timing'][BEFORE]['autocorrelation S&P 500']:.2f} up to 1978.",
+                 f"Traded on the S&P 500's own price, without dividends, the rule earned {facts['timing'][BEFORE]['on the S&P 500' + chr(39) + 's price']['at close']:.1%} a year up to 1978 at the close of the signal and {facts['timing'][BEFORE]['on the S&P 500' + chr(39) + 's price']['a day later']:.1%} one day later, against {facts['timing'][BEFORE]['on the S&P 500' + chr(39) + 's price']['mix']:.1%} for the mix; the lead at the close has a t-value of {facts['timing'][BEFORE]['on the S&P 500' + chr(39) + 's price']['t at close']:.1f}."],
         "tabs": [chart("bar", "Moment of the trade", "Return per year by the moment of the trade", timing, subtitle=f"Compound return with dividends, after {COST:.1%} a switch, March 1928 to December 1978 and January 1979 to December 2025", cards=False),
                  {**chart("line", "Cost of a switch", "Return of the rule minus a fixed mix, by the cost of a switch", by_cost), "xname": "Cost per switch",
                   "subtitle": "Difference in compound return per year, percentage points, trading at the close of the signal"}],
@@ -183,14 +190,14 @@ def charts():
     grid = {}
     for short, long_, signal_ in ((12, 26, 9), (8, 17, 9), (5, 35, 5), (19, 39, 9)):
         other = macd if (short, long_, signal_) == (12, 26, 9) else macd_frame(toolkit, short_window=short, long_window=long_, signal_window=signal_).reindex(close.index)
-        for line, label in (("Signal Line", "signal line"), ("zero", "zero")):
+        for line, label in (("Signal Line", ""), ("zero", " zero")):
             h = position(other, all_market.index, line=line)
             row = {}
             for name, (a, z) in spans.items():
                 row[name] = lead(h[a:z], market[a:z], bills[a:z])
                 row[name + " before costs"] = lead(h[a:z], market[a:z], bills[a:z], 0)
                 row[name + " switches a year"] = float(h[a:z].diff().abs().sum() / (len(h[a:z]) / days_per_year(h[a:z])))
-            grid[f"{short}/{long_}/{signal_}, {label}"] = row
+            grid[f"{short}/{long_}/{signal_}{label}"] = row
     grid = pd.DataFrame(grid).T
     facts["grid"] = grid.to_dict("index")
     markets, facts["markets"] = {}, {}
@@ -206,7 +213,7 @@ def charts():
     markets = pd.DataFrame(markets).T
     out["mcx-checks"] = {
         "type": "tabs", "title": "The MACD rule with other settings and in other markets", "source": SOURCE.replace("the S&P 500", "the S&P 500, Nikkei 225, FTSE 100, DAX and Hang Seng"),
-        "note": [f"In the first tab each version of the rule is compared with a fixed mix that holds the same average amount in shares, and each switch costs {COST:.1%}. The settings are the fast average, the slow average and the signal line in days, and whether the rule trades on the signal line or on the MACD line crossing zero.",
+        "note": [f"In the first tab each version of the rule is compared with a fixed mix that holds the same average amount in shares, and each switch costs {COST:.1%}. The settings are the fast average, the slow average and the signal line in days, and whether the rule trades on the signal line or, marked zero, on the MACD line crossing zero.",
                  "In the second tab the rule trades each index on its own MACD from January 1990, on price returns without dividends in the index's own currency, and holds cash at no interest when out, against a fixed mix of the index and cash.",
                  f"In Hong Kong the lead after costs has a t-value of {facts['markets']['Hang Seng']['t after costs']:.1f}, which could be chance."],
         "tabs": [chart("bar", "Other settings", "Return of the rule minus a fixed mix, by setting", grid[[BEFORE, AFTER]], subtitle=f"Difference in compound return per year after {COST:.1%} a switch, percentage points, March 1928 to December 1978 and January 1979 to December 2025"),

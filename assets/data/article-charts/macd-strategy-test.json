@@ -6,7 +6,7 @@
    "source": "S&P Dow Jones Indices, daily closes of the S&P 500 via Yahoo Finance; Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
     "The rule holds the US stock market while the MACD line of the S&P 500 (12- and 26-day exponential averages) closed above its 9-day signal line, and one-month Treasury bills otherwise. It switches at the close of the day the lines cross and earns the return from the next day. Each switch costs 0.1%. Returns include dividends and are before taxes and inflation.",
-    "The fixed mix holds 51% shares and 49% Treasury bills every day, the same average amount in shares as the rule, without costs. Over the whole period the rule earned 8.3% a year, holding shares 10.0% and the fixed mix 7.1%; the rule's gap to the mix has a t-value of 1.3.",
+    "The fixed mix holds 51% shares and 49% Treasury bills every day, the same average amount in shares as the rule, without costs. Over the whole period the rule earned 8.3% a year, holding shares 10.0% and the fixed mix 7.1%; the rule's gap to the mix has a t-value of 1.3, and from 1979 -1.6.",
     "The largest falls are between daily values: 40% for the rule, 84% for holding shares and 58% for the mix. From 1979 the rule fell 40% at its worst and the mix 31%.",
     "In the third tab each fall runs from the S&P 500's peak to its low, and the returns are those of the US stock market, the rule and the mix over those days."
    ],
@@ -9598,7 +9598,8 @@
    "note": [
     "At the close of the signal, the rule switches at the close of the day the lines cross. One day later, it switches at the next day's close. Each switch costs 0.1% in the first tab. The fixed mix holds the rule's average share in shares, without costs.",
     "Up to 1978 the rule trading one day later was ahead of the mix by a gap with a t-value of 0.7, which could be chance. The rule at the close of the signal came out equal to the mix at a cost of 0.32% a switch up to 1978, and one day later at 0.15%.",
-    "The day-to-day moves of French's market return had a correlation of 0.11 with the day before up to 1978 and -0.03 from 1979."
+    "The day-to-day moves of French's market return had a correlation of 0.11 with the day before up to 1978 and -0.03 from 1979. For the S&P 500's own price it was 0.01 up to 1978.",
+    "Traded on the S&P 500's own price, without dividends, the rule earned 5.8% a year up to 1978 at the close of the signal and 3.1% one day later, against 3.4% for the mix; the lead at the close has a t-value of 1.6."
    ],
    "tabs": [
     {
@@ -9688,7 +9689,7 @@
    "title": "The MACD rule with other settings and in other markets",
    "source": "S&P Dow Jones Indices, daily closes of the S&P 500, Nikkei 225, FTSE 100, DAX and Hang Seng via Yahoo Finance; Kenneth French Data Library, US stock market and Treasury bill returns, data to 31 December 2025",
    "note": [
-    "In the first tab each version of the rule is compared with a fixed mix that holds the same average amount in shares, and each switch costs 0.1%. The settings are the fast average, the slow average and the signal line in days, and whether the rule trades on the signal line or on the MACD line crossing zero.",
+    "In the first tab each version of the rule is compared with a fixed mix that holds the same average amount in shares, and each switch costs 0.1%. The settings are the fast average, the slow average and the signal line in days, and whether the rule trades on the signal line or, marked zero, on the MACD line crossing zero.",
     "In the second tab the rule trades each index on its own MACD from January 1990, on price returns without dividends in the index's own currency, and holds cash at no interest when out, against a fixed mix of the index and cash.",
     "In Hong Kong the lead after costs has a t-value of 0.8, which could be chance."
    ],
@@ -9698,14 +9699,14 @@
      "label": "Other settings",
      "title": "Return of the rule minus a fixed mix, by setting",
      "x": [
-      "12/26/9, signal line",
-      "12/26/9, zero",
-      "8/17/9, signal line",
-      "8/17/9, zero",
-      "5/35/5, signal line",
-      "5/35/5, zero",
-      "19/39/9, signal line",
-      "19/39/9, zero"
+      "12/26/9",
+      "12/26/9 zero",
+      "8/17/9",
+      "8/17/9 zero",
+      "5/35/5",
+      "5/35/5 zero",
+      "19/39/9",
+      "19/39/9 zero"
      ],
      "format": "percent",
      "series": [
