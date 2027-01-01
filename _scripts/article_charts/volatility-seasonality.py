@@ -221,6 +221,8 @@ def charts() -> dict:
     paired = pd.DataFrame({"vix": vix, "following": following}).dropna()
     by_month = paired.groupby(paired.index.month).median()
     gap = (paired["vix"] - paired["following"]).groupby(paired.index.month).median()
+    gap_mean = (paired["vix"] - paired["following"]).groupby(paired.index.month).mean()
+    print("average gap:", dict(zip(MONTHS, values(gap_mean * 100, 1))))
     print("median VIX, following, gap:", dict(zip(MONTHS, values(by_month["vix"], 3))), dict(zip(MONTHS, values(by_month["following"], 3))), dict(zip(MONTHS, values(gap, 3))))
 
     out["vsn-vix"] = {
@@ -241,7 +243,7 @@ def charts() -> dict:
         ],
         "note": [
             f"The VIX is the volatility S&P 500 options price for the next 30 days, in % a year. It was below the rest of its year in {(vix_diff[:, 6] < 0).mean():.0%} of the Julys. In random rotations of the months a July as low came up in {vix_test['jul']:.1%} of the cases and an October as high in {vix_test['oct']:.1%}. From 1990 to 2007 July was {typical(against_others(vix_grid.loc[1990:2007]))[6]:+.0%} and October {typical(against_others(vix_grid.loc[1990:2007]))[9]:+.0%}, from 2008 to 2025 {typical(against_others(vix_grid.loc[2008:2025]))[6]:+.0%} and {typical(against_others(vix_grid.loc[2008:2025]))[9]:+.0%}.",
-            f"The median gap between the VIX and the volatility that followed ran from {gap.min() * 100:.1f} points (in {MONTHS[int(gap.idxmin()) - 1]}) to {gap.max() * 100:.1f} points (in {MONTHS[int(gap.idxmax()) - 1]}). Europe's VSTOXX, from 1999, had a July {typical(against_others(vstoxx_grid))[6]:+.0%} and an October {typical(against_others(vstoxx_grid))[9]:+.0%} against the rest of the year, gaps that could be chance.",
+            f"The median gap between the VIX and the volatility that followed ran from {gap.min() * 100:.1f} points (in {MONTHS[int(gap.idxmin()) - 1]}) to {gap.max() * 100:.1f} points (in {MONTHS[int(gap.idxmax()) - 1]}). The average gap was {gap_mean[7] * 100:.1f} points for July days against {gap_mean[[10, 11, 12]].mean() * 100:.1f} for October to December, pulled down by Julys followed by a stormy August such as 2011 and 2024; against all other months the July difference could be chance (a regression with Newey-West standard errors over 21 days gives a t-value of about -1.2). Europe's VSTOXX, from 1999, had a July {typical(against_others(vstoxx_grid))[6]:+.0%} and an October {typical(against_others(vstoxx_grid))[9]:+.0%} against the rest of the year, gaps that could be chance.",
         ],
         "source": SOURCE_VIX,
     }
