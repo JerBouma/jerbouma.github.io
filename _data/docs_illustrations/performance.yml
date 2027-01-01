@@ -1,10 +1,13 @@
 # See ratios.yml for how an entry works.
 
 sharpe-ratio:
-  lead: >-
-    Take a fund that earns 6% a year more than the risk free rate, with returns that swing by 12% a year.
-    Each point of risk paid half a point of return. A fund that gets to the same 6% with half the swings
-    has a Sharpe Ratio of 1, and is the better one to hold:
+  names:
+    "\\operatorname{mean}\\left(R - R_{f}\\right)": "Average return above the risk-free rate | 6% a year"
+    "\\operatorname{std}\\left(R - R_{f}\\right)": "Volatility of that return (standard deviation) | 12% a year"
+  yaxis: "Return above the risk-free rate | %"
+  title: "A return of 6% above the risk-free rate at a volatility of 12% is a Sharpe Ratio of 0.5"
+  lead: "Take a fund that earns 6% a year more than the risk-free rate, with a volatility of 12% a year. It earns half a point of extra return for each point of volatility, a Sharpe Ratio of 0.5. A second fund with the same return at a volatility of 6% has a Sharpe Ratio of 1, so it paid twice as much for the risk:"
+  alt: "Return above the risk-free rate against volatility: the line to a fund with 6% at a volatility of 12% is half as steep as the line to a fund with 6% at a volatility of 6%."
   draw: true
   color:
     "\\operatorname{mean}\\left(R - R_{f}\\right)": v
@@ -15,10 +18,11 @@ sharpe-ratio:
     In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500,
     while Bitcoin earned slightly less than the risk free rate:
   formula: 0
-  title: "Return above the risk free rate for the volatility taken: 6% over 12% is a slope of 0.5"
-  alt: "A line that rises 6 points over 12 points of volatility to the fund, below a steeper dashed line for a fund with half the swings."
-
 beta:
+  names:
+    "\\operatorname{cov}\\left(R_{a}, R_{m}\\right)": "Covariance of the stock and the market"
+    "\\operatorname{var}\\left(R_{m}\\right)": "Variance of the market"
+  yaxis: "Return of the stock | %"
   title: "Stock against market over ten days: the slope of 1.25 is the Beta"
   drop:
   - The Ordinary Least Squares Beta (OLS Beta) is the textbook

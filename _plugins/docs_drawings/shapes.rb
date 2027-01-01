@@ -416,115 +416,11 @@ module DocsIllustrations
       named(y.(lo) + (list.any? { |x| x[3] } ? 24 : 6), xname, list.any? { |x| x[3] })
     end
 
-    # Names for a value that a drawing gives without one, and the full name of a shortened one
-    VALUE_NAMES = { "No dividend" => "Dividend yield: 0%", "No dividends" => "Dividend yield: 0%" }.freeze
-    OPTION_NAMES = { "Stock" => "Stock price", "Strike" => "Strike price", "Rate" => "Risk-free rate" }.freeze
-    GREEK = { "alpha" => "α", "beta" => "β", "gamma" => "γ", "delta" => "δ", "epsilon" => "ε", "varepsilon" => "ε", "theta" => "θ", "kappa" => "κ", "lambda" => "λ", "mu" => "μ", "nu" => "ν", "xi" => "ξ", "pi" => "π", "rho" => "ρ", "sigma" => "σ", "tau" => "τ", "phi" => "φ", "varphi" => "φ", "chi" => "χ", "psi" => "ψ", "omega" => "ω", "eta" => "η", "Phi" => "Φ", "Delta" => "Δ", "Sigma" => "Σ", "Omega" => "Ω", "Gamma" => "Γ", "Lambda" => "Λ", "Theta" => "Θ", "ell" => "ℓ" }.freeze
-
-    # The values of an example in a table under the picture: the letter of the formula, what it stands for and
-    # its value, a row each, in the colour the letter has in the formula. items are [label, tone], with the
-    # label as "name: value" and :line, :dash, :bar or :dot for a sample of the shape it names
+    # What a drawing says under itself. The value of a term of the formula stands in the table under the
+    # drawing (DocsValueTable), so here remain the samples of lines and bars, and what is no term
     def given(from, *items)
-      cells = items.map { |label, tone, sample| value_cell(Array(label).first, tone, sample) }
-      return legend(from, *items) if cells.count { |c| c[:value] } < 2
-      name_letters(cells)
-      # the values first, what only names a shape or explains one under them
-      cells = cells.partition { |c| c[:value] }.flatten
-      gap = s(50, 0)
-      columns = s(2, 1)
-      wide = (w - gap * (columns - 1)) / columns.to_f
-      mark = cells.map { |c| [c[:sample] ? { :line => 32, :dash => 32, :bar => 22, :dot => 20 }.fetch(c[:sample]) : 0, c[:letter] ? letter_width(c[:letter]) + 14 : 0].sum }.max
-      step = size + 4
-      cells.each do |c|
-        room = wide - mark - (c[:value] ? width_of(c[:value]) * 1.1 + 14 : 0)
-        c[:lines] = c[:name].split.each_with_object([+""]) { |word, all| !all.last.empty? && width_of("#{all.last} #{word}") * 1.02 > room ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
-        c[:high] = c[:lines].size * step + s(14, 12)
-      end
-      per = (cells.size / columns.to_f).ceil
-      top = from + s(18, 14)
-      bottoms = cells.each_slice(per).with_index.map do |column, i|
-        x = i * (wide + gap)
-        column.each_with_index.inject(top) do |y, (c, j)|
-          line(x, y, x + wide, y, "row") if j.positive?
-          base = y + s(7, 6) + size
-          value_row(c, x, base, wide, mark, step)
-          y + c[:high]
-        end
-      end
-      bottoms.max + 4
-    end
-
-    def value_cell(label, tone, sample)
-      label = VALUE_NAMES[label] || label
-      if @page.to_s.start_with?("options/")
-        label = "Time to expiry: #{label}" if label.match?(/\A(?:[\d.]+|Half a) (?:years?|days|months?)\z/) && ink(tone) == "g-t"
-      end
-      label = label.sub(/\A((?:Averaged|Smoothed) over) (\d+ \w+)\z/, '\1: \2')
-      name, _, value = label.rpartition(": ")
-      value, name = nil, label if name.empty? || value.size > 20 || !value.match?(/\d/)
-      name = OPTION_NAMES[name] || name if @page.to_s.start_with?("options/")
-      { :name => name, :value => value, :tone => tone, :sample => sample }
-    end
-
-    # the letter that each value has in the formula: the one its name mentions, else the only letter of its
-    # colour, when the worked formula has this value in that colour (and not a product it is part of)
-    def name_letters(cells)
-      letters = (@letters || {}).reject { |k, _| k.to_s.include?("\\text") }.map { |k, tone| [plain_letter(k.to_s), ink(tone.to_sym)] }.reject { |k, _| k.nil? }
-      cells.select { |c| c[:value] }.group_by { |c| ink(c[:tone]) }.each do |color, group|
-        own = letters.select { |_, t| t == color }.map(&:first).uniq
-        group.each do |c|
-          c[:letter] = own.find { |l| c[:name].match?(/(?:\A|[ ,(])#{Regexp.escape(l.map(&:first).join)}(?=\z|[ ,)])/) }
-          c[:name] = c[:name].sub(/,? #{Regexp.escape(c[:letter].map(&:first).join)}\z/, "") if c[:letter]
-        end
-        rest = group.reject { |c| c[:letter] }
-        free = own - group.map { |c| c[:letter] }
-        rest.first[:letter] = free.first if rest.size == 1 && free.size == 1 && worked?(rest.first[:value], color)
-        # a letter that is now shown needs no spelling out ("Base level, omega")
-        group.each { |c| c[:name] = c[:name].sub(/, (?:#{GREEK.keys.join('|')})(?:\([^)]*\))?\z/i, "") if c[:letter] }
-      end
-    end
-
-    # does the worked formula have this value in this colour? 5% is 0.05 there, and may have more decimals
-    def worked?(value, color)
-      number = value.delete(",")[/-?\d+(?:\.\d+)?/] or return false
-      digits = number[/\.(\d+)/, 1].to_s.size
-      @numbers.to_s.gsub("{,}", "").scan(/\[(\w):(-?[\d.,]+)/).any? do |tone, n|
-        n = n.delete(",").to_f
-        ink(tone.to_sym) == color && [n, value.include?("%") ? n * 100 : n].any? { |v| (v.round(digits) - number.to_f).abs < 1e-9 }
-      end
-    end
-
-    # a letter of a formula as [text, place] pieces ("N(d_{1})" is N(d, a small 1 and a bracket), nil when it
-    # is more than a letter
-    def plain_letter(tex)
-      return if tex.gsub(/\\[A-Za-z]+|[_^]\{[^}]*\}/, "").match?(/[a-z]{3}/i) && !tex.match?(/\A[A-Z]{3,4}\z/) # a word
-      tex = tex.gsub(/\\([A-Za-z]+) ?/) { GREEK[Regexp.last_match(1)] || "\\" }
-      return if tex.include?("\\") || tex.match?(/[+*\/=]/) || tex.size > 12
-      tex.scan(/_\{([^}]*)\}|\^\{([^}]*)\}|_(.)|\^(.)|([^_^{}]+)/).map { |a, b, c, d, e| [a || b || c || d || e, a || c ? :sub : b || d ? :sup : nil] }
-    end
-
-    def letter_width(letter)
-      letter.sum { |text, place| (text.size + text.count("A-Z") * 0.5) * size * (place ? 0.42 : 0.6) }
-    end
-
-    def value_row(cell, x, y, wide, mark, step)
-      at = x
-      case cell[:sample]
-      when :line, :dash then path("M#{at.round(1)} #{y - 5}h22", "#{PENS[cell[:tone]]}#{' p-dash' if cell[:sample] == :dash}", :width => cell[:sample] == :dash ? 2 : 3)
-      when :bar then rect(at, y - 11, 13, 13, TONES[cell[:tone]], 2)
-      when :dot then circle(at + 6, y - 5, 5.5, TONES[cell[:tone]])
-      end
-      if cell[:letter]
-        at += { nil => 0, :line => 32, :dash => 32, :bar => 22, :dot => 20 }.fetch(cell[:sample])
-        pieces = cell[:letter].each_with_index.map do |(text, place), i|
-          before = i.zero? ? nil : cell[:letter][i - 1][1]
-          shift = { :sub => 4, :sup => -6, nil => 0 }.fetch(place) - { :sub => 4, :sup => -6, nil => 0 }.fetch(before)
-          %(<tspan#{" dy=\"#{shift}\"" unless shift.zero?}#{" font-size=\"#{(size * 0.78).round(1)}\"" if place}>#{CGI.escapeHTML(text)}</tspan>)
-        end
-        out << %(<text x="#{at.round(1)}" y="#{y.round(1)}" class="#{ink(cell[:tone])} letter" font-size="#{size + 3}">#{pieces.join}</text>)
-      end
-      cell[:lines].each_with_index { |l, i| text(x + mark, y + i * step, l, :cls => cell[:value] || cell[:sample] ? "t" : ink(cell[:tone]), :bold => false) }
-      text(x + wide, y, cell[:value], :cls => ink(cell[:tone]), :anchor => "end", :bold => true) if cell[:value]
+      kept = items.reject { |label, tone, sample| !sample && @terms&.include?(ink(tone)) && Array(label).first.match?(/: [^ ]*\d|\A[\d.,]+ \w+\z/) }
+      kept.empty? ? from + 4 : legend(from, *kept)
     end
 
     # the labels of a picture in a line under it, for one that has no values to list. items are [label, tone],
@@ -565,15 +461,17 @@ module DocsIllustrations
     # [:line, points, tone, dash], [:fill, points, tone], [:dots, points, tone], [:dot, x, y, tone, label, place]
     # [:level, y, tone, label, at], [:at, x, tone, label], [:gap, x, y1, y2, tone, label, place], [:text, x, y, label, tone, at]
     # A function instead of points is sampled over the range, under takes [:under, function, from, to, tone]
-    def plot(title, xs, ys, items, ticks: [], xname: nil, high: s(196, 172), right: 0, left: 0, zero: false)
+    def plot(title, xs, ys, items, ticks: [], xname: nil, high: s(196, 172), right: 0, left: 0, zero: false, axis: nil)
       top = title ? 30 : 10
-      wide = w - (right.is_a?(Array) ? s(*right) : right) - (left.is_a?(Array) ? s(*left) : left)
-      from = left.is_a?(Array) ? s(*left) : left
+      axis = axis ? drawn_axis(*axis, ys) : next_axis(ys)
+      from = (left.is_a?(Array) ? s(*left) : left) + (axis ? axis[:room] : 0)
+      wide = w - (right.is_a?(Array) ? s(*right) : right) - from
+      top = axis[:lines].size * (size + 4) + s(18, 16) if axis
       x = ->(v) { from + (v - xs[0]) * wide / (xs[1] - xs[0]).to_f }
       y = ->(v) { top + (ys[1] - v) * high / (ys[1] - ys[0]).to_f }
       sample = ->(f, a, b) { (0..80).map { |i| v = a + (b - a) * i / 80.0; [v, f.(v)] } }
       points = ->(q) { (q.respond_to?(:call) ? sample.(q, *xs) : q).map { |a, b| [x.(a), y.(b)] } }
-      lab(0, 14, title, :t, :start) if title
+      axis ? axis_of(axis, from, top, y.(ys[0]), y) : title && lab(0, 14, title, :t, :start)
       base = y.(ys[0])
       line(from, base, from + wide, base, "l")
       line(from, y.(0), from + wide, y.(0), "s-m thin") if zero
@@ -615,6 +513,50 @@ module DocsIllustrations
       ticks.each { |v, l| lab(x.(v), base + 20, l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
       lab(from + wide, base + (ticks.any? ? 38 : 20), xname, :m, :end, :bold => false) if xname
       base + (ticks.any? && xname ? 46 : ticks.any? || xname || items.any? { |q| q[0] == :at && q[3] } ? 28 : 6)
+    end
+
+    # The vertical axis of the next graph on the page, from the entry's yaxis: "Return | %" is its name and the
+    # unit of its numbers, which come from the range unless they are given ("Rank | 1, 5, 10"). "none" is for a
+    # graph whose height says nothing. Several graphs take a list
+    def next_axis(ys)
+      spec = @axes.is_a?(Array) ? @axes[@graph.to_i] : @axes
+      @graph = @graph.to_i + 1
+      DocsIllustrations::GRAPHS[@page] = [DocsIllustrations::GRAPHS[@page].to_i, @graph].max
+      return if spec.nil? || spec == "none"
+      name, unit = spec.split("|").map(&:strip)
+      marks = unit.split(",").map { |m| v, l = m.strip.split("="); [v.to_f, l || v] } if unit.to_s.match?(/[,=]/)
+      drawn_axis(name, marks || (unit == "-" ? [] : axis_marks(ys, unit.to_s)), "m", ys)
+    end
+
+    # name, marks ([value, label], or nil for round numbers in the range) and the colour of the name
+    def drawn_axis(name, marks, ink, ys)
+      marks ||= axis_marks(ys, "")
+      lines = name.split.each_with_object([+""]) do |word, all|
+        !all.last.empty? && width_of("#{all.last} #{word}") > w ? all << +word : all.last << (all.last.empty? ? word : " #{word}")
+      end
+      { :lines => lines, :marks => marks, :ink => ink, :room => marks.empty? ? 2 : marks.map { |_, l| width_of(l) }.max + 10 }
+    end
+
+    def axis_marks(ys, unit)
+      span = (ys[1] - ys[0]).to_f
+      unit_step = 10**Math.log10(span / 4).floor
+      step = [1, 2, 5, 10].map { |m| m * unit_step }.find { |m| span / m <= 5.6 }
+      digits = [0, 1, 2, 3, 4, 5].find { |n| (step.round(n) - step).abs < step * 1e-6 } || 5
+      (((ys[0] + span * 0.01) / step).ceil..((ys[1] + span * 0.02) / step).floor).map do |i|
+        v = i * step
+        text = format("%.#{digits}f", v.abs).sub(/\A(\d+)(\d{3})(?=\.|\z)/, '\1,\2')
+        sign = v.negative? ? "-" : ""
+        [v, unit == "$" ? "#{sign}$#{text}" : "#{sign}#{text}#{unit}"]
+      end
+    end
+
+    def axis_of(axis, from, top, base, y)
+      axis[:lines].each_with_index { |l, i| text(0, 14 + i * (size + 4), l, :cls => axis[:ink]) }
+      axis[:marks].each do |v, l|
+        line(from - 4, y.(v), from, y.(v), "l")
+        text(from - 8, y.(v) + size * 0.35, l, :cls => "m", :anchor => "end")
+      end
+      line(from, top, from, base, "l")
     end
 
     # one of several drawings under each other, y is where it starts. Returns where it ends

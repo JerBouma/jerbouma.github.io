@@ -334,6 +334,17 @@ charm:
     d_{2}: o
   title: Delta of a call falls 0.066 a year as time passes, at the money
 black-scholes-model:
+  names:
+    "S": "Stock price"
+    "K": "Strike price"
+    "t": "Time to expiry | 1 year"
+    "r": "Risk-free rate | 5%"
+    "q": "Dividend yield | 0%"
+    "N(d_{1})": "Weight on the stock"
+    "N(d_{2})": "Chance of ending above the strike"
+  also:
+  - "Volatility of the stock, used in d1 and d2 | 20%"
+  yaxis: "Value of the call | $"
   lead: >-
     Take a call with a strike of 100 on a stock at 100, with one year to expiry and a volatility of 20%. The model
     sets what the holder gets, the stock, against what the holder pays, the strike, each times a chance from the

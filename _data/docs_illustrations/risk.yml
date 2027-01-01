@@ -1042,6 +1042,13 @@ jump-test:
     Realized Variance: a
     Bipower Variation: o
 garch-volatility-model:
+  names:
+    "\\omega": "Constant"
+    "\\alpha": "Weight of yesterday's squared return"
+    "e_{t-1}^{2}": "Yesterday's squared return, after a fall of 2% | 4"
+    "\\beta": "Weight of yesterday's variance"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance"
+  yaxis: "Variance tomorrow | "
   lead: >-
     Take a share whose variance was 1.25 yesterday, a volatility of 1.1%, and that fell by 2%. With a constant of
     0.05, an alpha of 0.08 and a beta of 0.88, the variance for today is:

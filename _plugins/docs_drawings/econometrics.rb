@@ -646,7 +646,7 @@ module DocsIllustrations
                     [:gap, 1, 0.0605, 0.0605, :o], [:line, [[1, 0.0605], [5, 0.0605]], :o], [:dot, 5, 0.0605, :v, ["Return of 5%: 0.0605", "5%: 0.0605"], :right],
                     [:text, -1, 0.03, "68%", :t], [:text, 1, 0.107, ["Mean: 1%", "Mean: 1%"], :a]],
                    :ticks => [[-11, "-11%"], [-7, "-7%"], [-3, "-3%"], [1, "1%"], [5, "5%"], [9, "9%"], [13, "13%"]], :high => d.s(220, 200)),
-            ["One standard deviation: 4%", :o, :line], ["Within two: 95%", :g])
+            ["One standard deviation: 4%", :o, :line], [["Within two standard deviations of the mean: 95% of the returns", "Within two standard deviations: 95%"], :g])
   end
 
   # the two tails of the distribution without an effect

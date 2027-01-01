@@ -2898,6 +2898,11 @@ cointegration:
     "\\beta": g
     "x_{t}": v
 normal-distribution:
+  names:
+    "\\sigma": "Standard deviation of the returns | 4%"
+    "\\mu": "Mean of the returns | 1%"
+    "x": "The return to look up | 5%"
+  yaxis: "Density f(x) | "
   title: 68% of the returns lie within one standard deviation of the mean
   lead: >-
     Take monthly returns with a mean of 1% and a standard deviation of 4%. Most months end close to the mean, and the

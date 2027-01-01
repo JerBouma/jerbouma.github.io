@@ -661,6 +661,13 @@ nelson-siegel-fitted-bond-curve:
   alt: "The yields of ten bonds as dots, the curve fitted through them and its three parts. At five years they add up to 4.22."
 
 nelson-siegel-model:
+  names:
+    "\\beta_{0}": "Level, the yield at very long maturities | 3.5%"
+    "\\beta_{1}": "Slope | 1%"
+    "L_{1}": "Share of the slope left at this maturity | 0.289"
+    "\\beta_{2}": "Curvature | -1%"
+    "C_{1}": "Share of the curvature at this maturity | 0.254"
+  yaxis: "Yield | %"
   lead: >-
     Take a curve with a level of 3.5%, a slope of 1 point and a trough of -1 point, with its decay at 1.5 years.
     At five years the slope still counts for 0.289 and the trough for 0.254:

@@ -734,6 +734,8 @@ percentage-price-oscillator:
     PPO: a
   formula: -1
 relative-strength-index-rsi:
+  names:
+    "RS": "Average rise divided by the average fall"
   title: "Gains of 7 against losses of 4 give an RSI of 63.6"
   lead: >-
     Take the price changes of eight days. The rises add up to 7 and the falls to 4, so the rises are 1.75 times

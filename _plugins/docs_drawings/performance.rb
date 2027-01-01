@@ -382,7 +382,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/sharpe-ratio"] = lambda do |d|
-    d.given(d.plot(["Return", "Return"], [0, 18], [-0.9, 9.6], [[:line, [[0, 0], [9, 9]], :n, true], [:line, [[0, 0], [18, 9]], :m], [:line, [[0, 0], [12, 0]], :o], [:gap, 12, 0, 6, :v, ["6% above risk free", "6%"], :right], [:text, 11.7, 0.45, ["Swings of 12%", "Swings: 12%"], :o, :end], [:dot, 6, 6, :n, ["Half the swings: a ratio of 1", "Half the|swings: 1"], :upleft], [:dot, 12, 6, :m, ["Fund: a ratio of 0.5", "Fund: 0.5"], :upleft]], :ticks => [[0, "0%"], [6, "6%"], [12, "12%"], [18, "18%"]], :xname => ["Volatility", "Volatility"]), [["Height: return above the risk free rate", "Height: return above risk free"], :m], [["Steeper is better", "Steeper is better"], :m])
+    d.given(d.plot(["Return", "Return"], [0, 18], [-0.9, 9.6], [[:line, [[0, 0], [9, 9]], :n, true], [:line, [[0, 0], [18, 9]], :m], [:line, [[0, 0], [12, 0]], :o], [:gap, 12, 0, 6, :v, ["Return: 6%", "6%"], :right], [:text, 11.7, 0.45, ["Volatility: 12%", "Volatility: 12%"], :o, :end], [:dot, 6, 6, :n, ["Second fund: Sharpe Ratio of 1", "Second|fund: 1"], :upleft], [:dot, 12, 6, :m, ["Fund: Sharpe Ratio of 0.5", "Fund: 0.5"], :upleft]], :ticks => [[0, "0%"], [6, "6%"], [12, "12%"], [18, "18%"]], :xname => ["Volatility", "Volatility"]))
   end
 
   # the prices that follow from normal log returns, above those log returns

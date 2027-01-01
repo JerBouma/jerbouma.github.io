@@ -208,17 +208,17 @@ module DocsIllustrations
       least, most = shown.minmax
       tall = most - least
       up = panel(0) do
-        plot(nil, xs, [least - tall * 0.08, most + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top + [[:text, from, most + tall * 0.14, [priced, priced], :m, :start]], :high => s(116, 100), :right => 34)
+        plot(nil, xs, [least - tall * 0.08, most + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top, :high => s(116, 100), :axis => [priced, nil, "m"])
       end
       items = zones ? [[:fill, [[xs[0], levels.max], [xs[1], levels.max], [xs[1], range[1]], [xs[0], range[1]]], :n], [:fill, [[xs[0], levels.min], [xs[1], levels.min], [xs[1], range[0]], [xs[0], range[0]]], :n]] : []
-      items += levels.flat_map { |v| [[:level, v, :m, nil], [:text, xs[1] + (xs[1] - xs[0]) * 0.02, v - (range[1] - range[0]) * 0.035, num(v), :m, :start]] }
+      items += levels.flat_map { |v| [[:level, v, :m, nil]] }
       items += more + lines.map { |list, tone| [:line, days.(list), tone] }
       items << [:dot, from + price.size - 1, lines[0][0].last, lines[0][1]] if last
       name = name.map { |l| "#{l}: #{last}" } if last
-      items << [:text, from, range[1] + (range[1] - range[0]) * 0.08, name, lines[0] ? lines[0][1] : :m, :start]
+      axis = [s(*name), (levels.map { |v| [v, num(v)] } if levels.any?), INKS[lines[0] ? lines[0][1] : :m]]
       far = from + price.size - 1
       down = panel(up + 10) do
-        plot(nil, xs, [range[0], range[1] + (range[1] - range[0]) * 0.2], items, :zero => zero, :high => s(150, 132), :right => 34, :ticks => [[from, ["Start", "Start"]], [(from + far) / 2, ["#{price.size / 2}", "#{price.size / 2}"]], [far, ["Day #{price.size}", price.size.to_s]]])
+        plot(nil, xs, [range[0], range[1] + (range[1] - range[0]) * 0.06], items, :zero => zero, :high => s(150, 132), :axis => axis, :ticks => [[from, ["Start", "Start"]], [(from + far) / 2, ["#{price.size / 2}", "#{price.size / 2}"]], [far, ["Day #{price.size}", price.size.to_s]]])
       end
       given(down, *notes)
     end

@@ -11,6 +11,7 @@ module DocsIllustrations
   DRAWINGS ||= {} # filled by docs_drawings/, one drawing per page
   WIDE = 930
   NARROW = 340
+  GRAPHS = {} # page => number of graphs drawn, each of which needs an axis
 
   module_function
 
@@ -24,7 +25,7 @@ module DocsIllustrations
     kind = kind(spec)
     raise "docs_illustrations: #{name} has no figure" if kind.nil? || (kind == "draw" && own.nil?)
     svgs = [[WIDE, "wide"], [NARROW, "narrow"]].map do |width, cls|
-      pen = Pen.new(width, name, spec["color"], spec["numbers"])
+      pen = Pen.new(width, name, spec)
       heading, down = pen.heading(spec["title"])
       height = own ? own.call(pen) : send(kind, pen, spec)
       down -= 20 if pen.untitled
@@ -37,13 +38,13 @@ module DocsIllustrations
   class Pen
     attr_reader :out, :w, :size, :untitled
 
-    # page, letters (the colours of the formula's terms) and numbers (the worked formula) let a value
-    # name its letter in the formula
-    def initialize(width, page = nil, letters = nil, numbers = nil)
+    # the page's entry says which colours are terms of its formula and names the axes of its graphs
+    def initialize(width, page = nil, spec = {})
+      @page = page
+      @terms = DocsValueTable.terms(spec).map { |_, tone| self.class::INKS[tone.to_sym] } if DocsValueTable.any?(spec)
+      @axes = spec["yaxis"]
       @w = width
       @page = page
-      @letters = letters
-      @numbers = numbers
       @out = +""
       @size = big? ? 15 : 12
     end
