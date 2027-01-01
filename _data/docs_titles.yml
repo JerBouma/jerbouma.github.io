@@ -261,3 +261,18 @@ econometrics/bayesian-inference: {title: "Bayesian Inference in Finance: Formula
 econometrics/maximum-likelihood-estimation: {title: "Maximum Likelihood Estimation (MLE): Formula"}
 performance/overfitting: {title: "Overfitting in Trading and Backtests: Definition"}
 performance/bootstrapping: {title: "Bootstrapping in Python: Resampling Stock Returns"}
+performance/systematic-and-idiosyncratic-risk: {title: "Systematic vs Idiosyncratic Risk: Formula and Example"}
+risk/systemic-risk: {title: "Systemic Risk: Definition, SRISK Formula and Example"}
+fixedincome/credit-risk: {title: "Credit Risk: Expected Loss Formula (PD, LGD, EAD)"}
+risk/extreme-value-theory: {title: "Extreme Value Theory (EVT) in Python: Formula"}
+options/stochastic-volatility: {title: "Stochastic Volatility and the Heston Model in Python"}
+portfolio/risk-aversion: {title: "Risk Aversion: Utility Formula and Example"}
+options/call-and-put-options: {title: "Call and Put Options: Payoff Formula and Example"}
+economics/futures-contracts: {title: "Futures Contracts: Profit Formula and Example"}
+toolkit/short-selling: {title: "Short Selling: How It Works, Formula and Example"}
+economics/carry-trade: {title: "Carry Trade: How It Works, Formula and Example"}
+portfolio/rebalancing: {title: "Portfolio Rebalancing: Formula and Example in Python"}
+fixedincome/basis-points: {title: "Basis Points (bps): Meaning and Formula"}
+ratios/trailing-twelve-months: {title: "Trailing Twelve Months (TTM): Formula and Example"}
+models/terminal-value: {title: "Terminal Value in a DCF: Formula and Example"}
+economics/recession: {title: "Recession: Definition, Indicators and US Data"}

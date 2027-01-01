@@ -226,3 +226,58 @@ bootstrapping:
   indicator: get_bootstrap_statistics
   tool: performance
   arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31"}
+systematic_and_idiosyncratic_risk:
+  question: How much of the risk of Apple, Coca-Cola, JPMorgan and Tesla in 2025 came from the market and how much was their own?
+  indicator: get_risk_decomposition
+  tool: performance
+  arguments: {tickers: "AAPL,KO,JPM,TSLA", start_date: "2016-01-01", end_date: "2025-12-31", period: yearly, limit: -1}
+systemic_risk:
+  question: How large was the SRISK capital shortfall of JPMorgan, Bank of America, Citigroup and Goldman Sachs at the end of each year from 2021 to 2025?
+  indicator: get_srisk
+  tool: systemic_risk
+  arguments: {tickers: "JPM,BAC,C,GS", start_date: "2016-01-01", end_date: "2025-12-31", show_columns: SRISK, limit: -5}
+credit_risk:
+  question: Which share of the companies rated BBB, BB, B and CCC by S&P defaulted in each year from 2016 to 2025?
+  indicator: get_default_rates
+  tool: fixed_income
+  arguments: {start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "BBB,BB,B,CCC", limit: 0}
+extreme_value_theory:
+  question: How heavy are the loss tails of Apple, Coca-Cola, JPMorgan and Tesla from 2016 to 2025 according to a generalized Pareto fit?
+  indicator: get_generalized_pareto_fit
+  tool: risk
+  arguments: {tickers: "AAPL,KO,JPM,TSLA", start_date: "2016-01-01", end_date: "2025-12-31"}
+stochastic_volatility:
+  question: Which Heston parameters do the current option prices of SPY, Apple and Tesla imply?
+  indicator: get_heston_parameters
+  tool: options
+  arguments: {tickers: "SPY,AAPL,TSLA"}
+risk_aversion:
+  question: What are the mean-variance weights of Apple, Coca-Cola, JPMorgan and Microsoft with a risk aversion of 20, based on 2016 to 2025?
+  indicator: get_mean_variance_weights
+  tool: portfolio
+  arguments: {tickers: "AAPL,KO,JPM,MSFT", start_date: "2016-01-01", end_date: "2025-12-31", risk_aversion: 20, show_columns: Weight}
+futures_contracts:
+  question: What was the price of the crude oil future (CL=F) at the end of each month in 2025?
+  indicator: get_historical_data
+  tool: market_data
+  arguments: {tickers: "CL=F", start_date: "2025-01-01", end_date: "2025-12-31", period: monthly, show_columns: Close, limit: 0}
+short_selling:
+  question: How did the short interest of Apple, Tesla and GameStop as a share of the float develop from 2023 to 2025?
+  indicator: get_short_interest
+  tool: market_data
+  arguments: {tickers: "AAPL,TSLA,GME", start_date: "2023-01-01", end_date: "2025-12-31", show_columns: Short Interest to Float, limit: 0}
+carry_trade:
+  question: What were the policy rates of Japan, Switzerland, the United States and Mexico at the end of each year from 2015 to 2025?
+  indicator: get_central_bank_policy_rate
+  tool: rates
+  arguments: {countries: "Japan,Switzerland,United States,Mexico", start_date: "2015-01-01", end_date: "2025-12-31", period: yearly, limit: 0}
+trailing_twelve_months:
+  question: What were the trailing twelve months earnings per share of Apple in each quarter from 2023 to 2025?
+  indicator: get_income_statement
+  tool: market_data
+  arguments: {tickers: AAPL, start_date: "2023-01-01", end_date: "2025-12-31", quarterly: true, trailing: 4, show_columns: EPS, limit: 0}
+terminal_value:
+  question: What is the intrinsic value of Microsoft, Alphabet and Johnson & Johnson with 5% growth for five years, 2.5% after that and a cost of capital of 8%, and how much of it is terminal value?
+  indicator: get_intrinsic_valuation
+  tool: models
+  arguments: {tickers: "MSFT,GOOGL,JNJ", start_date: "2016-01-01", end_date: "2025-12-31", growth_rate: 0.05, perpetual_growth_rate: 0.025, weighted_average_cost_of_capital: 0.08}

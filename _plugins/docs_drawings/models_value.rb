@@ -110,4 +110,13 @@ module DocsIllustrations
     d.flow([1.2,:a,["Profitability", "Profit"]],[0.3,:o,["Growth", "Growth"]],[0.8,:v,["Safety", "Safety"]],[-0.1,:g,["Payout", "Payout"]],[nil,:m,["Together", "Sum"]])
   end
 
+  # the cash flows that are forecast and the value of all later ones
+  DRAWINGS["models/terminal-value"] = lambda do |d|
+    flows = [82, 86, 91, 95, 100]
+    bars = flows.each_with_index.flat_map { |v, i| [[:bar, i + 1, 0, v, i == 4 ? :a : :n, 0.32], [:text, i + 1, v + 45, v.to_s, i == 4 ? :a : :n]] }
+    d.given(d.plot(["Cash flow per year and the value of all years after it", "Cash flows and terminal value"], [0.4, 6.6], [0, 1950],
+                   [*bars, [:bar, 6, 0, 1700, :e, 0.32], [:text, 6, 1745, "1,700", :e]],
+                   :ticks => [*(1..5).map { |i| [i, ["Year #{i}", i.to_s]] }, [6, ["After year 5", "After"]]], :high => d.s(220, 210)),
+            ["Terminal value", :e, :bar], ["Growth after year 5: 2%", :g], ["Cost of capital: 8%", :o])
+  end
 end

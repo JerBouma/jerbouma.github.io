@@ -2242,3 +2242,28 @@ hedging:
     "\\rho": a
     "\\sigma_{S}": o
     "\\sigma_{F}": v
+systemic-risk:
+  title: "In a crisis this bank is 24.8 short"
+  lead: "Take a bank with a debt of 1,000 and a market value of 100. In a crisis it loses 40% of that value, while it has to hold 8% of its assets as capital:"
+  draw: true
+  alt: "Three bars: the market value today, the value in a crisis and the capital that is needed, which is higher."
+  formula: 0
+  numbers: "[g:8\\%] \\cdot [o:1{,}000] - (1 - [g:8\\%]) \\cdot [a:100] \\cdot (1 - [v:40\\%]) = 24.8"
+  chart: "A bar above zero is a shortfall in billions of dollars. Citigroup had the largest in every year, and JPMorgan had a growing surplus from 2023:"
+  color:
+    "k": g
+    "D": o
+    "E": a
+    "\\text{LRMES}": v
+extreme-value-theory:
+  title: "A loss that is already above 2% has a 9.5% chance to pass 5%"
+  lead: "Take all days with a loss above 2%. The further the loss goes beyond that, the smaller the chance, but with a heavy tail the chance fades slowly:"
+  draw: true
+  alt: "A curve that falls from 100% at a loss of 2% to 9.5% at a loss of 5%, above a dashed curve for a thin tail."
+  formula: 0
+  numbers: "\\left(1 + [g:0.2] \\cdot \\frac{[v:3\\%]}{[o:1\\%]}\\right)^{-1/[g:0.2]} = 9.5\\%"
+  chart: "Coca-Cola is the calmest of the four stocks, with the smallest scale, and still has the heaviest tail. Its worst days are far from its ordinary days, while Tesla has large losses more often:"
+  color:
+    "\\xi": g
+    "y": v
+    "\\beta": o

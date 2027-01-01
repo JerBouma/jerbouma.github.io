@@ -1,0 +1,1 @@
+{"charts":{"basis_points":{"title":"Change in US Treasury Rates","type":"bar","x":["3 Month","1 Year","2 Year","5 Year","10 Year","30 Year"],"series":[{"name":"Basis Points","data":[-179.0,-132.0,-86.0,-20.0,23.0,76.0]}],"format":"number","subtitle":"Basis points, January 2024 to December 2025"}}}

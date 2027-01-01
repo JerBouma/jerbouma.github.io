@@ -424,4 +424,13 @@ module DocsIllustrations
                    :ticks => [[-1, "-1%"], [0, "0%"], [1, "1%"], [2, "2%"], [3, "3%"]], :high => d.s(210, 190)),
             ["Original returns: 2, -1, 3, 1 and 0, average 1%", :t], ["92% of the samples: 0% to 2%", :g])
   end
+
+  # a month of a stock: what the market explains and what is left
+  DRAWINGS["performance/systematic-and-idiosyncratic-risk"] = lambda do |d|
+    d.given(d.plot(["Monthly return of the stock against the market (%)", "Stock against the market (%)"], [-6, 6.6], [-10, 11],
+                   [[:dot, -3.0, -2.0, :n], [:dot, -3.9, -3.5, :n], [:dot, 3.0, 4.0, :n], [:dot, -2.5, -0.6, :n], [:dot, -3.7, -3.3, :n], [:dot, 3.7, 5.7, :n], [:dot, -3.4, -7.4, :n], [:dot, -2.1, -4.8, :n], [:dot, 4.0, 2.5, :n], [:dot, 1.9, 3.7, :n], [:dot, 0.1, 1.1, :n], [:dot, -4.6, -3.5, :n], [:dot, -2.2, -4.5, :n], [:dot, 3.9, 2.9, :n], [:dot, 0.1, -2.2, :n], [:dot, -0.8, 0.4, :n], [:dot, -3.8, -5.8, :n], [:dot, -5.1, -2.7, :n], [:dot, -5.1, -7.3, :n], [:dot, 0.4, -0.7, :n], [:dot, -0.3, -4.1, :n], [:dot, -3.4, 1.7, :n], [:dot, -1.0, -0.4, :n], [:dot, -2.5, -0.3, :n], [:dot, -1.6, -2.0, :n], [:dot, 0.7, -0.9, :n], [:dot, -3.0, -3.2, :n], [:dot, 3.0, 2.5, :n], [:dot, -1.9, -3.3, :n], [:dot, -3.6, -4.9, :n], [:dot, 2.2, 2.8, :n], [:dot, -5.4, -7.7, :n],
+                    [:line, [[-6, -7.2], [6.6, 7.92]], :a], [:gap, 5, 6, 8, :o, ["Its own: 2%", "2%"], :left], [:dot, 5, 6, :a], [:dot, 5, 8, :v, ["This month: 8%", "8%"], :up]],
+                   :ticks => [[-5, "-5%"], [0, "0%"], [5, "5%"]], :xname => ["Return of the market", "Return of the market"], :zero => true, :high => d.s(230, 210)),
+            ["Systematic: 1.2 times the market", :a, :line], ["Idiosyncratic: the distance to the line", :o, :line], ["Market this month: 5%", :g])
+  end
 end

@@ -1231,3 +1231,26 @@ main-refinancing-operations-ecb:
   chart: 'The rate that banks pay to borrow from the ECB for a week:'
 effective-federal-funds-rate-effr:
   chart: 'The effective rate, with the range in which the trades of each day took place:'
+credit-risk:
+  title: "Two defaults in a hundred loans cost 1,200"
+  lead: "Take a hundred loans of 1,000 each. Two of the borrowers default, and 60% of what they owe is lost:"
+  draw: true
+  alt: "A grid of a hundred loans, two of which are partly coloured as lost."
+  formula: 0
+  numbers: "[o:2\\%] \\cdot [v:60\\%] \\cdot [g:100{,}000] = 1{,}200"
+  chart: "Companies rated CCC defaulted about a hundred times as often as those rated BB. In 2020, the year of the pandemic, nearly half of them failed:"
+  color:
+    "\\text{PD}": o
+    "\\text{LGD}": v
+    "\\text{EAD}": g
+basis-points:
+  title: "From 4.00% to 4.25% is 25 basis points"
+  lead: "Take an interest rate that goes from 4.00% to 4.25%. The step is a quarter of a percentage point, or 25 small steps of 0.01%:"
+  draw: true
+  alt: "A rate that steps up from 4.00% to 4.25%, with 25 marks along the step."
+  formula: 0
+  numbers: "([a:0.0425] - [o:0.04]) \\cdot 10{,}000 = 25"
+  chart: "In 2024 and 2025 the short-term rates in the United States fell by up to 179 basis points, while the rate for 30 years rose by 76:"
+  color:
+    "r_{1}": a
+    "r_{0}": o

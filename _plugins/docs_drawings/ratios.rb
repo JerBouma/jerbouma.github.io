@@ -172,4 +172,12 @@ module DocsIllustrations
     d.ruler(["Years since the first trading day","Years since the first trade"],0,5,[[2.5,:a,["This company: 2.5","2.5"]]],:spans=>[[0.5,3,:n,["0.5 to 3 years: counts as recent","0.5 to 3: recent"]]])
   end
 
+  # the last four quarters, one of each season
+  DRAWINGS["ratios/trailing-twelve-months"] = lambda do |d|
+    tones = [:n, :n, :n, :n, :a, :o, :v, :g]
+    bars = [24, 22, 23, 35, 26, 24, 25, 39].each_with_index.flat_map { |v, i| [[:bar, i + 1, 0, v, tones[i], 0.36], [:text, i + 1, v + 1.2, v.to_s, tones[i]]] }
+    d.given(d.plot(["Revenue per quarter", "Revenue per quarter"], [0.4, 8.6], [0, 54],
+                   [*bars, [:line, [[4.64, 46], [4.64, 48], [8.36, 48], [8.36, 46]], :m], [:text, 6.5, 50, ["Trailing twelve months: 114", "Last four: 114"], :m]],
+                   :ticks => (1..8).map { |i| [i, ["Q#{(i - 1) % 4 + 1}", "Q#{(i - 1) % 4 + 1}"]] }, :high => d.s(210, 200)))
+  end
 end

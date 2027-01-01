@@ -1415,3 +1415,38 @@ real-and-nominal-interest-rates:
     Inflation Rate: o
 economic-calendar:
   chart: 'The releases with a high impact for the United States and the euro area in September 2026, with the estimate and the outcome:'
+futures-contracts:
+  title: "A rise of 6 per barrel earns the buyer 6,000"
+  lead: "Take a futures contract on oil that is bought at 60 and sold at 66. It covers 1,000 barrels, so every dollar counts a thousand times:"
+  draw: true
+  alt: "The futures price over time, from the purchase at 60 to the sale at 66."
+  formula: 0
+  numbers: "([a:66] - [o:60]) \\cdot [g:1{,}000] = 6{,}000"
+  chart: "The futures price of US oil fell from 73 to 57 dollars in 2025. On a contract of 1,000 barrels such a fall is a loss of about 15,000 dollars for the buyer:"
+  color:
+    "F_{1}": a
+    "F_{0}": o
+    "Q": g
+carry-trade:
+  title: "A falling currency turns a gain of 4% into a loss of 2%"
+  lead: "Take an investor who borrows at 1% in one currency and earns 5% in another. That is a gain of 4%, until the other currency falls by 6%:"
+  draw: true
+  alt: "Bars that go up by the interest received, down by the interest paid and further down by the currency, ending below zero."
+  formula: 0
+  numbers: "[a:5\\%] - [o:1\\%] + [v:(-6\\%)] = -2\\%"
+  chart: "Borrowing cost next to nothing in Japan for the whole decade, while the rate in Mexico went above 11%. The gap with the United States opened in 2022:"
+  color:
+    "i_{\\text{high}}": a
+    "i_{\\text{low}}": o
+    "\\Delta S": v
+recession:
+  title: "An economy that shrinks by 2% in a quarter"
+  lead: "Take an economy with a size of 100 at its peak. The next quarter it is 98 and after that it shrinks once more, which makes it a recession:"
+  draw: true
+  alt: "A line for the size of the economy that falls for two quarters, with that period shaded, and then recovers."
+  formula: 0
+  numbers: "\\frac{[a:98]}{[o:100]} - 1 = -2\\%"
+  chart: "The United States was in a recession for 27 months of the 1970s and 26 months of the 2000s. The 2010s are the only decade here without one:"
+  color:
+    "\\text{GDP}_{t}": a
+    "\\text{GDP}_{t-1}": o

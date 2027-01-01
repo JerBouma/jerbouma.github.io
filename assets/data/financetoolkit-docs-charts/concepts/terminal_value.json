@@ -1,0 +1,1 @@
+{"charts":{"terminal_value":{"title":"Value of the Forecast Years and of All Later Years","type":"bar","x":["GOOGL","JNJ","MSFT"],"series":[{"name":"Present Value of Cash Flows","data":[251.242,50.6313,322.448]},{"name":"Present Value of Terminal Value","data":[884.442,178.237,1135.11]}],"format":"number","subtitle":"Billions of US dollars, growth of 5%, then 2.5%"}}}

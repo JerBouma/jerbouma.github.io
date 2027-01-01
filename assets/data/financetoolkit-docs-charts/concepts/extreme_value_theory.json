@@ -1,0 +1,1 @@
+{"charts":{"extreme_value_theory":{"title":"Shape of the Loss Tail","type":"bar","x":["Shape (xi)"],"series":[{"name":"AAPL","data":[0.1048]},{"name":"KO","data":[0.263]},{"name":"JPM","data":[0.1608]},{"name":"TSLA","data":[0.0808]},{"name":"Benchmark","data":[0.1782]}],"format":"ratio","subtitle":"Daily returns, 2016 to 2025, worst 10% of the days"}}}

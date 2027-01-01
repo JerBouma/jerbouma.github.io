@@ -2013,3 +2013,15 @@ bootstrapping:
   color:
     "x_{i}^{*}": a
     n: o
+systematic-and-idiosyncratic-risk:
+  title: "The market explains 6% of this month and the company 2%"
+  lead: "Take a stock that moves 1.2 times as much as the market. In a month in which the market rises 5% it gains 8%, so 2% has to come from the company itself:"
+  draw: true
+  alt: "Dots for the monthly returns of a stock against the market, with a line through them and one month that lies 2% above it."
+  formula: 0
+  numbers: "[a:1.2] \\cdot [g:5\\%] + [o:2\\%] = 8\\%"
+  chart: "Coca-Cola barely moved with the market in 2025, so nearly all of its risk was its own. For JPMorgan the market was the larger part:"
+  color:
+    "\\beta": a
+    "r_{m}": g
+    "\\epsilon_{i}": o
