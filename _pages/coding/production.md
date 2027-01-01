@@ -11,11 +11,11 @@ sidebar:
   nav: "modelling"
 ---
 
-As long as a model runs on your laptop, you are the only one who uses it. In production other people make decisions with the result. Take the share-picking score from the earlier chapters, which ranks companies on what they earn and how much debt they carry. At some point the portfolio manager will ask where a result came from. Which data went in, which version of the model made it, who could have changed either, and can you make it again? Each block in this chapter answers one of these questions or keeps the model running from day to day:
+As long as a model runs on your laptop, you are the only one who uses it. In production other people make decisions with the result. Take the share-picking score from the earlier chapters, which ranks companies on what they earn and how much debt they carry. At some point the portfolio manager will ask where a result came from. Which data went in, which version of the model made it, who could have changed either, and can you make it again? To answer that you need more than the model. The package from [Structure your Model](/modelling/structure-your-model) stays as it is, and six building blocks go around it:
 
-{% include mf-tower.html items="key~Access and setup~Who may do what, and where it runs~#access-and-setup|database~Data~From raw delivery to a table the model trusts~#data-engineering|cube~The model~One tested package and its settings~/modelling/structure-your-model|code-branch~CI/CD~Every change is checked before it goes live~#cicd|clock~Runs~The model runs on its own and records what it did~#scheduled-jobs|robot~Agents and apps~How people reach the answers~#agents-and-apps|gauge-high~Monitoring and recovery~You hear it when something is wrong~#monitoring-and-recovery" %}
+{% include mf-cards.html cols="3" items="key~Access and setup~Decides who may see the ranking and who may change the model, so that you know who changed what.|database~Data~Turns the files of the supplier into one checked table, so that you can look up which figure went into a score.|code-branch~CI/CD~Tests every change before it goes live and keeps the previous version, so that you can go back.|clock~Scheduled jobs~Runs the model on time without you, and records which data and which version it used.|robot~Agents and apps~Brings the ranking to people who do not read code. It shows the result and calculates nothing itself.|gauge-high~Monitoring and recovery~Sends a message when the ranking is late or looks wrong, and says who has to act." %}
 
-Each block builds on the ones before it, but you do not have to finish one before you start on the next. Take one source, one formula and one result through all seven first, and add the rest afterwards.
+You do not have to finish one block before you start on the next. Take one source, one formula and one result through all six first, and add the rest afterwards.
 
 ## Access and Setup
 

@@ -15,7 +15,7 @@ sidebar:
 
 {% include mi-banner.html %}
 
-<p class="mi-lead">A financial model takes data and assumptions and turns them into a number that you can use in a decision, such as what a company is worth or how much interest rate risk to hedge. This guide explains how to build such a model in Python together with an AI agent, from the first idea until other people work with it.</p>
+<p class="mi-lead">A financial model takes data and assumptions and turns them into a number that you can use in a decision, such as what a company is worth or how much interest rate risk to hedge. This guide explains how to build such a model in Python together with an AI agent, from the first idea to a model in production.</p>
 
 An agent can write much of the code these days, but you still have to know what a good model looks like. Each chapter therefore explains what a part of the model does and why it is there, and then how you work on it with an agent. The structure, the conventions and the testing approach come from the thousands of hours I have spent building financial models in Python, at financial institutions and in open-source projects like the {% include tip.html t="finance-toolkit" %}, and also from the mistakes I made along the way.
 

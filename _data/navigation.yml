@@ -4294,7 +4294,7 @@ modelling:
     url: /modelling/getting-started
     summary: "What an agent does, and when plain code is the better choice."
     children:
-      - title: "Four Ways to Automate a Decision"
+      - title: "Four Ways to Automate"
         url: /modelling/getting-started#four-ways-to-automate-a-decision
       - title: "What the Agent Does"
         url: /modelling/getting-started#what-the-agent-does
@@ -4362,7 +4362,7 @@ modelling:
         url: /modelling/governance#who-checks-what
       - title: "A Review Worked Out"
         url: /modelling/governance#a-review-worked-out
-      - title: "A Sign-Off That Means Something"
+      - title: "A Meaningful Sign-Off"
         url: /modelling/governance#a-sign-off-that-means-something
       - title: "What Can Go Wrong"
         url: /modelling/governance#what-can-go-wrong
