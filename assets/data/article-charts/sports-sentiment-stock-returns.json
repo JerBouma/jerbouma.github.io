@@ -1,0 +1,889 @@
+{
+ "charts": {
+  "sps-after": {
+   "type": "tabs",
+   "title": "Stock markets the day after a national team's match",
+   "subtitle": "Average abnormal return of the team's national stock index on the first trading day after the match, in %",
+   "tabs": [
+    {
+     "label": "2005 to 2025",
+     "type": "bar",
+     "x": [
+      "Knockout games",
+      "World Cup knockout",
+      "Continental cup knockout",
+      "Group games"
+     ],
+     "series": [
+      {
+       "name": "After a loss",
+       "data": [
+        -0.001168,
+        -0.000805,
+        -0.001446,
+        0.001014
+       ]
+      },
+      {
+       "name": "After a win",
+       "data": [
+        -0.000322,
+        0.000383,
+        -0.000735,
+        -0.000121
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "label": "The study, 1973 to 2004",
+     "type": "bar",
+     "x": [
+      "Knockout games",
+      "World Cup knockout",
+      "Continental cup knockout",
+      "Group games"
+     ],
+     "series": [
+      {
+       "name": "After a loss",
+       "data": [
+        -0.00384,
+        -0.00494,
+        -0.00309,
+        -0.00168
+       ]
+      },
+      {
+       "name": "After a win",
+       "data": [
+        0.00046,
+        0.0009,
+        0.00013,
+        0.00052
+       ]
+      }
+     ],
+     "format": "percent"
+    }
+   ],
+   "source": "National stock index publishers, daily closing prices via Yahoo Finance and FinancialModelingPrep; match results from Mart Jürisoo, International football results (CC0); data to 31 December 2025; Edmans, García and Norli, Sports Sentiment and Stock Returns, Journal of Finance, 2007, Table II",
+   "note": [
+    "Abnormal returns as in the study: each index's daily log return minus a fit on its own previous day, the average of the other markets on the day before, the day itself and the day after, and the day of the week, estimated for each market from 1984 to 2025. Knockout games leave out the third-place play-offs, and a knockout game decided on penalties counts as a win and a loss.",
+    "2005 to 2025: 30 national teams with a stock index; the study: 39 countries, 1973 to 2004, and its knockout losses gave a t-value of -3.2. Standard errors here are clustered by trading day. Knockout games: 120 losses (t-value -1.2), 157 wins (-0.3); World Cup knockout: 52 losses (t-value -1.0), 58 wins (0.3); Continental cup knockout: 68 losses (t-value -0.9), 99 wins (-0.4); Group games: 173 losses (t-value 1.5), 270 wins (-0.2)."
+   ]
+  },
+  "sps-losses": {
+   "type": "scatter",
+   "title": "National stock indices the day after a knockout loss",
+   "subtitle": "Next-day abnormal return of the losing team's national stock index, each knockout loss of 2005 to 2025",
+   "xname": "Year",
+   "yname": "Next-day abnormal return",
+   "yformat": "percent",
+   "highlight": [
+    0
+   ],
+   "points": [
+    {
+     "name": "Ireland v France, Euro 2016",
+     "x": 2016.486,
+     "y": -0.083351
+    },
+    {
+     "name": "Greece v Germany, Euro 2012",
+     "x": 2012.475,
+     "y": -0.054384,
+     "label": false
+    },
+    {
+     "name": "Brazil v Croatia, World Cup 2022",
+     "x": 2022.937,
+     "y": -0.021698,
+     "label": false
+    },
+    {
+     "name": "Argentina v France, World Cup 2018",
+     "x": 2018.495,
+     "y": -0.019775,
+     "label": false
+    },
+    {
+     "name": "Argentina v Brazil, Copa América 2019",
+     "x": 2019.5,
+     "y": -0.019528,
+     "label": false
+    },
+    {
+     "name": "United States v Netherlands, World Cup 2022",
+     "x": 2022.921,
+     "y": -0.016647,
+     "label": false
+    },
+    {
+     "name": "Italy v Germany, Euro 2016",
+     "x": 2016.503,
+     "y": -0.016248,
+     "label": false
+    },
+    {
+     "name": "Turkey v Germany, Euro 2008",
+     "x": 2008.484,
+     "y": -0.015254,
+     "label": false
+    },
+    {
+     "name": "Argentina v Brazil, Copa América 2007",
+     "x": 2007.536,
+     "y": -0.013737,
+     "label": false
+    },
+    {
+     "name": "Brazil v Netherlands, World Cup 2010",
+     "x": 2010.5,
+     "y": -0.012877,
+     "label": false
+    },
+    {
+     "name": "France v Germany, World Cup 2014",
+     "x": 2014.505,
+     "y": -0.011995,
+     "label": false
+    },
+    {
+     "name": "Netherlands v England, Euro 2024",
+     "x": 2024.525,
+     "y": -0.011622,
+     "label": false
+    },
+    {
+     "name": "Poland v Portugal, Euro 2016",
+     "x": 2016.497,
+     "y": -0.011099,
+     "label": false
+    },
+    {
+     "name": "Netherlands v Argentina, World Cup 2014",
+     "x": 2014.519,
+     "y": -0.009762,
+     "label": false
+    },
+    {
+     "name": "South Korea v Brazil, World Cup 2022",
+     "x": 2022.926,
+     "y": -0.008317,
+     "label": false
+    },
+    {
+     "name": "Japan v Paraguay, World Cup 2010",
+     "x": 2010.492,
+     "y": -0.007358,
+     "label": false
+    },
+    {
+     "name": "Japan v United Arab Emirates, Asian Cup 2015",
+     "x": 2015.063,
+     "y": -0.006988,
+     "label": false
+    },
+    {
+     "name": "Australia v Japan, Asian Cup 2007",
+     "x": 2007.552,
+     "y": -0.00666,
+     "label": false
+    },
+    {
+     "name": "Belgium v Wales, Euro 2016",
+     "x": 2016.5,
+     "y": -0.006616,
+     "label": false
+    },
+    {
+     "name": "Austria v Italy, Euro 2021",
+     "x": 2021.484,
+     "y": -0.006611,
+     "label": false
+    },
+    {
+     "name": "United States v Argentina, Copa América 2016",
+     "x": 2016.473,
+     "y": -0.00648,
+     "label": false
+    },
+    {
+     "name": "Argentina v Germany, World Cup 2010",
+     "x": 2010.503,
+     "y": -0.006215,
+     "label": false
+    },
+    {
+     "name": "Argentina v Germany, World Cup 2014",
+     "x": 2014.53,
+     "y": -0.005946,
+     "label": false
+    },
+    {
+     "name": "Germany v Italy, World Cup 2006",
+     "x": 2006.505,
+     "y": -0.005945,
+     "label": false
+    },
+    {
+     "name": "Mexico v Chile, Copa América 2016",
+     "x": 2016.464,
+     "y": -0.005896,
+     "label": false
+    },
+    {
+     "name": "Spain v Italy, Euro 2021",
+     "x": 2021.511,
+     "y": -0.005619,
+     "label": false
+    },
+    {
+     "name": "Switzerland v Ukraine, World Cup 2006",
+     "x": 2006.484,
+     "y": -0.005338,
+     "label": false
+    },
+    {
+     "name": "Germany v Spain, World Cup 2010",
+     "x": 2010.514,
+     "y": -0.004621,
+     "label": false
+    },
+    {
+     "name": "Australia v South Korea, Asian Cup 2024",
+     "x": 2024.09,
+     "y": -0.004405,
+     "label": false
+    },
+    {
+     "name": "England v Italy, Euro 2021",
+     "x": 2021.525,
+     "y": -0.004381,
+     "label": false
+    },
+    {
+     "name": "Belgium v Argentina, World Cup 2014",
+     "x": 2014.508,
+     "y": -0.00413,
+     "label": false
+    },
+    {
+     "name": "Switzerland v Poland, Euro 2016",
+     "x": 2016.484,
+     "y": -0.00395,
+     "label": false
+    },
+    {
+     "name": "Switzerland v Argentina, World Cup 2014",
+     "x": 2014.497,
+     "y": -0.003915,
+     "label": false
+    },
+    {
+     "name": "Portugal v France, Euro 2024",
+     "x": 2024.511,
+     "y": -0.003704,
+     "label": false
+    },
+    {
+     "name": "Japan v Belgium, World Cup 2018",
+     "x": 2018.5,
+     "y": -0.003649,
+     "label": false
+    },
+    {
+     "name": "South Korea v Iraq, Asian Cup 2007",
+     "x": 2007.563,
+     "y": -0.003617,
+     "label": false
+    },
+    {
+     "name": "France v Spain, Euro 2012",
+     "x": 2012.478,
+     "y": -0.003527,
+     "label": false
+    },
+    {
+     "name": "Netherlands v Portugal, World Cup 2006",
+     "x": 2006.481,
+     "y": -0.003512,
+     "label": false
+    },
+    {
+     "name": "Germany v England, Euro 2021",
+     "x": 2021.492,
+     "y": -0.003387,
+     "label": false
+    },
+    {
+     "name": "Switzerland v Portugal, World Cup 2022",
+     "x": 2022.929,
+     "y": -0.003277,
+     "label": false
+    },
+    {
+     "name": "Australia v United Arab Emirates, Asian Cup 2019",
+     "x": 2019.068,
+     "y": -0.003121,
+     "label": false
+    },
+    {
+     "name": "United States v Belgium, World Cup 2014",
+     "x": 2014.497,
+     "y": -0.003065,
+     "label": false
+    },
+    {
+     "name": "Belgium v Italy, Euro 2021",
+     "x": 2021.5,
+     "y": -0.002345,
+     "label": false
+    },
+    {
+     "name": "Austria v Turkey, Euro 2024",
+     "x": 2024.503,
+     "y": -0.002265,
+     "label": false
+    },
+    {
+     "name": "Spain v France, World Cup 2006",
+     "x": 2006.486,
+     "y": -0.00183,
+     "label": false
+    },
+    {
+     "name": "South Korea v Uruguay, World Cup 2010",
+     "x": 2010.484,
+     "y": -0.001714,
+     "label": false
+    },
+    {
+     "name": "Brazil v Belgium, World Cup 2018",
+     "x": 2018.511,
+     "y": -0.001458,
+     "label": false
+    },
+    {
+     "name": "Argentina v Germany, World Cup 2006",
+     "x": 2006.495,
+     "y": -0.001298,
+     "label": false
+    },
+    {
+     "name": "Germany v Spain, Euro 2024",
+     "x": 2024.511,
+     "y": -0.001018,
+     "label": false
+    },
+    {
+     "name": "England v France, World Cup 2022",
+     "x": 2022.94,
+     "y": -0.000916,
+     "label": false
+    },
+    {
+     "name": "Mexico v Argentina, World Cup 2006",
+     "x": 2006.478,
+     "y": -0.000774,
+     "label": false
+    },
+    {
+     "name": "Brazil v Paraguay, Copa América 2011",
+     "x": 2011.541,
+     "y": -0.000542,
+     "label": false
+    },
+    {
+     "name": "Germany v Spain, Euro 2008",
+     "x": 2008.495,
+     "y": -0.000521,
+     "label": false
+    },
+    {
+     "name": "France v Portugal, Euro 2016",
+     "x": 2016.525,
+     "y": -0.000383,
+     "label": false
+    },
+    {
+     "name": "Sweden v Ukraine, Euro 2021",
+     "x": 2021.492,
+     "y": -0.000331,
+     "label": false
+    },
+    {
+     "name": "France v Argentina, World Cup 2022",
+     "x": 2022.962,
+     "y": -0.000329,
+     "label": false
+    },
+    {
+     "name": "Mexico v Argentina, Copa América 2007",
+     "x": 2007.525,
+     "y": -0.00024,
+     "label": false
+    },
+    {
+     "name": "Netherlands v Argentina, World Cup 2022",
+     "x": 2022.937,
+     "y": -0.000214,
+     "label": false
+    },
+    {
+     "name": "England v Spain, Euro 2024",
+     "x": 2024.536,
+     "y": 0.000239,
+     "label": false
+    },
+    {
+     "name": "France v Italy, World Cup 2006",
+     "x": 2006.519,
+     "y": 0.000451,
+     "label": false
+    },
+    {
+     "name": "Italy v Spain, Euro 2008",
+     "x": 2008.475,
+     "y": 0.000722,
+     "label": false
+    },
+    {
+     "name": "Australia v Japan, Asian Cup 2011",
+     "x": 2011.079,
+     "y": 0.000766,
+     "label": false
+    },
+    {
+     "name": "Turkey v Netherlands, Euro 2024",
+     "x": 2024.514,
+     "y": 0.000814,
+     "label": false
+    },
+    {
+     "name": "England v Portugal, World Cup 2006",
+     "x": 2006.497,
+     "y": 0.001006,
+     "label": false
+    },
+    {
+     "name": "England v Germany, World Cup 2010",
+     "x": 2010.486,
+     "y": 0.001081,
+     "label": false
+    },
+    {
+     "name": "Denmark v England, Euro 2021",
+     "x": 2021.514,
+     "y": 0.001193,
+     "label": false
+    },
+    {
+     "name": "Denmark v Croatia, World Cup 2018",
+     "x": 2018.497,
+     "y": 0.00122,
+     "label": false
+    },
+    {
+     "name": "France v Spain, Euro 2024",
+     "x": 2024.522,
+     "y": 0.001287,
+     "label": false
+    },
+    {
+     "name": "Sweden v England, World Cup 2018",
+     "x": 2018.514,
+     "y": 0.001332,
+     "label": false
+    },
+    {
+     "name": "Spain v Italy, Euro 2016",
+     "x": 2016.489,
+     "y": 0.001409,
+     "label": false
+    },
+    {
+     "name": "South Korea v Australia, Asian Cup 2015",
+     "x": 2015.085,
+     "y": 0.001706,
+     "label": false
+    },
+    {
+     "name": "France v Switzerland, Euro 2021",
+     "x": 2021.489,
+     "y": 0.00196,
+     "label": false
+    },
+    {
+     "name": "England v Croatia, World Cup 2018",
+     "x": 2018.525,
+     "y": 0.00196,
+     "label": false
+    },
+    {
+     "name": "Italy v Spain, Euro 2012",
+     "x": 2012.5,
+     "y": 0.002216,
+     "label": false
+    },
+    {
+     "name": "England v Italy, Euro 2012",
+     "x": 2012.481,
+     "y": 0.002369,
+     "label": false
+    },
+    {
+     "name": "Russia v Croatia, World Cup 2018",
+     "x": 2018.514,
+     "y": 0.002405,
+     "label": false
+    },
+    {
+     "name": "Indonesia v Australia, Asian Cup 2024",
+     "x": 2024.077,
+     "y": 0.002552,
+     "label": false
+    },
+    {
+     "name": "Portugal v Uruguay, World Cup 2018",
+     "x": 2018.495,
+     "y": 0.002733,
+     "label": false
+    },
+    {
+     "name": "Netherlands v Czech Republic, Euro 2021",
+     "x": 2021.486,
+     "y": 0.002734,
+     "label": false
+    },
+    {
+     "name": "Netherlands v Spain, World Cup 2010",
+     "x": 2010.525,
+     "y": 0.002883,
+     "label": false
+    },
+    {
+     "name": "Spain v Morocco, World Cup 2022",
+     "x": 2022.929,
+     "y": 0.002916,
+     "label": false
+    },
+    {
+     "name": "Switzerland v Sweden, World Cup 2018",
+     "x": 2018.503,
+     "y": 0.002921,
+     "label": false
+    },
+    {
+     "name": "Brazil v Uruguay, Copa América 2024",
+     "x": 2024.514,
+     "y": 0.00304,
+     "label": false
+    },
+    {
+     "name": "Mexico v Brazil, World Cup 2018",
+     "x": 2018.5,
+     "y": 0.003273,
+     "label": false
+    },
+    {
+     "name": "Switzerland v England, Euro 2024",
+     "x": 2024.514,
+     "y": 0.003305,
+     "label": false
+    },
+    {
+     "name": "Argentina v Uruguay, Copa América 2011",
+     "x": 2011.538,
+     "y": 0.003467,
+     "label": false
+    },
+    {
+     "name": "Australia v Argentina, World Cup 2022",
+     "x": 2022.921,
+     "y": 0.003874,
+     "label": false
+    },
+    {
+     "name": "South Korea v Qatar, Asian Cup 2019",
+     "x": 2019.068,
+     "y": 0.003925,
+     "label": false
+    },
+    {
+     "name": "Switzerland v Spain, Euro 2021",
+     "x": 2021.5,
+     "y": 0.003945,
+     "label": false
+    },
+    {
+     "name": "Netherlands v Russia, Euro 2008",
+     "x": 2008.473,
+     "y": 0.004011,
+     "label": false
+    },
+    {
+     "name": "Japan v Saudi Arabia, Asian Cup 2007",
+     "x": 2007.563,
+     "y": 0.004058,
+     "label": false
+    },
+    {
+     "name": "Mexico v Netherlands, World Cup 2014",
+     "x": 2014.492,
+     "y": 0.004328,
+     "label": false
+    },
+    {
+     "name": "Japan v Qatar, Asian Cup 2019",
+     "x": 2019.087,
+     "y": 0.004435,
+     "label": false
+    },
+    {
+     "name": "Denmark v Germany, Euro 2024",
+     "x": 2024.495,
+     "y": 0.00464,
+     "label": false
+    },
+    {
+     "name": "Japan v Croatia, World Cup 2022",
+     "x": 2022.926,
+     "y": 0.005195,
+     "label": false
+    },
+    {
+     "name": "Belgium v France, World Cup 2018",
+     "x": 2018.522,
+     "y": 0.005258,
+     "label": false
+    },
+    {
+     "name": "Portugal v Belgium, Euro 2021",
+     "x": 2021.486,
+     "y": 0.005335,
+     "label": false
+    },
+    {
+     "name": "Mexico v Argentina, World Cup 2010",
+     "x": 2010.486,
+     "y": 0.005434,
+     "label": false
+    },
+    {
+     "name": "Greece v Costa Rica, World Cup 2014",
+     "x": 2014.492,
+     "y": 0.005447,
+     "label": false
+    },
+    {
+     "name": "Spain v Russia, World Cup 2018",
+     "x": 2018.497,
+     "y": 0.005578,
+     "label": false
+    },
+    {
+     "name": "United States v Ghana, World Cup 2010",
+     "x": 2010.484,
+     "y": 0.006151,
+     "label": false
+    },
+    {
+     "name": "Germany v Italy, Euro 2012",
+     "x": 2012.492,
+     "y": 0.006524,
+     "label": false
+    },
+    {
+     "name": "South Korea v Japan, Asian Cup 2011",
+     "x": 2011.068,
+     "y": 0.007165,
+     "label": false
+    },
+    {
+     "name": "Portugal v Morocco, World Cup 2022",
+     "x": 2022.94,
+     "y": 0.007295,
+     "label": false
+    },
+    {
+     "name": "Poland v France, World Cup 2022",
+     "x": 2022.923,
+     "y": 0.00737,
+     "label": false
+    },
+    {
+     "name": "Brazil v Paraguay, Copa América 2015",
+     "x": 2015.486,
+     "y": 0.007437,
+     "label": false
+    },
+    {
+     "name": "England v Iceland, Euro 2016",
+     "x": 2016.489,
+     "y": 0.00773,
+     "label": false
+    },
+    {
+     "name": "Belgium v France, Euro 2024",
+     "x": 2024.5,
+     "y": 0.008313,
+     "label": false
+    },
+    {
+     "name": "Japan v Iran, Asian Cup 2024",
+     "x": 2024.093,
+     "y": 0.008574,
+     "label": false
+    },
+    {
+     "name": "Australia v Italy, World Cup 2006",
+     "x": 2006.484,
+     "y": 0.008729,
+     "label": false
+    },
+    {
+     "name": "Canada v Argentina, Copa América 2024",
+     "x": 2024.522,
+     "y": 0.009073,
+     "label": false
+    },
+    {
+     "name": "Argentina v Chile, Copa América 2016",
+     "x": 2016.486,
+     "y": 0.01037,
+     "label": false
+    },
+    {
+     "name": "Brazil v Argentina, Copa América 2021",
+     "x": 2021.522,
+     "y": 0.011489,
+     "label": false
+    },
+    {
+     "name": "Italy v Switzerland, Euro 2024",
+     "x": 2024.495,
+     "y": 0.011594,
+     "label": false
+    },
+    {
+     "name": "Brazil v France, World Cup 2006",
+     "x": 2006.497,
+     "y": 0.011745,
+     "label": false
+    },
+    {
+     "name": "South Korea v Jordan, Asian Cup 2024",
+     "x": 2024.101,
+     "y": 0.012045,
+     "label": false
+    },
+    {
+     "name": "Germany v France, Euro 2016",
+     "x": 2016.516,
+     "y": 0.012782,
+     "label": false
+    },
+    {
+     "name": "Argentina v Chile, Copa América 2015",
+     "x": 2015.505,
+     "y": 0.018131,
+     "label": false
+    },
+    {
+     "name": "Russia v Spain, Euro 2008",
+     "x": 2008.486,
+     "y": 0.018163,
+     "label": false
+    },
+    {
+     "name": "Brazil v Germany, World Cup 2014",
+     "x": 2014.516,
+     "y": 0.024131,
+     "label": false
+    }
+   ],
+   "lines": [
+    {
+     "axis": "y",
+     "value": -0.001168,
+     "label": "Average"
+    }
+   ],
+   "source": "National stock index publishers, daily closing prices via Yahoo Finance and FinancialModelingPrep; match results from Mart Jürisoo, International football results (CC0); data to 31 December 2025",
+   "note": [
+    "120 knockout losses of 26 national teams in the World Cup, European Championship, Copa América and Asian Cup. The average is -0.12%, the median 0.06%; without Ireland on 27 June 2016 the average is -0.05%, and with the highest and lowest 5% set to the 5th and 95th percentile it is -0.04%.",
+    "Ireland lost 2-1 to France on Sunday 26 June 2016. The next trading day was the second after the United Kingdom voted to leave the European Union, and the Irish index lost about a tenth that day."
+   ]
+  },
+  "sps-placebo": {
+   "type": "bar",
+   "title": "Knockout losses against random days",
+   "subtitle": "Number of draws by the average next-day abnormal return, each day after a knockout loss of 2005 to 2025 swapped for a random day",
+   "x": [
+    "-0.60%",
+    "-0.54%",
+    "-0.48%",
+    "-0.42%",
+    "-0.36%",
+    "-0.30%",
+    "-0.24%",
+    "-0.18%",
+    "-0.12%",
+    "-0.06%",
+    "0.00%",
+    "0.06%",
+    "0.12%",
+    "0.18%",
+    "0.24%",
+    "0.30%",
+    "0.36%",
+    "0.42%",
+    "0.48%",
+    "0.54%",
+    "0.60%"
+   ],
+   "series": [
+    {
+     "name": "Draws with random days",
+     "data": [
+      2,
+      5,
+      4,
+      13,
+      18,
+      42,
+      93,
+      227,
+      552,
+      911,
+      1196,
+      1023,
+      602,
+      225,
+      75,
+      11,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "format": "count",
+   "markers": [
+    {
+     "x": "-0.12%",
+     "label": "Real days"
+    }
+   ],
+   "source": "National stock index publishers, daily closing prices via Yahoo Finance and FinancialModelingPrep; match results from Mart Jürisoo, International football results (CC0); data to 31 December 2025",
+   "note": [
+    "The dashed line marks the average after the real losses, -0.12%. Each of the 5,000 draws swaps every trading day after a knockout loss for a random trading day of 2005 to 2025 on the same weekday, the same day for all teams that lost before it, with a fixed seed. 13% of the draws were as low as the real average."
+   ]
+  }
+ }
+}
