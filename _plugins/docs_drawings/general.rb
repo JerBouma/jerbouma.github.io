@@ -3,7 +3,7 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   DRAWINGS["analyst-consensus"] = lambda do |d|
-    d.given(d.signed(["Number of analysts","Number of analysts"],[4,8,6,2,0],[:g,:a,:y,:o,:e],:labels=>[d.s("Strong buy","Str. buy"),"Buy","Hold","Sell",d.s("Strong sell","Str. sell")]), [["Strong buy counts as 1, strong sell as 5","1 is strong buy, 5 is strong sell"],:m], [["Number of analysts: 20","20 analysts"],:m])
+    d.given(d.signed(["Number of analysts","Number of analysts"],[4,8,6,2,0],[:g,:a,:y,:o,:e],:labels=>[d.s("Strong buy","Strong|buy"),"Buy","Hold","Sell",d.s("Strong sell","Strong|sell")]), [["Strong buy counts as 1, strong sell as 5","1 is strong buy, 5 is strong sell"],:m], [["Number of analysts: 20","20 analysts"],:m])
   end
 
   DRAWINGS["balance-sheet-statements"] = lambda do |d|
