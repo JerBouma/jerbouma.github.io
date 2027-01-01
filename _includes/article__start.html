@@ -7,10 +7,7 @@
   <summary class="article-sidebar__title">Get started <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
   {%- if uses_ft %}
   <p class="article-sidebar__tool">Finance Toolkit</p>
-  <div class="article-start" role="group" aria-label="Get started with the Finance Toolkit">
-    <a class="article-start__btn" href="{{ '/projects/financetoolkit' | relative_url }}" title="Use the Finance Toolkit in Python"><i class="fas fa-code" aria-hidden="true"></i> Python</a>
-    <a class="article-start__btn" href="{{ '/projects/financetoolkit/mcp' | relative_url }}" title="Connect your AI assistant to the Finance Toolkit"><i class="fas fa-comment-dots" aria-hidden="true"></i> MCP</a>
-  </div>
+  {% include start-toolkit.html %}
   {%- endif %}
   {%- if uses_fd %}
   <p class="article-sidebar__tool">Finance Database</p>

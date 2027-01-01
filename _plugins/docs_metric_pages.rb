@@ -1208,11 +1208,13 @@ module DocsMetricPages
     out
   end
 
-  # The docs sidebar is how readers move through the documentation, so it says
-  # so: a line at its top on wide screens, and "Documentation menu" instead of
-  # "Toggle menu" on the button that opens it on phones.
-  def sidebar_data(nav, hint)
-    { "nav" => nav, "hint" => hint, "menu_label" => "Documentation menu" }
+  # Under the list of a metric's sidebar stands the way into the Finance Toolkit, in Python or
+  # through MCP (_includes/start-toolkit.html); the module pages explain that themselves. The
+  # button that opens the sidebar on phones says "Documentation menu" instead of "Toggle menu".
+  def sidebar_data(nav, metric = true)
+    data = { "nav" => nav, "menu_label" => "Documentation menu" }
+    data["start"] = "Get these figures yourself with the free, open-source Finance Toolkit" if metric
+    data
   end
 
   # A quiet line pointing at the sidebar, used under the class intro and at the
@@ -1725,7 +1727,7 @@ module DocsMetricPages
           "permalink"            => url,
           "classes"              => "wide-sidebar",
           "author_profile"       => false,
-          "sidebar"              => sidebar_data(cls[:nav], "Every function has its own page #{examples_phrase(key)}. Pick one below."),
+          "sidebar"              => sidebar_data(cls[:nav]),
           "redirect_from"        => ["#{url}/"],
           "docs_module"          => cls[:name],
           "docs_module_url"      => cls[:url],
@@ -1800,7 +1802,7 @@ module DocsMetricPages
                 paragraphs = intro.strip.split(/\n\s*\n/, 2)
                 ([paragraphs.first, hint.strip] + paragraphs.drop(1)).join("\n\n")
               end
-      class_page.data["sidebar"] = sidebar_data(cls[:nav], "Every function has its own page #{examples_phrase(key)}. Pick one below.")
+      class_page.data["sidebar"] = sidebar_data(cls[:nav], false)
       class_page.content = intro.rstrip + "\n\n" + started + "\n" + overview(cls, groups, functions, urls, summaries) + remaining + <<~HTML
 
         <script>
@@ -1911,7 +1913,7 @@ module DocsMetricPages
         "permalink"        => url,
         "classes"          => "wide-sidebar",
         "author_profile"   => false,
-        "sidebar"          => sidebar_data(cls[:nav], "Every function has its own page #{examples_phrase(key)}. Pick one below."),
+        "sidebar"          => sidebar_data(cls[:nav]),
         "redirect_from"    => ["#{url}/"],
         "docs_module"      => cls[:name],
         "docs_module_url"  => cls[:url],

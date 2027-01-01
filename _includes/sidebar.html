@@ -50,6 +50,14 @@
       {% if page.sidebar.nav %}
         {% include nav_list nav=page.sidebar.nav %}
       {% endif %}
+      {%- comment -%} The "Get started" block of the articles, always in view under the list (page.sidebar.start) {%- endcomment -%}
+      {% if page.sidebar.start %}
+        <div class="article-side docs-start">
+          <p class="article-sidebar__title">Get started</p>
+          <p class="article-sidebar__tool">{{ page.sidebar.start }}</p>
+          {% include start-toolkit.html %}
+        </div>
+      {% endif %}
       {% endif %}
     {% endif %}
   </div>
