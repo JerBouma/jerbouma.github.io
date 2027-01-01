@@ -1411,7 +1411,7 @@ mean-semideviation-optimization:
   title: "Yearly return of the mix (%): four years are below the average of 2.5%"
   names:
     "T": "Number of periods in the sample | 10 years"
-    "X_{t}": "Return of the mix in the four years below average | -14%, -17%, -6.6%, 2.2%"
+    "X_{t}": "Returns below the average | -14%, -17%, -6.6%, 2.2%"
     "\\mu_{p}": "Average return of the mix | 2.5% a year"
   lead: >-
     Take a mix of 60% in a volatile Stock A and 40% in a calmer Stock B, which returned 2.5% a year over ten years.

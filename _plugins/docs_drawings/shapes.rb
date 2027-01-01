@@ -98,7 +98,7 @@ module DocsIllustrations
     # the largest size up to most at which a label fits in this width
     def size_in(label, wide, most)
       text = (label.is_a?(Array) ? label[big? ? 0 : 1] : label).to_s
-      [most, wide / ([text.length, 1].max * 0.58)].min.round(1)
+      [most, wide / [width_of(text, 1) * 1.06, 0.1].max].min.round(1)
     end
 
     # a label over as many lines as it needs in this width
@@ -166,7 +166,11 @@ module DocsIllustrations
         next unless note
         # a note that does not fit in the open part stands after it
         open = rest ? rest * unit - at : w
-        t(width_of(note.is_a?(Array) ? s(*note) : note) * 1.06 + 20 > open ? rest * unit + 12 : at + 14, y + high / 2 + 5, note, "t")
+        long = width_of(note.is_a?(Array) ? s(*note) : note) * 1.06
+        if long + 20 <= open then t(at + 14, y + high / 2 + 5, note, "t")
+        elsif rest * unit + 12 + long <= w then t(rest * unit + 12, y + high / 2 + 5, note, "t")
+        else t(at + open / 2, y + high / 2 + 5, note, "t", :mid, :size => size_in(note, open - 14, size))
+        end
       end
       bottom = 24 + list.size * (high + 34) - 28
       too_small(bottom, list.flat_map { |q| q[2] }, unit)
@@ -309,7 +313,9 @@ module DocsIllustrations
 
     # bars to the left and right of zero, one for each term: [value, tone, label]
     def terms(title, *list)
-      row, x, pad = s(33, 30), s(230, 104), s(62, 42)
+      row = s(33, 30)
+      x = [s(230, 104), list.map { |_, _, l| width_of(l.is_a?(Array) ? s(*l) : l) }.max * 1.06 + 9].max
+      pad = [s(62, 42), list.map { |v, _, _| width_of(num(v)) }.max * 1.06 + 14].max
       lo, hi = [0, *list.map(&:first)].minmax
       unit = (w - x - 2 * pad) / (hi - lo).to_f
       zero = x + pad - lo * unit
@@ -352,7 +358,7 @@ module DocsIllustrations
     # names on the left, bars on the right, largest first
     def ranking(list, total_label)
       row, x = s(35, 32), s(230, 112)
-      unit = (w - x - s(60, 34)) / list.map { |q| q[0] }.max.to_f
+      unit = (w - x - [s(60, 34), width_of(num(list.max_by { |q| q[0] }[0])) * 1.06 + 12].max) / list.map { |q| q[0] }.max.to_f
       list.each_with_index do |(v, tone, l), i|
         y = 26 + i * row
         t(x - 12, y + row / 2 + 1, l, INKS[tone], :end)
@@ -374,12 +380,12 @@ module DocsIllustrations
     end
 
     # a label that stays inside the drawing
-    def lab(x, y, label, tone = :t, at = :mid, bold: true)
+    def lab(x, y, label, tone = :t, at = :mid, bold: true, size: @size)
       return @untitled = true if @headed && x.zero? && y == 14 && tone == :t && at == :start
       label = s(*label) if label.is_a?(Array)
-      wide = label.to_s.split("|").map { |l| width_of(l) * 1.06 }.max.to_f
+      wide = label.to_s.split("|").map { |l| width_of(l, size) * 1.06 }.max.to_f
       left = { :start => x, :mid => x - wide / 2, :end => x - wide }[at].clamp(0, [w - wide, 0].max)
-      t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold)
+      t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold, :size => size)
     end
 
     # columns above and below zero. tones is one tone or one for each value, nil leaves a gap, under is the tone of the labels, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
@@ -395,6 +401,9 @@ module DocsIllustrations
       lab(0, 14, title, :t, :start) if title
       hits = { :segs => [[0, y.(0), w, y.(0)], *levels.map { |l| [0, y.(l[0]), w, y.(l[0])] }], :dots => [] }
       taken = title ? [box_of(0, 14, title.is_a?(Array) ? s(*title) : title, :start)] : []
+      # the numbers stand at all columns, or only at the largest when they don't fit next to each other
+      tall = values.compact.max_by(&:abs)
+      every = values.compact.reject(&:zero?).all? { |v| width_of("#{num(v)}#{unit}", size) * 1.06 < slot * 1.1 }
       values.each_with_index do |v, i|
         next if v.nil?
         inside = false
@@ -406,12 +415,12 @@ module DocsIllustrations
         free = ->(spot) { levels.none? { |l| (spot - size * 0.35 - y.(l[0])).abs < size * 0.35 + 4 } }
         unless free.(at)
           within = v.negative? ? y.(v) - 7 : y.(v) + size + 5
-          inside = h > size + 12 && free.(within)
+          inside = h > size + 12 && width_of(label, size) * 1.06 + 4 < slot * 0.8 && free.(within)
           at = inside ? within : (0..40).map { |i| at + (v.negative? ? i : -i) }.find(&free) || at
         end
         hits[:segs].push([x, y.(0), x, y.(v)], [x, y.(v), x + slot * 0.8, y.(v)], [x + slot * 0.8, y.(v), x + slot * 0.8, y.(0)])
-        if show && width_of(label, size) < slot * 1.05
-          t(x + slot * 0.4, at, label, inside ? "t" : ink(tones[i]), :mid, :size => size)
+        if show && (every || v == tall)
+          t((x + slot * 0.4).clamp(width_of(label, size) * 0.53, w - width_of(label, size) * 0.53), at, label, inside ? "t" : ink(tones[i]), :mid, :size => size)
           taken << box_of(x + slot * 0.4, at, label, :mid, :size => size)
         end
         l = labels && labels[i] or next
@@ -565,9 +574,10 @@ module DocsIllustrations
       end
       taken = axis ? axis[:lines].each_with_index.map { |l, i| box_of(0, 14 + i * (size + 4), l, :start, :bold => false) } : []
       settle(labels, hits, taken, [axis ? from + clear[0] : 0, axis ? 6 : 2, w, base - clear[0]])
-      ticks.each { |v, l| lab(x.(v), base + 20, l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
-      lab(from + wide, base + (ticks.any? ? 38 : 20), xname, :m, :end, :bold => false) if xname
-      base + (ticks.any? && xname ? 46 : ticks.any? || xname || items.any? { |q| q[0] == :at && q[3] } ? 28 : 6)
+      ticks.each { |v, l| lab(x.(v), base + s(21, 20), l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
+      marked = ticks.any? || items.any? { |q| q[0] == :at && q[3] }
+      lab(from + wide, base + (marked ? 38 : 20), xname, :m, :end, :bold => false) if xname
+      base + (marked && xname ? 46 : marked || xname ? 28 : 6)
     end
 
     # The vertical axis of the next graph on the page, from the entry's yaxis: "Return | %" is its name and the
@@ -647,7 +657,9 @@ module DocsIllustrations
       x = 0
       list.each do |wide, tall, tone, inside, under, ink, cap|
         low = tall - (cap ? cap[0] : 0)
-        bar(x, top + high - low * v, wide * u, low * v, TONES[tone], inside)
+        fits = size_in(inside, wide * u - 8, size)
+        bar(x, top + high - low * v, wide * u, low * v, TONES[tone], fits < 10 ? nil : inside, :size => fits)
+        lab(x + wide * u / 2, top + high - tall * v - 7, inside, tone) if fits < 10 # a bar too narrow for its number
         bar(x, top + high - tall * v, wide * u, cap[0] * v - 2, TONES[cap[1]], cap[2]) if cap
         lab(x + wide * u / 2, top + high + 21, under, ink || tone)
         x += wide * u + 8

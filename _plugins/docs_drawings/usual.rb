@@ -114,7 +114,7 @@ module DocsIllustrations
 
     # a table of monthly returns with a row for each year, green above zero and pink below; the first row is outlined
     def calendar(years)
-      left, high = s(52, 32), s(34, 28)
+      left, high = s(52, 38), s(34, 28)
       wide = (w - left) / 13.0
       most = years.values.flatten.map(&:abs).max.to_f
       months = s(%w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Year], %w[J F M A M J J A S O N D Yr])
@@ -125,7 +125,7 @@ module DocsIllustrations
         total = ((values.inject(1.0) { |a, v| a * (1 + v / 100.0) } - 1) * 100).round
         [*values, total].each_with_index do |v, c|
           @out << %(<rect class="#{v.zero? ? 'f-m' : v.negative? ? 'f-e' : 'f-g'}" style="fill-opacity:#{(0.12 + [v.abs / most, 1].min * 0.6).round(2)}" x="#{(left + c * wide + 1).round(1)}" y="#{y + 1}" width="#{(wide - 2).round(1)}" height="#{high - 2}" rx="2"/>)
-          lab(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, r.zero? && c < 12 ? :a : :t, :mid, :bold => c == 12 || r.zero?)
+          lab(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, r.zero? && c < 12 ? :a : :t, :mid, :bold => c == 12 || r.zero?, :size => size_in(v.to_s, wide - 6, size))
         end
       end
       path("M#{(left + 1).round(1)} 25h#{(12 * wide - 2).round(1)}v#{high - 2}h-#{(12 * wide - 2).round(1)}z", "p-a", :width => 2.5)

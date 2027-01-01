@@ -1160,7 +1160,7 @@ relative-strength:
       label: Stock E
     level:
       at: 80
-      label: 80 and above
+      label: 80 or more
   alt: Five columns for stocks A to E with ratings of 35, 62, 81, 94 and 12, and a dashed level at 80.
   chart: >-
     On the last day of 2025 Alphabet's rating of 99 was the highest of the five and Microsoft's 1 the

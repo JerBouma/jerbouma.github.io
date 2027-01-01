@@ -2020,7 +2020,7 @@ correlation-matrix:
 covariance-matrix:
   names:
     "N": "Number of days | 5"
-    "\\text{Return}_{A,i}": "Return of stock A on each day | 2%, -1%, 3%, -2% and -2%"
+    "\\text{Return}_{A,i}": "Daily returns of stock A | 2%, -1%, 3%, -2% and -2%"
     "\\operatorname{mean}\\left(\\text{Return}_{A}\\right)": "Average return of stock A | 0%"
     "\\text{Return}_{B,i}": "Return of stock B on each day | 1%, -1%, 2%, 0% and -2%"
     "\\operatorname{mean}\\left(\\text{Return}_{B}\\right)": "Average return of stock B | 0%"

@@ -22,15 +22,21 @@ module DocsIllustrations
       y = ->(v) { top + (hi - v) * u }
       slot = (w - pad) / values.size.to_f
       bottom = y.(lo) + (lo.negative? ? room : 0)
+      # the numbers stand at all columns, or only at the largest when they don't fit next to each other
+      tall = values.compact.max_by(&:abs)
+      every = values.compact.reject(&:zero?).all? { |v| width_of("#{num(v)}#{unit}", size) * 1.06 < slot * 1.1 }
       values.each_with_index do |v, i|
         next if v.nil?
         x, h = i * slot + slot * 0.1, v.abs * u
         bar(x, v.positive? ? y.(v) : y.(0), slot * 0.8, h, TONES[tones[i]]) unless v.zero?
         label = "#{num(v)}#{unit}"
         at = v.negative? ? y.(v) + size + 2 : y.(v) - 6
-        inside = h > size + 12 && levels.any? { |l| (at - size * 0.35 - y.(l[0])).abs < size * 0.35 + 4 }
+        free = ->(spot) { levels.none? { |l| (spot - size * 0.35 - y.(l[0])).abs < size * 0.35 + 4 } }
+        fits = h > size + 12 && width_of(label, size) * 1.06 + 4 < slot * 0.8
+        inside = !free.(at) && fits
+        at = (0..40).map { |k| at + (v.negative? ? k : -k) }.find(&free) || at unless inside
         at = v.negative? ? y.(v) - 7 : y.(v) + size + 5 if inside
-        t(x + slot * 0.4, at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if !v.zero? && width_of(label, size) < slot * 1.05
+        t((x + slot * 0.4).clamp(width_of(label, size) * 0.53, w - width_of(label, size) * 0.53), at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if !v.zero? && (every || v == tall)
         l = labels && labels[i] or next
         t((i + 0.5) * slot, bottom + 18, l, ink(tones[i]), :mid, :bold => labels.size < 8)
       end
@@ -255,7 +261,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/eckmann-lyapunov-exponent"] = lambda do |d|
-    d.given(d.day_columns([0.4, 0.2, -0.1, 0.3, 0.5, -0.2, 0.1, 0.4], [:n] * 8, labels: [d.s("Step 1", "1"), "2", "3", "4", "5", "6", "7", "8"], levels: [[0.2, :a, ["Average: 0.2", "Average|0.2"], :end, :above]], pad: d.s(96, 64), xname: ["Step, one step is 2 days", "Step"]), [["The growth at each step, as a logarithm", "Growth at each step"], :n, :bar], [["The average growth, 0.2", "Average 0.2"], :a, :dash], [["Growth a day, as a step is 2 days: 0.1", "Growth a day: 0.1"], :o, nil])
+    d.given(d.day_columns([0.4, 0.2, -0.1, 0.3, 0.5, -0.2, 0.1, 0.4], [:n] * 8, labels: [d.s("Step 1", "1"), "2", "3", "4", "5", "6", "7", "8"], levels: [[0.2, :a, ["Average: 0.2", "Average|0.2"], :end, :above]], pad: d.s(108, 64), xname: ["Step, one step is 2 days", "Step"]), [["The growth at each step, as a logarithm", "Growth at each step"], :n, :bar], [["The average growth, 0.2", "Average 0.2"], :a, :dash], [["Growth a day, as a step is 2 days: 0.1", "Growth a day: 0.1"], :o, nil])
   end
 
   DRAWINGS["risk/entropic-drawdown-at-risk-edar"] = lambda do |d|
@@ -282,7 +288,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["risk/expected-quadratic-shortfall-eqs"] = lambda do |d|
-    d.given(d.day_columns([16.0, 9.0, 3.2, 2.3, 1.2, 0.6, 0.4, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [:o] + [:n] * 19, levels: [[9.0, :a, ["Level: 9, the second largest", "Level: 9"], :end, :above]], pad: d.s(200, 64), xname: ["Day, largest square first", "Day"]), [["The largest square, 16, 7 above the level", "16, 7 above"], :o, :bar], [["The other squared losses", "Other losses"], :n, :bar], [["The level, 9", "Level 9"], :a, :dash], ["Days in all: 20", :v], ["Worst 10% of them: 2 days", :g], ["Level 9, plus 7 shared by 2 days: 12.5", :m])
+    d.given(d.day_columns([16.0, 9.0, 3.2, 2.3, 1.2, 0.6, 0.4, 0.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [:o] + [:n] * 19, levels: [[9.0, :a, ["Level: 9, the second largest", "Level: 9"], :end, :above]], pad: d.s(214, 64), xname: ["Day, largest square first", "Day"]), [["The largest square, 16, 7 above the level", "16, 7 above"], :o, :bar], [["The other squared losses", "Other losses"], :n, :bar], [["The level, 9", "Level 9"], :a, :dash], ["Days in all: 20", :v], ["Worst 10% of them: 2 days", :g], ["Level 9, plus 7 shared by 2 days: 12.5", :m])
   end
 
   DRAWINGS["risk/expectile-var"] = lambda do |d|

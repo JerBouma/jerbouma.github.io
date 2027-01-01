@@ -60,7 +60,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/expenditure-to-gdp"] = lambda do |d|
-    x1, x2, x3 = d.s(110, 44), d.s(400, 146), d.s(690, 214)
+    x1, x2, x3 = d.s(110, 42), d.s(400, 158), d.s(690, 226)
     u = d.s(1.5, 1.35)
     mid = d.s(118, 112)
     y60, y40 = mid + 62 * u, mid - 34 * u
