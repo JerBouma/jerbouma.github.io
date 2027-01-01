@@ -135,9 +135,13 @@ Each assistant connects to the same server URL:
 
 Do you use Gemini, Grok, Microsoft Copilot, Cursor, VS Code or another assistant, or do you want to run the server on your own machine? The [Finance Toolkit MCP page](/projects/financetoolkit/mcp#installation) has the steps for each of them. To see what the answers look like first, the [Playground](/playground?server=fd) replays real ones.
 
-### Moving from the Finance Database Server
+### The Finance Database Server
 
-The database used to have an MCP server of its own. The Finance Toolkit server replaces it and searches the same data. If you still use the separate server, add the Finance Toolkit server with the URL above and remove the old one from your assistant, so that it doesn't have to choose between two servers with the same data.
+The Finance Database also has an MCP server of its own. It only searches the database and needs no API key or sign-in. It keeps working, but new features go to the Finance Toolkit server. Connect one of the two, so that your assistant doesn't have to choose between two servers with the same data.
+
+<button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financedatabase.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financedatabase.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+
+In Claude, you connect it from the [connector directory](https://claude.ai/directory/finance-database){:target="_blank"}. In ChatGPT, open [Plugins](https://chatgpt.com/plugins){:target="_blank"}, click **+**, choose **Add custom MCP server**, paste the URL and select **No authentication**. Any other assistant takes the same URL, added in the way the [Finance Toolkit guides](/projects/financetoolkit/mcp#installation) describe, without the step for the API key. The [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} describes what the server processes.
 
 <script type="application/ld+json">
 {

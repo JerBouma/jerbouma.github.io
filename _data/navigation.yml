@@ -4400,5 +4400,5 @@ financedatabase-mcp:
     url: /projects/financedatabase/mcp#installation
     strong: true
     children:
-      - title: Moving from the Old Server
-        url: /projects/financedatabase/mcp#moving-from-the-finance-database-server
+      - title: The Finance Database Server
+        url: /projects/financedatabase/mcp#the-finance-database-server
