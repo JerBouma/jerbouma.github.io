@@ -4,7 +4,7 @@ seo_title: "China's 2007 Stock Market Bubble: How Shanghai Rose and Fell"
 date: 2038-04-06 15:00:00 +0200
 last_modified_at: 2038-04-06
 permalink: /articles/china-stock-bubble-2007
-excerpt: "From the summer of 2005 to October 2007 the Shanghai Composite rose six times, and in the year after it lost 72%. Two thirds of the fall came before Lehman Brothers failed."
+excerpt: "From the summer of 2005 to October 2007 the Shanghai Composite rose six times, and in the year after it lost 72%. It had already lost two thirds of its value when Lehman Brothers failed."
 description: "China's 2007 stock bubble explained: how the Shanghai Composite rose sixfold from 2005 to 2007, why rate rises could not stop it, and why it fell 72% in a year."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Tens of millions of Chinese savers opened their first share account in 2006 and 2007, most of them with their own money. The government tried to cool the market for a year, and then spent another year trying to hold it up."
+standfirst: "Chinese savers opened share accounts by the tens of millions in 2006 and 2007, many of them buying shares for the first time. The government tried to cool the market for a year, and then spent another year trying to hold it up."
 cover:
   image: /assets/images/articles/china-stock-bubble-2007/cover.jpg
   alt: "The grey Shanghai Stock Exchange building in Pudong, a tall block covered in a white diagonal lattice with a large square opening through its middle, next to glass office towers under a pale sky."
@@ -26,11 +26,11 @@ cover:
 
 In May 2007 Ding Xiurui, a 45-year-old office worker, stood in line at a broker in Beijing to open her first share account, and her sister opened one too. Asked which shares she would buy, she said: "I don't know. I'm still learning." The branch opened 40 to 50 accounts a day, against four or five half a year earlier.[^fever] On 16 October 2007 the Shanghai Composite Index closed at 6,092, six times its low of two summers before.
 
-How did a market that had gone nowhere for years rise six times, and why did it lose almost three quarters of that in the year after? A reform of the share market, an economy growing faster than at any time since the early 1990s and savers whose bank deposits paid less than prices rose all pushed in the same direction, and half a dozen attempts by the government to cool it did not work. Most of the fall then came before Lehman Brothers failed in September 2008, which makes it a Chinese crash more than a piece of the global one. I follow it in the daily closes of the Shanghai Composite from 2005 to 2009, the rates of the People's Bank of China and Chinese inflation, and set the fall next to the crash of 2015.
+How did a market that had gone nowhere for years rise six times, and why did it lose almost three quarters of its value in the year after? A reform of the share market, an economy growing faster than at any time since the early 1990s and savers whose bank deposits paid less than prices rose all pushed in the same direction, and half a dozen attempts by the government to cool it did not work. Most of the fall then came before Lehman Brothers failed in September 2008, which makes it a Chinese crash more than a piece of the global one. I follow it in the daily closes of the Shanghai Composite from 2005 to 2009, the rates of the People's Bank of China and Chinese inflation, and set the fall next to the crash of 2015.
 
 ## Shares Rose Six Times in a Little Over Two Years
 
-Until 2005 about two thirds of the shares of China's listed companies could not be traded at all. They belonged to the state and to other companies, and investors feared that one day the government would sell them and swamp the market. In April 2005 the regulator started a reform to make those shares tradable over time, with a waiting period of up to three years, and with compensation for the owners of the shares that already traded.[^rieti] In July the central bank let the yuan rise against the dollar for the first time in a decade, and money flowed in from abroad in the hope of more. Shanghai shares had been falling since 2001, and from that summer the climb started:
+Until 2005 about two thirds of the shares of China's listed companies could not be traded at all. They belonged to the state and to other companies, and investors feared that one day the government would sell them and swamp the market. In 2005 the government started a reform to make those shares tradable over time, after a waiting period of up to three years.[^rieti] In July the central bank let the yuan rise against the dollar for the first time in a decade, and money flowed in from abroad in the hope of more. Shanghai shares had been falling since 2001, and from that summer the climb started:
 
 {% capture code_index %}
 ```python
@@ -55,11 +55,11 @@ month_end = closes.loc["2005-01-01":"2025-12-31"].resample("ME").last()
 
 The index more than doubled in 2006 alone, and by the spring of 2007 the number of share accounts had passed 95 million, a sixth of them opened in the four months before.[^fever] One person could hold several accounts, for different kinds of shares and for funds, so there were fewer investors than accounts, but the rush was real. Most of the new buyers were individuals with little experience of shares, and many of them put in savings they had kept in the bank until then.
 
-By the end of 2025 the index had not closed above its peak of 2007 again. It came closest in June 2015, about 15% short of it, and at the end of December 2025 it closed at about 3,970, a third below the level of October 2007.
+By the end of 2025 the index had not closed above its peak of 2007 again. After 2008 it came closest in June 2015, about 15% short of it, and at the end of December 2025 it closed at about 3,970, a third below the level of October 2007.
 
 ## Six Rate Rises Did Not Cool It
 
-The economy gave the rally its story. Chinese output grew by about 14% in 2007 after inflation, the fastest pace since 1992, and company profits grew with it. Much of the money that bought shares came out of the bank, where it earned less than prices rose. Chinese families saved up to 40% of their income, and in the spring of 2007 a bank account paid about 3% a year, below the rate of inflation.[^fever] The People's Bank of China raised its rates six times in 2007, and inflation kept rising past them:
+The economy gave the rally its story. Chinese output grew by about 14% in 2007 after inflation, the fastest pace since 1992, and company profits grew with it. Much of the money that bought shares came out of the bank, where it earned less than prices rose. Chinese families saved up to 40% of their income, and in the spring of 2007 a bank account paid about 3% a year, below the rate of inflation.[^fever] The People's Bank of China raised its rates six times in 2007, and inflation kept rising:
 
 {% capture code_rates %}
 ```python
@@ -84,11 +84,11 @@ money = pd.DataFrame({"Lending rate": rate, "Inflation": inflation["China"]}).lo
 
 **By the last rate rise of 2007, in December, the one-year deposit rate was 4.14% and inflation close to 7%, the highest since 1996.**[^rates]
 
-Money in the bank lost value every month, so for a saver the choice was between a certain loss and a market that kept going up. The government tried other brakes too. On 27 February 2007 the Shanghai index fell almost 9% in a day, and the fall spread around the world: that evening the Dow Jones Industrial Average lost 416 points, its worst day since the attacks of September 2001.[^sneeze] Three months later, in the middle of the night, the ministry of finance tripled the stamp duty on share trades, from 0.1% to 0.3%, to cool a market that had risen more than 60% that year.[^stamp] Shares fell by about 15% in a week, and by late July they were at new highs.
+Money in the bank lost value every month, so for a saver the choice was between a certain loss and a market that kept going up. The government tried other brakes too. On 27 February 2007 the Shanghai index fell almost 9% in a day, and the fall spread around the world: that evening the Dow Jones Industrial Average lost 416 points, its worst day since the attacks of September 2001.[^sneeze] Three months later the ministry of finance tripled the stamp duty on share trades, from 0.1% to 0.3%, to cool a market that had risen more than 60% that year.[^stamp] Shares fell by about 15% in a week, and by late July they were at new highs.
 
 ## Most of the Fall Came Before Lehman
 
-Three weeks after the peak, on 5 November 2007, the oil company PetroChina listed its shares in Shanghai, and on its first day their price nearly tripled. At that price all of its shares together were worth about a trillion dollars, more than twice as much as Exxon Mobil, though only a small part of them traded in Shanghai.[^petro] The index had already turned by then. At the peak, shares in Shanghai cost on average about 70 times their companies' yearly profits, about as much as in Tokyo at the top of Japan's bubble of the 1980s.[^rieti]
+Three weeks after the peak, on 5 November 2007, the oil company PetroChina listed its shares in Shanghai, and on its first day their price nearly tripled. At that price all of its shares together were worth about a trillion dollars, more than twice as much as Exxon Mobil.[^petro] The index had already turned by then. At the peak, shares in Shanghai cost on average about 70 times their companies' yearly profits, about as much as in Tokyo at the top of Japan's bubble of the 1980s.[^rieti]
 
 In 2008 the supply came. The waiting periods of the 2005 reform ran out one by one in 2008, and each month more of the shares held by the state and by companies could be sold, which was exactly what investors had feared before the reform.[^rieti] Inflation kept rising into the new year, so the central bank kept its rates high. The market fell for a year, and it fell long before the trouble in America reached China:
 
@@ -114,7 +114,7 @@ rebased = closes / closes.iloc[0] * 100
 
 **On the last trading day before Lehman Brothers failed, the Shanghai Composite had already lost two thirds of its value, against a fifth for the S&P 500.**
 
-In April 2008 the government cut the stamp duty back to 0.1%, and in the week after Lehman it went further: buyers no longer paid the duty at all, and the state investment company Central Huijin bought shares of the three largest banks.[^dawn] The index rose 9.5% the next day. But that rescue came when most of the damage was done, and the index reached its lowest close in November 2008, 72% below the peak. The stimulus package that followed that month, and the flood of bank loans that came with it, lifted Chinese shares by about four fifths in 2009.
+In April 2008 the government cut the stamp duty back to 0.1%, and in the week after Lehman it went further: buyers no longer paid the duty at all, and the state investment company Central Huijin bought shares of the three largest banks.[^dawn] The index rose 9.5% the next day. But that rescue came when most of the damage was done, and the index reached its lowest close in November 2008, 72% below the peak. In November the government announced a stimulus package for the economy, and in 2009 Chinese shares rose by about four fifths.
 
 ## Then and Now: The 2015 Crash Was Faster but Shallower
 
