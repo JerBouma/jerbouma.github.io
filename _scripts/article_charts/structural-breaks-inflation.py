@@ -10,8 +10,9 @@ number of breaks chosen by the BIC.
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/structural-breaks-inflation.py
 
 The BIC picks the number of breaks below max_breaks=15 in every yearly run here; the monthly 12-month rate hits
-that cap, which is one of the article's points. The placebo simulates 300 break-free AR(1) series with the
-persistence, mean and volatility of US inflation from 1950 to 2025 (seed 0).
+that cap, which is one of the article's points. The placebo simulates 300 sets of 16 break-free AR(1) series, each
+with its country's persistence and average and the covariance of the countries' AR(1) residuals from 1950 to
+2025 (seed 0), and 300 single series with the US parameters for the number of breaks at each minimum length.
 """
 
 import json
@@ -34,7 +35,7 @@ COUNTRIES = [
     "United States", "United Kingdom", "Germany", "Japan", "Canada", "France", "Italy", "Switzerland",
     "Australia", "Sweden", "Netherlands", "New Zealand", "Spain", "Norway", "Belgium", "Denmark",
 ]
-SOURCE = "Global Macro Database (Müller, Xu, Lehbib and Chen) via the Finance Toolkit; data to 31 December 2025"
+SOURCE = "Global Macro Database (Müller, Xu, Lehbib and Chen); data to 31 December 2025"
 MAX_BREAKS = 15
 
 
@@ -131,7 +132,7 @@ def main():
     # 3. what the test said at the end of each year, with the years up to then only
     tabs = []
     log["realtime"] = {}
-    for label, minimum in (("At least 3 years per regime", 3), ("At least 5 years per regime", 5)):
+    for label, minimum in (("At least 11 years per regime", 11), ("At least 2 years per regime", 2)):
         known = {}
         for end in range(1966, 2026):
             z = us.loc[:str(end)]
@@ -157,8 +158,8 @@ def main():
         "subtitle": "Yearly change of consumer prices, the average of the latest regime found with the years up to then, and the regimes found with all years to 2025, 1966 to 2025",
         "source": SOURCE,
         "note": [
-            "For every year from 1966, the test was run on the years from 1950 up to that year only, and the line shows the average of the last regime it found. The dashed line is the same test on all years to 2025. The number of breaks is chosen by the BIC, and each regime has to last at least three or at least five years.",
-            "At the end of 1983, with inflation at 3.2%, the test known at the time still put the US in a regime that began in 1973 and averaged about 8%. At the end of 2022, with inflation at 8.0%, it put it in a regime averaging 2.5% (three years) or 2.8% (five years).",
+            "For every year from 1966, the test was run on the years from 1950 up to that year only, and the line shows the average of the last regime it found. The dashed line is the same test on all years to 2025. The number of breaks is chosen by the BIC, and each regime has to last at least two years, or at least 11 years (15% of the 76 years from 1950 to 2025, the default).",
+            "With at least 11 years per regime, the test at the end of 1983 still put the US in a regime that began in 1973 and averaged 8.2%, with inflation at 3.2%, and it found the fall of the early 1980s only with the data up to 1991. With at least two years it found that fall at the end of 1983 and the rise after 2021 at the end of 2022, but on all years to 2025 it finds eight breaks, where simulated series with the persistence of US inflation and no breaks get a median of seven.",
         ],
         "tabs": tabs,
     }
@@ -172,43 +173,72 @@ def main():
         pers_full.append(r(full, 2))
         pers_dev.append(r(dev, 2))
         log["persistence"][c] = (full, dev)
+    # 16 break-free series per simulation, each with its country's persistence and average, and shocks with the
+    # covariance of the countries' AR(1) residuals
+    phis = np.array([ar1(since_1950[c]) for c in COUNTRIES])
+    mus = since_1950[COUNTRIES].mean().values
+    residuals = pd.DataFrame({c: (since_1950[c] - mus[i]).values[1:] - phis[i] * (since_1950[c] - mus[i]).values[:-1] for i, c in enumerate(COUNTRIES)})
+    rng = np.random.default_rng(0)
+    sims = []
+    for _ in range(300):
+        shocks = rng.multivariate_normal(np.zeros(len(COUNTRIES)), residuals.cov().values, size=126)
+        x = np.zeros((126, len(COUNTRIES)))
+        x[0] = mus
+        for t in range(1, 126):
+            x[t] = mus + phis * (x[t - 1] - mus) + shocks[t]
+        sim = pd.DataFrame(x[50:], index=since_1950.index, columns=COUNTRIES)
+        fit = breaks(sim, "yearly")
+        full = [ar1(sim[c]) for c in COUNTRIES]
+        dev = [ar1(sim[c] - regime_line(sim[c], fit.loc[c])) for c in COUNTRIES]
+        found = [len(fit.loc[c]) - 1 >= 1 for c in COUNTRIES]
+        sims.append((float(np.median(full)), float(np.median(dev)), float(np.median(np.array(full) - np.array(dev))), float(np.mean(found))))
+    sims = pd.DataFrame(sims, columns=["full", "dev", "fall", "found"])
+    falls = np.array([log["persistence"][c][0] - log["persistence"][c][1] for c in COUNTRIES])
+    log["placebo 16"] = {
+        "observed median fall": float(np.median(falls)),
+        "simulated median fall": float(sims["fall"].median()),
+        "share of simulations with a median fall at least as large": float((sims["fall"] >= np.median(falls)).mean()),
+        "simulated median full": float(sims["full"].median()),
+        "simulated median around regimes": float(sims["dev"].median()),
+        "share of simulated series with a break": float(sims["found"].mean()),
+    }
+
+    # single break-free series with the US parameters: the US fall, and the number of breaks at each minimum length
     rng = np.random.default_rng(0)
     phi, mu = ar1(us), us.mean()
     sigma = us.std() * np.sqrt(1 - phi ** 2)
-    sims = []
+    singles = []
     for _ in range(300):
         x = np.empty(126)
         x[0] = mu
         for t in range(1, 126):
             x[t] = mu + phi * (x[t - 1] - mu) + rng.normal(0, sigma)
-        sim = pd.Series(x[50:], index=us.index, name="Simulated")
-        fit = breaks(sim.to_frame(), "yearly").loc["Simulated"]
-        sims.append((len(fit) - 1, ar1(sim), ar1(sim - regime_line(sim, fit))))
-    sims = pd.DataFrame(sims, columns=["breaks", "full", "dev"])
-    log["placebo"] = {
-        "phi": phi,
-        "share with a break": float((sims["breaks"] >= 1).mean()),
-        "share with two or more": float((sims["breaks"] >= 2).mean()),
-        "median full": float(sims["full"].median()),
-        "median around regimes": float(sims["dev"].median()),
-        "share with a fall of at least the US": float(((sims["full"] - sims["dev"]) >= (log["persistence"]["United States"][0] - log["persistence"]["United States"][1])).mean()),
-        "share with a fall of at least the median country": float(((sims["full"] - sims["dev"]) >= float(np.median(pers_full) - np.median(pers_dev))).mean()),
+        singles.append(pd.Series(x[50:], index=us.index, name="Simulated"))
+    us_fall = log["persistence"]["United States"][0] - log["persistence"]["United States"][1]
+    fits = [breaks(x.to_frame(), "yearly").loc["Simulated"] for x in singles]
+    log["placebo us"] = {
+        "share with a fall at least the US": float(np.mean([ar1(x) - ar1(x - regime_line(x, f)) >= us_fall for x, f in zip(singles, fits)])),
+        "share with a break": float(np.mean([len(f) > 1 for f in fits])),
     }
+    log["breaks by minimum"] = {}
+    for minimum in (2, 3, 5, 11):
+        counts = [len(breaks(x.to_frame(), "yearly", minimum / len(us)).loc["Simulated"]) - 1 for x in singles]
+        log["breaks by minimum"][minimum] = {"US": len(breaks(us.to_frame(), "yearly", minimum / len(us)).loc["United States"]) - 1, "simulated median": float(np.median(counts))}
     log["persistence median"] = (float(np.median(pers_full)), float(np.median(pers_dev)))
     persist_chart = {
         "type": "bar",
         "title": "Persistence of inflation, on the whole period and around its regimes",
-        "subtitle": "Correlation of each year's inflation with the year before, 1950 to 2025, in 16 countries and the median of 300 simulated series without breaks",
+        "subtitle": "Correlation of each year's inflation with the year before, 1950 to 2025, in 16 countries and in simulated countries without breaks (median of 300 simulations)",
         "source": SOURCE,
         "format": "ratio",
         "x": COUNTRIES + ["Simulated, no breaks"],
         "series": [
-            {"name": "Whole period", "data": pers_full + [r(sims["full"].median(), 2)]},
-            {"name": "Around its regimes", "data": pers_dev + [r(sims["dev"].median(), 2)]},
+            {"name": "Whole period", "data": pers_full + [r(log["placebo 16"]["simulated median full"], 2)]},
+            {"name": "Around its regimes", "data": pers_dev + [r(log["placebo 16"]["simulated median around regimes"], 2)]},
         ],
         "note": [
             "Persistence is the first-order autocorrelation of yearly inflation: 1 would mean a year's inflation carries over in full into the next, 0 that it says nothing about it. Around its regimes means after subtracting the average of the regime each year belongs to, with the regimes of the chart above.",
-            "The simulated series have the persistence (0.74), average and volatility of US inflation from 1950 to 2025 and no breaks at all. The test still found at least one break in 93% of them and two or more in 72%, and taking out those regimes lowered the persistence from 0.70 to 0.51 in the median series. The fall in the US (0.74 to 0.42) was as large or larger in 16% of the simulations, the fall in the median country (0.74 to 0.32) in 4%.",
+            "Each simulation draws 16 series without any breaks, each with its country's persistence and average, and with shocks that are as volatile and as correlated across countries as those of 1950 to 2025. The test still found at least one break in about 85% of the simulated series. In the median country, taking out the regimes lowered persistence by 0.38, against 0.18 in the median simulation, and only 1 of the 300 simulations gave a fall as large. For the US on its own (0.74 to 0.42), single simulated series with its persistence gave a fall at least as large in 16% of the runs.",
         ],
     }
 
@@ -223,7 +253,7 @@ def main():
         "type": "tabs",
         "title": "US inflation and its regimes under other settings",
         "subtitle": "Rate of change of consumer prices and the average of each regime found by the test",
-        "source": "US Bureau of Labor Statistics, CPI-U, and the Global Macro Database via the Finance Toolkit; data to 31 December 2025",
+        "source": "US Bureau of Labor Statistics, CPI-U, and the Global Macro Database; data to 31 December 2025",
         "note": [
             "First tab: the monthly 12-month rate of the CPI-U from January 1950 to December 2025, with regimes of at least two years. The BIC kept adding breaks up to the limit of 15 that the test was given, because each month's 12-month rate shares 11 months with the one before. October 2025 is missing, since the index for that month was not published.",
             "Second tab: yearly inflation from 1870 to 2025 with the default of regimes that cover at least 15% of the years (23 years). It finds breaks in 1898, 1921 and 1944, and the years from 1944 to 2025 form one regime with an average of 3.7%.",
