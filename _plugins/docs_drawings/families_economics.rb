@@ -169,12 +169,12 @@ module DocsIllustrations
     d.t(0, y - 10, ["Bought abroad: 100", "Bought: 100"], "o-t")
     d.bar(0, y, 100 * u, h, "u-o", "100", :size => d.s(18, 15))
     d.rect(90 * u + 1, 24, 10 * u - 2, h, "g", 3)
-    d.t(0, y + h + 24, ["Grey: the deficit of 10, not sold", "Grey: deficit 10"], "m", :start, :bold => false)
+    d.t(0, y + h + 24, ["Grey: the deficit of 10", "Grey: the deficit of 10"], "m", :start, :bold => false)
     y + h + 36
   end
 
   DRAWINGS["economics/inertial-taylor-rule"] = lambda do |d|
-    d.given(d.flow([2.61, :o, ["Old rate, kept at 52%", "Old rate"]], [1.43, :v, ["The rule, at 48%", "The rule"]], [nil, :m, ["Rate: 4.0%", "Rate"]]), [["Each quarter keeps 85% of the old rate", "Kept: 85% a quarter"], :a], [["Old rate: 5%", "Old rate: 5%"], :o], [["The rule: 3%", "Rule: 3%"], :v])
+    d.given(d.flow([2.61, :o, ["Previous rate, weight 52%", "Previous rate, weight 52%"]], [1.43, :v, ["Rate of the rule, weight 48%", "Rate of the rule, weight 48%"]], [nil, :m, ["Rate: 4.0%", "Rate"]]), [["Weight of the previous rate each quarter: 85%", "Weight each quarter: 85%"], :a], [["Old rate: 5%", "Old rate: 5%"], :o], [["The rule: 3%", "Rule: 3%"], :v])
   end
 
   DRAWINGS["economics/expenditure-by-function-to-gdp"] = lambda do |d|

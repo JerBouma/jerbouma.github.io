@@ -1,6 +1,7 @@
 # See ratios.yml for how an entry works.
 
 kpss-test:
+  title: "Cumulative sum of the residuals: a test statistic of 0.40, below the critical value of 0.46"
   names:
     "\\sum_{t=1}^{n} S_{t}^{2}": "Sum of the squared cumulative residuals"
     "n": "Number of observations | 60 days"
@@ -22,7 +23,6 @@ kpss-test:
     "\\sum_{t=1}^{n} S_{t}^{2}": a
     "n": o
     "\\lambda^{2}": v
-  title: "Distances from the average pile up for weeks: 0.40, just under the limit of 0.46"
 variance-ratio-test:
   names:
     "\\sigma_{q}^{2}": "Variance of the five-day returns, per day"
@@ -67,6 +67,7 @@ chow-denning-test:
   formula: 0
   title: The largest of four statistics stays below the limit of 2.49
 wright-rank-test:
+  title: "Ten days scored by rank: one crash hardly changes the statistic, 0.09"
   names:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}": "Variance of the scores over two days"
     "\\frac{\\sum_{t=1}^{n} x_{t}^{2}}{n - 1}": "Variance of the scores over one day"
@@ -86,7 +87,6 @@ wright-rank-test:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}": a
     "\\frac{\\sum_{t=1}^{n} x_{t}^{2}}{n - 1}": o
     "\\phi(q)": v
-  title: "Ten days scored by rank: one crash hardly moves the test, at 0.09"
 wright-rank-score-test:
   names:
     "\\frac{\\sum_{t=q}^{n} \\sum_{j=0}^{q - 1} x_{t-j}^{2}}{m}": "Variance of the scores over two days"
@@ -149,6 +149,7 @@ unit-root-test:
     "\\text{SE}(\\hat{\\gamma})": o
     "\\hat{\\gamma}": a
 phillips-perron-test:
+  title: "The slope against the level of the day before is close to that of a random walk"
   names:
     "\\gamma_{0}": "Variance of the residuals"
     "\\lambda": "Long-run standard deviation of the residuals"
@@ -178,7 +179,6 @@ phillips-perron-test:
     "\\text{SE}(\\hat{\\rho})": g
     s: "y"
     "n": e
-  title: The slope against yesterday's level is close to the dashed random-walk line
 zivot-andrews-test:
   names:
     "\\hat{\\alpha}": "Coefficient on the lagged level"
@@ -240,6 +240,7 @@ ers-point-optimal-test:
     "\\bar{\\alpha}": v
     "\\hat{\\omega}^{2}": g
 ng-perron-test:
+  title: "A quote moves between bid and ask around its price, and the test corrects for that"
   names:
     "\\text{MZ}_{\\alpha}": "Bias-corrected autoregressive statistic"
     "\\text{MSB}": "Modified sample-based scale"
@@ -255,7 +256,6 @@ ng-perron-test:
   color:
     "\\text{MZ}_{\\alpha}": a
     "\\text{MSB}": o
-  title: "A quote bounces around its price, and the test corrects for that bounce"
 fractional-difference:
   names:
     "\\omega_{k}": "Binomial weight of each past day | 1, 0.4 and 0.12"
@@ -275,6 +275,7 @@ fractional-difference:
     "\\omega_{k}": a
     X_{t-k}: o
 minimum-fractional-difference:
+  title: "Differencing to order 0.3 keeps most of the price: a correlation of 0.92"
   yaxis: "Correlation with the price | "
   lead: >-
     Take the log price of a stock. The higher the order of differencing, the less is left of its memory, until at
@@ -290,7 +291,6 @@ minimum-fractional-difference:
   color:
     X: a
     d: o
-  title: 'Differencing to order 0.3 keeps the price''s memory: correlation 0.92'
 bubble-test-gsadf:
   names:
     "\\text{BSADF}(r_{2})": "Backward sup-ADF statistic, week by week | -1.1 to 6.5"
@@ -309,6 +309,7 @@ bubble-test-gsadf:
   color:
     "\\text{BSADF}(r_{2})": a
 bubble-episodes:
+  title: "The statistic is above its critical value from week 136 to week 177: a bubble"
   yaxis: "Test statistic | "
   lead: >-
     Take a price over 200 weeks. Each week has its own test statistic and its own critical value. A bubble runs
@@ -323,7 +324,6 @@ bubble-episodes:
   color:
     "\\text{BSADF}(r_{2})": a
     "\\text{CV}(r_{2})": o
-  title: 'A bubble: the statistic climbs far above its dashed critical value'
 chow-dickey-fuller-test:
   names:
     "\\text{DFC}(\\tau)": "Dickey-Fuller statistic for each break date | 4 to 4.26"
@@ -343,12 +343,13 @@ chow-dickey-fuller-test:
     "\\text{DFC}(\\tau)": a
   title: The best break in a price that starts growing ever faster
 long-memory-test:
+  yaxis: "Log of the spectral density | "
+  title: "Long memory: the lower the frequency, the higher the spectral density"
   names:
     "c": "Intercept of the line"
     "d": "Long-memory parameter"
     "\\left(-\\ln\\left(4 \\cdot \\sin\\left(\\frac{\\lambda_{j}}{2}\\right)^{2}\\right)\\right)": "Regressor: log frequency of the swing"
     "u_{j}": "Regression error of the swing"
-  yaxis: "Log strength of the swing | "
   lead: >-
     Take a series that remembers its past for a long time. Split into fast and slow swings, the slow ones are the
     strongest. The slope of the line through them is the memory, here 0.39, where 0 would mean no memory and 1 a
@@ -365,7 +366,6 @@ long-memory-test:
     d: o
     "\\left(-\\ln\\left(4 \\cdot \\sin\\left(\\frac{\\lambda_{j}}{2}\\right)^{2}\\right)\\right)": v
     u_{j}: g
-  title: "Long memory: the slower the swing, the stronger it is"
 local-whittle-estimator:
   yaxis: "Misfit | "
   lead: >-
@@ -404,6 +404,7 @@ modified-rescaled-range-test:
     "\\hat{\\sigma}_{q}": v
     "n": g
 engle-granger-cointegration:
+  title: "Two prices move at random, but the difference between them returns to its average"
   names:
     "\\hat{\\gamma}": "Coefficient on the lagged gap"
     "\\text{SE}(\\hat{\\gamma})": "Standard error of the coefficient"
@@ -422,15 +423,15 @@ engle-granger-cointegration:
   color:
     "\\text{SE}(\\hat{\\gamma})": o
     "\\hat{\\gamma}": a
-  title: Two prices that wander, yet their gap keeps returning to its average
 phillips-ouliaris-test:
+  yaxis: "Difference between the prices today | "
+  title: "On average 47% of a difference between the prices is left one day later"
   names:
     "\\hat{\\rho}": "Coefficient on the lagged gap"
     "\\sum u_{t-1}^{2}": "Sum of the squared gaps"
     "s_{l}": "Long-run standard deviation of the residuals"
     "s_{k}": "Short-run standard deviation of the residuals"
     "T": "Number of observations | 60 days"
-  yaxis: "Gap today | "
   lead: >-
     Take the gap between two prices over 60 days. From one day to the next only about half of it is left, the slope
     of the line. If the two prices had no link, the gap would stay and the slope would be 1. The test measures the
@@ -450,7 +451,6 @@ phillips-ouliaris-test:
     s_{l}: v
     s_{k}: g
     T: "y"
-  title: About half of a price gap is left from one day to the next
 gregory-hansen-test:
   names:
     "\\text{ADF}(T_{B})": "ADF statistic for a break on each day | -2.2 to -5.1"
@@ -468,6 +468,7 @@ gregory-hansen-test:
   color:
     "\\text{ADF}(T_{B})": a
 johansen-cointegration:
+  title: "Eigenvalue of each possible cointegrating relation between three prices"
   names:
     "T": "Number of observations | 100 days"
     "\\lambda_{i}": "Eigenvalue of each possible link | 0.28, 0.09 and 0.02"
@@ -488,6 +489,7 @@ johansen-cointegration:
     T: o
     "\\lambda_{i}": a
 cointegrating-regression:
+  title: "A rises 1.2 for each 1 that B rises, so 1.2 of B hedges one of A"
   names:
     "\\alpha": "Constant of the regression"
     "\\beta": "Hedge ratio, the long-run slope | 1.2"
@@ -509,9 +511,9 @@ cointegrating-regression:
     B_{t}: v
     "\\sum_{j=-p}^{p} \\gamma_{j} \\cdot \\Delta B_{t-j}": g
     e_{t}: "y"
-  title: "A rises 1.2 for each 1 of B: so 1.2 of B hedges one of A"
   chart: 'The long-run relation between the prices of Coca-Cola and PepsiCo from 2021 to 2025, estimated in both directions:'
 fully-modified-ols:
+  title: "Correcting for correlated shocks lowers the slope from 1.2 to 1.1"
   names:
     "Z": "Sum of B times B over the days"
     "A^{+}": "Sum of B times A over the days"
@@ -534,8 +536,8 @@ fully-modified-ols:
     A^{+}: a
     "n": g
     e_{2} \cdot \hat{\delta}^{+}: o
-  title: Taking out the link between shocks lowers the slope from 1.2 to 1.1
 canonical-cointegrating-regression:
+  title: "Corrected for correlated shocks, A rises 1.1 for each unit of B"
   names:
     "Z'^{*}": "Transposed regressors of the corrected prices | 10, 20 and 30"
     "Z^{*}": "Regressors of the corrected prices | 10, 20 and 30"
@@ -557,8 +559,8 @@ canonical-cointegrating-regression:
     Z'^{*}: v
     Z^{*}: v
     A^{*}: a
-  title: Corrected for shared shocks, A rises 1.1 for each unit of B
 ardl-bounds-test:
+  title: "A long-run relation lowers the squared errors from 100 to 80"
   names:
     "\\text{SSR}_{\\text{restricted}}": "Sum of squared errors without the long-run link"
     "\\text{SSR}": "Sum of squared errors with the long-run link"
@@ -577,9 +579,9 @@ ardl-bounds-test:
     "\\text{SSR}": o
     "n": v
     k: g
-  title: A long-run link cuts the squared errors from 100 to 80
   chart: 'Coca-Cola and PepsiCo tested in both directions from 2021 to 2025. The statistic stays far below the upper bound, so there is no sign of a long-run relation:'
 johansen-restriction-test:
+  title: "A hedge ratio fixed at 1 lowers the eigenvalue from 0.30 to 0.25"
   names:
     "T": "Number of observations | 100 days"
     "\\lambda_{R,j}": "Eigenvalue under the restriction"
@@ -599,8 +601,8 @@ johansen-restriction-test:
     "\\lambda_{R,j}": a
     "\\lambda_{U,j}": o
     T: g
-  title: "Forcing a hedge ratio of 1 weakens the link from 0.30 to 0.25"
 granger-causality:
+  title: "Adding the past of the other price lowers the squared errors from 120 to 90"
   names:
     "\\text{RSS}_{r}": "Residual sum of squares of the restricted model"
     "\\text{RSS}_{u}": "Residual sum of squares of the unrestricted model"
@@ -622,7 +624,6 @@ granger-causality:
     "\\text{RSS}_{u}": o
     p: v
     T: g
-  title: Adding the other price's past cuts the squared errors from 120 to 90
 pairs-trading:
   names:
     "s_{t}": "Spread today"
@@ -731,6 +732,7 @@ huber-m-estimator:
     W: v
   title: One outlying day gets less weight, so the slope moves from 0.14 to 0.45
 tukey-bisquare-m-estimator:
+  title: "A weight of 0 for the outlying day moves the slope from 0.14 to 0.53"
   names:
     "X": "Market return, the regressor | -2 and 1.8"
     "W": "Weight of each day | 0.97 and 0"
@@ -755,7 +757,6 @@ tukey-bisquare-m-estimator:
     X: a
     "y": o
     W: v
-  title: Dropping the outlying day entirely moves the slope to 0.53
 weighted-least-squares-wls:
   names:
     "X": "Market return, the regressor | -2 to 2"
@@ -781,6 +782,7 @@ weighted-least-squares-wls:
     W: v
   title: Giving volatile days a quarter of the weight moves the slope to 0.625
 generalised-least-squares-gls:
+  title: "Two correlated bank shares count less: the average return falls from 3.1% to 2.7%"
   names:
     "X": "Constant, the regressor | 1"
     "\\Omega": "Correlation of the errors between the banks | 0.8"
@@ -802,8 +804,8 @@ generalised-least-squares-gls:
     X: a
     "y": o
     "\\Omega": v
-  title: "Two banks tell one story, so the average return drops from 3.1% to 2.7%"
 quantile-regression:
+  title: "Penalty of a residual: one below the line costs 19 times one above it"
   names:
     "\\tau": "Share of the returns below the line | 5%"
     "u_{t}": "Distance of a return from the line"
@@ -822,8 +824,8 @@ quantile-regression:
   color:
     "\\tau": a
     u_{t}: o
-  title: A return below the line costs 19 times as much as one above it
 fama-macbeth-regression:
+  title: "Return for each unit of Beta by month, 0.6% on average"
   names:
     "\\gamma_{t}": "Reward for beta in one month"
   lead: >-
@@ -838,8 +840,8 @@ fama-macbeth-regression:
   numbers: "\\frac{[a:1.4] - [a:0.9] + [a:1.1] + [a:0.6] - [a:0.2] + [a:1.6]}{6} = 0.6"
   color:
     "\\gamma_{t}": a
-  title: Extra return per unit of beta swings by month, averaging 0.6 (%)
 time-varying-beta:
+  title: "A stock's Beta changes week by week and is now 1.3"
   names:
     "\\alpha_{t}": "Return without the market | 0.1%"
     "\\beta_{t}": "Beta of the stock"
@@ -861,8 +863,8 @@ time-varying-beta:
     "\\beta_{t}": o
     x_{t}: v
     "\\epsilon_{t}": g
-  title: A stock's beta drifts up week by week, now at 1.3
 binary-choice-regression:
+  title: "The probability of a rise (%) increases with the market's return, along an S-shaped curve"
   names:
     "x'_{t}": "Market return on that day | 2%"
     "\\beta": "Coefficient on the market return"
@@ -881,8 +883,8 @@ binary-choice-regression:
   color:
     x'_{t}: a
     "\\beta": o
-  title: The chance of a rise (%) climbs in an S-curve with the market's return
 probit-model:
+  title: "The probability of a rise (%) increases with the market, along a normal distribution curve"
   names:
     "x'_{t}": "Market return on that day | 2%"
     "\\beta": "Coefficient on the market return"
@@ -899,8 +901,8 @@ probit-model:
   color:
     x'_{t}: a
     "\\beta": o
-  title: The chance of a rise (%) climbs with the market, on a normal curve
 fixed-effects:
+  title: "Within each company, 1 point more growth comes with 0.5 points more margin"
   names:
     "X": "Growth rate of the company | 1 point"
     "Y": "Margin of the company | 0.3 and 0.6"
@@ -921,8 +923,8 @@ fixed-effects:
   color:
     X: a
     Y: o
-  title: "Within each company, 1 point more growth goes with 0.5 more margin"
 random-effects:
+  title: "Half of each company's average is subtracted, as noise is 4 of the variance of 16"
   names:
     "\\sigma_{\\epsilon}^{2}": "Variance of the noise from year to year"
     "T_{i}": "Number of years for each company"
@@ -942,8 +944,8 @@ random-effects:
     "\\sigma_{\\epsilon}^{2}": a
     T_{i}: o
     "\\sigma_{u}^{2}": v
-  title: "Half of each company's average is taken out, as noise is 4 of 16"
 hausman-test:
+  title: "Two estimates of one slope differ significantly, so fixed effects is the safer choice"
   names:
     "D": "Gap between the two slopes | 0.30"
     "\\operatorname{var}\\left(\\hat{\\beta}_{\\text{FE}}\\right)": "Variance of the fixed-effects slope"
@@ -960,9 +962,9 @@ hausman-test:
     "\\operatorname{var}\\left(\\hat{\\beta}_{\\text{FE}}\\right)": o
     "\\operatorname{var}\\left(\\hat{\\beta}_{\\text{RE}}\\right)": v
     D: a
-  title: Two estimates of one slope differ too much, so fixed effects is safer
   chart: 'The weekly returns of Apple, Microsoft and Amazon against their volume, from 2021 to 2025. The p-value is above 5%, so random effects will do:'
 instrumental-variables-2sls:
+  title: "Only the part of the trading volume that index inflows explain is used"
   names:
     "\\hat{X}'": "Volume explained by the inflows | -2 to 2"
     "X": "Trading volume | -2.4 to 2.2"
@@ -985,8 +987,8 @@ instrumental-variables-2sls:
     "\\hat{X}'": a
     X: o
     "y": v
-  title: Only the part of trading volume that index inflows explain is used
 difference-in-differences-did:
+  title: "The group hit by an event rises 3 more than the group that was not"
   names:
     "\\operatorname{mean}\\left(y_{\\text{treated},\\text{post}}\\right)": "Hit group's average after the event"
     "\\operatorname{mean}\\left(y_{\\text{treated},\\text{pre}}\\right)": "Hit group's average before the event"
@@ -1021,7 +1023,6 @@ difference-in-differences-did:
     "\\operatorname{mean}\\left(y_{\\text{treated},\\text{pre}}\\right)": o
     "\\operatorname{mean}\\left(y_{\\text{control},\\text{post}}\\right)": v
     "\\operatorname{mean}\\left(y_{\\text{control},\\text{pre}}\\right)": g
-  title: Hit by an event, a group gains 3 more than a group that was not
 regression-discontinuity-rdd:
   names:
     "a_{\\text{right}}": "Intercept above the cutoff"
@@ -1043,6 +1044,7 @@ regression-discontinuity-rdd:
   title: Just above the credit limit of 70, outcomes jump from 2.6 to 3.4
   chart: 'Coinbase''s return on days on which Bitcoin rose against days on which it fell, from 2022 to 2025:'
 propensity-score-matching-psm:
+  title: "Within matched pairs, people who took the course earn 3 thousand more on average"
   names:
     "m": "Number of matched pairs"
     "y_{\\text{treated},j}": "Income with the course"
@@ -1059,7 +1061,6 @@ propensity-score-matching-psm:
     y_{\text{treated},j}: a
     y_{\text{control},j}: o
     m: g
-  title: Within matched pairs, those on the course earn 3 thousand more on average
   chart: 'ExxonMobil''s return on days on which oil rose more than 2%, against similar market days without such a rise:'
 synthetic-control:
   names:
@@ -1077,6 +1078,7 @@ synthetic-control:
     "\\text{Gap}_{\\text{post}}": a
   chart: 'Boeing after the grounding of the 737 MAX 9 in January 2024, against a mix of five other aerospace companies:'
 arch-lm-test:
+  title: "Large squared returns follow other large squared returns"
   names:
     "T": "Number of returns | 500 days"
     "q": "Number of lags | 4"
@@ -1096,8 +1098,8 @@ arch-lm-test:
     T: a
     q: o
     R^{2}: v
-  title: 'Squared returns come in bunches: big days follow big days'
 jarque-bera-test:
+  title: "Monthly returns have negative skewness and more extreme months than a normal distribution"
   names:
     "n": "Number of returns | 60 months"
     "S": "Skewness of the returns"
@@ -1118,8 +1120,8 @@ jarque-bera-test:
     "n": a
     S: o
     K: v
-  title: Monthly returns lean to losses and have more extreme months than normal
 normality-test:
+  title: "Sorted monthly returns lie below the normal line in the worst months"
   names:
     "\\sum_{i=1}^{n} a_{i} \\cdot y_{i}^{2}": "Numerator of the Shapiro-Wilk statistic"
     "\\sum_{i=1}^{n} \\left(r_{i} - \\operatorname{mean}\\left(r\\right)\\right)^{2}": "Total sum of squared deviations from the mean"
@@ -1140,8 +1142,8 @@ normality-test:
   color:
     "\\sum_{i=1}^{n} a_{i} \\cdot y_{i}^{2}": a
     "\\sum_{i=1}^{n} \\left(r_{i} - \\operatorname{mean}\\left(r\\right)\\right)^{2}": o
-  title: Sorted monthly returns fall below the normal line in the worst months
 anderson-darling-test:
+  title: "Five returns against the normal curve: a distance of 0.22, a good fit"
   names:
     "n": "Number of returns | 5"
     "(2 \\cdot i - 1)": "Weight of each pair | 1"
@@ -1166,8 +1168,8 @@ anderson-darling-test:
     "\\Phi(z_{i})": a
     "\\Phi(z_{n+1-i})": o
     "n": g
-  title: "Five returns, each at its chance on the normal curve: a good fit"
 lilliefors-test:
+  title: "The largest distance between the sample and the normal curve is 0.18"
   names:
     "\\frac{i}{n}": "Share of returns up to each value"
     "\\Phi(z_{i})": "Normal share below each value"
@@ -1190,8 +1192,8 @@ lilliefors-test:
     "\\frac{i}{n}": a
     "\\Phi(z_{i})": o
     "\\frac{i - 1}{n}": v
-  title: The largest jump of the share from the normal curve is 0.18
 d-agostino-pearson-test:
+  title: "Squared skewness and kurtosis scores add up to 7.65, above the limit of 5.99"
   names:
     "Z_{1}": "Z-score of the skewness"
     "Z_{2}": "Z-score of the kurtosis"
@@ -1211,7 +1213,6 @@ d-agostino-pearson-test:
   color:
     Z_{1}: a
     Z_{2}: o
-  title: Squared lean and extremes add up to 7.65, past the limit of 5.99
 runs-test:
   names:
     "R": "Number of runs | 7"
@@ -1256,12 +1257,12 @@ bds-test:
     C_{1,m}^{m}: v
     "\\sigma_{m}": "y"
 ljung-box-test:
+  title: "Correlation with the returns 1 to 3 days before: 0.30 after one day, outside the range of chance"
   names:
     "n": "Number of returns | 120 days"
     "k": "Days apart | 1, 2 and 3"
     "\\rho_{k}": "Autocorrelation at each lag | 0.30, 0.10 and -0.05"
   yaxis: "Correlation | "
-  title: "Correlation with the returns 1 to 3 days before: 0.30 after a day is more than chance"
   cut:
     - "A large Q, with a p-value below the significance level, means the returns are autocorrelated."
   lead: >-
@@ -1283,11 +1284,11 @@ ljung-box-test:
   alt: "Three bars with the correlation of returns one, two and three days apart: 0.30, 0.10 and -0.05. Only the first reaches outside the band of chance."
 
 box-pierce-test:
+  title: "Correlation with the returns 1 to 3 days before: 0.30 after one day, outside the range of chance"
   names:
     "n": "Number of returns | 120 days"
     "\\rho_{k}": "Autocorrelation at each lag | 0.30, 0.10 and -0.05"
   yaxis: "Correlation | "
-  title: "Correlation with the returns 1 to 3 days before: 0.30 after a day is more than chance"
   lead: >-
     Take 120 daily returns, with correlations of 0.30, 0.10 and -0.05 with the returns of one, two and three days
     before. The test squares them, so that signs do not cancel out, and adds them up, each with the same weight.
@@ -1325,6 +1326,7 @@ cusum-test:
     "\\hat{\\sigma}": o
     "n": v
 recursive-cusum-test:
+  title: "After day 30 the forecast errors add up in one direction and cross the limits"
   names:
     "W_{j}": "Cumulative sum of recursive residuals | 27.9"
     "n": "Number of observations | 60 days"
@@ -1347,7 +1349,6 @@ recursive-cusum-test:
     W_{j}: a
     "n": o
     j: v
-  title: After day 30 the forecast errors add up one way and cross the limits
 chu-stinchcombe-white-test:
   names:
     "S_{n,t}": "Departure from the past on each day | 1.3 to 3.5"
@@ -1366,6 +1367,7 @@ chu-stinchcombe-white-test:
   color:
     S_{n,t}: a
 cusum-of-squares-test:
+  title: "The cumulative sum of squared errors moves away from a straight line"
   names:
     "\\sum_{i=2}^{j + 1} w_{i}^{2}": "Sum of squared errors up to that day"
     "\\left(\\frac{j}{m}\\right)": "Share of the days up to the split | 32/60"
@@ -1394,8 +1396,8 @@ cusum-of-squares-test:
     "\\left(\\frac{j}{m}\\right)": v
     "\\hat{\\eta}^{2}": "y"
     m: v
-  title: The running total of squared errors strays from a straight line
 durbin-watson-test:
+  title: "Each error is close to that of the day before, so the squared differences are small"
   names:
     "e_{t}": "Error on each day"
     "e_{t-1}": "Error on the day before"
@@ -1412,7 +1414,6 @@ durbin-watson-test:
   color:
     e_{t}: a
     e_{t-1}: o
-  title: Each day's error sits close to the day before, so the steps are small
   chart: 'Home Depot''s daily returns explained by those of Lowe''s in 2025. The statistic is close to 2, so the residuals hardly follow each other:'
 breusch-godfrey-test:
   names:
@@ -1433,6 +1434,7 @@ breusch-godfrey-test:
   title: Model errors tend to repeat from one day to the next
   chart: 'Home Depot''s daily returns explained by those of Lowe''s in 2025. The p-value is above 5%, so there is no sign of serial correlation:'
 non-nested-test:
+  title: "Model B adds to model A: its weight of 0.6 is significantly above zero"
   names:
     "\\hat{\\delta}": "Weight of the forecast of model B | 0.6"
     "\\text{SE}(\\hat{\\delta})": "Standard error of the weight"
@@ -1447,7 +1449,6 @@ non-nested-test:
   color:
     "\\text{SE}(\\hat{\\delta})": o
     "\\hat{\\delta}": a
-  title: 'Model B adds to model A: its weight of 0.6 sits well away from zero'
   chart: 'ExxonMobil''s returns in 2025 explained by the energy sector (model A) or by the S&P 500 (model B). Both are rejected, so each adds something to the other:'
 encompassing-test:
   names:
@@ -1474,6 +1475,7 @@ encompassing-test:
     "n": g
     k: "y"
 cox-test:
+  title: "A test statistic of -2.1 is beyond -1.96: model A is rejected"
   names:
     "c": "Difference in squared errors of the models | -4.2"
     "v": "Variance of that difference | 4"
@@ -1492,8 +1494,8 @@ cox-test:
   color:
     c: a
     v: o
-  title: "A test value of -2.1 lies beyond -1.96: model A is rejected"
 variance-inflation-factor-vif:
+  title: "Two variables that explain 80% of each other multiply the variance by 5"
   names:
     "R_{i}^{2}": "R-squared of the regression on the other variables | 0.8"
   yaxis: "Variance inflation | x"
@@ -1510,7 +1512,6 @@ variance-inflation-factor-vif:
   numbers: "\\frac{1}{1 - [a:0.8]} = 5"
   color:
     R_{i}^{2}: a
-  title: Overlap of 80% between two variables multiplies the uncertainty by 5
 sign-bias-test:
   names:
     "c_{0}": "Constant of the variance model"
@@ -1561,6 +1562,7 @@ pearson-goodness-of-fit-test:
   numbers: "\\frac{([a:51] - [o:50])^{2} + ([a:60] - [o:50])^{2} + \\cdots + ([a:51] - [o:50])^{2}}{[o:50]} = 18.72"
 
 nyblom-test:
+  title: "The cumulative scores move far from zero: the coefficient is not stable"
   names:
     "T": "Number of returns | 10"
     "S'_{t}": "Transposed running sum of the scores | 54.8"
@@ -1583,8 +1585,8 @@ nyblom-test:
     S_{t}: a
     V^{-1}: o
     T: v
-  title: 'Pulls on the coefficient add up one way, then the other: it is not stable'
 gmm-moment-test:
+  title: "Pricing errors average 0.03%, not significantly different from zero"
   names:
     "\\bar{g}_{i}": "Average pricing error | 0.03%"
     "S_{i,i}": "Variance of the pricing errors | 0.04"
@@ -1603,7 +1605,6 @@ gmm-moment-test:
     "\\bar{g}_{i}": a
     S_{i,i}: o
     T: v
-  title: Pricing errors average 0.03%, close enough to zero to be chance
 heteroskedasticity-test:
   names:
     "n": "Number of observations | 60 days"
@@ -1623,6 +1624,7 @@ heteroskedasticity-test:
     R_{\text{aux}}^{2}: o
   chart: 'Caterpillar''s daily returns explained by those of Deere in 2025. The p-value is far above 5%, so the test finds no change in the spread of the residuals:'
 white-test:
+  title: "Squared errors are higher at both ends of the market return"
   names:
     "n": "Number of observations | 60 days"
     "R_{\\text{aux}}^{2}": "R-squared of the auxiliary regression"
@@ -1638,7 +1640,6 @@ white-test:
   color:
     "n": a
     R_{\text{aux}}^{2}: o
-  title: Squared errors rise at both ends of the market return, so a line misses
   chart: 'Caterpillar''s daily returns explained by those of Deere in 2025. The p-value is below 5%, so the spread of the residuals is not constant:'
 goldfeld-quandt-test:
   names:
@@ -1665,6 +1666,7 @@ goldfeld-quandt-test:
   title: Errors spread out for the largest companies, not for the smallest
   chart: 'Caterpillar''s daily returns explained by those of Deere in 2025. The p-value is below 5%, so the residuals vary more in one part of the data than in the other:'
 ramsey-reset-test:
+  title: "A curve fits better than a straight line: the squared errors fall"
   names:
     "\\text{RSS}_{r}": "Residual sum of squares of the straight line"
     "\\text{RSS}_{u}": "Residual sum of squares with the extra term"
@@ -1686,9 +1688,9 @@ ramsey-reset-test:
     q: v
     "n": g
     k_{u}: "y"
-  title: 'A straight line misses a curve: squared errors fall when a bend is added'
   chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is above 5%, so a straight line will do:'
 rainbow-test:
+  title: "A straight line fits the middle half well but not the two ends"
   names:
     "\\text{SSR}": "Sum of squared errors on the full sample"
     "\\text{SSR}_{c}": "Sum of squared errors on the middle half"
@@ -1710,9 +1712,9 @@ rainbow-test:
     "n": v
     n_{c}: g
     k: "y"
-  title: "A straight line fits the middle half well and misses the ends"
   chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is close to 1, so nothing points to a curve:'
 harvey-collier-test:
+  title: "Forecast errors are mostly positive: the relation is not a straight line"
   names:
     "m": "Number of recursive residuals | 28"
     "\\bar{w}": "Average recursive residual"
@@ -1729,7 +1731,6 @@ harvey-collier-test:
     m: v
     "\\bar{w}": a
     s_{w}: o
-  title: 'Forecast errors lean positive: a straight line misses a bent relation'
   chart: 'Nike''s daily returns explained by those of Adidas in 2025. The p-value is close to 1, so nothing points to a curve:'
 chow-test:
   names:
@@ -1799,6 +1800,7 @@ hausman-wu-test:
     "\\hat{\\rho}": a
   chart: 'Super Micro''s returns explained by those of Nvidia in 2025, with TSMC as the instrument. The p-value is below 5%, so Nvidia''s returns are endogenous here:'
 two-sample-t-test:
+  title: "Returns of two stocks overlap, but their averages of 1% and 3% differ significantly"
   names:
     "\\bar{x}_{a}": "Average return of stock A | 3%"
     "\\bar{x}_{b}": "Average return of stock B | 1%"
@@ -1822,9 +1824,9 @@ two-sample-t-test:
     s_{p}: v
     n_{a}: g
     n_{b}: "y"
-  title: "Two stocks' returns overlap, yet their averages of 1% and 3% differ clearly"
   alt: "Two overlapping curves of daily returns, Stock B around 1% and Stock A around 3%, each with a spread of 1.22."
 mann-whitney-u-test:
+  title: "Stock A has most of the high ranks: it is higher in 32 of 36 pairs"
   names:
     "U": "Mann-Whitney U statistic for stock A"
     "n_{a}": "Number of days of stock A | 6 days"
@@ -1846,8 +1848,8 @@ mann-whitney-u-test:
     n_{a}: v
     n_{b}: "y"
     "\\sigma_{U}": g
-  title: "Stock A takes most of the high ranks: it wins 32 of 36 pairs"
 wilcoxon-signed-rank-test:
+  title: "Ranks above zero add up to 46, where chance gives 27.5: not significant"
   names:
     "W_{\\text{pos}}": "Sum of the ranks above zero"
     "m": "Number of non-zero differences | 10 days"
@@ -1867,7 +1869,6 @@ wilcoxon-signed-rank-test:
     W_{\text{pos}}: a
     m: o
     "\\sigma_{W}": v
-  title: "Ranks above zero add up to 46, where chance gives 27.5: not quite proof"
 kolmogorov-smirnov-test:
   names:
     "F_{a}(x)": "Share of days of stock A below x"
@@ -1943,6 +1944,7 @@ brown-forsythe-test:
     "\\bar{z}": v
   title: "Stock B's returns lie 3.2 from their median, Stock A's only 0.8"
 bartlett-test:
+  title: "Variance of 1 for Stock A and 4 for Stock B"
   names:
     "n": "Number of returns | 40 days"
     "s_{p}^{2}": "Variance of both stocks together | 2.5"
@@ -1969,7 +1971,6 @@ bartlett-test:
     s_{p}^{2}: o
     s_{i}^{2}: v
     C: "y"
-  title: A calm stock's returns bunch tightly, a volatile one's spread wide
 f-test:
   names:
     "\\text{RSS}_{\\text{restricted}}": "Residual sum of squares of the small model"
@@ -1994,6 +1995,7 @@ f-test:
   title: Adding two variables cuts the squared errors from 100 to 70
   chart: 'Apple''s weekly returns explained by Microsoft alone, and by Microsoft with the S&P 500. The p-value is close to zero, so the index adds something:'
 likelihood-ratio-test:
+  title: "The extra variables lower the squared errors from 100 to 70, a significant gain"
   names:
     "n": "Number of observations | 60 days"
     "\\text{RSS}_{\\text{restricted}}": "Residual sum of squares of the small model"
@@ -2011,9 +2013,9 @@ likelihood-ratio-test:
     "\\text{RSS}_{\\text{restricted}}": a
     "\\text{RSS}_{\\text{unrestricted}}": o
     "n": v
-  title: The extra variables cut squared errors from 100 to 70, a clear gain
   chart: 'Apple''s weekly returns explained by Microsoft alone, and by Microsoft with the S&P 500. The p-value is close to zero, so the index adds something:'
 wald-test:
+  title: "Distance of two estimates to their hypotheses: a test statistic of 6"
   names:
     "W": "Wald statistic of the joint claims"
     "q": "Number of claims tested | 2"
@@ -2028,9 +2030,9 @@ wald-test:
   color:
     W: a
     q: o
-  title: "Two claims about the estimates, each far off: a test value of 6"
   chart: 'Apple''s weekly returns explained by Microsoft and the S&P 500. The p-value is close to zero, so the two coefficients are not both zero:'
 linear-regression:
+  title: "The line of best fit through five prices rises 0.8 a day"
   names:
     "x": "Day number in the window | 1 and 2"
     "\\operatorname{mean}\\left(x\\right)": "Average day number | 3"
@@ -2052,7 +2054,6 @@ linear-regression:
     x: a
     "\\operatorname{mean}\\left(\\text{Close}\\right)": g
     Close: o
-  title: The best straight line through five prices rises 0.8 a day
 slope:
   names:
     "\\text{Close}_{t-\\text{window}}": "Closing price a window ago | 100"
@@ -2095,6 +2096,7 @@ correlation:
     "\\text{StdDev}(Y)": v
   title: Two stocks that tend to move together, with a correlation of 0.6
 percentile:
+  title: "The 80th percentile lies a fifth of the way from place 3 to place 4"
   names:
     "y_{j}": "Price at the place below the position"
     "j": "Place below the position | 3"
@@ -2116,7 +2118,6 @@ percentile:
     y_{j}: a
     Position: v
     j: g
-  title: The 80th percentile sits a fifth of the way from place 3 to place 4
 percent-rank:
   names:
     "\\sum_{i=1}^{\\texttt{window}} I_{i}": "Number of earlier closes below today's price | 7"
@@ -2156,6 +2157,7 @@ z-score:
     "\\text{StdDev}(\\text{Close})": v
     Close: a
 mean-absolute-deviation:
+  title: "Five prices lie 1.2 from their average of 12, on average"
   names:
     "n": "Number of observations | 5 days"
     "\\text{Close}_{t-i}": "Closing price on each day | 10 to 14"
@@ -2177,7 +2179,6 @@ mean-absolute-deviation:
     "\\operatorname{mean}\\left(\\text{Close}\\right)": o
     "\\text{Close}_{t-i}": a
     "n": v
-  title: A price's typical distance from the average of 12 is 1.2
 standard-error:
   names:
     "\\text{StdDev}(\\text{Close})": "Standard deviation of the prices"
@@ -2198,6 +2199,7 @@ standard-error:
     "\\text{StdDev}(\\text{Close})": a
     "n": o
 entropy:
+  title: "Of 30 pairs of similar patterns, only 12 are still similar a day later"
   names:
     "A": "Pairs that still look alike a day later | 12"
     "B": "Pairs of stretches that look alike | 30"
@@ -2215,8 +2217,8 @@ entropy:
   color:
     A: a
     B: o
-  title: Of 30 pairs of stretches that look alike, only 12 still do a day later
 approximate-entropy:
+  title: "Fewer patterns are similar when they grow from two to three days"
   names:
     "\\Phi(m)": "Average log share alike, for two days"
     "\\Phi(m + 1)": "Average log share alike, for three days"
@@ -2233,7 +2235,6 @@ approximate-entropy:
   color:
     "\\Phi(m + 1)": o
     "\\Phi(m)": a
-  title: "Fewer stretches look alike when they grow from two to three days"
 permutation-entropy:
   names:
     "H": "Entropy of the order patterns | 2.45"
@@ -2253,6 +2254,7 @@ permutation-entropy:
     H: a
     "n": o
 spectral-entropy:
+  title: "Share of the variance at each frequency (%)"
   names:
     "H": "Entropy of the shares at each speed | 1.75"
     "K": "Number of speeds | 4"
@@ -2271,6 +2273,7 @@ spectral-entropy:
     H: a
     K: o
 singular-value-decomposition-entropy:
+  title: "Share of the three patterns in the series (%)"
   names:
     "H": "Entropy of the pattern strengths | 1.16"
     "n": "Number of patterns | 3"
@@ -2288,6 +2291,7 @@ singular-value-decomposition-entropy:
     H: a
     "n": o
 shannon-entropy:
+  title: "How often each pattern of two days occurs (%)"
   names:
     "p(w)": "Share of each two-day word | 0.4 and 0.1"
     "L": "Days in each word | 2"
@@ -2386,6 +2390,7 @@ lempel-ziv-complexity:
     k: v
   title: 16 days up (1) or down (0), cut each time a new pattern appears
 hjorth-parameters:
+  title: "A wave with noise has twice the complexity of a smooth wave"
   names:
     "\\operatorname{var}\\left(D_{2}\\right)": "Variance of the changes in the steps | 0.64"
     "\\operatorname{var}\\left(D_{1}\\right)": "Variance of the steps | 0.25"
@@ -2405,12 +2410,11 @@ hjorth-parameters:
     "\\operatorname{var}\\left(D_{2}\\right)": a
     "\\operatorname{var}\\left(D_{1}\\right)": o
     Mobility: v
-  title: The more jagged a line, the higher its complexity
 spectral-density:
+  yaxis: "Spectral density | "
   names:
     "\\left\\lvert X_{k}\\right\\rvert": "Size of the swing at that speed | 10"
     "n": "Number of weeks | 52 weeks"
-  yaxis: "Strength of the swings | "
   lead: >-
     Take 52 weeks of a series that goes up and down about every four weeks, hidden in noise. The spectral
     density measures how strong the swings are at each speed. The cycle shows up as a peak. For the swing
@@ -2426,6 +2430,7 @@ spectral-density:
     "\\left\\lvert X_{k}\\right\\rvert": a
     "n": o
 welch-method:
+  title: "13 cycles in each part of 52 weeks: one cycle every four weeks"
   names:
     "k": "Number of cycles in a segment | 13"
     "L": "Length of a segment | 52 weeks"
@@ -2441,8 +2446,8 @@ welch-method:
   color:
     k: a
     L: o
-  title: "13 swings in each 52-week stretch: one swing every four weeks"
 coherence:
+  title: "Two series with a cycle of the same length"
   names:
     "S_{\\text{xy}}(f)": "Cross-spectrum of the two series | 1.2"
     "S_{\\text{xx}}(f)": "Spectral density of the first series | 2.0"
@@ -2463,7 +2468,6 @@ coherence:
     S_{\text{xy}}(f): a
     S_{\text{xx}}(f): o
     S_{\text{yy}}(f): v
-  title: 'Two series that swing at one speed: their shared cycle against each one''s'
 arima-forecast:
   names:
     "\\mathbb{E}\\left[Y_{T+h}\\right]": "Forecast of the level eight days ahead | 100.7"
@@ -2562,6 +2566,7 @@ holt-winters-method:
     b_{t}: o
     s_{t+h-m}: v
 theta-method:
+  title: "The forecast rises at half the speed of the trend"
   names:
     "\\ell_{t}": "Smoothed level today"
     "b_{0}": "Average trend of the whole series | 0.5"
@@ -2586,8 +2591,8 @@ theta-method:
     h: v
     "\\alpha": g
     "^{t}": "y"
-  title: The forecast rises at half the trend's speed, between flat and trend
 seasonal-decomposition:
+  title: "The value of a month is its trend, its season and a residual"
   names:
     "T_{t}": "Trend of the series | 100"
     "S_{t}": "Seasonal part | 4"
@@ -2606,8 +2611,8 @@ seasonal-decomposition:
     T_{t}: a
     S_{t}: o
     R_{t}: v
-  title: A month's value split into its trend, its usual season and a rest
 multiple-seasonal-trend-decomposition-based-on-loess:
+  title: "Daily electricity use is the sum of a trend, two seasons and a residual"
   names:
     "T_{t}": "Trend of the series | 100"
     "\\sum_{i=1}^{k} S_{i,t}": "Seasonal parts together | 4 and 2"
@@ -2628,8 +2633,8 @@ multiple-seasonal-trend-decomposition-based-on-loess:
     T_{t}: a
     "\\sum_{i=1}^{k} S_{i,t}": o
     R_{t}: v
-  title: Daily electricity use is split into a trend, two seasons and a rest
 classical-decomposition:
+  title: "A month at 103: its trend is 100 and its season adds 4"
   names:
     "x_{t}": "Value in the marked month | 103"
     "T_{t}": "Trend, the twelve-month average | 100"
@@ -2648,7 +2653,6 @@ classical-decomposition:
     x_{t}: g
     T_{t}: a
     S_{t}: o
-  title: 'A month at 103: its trend is 100, and its usual season adds 4'
 var-forecast:
   names:
     "c": "Constant of the forecast | 0.5"
@@ -2669,6 +2673,7 @@ var-forecast:
     "\\hat{Y}_{T+h-l}": o
   title: Growth and inflation, and their forecast from the latest data
 var-lag-order-selection:
+  title: "Errors fall with more lags, but the criterion is lowest at two"
   names:
     "\\text{Det}(\\hat{\\Sigma}_{p})": "Determinant of the residual covariance | 0.5"
     "m": "Number of coefficients | 10"
@@ -2689,8 +2694,8 @@ var-lag-order-selection:
     "\\text{Det}(\\hat{\\Sigma}_{p})": a
     m: o
     T: v
-  title: Errors fall with more lags, but the criterion stops at two
 var-diagnostics:
+  title: "Squared errors of the model are hardly related to those of the month before"
   names:
     "T_{a}": "Number of observations | 200 months"
     "k": "Number of variables | 2"
@@ -2708,16 +2713,16 @@ var-diagnostics:
     T_{a}: a
     k: o
     R_{m}^{2}: v
-  title: Squared errors of the model show little link to the month before
   chart: 'A vector autoregression of two volatility indices, the VIX and its three-month version, from 2021 to 2025:'
 vecm-forecast:
+  yaxis: "Difference between the prices | "
+  title: "A price difference of 5 shrinks by a fifth each day"
   names:
     "\\alpha": "Speed of adjustment | -0.2"
     "\\beta' \\cdot Y_{t-1}": "Gap from the long-run relation | 5"
     "\\sum_{i=1}^{k} \\Gamma_{i} \\cdot \\Delta Y_{t-i}": "Short-run effect of recent changes | 0.3"
     "c": "Constant | 0.1"
     "\\epsilon_{t}": "Chance shock | 0.2"
-  yaxis: "Gap between the prices | "
   lead: >-
     Take two prices that belong together, where the first is now 5 too high. The model expects a fifth of that gap
     to close each day. The change of today also carries over some of the move of yesterday, a small constant and
@@ -2735,7 +2740,6 @@ vecm-forecast:
     "\\sum_{i=1}^{k} \\Gamma_{i} \\cdot \\Delta Y_{t-i}": v
     c: g
     "\\epsilon_{t}": "y"
-  title: "A price gap of 5 closes by a fifth each day"
 impulse-response-function-irf:
   names:
     "\\Theta_{n,i,j}": "Response of growth to a rate shock | -0.5"
@@ -2755,6 +2759,7 @@ impulse-response-function-irf:
   color:
     "\\Theta_{n,i,j}": a
 variance-decomposition:
+  title: "Interest rate shocks cause 0.34 of the 2.08: 16% of the forecast variance"
   names:
     "\\sum_{n=0}^{h - 1} \\Theta_{n,i,j}^{2}": "Sum of squared responses to the rate shock | 0.34"
     "\\sum_{m=1}^{k} \\sum_{n=0}^{h - 1} \\Theta_{n,i,m}^{2}": "Sum of squared responses to all shocks | 2.08"
@@ -2772,8 +2777,8 @@ variance-decomposition:
   color:
     "\\sum_{n=0}^{h - 1} \\Theta_{n,i,j}^{2}": a
     "\\sum_{m=1}^{k} \\sum_{n=0}^{h - 1} \\Theta_{n,i,m}^{2}": o
-  title: "Interest rate surprises cause 0.34 of the 2.08: 16% of the uncertainty"
 dcc-garch:
+  title: "The correlation of two stocks rises on a day of joint falls and then slowly declines"
   names:
     "a": "Weight of yesterday's joint move | 0.05"
     "b": "Persistence weight of the previous correlation | 0.9"
@@ -2800,8 +2805,8 @@ dcc-garch:
     "\\bar{Q}": o
     z_{t-1} \cdot z'_{t-1}: a
     Q_{t-1}: v
-  title: Correlation of two stocks jumps on a day of joint falls, then drifts back
 optimal-trading-rule:
+  title: "A price difference that keeps 90% of its size each day halves in 6.6 days"
   names:
     "\\phi": "Share of the gap left after a day | 0.9"
   yaxis: "Distance to the average | "
@@ -2817,7 +2822,6 @@ optimal-trading-rule:
   numbers: "-\\frac{\\ln\\left(2\\right)}{\\ln\\left([a:0.9]\\right)} = 6.6"
   color:
     "\\phi": a
-  title: A price gap that keeps 0.9 of itself each day halves in 6.6 days
 out-of-sample-validation:
   names:
     "Y_{t}": "Actual value of the series | 21, 18, 23 and 20"
@@ -2861,6 +2865,7 @@ diebold-mariano-test:
     "\\gamma_{0}": o
     "n": v
 mincer-zarnowitz-test:
+  title: "The largest forecasts of the variance are a little too high"
   names:
     "a": "Intercept of the forecast regression | 0.2"
     "b": "Slope of the forecast regression | 0.8"
@@ -2883,8 +2888,8 @@ mincer-zarnowitz-test:
     b: v
     "\\hat{\\sigma}_{t}^{2}": o
     e_{t}: g
-  title: Forecast variances come out a little too high for the largest forecasts
 clark-west-test:
+  title: "The test statistic of 2 lies beyond 1.64: the larger model forecasts better"
   names:
     "\\operatorname{mean}\\left(f\\right)": "Average gain from the larger model | 0.4"
     "\\text{SE}\\left(\\operatorname{mean}\\left(f\\right)\\right)": "Standard error of that average | 0.2"
@@ -2903,8 +2908,8 @@ clark-west-test:
   color:
     "\\text{SE}\\left(\\operatorname{mean}\\left(f\\right)\\right)": o
     "\\operatorname{mean}\\left(f\\right)": a
-  title: The test value of 2 falls in the shaded tail beyond 1.64
 local-projections:
+  title: "Effect of one shock after each quarter, with its confidence interval"
   names:
     "\\alpha_{h}": "Constant of the regression | 0.1"
     "\\beta_{h}": "Effect of the shock at this horizon | 0.6"
@@ -2929,8 +2934,8 @@ local-projections:
     s_{t}: v
     "\\sum_{l=1}^{p} (\\gamma_{h,l} \\cdot y_{t-l} + \\delta_{h,l} \\cdot s_{t-l})": g
     "\\epsilon_{t+h}": "y"
-  title: The effect of one shock after each quarter, with the range it could take
 forecast-error:
+  title: "Forecast errors of 1, 2, 0 and 3: squaring gives the largest error the most weight"
   names:
     "n": "Number of days | 4"
     "a_{t}": "Actual value on each day | 11, 10, 13 and 15"
@@ -2953,8 +2958,8 @@ forecast-error:
     a_{t}: a
     b_{t}: o
     "n": v
-  title: 'Forecast errors of 1, 2, 0 and 3: squaring makes the big miss count most'
 mean-absolute-error:
+  title: "Forecast errors of 1, 2, 0 and 3: 1.5 on average"
   names:
     "n": "Number of days | 4"
     "a_{t}": "Actual value on each day | 11, 10, 13 and 15"
@@ -2975,8 +2980,8 @@ mean-absolute-error:
     a_{t}: a
     b_{t}: o
     "n": v
-  title: 'Forecast errors of 1, 2, 0 and 3: their average size is the measure'
 berkowitz-test:
+  title: "The real returns have a wider distribution than the model"
   names:
     "\\ln\\left(L(0, 1, 0)\\right)": "Log likelihood under the model | -85"
     "\\ln\\left(L(\\hat{\\mu}, \\hat{\\sigma}, \\hat{\\rho})\\right)": "Log likelihood of the best fit | -81"
@@ -2995,8 +3000,8 @@ berkowitz-test:
   color:
     "\\ln\\left(L(0, 1, 0)\\right)": a
     "\\ln\\left(L(\\hat{\\mu}, \\hat{\\sigma}, \\hat{\\rho})\\right)": o
-  title: Found returns are wider than the model expects
 hong-li-test:
+  title: "Percentile of each return in its forecast: not uniform enough, 1.8 against 1.64"
   names:
     "h": "Smoothing bandwidth | 0.3"
     "n": "Number of observations | 200 days"
@@ -3023,8 +3028,8 @@ hong-li-test:
     h: g
     "n": o
     j: v
-  title: "Places of returns in their forecast: not even enough, at 1.8 over 1.64"
 directional-accuracy-test:
+  title: "The forecast has the right direction on 15 of 24 days"
   names:
     "\\sum_{t=1}^{n} I_{t}": "Days with the right direction | 15"
     "n": "Number of days | 24"
@@ -3043,8 +3048,8 @@ directional-accuracy-test:
   color:
     "\\sum_{t=1}^{n} I_{t}": a
     "n": o
-  title: Right on the direction of 15 of 24 days; the size of the move is ignored
 anatolyev-gerko-test:
+  title: "Trading on the forecast gains 0.9 basis points a day, against 0.5 by chance"
   names:
     "A": "Average gain following the forecast | 0.9"
     "B": "Average gain at chance | 0.5"
@@ -3064,8 +3069,8 @@ anatolyev-gerko-test:
     A: a
     B: o
     V: v
-  title: Following the forecast gains 0.9 basis points a day, chance 0.5
 model-confidence-set:
+  title: "A difference as large as the real one appears in 120 of 1,000 resampled sets"
   names:
     "\\sum_{b=1}^{B} I_{b}": "Samples with a gap at least as large | 120"
     "B": "Number of shuffled samples | 1,000"
@@ -3083,10 +3088,10 @@ model-confidence-set:
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
-  title: The real gap between the models appears in 120 of 1,000 shuffles
   alt: "A histogram of the largest gap in 1,000 random samples, with the 120 samples above the real gap in blue."
 
 data-snooping-test:
+  title: "Only 30 of 1,000 resampled sets beat the score of the best rule"
   names:
     "\\sum_{b=1}^{B} I_{b}": "Samples with a better score | 30"
     "B": "Number of shuffled samples | 1,000"
@@ -3102,9 +3107,9 @@ data-snooping-test:
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
-  title: Only 30 of 1,000 shuffled samples beat the best rule's score
   chart: 'The best of nine American sector funds from 2016 to 2025 is technology (XLK). Its p-value is below 5%, so luck alone does not explain it:'
 reality-check:
+  title: "160 of 1,000 resampled sets beat the score of the best rule"
   names:
     "\\sum_{b=1}^{B} I_{b}": "Samples with a better score | 160"
     "B": "Number of shuffled samples | 1,000"
@@ -3120,9 +3125,9 @@ reality-check:
   color:
     "\\sum_{b=1}^{B} I_{b}": a
     B: o
-  title: Only 160 of 1,000 shuffled samples beat the best rule's score
   chart: 'The best of nine American sector funds from 2016 to 2025 is technology (XLK). By this stricter test it could simply be the best of nine by chance:'
 stepwise-multiple-testing-procedure:
+  title: "Two of the five rules are above the limit that applies to all of them"
   names:
     "n": "Number of days | 100 days"
     "\\bar{d}_{k}": "Average gain of the rule | 0.3"
@@ -3142,7 +3147,6 @@ stepwise-multiple-testing-procedure:
     "\\hat{\\omega}_{k}": v
     "\\bar{d}_{k}": a
     "n": o
-  title: Of five rules, the first two clear the limit that applies to all of them
 event-study:
   names:
     "\\text{AR}_{t}": "Abnormal return on each day | -0.5 to 3.0"
@@ -3161,6 +3165,7 @@ event-study:
   chart: 'Nvidia''s return around its earnings release of May 2023, beyond what its beta to the market explains:'
 
 markov-regime-switching:
+  title: "Daily returns are far more volatile from day 25 to day 40"
   names:
     "\\mu(S_{t})": "Average return in the volatile regime | -0.5%"
     "\\sigma(S_{t})": "Volatility in the volatile regime | 4%"
@@ -3180,8 +3185,8 @@ markov-regime-switching:
     "\\mu(S_{t})": a
     "\\sigma(S_{t})": o
     "\\epsilon_{t}": v
-  title: Daily returns swing far more in the volatile stretch of days 25 to 40
 unobserved-components:
+  title: "A value of 102.5: a level of 100, a cycle of 3 and a residual of -0.5"
   names:
     "\\mu_{t}": "Trend, the slowly rising level | 100"
     "\\psi_{t}": "Cycle component | 3"
@@ -3200,8 +3205,8 @@ unobserved-components:
     "\\mu_{t}": a
     "\\psi_{t}": o
     "\\epsilon_{t}": v
-  title: "A series split up: a level of 100, a cycle of 3 and a rest of -0.5"
 structural-breaks-bai-perron:
+  title: "Two structural breaks, with the average of each period"
   names:
     "\\mu_{j}": "Mean of the period | 104"
     "\\epsilon_{t}": "Noise on that day | 0.6"
@@ -3220,8 +3225,8 @@ structural-breaks-bai-perron:
   color:
     "\\mu_{j}": a
     "\\epsilon_{t}": o
-  title: The series steps up and down at two breaks, with each period's level
 change-points:
+  title: "The total cost, with the penalty, is lowest with one change"
   names:
     "\\sum C(s)": "Cost of the fit | 150"
     "\\beta": "Penalty for each change | 8.2"
@@ -3242,7 +3247,6 @@ change-points:
     "\\sum C(s)": a
     "\\beta": o
     N_{\text{changes}}: v
-  title: The total cost is lowest with one change, once the penalty is added
 level-significance:
   names:
     "N_{\\text{below}}": "Months with a lower rate | 48"
@@ -3335,6 +3339,7 @@ mean-reversion:
   color:
     a: a
 random-walk:
+  title: "Prices that move at random can still look like trends"
   names:
     "\\mu": "Usual rise in a day | 0.05"
     "P_{t-1}": "Price the day before | 100"
@@ -3352,7 +3357,6 @@ random-walk:
     P_{t-1}: o
     "\\epsilon_{t}": v
   formula: 0
-  title: "Prices that move by chance alone still look like trends"
 market-efficiency:
   yaxis: "Price | "
   lead: >-
@@ -3526,12 +3530,12 @@ heteroskedasticity:
   formula: 0
   chart: 'Apple''s daily returns explained by those of the S&P 500 fund SPY from 2021 to 2025. The p-value is just below 5%, so the spread of the residuals is not constant:'
 markov-chains-and-hidden-markov-models:
+  title: "A 20% probability of a calm market now becomes 27% a week later"
   names:
     "\\pi_{1,t}": "Chance the market is calm now | 0.2"
     "p_{1,1}": "Chance of staying calm | 0.96"
     "\\pi_{2,t}": "Chance the market is turbulent now | 0.8"
     "p_{2,1}": "Chance of calm after a turbulent week | 0.1"
-  title: A market that is 20% likely to be calm now is 27% likely to be calm next week
   lead: >-
     Take a market that is either calm or turbulent. A calm week is followed by another calm one 96% of the time, and a
     turbulent week by a calm one 10% of the time. After a few large moves the chance that it is calm is 20%:
@@ -3547,12 +3551,12 @@ markov-chains-and-hidden-markov-models:
     "\\pi_{2,t}": v
     "p_{2,1}": g
 kalman-filter:
+  title: "The estimate moves a quarter of the distance to the new measurement"
   names:
     "\\text{Prediction}_{t}": "Prediction of the value today | 52"
     "K_{t}": "Kalman gain | 0.25"
     "z_{t}": "New measurement | 60"
   yaxis: "Value | "
-  title: The estimate moves a quarter of the way to the new measurement
   lead: >-
     Take a value that can only be measured with noise. The filter expects 52 on day 40, and then a measurement of 60
     comes in. Measurements are less reliable than the prediction here, so the gain is 0.25:
@@ -3610,13 +3614,13 @@ ornstein-uhlenbeck-process:
     a: v
     t: g
 cointegration:
+  title: "Two prices move at random, but the difference between them stays around its average"
   names:
     "y_{t}": "Price of A on the last day | 58"
     "\\alpha": "Constant of the long-run link | 8"
     "\\beta": "Hedge ratio, the long-run slope | 1.2"
     "x_{t}": "Price of B on the last day | 40"
   yaxis: ["Price | ", "Gap | "]
-  title: Two prices wander, but the gap between them keeps closing
   lead: >-
     Take two stocks whose prices move up and down without a fixed level. Price A tends to be 8 plus 1.2 times price B. On
     the last day the prices are 58 and 40, so A is 2 above the level that fits B:
@@ -3671,13 +3675,13 @@ p-value:
   color:
     t: v
 confidence-interval:
+  title: "Of twenty 95% confidence intervals, one does not contain the true average"
   names:
     "\\bar{x}": "Average return of the sample | 1.5%"
     "z": "Critical value for 95% | 1.96"
     "s": "Standard deviation of the returns | 4%"
     "n": "Number of months | 100 months"
   yaxis: "Average return of the sample | %"
-  title: Of twenty 95% intervals, one misses the true average
   lead: >-
     Take 100 monthly returns with an average of 1.5% and a standard deviation of 4%. The true average is 1%, but nobody
     knows that. The interval of this sample contains it, and so do those of 18 of the 19 other samples:
@@ -3694,13 +3698,13 @@ confidence-interval:
     s: o
     n: g
 bayesian-inference:
+  title: "A prior of 6% and data of 12% give a posterior of 7.2%"
   names:
     "\\mu_{0}": "Prior average return | 6%"
     "\\tau": "Uncertainty of the belief | 2%"
     "\\bar{x}": "Average return in the data | 12%"
     "s": "Uncertainty of the data | 4%"
   yaxis: "Density | -"
-  title: A belief of 6% and data of 12% give 7.2%
   lead: >-
     Take a stock that is believed to return 6% a year, give or take 2%. The data says 12%, but with an uncertainty of 4%.
     The belief is the more certain of the two, so the new estimate stays close to it:
@@ -3717,12 +3721,12 @@ bayesian-inference:
     "\\bar{x}": v
     s: g
 maximum-likelihood-estimation:
+  title: "A probability of 54% gives 54 rises in 100 days the highest likelihood"
   names:
     "k": "Number of days with a rise | 54"
     "p": "Chance of a rise | 54%"
     "n": "Number of days | 100 days"
   yaxis: "Log-likelihood | "
-  title: A chance of 54% explains 54 rises in 100 days best
   lead: >-
     Take a stock that rose on 54 of 100 days. Every possible chance of a rise explains that to some degree, and the
     log-likelihood is highest at 54%:

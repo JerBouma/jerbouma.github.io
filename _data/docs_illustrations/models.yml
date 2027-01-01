@@ -16,6 +16,7 @@ dupont-analysis:
     margin made the difference, as the turnover and the multiplier barely moved:
   title: 'Return on equity of 45%: net margin, asset turnover and equity multiplier'
 weighted-average-cost-of-capital-wacc:
+  title: "Cost of capital of 6.6%: width is the share of the financing, height is its cost"
   names:
     "Market Value of Equity": "Market Value of Equity"
     "Total Market Value": "Total market value | 100%"
@@ -43,7 +44,6 @@ weighted-average-cost-of-capital-wacc:
   chart: >-
     The three American telecom companies below paid between 3% and 5% for their capital in each year from 2022 to
     2025:
-  title: 'Cost of capital of 6.6%: width is the share of financing, height its cost'
 gordon-growth-model-ggm:
   lead: >-
     Take a share that pays a dividend of 4, which grows by 4% a year, while investors require a return of 10%. Growth
@@ -289,6 +289,7 @@ altman-emerging-market-score:
     X_{4}: g
   title: Emerging-market score of 8.81, starting from 3.25, safe above 5.85
 taffler-z-score:
+  title: "Score of 5.90, above zero: low risk of failure"
   names:
     "X_{1}": "Profit before tax to current liabilities"
     "X_{2}": "Current assets to total liabilities"
@@ -305,7 +306,6 @@ taffler-z-score:
     X_{2}: o
     X_{3}: v
     X_{4}: g
-  title: Score of 5.90, well above the zero line where failed firms sit
 campbell-hilscher-szilagyi-score:
   names:
     "LPFD": "Failure score, the log odds | -7"
@@ -335,6 +335,7 @@ piotroski-score:
   numbers: "[a:3] + [o:3] + [v:1] = 7"
   formula: 0
 beneish-m-score:
+  title: "Score of -2.39, below the threshold above which manipulation is likely"
   names:
     "DSRI": "Days' sales in receivables index"
     "GMI": "Gross margin index"
@@ -364,7 +365,6 @@ beneish-m-score:
     SGAI: e
     TATA: m
     LVGI: a
-  title: Score of -2.39, under the cut-off above which manipulation is likely
 five-variable-beneish-m-score:
   names:
     "DSRI": "Days' sales in receivables index"
@@ -516,6 +516,7 @@ market-value-added-mva:
     Market Value of Debt: o
     Invested Capital: v
 tobin-s-q-ratio:
+  title: "Market value of 250 against a replacement cost of 125: a ratio of 2"
   lead: >-
     Take a company whose assets would cost 125 to replace. Its shares are worth 150 and its liabilities 100, so
     the market values it at twice its replacement cost:
@@ -527,7 +528,6 @@ tobin-s-q-ratio:
     Total Assets: v
   numbers: "\\frac{[a:150] + [o:100]}{[v:125]} = 2"
   chart: 'Texas Instruments'' Tobin''s Q fell from 7.6 in 2021 to 5.1 in 2025, while Intel''s stayed below 1.7:'
-  title: 'Market value 2 times the cost of the assets: 250 against 125'
 ohlson-o-score:
   names:
     "SIZE": "Size, log of total assets"
@@ -665,6 +665,7 @@ earnings-power-value:
     NOPAT: a
     WACC: o
 monte-carlo-intrinsic-valuation:
+  title: "A thousand simulated enterprise values, with a median of 900: 95 a share"
   yaxis: "Runs per bin | "
   draw: true
   chart: 'Apple''s simulated median value was 95 per share, against a share price of 272:'
@@ -675,9 +676,8 @@ monte-carlo-intrinsic-valuation:
     Shares Outstanding: v
   lead: "Take a company with 10 shares and 50 of net cash, whose future is uncertain. A thousand runs with different inputs each give an enterprise value. Nine in ten lie between 575 and 1,410, and the middle one is 900, which is worth 95 per share:"
   alt: "A histogram of a thousand simulated enterprise values, highest around 850 and with a longer tail to the right. The middle run is 900."
-  title: "A thousand runs, with 900 in the middle: 95 a share"
-
 merton-distance-to-default:
+  title: "Distance to default of 0.97 standard deviations: assets of 100, debt of 80"
   names:
     "V": "Value of the assets"
     "D": "Debt due in a year"
@@ -703,8 +703,8 @@ merton-distance-to-default:
     r: v
     "\\sigma_{V}": g
     T: "y"
-  title: Distance to default of 0.97 volatilities, from assets of 100 to debt of 80
 iterative-distance-to-default:
+  title: "Distance to default of 1.09 standard deviations, with growth of 8% a year"
   names:
     "V": "Value of the assets"
     "D": "Debt due in a year"
@@ -729,7 +729,6 @@ iterative-distance-to-default:
     "\\mu": v
     "\\sigma_{V}": g
     T: "y"
-  title: Distance to default of 1.09 volatilities, with growth of 8% a year
 naive-distance-to-default:
   names:
     "E": "Market value of the shares"
@@ -1421,6 +1420,7 @@ fundamental-growth-rate:
   numbers: "[a:40\\%] \\cdot [o:15\\%] = 6\\%"
   chart: 'Microsoft''s fundamental growth rate fell from 15% in 2021 to 10% in 2022, and was 12% in 2025:'
 rule-of-40:
+  title: "Growth of 30% and a margin of 15% add up to 45%, above the threshold of 40%"
   yaxis: "Free cash flow margin | %"
   lead: >-
     Take a company whose revenue grows by 30% a year and whose free cash flow is 15% of its revenue. Together
@@ -1433,8 +1433,6 @@ rule-of-40:
     Revenue Growth: a
     Free Cash Flow Margin: o
   alt: "Companies by revenue growth and cash flow margin, with a line where the two add up to 40%. This one, at 30% and 15%, lies above it."
-  title: "Growth of 30% and a margin of 15% pass the line of 40%"
-
 sales-efficiency:
   lead: >-
     Take a company that spent 100 on selling and marketing last period. This period it added 90 of new revenue,
@@ -1469,6 +1467,7 @@ calculated-billings:
     Revenue: a
   title: 'Billings of 110: revenue of 100 plus 10 more invoiced than earned'
 accrual-quality:
+  title: "Residuals of five years with a standard deviation of 1.5%"
   names:
     "e_{t}": "Part of working capital the cash flows do not explain"
   lead: >-
@@ -1482,8 +1481,8 @@ accrual-quality:
   color:
     e_{t}: a
   formula: 1
-  title: 'Spread of 1.5%: working capital that the cash flows do not explain'
 mcnichols-accrual-quality:
+  title: "Unexplained accruals in each year (% of assets)"
   names:
     "e_{t}": "Part of working capital the cash flows do not explain"
   lead: >-
@@ -1520,6 +1519,7 @@ earnings-attributes:
   formula: 0
   title: 'Expected earnings of 4.00: 0.80 of last year''s 4, plus 0.50 and 0.30'
 leuz-earnings-management-measures:
+  title: "Smoothing ratio of 0.17: operating income varies far less than the cash flow"
   names:
     "Operating Income": "Operating Income"
     "\\text{Total Assets}_{t-1}": "Total assets last year | 100"
@@ -1539,7 +1539,6 @@ leuz-earnings-management-measures:
     Cash Flow from Operations: o
     "\\text{Total Assets}_{t-1}": v
   formula: 1
-  title: 'Smoothing ratio of 0.17: profit moves far less than the cash it comes from'
 graham-criteria:
   lead: >-
     Take a company that meets five of Graham's seven tests. It fails the financial condition test and
@@ -1596,6 +1595,7 @@ normalized-earnings:
   color:
     Operating Income: a
 lintner-dividend-model:
+  title: "Each year the dividend moves half of the distance to its target of 14"
   names:
     "a": "Constant"
     "b": "Effect of net income on the dividend"
@@ -1619,8 +1619,8 @@ lintner-dividend-model:
     c: o
     "\\text{Dividends}_{t-1}": v
     e_{t}: e
-  title: Dividend moves half way to its target of 14 each year, from 10
 relative-valuation:
+  title: "P/E of 25, which is 25% above the 20 that growth, payout and risk predict"
   names:
     "\\text{Multiple}_{i}": "P/E of the company"
     "\\text{Predicted Multiple}_{i}": "Predicted P/E"
@@ -1634,9 +1634,9 @@ relative-valuation:
   color:
     "\\text{Predicted Multiple}_{i}": a
     "\\text{Multiple}_{i}": o
-  title: Trades 25% above the P/E of 20 that growth, payout and risk explain
   chart: 'The price-to-earnings ratios of eight food and drink companies in 2024, next to what their growth, payout and beta predict:'
 unlevered-beta:
+  title: "Unlevered beta of 1.1: risk of 1.65 divided by financing of 1.5"
   names:
     "Levered Beta": "Levered Beta"
     "\\beta_{D}": "Beta of the debt"
@@ -1655,8 +1655,8 @@ unlevered-beta:
     "\\beta_{D}": v
     Tax Rate: g
     Debt to Equity: o
-  title: 'Unlevered beta of 1.1: risk of 1.65 spread over financing of 1.5'
 harris-pringle-unlevered-beta:
+  title: "Unlevered beta of 0.9: risk of 1.8 divided by financing of 2"
   names:
     "Levered Beta": "Levered Beta"
     "\\beta_{D}": "Beta of the debt"
@@ -1674,8 +1674,8 @@ harris-pringle-unlevered-beta:
     Levered Beta: a
     "\\beta_{D}": v
     Debt to Equity: o
-  title: 'Unlevered beta of 0.9: risk of 1.8 spread over financing of 2'
 miles-ezzell-unlevered-beta:
+  title: "Unlevered beta of 0.90: risk of 1.80 divided by financing of 1.988"
   names:
     "Levered Beta": "Levered Beta"
     "\\beta_{D}": "Beta of the debt"
@@ -1696,7 +1696,6 @@ miles-ezzell-unlevered-beta:
     "\\beta_{D}": v
     Debt to Equity: o
     x: g
-  title: 'Unlevered beta of 0.90: the risk of 1.80 spread over the financing'
 bottom-up-beta:
   lead: >-
     Take an industry whose unlevered beta is 0.8, and a company in it with a debt to equity ratio of 0.5
@@ -1720,7 +1719,7 @@ fama-french-cost-of-equity:
     "\\beta_{\\text{HML}}": "Value loading"
     "\\lambda_{\\text{HML}}": "Value premium | 2.5%"
   lead: >-
-    Take a company with a risk free rate of 3%. Its market beta is 1.0 and the market premium 5%. Its
+    Take a company with a risk-free rate of 3%. Its market beta is 1.0 and the market premium 5%. Its
     size loading is 0.5 and the size premium 2%, and its value loading is 0.4 and the value premium 2.5%.
     Its cost of equity is 10%:
   draw: true
@@ -1756,6 +1755,7 @@ capitalized-r-and-d:
     Adjusted Invested Capital: v
   title: "Income of 90 after tax on 600 of capital is 15%, with research counted as an asset"
 organization-capital:
+  title: "Organization capital of 52.5: 50 last year, less depreciation, plus new spending"
   names:
     "\\delta": "Yearly wear of the stock"
     "Organization Capital": "Organization Capital"
@@ -1775,8 +1775,8 @@ organization-capital:
     Organization Capital: a
     SGA: o
     CPI: v
-  title: 'Organization capital of 52.5: 50 last year, less wear, plus spending'
 cash-flow-return-on-investment-cfroi:
+  title: "At a rate of 12%, four cash flows of 30 and 14 of assets are worth 100"
   lead: >-
     Take a company whose assets cost 100 to buy and that earns gross cash flows of 30 a year for four years. At
     the end it still has assets of 14 that do not wear out, such as land. The rate that makes all of this worth
@@ -1792,8 +1792,8 @@ cash-flow-return-on-investment-cfroi:
     Gross Cash Flow: a
     CFROI: o
     Non Depreciating Assets: v
-  title: Rate of 12% makes four cash flows of 30 and 14 of assets worth 100
 creditgrades-model:
+  title: "Probability of 89.3% that the company has not defaulted after five years"
   names:
     "r": "Interest rate | 4%"
     "R": "Share paid back after a default | 50%"
@@ -1820,7 +1820,6 @@ creditgrades-model:
     r: a
     R: o
     t: e
-  title: Chance of 89.3% that the company still pays after five years
 terminal-value:
   names:
     "\\text{FCF}": "Free cash flow in year five"

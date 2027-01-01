@@ -16,7 +16,7 @@ sharpe-ratio:
   separate: true
   chart: >-
     In 2025 gold had by far the highest Sharpe Ratio of the four, at 2.4, against 0.7 for the S&P 500,
-    while Bitcoin earned slightly less than the risk free rate:
+    while Bitcoin earned slightly less than the risk-free rate:
   formula: 0
 beta:
   names:
@@ -173,11 +173,11 @@ fama-beta:
 capital-asset-pricing-model-capm:
   yaxis: "Expected return | %"
   lead: >-
-    Take a stock with a Beta of 1.2 in a year when the market returns 10% and the risk free rate is 4%.
+    Take a stock with a Beta of 1.2 in a year when the market returns 10% and the risk-free rate is 4%.
     The model expects the stock to return:
   draw: true
   alt: >-
-    Expected return rising with Beta from the risk free rate of 4%, through the market at 10%, to 11.2%
+    Expected return rising with Beta from the risk-free rate of 4%, through the market at 10%, to 11.2%
     at a Beta of 1.2.
   color:
     Risk Free Rate: a
@@ -334,7 +334,7 @@ factor-asset-correlations:
     "Factor Return": "Daily return of the size factor | size factor"
   yaxis: "Return of the share | %"
   lead: >-
-    Take the daily returns of a small company, less the risk free rate, next to the size factor, which
+    Take the daily returns of a small company, less the risk-free rate, next to the size factor, which
     is what small companies earned above large ones. The two mostly rise and fall on the same days, so
     the share behaves like a small company:
   draw: true
@@ -445,7 +445,7 @@ jensen-alpha:
     "R_{m}": "Return of the benchmark"
   yaxis: "Return | %"
   lead: >-
-    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 2% and the benchmark
+    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk-free rate is 2% and the benchmark
     returns 8%. The Capital Asset Pricing Model expects 11% for its Beta:
   draw: true
   alt: A line of expected return against Beta, with the fund at a Beta of 1.5 lying 2 points above it.
@@ -506,9 +506,9 @@ fama-decomposition:
     "\\Sigma_{\\text{Market}}": "Total risk of the market"
   yaxis: "Return | %"
   lead: >-
-    Take a fund that returns 13%, with a risk free rate of 2% and a market that returns 10%. The fund's
+    Take a fund that returns 13%, with a risk-free rate of 2% and a market that returns 10%. The fund's
     total risk is 24% and the market's 20%, so the fund should have earned 1.2 times the market's 8% above
-    the risk free rate. It earned 1.4% more than that:
+    the risk-free rate. It earned 1.4% more than that:
   draw: true
   formula: 0
   numbers: "[o:13\\%] - [a:2\\%] - \\frac{[v:24\\%]}{[g:20\\%]} \\cdot ([y:10\\%] - [a:2\\%]) = 1.4\\%"
@@ -519,7 +519,7 @@ fama-decomposition:
     "\\Sigma_{\\text{Portfolio}}": v
     "\\Sigma_{\\text{Market}}": g
     Benchmark Return: "y"
-  alt: "A line of return against total risk through the risk free rate and the market, with the fund 1.4 points above it at a risk of 24%."
+  alt: "A line of return against total risk through the risk-free rate and the market, with the fund 1.4 points above it at a risk of 24%."
 
 style-analysis:
   title: "Width is the weight of each style, height is its return"
@@ -627,12 +627,12 @@ risk-decomposition:
 capital-market-line:
   yaxis: "Return | %"
   lead: >-
-    Take a market that returns 8% at 16% volatility, with a risk free rate of 2%. The line from the risk
+    Take a market that returns 8% at 16% volatility, with a risk-free rate of 2%. The line from the risk
     free rate through the market is the Capital Market Line. It rises by 6 points over those 16 points
     of volatility:
   draw: true
   alt: >-
-    A line that starts at a risk free rate of 2% and rises 6 points over 16 points of volatility to the
+    A line that starts at a risk-free rate of 2% and rises 6 points over 16 points of volatility to the
     market at 8%.
   formula: 0
   chart: >-
@@ -880,11 +880,11 @@ probabilistic-adjusted-sortino-ratio:
 treynor-ratio:
   yaxis: "Return | %"
   lead: >-
-    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk free rate is 4%. The line from the
-    risk free rate to the fund has a slope of 6%, which is the Treynor Ratio:
+    Take a fund with a Beta of 1.5 that returns 13% in a year, when the risk-free rate is 4%. The line from the
+    risk-free rate to the fund has a slope of 6%, which is the Treynor Ratio:
   draw: true
   alt: >-
-    A line of return against Beta from the risk free rate of 4% to the fund at a Beta of 1.5 and 13%, rising 6%
+    A line of return against Beta from the risk-free rate of 4% to the fund at a Beta of 1.5 and 13%, rising 6%
     for each unit.
   numbers: "\\frac{[o:13\\%] - [a:4\\%]}{[v:1.5]} = 6\\%"
   chart: 'FedEx''s Treynor Ratio swung from -34% in 2022 to 43% in 2023, while UPS''s was negative in most years:'
@@ -895,12 +895,12 @@ treynor-ratio:
 modified-treynor-ratio:
   yaxis: "Return | %"
   lead: >-
-    Take a fund with a Beta of 1.5 and a return of 13% when the risk free rate is 4%. The market swings by 15% a
+    Take a fund with a Beta of 1.5 and a return of 13% when the risk-free rate is 4%. The market swings by 15% a
     year, so the fund carries 22.5% of market risk. Because the risk is a volatility here, the result can be read
     next to a Sharpe Ratio:
   draw: true
   alt: >-
-    A line of return against market risk from the risk free rate of 4% to the fund at 22.5% and 13%, rising 4% for
+    A line of return against market risk from the risk-free rate of 4% to the fund at 22.5% and 13%, rising 4% for
     each 10%.
   formula: 0
   chart: >-
@@ -915,7 +915,7 @@ m2-ratio:
   title: "Scaled to the market's volatility of 15%, the fund's 12% becomes 9.5%"
   yaxis: "Return | %"
   lead: >-
-    Take a fund with a return of 12% at 20% volatility, against a risk free rate of 2% and a market with 15% volatility.
+    Take a fund with a return of 12% at 20% volatility, against a risk-free rate of 2% and a market with 15% volatility.
     Scaled to the market's volatility, the fund would have returned:
   draw: true
   alt: >-
@@ -934,7 +934,7 @@ m2-for-sortino:
   yaxis: "Return | %"
   title: "Matched to the benchmark's 6% downside deviation, the fund returns 8%"
   lead: >-
-    Take a fund with a return of 12% against a risk free rate of 2%, and measure only the falls. Its downside deviation
+    Take a fund with a return of 12% against a risk-free rate of 2%, and measure only the falls. Its downside deviation
     is 10%, so its Sortino Ratio is 1. The benchmark's downside deviation is 6%. Matched to that risk, the fund
     would have returned:
   draw: true
@@ -1663,7 +1663,7 @@ burke-ratio:
   yaxis: "Value of the fund | "
   title: "A fund's three falls on the way from 100 to 110, which the ratio squares"
   lead: >-
-    Take a fund that falls three times on its way from 100 to 110, by 5%, 23% and 5%, while the risk free rate gives
+    Take a fund that falls three times on its way from 100 to 110, by 5%, 23% and 5%, while the risk-free rate gives
     2%. The Burke Ratio counts every fall, squared, so the largest weighs most:
   draw: true
   alt: A fund that goes from 100 to 110 with three falls marked in orange.
@@ -1682,7 +1682,7 @@ modified-burke-ratio:
   yaxis: "Value of the fund | "
   title: "The Burke falls of a fund, divided by its seven months: 0.88"
   lead: >-
-    Take a fund that gained 10% against 2% for the risk free rate, with three falls on the way. The ordinary Burke
+    Take a fund that gained 10% against 2% for the risk-free rate, with three falls on the way. The ordinary Burke
     Ratio gets worse with every year of history, as more falls are added. Dividing by the number of months, seven
     here, makes a long and a short history comparable:
   draw: true
@@ -1702,7 +1702,7 @@ ulcer-performance-index-upi:
   yaxis: "Fall below the highest value | %"
   title: "Falls below the highest value on four of eight dates: an Ulcer Index of 4.4%"
   lead: >-
-    Take a fund that returns 8% over eight dates, when the risk free rate is 2%. On four of the dates
+    Take a fund that returns 8% over eight dates, when the risk-free rate is 2%. On four of the dates
     it is below its highest value, by up to 9.4%. The Ulcer Index is the root of the average squared fall
     over all eight dates, 4.4%:
   draw: true
@@ -1754,7 +1754,7 @@ omega-sharpe-ratio:
 pain-ratio:
   yaxis: "Value of the fund | "
   lead: >-
-    Take a fund that ends 4% higher, when the risk free rate is 1%, and falls below its highest value
+    Take a fund that ends 4% higher, when the risk-free rate is 1%, and falls below its highest value
     three times. The Pain Index is the average gap between the two, the orange area, here 2.7%:
   draw: true
   alt: A fund and its highest value so far, with the gap between them filled in.
@@ -1771,7 +1771,7 @@ serenity-index:
   yaxis: "Value of the fund | "
   title: "A fund's gains of 24% against its falls: Serenity Index of 1.89"
   lead: >-
-    Take a fund that rises 24% when the risk free rate is 4%, and falls 18% and later 20% on its way.
+    Take a fund that rises 24% when the risk-free rate is 4%, and falls 18% and later 20% on its way.
     Its Ulcer Index is 10.6%. Its deepest fall is as large as its volatility, which gives a Pitfall Indicator
     of 1.0:
   draw: true
@@ -1964,7 +1964,7 @@ returns:
     Daily Return: a
 excess-return:
   lead: >-
-    Take an asset that returns 10% over a year when the risk free rate over the same year is 4%. Its excess
+    Take an asset that returns 10% over a year when the risk-free rate over the same year is 4%. Its excess
     return is:
   draw: true
   alt: 'A column of 10%: 4% that was free of risk and 6% on top.'

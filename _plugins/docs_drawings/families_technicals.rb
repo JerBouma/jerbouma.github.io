@@ -285,8 +285,8 @@ module DocsIllustrations
       given(plot(["Rank by return against rank by score", "Rank by return and by score"], [0.4, 6.6], [0.3, 6.7],
                  [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a]],
                  ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], xname: "Rank by score"),
-            [["Each dot: one stock, by its two ranks", "Each dot: one stock"], :a, :dot],
-            [["Same rank on both", "Same rank"], :n, :dash],
+            [["One stock: its rank by score and by return", "One stock"], :a, :dot],
+            [["Equal ranks", "Same rank"], :n, :dash],
             [["Rank by score: 1 to 6", "By score: 1 to 6"], :a], [["Rank by return: 2, 1, 3, 5, 4, 6", "By return: 2, 1, 3, 5, 4, 6"], :o])
     end
   end

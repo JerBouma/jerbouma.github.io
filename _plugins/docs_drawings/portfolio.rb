@@ -15,7 +15,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio/portfolio-performance"] = lambda do |d|
-    d.rows(110,[["Given back so far: 110","Given back so far: 110"],:t,[[90,:a,nil,["Current value: 90","Value: 90"]],[15,:g,nil,["Received for shares sold: 15","Sold: 15"]],[5,:v,nil,["Dividends: 5","Dividends: 5"]]]],[["Invested: 100, so a gain of 10","Invested: 100, a gain of 10"],:o,[[100,:o,nil,"100"],[10,:n,nil,"10"]]])
+    d.rows(110,[["Current value, sales and dividends: 110", "Current value, sales and dividends: 110"],:t,[[90,:a,nil,["Current value: 90","Value: 90"]],[15,:g,nil,["Received for shares sold: 15","Sold: 15"]],[5,:v,nil,["Dividends: 5","Dividends: 5"]]]],[["Invested: 100, so a gain of 10","Invested: 100, a gain of 10"],:o,[[100,:o,nil,"100"],[10,:n,nil,"10"]]])
   end
 
   DRAWINGS["portfolio/position-timing"] = lambda do |d|
@@ -39,7 +39,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio/transactions-overview"] = lambda do |d|
-    d.rows(120,[["Invested: 80 of shares and 20 of costs","Invested: 80 and 20 of costs"],:o,[[80,:o,nil,"80"],[20,:p,nil,"20"]]],[["Value now: 120, a return of 20","Value now: 120, a return of 20"],:a,[[100,:n,nil,["What was put in: 100","Put in: 100"]],[20,:a,nil,["Gain: 20","20"]]]])
+    d.rows(120,[["Invested: 80 of shares and 20 of costs","Invested: 80 and 20 of costs"],:o,[[80,:o,nil,"80"],[20,:p,nil,"20"]]],[["Value now: 120, a return of 20","Value now: 120, a return of 20"],:a,[[100,:n,nil,["Invested in total: 100", "Invested in total: 100"]],[20,:a,nil,["Gain: 20","20"]]]])
   end
 
   DRAWINGS["portfolio/transactions-performance"] = lambda do |d|
@@ -81,11 +81,11 @@ module DocsIllustrations
   # portfolios that one investor likes equally well
   DRAWINGS["portfolio/risk-aversion"] = lambda do |d|
     same = ->(a) { ->(x) { 4 + a / 2.0 * x * x / 100.0 } }
-    d.given(d.plot(["Return an investor wants for each volatility", "Return wanted"], [-0.6, 30], [0, 17],
+    d.given(d.plot(["Return an investor wants for each volatility", "Required return"], [-0.6, 30], [0, 17],
                    [[:line, (0..60).map { |i| [i / 2.0, same.(2).(i / 2.0)] }, :a], [:line, (0..45).map { |i| [i / 2.0, same.(5).(i / 2.0)] }, :n, true],
-                    [:line, [[20, 0], [20, 8]], :o, true], [:dot, 0, 4, :e, ["Just as good: 4% for certain", "4% for certain"], :downright], [:dot, 20, 8, :v, ["Portfolio: 8%", "Portfolio: 8%"], :downright]],
+                    [:line, [[20, 0], [20, 8]], :o, true], [:dot, 0, 4, :e, ["Certainty equivalent: 4%", "Certain: 4%"], :downright], [:dot, 20, 8, :v, ["Portfolio: 8%", "Portfolio: 8%"], :downright]],
                    :ticks => [[0, "0%"], [10, "10%"], [20, "20%"], [30, "30%"]], :xname => ["Volatility", "Volatility"], :high => d.s(220, 200)),
-            ["Risk aversion 2", :a, :line], ["Risk aversion 5, which asks for more", :n, :dash], ["Volatility of the portfolio: 20%", :o, :line])
+            ["Risk aversion 2", :a, :line], ["Risk aversion 5", :n, :dash], ["Volatility of the portfolio: 20%", :o, :line])
   end
 
   # the weights that drift and the trade that brings them back

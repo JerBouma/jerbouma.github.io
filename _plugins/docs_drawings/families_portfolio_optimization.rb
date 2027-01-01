@@ -15,7 +15,7 @@ module DocsIllustrations
 
     # the legend line for the years that do not count, shown only when some years are left out
     def pf_grey(counted)
-      counted.size < 10 ? [[["Grey: years that do not count", "Grey: not counted"], :n, :bar]] : []
+      counted.size < 10 ? [[["Grey: years outside the measure", "Grey: not counted"], :n, :bar]] : []
     end
 
     # a year-by-year split of the mix into Stock A and Stock B, with what Stock A adds to the risk
@@ -46,9 +46,9 @@ module DocsIllustrations
     # the strength of three patterns in the returns, before and after a method, as pairs of bars
     def pf_patterns(title, after, notes, noise: true)
       labels = %w[Before After Before After Before After]
-      key = [[["Three pairs of bars: patterns 1, 2 and 3, the strongest first", "Pairs: patterns 1, 2, 3"], nil]]
+      key = [[["From left to right: the first, second and third eigenvalue", "From left: eigenvalue 1, 2, 3"], nil]]
       given(signed(title, [2.42, 0.54, 0.03].zip(after).flatten, %i[n m n m n m], labels: labels, levels: noise ? [[2.4, :e, nil]] : [],
-                   notes: noise ? [[1.0, 2.1, ["Noise reaches up to 2.40", "Noise: up to 2.40"], :e, :end]] : []), *key, *notes)
+                   notes: noise ? [[1.0, 2.1, ["Largest eigenvalue of noise: 2.40", "Noise: up to 2.40"], :e, :end]] : []), *key, *notes)
     end
 
     # the codependence that is left for each correlation, with two pairs marked
@@ -79,7 +79,7 @@ module DocsIllustrations
 
   DRAWINGS["portfolio-optimization/gini-mean-difference-contribution"] = lambda do |d|
     d.pf_contribution(["Yearly returns of the mix, by stock: Stock A brings 81% of the gap", "Yearly returns of the mix, by stock: Stock A brings 81% of the gap"], :returns, 1..10,
-                      [["Each unit of Stock A adds 18.07 to the gap", "Each unit adds 18.07"], :a])
+                      [["Each unit of Stock A adds 18.07", "Each unit of Stock A adds 18.07"], :a])
   end
 
   DRAWINGS["portfolio-optimization/average-drawdown-contribution"] = lambda do |d|
@@ -167,7 +167,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/gini-mean-difference-risk-parity"] = lambda do |d|
-    d.money_and_risk(0.27, "average gap", "9.50%", "4.75%")
+    d.money_and_risk(0.27, "Gini mean difference", "9.50%", "4.75%")
   end
 
   DRAWINGS["portfolio-optimization/tail-gini-risk-parity"] = lambda do |d|
@@ -224,7 +224,7 @@ module DocsIllustrations
   DRAWINGS["portfolio-optimization/mean-tail-gini-optimization"] = lambda do |d|
     d.pf_ten(["Yearly return of the mix (%): the worst years make up the measure", "Yearly return of the mix (%): the worst years make up the measure"], { 2 => :b, 5 => :a },
              items: [[["Worst year, year 5: -17%", "Worst: -17%"], :a, :bar], [["Second worst, year 2: -14%", "Second: -14%"], :b, :bar],
-                     [["Other years", "Other years"], :n, :bar], [["Each of the two depths counts 0.5", "Each depth: 0.5"], :o], ["Average of the two: -15.5%", :a]])
+                     [["Other years", "Other years"], :n, :bar], [["Weight of each tail: 0.5", "Weight of each tail: 0.5"], :o], ["Average of the two: -15.5%", :a]])
   end
 
   DRAWINGS["portfolio-optimization/mean-range-optimization"] = lambda do |d|
@@ -241,12 +241,12 @@ module DocsIllustrations
   DRAWINGS["portfolio-optimization/mean-tail-gini-range-optimization"] = lambda do |d|
     d.pf_ten(["Yearly return of the mix (%): the best and worst years, at two depths", "Yearly return of the mix (%): the best and worst years, at two depths"], { 4 => :a, 9 => :a, 2 => :v, 5 => :v },
              items: [[["Best year 16.8%, two best 14.9%", "Best: 16.8, 14.9"], :a, :bar], [["Worst year -17%, two worst -15.5%", "Worst: -17, -15.5"], :v, :bar],
-                     [["Each depth counts 0.5", "Each depth: 0.5"], :o], [["Other years", "Other years"], :n, :bar]])
+                     [["Weight of each tail: 0.5", "Weight of each tail: 0.5"], :o], [["Other years", "Other years"], :n, :bar]])
   end
 
   DRAWINGS["portfolio-optimization/mean-conditional-value-at-risk-optimization"] = lambda do |d|
     d.pf_ten(["Yearly return of the mix (%): the tail starts at a loss of 14%", "Yearly return of the mix (%): the tail starts at a loss of 14%"], { 5 => :a, 2 => :o }, levels: [[-14, :o, nil]],
-             items: [[["Edge of the tail, dashed: a loss of 14%", "Edge: a loss of 14%"], :o], [["Worst year: 3 points beyond the edge", "Beyond the edge: 3"], :a, :bar],
+             items: [[["Dashed: the Value at Risk, a loss of 14%", "Dashed: Value at Risk, 14%"], :o], [["Worst year: 3 points beyond the Value at Risk", "Worst year: 3 points beyond"], :a, :bar],
                      [["Tail: the worst 20% of the years", "Tail: worst 20%"], :v], [["Other years", "Other years"], :n, :bar], ["Years: 10", :g]])
   end
 
@@ -255,7 +255,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["portfolio-optimization/mean-conditional-drawdown-at-risk-optimization"] = lambda do |d|
-    d.underwater(:n, { 2 => :o, 5 => :a }, [["Edge of the tail: 14 points", "Edge of the tail: 14 points"], :o, :dash], [["Worst year: 3 points beyond the edge", "Worst year: 3 beyond the edge"], :a, :dot], [["Tail: the worst 20% of the years", "Tail: the worst 20%"], :v], [["Years: 10", "Years: 10"], :g], level: 14)
+    d.underwater(:n, { 2 => :o, 5 => :a }, [["Drawdown at Risk: 14 points", "Drawdown at Risk: 14 points"], :o, :dash], [["Worst year: 3 points beyond it", "Worst year: 3 points beyond it"], :a, :dot], [["Tail: the worst 20% of the years", "Tail: the worst 20%"], :v], [["Years: 10", "Years: 10"], :g], level: 14)
   end
 
   DRAWINGS["portfolio-optimization/mean-maximum-drawdown-optimization"] = lambda do |d|
@@ -269,46 +269,46 @@ module DocsIllustrations
   # shrinkage pages: the averages or covariances before and after
   DRAWINGS["portfolio-optimization/bayes-stein-shrinkage"] = lambda do |d|
     d.shrunk(["Average return a year (%) of three stocks, before and after the pull", "Average return a year (%) of three stocks, before and after the pull"], [["Stock A", "A"], ["Stock B", "B"], ["Stock C", "C"]],
-             [[3.1, 1.37], [1.6, 1.21], [2.2, 1.27]], [1.16, :o, nil], [["Dashed: the lowest-risk mix, 1.16%", "Dashed: lowest risk 1.16%"], :o],
-             [["Moved 89% toward it", "Moved 89%"], :v], [["One return a year", "One a year"], :g])
+             [[3.1, 1.37], [1.6, 1.21], [2.2, 1.27]], [1.16, :o, nil], [["Dashed: the target, return of the minimum variance portfolio, 1.16%", "Dashed: the target, 1.16%"], :o],
+             [["Shrinkage: 89% of the distance to the target", "Shrinkage: 89%"], :v])
   end
 
   DRAWINGS["portfolio-optimization/james-stein-shrinkage"] = lambda do |d|
     d.shrunk(["Average return a year (%) of three stocks, before and after the pull", "Average return a year (%) of three stocks, before and after the pull"], [["Stock A", "A"], ["Stock B", "B"], ["Stock C", "C"]],
-             [[3.1, 2.7], [1.6, 1.95], [2.2, 2.25]], [2.3, :o, nil], [["Dashed: the average of all three, 2.3%", "Dashed: average 2.3%"], :o],
-             [["Moved halfway toward it", "Moved halfway"], :v], [["One return a year", "One a year"], :g])
+             [[3.1, 2.7], [1.6, 1.95], [2.2, 2.25]], [2.3, :o, nil], [["Dashed: the target, average of all three, 2.3%", "Dashed: the target, 2.3%"], :o],
+             [["Shrinkage: 50% of the distance to the target", "Shrinkage: 50%"], :v])
   end
 
   DRAWINGS["portfolio-optimization/bodnar-okhrin-parolya-shrinkage"] = lambda do |d|
     d.shrunk(["Average return a month (%) of three stocks, before and after shrinking", "Average return a month (%) of three stocks, before and after shrinking"], [["Stock A", "A"], ["Stock B", "B"], ["Stock C", "C"]],
              [[1.2, 0.81], [0.2, 0.41], [0.4, 0.49]], [0.6, :o, nil], [["Dashed: the target, 0.6%", "Dashed: target 0.6%"], :o],
-             [["Counts for 0.4: a stock's own average", "Own average: 0.4"], :v], [["Counts for 0.55: the target", "Target: 0.55"], :g], [["Times 12 months for a year", "Months: 12"], :y])
+             [["Weight of the stock's own average: 0.4", "Weight of own average: 0.4"], :v], [["Weight of the target: 0.55", "Weight of the target: 0.55"], :g], [["Times 12 months for a year", "Months: 12"], :y])
   end
 
   DRAWINGS["portfolio-optimization/ledoit-wolf-shrinkage"] = lambda do |d|
     d.shrunk_covariance([195.3, 48.8, 56.7], [122.1, :o, ["Dashed: average variance, 122.1", "Dashed: average 122.1"]],
-                        [["Moves 23% of the way to the average", "Moves 23%"], :v])
+                        [["Shrinkage: 23% of the distance to the target", "Shrinkage: 23%"], :v])
   end
 
   DRAWINGS["portfolio-optimization/ledoit-wolf-constant-correlation-shrinkage"] = lambda do |d|
     d.shrunk_covariance([217.3, 26.8, 62.3], [53.7, :o, nil], [["Dashed: the target covariance, 53.7", "Dashed: target 53.7"], :o],
-                        [["Moves 57% of the way to the target", "Moves 57%"], :v])
+                        [["Shrinkage: 57% of the distance to the target", "Shrinkage: 57%"], :v])
   end
 
   DRAWINGS["portfolio-optimization/ledoit-wolf-single-factor-shrinkage"] = lambda do |d|
     d.shrunk(["Covariance of three pairs of stocks, before and after shrinking", "Covariance of three pairs of stocks, before and after shrinking"], [["Stock A and B", "A, B"], ["Stock A and C", "A, C"], ["Stock B and C", "B, C"]],
              [[0.04, 0.037], [0.01, 0.015], [0.02, 0.023]], nil, [["Market model for A and B: 0.03", "Model for A, B: 0.03"], :o],
-             [["Moves 30% of the way to the model", "Moves 30%"], :v])
+             [["Shrinkage: 30% of the distance to the factor model", "Shrinkage: 30%"], :v])
   end
 
   DRAWINGS["portfolio-optimization/oracle-approximating-shrinkage"] = lambda do |d|
     d.shrunk_covariance([182.0, 62.2, 46.4], [122.1, :o, ["Dashed: average variance, 122.1", "Dashed: average 122.1"]],
-                        [["Moves 37% of the way to the average", "Moves 37%"], :v], [["Diagonal kept at 1", "Diagonal: 1"], :g])
+                        [["Shrinkage: 37% of the distance to the target", "Shrinkage: 37%"], :v], [["Diagonal kept at 1", "Diagonal: 1"], :g])
   end
 
   DRAWINGS["portfolio-optimization/fixed-shrinkage"] = lambda do |d|
     d.shrunk_covariance([198.2, 45.9, 59.0], [122.1, :o, ["Dashed: average variance, 122.1", "Dashed: average 122.1"]],
-                        [["Moves 20% of the way to the average", "Moves 20%"], :v], [["Diagonal kept at 1", "Diagonal: 1"], :g])
+                        [["Shrinkage: 20% of the distance to the target", "Shrinkage: 20%"], :v], [["Diagonal kept at 1", "Diagonal: 1"], :g])
   end
 
   # the patterns in the correlations of three stocks, before and after the method
@@ -358,6 +358,6 @@ module DocsIllustrations
 
   DRAWINGS["portfolio-optimization/exponentially-weighted-mean"] = lambda do |d|
     d.given(d.signed(["Yearly return of Stock A (%), and its weighted average", "Return of Stock A (%)"], RA, %i[n n n n n b b a a a], :labels => YEARS,
-                     :levels => [[4.9, :a, nil]], :xname => "Year"), [["Dashed: the weighted average, 4.9%", "Dashed: weighted 4.9%"], :a], [["One return a year", "One a year"], :g])
+                     :levels => [[4.9, :a, nil]], :xname => "Year"), [["Dashed: the weighted average, 4.9%", "Dashed: weighted 4.9%"], :a])
   end
 end

@@ -91,7 +91,7 @@ module DocsIllustrations
 
   DRAWINGS["options/moneyness"] = lambda do |d|
     items = [[:fill, [[110, 0], [130, 20], [130, 0]], :b], [:line, [[85, 0], [110, 0], [130, 20]], :m], [:line, [[100, 0], [100, 9]], :a, true], [:line, [[110, 0], [110, 9]], :o, true], [:dot, 100, 0, :a], [:dot, 110, 0, :o], [:text, 100, 10, ["Forward: 100", "Forward: 100"], :a, :end], [:text, 110, 10, ["Strike: 110", "Strike: 110"], :o, :mid],
-             [:text, 96, 3, ["Out of the money", "Out of the money"], :m, :end], [:text, 128, 3, ["In the money", "In the money"], :m, :end], [:line, [[100, 5.5], [110, 5.5]], :g], [:text, 105, 6.4, ["9.5%", "9.5%"], :g, :mid]]
+             [:text, 96, 3, ["Out of the money", "Out of|the money"], :m, :end], [:text, 128, 3, ["In the money", "In the money"], :m, :end], [:line, [[100, 5.5], [110, 5.5]], :g], [:text, 105, 6.4, ["9.5%", "9.5%"], :g, :mid]]
     d.plot(["What the call pays at expiry", "What the call pays at expiry"], [85, 130], [-1.5, 21], items, :zero => true, :ticks => [[90, "90"], [100, "100"], [110, "110"], [120, "120"]], :xname => ["Stock price", "Stock price"])
   end
 
@@ -136,7 +136,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["options/strategy-payoff"] = lambda do |d|
-    d.plot(["Result at expiry for each stock price","Result at expiry"],[80,120],[-13,17],[[:line,[[80,-5],[100,-5],[120,15]],:a,true],[:line,[[80,15],[100,-5],[120,-5]],:o,true],[:line,[[80,10],[100,-10],[120,10]],:m],[:dot,115,10,:a,["Call: 10","Call: 10"],:upleft],[:dot,115,-5,:o,["Put: -5","Put: -5"],:down],[:dot,115,5,:m,["Call and put, less their cost: 5", "Result: 5"],:down],[:text,81,1.5,["Zero: no gain or loss","Zero"],:m,:start]],:ticks=>[[80,"80"],[100,"100"],[115,"115"]],:zero=>true,:xname=>"Stock price at expiry")
+    d.plot(["Result at expiry for each stock price","Result at expiry"],[80,120],[-13,17],[[:line,[[80,-5],[100,-5],[120,15]],:a,true],[:line,[[80,15],[100,-5],[120,-5]],:o,true],[:line,[[80,10],[100,-10],[120,10]],:m],[:dot,115,10,:a,["Call: 10","Call: 10"],:upleft],[:dot,115,-5,:o,["Put: -5","Put: -5"],:down],[:dot,115,5,:m,["Result: 5", "Result: 5"],:down],[:text,81,1.5,["Zero: no gain or loss","Zero"],:m,:start]],:ticks=>[[80,"80"],[100,"100"],[115,"115"]],:zero=>true,:xname=>"Stock price at expiry")
   end
 
   DRAWINGS["options/surface-svi-parametrization"] = lambda do |d|

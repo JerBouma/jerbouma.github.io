@@ -70,6 +70,7 @@ portfolio-overview:
     Return: a
     Benchmark Return: o
 portfolio-performance:
+  title: "Value, sales and dividends of 110 on 100 invested: a return of 10%"
   names:
     "Current Value": "Current value of the units held"
     "Realized Proceeds": "Received from sales"
@@ -87,7 +88,6 @@ portfolio-performance:
     Dividends: v
     Invested Amount: o
   numbers: "\\frac{[a:90] + [g:15] + [v:5] - [o:100]}{[o:100]} = 10\\%"
-  title: 'Given back 110 on 100 invested: a return of 10%'
   chart: 'The positions of the example portfolio per week, with what was invested and what they are worth:'
 position-timing:
   names:
@@ -167,11 +167,11 @@ trade-list:
   numbers: "\\frac{[a:200]}{[v:10] \\cdot [o:100]} = 20\\%"
   chart: 'The trades of the example portfolio, where each sale closes the oldest purchase first:'
 trade-statistics:
+  title: "Five trades gain 300 and lose 100 in total: a profit factor of 3"
   names:
     "\\max\\left(\\text{PnL}_{i}, 0\\right)": "Gain of each trade, zero if a loss"
     "\\min\\left(\\text{PnL}_{i}, 0\\right)": "Loss of each trade, zero if a gain"
   yaxis: "Result of each trade | $"
-  title: "Five trades gain 300 and lose 100: a profit factor of 3"
   lead: >-
     Take five closed trades: three that made 100, 120 and 80, and two that lost 60 and 40. The profit
     factor sets all gains against all losses:
@@ -235,6 +235,7 @@ turnover:
     "\\text{Gross Value}_{t-1}": v
   title: 'Trades of 21 on an average value of 105: a turnover of 20%'
 diversification:
+  title: "More shares lower the volatility, down to a market risk of 11%"
   names:
     "w_{i}": "Weight of each share | 0.5"
     "w_{j}": "Weight of each share | 0.5"
@@ -260,7 +261,6 @@ diversification:
     "\\sigma_{j}": a
     "\\rho_{\\text{ij}}": g
   formula: 0
-  title: More shares lower the risk, down to the 11% that all shares have in common
   chart: 'Four stocks at weights of 40%, 30%, 20% and 10% count as 3.3 stocks by weight, but as little more than one independent bet:'
 read-portfolio-dataset:
   chart: 'The transactions of the example portfolio as they are read from the file:'
@@ -318,11 +318,11 @@ backtesting:
     "c": o
     "\\text{Turnover}_{t}": g
 risk-aversion:
+  yaxis: "Required return | %"
   names:
     "E(r)": "Expected return | 8%"
     "A": "Risk aversion | 2"
     "\\sigma": "Volatility of the portfolio | 20%"
-  yaxis: "Return wanted | %"
   title: "An uncertain 8% is worth a certain 4% to this investor"
   lead: "Take a portfolio with an expected return of 8% and a volatility of 20%. An investor with a risk aversion of 2 likes it just as much as 4% without any risk:"
   draw: true

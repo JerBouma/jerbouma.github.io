@@ -45,7 +45,7 @@ module DocsIllustrations
     d.t(1.5 * sw, y.(50) - 10, ["Goods: -50", "-50"], "m", :mid)
     d.t(2.5 * sw, y.(25) - 10, ["Staff: -25", "-25"], "m", :mid)
     d.t(3.5 * sw, y.(20) - d.s(26, 24), ["Interest: -5", "-5"], "m", :mid)
-    d.t(3.5 * sw, y.(8), ["Profit before tax: 20", "Before tax: 20"], "t", :mid)
+    d.t(3.5 * sw, y.(8), ["Profit before tax: 20", "20"], "t", :mid)
     d.t(4.5 * sw, y.(15) - 10, ["Income tax", "Tax"], "m", :mid, :bold => false)
     unless d.big?
       %w[Revenue Goods Staff Interest Tax].each_with_index { |n, i| d.t((i + 0.5) * sw, top + h + 18, n, "m", :mid, :bold => false) }
@@ -77,8 +77,8 @@ module DocsIllustrations
     d.path(d.poly(a), "p-o", :width => 3)
     a.each { |x, v| d.pile(x + (x.zero? ? 8 : 0), v + 4, 2, 18, "o-t", :thick => 6) }
     b.each { |x, v| d.sheet(x - (x.zero? ? 0 : 7), v - 9, 14, 18, "bg", :lines => 0); d.sheet(x - (x.zero? ? 0 : 7), v - 9, 14, 18, "u-a", :lines => 0) }
-    d.t(w + 18, y.(150) + 4, ["Cash that came in: 150", "Cash|150"], "o-t")
-    d.t(w + 18, y.(100) + 5, ["Profit on paper: 100", "Profit|100"], "a-t")
+    d.t(w + 18, y.(150) + 4, ["Cash from operations: 150", "Cash: 150"], "o-t")
+    d.t(w + 18, y.(100) + 5, ["Net income: 100", "Income:|100"], "a-t")
     d.t(0, top + h + 22, "5 years ago", "m", :start, :bold => false)
     d.t(w, top + h + 22, "Now", "m", :mid, :bold => false)
     top + h + 28
@@ -118,7 +118,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/free-cash-flow-to-ebitda"] = lambda do |d|
-    d.pillars([["EBITDA: 100", "EBITDA: 100"],:m,[[60,:a,nil,["Income: 60", "Income: 60"]],[40,:v,nil,["Deprec.: 40", "Deprec.: 40"]]]],[["Free cash flow: 40", "Free cash: 40"],:o,[[40,:o,nil,["40", "40"]]]])
+    d.pillars([["EBITDA: 100", "EBITDA: 100"],:m,[[60,:a,nil,["Income: 60", "Income: 60"]],[40,:v,nil,["Depreciation: 40", "Depr.: 40"]]]],[["Free cash flow: 40", "Free cash: 40"],:o,[[40,:o,nil,["40", "40"]]]])
   end
 
   DRAWINGS["ratios/percent-accruals"] = lambda do |d|

@@ -67,7 +67,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/shareholder-yield"] = lambda do |d|
-    d.zoom(["Market value: 1,000", "Market value: 1,000"], :m, [50, :m], [950, :n, nil, ["The rest: 950", "The rest: 950"]], [[20, :a, ["Dividends: 2%", "Dividends: 2%"]], [30, :o, ["Share buybacks: 3%", "Buybacks: 3%"]]])
+    d.zoom(["Market value: 1,000", "Market value: 1,000"], :m, [50, :m], [950, :n, nil, ["Remaining value: 950", "Remaining value: 950"]], [[20, :a, ["Dividends: 2%", "Dividends: 2%"]], [30, :o, ["Share buybacks: 3%", "Buybacks: 3%"]]])
   end
 
   DRAWINGS["ratios/sbc-adjusted-free-cash-flow"] = lambda do |d|
@@ -87,7 +87,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/price-to-tangible-book"] = lambda do |d|
-    d.stack(["Market value: 300", "Market value: 300"], [100, :a, ["Tangible book value", "Tangible"]], [200, :o, ["Paid on top of it", "On top"]])
+    d.stack(["Market value: 300", "Market value: 300"], [100, :a, ["Tangible book value", "Tangible"]], [200, :o, ["Price above the book value", "Price above the book value"]])
   end
 
   DRAWINGS["ratios/assets-to-market"] = lambda do |d|
@@ -102,8 +102,8 @@ module DocsIllustrations
     x, y, wd, h = d.s(110, 58), 12, d.s(700, 270), d.s(140, 124)
     d.rect(x, y, wd, h, "u-a", 3)
     d.rect(x, y, wd / 10.0, h, "u-o", 3)
-    (1..9).each { |i| d.line(x + i * wd / 10.0, y, x + i * wd / 10.0, y + h, "inner") }
-    d.t(x + wd * 0.55, y + h / 2 + 6, ["Free cash flow: 10 x 2 = 20", "10 x 2 = 20"], "t", :mid, :size => d.s(20, 16))
+    (1..9).each { |i| d.line(x + i * wd / 10.0, y + 34, x + i * wd / 10.0, y + h, "inner") }
+    d.t(x + wd * 0.55, y + 23, ["Free cash flow: 10 x 2 = 20", "10 x 2 = 20"], "t", :mid, :size => d.s(20, 16))
     d.path("M#{x - 8} #{y}h-7V#{y + h}h7", "p-o", :width => 1.5)
     d.t(x - 24, y + h / 2, ["2 per|share", "2 per|share"], "o-t", :end)
     d.brace(x, x + wd, y + h + 6)

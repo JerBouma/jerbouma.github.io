@@ -9,11 +9,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/debt-to-equity-ratio"] = lambda do |d|
-    d.pillars([["Equity", "Equity"], :a, [[40, :a]]], [["Debt: 60", "Debt: 60"], :o, [[40, :o], [20, :o]]], :line_at => 40, :note => ["Once, and half again", "1.5x"], :note_at => 50)
+    d.pillars([["Equity", "Equity"], :a, [[40, :a]]], [["Debt: 60", "Debt: 60"], :o, [[40, :o], [20, :o]]], :line_at => 40, :note => ["1.5 times the equity", "1.5 times"], :note_at => 50)
   end
 
   DRAWINGS["ratios/interest-coverage-ratio"] = lambda do |d|
-    d.share(["EBIT: 60", "EBIT: 60"], [10, :o, ["Interest", "Interest"]], [10, :a, ["Five times more than it needs", "Five times more"], nil, 5])
+    d.share(["EBIT: 60", "EBIT: 60"], [10, :o, ["Interest", "Interest"]], [10, :a, ["5 times the interest", "5 times the interest"], nil, 5])
   end
 
   DRAWINGS["ratios/free-cash-flow-yield"] = lambda do |d|
@@ -52,7 +52,7 @@ module DocsIllustrations
     d.shape([[x.(0), y.(0)], [x.(12), y.(100)]] + steps.reverse, "f-a")
     d.path(d.poly([[x.(0), y.(0)], [x.(12), y.(100)]]), "p-a", :width => 3)
     d.path(d.poly(steps), "p-o", :width => 3)
-    [3, 6, 9].each { |m| d.circle(x.(m), y.(m * 10), 6, "o-t"); d.t(x.(m) + 10, y.(m * 10 - 12), (m == 9 ? "" : "Paid so far: #{m * 10}"), "o-t") }
+    [3, 6, 9].each { |m| d.circle(x.(m), y.(m * 10), 6, "o-t"); d.t(x.(m) + 10, y.(m * 10) + d.s(24, 20), (m == 9 ? "" : "Paid:|#{m * 10}"), "o-t") }
     d.t(w + 12, y.(100) + 5, ["Interest expense: 100", "Expense|100"], "a-t")
     d.t(w + 12, y.(90) + d.s(12, 26), ["Interest paid: 90", "Paid|90"], "o-t")
     %w[March June September December].each_with_index { |m, i| d.t(x.((i + 1) * 3), top + h + 20, [m, m[0, 3]], "m", i == 3 ? :end : :mid, :bold => false) }

@@ -568,6 +568,7 @@ commodity-prices:
   chart: 'Brent crude rose from 55.6 euros a barrel in October 2025 to 111.6 in October 2026:'
   title: 'Price of one barrel: 50 dollars, or 45 euros at 0.9 euro a dollar'
 taylor-rule:
+  title: "Taylor rate of 7.5%: neutral rate, inflation and half of both gaps"
   lead: >-
     Take a neutral policy rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential. The
     rule adds half of the 2 points above the target and half of the output gap, and calls for 7.5%:
@@ -582,8 +583,8 @@ taylor-rule:
     Output Gap: g
   numbers: "[a:2\\%] + [o:4\\%] + 0.5 \\cdot ([o:4\\%] - [v:2\\%]) + 0.5 \\cdot [g:1\\%] = 7.5\\%"
   chart: 'The policy rate was 0.1% in 2021, while the Taylor rule called for 7.7%:'
-  title: 'Taylor rate of 7.5%: a neutral rate, inflation and half of two gaps'
 balanced-approach-rule:
+  title: "Balanced rate of 8%: the output gap has a weight of 1, not 0.5"
   lead: >-
     Take an economy, with a neutral rate of 2%, inflation of 4% against a target of 2%, and output 1% above potential.
     This rule weighs the output gap fully instead of by half, and calls for 8%:
@@ -598,8 +599,8 @@ balanced-approach-rule:
     Output Gap: g
   numbers: "[a:2\\%] + [o:4\\%] + 0.5 \\cdot ([o:4\\%] - [v:2\\%]) + 1.0 \\cdot [g:1\\%] = 8\\%"
   chart: 'The balanced approach rule peaked at 12.3% in 2022 and fell to -1.3% in 2020:'
-  title: 'Balanced rate of 8%: the full output gap counts, not half'
 inertial-taylor-rule:
+  title: "Interest rate of 4.0%: 52% of the previous rate and 48% of the rule"
   names:
     "\\rho": "Persistence of the rate per quarter | 0.85"
     "\\text{Policy Rate}_{t-1}": "Old policy rate | 5%"
@@ -618,8 +619,8 @@ inertial-taylor-rule:
     "\\text{Policy Rate}_{t-1}": o
     Balanced Approach Rate: v
   formula: 1
-  title: 'Interest rate of 4.0%: 52% of the old rate and 48% of the rule'
 yield-curve-recession-probability:
+  title: "Probability of a recession of 19.8% at a yield spread of 0.5 points"
   lead: >-
     Take a spread of 0.5 points between the 10-year and 3-month yields. The model turns it into a 19.8% chance of
     a recession within 12 months, and the chance rises quickly once the curve inverts:
@@ -630,7 +631,6 @@ yield-curve-recession-probability:
     October:'
   color:
     Term Spread: o
-  title: Chance of recession of 19.8% when the yield spread is 0.5 points
 recession-indicator:
   chart: 'The NBER indicator is 1 in March and April 2020, the only months marked in the period shown:'
 global-supply-chain-pressure-index:
@@ -1322,6 +1322,7 @@ equity-bond-yield-gap:
     to zero at -0.21% in April:
   title: 'Yield gap of -0.5 points: shares earn 4%, the 10-year bond 4.5%'
 sahm-rule:
+  title: "Unemployment is 1 point above its low, more than the signal of 0.5"
   lead: >-
     Take a three-month average unemployment rate that fell to 4.0% and has climbed to 5.0% since. It crossed the
     signal of 0.5 points above the low, and is now 1 point above it:
@@ -1333,7 +1334,6 @@ sahm-rule:
     Prior Low: o
   numbers: "[a:5.0\\%] - [o:4.0\\%] = 1.0\\%"
   chart: 'The Sahm rule indicator rose from 0.23 percentage points in January 2024 to 0.57 in August:'
-  title: 'Sahm rule: unemployment 1 point above its low, past the signal of 0.5'
 millennium-of-uk-macro-data:
   names:
     "Value": "Money of its own year"

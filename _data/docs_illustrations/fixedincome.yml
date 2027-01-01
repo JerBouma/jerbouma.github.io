@@ -1,6 +1,7 @@
 # See ratios.yml for how an entry works.
 
 macaulay-duration:
+  title: "The payments of the bond are received after 4.17 years on average"
   names:
     "t \\cdot \\text{PV}_{t}": "Payments times their years, summed"
   yaxis: "Value today of the payment | "
@@ -17,8 +18,6 @@ macaulay-duration:
     The longest US Treasury below matures in almost 30 years, but its interest payments bring the duration down
     to about 15 years:
   alt: "Five yearly payments as bars, the last one by far the largest, balancing on a point at 4.17 years."
-  title: "The payments of the bond balance at 4.17 years"
-
 3-month-interest-rate:
   chart: >-
     The three-month rate in the United States rose from 5.15% in May 2023 to a peak of 5.49% in September
@@ -63,6 +62,7 @@ amortization-schedule:
   title: "The first payments are mostly interest, the last ones hardly"
 
 asset-swap-spread:
+  title: "Asset swap spread of 0.43%: a difference of 2 points over an annuity of 4.6"
   names:
     "Curve Price": "Dirty price on the swap curve"
   lead: >-
@@ -79,7 +79,6 @@ asset-swap-spread:
     Curve Price: a
     Dirty Price: o
     Annuity: v
-  title: 'Asset swap spread: a gap of 2 points over an annuity of 4.6, or 0.43%'
 bank-of-england-yield-curve:
   names:
     "r": "Zero rate for the maturity | 4%"
@@ -131,6 +130,7 @@ bond-equivalent-yield:
     Discount Yield: a
     Days to Maturity: o
 bond-universe:
+  title: "G-spread of 0.8 points: a bond yield of 5.0% less the Treasury yield of 4.2%"
   names:
     "y": "Yield to maturity of the bond | 5.0%"
     "\\text{Treasury Par Yield}(T)": "Treasury par yield at maturity | 4.2%"
@@ -147,8 +147,8 @@ bond-universe:
   color:
     "y": a
     "\\text{Treasury Par Yield}(T)": o
-  title: 'G-spread: a 5.0% bond yield less the 4.2% Treasury leaves 0.8 points'
 breakeven-inflation-rate:
+  title: "Breakeven inflation of 2.3%: the difference between the two yields"
   yaxis: "Yield of US government bonds | %"
   lead: >-
     Take a nominal Treasury that yields 4.6% and an inflation-protected bond that yields 2.3% after inflation,
@@ -163,8 +163,6 @@ breakeven-inflation-rate:
     Real Yield: o
   numbers: "[a:4.6\\%] - [o:2.3\\%] = 2.3\\%"
   alt: "Two yield curves, normal Treasuries above inflation-protected ones. At ten years they are 4.6% and 2.3%."
-  title: "The gap between the two yields, 2.3%, is the expected inflation"
-
 broad-general-collateral-rate-bgcr:
   chart: >-
     The broad general collateral rate peaked at 5.35% in late December 2023, reached a low of 3.62% in
@@ -210,6 +208,7 @@ carry-and-roll-down:
   alt: "A rising yield curve above a financing rate of 3.0%. The bond yields 4.5% with five years to go and rolls down the curve to 4.2% with four."
 
 convexity:
+  title: "Convexity of 73.6 for a 10-year bond: the price lies above the straight line"
   names:
     "\\text{Dirty Price}(\\text{YTM} + 0.0001)": "Dirty price at yield plus 1 basis point"
     "\\text{Dirty Price}(\\text{YTM} - 0.0001)": "Dirty price at yield minus 1 basis point"
@@ -231,12 +230,12 @@ convexity:
     "\\text{Dirty Price}(\\text{YTM} + 0.0001)": o
     "\\text{Dirty Price}(\\text{YTM} - 0.0001)": a
     Dirty Price: v
-  title: 'Convexity of a 10-year bond: 73.6, so the price curve bends up'
 corporate-bond-yields:
   chart: >-
     The spread of all corporate ratings over government bonds stood at 1.00% in March 2026 and 0.85% in
     August, and the BBB five-year spread fell from 1.23% to 0.99%:
 corporate-borrowing-cost-ecb:
+  title: "Width is the share of the new loans, height is the interest rate"
   names:
     "w_{k}": "Share of the new loans | 60% and 40%"
     "r_{k}": "Rate on the new loans | 3.2% and 4.2%"
@@ -278,6 +277,7 @@ deposit-facility-ecb:
     The deposit facility rate fell from 4.00% in December 2023 to 2.00% by June 2025, and was still 2.00%
     at the end of 2025:
 dollar-duration:
+  title: "One point more yield lowers a price of 100 by 1.88"
   yaxis: "Price per 100 of face value | "
   lead: >-
     Take a two-year bond with a 5% coupon that costs 100 at a yield of 5%. Its modified duration is 1.88,
@@ -292,9 +292,8 @@ dollar-duration:
     Modified Duration: a
     Dirty Price: o
   alt: "The price of a bond against its yield. From 5% to 6% the line falls by 1.88, from 100 to 98.12."
-  title: "A point more yield takes 1.88 off a price of 100"
-
 duration-metrics:
+  title: "Modified duration of 4.425: one point more yield lowers the price by about 4.4%"
   names:
     "Macaulay Duration": "Macaulay duration | 4.558 years"
     "YTM": "Yield to maturity | 6%"
@@ -309,10 +308,10 @@ duration-metrics:
     Macaulay Duration: a
     YTM: o
   numbers: "\\frac{[a:4.558]}{1 + \\frac{[o:6\\%]}{2}} = 4.425"
-  title: 'Modified duration 4.425: a point more yield costs about 4.4% of the price'
   alt: "The price of a bond falls in a curve as its yield rises. A straight line touches it at 6%, and one point further it is 4.4% lower."
 
 effective-duration:
+  title: "Effective duration of 2.82: the price changes about 2.8% for each point of yield"
   names:
     "\\text{Dirty Price}(\\text{YTM} - 0.01)": "Dirty price at yield minus 1 point"
     "\\text{Dirty Price}(\\text{YTM} + 0.01)": "Dirty price at yield plus 1 point"
@@ -330,7 +329,6 @@ effective-duration:
     "\\text{Dirty Price}(\\text{YTM} - 0.01)": a
     "\\text{Dirty Price}(\\text{YTM} + 0.01)": o
     Dirty Price: v
-  title: 'Effective duration of 2.82: the price moves about 2.8% a point'
   alt: "The price of a bond against its yield, with 97.20 at 4%, 94.49 at 5% and 91.87 at 6%."
 
 effective-yield:
@@ -429,6 +427,7 @@ financial-stress-index-ciss:
     The US financial stress index reached 0.0493 in July 2026, its peak in the period, while the euro
     area peaked at 0.0205 in August:
 fitted-bond-curve:
+  title: "Yield at seven years of 4.51%: a level, a slope and two curvatures"
   names:
     "\\beta_{0}": "Level of the curve | 4.5%"
     "\\beta_{1}": "Slope coefficient | -1.2"
@@ -453,10 +452,10 @@ fitted-bond-curve:
     C_{1}: v
     "\\beta_{3}": g
     C_{2}: g
-  title: 'Yield at seven years: a level, a slope and two bulges give 4.51%'
   alt: "The yields of eleven bonds as dots, the curve fitted through them and its four parts. At seven years they add up to 4.51."
 
 forward-inflation-index:
+  title: "Index of 300 becomes 309.1 in a year: 2% inflation and a seasonal factor of 1.01"
   names:
     "I(0)": "Index of the base month | 300"
     "K\\left(\\frac{m}{12}\\right)": "Zero inflation swap rate | 2%"
@@ -482,7 +481,6 @@ forward-inflation-index:
     m: v
     S_{M}: g
     S_{B}: "y"
-  title: 'Index of 300 becomes 309.1 in a year: 2% inflation and a 1% season'
 forward-rate:
   names:
     "r_{2}": "Zero rate for two years | 4.5%"
@@ -698,6 +696,7 @@ kim-wright-term-premium:
     Fitted Yield: a
     Expected Short Rate: o
 loan-payment:
+  title: "A loan of 300,000 is repaid with 360 payments of 1,432"
   names:
     "L": "Amount borrowed | 300,000"
     "r": "Interest rate per month | 0.333%"
@@ -717,13 +716,12 @@ loan-payment:
     r: o
     "n": v
   alt: "A loan of 300,000 that falls to zero over 30 years, slowly at first and faster at the end."
-  title: "A loan of 300,000 is gone after 360 payments of 1,432"
-
 marginal-lending-facility-ecb:
   chart: >-
     The marginal lending facility rate fell from 4.75% in December 2023 to 2.40% in June 2025, and stood
     at the same level at the end of 2025:
 mcculloch-cubic-spline:
+  title: "Three basis functions at 0, 5 and 10 years add up to 0.91 at 2.5 years"
   names:
     "c_{j}": "Coefficient of each basis function | 1, 0.82 and 0.65"
     "B_{j,t}": "Basis function at maturity t | 0.5 and 0"
@@ -743,7 +741,6 @@ mcculloch-cubic-spline:
   color:
     c_{j}: a
     B_{j,t}: o
-  title: Three basis triangles at 0, 5 and 10 years add to 0.91 at 2.5 years
 moody-s-corporate-bond-yields:
   lead: >-
     Take an Aaa bond that yields 5.1% and a Baa bond that yields 6.0%. The gap between them is the extra yield for
@@ -784,6 +781,7 @@ nelson-siegel-fitted-bond-curve:
   alt: "The yields of ten bonds as dots, the curve fitted through them and its three parts. At five years they add up to 4.22."
 
 nelson-siegel-model:
+  title: "Yield at five years of 3.54%: a level, a slope and a curvature"
   names:
     "\\beta_{0}": "Level, the yield at very long maturities | 3.5%"
     "\\beta_{1}": "Slope | 1%"
@@ -805,7 +803,6 @@ nelson-siegel-model:
     L_{1}: o
     "\\beta_{2}": v
     C_{1}: v
-  title: Yield at five years, 3.54%, from a level, a slope and a dip
   alt: "A rate curve and the three parts it is made of: a flat level of 3.5, a slope that fades out and a trough at short maturities. At five years they add up to 3.54."
 
 nelson-siegel-svensson:
@@ -930,6 +927,7 @@ secured-overnight-financing-rate-sofr:
     SOFR, the secured overnight financing rate, fell from 5.39% at the start of December 2023 to 3.87%
     at the end of December 2025, with a low of 3.66%:
 short-rate-model:
+  title: "Short rate of 2%: mean reversion to 4% adds 1.0 point, a random shock 0.2"
   names:
     "a": "Mean reversion speed | 0.5 a year"
     "b": "Long-run level of the rate | 4%"
@@ -951,7 +949,6 @@ short-rate-model:
     b: o
     r: v
     "\\sigma": g
-  title: 'Short rate of 2%: a pull towards 4% adds 1.0 point, a shock 0.2 more'
 short-rate-simulation:
   reword:
     "Where f is the instantaneous": "Here f is the instantaneous forward rate."
@@ -1144,6 +1141,7 @@ treasury-forward-prices:
     "\\text{AI}_{T}": e
   title: 'Forward price 99.5: 100 plus 2 of interest, less the 2.5 coupon'
 treasury-futures-basis:
+  title: "Futures delivery earns 1.2 on 100.3 over 90 days: an implied repo rate of 4.8%"
   names:
     "F": "Futures price | 110"
     "CF": "Conversion factor | 0.9"
@@ -1176,7 +1174,6 @@ treasury-futures-basis:
   numbers: >-
     \frac{[a:110 \cdot 0.9] + [g:0.5] + [v:2] - ([o:99.5] + [y:0.8])}{\frac{([o:99.5] + [y:0.8]) \cdot [m:90]}{360}
     - \frac{[v:2] \cdot ([m:90] - [m:60])}{360}} = 4.8\%
-  title: 'Futures delivery leaves 1.2 on 100.3 over 90 days: an implied repo of 4.8%'
 treasury-inflation-protected-securities-tips:
   lead: >-
     Take an inflation-protected bond whose principal of 100 has grown with inflation to 125, and a real
@@ -1445,10 +1442,10 @@ constant-maturity-swap-cms:
     Convexity Adjustment: v
 
 traded-swap-rates:
+  title: "The median rate of the five ten-year trades of the day is 4.65%"
   names:
     "\\text{Rate}_{i}": "Fixed rate of each trade | 4.60% to 4.72%"
   yaxis: "Fixed rate of the swap | %"
-  title: "The middle of the day's ten-year trades is 4.65%"
   lead: >-
     Take a day on which five ten-year swaps were traded, at fixed rates between 4.60% and 4.72%. The rate in the
     middle stands for that length, so one unusual trade doesn't move it. The same for the other lengths gives a

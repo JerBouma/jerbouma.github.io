@@ -71,7 +71,7 @@ module DocsIllustrations
     d.t(x.(4) - 14, y.(7) - 10, ["This country: 7%", "7%"], "o-t", :end)
     d.t(12, y.(1.8), ["Premium of a mature market: 4%", "Mature market: 4%"], "t")
     names.each_with_index { |n, i| d.t(x.(i), top + h + 20, n, i == 4 ? "o-t" : "m", :mid, :bold => i == 4) }
-    d.t(d.s(w + 14, 0), d.s(y.(9), 14), ["On top: 3% for the|risk of the country", "On top: 3% for the country"], "o-t")
+    d.t(d.s(w + 14, 0), d.s(y.(9), 14), ["Country risk premium: 3%", "Country risk premium: 3%"], "o-t")
     d.t(d.s(w + 14, 0), top + h + d.s(20, 42), ["Credit rating", "Credit rating of the country"], "m", :start, :bold => false)
     top + h + d.s(28, 50)
   end
@@ -159,7 +159,8 @@ module DocsIllustrations
   # hours along, output per hour up
   DRAWINGS["economics/labour-productivity"] = lambda do |d|
     base, x, wd, u = d.s(196, 176), d.s(140, 62), d.s(560, 262), d.s(80, 70)
-    d.bar(x, base - 2 * u, wd, 2 * u, "u-a", ["Output: 500 hours x 2 = 1,000", "Output: 1,000"], :size => d.s(19, 16))
+    d.bar(x, base - 2 * u, wd, 2 * u, "u-a")
+    d.t(x + wd / 2, base - 1.5 * u + 6, ["Output: 500 hours x 2 = 1,000", "Output: 1,000"], "t", :mid, :size => d.s(19, 16))
     d.line(x, base - u, x + wd, base - u, "inner")
     d.path("M#{x - 8} #{base}h-7V#{base - 2 * u}h7", "p-t", :width => 1.5)
     d.t(x - 24, base - u - 3, ["2 per|hour", "2 per|hour"], "t", :end)
@@ -238,7 +239,7 @@ module DocsIllustrations
     d.shape(pts + [[pts.last[0], y.(1.5)], [pts[0][0], y.(1.5)]], "f-a f-more")
     d.path(d.poly(pts), "p-a", :width => 4)
     d.line(0, y.(1.95), wd, y.(1.95), "s-o dash")
-    v.each_with_index { |q, i| d.circle(*pts[i], 6, "a-t"); d.t(pts[i][0], pts[i][1] - 14, q.to_s, "a-t", :mid); d.mid(pts[i][0], y.(1.5) + 20, ["Week #{i + 1}", "Wk #{i + 1}"], "m", :bold => false) }
+    v.each_with_index { |q, i| d.circle(*pts[i], 6, "a-t"); d.t(pts[i][0], pts[i][1] + (q < 1.95 ? 26 : -14), q.to_s, "a-t", :mid); d.mid(pts[i][0], y.(1.5) + 20, ["Week #{i + 1}", "Wk #{i + 1}"], "m", :bold => false) }
     d.t(d.s(wd + 12, 0), d.s(y.(1.95) + 5, 16), ["Average: 1.95 million", "Average: 1.95 million"], "o-t")
     y.(1.5) + 28
   end
@@ -296,9 +297,9 @@ module DocsIllustrations
     y = 24 + h + 34
     d.t(0, y - 10, ["Yield of the 10-year bond", "10-year bond"], "o-t")
     d.bar(0, y, 4.5 * u, h, "u-o", "4.5%", :size => d.s(18, 15))
-    d.line(4 * u, 20, 4 * u, y + h + 6, "s-t dash")
-    d.line(4.5 * u, 20, 4.5 * u, y, "s-t dash")
-    d.t(4.5 * u - 6, 24 + h + 22, ["Gap of -0.5 points, between the bars", "Gap -0.5"], "t", :end)
+    d.line(4 * u, 24 + h, 4 * u, y, "s-t dash")
+    d.line(4.5 * u, 24, 4.5 * u, y, "s-t dash")
+    d.t(4 * u - 12, 24 + h + 22, ["Difference: -0.5 points", "-0.5 points"], "t", :end)
     y + h + 8 + wd * 0
   end
 
@@ -329,7 +330,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/geopolitical-risk-index"] = lambda do |d|
-    d.given(d.pillars([["Base period", "Base"], :a, [[4, :a, nil, "4%"]]], [["Now", "Now"], :o, [[6, :o, nil, "6%"]]], :line_at => 4, :note => ["Half as much again", "+50%"], :note_at => 5), ["Index: 100 x 6 / 4 = 150", :m])
+    d.given(d.pillars([["Base period", "Base"], :a, [[4, :a, nil, "4%"]]], [["Now", "Now"], :o, [[6, :o, nil, "6%"]]], :line_at => 4, :note => ["50% more", "50% more"], :note_at => 5), ["Index: 100 x 6 / 4 = 150", :m])
   end
 
   DRAWINGS["economics/backwardation"] = lambda do |d|

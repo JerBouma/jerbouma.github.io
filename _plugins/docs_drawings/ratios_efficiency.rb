@@ -107,11 +107,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/fixed-asset-age"] = lambda do |d|
-    d.share(["Fixed assets: 100", "Fixed assets: 100"], [10, :o, ["Written off this year", "This year"]], [10, :a, ["Nine more years at this rate", "Nine more years"], nil, 9])
+    d.share(["Fixed assets: 100", "Fixed assets: 100"], [10, :o, ["Written off this year", "This year"]], [10, :a, ["Nine more years of depreciation", "Nine more years of depreciation"], nil, 9])
   end
 
   DRAWINGS["ratios/useful-life-of-fixed-assets"] = lambda do |d|
-    d.series(["10 is written off each year: twelve years in all", "10 a year: twelve years"], (1..12).map { |i| [130 - 10 * i, i == 12 ? :o : :a, d.big? ? "Year #{i}" : i.to_s] }, :size => d.s(15, 10))
+    d.series(["Depreciation: 10 a year, for twelve years", "Depreciation: 10 a year, for twelve years"], (1..12).map { |i| [130 - 10 * i, i == 12 ? :o : :a, d.big? ? "Year #{i}" : i.to_s] }, :size => d.s(15, 10))
   end
 
   # a slope that reaches the ground
@@ -125,7 +125,7 @@ module DocsIllustrations
     d.path("M#{x.(3)} #{y.(70)}H#{x.(4)}V#{y.(60)}", "p-o", :width => 2.5)
     d.t(x.(4) + 8, y.(66), ["10 a year", "10 a year"], "o-t")
     d.circle(x.(0), y.(100), 7, "a-t")
-    d.t(x.(0) + 14, y.(100) + 2, ["Worth 100 now", "100 now"], "a-t")
+    d.t(x.(0) + 18, y.(100) - 4, ["Worth 100 now", "100 now"], "a-t")
     d.t(x.(5), y.(16), ["10 years left", "10 years left"], "t", d.s(:mid, :end))
     d.t(d.s(20, 6), y.(24), ["Already|depreciated", "Past"], "m", :start, :bold => false)
     [0, 5, 10].each { |v| d.t(x.(v), top + h + 20, v.zero? ? "Now" : ["Year #{v}", v.to_s], "m", v == 10 ? :end : :mid, :bold => false) }
@@ -145,7 +145,7 @@ module DocsIllustrations
     d.path(d.poly(a), "p-a", :width => 4)
     d.path(d.poly(o), "p-o", :width => 4)
     d.t(wd + 12, y.(130) + 5, ["Change in receivables: +30%", "Receivables|+30%"], "o-t")
-    d.t(wd + 12, y.(120) + 5, ["20 points apart", "20 apart"], "t")
+    d.t(wd + 12, y.(120) + 5, ["Difference: 20 points", "20 points"], "t")
     d.t(wd + 12, y.(110) + 5, ["Revenue: +10%", "Sales|+10%"], "a-t")
     d.t(0, y.(94) + 20, "A year ago", "m", :start, :bold => false)
     d.t(wd, y.(94) + 20, "Now", "m", :end, :bold => false)
@@ -153,7 +153,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/net-capital-expenditure"] = lambda do |d|
-    d.rows(120, [["Capital expenditure: 120", "Capital expenditure: 120"], :o, [[100, :p, nil, ["Replaces what wears out: 100", "Replaces: 100"]], [20, :o, nil, ["Growth: 20", "20"]]]], [["Depreciation and amortization", "Depreciation"], :a, [[100, :a]]])
+    d.rows(120, [["Capital expenditure: 120", "Capital expenditure: 120"], :o, [[100, :p, nil, ["Replaces depreciated assets: 100", "Replacement: 100"]], [20, :o, nil, ["Growth: 20", "20"]]]], [["Depreciation and amortization", "Depreciation"], :a, [[100, :a]]])
   end
 
   DRAWINGS["ratios/capex-to-operating-cash-flow-ratio"] = lambda do |d|

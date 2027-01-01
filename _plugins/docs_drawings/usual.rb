@@ -26,7 +26,7 @@ module DocsIllustrations
       dots = returns.map { |v| y = piles[v] * 0.09; piles[v] += 1; [v, y] }
       items = [[:fill, [[xs[0], 0], *shape, [xs[1], 0]], :a], [:line, shape, :a],
                [:line, [[mode, 0], [mode, 1.08]], :m, true], [:line, [[middle, 0], [middle, 1.2]], :m, true], [:line, [[mean, 0], [mean, 1.02]], :o],
-               [:text, mode + near, 1.08, ["Most common", "Most common"], :m, out[0]], [:text, middle + near, 1.24, ["Middle", "Middle"], :m, out[0]],
+               [:text, mode + near, 1.08, ["Mode", "Mode"], :m, out[0]], [:text, middle + near, 1.24, ["Median", "Median"], :m, out[0]],
                [:text, mean - near, 1.02, ["Average: #{num(mean)}%", "Average: #{num(mean)}%"], :o, out[1]], [:text, tail[0], tail[1], tail[2], :a, :mid], [:dots, dots, :a]]
       items << [:line, [[mean - out[2] * sd, 0.13], [mean, 0.13]], :v] << [:text, mean - out[2] * sd / 2.0, 0.18, spread, :v, :mid] if spread
       given(plot(["Returns", "Returns"], xs, [-0.05, 1.34], items, :ticks => ticks, :xname => ["Daily return", "Daily return"]), *notes)
@@ -98,7 +98,7 @@ module DocsIllustrations
       items = [[:line, (0..100).map { |i| v = -3 + i * 0.06; [v, curve.(v)] }, :m], *bars, [:text, -1.72, y * 0.28, ["#{name}: #{total}", "#{name}: #{total}"], :t, :start]]
       items << [:dot, 2, curve.(2), :m, ["After a rise: #{rise}", "Rise: #{rise}"], :down] if rise
       from = plot(["Variance", "Variance"], [-3, 3], [0, top], items, :ticks => [[-2, "-2#{sign}"], [0, "0#{sign}"], [2, "2#{sign}"]], :xname => unit)
-      given(from, [["Curve: the result for each shock", "Curve: the result for each shock"], :m, :line], *parts.map { |_, tone, label| [label, tone, :bar] })
+      given(from, [["Curve: value for each shock", "Curve: value for each shock"], :m, :line], *parts.map { |_, tone, label| [label, tone, :bar] })
     end
 
     # points on logarithmic axes with a straight line through them, and how far it rises over how far it runs
@@ -170,7 +170,7 @@ module DocsIllustrations
         items << [:text, i + 1, v.negative? ? v - reach * 0.15 : v + reach * 0.07, num(v), tones[i], :mid]
       end
       from = plot(["Correlation", "Correlation"], [0.4, far], [-reach, reach], items, :zero => true, :ticks => lags.each_index.map { |i| [i + 1, i.zero? ? ["1 day apart", "1 day"] : "#{i + 1}"] }, :xname => ["Days apart", "Days apart"])
-      given(from, *notes, [["Range that chance alone stays in", "Range that chance stays in"], :m, :bar])
+      given(from, *notes, [["Range expected by chance", "Range expected by chance"], :m, :bar])
     end
 
     # the money in two stocks against the risk that each of them brings

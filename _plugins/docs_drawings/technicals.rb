@@ -211,7 +211,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["technicals/balance-of-power-bop"] = lambda do |d|
-    d.given(d.plot(["Price", "Price"], [0, 4], [94.5, 109.5], [[:line, [[0.9, 104], [2.5, 104]], :a, true], [:line, [[0.9, 100], [2.5, 100]], :o, true], [:candle, 1.7, 100, 108, 96, 104, :m], [:text, 2.6, 103.5, ["Close: 104", "Close: 104"], :a, :start], [:text, 2.6, 99.5, ["Open: 100", "Open: 100"], :o, :start], [:text, 1.8, 108, ["High: 108", "High: 108"], :v, :start], [:text, 1.8, 95.4, ["Low: 96", "Low: 96"], :g, :start], [:gap, 0.9, 100, 104, :e, ["Up 4", "Up 4"], :left], [:gap, 0.2, 96, 108, :m, nil], [:text, 0.26, 107, ["Range of 12", "Range 12"], :m, :start]]), [["Balance of power: 4 / 12 = 0.33", "Balance: 4 / 12 = 0.33"], :e])
+    d.given(d.plot(["Price", "Price"], [0, 4], [94.5, 109.5], [[:line, [[0.9, 104], [2.5, 104]], :a, true], [:line, [[0.9, 100], [2.5, 100]], :o, true], [:candle, 1.7, 100, 108, 96, 104, :m], [:text, 2.6, 103.5, ["Close: 104", "Close: 104"], :a, :start], [:text, 2.6, 99.5, ["Open: 100", "Open: 100"], :o, :start], [:text, 1.8, 108, ["High: 108", "High: 108"], :v, :start], [:text, 2.1, 96, ["Low: 96", "Low: 96"], :g, :start], [:gap, 0.9, 100, 104, :e, ["Up 4", "Up 4"], :left], [:gap, 0.2, 96, 108, :m, nil], [:text, 0.26, 107, ["Range of 12", "Range 12"], :m, :start]]), [["Balance of power: 4 / 12 = 0.33", "Balance: 4 / 12 = 0.33"], :e])
   end
 
   DRAWINGS["technicals/bollinger-b-and-bandwidth"] = lambda do |d|

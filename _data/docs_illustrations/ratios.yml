@@ -1322,6 +1322,7 @@ operating-profitability:
     Book Equity: e
   title: Operating profit of 30 is 30% of the book equity of 100
 ball-operating-profitability:
+  title: "Operating profit of 35 is 35% of the assets of 100"
   lead: >-
     Take a company with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and administrative expenses.
     Its research and development is seen as an investment and is not taken off, and neither is its interest. What
@@ -1336,7 +1337,6 @@ ball-operating-profitability:
     Cost of Goods Sold: o
     SGA Expenses: v
     Total Assets: e
-  title: The profit left is 35% of the assets it is earned with
 cash-based-operating-profitability:
   names:
     "Revenue": "Revenue"
@@ -1463,6 +1463,7 @@ tax-expense-surprise:
   formula: 0
   title: Tax this quarter is 2 higher than a year ago, 1% of the assets of 200
 dirty-surplus:
+  title: "Of the rise of 30 in equity, 10 was not reported in net income"
   names:
     "\\Delta\\text{Total Shareholder Equity}": "Change in total shareholder equity | 30"
     "Net Income": "Net Income"
@@ -1487,7 +1488,6 @@ dirty-surplus:
     Common Stock Repurchased: "y"
     "\\text{Total Shareholder Equity}_{t-1}": e
   formula: 0
-  title: 10 of the 30 rise in equity never passed through profit
 return-on-net-operating-assets-rnoa:
   lead: >-
     Take a company with 100 of net operating assets on average over the year, which earns 15 of operating income
@@ -1543,6 +1543,7 @@ continuing-operations-profit-margin:
     General Electric's margin moved from -9% in 2021 to 27% in 2023, while Danaher's fell from 22% in
     2021 to 15% in 2025:
 operating-return-on-assets:
+  title: "Operating income of 20 on 100 of assets, the same at every level of debt"
   lead: >-
     Take a company with 100 of average total assets that earns 20 of operating income. That is counted before interest,
     so it stays 20 whether the assets are paid for with debt or with equity:
@@ -1557,7 +1558,6 @@ operating-return-on-assets:
   chart: >-
     Home Depot earned 32% on its average assets from operating income in 2021, falling to 25% in 2024, while Target's
     ranged from 7% to 17%:
-  title: Operating income of 20 on 100 of assets, with interest taking more as debt grows
 debt-to-assets-ratio:
   lead: 'Take a company with 100 of total assets, of which 40 is paid for with debt:'
   draw: true
@@ -2384,6 +2384,7 @@ net-share-issuance:
     Shares: a
   formula: 0
 composite-equity-issuance:
+  title: "Market value rose more than the total return: the difference comes from new shares"
   yaxis: "Value, starting at 100 | "
   lead: >-
     Take a company whose market value grew from 100 to 180 in five years, while a shareholder who put all dividends
@@ -2400,7 +2401,6 @@ composite-equity-issuance:
     Total Return Price: v
     Beginning Total Return Price: g
   formula: 0
-  title: 'The company grew more than its shareholders earned: new shares'
 composite-debt-issuance:
   lead: >-
     Take a company whose debt went from 100 to 150 million in five years. One year says little, since
@@ -2496,6 +2496,7 @@ enterprise-book-to-price:
   formula: 1
   title: Book value of 200 is 0.4 of the market value of 500
 leverage-component-of-book-to-price:
+  title: "Net debt added on both sides raises book to price from 0.4 to 0.6"
   lead: >-
     Take a company with an equity of 40, a market value of 100 and a net debt of 50. Its book to price is 0.4. If
     the debt is counted on both sides, it is 90 out of 150, or 0.6. The difference is what the debt does to the
@@ -2511,7 +2512,6 @@ leverage-component-of-book-to-price:
     Market Cap: o
     Enterprise Book to Price: v
   formula: 2
-  title: Counting debt on both sides lifts book to price from 0.4 to 0.6
 net-debt-to-price:
   lead: 'Take a company with a market capitalization of 200 and net debt of 50, which is its debt less its cash:'
   draw: true
@@ -2538,6 +2538,7 @@ assets-to-market:
     Exxon's assets were 1.3 times its market value in 2021, falling to 0.9 in 2025, while Apple's stayed
     between 0.09 and 0.14:
 revenue-growth-rank:
+  title: "Growth rank of five years, with the largest weight for recent years: 0.76"
   names:
     "(n - k)": "Weight of the year, 5 for the latest | 5, 4 to 1"
     "\\text{Rank}_{t-k}": "Growth rank of the year | 0.9, 0.8 to 0.5"
@@ -2559,7 +2560,6 @@ revenue-growth-rank:
     "\\text{Rank}_{t-k}": a
     "\\sum_{k=1}^{n} k": v
   formula: 0
-  title: 'Growth rank of five years, where recent years weigh more: 0.76'
 firm-age:
   lead: >-
     Take a company whose shares were first traded on 31 December 2005. At the end of 2025 that is 7,305
@@ -2661,6 +2661,7 @@ expected-dividend-yield:
   formula: 2
   title: This month's expected dividend of 0.50 on a price of 100 is a yield of 0.5%
 cyclically-adjusted-p-e-ratio-cape:
+  title: "Price of 30 times the ten-year average of real earnings"
   names:
     "Share Price": "Share Price"
     "\\sum_{k=0}^{n - 1} \\text{Real EPS}_{t-k}": "Sum of the real earnings of the years | 20"
@@ -2680,7 +2681,6 @@ cyclically-adjusted-p-e-ratio-cape:
     "\\sum_{k=0}^{n - 1} \\text{Real EPS}_{t-k}": o
     "n": v
   formula: 1
-  title: The share costs 30 times its ten-year average real earnings
 dividend-adjusted-peg-ratio-pegy:
   lead: >-
     Take a share with a price earnings ratio of 36, whose earnings grow 10% a year and which pays a dividend yield
@@ -2778,6 +2778,7 @@ net-net-working-capital-per-share:
   formula: 1
   title: Net working capital of 120 is 12 a share on 10 shares
 factor-analysis:
+  title: "Six stocks: rank by score against rank by later return"
   names:
     "f_{i,t}": "Rank by the score | 1 to 6"
     "R_{i,t}": "Rank by the return afterwards | 2, 1, 3, 5, 4, 6"
@@ -2796,7 +2797,6 @@ factor-analysis:
     f_{i,t}: a
     R_{i,t}: o
   formula: 0
-  title: 'Ranks by score and by later return: close to a line when the score works'
 factor-portfolios:
   names:
     "w_{i,t}": "Value weight of each stock"
