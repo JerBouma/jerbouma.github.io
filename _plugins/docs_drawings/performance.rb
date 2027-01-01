@@ -384,4 +384,21 @@ module DocsIllustrations
   DRAWINGS["performance/sharpe-ratio"] = lambda do |d|
     d.given(d.plot(["Return", "Return"], [0, 18], [-0.9, 9.6], [[:line, [[0, 0], [9, 9]], :n, true], [:line, [[0, 0], [18, 9]], :m], [:line, [[0, 0], [12, 0]], :o], [:gap, 12, 0, 6, :v, ["6% above risk free", "6%"], :right], [:text, 11.7, 0.45, ["Swings of 12%", "Swings: 12%"], :o, :end], [:dot, 6, 6, :n, ["Half the swings: a ratio of 1", "Half the|swings: 1"], :upleft], [:dot, 12, 6, :m, ["Fund: a ratio of 0.5", "Fund: 0.5"], :upleft]], :ticks => [[0, "0%"], [6, "6%"], [12, "12%"], [18, "18%"]], :xname => ["Volatility", "Volatility"]), [["Height: return above the risk free rate", "Height: return above risk free"], :m], [["Steeper is better", "Steeper is better"], :m])
   end
+
+  # the prices that follow from normal log returns, above those log returns
+  DRAWINGS["performance/log-normal-distribution-and-log-returns"] = lambda do |d|
+    bell = ->(x) { Math.exp(-(x / 0.5)**2 / 2) }
+    price = ->(p) { p <= 1 ? 0.0 : Math.exp(-(Math.log(p / 100.0) / 0.5)**2 / 2) * 100 / p }
+    marks = lambda do |points, curve, labels|
+      points.each_with_index.flat_map { |x, i| [[:line, [[x, 0], [x, curve.(x)]], i == 2 ? :a : i == 1 ? :o : :m], [:dot, x, curve.(x), i == 2 ? :a : i == 1 ? :o : :m, labels[i], %i[left up upright][i]]] }
+    end
+    y = d.plot(["Price, log-normal: 50 and 200 are not equally far from 100", "Price: 50 and 200 are not equally far"], [0, 380], [0, 1.45],
+               [[:text, 380, 1.3, ["Price: log-normal", "Price: log-normal"], :m, :end], [:under, price, 1, 380, :n], [:line, price, :m], *marks.([50, 100, 200], price, %w[50 100 200])], :high => d.s(130, 120),
+               :ticks => [[0, "0"], [100, "100"], [200, "200"], [300, "300"]])
+    y = d.panel(y + 8) do
+      d.plot(["Log return, normal: both are 69.3% away", "Log return: both are 69.3% away"], [-1.7, 1.7], [0, 1.3],
+             [[:text, 1.7, 1.15, ["Log return: normal", "Log return:|normal"], :m, :end], [:under, bell, -1.7, 1.7, :n], [:line, bell, :m], *marks.([-0.693, 0, 0.693], bell, ["-69.3%", "0%", "+69.3%"])], :high => d.s(116, 108))
+    end
+    d.given(y, ["Price before: 100", :o, :dot], ["Price doubled to 200", :a, :dot], ["Price halved to 50", :m, :dot])
+  end
 end

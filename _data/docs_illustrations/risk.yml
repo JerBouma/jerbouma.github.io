@@ -2226,3 +2226,19 @@ execution-schedule:
     "S(T - k \\cdot \\tau)": o
     "S(T)": v
     X: a
+hedging:
+  title: A hedge of 1.6 for each 1 leaves the least risk
+  lead: >-
+    Take a stock with a daily volatility of 3% and an index fund with one of 1.5%, with a correlation of 0.8 between them.
+    Selling the fund short for 1.6 times the value of the stock brings the volatility down to 1.8%:
+  draw: true
+  alt: The volatility that is left for each size of the hedge, a curve with its lowest point of 1.8% at 1.6.
+  formula: 0
+  numbers: "[a:0.8] \\cdot \\frac{[o:3\\%]}{[v:1.5\\%]} = 1.6"
+  chart: >-
+    Hedging 1,000 of NVIDIA against the market took about 1,870 of the index fund in 2025 and 2,660 the year before, while
+    Coca-Cola needed hardly any:
+  color:
+    "\\rho": a
+    "\\sigma_{S}": o
+    "\\sigma_{F}": v

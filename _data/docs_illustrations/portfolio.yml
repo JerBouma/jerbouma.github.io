@@ -211,3 +211,40 @@ classic-portfolios:
   chart: 'All the classic portfolios, with the funds they hold and how often they are rebalanced:'
 historical-data:
   chart: 'The daily prices of every stock in the example portfolio:'
+modern-portfolio-theory:
+  title: Half in each has a volatility of 12%, not the average of 15%
+  lead: >-
+    Take stocks with a volatility of 20%, bonds with one of 10% and a correlation of 0.2 between them. With half the
+    money in each the average volatility is 15%, but that of the portfolio is lower:
+  draw: true
+  alt: The risk and return of every mix of stocks and bonds, a straight line for a correlation of 1 and a curve to the left of it for 0.2.
+  formula: 0
+  numbers: >-
+    \sqrt{[a:0.5]^{2} \cdot [o:20\%]^{2} + [v:0.5]^{2} \cdot [g:10\%]^{2} + 2 \cdot [a:0.5] \cdot [v:0.5] \cdot
+    [e:0.2] \cdot [o:20\%] \cdot [g:10\%]} = 12.0\%
+  chart: >-
+    The safest mix of American stocks, government bonds and gold had a volatility of 9.6% from 2016 to 2025, against 18.0%
+    for stocks alone:
+  color:
+    "w_{1}": a
+    "\\sigma_{1}": o
+    "w_{2}": v
+    "\\sigma_{2}": g
+    "\\rho": e
+backtesting:
+  title: Each round chooses the weights on past years and tests them on the next
+  lead: >-
+    Take a portfolio of two investments whose weights follow from the three years before, here 60% and 40%. In the first
+    month after that they return 2% and -1%, and a fifth of the portfolio had to be traded:
+  draw: true
+  alt: Four rounds that each use three years to choose the weights and the year after them as a test.
+  formula: 0
+  numbers: "[v:0.6] \\cdot [a:2\\%] + [v:0.4] \\cdot ([a:-1\\%]) - [o:0.1\\%] \\cdot [g:20\\%] = 0.78\\%"
+  chart: >-
+    Every method did worse on new data than on the data behind its weights. The portfolio with the maximum Sharpe ratio
+    fell furthest, from 1.74 to 0.72:
+  color:
+    "w_{i,t-1}": v
+    "R_{i,t}": a
+    "c": o
+    "\\text{Turnover}_{t}": g

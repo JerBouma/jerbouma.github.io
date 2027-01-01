@@ -49,4 +49,32 @@ module DocsIllustrations
   DRAWINGS["portfolio/turnover"] = lambda do |d|
     d.pillars([["Yesterday: 100","Before: 100"],:v,[[100,:v,nil,"100"]]],[["Today: 110","Today: 110"],:o,[[110,:o,nil,"110"]]],[["Traded today: 21","Traded: 21"],:a,[[21,:a,nil,"21"]]])
   end
+
+
+
+  # the risk and return of every mix of two investments, for three correlations
+  DRAWINGS["portfolio/modern-portfolio-theory"] = lambda do |d|
+    mix = ->(rho) { (0..40).map { |i| w = i / 40.0; [Math.sqrt((w * 20)**2 + ((1 - w) * 10)**2 + 2 * w * (1 - w) * rho * 200), 4 + 6 * w] } }
+    half = Math.sqrt(145)
+    d.given(d.plot(["Expected return (%)", "Expected return (%)"], [0, 24], [3, 11],
+                   [[:line, mix.(1), :m, true], [:line, mix.(0.2), :e], [:dot, 20, 10, :o, "Stocks: 20%", :up], [:dot, 10, 4, :g, "Bonds: 10%", :right],
+                    [:dot, half, 7, :y, "Half in each: 12%", :left], [:dot, 15, 7, :m, "15%", :right]],
+                   :ticks => [[0, "0%"], [5, "5%"], [10, "10%"], [15, "15%"], [20, "20%"]], :xname => ["Volatility", "Volatility"]),
+            ["Correlation of 1", :m, :dash], ["Correlation of 0.2", :e, :line], ["50% in stocks", :a], ["50% in bonds", :v])
+  end
+
+  # the years that set the weights and the year after them that tests the weights
+  DRAWINGS["portfolio/backtesting"] = lambda do |d|
+    left, slot = d.s(96, 64), (d.w - d.s(96, 64)) / 7.0
+    (0..6).each { |i| d.t(left + (i + 0.5) * slot, 16, d.s((2018 + i).to_s, "'#{18 + i}"), "m", :mid) }
+    (0..3).each do |r|
+      y = 28 + r * 36
+      d.t(0, y + 18, d.s("Round #{r + 1}", "Round #{r + 1}"), "t", :start)
+      d.rect(left + r * slot + 1, y, slot * 3 - 2, 26, "u-v", 3)
+      d.t(left + (r + 1.5) * slot, y + 18, d.s("Choose the weights", "Choose"), "t", :mid)
+      d.rect(left + (r + 3) * slot + 1, y, slot - 2, 26, "u-a", 3)
+      d.t(left + (r + 3.5) * slot, y + 18, "Test", "t", :mid)
+    end
+    d.given(28 + 4 * 36, ["Weights: 60% and 40%", :v, :bar], ["Returns in the test: 2% and -1%", :a, :bar], ["Cost of a trade: 0.1%", :o], ["Share traded: 20%", :g])
+  end
 end
