@@ -22,6 +22,9 @@
   .r { fill: rgba(56, 189, 248, 0.06); stroke: var(--accent-color); stroke-width: 2; stroke-dasharray: 6 4; }
   .g { fill: none; stroke: var(--text-muted); stroke-dasharray: 3 3; }
   .l { stroke: var(--text-muted); }
+  // the values under a drawing: a hairline between the rows, the letter set as in the formula
+  .row { stroke: var(--text-muted); stroke-opacity: 0.22; }
+  .letter { font-family: "KaTeX_Math", "Latin Modern Math", "STIX Two Math", "Cambria Math", "Times New Roman", serif; font-style: italic; }
   .d { stroke: var(--ill-orange); stroke-width: 1.5; stroke-dasharray: 5 4; }
   .p-a, .p-o { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .p-a { stroke: var(--accent-color); }
