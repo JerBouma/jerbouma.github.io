@@ -67,25 +67,17 @@ Before installation, consider starring the project on GitHub which helps others 
 
 <a href="https://github.com/JerBouma/FinanceDatabase" target="_blank"><img width="1353" alt="image" src="https://github.com/JerBouma/FinanceDatabase/assets/46355364/4132edde-72f9-4e32-adfe-8872207f46ff"></a>
 
-The database is used through the [Finance Toolkit](/projects/financetoolkit), which needs Python 3.11 or newer. It finds the instruments in this database and analyses them in the same package:
+The database is part of the [Finance Toolkit](/projects/financetoolkit), which needs Python 3.11 or newer:
 
 ```bash
 pip install financetoolkit -U
 ```
 
-Then within Python use:
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery()
-```
-
-No API key is needed to search and filter the database. Each asset class is downloaded once and kept on your computer, see [Questions & Answers](#questions--answers) for how that works. If you use the `financedatabase` package, see [Moving from the financedatabase Package](#moving-from-the-financedatabase-package).
+Searching and filtering the database needs no API key. If you still use the `financedatabase` package, see [Moving from the financedatabase Package](#moving-from-the-financedatabase-package).
 
 ## Functionality
 {: .heading-as-h1}
-This section is an introduction to the Finance Database. Search and filter the database in your browser with the Database Explorer, then use the same selection in two ways: copy it as Python code (the Finance Toolkit, explained below), or ask for it in plain English through the [MCP server](/projects/financedatabase/mcp) from Claude, ChatGPT or any MCP client.
+Search and filter the database in your browser with the Database Explorer, in Python as shown below, or in plain English through the [MCP server](/projects/financedatabase/mcp) from Claude, ChatGPT or any other assistant.
 
 <div class="hp-actions"><a href="/projects/financedatabase/explorer" class="hp-btn hp-btn--primary"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Open the Database Explorer</a><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--ghost"><i class="fas fa-plug" aria-hidden="true"></i> Connect the MCP server</a></div>
 
