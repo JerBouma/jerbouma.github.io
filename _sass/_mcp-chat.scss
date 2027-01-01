@@ -203,6 +203,54 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     code { flex: none; font-size: 0.76rem; }
     span { min-width: 0; overflow-wrap: anywhere; }
   }
+  // the tool calls and the same steps in Python: side by side when there is room, wider than the text
+  .mcpc-scroll { container: mcpc / inline-size; }
+  .mcpc-pair {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+    .mcpc-tools summary {
+      color: var(--text-primary); font-weight: 600;
+      i { color: var(--accent-color); }
+      small { margin-left: 4px; color: var(--text-muted); font-size: 0.76rem; font-weight: 400; }
+    }
+    .mcpc-tools li { margin: 0 -6px !important; padding: 5px 6px; border-radius: 8px; }
+    .mcpc-tools li.has-code { cursor: pointer; }
+    .mcpc-tools li.is-on { background: var(--mcpc-hover); }
+    .mcpc-pair__note { margin: 4px 12px 12px; padding-top: 10px; border-top: 1px solid var(--mcpc-line); color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; code { font-size: 0.74rem; } }
+  }
+  .mcpc-step, .mcpc-code__step::before {
+    flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent-color); color: var(--mcpc-bg, #0b1220); font-family: inherit; font-size: 0.66rem; font-weight: 700; line-height: 1;
+  }
+  .mcpc-code {
+    display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--mcpc-line); border-radius: 12px; overflow: hidden;
+    .mcpc-code__bar {
+      display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px;
+      color: var(--text-primary); font-size: 0.84rem; font-weight: 600;
+      > i { color: var(--accent-color); }
+      .mcpc-action { margin-left: auto; }
+    }
+    pre.highlight {
+      // (the code colours are made for a dark ground, in the light theme too)
+      position: relative; flex: 1; width: 100%; max-height: 380px; margin: 0 !important; background: #0b111c !important; color: #d4d4d4; padding: 10px 0 !important; overflow: auto; border: 0 !important; border-radius: 0 !important;
+      code { display: block; background: none !important; width: max-content; min-width: 100%; padding: 0 14px 0 36px !important; font-size: 0.75rem !important; line-height: 1.6; white-space: pre !important; }
+    }
+    .mcpc-code__step {
+      position: relative; display: block; margin: 0 -14px 0 -36px; padding: 0 14px 0 36px; transition: opacity 0.3s ease, background 0.2s ease;
+      &::before { content: attr(data-step); position: absolute; left: 10px; top: 1px; }
+      &.is-on { background: rgba(148, 163, 184, 0.14); }
+      &::before { background: #38bdf8; color: #0b1220; }
+    }
+    &.is-running .mcpc-code__step:not(.is-done) { opacity: 0.3; }
+  }
+  @container mcpc (max-width: 560px) {
+    .mcpc-pair .mcpc-tools li { flex-wrap: wrap; > span { flex: 1 0 100%; } }
+  }
+  @container mcpc (min-width: 980px) {
+    .mcpc-pair { width: 930px; margin-left: calc(50% - 465px); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  }
+  @container mcpc (min-width: 1180px) {
+    .mcpc-pair { width: 1130px; margin-left: calc(50% - 565px); .mcpc-code pre.highlight { max-height: 440px; } }
+  }
   .mcpc-label {
     margin: 0 0 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     i { margin-right: 4px; color: var(--accent-color); }
