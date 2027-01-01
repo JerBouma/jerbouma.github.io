@@ -269,7 +269,7 @@ options/stochastic-volatility: {title: "Stochastic Volatility and the Heston Mod
 portfolio/risk-aversion: {title: "Risk Aversion: Utility Formula and Example"}
 options/call-and-put-options: {title: "Call and Put Options: Payoff Formula and Example"}
 economics/futures-contracts: {title: "Futures Contracts: Profit Formula and Example"}
-toolkit/short-selling: {title: "Short Selling: How It Works, Formula and Example"}
+short-selling: {title: "Short Selling: How It Works, Formula and Example"}
 economics/carry-trade: {title: "Carry Trade: How It Works, Formula and Example"}
 portfolio/rebalancing: {title: "Portfolio Rebalancing: Formula and Example in Python"}
 fixedincome/basis-points: {title: "Basis Points (bps): Meaning and Formula"}

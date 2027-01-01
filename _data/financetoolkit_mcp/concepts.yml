@@ -239,7 +239,7 @@ systemic_risk:
 credit_risk:
   question: Which share of the companies rated BBB, BB, B and CCC by S&P defaulted in each year from 2016 to 2025?
   indicator: get_default_rates
-  tool: fixed_income
+  tool: rates
   arguments: {start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "BBB,BB,B,CCC", limit: 0}
 extreme_value_theory:
   question: How heavy are the loss tails of Apple, Coca-Cola, JPMorgan and Tesla from 2016 to 2025 according to a generalized Pareto fit?
@@ -260,7 +260,7 @@ futures_contracts:
   question: What was the price of the crude oil future (CL=F) at the end of each month in 2025?
   indicator: get_historical_data
   tool: market_data
-  arguments: {tickers: "CL=F", start_date: "2025-01-01", end_date: "2025-12-31", period: monthly, show_columns: Close, limit: 0}
+  arguments: {tickers: "CL=F", benchmark_ticker: None, start_date: "2025-01-01", end_date: "2025-12-31", period: monthly, show_columns: Close, limit: 0}
 short_selling:
   question: How did the short interest of Apple, Tesla and GameStop as a share of the float develop from 2023 to 2025?
   indicator: get_short_interest

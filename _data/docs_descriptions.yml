@@ -1555,4 +1555,4 @@ technicals/woodie-pivot-points: "Woodie Pivot Points count the previous close tw
 technicals/zero-lag-exponential-moving-average: "The Zero Lag Exponential Moving Average removes the EMA's lag by feeding it extrapolated prices."
 technicals/zig-zag: "The Zig Zag links swing highs and lows and ignores price moves smaller than a set percentage."
 treasury-rates: "Treasury rates data gives US government bond yields for maturities from 13 weeks to 30 years."
-toolkit/short-selling: "Short selling earns money from a falling price: borrow a stock, sell it and buy it back later."
+short-selling: "Short selling earns money from a falling price: borrow a stock, sell it and buy it back later."

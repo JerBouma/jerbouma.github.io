@@ -31,7 +31,7 @@ module DocsIllustrations
   end
 
   # the profit of a short seller for each price at which the stock is bought back
-  DRAWINGS["toolkit/short-selling"] = lambda do |d|
+  DRAWINGS["short-selling"] = lambda do |d|
     d.given(d.plot(["Profit for each price at which the stock is bought back", "Profit for each price"], [0, 200], [-1150, 1150],
                    [[:line, [[0, 980], [200, -1020]], :t], [:line, [[100, -1150], [100, -20]], :o, true], [:text, 97, -760, ["Sold at 100", "Sold at 100"], :o, :end], [:dot, 80, 180, :a, ["Bought back at 80: 180", "At 80: 180"], :upright],
                     [:dot, 150, -520, :n, ["At 150: -520", "150: -520"], :upright]],
