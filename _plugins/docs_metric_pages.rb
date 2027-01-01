@@ -1038,7 +1038,7 @@ module DocsMetricPages
     out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n"
     out << "#{ill['lead']}\n\n" << DocsIllustrations.figure(ill, page_key) << "\n\n" if DocsIllustrations.kind(ill)
     if formulas.any?
-      out << DocsValueTable.html(formulas.last.gsub(/\A\$\$\s*|\s*\$\$\z/, ""), ill) << "\n\n" if DocsValueTable.any?(ill)
+      out << DocsValueTable.html(formulas.last.gsub(/\A\$\$\s*|\s*\$\$\z/, ""), ill, page_key) << "\n\n" if DocsValueTable.any?(ill)
       out << illustrated_formula(formulas, ill) << "\n\n"
     end
     out << "<!--terms-->\n\n#{where.join("\n\n")}\n\n<!--/terms-->\n\n" if where.any?

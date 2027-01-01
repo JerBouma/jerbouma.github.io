@@ -76,13 +76,23 @@ module DocsValueTable
     list + Array(ill["also"]).map { |row| name, value = row.split("|").map(&:strip); [nil, "m", name, value] }
   end
 
-  def html(formula, ill)
+  # about how many characters wide a symbol is drawn
+  def width(term)
+    term.gsub(/\\(?:left|right|text|operatorname|texttt|mathbb|hat|bar|tilde|lvert|rvert)\b/, "").gsub(/\\[a-zA-Z]+/, "x").gsub(/[{}_^\\ ]/, "").size
+  end
+
+  # a page with a term that has no name or value stops the build
+  def html(formula, ill, page_key = nil)
     rows = rows(formula, ill)
+    missing = rows.select { |_, _, name, value| name.to_s.empty? || value.to_s.empty? }.map { |term, _, name, _| term || name }
+    raise "docs_illustrations: #{page_key} has no name or value for #{missing.join(', ')} (names:)" if page_key && missing.any?
     symbols = rows.any?(&:first)
     lines = rows.map do |term, tone, name, value|
       plain = value.to_s.match?(/[\\^_]/) ? "\\(#{CGI.escapeHTML(value)}\\)" : CGI.escapeHTML(value.to_s)
-      symbol = symbols ? %(<span class="docs-ill-values__term il-#{tone}">#{"\\(#{CGI.escapeHTML(term)}\\)" if term}</span>) : ""
-      %(<div>#{symbol}<dt>#{CGI.escapeHTML(name.to_s)}</dt><dd class="il-#{tone}">#{plain}</dd></div>)
+      # a wide symbol stands on a line of its own, and of a whole expression only the name is shown
+      wide = term ? width(term) : 0
+      symbol = symbols && wide <= 30 ? %(<span class="docs-ill-values__term il-#{tone}">#{"\\(#{CGI.escapeHTML(term)}\\)" if term}</span>) : ""
+      %(<div#{' class="docs-ill-values__wide"' if wide.between?(10, 30)}>#{symbol}<dt#{%( class="il-#{tone}") if wide > 30}>#{CGI.escapeHTML(name.to_s)}</dt><dd class="il-#{tone}">#{plain}</dd></div>)
     end
     %(<dl class="docs-ill-values">#{lines.join}</dl>)
   end

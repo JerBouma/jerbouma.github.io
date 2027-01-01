@@ -103,9 +103,12 @@
     break-inside: avoid;
     border-bottom: 1px solid rgba(148, 163, 184, 0.2);
   }
-  dt { flex: 1; min-width: 0; margin: 0; color: var(--text-primary); font-size: inherit; font-weight: 400; }
+  dt:not([class]) { color: var(--text-primary); }
+  dt { flex: 1; min-width: 0; margin: 0; font-size: inherit; font-weight: 400; }
   dd { flex: none; max-width: 50%; margin: 0; font-size: inherit; font-weight: 600; text-align: right; }
   .docs-ill-values__term { flex: none; min-width: 2.4rem; white-space: nowrap; }
+  > .docs-ill-values__wide { flex-wrap: wrap; row-gap: 0; }
+  .docs-ill-values__wide .docs-ill-values__term { flex: 0 0 100%; }
 }
 
 .docs-ill-values, .docs-ill-formula {

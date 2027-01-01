@@ -11,6 +11,8 @@ module DocsIllustrations
   DRAWINGS ||= {} # filled by docs_drawings/, one drawing per page
   WIDE = 930
   NARROW = 340
+  @strict = true # an offline check turns it off to list everything that is missing at once
+  singleton_class.send(:attr_accessor, :strict)
   GRAPHS = {} # page => number of graphs drawn, each of which needs an axis
 
   module_function
@@ -32,6 +34,8 @@ module DocsIllustrations
       body = down.zero? ? pen.out : %(#{heading}<g transform="translate(0 #{down})">#{pen.out}</g>)
       %(<svg class="docs-ill__#{cls}" viewBox="0 0 #{width} #{(height + down).round}" aria-hidden="true" focusable="false">#{body}</svg>)
     end
+    axes = spec["yaxis"].is_a?(Array) ? spec["yaxis"].size : GRAPHS[name].to_i
+    raise "docs_illustrations: #{name} has a graph without a named vertical axis (yaxis:)" if @strict && (spec["yaxis"].nil? ? GRAPHS[name].to_i.positive? : axes < GRAPHS[name].to_i)
     %(<figure class="docs-ill" role="img" aria-label="#{CGI.escapeHTML(spec['alt'].to_s.strip)}">#{svgs.join}</figure>)
   end
 

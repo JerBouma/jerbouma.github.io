@@ -66,7 +66,7 @@ module SiteSearch
 
   def text(html)
     t = html.gsub(/<div class="docs-params__table">(.*?)<\/table>/m) { " #{params(Regexp.last_match(1))} " }
-    t = t.gsub(/<(script|style|svg|pre|table|figure)\b.*?<\/\1>/m, " ")
+    t = t.gsub(/<(script|style|svg|pre|table|figure|dl)\b.*?<\/\1>/m, " ")
             .gsub(/<(p|div|li)\b[^>]*class="[^"]*docs-(boilerplate|mcp-note)[^"]*"[^>]*>.*?<\/\1>/m, " ")
             .gsub(/<[^>]+>/, " ")
     t = CGI.unescapeHTML(t)
