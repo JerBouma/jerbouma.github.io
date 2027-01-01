@@ -4,8 +4,8 @@ seo_title: "The Best Inflation Hedge? Five Assets Tested, 1972 to 2025"
 date: 2038-03-16 15:00:00 +0100
 last_modified_at: 2038-03-16
 permalink: /articles/inflation-hedges-compared
-excerpt: "In five US inflation surges from 1972 to 2025 only a broad commodity basket beat inflation every time, gaining about 20% a year after inflation while US shares lost about 9%. Over 20-year spans shares, bonds and REITs always beat inflation and gold did not."
-description: "Inflation hedges compared, 1972 to 2025: commodities beat inflation in all five US surges, gold in three, while stocks and TIPS lost. Over 20 years stocks always won."
+excerpt: "When US inflation took off, only a broad basket of commodities beat it every time, while US shares lost value. Over 20 years shares, bonds and listed property always beat inflation, gold did not, and a real commodity fund lost money."
+description: "Inflation hedges compared, 1972 to 2025: commodities beat inflation in all five US surges and gold in three, while shares and bonds lost on average. Over 20 years shares always beat inflation."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,10 @@ share: true
 series: ideas
 standfirst: "Gold, commodities, TIPS, property and shares are each sold as protection against inflation. I wanted to see which of them kept up when US inflation took off, and which kept up over the long run."
 key_points:
-  - "In five US inflation surges from 1972 to 2025 a broad commodity basket gained about 20% a year after inflation and gold about 18%, while US shares lost about 9% a year."
-  - "From February 2021 to the inflation peak of June 2022 a TIPS fund lost 2.5% while consumer prices rose 13%, because real yields climbed from below zero."
-  - "Over every 20-year span from 1972 to 2025 shares, bonds and REITs beat inflation, against about three in five spans for gold, and a commodity fund lost about 6% a year after inflation from 2006 to 2025."
+  - "In the five US inflation surges since 1972 a basket of commodities gained about a fifth a year after inflation, while US shares lost close to a tenth a year."
+  - "A fund of inflation-protected Treasuries held up better than ordinary Treasuries in 2021 and 2022, but still fell behind inflation, because the real interest rate on new bonds rose."
+  - "Over every 20-year span since 1972 shares, bonds and listed property beat inflation, while gold did so in only about three in five."
+  - "The basket can't be bought: a real commodity fund, which pays to roll its futures, lost about 6% a year after inflation from 2006 to 2025."
 cover:
   image: /assets/images/articles/inflation-hedges-compared/cover.jpg
   alt: "Painting of a summer landscape with peasants raking and carrying hay in the foreground, women walking with baskets of fruit and vegetables on their heads, a village and a river valley in the distance."
@@ -30,17 +31,17 @@ cover:
 
 From the summer of 1972 to the end of 1974, while the OPEC oil embargo quadrupled the price of oil, US consumer prices rose by about a quarter. Over those two and a half years US shares lost about half of their value after inflation, and a broad basket of commodities more than doubled.
 
-So which asset protects a portfolio when inflation takes off? In the five US inflation surges from 1972 to 2025 only the commodity basket beat inflation every time, by about a fifth a year on average. Gold did so in three of the five. Shares, bonds and listed property lost value after inflation in most of them, and a fund of inflation-protected Treasuries lost in the surge of 2021 and 2022. Over 20 years the order turns around: shares, bonds and REITs beat inflation in every span, gold in about three in five.
+So which asset protects a portfolio when inflation takes off? Since 1972 US inflation has surged five times, and only the commodity basket beat inflation in every one of them. Gold did so in three. Shares, bonds and listed property (REITs) mostly lost value after inflation. Over 20 years shares, bonds and REITs beat inflation every time, and so did the basket on paper. Gold did not, and a commodity fund an investor could actually buy lost about 6% a year after inflation from 2006 to 2025.
 
-This matters for anyone who sets an allocation with inflation in mind, because the asset that held up while inflation jumped was a different one from the asset that kept up over a working life. I use Kenneth French's US stock market returns, Robert Shiller's bond yields and consumer prices, the World Bank's prices of gold and 21 other commodities, Nareit's index of US equity REITs and the prices of a TIPS fund, from 1972 to 2025. The test covers a US investor in dollars. [Shares](/articles/stocks-during-inflation), [gold](/articles/gold-inflation-hedge) and [commodities](/articles/commodities-long-term-returns) each have an article of their own on inflation.
+This matters for anyone who sets an allocation with inflation in mind, because the assets that held up while inflation jumped were not the ones that paid off over a working life. I use Kenneth French's US stock market returns, Robert Shiller's bond yields and consumer prices, the World Bank's prices of gold and 21 other commodities, Nareit's index of US equity REITs and the prices of a TIPS fund, from 1972 to 2025. The test covers a US investor in dollars. [Shares](/articles/stocks-during-inflation), [gold](/articles/gold-inflation-hedge) and [commodities](/articles/commodities-long-term-returns) each have an article of their own on inflation.
 
 ## Commodities Gained in the Surges, Shares and Bonds Lost
 
-The test follows Henry Neville, Teun Draaisma, Ben Funnell, Campbell Harvey and Otto Van Hemert, who looked at a century of US, UK and Japanese data in [The Best Strategies for Inflationary Times](https://people.duke.edu/~charvey/Research/Published_Papers/P154_The_best_strategies.pdf){:target="_blank"} (2021). They define a surge as a period in which inflation over 12 months rises from around 2% to a peak of 5% or more, and found that "neither equities nor bonds perform well in real terms" in them. Of commodities they wrote that "they have a perfect track record of generating positive real returns" in the eight US surges since 1926.
+The test follows Henry Neville, Teun Draaisma, Ben Funnell, Campbell Harvey and Otto Van Hemert, who looked at a century of US, UK and Japanese data in [The Best Strategies for Inflationary Times](https://people.duke.edu/~charvey/Research/Published_Papers/P154_The_best_strategies.pdf){:target="_blank"} (2021). They call a period a surge when inflation over 12 months rises from around 2% to a peak of 5% or more. In such periods they found that "neither equities nor bonds perform well in real terms", while commodities "have a perfect track record of generating positive real returns" in the US surges since 1926.
 
-Why would commodities do so well? Because they are part of what the price index measures, so when oil or food drive inflation, their prices are the inflation. A bond pays a fixed amount, so its price falls when yields rise with inflation. Shares are a claim on profits, which should keep pace with prices in the long run, but in a surge costs often rise first and investors pay less for each dollar of profit. Gold pays nothing and is held as a store of value, and REITs own buildings whose rents can go up, though often only when a lease is renewed.
+Why would commodities do so well? They are part of what the price index measures, so when oil or food drive inflation, their prices are the inflation. A bond pays a fixed amount, so its price falls when interest rates rise with inflation. Shares are a claim on profits, which keep pace with prices in the long run, but in a surge costs often rise first and investors pay less for each dollar of profit. Gold pays nothing and is held as a store of value, and the rents of REITs tend to go up only when a lease is renewed.
 
-Since 1972 there were five such surges, which together take up 141 of the 648 months. In those months the order was almost the reverse of the order in calmer times:
+The five surges since 1972 add up to about a fifth of all months, and in them the order was almost the reverse of the order in calmer times:
 
 {% capture code_surges %}
 ```python
@@ -134,13 +135,11 @@ calendar = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="ihc-surges" src="/assets/data/article-charts.json" label="Return per year after US inflation of US shares, bonds, gold, a commodity basket and REITs in five inflation surges and in all other months, January 1972 to December 2025" code=code_surges mcp="Using Kenneth French's US market and risk-free returns, Robert Shiller's US stock market data, the World Bank commodity prices of gold, crude oil, copper and maize and Nareit's All Equity REITs index, what were the returns after inflation of US shares, ten-year bonds, gold, these commodities and US equity REITs from July 1972 to December 1974 and from March 2021 to June 2022?" %}
 
-**In the five surges the commodity basket earned about 20% a year after inflation and gold about 18%, while US shares lost about 9% a year.** Bonds and REITs lost too. In all other months it was the other way round: shares earned about 12% a year after inflation and gold about 1.5%. An inflation hedge pays in the few years when the rest of the portfolio loses, and earns little in the many years between.
+**In the surges the commodity basket earned about 20% a year after inflation, while US shares lost about 9% a year.** Gold did almost as well as the basket, and bonds and REITs lost with shares. In all other months it was the other way round, with shares far ahead and gold barely beating inflation. An inflation hedge pays in the few years when the rest of the portfolio loses, and earns little in the many years between.
 
-Splitting the data by calendar year instead, with the 11 years in which prices rose more than 5%, gives the same order: commodities and gold ahead of inflation, shares, bonds and REITs behind it.
+## The Commodity Basket Kept Up in Every Surge
 
-## The Basket Kept Up in All Five Surges, Gold in Three
-
-Each surge had its own story, though most of them came with a jump in the oil price. The second came with the Iranian revolution of 1979, which set off the second oil shock. The third ended in 1990, when Iraq's invasion of Kuwait sent the oil price up, the fourth ended in July 2008, the month the oil price reached its record, and the fifth followed the pandemic and Russia's invasion of Ukraine in February 2022. The basket rose after inflation in each of them:
+Most of the surges came with a jump in the oil price, from the oil embargo of 1973 and the Iranian revolution of 1979 to the record oil price of July 2008 and Russia's invasion of Ukraine in 2022. The basket rose after inflation in each of them:
 
 {% capture code_each %}
 ```python
@@ -233,15 +232,13 @@ prices_rose = {name: (1 + inflation.loc[start:end]).prod() - 1 for name, (start,
 {% endcapture %}
 {% include ft-chart.html id="ihc-each" src="/assets/data/article-charts.json" label="Total return after US inflation of US shares, bonds, gold, a commodity basket, REITs and TIPS in each of five inflation surges, 1972 to 2022" code=code_each mcp="Using Kenneth French's US market returns, Robert Shiller's consumer price index, the World Bank gold price, Nareit's All Equity REITs index and the TIP fund, what were the total returns after US inflation of US shares, gold, US equity REITs and TIP from September 2007 to July 2008 and from March 2021 to June 2022?" %}
 
-**The commodity basket beat inflation in all five surges, gold in three, and US shares only in the surge of 1987 to 1990, by about 4%.** Gold's record rests on the 1970s. Both of its large gains came in the decade after August 1971, when the United States ended the dollar's link to gold and its price was free to catch up. In the surge of 1987 to 1990 gold lost about a fifth after inflation, and in 2021 and 2022 about a tenth. REITs beat inflation only in the surge of 1977 to 1980.
+**The commodity basket beat inflation in all five surges, gold in three, and US shares in only one.** Gold's record rests on the 1970s: its two largest gains came in the decade after 1971, when the United States ended the dollar's link to gold and its price was free to catch up. In the surge that ended in 1990 it lost about a fifth after inflation, and in 2021 and 2022 about a tenth.
 
 The last surge is a test the authors couldn't run, because their data ends in April 2021. It came out the same way: from March 2021 to June 2022 the basket gained about 15% after inflation and shares lost about 16%.
 
 ## TIPS Paid Inflation but Lost on Rising Real Yields
 
-Treasury Inflation-Protected Securities are the textbook hedge, and for a good reason. Their principal rises with consumer prices, so a TIPS bond held to maturity pays inflation plus the real yield that was fixed when it was bought. Neville and co-authors found that TIPS, rebuilt back to 1959, earned about 2% a year after inflation in the five most recent surges of their sample. They also warned in 2021 that a real yield of -0.9% made TIPS "a very expensive inflation hedge going forward."
-
-A fund doesn't hold its bonds to maturity. It keeps its maturity about the same, so its price moves with the real yield, the return above inflation that a new TIPS bond pays. In early 2021 that yield was below zero, and it rose above zero within the surge:
+Treasury Inflation-Protected Securities, or TIPS, are the textbook hedge. Their principal rises with consumer prices, so a TIPS bond held to maturity pays inflation plus a fixed return on top, the real yield, set when it is bought. A fund doesn't hold its bonds to maturity, though, so its price falls when the real yield on new bonds goes up. In early 2021 that yield was below zero, and it rose above zero while prices surged:
 
 {% capture code_tips %}
 ```python
@@ -271,13 +268,13 @@ real_yield = fixed_income.get_federal_reserve_yield_curve(curve="real", period="
 {% endcapture %}
 {% include ft-chart.html id="ihc-tips" src="/assets/data/article-charts.json" label="Total return of a TIPS fund and a nominal Treasury fund against US consumer prices from February 2021 to December 2025, and the ten-year TIPS real yield from 2004 to 2025" code=code_tips mcp="What were the monthly total returns of the TIP and IEF funds from February 2021 to December 2025, and the ten-year real yield of the Federal Reserve's TIPS yield curve at the end of every month from 2004 to 2025?" %}
 
-**From February 2021 to the peak of inflation in June 2022 the TIPS fund lost 2.5% while consumer prices rose 13%.** The fund of nominal Treasuries lost about 10% over the same months, so TIPS did protect against the inflation itself. What they lost came from the real yield, which went from about -0.7% to about 0.7%. In the surge of 2007 to 2008, which started with a real yield of 2.4%, the same fund beat inflation by about 5%.
+**From February 2021 to the peak of inflation in June 2022 the TIPS fund lost 2.5% while consumer prices rose 13%.** A fund of ordinary Treasuries lost about 10% over the same months, so TIPS did protect against the inflation itself. What the fund lost came from the rise in the real yield. In the surge of 2007 and 2008, which started with a much higher real yield, the same fund beat inflation.
 
-So TIPS protect against inflation, but a fund of them doesn't protect against a rise in real yields, and in 2022 both came together. At the end of 2025 the ten-year real yield was about 2%, a little below where it was when the surge of 2007 began.
+So a TIPS bond protects against inflation, but a fund of them also carries the risk of higher real yields, and in 2022 the two came together. Neville and co-authors had warned in 2021 that a real yield below zero made TIPS "a very expensive inflation hedge going forward." At the end of 2025 the ten-year real yield was back at about 2%.
 
 ## Over 20 Years Shares, Bonds and REITs Always Beat Inflation
 
-The textbook view of shares as a long-run inflation hedge is about longer horizons than a surge. Companies can raise their prices, and over the years their profits and dividends grow with inflation. Over long spans the surges were outweighed by the years in between:
+The textbook view of shares as an inflation hedge is about long horizons. Companies can raise their prices, so over the years their profits and dividends grow with inflation, and the surges were outweighed by the years in between:
 
 {% capture code_long %}
 ```python
@@ -366,13 +363,11 @@ spans = pd.DataFrame(spans)
 {% endcapture %}
 {% include ft-chart.html id="ihc-long" src="/assets/data/article-charts.json" label="Share of rolling 10- and 20-year spans in which US shares, bonds, gold, a commodity basket and REITs beat US inflation, 1972 to 2025" code=code_long mcp="Using Kenneth French's US market returns, Robert Shiller's US stock market data, the World Bank gold price and Nareit's All Equity REITs index, what was the return per year after inflation of US shares, ten-year bonds, gold and US equity REITs over every 20-year span from 1972 to 2025?" %}
 
-**In every 20-year span from 1972 to 2025 shares, bonds, REITs and the commodity basket beat inflation, against about three in five spans for gold.** Over ten years shares beat inflation in about nine of ten spans and REITs in all of them, while gold did so in just over half. Over the whole period shares earned about 7% a year after inflation and gold about 5%.
-
-These spans overlap, so 54 years hold only two or three 20-year periods that don't share a month. The result is in line with the long history of US shares, though, which shows the same pattern [over 150 years](/articles/stocks-during-inflation): a sharp loss in a surge, made back over the following decades.
+**In every 20-year span from 1972 to 2025 shares, bonds, REITs and the commodity basket beat inflation, while gold did so in about three in five.** The spans overlap, so 54 years hold only two or three 20-year periods that don't share a month. The result is in line with the long history of US shares, which shows the same pattern [over 150 years](/articles/stocks-during-inflation): a sharp loss in a surge, made back over the following decades.
 
 ## Where It Misleads: The Surges Are Dated Afterwards
 
-The surges are known only with hindsight. Their start is clear soon enough, but nobody knows where the peak is until inflation has come down again, and much of the gain came early. A more honest test is an investor who buys when inflation over 12 months first reaches 5% and holds for a year. That happened four times since 1972, and the late buyer got far less:
+The surges are known only with hindsight, and much of the gain came early. A more honest test is an investor who buys when inflation over 12 months first reaches 5% and holds for a year. That investor got far less:
 
 {% capture code_checks %}
 ```python
@@ -476,17 +471,17 @@ fund_table = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="ihc-checks" src="/assets/data/article-charts.json" label="Returns after US inflation for a buyer who waited until inflation reached 5%, and of the commodity fund GSG against the commodity basket, 2006 to 2025" code=code_checks mcp="Using the World Bank commodity prices, Robert Shiller's consumer price index and the GSG fund, what were the returns after US inflation of crude oil, copper, maize, gold and GSG from July 2021 to June 2022 and in every year from 2006 to 2025?" %}
 
-**For the late buyer the commodity basket earned about 9% a year after inflation, less than half of its 20% in the surges themselves.** Gold held up better, at about 12%, and shares lost about 17%. In 2008 the basket fell with everything else in the financial crisis that followed the oil peak.
+**For the late buyer the commodity basket earned about 9% a year after inflation, less than half of what it made in the surges themselves.** Gold did better than the basket here, and shares lost even more than in the surges. In 2008 the basket fell with everything else in the financial crisis that followed the oil peak.
 
-The basket also isn't something an investor could buy. It holds prices plus bill interest, and leaves out the cost of rolling futures that a commodity fund pays. The second tab shows GSG, a large US fund that follows the S&P GSCI. From 2006 to 2025 it gained about 38% a year after inflation in the two surges, more than the basket. In all other months it lost about 11% a year, so over the whole period it lost about 6% a year after inflation, while the basket gained about 5%. Why the roll cost so much is in [the article on commodity returns](/articles/commodities-long-term-returns).
+The basket also isn't something an investor could buy. It holds the prices themselves, while a commodity fund holds futures and pays a cost each time it replaces them with later ones, which is called the roll. GSG, a large US fund that follows the S&P GSCI, did better than the basket in the two surges since 2006, but lost so much in the months between that it lost about 6% a year after inflation from 2006 to 2025. Why the roll cost so much is in [the article on commodity returns](/articles/commodities-long-term-returns).
 
 Five surges are also few, and most came with a jump in the oil price. A surge with another cause, such as wages or rents, could rank the assets differently.
 
 ## What This Means for an Inflation Hedge
 
-The textbook view holds in these data, but the timing matters. Over 20 years shares, bonds and REITs all beat US inflation from 1972 to 2025, and shares did so by the most. In the surges themselves, the months a hedge is bought for, only commodities kept up every time, gold kept up in three of five, and shares and bonds lost together.
+The textbook view holds in these data, but the timing matters. Over 20 years shares, bonds and REITs all beat US inflation, and shares by the most. In the surges themselves, the months a hedge is bought for, only commodities kept up every time, and shares and bonds lost together.
 
-So the first question for a professional is which risk the hedge is for. A pension fund with liabilities linked to prices, or a portfolio that has to pay out within a few years, is exposed to the surge itself, and there commodities did the job at a cost in every other year. For a long horizon the protection came from owning real businesses and from the years between the surges. For TIPS, I would look at the real yield when they are bought and at whether the bonds are held to maturity, because that decides whether they protect against inflation alone or also carry the risk of higher real yields.
+So the first question is which risk the hedge is for. A pension fund with liabilities linked to prices, or a portfolio that has to pay out within a few years, is exposed to the surge itself, and there commodities did the job, at a cost in the years between. For a long horizon the protection came from owning real businesses. For TIPS, I would look at the real yield when they are bought and at whether the bonds are held to maturity.
 
 What I would watch is inflation over 12 months crossing about 2% and still rising, since that is where every surge in these data started, and what the hedge costs while nothing happens: the roll of a commodity fund, or a real yield below zero for TIPS.
 
