@@ -77,7 +77,7 @@ def load():
         frame.index = frame.index.astype(str)
     rates = pd.DataFrame({c: interbank[c].fillna(policy[c].ffill()) for c in COUNTRIES})
     long_run = Economics(start_date="1974-01-01", end_date="2020-12-31")
-    jst = {k: long_run.get_long_run_asset_returns(asset_class=k, accept_licence=True).astype(float) for k in ("bonds", "bills")}
+    jst = {k: long_run.get_long_run_asset_returns(asset_class=k).astype(float) for k in ("bonds", "bills")}
     return currency[COUNTRIES], rates, yields[COUNTRIES], jst
 
 

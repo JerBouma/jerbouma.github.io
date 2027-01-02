@@ -162,7 +162,7 @@ countries = ["Australia", "Belgium", "Denmark", "Finland", "France", "Germany", 
 
 economics = Economics(start_date="1949-01-01", end_date="2025-12-31")
 
-equity = economics.get_long_run_asset_returns(asset_class="equity", countries=countries, real=True, accept_licence=True)
+equity = economics.get_long_run_asset_returns(asset_class="equity", countries=countries, real=True)
 gdp = economics.get_gross_domestic_product(countries=countries, inflation_adjusted=True)
 
 growth = gdp.astype(float).pct_change()

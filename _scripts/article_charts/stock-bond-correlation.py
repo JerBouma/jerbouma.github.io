@@ -216,7 +216,7 @@ def charts() -> tuple[dict, dict]:
     facts["markets"], facts["market inflation"] = markets.to_dict("index"), cpi_rows
     facts["market medians"] = {"corr": markets.median().round(3).to_dict(), "inflation": pd.DataFrame(cpi_rows).T.astype(float).median().round(4).to_dict()}
     history = Economics(start_date="1870-01-01", end_date="2020-12-31")
-    equity, bonds, equity_real = (history.get_long_run_asset_returns(asset_class=a, real=r, accept_licence=True).astype(float) for a, r in (("equity", False), ("bonds", False), ("equity", True)))
+    equity, bonds, equity_real = (history.get_long_run_asset_returns(asset_class=a, real=r).astype(float) for a, r in (("equity", False), ("bonds", False), ("equity", True)))
     eras = {"1871 to 1913": (1871, 1913), "1914 to 1945": (1914, 1945), "1946 to 1965": (1946, 1965), "1966 to 1999": (1966, 1999), "2000 to 2020": (2000, 2020)}
     era_rows = {}
     for name, (a, z) in eras.items():

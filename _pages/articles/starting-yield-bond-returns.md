@@ -229,7 +229,7 @@ countries = pd.DataFrame(rows).T.sort_values("Yield in December 2015")
 
 # the long history: Macrohistory Database bond returns, for non-commercial use, and yields from 1870
 history = Economics(start_date="1860-01-01", end_date="2025-12-31")
-bonds = history.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=8).astype(float)
+bonds = history.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=8).astype(float)
 long_rate = history.get_long_term_interest_rate(period="yearly", gmdb_source=True, rounding=8).astype(float)
 bonds.index, long_rate.index = bonds.index.astype(str).astype(int), long_rate.index.astype(str).astype(int)
 purchases = pd.DataFrame([

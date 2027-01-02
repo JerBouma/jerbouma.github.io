@@ -78,7 +78,7 @@ def charts() -> dict:
 
     # 1. What the trade paid: bond returns in D-marks, end of 1994 = 100, and the yields
     returns = Economics(start_date="1993-01-01", end_date="1998-12-31").get_long_run_asset_returns(
-        asset_class="bonds", countries=["Italy", "Spain", "Germany"], accept_licence=True
+        asset_class="bonds", countries=["Italy", "Spain", "Germany"]
     )
     returns.index = returns.index.astype(str).astype(int)
     fx = Economics(start_date="1994-01-01", end_date="1998-12-31").get_exchange_rates(

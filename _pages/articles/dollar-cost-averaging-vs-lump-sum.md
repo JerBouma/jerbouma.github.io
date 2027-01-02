@@ -55,7 +55,7 @@ shiller.index = shiller.index.astype(str)
 stocks = (shiller["Price"] + shiller["Dividend"] / 12) / shiller["Price"].shift(1) - 1
 
 # bill rate: the Macrohistory Database (non-commercial licence) until June 1926, then Kenneth French
-yearly = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True).astype(float)["United States"]
+yearly = economics.get_long_run_asset_returns(asset_class="bills").astype(float)["United States"]
 yearly.index = [str(year)[:4] for year in yearly.index]
 french = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"].astype(float)
 monthly = (1 + french["RF"]).groupby(french.index.astype(str).str[:7]).prod() - 1
@@ -106,7 +106,7 @@ shiller.index = shiller.index.astype(str)
 stocks = (shiller["Price"] + shiller["Dividend"] / 12) / shiller["Price"].shift(1) - 1
 
 # bill rate: the Macrohistory Database (non-commercial licence) until June 1926, then Kenneth French
-yearly = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True).astype(float)["United States"]
+yearly = economics.get_long_run_asset_returns(asset_class="bills").astype(float)["United States"]
 yearly.index = [str(year)[:4] for year in yearly.index]
 french = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"].astype(float)
 monthly = (1 + french["RF"]).groupby(french.index.astype(str).str[:7]).prod() - 1
@@ -159,7 +159,7 @@ shiller.index = shiller.index.astype(str)
 stocks = (shiller["Price"] + shiller["Dividend"] / 12) / shiller["Price"].shift(1) - 1
 
 # bill rate: the Macrohistory Database (non-commercial licence) until June 1926, then Kenneth French
-yearly = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True).astype(float)["United States"]
+yearly = economics.get_long_run_asset_returns(asset_class="bills").astype(float)["United States"]
 yearly.index = [str(year)[:4] for year in yearly.index]
 french = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"].astype(float)
 monthly = (1 + french["RF"]).groupby(french.index.astype(str).str[:7]).prod() - 1
@@ -223,7 +223,7 @@ shiller.index = shiller.index.astype(str)
 stocks = (shiller["Price"] + shiller["Dividend"] / 12) / shiller["Price"].shift(1) - 1
 
 # bill rate: the Macrohistory Database (non-commercial licence) until June 1926, then Kenneth French
-yearly = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True).astype(float)["United States"]
+yearly = economics.get_long_run_asset_returns(asset_class="bills").astype(float)["United States"]
 yearly.index = [str(year)[:4] for year in yearly.index]
 french = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"].astype(float)
 monthly = (1 + french["RF"]).groupby(french.index.astype(str).str[:7]).prod() - 1
@@ -276,8 +276,8 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly returns of shares and bills in 16 countries, used under the database's non-commercial licence
-equity = 1 + economics.get_long_run_asset_returns(asset_class="equity", accept_licence=True).astype(float)
-bills = 1 + economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True).astype(float)
+equity = 1 + economics.get_long_run_asset_returns(asset_class="equity").astype(float)
+bills = 1 + economics.get_long_run_asset_returns(asset_class="bills").astype(float)
 
 # everything at the start of year one, or a third at the start of each of three years
 second, third = equity.shift(-1), equity.shift(-2)

@@ -174,7 +174,7 @@ def charts() -> tuple[dict, dict]:
         "2012": both.loc["2012-12"].round(1).to_dict(),
     }
     # the second bond series: the Jordà-Schularick-Taylor yearly returns to 2020, then the rolled ten-year bond
-    jst = economics.get_long_run_asset_returns(asset_class="bonds", countries="Japan", accept_licence=True)["Japan"].astype(float)
+    jst = economics.get_long_run_asset_returns(asset_class="bonds", countries="Japan")["Japan"].astype(float)
     jst.index = jst.index.astype(str)
     bond_years = (1 + bonds).groupby(bonds.index.year).prod() - 1
     bond_years.index = bond_years.index.astype(str)

@@ -50,10 +50,10 @@ def years(frame):
 
 def load():
     economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
-    real = years(economics.get_long_run_asset_returns(asset_class="bills", real=True, accept_licence=True, rounding=None).astype(float))
-    nominal = years(economics.get_long_run_asset_returns(asset_class="bills", real=False, accept_licence=True, rounding=None).astype(float))
-    shares = years(economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float))
-    bonds = years(economics.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=None).astype(float))
+    real = years(economics.get_long_run_asset_returns(asset_class="bills", real=True, rounding=None).astype(float))
+    nominal = years(economics.get_long_run_asset_returns(asset_class="bills", real=False, rounding=None).astype(float))
+    shares = years(economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float))
+    bonds = years(economics.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=None).astype(float))
 
     # the United States from 2021 to 2025: the 3-month Treasury bill, after the yearly average of consumer prices
     bill = FixedIncome(start_date="2020-01-01", end_date="2025-12-31").get_treasury_rates(maturities="3M")["3 Month"]
