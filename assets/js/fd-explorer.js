@@ -323,9 +323,11 @@
     if (after) {
       var typed = query(), found = 0;
       for (var i = 0; i < data.rows.length; i++) if (rank(i, typed) >= 0) found++;
+      // room for the instruments added since this page was built
+      var room = Math.ceil(found * 1.2 / 100) * 100;
       el.code.innerHTML += '\n\n' + span('c1', '# Of these, the ones found by name or symbol') + '\n' +
         span('n', 'found') + ' ' + span('o', '=') + ' ' + span('n', 'discovery') + span('p', '.') + span('nf', 'search_instruments') + span('p', '(') + span('s2', quote(after)) + span('p', ', ') +
-        span('n', 'asset_class') + span('o', '=') + span('s2', quote(conf.asset)) + (found > 25 ? span('p', ', ') + span('n', 'limit') + span('o', '=') + span('mi', String(found)) : '') + span('p', ')') + '\n' +
+        span('n', 'asset_class') + span('o', '=') + span('s2', quote(conf.asset)) + (found > 20 ? span('p', ', ') + span('n', 'limit') + span('o', '=') + span('mi', String(room)) : '') + span('p', ')') + '\n' +
         span('n', variable) + ' ' + span('o', '=') + ' ' + span('n', variable) + span('p', '[') + span('n', variable) + span('p', '.') + span('n', 'index') + span('p', '.') + span('nf', 'isin') + span('p', '(') + span('n', 'found') + span('p', '.') + span('n', 'index') + span('p', ')]');
     }
   }

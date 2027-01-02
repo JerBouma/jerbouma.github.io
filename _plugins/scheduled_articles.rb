@@ -4,7 +4,8 @@
 # includes it, whatever the time in its date, so the Pages workflow's Tuesday runs have it online
 # in the morning, long before 15:00.
 # A link to an article that isn't online yet is shown as plain text, and becomes a link in the
-# first build after that article's day.
+# first build after that article's day. A sentence that only points to it ("There is more on that
+# in ...") is left out until then.
 # Set SHOW_SCHEDULED=1 to build them anyway (previewing a scheduled article locally).
 # The pages left out are kept in ScheduledArticles.pages, for the upcoming Medium versions on
 # the unlisted /m7r4 page (_plugins/medium_versions.rb).
@@ -39,6 +40,10 @@ module ScheduledArticles
     MARKDOWN = %r~(?<!!)\[([^\[\]]+)\]\((?:https://www\.jeroenbouma\.com)?(/articles/[\w-]+)(?:#[\w-]*)?\)(?:\{:[^}]*\})?~
     HTML = %r~<a\b[^>]*href="(?:https://www\.jeroenbouma\.com)?(/articles/[\w-]+)(?:#[\w-]*)?"[^>]*>(.*?)</a>~m
 
+    # A sentence, and the words that make it a pointer to another article.
+    SENTENCE = %r~(?:(?<=[.!?] )|(?<=\A)|(?<=\n))[^\n.!?|]*?\]\((?:https://www\.jeroenbouma\.com)?(/articles/[\w-]+)[^)]*\)[^\n.!?|]*[.!?](?: |(?=\n|\z))~
+    POINTER = /I wrote about|There is more on|My earlier piece on|, see \[/
+
     # A scheduled article is measured on its own day: that is when its Medium version is used.
     def unlink(live, scheduled, today)
       days = scheduled.to_h { |page| [page.data["permalink"].to_s.chomp("/"), to_time(page.data["date"]).to_date] }
@@ -49,6 +54,7 @@ module ScheduledArticles
 
         from = scheduled.include?(page) ? to_time(page.data["date"]).to_date : today
         page.content = page.content
+          .gsub(SENTENCE) { (day = days[$1]) && day > from && $&.match?(POINTER) ? "" : $& }
           .gsub(MARKDOWN) { (day = days[$2]) && day > from ? $1 : $& }
           .gsub(HTML) { (day = days[$1]) && day > from ? $2 : $& }
       end

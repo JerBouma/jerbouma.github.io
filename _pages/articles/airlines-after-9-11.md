@@ -30,7 +30,7 @@ Which airlines could carry on when far fewer people wanted to fly? The big netwo
 
 ## A Fifth of the Big Airlines' Revenue Disappeared
 
-People stopped flying for weeks after the attacks, and when they came back they found long queues at new security checks and fewer flights to choose from. Business travellers, who paid the highest fares, held back the longest, while the economy was already in a recession that had started in the spring. Airline shares fell hard as soon as the stock market reopened, which is part of [a separate article on the stock market after 9/11](/articles/stock-market-after-9-11).
+People stopped flying for weeks after the attacks, and when they came back they found long queues at new security checks and fewer flights to choose from. Business travellers, who paid the highest fares, held back the longest, while the economy was already in a recession that had started in the spring. Airline shares fell hard as soon as the stock market reopened. There is more on those weeks in [a separate article on the stock market after 9/11](/articles/stock-market-after-9-11).
 
 What followed lasted much longer than the fall in the shares. The large airlines saw their revenue fall for two years, while Southwest's hardly moved:
 

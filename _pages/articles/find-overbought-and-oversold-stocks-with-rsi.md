@@ -292,7 +292,7 @@ The same calculations are available without writing code, through the [Finance T
   <a href="/articles/connect-grok-to-financial-data"><i class="fas fa-bolt" aria-hidden="true"></i>Grok<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
-For a slower trend signal tested on US shares since 1928, see [what the 200-day moving average did](/articles/200-day-moving-average), and to value a company from its cash flows instead of its price, see [how to build a DCF valuation in Python](/articles/build-a-dcf-valuation-in-python). Problems or ideas for the library are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
+For a slower trend signal tested on US shares since 1928, see [what the 200-day moving average did](/articles/200-day-moving-average). To value a company from its cash flows instead of its price, see [how to build a DCF valuation in Python](/articles/build-a-dcf-valuation-in-python). Problems or ideas for the library are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
 
 ### Data and method
 
