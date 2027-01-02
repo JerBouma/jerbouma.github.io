@@ -58,6 +58,6 @@ Search and filter the Finance Database without installing anything. Pick an asse
   <button type="button" class="fdx-more" hidden>Show more</button>
 </div>
 
-A company is often listed on many exchanges. ASML has 23 listings, from Amsterdam and NASDAQ to Frankfurt, Milan and Mexico City. With "Only primary listings" checked, each company shows up once, under its primary listing (ASML.AS for ASML). Uncheck it to see every listing. The [Getting Started](/projects/financedatabase/getting-started) page shows how to do this in Python with the Finance Toolkit, and its [MCP server](/projects/financedatabase/mcp) answers the same questions in plain English from Claude or ChatGPT.
+A company is often listed on many exchanges. ASML has more than 20 listings, from Amsterdam and NASDAQ to Frankfurt, Milan and Mexico City. With "Only primary listings" checked, each company shows up once, under its primary listing (ASML.AS for ASML). Uncheck it to see every listing. The [Finance Database](/projects/financedatabase) page shows how to do this in Python with the Finance Toolkit, and the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) answers the same questions in plain English from Claude or ChatGPT.
 
 <script src="{{ '/assets/js/fd-explorer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
