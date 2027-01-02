@@ -240,7 +240,7 @@ def charts() -> dict:
                     2,
                     markers=markers(
                         (on_axis(late, "2023-06-14"), "Unification"),
-                        (on_axis(late, "2024-01-30"), "New closing rate"),
+                        (on_axis(late, "2024-01-29"), "New closing rate"),
                     ),
                 ),
             ),
