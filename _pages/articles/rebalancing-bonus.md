@@ -251,8 +251,8 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
 
 # yearly real total returns of shares and long-term government bonds in 16 markets (Jorda-Schularick-Taylor)
-equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).loc["1900":"2020"]
-bonds = economics.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=None).loc["1900":"2020"]
+equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).loc["1900":"2020"]
+bonds = economics.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=None).loc["1900":"2020"]
 
 
 def follow(returns, weights, rebalance=True):

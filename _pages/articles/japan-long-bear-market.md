@@ -114,7 +114,7 @@ per_year = (value.iloc[-1] / 100) ** (1 / 36) - 1
 months_shares_ahead = (value["Shares with dividends"] >= value["Ten-year government bond"]).sum()
 
 # the second bond series: the Macrohistory Database's yearly bond returns to 2020, then the ten-year bond
-macrohistory = economics.get_long_run_asset_returns(asset_class="bonds", countries="Japan", accept_licence=True)["Japan"].astype(float)
+macrohistory = economics.get_long_run_asset_returns(asset_class="bonds", countries="Japan")["Japan"].astype(float)
 macrohistory.index = macrohistory.index.astype(str)
 bond_years = (1 + bond).groupby(bond.index.year).prod() - 1
 bond_years.index = bond_years.index.astype(str)

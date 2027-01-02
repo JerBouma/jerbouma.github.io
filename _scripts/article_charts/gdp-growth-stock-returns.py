@@ -116,7 +116,7 @@ def charts():
     now = cross(2000, 2025)
     few, rich = now[now.index.isin(emerging)], now[~now.index.isin(emerging)]
     long = Economics(start_date="1899-01-01", end_date="2015-12-31")
-    century = yearly_index(long.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=8)).loc[1900:2015]
+    century = yearly_index(long.get_long_run_asset_returns(asset_class="equity", real=True, rounding=8)).loc[1900:2015]
     complete = list(century.dropna(axis=1))
     total = yearly_index(long.get_gross_domestic_product(list(century), inflation_adjusted=True))
     head = yearly_index(long.get_real_gross_domestic_product_per_capita(list(century)))

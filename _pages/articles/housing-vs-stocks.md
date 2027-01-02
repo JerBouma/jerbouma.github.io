@@ -46,8 +46,8 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly returns after inflation on housing (rents included) and shares (dividends reinvested), 16 countries
-housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, accept_licence=True, rounding=None).astype(float)
-shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float)
+housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, rounding=None).astype(float)
+shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float)
 
 # only the years in which a country has both returns
 both = housing.notna() & shares.notna()
@@ -84,8 +84,8 @@ from financetoolkit import Economics
 
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
-housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, accept_licence=True, rounding=None).astype(float)
-shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float)
+housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, rounding=None).astype(float)
+shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float)
 housing.index = [int(str(year)[:4]) for year in housing.index]
 shares.index = housing.index
 
@@ -121,8 +121,8 @@ from financetoolkit import Economics
 
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
-housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, accept_licence=True, rounding=None).astype(float)
-shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float)
+housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, rounding=None).astype(float)
+shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float)
 housing.index = [int(str(year)[:4]) for year in housing.index]
 shares.index = housing.index
 
@@ -175,8 +175,8 @@ from financetoolkit import Economics
 
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
-housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, accept_licence=True, rounding=None).astype(float)
-shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float)
+housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, rounding=None).astype(float)
+shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float)
 
 both = housing.notna() & shares.notna()
 housing, shares = housing.where(both), shares.where(both)

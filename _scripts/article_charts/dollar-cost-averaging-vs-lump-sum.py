@@ -82,8 +82,8 @@ def charts() -> tuple[dict, dict]:
     shiller.index = shiller.index.astype(str)
     stocks = (shiller["Price"] + shiller["Dividend"] / 12) / shiller["Price"].shift(1) - 1
 
-    bills_yearly = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True).astype(float)
-    equity_yearly = economics.get_long_run_asset_returns(asset_class="equity", accept_licence=True).astype(float)
+    bills_yearly = economics.get_long_run_asset_returns(asset_class="bills").astype(float)
+    equity_yearly = economics.get_long_run_asset_returns(asset_class="equity").astype(float)
     for frame in (bills_yearly, equity_yearly):
         frame.index = [int(str(year)[:4]) for year in frame.index]
 

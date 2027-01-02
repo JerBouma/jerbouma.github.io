@@ -229,8 +229,8 @@ def charts():
 
     # 5. sixteen markets
     jst = Economics(start_date="1870-01-01", end_date="2020-12-31")
-    equity = jst.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float)
-    govt = jst.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=None).astype(float)
+    equity = jst.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float)
+    govt = jst.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=None).astype(float)
     equity.index = govt.index = [int(str(y)[:4]) for y in equity.index]
     rows = {}
     for country in equity.columns:

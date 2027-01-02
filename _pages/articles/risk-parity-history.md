@@ -377,9 +377,9 @@ from financetoolkit.portfolio.construction.optimization.optimization_model impor
 economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
 
 # yearly total returns of shares, long-term government bonds and bills in 16 markets (Jorda-Schularick-Taylor)
-equity = economics.get_long_run_asset_returns(asset_class="equity", accept_licence=True, rounding=None)
-bonds = economics.get_long_run_asset_returns(asset_class="bonds", accept_licence=True, rounding=None)
-bills = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True, rounding=None)
+equity = economics.get_long_run_asset_returns(asset_class="equity", rounding=None)
+bonds = economics.get_long_run_asset_returns(asset_class="bonds", rounding=None)
+bills = economics.get_long_run_asset_returns(asset_class="bills", rounding=None)
 
 
 def sharpe(x, cash):

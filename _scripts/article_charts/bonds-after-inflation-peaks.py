@@ -48,8 +48,8 @@ def load():
     shiller = economics.get_shiller_stock_market_data()
     shiller.index = pd.PeriodIndex(shiller.index.astype(str), freq="M")
     shiller = shiller.loc[:"2025-12"].astype(float)
-    nominal = economics.get_long_run_asset_returns(asset_class="bonds", real=False, accept_licence=True).astype(float)
-    real = economics.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True).astype(float)
+    nominal = economics.get_long_run_asset_returns(asset_class="bonds", real=False).astype(float)
+    real = economics.get_long_run_asset_returns(asset_class="bonds", real=True).astype(float)
     return shiller, nominal, real
 
 

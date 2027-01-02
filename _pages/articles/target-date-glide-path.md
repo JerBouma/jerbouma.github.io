@@ -274,8 +274,8 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly returns after inflation, 16 countries, 1871 to 2020
-equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None).astype(float)
-bonds = economics.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=None).astype(float)
+equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None).astype(float)
+bonds = economics.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=None).astype(float)
 equity.index = bonds.index = [int(str(year)[:4]) for year in equity.index]
 
 year = np.arange(40)

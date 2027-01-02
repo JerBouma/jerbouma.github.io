@@ -178,7 +178,7 @@ def charts() -> tuple[dict, dict]:
     # 4. sixteen markets
     frames = {}
     for asset in ("equity", "bonds"):
-        frames[asset] = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True).astype(float)
+        frames[asset] = economics.get_long_run_asset_returns(asset_class=asset, real=True).astype(float)
         frames[asset].index = [int(str(year)[:4]) for year in frames[asset].index]
     result, pooled = {}, []
     for country in frames["equity"].columns:

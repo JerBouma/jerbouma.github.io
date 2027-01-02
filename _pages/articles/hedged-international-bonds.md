@@ -307,8 +307,8 @@ years = pd.DataFrame({
 
 # the long-run check: yearly bond and bill returns from 1974, the hedge earning the gap between the bill rates
 long_run = Economics(start_date="1974-01-01", end_date="2020-12-31")
-long_bonds = long_run.get_long_run_asset_returns(asset_class="bonds", countries=countries, accept_licence=True)
-long_bills = long_run.get_long_run_asset_returns(asset_class="bills", countries=countries, accept_licence=True)
+long_bonds = long_run.get_long_run_asset_returns(asset_class="bonds", countries=countries)
+long_bills = long_run.get_long_run_asset_returns(asset_class="bills", countries=countries)
 long_hedged = pd.DataFrame({
     country: (((1 + long_bonds.drop(columns=country)) / (1 + long_bills.drop(columns=country))).mul(1 + long_bills[country], axis=0) - 1).mean(axis=1)
     for country in long_bonds.columns

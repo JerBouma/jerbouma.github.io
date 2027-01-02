@@ -140,9 +140,9 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly real total returns of shares, long-term government bonds and short-term bills in 16 markets (Jorda-Schularick-Taylor)
-equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None)
-bonds = economics.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=None)
-bills = economics.get_long_run_asset_returns(asset_class="bills", real=True, accept_licence=True, rounding=None)
+equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None)
+bonds = economics.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=None)
+bills = economics.get_long_run_asset_returns(asset_class="bills", real=True, rounding=None)
 for data in (equity, bonds, bills):
     data.index = [int(str(year)[:4]) for year in data.index]
 
@@ -180,9 +180,9 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly real total returns of housing, shares and short-term bills in 16 markets (Jorda-Schularick-Taylor)
-housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, accept_licence=True, rounding=None)
-equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=None)
-bills = economics.get_long_run_asset_returns(asset_class="bills", real=True, accept_licence=True, rounding=None)
+housing = economics.get_long_run_asset_returns(asset_class="housing", real=True, rounding=None)
+equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=None)
+bills = economics.get_long_run_asset_returns(asset_class="bills", real=True, rounding=None)
 for data in (housing, equity, bills):
     data.index = [int(str(year)[:4]) for year in data.index]
 

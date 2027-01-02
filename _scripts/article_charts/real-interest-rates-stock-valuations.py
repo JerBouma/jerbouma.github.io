@@ -125,7 +125,7 @@ def charts() -> tuple[dict, dict]:
 
     # 4. sixteen markets: the return in years and decades in which the real yield fell or rose
     long = Economics(start_date="1900-01-01", end_date="2020-12-31", rounding=8)
-    shares = long.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)[COUNTRIES]
+    shares = long.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)[COUNTRIES]
     yields = long.get_long_term_interest_rate(COUNTRIES, period="yearly").astype(float)[COUNTRIES]
     prices = long.get_inflation_rate(COUNTRIES, period="yearly").astype(float)[COUNTRIES]
     for frame in (shares, yields, prices):

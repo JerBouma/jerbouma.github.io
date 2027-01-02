@@ -89,7 +89,7 @@ def asset_classes(economics) -> tuple:
     """The chart of shares against bonds, bills and housing in sixteen countries, and the numbers the text uses."""
     returns = {}
     for asset in ("equity", "bonds", "bills", "housing"):
-        frame = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True).astype(float)
+        frame = economics.get_long_run_asset_returns(asset_class=asset, real=True).astype(float)
         frame.index = frame.index.astype(str)
         returns[asset] = frame
     equity = returns["equity"]
@@ -294,7 +294,7 @@ def charts() -> dict:
     }
 
     # --- sixteen countries, yearly real equity returns 1870 to 2020 ---
-    equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+    equity = economics.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
     equity.index = equity.index.astype(str)
     jst_us, jst_others = equity["United States"], equity.drop(columns="United States")
     us_fell = jst_us < -0.10

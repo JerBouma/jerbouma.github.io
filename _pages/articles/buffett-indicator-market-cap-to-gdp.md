@@ -212,7 +212,7 @@ ratios = economics.get_stock_market_capitalization_to_gdp_ratio(countries, perio
 
 # the licence of this database is for non-commercial use
 history = Economics(start_date="1900-01-01", end_date="2020-12-31", rounding=8)
-shares = history.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)[countries]
+shares = history.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)[countries]
 next_ten_years = np.expm1(np.log1p(shares).rolling(10).mean().shift(-10))
 
 data = pd.DataFrame({"Relative": (ratios / ratios.mean()).stack(), "Return": next_ten_years.stack()}).dropna()

@@ -296,7 +296,7 @@ home_ahead = (home > abroad).values.mean()
 
 # 1900 to 2015 after inflation, the countries with a return for every year
 economics = Economics(start_date="1900-01-01", end_date="2015-12-31")
-century = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=8)
+century = economics.get_long_run_asset_returns(asset_class="equity", real=True, rounding=8)
 century = century.dropna(axis=1)
 mix = century.mean(axis=1)
 since_1900 = century.apply(per_year, periods=1).sort_values(ascending=False)
