@@ -1,6 +1,9 @@
 # See ratios.yml for how an entry works.
 
 earnings-surprise:
+  names:
+    "reported": "Reported earnings per share | $2.50"
+    "estimate": "Average estimate of the analysts | $2.00"
   title: "Reported earnings of 2.50 a share beat the estimate of 2.00 by 25%"
   lead: >-
     Take a company for which analysts expect earnings of 2.00 a share and that reports 2.50. The surprise
@@ -15,6 +18,13 @@ earnings-surprise:
   formula: 0
   chart: 'Nvidia beat the estimates on each of six report dates in 2024 and 2025, yet its shares did worse than expected after four of them:'
 analyst-consensus:
+  names:
+    "Strong Buy": "Analysts who say strong buy, counted as 1 | 4"
+    "Buy": "Analysts who say buy, counted as 2 | 8"
+    "Hold": "Analysts who say hold, counted as 3 | 6"
+    "Sell": "Analysts who say sell, counted as 4 | 2"
+    "Strong Sell": "Analysts who say strong sell, counted as 5 | 0"
+    "Analysts": "Number of analysts | 20"
   title: "Recommendations of 20 analysts: 2.3 on average, between buy and hold"
   lead: >-
     Take a share that 20 analysts follow. A strong buy counts as 1 and a strong sell as 5, so a lower
@@ -33,6 +43,9 @@ analyst-consensus:
   formula: 2
   chart: 'How analysts rate Apple, Nvidia and Microsoft, from strong buy to strong sell:'
 balance-sheet-statements:
+  names:
+    "Line": "Inventory | 50"
+    "Total Assets": "Total assets | 200"
   title: "Inventory of 50 is 25% of all assets"
   lead: >-
     Take a company with 200 of assets, of which 50 is inventory. Debts of 120 and equity of 80 pay for
@@ -46,6 +59,9 @@ balance-sheet-statements:
   formula: 0
   chart: 'The total debt of three American utilities rose every year from 2021 to 2025:'
 income-statements:
+  names:
+    "Line": "Net income | 15"
+    "Revenue": "Revenue | 100"
   title: "Of 100 in revenue, 15 is left as net income: 15%"
   lead: >-
     Take a company that sells for 100. The goods cost it 45, running the business 25, and interest and
@@ -59,6 +75,9 @@ income-statements:
   formula: 0
   chart: 'Nike''s revenue was about the same in 2025 as in 2021, but its net income halved:'
 cash-flow-statements:
+  names:
+    "Line": "Operating cash flow | 30"
+    "Revenue": "Revenue | 100"
   title: "Operations turn 100 of revenue into 30 of cash: 30%"
   cut:
     - "The cash flow statement covers a period, so its lines are flows and trailing results add them up."
@@ -76,6 +95,9 @@ cash-flow-statements:
   formula: 0
   chart: 'Chevron paid its dividend from its free cash flow in every year from 2021 to 2025:'
 commitment-of-traders:
+  names:
+    "Non Commercial Net": "Net position of the large speculators | 40 contracts"
+    "Open Interest": "Open interest, all open contracts | 200 contracts"
   title: "Speculators are 40 contracts net long, 20% of all open contracts"
   cut:
     - "The CFTC classifies as commercial the traders who use futures to hedge their business, so a large commercial net short in a commodity reflects the hedging of physical supply rather than a bearish view."
@@ -93,6 +115,9 @@ commitment-of-traders:
   numbers: "\\frac{[o:40]}{[a:200]} = 20\\%"
   chart: 'The positions of speculators in gold futures in 2025. They held far more long contracts than short ones:'
 short-interest:
+  names:
+    "Short Interest": "Shares sold short | 12 million"
+    "Average Daily Volume": "Average daily trading volume | 3 million"
   title: "Buying back all shares sold short takes 4 days of trading"
   lead: >-
     Take a share of which 12 million are sold short, while 3 million change hands on an average day. Buying
@@ -186,6 +211,12 @@ clear-cache:
 look-ahead-bias:
   chart: 'Apple''s price-to-earnings ratio falls from 45 to 36 on 31 October 2025, the day its annual report was filed. Before that day nobody could have used the new earnings:'
 short-selling:
+  names:
+    "P_{0}": "Price at which the shares are sold | $100"
+    "P_{1}": "Price at which they are bought back | $80"
+    "N": "Number of shares | 10"
+    "C": "Cost of borrowing the shares | $20"
+  yaxis: "Profit of the short seller | $"
   title: "A fall from 100 to 80 earns the short seller 180"
   lead: "Take an investor who borrows 10 shares and sells them at 100. They buy them back at 80 and pay 20 for the loan:"
   draw: true

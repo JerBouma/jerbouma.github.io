@@ -1037,7 +1037,10 @@ module DocsMetricPages
     out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
     out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n"
     out << "#{ill['lead']}\n\n" << DocsIllustrations.figure(ill, page_key) << "\n\n" if DocsIllustrations.kind(ill)
-    out << illustrated_formula(formulas, ill) << "\n\n" if formulas.any?
+    if formulas.any?
+      out << DocsValueTable.html(formulas.last.gsub(/\A\$\$\s*|\s*\$\$\z/, ""), ill, page_key) << "\n\n" if DocsValueTable.any?(ill)
+      out << illustrated_formula(formulas, ill) << "\n\n"
+    end
     out << "<!--terms-->\n\n#{where.join("\n\n")}\n\n<!--/terms-->\n\n" if where.any?
     out << folded_steps(folded, steps, others)
     if prose.any?

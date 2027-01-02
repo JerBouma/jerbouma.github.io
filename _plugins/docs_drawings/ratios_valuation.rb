@@ -32,26 +32,9 @@ module DocsIllustrations
 
   # a curve: a low price is a high yield
   DRAWINGS["ratios/earnings-yield"] = lambda do |d|
-    left, top, h = d.s(60, 34), 30, d.s(196, 172)
-    w = d.w - left - d.s(180, 6)
-    x = ->(v) { left + (v - 4) * w / 36.0 }
-    y = ->(v) { top + h - v * h / 25.0 }
-    pts = (0..72).map { |i| v = 4 + i * 0.5; [x.(v), y.(100.0 / v)] }
-    d.path(d.poly(pts) + "L#{x.(40)} #{y.(0)}L#{x.(4)} #{y.(0)}Z", "f-m")
-    d.path(d.poly(pts), "p-t", :width => 3)
-    d.path("M#{left} #{y.(10)}H#{x.(10)}V#{y.(0)}", "p-m p-dash")
-    d.circle(x.(10), y.(10), 8, "o-t")
-    d.t(x.(10) + 16, y.(10) - 6, ["This share: a P/E of 10 yields 10%", "P/E of 10: 10%"], "o-t")
-    d.circle(x.(5), y.(20), 5, "t")
-    d.t(x.(5) + 14, y.(20) + 2, ["Cheap: a P/E of 5 yields 20%", "P/E of 5: 20%"], "m")
-    d.circle(x.(33.3), y.(3), 5, "t")
-    d.t(x.(33.3), y.(3) - 14, ["Expensive: a P/E of 33 yields 3%", "33: 3%"], "m", :mid)
-    [5, 10, 20, 30, 40].each { |v| d.t(x.(v), top + h + 20, v.to_s, v == 10 ? "a-t" : "m", :mid, :bold => v == 10) }
-    [10, 20].each { |v| d.t(left - 8, y.(v) + 5, "#{v}%", v == 10 ? "o-t" : "m", :end, :bold => v == 10) }
-    d.t(0, 14, "Earnings yield", "t")
-    d.t(d.s(d.w - 150, d.w), top + h + d.s(20, 40), "P/E", "t", d.s(:start, :end))
-    d.line(left, top + h, left + w, top + h, "l")
-    top + h + d.s(26, 46)
+    d.plot(["Earnings yield", "Earnings yield"], [4, 40], [0, 26.5], [[:under, ->(v) { 100.0 / v }, 4, 40, :m], [:line, ->(v) { 100.0 / v }, :t], [:line, [[4, 10], [10, 10], [10, 0]], :m, true],
+                                                                      [:dot, 10, 10, :o, ["This share: a P/E of 10 yields 10%", "P/E of 10: 10%"], :upright], [:dot, 5, 20, :m, ["P/E of 5: 20%", "P/E of 5: 20%"], :right], [:dot, 33.3, 3, :m, ["P/E of 33: 3%", "P/E of 33: 3%"], :up]],
+           :ticks => [[5, "5"], [10, "10"], [20, "20"], [30, "30"], [40, "40"]], :xname => ["Price to earnings ratio", "Price to earnings ratio"])
   end
 
   DRAWINGS["ratios/tangible-asset-value"] = lambda do |d|
@@ -67,7 +50,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/shareholder-yield"] = lambda do |d|
-    d.zoom(["Market value: 1,000", "Market value: 1,000"], :m, [50, :m], [950, :n, nil, ["The rest: 950", "The rest: 950"]], [[20, :a, ["Dividends: 2%", "Dividends: 2%"]], [30, :o, ["Share buybacks: 3%", "Buybacks: 3%"]]])
+    d.zoom(["Market value: 1,000", "Market value: 1,000"], :m, [50, :m], [950, :n, nil, ["Remaining value: 950", "Remaining value: 950"]], [[20, :a, ["Dividends: 2%", "Dividends: 2%"]], [30, :o, ["Share buybacks: 3%", "Buybacks: 3%"]]])
   end
 
   DRAWINGS["ratios/sbc-adjusted-free-cash-flow"] = lambda do |d|
@@ -87,7 +70,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/price-to-tangible-book"] = lambda do |d|
-    d.stack(["Market value: 300", "Market value: 300"], [100, :a, ["Tangible book value", "Tangible"]], [200, :o, ["Paid on top of it", "On top"]])
+    d.stack(["Market value: 300", "Market value: 300"], [100, :a, ["Tangible book value", "Tangible"]], [200, :o, ["Price above the book value", "Price above the book value"]])
   end
 
   DRAWINGS["ratios/assets-to-market"] = lambda do |d|
@@ -102,8 +85,8 @@ module DocsIllustrations
     x, y, wd, h = d.s(110, 58), 12, d.s(700, 270), d.s(140, 124)
     d.rect(x, y, wd, h, "u-a", 3)
     d.rect(x, y, wd / 10.0, h, "u-o", 3)
-    (1..9).each { |i| d.line(x + i * wd / 10.0, y, x + i * wd / 10.0, y + h, "inner") }
-    d.t(x + wd * 0.55, y + h / 2 + 6, ["Free cash flow: 10 x 2 = 20", "10 x 2 = 20"], "t", :mid, :size => d.s(20, 16))
+    (1..9).each { |i| d.line(x + i * wd / 10.0, y + 34, x + i * wd / 10.0, y + h, "inner") }
+    d.t(x + wd * 0.55, y + 23, ["Free cash flow: 10 x 2 = 20", "10 x 2 = 20"], "t", :mid, :size => d.s(20, 16))
     d.path("M#{x - 8} #{y}h-7V#{y + h}h7", "p-o", :width => 1.5)
     d.t(x - 24, y + h / 2, ["2 per|share", "2 per|share"], "o-t", :end)
     d.brace(x, x + wd, y + h + 6)

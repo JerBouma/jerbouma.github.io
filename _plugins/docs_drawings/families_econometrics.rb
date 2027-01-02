@@ -23,7 +23,7 @@ module DocsIllustrations
       given(plot(["A monthly series over three years, and its trend", "A series and its trend"], [0, 35], [89.73, 109.45],
                  [[:line, MONTHS.each_with_index.map { |y, i| [i, y] }, :n], [:line, [[0, 94.5], [35, 103.25]], :a], [:gap, 22, 100, 104, :o, nil], [:dot, 22, 103, dot]],
                  ticks: [[0, "Year 1"], [12, "Year 2"], [24, "Year 3"]], xname: "Month"),
-            ["Monthly series", :n, :line], [["Trend: the average of the year around it, 100", "Trend: 100"], :a, :line], [["Season: the usual gap in that month, 4", "Season: 4"], :o, :line], *notes)
+            ["Monthly series", :n, :line], [["Trend: the average of the year around it, 100", "Trend: 100"], :a, :line], [["Season: usual difference in that month, 4", "Season: 4"], :o, :line], *notes)
     end
   end
 
@@ -48,7 +48,7 @@ module DocsIllustrations
       given(plot(["Chance that the stock rises, for each market return (%)", "Chance of a rise (%)"], [-6, 6], [0, 112],
                  [[:line, ->(x) { 100 * curve.(x) }, :m], [:dot, 2, share, :a, ["Up 2%: #{share}%", "Up 2%: #{share}%"], :upleft]],
                  ticks: [[-6, "-6%"], [0, "0%"], [2, "2%"], [6, "6%"]], xname: "Return of the market"),
-            [["Market return on the day: 2%", "Market: 2%"], :a], [["Coefficient on the market: 0.4", "Coefficient: 0.4"], :o], [["Grey curve: chance of a rise", "Grey: chance"], :m, :line])
+            [["Market return on the day: 2%", "Market: 2%"], :a], [["Coefficient on the market: 0.4", "Coefficient: 0.4"], :o], [["Curve: probability of a rise", "Probability of a rise"], :m, :line])
     end
   end
 
@@ -61,11 +61,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/forecast-error"] = lambda do |d|
-    d.given(d.plot(["Actual value and forecast on four days", "Actual and forecast"], [0.5, 4.5], [8.5, 16.0], [[:gap, 1, 10, 11, :m, nil], [:gap, 2, 12, 10, :m, nil], [:gap, 4, 12, 15, :m, nil], [:dots, [[1, 10], [2, 12], [3, 13], [4, 12]], :o], [:dots, [[1, 11], [2, 10], [3, 13], [4, 15]], :a]], :ticks => [[1, ["Off by 1", "1"]], [2, ["Off by 2", "2"]], [3, ["Right", "0"]], [4, ["Off by 3", "3"]]]), [["Actual values: 11, 10, 13 and 15", "Actual values"], :a, :dot], [["Forecasts: 10, 12, 13 and 12", "Forecasts"], :o, :dot], [["Grey lines: the errors, 1, 2, 0 and 3", "Errors"], :m, :line], [["Days: 4", "Days: 4"], :v])
+    d.given(d.plot(["Actual value and forecast on four days", "Actual and forecast"], [0.5, 4.5], [8.5, 16.0], [[:gap, 1, 10, 11, :m, nil], [:gap, 2, 12, 10, :m, nil], [:gap, 4, 12, 15, :m, nil], [:dots, [[1, 10], [2, 12], [3, 13], [4, 12]], :o], [:dots, [[1, 11], [2, 10], [3, 13], [4, 15]], :a]], :ticks => [[1, ["Off by 1", "1"]], [2, ["Off by 2", "2"]], [3, ["No error", "No error"]], [4, ["Off by 3", "3"]]]), [["Actual values: 11, 10, 13 and 15", "Actual values"], :a, :dot], [["Forecasts: 10, 12, 13 and 12", "Forecasts"], :o, :dot], [["Grey lines: the errors, 1, 2, 0 and 3", "Errors"], :m, :line], [["Days: 4", "Days: 4"], :v])
   end
 
   DRAWINGS["econometrics/mean-absolute-error"] = lambda do |d|
-    d.given(d.plot(["Actual value and forecast on four days", "Actual and forecast"], [0.5, 4.5], [8.5, 16.0], [[:gap, 1, 10, 11, :m, nil], [:gap, 2, 12, 10, :m, nil], [:gap, 4, 12, 15, :m, nil], [:dots, [[1, 10], [2, 12], [3, 13], [4, 12]], :o], [:dots, [[1, 11], [2, 10], [3, 13], [4, 15]], :a]], :ticks => [[1, ["Off by 1", "1"]], [2, ["Off by 2", "2"]], [3, ["Right", "0"]], [4, ["Off by 3", "3"]]]), [["Actual values: 11, 10, 13 and 15", "Actual values"], :a, :dot], [["Forecasts: 10, 12, 13 and 12", "Forecasts"], :o, :dot], [["Grey lines: the errors, 1, 2, 0 and 3", "Errors"], :m, :line], [["Days: 4", "Days: 4"], :v])
+    d.given(d.plot(["Actual value and forecast on four days", "Actual and forecast"], [0.5, 4.5], [8.5, 16.0], [[:gap, 1, 10, 11, :m, nil], [:gap, 2, 12, 10, :m, nil], [:gap, 4, 12, 15, :m, nil], [:dots, [[1, 10], [2, 12], [3, 13], [4, 12]], :o], [:dots, [[1, 11], [2, 10], [3, 13], [4, 15]], :a]], :ticks => [[1, ["Off by 1", "1"]], [2, ["Off by 2", "2"]], [3, ["No error", "No error"]], [4, ["Off by 3", "3"]]]), [["Actual values: 11, 10, 13 and 15", "Actual values"], :a, :dot], [["Forecasts: 10, 12, 13 and 12", "Forecasts"], :o, :dot], [["Grey lines: the errors, 1, 2, 0 and 3", "Errors"], :m, :line], [["Days: 4", "Days: 4"], :v])
   end
 
   DRAWINGS["econometrics/binary-choice-regression"] = lambda do |d|
@@ -85,11 +85,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/wright-rank-score-test"] = lambda do |d|
-    d.given(d.signed(["Score of each day by its rank, on a normal curve", "Score of each day"], [0.61, 0.91, -0.35, -1.34, 0.11, 1.34, -0.91, -0.11, 0.35, -0.61], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Over two days: 0.72", "Two days: 0.72"], :a], [["Over one day: 0.69", "One day: 0.69"], :o], [["Variance of the ratio: 0.1", "Its variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
+    d.given(d.signed(["Score of each day by its rank, on a normal curve", "Score of each day"], [0.61, 0.91, -0.35, -1.34, 0.11, 1.34, -0.91, -0.11, 0.35, -0.61], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Variance over two days: 0.72", "Two days: 0.72"], :a], [["Variance over one day: 0.69", "One day: 0.69"], :o], [["Asymptotic variance: 0.1", "Variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
   end
 
   DRAWINGS["econometrics/wright-sign-test"] = lambda do |d|
-    d.given(d.signed(["Above (+1) or below (-1) the median return", "Above or below the median"], [1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, -1.0], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Over two days: 1.11", "Two days: 1.11"], :a], [["Over one day: 1.11", "One day: 1.11"], :o], [["Variance of the ratio: 0.1", "Its variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
+    d.given(d.signed(["Above (+1) or below (-1) the median return", "Above or below the median"], [1.0, 1.0, -1.0, -1.0, 1.0, 1.0, -1.0, -1.0, 1.0, -1.0], %i[b b b e b b b b b b], :labels => (1..10).map(&:to_s)), [["Variance over two days: 1.11", "Two days: 1.11"], :a], [["Variance over one day: 1.11", "One day: 1.11"], :o], [["Asymptotic variance: 0.1", "Variance: 0.1"], :v], [["The day with the fall of 20%", "The 20% fall"], :e, :bar])
   end
 
   DRAWINGS["econometrics/singular-value-decomposition-entropy"] = lambda do |d|
@@ -97,7 +97,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/shannon-entropy"] = lambda do |d|
-    d.given(d.signed(["How often each word of two days occurs (%)", "How often each word occurs (%)"], [40, 30, 20, 10], :a, :labels => ["Up, up", "Up, down", "Down, up", d.s("Down, down", "Both down")]), [["2 days in a word", "2 days in a word"], :o])
+    d.given(d.signed(["How often each word of two days occurs (%)", "How often each word occurs (%)"], [40, 30, 20, 10], :a, :labels => ["Up, up", "Up, down", "Down, up", d.s("Down, down", "Both down")]), [["2 days in a pattern", "2 days in a pattern"], :o])
   end
 
   DRAWINGS["econometrics/share-entropy"] = lambda do |d|
@@ -108,7 +108,7 @@ module DocsIllustrations
 
   DRAWINGS["econometrics/reality-check"] = ->(d) { d.beaten_plain(1.66, 160) }
 
-  DRAWINGS["econometrics/seasonal-decomposition"] = ->(d) { d.trend_and_season_plain(:v, [["Rest, what neither the trend nor the season explains: -1", "Rest: -1"], :v, :dot]) }
+  DRAWINGS["econometrics/seasonal-decomposition"] = ->(d) { d.trend_and_season_plain(:v, [["Residual, not explained by trend or season: -1", "Residual: -1"], :v, :dot]) }
 
   DRAWINGS["econometrics/classical-decomposition"] = ->(d) { d.trend_and_season_plain(:g, [["Value of that month: 103", "Month: 103"], :g, :dot]) }
 
@@ -131,7 +131,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["econometrics/d-agostino-pearson-test"] = lambda do |d|
-    d.given(d.signed(["Squared statistic for each departure from normal", "Squared statistic"],[4.41, 3.24],[:a,:o],:labels=>[d.s("Lean: -2.1","Lean"),d.s("Extremes: 1.8","Extremes")],:levels=>[[5.99,:e,["Limit: 5.99","Limit: 5.99"]]],:high=>d.s(150,140)), [["Lean squared: 4.41", "Lean: 4.41"],:a], [["Extremes squared: 3.24", "Extremes: 3.24"],:o], [["Total 7.65, above the limit of 5.99", "Total: 7.65"],:m])
+    d.given(d.signed(["Squared statistic for each departure from normal", "Squared statistic"],[4.41, 3.24],[:a,:o],:labels=>[d.s(["Skewness score: -2.1", "Skewness: -2.1"],"Skewness"),d.s(["Kurtosis score: 1.8", "Kurtosis: 1.8"],"Kurtosis")],:levels=>[[5.99,:e,["Limit: 5.99","Limit: 5.99"]]],:high=>d.s(150,140)), [["Lean squared: 4.41", "Lean: 4.41"],:a], [["Extremes squared: 3.24", "Extremes: 3.24"],:o], [["Total 7.65, above the limit of 5.99", "Total: 7.65"],:m])
   end
 
   DRAWINGS["econometrics/connectedness-diebold-yilmaz"] = lambda do |d|

@@ -26,7 +26,7 @@ module DocsIllustrations
       dots = returns.map { |v| y = piles[v] * 0.09; piles[v] += 1; [v, y] }
       items = [[:fill, [[xs[0], 0], *shape, [xs[1], 0]], :a], [:line, shape, :a],
                [:line, [[mode, 0], [mode, 1.08]], :m, true], [:line, [[middle, 0], [middle, 1.2]], :m, true], [:line, [[mean, 0], [mean, 1.02]], :o],
-               [:text, mode + near, 1.08, ["Most common", "Most common"], :m, out[0]], [:text, middle + near, 1.24, ["Middle", "Middle"], :m, out[0]],
+               [:text, mode + near, 1.08, ["Mode", "Mode"], :m, out[0]], [:text, middle + near, 1.24, ["Median", "Median"], :m, out[0]],
                [:text, mean - near, 1.02, ["Average: #{num(mean)}%", "Average: #{num(mean)}%"], :o, out[1]], [:text, tail[0], tail[1], tail[2], :a, :mid], [:dots, dots, :a]]
       items << [:line, [[mean - out[2] * sd, 0.13], [mean, 0.13]], :v] << [:text, mean - out[2] * sd / 2.0, 0.18, spread, :v, :mid] if spread
       given(plot(["Returns", "Returns"], xs, [-0.05, 1.34], items, :ticks => ticks, :xname => ["Daily return", "Daily return"]), *notes)
@@ -98,7 +98,7 @@ module DocsIllustrations
       items = [[:line, (0..100).map { |i| v = -3 + i * 0.06; [v, curve.(v)] }, :m], *bars, [:text, -1.72, y * 0.28, ["#{name}: #{total}", "#{name}: #{total}"], :t, :start]]
       items << [:dot, 2, curve.(2), :m, ["After a rise: #{rise}", "Rise: #{rise}"], :down] if rise
       from = plot(["Variance", "Variance"], [-3, 3], [0, top], items, :ticks => [[-2, "-2#{sign}"], [0, "0#{sign}"], [2, "2#{sign}"]], :xname => unit)
-      given(from, [["Curve: the result for each shock", "Curve: the result for each shock"], :m, :line], *parts.map { |_, tone, label| [label, tone, :bar] })
+      given(from, [["Curve: value for each shock", "Curve: value for each shock"], :m, :line], *parts.map { |_, tone, label| [label, tone, :bar] })
     end
 
     # points on logarithmic axes with a straight line through them, and how far it rises over how far it runs
@@ -114,7 +114,7 @@ module DocsIllustrations
 
     # a table of monthly returns with a row for each year, green above zero and pink below; the first row is outlined
     def calendar(years)
-      left, high = s(52, 32), s(34, 28)
+      left, high = s(52, 38), s(34, 28)
       wide = (w - left) / 13.0
       most = years.values.flatten.map(&:abs).max.to_f
       months = s(%w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Year], %w[J F M A M J J A S O N D Yr])
@@ -125,7 +125,7 @@ module DocsIllustrations
         total = ((values.inject(1.0) { |a, v| a * (1 + v / 100.0) } - 1) * 100).round
         [*values, total].each_with_index do |v, c|
           @out << %(<rect class="#{v.zero? ? 'f-m' : v.negative? ? 'f-e' : 'f-g'}" style="fill-opacity:#{(0.12 + [v.abs / most, 1].min * 0.6).round(2)}" x="#{(left + c * wide + 1).round(1)}" y="#{y + 1}" width="#{(wide - 2).round(1)}" height="#{high - 2}" rx="2"/>)
-          lab(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, r.zero? && c < 12 ? :a : :t, :mid, :bold => c == 12 || r.zero?)
+          lab(left + (c + 0.5) * wide, y + high / 2.0 + 5, v.to_s, r.zero? && c < 12 ? :a : :t, :mid, :bold => c == 12 || r.zero?, :size => size_in(v.to_s, wide - 6, size))
         end
       end
       path("M#{(left + 1).round(1)} 25h#{(12 * wide - 2).round(1)}v#{high - 2}h-#{(12 * wide - 2).round(1)}z", "p-a", :width => 2.5)
@@ -170,7 +170,7 @@ module DocsIllustrations
         items << [:text, i + 1, v.negative? ? v - reach * 0.15 : v + reach * 0.07, num(v), tones[i], :mid]
       end
       from = plot(["Correlation", "Correlation"], [0.4, far], [-reach, reach], items, :zero => true, :ticks => lags.each_index.map { |i| [i + 1, i.zero? ? ["1 day apart", "1 day"] : "#{i + 1}"] }, :xname => ["Days apart", "Days apart"])
-      given(from, *notes, [["Range that chance alone stays in", "Range that chance stays in"], :m, :bar])
+      given(from, *notes, [["Range expected by chance", "Range expected by chance"], :m, :bar])
     end
 
     # the money in two stocks against the risk that each of them brings
@@ -208,17 +208,17 @@ module DocsIllustrations
       least, most = shown.minmax
       tall = most - least
       up = panel(0) do
-        plot(nil, xs, [least - tall * 0.08, most + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top + [[:text, from, most + tall * 0.14, [priced, priced], :m, :start]], :high => s(116, 100), :right => 34)
+        plot(nil, xs, [least - tall * 0.08, most + tall * 0.24], (dashed ? [[:line, days.(price), :m, true]] : []) + top, :high => s(116, 100), :axis => [priced, nil, "m"])
       end
       items = zones ? [[:fill, [[xs[0], levels.max], [xs[1], levels.max], [xs[1], range[1]], [xs[0], range[1]]], :n], [:fill, [[xs[0], levels.min], [xs[1], levels.min], [xs[1], range[0]], [xs[0], range[0]]], :n]] : []
-      items += levels.flat_map { |v| [[:level, v, :m, nil], [:text, xs[1] + (xs[1] - xs[0]) * 0.02, v - (range[1] - range[0]) * 0.035, num(v), :m, :start]] }
+      items += levels.flat_map { |v| [[:level, v, :m, nil]] }
       items += more + lines.map { |list, tone| [:line, days.(list), tone] }
       items << [:dot, from + price.size - 1, lines[0][0].last, lines[0][1]] if last
       name = name.map { |l| "#{l}: #{last}" } if last
-      items << [:text, from, range[1] + (range[1] - range[0]) * 0.08, name, lines[0] ? lines[0][1] : :m, :start]
+      axis = [s(*name), (levels.map { |v| [v, num(v)] } if levels.any?), INKS[lines[0] ? lines[0][1] : :m]]
       far = from + price.size - 1
       down = panel(up + 10) do
-        plot(nil, xs, [range[0], range[1] + (range[1] - range[0]) * 0.2], items, :zero => zero, :high => s(150, 132), :right => 34, :ticks => [[from, ["Start", "Start"]], [(from + far) / 2, ["#{price.size / 2}", "#{price.size / 2}"]], [far, ["Day #{price.size}", price.size.to_s]]])
+        plot(nil, xs, [range[0], range[1] + (range[1] - range[0]) * 0.06], items, :zero => zero, :high => s(150, 132), :axis => axis, :ticks => [[from, ["Start", "Start"]], [(from + far) / 2, ["#{price.size / 2}", "#{price.size / 2}"]], [far, ["Day #{price.size}", price.size.to_s]]])
       end
       given(down, *notes)
     end

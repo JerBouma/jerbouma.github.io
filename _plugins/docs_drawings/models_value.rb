@@ -5,7 +5,7 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   DRAWINGS["models/economic-value-added-eva"] = lambda do |d|
-    d.rows(100, [["Invested capital", "Invested capital"], :g, [[100, :g]]], [["Operating profit after tax", "Operating profit after tax"], :a, [[11, :a]], nil, ["3 more than the capital costs", "3 more than the cost"]], [["Cost of the capital", "Cost of the capital"], :o, [[8, :o]], nil, ["8% of 100", "8% of 100"]], :high => d.s(46, 42))
+    d.rows(100, [["Invested capital", "Invested capital"], :g, [[100, :g]]], [["Operating profit after tax", "Operating profit after tax"], :a, [[11, :a]], nil, ["Economic value added: 3", "Value added: 3"]], [["Weighted average cost of capital", "Cost of capital"], :o, [[8, :o]], nil, ["8% of 100", "8% of 100"]], :high => d.s(46, 42))
   end
 
   DRAWINGS["models/internal-growth-rate-igr"] = lambda do |d|
@@ -13,15 +13,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/graham-number"] = lambda do |d|
-    d.rows(47.4, [["Earnings per share", "Earnings per share"], :a, [[4, :a]]], [["Book value per share", "Book value per share"], :o, [[25, :o]]], [["Graham number: the most to pay", "Graham number: the most to pay"], :m, [[47.4, :m]]], :high => d.s(46, 42))
+    d.rows(47.4, [["Earnings per share", "Earnings per share"], :a, [[4, :a]]], [["Book value per share", "Book value per share"], :o, [[25, :o]]], [["Graham number: the maximum price", "Graham number: the maximum price"], :m, [[47.4, :m]]], :high => d.s(46, 42))
   end
 
   DRAWINGS["models/free-cash-flow-to-firm-fcff"] = lambda do |d|
-    d.flow([80, :a, ["NOPAT", "NOPAT"]], [20, :o, ["Depreciation", "Depr."]], [-60, :v, ["Capital expenditure", "Capex"]], [-10, :g, ["Working capital", "Working"]], [nil, :m, ["Free cash flow", "Free"]])
+    d.flow([80, :a, ["NOPAT", "NOPAT"]], [20, :o, ["Depreciation", "Depr."]], [-60, :v, ["Capital expenditure", "Capex"]], [-10, :g, ["Change in working capital", "Working"]], [nil, :m, ["Free cash flow", "Free"]])
   end
 
   DRAWINGS["models/free-cash-flow-to-equity-fcfe"] = lambda do |d|
-    d.rows(80, [["What comes in: 80", "What comes in: 80"], :t, [[50, :a, nil, ["Net income: 50", "Income: 50"]], [20, :o, nil, ["Depreciation: 20", "Depr.: 20"]], [10, :y, nil, ["Loans: 10", "10"]]]], [["What goes out, and what is left", "What goes out, and what is left"], :t, [[40, :v, nil, ["Capital expenditure: 40", "Capex: 40"]], [10, :g, nil, ["Stock: 10", "10"]], [30, :m, nil, ["Shareholders: 30", "Left: 30"]]]])
+    d.rows(80, [["Sources of the cash: 80", "Sources of the cash: 80"], :t, [[50, :a, nil, ["Net income: 50", "Income: 50"]], [20, :o, nil, ["Depreciation: 20", "Depr.: 20"]], [10, :y, nil, ["Loans: 10", "10"]]]], [["Uses of the cash: 80", "Uses of the cash: 80"], :t, [[40, :v, nil, ["Capital expenditure: 40", "Capex: 40"]], [10, :g, nil, ["Inventory: 10", "Inventory: 10"]], [30, :m, nil, ["Shareholders: 30", "Left: 30"]]]])
   end
 
   DRAWINGS["models/residual-income"] = lambda do |d|
@@ -87,7 +87,7 @@ module DocsIllustrations
 
   DRAWINGS["models/cash-runway"] = lambda do |d|
     items = (0..11).map { |i| [:bar, i, 120 - i * 10, 0, :b, 0.36] } + [[:line, [[0, 120], [12, 0]], :o], [:dot, 0, 120, :a, ["Cash: 120", "Cash: 120"], :upright], [:dot, 12, 0, :m], [:text, 12.3, 38, ["Out of cash after 12 months", "Out of cash"], :m, :end], [:text, 6.4, 66, ["10 less each month", "10 less each month"], :o, :start]]
-    d.plot(["Cash that is left", "Cash that is left"], [-0.6, 12.4], [0, 144], items, :ticks => [[0, "Now"], [3, "3"], [6, "6"], [9, "9"], [12, "12 months"]])
+    d.plot(["Remaining cash", "Remaining cash"], [-0.6, 12.4], [0, 144], items, :ticks => [[0, "Now"], [3, "3"], [6, "6"], [9, "9"], [12, ["12", "12"]]], :xname => "Month")
   end
 
   DRAWINGS["models/fundamental-growth-rate"] = lambda do |d|
@@ -97,7 +97,7 @@ module DocsIllustrations
   DRAWINGS["models/rule-of-40"] = lambda do |d|
     others = [[8, 22], [12, 12], [18, 8], [22, 24], [38, -6], [48, -12], [5, 28], [14, 34], [42, 8], [26, 4]]
     items = [[:fill, [[0, 40], [55, -15], [55, 45], [0, 45]], :n], [:line, [[0, 40], [55, -15]], :m, true], [:dots, others, :n], [:line, [[30, -20], [30, 15]], :a, true], [:line, [[0, 15], [30, 15]], :o, true], [:dot, 30, 15, :v, ["30% + 15% = 45%", "30 + 15 = 45%"], :upright],
-             [:text, 53, 40, ["Above 40% together", "Above 40%"], :m, :end], [:text, 2, -15, ["Below 40%", "Below 40%"], :m, :start], [:text, 1, 17, ["Margin: 15%", "15%"], :o, :start], [:text, 31, -17, ["Growth: 30%", "Growth: 30%"], :a, :start]]
+             [:text, 53, 40, ["Sum above 40%", "Sum above 40%"], :m, :end], [:text, 2, -15, ["Sum below 40%", "Sum below 40%"], :m, :start], [:text, 1, 17, ["Margin: 15%", "15%"], :o, :start], [:text, 31, -17, ["Growth: 30%", "Growth: 30%"], :a, :start]]
     d.given(d.plot(["Free cash flow margin", "Free cash flow margin"], [0, 55], [-20, 45], items, :ticks => [[10, "10%"], [30, "30%"], [50, "50%"]], :xname => ["Growth of revenue", "Growth of revenue"]), [["Other companies", "Other companies"], :n, :dot])
   end
 

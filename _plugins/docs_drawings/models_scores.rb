@@ -96,7 +96,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["models/fama-french-cost-of-equity"] = lambda do |d|
-    d.share(["Cost of equity: 10%", "Cost of equity: 10%"], [3, :a, ["Risk free rate", "Risk free"], "3%"], [5, :o, ["Market: 1.0 x 5%", "Market"], "5%"], [1, :v, ["Size", "Size"], "1%"], [1, :g, ["Value", "Value"], "1%"], :tone => :m)
+    d.share(["Cost of equity: 10%", "Cost of equity: 10%"], [3, :a, ["Risk-free rate", "Risk-free"], "3%"], [5, :o, ["Market: 1.0 x 5%", "Market"], "5%"], [1, :v, ["Size", "Size"], "1%"], [1, :g, ["Value", "Value"], "1%"], :tone => :m)
   end
 
 end
