@@ -737,6 +737,8 @@ The FRED key isn't asked for and doesn't travel with a request: the server reads
 
 #### Security Properties
 
+Signing in this way protects the API key as follows:
+
 - **No server-side credential storage**: the FMP API key lives only in the user's browser during the consent step, in memory for the at most 5 minutes until the authorization code is exchanged, and in the encrypted access token (24 hours) and refresh token (90 days) held by the MCP client. The server never writes it to a database or log.
 - **PKCE (S256)**: prevents an attacker who intercepts the authorization code redirect from exchanging the code for a token, because they do not have the `code_verifier` that only the originating client holds.
 - **Encrypted tokens**: tokens are encrypted and authenticated, so a forged or tampered token is rejected before any key is read, and a token in a log reveals nothing. An access token only works as an access token and a refresh token only as a refresh token.

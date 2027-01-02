@@ -119,7 +119,7 @@ From the 1950s the dividend yield, the dividend as a share of the price, fell. B
 
 ## Years Under Water
 
-At about 7% a year, buying power doubles roughly every ten years, but investors did not get it in a straight line. A drawdown is how far shares stand below their highest earlier level. It shows how deep the falls went and how long it took to get back, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices). Shares after inflation against their highest earlier level, with dividends reinvested and on price alone:
+At about 7% a year, buying power doubles roughly every ten years, but investors did not get it in a straight line. A drawdown is how far shares stand below their highest earlier level. It shows how deep the falls went and how long it took to get back, which is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices-finance-toolkit). Shares after inflation against their highest earlier level, with dividends reinvested and on price alone:
 
 {% capture code_below %}
 ```python

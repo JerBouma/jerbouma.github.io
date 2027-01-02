@@ -169,7 +169,7 @@ Profits had now started to fall as well. So at first investors paid less for the
 
 ## The Long Way Back
 
-A fall of close to four-fifths needs the index to grow to four and a half times its low before it is back where it started. A drawdown, the distance of a price to its highest earlier level, shows how long that takes. That is [what volatility leaves out of a fall that runs over months](/articles/risk-exposure-major-indices), because volatility only measures how much prices swing. The Nasdaq against its record of March 2000, in dollars and adjusted for consumer prices:
+A fall of close to four-fifths needs the index to grow to four and a half times its low before it is back where it started. A drawdown, the distance of a price to its highest earlier level, shows how long that takes. That is [what volatility leaves out of a fall that runs over months](/articles/risk-exposure-major-indices-finance-toolkit), because volatility only measures how much prices swing. The Nasdaq against its record of March 2000, in dollars and adjusted for consumer prices:
 
 {% capture code_recovery %}
 ```python

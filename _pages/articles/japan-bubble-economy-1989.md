@@ -102,7 +102,7 @@ down_years = (per_year.loc["1990":"2012"] < 0).sum()
 
 **At its low, in March 2009, the index was more than four fifths below its record.**
 
-The fall came in steps. The first one, in 1990, at one point took off almost half. Between the steps there were years that looked like a recovery, such as 1999, when technology shares rose around the world, and 2005. Each time the index went on to a lower low, the last one in the global financial crisis of 2008 and 2009. For a shareholder it meant one rally after another that turned out to be a false start. How long a [fall from a record lasts says more about its risk than how much prices swing from day to day](/articles/risk-exposure-major-indices).
+The fall came in steps. The first one, in 1990, at one point took off almost half. Between the steps there were years that looked like a recovery, such as 1999, when technology shares rose around the world, and 2005. Each time the index went on to a lower low, the last one in the global financial crisis of 2008 and 2009. For a shareholder it meant one rally after another that turned out to be a false start. How long a [fall from a record lasts says more about its risk than how much prices swing from day to day](/articles/risk-exposure-major-indices-finance-toolkit).
 
 ## Land Went On Falling
 

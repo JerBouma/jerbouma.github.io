@@ -2182,7 +2182,7 @@ module DocsMetricPages
   # links in page content that still point at an anchor on a class page
   # (/projects/financetoolkit/docs/performance#get_sharpe_ratio) go straight
   # to the new page
-  LINK = %r{href="((?:https?://(?:www\.)?jeroenbouma\.com)?(/projects/financetoolkit/docs(?:/[a-z]+)?)#(\w+))"}i
+  LINK = %r{href="((?:https?://(?:www\.)?jeroenbouma\.com)?(/projects/financetoolkit/docs(?:/[a-z-]+)?)#(\w+))"}i
 
   def rewrite_links(doc)
     return if URL_MAP.empty? || doc.output_ext != ".html" || doc.output.nil?
