@@ -177,7 +177,7 @@ Berkshire's Goldman preferred shares paid 10% a year and its warrants allowed it
 
 **Limits:** the return on equity here includes the preferred shares in equity, so it is lower than the return on common equity Goldman reports (4.9% for 2008, where this measure gives 3.8%). Total assets also moved with accounting rules for netting derivatives and with what Goldman held for clients, so the leverage figure is a rough guide. The share prices leave out dividends.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([return on equity docs](/projects/financetoolkit/docs/ratios/return-on-equity)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([return on equity docs](/projects/financetoolkit/docs/ratios/return-on-equity-roe)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
 **Further reading:** the Financial Crisis Inquiry Commission's [final report](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf){:target="_blank"} (2011), with chapters on the run on the investment banks in September 2008; and Charles D. Ellis, *The Partnership: The Making of Goldman Sachs* (2008), on the long debate among the partners about going public.
 

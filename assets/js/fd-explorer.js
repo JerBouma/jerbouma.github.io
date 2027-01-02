@@ -18,19 +18,19 @@
   var PAGE = 50;
 
   var CLASSES = {
-    equities: { label: 'Equities', method: 'get_stock_list', asset: 'stocks', words: true, variable: 'equities',
+    equities: { label: 'Equities', method: 'get_stock_list', asset: 'stocks', variable: 'equities',
       filters: ['country', 'sector', 'industry_group', 'industry', 'market_cap', 'market', 'currency'],
       table: ['country', 'sector', 'industry', 'market_cap', 'market'] },
-    etfs: { label: 'ETFs', method: 'get_etf_list', asset: 'etfs', words: true, variable: 'etfs',
+    etfs: { label: 'ETFs', method: 'get_etf_list', asset: 'etfs', variable: 'etfs',
       filters: ['category_group', 'category', 'family', 'exchange', 'currency'],
       table: ['category', 'family', 'exchange', 'currency'] },
-    indices: { label: 'Indices', method: 'get_index_list', asset: 'indices', words: true, variable: 'indices',
+    indices: { label: 'Indices', method: 'get_index_list', asset: 'indices', variable: 'indices',
       filters: ['category_group', 'category', 'exchange', 'currency'],
       table: ['category_group', 'category', 'exchange', 'currency'] },
-    currencies: { label: 'Currencies', method: 'get_forex_list', asset: 'currencies', words: false, variable: 'currencies',
+    currencies: { label: 'Currencies', method: 'get_forex_list', asset: 'currencies', variable: 'currencies',
       filters: ['base_currency', 'quote_currency'],
       table: ['base_currency', 'quote_currency'] },
-    cryptos: { label: 'Cryptocurrencies', method: 'get_crypto_list', asset: 'cryptocurrencies', words: true, variable: 'cryptos',
+    cryptos: { label: 'Cryptocurrencies', method: 'get_crypto_list', asset: 'cryptocurrencies', variable: 'cryptos',
       filters: ['cryptocurrency', 'currency'],
       table: ['cryptocurrency', 'currency', 'exchange'] }
   };
@@ -86,10 +86,7 @@
         var col = {};
         d.columns.forEach(function (c, i) { col[c] = i; });
         d.col = col;
-        // lowercase search text per row: symbol, name and ISIN
-        d.text = d.rows.map(function (r) {
-          return [r[col.symbol], r[col.name], col.isin !== undefined ? r[col.isin] : ''].join('\u0001').toLowerCase();
-        });
+        d.names = d.rows.map(function (r) { return ' ' + plain(r[col.name]); });
         d.primaryAt = d.primary ? d.columns.length : -1;
         cache[cls] = d;
         return d;
@@ -115,19 +112,39 @@
     return typeof v === 'number' ? (v < 0 ? null : data.values[c][v]) : v;
   }
 
-  // 0 exact symbol, 1 symbol starts with it, 2 name starts with it, 3 a word
-  // in the name starts with it, 4 anywhere (also the ISIN); -1 no match
+  // a name in lowercase words without accents or punctuation, as the Finance Toolkit writes it
+  var LETTERS = { 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ł': 'l', 'ı': 'i' };
+  function plain(text) {
+    var t = String(text || '').toLowerCase();
+    if (/[^\x00-\x7f]/.test(t)) {
+      t = t.replace(/[ßæœøđðþłı]/g, function (c) { return LETTERS[c]; }).normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+    }
+    return t.replace(/['’.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  // the typed text as search_instruments of the Finance Toolkit reads it, so the page and its
+  // Python code find the same instruments
+  function query() {
+    var t = state.q.trim().toUpperCase(), w = plain(state.q);
+    return t ? { symbol: t, share: t.replace(/[./](?=[A-Z]$)/, '-'), isin: /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(t), name: w, words: w ? w.split(' ') : [] } : null;
+  }
+
+  // 0 the symbol, 1 an index (^) or share class (-) of it, 2 the ISIN, 3 the name, 4 the name starts
+  // with these words, 5 the symbol starts with it, 6 the name does, 7 every word starts a word of
+  // the name; -1 no match
   function rank(i, q) {
-    var t = data.text[i];
-    var at = t.indexOf(q);
-    if (at < 0) return -1;
-    var sym = t.slice(0, t.indexOf('\u0001'));
-    if (sym === q) return 0;
-    if (at === 0) return 1;
-    var name = t.slice(sym.length + 1);
-    if (name.indexOf(q) === 0) return 2;
-    if (new RegExp('[^a-z0-9]' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(name)) return 3;
-    return 4;
+    var row = data.rows[i], sym = String(row[data.col.symbol]).toUpperCase(), name = data.names[i];
+    if (sym === q.symbol) return 0;
+    if (sym === '^' + q.symbol || sym === q.share) return 1;
+    if (q.isin && data.col.isin !== undefined && row[data.col.isin] === q.symbol) return 2;
+    if (q.name) {
+      if (name === ' ' + q.name) return 3;
+      if (name.indexOf(' ' + q.name + ' ') === 0) return 4;
+    }
+    if (sym.indexOf(q.symbol) === 0) return 5;
+    if (!q.name) return -1;
+    if (name.indexOf(' ' + q.name) === 0) return 6;
+    return q.words.every(function (w) { return name.indexOf(' ' + w) >= 0; }) ? 7 : -1;
   }
 
   function passes(row, skip) {
@@ -141,7 +158,7 @@
   }
 
   function select() {
-    var q = state.q.trim().toLowerCase();
+    var q = query();
     var ranked = [];
     for (var i = 0; i < data.rows.length; i++) {
       if (!passes(data.rows[i])) continue;
@@ -158,13 +175,13 @@
 
   // per filter: how many rows each value gives with the other filters and the search
   function facetCounts(c) {
-    var q = state.q.trim().toLowerCase();
+    var q = query();
     var n = new Array(data.values[c].length).fill(0);
     var at = data.col[c];
     for (var i = 0; i < data.rows.length; i++) {
       var row = data.rows[i];
       if (row[at] < 0 || !passes(row, c)) continue;
-      if (q && data.text[i].indexOf(q) < 0) continue;
+      if (q && rank(i, q) < 0) continue;
       n[row[at]]++;
     }
     return n;
@@ -284,13 +301,13 @@
     });
     var q = state.q.trim();
     var after = '';
-    // a name, symbol or ISIN on its own is a search, and next to filters the lists look for its words
+    // a name, symbol or ISIN on its own is a search; next to filters, the list keeps what that search finds
+    // (description= would look in the descriptions of the companies as well)
     if (q && !args.length) {
       args = [quote(q), 'asset_class=' + quote(conf.asset)];
       method = 'search_instruments';
       variable = 'matches';
-    } else if (q && conf.words) args.push('description=' + quote(q));
-    else if (q) after = q; // the currency pairs have no description, so their names are filtered afterwards
+    } else if (q) after = q;
     if (method === 'search_instruments' && matches.length > 25) args.push('limit=' + matches.length); // 25 by default
     if (state.primary && data.primaryAt >= 0) args.push('primary_only=True');
     var span = function (cls, t) { return '<span class="' + cls + '">' + esc(t) + '</span>'; };
@@ -304,8 +321,14 @@
       span('n', 'discovery') + ' ' + span('o', '=') + ' ' + span('nc', 'Discovery') + span('p', '()') + '\n\n' +
       span('n', variable) + ' ' + span('o', '=') + ' ' + span('n', 'discovery') + span('p', '.') + span('nf', method) + span('p', '(') + argHtml + span('p', ')');
     if (after) {
-      el.code.innerHTML += '\n' + span('n', variable) + ' ' + span('o', '=') + ' ' + span('n', variable) + span('p', '[') + span('n', variable) + span('p', '[') + span('s2', '"Name"') + span('p', '].') +
-        span('n', 'str') + span('p', '.') + span('nf', 'contains') + span('p', '(') + span('s2', quote(after)) + span('p', ', ') + span('n', 'case') + span('o', '=') + span('bp', 'False') + span('p', ')]');
+      var typed = query(), found = 0;
+      for (var i = 0; i < data.rows.length; i++) if (rank(i, typed) >= 0) found++;
+      // room for the instruments added since this page was built
+      var room = Math.ceil(found * 1.2 / 100) * 100;
+      el.code.innerHTML += '\n\n' + span('c1', '# Of these, the ones found by name or symbol') + '\n' +
+        span('n', 'found') + ' ' + span('o', '=') + ' ' + span('n', 'discovery') + span('p', '.') + span('nf', 'search_instruments') + span('p', '(') + span('s2', quote(after)) + span('p', ', ') +
+        span('n', 'asset_class') + span('o', '=') + span('s2', quote(conf.asset)) + (found > 20 ? span('p', ', ') + span('n', 'limit') + span('o', '=') + span('mi', String(room)) : '') + span('p', ')') + '\n' +
+        span('n', variable) + ' ' + span('o', '=') + ' ' + span('n', variable) + span('p', '[') + span('n', variable) + span('p', '.') + span('n', 'index') + span('p', '.') + span('nf', 'isin') + span('p', '(') + span('n', 'found') + span('p', '.') + span('n', 'index') + span('p', ')]');
     }
   }
 
@@ -322,14 +345,14 @@
     if (cls === 'equities') {
       var lvl = f.industry ? [f.industry, 'industry'] : f.industry_group ? [f.industry_group, 'industry group'] : f.sector ? [f.sector, 'sector'] : null;
       var tail = [];
-      if (f.country) tail.push('in ' + the(f.country));
-      if (f.market) tail.push('on the ' + f.market + ' market');
+      if (f.country) tail.push('headquartered in ' + the(f.country));
+      if (f.market) tail.push('listed on the ' + f.market + ' market');
       if (f.currency) tail.push('quoted in ' + f.currency);
       text = 'which ' + (f.market_cap ? lc(f.market_cap) + ' ' : '') + (lvl ? 'companies in the ' + lvl[0] + ' ' + lvl[1] : 'equities') +
-        (tail.length ? ' are listed ' + tail.join(' ') : ' are in the database') + (also ? ',' + also : '') + '?';
+        (tail.length ? ' are ' + tail.join(', ').replace(/, ([^,]*)$/, ' and $1') : ' are in the database') + (also ? ',' + also : '') + '?';
     } else if (cls === 'etfs') {
       text = 'which ETFs' + (f.category ? ' in the ' + f.category + ' category' : f.category_group ? ' in the ' + f.category_group + ' group' : '') +
-        (f.family ? ' from ' + f.family : '') + (f.exchange || f.currency ? ' are listed' + (f.exchange ? ' on ' + f.exchange : '') + (f.currency ? ', quoted in ' + f.currency : '') : ' are in the database') + (also ? ',' + also : '') + '?';
+        (f.family ? ' from ' + f.family : '') + (f.exchange || f.currency ? ' are ' + (f.exchange ? 'listed on ' + f.exchange : '') + (f.exchange && f.currency ? ' and ' : '') + (f.currency ? 'quoted in ' + f.currency : '') : ' are in the database') + (also ? ',' + also : '') + '?';
     } else if (cls === 'indices') {
       text = 'which indices' + (f.category ? ' in the ' + f.category + ' category' : f.category_group ? ' in the ' + f.category_group + ' group' : '') +
         (f.exchange ? ' on ' + f.exchange : '') + (f.currency ? ' in ' + f.currency : '') + ' are in the database' + (also ? ',' + also : '') + '?';

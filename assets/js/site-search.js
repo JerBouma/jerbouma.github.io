@@ -297,8 +297,9 @@
       if (field) { field.focus(); field.select(); } else open();
     }
   });
-  // ?q=... opens the search with that text (the 404 page links to it)
-  var q = new URLSearchParams(location.search).get("q");
+  // ?q=... opens the search with that text (the 404 page links to it); in the address of the
+  // Database Explorer it is the explorer's own search
+  var q = !document.querySelector(".fdx-query") && new URLSearchParams(location.search).get("q");
   if (q) open(q);
   window.siteSearch = open;
 })();

@@ -190,7 +190,7 @@ Both companies show the same mechanism. A new kind of drug that works for a very
 
 **Limits:** the accounts are those FinancialModelingPrep reports, restated in some years and not in others. Market values built from the weighted average shares of a year differ a little from those quoted at the time, which use the shares outstanding on the day. Prices are without dividends. A share price moves with the market and with expectations for the whole industry, so the charts show the timing of events, not their effect.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([market cap docs](/projects/financetoolkit/docs/ratios/market-cap)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([market cap docs](/projects/financetoolkit/docs/ratios/market-capitalization)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
 **Further reading:** Michael Lincoff and others (2023), ["Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes"](https://doi.org/10.1056/NEJMoa2307563){:target="_blank"}, New England Journal of Medicine, the full results of the heart trial, and John Wilding and others (2021), ["Once-Weekly Semaglutide in Adults with Overweight or Obesity"](https://doi.org/10.1056/NEJMoa2032183){:target="_blank"}, New England Journal of Medicine, the trial behind Wegovy's approval.
 

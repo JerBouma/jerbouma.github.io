@@ -117,7 +117,7 @@ falls = pd.DataFrame(falls)
 
 **There was no single day of panic, only month after month of lower prices for almost two years.** By late November the index was a fifth below its record, and it kept falling through 1974. That August Nixon resigned over Watergate. The low came in early October 1974, almost half below the record, after which prices rose quickly for a few months.
 
-The way back took far longer than the way down. The index did not close above its record of January 1973 until July 1980, seven and a half years later. The drawdown, how far a price stands below its highest earlier level, shows exactly that wait, and it is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices).
+The way back took far longer than the way down. The index did not close above its record of January 1973 until July 1980, seven and a half years later. The drawdown, how far a price stands below its highest earlier level, shows exactly that wait, and it is [what volatility leaves out of a fall that runs over years](/articles/risk-exposure-major-indices-finance-toolkit).
 
 The index did climb far past that level in the end. It closed 2025 at about 57 times its record of January 1973. Prices in the shops had risen more than sevenfold over the same years, so after inflation it stood at about seven and a half times its level of January 1973.
 

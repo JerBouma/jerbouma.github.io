@@ -104,7 +104,7 @@ autumn = autumn / autumn.loc["1987-10-16"] * 100
 
 It was the first real test of the new way of dealing. The Bank of England later found that the exchange stayed open throughout and that the market makers bought what their customers were selling, but also that the market makers' prices were missing for long stretches and that some were "tardy in answering telephones".[^boe1988] Market makers dealt with their own money, and within days the amounts they were willing to trade at their quoted prices had halved compared with the week before. London also fell further than New York in those weeks, and at the end of the year it was about twice as far below its mid-October level as New York was.
 
-The index got back to its record only at the start of 1990, more than two years after setting it. That is how long a [drawdown can last](/articles/risk-exposure-major-indices), a fall from a peak that lasts until prices are back there, even in a decade that ends well.
+The index got back to its record only at the start of 1990, more than two years after setting it. That is how long a [drawdown can last](/articles/risk-exposure-major-indices-finance-toolkit), a fall from a peak that lasts until prices are back there, even in a decade that ends well.
 
 ## New York Did Better Without a Big Bang
 
