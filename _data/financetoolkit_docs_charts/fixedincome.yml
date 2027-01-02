@@ -696,3 +696,25 @@ get_pass_through_measures:
     format: number
     xname: PSA speed
     subtitle: Per 100 of principal at a yield of 5.5%, by prepayment speed
+
+get_dedicated_portfolio:
+  chart: none
+  reason: The Treasuries to buy, read as a table
+
+get_dedicated_cash_flows:
+  chart: bar
+  columns: [Bond Payments, Liability, Cash]
+  format: usd
+  title: Cash Flows of a Dedicated Portfolio
+  subtitle: Per year, for 30,000 due at the end of each
+
+get_immunized_portfolio:
+  chart: none
+  reason: The Treasuries to buy, read as a table
+
+get_immunized_surplus:
+  chart: bar
+  columns: [Surplus]
+  format: usd
+  title: Surplus of an Immunized Portfolio
+  subtitle: By the change in all interest rates, for 100,000 due at the end of 2036

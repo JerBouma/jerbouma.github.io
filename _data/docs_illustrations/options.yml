@@ -2028,6 +2028,10 @@ autocallable-note:
 option-chains:
   chart: 'The bid and ask of Microsoft''s call options around the current price. A call costs less the higher its strike:'
 volatility-swap:
+  names:
+    "Variance Swap Strike": "Strike of the variance swap"
+    "Volatility Swap Strike": "Strike of the volatility swap"
+  yaxis: "Payoff in points of volatility | "
   lead: >-
     Take a stock on which a volatility swap has a strike of 20% and a variance swap one of 23%. The variance swap
     gains more when the stock becomes much more volatile and loses less when it becomes calm. Its buyer pays for that
@@ -2044,6 +2048,10 @@ volatility-swap:
   title: 'Volatility swap: a strike 3 points below that of the variance swap'
   chart: 'The strikes of both swaps for Apple and the S&P 500, for two expirations:'
 weighted-variance-swap:
+  names:
+    "Down Variance": "Variance at prices below the forward price"
+    "Fair Variance": "Variance at all prices together"
+  yaxis: "Variance expected at each price | -"
   lead: >-
     Take a stock with a forward price of 100 and a fair variance of 0.040. The options place 0.026 of it at prices below
     100 and 0.014 at prices above, so they expect a more volatile stock after a fall:
@@ -2152,3 +2160,55 @@ call-and-put-options:
   color:
     "S": a
     "K": o
+earnings-volatility:
+  names:
+    "w_{\\text{after},t}": "Variance up to and including the announcement | 0.0109"
+    "w_{\\text{before},t}": "Variance up to just before the announcement | 0.0045"
+  yaxis: "Variance up to the expiry | "
+  title: "The step at the announcement gives an earnings volatility of 8%"
+  lead: >-
+    Take a stock that reports its earnings in 20 days. According to the options, the variance adds up to 0.0045 just
+    before the announcement and to 0.0109 right after it:
+  draw: true
+  alt: Variance that rises slowly with the days to expiry and makes a step at the announcement on day 20.
+  formula: 1
+  numbers: "\\sqrt{[a:0.0109] - [o:0.0045]} = 8\\%"
+  color:
+    "w_{\\text{after},t}": a
+    "w_{\\text{before},t}": o
+  chart: 'The options priced a move of 3.6% for JPMorgan Chase on its earnings of January 2027 and one of 6.9% for NVIDIA in February:'
+implied-dividends:
+  names:
+    "S": "Stock price"
+    "A": "Value today of the forward price, from the calls and puts"
+  title: "Options on a stock of 50 expect 3 in dividends over two years"
+  lead: >-
+    Take a stock at 50. A call and a put that expire in two years together give the same shares for 47 today, but without
+    the dividends of those two years:
+  draw: true
+  alt: The stock price of 50 above the 47 that the same shares cost through options, with the difference of 3 as the dividends.
+  formula: 3
+  numbers: "[a:50] - [o:47] = 3"
+  color:
+    "S": a
+    "A": o
+  chart: 'Up to June 2027 the options on Coca-Cola held dividends of 1.05 per share, about what it would pay if it kept paying as before:'
+option-implied-returns:
+  names:
+    "r": "Risk-free rate | 4%"
+    "T": "Time to expiration | 1 year"
+    "m_{1}": "Expected price relative to the forward price | 1.04"
+  yaxis: "Probability density | -"
+  title: "Options with a volatility of 20% give an expected excess return of 4.2%"
+  lead: >-
+    Take options on the market that expire in one year and have a volatility of 20%, with a risk-free rate of 4%. An
+    investor who wants a reward for that risk expects a price 4% above the forward price:
+  draw: true
+  alt: Two bell curves of the price at expiration, the one of an investor who wants a reward for risk slightly to the right of the one in the option prices.
+  formula: 1
+  numbers: "\\frac{e^{[o:0.04] \\cdot [v:1]} \\cdot ([a:1.04] - 1)}{[v:1]} = 4.2\\%"
+  color:
+    "r": o
+    "T": v
+    "m_{1}": a
+  chart: 'At the end of 2026 the options on the S&P 500 gave an expected excess return of about 3% a year, and a chance of 10% that the index would be at least 10% lower in June 2027:'

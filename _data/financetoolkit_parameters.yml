@@ -2,7 +2,6 @@
 # names gives the example for every parameter of that name; functions overrides it where one function needs its own.
 # A parameter without an example here (a DataFrame or Series input, for instance) shows its documented default.
 names:
-  accept_licence: true
   actual_dates: false
   add_constant: false
   adjust_duplicates: false
@@ -735,6 +734,39 @@ functions:
     psa_speeds: [100, 200, 300]
     yield_to_maturity: 0.055
     price: 102
+  get_dedicated_portfolio:
+    liabilities: {"2028-12-31": 30000, "2029-12-31": 30000}
+    reinvestment_rate: 0.02
+    security_type: ["Note", "Bond"]
+    bonds: ["912797WN3", "91282CRU7", "91282CLR0", "91282CRT0"]
+    date: "2026-11-05"
+  get_dedicated_cash_flows:
+    liabilities: {"2028-12-31": 30000, "2029-12-31": 30000}
+    reinvestment_rate: 0.02
+    security_type: ["Note", "Bond"]
+    bonds: ["912797WN3", "91282CRU7", "91282CLR0", "91282CRT0"]
+    date: "2026-11-05"
+  get_immunized_portfolio:
+    liabilities: {"2036-12-31": 100000}
+    security_type: ["Note", "Bond"]
+    bonds: ["91282CRF0", "912810RU4"]
+    date: "2026-11-05"
+  get_immunized_surplus:
+    liabilities: {"2036-12-31": 100000}
+    shifts: [-0.01, 0, 0.01]
+    security_type: ["Note", "Bond"]
+    bonds: ["91282CRF0", "912810RU4"]
+    date: "2026-11-05"
+  get_earnings_volatility:
+    earnings_dates: {"JPM": "2027-01-14", "NVDA": "2027-02-24"}
+  get_implied_dividends:
+    expiration_dates: ["2027-03-19", "2027-06-17"]
+    risk_free_rate: 0.04
+    rate_ticker: "^NDX"
+  get_option_implied_returns:
+    expiration_dates: ["2027-01-29", "2027-03-19", "2027-06-17"]
+    risk_aversion: 2
+    price_change: 0.2
   search_instruments:
     asset_class: ["stocks", "etfs"]
     limit: 10

@@ -46,6 +46,7 @@ Reading down the cumulative weight shows how the weight is spread across the hol
 **References:**
 
 - source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
+- source | Yahoo Finance, through yfinance, for the funds without a key or plan: the ten largest holdings, by name and weight.
 
 **Args:**
 
@@ -74,8 +75,7 @@ higher rounding (e.g. 8) to keep a weight above zero.
 
 pd.DataFrame &#124; None: The holdings per fund, indexed by asset (only by asset for a
 single fund), with the Name, ISIN, CUSIP, Shares, Weight, Cumulative Weight, Market
-Value and Updated At where the source has them, and Security. None without an API
-key.
+Value and Updated At where the source has them, and Security.
 
 **Notes:**
 
@@ -194,6 +194,7 @@ The figures are as of the data provider's last update, not of the price date, so
 
 - paper | Ben-David, I., Franzoni, F. and Moussawi, R. (2017). "Exchange-Traded Funds." Annual Review of Financial Economics, 9, 169-189. [https://doi.org/10.1146/annurev-financial-110716-032538](https://doi.org/10.1146/annurev-financial-110716-032538){:target="_blank"}
 - source | FinancialModelingPrep, [ETF & Mutual Fund Information](https://site.financialmodelingprep.com/developer/docs/stable/information){:target="_blank"} (etf/info)
+- source | Yahoo Finance, through yfinance, for the funds without a key or plan, which gives the Category of the fund rather than its ISIN, CUSIP, asset class, domicile, website and number of holdings. The NAV and the assets are left empty for a fund that is not listed in US dollars, as their currency is not given.
 
 **Args:**
 
@@ -206,8 +207,7 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame &#124; None: The information (rows) per fund (columns). None without an API
-key.
+pd.DataFrame &#124; None: The information (rows) per fund (columns).
 
 **As an example:**
 
@@ -323,6 +323,7 @@ The sector names follow Financial Modeling Prep's classification, which can diff
 - paper | [MSCI, Global Industry Classification Standard](https://www.msci.com/our-solutions/indexes/gics){:target="_blank"}
 - paper | Ben-David, I., Franzoni, F. and Moussawi, R. (2017). "Exchange-Traded Funds." Annual Review of Financial Economics, 9, 169-189. [https://doi.org/10.1146/annurev-financial-110716-032538](https://doi.org/10.1146/annurev-financial-110716-032538){:target="_blank"}
 - source | FinancialModelingPrep, [ETF Sector Weighting](https://site.financialmodelingprep.com/developer/docs/stable/sector-weighting){:target="_blank"} (etf/sector-weightings)
+- source | Yahoo Finance, through yfinance, for the funds without a key or plan. Its weights are those within the stocks of the fund, so they are multiplied by the share of the fund in stocks.
 
 **Args:**
 
@@ -335,8 +336,7 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame &#124; None: The weight per sector (rows) and fund (columns). None without an
-API key.
+pd.DataFrame &#124; None: The weight per sector (rows) and fund (columns).
 
 **As an example:**
 

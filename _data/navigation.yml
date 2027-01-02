@@ -1283,10 +1283,16 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_volatility_skew
       - title: Implied Move
         url: /projects/financetoolkit/docs/options#get_implied_move
+      - title: Earnings Volatility
+        url: /projects/financetoolkit/docs/options#get_earnings_volatility
       - title: Model-Free Implied Volatility
         url: /projects/financetoolkit/docs/options#get_model_free_implied_volatility
       - title: Volatility Risk Premium
         url: /projects/financetoolkit/docs/options#get_volatility_risk_premium
+      - title: Option-Implied Returns
+        url: /projects/financetoolkit/docs/options#get_option_implied_returns
+      - title: Implied Dividends
+        url: /projects/financetoolkit/docs/options#get_implied_dividends
       - title: Risk-Neutral Moments
         url: /projects/financetoolkit/docs/options#get_risk_neutral_moments
       - title: SKEW Index
@@ -2486,6 +2492,14 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_bucketed_delta
     - title: "Rate Shift Ladder"
       url: /projects/financetoolkit/docs/fixedincome#get_rate_shift_ladder
+    - title: Dedicated Bond Portfolio
+      url: /projects/financetoolkit/docs/fixedincome#get_dedicated_portfolio
+    - title: Dedicated Portfolio Cash Flows
+      url: /projects/financetoolkit/docs/fixedincome#get_dedicated_cash_flows
+    - title: Immunized Bond Portfolio
+      url: /projects/financetoolkit/docs/fixedincome#get_immunized_portfolio
+    - title: Immunized Portfolio Surplus
+      url: /projects/financetoolkit/docs/fixedincome#get_immunized_surplus
   - title: Government Bonds
     children:
     - title: 3-Month Interest Rate

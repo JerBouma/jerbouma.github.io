@@ -666,3 +666,29 @@ get_pass_through_cash_flows:
     end_date: "2026-11-06"
     psa_speed: 150
     show_columns: "Outstanding,Prepayment Rate,Interest,Scheduled Principal,Prepayment,Cash Flow"
+get_dedicated_portfolio:
+  question: Which of the US Treasuries 912797WN3, 91282CRU7, 91282CLR0 and 91282CRT0 pay 30,000 dollars at the end of each year from 2028 to 2031 at the lowest cost, at the prices of 5 November 2026?
+  tool: fixed_income
+  arguments:
+    liabilities: '{"2028-12-31": 30000, "2029-12-31": 30000, "2030-12-31": 30000, "2031-12-31": 30000}'
+    bonds: "912797WN3,91282CRU7,91282CLR0,91282CRT0"
+    date: "2026-11-05"
+get_dedicated_cash_flows:
+  question: If I pay 30,000 dollars at the end of each year from 2028 to 2031 with the US Treasuries 912797WN3, 91282CRU7, 91282CLR0 and 91282CRT0, bought on 5 November 2026, how much cash is left after each payment?
+  tool: fixed_income
+  arguments:
+    liabilities: '{"2028-12-31": 30000, "2029-12-31": 30000, "2030-12-31": 30000, "2031-12-31": 30000}'
+    bonds: "912797WN3,91282CRU7,91282CLR0,91282CRT0"
+    date: "2026-11-05"
+get_immunized_portfolio:
+  question: Which US Treasuries match 100,000 dollars due on 31 December 2036 by duration and convexity, at the prices of 5 November 2026?
+  tool: fixed_income
+  arguments:
+    liabilities: '{"2036-12-31": 100000}'
+    date: "2026-11-05"
+get_immunized_surplus:
+  question: What is left of an immunized portfolio of US Treasuries for 100,000 dollars due on 31 December 2036 when all interest rates rise or fall by up to 200 basis points, at the prices of 5 November 2026?
+  tool: fixed_income
+  arguments:
+    liabilities: '{"2036-12-31": 100000}'
+    date: "2026-11-05"

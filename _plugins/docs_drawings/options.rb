@@ -293,4 +293,26 @@ module DocsIllustrations
                    :ticks => [[60, "60"], [80, "80"], [100, "100"], [120, "120"], [140, "140"]], :xname => ["Price of the stock", "Price of the stock"], :high => d.s(220, 200)),
             ["Call, the right to buy", :g, :line], ["Put, the right to sell", :v, :line])
   end
+
+  # the variance of each expiry, with a step on the day of the announcement
+  DRAWINGS["options/earnings-volatility"] = lambda do |d|
+    d.plot(["Variance up to the expiry", "Variance up to the expiry"], [0, 42], [0, 0.0185],
+           [[:line, [[0, 0], [20, 0.0045]], :o], [:line, [[20, 0.0045], [20, 0.0109]], :m, true], [:line, [[20, 0.0109], [42, 0.01585]], :a],
+            [:dot, 20, 0.0045, :o, ["Just before: 0.0045", "Before: 0.0045"], :right], [:dot, 20, 0.0109, :a, ["Right after: 0.0109", "After: 0.0109"], :upleft]],
+           :ticks => [[0, "Now"], [20, ["Announcement", "Announcement"]], [40, ["40 days", "40 days"]]], :xname => ["Expiry of the options", "Expiry of the options"], :high => d.s(230, 210))
+  end
+
+  DRAWINGS["options/implied-dividends"] = lambda do |d|
+    d.rows(50, [["Stock price: 50", "Stock price: 50"], :a, [[50, :a, nil, "50"]]], [["The same shares through options: 47", "Through options: 47"], :o, [[47, :o, nil, "47"]], 50]) .then { |y| d.given(y, [["Dividends the options expect: 3", "Dividends expected: 3"], :m]) }
+  end
+
+  # the prices at expiration as the options have them, and as an investor who wants a reward for risk expects them
+  DRAWINGS["options/option-implied-returns"] = lambda do |d|
+    priced, expected = d.bell(1.0, 0.2), d.bell(1.04, 0.2)
+    d.given(d.plot(["Probability density", "Probability density"], [0.4, 1.7], [0, 1.2],
+                   [[:line, priced, :n, true], [:line, expected, :a], [:line, [[1, 0], [1, 1]], :n, true], [:line, [[1.04, 0], [1.04, 1]], :a],
+                    [:text, 0.97, 1.08, ["Forward price: 1", "Forward: 1"], :m, :end], [:text, 1.07, 1.08, ["Expected price: 1.04", "Expected: 1.04"], :a, :start]],
+                   :ticks => [[0.6, "0.6"], [0.8, "0.8"], [1.0, "1"], [1.2, "1.2"], [1.4, "1.4"]], :xname => ["Price at expiration, relative to the forward price", "Price relative to the forward price"], :high => d.s(220, 200)),
+            ["Expected by the investor", :a, :line], ["According to the option prices", :n, :dash])
+  end
 end

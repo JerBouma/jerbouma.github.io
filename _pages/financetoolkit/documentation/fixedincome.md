@@ -1324,6 +1324,366 @@ Which returns:
 
 ---
 
+## get_dedicated_portfolio
+Find the cheapest portfolio of US Treasuries that pays a series of future amounts on time: how much of which bill, note and bond to buy today for pensions, tuition fees or a yearly income, without selling a bond or adding money later.
+
+An amount that is due in the future can be paid with a bond that matures just before it. Every bond also pays coupons on the way, which cover a part of the earlier amounts, so many combinations work. A dedicated portfolio is the one of them that costs the least today. Pension funds and insurers match what they have to pay this way, a city or company sets the money for its own debt aside with it (defeasance), and for the same amount every year the result is a bond ladder.
+
+As no bond is sold before it matures, a change in interest rates does not affect whether the amounts are paid. Only the interest on cash that waits for the next amount is unknown, which is why none is counted on by default.
+
+The formula for the dedicated portfolio is as follows:
+
+$$
+\text{Cost} = \sum \left(\text{Bonds}_{j} \cdot (\text{Price}_{j} + \text{Accrued Interest}_{j})\right) + \text{Cash}_{0}
+$$
+
+$$
+\text{Cash}_{t} = \text{Cash}_{t-1} \cdot (1 + r)^{\text{Years}_{t} - \text{Years}_{t-1}} + \sum \left(\text{Bonds}_{j} \cdot \text{Payments}_{j,t}\right) - \text{Liability}_{t}
+$$
+
+Where the Cost is as low as possible while no $$\text{Bonds}_{j}$$, the amount bought of bond j in units of 100 of par, and no $$\text{Cash}_{t}$$, what is left after the liability on date t, is below zero. $$\text{Payments}_{j,t}$$ is what 100 of par of bond j has paid since the previous liability and r is the reinvestment rate.
+
+Compare the total cost with the sum of the liabilities: the difference is the interest the portfolio earns. The weights show where the money goes. For the same amount every year the later bonds weigh more, because their coupons already pay a part of the earlier amounts.
+
+**Also known as:** cash flow matching, bond dedication, bond ladder, liability-driven investing, LDI, defeasance.
+
+**References:**
+
+- paper | Cornuejols, G. and Tütüncü, R. (2006). "Optimization Methods in Finance." Cambridge University Press.
+- library | Referenced against AMPL's [Bond dedication](https://ampl.com/colab/notebooks/optimization-methods-in-finance-chapter-3.html){:target="_blank"} (example 3.1 of the second edition)
+- source | U.S. Department of the Treasury, [Bureau of the Fiscal Service, FedInvest security prices](https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate){:target="_blank"} (selectSecurityPriceDate)
+
+**Args:**
+
+- <u>liabilities (dict[str, float] &#124; pd.Series &#124; None, optional):</u> The amounts to pay by the date they are due
+(YYYY-MM-DD), such as {"2028-12-31": 30000, "2029-12-31": 30000}. Defaults to None, 10,000 a year for
+the next ten years, counted from the date of the prices.
+- <u>reinvestment_rate (float, optional):</u> The annual rate that cash earns until it is needed, as a decimal.
+Defaults to 0, so the portfolio does not depend on future interest rates.
+- <u>security_type (list[str] &#124; str &#124; None, optional):</u> The kind of Treasury to choose from, or several (a list
+or a comma-separated string). Options are: "Bill", "Note", "Bond", None (all three). Defaults to None.
+- <u>bonds (list[str] &#124; str &#124; None, optional):</u> The CUSIPs (or US ISINs) to choose from, a list or a
+comma-separated string. Defaults to None, every Treasury bill, note and bond.
+- <u>date (str &#124; None, optional):</u> The day of the prices (YYYY-MM-DD). Defaults to None, the latest day with
+prices.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which
+uses the rounding of the class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: One row per Treasury to buy, indexed by CUSIP, with the Security Type, Coupon, Maturity,
+Price, Accrued Interest, Par Amount, Cost, Weight (the share of the total cost) and Price Date, sorted by
+maturity. A row Cash follows when amounts are due before the first Treasury pays, or when cash is
+cheaper than the Treasuries, as with negative yields.
+
+**Notes:**
+
+- The par amounts are rounded up to 100, the smallest amount of a Treasury, so the liabilities stay covered.
+- TIPS and floating rate notes are left out, because what they pay is not known today.
+- A payment that falls on a weekend or holiday arrives on the next business day. Leave a few days between the
+maturity of the bonds and a liability that cannot wait by giving an earlier date for it.
+- Taxes and the costs of trading are not part of the cost.
+- For bonds of your own use `dedication_model.get_dedicated_portfolio`.
+- Related measures: the dedicated cash flows, the Treasury securities.
+
+**As an example:**
+
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome()
+
+fixedincome.get_dedicated_portfolio(
+    liabilities={"2028-12-31": 30000, "2029-12-31": 30000, "2030-12-31": 30000, "2031-12-31": 30000},
+    bonds=["912797WN3", "91282CRU7", "91282CLR0", "91282CRT0"],
+    date="2026-11-05",
+)
+```
+
+Which returns:
+
+| CUSIP     | Security Type   |   Coupon | Maturity   |   Price |   Accrued Interest |   Par Amount |    Cost |   Weight | Price Date   |
+|:----------|:----------------|---------:|:-----------|--------:|-------------------:|-------------:|--------:|---------:|:-------------|
+| 91282CRU7 | Note            |   0.0462 | 2028-10-31 | 100.312 |             0.0639 |        20900 | 20978.7 |   0.2009 | 2026-11-05   |
+| 91282CLR0 | Note            |   0.0412 | 2029-10-31 |  98.875 |             0.057  |        55100 | 54511.5 |   0.5221 | 2026-11-05   |
+| 91282CRT0 | Note            |   0.0475 | 2031-10-31 | 100.688 |             0.0656 |        28700 | 28916.1 |   0.277  | 2026-11-05   |
+
+---
+
+## get_dedicated_cash_flows
+Follow the money of a dedicated portfolio of US Treasuries from one future amount to the next: what the bonds pay before each of them, what is left after it, and what one more dollar on that date would cost today.
+
+A dedicated portfolio (see the dedicated portfolio of the same module) is the cheapest set of Treasuries whose coupons and principal pay a series of amounts on time. This table shows that it does. The cash is never below zero and is close to zero after most of the amounts, since money that waits earns less than money in a bond.
+
+The formula for the dedicated cash flows is as follows:
+
+$$
+\text{Reinvestment Income}_{t} = \text{Cash}_{t-1} \cdot \left((1 + r)^{\text{Years}_{t} - \text{Years}_{t-1}} - 1\right) + \sum \left(\text{CF}_{s} \cdot \left((1 + r)^{\text{Years}_{t} - s} - 1\right)\right)
+$$
+
+$$
+\text{Cash}_{t} = \text{Cash}_{t-1} + \sum \text{CF}_{s} + \text{Reinvestment Income}_{t} - \text{Liability}_{t}
+$$
+
+Where $$\text{CF}_{s}$$ is what the bonds pay s years after the date of the prices, for every s after the previous liability and up to liability t, and r is the reinvestment rate.
+
+The discount factor is what one more dollar on that date adds to the cost of the cheapest portfolio, so it shows which amounts are expensive to pay. It normally falls from one date to the next. It stays the same when the money for a date waits as cash, usually because no bond matures in between.
+
+**Also known as:** cash flow matching, bond ladder cash flows, liability schedule, defeasance schedule.
+
+**References:**
+
+- paper | Cornuejols, G. and Tütüncü, R. (2006). "Optimization Methods in Finance." Cambridge University Press.
+- library | Referenced against AMPL's [Bond dedication](https://ampl.com/colab/notebooks/optimization-methods-in-finance-chapter-3.html){:target="_blank"} (example 3.1 of the second edition)
+- source | U.S. Department of the Treasury, [Bureau of the Fiscal Service, FedInvest security prices](https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate){:target="_blank"} (selectSecurityPriceDate)
+
+**Args:**
+
+- <u>liabilities (dict[str, float] &#124; pd.Series &#124; None, optional):</u> The amounts to pay by the date they are due
+(YYYY-MM-DD), such as {"2028-12-31": 30000, "2029-12-31": 30000}. Defaults to None, 10,000 a year for
+the next ten years, counted from the date of the prices.
+- <u>reinvestment_rate (float, optional):</u> The annual rate that cash earns until it is needed, as a decimal.
+Defaults to 0, so the portfolio does not depend on future interest rates.
+- <u>security_type (list[str] &#124; str &#124; None, optional):</u> The kind of Treasury to choose from, or several (a list
+or a comma-separated string). Options are: "Bill", "Note", "Bond", None (all three). Defaults to None.
+- <u>bonds (list[str] &#124; str &#124; None, optional):</u> The CUSIPs (or US ISINs) to choose from, a list or a
+comma-separated string. Defaults to None, every Treasury bill, note and bond.
+- <u>date (str &#124; None, optional):</u> The day of the prices (YYYY-MM-DD). Defaults to None, the latest day with
+prices.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which
+uses the rounding of the class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: By the date of each liability the Bond Payments since the one before, the Reinvestment Income,
+the Liability, the Cash left after it and the Discount Factor.
+
+**Notes:**
+
+- The par amounts are rounded up to 100, which leaves a small amount of cash after each liability.
+- The discount factors belong to the portfolio before this rounding. Multiplied with the liabilities they add up
+to its cost.
+- Related measures: the dedicated portfolio, the Treasury securities.
+
+**As an example:**
+
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome()
+
+fixedincome.get_dedicated_cash_flows(
+    liabilities={"2028-12-31": 30000, "2029-12-31": 30000, "2030-12-31": 30000, "2031-12-31": 30000},
+    bonds=["912797WN3", "91282CRU7", "91282CLR0", "91282CRT0"],
+    date="2026-11-05",
+)
+```
+
+Which returns:
+
+| Date       |   Bond Payments |   Reinvestment Income |   Liability |      Cash |   Discount Factor |
+|:-----------|----------------:|----------------------:|------------:|----------:|------------------:|
+| 2028-12-31 |        30105.5  |                     0 |       30000 |   105.5   |            0.9188 |
+| 2029-12-31 |        58736.1  |                     0 |       30000 | 28841.6   |            0.8773 |
+| 2030-12-31 |         1363.25 |                     0 |       30000 |   204.875 |            0.8773 |
+| 2031-12-31 |        30063.2  |                     0 |       30000 |   268.125 |            0.799  |
+
+---
+
+## get_immunized_portfolio
+Find the US Treasuries that keep up with the value of a series of future amounts when interest rates change: how much of which bill, note and bond to buy today, matched to the amounts by duration and convexity.
+
+What a future amount is worth today falls when rates rise and goes up when they fall. Bonds with the same value and the same duration gain or lose about as much, so the money for the amount is still there, whatever the rates do. That is what immunization means. Banks, insurers and pension funds use it for liabilities that no bond pays on the exact date. It takes only a few bonds of any maturity, where a dedicated portfolio needs bonds that mature before every amount, and in return it has to be rebalanced from time to time.
+
+The formula for the immunized portfolio is as follows:
+
+$$
+\text{Portfolio Convexity} = \sum \left(\text{Weight}_{j} \cdot \text{Convexity}_{j}\right)
+$$
+
+$$
+\text{Portfolio Convexity} \geq \text{Liability Convexity}
+$$
+
+$$
+\sum \left(\text{Weight}_{j} \cdot \text{Duration}_{j}\right) = \text{Liability Duration}
+$$
+
+$$
+\sum \text{Weight}_{j} = 1
+$$
+
+Where the Portfolio Convexity is as low as possible and $$\text{Weight}_{j}$$ is the value of bond j on the Treasury zero-coupon curve as a share of the value of the liabilities. The Fisher-Weil duration is the average time until the payments and the convexity the average of that time squared, both weighted with the value of each payment on the curve.
+
+With at least the convexity of the liabilities the bonds do not fall behind when all rates move up or down together. Much more of it means that the payments are spread out further than the amounts, which goes wrong when short and long rates move differently. The portfolio therefore has the lowest convexity that is enough. Among the portfolios with that convexity it is the cheapest one.
+
+**Also known as:** duration matching, Redington immunization, asset-liability matching, liability-driven investing, LDI, asset-liability management, ALM.
+
+**References:**
+
+- paper | Redington, F.M. (1952). "Review of the Principles of Life-Office Valuations." Journal of the Institute of Actuaries, 78(3), 286-340.
+- paper | Fisher, L. and Weil, R.L. (1971). "Coping with the Risk of Interest-Rate Fluctuations." The Journal of Business, 44(4), 408-431.
+- paper | Zenios, S.A. (2007). "Practical Financial Optimization." Blackwell.
+- library | Referenced against Y.K. Kwok's [Duration and immunization](https://www.math.hkust.edu.hk/~maykwok/Web_ppt/Duration/tsld016.htm){:target="_blank"} (example 3.10 of Luenberger's Investment Science)
+- library | Referenced against GAMSPy model library's [Immunization](https://gamspy.readthedocs.io/en/latest/examples/model_lib/Immunization.html){:target="_blank"} (Consiglio, Nielsen and Zenios, section 4.4)
+- source | U.S. Department of the Treasury, [Bureau of the Fiscal Service, FedInvest security prices](https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate){:target="_blank"} (selectSecurityPriceDate)
+- source | U.S. Department of the Treasury, [Daily Treasury par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"}
+
+**Args:**
+
+- <u>liabilities (dict[str, float] &#124; pd.Series &#124; None, optional):</u> The amounts to pay by the date they are due
+(YYYY-MM-DD), such as {"2036-12-31": 100000}. Defaults to None, 10,000 a year for the next ten years,
+counted from the date of the prices.
+- <u>security_type (list[str] &#124; str &#124; None, optional):</u> The kind of Treasury to choose from, or several (a list
+or a comma-separated string). Options are: "Bill", "Note", "Bond", None (all three). Defaults to None.
+- <u>bonds (list[str] &#124; str &#124; None, optional):</u> The CUSIPs (or US ISINs) to choose from, a list or a
+comma-separated string. Defaults to None, every Treasury bill, note and bond.
+- <u>date (str &#124; None, optional):</u> The day of the prices (YYYY-MM-DD). Defaults to None, the latest day with
+prices.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which
+uses the rounding of the class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: One row per Treasury to buy, indexed by CUSIP, with the Security Type, Coupon, Maturity,
+Price, Accrued Interest, Duration, Convexity, Par Amount, Cost, Weight (the share of the total cost) and
+Price Date, sorted by maturity.
+
+**Notes:**
+
+- The par amounts are rounded up to 100, the smallest amount of a Treasury, so the bonds are worth slightly more
+than the liabilities.
+- The durations of the bonds and the liabilities move apart as time passes and rates change, so the portfolio
+has to be solved for again from time to time. The immunized surplus shows both after a change of the rates.
+- Only a move of all rates by the same amount is covered. The dedicated portfolio does not depend on the rates
+at all, but needs bonds that mature before every amount.
+- TIPS and floating rate notes are left out, because what they pay is not known today.
+- For bonds or a curve of your own use `immunization_model.get_immunized_portfolio`.
+- Related measures: the immunized surplus, the dedicated portfolio, the duration, the convexity.
+
+**As an example:**
+
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome()
+
+fixedincome.get_immunized_portfolio(liabilities={"2036-12-31": 100000}, date="2026-11-05")
+```
+
+Which returns:
+
+| CUSIP     | Security Type   |   Coupon | Maturity   |   Price |   Accrued Interest |   Duration |   Convexity |   Par Amount |    Cost |   Weight | Price Date   |
+|:----------|:----------------|---------:|:-----------|--------:|-------------------:|-----------:|------------:|-------------:|--------:|---------:|:-------------|
+| 91282CRF0 | Note            |   0.0462 | 2036-08-15 | 98.4375 |             1.0306 |     7.8676 |     71.1491 |        37900 | 37698.4 |   0.6147 | 2026-11-05   |
+| 912810RU4 | Bond            |   0.0288 | 2046-11-15 | 70.0312 |             1.3594 |    13.8286 |    243.226  |        33100 | 23630.3 |   0.3853 | 2026-11-05   |
+
+---
+
+## get_immunized_surplus
+Test an immunized portfolio of US Treasuries: what its bonds and the future amounts they are for are worth when all interest rates rise or fall by the same amount at once, and what is left.
+
+An immunized portfolio (see the immunized portfolio of the same module) has the value, the duration and at least the convexity of a series of future amounts, so the surplus should stay close to zero or above it for every shift. For a single amount it grows with the size of the shift in both directions.
+
+The formula for the immunized surplus is as follows:
+
+$$
+\text{Value}_{h} = \sum \left(\text{CF}_{t} \cdot P_{t} \cdot e^{-h \cdot t}\right)
+$$
+
+$$
+\text{Surplus}_{h} = \text{Bond Value}_{h} - \text{Liability Value}_{h}
+$$
+
+Where $$\text{CF}_{t}$$ is what the bonds pay, or what is due, t years from the date of the prices, $$P_{t}$$ the discount factor of the Treasury zero-coupon curve and h the shift of the continuously compounded zero rates.
+
+The two durations are equal for the rates of today. How far they are apart after a shift tells how soon the portfolio has to be rebalanced. The longer duration is the side that gains more when rates fall further.
+
+**Also known as:** immunization test, duration gap analysis, asset-liability stress test, interest rate stress test.
+
+**References:**
+
+- paper | Redington, F.M. (1952). "Review of the Principles of Life-Office Valuations." Journal of the Institute of Actuaries, 78(3), 286-340.
+- paper | Luenberger, D.G. (1998). "Investment Science." Oxford University Press.
+- library | Referenced against Y.K. Kwok's [Duration and immunization](https://www.math.hkust.edu.hk/~maykwok/Web_ppt/Duration/Duration.pdf){:target="_blank"} (table of example 3.10 of Luenberger's Investment Science)
+- source | U.S. Department of the Treasury, [Bureau of the Fiscal Service, FedInvest security prices](https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate){:target="_blank"} (selectSecurityPriceDate)
+- source | U.S. Department of the Treasury, [Daily Treasury par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"}
+
+**Args:**
+
+- <u>liabilities (dict[str, float] &#124; pd.Series &#124; None, optional):</u> The amounts to pay by the date they are due
+(YYYY-MM-DD), such as {"2036-12-31": 100000}. Defaults to None, 10,000 a year for the next ten years,
+counted from the date of the prices.
+- <u>shifts (list[float] &#124; str &#124; None, optional):</u> The shifts of the zero rates as decimals, e.g. [-0.01, 0.01].
+Defaults to None, -200, -100, -50, -25, 0, 25, 50, 100 and 200 basis points.
+- <u>security_type (list[str] &#124; str &#124; None, optional):</u> The kind of Treasury to choose from, or several (a list
+or a comma-separated string). Options are: "Bill", "Note", "Bond", None (all three). Defaults to None.
+- <u>bonds (list[str] &#124; str &#124; None, optional):</u> The CUSIPs (or US ISINs) to choose from, a list or a
+comma-separated string. Defaults to None, every Treasury bill, note and bond.
+- <u>date (str &#124; None, optional):</u> The day of the prices (YYYY-MM-DD). Defaults to None, the latest day with
+prices.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which
+uses the rounding of the class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: One row per shift (labelled in basis points, such as '-100bp') with the Bond Value, the
+Liability Value, the Surplus, the Bond Duration and the Liability Duration.
+
+**Notes:**
+
+- The bonds are valued on the Treasury zero-coupon curve, like the liabilities, so their value for no shift
+differs slightly from the cost of the portfolio.
+- The par amounts are rounded up to 100, which leaves a small surplus for no shift.
+- Related measures: the immunized portfolio, the rate shift ladder, the dedicated cash flows.
+
+**As an example:**
+
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome()
+
+fixedincome.get_immunized_surplus(liabilities={"2036-12-31": 100000}, date="2026-11-05")
+```
+
+Which returns:
+
+| Rate Shift   |   Bond Value |   Liability Value |   Surplus |   Bond Duration |   Liability Duration |
+|:-------------|-------------:|------------------:|----------:|----------------:|---------------------:|
+| -200bp       |      75597.6 |           74980.4 |  617.28   |         10.8606 |              10.1616 |
+| -100bp       |      67937.4 |           67735.5 |  201.98   |         10.5081 |              10.1616 |
+| -50bp        |      64488.1 |           64379.9 |  108.236  |         10.3346 |              10.1616 |
+| -25bp        |      62850.1 |           62765   |   85.1154 |         10.2485 |              10.1616 |
+| 0bp          |      61266.8 |           61190.6 |   76.2356 |         10.1629 |              10.1616 |
+| +25bp        |      59736.2 |           59655.7 |   80.4871 |         10.0779 |              10.1616 |
+| +50bp        |      58256.1 |           58159.3 |   96.8264 |          9.9933 |              10.1616 |
+| +100bp       |      55440   |           55278.1 |  161.899  |          9.8259 |              10.1616 |
+| +200bp       |      50334.6 |           49936.9 |  397.646  |          9.4975 |              10.1616 |
+| CUSIP     | Security Type   |   Coupon | Maturity   |    Price |   Accrued Interest |   Duration |   Convexity |   Par Amount |    Cost |   Weight | Price Date   |
+|:----------|:----------------|---------:|:-----------|---------:|-------------------:|-----------:|------------:|-------------:|--------:|---------:|:-------------|
+| 91282CLR0 | Note            |   0.0412 | 2029-10-31 |  98.875  |             0.057  |     2.8398 |      8.319  |        36400 | 36011.2 |   0.4601 | 2026-11-05   |
+| 91282CRV5 | Note            |   0.0488 | 2033-10-31 | 101.062  |             0.0673 |     6.0059 |     39.6525 |        16100 | 16281.9 |   0.208  | 2026-11-05   |
+| 91282CPZ8 | Note            |   0.0412 | 2036-02-15 |  94.9062 |             0.9192 |     7.6766 |     66.6166 |        27100 | 25968.7 |   0.3318 | 2026-11-05   |
+
+---
+
 ## get_ice_bofa_option_adjusted_spread
 Retrieve the ICE BofA Option-Adjusted Spreads (OASs): the extra yield that US corporate bonds of a given maturity or rating category pay over a spot Treasury curve once their embedded options are taken out, the compensation investors demand for credit risk.
 

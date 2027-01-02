@@ -1469,6 +1469,11 @@ main-refinancing-operations-ecb:
 effective-federal-funds-rate-effr:
   chart: 'The effective rate, with the range in which the trades of each day took place:'
 mortgage-pass-through-cash-flows:
+  names:
+    "\\text{SMM}_{k}": "Part of the pool repaid early in the month"
+    "\\text{Outstanding}_{k}": "Pool left at the start of the month"
+    "\\text{Scheduled Principal}_{k}": "Principal repaid on schedule"
+  yaxis: "Paid to the investors in the month | $"
   lead: >-
     Take a pool of mortgages of 1 million dollars at 7.18% and a prepayment speed of 100 PSA. In month 30 there is 905,512
     left, of which homeowners repay 873 on schedule. Another 0.5143% of the rest is repaid early:
@@ -1485,6 +1490,10 @@ mortgage-pass-through-cash-flows:
   title: 'Mortgage pass-through: the payments peak in month 30'
   chart: 'What the investors receive each month from a pool of 1 million dollars at a speed of 150 PSA:'
 mortgage-pass-through-measures:
+  names:
+    "t_{k}": "Year of each payment | 1 to 5"
+    "\\text{Principal}_{k}": "Principal repaid in each year | 40, 30, 15, 10 and 5"
+  yaxis: "Principal repaid in the year, of 100 | "
   lead: >-
     Take a pool of 100 that is repaid within five years. When homeowners prepay fast, 40 comes back after one year and
     only 5 after five. The average time until the money is back, the weighted average life, is then 2.1 years:
@@ -1527,3 +1536,80 @@ basis-points:
   color:
     "r_{1}": a
     "r_{0}": o
+dedicated-bond-portfolio:
+  names:
+    "\\text{Bonds}_{j}": "Units bought of each bond | 100"
+    "\\text{Price}_{j}": "Price of each bond | 96 and 99"
+    "\\text{Accrued Interest}_{j}": "Accrued interest of each bond | 0 and 1"
+    "\\text{Cash}_{0}": "Cash set aside today | 0"
+  yaxis: "Received from the bonds | "
+  title: "19,600 today pays 10,400 in each of the next two years"
+  lead: >-
+    Take two payments of 10,400, due after one year and after two. A bill that repays 100 after one year costs 96, a
+    bond that pays 4% a year and repays 100 after two costs 99 and 1 of accrued interest. With 100 of each, what the
+    bonds pay is exactly what is due:
+  draw: true
+  alt: Two bars of 10,400, one per year. The first is 10,000 from the bill and 400 from the bond, the second comes from the bond alone.
+  formula: 0
+  numbers: "[a:100] \\cdot ([o:96] + [v:0]) + [a:100] \\cdot ([o:99] + [v:1]) + [g:0] = 19{,}600"
+  color:
+    "\\text{Bonds}_{j}": a
+    "\\text{Price}_{j}": o
+    "\\text{Accrued Interest}_{j}": v
+    "\\text{Cash}_{0}": g
+  chart: 'Three of the four Treasuries are enough to pay 30,000 at the end of each year from 2028 to 2031, for 104,406 in total:'
+dedicated-portfolio-cash-flows:
+  names:
+    "\\text{Cash}_{t-1}": "Cash left after the previous payment | 3,000"
+    "\\text{CF}_{s}": "Coupons and principal from the bonds | 8,000"
+    "\\text{Reinvestment Income}_{t}": "Interest earned on the cash | 60"
+    "\\text{Liability}_{t}": "Amount due | 10,000"
+  title: "1,060 is left after the payment of 10,000"
+  lead: >-
+    Take a portfolio with 3,000 left after the previous payment, which earns 2% until the next one. The bonds pay 8,000
+    in that year, and then 10,000 is due:
+  draw: true
+  alt: Cash of 3,000 rises to 11,060 with the bond payments and the interest, and falls to 1,060 after the amount due.
+  formula: 1
+  numbers: "[a:3{,}000] + [o:8{,}000] + [v:60] - [g:10{,}000] = 1{,}060"
+  color:
+    "\\text{Cash}_{t-1}": a
+    "\\text{CF}_{s}": o
+    "\\text{Reinvestment Income}_{t}": v
+    "\\text{Liability}_{t}": g
+  chart: 'No chosen bond matures in 2030, so the money for that year is received in 2029 and waits as cash:'
+immunized-bond-portfolio:
+  names:
+    "\\text{Weight}_{j}": "Share of the money in each bond | 50%"
+    "\\text{Duration}_{j}": "Duration of each bond | 5 and 15 years"
+    "\\text{Liability Duration}": "Duration of the amount due | 10 years"
+  title: "Half at 5 years and half at 15 match an amount due in 10 years"
+  lead: >-
+    Take an amount that is due in ten years, so its duration is 10 years. No bond has that duration, but there is one of 5
+    years and one of 15. With half the money in each, the portfolio has the duration of the amount due:
+  draw: true
+  alt: A scale of durations from 0 to 20 years, with the two bonds at 5 and 15 years and the amount due halfway between them at 10.
+  formula: 2
+  numbers: "[a:0.5] \\cdot [o:5] + [a:0.5] \\cdot [o:15] = [v:10]"
+  color:
+    "\\text{Weight}_{j}": a
+    "\\text{Duration}_{j}": o
+    "\\text{Liability Duration}": v
+  chart: 'For 100,000 due at the end of 2036, two Treasuries are enough. Together they have its duration of 10.2 years:'
+immunized-portfolio-surplus:
+  names:
+    "\\text{Bond Value}_{h}": "Value of the bonds after the change | 138.9"
+    "\\text{Liability Value}_{h}": "Value of the amount due after the change | 135.0"
+  yaxis: "Value today | "
+  title: "A fall of 3 points in all rates leaves a surplus of 3.9"
+  lead: >-
+    Take an amount due in ten years that is worth 100 today, and bonds worth 100 as well that pay half after two years and
+    half after eighteen. When all rates fall by 3 percentage points, both gain, but the bonds gain more:
+  draw: true
+  alt: The value of the bonds and of the amount due for each change in rates. Both lines meet at 100 without a change, and the bonds are worth more on either side.
+  formula: 1
+  numbers: "[a:138.9] - [o:135.0] = 3.9"
+  color:
+    "\\text{Bond Value}_{h}": a
+    "\\text{Liability Value}_{h}": o
+  chart: 'The surplus on 100,000 due at the end of 2036 is smallest when rates stay the same, and grows when they rise or fall:'

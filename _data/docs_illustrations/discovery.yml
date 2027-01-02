@@ -86,6 +86,8 @@ mergers-and-acquisitions:
 survivorship-bias:
   chart: 'Eight listings that have left their exchange. A list of today''s stocks would leave them out:'
 instrument-categories:
+  names:
+    "Instruments": "Number of listings in the group | 78"
   lead: >-
     Take the 761 listings of Dutch companies. Of these, 78 belong to companies that make industrial goods, the largest
     group:

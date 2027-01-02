@@ -302,4 +302,32 @@ module DocsIllustrations
     items += [[:line, [[2.1, 23], [2.1, 43]], :a, true], [:line, [[3.5, 0], [3.5, 43]], :m, true], [:text, 2.1, 45.5, ["Fast: 2.1 years on average", "Fast: 2.1 years"], :a], [:text, 3.6, 45.5, ["Slow: 3.5 years on average", "Slow: 3.5 years"], :m, :start]]
     d.plot(["Principal repaid after each year, of 100", "Principal repaid each year, of 100"], [0.5, 5.5], [0, 50], items, :ticks => (1..5).map { |i| [i, ["Year #{i}", i.to_s]] })
   end
+
+  # what the bonds pay each year, as high as what is due
+  DRAWINGS["fixedincome/dedicated-bond-portfolio"] = lambda do |d|
+    d.given(d.plot(["Received from the bonds", "Received from the bonds"], [0.4, 2.6], [0, 12_500],
+                   [[:bar, 1, 0, 10_000, :n, 0.3], [:bar, 1, 10_000, 10_400, :b, 0.3], [:bar, 2, 0, 10_400, :b, 0.3],
+                    [:text, 1, 11_400, ["Due: 10,400", "Due: 10,400"], :t], [:text, 2, 11_400, ["Due: 10,400", "Due: 10,400"], :t]],
+                   :ticks => [[1, "Year 1"], [2, "Year 2"]], :high => d.s(210, 190)),
+            ["Paid by the bill", :n, :bar], ["Paid by the bond", :a, :bar])
+  end
+
+  DRAWINGS["fixedincome/dedicated-portfolio-cash-flows"] = lambda do |d|
+    d.flow([3000, :a, ["Cash before", "Cash before"]], [8000, :o, ["From the bonds", "From the bonds"]], [60, :v, ["Interest", "Interest on the cash"]], [-10_000, :g, ["Amount due", "Amount due"], false, "-10,000"], [nil, :m, ["Cash left", "Cash left"]])
+  end
+
+  DRAWINGS["fixedincome/immunized-bond-portfolio"] = lambda do |d|
+    d.ruler(["Duration in years", "Duration in years"], 0, 20,
+            [[5, :o, ["Half in this bond: 5 years", "Half here: 5"]], [15, :o, ["Half in this bond: 15 years", "Half here: 15"]], [10, :v, ["Amount due: 10 years", "Amount due: 10"], :down], [0, :m, "0", :down], [20, :m, "20", :down]])
+  end
+
+  # both values for each change in rates: the bonds pay after 2 and 18 years, the amount is due after 10
+  DRAWINGS["fixedincome/immunized-portfolio-surplus"] = lambda do |d|
+    bonds = ->(h) { 50 * Math.exp(-0.02 * h) + 50 * Math.exp(-0.18 * h) }
+    due = ->(h) { 100 * Math.exp(-0.1 * h) }
+    d.given(d.plot(["Value today", "Value today"], [-3.3, 3.3], [70, 145],
+                   [[:line, due, :o], [:line, bonds, :a], [:dot, -3, 138.9, :a, ["Bonds: 138.9", "Bonds: 138.9"], :right], [:dot, -3, 135.0, :o, ["Amount due: 135.0", "Due: 135.0"], :downleft], [:dot, 0, 100, :m, ["Equal at 100", "Equal at 100"], :upright]],
+                   :ticks => [[-3, "-3%"], [-1.5, "-1.5%"], [0, "0%"], [1.5, "+1.5%"], [3, "+3%"]], :xname => ["Change in all rates", "Change in all rates"], :high => d.s(250, 220)),
+            ["Value of the bonds", :a, :line], ["Value of the amount due", :o, :line])
+  end
 end

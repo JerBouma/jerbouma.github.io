@@ -2606,7 +2606,7 @@ The Color can be interpreted as follows:
 - If Color is positive, the option's Gamma builds up with each day that passes, which is what happens to a near-the-money option as expiration approaches.
 - If Color is negative, the option's Gamma bleeds away with each day that passes, which is what happens to a strike far from the money that is running out of time to reach it.
 
-The color of a call option and a put option are equal.
+The color of a call option and a put option are equal. It is per year; divide it by 365 for the change in one day.
 
 **Also known as:** gamma decay, DgammaDtime.
 
@@ -3002,8 +3002,8 @@ Finance quotes is used.
 - The stock price is the price of the underlying quoted with the live option chain
 (Yahoo Finance's regular market price), so both come from the same moment; when
 the chain quotes none, the traded Close of the last historical date is used. The
-implied volatilities and the gamma use the risk free rate and the dividend yield of
-the last historical date (both continuously compounded), so leave `end_date` at
+implied volatilities and the gamma use the risk free rate of the last historical
+date and the yield of the dividends projected before the expiry (both continuously compounded), so leave `end_date` at
 today: a warning is logged when the history ends more than 5 days before today.
 
 **As an example:**
@@ -3157,8 +3157,8 @@ Reversal" and "10-Delta Butterfly".
 - The stock price is the price of the underlying quoted with the live option chain
 (Yahoo Finance's regular market price), so both come from the same moment; when
 the chain quotes none, the traded Close of the last historical date is used. The
-implied volatilities and the deltas use the risk free rate and the dividend yield
-of the last historical date (both continuously compounded), so leave `end_date` at
+implied volatilities and the deltas use the risk free rate of the last historical
+date and the yield of the dividends projected before the expiry (both continuously compounded), so leave `end_date` at
 today: a warning is logged when the history ends more than 5 days before today.
 - A delta that the quoted strikes of an expiry do not reach (often 10 delta on the
 nearest expiries, which list few far out-of-the-money strikes) is NaN.
@@ -3292,6 +3292,117 @@ Which returns:
 |:-----|:-----------|:----------------|---------------------:|------------------:|-----------------:|-----------------:|------------------:|---------------:|--------------:|--------------:|
 | AAPL | 2027-02-19 | 2027-02-04      |                   85 |               360 |           36.925 |           0.0447 |                 0 |         0.1038 |       318.655 |       392.505 |
 | NVDA | 2027-03-19 | 2027-02-24      |                  113 |               150 |           38.725 |           0.0374 |                 0 |         0.2594 |       110.575 |       188.025 |
+
+---
+
+## get_earnings_volatility
+Calculate how far the options market expects the stock price to move on the next earnings announcement itself, apart from the ordinary moves of the days around it.
+
+The options that expire after an earnings announcement cost more than their ordinary days explain. The implied move of `get_implied_move` contains both, and thus grows with the days up to the expiry. This method separates the two, so that the announcements of companies can be compared, also when they are weeks away or when the first expiry after them is not close.
+
+The formula for the earnings volatility is as follows:
+
+$$
+w(T) = \sigma(T)^{2} \cdot T
+$$
+
+$$
+\text{Earnings Volatility} = \sqrt{w_{\text{after},t} - w_{\text{before},t}}
+$$
+
+$$
+\text{Expected Earnings Move} = 4 \cdot N\left(\frac{\text{Earnings Volatility}}{2}\right) - 2
+$$
+
+$$
+\text{Earnings Share} = \frac{\text{Earnings Volatility}^{2}}{w(T_{1})}
+$$
+
+Where $$\sigma(T)$$ is the implied volatility at the forward price of the expiry at time T in years, w its variance up to that expiry, t the time of the announcement, $$T_{1}$$ the first expiry after it and N the cumulative standard normal distribution. The variance of the ordinary days grows with time and that of the announcement is added at once, so w makes a step at t. $$w_{\text{before}}$$ and $$w_{\text{after}}$$ are the lines through w of the two closest expiries before and after the announcement, and the difference between them at t is the step.
+
+Without an expiry before the announcement the ordinary volatility before it is taken equal to the one after, which gives the term structure estimator of Dubinsky, Johannes, Kaeck and Seeger (2019):
+
+$$
+\text{Earnings Volatility} = \sqrt{\frac{\sigma(T_{1})^{2} - \sigma(T_{2})^{2}}{\frac{1}{T_{1}} - \frac{1}{T_{2}}}}
+$$
+
+The Volatility After is what the implied volatility of these options falls to after the announcement if nothing else changes, known as the volatility crush. Compare the Expected Earnings Move with the price reactions of `toolkit.get_earnings_surprise` to see whether the options price a larger move than the company usually makes.
+
+**Also known as:** implied earnings move, earnings jump volatility, event volatility, implied event move.
+
+**References:**
+
+- paper | Dubinsky, A., Johannes, M., Kaeck, A. and Seeger, N.J. (2019). "Option Pricing of Earnings Announcement Risks." The Review of Financial Studies, 32(2), 646-687.
+- paper | Leung, T. and Santoli, M. (2014). "Accounting for Earnings Announcements in the Pricing of Equity Options." Journal of Financial Engineering, 1(4), 1450031.
+- source | Yahoo Finance, [option chains](https://finance.yahoo.com/quote/AAPL/options/){:target="_blank"} (options)
+- source | FinancialModelingPrep, [Earnings Report](https://site.financialmodelingprep.com/developer/docs/stable/earnings-company){:target="_blank"} (earnings)
+
+**Args:**
+
+- <u>earnings_dates (str &#124; dict[str, str] &#124; None, optional):</u> The date of the next announcement
+(YYYY-MM-DD), one for all tickers or a dictionary with one per ticker. Another event,
+such as a court ruling or a trial result, works as well. Defaults to None, which
+retrieves the next earnings date of every ticker.
+- <u>american_option (bool &#124; None, optional):</u> Whether the options can be exercised early.
+Defaults to None, which is False for an index (a ticker that starts with ^, other
+than ^OEX) and True for the others.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the Toolkit's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker the Earnings Date, the Days to Earnings, the Earnings Volatility and
+Expected Earnings Move (not per year), the first Expiration after the announcement and its
+At-the-Money Volatility, the ordinary Volatility Before and Volatility After the announcement
+(per year), the Earnings Share of the variance up to that expiration, and the number of
+Expiries used.
+
+**Raises:**
+
+InvalidArgumentError: If an earnings date is not a date, lies in the past or belongs to
+another ticker, or if no dates are given and there is no source for them.
+
+**Notes:**
+
+- The announcement is placed at the close of its date. One before the opening moves the price that same day,
+which hardly matters as both lines are read at the same time. An expiry on the date itself is not used,
+as it is unknown whether it includes the announcement.
+- An unconfirmed date that is off by more than the days to the next expiry puts expiries on the wrong side of the
+announcement, and the result is then wrong as well. A Volatility After far above the Volatility
+Before can show that the options expect the announcement later.
+- Any other event between the closest expiries on both sides, such as a decision on interest rates, counts as
+part of the step.
+- Expiries more than 60 days after the announcement are left out as they can contain the next one, and those
+before it with fewer than 5 days left as well. With one expiry after the announcement the ordinary
+volatility before it is used on both sides.
+- The volatilities are risk-neutral and include any premium that buyers of these options pay.
+- The volatility is NaN, with a warning, when the variance makes no upward step at the announcement. For a small
+expected move the noise in the quotes can be larger than the step.
+- Outside US market hours Yahoo Finance can report a bid and ask of 0, and the values are NaN.
+- Related measures: `get_implied_move`, `get_implied_volatility_term_structure`.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["JPM", "NVDA"], api_key="FINANCIAL_MODELING_PREP_KEY")
+
+toolkit.options.get_earnings_volatility(
+    earnings_dates={"JPM": "2027-01-14", "NVDA": "2027-02-24"}
+)
+```
+
+Which returns:
+
+| Ticker   | Earnings Date   |   Days to Earnings |   Earnings Volatility |   Expected Earnings Move | Expiration   |   At-the-Money Volatility |   Volatility Before |   Volatility After |   Earnings Share |   Expiries |
+|:---------|:----------------|-------------------:|----------------------:|-------------------------:|:-------------|--------------------------:|--------------------:|-------------------:|-----------------:|-----------:|
+| JPM      | 2027-01-14      |                 14 |                0.0451 |                   0.036  | 2027-01-15   |                    0.3123 |              0.2212 |             0.1914 |           0.507  |          3 |
+| NVDA     | 2027-02-24      |                 55 |                0.0862 |                   0.0687 | 2027-03-19   |                    0.5257 |              0.4907 |             0.4623 |           0.1258 |          4 |
 
 ---
 
@@ -4042,6 +4153,239 @@ Which returns:
 
 ---
 
+## get_implied_dividends
+Calculate the dividends that the option chain expects a stock to pay up to every expiry, with the forward price and the interest rate that belong to them, next to the dividends the stock would pay if it kept paying as it did.
+
+A call and a put with the same strike together give the same exposure as the stock, except that the holder of the options does not receive the dividends and pays the strike later. The difference between the two option prices therefore tells which dividends the market expects. An implied dividend below the expected one can point to a dividend cut, and one above it to an increase, or to a stock that is expensive to borrow.
+
+The formula for the implied dividends is as follows:
+
+$$
+\text{Implied Dividend Yield} = -\frac{\ln\left(1 - \frac{\text{Implied Dividends}}{S}\right)}{T}
+$$
+
+$$
+\text{Forward Price} = (S - \text{Implied Dividends}) \cdot \exp\left(r \cdot T\right)
+$$
+
+$$
+\text{Expected Dividends} = \sum_{i=1}^{n} D_{i} \cdot \exp\left(-r \cdot t_{i}\right)
+$$
+
+For European options, such as those on an index, both follow from put-call parity:
+
+$$
+\text{Implied Dividends} = S - A
+$$
+
+$$
+r = -\frac{\ln\left(D\right)}{T}
+$$
+
+$$
+B_{\text{ij}} = \frac{P(K_{j}) - C(K_{j}) - P(K_{i}) + C(K_{i})}{K_{j} - K_{i}}
+$$
+
+$$
+A_{i} = C(K_{i}) - P(K_{i}) + D \cdot K_{i}
+$$
+
+Where S is the stock price, $$C(K)$$ and $$P(K)$$ the mid price of the call and the put with strike K, T the time to expiration in years, r the continuously compounded Interest Rate, D the discount factor, the median of $$B_{\text{ij}}$$ over every pair of strikes whose quotes agree, A the present value of the forward price, the median of $$A_{i}$$ over those strikes, and $$D_{i}$$ the n projected dividends with their ex-dividend dates $$t_{i}$$ years from now.
+
+The options on single stocks are American, for which put-call parity does not hold. For those the method finds the dividends and the volatility at which the American call and put of a strike are both worth their mid price, and takes the median over the five strikes nearest to the stock price. It uses the projected ex-dividend dates, as a dividend just before or just after the expiry changes when it pays to exercise. A stock without projected dividends before the expiry gets a continuous yield instead.
+
+Compare the difference between the implied and the expected dividends with the Quote Uncertainty before drawing a conclusion: a smaller difference lies within the bid-ask spreads. The implied dividends are the price of the dividends today, which includes a discount for their risk, so they are not a pure forecast.
+
+**Also known as:** option-implied dividend, dividend strip price, implied forward, box spread rate, implied borrow cost, implied repo rate.
+
+**References:**
+
+- paper | van Binsbergen, J., Brandt, M. and Koijen, R. (2012). "On the Timing and Pricing of Dividends." American Economic Review, 102(4), 1596-1618.
+- paper | van Binsbergen, J.H., Diamond, W.F. and Grotteria, M. (2022). "Risk-Free Interest Rates." Journal of Financial Economics, 143(1), 1-29.
+- paper | Haug, E.G., Haug, J. and Lewis, A. (2003). "Back to Basics: a New Approach to the Discrete Dividend Problem." Wilmott Magazine, September, 37-47.
+
+**Args:**
+
+- <u>expiration_dates (list[str] &#124; None, optional):</u> The expiries to use. Defaults to None,
+the nearest `number_of_expirations` expiries.
+- <u>number_of_expirations (int, optional):</u> The number of nearest expiries to use when
+no dates are given, at least 1. Defaults to 6.
+- <u>american_option (bool &#124; None, optional):</u> Whether the options can be exercised early.
+Defaults to None, which is False for an index (a ticker that starts with ^, other
+than ^OEX) and True for the others.
+- <u>risk_free_rate (float &#124; None, optional):</u> The continuously compounded interest rate for
+American options. Defaults to None, which uses that of `rate_ticker`.
+- <u>rate_ticker (str &#124; None, optional):</u> The index whose European options give the interest
+rate for American options, from the expiry nearest to that of the stock. Defaults to
+"^SPX". None uses the Toolkit's risk-free rate, as does an index without quotes.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the Toolkit's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker and expiry the Days to Expiration, Stock Price, Forward Price, Interest
+Rate, Implied Dividends and Expected Dividends (present values per share up to the expiry),
+Implied Dividend Yield (per year), Quote Uncertainty (per share, of the best quoted strike) and the
+number of Strikes used.
+
+**Raises:**
+
+InvalidArgumentError: If the risk_free_rate is not a number.
+
+**Notes:**
+
+- The implied dividends include every other cost or income of holding the stock. A stock that is hard to borrow
+has higher implied dividends, also when it pays none.
+- An error in the interest rate of 0.1% per year changes the implied dividend yield by about as much, as the
+options only show the difference between the two. The Treasury yield is usually below the rate that options
+imply (van Binsbergen, Diamond and Grotteria, 2022), which is why the rate comes from index options.
+- Only strikes with a bid and an ask for both options count. Outside US market hours Yahoo Finance can report
+a bid and ask of 0, or one from months ago. European options need at least ten strikes of which half or
+more agree with put-call parity within their bid-ask spreads, and give NaN otherwise. The quotes of an index can also be from the night session,
+while the index itself is from the last close: the implied dividends are then off by the move in between.
+- For an expiry within a few weeks the yield per year is a small amount divided by a short time, so it moves a
+lot with the quotes. Look at the Implied Dividends themselves there.
+- The Expected Dividends repeat those of the past year at the latest amount, without special dividends (see
+`get_projected_dividends`), so they do not know of a dividend that has been announced since. They are NaN for an index, which has no
+dividends of its own in the data.
+- Options on ^VIX follow the futures rather than the index, so their implied dividends have no meaning.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["KO", "AAPL", "^NDX"], api_key="FINANCIAL_MODELING_PREP_KEY")
+
+toolkit.options.get_implied_dividends(
+    expiration_dates=["2027-03-19", "2027-06-17"], rate_ticker="^NDX"
+)
+```
+
+Which returns:
+
+|                        |   Days to Expiration |   Stock Price |   Forward Price |   Interest Rate |   Implied Dividends |   Expected Dividends |   Implied Dividend Yield |   Quote Uncertainty |   Strikes |
+|:-----------------------|---------------------:|--------------:|----------------:|----------------:|--------------------:|---------------------:|-------------------------:|--------------------:|----------:|
+| ('KO', '2027-03-19')   |                   80 |          94.7 |         95.2559 |          0.0479 |              0.4391 |               0.5255 |                   0.0212 |               0.175 |         5 |
+| ('KO', '2027-06-17')   |                  170 |          94.7 |         95.8608 |          0.0501 |              1.0474 |               1.0439 |                   0.0239 |               0.175 |         5 |
+| ('AAPL', '2027-03-19') |                   80 |         343.4 |        346.837  |          0.0479 |              0.1856 |               0.2684 |                   0.0025 |               0.35  |         5 |
+| ('AAPL', '2027-06-17') |                  170 |         343.4 |        350.835  |          0.0501 |              0.6468 |               0.5334 |                   0.004  |               0.35  |         5 |
+| ('^NDX', '2027-03-19') |                   80 |       27755.8 |      28006.5    |          0.0479 |             41.7884 |             nan      |                   0.0069 |              53.7   |        73 |
+| ('^NDX', '2027-06-17') |                  170 |       27755.8 |      28328.8    |          0.0501 |             79.5964 |             nan      |                   0.0062 |              90.75  |        37 |
+
+---
+
+## get_option_implied_returns
+Calculate the return above the interest rate that investors expect according to the option prices, with the volatility and the probability of a large fall or rise they expect, for every expiry.
+
+Expected returns are usually estimated from decades of past returns, so they hardly move. Option prices show how much risk investors see today, and Martin (2017) derives from them how much extra return investors at least require for that risk. The estimate reacts at once: it rises when options become expensive, such as in a crisis.
+
+The formula for the expected excess return is as follows:
+
+$$
+\text{SVIX} = \sqrt{\frac{\mathbb{E}\left[\left(\frac{S_{T}}{F}\right)^{2}\right] - 1}{T}}
+$$
+
+$$
+\text{Expected Excess Return} = \frac{\exp\left(r \cdot T\right) \cdot (m_{1} - 1)}{T}
+$$
+
+$$
+\text{Expected Volatility} = \exp\left(r \cdot T\right) \cdot \sqrt{\frac{m_{2} - m_{1}^{2}}{T}}
+$$
+
+$$
+m_{n} = \frac{\mathbb{E}\left[\left(\frac{S_{T}}{F}\right)^{g + n}\right]}{\mathbb{E}\left[\left(\frac{S_{T}}{F}\right)^{g}\right]}
+$$
+
+Where $$S_{T}$$ is the stock price at expiration, F the forward price, T the time to expiration in years, r the continuously compounded risk-free rate, g the risk aversion, E the expectation according to the prices of all out-of-the-money options of the expiry and $$m_{n}$$ the moments that the investor expects. All are per year.
+
+With a risk aversion of 1 the Expected Excess Return equals $$\exp\left(r \cdot T\right) \cdot \text{SVIX}^{2}$$. Martin (2017) shows that this is a lower bound for the expected excess return of the market under a mild condition, and finds that it is close to the return itself. The options show the probabilities of an investor without risk aversion. An investor who holds only the market and requires a reward for risk must find a rise more likely, and a fall less likely, to pay those prices. The Probability of Fall and Probability of Rise are what such an investor believes, and the Risk-Neutral ones what the option prices say without that correction.
+
+The method is made for the market, such as ^SPX or SPY. For a single stock the Expected Excess Return with a risk aversion of 1 is a lower bound under a stricter condition (Kadan and Tang, 2020), which can fail for a stock whose risk is mostly its own: a high SVIX of such a stock is no promise of a high return. Martin and Wagner (2019) expect the returns of two stocks to differ by about half the difference between their $$\text{SVIX}^{2}$$.
+
+**Also known as:** SVIX, option-implied equity risk premium, Martin bound, crash probability index.
+
+**References:**
+
+- paper | Martin, I. (2017). "What is the Expected Return on the Market?" The Quarterly Journal of Economics, 132(1), 367-433.
+- paper | Kadan, O. and Tang, X. (2020). "A Bound on Expected Stock Returns." The Review of Financial Studies, 33(4), 1565-1617.
+- paper | Martin, I. and Wagner, C. (2019). "What Is the Expected Return on a Stock?" The Journal of Finance, 74(4), 1887-1929.
+- paper | Bliss, R.R. and Panigirtzoglou, N. (2004). "Option-Implied Risk Aversion Estimates." The Journal of Finance, 59(1), 407-446.
+
+**Args:**
+
+- <u>expiration_dates (list[str] &#124; None, optional):</u> The expiries to use. Defaults to None,
+the nearest `number_of_expirations` expiries.
+- <u>number_of_expirations (int, optional):</u> The number of nearest expiries to use when
+no dates are given, at least 1. Defaults to 6.
+- <u>risk_aversion (float, optional):</u> The relative risk aversion of the investor, from 0 to 10.
+Defaults to 1, which gives the lower bound of Martin (2017). 0 gives an expected
+excess return of 0.
+- <u>price_change (float, optional):</u> The fall and the rise in the stock price to give the
+probability of, between 0 and 1. Defaults to 0.1, for 10%.
+- <u>american_option (bool &#124; None, optional):</u> Whether the options can be exercised early.
+Defaults to None, which is False for an index (a ticker that starts with ^, other
+than ^OEX) and True for the others.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the Toolkit's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per ticker and expiry the Days to Expiration, Stock Price, Forward Price, SVIX, Expected
+Excess Return and Expected Volatility (per year), the Probability of Fall and Probability of Rise up
+to the expiry, the same two Risk-Neutral, and the number of Strikes used.
+
+**Raises:**
+
+InvalidArgumentError: If the risk_aversion or the price_change is out of range.
+
+**Notes:**
+
+- The returns include dividends. The probabilities are of the stock price at the expiry compared to today's,
+so without dividends and without a fall that recovers before it.
+- An excess return per year is the one up to the expiry divided by the time in years, not compounded. For an
+expiry within days it moves a lot with the quotes.
+- Options on single stocks are American. The volatility of each option is solved with the right to exercise
+early, and the European price at that volatility is used. The forward price of these comes from
+`get_implied_dividends` with the Toolkit's risk-free rate.
+- Only out-of-the-money options with a bid count, without the ones whose volatility lies far from a smooth smile.
+Nothing is added for prices beyond the lowest and the highest strike, so the SVIX and the Expected Excess
+Return are somewhat low when few strikes are quoted. A probability there is NaN.
+- Outside US market hours Yahoo Finance can report a bid and ask of 0, and the values are NaN.
+- The higher the risk aversion, the more the result depends on the prices of the highest strikes.
+- Related measures: `get_model_free_implied_volatility`, `get_risk_neutral_moments`, `get_implied_dividends`.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["^SPX"], api_key="FINANCIAL_MODELING_PREP_KEY")
+
+toolkit.options.get_option_implied_returns(
+    expiration_dates=["2027-01-29", "2027-03-19", "2027-06-17"]
+)
+```
+
+Which returns:
+
+| Ticker   | Expiration   |   Days to Expiration |   Stock Price |   Forward Price |   SVIX |   Expected Excess Return |   Expected Volatility |   Probability of Fall |   Probability of Rise |   Risk-Neutral Probability of Fall |   Risk-Neutral Probability of Rise |   Strikes |
+|:---------|:-------------|---------------------:|--------------:|----------------:|-------:|-------------------------:|----------------------:|----------------------:|----------------------:|-----------------------------------:|-----------------------------------:|----------:|
+| ^SPX     | 2027-01-29   |                   29 |       7288.85 |         7309.9  | 0.1681 |                   0.0284 |                0.157  |                0.0258 |                0.0024 |                             0.0304 |                             0.0021 |       529 |
+| ^SPX     | 2027-03-19   |                   78 |       7288.47 |         7343.23 | 0.1771 |                   0.0317 |                0.1598 |                0.0678 |                0.0564 |                             0.0833 |                             0.0507 |       468 |
+| ^SPX     | 2027-06-17   |                  168 |       7301.38 |         7427.61 | 0.1836 |                   0.0345 |                0.162  |                0.1037 |                0.2599 |                             0.1343 |                             0.2319 |       232 |
+
+---
+
 ## get_delta_hedging_backtest
 Calculate the realized profit and loss of selling a European option on each ticker and delta hedging it on the ticker's own prices until it expires a chosen number of trading days later: how much the hedged seller gained or lost when the volatility the stock realized differed from the one the option was sold at (Hull, 2022, chapter 19).
 
@@ -4736,8 +5080,8 @@ volatility is taken over the returns there are (from 21 on) and the dividend yie
 date that has one or, when no date has a full year before it, that of the latest calendar year in the
 data. A warning then names the inputs used; set the Toolkit's `start_date` a year or more before the
 pricing date to avoid this.
-- With the escrowed or the Haug-Haug-Lewis dividend model the projected cash dividends are the latest
-dividend per share before the pricing date, repeated at the median interval between its last ex-dates (see
+- With the escrowed or the Haug-Haug-Lewis dividend model the projected cash dividends repeat those
+of the year before the pricing date at the latest dividend per share, without special dividends (see
 `options_model.get_projected_dividends`), so a past pricing date only uses what was known on that date.
 - Related measures: `get_option_chains`, `get_implied_volatility`.
 
@@ -8195,8 +8539,8 @@ uses the Toolkit's risk-free rate on the pricing date: the 10-year Treasury yiel
 risk_free_rate parameter selects another rate, converted from its semi-annual bond-equivalent
 quote to continuous compounding. A rate passed here is used as given, as a continuously compounded rate.
 - <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None, which
-uses the dividend yield on the pricing date (the dividends of the 365 days up to it relative to its close,
-as the continuously compounded ln(1 + q)). A given value is used as a continuous yield.
+uses the dividends projected to be paid before the expiration date (see `get_implied_dividends`) as
+the continuous yield that is worth as much. A given value is used as a continuous yield.
 - <u>american_option (bool, optional):</u> Whether to solve the volatility of the American price (QD+) instead of the
 European Black Scholes price. Defaults to False.
 - <u>show_expiration_dates (bool, optional):</u> Whether to show the expiration dates: a list for a single ticker
@@ -8234,9 +8578,12 @@ QdPlusAmericanEngine invert to the volatility they were priced at.
 - Mid prices and the underlying price quoted with the chain describe the same moment, unlike last traded
 prices, which can be hours or days old for illiquid strikes.
 - The quotes, the underlying price quoted with them and the time to expiration are live, while the risk free
-rate and the dividend yield come from the last historical date, as does the stock price when a chain
-quotes no price of the underlying. When that date lies more than five days before today (for example with
+rate and the dividends the yield is projected from come from the historical data, as does the stock price
+when a chain quotes no price of the underlying. When that date lies more than five days before today (for example with
 an `end_date` in the past), a warning is logged.
+- The dividends before the expiration date enter as one yield over the life of the option. That suits European
+options; an American call that is worth exercising right before an ex-dividend date gets a volatility that
+is too high or too low with `american_option=True`.
 - Related measures: `get_american_option`, `get_volatility_surface`.
 
 **As an example:**
@@ -8367,10 +8714,9 @@ uses the Toolkit's risk-free rate on the pricing date: the 10-year Treasury yiel
 risk_free_rate parameter selects another rate, converted from its semi-annual bond-equivalent
 quote to continuous compounding. A rate passed here is used as given, as a continuously compounded
 rate.
-- <u>dividend_yield (float, optional):</u> The dividend yield to use for the
-calculation. Defaults to None, which uses the dividend yield on the
-pricing date (the dividends of the 365 days up to it relative to its close,
-as the continuously compounded ln(1 + q)). A given value is used as a continuous yield.
+- <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None, which
+uses the dividends projected to be paid before the expiration date (see `get_implied_dividends`) as
+the continuous yield that is worth as much. A given value is used as a continuous yield.
 - <u>number_of_expirations (int, optional):</u> The number of near-term
 expiration dates to fit when `expiration_dates` is not given.
 Defaults to 6.
@@ -8410,9 +8756,9 @@ median-absolute-deviation filter, since a single bad quote can otherwise dominat
 that expiry. Every fit is bounded and runs from a fixed grid of starting points, so the same quotes always give
 the same surface.
 - The option chains, the price of the underlying quoted with them and the time to expiration (to 16:00 New
-York time on the expiration date) are live, while the risk free rate and the dividend yield come from the
-last historical date; a warning is logged when that date lies more than five days before today. The risk free
-rate is converted to continuous compounding and the dividend yield is $$\ln\left(1 + \text{Dividend Yield}\right)$$.
+York time on the expiration date) are live, while the risk free rate and the dividends come from the
+historical data; a warning is logged when that date lies more than five days before today. The risk free
+rate is converted to continuous compounding, as is the yield of the dividends projected before each expiry.
 - The Surface SVI Parametrization needs the at-the-money total variance of each expiry, so an expiry whose
 quotes do not straddle the forward price is left out.
 - The SABR Model uses the expansion of Hagan et al. with beta set by `sabr_beta` and $$\alpha$$ the smallest
@@ -8559,9 +8905,9 @@ uses the Toolkit's risk-free rate on the pricing date: the 10-year Treasury yiel
 risk_free_rate parameter selects another rate, converted from its semi-annual bond-equivalent
 quote to continuous compounding. A rate passed here is used as given, as a continuously compounded
 rate.
-- <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None,
-which uses the dividend yield on the pricing date (the dividends of the 365 days up to it relative
-to its close, as the continuously compounded ln(1 + q)). A given value is used as a continuous yield.
+- <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None, which
+uses the dividends projected to be paid before the expiration date (see `get_implied_dividends`) as
+the continuous yield that is worth as much. A given value is used as a continuous yield.
 - <u>number_of_expirations (int, optional):</u> The number of near-term expiration dates
 when `expiration_dates` is not given. Defaults to 6.
 - <u>outlier_threshold (float, optional):</u> The number of median absolute deviations
@@ -8597,7 +8943,8 @@ construction where the at-the-money variance rises with the expiry.
 - The strikes are an evenly spaced grid around the price of the underlying quoted with the chains, from
 (1 - `strike_price_range`) to (1 + `strike_price_range`) times it, the same for every expiry, and every expiry
 has its own forward price, so the same strike is another log-moneyness at each expiry.
-- The risk free rate is converted to continuous compounding and the dividend yield is $$\ln\left(1 + \text{Dividend Yield}\right)$$.
+- The risk free rate is converted to continuous compounding, as is the yield of the dividends projected before
+each expiry.
 - Related measures: `get_volatility_surface`.
 
 **As an example:**
@@ -8673,10 +9020,9 @@ uses the Toolkit's risk-free rate on the pricing date: the 10-year Treasury yiel
 risk_free_rate parameter selects another rate, converted from its semi-annual bond-equivalent
 quote to continuous compounding. A rate passed here is used as given, as a continuously compounded
 rate.
-- <u>dividend_yield (float, optional):</u> The dividend yield to use for the
-calculation. Defaults to None, which uses the dividend yield on the
-pricing date (the dividends of the 365 days up to it relative to its close,
-as the continuously compounded ln(1 + q)). A given value is used as a continuous yield.
+- <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None, which
+uses the dividends projected to be paid before the expiration date (see `get_implied_dividends`) as
+the continuous yield that is worth as much. A given value is used as a continuous yield.
 - <u>strike_price_range (float, optional):</u> The range of strikes to evaluate
 the density over, as a fraction of the forward price in each
 direction. Defaults to 0.5, i.e. from 50% to 150% of the forward
@@ -8708,8 +9054,8 @@ price, with one column per ticker.
 
 - The first and last grid points have no neighbour on one side and are left out.
 - The option chains, the price of the underlying quoted with them and the time to expiration (to 16:00 New
-York time on the expiration date) are live, while the risk free rate and the dividend yield come from the
-last historical date; a warning is logged when that date lies more than five days before today.
+York time on the expiration date) are live, while the risk free rate and the dividends come from the
+historical data; a warning is logged when that date lies more than five days before today.
 - A warning is logged (not raised) for any ticker whose density goes negative at some strike.
 - Related measures: `get_implied_volatility`, `get_volatility_surface`, `get_partial_derivative`.
 
@@ -8866,8 +9212,8 @@ risk_free_rate parameter selects another rate, converted from its semi-annual bo
 quote to continuous compounding. A rate passed here is used as given, as a continuously compounded
 rate.
 - <u>dividend_yield (float, optional):</u> The dividend yield to use for the calculation. Defaults to None, which
-uses the dividend yield on the pricing date (the dividends of the 365 days up to it relative to its
-close, as the continuously compounded ln(1 + q)). A given value is used as a continuous yield.
+uses the dividends projected to be paid before the expiration date (see `get_implied_dividends`) as
+the continuous yield that is worth as much. A given value is used as a continuous yield.
 - <u>outlier_threshold (float, optional):</u> The number of median absolute deviations from the
 median implied volatility of an expiration beyond which a quote is dropped before
 fitting. Defaults to 5.0.

@@ -744,3 +744,20 @@ get_weighted_variance_swap:
     expiration_dates: "2027-01-15,2027-03-19"
     lower_barrier: 0.9
     upper_barrier: 1.1
+get_earnings_volatility:
+  question: How far do the options on JPMorgan Chase and NVIDIA expect the stocks to move on their next earnings announcements?
+  tool: options
+  arguments:
+    tickers: "JPM,NVDA"
+get_implied_dividends:
+  question: Which dividends do the options on Coca-Cola, Apple and the Nasdaq-100 expect up to March and June 2027?
+  tool: options
+  arguments:
+    tickers: "KO,AAPL,^NDX"
+    expiration_dates: "2027-03-19,2027-06-17"
+get_option_implied_returns:
+  question: Which excess return, volatility and probability of a fall of 10% do the options on the S&P 500 give for January, March and June 2027?
+  tool: options
+  arguments:
+    tickers: "^SPX"
+    expiration_dates: "2027-01-29,2027-03-19,2027-06-17"

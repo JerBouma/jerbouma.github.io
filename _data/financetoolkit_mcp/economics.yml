@@ -571,7 +571,6 @@ get_long_run_asset_returns:
     asset_class: equity
     countries: United States,United Kingdom,Germany,Japan
     real: true
-    accept_licence: true
     start_date: "2011-01-01"
     end_date: "2020-12-31"
 get_millennium_of_macroeconomic_data:

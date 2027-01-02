@@ -5485,8 +5485,9 @@ pd.DataFrame: The Long Bets, Short Bets and Bet Size per date, with the Hit Rate
 
 **Notes:**
 
-- The bets are those whose barrier was reached; a bet still open at the end of the data
-has no Holding Period yet and is left out.
+- A bet still open at the end of the labels has a Side and Target and no Holding Period yet. It counts
+as open up to their last date; the hit rate leaves it out, as its outcome is not known. Labels of
+your own without a Target only hold closed bets.
 - A bet counts from the date it is placed up to, but not including, the date it closes.
 The "budget" maximum and the "reserve" fit cover each ticker's whole sample, as in
 López de Prado, so like the labels themselves they describe the bets of the sample

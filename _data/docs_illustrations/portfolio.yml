@@ -269,6 +269,11 @@ classic-portfolios:
 historical-data:
   chart: 'The daily prices of every stock in the example portfolio:'
 public-market-equivalent-pme:
+  names:
+    "\\text{Distribution}_{k}": "Dividend received after one year | 10"
+    "\\text{Growth}_{k}": "Growth of the benchmark since each payment | 1.2 and 1.1"
+    "Latest Value": "Value of the position now | 130"
+    "\\text{Contribution}_{k}": "Money invested | 100"
   lead: >-
     Take 100 invested two years ago that paid a dividend of 10 after one year and is worth 130 now. The benchmark grew by
     a factor of 1.2 over the two years and of 1.1 since the dividend. The position is worth 141 with the dividend

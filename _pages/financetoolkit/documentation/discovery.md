@@ -300,6 +300,8 @@ pd.DataFrame: A dataframe with the biggest gainers for the day.
 
 **Notes:**
 
+- Without an API key, or with the limit of its plan reached, the market-wide list comes from
+Yahoo Finance, which includes US stocks with a market capitalization of at least $2 billion.
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 - With an index, the members are ranked from their own quotes (Stock Batch Quote),
 sorted on the change percentage, the largest rise first.
@@ -363,6 +365,8 @@ pd.DataFrame: A dataframe with the biggest losers for the day.
 
 **Notes:**
 
+- Without an API key, or with the limit of its plan reached, the market-wide list comes from
+Yahoo Finance, which includes US stocks with a market capitalization of at least $2 billion.
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 - With an index, the members are ranked from their own quotes (Stock Batch Quote),
 sorted on the change percentage, the largest fall first.
@@ -426,6 +430,8 @@ pd.DataFrame: A dataframe with the most active stocks for the day.
 
 **Notes:**
 
+- Without an API key, or with the limit of its plan reached, the market-wide list comes from
+Yahoo Finance, which includes US stocks with a market capitalization of at least $2 billion.
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 - With an index, the members are ranked from their own quotes (Stock Batch Quote),
 sorted on the number of shares traded today, the most first.
@@ -2237,7 +2243,8 @@ A company appears once for every exchange it is listed on, and the suffix of the
 "etfs", "indices", "currencies", "cryptocurrencies", "commodities". Defaults to None, which
 searches all.
 - <u>limit (int):</u> The most instruments to return. Defaults to 25.
-- <u>primary_only (bool):</u> Whether to keep only the primary listing of every stock and ETF. Defaults to False.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every stock and ETF, which can be
+more than one when it trades on several large exchanges. Defaults to False.
 - <u>include_delisted (bool):</u> Whether to include instruments that no longer trade. Defaults to False.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
@@ -2264,6 +2271,7 @@ Which returns:
 |:---------|:--------------------------|:--------------|:-----------|:-----------|
 | ASML     | ASML Holding N.V.         | stocks        | USD        | NMS        |
 | ASMH     | ASML Holding NV ADRhedged | etfs          | USD        | PCX        |
+| ASML.AS  | ASML Holding N.V.         | stocks        | EUR        | AMS        |
 | ASMLF    | ASML Holding N.V.         | stocks        | USD        | PNK        |
 | ASME.F   | ASML Holding N.V.         | stocks        | EUR        | FRA        |
 | ASMF.F   | ASML Holding N.V.         | stocks        | EUR        | FRA        |
@@ -2271,7 +2279,6 @@ Which returns:
 | ASME.DE  | ASML Holding N.V.         | stocks        | EUR        | GER        |
 | ASME.DU  | ASML Holding N.V.         | stocks        | EUR        | DUS        |
 | ASME.HM  | ASML Holding N.V.         | stocks        | EUR        | HAM        |
-| ASME.MU  | ASML Holding N.V.         | stocks        | EUR        | MUN        |
 
 ---
 
@@ -2307,7 +2314,8 @@ which keeps all.
 Defaults to None, which keeps all.
 - <u>description (str &#124; None):</u> Words that all have to be in the description or name, in any order,
 such as "lithography". Defaults to None.
-- <u>primary_only (bool):</u> Whether to keep only the primary listing of every company. Defaults to False.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every company, which can be
+more than one when it trades on several large exchanges. Defaults to False.
 - <u>include_delisted (bool):</u> Whether to include instruments that no longer trade, with a Delisted column
 that marks them. Defaults to False.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -2371,7 +2379,8 @@ which keeps all.
 Defaults to None, which keeps all.
 - <u>description (str &#124; None):</u> Words that all have to be in the description or name, in any order,
 such as "lithography". Defaults to None.
-- <u>primary_only (bool):</u> Whether to keep only the primary listing of every fund. Defaults to False.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every fund, which can be
+more than one when it trades on several large exchanges. Defaults to False.
 - <u>include_delisted (bool):</u> Whether to include instruments that no longer trade, with a Delisted column
 that marks them. Defaults to False.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -2395,23 +2404,23 @@ etf_list = discovery.get_etf_list(
     exchange="Euronext Amsterdam",
 )
 
-etf_list[["Name", "Category Group", "Category"]].head(10)
+etf_list[["Name", "Category"]].head(10)
 ```
 
 Which returns:
 
-| Symbol   | Name                                          | Category Group   | Category          |
-|:---------|:----------------------------------------------|:-----------------|:------------------|
-| VUSA.AS  | Vanguard S&P 500 UCITS ETF                    | Equities         | Large Cap         |
-| VWRL.AS  | Vanguard FTSE All-World UCITS ETF             | Equities         | Developed Markets |
-| VUTY.AS  | Vanguard USD Treasury Bond UCITS ETF          | Fixed Income     | Treasury Bonds    |
-| VECP.AS  | Vanguard EUR Corporate Bond UCITS ETF         | Fixed Income     | Corporate Bonds   |
-| VNRT.AS  | Vanguard FTSE North America UCITS ETF         | Equities         | Developed Markets |
-| VUCP.AS  | Vanguard USD Corporate Bond UCITS ETF         | Fixed Income     | Corporate Bonds   |
-| VEUR.AS  | Vanguard FTSE Developed Europe UCITS ETF      | Equities         | Developed Markets |
-| VCASH.AS | Vanguard EUR Cash UCITS ETF Distributing      |                  |                   |
-| VCSHA.AS | Vanguard EUR Cash UCITS ETF Accumulating      |                  |                   |
-| VEZI.AS  | Vanguard FTSE Eurozone UCITS ETF Distributing | Equities         |                   |
+| Symbol   | Name                                                                   | Category          |
+|:---------|:-----------------------------------------------------------------------|:------------------|
+| VUSA.AS  | Vanguard S&P 500 UCITS ETF                                             | Large Cap         |
+| VWCG.AS  | Vanguard FTSE Developed Europe UCITS ETF EUR Accumulation              | Developed Markets |
+| VWRL.AS  | Vanguard FTSE All-World UCITS ETF                                      | Developed Markets |
+| VECP.AS  | Vanguard EUR Corporate Bond UCITS ETF                                  | Corporate Bonds   |
+| VEUR.AS  | Vanguard FTSE Developed Europe UCITS ETF                               | Developed Markets |
+| VETY.AS  | Vanguard EUR Eurozone Government Bond UCITS ETF                        | Government Bonds  |
+| VWCE.AS  | Vanguard FTSE All-World UCITS ETF USD Accumulation                     | Developed Markets |
+| VHYL.AS  | Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Distributing | Developed Markets |
+| VUTY.AS  | Vanguard USD Treasury Bond UCITS ETF                                   | Treasury Bonds    |
+| VNRT.AS  | Vanguard FTSE North America UCITS ETF                                  | Developed Markets |
 
 ---
 
@@ -2654,7 +2663,8 @@ Defaults to None, which keeps all.
 Defaults to None, which keeps all.
 - <u>category_group (str &#124; list[str] &#124; None):</u> The group or groups of the ETFs or indices to count, such as
 "Equities". Defaults to None, which keeps all.
-- <u>primary_only (bool):</u> Whether to keep only the primary listing of every stock and ETF. Defaults to False.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every stock and ETF, which can be
+more than one when it trades on several large exchanges. Defaults to False.
 - <u>include_delisted (bool):</u> Whether to include instruments that no longer trade. Defaults to False.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
@@ -2766,6 +2776,8 @@ Which returns:
 | CIK              | 0000937966                      |                            |
 | LEI              | 724500Y6DUVHQD6OXN27            |                            |
 | Delisted         | False                           | False                      |
+| Primary Listing  | True                            | True                       |
+| Listings         | 19                              | 10                         |
 | Category Group   |                                 | Equities                   |
 | Category         |                                 | Large Cap                  |
 | Family           |                                 | Vanguard Asset Management  |
@@ -2864,23 +2876,23 @@ discovery = Discovery()
 
 peers = discovery.get_similar_stocks("ASML.AS")
 
-peers[["Name", "Industry", "Country", "Market Cap Size"]]
+peers[["Name", "Country", "Market Cap Size"]]
 ```
 
 Which returns:
 
-| Symbol   | Name                           | Industry                        | Country       | Market Cap Size   |
-|:---------|:-------------------------------|:--------------------------------|:--------------|:------------------|
-| AVGO     | Broadcom Inc.                  | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| SKHY     | SK hynix Inc.                  | Semiconductors & Chip Equipment | South Korea   | Mega Cap          |
-| KLA.F    | KLA Corporation                | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| INTC     | Intel Corporation              | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| NVDA     | NVIDIA Corporation             | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| MU       | Micron Technology, Inc.        | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| AMAT     | Applied Materials, Inc.        | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| LRCX     | Lam Research Corporation       | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| AMD      | Advanced Micro Devices, Inc.   | Semiconductors & Chip Equipment | United States | Mega Cap          |
-| TXN      | Texas Instruments Incorporated | Semiconductors & Chip Equipment | United States | Mega Cap          |
+| Symbol    | Name                                               | Country       | Market Cap Size   |
+|:----------|:---------------------------------------------------|:--------------|:------------------|
+| INTC      | Intel Corporation                                  | United States | Mega Cap          |
+| NVDA      | NVIDIA Corporation                                 | United States | Mega Cap          |
+| AMD       | Advanced Micro Devices, Inc.                       | United States | Mega Cap          |
+| LRCX      | Lam Research Corporation                           | United States | Mega Cap          |
+| TXN       | Texas Instruments Incorporated                     | United States | Mega Cap          |
+| AMAT      | Applied Materials, Inc.                            | United States | Mega Cap          |
+| AVGO      | Broadcom Inc.                                      | United States | Mega Cap          |
+| MU        | Micron Technology, Inc.                            | United States | Mega Cap          |
+| 2330.TW   | Taiwan Semiconductor Manufacturing Company Limited | Taiwan        | Mega Cap          |
+| 000660.KS | SK hynix Inc.                                      | South Korea   | Mega Cap          |
 
 ---
 

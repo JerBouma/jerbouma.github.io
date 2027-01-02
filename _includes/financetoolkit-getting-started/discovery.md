@@ -4,7 +4,7 @@ Every analysis starts with a list of tickers, and often you don't have one yet. 
 
 ### Loading the Module
 
-Discovery is a class of its own. The lists, the search, the profiles and the listings work without an API key. The screener, the market movers, the sector data, the news and the calendars need one. To initialize it:
+Discovery is a class of its own. The lists, the search, the profiles and the listings work without an API key. The screener, the sector data, the news and the calendars need one. The market movers work either way, and cover US stocks worth at least $2 billion without a key. To initialize it:
 
 ```python
 from financetoolkit import Discovery

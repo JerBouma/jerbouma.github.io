@@ -4,7 +4,7 @@ get_stock_list:
   arguments:
     industry: "Semiconductors & Chip Equipment"
     exchange: "Euronext Amsterdam"
-    show_columns: "Name,Industry,Country,Market Cap Size"
+    show_columns: "Name,Country,Market Cap Size"
 get_stock_shares_float:
   question: What is the free float of the ten companies from IMFP to IMHC in the Finance Toolkit's list of floating shares?
   tool: discovery
@@ -59,7 +59,7 @@ get_etf_list:
   arguments:
     family: "Vanguard Asset Management"
     exchange: "Euronext Amsterdam"
-    show_columns: "Name,Category Group,Category"
+    show_columns: "Name,Category"
 get_index_list:
   question: Which stock indices in Amsterdam have AEX in their name?
   tool: discovery
@@ -269,4 +269,4 @@ get_similar_stocks:
   tool: discovery
   arguments:
     symbol: "ASML.AS"
-    show_columns: "Name,Industry,Country,Market Cap Size"
+    show_columns: "Name,Country,Market Cap Size"

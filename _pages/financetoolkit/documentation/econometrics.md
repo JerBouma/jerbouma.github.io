@@ -9743,7 +9743,8 @@ Geweke-Porter-Hudak Estimator and the Local Whittle Estimator (m = floor(n^power
 - The Local Whittle Estimator searches d between -0.5 and 1.
 - The test of volatility memory takes the absolute returns, for instance with
 `Econometrics(data=returns.abs(), changes=None)`.
-- A series needs 50 observations.
+- A series needs 50 observations that are not all the same, and more than `lags`. An asset without them is
+left out, with a warning.
 
 **As an example:**
 
