@@ -712,12 +712,12 @@
 
   // the tool calls, one after the other, with the same steps in Python beside them;
   // without Python they are folded away once done
-  function runTools(body, calls, source, ask) {
+  // ("listed": the tools that go with the code, rather than calls that were recorded)
+  function runTools(body, calls, source, listed) {
     var code = python(source);
     var tools = el('details', 'mcpc-tools');
     tools.open = true;
-    if (ask) tools.className += ' mcpc-tools--ask';
-    tools.innerHTML = '<summary><i class="fas fa-wrench" aria-hidden="true"></i> <span>' + (ask ? 'Collecting the data…' : 'Calling tools…') + '</span></summary><ol></ol>';
+    tools.innerHTML = '<summary><i class="fas fa-wrench" aria-hidden="true"></i> <span>' + 'Calling tools…' + '</span></summary><ol></ol>';
     var ol = tools.querySelector('ol');
     ol.style.setProperty('--calls', calls.length);
     var parts = code ? Array.prototype.slice.call(code.querySelectorAll('.mcpc-code__step')) : [];
@@ -775,10 +775,8 @@
     };
     return steps.then(function () {
       var used = calls.length + ' tool' + (calls.length === 1 ? '' : 's');
-      tools.querySelector('summary').innerHTML = ask
-        ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>Ask the MCP server</span> <small>' + calls.length + ' question' + (calls.length === 1 ? '' : 's') + '</small>'
-        : code
-        ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>With the MCP server</span> <small>' + used + ' used</small>'
+      tools.querySelector('summary').innerHTML = code || listed
+        ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>With the MCP server</span> <small>' + used + (listed ? '' : ' used') + '</small>'
         : '<i class="fas fa-wrench" aria-hidden="true"></i> <span>Used ' + used + '</span>';
       return wait(250);
     }).then(function () {
@@ -816,7 +814,7 @@
       think.remove();
       if (it.kind === 'featured') return playFeatured(body, it.conv, doc);
       if (it.kind === 'docs') return playDoc(body, it, doc);
-      if (it.kind === 'article') return playArticle(body, it.article, doc);
+      if (it.kind === 'article') return playArticle(body, it, doc);
       return playFd(body, it.fd);
     }).catch(function (e) {
       if (e === CANCEL || id !== runId) throw CANCEL;
@@ -829,6 +827,8 @@
       if (next.length) {
         var more = el('div', 'mcpc-next', '<p class="mcpc-next__label">Ask next</p>');
         next.forEach(function (x) { more.appendChild(chip(x, 'mcpc-chip mcpc-chip--wide')); });
+        // (another chart of the same article goes by its title; its question is written out when asked)
+        next.forEach(function (x, n) { if (x.part != null) more.querySelectorAll('.mcpc-chip')[n].querySelector('span').textContent = x.title; });
         body.appendChild(more);
       }
       follow();
@@ -838,6 +838,14 @@
   }
 
   function related(it) {
+    if (it.kind === 'article' && it.data) {
+      // the next charts of the article, then another article
+      var later = it.data.parts.map(function (x, n) { return n; }).filter(function (n) { return n > (it.part || 0); }).slice(0, 4);
+      return later.map(function (n) { return articlePart(it, it.data, n); }).concat(closest(it.base || it).slice(0, later.length ? 1 : 2));
+    }
+    return closest(it);
+  }
+  function closest(it) {
     var p = pool().filter(function (x) { return x.id !== it.id; });
     // the closest question in another topic (the same companies or countries, another measure),
     // else one from the same topic
@@ -965,35 +973,44 @@
     add(code.slice(at), 'n');
     return out;
   }
-  // the article's conclusion, then its charts and main points
-  function playArticle(body, a, d) {
-    var steps = d.steps.map(function (s) { return { detail: esc(s.q || s.t) }; });
-    return (steps.length ? runTools(body, steps, d.code && highlight(d.code), true) : Promise.resolve()).then(function () {
+  // one chart of an article as a question of its own
+  function articlePart(it, d, n) {
+    var base = it.base || it, x = d.parts[n];
+    return { id: base.id + '.' + (n + 1), kind: 'article', server: 'ft', q: x.q, title: x.t || x.l, topic: base.topic, icon: 'fa-chart-line', article: base.article, base: base, part: n, data: d };
+  }
+  // the question of an article: its summary with the first chart, and its main points; each other
+  // chart is a question after that: what the article says about it, and the chart
+  function playArticle(body, it, d) {
+    var a = it.article, n = it.part || 0, x = d.parts[n], first = it.part == null;
+    it.data = d;
+    var done = Promise.resolve();
+    if (x && x.tools.length) done = runTools(body, x.tools.map(function (t) { return { tool: t[0], detail: esc(t[1]) }; }), x.code && highlight(x.code), true);
+    else if (x && x.code) body.appendChild(python(highlight(x.code)));
+    return done.then(function () {
+      var words = first ? a.a : x.a;
+      if (!words) return;
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
-      return type(p, esc(a.a));
+      return type(p, esc(words));
     }).then(function () {
-      var box = el('div', 'mcpc-result mcpc-result--article');
-      d.order.forEach(function (c) {
-        var chart = el('div', 'ft-chart');
-        chart.setAttribute('data-chart', c[0]);
-        chart.setAttribute('data-src', articleData(a, 'article-charts'));
-        chart.setAttribute('role', 'figure');
-        chart.setAttribute('aria-label', c[1] || c[0]);
-        box.appendChild(chart);
-      });
-      if (!d.order.length) return;
+      if (!x) return;
+      var box = el('div', 'mcpc-result'), chart = el('div', 'ft-chart');
+      chart.setAttribute('data-chart', x.c);
+      chart.setAttribute('data-src', articleData(a, 'article-charts'));
+      chart.setAttribute('role', 'figure');
+      chart.setAttribute('aria-label', x.l || x.c);
+      box.appendChild(chart);
       body.appendChild(box);
       drawCharts(box);
       return wait(300);
     }).then(function () {
-      if (d.points) body.appendChild(el('ul', 'mcpc-points', d.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('')));
+      if (first && d.points) body.appendChild(el('ul', 'mcpc-points', d.points.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('')));
       var link = null;
       if (a.u) {
         link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Read the article</span>');
         link.href = a.u;
       }
-      body.appendChild(actions(a.q, link, a.u ? 'Saved answer from my article' : 'Saved answer from an upcoming article', 'ft'));
+      body.appendChild(actions(it.q, link, a.u ? 'Saved answer from my article' : 'Saved answer from an upcoming article', 'ft'));
     });
   }
   // the filters of a Finance Database search, one per line
@@ -1712,6 +1729,14 @@
     var id = decodeURIComponent(location.hash.slice(1));
     ready.then(function () {
       var it = items.filter(function (x) { return x.id === id; })[0];
+      var part = !it && id.match(/^(art-.+)\.(\d+)$/);
+      if (part) {
+        // one chart of an article
+        it = items.filter(function (x) { return x.id === part[1]; })[0];
+        if (!it) return;
+        if (!inPool(it)) setServer(it.server);
+        return fetchArticle(it.article).then(function (d) { if (d.parts[part[2] - 1]) it = articlePart(it, d, part[2] - 1); ask(it.q, it); });
+      }
       if (!it) return;
       if (!inPool(it)) setServer(it.server);
       ask(it.q, it);
