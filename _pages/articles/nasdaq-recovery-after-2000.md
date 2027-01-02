@@ -16,8 +16,8 @@ series: ideas
 standfirst: "Four days after the Nasdaq's record of March 2000, the author of the best-known book on holding shares for the long run warned that the largest technology stocks were a bad bet. I followed a buyer of that day for 25 years."
 key_points:
   - "Bought at its record of 10 March 2000, the Nasdaq Composite needed 15 years to close above it again, and about 18 years after inflation."
-  - "Shares did pass bonds in the end: $100 in a Nasdaq-100 fund grew to about $630 by December 2025, against $265 in a bond fund, but it stayed behind the bond fund until late 2020."
-  - "The limit: from one year earlier or one year later the Nasdaq-100 fund beat the S&P 500 fund. The price paid on the day decided the result, more than the length of the wait."
+  - "Shares did pass bonds in the end: $100 in a Nasdaq-100 fund grew to about $630 by December 2025, against $265 in a bond fund, but it first got ahead of the bond fund in the summer of 2020."
+  - "The limit: the Nasdaq-100 fund trailed the S&P 500 fund only when bought at the end of February or March 2000. Bought a year earlier or a year later, it came out ahead by 2025."
 cover:
   image: /assets/images/articles/nasdaq-recovery-after-2000/cover.jpg
   alt: "A painting of an imagined classical city at its height: white marble temples and colonnades around a harbour full of sailing ships, with a triumphal procession crossing a bridge and crowds on the terraces."
@@ -28,9 +28,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 14 March 2000 Jeremy Siegel, a finance professor at Wharton and the author of *Stocks for the Long Run*, wrote in the Wall Street Journal that the large technology stocks were "a sucker bet".[^siegel] Nine of the 33 largest American companies were priced at more than 100 times their earnings. Looking back at the favourite growth stocks of the early 1970s, he noted that none priced above 50 times earnings had kept up with the S&P 500 over the next quarter century. Four days earlier the Nasdaq Composite, the index of the Nasdaq stock market where most of those companies were listed, had closed at its record.
+On 14 March 2000 Jeremy Siegel, a finance professor at Wharton and the author of *Stocks for the Long Run*, wrote in the Wall Street Journal that the large technology stocks were "a sucker bet".[^siegel] Of the 33 companies on American markets worth more than $85 billion, nine were priced at more than 100 times their earnings. Looking back at the favourite growth stocks of the early 1970s, he noted that none priced above 50 times earnings had kept up with the S&P 500 over the next quarter century. Four days earlier the Nasdaq Composite, the index of the Nasdaq stock market where most of those companies were listed, had closed at its record.
 
-Does a long enough wait make up for buying at the top? For the Nasdaq it did, but slowly, and never fully. The index needed 15 years to get back to its record, a fund on the Nasdaq-100 needed 20 years to pass a bond fund, and 25 years later it was still behind a fund on the S&P 500. The textbook view is that shares beat bonds over long periods, and the test agrees with it. What it adds is how much the price paid on the first day matters, which is exactly Siegel's warning. I follow the Nasdaq Composite from its record of 10 March 2000 to December 2025, with funds that hold the Nasdaq-100, the S&P 500 and American bonds, dividends and interest included.
+Does a long enough wait make up for buying at the top? For the Nasdaq it did, but slowly, and never fully. The index needed 15 years to get back to its record, a fund on the Nasdaq-100 needed 20 years to pass a bond fund, and 25 years later it was still behind a fund on the S&P 500. The textbook view is that shares beat bonds over long periods, and the test agrees with it. What it adds is how much the exact day of purchase mattered: a buyer a few months earlier or later did better than the broad market. I follow the Nasdaq Composite from its record of 10 March 2000 to December 2025, with funds that hold the Nasdaq-100, the S&P 500 and American bonds, dividends and interest included.
 
 ## Siegel's Two Claims Pointed Different Ways
 
@@ -38,7 +38,7 @@ Siegel's book, first published in 1994, made the case that over long periods sha
 
 His column of March 2000 added a condition. When a company, however good, is priced at 50 or 60 times its earnings, its profits have to grow for many years at a pace few large companies keep up. So his two claims give two predictions for a buyer on the day of the record. The long run should still get a Nasdaq investor back, and past bonds. But a buyer of the expensive part of the market should trail a buyer of the whole market, for a very long time.
 
-Whether waiting helps is an old debate. Paul Samuelson argued in 1963 that a long horizon does not by itself make shares safer, and Zvi Bodie showed in 1995 that the cost of insuring against shares trailing a safe asset rises with the horizon instead of falling. A buyer on the day of the Nasdaq's record is one of the hardest cases for that debate in American data since the Second World War.
+Whether waiting makes shares safer is an old debate. Zvi Bodie showed in 1995 that the cost of insuring against shares earning less than a safe asset rises with the horizon instead of falling, so a long horizon alone does not remove the risk. A buyer on the day of the Nasdaq's record is a good case to see what that risk looked like in practice.
 
 ## Fifteen Years Back to the Record, Eighteen After Inflation
 
@@ -67,19 +67,34 @@ real = after_inflation.loc["2000-03-10":] / after_inflation.loc["2000-03-10"] * 
 first_back = nominal.iloc[1:][nominal.iloc[1:] >= 100].index[0]
 first_back_real = real.iloc[1:][real.iloc[1:] >= 100].index[0]
 last_below_real = real[real < 100].index[-1]
+
+# dividends, like for like: the Nasdaq-100 index against the QQQ fund that follows it
+nasdaq_100 = Toolkit(["^NDX"], api_key=API_KEY, start_date="2000-01-01", end_date="2025-12-31", benchmark_ticker=None)
+qqq = Toolkit(["QQQ"], api_key=API_KEY, start_date="2000-01-01", end_date="2025-12-31", benchmark_ticker=None, enforce_source="YahooFinance")
+first_back_after_2003 = {}
+for name, toolkit in [("Nasdaq-100", nasdaq_100), ("QQQ", qqq)]:
+    close = toolkit.get_historical_data(period="daily")["Adj Close"].squeeze().dropna()
+    close.index = close.index.to_timestamp()
+    rebased = close.loc["2000-03-10":] / close.loc["2000-03-10"]
+    first_back_after_2003[name] = rebased.loc["2003":][rebased.loc["2003":] >= 1].index[0]
+
+# the fund with dividends and after inflation, as in the recovery times of American shares since 1871
+qqq_real = close / consumer_prices.reindex(close.index.to_period("M")).to_numpy()
+qqq_real = qqq_real.loc["2000-03-10":] / qqq_real.loc["2000-03-10"]
+qqq_back_real = qqq_real.loc["2003":][qqq_real.loc["2003":] >= 1].index[0]
 ```
 {% endcapture %}
 {% include ft-chart.html id="nqr-index" src="/assets/data/article-charts.json" label="The Nasdaq Composite from its record of 10 March 2000 to December 2025, in dollars and after inflation" code=code_index mcp="What was the daily close of the Nasdaq Composite ^IXIC from 10 March 2000 to 31 December 2025, rebased to 100 on 10 March 2000, with no benchmark, and on which day did it first close above its close of 10 March 2000?" %}
 
 **The Nasdaq Composite first closed above its record of March 2000 on 23 April 2015, fifteen years later.**
 
-After inflation the wait was close to 18 years, to January 2018, and even then it was not over. In the crash of early 2020, while the pandemic spread, the index fell back below its level of March 2000 after inflation, and it stayed above only from the spring of that year. Next to that, dividends hardly shortened the wait, because the companies of the Nasdaq paid out little of their profits. With dividends, a fund on the Nasdaq-100 stayed above its value of the record day from the summer of 2016, a few months before the Composite itself.
+After inflation the wait was close to 18 years, to January 2018, and even then it was not over. In the crash of early 2020, while the pandemic spread, the index fell back below its level of March 2000 after inflation, and it stayed above only from the spring of that year. Next to that, dividends hardly shortened the wait, because the companies of the Nasdaq paid out little of their profits. The Nasdaq-100 index first closed above its level of the record day in the summer of 2015, and a fund on it, with dividends reinvested, about eight months earlier.
 
-That is in line with the long-run view, but only barely. American shares fell by a fifth or more fifteen times since 1871, and counting dividends and inflation, half of those falls were [made up within about four years](/articles/stock-market-recovery-time). Even measured after inflation, the buyer of the Nasdaq's record waited more than four times as long.
+That is in line with the long-run view, but only barely. American shares fell by a fifth or more fifteen times between 1871 and 2025, and counting dividends and inflation, half of those falls were [made up within about four years](/articles/stock-market-recovery-time). Counted the same way, the Nasdaq-100 fund bought on the day of the record was back in the autumn of 2017, more than four times as long.
 
 ## Bonds Stayed Ahead for Twenty Years
 
-Getting the money back is one test. The other is whether the wait paid more than the safe alternative. I compare $100 put into three funds at the close of 10 March 2000, with dividends and interest reinvested: one that holds the Nasdaq-100, the 100 largest companies on the Nasdaq outside finance; one that holds the S&P 500; and a fund that holds the broad market for American bonds. The bond fund went up almost every year, while the two share funds fell far behind it and took two decades to catch up:
+Getting the money back is one test. The other is whether the wait paid more than the safe alternative. I compare $100 put into three funds at the close of 10 March 2000, with dividends and interest reinvested: one that holds the Nasdaq-100, the 100 largest companies on the Nasdaq outside finance; one that holds the S&P 500; and a fund that holds the broad market for American bonds. The bond fund went up almost every year, while the two share funds fell far behind it and needed well over a decade to catch up:
 
 {% capture code_bonds %}
 ```python
@@ -103,17 +118,20 @@ growth = funds / funds.iloc[0] * 100  # value of $100 invested at the close of 1
 
 nasdaq_last_behind = growth.index[growth["QQQ"] < growth["VBMFX"]][-1]
 sp500_last_behind = growth.index[growth["SPY"] < growth["VBMFX"]][-1]
+later = growth.loc["2003":]
+nasdaq_first_ahead = later.index[later["QQQ"] >= later["VBMFX"]][0]
+sp500_first_ahead = later.index[later["SPY"] >= later["VBMFX"]][0]
 years = (growth.index[-1] - growth.index[0]).days / 365.25
 return_a_year = (growth.iloc[-1] / 100) ** (1 / years) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="nqr-bonds" src="/assets/data/article-charts.json" label="Value of $100 in a Nasdaq-100 fund, an S&P 500 fund and a bond fund bought on 10 March 2000, to December 2025" code=code_bonds mcp="What was the cumulative return, with dividends, of QQQ, SPY and the Vanguard Total Bond Market Index Fund VBMFX from 10 March 2000 to 31 December 2025, with no benchmark, and on which day was QQQ last behind VBMFX?" %}
+{% include ft-chart.html id="nqr-bonds" src="/assets/data/article-charts.json" label="Value of $100 in a Nasdaq-100 fund, an S&P 500 fund and a bond fund bought on 10 March 2000, to December 2025" code=code_bonds mcp="What was the cumulative return, with dividends, of QQQ, SPY and the Vanguard Total Bond Market Index Fund VBMFX from 10 March 2000 to 31 December 2025, with the prices from Yahoo Finance and no benchmark, and on which day did QQQ first pass VBMFX after 2002?" %}
 
-**The Nasdaq-100 fund was behind the bond fund until November 2020, more than twenty years after the record.**
+**The Nasdaq-100 fund first passed the bond fund in the summer of 2020, more than twenty years after the record.**
 
-By the end of 2025 it had left bonds far behind: the $100 had grown to about $630, against $265 in the bond fund. So Siegel's first claim held up even for the worst day to buy. It just took far longer than many investment plans assume, and most of the lead came in the last five years of the test.
+By the end of 2025 it had left bonds far behind: the $100 had grown to about $630, against $265 in the bond fund. So Siegel's first claim held up even for the worst day to buy. It just took far longer than many investment plans assume, and all of the lead came in the last five years of the test.
 
-The S&P 500 fund was no quick winner either. It was behind the bond fund until the spring of 2020, because the broad market also fell by about half twice, after 2000 and again in the financial crisis of 2008. Ten-year US government bonds paid more than 6% a year when the period began, which made bonds a strong rival.
+The S&P 500 fund was no quick winner either. It first passed the bond fund in early 2017, almost 17 years after the record, and fell behind it once more for a few weeks in the crash of 2020. The broad market had also fallen by about half twice, after 2000 and again in the financial crisis of 2008, while ten-year US government bonds paid more than 6% a year when the period began.
 
 ## Twenty-Five Years On, the Broad Market Stayed Ahead
 
@@ -144,7 +162,7 @@ relative = growth["QQQ"] / growth["SPY"] * 100
 widest_gap, end_value = relative.min(), relative.iloc[-1]
 ```
 {% endcapture %}
-{% include ft-chart.html id="nqr-gap" src="/assets/data/article-charts.json" label="Value of $100 in a Nasdaq-100 fund for every $100 in an S&P 500 fund, both bought on 10 March 2000, to December 2025" code=code_gap mcp="From 10 March 2000 to 31 December 2025, what was the cumulative return with dividends of QQQ and of SPY, with no benchmark, and how much was $100 in QQQ worth for every $100 in SPY at the end of each year?" %}
+{% include ft-chart.html id="nqr-gap" src="/assets/data/article-charts.json" label="Value of $100 in a Nasdaq-100 fund for every $100 in an S&P 500 fund, both bought on 10 March 2000, to December 2025" code=code_gap mcp="From 10 March 2000 to 31 December 2025, what was the cumulative return with dividends of QQQ and of SPY, with the prices from Yahoo Finance and no benchmark, and how much was $100 in QQQ worth for every $100 in SPY at the end of each year?" %}
 
 **At the end of 2025, $100 in the Nasdaq-100 fund bought on the day of the record was worth about $82 for every $100 in the S&P 500 fund.**
 
@@ -180,7 +198,7 @@ years = pd.Series([(funds.index[-1] - day).days / 365.25 for day in month_ends.i
 return_a_year = (funds.iloc[-1] / month_ends).pow(1 / years, axis=0) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="nqr-start" src="/assets/data/article-charts.json" label="Return a year to December 2025 of a Nasdaq-100 fund, an S&P 500 fund and a bond fund, by month of purchase, March 1999 to December 2003" code=code_start mcp="What was the return a year, with dividends, of QQQ, SPY and VBMFX from the end of March 1999, the end of March 2000 and the end of March 2001 to 31 December 2025, with no benchmark?" %}
+{% include ft-chart.html id="nqr-start" src="/assets/data/article-charts.json" label="Return a year to December 2025 of a Nasdaq-100 fund, an S&P 500 fund and a bond fund, by month of purchase, March 1999 to December 2003" code=code_start mcp="What was the return a year, with dividends, of QQQ, SPY and VBMFX from the end of March 1999, the end of March 2000 and the end of March 2001 to 31 December 2025, with the prices from Yahoo Finance and no benchmark?" %}
 
 **Bought a year before the record, the Nasdaq-100 fund returned about 10% a year to 2025, against about 8% for the S&P 500 fund. Bought a year after it, about 12.5% against 9%.**
 
@@ -190,9 +208,9 @@ One more trap sits in the headline number. The Composite, the index in the news,
 
 ## What This Means for a Long-Horizon Assumption
 
-The textbook claim held up in this test. A buyer on the worst day of the Nasdaq's boom got the money back, after inflation too, and ended far ahead of bonds. What the test shows is the size of the bill: 15 years to break even in the index, 18 after inflation and 20 to beat a bond fund, in a market that did well afterwards. The long horizon made the loss recoverable, but it took two decades.
+The textbook claim held up in this test. A buyer on the worst day of the Nasdaq's boom got the money back, after inflation too, and ended far ahead of bonds. What the test shows is the size of the bill: 15 years to break even in the index, 18 after inflation and 20 to pass a bond fund, in a market that did well afterwards. The long horizon made the loss recoverable, but it took two decades.
 
-For a professional that means two things. An assumption such as "shares beat bonds over 10 or 15 years" is a statement about the average start, and it should be tested on the starting valuation, since the price paid decided the outcome here far more than the length of the wait. And a portfolio concentrated in the most expensive part of the market carries a second risk next to the fall itself: after 25 years, and a record run for technology shares in the second half of them, the buyer of the record was still behind the broad market, as Siegel had warned in March 2000.
+For a professional that means two things. An assumption such as "shares beat bonds over 10 or 15 years" is a statement about the average start: from the most expensive weeks of 2000 it took 17 years for the broad market and 20 for the Nasdaq-100, so a plan that starts at a high valuation should be tested on such a path. And buying the expensive part of the market carries a second risk next to the fall itself. For the weeks around the record Siegel's warning held up, as the buyer was still behind the broad market after 25 years. That result rests on a narrow window, though: bought a few months earlier or later, the same index came out ahead, so it says more about how extreme the peak was than about technology shares in general.
 
 [^siegel]: [Jeremy J. Siegel, Big-Cap Tech Stocks Are a Sucker Bet, Wall Street Journal, 14 March 2000 (reprint)](https://internetional.se/siegel.htm){:target="_blank"}
 [^wharton]: [Knowledge at Wharton, Jeremy Siegel: His Bet Is Still on Stocks, 19 March 2001](https://knowledge.wharton.upenn.edu/article/jeremy-siegel-his-bet-is-still-on-stocks/){:target="_blank"}

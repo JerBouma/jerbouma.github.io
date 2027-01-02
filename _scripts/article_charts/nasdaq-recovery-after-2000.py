@@ -71,6 +71,7 @@ def charts() -> dict:
     cpi.index = pd.PeriodIndex(cpi.index.astype(str), freq="M")
 
     ixic = closes("^IXIC")
+    ndx = closes("^NDX")
     qqq = closes("QQQ", yahoo=True)
     bonds = closes("VBMFX", yahoo=True)
     spy = closes("SPY")
@@ -85,17 +86,25 @@ def charts() -> dict:
     back_real, last_below_real = first_and_last(after_inflation, 100)
     low = nominal.loc[:"2003"].min() / 100 - 1
     nominal_w, real_w = weekly(nominal), weekly(after_inflation)
+
+    def first_back_after_2003(series: pd.Series) -> pd.Timestamp:
+        rebased = series.loc[PEAK:] / series.loc[PEAK]
+        later = rebased.loc["2003":]
+        return later[later >= 1].index[0]
+
+    ndx_back, qqq_back = first_back_after_2003(ndx), first_back_after_2003(qqq)
+    qqq_back_real = first_back_after_2003(real(qqq))
     x = [d.strftime("%Y-%m-%d") for d in nominal_w.index]
     out["nqr-index"] = {
         "type": "tabs", "title": "The Nasdaq Composite after its record of March 2000",
         "tabs": [
             {"label": "In dollars", "type": "line", "title": "The Nasdaq Composite after its record of March 2000", "x": x,
              "series": [{"name": "Nasdaq Composite", "data": values(nominal_w, 2)}], "format": "number",
-             "subtitle": "Weekly close, 10 March 2000 = 100, log scale, March 2000 to December 2025", "log": True,
+             "subtitle": "Weekly close, 10 March 2000 = 100, log scale, 2000 to 2025", "log": True,
              "markers": [{"x": "2000-03-10", "label": "Record"}, {"x": "2002-10-11", "label": "Low"}, {"x": back_nominal.strftime("%Y-%m-%d") if back_nominal.strftime("%Y-%m-%d") in x else nominal_w.index[nominal_w.index >= back_nominal][0].strftime("%Y-%m-%d"), "label": "Back at the record"}]},
             {"label": "After inflation", "type": "line", "title": "The Nasdaq Composite after its record of March 2000, after inflation", "x": x,
              "series": [{"name": "Nasdaq Composite", "data": values(real_w.reindex(nominal_w.index), 2)}], "format": "number",
-             "subtitle": "Weekly close divided by US consumer prices, 10 March 2000 = 100, log scale, March 2000 to December 2025", "log": True,
+             "subtitle": "Weekly close after US inflation, 10 March 2000 = 100, log scale, 2000 to 2025", "log": True,
              "markers": [{"x": "2000-03-10", "label": "Record"}, {"x": nominal_w.index[nominal_w.index >= back_real][0].strftime("%Y-%m-%d"), "label": "Back after inflation"}]},
         ],
         "source": SOURCE_IX,
@@ -104,10 +113,13 @@ def charts() -> dict:
             f"It first closed above the record on {day(back_nominal)}, and for the last time below it on {day(last_below_nominal)}.",
             f"After inflation it was first back on {day(back_real)} and for the last time below on {day(last_below_real)}, in the crash of the pandemic. "
             "The index is deflated with the monthly consumer price index, so a whole month shares one price level. The Composite is a price index: dividends are not in it.",
+            f"Dividends, like for like: the Nasdaq-100 index, a price index, first closed above its level of 10 March 2000 again on {day(ndx_back)}; the Invesco QQQ Trust, which follows it with dividends reinvested, on {day(qqq_back)}. "
+            f"After inflation, the fund with dividends was first back on {day(qqq_back_real)}.",
         ],
     }
     facts = {"back_nominal": back_nominal, "last_below_nominal": last_below_nominal, "back_real": back_real, "last_below_real": last_below_real, "low": low,
-             "ixic_end": ixic.iloc[-1] / ixic.loc[PEAK]}
+             "ixic_end": ixic.iloc[-1] / ixic.loc[PEAK],
+             "ndx_back": ndx_back, "qqq_back": qqq_back, "qqq_back_real": qqq_back_real}
 
     # 2. $100 in the Nasdaq-100 fund, the S&P 500 fund and the bond fund on 10 March 2000
     funds = pd.DataFrame({"QQQ": qqq, "SPY": spy, "VBMFX": bonds}).loc[PEAK:].ffill().dropna()
@@ -118,6 +130,8 @@ def charts() -> dict:
     spy_vs_bonds = growth["SPY"] / growth["VBMFX"]
     qqq_last_behind = qqq_vs_bonds[qqq_vs_bonds < 1].index[-1]
     spy_last_behind = spy_vs_bonds[spy_vs_bonds < 1].index[-1]
+    qqq_first_ahead = qqq_vs_bonds.loc["2003":][qqq_vs_bonds.loc["2003":] >= 1].index[0]
+    spy_first_ahead = spy_vs_bonds.loc["2003":][spy_vs_bonds.loc["2003":] >= 1].index[0]
     mark = lambda d: growth_w.index[growth_w.index >= d][0].strftime("%Y-%m-%d")
     q_back, q_last = first_and_last(growth["QQQ"], 100)
     qr = real(funds["QQQ"]); qr = qr / qr.iloc[0] * 100
@@ -130,12 +144,12 @@ def charts() -> dict:
         "tabs": [
             {"label": "Nasdaq-100 fund", "type": "line", "title": "Nasdaq-100 fund and bond fund bought on 10 March 2000", "x": xw,
              "series": [{"name": "Nasdaq-100 fund", "data": values(growth_w["QQQ"], 1)}, {"name": "Bond fund", "data": values(growth_w["VBMFX"], 1)}],
-             "format": "usd", "subtitle": "Value of $100 invested at the close of 10 March 2000, dividends and interest reinvested, weekly, to December 2025",
-             "markers": [{"x": mark(qqq_last_behind), "label": "Ahead for good"}]},
+             "format": "usd", "subtitle": "Value of $100 invested on 10 March 2000, with dividends and interest, weekly",
+             "markers": [{"x": mark(qqq_first_ahead), "label": "Passes bonds"}]},
             {"label": "S&P 500 fund", "type": "line", "title": "S&P 500 fund and bond fund bought on 10 March 2000", "x": xw,
              "series": [{"name": "S&P 500 fund", "data": values(growth_w["SPY"], 1)}, {"name": "Bond fund", "data": values(growth_w["VBMFX"], 1)}],
-             "format": "usd", "subtitle": "Value of $100 invested at the close of 10 March 2000, dividends and interest reinvested, weekly, to December 2025",
-             "markers": [{"x": mark(spy_last_behind), "label": "Ahead for good"}]},
+             "format": "usd", "subtitle": "Value of $100 invested on 10 March 2000, with dividends and interest, weekly",
+             "markers": [{"x": mark(spy_first_ahead), "label": "Passes bonds"}, {"x": mark(spy_last_behind), "label": "Pandemic crash"}]},
         ],
         "source": SOURCE_FUNDS,
         "note": [
@@ -143,11 +157,12 @@ def charts() -> dict:
             "the bond fund is the Vanguard Total Bond Market Index Fund, which holds US Treasury, agency, mortgage and investment-grade company bonds. All three after their fees.",
             f"$100 on 10 March 2000 grew to ${growth['QQQ'].iloc[-1]:.0f} in the Nasdaq-100 fund, ${growth['SPY'].iloc[-1]:.0f} in the S&P 500 fund and ${growth['VBMFX'].iloc[-1]:.0f} in the bond fund by 31 December 2025: "
             f"{annual['QQQ']:.1%}, {annual['SPY']:.1%} and {annual['VBMFX']:.1%} a year, or {annual_real['QQQ']:.1%}, {annual_real['SPY']:.1%} and {annual_real['VBMFX']:.1%} after inflation.",
-            f"The Nasdaq-100 fund was last behind the bond fund on {day(qqq_last_behind)}, the S&P 500 fund on {day(spy_last_behind)}. "
+            f"After 2002 the Nasdaq-100 fund first passed the bond fund on {day(qqq_first_ahead)} and was behind it for the last time on {day(qqq_last_behind)}. "
+            f"The S&P 500 fund first passed it on {day(spy_first_ahead)}, fell back behind on a few days in 2017 and in the crash of March and April 2020, and was behind for the last time on {day(spy_last_behind)}. "
             f"With dividends the Nasdaq-100 fund was for the last time below its value of 10 March 2000 on {day(q_last)}, and after inflation on {day(q_last_real)}. The fund reached its own record two weeks after the Composite, on 27 March 2000.",
         ],
     }
-    facts.update({"qqq_last_behind": qqq_last_behind, "spy_last_behind": spy_last_behind, "growth_end": growth.iloc[-1], "annual": annual, "annual_real": annual_real,
+    facts.update({"qqq_first_ahead": qqq_first_ahead, "spy_first_ahead": spy_first_ahead, "qqq_last_behind": qqq_last_behind, "spy_last_behind": spy_last_behind, "growth_end": growth.iloc[-1], "annual": annual, "annual_real": annual_real,
                   "q_back": q_back, "q_last": q_last, "q_back_real": q_back_real, "q_last_real": q_last_real})
 
     # 3. the Nasdaq-100 fund against the S&P 500 fund
@@ -156,7 +171,7 @@ def charts() -> dict:
     out["nqr-gap"] = {
         "type": "line", "title": "The Nasdaq-100 fund against the S&P 500 fund, bought on 10 March 2000", "x": [d.strftime("%Y-%m-%d") for d in ratio_w.index],
         "series": [{"name": "Nasdaq-100 fund", "data": values(ratio_w, 1)}], "format": "usd", "area": True,
-        "subtitle": "Value of $100 in the Nasdaq-100 fund for every $100 in the S&P 500 fund, both bought at the close of 10 March 2000, weekly, to December 2025",
+        "subtitle": "Nasdaq-100 fund per $100 in the S&P 500 fund, both bought on 10 March 2000, weekly",
         "markers": [{"x": ratio_w.idxmin().strftime("%Y-%m-%d"), "label": "Widest gap"}],
         "source": SOURCE_GAP,
         "note": [
@@ -179,7 +194,7 @@ def charts() -> dict:
         "type": "line", "title": "Return to December 2025 by month of purchase", "x": xs,
         "series": [{"name": "Nasdaq-100 fund", "data": values(by_start["QQQ"])}, {"name": "S&P 500 fund", "data": values(by_start["SPY"])}, {"name": "Bond fund", "data": values(by_start["VBMFX"])}],
         "format": "percent",
-        "subtitle": "Return a year from the close of each month to 31 December 2025, dividends and interest reinvested, purchases from March 1999 to December 2003",
+        "subtitle": "Return a year to 31 December 2025, with dividends, by month of purchase",
         "markers": [{"x": "2000-03", "label": "Record"}],
         "source": SOURCE_FUNDS,
         "note": [
