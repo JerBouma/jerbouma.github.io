@@ -1,6 +1,10 @@
 # See ratios.yml for how an entry works.
 
 value-at-risk-var:
+  names:
+    "Returns": "Daily returns of the share"
+    "\\alpha": "Tail probability | 5%"
+  yaxis: "Number of days | "
   draw: true
   chart: >-
     On one day in twenty Bitcoin lost more than 3.6% in 2025 and Ether more than 5.7%, against 1.6% for the S&P
@@ -14,6 +18,11 @@ value-at-risk-var:
   numbers: "\\text{Quantile}([a:\\text{1,000 days}], [o:0.05]) = -1.73\\%"
 
 maximum-drawdown-mdd:
+  names:
+    "Drawdown": "Drawdown from the running peak"
+    "Wealth": "Value of the investment | 84"
+    "Peak": "Running peak of the investment | 120"
+  yaxis: "Value of the investment | "
   lead: >-
     Take an investment that grows to 120, falls back to 84 and then recovers. Whoever bought at the top
     was down 30% at the worst point:
@@ -32,6 +41,11 @@ maximum-drawdown-mdd:
     In 2022 Meta and Netflix both stood more than 70% below their high of that year at the worst point,
     against about 25% for the S&P 500:
 gaussian-var:
+  names:
+    "Mean": "Mean of the returns"
+    "z": "Normal quantile of the tail probability"
+    "Std": "Standard deviation of the returns"
+  yaxis: "Probability density | -"
   lead: >-
     Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume that they follow a normal
     distribution. Its worst 5% of days begin 1.645 standard deviations below the mean:
@@ -44,6 +58,11 @@ gaussian-var:
     z: o
     Std: v
 cornish-fisher-var:
+  names:
+    "Mean": "Mean of the returns"
+    "z_{\\text{cf}}": "Cornish-Fisher quantile of the tail"
+    "Std": "Standard deviation of the returns"
+  yaxis: "Probability density | -"
   lead: >-
     Take daily returns, with a mean of 0.1% and a standard deviation of 1.5%, but with a skewness of -0.5 and an
     excess kurtosis of 1. Large falls are more likely than the normal curve expects, so the limit moves from -1.645
@@ -59,6 +78,12 @@ cornish-fisher-var:
     z_{\text{cf}}: o
     Std: v
 student-t-var:
+  names:
+    "Location": "Location of the distribution"
+    "Scale": "Scale of the distribution"
+    "\\alpha": "Tail probability | 5%"
+    "v": "Degrees of freedom"
+  yaxis: "Probability density | -"
   lead: >-
     Take a share whose returns have fatter tails than the normal curve, which is dashed. A Student-T distribution
     with 4 degrees of freedom follows them better, as it leaves more room for large losses. The worst 5% of days
@@ -74,6 +99,14 @@ student-t-var:
     v: g
   formula: 0
 evt-var:
+  title: "Losses above 2%, with a fitted curve: on 1% of the days the loss is more than 3.52%"
+  names:
+    "u": "Loss threshold for the fitted tail"
+    "Scale": "Scale of the fitted tail"
+    "\\xi": "Shape of the fitted tail"
+    "\\alpha": "Tail probability | 1%"
+    "p": "Share of days above the threshold | 5%"
+  yaxis: "Share of days with a larger loss | 0=0%, 0.01=1%, 0.03=3%, 0.05=5%"
   lead: >-
     Take only the days on which a share lost more than 2%, which is 5% of them. A curve is fitted to those losses
     alone, so the many quiet days do not count. The curve then tells how large the loss is that only 1% of the days
@@ -91,8 +124,13 @@ evt-var:
     "\\alpha": "y"
     p: g
   formula: 0
-  title: 'Losses beyond 2%, with a curve fitted to them: 1% lose more than 3.52%'
 kernel-var:
+  names:
+    "Kernel VaR": "Kernel Value at Risk"
+    "\\text{Return}_{i}": "Daily return of day i | 20 returns"
+    "h": "Width of the smoothing | 0.8%"
+    "\\alpha": "Tail probability | 10%"
+  yaxis: "Probability density | -"
   lead: >-
     Take twenty daily returns, the dots. Each is smoothed into a small bell curve with a width of 0.8 points, and
     together they make one curve. The kernel VaR is the return that has 10% of the area below it, here -2.56%:
@@ -109,10 +147,12 @@ kernel-var:
     "\\alpha": o
   separate: true
 garch-var:
-  lead: >-
-    Take a share after a week of large swings. The GARCH model updates the volatility after each day and expects
-    2.1% for tomorrow, against 1.5% on a usual day, the dashed curve. An ordinary Value at Risk would hardly change.
-    For tomorrow:
+  names:
+    "Mu": "Constant mean of the returns | 0.05%"
+    "Volatility": "Volatility forecast for tomorrow | 2.1%"
+    "\\text{InverseF}(\\alpha)": "Standardized quantile at the tail | -1.65"
+  yaxis: "Probability density | -"
+  lead: "Take a share after a week of high volatility. The GARCH model updates the volatility after each day and expects 2.1% for tomorrow, against 1.5% on a usual day, the dashed curve. An ordinary Value at Risk would hardly change. For tomorrow:"
   draw: true
   alt: A wide curve for tomorrow next to a dashed one for a usual day, with its lowest 5% in orange, below -3.42%.
   chart: 'Bitcoin''s GARCH VaR was -5.04% in 2021 and -2.68% in 2025, the smallest loss of its five years:'
@@ -123,6 +163,11 @@ garch-var:
     "\\text{InverseF}(\\alpha)": o
   formula: 0
 filtered-historical-var:
+  names:
+    "Mu": "Mean of the returns | 0.05%"
+    "Volatility": "Volatility forecast for tomorrow | 2.1%"
+    "\\text{Quantile}(z, \\alpha)": "Tail quantile of the scaled returns | -1.62"
+  yaxis: "Number of days | "
   draw: true
   chart: 'Ether''s filtered historical VaR was deepest in 2022, at -6.35%, against -2.77% for the S&P 500 that year:'
   color:
@@ -136,6 +181,12 @@ filtered-historical-var:
   numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-1.62] = -3.35\\%"
 
 expectile-var:
+  title: "A thousand daily returns, with an expectile of -1.26%"
+  names:
+    "\\mathbb{E}\\left[\\max\\left(\\text{Return} - \\text{Expectile VaR}, 0\\right)\\right]": "Average gap above the expectile | 1.36%"
+    "\\alpha": "Tail probability | 5%"
+    "\\mathbb{E}\\left[\\max\\left(\\text{Expectile VaR} - \\text{Return}, 0\\right)\\right]": "Average gap below the expectile | 0.072%"
+  yaxis: "Number of days | "
   draw: true
   chart: 'Bitcoin''s expectile VaR was -4.68% in 2021, and the S&P 500''s -1.83% in 2022 was its deepest year:'
   color:
@@ -143,12 +194,15 @@ expectile-var:
     "\\mathbb{E}\\left[\\max\\left(\\text{Expectile VaR} - \\text{Return}, 0\\right)\\right]": o
     "\\alpha": g
   separate: true
-  title: "A thousand daily returns: gaps above and below balance at an expectile of -1.26%"
   lead: "Take a thousand daily returns and an alpha of 5%. The expectile is the level at which the distances above it, counted for 5%, balance the distances below it, counted for 95%. Both are averages over all days. Here that is at -1.26%:"
   alt: "A histogram of a thousand returns with the expectile at -1.26%. A hundred lie below it, in orange, and the others above it."
   numbers: "[g:0.05] \\cdot [a:1.36] = (1 - [g:0.05]) \\cdot [o:0.072]"
 
 conditional-value-at-risk-cvar:
+  names:
+    "I_{t}": "Indicator of a day in the tail | 50 days"
+    "\\text{Return}_{t}": "Daily returns in the tail"
+  yaxis: "Number of days | "
   draw: true
   chart: 'ConocoPhillips lost 5.32% on average on its worst days, against 2.75% for the benchmark:'
   color:
@@ -160,9 +214,13 @@ conditional-value-at-risk-cvar:
   numbers: "\\frac{[o:-4.97\\%] + [o:-4.81\\%] + \\cdots}{[v:50]} = -2.48\\%"
 
 gaussian-cvar:
-  lead: >-
-    Take normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return on the worst
-    5% of days follows from the height of the standard bell curve at the edge of that tail, 0.103:
+  names:
+    "Mean": "Mean of the returns"
+    "\\text{NormalPDF}(z)": "Standard normal density at the tail edge"
+    "\\alpha": "Tail probability | 5%"
+    "Std": "Standard deviation of the returns"
+  yaxis: "Probability density | -"
+  lead: "Take normal daily returns, with a mean of 0.1% and a standard deviation of 1.5%. The average return on the worst 5% of days follows from the density of the standard normal curve at the edge of that tail, 0.103:"
   draw: true
   alt: A normal curve around a mean of 0.1% with its lowest 5% in orange, which averages -2.99%.
   chart: >-
@@ -174,6 +232,11 @@ gaussian-cvar:
     "\\text{NormalPDF}(z)": g
     "\\alpha": o
 cornish-fisher-cvar:
+  names:
+    "Mean": "Mean of the returns"
+    "Std": "Standard deviation of the returns"
+    "\\max\\left(E, -h\\right)": "Average tail depth in deviations | 2.48 deviations"
+  yaxis: "Probability density | -"
   lead: >-
     Take daily returns, with a mean of 0.1%, a standard deviation of 1.5%, a skewness of -0.5 and an excess kurtosis
     of 1. On the worst 5% of days the average return then lies 2.48 standard deviations below the mean, where a
@@ -189,10 +252,14 @@ cornish-fisher-cvar:
     Std: v
     "\\max\\left(E, -h\\right)": o
 student-t-cvar:
-  lead: >-
-    Take a share whose returns follow a Student-T distribution with 4 degrees of freedom and a scale of 1.2% a day.
-    The lower the degrees of freedom, the fatter the tails and the larger the average loss on the worst 5% of days.
-    The height of the curve at the limit is 0.056:
+  names:
+    "Location": "Location of the distribution"
+    "Scale": "Scale of the distribution"
+    "v": "Degrees of freedom"
+    "t": "Student-T quantile at the tail limit"
+    "\\alpha": "Tail probability | 5%"
+  yaxis: "Probability density | -"
+  lead: "Take a share whose returns follow a Student-T distribution with 4 degrees of freedom and a scale of 1.2% a day. The lower the degrees of freedom, the fatter the tails and the larger the average loss on the worst 5% of days. The density of the curve at the limit is 0.056:"
   draw: true
   alt: A curve with wider tails than the dashed normal one, with its lowest 5% in orange, which averages -3.74%.
   chart: 'ConocoPhillips'' Student-T CVaR was -4.57%, the deepest of the four, and the benchmark''s -2.68% the shallowest:'
@@ -206,6 +273,11 @@ student-t-cvar:
     "\\alpha": o
   formula: 1
 laplace-cvar:
+  names:
+    "Mean": "Mean of the returns"
+    "b": "Scale of the distribution | 1.06%"
+    "\\alpha": "Tail probability | 5%"
+  yaxis: "Probability density | -"
   lead: >-
     Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume a Laplace distribution,
     which has a sharper peak and fatter tails than the normal one. Its scale is 1.06%, and its worst 5% of days
@@ -219,6 +291,11 @@ laplace-cvar:
     b: v
     "\\alpha": o
 logistic-cvar:
+  names:
+    "Mean": "Mean of the returns"
+    "s": "Scale of the distribution | 0.827%"
+    "\\alpha": "Tail probability | 5%"
+  yaxis: "Probability density | -"
   lead: >-
     Take daily returns with a mean of 0.1% and a standard deviation of 1.5%, and assume a logistic distribution,
     whose tails are a little fatter than those of the normal one. Its scale is 0.83%, and its worst 5% of days average:
@@ -232,6 +309,13 @@ logistic-cvar:
     s: v
     "\\alpha": o
 evt-cvar:
+  title: "Losses above the 1% level: 4.9% on average, from the fitted tail"
+  names:
+    "\\text{VaR}_{\\text{Loss}}": "Value at Risk as a loss | 3.52%"
+    "Scale": "Scale of the fitted tail"
+    "\\xi": "Shape of the fitted tail"
+    "u": "Loss threshold for the fitted tail"
+  yaxis: "Share of days with a larger loss | 0=0%, 0.01=1%, 0.03=3%, 0.05=5%"
   lead: >-
     Take the losses above 2% of a share, with a curve fitted to them. One percent of the days lose more than 3.52%,
     the Value at Risk. The average of those losses, the shaded part, follows from the same curve:
@@ -247,8 +331,13 @@ evt-cvar:
     "\\xi": v
     u: g
   formula: 1
-  title: 'Losses beyond the 1% level: their average is 4.9%, from the fitted tail'
 kernel-cvar:
+  names:
+    "\\text{Return}_{i} \\cdot \\text{NormalCDF}(u_{i})": "Average of the returns weighted by the tail"
+    "h": "Width of the smoothing | 0.8%"
+    "\\text{NormalPDF}(u_{i})": "Smoothing kernel, averaged"
+    "\\alpha": "Tail probability | 10%"
+  yaxis: "Probability density | -"
   lead: >-
     Take twenty daily returns, the dots, smoothed into one curve with a width of 0.8 points. Its lowest 10% begins
     at -2.56%, the kernel VaR. The two averages in the formula come from the returns and from the smoothing:
@@ -263,10 +352,12 @@ kernel-cvar:
     "\\alpha": o
   title: 'Smoothed returns: the worst 10% average -3.64%'
 garch-cvar:
-  lead: >-
-    Take a share after a week of large swings. The GARCH model expects a volatility of 2.1% tomorrow, against 1.5%
-    on a usual day. The shape stays the same and only the width changes. On a standard day the worst 5% average
-    -2.06, so for tomorrow:
+  names:
+    "Mu": "Constant mean of the returns | 0.05%"
+    "Volatility": "Volatility forecast for tomorrow | 2.1%"
+    "\\text{ES}_{z}": "Average of the standardized tail | -2.06"
+  yaxis: "Probability density | -"
+  lead: "Take a share after a week of high volatility. The GARCH model expects a volatility of 2.1% tomorrow, against 1.5% on a usual day. The shape stays the same and only the width changes. On a standard day the worst 5% average -2.06, so for tomorrow:"
   draw: true
   alt: >-
     A wide curve for tomorrow next to a dashed one for a usual day, with its lowest 5% in orange, which averages
@@ -279,6 +370,11 @@ garch-cvar:
     "\\text{ES}_{z}": o
   formula: 3
 filtered-historical-cvar:
+  names:
+    "Mu": "Mean of the returns | 0.05%"
+    "Volatility": "Volatility forecast for tomorrow | 2.1%"
+    "\\text{ES}_{z}": "Average of the scaled tail | -2.05"
+  yaxis: "Number of days | "
   draw: true
   chart: 'ConocoPhillips'' filtered historical CVaR was -4.23%, against -1.74% for the benchmark:'
   color:
@@ -292,6 +388,11 @@ filtered-historical-cvar:
   numbers: "[a:0.05\\%] + [v:2.1\\%] \\cdot [o:-2.05] = -4.26\\%"
 
 entropic-value-at-risk-evar:
+  names:
+    "Mean": "Mean of the returns"
+    "Std": "Standard deviation of the returns"
+    "\\alpha": "Tail probability | 5%"
+  yaxis: "Probability density | -"
   cut:
   - It is an upper bound of the gaussian VaR and CVaR at the same confidence level.
   lead: >-
@@ -306,18 +407,27 @@ entropic-value-at-risk-evar:
     Std: v
     "\\alpha": o
 historic-entropic-value-at-risk:
+  title: "A thousand daily returns, with an Entropic Value at Risk of 3.39%"
+  names:
+    "z": "Risk aversion of the entropic measure"
+    "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": "Average of the exponentials of the returns"
+    "\\alpha": "Tail probability | 5%"
+  yaxis: "Number of days | "
   draw: true
   chart: 'Natural gas''s historic entropic VaR was -18.42% in 2022, against -3.68% for the benchmark that year:'
   color:
     z: a
     "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": v
     "\\alpha": o
-  title: "A thousand daily returns: a bound of 3.39% on the loss of the worst 5% of days"
   lead: "Take a thousand daily returns of a share and a level of 5%. The entropic VaR is a bound on the loss that lies below both the VaR of -1.73% and the CVaR of -2.48%. Every value of z gives such a bound, and the tightest one counts. Here that is at a z of 0.68, where the mean of the exponentials is 7.35:"
   alt: "A histogram of a thousand daily returns with the worst 5% in orange and the entropic bound at -3.39%."
   numbers: "-[a:0.68] \\cdot \\ln\\left(\\frac{[v:7.35]}{[o:0.05]}\\right) = -3.39"
 
 conditional-drawdown-at-risk-cdar:
+  names:
+    "I_{t}": "Indicator of a day in the tail | 2 days"
+    "\\text{Drawdown}_{t}": "Drawdowns in the tail"
+  yaxis: "Drawdown from the peak | %"
   lead: >-
     Take the value of a fund over twenty days, and on each day its fall below the highest value so far. At a level
     of 10% the tail is the two deepest days, and the Conditional Drawdown at Risk is their average:
@@ -330,9 +440,12 @@ conditional-drawdown-at-risk-cdar:
     I_{t}: v
   title: The two deepest falls of 20 days average -9.75%
 marginal-value-at-risk-mvar:
-  lead: >-
-    Take a portfolio with a Value at Risk of 2%, the dashed line. An extra euro does not add the same risk in every
-    stock. Stock A moves less than the portfolio and makes it calmer, and Stock B moves more. For Stock B:
+  title: "Each stock's Beta times the portfolio's Value at Risk of 2%: 2.6% for Stock B"
+  names:
+    "Beta": "Beta of the stock"
+    "Portfolio VaR": "Value at Risk of the portfolio | -2%"
+  yaxis: "Value at Risk added by the stock | %"
+  lead: "Take a portfolio with a Value at Risk of 2%, the dashed line. An extra euro does not add the same risk in every stock. Stock A has a beta below one and makes the portfolio calmer, and Stock B has a beta above one. For Stock B:"
   draw: true
   alt: Three bars for the risk each stock adds, with a dashed line at the 2% of the portfolio.
   chart: 'The US stock market fund had the largest marginal VaR, at -1.59%, against -0.53% for the gold fund:'
@@ -341,11 +454,14 @@ marginal-value-at-risk-mvar:
     Beta: a
     Portfolio VaR: o
   formula: 2
-  title: "Each stock's Beta times the portfolio's Value at Risk of 2%: Stock B is at -2.6%"
 gaussian-marginal-value-at-risk:
-  lead: >-
-    Take a portfolio with three stocks. With normal returns, all that is needed is how each stock moves along with
-    the portfolio. The higher the covariance, the more an extra euro in that stock adds to the risk. For Stock B:
+  names:
+    "\\text{Mean}": "Average return of the stock | 0.05%"
+    "z_{\\alpha}": "Normal quantile of the tail probability"
+    "\\operatorname{cov}\\left(\\text{Return}_{i}, \\text{Portfolio Return}\\right)": "Covariance with the portfolio return"
+    "\\operatorname{std}\\left(\\text{Portfolio Return}\\right)": "Volatility of the portfolio return | 1.2%"
+  yaxis: "Extra risk from one more euro | %"
+  lead: "Take a portfolio with three stocks. With normal returns, all that is needed is how each stock's return covaries with the portfolio return. The higher the covariance, the more an extra euro in that stock adds to the risk. For Stock B:"
   draw: true
   alt: Three bars for the risk each stock adds, with a dashed line at the 1.92% of the portfolio.
   chart: 'The US stock market fund''s Gaussian marginal VaR was -1.57%, against -0.47% for the gold fund:'
@@ -358,6 +474,9 @@ gaussian-marginal-value-at-risk:
   formula: 0
   title: 'Extra risk from one more euro in each stock, in %: Stock B adds the most'
 component-value-at-risk:
+  names:
+    "\\text{Component VaR}_{i}": "Component Value at Risk of the holding"
+    "Portfolio VaR": "Value at Risk of the portfolio | -3%"
   lead: >-
     Take a portfolio with a 5% Value at Risk of -3% and four holdings. Each holding takes its share of
     that loss, and the shares add up to the portfolio's total:
@@ -373,6 +492,12 @@ component-value-at-risk:
     Portfolio VaR: m
   separate: true
 covar:
+  title: "Bank A's return when bank B is at its Value at Risk: -3.4%"
+  names:
+    "Intercept": "Intercept of the quantile line | -1%"
+    "Slope": "Slope of the quantile line | 0.8"
+    "VaR": "Value at Risk of bank B | -3%"
+  yaxis: "Return of bank A | %"
   lead: >-
     Take the returns of two banks. The line lies so low that only 5% of the dots fall below it, so it gives the
     Value at Risk of bank A for each return of bank B. When bank B itself has a day as bad as its Value at Risk:
@@ -387,8 +512,12 @@ covar:
     Slope: o
     VaR: v
   formula: 1
-  title: 'Bank A''s return when bank B has its Value at Risk: -3.4%'
 value-at-risk-backtest:
+  names:
+    "\\alpha": "Tail probability | 1%"
+    "n": "Number of days tested | 250 days"
+    "x": "Number of breaches | 6 days"
+  yaxis: "Daily return | %"
   lead: >-
     Take a Value at Risk that should be passed on 1% of the days. In a year of 250 days, two or three breaches are
     normal. This model had 6, which is rare if it is right. Above 3.84 the test rejects the model:
@@ -407,6 +536,12 @@ value-at-risk-backtest:
   alt: "A year of daily returns with a dashed line at the Value at Risk of -2.5% and six days below it."
 
 acerbi-szekely-test:
+  names:
+    "n": "Number of estimates | 100 days"
+    "\\text{Return}": "Return on the breach days | -18%"
+    "Breach": "Breach indicator (1 for a breach)"
+    "CVaR": "Expected shortfall of the model | -3%"
+    "\\alpha": "Tail probability | 5%"
   lead: >-
     Take 100 days in which a fund fell below its Value at Risk five times, as often as expected. The model says
     those losses average 3%, the dashed line, but together they are 18%. A result of zero means that the model is
@@ -425,6 +560,11 @@ acerbi-szekely-test:
   formula: 0
   title: Losses on the five days below Value at Risk, against the expected loss
 tail-ratio:
+  title: "The best 5% of days start at 2.22%, the worst 5% at -2.72%: a ratio of 0.82"
+  names:
+    "\\text{Quantile}(\\text{Returns}, 1 - \\alpha)": "95th percentile of the returns | 2.22%"
+    "\\text{Quantile}(\\text{Returns}, \\alpha)": "5th percentile of the returns | -2.72%"
+  yaxis: "Density of the returns | -"
   lead: >-
     Take a share that loses more than 2.72% on 5% of its days and gains more than 2.22% on its best 5%.
     The tail ratio sets the size of the large gains against that of the large losses:
@@ -435,10 +575,12 @@ tail-ratio:
   color:
     "\\text{Quantile}(\\text{Returns}, 1 - \\alpha)": a
     "\\text{Quantile}(\\text{Returns}, \\alpha)": o
-  title: "The best 5% of days start at 2.22%, the worst 5% at -2.72%: a ratio of 0.82"
   alt: "A curve of daily returns with the worst 5% shaded below -2.72% and the best 5% above 2.22%."
 
 hill-estimator:
+  names:
+    "Hill Shape": "Hill shape of the tail | 0.5"
+  yaxis: "Hill shape | "
   draw: true
   formula: 1
   chart: 'Bitcoin''s Hill tail index is 3.44, the highest of the four, against 2.84 for the S&P 500:'
@@ -450,6 +592,12 @@ hill-estimator:
   alt: "The Hill shape for one to six of the largest losses, falling from 0.9 to 0.5."
 
 pickands-estimator:
+  yaxis: "Loss of the day | %"
+  title: "The 4th, 8th and 16th largest losses give the shape of the tail: 8%, 5% and 3%"
+  names:
+    "X_{k}": "Loss at rank k, the 4th here | 8%"
+    "X_{2k}": "Loss at rank 2k, the 8th here | 5%"
+    "X_{4k}": "Loss at rank 4k, the 16th here | 3%"
   lead: >-
     Take the largest losses of a share in order. The estimator only looks at three of them, each twice as far down
     the list. From the 16th to the 8th the loss grows by 2 points, and from there to the 4th by 3. When these steps
@@ -463,8 +611,12 @@ pickands-estimator:
     X_{k}: a
     X_{2k}: o
     X_{4k}: v
-  title: 'The 4th, 8th and 16th largest losses set the tail: 8%, 5% and 3%'
 moment-estimator:
+  names:
+    "M_{1}": "Average log distance from the seventh | 0.5"
+    "M_{1}^{2}": "Square of that average | 0.25"
+    "M_{2}": "Average of the squared log distances | 0.54"
+  yaxis: "Moment shape | "
   draw: true
   chart: 'Bitcoin''s moment shape is 0.17, the highest of the four:'
   formula: 1
@@ -478,6 +630,11 @@ moment-estimator:
   alt: "The moment estimate for two to six of the largest losses, rising from below zero to 0.57."
 
 generalized-pareto-fit-evt:
+  names:
+    "\\beta": "Scale of the fitted tail | 0.8"
+    "\\xi": "Shape of the fitted tail | 0.2"
+    "y": "Loss above the threshold | 1%"
+  yaxis: "Density of the losses | -"
   lead: >-
     Take the losses of a share above a threshold of 2%, counted from there. The bars are the losses that occurred,
     and the curve is fitted through them by the scale and the shape that make those losses most likely. For one
@@ -495,6 +652,10 @@ generalized-pareto-fit-evt:
     "y": g
   title: Losses above a 2% threshold, and the curve fitted through them
 mean-excess-function:
+  names:
+    "\\max\\left(\\text{Loss}_{i} - u, 0\\right)": "Sum of the losses beyond the threshold | 6.4%"
+    "N_{u}": "Number of losses above the threshold | 5 losses"
+  yaxis: "Average loss beyond the threshold | %"
   draw: true
   formula: 1
   chart: 'Bitcoin''s mean excess loss rises from 2.27% at the lowest threshold to 2.52% at the highest:'
@@ -507,6 +668,10 @@ mean-excess-function:
   alt: "The average loss beyond thresholds from 0% to 2%, which rises with the threshold and is 1.28% at 1%."
 
 marginal-expected-shortfall-mes:
+  names:
+    "I_{t}": "Indicator of a day in the tail | 2 days"
+    "\\text{Return}_{t}": "Firm's returns on the worst market days"
+  yaxis: "Return of the firm | %"
   lead: >-
     Take twenty days with the return of the market and that of a firm. On the two worst days of the market,
     the tenth of the days with the lowest returns, the firm lost 3.2% and 2.0%, and its marginal expected
@@ -524,6 +689,12 @@ marginal-expected-shortfall-mes:
     I_{t}: v
   formula: 1
 srisk:
+  title: "Capital needed in a crisis of 72, against 55.2 that is left"
+  names:
+    "k": "Capital ratio required | 8%"
+    "Total Liabilities": "Total liabilities | 900"
+    "LRMES": "Long-run marginal expected shortfall | -40%"
+    "Market Cap": "Market value of the equity | 100"
   lead: >-
     Take a bank with 900 of liabilities, a market value of 100 and a required capital ratio of 8%. In a crisis its
     equity falls by 40% to 60. The formula sets the 72 it needs for its liabilities against 92% of that equity,
@@ -538,8 +709,11 @@ srisk:
     Total Liabilities: o
     LRMES: v
     Market Cap: g
-  title: 'Capital a bank needs in a crisis: 72 required, 55.2 left'
 absorption-ratio:
+  title: "Variance of five stocks by principal component: the first explains 3.2 of 5"
+  names:
+    "\\sum_{i=1}^{n} \\sigma_{E,i}^{2}": "Variance of the top sources | 3.2"
+    "\\sum_{j=1}^{N} \\sigma_{A,j}^{2}": "Total variance of the tickers | 5"
   lead: >-
     Take five stocks, each scaled to a variance of 1. The same movement can be split into common sources, from strong
     to weak. Here the first source alone explains 3.2 of the 5. The more one source takes up, the more the stocks
@@ -553,12 +727,13 @@ absorption-ratio:
   color:
     "\\sum_{i=1}^{n} \\sigma_{E,i}^{2}": a
     "\\sum_{j=1}^{N} \\sigma_{A,j}^{2}": o
-  title: 'Five stocks'' variance split into common sources: the first takes 3.2 of 5'
 financial-turbulence:
-  lead: >-
-    Take two stocks that normally move together. A day on which both rise 2% fits the pattern. A day on which one
-    rises 2% and the other falls 2% has moves of the same size, but it hardly ever happens. The distance counts
-    both the size and the pattern, and for that day it gives:
+  title: "Two stocks each day: a day with opposite moves is the most unusual"
+  names:
+    "d' \\cdot \\Sigma^{-1} \\cdot d": "Squared distance from the usual pattern | 40"
+    "N": "Number of stocks | 2"
+  yaxis: "Return of Stock B | %"
+  lead: "Take two stocks whose returns normally rise and fall together. A day on which both rise 2% fits the pattern. A day on which one rises 2% and the other falls 2% has returns of the same size, but it hardly ever happens. The distance counts both the size and the pattern, and for that day it gives:"
   draw: true
   alt: A cloud of dots along a rising line, with one day inside it and one far outside.
   chart: 'Financial turbulence peaked at 8.70 in April 2025, and ended the period at 0.91:'
@@ -567,8 +742,12 @@ financial-turbulence:
   color:
     d' \cdot \Sigma^{-1} \cdot d: a
     N: o
-  title: 'Two stocks each day: a day with opposite moves lies far from the pattern'
 entropic-risk-measure-erm:
+  yaxis: "Weight of the return | "
+  names:
+    "z": "Risk aversion | 1"
+    "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Return}_{i}}{z}\\right)\\right)": "Average of the exponentials of the returns | 4.95"
+    "\\alpha": "Tail probability | 10%"
   lead: >-
     Take twenty daily returns from -4% to 3.2%, a risk aversion of 1 and the worst 10% of days. Every return gets
     a weight that grows fast as it falls, so the worst day alone counts for more than half:
@@ -585,6 +764,11 @@ entropic-risk-measure-erm:
     "\\alpha": v
   title: "Weight of each of 20 daily returns: the worst day alone takes 55%"
 higher-moment-coherent-risk-hmcr:
+  names:
+    "\\zeta": "Loss level at the minimum | 2.86%"
+    "\\alpha": "Tail probability | 25%"
+    "\\operatorname{mean}\\left(\\max\\left(\\text{Loss} - \\zeta, 0\\right)^{\\texttt{order}}\\right)^{\\frac{1}{\\texttt{order}}}": "Root of the average squared excess | 0.258"
+  yaxis: "Measure at each level | %"
   lead: >-
     Take twenty daily returns, the worst 25% of days and an order of 2, which squares the losses beyond a level.
     The measure takes the level at which the sum is lowest, here 2.86%, where the root of the average square is
@@ -599,6 +783,13 @@ higher-moment-coherent-risk-hmcr:
     "\\alpha": v
   title: Risk at each level of the tail, lowest at a level of 2.86
 expected-quadratic-shortfall-eqs:
+  yaxis: "Squared loss | "
+  title: "Squared losses of 20 days: the worst 10% are at 9 or higher"
+  names:
+    "\\zeta": "Level of the squared losses | 9"
+    "n": "Number of days | 20 days"
+    "\\max\\left(\\text{Squared Loss}_{i} - \\zeta, 0\\right)": "Excess of the largest square over the level | 7"
+    "\\alpha": "Tail probability | 10%"
   lead: >-
     Take twenty daily returns and square each loss, with a gain as zero. For the worst 10% of days, which is two
     days, the level is the second largest square, 9, and the largest lies 7 above it:
@@ -613,8 +804,11 @@ expected-quadratic-shortfall-eqs:
     "\\max\\left(\\text{Squared Loss}_{i} - \\zeta, 0\\right)": o
     "n": v
     "\\alpha": g
-  title: 'Squared losses of 20 days: the worst 10% lie above the level of 9'
 maximum-drawdown-duration:
+  names:
+    "t_{\\text{Trough}}": "Day of the bottom | 9"
+    "t_{\\text{Peak}}": "Day of the peak | 5"
+  yaxis: "Value of the investment | "
   lead: >-
     Take an investment that grows from 100 to a peak of 124 on day 5, then falls to 93 on day 9. The maximum
     drawdown duration is the 4 days from the peak to the bottom:
@@ -629,6 +823,10 @@ maximum-drawdown-duration:
     t_{\text{Trough}}: o
     t_{\text{Peak}}: a
 maximum-drawdown-recovery-time:
+  names:
+    "t_{\\text{Recovery}}": "Day back at the high | 14"
+    "t_{\\text{Trough}}": "Day of the bottom | 9"
+  yaxis: "Fall below the highest value so far | %"
   lead: >-
     Take an investment that falls to 25% below its highest value on day 9 and is back at that value on
     day 14. The recovery time is the 5 days from the bottom back to the high:
@@ -643,6 +841,11 @@ maximum-drawdown-recovery-time:
     t_{\text{Recovery}}: o
     t_{\text{Trough}}: a
 ulcer-index-ui:
+  names:
+    "n": "Number of days | 20 days"
+    "\\text{Wealth}_{t}": "Value of the fund on a day | 94.6"
+    "\\text{Highest High}_{t}": "Highest value so far | 105.9"
+  yaxis: "Value of the fund | "
   lead: >-
     Take the value of a fund over twenty days. On day 11 it stands at 94.6, 10.7% below its highest value
     so far. The Ulcer Index squares the fall of every day, averages the squares and takes the root, so
@@ -660,6 +863,10 @@ ulcer-index-ui:
     "\\text{Highest High}_{t}": o
     "n": v
 drawdown-series:
+  names:
+    "Wealth": "Value of the investment | 93"
+    "Peak": "Running peak of the investment | 124"
+  yaxis: "Value of the investment | "
   lead: >-
     Take an investment that grows from 100 to 124 on day 5, falls to 93 on day 9 and climbs back to 124.
     The drawdown on day 9 is the gap between its value and the highest value so far, as a share of that
@@ -677,6 +884,10 @@ drawdown-series:
     Wealth: a
     Peak: o
 drawdown-table:
+  names:
+    "Wealth": "Value of the fund | 75"
+    "Peak": "Running peak of the fund | 100"
+  yaxis: "Value of the fund | "
   lead: >-
     Take a fund that peaks at 100, falls to 75 and is back after a year. The table lists each of these
     episodes with its depth and how long the way down and the way back took. For the depth of this one:
@@ -689,6 +900,10 @@ drawdown-table:
     Wealth: a
     Peak: o
 pain-index:
+  names:
+    "n": "Number of days | 20 days"
+    "\\text{Drawdown}_{t}": "Sum of the depths below the high | 69.7%"
+  yaxis: "Depth below the high | %"
   lead: >-
     Take the value of a fund over twenty days, and on each day its depth below the highest value so far. The depths
     add up to 69.7 points, and days at a new high count as zero:
@@ -701,6 +916,13 @@ pain-index:
     "n": v
   title: 'Depth below the highest value on each of 20 days: 3.5% on average'
 conditional-expected-drawdown-ced:
+  title: "The worst 10% of 25 drawdowns: the two deepest and half of the third"
+  names:
+    "k": "Number of drawdowns counted in full | 2"
+    "D_{i}": "Deepest drawdowns in the tail | -30% and -24%"
+    "m": "Number of drawdowns | 25"
+    "\\alpha": "Tail probability | 10%"
+    "D_{k+1}": "Drawdown at the tail boundary | -20%"
   lead: >-
     Take 25 stretches of a year and note the deepest fall in each. The worst 10% are 2.5 of them, so the two deepest
     count in full and the third for half. Their average says how deep a bad year goes:
@@ -716,8 +938,11 @@ conditional-expected-drawdown-ced:
     m: v
     "\\alpha": g
     k: "y"
-  title: The worst 10% of 25 drawdowns, the third counted for half
 drawdown-at-risk-dar:
+  yaxis: "Fall below the highest value so far | %"
+  names:
+    "Drawdown": "Drawdown from the running peak | 20 days"
+    "\\alpha": "Tail probability | 10%"
   lead: >-
     Take the value of a fund over twenty days and its fall below the highest value so far on each day, sorted from
     the deepest. The Drawdown at Risk at a level of 10% is the depth that one day in ten exceeds:
@@ -730,6 +955,11 @@ drawdown-at-risk-dar:
     "\\alpha": o
   title: 'Falls of 20 days, deepest first: one day in ten falls below -9.1%'
 entropic-drawdown-at-risk-edar:
+  title: "Entropic Drawdown at Risk of 10.2, between the 10% level and the deepest fall"
+  names:
+    "z": "Risk aversion of the entropic measure | 0.9"
+    "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Drawdown}_{t}}{z}\\right)\\right)": "Average of the exponentials of the drawdowns | 8,045"
+    "\\alpha": "Tail probability | 10%"
   lead: >-
     Take the value of a fund over twenty days and its fall below the highest value so far on each day. At a level
     of 10%, the entropic measure lies between the Drawdown at Risk and the deepest fall. The lowest bound is found
@@ -742,8 +972,11 @@ entropic-drawdown-at-risk-edar:
     z: a
     "\\operatorname{mean}\\left(\\exp\\left(-\\frac{\\text{Drawdown}_{t}}{z}\\right)\\right)": o
     "\\alpha": v
-  title: Entropic drawdown at risk lies between the 10% level and the deepest fall
 drawdown-statistics:
+  names:
+    "\\text{Drawdown}_{T}": "Drawdown on the last day | -10%"
+    "\\text{Drawdown}_{\\text{Trough}}": "Deepest drawdown so far | -25%"
+  yaxis: "Fall below the highest value so far | %"
   lead: >-
     Take a fund that was 25% below its highest value at the worst point and is 10% below it today. The
     recovery so far is the part of the deepest fall that has been made good:
@@ -756,6 +989,10 @@ drawdown-statistics:
     "\\text{Drawdown}_{T}": a
     "\\text{Drawdown}_{\\text{Trough}}": o
 average-drawdown:
+  yaxis: "Fall below the highest value so far | %"
+  names:
+    "\\text{Drawdown}_{t}": "Sum of the falls below the high | -69.7%"
+    "m": "Number of days below the high | 14"
   lead: >-
     Take the value of a fund over twenty days, and on each day its fall below the highest value so far. Six days
     are at a high. The falls on the other fourteen add up to 69.7 points:
@@ -770,6 +1007,9 @@ average-drawdown:
     m: v
   title: Fall below the highest value so far on each of 20 days, in percent
 variance:
+  names:
+    "\\operatorname{var}\\left(\\text{Daily Return}\\right)": "Sample variance of the daily returns | 1.326"
+    "Trading Days per Period": "Trading days in the year | 252 days"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%. The squares of their distances from
     the average of 0.2% add up to 9.28. Divided by seven, one less than the number of days, that is a variance of
@@ -785,10 +1025,12 @@ variance:
   alt: "A line with eight returns and a square on the distance of each from the average of 0.2%, next to the average square of 1.33."
 
 excess-volatility:
-  lead: >-
-    Take the daily returns of a share and subtract what cash earned that day. What is left swings by 1.2%, between
-    the dashed lines on most days. Because the rate hardly changes from day to day, the result lies close to the
-    ordinary volatility. For a year:
+  title: "Each day's return above cash, in percent, with a standard deviation of 1.2%"
+  names:
+    "\\operatorname{std}\\left(\\text{Daily Return} - \\text{Daily Risk Free Rate}\\right)": "Standard deviation of the daily excess return | 1.2%"
+    "Trading Days per Period": "Trading days in the year | 252 days"
+  yaxis: "Daily excess return | %"
+  lead: "Take the daily returns of a share and subtract what cash earned that day. What is left has a standard deviation of 1.2%, and on most days it lies between the dashed lines. Because the rate hardly changes from day to day, the result lies close to the ordinary volatility. For a year:"
   draw: true
   alt: Forty daily bars around zero with dashed lines at plus and minus 1.2%.
   chart: 'Oracle''s excess volatility jumped to 61.7% in 2025, from 32.3% in 2024:'
@@ -797,8 +1039,10 @@ excess-volatility:
     "\\operatorname{std}\\left(\\text{Daily Return} - \\text{Daily Risk Free Rate}\\right)": a
     Trading Days per Period: o
   formula: 0
-  title: Each day's return above cash, in percent, with a typical range of 1.2%
 downside-deviation:
+  names:
+    "n": "Number of returns | 8"
+    "\\min\\left(\\text{Return}_{t} - \\text{MAR}, 0\\right)^{2}": "Squared shortfalls below the minimum return | 0.64, 2.56 and 0.16"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, and a minimum acceptable
     return of 0%. Only the days below it count, and their squares are added up and divided by all eight
@@ -812,6 +1056,9 @@ downside-deviation:
     "\\min\\left(\\text{Return}_{t} - \\text{MAR}, 0\\right)^{2}": o
     "n": v
 semi-deviation:
+  names:
+    "n": "Number of returns | 8"
+    "\\min\\left(\\text{Return}_{t} - \\text{Mean}, 0\\right)^{2}": "Squared distances below the average | 1.0, 3.24, 0.04 and 0.36"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, with an average of 0.2%. Here the days
     below that average count, and their squared distances are added up and divided by seven:
@@ -824,6 +1071,12 @@ semi-deviation:
     "n": v
   title: Distance of eight returns from their average, for the days below it
 ewma-volatility:
+  title: "Weight of each past day in the variance: 6% for yesterday, 6% less for each day before"
+  names:
+    "\\lambda": "Decay factor | 0.94"
+    "\\text{EWMA Variance}_{t-1}": "Variance of the day before | 1.25"
+    "\\text{Return}_{t-1}^{2}": "Squared return of the day before | 9"
+  yaxis: "Weight of the day | %"
   lead: >-
     Take a share with a variance of 1.25 that falls by 3% on a day. With a lambda of 0.94 the old variance keeps
     94% of its weight and the squared return gets 6%, which lifts the variance to 1.72 and the volatility from 1.1%
@@ -838,10 +1091,13 @@ ewma-volatility:
     "\\text{EWMA Variance}_{t-1}": o
     "\\text{Return}_{t-1}^{2}": v
   formula: 0
-  title: "Weight of each past day in the variance: 6% for yesterday, then 6% less a day"
   alt: "Bars for the weight of each of the past 25 days, starting at 6% for yesterday and falling by 6% a day."
 
 parkinson-volatility:
+  names:
+    "H": "High of the day | 105"
+    "L": "Low of the day | 95"
+  yaxis: "Price | "
   lead: >-
     Take a share that trades between 95 and 105 on one day. Parkinson's estimate uses only that range, not where
     the day before ended or where this day opened and closed. The variance of the day is:
@@ -856,6 +1112,12 @@ parkinson-volatility:
     L: o
   formula: 0
 garman-klass-volatility:
+  names:
+    "H": "High of the day | 105"
+    "L": "Low of the day | 95"
+    "C": "Close of the day | 103"
+    "O": "Open of the day | 98"
+  yaxis: "Price | "
   lead: >-
     Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103. Garman-Klass starts from
     the range and takes off a part for the move from the open to the close. The variance of the day is:
@@ -881,6 +1143,12 @@ garman-klass-volatility:
     O: g
   formula: 0
 rogers-satchell-volatility:
+  names:
+    "H": "High of the day | 105"
+    "C": "Close of the day | 103"
+    "O": "Open of the day | 98"
+    "L": "Low of the day | 95"
+  yaxis: "Price | "
   lead: >-
     Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103. Rogers-Satchell sets the
     high and the low against both the open and the close, so a price that drifts up during the day does not count
@@ -907,6 +1175,13 @@ rogers-satchell-volatility:
     O: g
   formula: 0
 yang-zhang-volatility:
+  title: "Three variances of the daily prices combined into one of 1.53"
+  names:
+    "\\operatorname{var}\\left(\\ln\\left(\\frac{O}{C_{t-1}}\\right)\\right)": "Variance of the overnight move | 0.50"
+    "k": "Weight of the open-to-close variance | 0.14"
+    "\\operatorname{var}\\left(\\ln\\left(\\frac{C}{O}\\right)\\right)": "Variance of the open-to-close move | 1.2"
+    "Rogers Satchell Variance": "Rogers-Satchell variance of the day | 1.0"
+  yaxis: "Price | "
   lead: >-
     Take twenty trading days of a share and measure three things: the move from the close to the next open, with
     a variance of 0.50, that from the open to the close, with 1.2, and the range by the Rogers-Satchell estimate,
@@ -925,8 +1200,14 @@ yang-zhang-volatility:
     Rogers Satchell Variance: g
     k: v
   formula: 0
-  title: Three measures of the daily move combined into a variance of 1.53
 garman-klass-yang-zhang-volatility:
+  names:
+    "O": "Open of the day | 98"
+    "C_{t-1}": "Close of the day before | 99"
+    "H": "High of the day | 105"
+    "L": "Low of the day | 95"
+    "C": "Close of the day | 103"
+  yaxis: "Price | "
   lead: >-
     Take a day on which a share opens at 98, trades between 95 and 105 and closes at 103, after a close of 99 on
     the day before. The gap overnight counts as well as the range, and the move from the open to the close takes
@@ -945,6 +1226,12 @@ garman-klass-yang-zhang-volatility:
     O: g
   formula: 0
 compounded-volatility:
+  title: "Volatility over 12 months: 35.0% with compounding, 27.7% by the square root of time"
+  names:
+    "\\operatorname{var}\\left(r\\right)": "Variance of a monthly return | 0.0064"
+    "g": "Growth per month | 2%"
+    "P": "Months in the year | 12 months"
+  yaxis: "Volatility over the period | %"
   lead: >-
     Take a stock that grows by 2% a month with a volatility of 8%. The usual rule multiplies by the square root
     of time, the dashed line. But gains are earned on earlier gains, so the outcomes spread out further than that.
@@ -959,8 +1246,12 @@ compounded-volatility:
     "\\operatorname{var}\\left(r\\right)": a
     g: o
     P: v
-  title: 'Volatility over 12 months: 35.0% with compounding, 27.7% by the root rule'
 idiosyncratic-volatility:
+  title: "Return of a stock against the market: a residual of 1.1%"
+  names:
+    "\\operatorname{std}\\left(\\epsilon_{t}\\right)": "Volatility of the residual return | 1.1%"
+    "Trading Days per Period": "Trading days in the year | 252 days"
+  yaxis: "Return of the stock | %"
   lead: >-
     Take the returns of a stock against those of the market. The line is what the market explains. The distances
     to it are the own news of the stock, such as its earnings. That part disappears in a broad portfolio. For a
@@ -973,8 +1264,13 @@ idiosyncratic-volatility:
   color:
     "\\operatorname{std}\\left(\\epsilon_{t}\\right)": a
     Trading Days per Period: o
-  title: 'Each day''s move against the market: the distance up to the line, 1.1%'
 idiosyncratic-skewness:
+  title: "Residual returns of a stock with a long right tail: a skewness of 1.7"
+  names:
+    "n": "Number of days | 5 days"
+    "\\epsilon_{t}": "Stock's own return on a day | 2.4% and -1.2%"
+    "\\operatorname{std}\\left(\\epsilon\\right)": "Standard deviation of the residuals | 1.41%"
+  yaxis: "Density of the returns | -"
   draw: true
   chart: 'Apple''s idiosyncratic skewness fell to -1.32 in May 2025, the lowest value in the chart:'
   formula: 1
@@ -982,12 +1278,14 @@ idiosyncratic-skewness:
     "\\epsilon_{t}": a
     "\\operatorname{std}\\left(\\epsilon\\right)": v
     "n": o
-  title: "A stock's own returns with a long tail of gains: a skewness of 1.7"
   lead: "Take what is left of the return of a stock after the part of the market is removed. On five days that is -1.2%, -0.8%, -0.4%, 0% and 2.4%. The average is zero, but the third power makes the large gain count most. The result is above zero, as with a lottery ticket:"
   alt: "A lopsided curve of a stock's own returns with a long tail of gains on the right."
   numbers: "\\frac{[o:5]}{([o:5] - 1) \\cdot ([o:5] - 2)} \\cdot \\left(\\left(\\frac{[a:2.4]}{[v:1.41]}\\right)^3 + \\cdots + \\left(\\frac{[a:-1.2]}{[v:1.41]}\\right)^3\\right) = 1.7"
 
 upside-deviation:
+  names:
+    "n": "Number of returns | 8"
+    "\\max\\left(\\text{Return}_{t} - \\text{MAR}, 0\\right)^{2}": "Squared gains above the minimum return | 1.44, 0.16, 4.0 and 0.64"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, and a minimum acceptable
     return of 0%. Now the days above it count, and their squares are added up and divided by all eight
@@ -1001,6 +1299,9 @@ upside-deviation:
     "\\max\\left(\\text{Return}_{t} - \\text{MAR}, 0\\right)^{2}": a
     "n": v
 volatility-skewness:
+  names:
+    "\\max\\left(\\text{Return}_{t} - \\text{MAR}, 0\\right)^{2}": "Sum of the squared gains | 6.24"
+    "\\max\\left(\\text{MAR} - \\text{Return}_{t}, 0\\right)^{2}": "Sum of the squared losses | 3.36"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%. The squares of the gains add up to
     6.24 and those of the losses to 3.36:
@@ -1016,6 +1317,8 @@ volatility-skewness:
   formula: 0
   title: 'Squared gains and losses of eight days: gains 6.24, losses 3.36'
 realized-variance:
+  names:
+    "r_{j}^{2}": "Squared return of each hourly step"
   lead: >-
     Take a share that moves in six hourly steps during one day, by 0.4%, -0.6%, 0.9%, 0.2%, -0.5% and
     0.3%. The square of each step is added to the last, and realized variance is their sum:
@@ -1029,6 +1332,10 @@ realized-variance:
   color:
     r_{j}^{2}: a
 jump-test:
+  names:
+    "Realized Variance": "Realized variance of the day | 4"
+    "Bipower Variation": "Bipower variation of the day | 2.5"
+  yaxis: "Price | "
   lead: >-
     Take a trading day with many small steps and one sudden fall after a news message. The realized variance
     counts everything. The bipower variation multiplies each move with the one next to it, and since a
@@ -1042,6 +1349,13 @@ jump-test:
     Realized Variance: a
     Bipower Variation: o
 garch-volatility-model:
+  names:
+    "\\omega": "Constant"
+    "\\alpha": "Weight of yesterday's squared return"
+    "e_{t-1}^{2}": "Yesterday's squared return, after a fall of 2% | 4"
+    "\\beta": "Weight of yesterday's variance"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance"
+  yaxis: "Variance tomorrow | "
   lead: >-
     Take a share whose variance was 1.25 yesterday, a volatility of 1.1%, and that fell by 2%. With a constant of
     0.05, an alpha of 0.08 and a beta of 0.88, the variance for today is:
@@ -1059,6 +1373,15 @@ garch-volatility-model:
   alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.47."
 
 glosten-jagannathan-runkle-garch:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of yesterday's squared return | 0.08"
+    "\\gamma": "Extra weight after a fall | 0.10"
+    "I_{t-1}": "Indicator of a fall yesterday | 1"
+    "e_{t-1}^{2}": "Yesterday's squared return, after a fall of 2% | 4"
+    "\\beta": "Weight of yesterday's variance | 0.88"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance | 1.25"
+  yaxis: "Variance tomorrow | "
   lead: >-
     Take a share with a variance of 1.25 yesterday, a constant of 0.05, an alpha of 0.08 and a beta of 0.88. A rise
     of 2% and a fall of 2% are equal shocks, but a gamma of 0.10 only counts after a fall. After a rise the variance
@@ -1080,6 +1403,15 @@ glosten-jagannathan-runkle-garch:
   alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.87."
 
 exponential-garch:
+  names:
+    "\\omega": "Constant | 0.01"
+    "\\alpha": "Weight of the size of the shock | 0.15"
+    "\\left\\lvert z_{t-1}\\right\\rvert": "Size of yesterday's standardized shock | 2"
+    "\\gamma": "Weight of the sign of the shock | -0.08"
+    "z_{t-1}": "Yesterday's standardized shock | -2"
+    "\\beta": "Weight of yesterday's log variance | 0.96"
+    "\\ln\\left(\\sigma_{t-1}^{2}\\right)": "Log of yesterday's variance | ln(1.25)"
+  yaxis: "Log variance tomorrow | "
   lead: >-
     Take a share with a variance of 1.25 that falls by two standard deviations. The constant is 0.01, alpha 0.15,
     gamma -0.08 and beta 0.96. The size and the sign of the shock have terms of their own, and the variance rises
@@ -1103,6 +1435,12 @@ exponential-garch:
   alt: "A curve of the next log variance for each shock, with its parts stacked at a fall of two standard deviations, adding up to 0.56."
 
 integrated-garch:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of yesterday's squared return | 0.08"
+    "e_{t-1}^{2}": "Yesterday's squared return, after a fall of 2% | 4"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance | 1.25"
+  yaxis: "Variance tomorrow | "
   lead: >-
     Take a share with a variance of 1.25 yesterday that fell by 2%, with a constant of 0.05 and an alpha of 0.08.
     The last variance gets the rest of the weight, 0.92, so the two weights add up to 1 and a shock never fades:
@@ -1120,6 +1458,15 @@ integrated-garch:
   alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.52."
 
 asymmetric-power-arch:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "\\left\\lvert e_{t-1}\\right\\rvert": "Size of yesterday's shock | 2"
+    "\\gamma": "Leverage of a fall | 0.3"
+    "e_{t-1}": "Yesterday's shock (a fall is negative) | -2%"
+    "\\beta": "Weight of yesterday's volatility | 0.88"
+    "\\sigma_{t-1}^{\\delta}": "Yesterday's volatility to the power of delta | 1.182"
+  yaxis: "Volatility to the power 1.5 tomorrow | "
   lead: >-
     Take a share with a variance of 1.25 that falls by 2%, with a constant of 0.05, an alpha of 0.08, a gamma of
     0.3, a beta of 0.88 and a power of 1.5. Gamma makes the fall of 2 count as 2.6. To the power 1.5, yesterday's
@@ -1141,6 +1488,15 @@ asymmetric-power-arch:
   alt: "A curve of the next volatility to the power 1.5 for each shock, with its parts stacked at a fall of 2%, adding up to 1.43."
 
 threshold-garch:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "\\left\\lvert e_{t-1}\\right\\rvert": "Size of yesterday's shock | 2"
+    "\\gamma": "Leverage of a fall | 0.3"
+    "e_{t-1}": "Yesterday's shock (a fall is negative) | -2%"
+    "\\beta": "Weight of yesterday's volatility | 0.88"
+    "\\sigma_{t-1}": "Yesterday's volatility | 1.118%"
+  yaxis: "Volatility tomorrow | %"
   lead: >-
     Take a share with a volatility of 1.118% that falls by 2%, a constant of 0.05, an alpha of 0.08, a gamma of
     0.3 and a beta of 0.88. This model works on the volatility itself instead of the variance, so one extreme day
@@ -1162,10 +1518,14 @@ threshold-garch:
   alt: "A curve of the next volatility for each shock, with its parts stacked at a fall of 2%, adding up to 1.24."
 
 nonlinear-garch:
-  lead: >-
-    Take a share with a variance of 1.25 that moves by 2%, with a constant of 0.05, an alpha of 0.08, a beta of
-    0.88 and a power of 1.5. Up or down makes no difference. To that power the move is 2.83 and yesterday's volatility
-    1.182:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "\\left\\lvert e_{t-1}\\right\\rvert": "Size of yesterday's shock | 2"
+    "\\beta": "Weight of yesterday's volatility | 0.88"
+    "\\sigma_{t-1}^{\\delta}": "Yesterday's volatility to the power of delta | 1.182"
+  yaxis: "Volatility to the power 1.5 tomorrow | "
+  lead: "Take a share with a variance of 1.25 and a return of 2%, with a constant of 0.05, an alpha of 0.08, a beta of 0.88 and a power of 1.5. Up or down makes no difference. To that power the return is 2.83 and yesterday's volatility 1.182:"
   draw: true
   chart: >-
     Bitcoin's daily volatility in the NGARCH model peaked at 3.96% in March 2025 and was lowest at 1.70% in September
@@ -1181,10 +1541,16 @@ nonlinear-garch:
   alt: "A curve of the next volatility to the power 1.5 for each shock, with its parts stacked at a fall of 2%, adding up to 1.32."
 
 absolute-value-garch:
-  lead: >-
-    Take a share with a volatility of 1.118% that falls by two standard deviations, a constant of 0.05, an alpha
-    of 0.08, a gamma of 0.3 and a beta of 0.88. A shift of 0.5 moves the point where a shock matters least to a
-    small rise, so this fall counts as 2.5:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "\\sigma_{t-1}": "Yesterday's volatility | 1.118%"
+    "z_{t-1}": "Yesterday's standardized shock | -2"
+    "Shift": "Shift of the zero point | 0.5"
+    "\\gamma": "Leverage of a fall | 0.3"
+    "\\beta": "Weight of yesterday's volatility | 0.88"
+  yaxis: "Volatility tomorrow | %"
+  lead: "Take a share with a volatility of 1.118% that falls by two standard deviations, a constant of 0.05, an alpha of 0.08, a gamma of 0.3 and a beta of 0.88. A shift of 0.5 puts the point where a shock matters least at a small rise, so this fall counts as 2.5:"
   draw: true
   chart: >-
     Bitcoin's daily volatility in the AVGARCH model peaked at 4.12% in March 2025 and was lowest at 1.72% in September
@@ -1204,6 +1570,14 @@ absolute-value-garch:
   alt: "A curve of the next volatility for each shock, with its parts stacked at a fall of two standard deviations, adding up to 1.32."
 
 nonlinear-asymmetric-garch:
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance | 1.25"
+    "z_{t-1}": "Yesterday's standardized shock | -2"
+    "Shift": "Shift of the zero point | 0.5"
+    "\\beta": "Weight of yesterday's variance | 0.88"
+  yaxis: "Variance tomorrow | "
   lead: >-
     Take a share with a variance of 1.25 that falls by two standard deviations, with a constant of 0.05, an alpha
     of 0.08, a beta of 0.88 and a shift of 0.5. The shift is taken off the shock before it is squared, so a fall
@@ -1224,6 +1598,14 @@ nonlinear-asymmetric-garch:
   alt: "A curve of the next variance for each shock, with its parts stacked at a fall of two standard deviations, adding up to 1.78."
 
 component-garch:
+  names:
+    "q_{t}": "Slow part of the variance | 1.20"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "e_{t-1}^{2}": "Yesterday's squared return | 4"
+    "q_{t-1}": "Slow part of yesterday's variance | 1.20"
+    "\\beta": "Weight of yesterday's variance | 0.80"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance | 1.25"
+  yaxis: "Variance tomorrow | "
   lead: >-
     Take a share with a variance of 1.25 that falls by 2%, and a slow part of the variance of 1.20 on both days.
     With an alpha of 0.08 and a beta of 0.80, the squared shock and yesterday's variance only count for what they
@@ -1244,6 +1626,12 @@ component-garch:
   alt: "A curve of the next variance for each shock, with its parts stacked at a fall of 2%, adding up to 1.46."
 
 fractionally-integrated-garch:
+  title: "Tomorrow's variance of 1.71, in which the effect of old days fades slowly"
+  names:
+    "\\omega": "Constant | 0.1"
+    "\\beta": "Weight of the past variance | 0.4"
+    "\\lambda_{k}": "Weight of a past day | 0.20 and 0.74"
+    "e_{t-k}^{2}": "Squared return of a past day | 4 and 1"
   lead: >-
     Take a share with a squared return of 4 yesterday and 1 on all days before. Each past day gets a weight. In
     an ordinary GARCH model these fade quickly, but here they fade slowly, so a crisis from months ago still counts
@@ -1260,8 +1648,13 @@ fractionally-integrated-garch:
     "\\lambda_{k}": v
     e_{t-k}^{2}: g
   formula: 4
-  title: Tomorrow's variance of 1.71, with old days fading slowly
 realized-garch:
+  names:
+    "\\omega": "Constant | 0.1"
+    "\\beta": "Weight of yesterday's log variance | 0.5"
+    "\\ln\\left(\\sigma_{t-1}^{2}\\right)": "Log of yesterday's variance | 0.8"
+    "\\gamma": "Weight of the log measured variance | 0.4"
+    "\\ln\\left(x_{t-1}\\right)": "Log of the measured variance | 1.39"
   lead: >-
     Take the variance that follows from the high and the low of each day. An ordinary GARCH model only knows the
     closing price, so it misses a wild day that ends where it began. This model adjusts to the measured variance
@@ -1280,6 +1673,12 @@ realized-garch:
     "\\ln\\left(x_{t-1}\\right)": "y"
   formula: 1
 garch-volatility-forecast:
+  names:
+    "\\sigma_{L}^{2}": "Long-run variance | 1.25"
+    "\\sigma_{n+1}^{2}": "Variance forecast for tomorrow | 2.85"
+    "\\alpha + \\beta": "Persistence, alpha plus beta | 0.96"
+    "h": "Days ahead | 10"
+  yaxis: "Forecast of the variance | "
   lead: >-
     Take a share whose variance is forecast at 2.85 for tomorrow after a large fall, with a long-run level of 1.25.
     Alpha and beta add up to 0.96, so each day the gap to that level keeps 96% of its size. Ten days ahead the forecast
@@ -1297,6 +1696,12 @@ garch-volatility-forecast:
     h: g
   title: 'Variance forecast after a large fall: 2.36 ten days ahead'
 garch-parameters:
+  names:
+    "\\omega": "Constant from the long-run variance | 0.05"
+    "\\alpha": "Weight of the last shock | 0.08"
+    "e_{t-1}^{2}": "Squared shock of yesterday | 4"
+    "\\beta": "Weight of yesterday's variance | 0.88"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance | 1.25"
   lead: >-
     Take an alpha of 0.08, a beta of 0.88 and a constant of 0.05. Alpha and beta add up to 0.96, the persistence,
     and the 4% that is left falls on the long-run variance of 1.25, which is the 0.05. After a shock of
@@ -1317,6 +1722,14 @@ garch-parameters:
     "\\beta": a
     "\\sigma_{t-1}^{2}": a
 har-rv-forecast:
+  names:
+    "b_{0}": "Constant | 0.1"
+    "b_{d}": "Weight of today's variance | 0.3"
+    "\\text{RV}_{t}": "Realized variance of today | 4"
+    "b_{w}": "Weight of the weekly variance | 0.3"
+    "\\text{RV}_{W}": "Average variance of the last 5 days | 2.5"
+    "b_{m}": "Weight of the monthly variance | 0.3"
+    "\\text{RV}_{M}": "Average variance of the last 22 days | 1.5"
   lead: >-
     Take a share after a wild day in a quiet month. Some traders look at today, others at the week or
     the month, so the model uses the average variance over all three. The forecast ends up between them:
@@ -1336,6 +1749,13 @@ har-rv-forecast:
     "\\text{RV}_{M}": v
   formula: 3
 news-impact-curve:
+  names:
+    "\\ln\\left(\\sigma^{2}\\right)": "Long-run variance | 1.25"
+    "\\gamma": "Weight of the news | 0.3"
+    "\\tau_{1}": "Tilt for the sign of the shock | -0.1"
+    "z": "Shock in standard deviations | -2"
+    "\\tau_{2}": "Coefficient of the squared shock | 0.07"
+  yaxis: "Next day's variance | "
   lead: >-
     Take a share with a long-run variance of 1.25 and a day with a shock of -2 standard deviations. Two parameters
     shape the effect of the news: one for its sign, -0.1, and one for its size, 0.07. Gamma, 0.3, sets how much
@@ -1357,6 +1777,10 @@ news-impact-curve:
     z: e
   title: Next day's variance for each shock, against a long-run level of 1.25
 garch-simulation:
+  names:
+    "\\text{Mean}": "Mean return of the day | 0.05%"
+    "e_{n+h}": "Random shock of the day | -1.8%"
+  yaxis: "Price | "
   lead: >-
     Take the volatility of a share today, 1.2%, and let the model run on. Each day it draws a random shock,
     and a large one makes the next days wilder as well. Repeated many times, this gives a range of possible
@@ -1372,6 +1796,13 @@ garch-simulation:
     e_{n+h}: o
   formula: 1
 skewness:
+  title: "Most days have a small gain, but the largest losses are larger: a skewness of -1.3"
+  names:
+    "n": "Number of returns | 8"
+    "\\text{Return}_{t}": "Return of a day | -2.8%"
+    "Mean": "Mean of the returns | 0%"
+    "Std": "Standard deviation of the returns | 1.43%"
+  yaxis: "Density of the returns | -"
   draw: true
   chart: >-
     Warner Bros. Discovery's skewness was -2.15 in 2021, the lowest value in the chart, and 1.97 in 2025, the highest:
@@ -1380,11 +1811,15 @@ skewness:
     Mean: o
     Std: v
     "n": g
-  title: "Most days are small gains, but the losses reach further: a skewness of -1.3"
   lead: "Take eight daily returns. Six lie between -0.2% and 1.2%, and two are losses of 1.4% and 2.8%. Those losses stretch the curve to the left and pull the average below the most common return. Such a long left tail is a negative skewness:"
   alt: "A lopsided curve of daily returns with a long tail of losses on the left. The average of 0% lies left of the middle and the most common return."
   numbers: "\\frac{[g:8]}{([g:8] - 1) \\cdot ([g:8] - 2)} \\cdot \\left(\\cdots + \\left(\\frac{[a:-2.8] - [o:0]}{[v:1.43]}\\right)^{3}\\right) = -1.3"
 kurtosis:
+  title: "Fat tails: more extreme days than in a normal distribution, an excess kurtosis of 4.9"
+  names:
+    "n": "Number of returns | 20"
+    "z_{t}^{4}": "Sum of the fourth powers of the z-scores | 117.3"
+  yaxis: ["Density of the returns | -", "Density of the returns | -"]
   draw: true
   chart: >-
     The benchmark's excess kurtosis rose to 23.58 in 2025, against 1.80 in 2024, far above Solana's peak of 6.91
@@ -1393,12 +1828,16 @@ kurtosis:
     z_{t}^{4}: a
     "n": o
   formula: 1
-  title: "Fat tails: more extreme days than a normal curve, an excess kurtosis of 4.9"
   lead: "Take twenty daily returns: eighteen within 1.2% of zero, a fall of 4% and a rise of 4%. Returns like these pile up in the middle and in the tails. To the fourth power, their standardized distances from the average add up to 117.3, almost all of it from the two extremes. A normal distribution has an excess kurtosis of 0, these returns:"
   alt: "A curve of returns with a high peak and fat tails over a dashed normal curve, with the left tail enlarged below it."
   numbers: "\\frac{[o:20] \\cdot ([o:20] + 1)}{([o:20] - 1) \\cdot ([o:20] - 2) \\cdot ([o:20] - 3)} \\cdot [a:117.3] - \\frac{3 \\cdot ([o:20] - 1)^{2}}{([o:20] - 2) \\cdot ([o:20] - 3)} = 4.9"
 
 mean-absolute-deviation-mad:
+  names:
+    "n": "Number of returns | 8"
+    "\\text{Return}_{t}": "Daily return of a day | 1.2% and -0.4%"
+    "Mean": "Mean of the returns | 0.2%"
+  yaxis: "Daily return | %"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, with an average of 0.2%.
     The distances of the days from that average add up to 7.2, whatever their direction, and are not squared:
@@ -1413,11 +1852,12 @@ mean-absolute-deviation-mad:
     Mean: o
     "n": v
 coefficient-of-variation-cv:
-  lead: >-
-    Take two stocks. Stock B swings more, by 1.5% a day against 1.2%, but it also earns three times as
-    much. Per point of return it has the lower risk: 5 against 12 for Stock A. For Stock A:
+  names:
+    "\\text{Std}(\\text{Daily Returns})": "Standard deviation of the daily returns | 1.2%"
+    "\\text{Mean}(\\text{Daily Returns})": "Average of the daily returns | 0.1%"
+  lead: "Take two stocks. Stock B is more volatile, at 1.5% a day against 1.2%, but it also earns three times as much. Per point of return it has the lower risk: 5 against 12 for Stock A. For Stock A:"
   draw: true
-  alt: Two stocks with a bar for the swings and one for the average return each.
+  alt: Two stocks with a bar for the volatility and one for the average return each.
   chart: 'Oracle''s coefficient of variation was 28.31 in 2025, the highest of the four series that year:'
   numbers: "\\frac{[a:1.2\\%]}{[o:0.1\\%]} = 12"
   color:
@@ -1425,6 +1865,11 @@ coefficient-of-variation-cv:
     "\\text{Mean}(\\text{Daily Returns})": o
   formula: 0
 autocorrelation-acf:
+  names:
+    "r_{t}": "Daily return of day t | 1.2%"
+    "Mean": "Mean of the returns | 0.2%"
+    "r_{t+k}": "Daily return k days later | -0.8%"
+  yaxis: "Correlation | "
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, with an average of 0.2%.
     The first autocorrelation sets each day against the next. A rise is often followed by a fall here,
@@ -1443,10 +1888,14 @@ autocorrelation-acf:
   title: "Correlation of daily returns with those of 1 to 5 days later: -0.45 after a day"
   alt: "Five bars, one for each number of days later: -0.45, -0.35, 0.62, -0.28 and -0.1, all inside the band of chance."
 hurst-exponent:
-  lead: >-
-    Take a share that typically moves 1% in a day. In a random walk the move grows with the square root of time,
-    an exponent of 0.5 and the dashed line. This share tends to go on in the same direction, so its moves grow faster,
-    with 0.6. The logarithm of the move over ten days:
+  title: "Average move over 1 to 20 days, in logs: a slope of 0.6, steeper than a random walk"
+  names:
+    "c": "Constant | 0"
+    "q": "Power of the moments | 1"
+    "H(q)": "Hurst exponent | 0.6"
+    "\\ln\\left(\\tau\\right)": "Log of the number of days | 2.3"
+  yaxis: "Log of the move | "
+  lead: "Take a share that typically moves 1% in a day. In a random walk the move grows with the square root of time, an exponent of 0.5 and the dashed line. This share tends to go on in the same direction, so its price changes grow faster, with 0.6. The logarithm of the move over ten days:"
   draw: true
   chart: 'Bitcoin''s Hurst exponent of 0.51 is the only one above 0.5, the value of a random walk:'
   numbers: "[a:0] + [o:1] \\cdot [v:0.6] \\cdot [g:2.3] = 1.38"
@@ -1456,10 +1905,13 @@ hurst-exponent:
     q: o
     "\\ln\\left(\\tau\\right)": g
   formula: 2
-  title: "Typical move over 1 to 20 days, in logs: a slope of 0.6, steeper than random"
   alt: "Two straight lines on logarithmic scales: the move of a share with a slope of 0.6 and a dashed random walk with 0.5."
 
 rescaled-range-analysis:
+  names:
+    "\\ln\\left(\\text{Average RS}(n)\\right)": "Log of the average rescaled range | 1.66"
+    "\\ln\\left(n\\right)": "Log of the window length | 2.77"
+  yaxis: "Log of the average range | "
   lead: >-
     Take a share and measure how far its running total wanders in windows of 10 to 160 days, scaled by the standard
     deviation. Each time the window doubles, the range grows by about half. With a random walk that would be 41%,
@@ -1475,6 +1927,11 @@ rescaled-range-analysis:
   alt: "Five dots along a straight line on logarithmic scales, above the dashed line of a random walk."
 
 detrended-fluctuation-analysis:
+  yaxis: "Cumulative return | "
+  title: "Cumulative returns over four days, with the line fitted to them"
+  names:
+    "Y_{k}": "Added-up return on each day | 10, 13, 12 and 15"
+    "Y_{n}(k)": "Fitted line at each day | 10.4, 11.8, 13.2 and 14.6"
   lead: >-
     Take the returns of a share, less their average, added up day by day. The series is cut into windows, and each
     gets its own line. The distance to those lines shows how far the total wanders apart from its trend. Done for
@@ -1489,12 +1946,11 @@ detrended-fluctuation-analysis:
     Y_{k}: a
     Y_{n}(k): o
   formula: 1
-  title: Added-up returns over four days, with the straight line fitted to them
 best-fitting-copula:
-  lead: >-
-    Take the returns of two stocks and fit four copulas, each a different way to link them. The likelihood says
-    how well the data fits, and each extra parameter costs a little. The Student-T fits best here, which means that
-    the stocks crash and jump together:
+  names:
+    "k": "Number of fitted parameters | 2"
+    "Log Likelihood": "Log likelihood of the copula | 53"
+  lead: "Take the returns of two stocks and fit four copulas, each a different way to link them. The likelihood says how well the data fits, and each extra parameter costs a little. The Student-T fits best here, which means that large falls of the two stocks come together:"
   draw: true
   alt: Four bars below zero for the score of each copula, of which the Student-T is the lowest.
   chart: 'The Student-T copula has the lowest AIC, -1889.9, against -1822.25 for the Gaussian:'
@@ -1505,6 +1961,11 @@ best-fitting-copula:
   formula: 0
   title: 'Log likelihood of four copulas: the Student-T fits best'
 copula-parameters:
+  title: "Ranks of two shares over 20 days"
+  names:
+    "\\Phi_{\\text{inv}}(u)": "Normal score of share A | 20 days"
+    "\\Phi_{\\text{inv}}(v)": "Normal score of share B | 20 days"
+  yaxis: "Rank of share B | "
   lead: >-
     Take twenty days of two shares that move together, and replace each return by its rank within its own share,
     between 0 and 1. The Gaussian copula turns the ranks into normal values and takes their correlation, here 0.92:
@@ -1516,8 +1977,12 @@ copula-parameters:
   color:
     "\\Phi_{\\text{inv}}(u)": a
     "\\Phi_{\\text{inv}}(v)": o
-  title: 'Ranks of two shares over 20 days: share A across, share B up'
 copula-simulation:
+  title: "A random number of 0.9 gives a return of 1.8% for Stock A"
+  names:
+    "A": "Past returns of Stock A | 20 days"
+    "U": "Drawn number for Stock A | 0.9"
+  yaxis: "Share of past days below | "
   lead: >-
     Take two stocks that tend to fall together. The copula draws two linked numbers between 0 and 1, one for each
     stock. Each is then turned into a return of that stock from the past, so its own fat tails are kept. Here the
@@ -1532,8 +1997,12 @@ copula-simulation:
     U: a
     A: o
   formula: 2
-  title: A drawn number of 0.9 gives a return of 1.8% for Stock A
 tail-dependence-coefficient:
+  title: "On 3 of the 4 worst days of share A, share B is in its worst tenth as well"
+  names:
+    "N_{\\text{AB},L}": "Days both shares are in their worst tenth | 3 days"
+    "N_{A,L}": "Days share A is in its worst tenth | 4 days"
+  yaxis: "Return of share B | %"
   lead: >-
     Take forty days of two shares. The worst tenth of share A is four days. On three of those, share B is in its
     own worst tenth as well, so when A falls hard, B usually does too:
@@ -1547,8 +2016,12 @@ tail-dependence-coefficient:
   color:
     N_{\text{AB},L}: o
     N_{A,L}: a
-  title: 'Share A''s worst tenth: share B is in its worst tenth on 3 of 4 days'
 fractal-dimension:
+  title: "Length of the price path measured in steps of 1 and of 8 days: a dimension of 1.52"
+  names:
+    "\\ln\\left(L(k)\\right)": "Log of the path length | -3.17"
+    "\\ln\\left(k\\right)": "Log of the step length | 2.08"
+  yaxis: "Price | "
   lead: >-
     Take a price and measure the length of its line, first with every day and then with only every eighth day. The
     coarse line skips the detail and is much shorter. The faster the length falls, the rougher the price. A straight
@@ -1561,8 +2034,13 @@ fractal-dimension:
     "\\ln\\left(L(k)\\right)": a
     "\\ln\\left(k\\right)": o
   formula: 2
-  title: "In steps of eight days the path is much shorter: a dimension of 1.52"
 katz-fractal-dimension:
+  title: "Closing price over ten days: 9 higher, along a path of 19"
+  names:
+    "n": "Number of steps | 10"
+    "d": "Straight distance from the start | 9"
+    "L": "Length of the path | 19"
+  yaxis: "Price | "
   lead: >-
     Take a price that ends 9 higher after ten days. With all the small steps back it covered 19 on the way. The
     more of the path is wasted, the rougher the price. If it had gone up in one straight line, the result would
@@ -1576,8 +2054,11 @@ katz-fractal-dimension:
     d: a
     L: o
   formula: 3
-  title: 'Closing price over ten days: up 9, along a path of 19'
 petrosian-fractal-dimension:
+  names:
+    "N": "Number of days | 20"
+    "N_{\\delta}": "Number of turns in the price | 8"
+  yaxis: "Price | "
   lead: >-
     Take a price over 20 days and only count how often it changes direction, here 8 times. The size of
     the moves does not matter, which makes this measure quick. A price that never turns gives exactly
@@ -1592,6 +2073,11 @@ petrosian-fractal-dimension:
     N_{\delta}: o
   formula: 0
 correlation-dimension:
+  title: "Number of similar pairs by distance, in logs: a slope of about 2"
+  names:
+    "\\ln\\left(C(r)\\right)": "Log of the pairs within a distance | 2.77"
+    "\\ln\\left(r\\right)": "Log of the distance | 1.39"
+  yaxis: "Pairs within a distance, in logs | "
   lead: >-
     Take many moments of a market and count how many pairs of them look alike. If the distance that still counts
     as alike doubles, four times as many pairs qualify. On a line it would be twice as many and in a room eight
@@ -1603,14 +2089,15 @@ correlation-dimension:
     "\\ln\\left(C(r)\\right)": a
     "\\ln\\left(r\\right)": o
   formula: 1
-  title: "Pairs of moments that look alike, in logs: a slope of about 2"
   alt: "Dots along a straight line on logarithmic scales: 1, 4 and 16 pairs within a distance of 1, 2 and 4."
 
 lyapunov-exponent:
-  lead: >-
-    Take two moments at which a price moved in almost the same way, and follow both. The small difference grows
-    by about 20% a day, until the two have nothing in common. A result above zero means that a forecast loses its
-    value quickly, however good the start was measured:
+  title: "Two almost equal price paths: the log distance between them grows to 4 in 20 days"
+  names:
+    "y(k)": "Log distance after k days | 4"
+    "k": "Number of days | 20"
+  yaxis: "Log distance between the paths | "
+  lead: "Take two moments at which a price moved in almost the same way, and follow both. The small difference grows by about 20% a day, until the two have nothing in common. A result above zero means that a forecast loses its value quickly, however good the start was measured:"
   draw: true
   alt: Two price paths that start almost together and end far apart.
   chart: 'All four exponents are close to 0.04, from 0.039 for EURUSD to 0.041 for the benchmark:'
@@ -1619,8 +2106,10 @@ lyapunov-exponent:
     y(k): a
     k: o
   formula: 1
-  title: 'Two almost equal price paths: their log distance grows to 4 in 20 days'
 eckmann-lyapunov-exponent:
+  names:
+    "\\operatorname{mean}\\left(\\ln\\left(\\left\\lvert R_{i,\\text{kk}}\\right\\rvert\\right)\\right)": "Average log growth of the distance per step | 0.2"
+    "m": "Days per step | 2 days"
   lead: >-
     Take a point on the path of a price and a second one very close to it. At each step the distance between them
     stretches or shrinks. On average it grows by 0.2, the dashed line, and each step takes two days. Above zero,
@@ -1635,6 +2124,10 @@ eckmann-lyapunov-exponent:
   formula: 2
   title: 'Growth of a small difference at each step: 0.2 on average, in logs'
 partial-moments:
+  names:
+    "n": "Number of returns | 8"
+    "\\max\\left(\\text{MAR} - \\text{Return}_{t}, 0\\right)": "Shortfall below the minimum return | 0.8, 1.6 and 0.4"
+    "\\texttt{order}": "Order of the moment | 2"
   lead: >-
     Take eight daily returns: 1.2, -0.8, 0.4, 2.0, -1.6, 0.0, 0.8 and -0.4%, and a minimum acceptable return of
     0%. An order of 2 squares each shortfall below it, and all eight days count in the average:
@@ -1651,6 +2144,13 @@ partial-moments:
     "n": g
   title: 'Shortfalls of eight returns below 0%, squared: 0.42 on average'
 central-moments:
+  title: "The largest losses are larger than the largest gains: a third moment of -2.5"
+  names:
+    "n": "Number of returns | 8"
+    "\\text{Return}_{t}": "Return of a day | -2.8%"
+    "Mean": "Mean of the returns | 0%"
+    "\\texttt{order}": "Order of the moment | 3"
+  yaxis: "Density of the returns | -"
   draw: true
   chart: 'ConocoPhillips'' fourth central moment peaked in 2022 at 0.0000021, against 0.00000086 for Exxon that
     year:'
@@ -1659,12 +2159,14 @@ central-moments:
     Mean: o
     "\\texttt{order}": v
     "n": g
-  title: "Losses reach further than gains, so the third moment is below zero: -2.5"
   lead: "Take eight daily returns with an average of 0%: six between -0.2% and 1.2%, and two losses of 1.4% and 2.8%. An order of 3 cubes each distance from the average and keeps its sign, so the largest loss counts most:"
   alt: "A lopsided curve of daily returns with a long tail of losses on the left and the average, the middle and the most common return marked."
   numbers: "\\frac{\\cdots + ([a:-2.8] - [o:0])^{[v:3]}}{[g:8]} = -2.5"
 
 worst-realization:
+  names:
+    "\\text{Return}_{t}": "Daily return of a day | -4.97% and -4.81%"
+  yaxis: "Number of days | "
   draw: true
   chart: >-
     Intel's worst daily return in 2024 was -26.06%, the lowest in the chart, against -2.98% for the benchmark
@@ -1677,6 +2179,12 @@ worst-realization:
   numbers: "\\min([a:-4.97\\%], [a:-4.81\\%], \\ldots) = -4.97\\%"
 
 gini-mean-difference-gmd:
+  title: "Six pairs of four returns: the differences add up to 12"
+  names:
+    "n": "Number of returns | 4"
+    "\\text{Return}_{i}": "Return of a day | 2.0% and -0.4%"
+    "\\text{Return}_{j}": "Return of another day | 0.8% and -1.6%"
+  yaxis: "Return of the day | %"
   lead: >-
     Take four daily returns: 2.0, 0.8, -0.4 and -1.6%. They make six pairs, whose differences add up to 12. Counted
     from both sides that is 24, over 4 times 3 pairs:
@@ -1692,8 +2200,11 @@ gini-mean-difference-gmd:
     "\\text{Return}_{i}": a
     "\\text{Return}_{j}": o
     "n": v
-  title: 'Six pairs of four returns: the gaps add up to 12'
 tail-gini:
+  title: "Average loss on the worst 1.25% to 5% of days, with a weight for each share"
+  names:
+    "c_{j}": "Weight of each tail share | 0.125, 0.25 and 0.375"
+    "\\text{CVaR}(\\alpha_{j})": "Average loss on each tail share | -5%, -4%, -3.5% and -3%"
   lead: >-
     Take the average loss on the worst 5% of days, and also on smaller shares of them. The ordinary expected shortfall
     only uses the last bar. The Tail Gini takes a weighted average of all four, so the shape of the tail counts
@@ -1708,8 +2219,11 @@ tail-gini:
   color:
     c_{j}: o
     "\\text{CVaR}(\\alpha_{j})": a
-  title: Average loss on the worst 1.25% to 5% of days, weighted together
 risk-range:
+  names:
+    "\\text{Quantile}(\\text{Return}, 1 - \\beta)": "Gain threshold of the best tail | 2.1%"
+    "\\text{Quantile}(\\text{Return}, \\alpha)": "Loss threshold of the worst tail | -2.4%"
+  yaxis: "Share of the days | -"
   lead: >-
     Take the daily returns of a share. The Value at Risk only looks at the left side. The range measures
     from the worst 5% to the best 5%, so a share with large jumps up is called risky as well. That suits
@@ -1723,6 +2237,9 @@ risk-range:
     "\\text{Quantile}(\\text{Return}, 1 - \\beta)": a
     "\\text{Quantile}(\\text{Return}, \\alpha)": o
 l-moments:
+  names:
+    "w_{i}": "Weight of each return in the L-moment | -0.2 to 0.2"
+    "Return": "Daily return, from the lowest | -3 to 4"
   lead: >-
     Take five returns and put them in order. The second L-moment weighs each one by its place, negative on the left
     and positive on the right, which gives a measure of the spread. The returns are not squared, so one extreme
@@ -1739,6 +2256,9 @@ l-moments:
     Return: a
   title: Five returns, sorted, and the weights that turn them into L-moments
 l-moment-risk-measure:
+  names:
+    "\\phi_{k}": "Weight of each L-moment | 0.5, 0.3 and 0.2"
+    "\\lambda_{k}": "L-moment of each order | 1.6, -0.3 and 0.4"
   lead: >-
     Take a share and describe its returns by their spread, their skew and their tails. The measure adds the three
     up with weights that get smaller. The skew counts with a minus sign, so a share with more large falls than rises
@@ -1754,6 +2274,10 @@ l-moment-risk-measure:
   formula: 0
   title: Three L-moments of a share's returns, weighted into one risk of 0.97
 skewness-kurtosis-ratio:
+  names:
+    "Skewness": "Skewness of the returns | -0.6"
+    "Kurtosis": "Kurtosis of the returns, Pearson's | 4"
+  yaxis: "Density of the returns | -"
   lead: >-
     Take a share whose large falls are bigger than its large rises. The skewness says how lopsided the
     returns are, and the kurtosis how heavy both tails are. Divided by each other they show whether the
@@ -1767,6 +2291,10 @@ skewness-kurtosis-ratio:
     Kurtosis: o
   formula: 0
 return-distribution:
+  names:
+    "Return": "Daily return | 1.25%"
+    "Bin Width": "Width of each bin | 0.2 points"
+  yaxis: "Number of days | "
   draw: true
   formula: 0
   chart: 'Most weeks fall in the bin at 0%: 210 weeks for the bond fund against 90 for the stock fund:'
@@ -1779,10 +2307,12 @@ return-distribution:
   numbers: "\\left\\lfloor \\frac{[a:1.25]}{[o:0.2]} + 0.5\\right\\rfloor = 6"
 
 amihud-illiquidity:
-  lead: >-
-    Take a day on which a share moves by 1.2% and one million shares change hands at a price of 50, so 50 million
-    dollars. With a scale of one million, the measure is the move for each million traded, and a higher value means
-    a less liquid share:
+  names:
+    "\\text{Return}_{t}": "Daily return of the share | 1.2%"
+    "\\text{Close}_{t}": "Closing price of the share | 50"
+    "\\text{Volume}_{t}": "Shares traded in the day | 1,000,000"
+    "\\texttt{scale}": "Scale of the ratio | 1,000,000"
+  lead: "Take a day on which a share's price changes by 1.2% and one million shares change hands at a price of 50, so 50 million dollars. With a scale of one million, the measure is the move for each million traded, and a higher value means a less liquid share:"
   draw: true
   alt: A move of 1.2% above fifty blocks of one million dollars traded, and the 0.024% that falls on each of them.
   chart: 'Lyft''s price impact per dollar traded, 0.1277, is the highest of the four, against 0.0002 for the benchmark:'
@@ -1794,6 +2324,11 @@ amihud-illiquidity:
     "\\texttt{scale}": g
   title: 'A move of 1.2% over 50 million dollars traded: 0.024% per million'
 roll-spread:
+  title: "Trade prices that alternate between a bid of 99.9 and an ask of 100.1"
+  names:
+    "\\Delta P_{t}": "Price change of a trade | 12 trades"
+    "\\Delta P_{t-1}": "Price change of the trade before | 12 trades"
+  yaxis: "Price | "
   lead: >-
     Take twelve trades that bounce between a bid of 99.9 and an ask of 100.1. A fall is often followed by a rise,
     so the covariance of a price change with the one before it is negative, -0.0173. From these few trades the spread
@@ -1806,8 +2341,9 @@ roll-spread:
     "\\Delta P_{t}": a
     "\\Delta P_{t-1}": o
   formula: 0
-  title: Trade prices bouncing between a bid of 99.9 and an ask of 100.1
 share-turnover:
+  names:
+    "\\text{Daily Turnover}_{t}": "Turnover of one day | 3%, 2%, 4% and 1%"
   lead: >-
     Take a company with 100 million shares, of which 3 million are traded on Monday. That is a turnover
     of 3%. The turnover of the week adds up its five days:
@@ -1819,6 +2355,11 @@ share-turnover:
   color:
     "\\text{Daily Turnover}_{t}": a
 price-impact:
+  names:
+    "\\Delta P_{t}": "Price change of the day | 0.3 and -0.2"
+    "b_{t}": "Direction of the day, 1 buy or -1 sell | 1, -1 and -1"
+    "V_{t}": "Net volume of the day | 2 and 1 million"
+  yaxis: "Price change | $"
   lead: >-
     Take six days in one share. On three days buyers moved the price up, on three sellers moved it down, with 1
     to 4 million shares a day. The slope of the line through the dots is Kyle's lambda, 13 cents for each million
@@ -1837,6 +2378,11 @@ price-impact:
     V_{t}: v
   title: 'Price change for each million shares of net buying: the slope'
 amihud-lambda:
+  title: "Absolute return of each day against the dollars traded, with the line of best fit"
+  names:
+    "r_{t}": "Return of a day | 1.2 and 0.8%"
+    "\\text{DV}_{t}": "Dollars traded on a day | 50 and 40 million"
+  yaxis: "Size of the return | %"
   lead: >-
     Take eight days in one share, with returns between -1.6% and 2.0% and 20 to 80 million dollars traded a day.
     The slope of the line from zero through the dots is the Amihud lambda, the move for each million dollars:
@@ -1849,8 +2395,12 @@ amihud-lambda:
   color:
     r_{t}: a
     "\\text{DV}_{t}": o
-  title: Size of each day's return against dollars traded, with the slope through zero
 hasbrouck-lambda:
+  title: "Each day's return times the square root of its dollars traded, 50.2 in total"
+  names:
+    "r_{t}": "Return of a day | 1.2 and -0.8%"
+    "b_{t}": "Sign of the day, 1 buy or -1 sell | 1 and -1"
+    "\\text{DV}_{t}": "Dollars traded on a day | 50 and 40 million"
   lead: >-
     Take eight days in one share, with returns between -1.6% and 2.0% and 20 to 80 million dollars traded a day.
     The sign is 1 when buyers move the price and -1 when sellers do. The products add up to 50.2, and the dollars
@@ -1866,8 +2416,12 @@ hasbrouck-lambda:
     r_{t}: a
     b_{t}: v
     "\\text{DV}_{t}": o
-  title: Each day's return times the root of its dollars traded, summed to 50.2
 roll-impact:
+  title: "Trade prices that alternate between the bid and the ask, a spread of 0.10"
+  names:
+    "Roll Spread": "Roll spread | 0.10"
+    "\\operatorname{mean}\\left(\\text{DV}_{t}\\right)": "Average dollars traded a day | 5 million"
+  yaxis: "Price | "
   lead: >-
     Take a price that jumps up and down between the bid and the ask. From those jumps the Roll spread is estimated
     at 10 cents. For a stock with little trading the same spread weighs heavier, so it is divided by the money that
@@ -1880,12 +2434,17 @@ roll-impact:
     Roll Spread: a
     "\\operatorname{mean}\\left(\\text{DV}_{t}\\right)": o
   formula: 1
-  title: Trade prices bouncing between the bid and the ask, spread 0.10
 pastor-stambaugh-liquidity:
-  lead: >-
-    Take a stock that rises 2% on heavy buying. If it is hard to trade, the buyers pushed the price too far and
-    part of the move is undone the next day. The slope of the line, gamma, measures that. The more negative it is,
-    the less liquid the stock. The return that is expected tomorrow:
+  title: "Next day's return after a 2% rise with net buying: -0.28%"
+  names:
+    "\\theta": "Constant | 0.02"
+    "\\phi": "Weight of the return that comes back | 0.1"
+    "R_{t}": "Return of today | 2%"
+    "\\gamma": "Liquidity effect, the slope | -0.05"
+    "\\operatorname{sign}\\left(\\text{Excess R}_{t}\\right)": "Sign of today's return | 1"
+    "DV": "Signed volume of today | 10 million"
+  yaxis: "Return the next day | %"
+  lead: "Take a stock that rises 2% on heavy buying. If it is hard to trade, the buyers pushed the price too far and part of the rise is undone the next day. The slope of the line, gamma, measures that. The more negative it is, the less liquid the stock. The return that is expected tomorrow:"
   draw: true
   alt: 'A cloud of dots with a falling line: after a rise on high volume the next day tends to be lower.'
   chart: 'Etsy''s Pastor-Stambaugh liquidity was 0.10 in January 2025, the highest of the three shares:'
@@ -1898,8 +2457,10 @@ pastor-stambaugh-liquidity:
     "\\operatorname{sign}\\left(\\text{Excess R}_{t}\\right)": e
     DV: "y"
   formula: 1
-  title: 'Next day''s return after a 2% rise on heavy buying: -0.28%'
 amivest-liquidity-ratio:
+  names:
+    "\\text{DV}_{t}": "Money traded on a day, in millions | 50, 80, 30 and 40"
+    "\\left\\lvert R_{t}\\right\\rvert": "Size of the move, in points | 5 points"
   lead: >-
     Take four days on which 200 million of a stock was traded, while the price moved 5 percentage points in total,
     whether up or down. The ratio says how much money it takes to move the price by one point. The more, the more
@@ -1914,10 +2475,10 @@ amivest-liquidity-ratio:
   formula: 0
   title: Money traded on four days, in millions, by the size of the move
 return-to-turnover-ratio:
-  lead: >-
-    Take two days in one share. On the first it moves by 1.2% while 0.5% of its shares change hands, on
-    the second by 0.8% with 0.4%. The ratio is 2.4 on the first day and 2.0 on the second, and the measure
-    is the average:
+  names:
+    "R_{t}": "Return of a day | 1.2 and 0.8%"
+    "\\text{TO}_{t}": "Turnover of a day | 0.5 and 0.4%"
+  lead: "Take two days in one share. On the first its return is 1.2% while 0.5% of its shares change hands, and on the second 0.8% with 0.4%. The ratio is 2.4 on the first day and 2.0 on the second, and the measure is the average:"
   draw: true
   alt: 'Two days: a move of 1.2% next to a turnover of 0.5%, and a move of 0.8% next to one of 0.4%.'
   chart: >-
@@ -1928,6 +2489,10 @@ return-to-turnover-ratio:
     R_{t}: a
     "\\text{TO}_{t}": o
 invariance-illiquidity:
+  names:
+    "\\sigma^{2}": "Variance of the daily return | 0.0004"
+    "\\operatorname{mean}\\left(\\text{DV}_{t}\\right)": "Average dollars traded a day | 100 million"
+  yaxis: "Cost index | "
   lead: >-
     Take stocks with the same volatility of 2% a day and different volumes. A stock that trades eight times as much
     is not eight times but two times cheaper to trade, because orders grow along with it. A stock with 40 million
@@ -1943,6 +2508,9 @@ invariance-illiquidity:
   formula: 0
   title: 'Trading cost index against the daily volume: 0.74 at 100 million'
 martin-liquidity-index:
+  names:
+    "\\Delta P_{t}^{2}": "Squared price change of a day"
+    "V_{t}": "Volume of the day | 2, 1 and 3 million"
   lead: >-
     Take three days on which a share moves by 2, -1 and 3 dollars, with a volume of 2, 1 and 3 million shares.
     Each column is the move squared, divided by the volume of the day. The index adds up the three:
@@ -1955,6 +2523,13 @@ martin-liquidity-index:
     V_{t}: o
   title: 'Squared move per million shares on three days: 2, 1 and 3, a sum of 6'
 hui-heubel-liquidity-ratio:
+  names:
+    "\\max\\left(\\text{High}_{t}\\right)": "Highest price in the period | 110"
+    "\\min\\left(\\text{Low}_{t}\\right)": "Lowest price in the period | 100"
+    "\\sum_{t=1}^{n} P_{t} \\cdot V_{t}": "Money traded in the period | 1,050 million"
+    "\\operatorname{mean}\\left(S_{t}\\right)": "Average shares outstanding | 500 million"
+    "\\operatorname{mean}\\left(P_{t}\\right)": "Average price | 105"
+  yaxis: "Price | "
   lead: >-
     Take five days in which a stock moved between 100 and 110, a range of 10%, while 2% of all shares changed hands.
     If a small part of the shares is enough for a wide range, the stock is hard to trade. The higher the ratio,
@@ -1972,6 +2547,9 @@ hui-heubel-liquidity-ratio:
   formula: 0
   title: Daily price range between the levels 100 and 110, five days
 bid-ask-spread:
+  names:
+    "S^{2}": "Squared spread | 0.36"
+  yaxis: "Price | "
   lead: >-
     Take the open, high, low and close of five days. The open and close are made at the bid or the ask, while the
     middle of the range lies between the two. How the prices jump around those middles gives an estimate of the
@@ -1985,6 +2563,8 @@ bid-ask-spread:
   formula: 6
   title: 'Open, close and range of five days: a squared spread of 0.36 gives 0.6%'
 corwin-schultz-spread:
+  names:
+    "Two Day Spread": "Spread estimated from a pair of days"
   lead: >-
     Take six days in one share. For each two days in a row, the high and the low of the two together are
     compared with those of the single days, which gives an estimate of the spread. The measure is the
@@ -1998,6 +2578,12 @@ corwin-schultz-spread:
   color:
     Two Day Spread: a
 abdi-ranaldo-spread:
+  title: "Log prices of two days: the first close is above the midpoint of both days"
+  names:
+    "\\ln\\left(C_{t}\\right)": "Log of the close | 4.620"
+    "\\eta_{t}": "Log of the middle of day 1 | 4.610"
+    "\\eta_{t+1}": "Log of the middle of day 2 | 4.615"
+  yaxis: "Log price | "
   lead: >-
     Take the high and the low of two days, as logarithms. The middle of each range is close to the true price. The
     first close lies above both middles, so it was probably made at the ask. How far above, on both days, gives
@@ -2011,8 +2597,12 @@ abdi-ranaldo-spread:
     "\\eta_{t}": o
     "\\eta_{t+1}": v
   formula: 1
-  title: 'Log prices of two days: the first close lies above both middles'
 fong-holden-trzcinka-spread:
+  title: "Daily returns: on 30% of the days the move is too small to change the price"
+  names:
+    "\\sigma": "Volatility of the true returns | 2%"
+    "z": "Share of days with no price change | 30%"
+  yaxis: "Share of the days | -"
   lead: >-
     Take a stock whose price did not change on 30% of the days. On those days the true value did move, but by too
     little to be worth the cost of a trade. Such small moves are the shaded middle of the curve, and its width is
@@ -2025,8 +2615,10 @@ fong-holden-trzcinka-spread:
     "\\sigma": a
     z: o
   formula: 0
-  title: 'Daily returns: the orange band of small moves shows no change, 30% of days'
 bekker-parkinson-volatility:
+  names:
+    "\\operatorname{mean}\\left(\\sigma_{t}\\right)": "Average volatility of the pairs | 1.2%"
+    "Trading Days per Period": "Trading days in the year | 252 days"
   lead: >-
     Take the high and the low of each pair of days in a row. Part of every range is the spread between bid and ask,
     which is the same over one day and over two. By comparing the two, the spread is taken out. An estimate below
@@ -2041,6 +2633,11 @@ bekker-parkinson-volatility:
   formula: 4
   title: Volatility from each pair of days, in percent, and their average
 volume-synchronized-probability-of-informed-trading-vpin:
+  names:
+    "n": "Number of buckets | 4"
+    "V_{S,\\tau}": "Sell volume of each bucket | 30, 50, 65 and 20"
+    "V_{B,\\tau}": "Buy volume of each bucket | 70, 50, 35 and 80"
+    "V": "Volume of a bucket | 100 shares"
   lead: >-
     Take the trades of a stock, divided into buckets of 100 shares, so a busy hour gets more buckets than a quiet
     one. In each, buying and selling should be about equal. If one side dominates again and again, some traders
@@ -2059,6 +2656,9 @@ volume-synchronized-probability-of-informed-trading-vpin:
   formula: 3
   title: 'Trades in buckets of 100 shares: the share of buys and sells in each'
 zero-trading-days:
+  names:
+    "N_{R}": "Days without a price change | 6"
+    "N": "Number of trading days | 20"
   lead: >-
     Take 20 days of a small stock. On six of them the price did not change, the blue blocks. That happens when nobody
     trades, or when a trade would cost more than the news is worth. A large company has almost no such days:
@@ -2073,6 +2673,10 @@ zero-trading-days:
     N: o
   formula: 0
 price-delay:
+  title: "Share of a small stock's return explained by the market: 0.30 this week, 0.50 with four weeks more"
+  names:
+    "R_{R}^{2}": "R-squared of the restricted regression | 0.30"
+    "R_{U}^{2}": "R-squared of the unrestricted regression | 0.50"
   lead: >-
     Take a small stock that few people follow. The market of this week explains 30% of its returns. If the market
     of the four weeks before is added, that becomes 50%, so part of the news arrives late. For a large company the
@@ -2085,8 +2689,12 @@ price-delay:
     R_{R}^{2}: a
     R_{U}^{2}: o
   formula: 2
-  title: 'Share of a small stock''s move explained: 0.30 this week, 0.50 with 4 weeks'
 factor-analysis:
+  title: "Six stocks: rank by score against rank by later return, a correlation of 0.89"
+  names:
+    "f_{i,t}": "Factor score of each stock"
+    "R_{i,t}": "Forward return of each stock"
+  yaxis: "Rank by forward return | "
   lead: >-
     Take six stocks, ranked by a measure of risk, such as volatility, and again by what they returned afterwards.
     Every dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here
@@ -2101,8 +2709,11 @@ factor-analysis:
   color:
     f_{i,t}: a
     R_{i,t}: o
-  title: 'Rank by score against rank by return for six stocks: 0.89 agreement'
 volatility:
+  names:
+    "\\operatorname{std}\\left(\\text{Daily Return}\\right)": "Standard deviation of the daily returns | 1%"
+    "Trading Days per Period": "Trading days in the year | 252 days"
+  yaxis: "Standard deviation over the period | %"
   lead: >-
     Take a share whose daily returns have a standard deviation of 1%. The spread grows with the root of
     the time, so over a year of 252 trading days it is almost 16 times as large:
@@ -2118,6 +2729,9 @@ volatility:
     "\\operatorname{std}\\left(\\text{Daily Return}\\right)": a
     Trading Days per Period: o
 zero-volume-days:
+  names:
+    "N_{V}": "Days without a trade | 5"
+    "N": "Number of trading days | 20"
   lead: >-
     Take a thinly traded share in a month of 20 trading days. On 5 of those days nobody trades it, which is a quarter
     of the month:
@@ -2130,6 +2744,14 @@ zero-volume-days:
     N_{V}: o
     N: a
 liu-liquidity-measure:
+  title: "Days without a trade among 21 days, and the shares traded on the other days"
+  names:
+    "N_{V}": "Days without a trade | 2"
+    "\\text{TO}_{x}": "Turnover of the stock | 5%"
+    "Deflator": "Deflator of the volume | 11,000"
+    "x": "Number of months | 1"
+    "N": "Number of trading days | 21"
+  yaxis: "Shares traded (thousands) | "
   lead: >-
     Take a month of 21 trading days with two on which nothing was traded, the dots. That number is the measure.
     The turnover only adds a small fraction, so that of two stocks with the same number of empty days, the one that
@@ -2148,8 +2770,11 @@ liu-liquidity-measure:
     x: g
     N: "y"
   formula: 1
-  title: Days without a trade among 21 days, next to the volume they scale
 fat-tails:
+  title: "Fat tails: more extreme days than a normal distribution with the same volatility"
+  names:
+    "Kurtosis": "Kurtosis of the returns | 5"
+  yaxis: ["Density of the returns | -", "Density of the returns | -"]
   lead: >-
     Take two sets of returns with the same standard deviation, one normal and one with fat tails. The
     second has more days near the average and more very large moves, and fewer in between. Its kurtosis
@@ -2164,13 +2789,16 @@ fat-tails:
   numbers: "[a:5] - 3 = 2"
   color:
     Kurtosis: a
-  title: "Fat tails: more extreme days than a normal curve that is just as volatile"
-
 volatility-clustering:
-  lead: >-
-    Take the daily moves of a share over 40 days. Large moves come together: a calm stretch, then twelve wild days,
-    then calm again. In a GARCH model each large move lifts the variance of the next day. After a move of 3% and
-    a variance of 1.25:
+  title: "Daily returns of a share over 40 days: large moves follow large moves"
+  names:
+    "\\omega": "Constant | 0.05"
+    "\\alpha": "Weight of the last shock | 0.20"
+    "\\epsilon_{t-1}^{2}": "Squared return of yesterday, 3% | 9"
+    "\\beta": "Weight of yesterday's variance | 0.75"
+    "\\sigma_{t-1}^{2}": "Yesterday's variance | 1.25"
+  yaxis: "Size of the move | %"
+  lead: "Take the daily moves of a share over 40 days. Large moves come together: a calm stretch, then twelve wild days, then calm again. In a GARCH model each large move lifts the variance of the next day. After a return of 3% and a variance of 1.25:"
   draw: true
   alt: >-
     The size of forty daily moves as dots, small, then large for twelve days and small again, with the volatility
@@ -2185,10 +2813,13 @@ volatility-clustering:
     "\\epsilon_{t-1}^{2}": o
     "\\beta": a
     "\\sigma_{t-1}^{2}": a
-  title: 'Daily moves of a share over 40 days: large moves come in clusters'
-
 trading-cost:
-  title: "A large order pushes up its own price and pays 0.12% more on average"
+  title: "A large order raises the price and costs 0.12% more on average"
+  names:
+    "\\text{Cost}": "Average cost of the order | 0.12%"
+    "Permanent Impact": "Permanent price impact | 0.10%"
+    "Temporary Impact": "Temporary price impact | 0.07%"
+  yaxis: "Rise of the price | %"
   lead: >-
     Take a large order to buy, spread evenly over a day. The buying lifts the market price by 0.10% for good, and on
     average the order pays half of that. Trading at this pace costs another 0.07%, which is gone when the order is
@@ -2208,7 +2839,13 @@ trading-cost:
     "\\text{Cost}": v
 
 execution-schedule:
-  title: "Selling fast at first leaves 60,000 of 100,000 shares after a day"
+  title: "A schedule that sells fast at first has 60,000 of 100,000 shares left after a day"
+  names:
+    "\\text{Holdings}_{k}": "Shares still to sell, in thousands | 60"
+    "X": "Order size, in thousands | 100"
+    "S(T - k \\cdot \\tau)": "Liquidation curve, for the shares still to sell | 7.25"
+    "S(T)": "Liquidation curve over all five days | 12.10"
+  yaxis: "Shares still to sell (thousands) | "
   lead: >-
     Take 100,000 shares that must be sold within five days, by someone who dislikes the risk of waiting. More is
     sold at the start than at an even pace, as the shares that are left can still fall in price. With an urgency κ
@@ -2227,7 +2864,12 @@ execution-schedule:
     "S(T)": v
     X: a
 hedging:
-  title: A hedge of 1.6 for each 1 leaves the least risk
+  title: "A hedge of 1.6 for each 1 of the position gives the lowest volatility"
+  names:
+    "\\rho": "Correlation of the stock and the fund | 0.8"
+    "\\sigma_{S}": "Volatility of the stock | 3%"
+    "\\sigma_{F}": "Volatility of the index fund | 1.5%"
+  yaxis: "Volatility of the two together | %"
   lead: >-
     Take a stock with a daily volatility of 3% and an index fund with one of 1.5%, with a correlation of 0.8 between them.
     Selling the fund short for 1.6 times the value of the stock brings the volatility down to 1.8%:
@@ -2242,3 +2884,39 @@ hedging:
     "\\rho": a
     "\\sigma_{S}": o
     "\\sigma_{F}": v
+systemic-risk:
+  title: "Capital shortfall of a bank in a crisis: 24.8"
+  names:
+    "k": "Capital ratio required | 8%"
+    "D": "Debt of the bank | 1,000"
+    "E": "Market value of the equity | 100"
+    "LRMES": "Long-run marginal expected shortfall | 40%"
+  yaxis: "Value of the bank | "
+  lead: "Take a bank with a debt of 1,000 and a market value of 100. In a crisis it loses 40% of that value, while it has to hold 8% of its assets as capital:"
+  draw: true
+  alt: "Three bars: the market value today, the value in a crisis and the capital that is needed, which is higher."
+  formula: 0
+  numbers: "[g:8\\%] \\cdot [o:1{,}000] - (1 - [g:8\\%]) \\cdot [a:100] \\cdot (1 - [v:40\\%]) = 24.8"
+  chart: "A bar above zero is a shortfall in billions of dollars. Citigroup had the largest in every year, and JPMorgan had a growing surplus from 2023:"
+  color:
+    "k": g
+    "D": o
+    "E": a
+    "\\text{LRMES}": v
+extreme-value-theory:
+  title: "A loss above 2% has a probability of 9.5% of being more than 5%"
+  names:
+    "\\xi": "Shape of the tail | 0.2"
+    "y": "Loss beyond the threshold | 3%"
+    "\\beta": "Scale of the tail | 1%"
+  yaxis: "Chance of an even larger loss | %"
+  lead: "Take all days with a loss above 2%. The further the loss goes beyond that, the smaller the chance, but with a heavy tail the chance fades slowly:"
+  draw: true
+  alt: "A curve that falls from 100% at a loss of 2% to 9.5% at a loss of 5%, above a dashed curve for a thin tail."
+  formula: 0
+  numbers: "\\left(1 + [g:0.2] \\cdot \\frac{[v:3\\%]}{[o:1\\%]}\\right)^{-1/[g:0.2]} = 9.5\\%"
+  chart: "Coca-Cola is the calmest of the four stocks, with the smallest scale, and still has the heaviest tail. Its worst days are far from its ordinary days, while Tesla has large losses more often:"
+  color:
+    "\\xi": g
+    "y": v
+    "\\beta": o

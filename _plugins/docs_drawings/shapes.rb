@@ -95,6 +95,19 @@ module DocsIllustrations
     INKS = { :a => "a-t", :b => "a-t", :o => "o-t", :p => "o-t", :m => "m", :n => "m",
              :v => "v-t", :w => "v-t", :g => "g-t", :h => "g-t", :y => "y-t", :e => "e-t" }.freeze
 
+    # the largest size up to most at which a label fits in this width
+    def size_in(label, wide, most)
+      text = (label.is_a?(Array) ? label[big? ? 0 : 1] : label).to_s
+      [most, wide / [width_of(text, 1) * 1.06, 0.1].max].min.round(1)
+    end
+
+    # a label over as many lines as it needs in this width
+    def wrapped(label, wide)
+      text = (label.is_a?(Array) ? s(*label) : label).to_s
+      return text if text.include?("|")
+      text.split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") * 1.06 > wide && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }.join("|")
+    end
+
     def num(v)
       v.to_s.sub(/\.0\z/, "").sub(/\A(-?\d)(\d{3})\z/, '\1,\2')
     end
@@ -150,7 +163,14 @@ module DocsIllustrations
         t(0, y - 10, label, INKS[tone])
         at = segments(y, high, unit, parts)
         rect(at + 1, y, rest * unit - at - 2, high, "g", 3) if rest
-        t(at + 14, y + high / 2 + 5, note, "t") if note
+        next unless note
+        # a note that does not fit in the open part stands after it
+        open = rest ? rest * unit - at : w
+        long = width_of(note.is_a?(Array) ? s(*note) : note) * 1.06
+        if long + 20 <= open then t(at + 14, y + high / 2 + 5, note, "t")
+        elsif rest * unit + 12 + long <= w then t(rest * unit + 12, y + high / 2 + 5, note, "t")
+        else t(at + open / 2, y + high / 2 + 5, note, "t", :mid, :size => size_in(note, open - 14, size))
+        end
       end
       bottom = 24 + list.size * (high + 34) - 28
       too_small(bottom, list.flat_map { |q| q[2] }, unit)
@@ -169,7 +189,7 @@ module DocsIllustrations
       at = base
       parts.each do |v, tone, l, inside|
         h = v * unit
-        bar(x, at - h, wide, h - 2, TONES[tone], h > 17 ? inside || num(v) : nil, :size => s(20, 17))
+        bar(x, at - h, wide, h - 2, TONES[tone], h > 17 ? inside || num(v) : nil, :size => [s(20, 17), h * 0.62].min)
         t(x + wide + s(24, 14), at - h / 2 + 5, l, INKS[tone])
         at -= h
       end
@@ -218,18 +238,22 @@ module DocsIllustrations
       x = s((w - list.size * (wide + gap)) / 2 - 40, 14)
       list.each_with_index do |(label, tone, parts), i|
         x0, at = x + i * (wide + gap), base
-        parts.each { |v, k, _, inside, n| (n || 1).times { bar(x0, at - v * unit, wide, v * unit - 2, TONES[k], v * unit > 17 ? inside || num(v) : nil, :size => s(19, 16)); at -= v * unit } }
+        parts.each { |v, k, _, inside, n| (n || 1).times { bar(x0, at - v * unit, wide, v * unit - 2, TONES[k], v * unit > 19 ? inside || num(v) : nil, :size => [size_in(inside || num(v), wide - 12, s(19, 16)), v * unit * 0.62].min); at -= v * unit } }
         t(x0 + wide / 2, base + 22, label, INKS[tone], :mid)
       end
       line(x, base - line_at * unit - 1, x + list.size * (wide + gap) - gap, base - line_at * unit - 1, "s-m dash") if line_at
-      t(x + list.size * (wide + gap) - gap + s(22, 10), base - note_at * unit + 5, note, INKS[note_tone]) if note
+      if note
+        side = x + list.size * (wide + gap) - gap + s(22, 10)
+        text = wrapped(note, w - side)
+        t(side, base - note_at * unit + 5 - text.count("|") * (size + 4) / 2.0, text, INKS[note_tone])
+      end
       line(0, base, w, base, "l")
       base + 30
     end
 
     # an amount that goes up and down: [change, tone, label], without a change for what is left,
     # with :new for a separate column from zero, and a text of its own where the number is rounded
-    def flow(*list, high: s(196, 178))
+    def flow(*list, high: s(196, 178), level: nil)
       return across(*list) if !big? && list.any? { |_, _, label, _| label.is_a?(Array) && label[0] != label[1] }
       at = 0
       tops = [0]
@@ -241,16 +265,22 @@ module DocsIllustrations
       end
       base, unit, slot = high + 22, high / tops.max.to_f, w / bars.size.to_f
       wide = slot * 0.74
+      lines = 0
       bars.each_with_index do |(a, b, tone, inside, label), i|
         x0, lo, hi = i * slot + slot * 0.13, *[a, b].minmax
         h = (hi - lo) * unit
-        bar(x0, base - hi * unit, wide, h, TONES[tone], h > 17 ? inside : nil, :size => s(18, 14))
-        t(x0 + wide / 2, base - hi * unit - 7, inside, INKS[tone], :mid) if h <= 17
+        # a level that runs through the middle of a column moves its number below the level
+        low = level && (level - (lo + hi) / 2.0).abs * unit < 14 && h > 50
+        bar(x0, base - hi * unit, wide, h, TONES[tone], h > 17 && !low ? inside : nil, :size => [s(18, 14), h * 0.62].min)
+        t(x0 + wide / 2, base - (lo + level) / 2.0 * unit + 6, inside, "t", :mid, :size => s(18, 14)) if low
+        t(x0 + wide / 2, base - hi * unit - 11, inside, INKS[tone], :mid) if h <= 17
         line(x0 + wide, base - b * unit, x0 + slot, base - b * unit, "s-m thin") if bars[i + 1] && !list[i + 1][3]
-        t(x0 + wide / 2, base + 22, label, INKS[tone], :mid)
+        name = wrapped(label, slot - 6)
+        lines = [lines, name.count("|")].max
+        t(x0 + wide / 2, base + 22, name, INKS[tone], :mid)
       end
       line(0, base, w, base, "l")
-      base + 30
+      base + 30 + lines * (size + 4)
     end
 
     # the same steps on a phone, from top to bottom, so that each keeps its full label
@@ -283,7 +313,9 @@ module DocsIllustrations
 
     # bars to the left and right of zero, one for each term: [value, tone, label]
     def terms(title, *list)
-      row, x, pad = s(33, 30), s(230, 104), s(62, 42)
+      row = s(33, 30)
+      x = [s(230, 104), list.map { |_, _, l| width_of(l.is_a?(Array) ? s(*l) : l) }.max * 1.06 + 9].max
+      pad = [s(62, 42), list.map { |v, _, _| width_of(num(v)) }.max * 1.06 + 14].max
       lo, hi = [0, *list.map(&:first)].minmax
       unit = (w - x - 2 * pad) / (hi - lo).to_f
       zero = x + pad - lo * unit
@@ -326,7 +358,7 @@ module DocsIllustrations
     # names on the left, bars on the right, largest first
     def ranking(list, total_label)
       row, x = s(35, 32), s(230, 112)
-      unit = (w - x - s(60, 34)) / list.map { |q| q[0] }.max.to_f
+      unit = (w - x - [s(60, 34), width_of(num(list.max_by { |q| q[0] }[0])) * 1.06 + 12].max) / list.map { |q| q[0] }.max.to_f
       list.each_with_index do |(v, tone, l), i|
         y = 26 + i * row
         t(x - 12, y + row / 2 + 1, l, INKS[tone], :end)
@@ -348,42 +380,72 @@ module DocsIllustrations
     end
 
     # a label that stays inside the drawing
-    def lab(x, y, label, tone = :t, at = :mid, bold: true)
+    def lab(x, y, label, tone = :t, at = :mid, bold: true, size: @size)
       return @untitled = true if @headed && x.zero? && y == 14 && tone == :t && at == :start
       label = s(*label) if label.is_a?(Array)
-      wide = label.to_s.split("|").map { |l| width_of(l) * 1.06 }.max.to_f
+      wide = label.to_s.split("|").map { |l| width_of(l, size) * 1.06 }.max.to_f
       left = { :start => x, :mid => x - wide / 2, :end => x - wide }[at].clamp(0, [w - wide, 0].max)
-      t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold)
+      t(left + { :start => 0, :mid => wide / 2, :end => wide }[at], y, label, ink(tone), at, :bold => bold, :size => size)
+    end
+
+    # The axis of a column graph, and whether every column has its number. Without room for all numbers
+    # on a phone or a wide screen the graph needs an axis, which is left out where the numbers do fit
+    def column_axis(values, range, unit, size, show = true, pad: false)
+      fit = lambda do |wide, high|
+        slot = wide / values.size.to_f
+        values.compact.reject(&:zero?).all? { |v| width_of("#{num(v)}#{unit}", high) * 1.06 < slot * 1.1 }
+      end
+      every = show && fit.(w - (pad ? s(200, 64) : 0), size)
+      return [nil, every] if show && fit.(340 - (pad ? 64 : 0), 11) && every
+      axis = next_axis(range)
+      [every ? nil : axis, every]
     end
 
     # columns above and below zero. tones is one tone or one for each value, nil leaves a gap, under is the tone of the labels, levels are [value, tone, label], notes [part of the width, value, label, tone, at]
     def signed(title, values, tones, labels: nil, levels: [], notes: [], unit: "", show: true, high: s(176, 156), size: s(15, 11), under: nil, xname: nil)
       tones = [tones] * values.size if tones.is_a?(Symbol)
       lo, hi = [0, *values.compact, *levels.map(&:first)].minmax
+      axis, every = column_axis(values, [lo, hi], unit, size, show)
+      from = axis ? axis[:room] : 0
       room = 20
       top = (title ? 26 : 4) + (hi.positive? || values.compact.any?(&:zero?) ? room : 6)
+      top = axis[:lines].size * (@size + 4) + s(18, 16) if axis
       u = high / (hi - lo).to_f
       y = ->(v) { top + (hi - v) * u }
-      slot = w / values.size.to_f
-      bottom = y.(lo) + (lo.negative? ? room : 0)
-      lab(0, 14, title, :t, :start) if title
+      slot = (w - from) / values.size.to_f
+      bottom = y.(lo) + (lo.negative? && !axis ? room : 0)
+      axis ? axis_of(axis, from, top, y.(lo), y) : title && lab(0, 14, title, :t, :start)
+      hits = { :segs => [[from, y.(0), w, y.(0)], *levels.map { |l| [from, y.(l[0]), w, y.(l[0])] }], :dots => [] }
+      hits[:segs] << [from, top, from, y.(lo)] if axis
+      taken = title && !axis ? [box_of(0, 14, title.is_a?(Array) ? s(*title) : title, :start)] : []
       values.each_with_index do |v, i|
         next if v.nil?
-        x, h = i * slot + slot * 0.1, v.abs * u
+        inside = false
+        x, h = from + i * slot + slot * 0.1, v.abs * u
         bar(x, v.positive? ? y.(v) : y.(0), slot * 0.8, h, TONES[tones[i]]) unless v.zero?
         label = "#{num(v)}#{unit}"
-        at = v.negative? ? y.(v) + size + 1 : y.(v) - 5
-        # a level that would run through the number moves it inside its column
-        inside = h > size + 10 && levels.any? { |l| (at - size / 2 - y.(l[0])).abs < size * 0.8 }
-        at = v.negative? ? y.(v) - 7 : y.(v) + size + 4 if inside
-        t(x + slot * 0.4, at, label, inside ? "t" : ink(tones[i]), :mid, :size => size) if show && width_of(label, size) < slot * 1.05
+        at = v.negative? ? y.(v) + size + 2 : y.(v) - 6
+        # a level that would run through the number moves it inside its column, or past the level
+        free = ->(spot) { levels.none? { |l| (spot - size * 0.35 - y.(l[0])).abs < size * 0.35 + 4 } }
+        unless free.(at)
+          within = v.negative? ? y.(v) - 7 : y.(v) + size + 5
+          inside = h > size + 12 && width_of(label, size) * 1.06 + 4 < slot * 0.8 && free.(within)
+          at = inside ? within : (0..40).map { |i| at + (v.negative? ? i : -i) }.find(&free) || at
+        end
+        hits[:segs].push([x, y.(0), x, y.(v)], [x, y.(v), x + slot * 0.8, y.(v)], [x + slot * 0.8, y.(v), x + slot * 0.8, y.(0)])
+        if every
+          t((x + slot * 0.4).clamp(width_of(label, size) * 0.53, w - width_of(label, size) * 0.53), at, label, inside ? "t" : ink(tones[i]), :mid, :size => size)
+          taken << box_of(x + slot * 0.4, at, label, :mid, :size => size)
+        end
         l = labels && labels[i] or next
-        t((i + 0.5) * slot, bottom + 18, l, ink(under || tones[i]), :mid, :bold => labels.size < 8)
+        t(from + (i + 0.5) * slot, bottom + 18, l, ink(under || tones[i]), :mid, :bold => labels.size < 8)
       end
-      line(0, y.(0), w, y.(0), "l")
-      levels.each { |v, tone, l, at| line(0, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash"); lab(at == :start ? 0 : w, y.(v) + (v.negative? ? 17 : -6), l, tone, at || :end) if l }
-      notes.each { |fx, v, l, tone, at| lab(fx * w, y.(v), l, tone, at || :mid) }
-      named(bottom + (labels ? 26 : 6), xname, labels)
+      line(from, y.(0), w, y.(0), "l")
+      levels.each { |v, tone, l, at| line(from, y.(v), w, y.(v), "s-#{STROKES[tone.to_sym] || tone} dash") }
+      texts = levels.select { |q| q[2] }.map { |v, tone, l, at| [at == :start ? from + (axis ? clear[0] : 0) : w, y.(v) + (v.negative? ? clear[0] + size : -clear[0] - 1), l, tone, at || :end] }
+      settle(texts + notes.map { |fx, v, l, tone, at| [from + fx * (w - from), y.(v), l, tone, at || :mid] }, hits, taken, [axis ? from + clear[0] : 0, axis ? 6 : 0, w, bottom + 2])
+      lines = labels ? labels.compact.map { |l| (l.is_a?(Array) ? s(*l) : l).to_s.count("|") }.max.to_i : 0
+      named(bottom + (labels ? 26 + lines * (size + 8) : 6), xname, labels)
     end
 
     # what the numbers under the columns count, below them on the right. Returns where the drawing ends
@@ -398,27 +460,38 @@ module DocsIllustrations
       sums = list.map { |a, b, *| [[a, 0].min + [b, 0].min, [a, 0].max + [b, 0].max] }
       lo, hi = [sums.map(&:first).min, 0].min, [sums.map(&:last).max, 0].max
       u = high / (hi - lo).to_f
-      y = ->(v) { 28 + (hi - v) * u }
-      slot = w / list.size.to_f
-      lab(0, 14, title, :t, :start)
+      axis = next_axis([lo, hi])
+      left = axis ? axis[:room] : 0
+      top = axis ? axis[:lines].size * (size + 4) + s(18, 16) : 28
+      y = ->(v) { top + (hi - v) * u }
+      slot = (w - left) / list.size.to_f
+      axis ? axis_of(axis, left, top, y.(lo), y) : lab(0, 14, title, :t, :start)
       list.each_with_index do |(a, b, counts, label), i|
         up = down = 0
         [[a, tones[0]], [b, tones[1]]].each_with_index do |(v, tone), k|
           next if v.zero?
           from = v.positive? ? up : down
-          shown = counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), s(15, 11))
-          bar(i * slot + slot * 0.12, y.([from, from + v].max), slot * 0.76, v.abs * u - (k.zero? ? 1.5 : 0), TONES[counts ? tone : :n], shown ? num(v.round(1)) : nil, :size => s(15, 11))
+          shown = big? && counts && v.abs * u > 15 && slot * 0.76 > width_of(num(v.round(1)), s(15, 11))
+          bar(left + i * slot + slot * 0.12, y.([from, from + v].max), slot * 0.76, v.abs * u - (k.zero? ? 1.5 : 0), TONES[counts ? tone : :n], shown ? num(v.round(1)) : nil, :size => s(15, 11))
           v.positive? ? up += v : down += v
         end
-        t((i + 0.5) * slot, y.(lo) + 18, label, counts ? "t" : "m", :mid, :bold => counts) if label
+        t(left + (i + 0.5) * slot, y.(lo) + 18, label, counts ? "t" : "m", :mid, :bold => counts) if label
       end
-      line(0, y.(0), w, y.(0), "l")
+      line(left, y.(0), w, y.(0), "l")
       named(y.(lo) + (list.any? { |x| x[3] } ? 24 : 6), xname, list.any? { |x| x[3] })
     end
 
-    # the values of an example in their own colours, in a line under the picture. items are [label, tone],
-    # with :line, :dash, :bar or :dot for a sample of the shape that the label names
+    # What a drawing says under itself. The value of a term of the formula stands in the table under the
+    # drawing (DocsValueTable), so here remain the samples of lines and bars, and what is no term
     def given(from, *items)
+      items = items.reject { |label, _, sample| !sample && @terms && Array(label).first.to_s.match?(/\ANo dividends?\z/) }
+      kept = items.reject { |label, tone, sample| !sample && @terms&.include?(ink(tone)) && Array(label).first.to_s.match?(/: [^ ]*\d|\A[-+]?[\d.,]+%?( \w+)?\z/) }
+      kept.empty? ? from + 4 : legend(from, *kept)
+    end
+
+    # the labels of a picture in a line under it, for one that has no values to list. items are [label, tone],
+    # with :line, :dash, :bar or :dot for a sample of the shape that the label names
+    def legend(from, *items)
       x, y = 0, from + 22
       items.each do |label, tone, sample|
         mark = { nil => 0, :line => 30, :dash => 30, :bar => 20, :dot => 18 }.fetch(sample)
@@ -454,28 +527,42 @@ module DocsIllustrations
     # [:line, points, tone, dash], [:fill, points, tone], [:dots, points, tone], [:dot, x, y, tone, label, place]
     # [:level, y, tone, label, at], [:at, x, tone, label], [:gap, x, y1, y2, tone, label, place], [:text, x, y, label, tone, at]
     # A function instead of points is sampled over the range, under takes [:under, function, from, to, tone]
-    def plot(title, xs, ys, items, ticks: [], xname: nil, high: s(196, 172), right: 0, left: 0, zero: false)
+    def plot(title, xs, ys, items, ticks: [], xname: nil, high: s(196, 172), right: 0, left: 0, zero: false, axis: nil)
       top = title ? 30 : 10
-      wide = w - (right.is_a?(Array) ? s(*right) : right) - (left.is_a?(Array) ? s(*left) : left)
-      from = left.is_a?(Array) ? s(*left) : left
-      x = ->(v) { from + (v - xs[0]) * wide / (xs[1] - xs[0]).to_f }
+      axis = axis ? drawn_axis(*axis, ys) : next_axis(ys)
+      from = (left.is_a?(Array) ? s(*left) : left) + (axis ? axis[:room] : 0)
+      wide = w - (right.is_a?(Array) ? s(*right) : right) - from
+      top = axis[:lines].size * (size + 4) + s(18, 16) if axis
+      # a dot at either end stays clear of the axis and of the edge
+      spots = items.flat_map { |kind, *q| kind == :dot ? [q[0]] : kind == :dots && q[0].is_a?(Array) ? q[0].map(&:first) : [] }
+      unit = (xs[1] - xs[0]) / wide.to_f
+      first = axis && spots.any? { |v| v - xs[0] < 10 * unit } ? s(14, 11) : 0
+      last = from + wide > w - 4 && spots.any? { |v| xs[1] - v < 6 * unit } ? s(8, 6) : 0
+      x = ->(v) { from + first + (v - xs[0]) * (wide - first - last) / (xs[1] - xs[0]).to_f }
       y = ->(v) { top + (ys[1] - v) * high / (ys[1] - ys[0]).to_f }
       sample = ->(f, a, b) { (0..80).map { |i| v = a + (b - a) * i / 80.0; [v, f.(v)] } }
       points = ->(q) { (q.respond_to?(:call) ? sample.(q, *xs) : q).map { |a, b| [x.(a), y.(b)] } }
-      lab(0, 14, title, :t, :start) if title
+      axis ? axis_of(axis, from, top, y.(ys[0]), y) : title && lab(0, 14, title, :t, :start)
       base = y.(ys[0])
       line(from, base, from + wide, base, "l")
       line(from, y.(0), from + wide, y.(0), "s-m thin") if zero
       line(x.(0), top, x.(0), base, "s-m thin") if zero == :both
+      hits = { :segs => [[from, base, from + wide, base]], :dots => [] }
+      hits[:segs] << [from, top, from, base] if axis
+      hits[:segs] << [from, y.(0), from + wide, y.(0)] if zero
+      hits[:segs] << [x.(0), top, x.(0), base] if zero == :both
+      labels = []
+      solid = ->(at) { at.each_cons(2) { |(a, b), (c, d)| hits[:segs] << [a, b, c, d] } }
+      block = ->(x1, y1, x2, y2) { solid.([[x1, y1], [x2, y1], [x2, y2], [x1, y2], [x1, y1]]) }
       place = lambda do |px, py, label, tone, where|
         dx, dy, at = { :up => [0, -11, :mid], :down => [0, 21, :mid], :right => [11, 5, :start], :left => [-11, 5, :end], :upleft => [-9, -9, :end], :upright => [9, -9, :start], :downright => [9, 18, :start], :downleft => [-9, 18, :end] }[where || :up]
-        lab(px + dx, py + dy, label, tone, at)
+        labels << [px + dx, py + dy, label, tone, at]
       end
       items.each do |kind, *q|
         case kind
-        when :line then path(poly(points.(q[0])), "#{PENS[q[1]]}#{' p-dash' if q[2]}", :width => q[2] ? 2 : 3)
+        when :line then solid.(points.(q[0])); path(poly(points.(q[0])), "#{PENS[q[1]]}#{' p-dash' if q[2]}", :width => q[2] ? 2 : 3)
         when :fill then shape(points.(q[0]), FILLS[q[1]])
-        when :block then shape(points.(q[0]), TONES[q[1]])
+        when :block then solid.(points.(q[0])); shape(points.(q[0]), TONES[q[1]])
         when :cloud # hundreds of thin paths over each other, darkest where most of them pass: paths, tone, shares of x
           q[0].each_slice(50) do |some|
             d = some.map do |values|
@@ -485,15 +572,16 @@ module DocsIllustrations
             out << %(<path d="#{d.join}" class="#{PENS[q[1]]}" style="stroke-width:#{s(0.8, 0.6)};opacity:.13"/>)
           end
         when :under then shape([[x.(q[1]), base], *points.(sample.(q[0], q[1], q[2])), [x.(q[2]), base]], FILLS[q[3]])
-        when :dots then points.(q[0]).each { |a, b| circle(a, b, s(6, 4.5), TONES[q[1]]) }
-        when :dot then circle(x.(q[0]), y.(q[1]), s(7, 5.5), TONES[q[2]]); place.(x.(q[0]), y.(q[1]), q[3], q[2], q[4]) if q[3]
-        when :level then line(from, y.(q[0]), from + wide, y.(q[0]), "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(q[3] == :start ? from : from + wide, y.(q[0]) - 7, q[2], q[1], q[3] || :end) if q[2]
-        when :at then line(x.(q[0]), top, x.(q[0]), base, "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(x.(q[0]), base + 20, q[2], q[1]) if q[2]
-        when :gap then line(x.(q[0]), y.(q[1]), x.(q[0]), y.(q[2]), "s-#{STROKES.fetch(q[3], q[3])}"); place.(x.(q[0]), (y.(q[1]) + y.(q[2])) / 2, q[4], q[3], q[5] || :right) if q[4]
-        when :text then lab(x.(q[0]), y.(q[1]), q[2], q[3] || :t, q[4] || :mid)
-        when :bar then half = wide * (q[4] || 0.36) / (xs[1] - xs[0]); bar(x.(q[0]) - half, y.([q[1], q[2]].max), half * 2, [(y.(q[1]) - y.(q[2])).abs, 1.5].max, TONES[q[3]])
+        when :dots then points.(q[0]).each { |a, b| hits[:dots] << [a, b, s(6, 4.5)]; circle(a, b, s(6, 4.5), TONES[q[1]]) }
+        when :dot then hits[:dots] << [x.(q[0]), y.(q[1]), s(7, 5.5)]; circle(x.(q[0]), y.(q[1]), s(7, 5.5), TONES[q[2]]); place.(x.(q[0]), y.(q[1]), q[3], q[2], q[4]) if q[3]
+        when :level then solid.([[from, y.(q[0])], [from + wide, y.(q[0])]]); line(from, y.(q[0]), from + wide, y.(q[0]), "s-#{STROKES.fetch(q[1], q[1])} dash"); labels << [q[3] == :start ? from : from + wide, y.(q[0]) - clear[0] - 2, q[2], q[1], q[3] || :end] if q[2]
+        when :at then solid.([[x.(q[0]), top], [x.(q[0]), base]]); line(x.(q[0]), top, x.(q[0]), base, "s-#{STROKES.fetch(q[1], q[1])} dash"); lab(x.(q[0]), base + 20, q[2], q[1]) if q[2]
+        when :gap then solid.([[x.(q[0]), y.(q[1])], [x.(q[0]), y.(q[2])]]); line(x.(q[0]), y.(q[1]), x.(q[0]), y.(q[2]), "s-#{STROKES.fetch(q[3], q[3])}"); place.(x.(q[0]), (y.(q[1]) + y.(q[2])) / 2, q[4], q[3], q[5] || :right) if q[4]
+        when :text then labels << [x.(q[0]), y.(q[1]), q[2], q[3] || :t, q[4] || :mid]
+        when :bar then half = wide * (q[4] || 0.36) / (xs[1] - xs[0]); block.(x.(q[0]) - half, y.(q[1]), x.(q[0]) + half, y.(q[2])); bar(x.(q[0]) - half, y.([q[1], q[2]].max), half * 2, [(y.(q[1]) - y.(q[2])).abs, 1.5].max, TONES[q[3]])
         when :candle # day, open, high, low, close, tone
           half = wide * 0.32 / (xs[1] - xs[0])
+          block.(x.(q[0]) - half, y.(q[2]), x.(q[0]) + half, y.(q[3]))
           line(x.(q[0]), y.(q[2]), x.(q[0]), y.(q[3]), "s-#{STROKES.fetch(q[5], q[5])}")
           bar(x.(q[0]) - half, y.([q[1], q[4]].max), half * 2, [(y.(q[1]) - y.(q[4])).abs, 2].max, TONES[q[5]])
         when :volume # the volume of each day along the bottom, in a quarter of the height: days, values, tones
@@ -501,9 +589,56 @@ module DocsIllustrations
           q[0].each_with_index { |v, i| h = high * 0.26 * q[1][i] / most; bar(x.(v) - wide * 0.34 / (xs[1] - xs[0]), base - h, wide * 0.68 / (xs[1] - xs[0]), h, TONES[q[2].is_a?(Array) ? q[2][i] : q[2]]) }
         end
       end
-      ticks.each { |v, l| lab(x.(v), base + 20, l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
-      lab(from + wide, base + (ticks.any? ? 38 : 20), xname, :m, :end, :bold => false) if xname
-      base + (ticks.any? && xname ? 46 : ticks.any? || xname || items.any? { |q| q[0] == :at && q[3] } ? 28 : 6)
+      taken = axis ? axis[:lines].each_with_index.map { |l, i| box_of(0, 14 + i * (size + 4), l, :start, :bold => false) } : []
+      settle(labels, hits, taken, [axis ? from + clear[0] : 0, axis ? 6 : 2, w, base - clear[0]])
+      ticks.each { |v, l| lab(x.(v), base + s(21, 20), l, :m, x.(v) < 10 ? :start : x.(v) > w - 10 ? :end : :mid, :bold => false) }
+      marked = ticks.any? || items.any? { |q| q[0] == :at && q[3] }
+      lab(from + wide, base + (marked ? 38 : 20), xname, :m, :end, :bold => false) if xname
+      base + (marked && xname ? 46 : marked || xname ? 28 : 6)
+    end
+
+    # The vertical axis of the next graph on the page, from the entry's yaxis: "Return | %" is its name and the
+    # unit of its numbers, which come from the range unless they are given ("Rank | 1, 5, 10"). "none" is for a
+    # graph whose height says nothing. Several graphs take a list
+    def next_axis(ys)
+      spec = @axes.is_a?(Array) ? @axes[@graph.to_i] : @axes
+      @graph = @graph.to_i + 1
+      DocsIllustrations::GRAPHS[@page] = [DocsIllustrations::GRAPHS[@page].to_i, @graph].max
+      return if spec.nil? || spec == "none"
+      name, unit = spec.split("|").map(&:strip)
+      marks = unit.split(",").map { |m| v, l = m.strip.split("="); [v.to_f, l || v] } if unit.to_s.match?(/[,=]/)
+      drawn_axis(name, marks || (unit == "-" ? [] : axis_marks(ys, unit.to_s)), "m", ys)
+    end
+
+    # name, marks ([value, label], or nil for round numbers in the range) and the colour of the name
+    def drawn_axis(name, marks, ink, ys)
+      marks ||= axis_marks(ys, "")
+      lines = name.split.each_with_object([+""]) do |word, all|
+        !all.last.empty? && width_of("#{all.last} #{word}") > w ? all << +word : all.last << (all.last.empty? ? word : " #{word}")
+      end
+      { :lines => lines, :marks => marks, :ink => ink, :room => marks.empty? ? 2 : marks.map { |_, l| width_of(l) }.max + 10 }
+    end
+
+    def axis_marks(ys, unit)
+      span = (ys[1] - ys[0]).to_f
+      unit_step = 10**Math.log10(span / 4).floor
+      step = [1, 2, 5, 10].map { |m| m * unit_step }.find { |m| span / m <= 5.6 }
+      digits = [0, 1, 2, 3, 4, 5].find { |n| (step.round(n) - step).abs < step * 1e-6 } || 5
+      (((ys[0] + span * 0.01) / step).ceil..((ys[1] + span * 0.02) / step).floor).map do |i|
+        v = i * step
+        text = format("%.#{digits}f", v.abs).sub(/\A(\d+)(\d{3})(?=\.|\z)/, '\1,\2')
+        sign = v.negative? ? "-" : ""
+        [v, unit == "$" ? "#{sign}$#{text}" : "#{sign}#{text}#{unit}"]
+      end
+    end
+
+    def axis_of(axis, from, top, base, y)
+      axis[:lines].each_with_index { |l, i| text(0, 14 + i * (size + 4), l, :cls => axis[:ink]) }
+      axis[:marks].each do |v, l|
+        line(from - 4, y.(v), from, y.(v), "l")
+        text(from - 8, y.(v) + size * 0.35, l, :cls => "m", :anchor => "end")
+      end
+      line(from, top, from, base, "l")
     end
 
     # one of several drawings under each other, y is where it starts. Returns where it ends
@@ -539,7 +674,9 @@ module DocsIllustrations
       x = 0
       list.each do |wide, tall, tone, inside, under, ink, cap|
         low = tall - (cap ? cap[0] : 0)
-        bar(x, top + high - low * v, wide * u, low * v, TONES[tone], inside)
+        fits = size_in(inside, wide * u - 8, size)
+        bar(x, top + high - low * v, wide * u, low * v, TONES[tone], fits < 10 ? nil : inside, :size => fits)
+        lab(x + wide * u / 2, top + high - tall * v - 7, inside, tone) if fits < 10 # a bar too narrow for its number
         bar(x, top + high - tall * v, wide * u, cap[0] * v - 2, TONES[cap[1]], cap[2]) if cap
         lab(x + wide * u / 2, top + high + 21, under, ink || tone)
         x += wide * u + 8

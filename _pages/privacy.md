@@ -9,7 +9,7 @@ classes: custom-document
 author_profile: false
 ---
 
-**Effective date:** 18 December 2026
+**Effective date:** 2 January 2027
 
 This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, the hosted MCP servers keep no accounts (the Finance Toolkit one stores no API keys), I don't sell or share data, and my uploader only works with my own YouTube channel and Instagram account.
 
@@ -17,7 +17,7 @@ This page explains what data this website (jeroenbouma.com) and my own tools col
 
 **Hosting.** The site is hosted on [GitHub Pages](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and served through [Cloudflare](https://www.cloudflare.com/privacypolicy/). Like any web server, they process technical data such as your IP address, browser and the page you request to deliver the site and protect it against abuse. I don't have access to those logs.
 
-**Plausible Analytics.** I count visits with [Plausible](https://plausible.io/data-policy), which I run on my own server (plausible.jeroenbouma.com). It uses no cookies and stores no personal data: it records the page, the referring site, the country, the device type and clicks on links, such as those to my projects and profiles. I use these numbers to see which pages people read.
+**Plausible Analytics.** I count visits with [Plausible](https://plausible.io/data-policy), which I run on my own server (plausible.jeroenbouma.com). It uses no cookies and stores no personal data: it records the page, the referring site, the country, the device type and clicks on links, such as those to my projects and profiles. I use these numbers to see which pages people read. In the [Playground](/playground) it also records the question you type and the answer it led to, so I can see which answers are missing. It doesn't record who typed it, and email addresses, links and long numbers are taken out before the question is sent.
 
 **Google Analytics.** The site also uses Google Analytics, which sets cookies (such as `_ga`) to tell repeat visits apart and sends your IP address and browser details to Google. I only look at the aggregate statistics. Google's handling of this data is covered by the [Google Privacy Policy](https://policies.google.com/privacy), and you can opt out with the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout) or by blocking cookies in your browser.
 

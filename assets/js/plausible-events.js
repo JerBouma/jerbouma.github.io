@@ -67,6 +67,11 @@
     var mcpCopy = e.target.closest('.mcp-copy[data-copy]');
     if (mcpCopy) {
       var copied = mcpCopy.getAttribute('data-copy') || '';
+      // (the install button on the Finance Toolkit page)
+      if (copyKind(copied) === 'pip') {
+        track('Pip Install Copy', { page: getPage(), package: /financedatabase/i.test(copied) ? 'financedatabase' : 'financetoolkit' });
+        return;
+      }
       track('MCP Copy', {
         page: getPage(),
         server: getServer(),

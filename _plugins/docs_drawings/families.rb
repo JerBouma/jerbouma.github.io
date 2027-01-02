@@ -184,7 +184,7 @@ module DocsIllustrations
     # twenty returns as dots under the curve that smooths them, with the worst tenth and a loss
     def smoothed(curve, returns, loss, tone, name, *notes)
       items = [[:under, curve, -6.2, -2.56, :o], [:line, curve, :m], [:line, [[loss, -0.1], [loss, 0.9]], tone, tone == :t], [:dots, returns.map { |r| [r, 0.0] }, :g],
-               [:text, loss - 0.14, 0.98, ["#{name}: #{num(loss)}", "#{name}: #{num(loss)}"], tone, :end], [:text, 2.4, 1.2, ["Width of the smoothing: 0.8", "Width: 0.8"], :v, :start]]
+               [:text, loss - 0.14, 0.98, ["#{name}: #{num(loss)}", "#{name}: #{num(loss)}"], tone, :end], [:text, 2.4, 1.2, ["Bandwidth: 0.8", "Bandwidth: 0.8"], :v, :start]]
       given(plot(["Twenty daily returns, smoothed (%)", "Twenty returns, smoothed (%)"], [-6.2, 5.4], [-0.1, 1.75], items, :ticks => [[-4, "-4"], [-2, "-2"], [0, "0"], [2, "2"], [4, "4"]]), *notes)
     end
 
@@ -239,16 +239,16 @@ module DocsIllustrations
       notes.empty? ? from : given(from, *notes)
     end
 
-    # return against risk, from the risk free rate to the fund, with the return for one unit of risk
+    # return against risk, from the risk-free rate to the fund, with the return for one unit of risk
     def per_risk(fund, unit, slope, words, *notes, ticks:)
-      items = [[:line, [[0, 4], [fund, 13]], :m], [:line, [[0, 4], [unit, 4], [unit, 4 + slope]], :m, true], [:at, fund, :v, nil], [:dot, 0, 4, :a, ["Risk free rate: 4%", "Risk free: 4%"], :downright],
+      items = [[:line, [[0, 4], [fund, 13]], :m], [:line, [[0, 4], [unit, 4], [unit, 4 + slope]], :m, true], [:at, fund, :v, nil], [:dot, 0, 4, :a, ["Risk-free rate: 4%", "Risk-free: 4%"], :downright],
                [:dot, fund, 13, :o, ["Fund: 13%", "Fund: 13%"], :upleft], [:text, unit * 1.03, 6.4, words, :t, :start]]
       given(plot(["Return, for each level of market risk (%)", "Return, for each market risk (%)"], [0, fund * 1.2], [0, 16], items, :ticks => ticks), *notes)
     end
 
     # the return a fund would have had with the risk of the market
     def matched(fund, market, result, risk, tones, *notes)
-      items = [[:line, [[0, 2], [fund, 12]], :m], [:at, market, tones[:market], nil], [:at, fund, tones[:risk], nil], [:dot, 0, 2, :a, ["Risk free rate: 2%", "Risk free: 2%"], :downright],
+      items = [[:line, [[0, 2], [fund, 12]], :m], [:at, market, tones[:market], nil], [:at, fund, tones[:risk], nil], [:dot, 0, 2, :a, ["Risk-free rate: 2%", "Risk-free: 2%"], :downright],
                [:dot, fund, 12, tones[:fund], ["Fund: 12%", "Fund: 12%"], :upleft], [:dot, market, result, :m, ["Matched: #{num(result)}%", "Matched: #{num(result)}%"], :upleft]]
       from = plot(["Return, for each level of risk (%)", "Return, for each risk (%)"], [0, fund * 1.2], [0, 14.5], items, :ticks => [[0, "0%"], [market, "#{market}%"], [fund, "#{fund}%"]], :xname => risk)
       given(from, *notes)
@@ -259,7 +259,7 @@ module DocsIllustrations
       items = [[:line, [100, 95, 104, 80, 92, 101, 96, 110].each_with_index.map { |v, i| [i, v] }, :m]]
       items += [[[0, 100], [1, 95]], [[2, 104], [3, 80]], [[5, 101], [6, 96]]].map { |l| [:line, l, tones[:fall]] }
       items += [[:line, [[0, 100], [7, 102]], tones[:free], true], [:text, 0.05, 90, "-5%", tones[:fall], :start], [:text, 2.7, 94, "-23%", tones[:fall], :start], [:text, 5.05, 94, "-5%", tones[:fall], :start],
-                [:text, 6.9, 81, ["Risk free: 102", "Risk free: 102"], tones[:free], :end], [:dot, 7, 110, tones[:fund], "110", :up]]
+                [:text, 6.9, 81, ["Risk-free: 102", "Risk-free: 102"], tones[:free], :end], [:dot, 7, 110, tones[:fund], "110", :up]]
       from = plot(["Value of the fund over seven months", "Value of the fund"], [0, 7], [72, 118], items)
       notes.empty? ? from : given(from, *notes)
     end
@@ -340,7 +340,7 @@ module DocsIllustrations
 
     # numbers before and after shrinking, two columns each, with the target as a level
     def shrunk(title, names, pairs, target, *notes)
-      labels = names.flat_map { |x| [s(*x), "After"] }
+      labels = names.flat_map { |x| [s(*x), s("After shrinking", "After")] }
       given(signed(title, pairs.flatten, pairs.flat_map { %i[a m] }, labels: labels, levels: [target].compact), *notes)
     end
 
@@ -354,7 +354,7 @@ module DocsIllustrations
       labels = [["First pattern", "1st"], ["Second", "2nd"], ["Third", "3rd"]].flat_map { |x| [s(*x), "After"] }
       given(signed(["Strength of the three patterns in the returns, before and after", "Strength of the patterns"], [2.42, 0.54, 0.03].zip(after).flatten,
                    %i[n m n m n m], labels: labels, levels: noise ? [[2.4, :e, nil]] : [],
-                   notes: noise ? [[1.0, 2.1, ["Noise reaches up to 2.40", "Noise: up to 2.40"], :e, :end]] : []), *notes)
+                   notes: noise ? [[1.0, 2.1, ["Largest eigenvalue of noise: 2.40", "Noise: up to 2.40"], :e, :end]] : []), *notes)
     end
 
     # the relation that is left for each correlation, with the same two pairs marked

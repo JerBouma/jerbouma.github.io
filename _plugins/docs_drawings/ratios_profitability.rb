@@ -14,22 +14,9 @@ module DocsIllustrations
 
   # years of operating income over an interest bill that never moves
   DRAWINGS["ratios/interest-burden-ratio"] = lambda do |d|
-    years = [70, 40, 55, 85, 100]
-    top, h, w = 30, d.s(196, 170), d.w - d.s(170, 0)
-    y = ->(v) { top + h - v * h / 100.0 }
-    pts = years.each_with_index.map { |v, i| [i * w / 4.0, y.(v)] }
-    d.shape(pts + [[w, y.(20)], [0, y.(20)]], "u-o")
-    d.rect(0, y.(20), w, y.(0) - y.(20), "u-m", 0)
-    d.path(d.poly(pts), "p-a", :width => 3)
-    d.t(w / 2, y.(8), "Interest: 20, every year", "t", :mid)
-    d.t(w * d.s(0.8, 0.79), y.(44), ["Income left before tax", "Before tax"], "t", :mid)
-    d.t(pts[1][0], y.(27), ["Bad year: 40, and 20 is left", "Bad year: 40"], "t", :mid)
-    d.t(d.s(w + 14, w), d.s(y.(100) + 6, 16), ["Operating|income: 100", "Operating income: 100"], "a-t", d.s(:start, :end))
-    d.line(w - 4, y.(100), w - 4, y.(20), "s-t dash") if d.big?
-    d.t(w + 14, y.(60) + 5, "80 left", "o-t") if d.big?
-    %w[4 3 2 1].each_with_index { |n, i| d.t(i * w / 4.0 + (i.zero? ? 0 : 0), top + h + 20, ["#{n} years ago", "-#{n}"], "m", i.zero? ? :start : :mid, :bold => false) }
-    d.t(w, top + h + 20, "Now", "m", :end)
-    top + h + 26
+    pts = [70, 40, 55, 85, 100].each_with_index.map { |v, i| [i, v] }
+    d.given(d.plot(["Operating income", "Operating income"], [0, 4], [0, 116], [[:block, [[0, 20], *pts, [4, 20]], :o], [:block, [[0, 0], [0, 20], [4, 20], [4, 0]], :m], [:line, pts, :a], [:dot, 1, 40, :a, ["Bad year: 40", "40"], :up], [:dot, 4, 100, :a, ["Operating income now: 100", "Now: 100"], :upleft]],
+                   :ticks => [[0, ["4 years ago", "4 years ago"]], [2, "2"], [4, "Now"]]), [["Income before tax, now 80", "Income before tax"], :o, :bar], [["Interest: 20 every year", "Interest: 20 a year"], :m, :bar])
   end
 
   # stairs down from revenue, with the last step not taken yet
@@ -45,7 +32,7 @@ module DocsIllustrations
     d.t(1.5 * sw, y.(50) - 10, ["Goods: -50", "-50"], "m", :mid)
     d.t(2.5 * sw, y.(25) - 10, ["Staff: -25", "-25"], "m", :mid)
     d.t(3.5 * sw, y.(20) - d.s(26, 24), ["Interest: -5", "-5"], "m", :mid)
-    d.t(3.5 * sw, y.(8), ["Profit before tax: 20", "Before tax: 20"], "t", :mid)
+    d.t(3.5 * sw, y.(8), ["Profit before tax: 20", "20"], "t", :mid)
     d.t(4.5 * sw, y.(15) - 10, ["Income tax", "Tax"], "m", :mid, :bold => false)
     unless d.big?
       %w[Revenue Goods Staff Interest Tax].each_with_index { |n, i| d.t((i + 0.5) * sw, top + h + 18, n, "m", :mid, :bold => false) }
@@ -68,24 +55,14 @@ module DocsIllustrations
 
   # profit and cash drift apart or stay together
   DRAWINGS["ratios/income-quality-ratio"] = lambda do |d|
-    cash, profit = [70, 88, 84, 112, 128, 150], [62, 70, 80, 84, 95, 100]
-    top, h, w = 30, d.s(196, 166), d.w - d.s(210, 74)
-    y = ->(v) { top + h - (v - 40) * h / 110.0 }
-    a, b = [cash, profit].map { |l| l.each_with_index.map { |v, i| [i * w / 5.0, y.(v)] } }
-    d.shape(a + b.reverse, "f-o")
-    d.path(d.poly(b), "p-a", :width => 3)
-    d.path(d.poly(a), "p-o", :width => 3)
-    a.each { |x, v| d.pile(x + (x.zero? ? 8 : 0), v + 4, 2, 18, "o-t", :thick => 6) }
-    b.each { |x, v| d.sheet(x - (x.zero? ? 0 : 7), v - 9, 14, 18, "bg", :lines => 0); d.sheet(x - (x.zero? ? 0 : 7), v - 9, 14, 18, "u-a", :lines => 0) }
-    d.t(w + 18, y.(150) + 4, ["Cash that came in: 150", "Cash|150"], "o-t")
-    d.t(w + 18, y.(100) + 5, ["Profit on paper: 100", "Profit|100"], "a-t")
-    d.t(0, top + h + 22, "5 years ago", "m", :start, :bold => false)
-    d.t(w, top + h + 22, "Now", "m", :mid, :bold => false)
-    top + h + 28
+    cash, profit = [[70, 88, 84, 112, 128, 150], [62, 70, 80, 84, 95, 100]].map { |l| l.each_with_index.map { |v, i| [i, v] } }
+    d.plot(["Amount a year", "Amount a year"], [0, 5], [40, 160], [[:fill, cash + profit.reverse, :o], [:line, profit, :a], [:line, cash, :o], [:dots, profit[0..4], :a], [:dots, cash[0..4], :o],
+                                                                  [:dot, 5, 150, :o, ["Cash from operations: 150", "Cash: 150"], :right], [:dot, 5, 100, :a, ["Net income: 100", "Income: 100"], :right]],
+           :ticks => [[0, ["5 years ago", "5 years ago"]], [5, "Now"]], :right => [230, 94])
   end
 
   DRAWINGS["ratios/return-on-capital-employed-roce"] = lambda do |d|
-    d.given(d.flow([200,:a,["Total assets", "Assets"]],[-50,:v,["Due within a year", "Short debts"]],[nil,:m,["Capital employed", "Capital"]]), [["Operating profit: 30", "EBIT: 30"],:o])
+    d.given(d.flow([200,:a,["Total assets", "Assets"]],[-50,:v,["Current liabilities", "Current"]],[nil,:m,["Capital employed", "Capital"]]), [["Operating profit: 30", "EBIT: 30"],:o])
   end
 
   DRAWINGS["ratios/free-cash-flow-operating-cash-flow-ratio"] = lambda do |d|
@@ -118,7 +95,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/free-cash-flow-to-ebitda"] = lambda do |d|
-    d.pillars([["EBITDA: 100", "EBITDA: 100"],:m,[[60,:a,nil,["Income: 60", "Income: 60"]],[40,:v,nil,["Deprec.: 40", "Deprec.: 40"]]]],[["Free cash flow: 40", "Free cash: 40"],:o,[[40,:o,nil,["40", "40"]]]])
+    d.pillars([["EBITDA: 100", "EBITDA: 100"],:m,[[60,:a,nil,["Income: 60", "Income: 60"]],[40,:v,nil,["Depreciation: 40", "Depr.: 40"]]]],[["Free cash flow: 40", "Free cash: 40"],:o,[[40,:o,nil,["40", "40"]]]])
   end
 
   DRAWINGS["ratios/percent-accruals"] = lambda do |d|
@@ -147,21 +124,8 @@ module DocsIllustrations
 
   # the same business, however it is financed
   DRAWINGS["ratios/operating-return-on-assets"] = lambda do |d|
-    top, h, left = 34, d.s(196, 168), 0
-    w = d.w - d.s(190, 0)
-    x = ->(v) { left + v * w / 100.0 }
-    y = ->(v) { top + h - v * h / 24.0 }
-    d.shape([[x.(0), y.(20)], [x.(100), y.(20)], [x.(100), y.(12)]], "f-m")
-    d.path(d.poly([[x.(0), y.(20)], [x.(100), y.(12)]]), "p-m p-dash", :width => 2)
-    d.path(d.poly([[x.(0), y.(20)], [x.(100), y.(20)]]), "p-o", :width => 4)
-    d.big? ? d.t(w + 12, y.(20) + 5, "Operating income: 20|the same at every debt", "o-t") : d.t(0, y.(20) - 12, "Operating income: 20", "o-t")
-    d.big? ? d.t(w + 12, y.(12) + 5, "Left after interest: 12|at all debt", "m") : d.t(x.(98), y.(9.6), "Left after interest: 12", "m", :end)
-    d.line(x.(60), top, x.(60), top + h, "s-a dash")
-    d.circle(x.(60), y.(20), 7, "o-t")
-    d.t(x.(60) - 10, y.(4), ["This company: 60 of debt", "60 of debt"], "a-t", :end)
-    d.t(x.(d.s(97, 98)), y.(17.4), ["Interest paid", "Interest"], "t", :end)
-    [[0, "No debt", :start], [100, "All debt", :end]].each { |v, l, a| d.t(x.(v), top + h + 20, l, "m", a, :bold => false) }
-    d.line(0, top + h, w, top + h, "l")
-        top + h + 26
+    d.plot(["Income", "Income"], [0, 100], [0, 25], [[:fill, [[0, 20], [100, 20], [100, 12]], :m], [:line, [[0, 20], [100, 12]], :m, true], [:line, [[0, 20], [100, 20]], :o], [:at, 60, :a, nil], [:dot, 60, 20, :o],
+                                                     [:text, 2, 22, ["Operating income: 20 at any debt", "Operating income: 20"], :o, :start], [:text, 98, 9.5, ["Income after interest: 12", "Left: 12"], :m, :end], [:text, 58, 4, ["This company: 60% debt", "60% debt"], :a, :end]],
+           :ticks => [[0, "0%"], [60, "60%"], [100, "100%"]], :xname => ["Share of the assets paid with debt", "Share paid with debt"])
   end
 end

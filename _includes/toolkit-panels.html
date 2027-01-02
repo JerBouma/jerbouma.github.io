@@ -1,0 +1,42 @@
+{%- comment -%}
+  The 12 modules of the Finance Toolkit, six charts each (assets/data/home-charts.json). The Python and MCP
+  buttons show the code and the question of the chart that is open (_data/toolkit_showcase.yml). Used by the
+  showcase on the homepage (index.md) and by the chart wall on the Finance Toolkit page (toolkit-wall.html),
+  which decide what is shown and when.
+{%- endcomment -%}
+    <div class="hp-show__panel" role="tabpanel" data-show="discovery" hidden>
+      {% include ft-chart.html id="home-discovery" src="/assets/data/home-charts.json" label="Market cap of US semiconductor companies, sector P/E ratios and returns, S&P 500 additions and removals each year, the beta and dividend yield of the largest US companies and the number of large companies in each sector" parts=site.data.toolkit_showcase.discovery %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="historical">
+      {% include ft-chart.html id="home-historical" src="/assets/data/home-charts.json" label="Cumulative returns and RSI of Nvidia, AMD, Intel and the S&P 500, Nvidia's Bollinger bands, the 12-month return of 32 large US companies, the rolling volatility of Nvidia, AMD, Intel and the S&P 500, and Nvidia's Ichimoku cloud" parts=site.data.toolkit_showcase.historical %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="ratios" hidden>
+      {% include ft-chart.html id="home-ratios" src="/assets/data/home-charts.json" label="Margins and return on invested capital of Nvidia against AMD, and the current ratio, return on invested capital against EV/EBITDA, free cash flow yield, operating margins and free cash flow of 32 large US companies" parts=site.data.toolkit_showcase.ratios %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="models" hidden>
+      {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Piotroski F-score of eight chipmakers, the WACC of Nvidia, AMD and Intel, and the Altman Z-score, implied growth, ROIC minus WACC and Beneish M-score of 32 large US companies" parts=site.data.toolkit_showcase.models %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Drawdown and volatility in each year, skewness and kurtosis, volatility against drawdown in 2025, CVaR and length of the deepest drawdown of 32 large US companies and the S&P 500" parts=site.data.toolkit_showcase.risk %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
+      {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio of Nvidia, AMD and Intel, Nvidia's monthly returns and its capture ratios since 2005, and the return, volatility, Fama-French factor exposure and Sortino ratio of 32 large US companies in 2025" parts=site.data.toolkit_showcase.performance %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia calls, implied against realized volatility of five chipmakers, Nvidia's volatility surface, and the put-call ratio, volatility term structure and volatility risk premium of 15 large US companies" parts=site.data.toolkit_showcase.options %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
+      {% include ft-chart.html id="home-economics" src="/assets/data/home-charts.json" label="U.S. Treasury yield curve, policy rates of four central banks, the 10-year minus 2-year yield, 10-year yields by country, US corporate bond spreads by rating and the 10-year term premium" parts=site.data.toolkit_showcase.economics %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="econometrics" hidden>
+      {% include ft-chart.html id="home-econometrics" src="/assets/data/home-charts.json" label="Real yield coefficients of five chipmakers, their time-varying beta, the volatile regimes of the sector funds, spillovers between them, the correlation of chipmakers over time and the market and own risk of 32 large US companies" parts=site.data.toolkit_showcase.econometrics %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="etf" hidden>
+      {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights, overlap and holdings of semiconductor funds, the sector weights of eight broad funds, and the top 10 weight and P/E ratio of ten funds" parts=site.data.toolkit_showcase.etf %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
+      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier, weights, backtest, risk contributions, stress test and effective number of bets of eight portfolios of 15 large US companies" parts=site.data.toolkit_showcase.optimization %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
+      {% include ft-chart.html id="home-portfolio" src="/assets/data/home-charts.json" label="Return of each position of the risk parity portfolio against the benchmark, what each added in each year, the weights over time, a Brinson attribution by sector, the Fama-French factor attribution and the value of each position" parts=site.data.toolkit_showcase.portfolio %}
+    </div>

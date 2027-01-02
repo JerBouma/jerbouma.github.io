@@ -12,9 +12,8 @@ module DocsIllustrations
       mx, my = [0, 1].map { |i| kept.sum { |q| q[i] } / kept.size.to_f }
       slope = kept.sum { |x, y| (x - mx) * (y - my) } / kept.sum { |x, _| (x - mx)**2 }
       ends = [kept.map(&:first).min - 0.3, kept.map(&:first).max + 0.3].map { |x| [x, my + slope * (x - mx)] }
-      items = [[:level, 0, :n, "0%"], [:at, 0, :n, nil], [:dots, left, :n], [:dots, kept, :m], [:line, ends, :m]]
+      items = [[:level, 0, :n, nil], [:at, 0, :n, nil], [:dots, left, :n], [:dots, kept, :m], [:line, ends, :m]]
       items << [:text, tones == :down ? -2.9 : 0.12, tones == :down ? 1.2 : 3.9, ["Slope, the Beta: #{num(slope.round(2))}", "Beta: #{num(slope.round(2))}"], :m, :start]
-      items << [:text, -3.1, 4.6, ["Stock return (%)", "Stock (%)"], :m, :start]
       given(plot(["Stock return, for each market return (%)", "Stock, for the market (%)"], [-3.2, 3.6], [-4.4, 5], items,
                  :ticks => [[-2.5, "-2.5%"], [0, "0%"], [3, "3%"]], :xname => ["Market return (%)", "Market (%)"]), *notes)
     end
@@ -29,7 +28,7 @@ module DocsIllustrations
     # six stocks ranked by score, against the rank by the return that followed, with the same-rank line named
     def rank_named
       given(plot(["Rank by return afterwards, for each rank by score", "Rank by return"], [0.4, 6.6], [0.3, 6.7],
-                 [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 3.4, 1.3, ["Dashed: the same rank", "Same rank"], :m, :start]],
+                 [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 3.4, 1.3, ["Equal ranks", "Same rank"], :m, :start]],
                  ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], xname: ["Rank by score", "Score"]),
             [["Rank by score: 1 to 6", "By score: 1 to 6"], :a], [["Rank by return: 2, 1, 3, 5, 4, 6", "By return: 2, 1, 3, 5, 4, 6"], :o])
     end
@@ -37,7 +36,7 @@ module DocsIllustrations
     # the return a fund would have had with the risk of the market: the two risks named under their dashed lines
     def matched_named(fund, market, result, risk, tones, *notes)
       items = [[:line, [[0, 2], [fund, 12]], :m], [:at, market, tones[:market], ["Benchmark risk: #{market}%", "#{market}%"]], [:at, fund, tones[:risk], ["Fund risk: #{fund}%", "#{fund}%"]],
-               [:dot, 0, 2, :a, ["Risk free rate: 2%", "Risk free: 2%"], :downright], [:dot, fund, 12, tones[:fund], ["Fund: 12%", "Fund: 12%"], :upleft], [:dot, market, result, :m, ["Matched: #{num(result)}%", "Matched: #{num(result)}%"], :upleft]]
+               [:dot, 0, 2, :a, ["Risk-free rate: 2%", "Risk-free: 2%"], :downright], [:dot, fund, 12, tones[:fund], ["Fund: 12%", "Fund: 12%"], :upleft], [:dot, market, result, :m, ["Matched: #{num(result)}%", "Matched: #{num(result)}%"], :upleft]]
       from = plot(["Return, for each level of risk (%)", "Return, for each risk (%)"], [0, fund * 1.2], [0, 14.5], items, :ticks => [[0, "0%"]], :xname => risk)
       given(from, *notes)
     end
@@ -47,7 +46,7 @@ module DocsIllustrations
       items = [[:line, [100, 95, 104, 80, 92, 101, 96, 110].each_with_index.map { |v, i| [i, v] }, :m]]
       items += [[[0, 100], [1, 95]], [[2, 104], [3, 80]], [[5, 101], [6, 96]]].map { |l| [:line, l, tones[:fall]] }
       items += [[:line, [[0, 100], [7, 102]], tones[:free], true], [:text, 0.05, 90, ["Fall: -5%", "-5%"], tones[:fall], :start], [:text, 2.7, 94, ["Fall: -23%", "-23%"], tones[:fall], :start], [:text, 5.05, 94, ["Fall: -5%", "-5%"], tones[:fall], :start],
-                [:text, 6.9, 81, ["Risk free: 102", "Risk free: 102"], tones[:free], :end], [:dot, 7, 110, tones[:fund], "110", :up]]
+                [:text, 6.9, 81, ["Risk-free: 102", "Risk-free: 102"], tones[:free], :end], [:dot, 7, 110, tones[:fund], "110", :up]]
       from = plot(["Value of the fund over seven months", "Value of the fund"], [0, 7], [72, 118], items, xname: ["Month", "Month"])
       notes.empty? ? from : given(from, *notes)
     end
@@ -107,7 +106,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/adjusted-sortino-ratio"] = lambda do |d|
-    d.flow([1.2, :a, ["Sortino Ratio", "Sortino"]], [-0.35, :n, ["Cut by 0.35: the square root of 2", "Cut by 0.35"]], [nil, :m, ["Adjusted, next to a Sharpe Ratio", "Adjusted"]])
+    d.flow([1.2, :a, ["Sortino Ratio", "Sortino"]], [-0.35, :n, ["Reduction of 0.35", "Less 0.35"]], [nil, :m, ["Adjusted Sortino Ratio", "Adjusted ratio"]])
   end
 
   DRAWINGS["performance/probabilistic-sharpe-ratio-psr"] = lambda do |d|
@@ -115,7 +114,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/deflated-sharpe-ratio-dsr"] = lambda do |d|
-    d.true_ratio(0.5, 0.3, 0.25, "80%", ["Best of 20 by luck: 0.25", "Luck: 0.25"])
+    d.true_ratio(0.5, 0.3, 0.25, "80%", ["Expected best of 20 by chance: 0.25", "By chance: 0.25"])
   end
 
   DRAWINGS["performance/probabilistic-sortino-ratio"] = lambda do |d|
@@ -143,15 +142,15 @@ module DocsIllustrations
   end
 
   DRAWINGS["performance/appraisal-ratio"] = lambda do |d|
-    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Swings beyond the market (%)", "Own swings (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
+    d.given(d.signed(["Alpha of a fund and the risk it is set against", "Alpha, and its risk"], [3, 6], [:a, :o], :labels => [d.s("Jensen Alpha (%)", "Alpha (%)"), d.s("Residual volatility (%)", "Residual volatility (%)")]), [["Ratio: 3 / 6 = 0.5", "Ratio: 0.5"], :m])
   end
 
   DRAWINGS["performance/modified-jensen-alpha"] = lambda do |d|
-    d.above_line(1.2, [["Beta: 1.2", "Beta: 1.2"], :o, :dash], [["Line: the return that each Beta calls for", "Line: return for each Beta"], :m, :line], xname: ["Beta", "Beta"], ticks: [[0, "0"], [0.5, "0.5"], [1.2, "1.2"], [2, "2"]])
+    d.above_line(1.2, [["Beta: 1.2", "Beta: 1.2"], :o, :dash], [["Line: expected return for each Beta", "Line: expected return"], :m, :line], xname: ["Beta", "Beta"], ticks: [[0, "0"], [0.5, "0.5"], [1.2, "1.2"], [2, "2"]])
   end
 
   DRAWINGS["performance/alternative-jensen-alpha"] = lambda do |d|
-    d.above_line(18.0, [["Beta: 1.2", "Beta: 1.2"], :o], [["times market swings of 15%", "times market swings of 15%"], :v], [["= 18% market risk", "= 18% market risk"], :o, :dash], [["Line: the return that each risk calls for", "Line: return for each risk"], :m, :line], xname: ["Market risk of the fund", "Market risk"], ticks: [[0, "0%"], [9, "9%"], [18, "18%"], [27, "27%"]])
+    d.above_line(18.0, [["Beta: 1.2", "Beta: 1.2"], :o], [["times market volatility of 15%", "x volatility of 15%"], :v], [["= 18% systematic risk", "= 18% systematic risk"], :o, :dash], [["Line: expected return for each level of risk", "Line: expected return"], :m, :line], xname: ["Systematic risk of the fund", "Systematic risk"], ticks: [[0, "0%"], [9, "9%"], [18, "18%"], [27, "27%"]])
   end
 
   DRAWINGS["performance/farinelli-tibiletti-ratio"] = lambda do |d|

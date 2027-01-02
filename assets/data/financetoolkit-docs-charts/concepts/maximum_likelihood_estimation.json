@@ -1,0 +1,1 @@
+{"charts":{"maximum_likelihood_estimation":{"title":"Most Likely GARCH Parameters","type":"bar","x":["Alpha","Beta"],"series":[{"name":"AAPL","data":[0.0761,0.8228]},{"name":"MSFT","data":[0.1223,0.7989]},{"name":"KO","data":[0.1482,0.7176]},{"name":"JPM","data":[0.1345,0.7003]}],"format":"ratio","subtitle":"Weekly returns, 2016 to 2025"}}}

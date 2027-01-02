@@ -45,7 +45,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/asset-tangibility"] = lambda do |d|
-    d.given(d.haircut(["Together 66.6 of the 100 on the books", "Together 66.6 of the 100"], [[20, 20, :a, ["Cash", "Cash"], "100%"], [20, 14.3, :o, ["Receivables", "Owed"], "71.5%"], [20, 10.9, :v, ["Inventory", "Inventory"], "54.7%"], [40, 21.4, :g, ["Fixed assets", "Fixed"], "53.5%"]]), ["Dashed box: book value of each asset", :m], ["Coloured: the part lenders count", :a, :bar])
+    d.given(d.haircut(["Together 66.6 of the 100 on the books", "Together 66.6 of the 100"], [[20, 20, :a, ["Cash", "Cash"], "100%"], [20, 14.3, :o, ["Receivables", "Receivables"], "71.5%"], [20, 10.9, :v, ["Inventory", "Inventory"], "54.7%"], [40, 21.4, :g, ["Fixed assets", "Fixed"], "53.5%"]]), ["Dashed box: book value of each asset", :m], ["Coloured: the part lenders count", :a, :bar])
   end
 
   DRAWINGS["ratios/ball-operating-profitability"] = lambda do |d|
@@ -57,7 +57,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/buyback-yield"] = lambda do |d|
-    d.given(d.zoom(["Market value: 1,000", "Market value: 1,000"], :a, [40, :o], [960, :a, nil, ["The rest: 960", "The rest: 960"]], [[30, :o, ["Net: 3% of the market value", "Net: 3% of 1,000"]], [10, :v, ["Replaced by new shares", "New shares"]]]), ["Shares bought back, 40", :o, :bar], ["New shares issued, 10", :v, :bar])
+    d.given(d.zoom(["Market value: 1,000", "Market value: 1,000"], :a, [40, :o], [960, :a, nil, ["Other shares: 960", "Other shares: 960"]], [[30, :o, ["Net: 3% of the market value", "Net: 3% of 1,000"]], [10, :v, ["Replaced by new shares", "New shares"]]]), ["Shares bought back, 40", :o, :bar], ["New shares issued, 10", :v, :bar])
   end
 
   DRAWINGS["ratios/capex-to-depreciation"] = lambda do |d|
@@ -94,7 +94,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/cash-productivity"] = lambda do |d|
-    d.flow([500, :o, ["Market value: 500", "Market"]], [100, :v, ["Plus long-term debt: 100", "Debt"]], [-400, :g, ["Less total assets: 400", "Assets"]], [nil, :m, ["Left over: 200", "Left"]], [50, :a, ["Cash: 50, the divisor", "Cash"], :new])
+    d.flow([500, :o, ["Market value: 500", "Market"]], [100, :v, ["Plus long-term debt: 100", "Debt"]], [-400, :g, ["Less total assets: 400", "Assets"]], [nil, :m, ["Difference: 200", "Difference: 200"]], [50, :a, ["Cash: 50, the divisor", "Cash"], :new])
   end
 
   DRAWINGS["ratios/cash-return-on-assets-croa"] = lambda do |d|
@@ -102,7 +102,7 @@ module DocsIllustrations
     x = d.s(230, 0)
     top = 8
     d.rect(x, top, a, a * 0.25 - 2, "f-a f-more", 3)
-    d.t(x + a / 2, top + a * 0.125 + 5, ["Stock and cash: 25", "Stock: 25"], "t", :mid)
+    d.t(x + a / 2, top + a * 0.125 + 5, ["Inventory and cash: 25", "Inventory and cash: 25"], "t", :mid)
     d.rect(x, top + a * 0.25, a * 0.62 - 2, a * 0.75, "u-a", 3)
     d.t(x + a * 0.31, top + a * 0.62, ["Buildings: 46", "Buildings|46"], "t", :mid)
     d.rect(x + a * 0.62, top + a * 0.25, a * 0.38, a * 0.75, "u-a", 3)
@@ -145,7 +145,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/current-ratio"] = lambda do |d|
-    d.pillars(["Current assets: 150", :a, [[60, :b, nil, "Stock 60"], [50, :a, nil, "Owed 50"], [40, :a, nil, "Cash 40"]]], ["Due within a year: 100", :o, [[100, :o, nil, "Due 100"]]], line_at: 100)
+    d.pillars(["Current assets: 150", :a, [[60, :b, nil, "Inventory 60"], [50, :a, nil, "Receivables 50"], [40, :a, nil, "Cash 40"]]], ["Due within a year: 100", :o, [[100, :o, nil, "Due 100"]]], line_at: 100)
   end
 
   DRAWINGS["ratios/debt-service-coverage-ratio"] = lambda do |d|
@@ -157,20 +157,10 @@ module DocsIllustrations
     v = [150.0]
     59.times { |i| v << v.last + (100 - 150) / 59.0 + (rnd.rand - 0.5) * 16 + (i == 24 ? 14 : 0) - (i == 40 ? 14 : 0) }
     k = (100 - v.last) / 59.0
-    v = v.each_with_index.map { |a, i| a + k * i }
-    top, h, w = 26, d.s(214, 184), d.w - d.s(170, 0)
-    y = ->(a) { top + h - a * h / 185.0 }
-    x = ->(i) { i * w / 59.0 }
-    pts = v.each_with_index.map { |a, i| [x.(i), y.(a)] }
-    d.path(d.poly(pts) + "L#{w} #{y.(0)}L0 #{y.(0)}Z", "f-a")
-    d.path(d.poly(pts), "p-a", :width => 2.5)
-    d.rect(0, y.(50), w, y.(0) - y.(50), "u-o", 0)
-    d.t(12, y.(25), ["Debt: 50, the same all the time", "Debt: 50"], "t")
-    d.circle(w - (d.big? ? 0 : 5), y.(100), 6, "a-t")
-    d.t(d.s(w + 14, w), d.s(y.(100) + 5, y.(68)), ["Market value now: 100", "Now: 100"], "a-t", d.s(:start, :end))
-    d.t(d.s(12, 0), 16, ["Market value at the start: 150", "Start: 150"], "m")
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 6
+    pts = v.each_with_index.map { |a, i| [i, a + k * i] }
+    d.plot(["Amount", "Amount"], [0, 59], [0, 188], [[:fill, [[0, 50], *pts, [59, 50]], :a], [:block, [[0, 0], [0, 50], [59, 50], [59, 0]], :o], [:line, pts, :a], [:text, 2, 21, ["Debt: 50 all year", "Debt: 50"], :t, :start],
+                                                     [:text, 1, 168, ["Market value at the start: 150", "Market value: 150"], :a, :start], [:dot, 59, 100, :a, ["Market value now: 100", "Now: 100"], :upleft]],
+           :ticks => [[0, ["A year ago", "A year ago"]], [59, "Now"]])
   end
 
   DRAWINGS["ratios/defensive-interval-ratio"] = lambda do |d|
@@ -239,7 +229,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/factor-analysis"] = lambda do |d|
-    d.given(d.plot(["Rank of six stocks by their return afterwards, for each rank by score", "Rank by return and by score"], [0.4, 6.6], [0.3, 6.7], [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 0.5, 6.4, ["Rank by return", "Return"], :m, :start]], ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], xname: "Rank by score"), [["Each dot: one stock, its rank by score and by return", "Each dot: a stock"], :a, :dot], [["Dashed line: the same rank by both", "Dashed: same rank"], :n, nil], ["Rank by return: 2, 1, 3, 5, 4, 6", :o])
+    d.given(d.plot(["Rank of six stocks by their return afterwards, for each rank by score", "Rank by return and by score"], [0.4, 6.6], [0.3, 6.7], [[:line, [[0.6, 0.6], [6.4, 6.4]], :n, true], [:dots, [2, 1, 3, 5, 4, 6].each_with_index.map { |r, i| [i + 1, r] }, :a], [:text, 0.5, 6.4, ["Rank by return", "Return"], :m, :start]], ticks: [[1, ["Lowest score", "Lowest"]], [6, ["Highest score", "Highest"]]], xname: "Rank by score"), [["One stock: its rank by score and by return", "One stock"], :a, :dot], [["Dashed line: the same rank by both", "Dashed: same rank"], :n, nil], ["Rank by return: 2, 1, 3, 5, 4, 6", :o])
   end
 
   DRAWINGS["ratios/factor-portfolios"] = lambda do |d|
@@ -279,7 +269,7 @@ module DocsIllustrations
     d.t(x - d.s(28, 22), top + h / 2 + 5, ["Price: 50", "50"], "o-t", :end)
     d.path("M#{x} #{top + h + 8}v7H#{x + w}v-7", "p-a")
     d.t(x + w / 2, top + h + 34, ["10 shares", "10 shares"], "a-t", :mid)
-    d.t(x + w / 2, top + h / 2 + 8, "500", "t", :mid, :size => d.s(38, 28))
+    d.t(x + w + 16, top + h / 2 + 8, "= 500", "t", :start, :size => d.s(30, 18))
     d.given(top + h + 42, ["All shares, 10 times 50", :o, :bar])
   end
 
@@ -301,7 +291,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/net-net-working-capital-per-share"] = lambda do |d|
-    d.given(d.flow([100, :b, ["Cash: 100", "Cash"]], [60, :b, ["75% of unpaid invoices: 60", "Invoices"]], [30, :b, ["Half of the stock: 30", "Stock"]], [-70, :n, ["All debts: 70", "Debts"]], [nil, :a, ["Left: 120", "Left"]]), ["Divided by 10 shares: 12 each", :o, nil])
+    d.given(d.flow([100, :b, ["Cash: 100", "Cash"]], [60, :b, ["75% of unpaid invoices: 60", "Invoices"]], [30, :b, ["Half of the inventory: 30", "Half of the inventory: 30"]], [-70, :n, ["All debts: 70", "Debts"]], [nil, :a, ["Net: 120", "Net: 120"]]), ["Divided by 10 shares: 12 each", :o, nil])
   end
 
   DRAWINGS["ratios/net-operating-assets"] = lambda do |d|
@@ -326,7 +316,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/research-and-development-surprise"] = lambda do |d|
-    d.signed(["Research measures, in %", "Research measures (%)"], [12, 6, 30, 8], [:a, :o, :v, :g], :labels => [["Research to revenue", "To revenue"], ["Research to assets", "To assets"], ["Growth of research", "Growth"], ["Growth relative to assets", "Vs assets"]], :unit => "%", :levels => [[5, :t, ["Dashed: the usual 5%", "5%"], :start]])
+    d.signed(["Research measures, in %", "Research measures (%)"], [12, 6, 30, 8], [:a, :o, :v, :g], :labels => [["Research to revenue", "To revenue"], ["Research to assets", "To assets"], ["Growth of research", "Growth"], ["Growth relative to assets", "Vs assets"]], :unit => "%", :levels => [[5, :t, nil]], :xname => ["Dashed: threshold of 5%", "Dashed: 5%"])
   end
 
   DRAWINGS["ratios/return-on-invested-capital-roic"] = lambda do |d|
@@ -342,7 +332,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/revenue-growth-rank"] = lambda do |d|
-    d.given(d.areas("Rank", [1, 0.5, :a, "0.5", ["1", "1"], :o], [2, 0.7, :a, "0.7", ["2", "2"], :o], [3, 0.6, :a, "0.6", ["3", "3"], :o], [4, 0.8, :a, "0.8", ["4", "4"], :o], [5, 0.9, :a, "0.9", ["Weight 5", "Weight 5"], :o]), ["Height: rank in growth, 1 is the fastest grower", :a], ["Width: weight of the year, the latest on the right", :o], ["All weights together: 15", :v])
+    d.given(d.areas("Rank", [1, 0.5, :a, "0.5", ["1", "1"], :o], [2, 0.7, :a, "0.7", ["2", "2"], :o], [3, 0.6, :a, "0.6", ["3", "3"], :o], [4, 0.8, :a, "0.8", ["4", "4"], :o], [5, 0.9, :a, "0.9", ["Weight 5", "Weight 5"], :o]), ["Growth rank, 1 is the fastest grower", :a], ["Weight of the year, the latest on the right", :o], ["All weights together: 15", :v])
   end
 
   DRAWINGS["ratios/leverage-component-of-book-to-price"] = lambda do |d|

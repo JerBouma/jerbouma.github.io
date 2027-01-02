@@ -1,0 +1,1 @@
+{"charts":{"bootstrapping":{"title":"Range of the Annualized Return","type":"bar","x":["AAPL","MSFT","KO","JPM"],"series":[{"name":"5%","data":[0.0881,0.0914,-0.0147,0.0499]},{"name":"Median","data":[0.2694,0.2553,0.0869,0.2135]},{"name":"95%","data":[0.4984,0.4581,0.1912,0.4001]}],"format":"percent","subtitle":"1,000 samples drawn from the daily returns, 2016 to 2025"}}}

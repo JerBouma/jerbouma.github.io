@@ -7,7 +7,7 @@
   sets the default.
 {%- endcomment -%}
 {%- assign mcpc_server = include.server | default: "ft" -%}
-<div class="mcpc" id="mcp-chat" data-server="{{ mcpc_server }}" data-ft-charts-later data-index="/assets/data/mcp-chat-index.json?v={{ site.time | date: '%s' }}" data-fd="/assets/data/mcp-chat-fd.json?v={{ site.time | date: '%s' }}">
+<div class="mcpc" id="mcp-chat" data-server="{{ mcpc_server }}" data-ft-charts-later data-index="/assets/data/mcp-chat-index.json?v={{ site.time | date: '%s' }}" data-fd="/assets/data/mcp-chat-fd.json?v={{ site.time | date: '%s' }}" data-articles="/assets/data/playground-articles.json?v={{ site.time | date: '%s' }}">
   <aside class="mcpc-side" id="mcpc-side" aria-label="Example conversations">
     <div class="mcpc-side__top">
       <span class="mcpc-brand"><i class="fas fa-comments" aria-hidden="true"></i> Playground</span>
@@ -30,6 +30,8 @@
     </a>
     <p class="mcpc-side__label">Featured</p>
     <ul class="mcpc-list"></ul>
+    <p class="mcpc-side__label">From my articles</p>
+    <ul class="mcpc-stories"></ul>
     <p class="mcpc-side__label">Browse by topic</p>
     <ul class="mcpc-topics"></ul>
   </aside>
@@ -66,7 +68,8 @@
       <div class="mcpc-roles" role="group" aria-label="Example prompts for your work"></div>
       <div class="mcpc-chips"></div>
       <button type="button" class="mcpc-shuffle" hidden><i class="fas fa-shuffle" aria-hidden="true"></i> More example prompts</button>
-      <p class="mcpc-foot">Saved answers, not live data. Not investment advice.</p>
+      <div class="mcpc-start"></div>
+      <p class="mcpc-foot">Saved answers, not live data. Not investment advice. <span>Typed questions are <a href="/privacy">recorded anonymously</a>.</span></p>
     </div>
   </section>
 
@@ -86,6 +89,9 @@
   </template>
   {%- comment -%} the same answer in Python; "# [2] ..." marks the lines that go with the second tool call {%- endcomment -%}
   {%- capture mcpc_py %}playground-python/{{ c.id }}.py{% endcapture %}
+  {%- if c.thumb %}
+  <template id="mcpc-t-{{ c.id }}">{{ c.thumb | chart_thumb }}</template>
+  {%- endif %}
   <template id="mcpc-py-{{ c.id }}">{% highlight python %}{% include {{ mcpc_py }} %}{% endhighlight %}</template>
   {%- endfor %}
 </div>

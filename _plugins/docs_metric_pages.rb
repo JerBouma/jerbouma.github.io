@@ -244,12 +244,12 @@ module DocsMetricPages
 
   # docs.py ends a description with "**References:**" and one line per source:
   # "- paper | <citation>" or "- library | Referenced against X's [Y](url)".
-  REFERENCES = /\n*\*\*References:\*\*\n\n(?:- (?:paper|library|source) \| .*(?:\n|\z))+/
+  REFERENCES = /\n*\*\*References:\*\*\n\n(?:- (?:paper|book|library|source) \| .*(?:\n|\z))+/
 
   # The papers and libraries as one labelled list, for the method pages (with
   # a heading) and for the functions left on the module pages (without).
   def references_list(refs)
-    items = refs.scan(/^- (paper|library|source) \| (.*)$/).map do |kind, text|
+    items = refs.scan(/^- (paper|book|library|source) \| (.*)$/).map do |kind, text|
       %(- <span class="docs-refs__kind">#{kind.capitalize}</span> #{title_link(text)})
     end
     items.join("\n") + "\n{: .docs-refs}\n\n"
@@ -1037,7 +1037,10 @@ module DocsMetricPages
     out << aka.first.sub("**Also known as:** ", "Also known as ").sub(/\.\n\{: \.docs-aka\}/, "\n{: .docs-aka .docs-aka--top}") << "\n\n" if aka.any?
     out << "<!--terms-->\n\n#{opening}\n\n<!--/terms-->\n\n"
     out << "#{ill['lead']}\n\n" << DocsIllustrations.figure(ill, page_key) << "\n\n" if DocsIllustrations.kind(ill)
-    out << illustrated_formula(formulas, ill) << "\n\n" if formulas.any?
+    if formulas.any?
+      out << DocsValueTable.html(formulas.last.gsub(/\A\$\$\s*|\s*\$\$\z/, ""), ill, page_key) << "\n\n" if DocsValueTable.any?(ill)
+      out << illustrated_formula(formulas, ill) << "\n\n"
+    end
     out << "<!--terms-->\n\n#{where.join("\n\n")}\n\n<!--/terms-->\n\n" if where.any?
     out << folded_steps(folded, steps, others)
     if prose.any?
@@ -1449,7 +1452,7 @@ module DocsMetricPages
         close = math.find { |j| j > nxt }
         text += "\n\n" + lines[nxt..close].join("\n")
       end
-      bullet = text.start_with?("- ") && !text.match?(/\A- (paper|library|source) \| /)
+      bullet = text.start_with?("- ") && !text.match?(/\A- (paper|book|library|source) \| /)
       text = text.sub(/\A- (?:paper \| )?(.+\(\d{4}\)\..*)\z/m, 'Source: \\1')
                  .sub(/\A- (?:`"[^"]+"`|[A-Z][\w-]*(?: [A-Z][\w-]*)*) - /, "")
                  .sub(/\A- /, "")

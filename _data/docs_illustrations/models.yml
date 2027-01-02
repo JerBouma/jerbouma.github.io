@@ -16,6 +16,14 @@ dupont-analysis:
     margin made the difference, as the turnover and the multiplier barely moved:
   title: 'Return on equity of 45%: net margin, asset turnover and equity multiplier'
 weighted-average-cost-of-capital-wacc:
+  title: "Cost of capital of 6.6%: width is the share of the financing, height is its cost"
+  names:
+    "Market Value of Equity": "Market Value of Equity"
+    "Total Market Value": "Total market value | 100%"
+    "Cost of Equity": "Cost of Equity"
+    "Total Debt": "Total Debt"
+    "Cost of Debt": "Cost of Debt"
+    "Corporate Tax Rate": "Corporate Tax Rate"
   lead: >-
     Take a company financed for 60% with equity, on which shareholders require 9%, and for 40% with debt at 4% interest.
     The interest lowers its taxes by a quarter, so the debt costs it 3%:
@@ -36,7 +44,6 @@ weighted-average-cost-of-capital-wacc:
   chart: >-
     The three American telecom companies below paid between 3% and 5% for their capital in each year from 2022 to
     2025:
-  title: 'Cost of capital of 6.6%: width is the share of financing, height its cost'
 gordon-growth-model-ggm:
   lead: >-
     Take a share that pays a dividend of 4, which grows by 4% a year, while investors require a return of 10%. Growth
@@ -92,6 +99,10 @@ enterprise-value-breakdown:
   chart: 'The market value of Ford''s shares fell from 84 billion in 2021 to 40 billion in 2024:'
   title: 'Enterprise value of 160: shares plus debt and other claims, less cash'
 economic-value-added-eva:
+  names:
+    "NOPAT": "Operating profit after tax"
+    "Weighted Average Cost of Capital": "Weighted Average Cost of Capital"
+    "Invested Capital": "Invested Capital"
   lead: >-
     Take a company with 100 of invested capital, which costs 8% a year to finance. Its operating profit
     after tax is 11, so 8 of it pays for the capital and 3 is left as economic value added:
@@ -106,6 +117,10 @@ economic-value-added-eva:
     Home Depot's economic value added fell from 15 billion in 2022 to 12 billion in 2024, while Visa's
     reached 15 billion in 2025:
 economic-value-added-momentum:
+  names:
+    "\\text{EVA}_{t}": "Economic value added this year"
+    "\\text{EVA}_{t-1}": "Economic value added last year"
+    "\\text{Revenue}_{t-1}": "Revenue last year"
   lead: >-
     Take a company with a revenue of 100 last year. Its economic value added was 10 then and is 13 now, so the growth
     is 3% of that revenue:
@@ -160,6 +175,11 @@ total-payout-model:
     Rate of Return: v
   title: 'Share worth 104: payout of 6 a share, growing 4%, at a return of 10%'
 walter-model:
+  names:
+    "Dividends Per Share": "Dividends Per Share"
+    "r": "Return on the kept earnings"
+    "k": "Required return"
+    "EPS": "Earnings per share"
   lead: >-
     Take a company that earns 10 per share and pays 4 of it as dividends. The other 6 is kept and earns 20% a year,
     where investors require 10%, so it counts twice in the value:
@@ -177,6 +197,12 @@ walter-model:
     k: g
   title: Value of 160 per share, from 4 paid out and 6 kept at 20%
 altman-z-score:
+  names:
+    "X_{1}": "Working capital to total assets"
+    "X_{2}": "Retained earnings to total assets"
+    "X_{3}": "Operating profit to total assets"
+    "X_{4}": "Market value of equity to total liabilities"
+    "X_{5}": "Sales to total assets"
   lead: >-
     Take a company whose five ratios are 0.3, 0.4, 0.2, 0.9 and 1.2. Each has its own weight. Sales add most here,
     but the operating profit has the largest weight, so a loss there pulls the score down fastest. Above 2.99 a
@@ -196,6 +222,12 @@ altman-z-score:
   formula: 5
   title: 'Z-score of 3.32: five weighted ratios, safe above 2.99'
 altman-z-score-private-firms:
+  names:
+    "X_{1}": "Working capital to total assets"
+    "X_{2}": "Retained earnings to total assets"
+    "X_{3}": "Operating profit to total assets"
+    "X_{4}": "Book value of equity to total liabilities"
+    "X_{5}": "Sales to total assets"
   lead: >-
     Take a company that is not on the stock exchange, so there is no market value. The private version of the Altman
     Z-Score uses the book value of the equity, which is 0.9 times the liabilities here, with other weights and other
@@ -215,6 +247,11 @@ altman-z-score-private-firms:
   formula: 5
   title: Private-firm Z-score of 2.75, just below the safe zone from 2.90
 altman-z-score-non-manufacturers:
+  names:
+    "X_{1}": "Working capital to total assets"
+    "X_{2}": "Retained earnings to total assets"
+    "X_{3}": "Operating profit to total assets"
+    "X_{4}": "Book value of equity to total liabilities"
   lead: >-
     Take a shop or a service company. How much such companies sell for each euro of assets differs so much that
     sales are left out. The other four ratios get larger weights. That gives a higher score than the original, so
@@ -231,6 +268,11 @@ altman-z-score-non-manufacturers:
   formula: 4
   title: Z-score of 5.56 without sales, in the safe zone above 2.60
 altman-emerging-market-score:
+  names:
+    "X_{1}": "Working capital to total assets"
+    "X_{2}": "Retained earnings to total assets"
+    "X_{3}": "Operating profit to total assets"
+    "X_{4}": "Book value of equity to total liabilities"
   lead: >-
     Take a company in an emerging market. The weights are those for companies outside manufacturing, but every score
     starts at 3.25. That puts it on the scale of bond ratings, where a company with a score of zero would have a
@@ -247,10 +289,13 @@ altman-emerging-market-score:
     X_{4}: g
   title: Emerging-market score of 8.81, starting from 3.25, safe above 5.85
 taffler-z-score:
-  lead: >-
-    Take a company that could keep going for 100 days without new credit. Debts that are due within a year pay for
-    25% of its assets, which takes off the most. Below zero a company looks like those that failed before, and this
-    one stays well above it:
+  title: "Score of 5.90, above zero: low risk of failure"
+  names:
+    "X_{1}": "Profit before tax to current liabilities"
+    "X_{2}": "Current assets to total liabilities"
+    "X_{3}": "Current liabilities to total assets"
+    "X_{4}": "No-credit interval in days | 100 days"
+  lead: "Take a company that could keep going for 100 days without new credit. Its current liabilities, the debts due within a year, are 25% of its assets, which takes off the most. Below zero a company looks like those that failed before, and this one stays well above it:"
   draw: true
   alt: Steps from a constant of 3.20 to a score of 5.90, with one large step down.
   formula: 5
@@ -261,12 +306,11 @@ taffler-z-score:
     X_{2}: o
     X_{3}: v
     X_{4}: g
-  title: Score of 5.90, well above the zero line where failed firms sit
 campbell-hilscher-szilagyi-score:
-  lead: >-
-    Take a company whose accounts and share price give it a score of -7. That is a chance of 0.09% to fail in the
-    next month. A company that makes losses, borrows more and sees its price swing ends at -4, where the chance
-    is already twenty times as high. For the first one:
+  names:
+    "LPFD": "Failure score, the log odds | -7"
+  yaxis: "Chance of failure in a month | %"
+  lead: "Take a company whose accounts and share price give it a score of -7. That is a chance of 0.09% to fail in the next month. A company that makes losses, borrows more and has a more volatile share price ends at -4, where the chance is already twenty times as high. For the first one:"
   draw: true
   alt: A curve that stays near zero for low scores and rises steeply above -5.
   formula: 1
@@ -291,6 +335,16 @@ piotroski-score:
   numbers: "[a:3] + [o:3] + [v:1] = 7"
   formula: 0
 beneish-m-score:
+  title: "Score of -2.39, below the threshold above which manipulation is likely"
+  names:
+    "DSRI": "Days' sales in receivables index"
+    "GMI": "Gross margin index"
+    "AQI": "Asset quality index"
+    "SGI": "Sales growth index"
+    "DEPI": "Depreciation index"
+    "SGAI": "Overhead expense index"
+    "TATA": "Total accruals to total assets | 2%"
+    "LVGI": "Leverage index"
   lead: >-
     Take a company whose indices are all 1 and whose total accruals are 2% of its assets. Its M-score is the constant
     plus the weighted indices, here -2.39 in total:
@@ -311,8 +365,13 @@ beneish-m-score:
     SGAI: e
     TATA: m
     LVGI: a
-  title: Score of -2.39, under the cut-off above which manipulation is likely
 five-variable-beneish-m-score:
+  names:
+    "DSRI": "Days' sales in receivables index"
+    "GMI": "Gross margin index"
+    "AQI": "Asset quality index"
+    "SGI": "Sales growth index"
+    "DEPI": "Depreciation index"
   lead: >-
     Take a company whose indices are all 1, meaning no change from the year before. The short version keeps five
     of the eight indices, with weights and a constant of its own:
@@ -329,6 +388,10 @@ five-variable-beneish-m-score:
     DEPI: "y"
   title: 'Five-index score of -2.92: the constant plus five weighted indices'
 present-value-of-growth-opportunities-pvgo:
+  names:
+    "Close Price": "Share price"
+    "Earnings per Share": "Earnings per Share"
+    "Cost of Equity": "Cost of Equity"
   lead: >-
     Take a share that costs 100, in a company that earns 5 per share and whose investors require 8% a year. Without
     any growth, those earnings would be worth 62.5 of the price, and the rest pays for growth:
@@ -407,6 +470,7 @@ free-cash-flow-to-equity-fcfe:
     Change in Net Working Capital: g
     Net Borrowing: "y"
 two-stage-dividend-discount-model:
+  yaxis: "Payment per share | "
   lead: >-
     Take a share that pays a dividend of 2, which grows by 10% a year for three years and by 4% after that, at a
     required return of 10%. The three dividends are worth 6 today, and everything after them is worth 46.1 in year
@@ -452,6 +516,7 @@ market-value-added-mva:
     Market Value of Debt: o
     Invested Capital: v
 tobin-s-q-ratio:
+  title: "Market value of 250 against a replacement cost of 125: a ratio of 2"
   lead: >-
     Take a company whose assets would cost 125 to replace. Its shares are worth 150 and its liabilities 100, so
     the market values it at twice its replacement cost:
@@ -463,8 +528,17 @@ tobin-s-q-ratio:
     Total Assets: v
   numbers: "\\frac{[a:150] + [o:100]}{[v:125]} = 2"
   chart: 'Texas Instruments'' Tobin''s Q fell from 7.6 in 2021 to 5.1 in 2025, while Intel''s stayed below 1.7:'
-  title: 'Market value 2 times the cost of the assets: 250 against 125'
 ohlson-o-score:
+  names:
+    "SIZE": "Size, log of total assets"
+    "TLTA": "Total liabilities to total assets"
+    "WCTA": "Working capital to total assets"
+    "CLCA": "Current liabilities to current assets"
+    "OENEG": "Negative equity, 1 if liabilities exceed assets"
+    "NITA": "Net income to total assets"
+    "FUTL": "Operating cash flow to total liabilities"
+    "INTWO": "Losses in both of the last two years, 1 if so"
+    "CHIN": "Change in net income"
   lead: >-
     Take a company with total assets of 1,000 at a price index of 1, so its size term is ln(1,000), 6.91. Liabilities
     are half its assets, working capital 0.2 of assets, current liabilities equal to current assets, net income
@@ -532,6 +606,16 @@ grover-score:
     EBIT to Total Assets: o
     Return on Assets: v
 fulmer-h-score:
+  names:
+    "V_{1}": "Retained earnings to total assets"
+    "V_{2}": "Sales to total assets"
+    "V_{3}": "Pre-tax earnings to equity"
+    "V_{4}": "Cash flow to total liabilities"
+    "V_{5}": "Total debt to total assets"
+    "V_{6}": "Current liabilities to total assets"
+    "V_{7}": "Size, log of total assets"
+    "V_{8}": "Working capital to total liabilities"
+    "V_{9}": "Interest cover, log"
   lead: >-
     Take a small company. Its size, V7, adds most to the score, followed by its retained earnings, V1. The nine
     parts together make 6.35, and a constant of 6.075 goes off. What is left is just above zero, the line below
@@ -581,6 +665,8 @@ earnings-power-value:
     NOPAT: a
     WACC: o
 monte-carlo-intrinsic-valuation:
+  title: "A thousand simulated enterprise values, with a median of 900: 95 a share"
+  yaxis: "Runs per bin | "
   draw: true
   chart: 'Apple''s simulated median value was 95 per share, against a share price of 272:'
   numbers: "\\frac{[a:900] + [o:50]}{[v:10]} = 95"
@@ -590,9 +676,15 @@ monte-carlo-intrinsic-valuation:
     Shares Outstanding: v
   lead: "Take a company with 10 shares and 50 of net cash, whose future is uncertain. A thousand runs with different inputs each give an enterprise value. Nine in ten lie between 575 and 1,410, and the middle one is 900, which is worth 95 per share:"
   alt: "A histogram of a thousand simulated enterprise values, highest around 850 and with a longer tail to the right. The middle run is 900."
-  title: "A thousand runs, with 900 in the middle: 95 a share"
-
 merton-distance-to-default:
+  title: "Distance to default of 0.97 standard deviations: assets of 100, debt of 80"
+  names:
+    "V": "Value of the assets"
+    "D": "Debt due in a year"
+    "r": "Risk-free rate | 5%"
+    "\\sigma_{V}": "Volatility of the assets | 25%"
+    "T": "Time to maturity | 1 year"
+  yaxis: "Value of the assets | "
   lead: >-
     Take a company with assets worth 100 and a debt of 80 that is due in a year. If the assets are worth less than
     80 by then, the shareholders walk away and the lenders get what is left. That is the shaded part. Counted in
@@ -611,8 +703,15 @@ merton-distance-to-default:
     r: v
     "\\sigma_{V}": g
     T: "y"
-  title: Distance to default of 0.97 volatilities, from assets of 100 to debt of 80
 iterative-distance-to-default:
+  title: "Distance to default of 1.09 standard deviations, with growth of 8% a year"
+  names:
+    "V": "Value of the assets"
+    "D": "Debt due in a year"
+    "\\mu": "Growth of the assets | 8%"
+    "\\sigma_{V}": "Volatility of the assets | 25%"
+    "T": "Time to maturity | 1 year"
+  yaxis: "Value of the assets | "
   lead: >-
     Take a company with assets worth 100 and a debt of 80 that is due in a year. The iterative method finds the
     value, the growth and the volatility of the assets by going back and forth between them and the share price
@@ -630,8 +729,11 @@ iterative-distance-to-default:
     "\\mu": v
     "\\sigma_{V}": g
     T: "y"
-  title: Distance to default of 1.09 volatilities, with growth of 8% a year
 naive-distance-to-default:
+  names:
+    "E": "Market value of the shares"
+    "F": "Face value of the debt"
+  yaxis: "Value of the assets | "
   lead: >-
     Take a company whose shares are worth 20 and whose debt is 80. The Merton model has to work out the value of
     the assets from the share price, step by step. The naive model takes the sum. That is much simpler, and it predicts
@@ -646,6 +748,14 @@ naive-distance-to-default:
     F: o
   title: 'Naive model: assets of 100 are shares of 20 plus debt of 80'
 black-cox-model:
+  names:
+    "x": "Distance to the limit, in logs | 0.357"
+    "\\nu": "Drift of the log of the assets | 0.03"
+    "T": "Time horizon | 2 years"
+    "\\sigma_{V}": "Volatility of the assets | 20%"
+    "D": "Limit where the lenders step in | 70"
+    "V": "Value of the assets"
+  yaxis: "Value of the assets | "
   lead: >-
     Take a company with assets worth 100, whose lenders step in as soon as they fall to 70. On the lower path that
     happens after a bit more than a year, although the value recovers later. The Merton model only looks at the
@@ -716,6 +826,13 @@ dechow-f-score:
     Probability: a
   numbers: "\\frac{[a:0.0031]}{0.0037} = 0.84"
 montier-c-score:
+  names:
+    "S_{1}": "Net income to cash flow gap"
+    "S_{2}": "Days sales outstanding"
+    "S_{3}": "Days sales of inventory"
+    "S_{4}": "Other current assets to revenue"
+    "S_{5}": "Depreciation to fixed assets"
+    "S_{6}": "Total asset growth"
   lead: >-
     Take a company with a profit that runs ahead of its cash, customers who pay later, more of its other
     assets and a balance sheet that grows fast. Its inventory and its depreciation look normal. One sign
@@ -747,6 +864,9 @@ accruals-ratio:
     Average Total Assets: g
   title: 'Accruals of 50 out of average assets of 500: 10% of assets'
 h-model:
+  names:
+    "H": "Half of the years of decline | 4 years"
+  yaxis: "Dividend growth | %"
   lead: >-
     Take a share that pays a dividend of 2. Its dividend growth starts at 8% and falls in a straight line
     over eight years to the stable rate of 5%, and investors require 10%. The model counts half of those
@@ -829,6 +949,10 @@ value-score:
   formula: 3
   title: 'Value score of 10%: EBITDA of 12 against an enterprise value of 120'
 factor-analysis:
+  names:
+    "f_{i,t}": "Rank by the model score | 1=low, 6=high"
+    "R_{i,t}": "Rank by the return afterwards | 1=low, 6=high"
+  yaxis: "Rank by later return | 1=low, 6=high"
   lead: >-
     Take six stocks, ranked by a model score, such as the Piotroski Score, and again by what they returned afterwards.
     Every dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here
@@ -843,6 +967,8 @@ factor-analysis:
     R_{i,t}: o
   title: 'Six stocks ranked by score and by return: a rank correlation of 0.89'
 kaplan-zingales-index:
+  names:
+    "Q": "Tobin's Q"
   lead: >-
     Take a firm with cash flow of 0.1 of its lagged net PPE, Q of 1.5, a debt share of 0.3, dividends of 0.01 and
     cash of 0.1 of the same base. Its index is 0.74, which is higher, so the firm is more constrained:
@@ -861,6 +987,13 @@ kaplan-zingales-index:
     Cash to Capital: "y"
   title: 'Index of 0.74: five weighted terms, higher means more constrained'
 whited-wu-index:
+  names:
+    "CF": "Cash flow to total assets | 0.1"
+    "DIVPOS": "Pays a dividend, 1 if yes"
+    "TLTD": "Long-term debt to total assets"
+    "LNTA": "Log of total assets"
+    "ISG": "Industry sales growth"
+    "SG": "Sales growth of the firm"
   lead: >-
     Take a firm with cash flow of 0.1 of its assets, which pays dividends, long-term debt of 0.3 of assets, total
     assets of 1,000 million and a sales growth of 0.1 with an industry average of 0.1. Its index is about -0.36:
@@ -882,6 +1015,10 @@ whited-wu-index:
     SG: e
   title: 'Index of -0.36: six weighted terms, with size adding the most'
 size-age-index:
+  names:
+    "Size": "Size"
+    "\\text{Size}^{2}": "Size squared"
+    "Age": "Age"
   lead: >-
     Take a firm with total assets of 100 million at 2004 prices and ten years of listing. Its size is ln(100), 4.61,
     and the index adds the size term, its square and the age term:
@@ -927,6 +1064,8 @@ accounting-conservatism:
     Average Total Assets: o
   title: 'Conservatism of 10%: three years of accruals against average assets of 20'
 benford-s-law-score:
+  names:
+    "d": "First digit | 1"
   lead: >-
     Take the first digits of all numbers in the accounts of a company. Almost a third should be a 1, because
     an amount has to double to get from 1 to 2, but only grows by a tenth from 9 to 10. Numbers that people
@@ -941,6 +1080,8 @@ benford-s-law-score:
   color:
     d: a
 earnings-consistency:
+  names:
+    "\\Delta\\text{EPS}": "Change in earnings per share"
   lead: >-
     Take a company whose earnings per share went up by 1, 2 and 1, and then down by 1. If they had only
     gone up, the consistency would be 1. The one bad year counts twice: it lowers the average on top and
@@ -957,6 +1098,14 @@ earnings-consistency:
     "\\Delta\\text{EPS}": a
   formula: 3
 optimal-capital-structure:
+  names:
+    "Equity": "Equity"
+    "Value": "Total value | 100%"
+    "Cost of Equity": "Cost of Equity"
+    "Debt": "Debt"
+    "Pre Tax Cost of Debt": "Pre Tax Cost of Debt"
+    "Effective Tax Rate": "Effective Tax Rate"
+  yaxis: "Cost a year | %"
   lead: >-
     Take a company financed 70% with equity, which costs 10%, and 30% with debt at 4% before tax. With
     a tax rate of 25% the debt costs 3% after tax, and the cost of capital is 7.9%:
@@ -976,6 +1125,10 @@ optimal-capital-structure:
     Effective Tax Rate: "y"
     Value: m
 implied-cost-of-capital:
+  names:
+    "\\text{EPS}_{2}": "Earnings per share the year after"
+    "\\text{EPS}_{1}": "Earnings per share next year"
+    "P": "Share price"
   lead: >-
     Take a share priced at 25 whose earnings per share are expected to rise from 5 next year to 6 the year after.
     The increase of 1 is 4% of the price, and the square root of that gives the return at which the price equals
@@ -991,6 +1144,10 @@ implied-cost-of-capital:
     P: v
   title: 'Implied return of 20%: earnings rise by 1, which is 4% of the price of 25'
 gebhardt-lee-swaminathan-model:
+  names:
+    "B_{0}": "Book value per share"
+    "\\sum_{t=1}^{11} \\frac{(\\text{FROE}_{t} - r) \\cdot B_{t-1}}{(1 + r)^{t}}": "Extra earnings of years 1 to 11, discounted"
+    "\\frac{(\\text{FROE}_{12} - r) \\cdot B_{11}}{r \\cdot (1 + r)^{11}}": "Extra earnings from year 12 on, discounted"
   lead: >-
     Take a share with a book value of 20 and a price of 40.30. The company earns 20% on its equity at first, and
     that fades to 12% by year twelve. All it earns above the cost of equity adds to the value. The model looks for
@@ -1008,6 +1165,11 @@ gebhardt-lee-swaminathan-model:
     "\\sum_{t=1}^{11} \\frac{(\\text{FROE}_{t} - r) \\cdot B_{t-1}}{(1 + r)^{t}}": o
     "\\frac{(\\text{FROE}_{12} - r) \\cdot B_{11}}{r \\cdot (1 + r)^{11}}": v
 claus-thomas-model:
+  names:
+    "B": "Book value per share"
+    "AE": "Abnormal earnings | 2 to 2.8"
+    "r": "Required return | 10%"
+    "g": "Growth after year five | 3%"
   lead: >-
     Take a company with a book value of 20 per share. Its abnormal earnings, the earnings above the required return
     of 10% on that book value, are 2 in the first year and rise by 0.2 a year to 2.8 in the fifth. Today those five
@@ -1054,6 +1216,12 @@ discretionary-accruals:
     Total Accruals: a
     Non Discretionary Accruals: o
 ohlson-juettner-nauroth-model:
+  names:
+    "A": "Base return from dividends and growth | 2%"
+    "\\text{EPS}_{1}": "Earnings per share next year | 5"
+    "P_{0}": "Share price | 100"
+    "g_{2}": "Growth in year 2 | 10%"
+    "g": "Long-run growth in the end | 1%"
   lead: >-
     Take a share of 100 that is expected to earn 5 next year and 5.50 in the year after. That growth of 10% fades
     to 1% in the end. The model asks which yearly return makes 100 the right price for all of it:
@@ -1070,6 +1238,9 @@ ohlson-juettner-nauroth-model:
   formula: 2
   title: Earnings per share rise from 5 to 6.79 as growth fades from 10% to 1%
 gordon-growth-implied-cost-of-capital:
+  names:
+    "\\text{EPS}_{1}": "Earnings per share next year"
+    "P": "Share price"
   lead: >-
     Take a share that costs 50 and earns 4 per share next year. With all earnings paid out and no growth,
     the return the shareholders earn is the earnings divided by the price:
@@ -1082,6 +1253,12 @@ gordon-growth-implied-cost-of-capital:
     "\\text{EPS}_{1}": a
     P: o
 average-implied-cost-of-capital:
+  names:
+    "Easton": "Easton"
+    "GLS": "GLS"
+    "CT": "Claus-Thomas"
+    "OJN": "OJN"
+    "Gordon": "Gordon"
   lead: >-
     Take five models that each estimate the required return on a company. They give 6%, 7%, 8%, 6% and 5%, which
     is 6.4% on average, the dashed line:
@@ -1098,6 +1275,9 @@ average-implied-cost-of-capital:
     Gordon: "y"
   title: Average of 6.4% across five models of the required return
 frankel-lee-value:
+  names:
+    "V": "Value per share"
+    "P_{0}": "Share price"
   lead: >-
     Take a share with a book value of 60. Analysts expect profits above what shareholders ask, and those extra profits
     are worth 60 today. The value is then 120, while the share costs 100. A ratio above 1 means that the price is
@@ -1112,6 +1292,10 @@ frankel-lee-value:
     P_{0}: o
   title: 'Value of 120 against a price of 100: a ratio of 1.2'
 equity-duration:
+  names:
+    "\\text{CF}_{t}": "Payments, discounted to today | 75.8"
+    "r": "Required return | 10%"
+    "P": "Share price"
   lead: >-
     Take a share that costs 100 and pays 20 a year for five years, discounted at 10%. Those payments are worth 75.8
     today, or 213 when each is multiplied by its year, so 24.2 of the price is for the years after. The average
@@ -1129,6 +1313,9 @@ equity-duration:
     P: o
   title: 'Duration of 6.0 years: payments of 20 a year, worth 75.8 today at 10%'
 analyst-growth-forecast:
+  names:
+    "\\text{EPS}_{\\text{FY1}}": "Earnings per share next year"
+    "\\text{EPS}_{\\text{FY0}}": "Earnings per share this year"
   lead: 'Take a company whose earnings per share are 1.00 this year and whose analysts expect 1.20 next
     year:'
   draw: true
@@ -1157,6 +1344,10 @@ analyst-forecast-dispersion:
     Estimated EPS Average: v
   title: Spread of 20% of the average estimate, from 0.90 to 1.10
 graham-intrinsic-value:
+  names:
+    "Earnings per Share": "Earnings per Share"
+    "g": "Growth of the earnings a year | 5%"
+    "Y": "Corporate bond yield | 4.4%"
   lead: >-
     Take a company with earnings of 4 per share that grows by 5% a year, at a corporate bond yield of 4.4%. Graham
     pays 8.5 times the earnings for no growth and 2 more times for each point of growth, which gives a value of
@@ -1186,6 +1377,8 @@ adjusted-present-value:
     Present Value of Tax Shields: o
   chart: 'The adjusted present value of Coca-Cola, PepsiCo and AT&T, with the part that comes from the tax shield of their debt:'
 shumway-hazard-model:
+  names:
+    "H": "Score, the log odds of bankruptcy | -4"
   lead: >-
     Take a company with a score of -4. Its chance of going bankrupt within a year is 1.8%. The score goes up when
     the company has more debt, when the share did worse than the market and when it swings more. One point extra
@@ -1199,6 +1392,7 @@ shumway-hazard-model:
   formula: 2
   title: Chance of bankruptcy of 1.8% at a score of -4, rising with each step
 cash-runway:
+  yaxis: "Cash that is left | "
   lead: >-
     Take a company with 120 of cash and short-term investments, which uses 10 of cash a month. The cash
     lasts 12 months:
@@ -1226,6 +1420,8 @@ fundamental-growth-rate:
   numbers: "[a:40\\%] \\cdot [o:15\\%] = 6\\%"
   chart: 'Microsoft''s fundamental growth rate fell from 15% in 2021 to 10% in 2022, and was 12% in 2025:'
 rule-of-40:
+  title: "Growth of 30% and a margin of 15% add up to 45%, above the threshold of 40%"
+  yaxis: "Free cash flow margin | %"
   lead: >-
     Take a company whose revenue grows by 30% a year and whose free cash flow is 15% of its revenue. Together
     they make 45%, above the line of 40%:
@@ -1237,8 +1433,6 @@ rule-of-40:
     Revenue Growth: a
     Free Cash Flow Margin: o
   alt: "Companies by revenue growth and cash flow margin, with a line where the two add up to 40%. This one, at 30% and 15%, lies above it."
-  title: "Growth of 30% and a margin of 15% pass the line of 40%"
-
 sales-efficiency:
   lead: >-
     Take a company that spent 100 on selling and marketing last period. This period it added 90 of new revenue,
@@ -1253,6 +1447,10 @@ sales-efficiency:
     Selling and Marketing Expenses: o
   title: 'Magic number of 0.9: new revenue of 90 for 100 spent on sales'
 calculated-billings:
+  names:
+    "Revenue": "Revenue"
+    "Deferred Revenue": "Deferred Revenue"
+    "\\text{Deferred Revenue}_{t-1}": "Deferred revenue at the start"
   lead: >-
     Take a company with revenue of 100 this year. Its deferred revenue rose from 50 to 60, so it invoiced 10 more
     than it earned, and its calculated billings are 110:
@@ -1269,6 +1467,9 @@ calculated-billings:
     Revenue: a
   title: 'Billings of 110: revenue of 100 plus 10 more invoiced than earned'
 accrual-quality:
+  title: "Residuals of five years with a standard deviation of 1.5%"
+  names:
+    "e_{t}": "Part of working capital the cash flows do not explain"
   lead: >-
     Take a company that books a sale this year and is paid in the next. Its working capital then moves along with
     the cash flows of last year, this year and next year. What they do not explain is an estimate that was off.
@@ -1280,8 +1481,10 @@ accrual-quality:
   color:
     e_{t}: a
   formula: 1
-  title: 'Spread of 1.5%: working capital that the cash flows do not explain'
 mcnichols-accrual-quality:
+  title: "Unexplained accruals in each year (% of assets)"
+  names:
+    "e_{t}": "Part of working capital the cash flows do not explain"
   lead: >-
     Take a company that grows fast. Its unpaid invoices go up because it sells more, and a model with
     only cash flows takes that for an error, the grey bars. When the growth in sales and the buildings
@@ -1294,6 +1497,12 @@ mcnichols-accrual-quality:
     e_{t}: a
   formula: 1
 earnings-attributes:
+  names:
+    "\\phi_{0}": "Constant"
+    "\\phi_{1}": "Persistence of earnings"
+    "\\text{EPS}_{t-1}": "Earnings per share last year"
+    "\\nu_{t}": "Unexplained earnings | 0.30"
+  yaxis: "Earnings this year | "
   lead: >-
     Take a company that earned 4 per share last year. Of each euro, 80 cents tends to come back the year after.
     The closer that slope is to 1, the more a profit says about the next one. The dots near the line show that the
@@ -1310,6 +1519,11 @@ earnings-attributes:
   formula: 0
   title: 'Expected earnings of 4.00: 0.80 of last year''s 4, plus 0.50 and 0.30'
 leuz-earnings-management-measures:
+  title: "Smoothing ratio of 0.17: operating income varies far less than the cash flow"
+  names:
+    "Operating Income": "Operating Income"
+    "\\text{Total Assets}_{t-1}": "Total assets last year | 100"
+    "Cash Flow from Operations": "Cash Flow from Operations"
   lead: >-
     Take a company whose profit goes up by exactly 1 a year, while the cash it receives moves from 4 to 16. Some
     smoothing is normal, since sales are booked before they are paid. But a profit that is this much calmer than
@@ -1325,7 +1539,6 @@ leuz-earnings-management-measures:
     Cash Flow from Operations: o
     "\\text{Total Assets}_{t-1}": v
   formula: 1
-  title: 'Smoothing ratio of 0.17: profit moves far less than the cash it comes from'
 graham-criteria:
   lead: >-
     Take a company that meets five of Graham's seven tests. It fails the financial condition test and
@@ -1338,6 +1551,11 @@ graham-criteria:
     Criterion: a
   numbers: "[a:1] + [a:0] + [a:1] + [a:0] + [a:1] + [a:1] + [a:1] = 5"
 return-on-incremental-invested-capital-roiic:
+  names:
+    "\\text{NOPAT}_{t}": "Operating profit after tax this year"
+    "\\text{NOPAT}_{t-n}": "Operating profit after tax n years ago"
+    "\\text{Invested Capital}_{t-1}": "Invested capital last year"
+    "\\text{Invested Capital}_{t-1-n}": "Invested capital n years before that"
   lead: >-
     Take a company whose invested capital grows from 300 to 400, and whose after-tax operating profit
     rises from 60 to 80 as a result. Its return on incremental invested capital is 20%:
@@ -1377,6 +1595,14 @@ normalized-earnings:
   color:
     Operating Income: a
 lintner-dividend-model:
+  title: "Each year the dividend moves half of the distance to its target of 14"
+  names:
+    "a": "Constant"
+    "b": "Effect of net income on the dividend"
+    "Net Income": "Net Income"
+    "c": "Speed of adjustment to the target"
+    "\\text{Dividends}_{t-1}": "Dividend last year"
+    "e_{t}": "Error"
   lead: >-
     Take a company whose profit rises from 20 to 28 and stays there. It wants to pay out half of that, 14, but does
     not raise the dividend at once, since a cut later would be worse. Each year it goes half of the way to its target,
@@ -1393,8 +1619,11 @@ lintner-dividend-model:
     c: o
     "\\text{Dividends}_{t-1}": v
     e_{t}: e
-  title: Dividend moves half way to its target of 14 each year, from 10
 relative-valuation:
+  title: "P/E of 25, which is 25% above the 20 that growth, payout and risk predict"
+  names:
+    "\\text{Multiple}_{i}": "P/E of the company"
+    "\\text{Predicted Multiple}_{i}": "Predicted P/E"
   lead: >-
     Take a company whose regression predicts a P/E of 20 from its growth, payout and risk. It trades at 25, so its
     mispricing is 25%:
@@ -1405,9 +1634,14 @@ relative-valuation:
   color:
     "\\text{Predicted Multiple}_{i}": a
     "\\text{Multiple}_{i}": o
-  title: Trades 25% above the P/E of 20 that growth, payout and risk explain
   chart: 'The price-to-earnings ratios of eight food and drink companies in 2024, next to what their growth, payout and beta predict:'
 unlevered-beta:
+  title: "Unlevered beta of 1.1: risk of 1.65 divided by financing of 1.5"
+  names:
+    "Levered Beta": "Levered Beta"
+    "\\beta_{D}": "Beta of the debt"
+    "Tax Rate": "Tax Rate"
+    "Debt to Equity": "Debt to Equity"
   lead: >-
     Take a company with a levered beta of 1.5, a debt to equity ratio of 1, a tax rate of 50% and debt with a beta
     of 0.3. Taking out the effect of the debt leaves a beta of 1.1:
@@ -1421,8 +1655,12 @@ unlevered-beta:
     "\\beta_{D}": v
     Tax Rate: g
     Debt to Equity: o
-  title: 'Unlevered beta of 1.1: risk of 1.65 spread over financing of 1.5'
 harris-pringle-unlevered-beta:
+  title: "Unlevered beta of 0.9: risk of 1.8 divided by financing of 2"
+  names:
+    "Levered Beta": "Levered Beta"
+    "\\beta_{D}": "Beta of the debt"
+    "Debt to Equity": "Debt to Equity"
   lead: >-
     Take a company with a levered beta of 1.5, debt with a beta of 0.3 and a debt to equity ratio of 1. Harris and
     Pringle keep the debt at a fixed share of the value and leave out the tax rate, so the risk of 1.8 is spread
@@ -1436,8 +1674,13 @@ harris-pringle-unlevered-beta:
     Levered Beta: a
     "\\beta_{D}": v
     Debt to Equity: o
-  title: 'Unlevered beta of 0.9: risk of 1.8 spread over financing of 2'
 miles-ezzell-unlevered-beta:
+  title: "Unlevered beta of 0.90: risk of 1.80 divided by financing of 1.988"
+  names:
+    "Levered Beta": "Levered Beta"
+    "\\beta_{D}": "Beta of the debt"
+    "x": "Tax factor"
+    "Debt to Equity": "Debt to Equity"
   lead: >-
     Take a company with a levered beta of 1.5, a debt to equity ratio of 1 and debt with a beta of 0.3. Miles and
     Ezzell rebalance the debt each year. With a tax rate of 25% and a cost of debt of 5%, that gives a tax factor
@@ -1453,7 +1696,6 @@ miles-ezzell-unlevered-beta:
     "\\beta_{D}": v
     Debt to Equity: o
     x: g
-  title: 'Unlevered beta of 0.90: the risk of 1.80 spread over the financing'
 bottom-up-beta:
   lead: >-
     Take an industry whose unlevered beta is 0.8, and a company in it with a debt to equity ratio of 0.5
@@ -1468,8 +1710,16 @@ bottom-up-beta:
     Tax Rate: g
     Debt to Equity: o
 fama-french-cost-of-equity:
+  names:
+    "Risk Free Rate": "Risk Free Rate"
+    "\\beta_{M}": "Market beta"
+    "\\lambda_{M}": "Market premium | 5%"
+    "\\beta_{\\text{SMB}}": "Size loading"
+    "\\lambda_{\\text{SMB}}": "Size premium | 2%"
+    "\\beta_{\\text{HML}}": "Value loading"
+    "\\lambda_{\\text{HML}}": "Value premium | 2.5%"
   lead: >-
-    Take a company with a risk free rate of 3%. Its market beta is 1.0 and the market premium 5%. Its
+    Take a company with a risk-free rate of 3%. Its market beta is 1.0 and the market premium 5%. Its
     size loading is 0.5 and the size premium 2%, and its value loading is 0.4 and the value premium 2.5%.
     Its cost of equity is 10%:
   draw: true
@@ -1505,6 +1755,12 @@ capitalized-r-and-d:
     Adjusted Invested Capital: v
   title: "Income of 90 after tax on 600 of capital is 15%, with research counted as an asset"
 organization-capital:
+  title: "Organization capital of 52.5: 50 last year, less depreciation, plus new spending"
+  names:
+    "\\delta": "Yearly wear of the stock"
+    "Organization Capital": "Organization Capital"
+    "SGA": "SGA"
+    "CPI": "CPI"
   lead: >-
     Take a company with a stock of organization capital of 50, of which 15% wears out in a year. It spends 11 on
     selling, general and administrative expenses that build know-how, which is 10 at the prices of the base year,
@@ -1519,8 +1775,8 @@ organization-capital:
     Organization Capital: a
     SGA: o
     CPI: v
-  title: 'Organization capital of 52.5: 50 last year, less wear, plus spending'
 cash-flow-return-on-investment-cfroi:
+  title: "At a rate of 12%, four cash flows of 30 and 14 of assets are worth 100"
   lead: >-
     Take a company whose assets cost 100 to buy and that earns gross cash flows of 30 a year for four years. At
     the end it still has assets of 14 that do not wear out, such as land. The rate that makes all of this worth
@@ -1536,8 +1792,16 @@ cash-flow-return-on-investment-cfroi:
     Gross Cash Flow: a
     CFROI: o
     Non Depreciating Assets: v
-  title: Rate of 12% makes four cash flows of 30 and 14 of assets worth 100
 creditgrades-model:
+  title: "Probability of 89.3% that the company has not defaulted after five years"
+  names:
+    "r": "Interest rate | 4%"
+    "R": "Share paid back after a default | 50%"
+    "\\text{Survival}(0)": "Chance of surviving today | 100%"
+    "H_{t}": "Value today of the defaults so far | 0.093"
+    "\\text{Survival}_{t}": "Chance of surviving to year t | 89.3%"
+    "t": "Years ahead | 5 years"
+  yaxis: "Chance that it still pays | %"
   lead: >-
     Take a company that has a chance of 89.3% to survive the next five years. A lender who gets half back after
     a default wants to be paid for that risk. H is the value today of the defaults up to that year. The extra interest
@@ -1556,4 +1820,20 @@ creditgrades-model:
     r: a
     R: o
     t: e
-  title: Chance of 89.3% that the company still pays after five years
+terminal-value:
+  names:
+    "\\text{FCF}": "Free cash flow in year five"
+    "g": "Growth after year five | 2%"
+    "\\text{WACC}": "Weighted average cost of capital"
+  yaxis: "Cash flow or terminal value | "
+  title: "All years after the fifth are worth 1,700"
+  lead: "Take a company with a cash flow of 100 in the fifth year. After that it grows by 2% a year, and investors ask for 8%:"
+  draw: true
+  alt: "Five small bars for the yearly cash flows and one very large bar for the terminal value."
+  formula: 0
+  numbers: "\\frac{[a:100] \\cdot (1 + [g:2\\%])}{[o:8\\%] - [g:2\\%]} = 1{,}700"
+  chart: "The terminal value is 78% of the total for all three companies. They share the same growth rate and cost of capital, and only those decide how large that part is:"
+  color:
+    "\\text{FCF}": a
+    "g": g
+    "\\text{WACC}": o
