@@ -13,7 +13,7 @@ Finance Toolkit:
     FINANCIAL_MODELING_PREP_KEY=$FINANCIAL_MODELING_PREP_API_KEY /root/.cache/website-tools/ftenv/bin/python \
         _scripts/article_charts/commodity-currencies.py
 
-The commodity basket is an equal-weighted average of the monthly log changes of twelve commodities with market prices
+The commodity basket is an equal-weighted average of the monthly log changes of twelve commodities whose prices change
 over the whole period. The Pink Sheet gives monthly average prices, so the currencies are monthly averages of the
 daily rates too; the forecast test uses month-end rates, so that the commodity month is over before the currency
 month starts. Months run from January 1984 (after the Australian dollar was floated in December 1983) to December
@@ -114,13 +114,13 @@ def main():
     charts["ccy-fifths"] = {
         "type": "bar",
         "title": "Average monthly change of three currencies by the move in commodity prices",
-        "subtitle": "against the US dollar, months ranked into fifths on the change in a basket of twelve commodities, January 1984 to December 2025",
+        "subtitle": "against the US dollar, by fifth of months on commodity prices, 1984 to 2025",
         "x": [f"{l} ({fifths['Basket'].iloc[i] * 100:+.1f}%)" for i, l in enumerate(labels)],
         "series": [{"name": NAMES[c], "data": [r(v) for v in fifths[c]]} for c in ["Australia", "Canada", "Euro Area"]],
         "format": "percent",
         "source": SOURCE,
         "note": [
-            "The basket is the equal-weighted average of the monthly changes in the World Bank's prices of WTI crude oil, US natural gas, copper, aluminium, nickel, zinc, gold, silver, wheat, maize, soybeans and beef. Each fifth holds about 100 of the 504 months; the label gives the basket's average change in that fifth.",
+            "Months from January 1984 to December 2025 are ranked into five groups on the change in the basket. The basket is the equal-weighted average of the monthly changes in the World Bank's prices of WTI crude oil, US natural gas, copper, aluminium, nickel, zinc, gold, silver, wheat, maize, soybeans and beef. Each fifth holds about 100 of the 504 months; the label gives the basket's average change in that fifth.",
             f"In the months in which the basket rose, the Australian dollar rose in {up['Australia']:.0%} and the euro in {up['Euro Area']:.0%}; in the months in which it fell, the Australian dollar rose in {down['Australia']:.0%} and the euro in {down['Euro Area']:.0%}.",
             "The Pink Sheet gives the average price of each month, so the exchange rates are monthly averages of the daily rates too. The euro before 1999 is the BIS series for the euro area.",
         ],
@@ -142,14 +142,14 @@ def main():
     charts["ccy-beyond"] = {
         "type": "bar",
         "title": "Change in each currency for a 10% rise in commodity prices",
-        "subtitle": "against the US dollar, from monthly changes, and beyond the dollar's move against the other major currencies and the S&P 500's move, January 1984 to December 2025",
+        "subtitle": "monthly changes, against the US dollar and beyond the dollar and shares, 1984 to 2025",
         "x": [NAMES[c] for c in order],
         "series": [{"name": "Against the dollar", "data": [r(v) for v in raw]},
                    {"name": "Beyond dollar and shares", "data": [r(v) for v in beyond]}],
         "format": "percent",
         "source": SOURCE_SPX,
         "note": [
-            "Each bar is the slope of a regression of the currency's monthly change on the basket's monthly change, multiplied by ten. The second bar adds two more drivers of the same month: the average change of the US dollar against the euro, the yen, the pound and the Swiss franc (leaving out the currency itself), and the change in the S&P 500.",
+            "Each bar is the slope of a regression of the currency's monthly change against the US dollar on the basket's monthly change, January 1984 to December 2025, multiplied by ten. The second bar adds two more drivers of the same month: the average change of the US dollar against the euro, the yen, the pound and the Swiss franc (leaving out the currency itself), and the change in the S&P 500.",
             f"With both added, the slope is {beyond[0] * 10:.2f} for the Australian dollar (t-value {tvals['Australia'][1]}, Newey-West) and {beyond[1] * 10:.2f} for the Canadian dollar (t-value {tvals['Canada'][1]}); for the euro it is {beyond[3] * 10:.2f} (t-value {tvals['Euro Area'][1]}).",
             "Monthly averages of the daily exchange rates and of the S&P 500's closes, to match the World Bank's monthly average prices.",
         ],
@@ -204,14 +204,14 @@ def main():
     charts["ccy-corr"] = {
         "type": "line",
         "title": "Correlation of the Australian and Canadian dollars with commodity prices",
-        "subtitle": "monthly changes against the US dollar and of the basket of twelve commodities, over the five years to each month, December 1988 to December 2025",
+        "subtitle": "monthly changes, over the five years to each month, 1988 to 2025",
         "x": [d.strftime("%Y-%m") for d in corr.index],
         "series": [{"name": c, "data": [r(v, 3) for v in corr[c]]} for c in corr.columns],
         "format": "ratio",
         "source": SOURCE,
         "markers": [{"x": "2003-05", "label": "Chen and Rogoff"}, {"x": "2008-09", "label": "Lehman"}],
         "note": [
-            f"Over every month from January 1984 the correlation is {periods['Australia'][3]} for the Australian dollar and {periods['Canada'][3]} for the Canadian dollar. Before 2003 it is {periods['Australia'][0]} and {periods['Canada'][0]}, from 2003 {periods['Australia'][1]} and {periods['Canada'][1]}, and from 2003 without the months from July 2008 to June 2009 and from February to May 2020 {periods['Australia'][2]} and {periods['Canada'][2]}.",
+            f"The correlation of each currency's monthly change against the US dollar with the change in the basket of twelve commodities, over the 60 months to each month. Over every month from January 1984 it is {periods['Australia'][3]} for the Australian dollar and {periods['Canada'][3]} for the Canadian dollar. Before 2003 it is {periods['Australia'][0]} and {periods['Canada'][0]}, from 2003 {periods['Australia'][1]} and {periods['Canada'][1]}, and from 2003 without the months from July 2008 to June 2009 and from February to May 2020 {periods['Australia'][2]} and {periods['Canada'][2]}.",
             "Chen and Rogoff's paper appeared in the Journal of International Economics in May 2003.",
         ],
     }
@@ -241,7 +241,7 @@ def main():
     charts["ccy-forecast"] = {
         "type": "bar",
         "title": "Share of months in which the currency's direction was called right",
-        "subtitle": "against the US dollar, from a regression on commodity prices fitted only on the months before, January 2000 to December 2025",
+        "subtitle": "against the US dollar, forecasts for each month, 2000 to 2025",
         "x": [NAMES[c] for c in ["Australia", "Canada"]],
         "series": [{"name": "With the month before", "data": [r(v, 3) for v in before]},
                    {"name": "With the same month", "data": [r(v, 3) for v in same]}],
@@ -270,15 +270,15 @@ def main():
     charts["ccy-baskets"] = {
         "type": "bar",
         "title": "Correlation with commodity prices by basket",
-        "subtitle": "monthly changes of the Australian and Canadian dollars against the US dollar and of each basket, January 1984 to December 2002 and January 2003 to December 2025",
+        "subtitle": "monthly changes, 1984 to 2002 and 2003 to 2025",
         "x": [row[0] for row in rows],
         "series": [{"name": "1984 to 2002", "data": [r(v, 3) for v in early]},
                    {"name": "2003 to 2025", "data": [r(v, 3) for v in late]}],
         "format": "ratio",
         "source": SOURCE,
         "note": [
-            "Broad is the basket of twelve commodities. Australia's own exports are iron ore, Australian coal, liquefied natural gas for Japan, gold, wheat, beef and aluminium, with equal weights. Oil is the World Bank's WTI price.",
-            f"Before 2003 the World Bank's iron ore price did not change in {stale['Iron ore cfr spot']:.0%} of months, the Australian coal price in {stale['Coal Australian']:.0%} and the Japanese gas price in {stale['Liquefied natural gas Japan']:.0%}, because they were set in yearly contracts or followed oil with a lag.",
+            "Correlation of the monthly change of each currency against the US dollar with the monthly change of each basket. Broad is the basket of twelve commodities. Australia's own exports are iron ore, Australian coal, liquefied natural gas for Japan, gold, wheat, beef and aluminium, with equal weights. Oil is the World Bank's WTI price.",
+            f"Before 2003 the World Bank's iron ore price did not change in {stale['Iron ore cfr spot']:.0%} of months, the Australian coal price in {stale['Coal Australian']:.0%} and the Japanese gas price in {stale['Liquefied natural gas Japan']:.0%}.",
         ],
     }
     print("baskets", [round(v, 2) for v in early], [round(v, 2) for v in late], stale)
