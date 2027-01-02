@@ -119,7 +119,7 @@
   var SYN = { holland: 'netherlands', dutch: 'netherlands', chip: 'semiconductor', chipmaker: 'semiconductor',
     stock: 'company', share: 'company', firm: 'company', fed: 'federal', profitable: 'profitability', profit: 'profitability',
     diversifier: 'diversify', diversification: 'diversify', listed: 'listing', traded: 'listing', trading: 'listing',
-    ticker: 'symbol', pe: 'earning', crypto: 'cryptocurrency', coin: 'cryptocurrency', forex: 'currency', fx: 'currency',
+    ticker: 'symbol', gld: 'gold', btcusd: 'bitcoin', btc: 'bitcoin', pe: 'earning', crypto: 'cryptocurrency', coin: 'cryptocurrency', forex: 'currency', fx: 'currency',
     japanese: 'japan', german: 'germany', french: 'france', swiss: 'switzerland', danish: 'denmark', norwegian: 'norway',
     spanish: 'spain', italian: 'italy', chinese: 'china', indian: 'india', canadian: 'canada', australian: 'australia',
     british: 'kingdom', uk: 'kingdom', korean: 'korea', european: 'europe', american: 'united', usa: 'united', us: 'united',
@@ -296,6 +296,43 @@
     b.addEventListener('click', function () { if (busy) clear(); if (!inPool(it)) setServer(it.server); ask(it.q, it); });
     return b;
   }
+  // a full analysis on the start screen: a drawing of its chart, its main figure and the question
+  function card(it) {
+    var thumb = document.getElementById('mcpc-t-' + it.id);
+    var fact = (it.conv && it.conv.nums || []).filter(function (x) { return !/Finance Database/.test(x.label); })[0];
+    if (!thumb || !thumb.content || !fact) return chip(it);
+    var b = chip(it, 'mcpc-chip mcpc-card');
+    b.title = it.q;
+    b.innerHTML = '<span class="mcpc-card__fact"><b>' + fact.value + '</b> ' + fact.label + '</span><span class="mcpc-card__title"></span>';
+    b.querySelector('.mcpc-card__title').textContent = it.title;
+    b.insertBefore(document.importNode(thumb.content, true), b.firstChild);
+    return b;
+  }
+  // the two ways to use the tools: the Python package, and the assistants (the sidebar's own links)
+  function getBox(srv, title) {
+    var fd = srv === 'fd', pip = 'pip install ' + (fd ? 'financedatabase' : 'financetoolkit');
+    var box = el('div', 'mcpc-get', (title ? '<p class="mcpc-get__title">' + title + '</p>' : '') +
+      '<div class="mcpc-get__way"><p><b>In Python:</b> ' + (fd ? 'free, without an API key.' : 'free and open source.') + ' <a href="/projects/' + (fd ? 'financedatabase' : 'financetoolkit') + '">Get started</a></p>' +
+      '<button type="button" class="mcp-copy mcpc-get__pip" data-copy="' + pip + '" title="Copy the install command"><code>' + pip + '</code><i class="fas fa-copy" aria-hidden="true"></i></button></div>' +
+      '<div class="mcpc-get__way"><p><b>In your assistant:</b> ask the same question there. <a href="' + mcpPage(srv) + '">How it works</a></p></div>');
+    var copy = box.querySelector('.mcpc-get__pip');
+    copy.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(pip).then(function () {
+        copy.querySelector('i').className = 'fas fa-check';
+        setTimeout(function () { copy.querySelector('i').className = 'fas fa-copy'; }, 1600);
+      }, function () {});
+    });
+    var row = root.querySelector('.mcpc-side .sidebar-connect__row').cloneNode(true);
+    Array.prototype.forEach.call(row.querySelectorAll('a'), function (a) {
+      a.setAttribute('href', a.getAttribute(fd ? 'data-href-fd' : 'data-href-ft'));
+      a.removeAttribute('data-href-ft');
+      a.removeAttribute('data-href-fd');
+    });
+    var assistants = el('div', 'sidebar-connect');
+    assistants.appendChild(row);
+    box.lastChild.appendChild(assistants);
+    return box;
+  }
   function mcpPage(s) { return s === 'fd' ? '/projects/financedatabase/mcp' : '/projects/financetoolkit/mcp'; }
   // starting points by line of work: the topics and featured conversations each one asks about first
   var ROLES = [
@@ -307,6 +344,9 @@
     { name: 'Trader', icon: 'fa-chart-line', ids: [], topics: ['Technical indicators', 'Options', 'Market movers', 'Cryptocurrencies', 'Currencies'] },
     { name: 'Quant', icon: 'fa-square-root-variable', ids: ['ex-diversification'], topics: ['Statistics', 'Risk', 'Portfolios', 'Categories'] }
   ];
+  // the first four on the start screen, each with another kind of chart
+  var START = { ft: ['ex-stocks-bonds-longrun', 'ex-mag7', 'ex-gov-debt', 'ex-diversification'],
+    fd: ['ex-asia-chips', 'ex-eu-pharma', 'ex-treasury-etfs', 'ex-japan-banks'] };
   var role = null;
   function rolePicks(r) {
     var p = pool();
@@ -351,22 +391,22 @@
     if (role && rolePicks(role).length < 3) role = null;
     renderRoles();
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
-    $('.mcpc-welcome__sub').innerHTML = (topic
-      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', in Python and with AI.'
-      : (function () { var n = p.filter(function (it) { return it.kind === 'featured'; }).length; return n + ' full analyses and ' + (p.length - n) + ' quick lookups'; })() + ', in Python and with AI. Type your own question and I will find the closest one.') +
-      ' For live data, ' + live() + '.';
+    $('.mcpc-welcome__sub').textContent = topic
+      ? list.length + ' example prompts on ' + topic.toLowerCase() + ', each with its answer, the Python code and the formula.'
+      : 'Free and open source: ' + (server === 'fd' ? '300,000+ stocks, ETFs and indices' : '1400+ financial metrics') +
+        ', for Python and for assistants like Claude and ChatGPT. Every answer shows its steps and code' + (server === 'fd' ? '.' : ', and the formulas behind it.');
+    var start = $('.mcpc-start');
+    start.innerHTML = '';
+    if (!topic) start.appendChild(getBox(server));
     var box = $('.mcpc-chips');
     box.innerHTML = '';
     var picks;
     if (topic) picks = shuffle(list).slice(0, 4);
     else if (role) picks = rolePicks(role);
     else {
-      // four full analyses (the picked server's own first, then those that combine both servers),
-      // with lookups only when there are fewer than four
-      picks = analyses(p, 4);
-      if (picks.length < 4) picks = picks.concat(shuffle(p.filter(function (it) { return picks.indexOf(it) < 0; })).slice(0, 4 - picks.length));
+      picks = START[server].map(byId).filter(Boolean);
     }
-    picks.forEach(function (it) { box.appendChild(chip(it)); });
+    picks.forEach(function (it) { box.appendChild(card(it)); });
     $('.mcpc-shuffle').hidden = p.length <= 4;
   }
   function showTopic(name) {
@@ -383,7 +423,7 @@
     var picks = role && !topic ? rolePicks(role)
       : topic ? shuffle(p).slice(0, 4)
       : analyses(p, 4);
-    picks.forEach(function (it) { box.appendChild(chip(it)); });
+    picks.forEach(function (it) { box.appendChild(card(it)); });
   });
 
   // ---- suggestions while typing ----------------------------------------------------------
@@ -465,6 +505,14 @@
     return m.querySelector('.mcpc-msg__body');
   }
 
+  // What people type tells me which answers are missing. Recorded with the answer it led to, once
+  // one is opened; without who typed it, and without what could say so
+  function typed(text, it, how) {
+    text = text.trim().replace(/\s+/g, ' ').replace(/\S+@\S+|(https?:\/\/|www\.)\S+|[+\d][\d\s().-]{6,}\d/g, '[removed]').slice(0, 150);
+    if (text.length < 3 || typeof window.plausible !== 'function') return;
+    window.plausible('Playground Question', { props: { question: text, answer: it ? it.id : 'none', how: how, server: server } });
+  }
+
   function ask(text, it) {
     if (!text.trim()) return;
     if (busy) {
@@ -472,6 +520,8 @@
       if (!it) return;
       halt();
     }
+    // an example picked after typing; a question that was sent is recorded with its match
+    if (it && input.value.trim()) typed(input.value, it, 'picked');
     input.value = '';
     resize();
     matchBox.hidden = true;
@@ -491,9 +541,11 @@
       var best = mine.length ? mine[0].score : 0;
       // the other server has a clearly better answer: switch to it
       if (all[0] && all[0].score >= ANSWER && all[0].score > best + 0.15) {
+        typed(text, all[0].it, 'matched');
         setServer(all[0].it.server);
         return play(text, all[0].it, true);
       }
+      typed(text, best >= ANSWER ? mine[0].it : null, best >= ANSWER ? 'matched' : 'no answer');
       if (best >= ANSWER) return play(text, mine[0].it);
       miss(mine, all[0] && all[0].score >= ANSWER ? all[0].it : null);
     });
@@ -677,7 +729,11 @@
         ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>With the MCP server</span> <small>' + used + ' used</small>'
         : '<i class="fas fa-wrench" aria-hidden="true"></i> <span>Used ' + used + '</span>';
       return wait(250);
-    }).then(function () { if (code) end(); else tools.open = false; }, function (e) { end(); throw e; });
+    }).then(function () {
+      if (code) end();
+      // beside the code the calls stay open; in a narrow window the answer comes first
+      if (!code || scroller.clientWidth < 980) tools.open = false;
+    }, function (e) { end(); throw e; });
   }
 
   function play(text, it, switched) {
@@ -780,13 +836,9 @@
     row.appendChild(copy);
     if (extra) row.appendChild(extra);
     if (asof) row.appendChild(el('span', 'mcpc-asof', '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> ' + asof));
-    var name = srv === 'both' ? 'the Finance Toolkit and Finance Database MCP servers' : 'the ' + SERVERS[srv].name + ' MCP server';
-    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This is a saved answer. For live data, run the Python code yourself or connect ' + name +
-      ' to Claude, ChatGPT or Cursor.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
-    live.href = mcpPage(srv === 'fd' ? 'fd' : 'ft');
     var wrap = el('div', 'mcpc-end');
     wrap.appendChild(row);
-    wrap.appendChild(live);
+    wrap.appendChild(getBox(srv, 'Get this with live data'));
     return wrap;
   }
 
@@ -794,7 +846,7 @@
   // first what is measured (the filters, each metric's definition and formula), then the
   // charts, then the conclusion
   function playFeatured(body, c, docs) {
-    var measures = (docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; });
+    var measures = (docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.design.length ? [] : d.formulas.slice(0, 3), lead: d.lead, design: d.design }; });
     var py = document.getElementById('mcpc-py-' + c.id);
     return runTools(body, c.tools, py && py.content).then(function () {
       if (!c.intro) return;
@@ -859,13 +911,13 @@
   // the measures of an answer (definition and formula): one in the text before the charts,
   // several folded away at its end and typeset when first opened
   function formulas(list, open) {
-    list = list.filter(function (x) { return x.tex.length || x.def; });
+    list = list.filter(function (x) { return x.tex.length || x.def || x.design.length; });
     if (!list.length) return null;
     var box;
     if (open) box = el('div', 'mcpc-formulas mcpc-formulas--open', '<div class="mcpc-formulas__body"></div>');
     else {
       var defs = list.some(function (x) { return x.def; });
-      var n = list.reduce(function (a, x) { return a + x.tex.length; }, 0);
+      var n = list.reduce(function (a, x) { return a + (x.tex.length || (x.design.length ? 1 : 0)); }, 0);
       var label = defs ? (list.length === 1 ? 'Definition and formula' : 'Definitions and formulas') : n === 1 ? 'Formula' : 'Formulas';
       box = el('details', 'mcpc-formulas', '<summary><i class="fas fa-square-root-variable" aria-hidden="true"></i> <span>' +
         label + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
@@ -880,6 +932,11 @@
         f.appendChild(a);
       }
       if (x.def) f.appendChild(el('p', 'mcpc-formula__def', esc(x.def)));
+      // as on the docs page: the example in words, its terms in colour and the formula with its numbers
+      if (x.design.length) {
+        if (x.lead) f.appendChild(el('div', 'mcpc-formula__def', x.lead));
+        x.design.forEach(function (n) { f.appendChild(design(n)); });
+      }
       x.tex.forEach(function (t) {
         splitTex(t).forEach(function (v) {
           var box = el('div', 'mcpc-formula__var');
@@ -1037,22 +1094,23 @@
       var page = new DOMParser().parseFromString(html, 'text/html');
       var content = page.querySelector('.page__content');
       if (!content) throw new Error('no content');
-      var explain = [], formulas = [], flow = [];
+      var explain = [], formulas = [], flow = [], design = [], lead = '', intro = '', read = '';
       var nodes = Array.prototype.slice.call(content.childNodes);
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        // a page with an illustration: its example is told in words, then the formula with the example's
-        // numbers; the sentence that introduces the chart stays with the chart
-        if (n.nodeType === 1 && n.classList.contains('docs-ill-formula')) {
-          (n.textContent.match(/\\\[[\s\S]*?\\\]/g) || []).forEach(function (t) {
-            t = t.replace(/\\class\{il-\w\}/g, '');
-            formulas.push(t); flow.push({ tex: t });
-          });
+        // a page with an illustration: its drawing, table of terms, coloured formula and steps come over
+        // as they are (the same styles draw them here)
+        if (n.nodeType === 1 && n.matches('.docs-ill, .docs-ill-terms, .docs-ill-formula, .docs-ill-steps')) {
+          flow.push({ node: n });
+          if (n.matches('.docs-ill-terms, .docs-ill-formula')) design.push(n);
           continue;
         }
         var beside = n.nodeType === 1 && n.nextElementSibling;
+        // the sentence that introduces the chart stays with the chart
         if (beside && beside.classList.contains('docs-ill-chart')) break;
-        if (beside && beside.classList.contains('docs-ill')) { flow.push({ html: n.outerHTML.replace(/:(<\/p>)$/, '.$1') }); continue; }
+        if (beside && beside.classList.contains('docs-ill')) { lead = n.outerHTML; flow.push({ html: lead }); continue; }
+        // after how to read the metric the page goes on with its background, a link away
+        if (read && n.nodeType === 1 && n.tagName === 'P' && !/:$/.test(read)) break;
         if (n.nodeType === 1 && (n.id === 'formula' || n.id === 'interpretation') && n.tagName !== 'P') continue;  // the text goes on under them
         if (n.nodeType === 1 && (n.classList.contains('docs-example') || /^H[1-6]$/.test(n.tagName) || n.classList.contains('docs-next'))) break;
         if (n.nodeType === 3) {
@@ -1067,9 +1125,12 @@
         if (n.tagName === 'P' && /formula is as follows|formulas? (are|is):?$|^the formula/i.test(txt)) { flow.push({ html: n.outerHTML }); continue; }
         if (n.tagName === 'P' || n.tagName === 'UL' || n.tagName === 'OL') {
           explain.push({ html: n.outerHTML, list: n.tagName !== 'P' });
+          if (read || n.id === 'interpretation') read = txt;
           flow.push({ html: n.outerHTML });
         }
       }
+      var chartBox = content.querySelector('.docs-ill-chart'), before = chartBox && chartBox.previousElementSibling;
+      if (before && before.tagName === 'P') intro = before.innerHTML;
       var ex = content.querySelector('.docs-example');
       var result = null, label = '';
       if (ex) {
@@ -1094,9 +1155,20 @@
       var shown = content.querySelector('.docs-ill-chart');
       if (shown) result = { chart: shown.querySelector('.ft-chart'), table: shown.querySelector('.docs-ill-table__result') || shown.querySelector('.docs-output') };
       var h1 = page.querySelector('.page__title');
-      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result,
+      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, design: design, lead: lead, intro: intro, label: label, result: result,
         code: content.querySelector('[data-panel="python"].ft-chart-panel .highlight') };
     });
+  }
+
+  // a part of a docs page, here; formulas that are folded away are typeset when opened
+  function design(node) {
+    var n = document.importNode(node, true);
+    if (n.tagName === 'DETAILS') n.addEventListener('toggle', function () {
+      if (!n.open || n.dataset.done) return;
+      n.dataset.done = '1';
+      typeset(n);
+    });
+    return n;
   }
 
   function playDoc(body, it, doc) {
@@ -1118,8 +1190,8 @@
         var steps = Promise.resolve();
         flow.slice(first ? 1 : 0).forEach(function (x) {
           steps = steps.then(function () {
-            var n = x.tex ? formulaBlock(x.tex) : el('div', 'mcpc-prose', x.html);
-            return appear(body, n).then(function () { if (x.tex) typeset(n); else mathIn(n); });
+            var n = x.node ? design(x.node) : x.tex ? formulaBlock(x.tex) : el('div', 'mcpc-prose', x.html);
+            return appear(body, n).then(function () { if (x.tex) typeset(n); else if (n.tagName !== 'DETAILS') mathIn(n); });
           });
         });
         return steps;
@@ -1129,7 +1201,9 @@
       if (aka) body.appendChild(el('p', 'mcpc-aka', aka.aka));
       if (!doc.result) return;
       var box = el('div', 'mcpc-result');
-      box.appendChild(el('p', 'mcpc-label', '<i class="fas fa-chart-simple" aria-hidden="true"></i> ' + esc(doc.label.replace(/^Example/, 'Result') || 'Result')));
+      // the docs page says what the chart shows; without that, a plain label
+      if (doc.intro) { box.appendChild(el('p', 'mcpc-answer mcpc-result__intro', doc.intro)); mathIn(box); }
+      else box.appendChild(el('p', 'mcpc-label', '<i class="fas fa-chart-simple" aria-hidden="true"></i> ' + esc(doc.label.replace(/^Example/, 'Result') || 'Result')));
       if (doc.result.chart) {
         var chart = document.importNode(doc.result.chart, true);
         chart.ftShown = false;
@@ -1158,7 +1232,7 @@
         var step = body.querySelector('.mcpc-tools li');
         if (got && got.text && step) addReturned(step, esc(got.text));
         if (got && got.to) asof = 'Saved answer, data to ' + got.to;
-        var said = spec && takeaway(spec, doc.title || d.i);
+        var said = !doc.intro && spec && takeaway(spec, doc.title || d.i);
         if (!said) return;
         var p = el('p', 'mcpc-answer');
         body.appendChild(p);
@@ -1302,20 +1376,17 @@
   // inline formulas in the explanation, \( ... \), as the docs pages write them
   function hasTex(s) { return /\\\(|\\\[/.test(s); }
   function mathIn(node) { if (hasTex(node.textContent)) typeset(node); }
-  // formulas are drawn with MathJax, loaded the first time one is shown
+  // formulas are drawn with MathJax, loaded the first time one is shown and set up as on the docs
+  // pages (_includes/head/custom.html)
   var mathjax = null;
   function typeset(node) {
     if (!mathjax) {
       mathjax = new Promise(function (resolve, reject) {
         if (window.MathJax && window.MathJax.typesetPromise) return resolve();
-        window.MathJax = {
-          output: { displayOverflow: 'linebreak', linebreaks: { inline: false } },
-          options: { menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } } },
-          startup: { typeset: false, ready: function () { window.MathJax.startup.defaultReady(); window.MathJax.startup.promise.then(resolve); } }
-        };
         var s = document.createElement('script');
         s.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js';
         s.async = true;
+        s.onload = function () { window.MathJax.startup.promise.then(resolve, reject); };
         s.onerror = reject;
         document.head.appendChild(s);
       });

@@ -1,4 +1,5 @@
 - id: ex-asml
+  thumb: mcp-asml-price
   server: ft
   asof: 2 October 2026
   question: 'Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?'
@@ -51,6 +52,7 @@
   icon: fa-microchip
   keywords: asml applied materials amat lam research lrcx kla klac semiconductor equipment chip chipmaker investment case thesis premium valuation expensive cheap roic return on invested capital ev ebitda price earnings pe returns drawdown risk compare peers buy
 - id: ex-bank-solvency
+  thumb: mcp-banks-lev
   server: ft
   asof: 2 October 2026
   question: Which of Europe's largest banks is the most solid, and does the market pay for it?
@@ -101,6 +103,7 @@
   icon: fa-landmark
   keywords: bank banks banking europe european solid solvency safe leverage equity multiplier capital debt unicredit bnp paribas societe generale ing santander deutsche bank return on equity roe price to book pb market pays
 - id: ex-us-cycle
+  thumb: mcp-macro-curve
   server: ft
   asof: 2 October 2026
   question: Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.
@@ -150,6 +153,7 @@
   icon: fa-earth-americas
   keywords: us usa united states america economy economic cycle recession yield curve inversion inverted treasury 10 year 2 year spread inflation cpi policy rate fed federal reserve interest rates unemployment jobs gdp growth macro
 - id: ex-diversification
+  thumb: mcp-div-corr
   server: ft
   asof: 2 October 2026
   question: My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?
@@ -359,6 +363,7 @@
   icon: fa-building
   keywords: dutch netherlands holland amsterdam euronext technology tech communication telecom media large mega cap companies stocks asml prosus kpn universal music
 - id: ex-dutch-margins
+  thumb: mcp-chat-nl-rank
   server: both
   asof: 29 November 2026
   title: Dutch tech margins
@@ -397,6 +402,7 @@
   - value: 42.4% → 29.3%
     label: BESI, 2021 to 2025
 - id: ex-japan-chips
+  thumb: mcp-chat-jp-rank
   server: both
   asof: 29 November 2026
   title: Japanese chip margins
@@ -434,6 +440,7 @@
   - value: −24.0% → 37.1%
     label: Kioxia, 2023 to 2025
 - id: ex-treasury-etfs
+  thumb: mcp-chat-tsy-returns
   server: both
   asof: 29 November 2026
   title: Vanguard Treasury ETFs
@@ -471,10 +478,11 @@
   - value: '6'
     label: ETFs from the Finance Database
   - value: −39.2%
-    label: EDV in 2022
+    label: return of EDV in 2022, the worst of the four
   - value: +8.9% vs −49.2%
     label: VGSH vs EDV, 2021 to 2025
 - id: ex-mag7
+  thumb: mcp-mag7-value
   server: ft
   asof: 18 December 2026
   question: Which of the Magnificent Seven earns its valuation? Compare Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla on return on invested capital, free cash flow margin and price-to-earnings, and on how far each fell in 2022.
@@ -514,6 +522,7 @@
   icon: fa-scale-balanced
   keywords: magnificent seven mag7 apple aapl microsoft msft alphabet google googl amazon amzn nvidia nvda meta facebook tesla tsla valuation expensive cheap roic return on invested capital free cash flow margin price earnings pe 2022 drawdown fell compare market pays premium
 - id: ex-2022-shelter
+  thumb: mcp-shelter-returns
   server: ft
   asof: 18 December 2026
   question: 'In 2022 shares and bonds fell together. What actually held up: gold, commodities, short-term Treasury bills, energy shares, value shares, the dollar?'
@@ -552,6 +561,7 @@
   icon: fa-shield-halved
   keywords: 2022 shelter hedge diversify diversification bonds stocks fell together gold commodities bills treasury energy value dollar correlation drawdown inflation shock 2023 portfolio
 - id: ex-eu-pharma
+  thumb: mcp-pharma-price
   server: both
   asof: 18 December 2026
   title: European pharma ranking
@@ -602,6 +612,7 @@
   - value: 5.6%
     label: Sanofi ROIC 2025, the lowest
 - id: ex-sector-etfs
+  thumb: mcp-sectors-sharpe
   server: ft
   asof: 18 December 2026
   question: Which US sector earned the best return for its risk over the last ten years, and how much did each fall in 2022? Compare the eleven Select Sector SPDR ETFs with SPY.
@@ -642,6 +653,7 @@
   icon: fa-scale-balanced
   keywords: sector sectors etf etfs select sector spdr xlk xlv xlf xly xlp xle xli xlb xlu xlre xlc spy technology tech health care healthcare utilities energy financials industrials materials real estate communication consumer staples discretionary sharpe ratio return risk volatility drawdown 2022 bear market portfolio
 - id: ex-japan-banks
+  thumb: mcp-jpbanks-roe
   server: both
   asof: 18 December 2026
   title: Japanese bank returns and prices
@@ -688,6 +700,7 @@
   - value: 10x vs 12x
     label: price to book per point of return, Trust vs Mizuho
 - id: ex-yield-curve
+  thumb: mcp-curve-spread
   server: ft
   asof: 18 December 2026
   question: The US yield curve was inverted for longer than ever. What did earlier inversions predict, and where is the curve now?
@@ -732,6 +745,7 @@
   keywords: yield curve inversion inverted inverts 10 year 2 year 3 month spread slope recession recessions downturn warning signal predict forecast predicts stock market drawdown s&p 500 sp500 history us treasury rates term spread
 
 - id: ex-buybacks
+  thumb: mcp-buybacks-shares
   server: ft
   asof: 18 December 2026
   question: Which of Apple, Microsoft, Alphabet, Meta, Oracle, Amgen, Home Depot and Visa cut their share count the most since 2015, and how much of their earnings per share growth came from buybacks rather than higher profit?
@@ -768,6 +782,7 @@
   keywords: buyback buybacks share count shares outstanding dilution repurchase repurchases earnings per share eps per share profit net income apple aapl microsoft msft alphabet google googl meta facebook oracle orcl amgen amgn home depot hd visa v large companies since 2015 split growth fewer shares
 
 - id: ex-dividend-trap
+  thumb: mcp-divtrap-cover
   server: ft
   asof: 18 December 2026
   question: "Which high dividend payers can actually afford the dividend? Verizon, AT&T, Altria, Coca-Cola, Procter & Gamble, Johnson & Johnson, ExxonMobil and Chevron."
@@ -812,6 +827,7 @@
   keywords: dividend dividends payout yield afford affordable covered covers cover free cash flow fcf verizon vz at&t t altria mo coca-cola ko procter gamble pg johnson jnj exxon xom chevron cvx net debt ebitda leverage total return high yield income income investors compare eight
 
 - id: ex-airlines
+  thumb: mcp-airlines-debt
   server: ft
   asof: 18 December 2026
   question: Which of Delta, United, Ryanair, Lufthansa, Air France-KLM and easyJet is financially strongest? Compare their debt, margins and valuation, and how each fared in 2020.
@@ -860,6 +876,7 @@
   keywords: airline airlines airline stocks aviation ryanair delta dal united ual lufthansa air france-klm easyjet strongest financially strong debt leverage net debt ebitda margin operating margin valuation ev ebitda expensive cheap 2020 covid pandemic fall recovery compare
 
 - id: ex-oil-majors
+  thumb: mcp-oil-cash
   server: ft
   asof: 18 December 2026
   question: 'Which of the big oil companies, ExxonMobil, Chevron, Shell, TotalEnergies and BP, turns the oil price into cash best? I want free cash flow margin, returns on capital, debt and valuation for 2019 to 2025.'
@@ -900,6 +917,7 @@
   keywords: oil major majors exxon exxonmobil xom chevron cvx shell shel totalenergies total tte bp british petroleum cash flow free cash margin fcf roic return on invested capital net debt ebitda ev ebitda valuation compare ranking oil price energy 2020 2022 swing
 
 - id: ex-inflation-rates
+  thumb: mcp-infl-rates
   server: ft
   asof: 18 December 2026
   question: "How hard did central banks hit back at the 2022 inflation: compare inflation and policy rates in the US, the euro area, the UK, Japan, Switzerland and Brazil."
@@ -945,6 +963,7 @@
   keywords: inflation policy rate central bank federal reserve fed ecb european central bank bank of england boe bank of japan boj swiss national bank snb brazil selic real rate real interest rate hike hikes tightening 2022 headline core cpi us euro area uk japan switzerland
 
 - id: ex-gov-debt
+  thumb: mcp-debt-level
   server: ft
   asof: 18 December 2026
   question: Which large economies carry the most government debt, and how has it moved since 2007? Compare Japan, Italy, the United States, France, the United Kingdom, Germany and the Netherlands.
@@ -986,6 +1005,7 @@
   keywords: government debt public debt sovereign deficit bond yield 10 year borrowing cost interest burden gdp japan italy united states france united kingdom germany netherlands compare history since 2007 macro
 
 - id: ex-small-large
+  thumb: mcp-smallcap-growth
   server: ft
   asof: 18 December 2026
   question: 'Have small companies beaten large ones since 2000? Compare the Russell 2000 (IWM) with the S&P 500 (SPY) since then: return, risk and the biggest falls.'
@@ -1028,6 +1048,7 @@
   keywords: small cap small caps smallcap russell 2000 iwm s&p 500 sp500 spy index large cap size premium return risk volatility drawdown fall beat outperform compare 2000 dot-com growth of a dollar
 
 - id: ex-stocks-bonds-longrun
+  thumb: mcp-longrun-rolling
   server: ft
   asof: 18 December 2026
   question: Over how many years do stocks beat bonds? Use the long history of US stocks and Treasury bonds and show how often shares won over 1, 5, 10 and 20 years.
@@ -1066,6 +1087,7 @@
   keywords: stocks bonds equities treasuries long run holding period time horizon rolling windows history 1872 real return inflation shiller jordà schularick taylor jst macrohistory how often win beat outperform stock market risk
 
 - id: ex-nl-financials
+  thumb: mcp-nlfin-roe
   server: both
   asof: 18 December 2026
   title: Dutch banks and insurers
@@ -1116,6 +1138,7 @@
     label: NN Group return on equity 2025, the lowest
 
 - id: ex-asia-chips
+  thumb: mcp-asiachips-margin
   server: both
   asof: 18 December 2026
   title: Taiwan and Korea chipmakers
@@ -1164,6 +1187,7 @@
     label: SK hynix operating margin 2023, a loss
 
 - id: ex-eu-utilities
+  thumb: mcp-utilities-debt
   server: both
   asof: 18 December 2026
   title: Europe's utilities, debt against dividends
@@ -1218,6 +1242,7 @@
     label: Fortum payout ratio, 2025, dividend above earnings
 
 - id: ex-eu-luxury
+  thumb: mcp-luxury-margin
   server: both
   asof: 18 December 2026
   title: European luxury margins and returns
@@ -1267,6 +1292,7 @@
     label: Kering return on invested capital 2024, down from 15.4% in 2021
 
 - id: ex-regional-banks
+  thumb: mcp-regbanks-path
   server: ft
   asof: 18 December 2026
   question: "How did JPMorgan, Bank of America, Citigroup and Wells Fargo fare in the March 2023 banking crisis compared with regional banks such as Regions, KeyCorp, Zions, Truist, First Horizon and Western Alliance, and who recovered?"
@@ -1313,6 +1339,7 @@
   keywords: bank banks banking crisis svb silicon valley regional regions keycorp zions truist first horizon western alliance jpmorgan jpm bank of america bofa citigroup citi wells fargo kre etf drawdown fall recovery recovered price to book pb return on equity roe valuation survivors march 2023 2023 stress
 
 - id: ex-euro-investor
+  thumb: mcp-euro-growth
   server: ft
   asof: 18 December 2026
   question: What did the S&P 500 return for a euro investor since 2010, once currency is counted, and how much did the dollar move against the euro?
