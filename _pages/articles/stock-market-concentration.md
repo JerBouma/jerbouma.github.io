@@ -4,7 +4,7 @@ seo_title: "Stock Market Concentration: The Ten Largest US Stocks Tested"
 date: 2038-11-23 15:00:00 +0100
 last_modified_at: 2038-11-23
 permalink: /articles/stock-market-concentration
-excerpt: "At the end of 2025 the ten largest US companies were worth 38% of the whole US stock market, up from 16% at the end of 2010. After the last peak they fell behind the rest for twelve years, then led for thirteen, and over 25 years the gap could simply be chance."
+excerpt: "At the end of 2025 the ten largest US companies were worth 38% of the whole US stock market, more than twice their share of 2010. They fell behind the rest of the market after 2000 and pulled ahead after 2012, and over 25 years the difference could simply be chance."
 description: "Stock market concentration tested: the ten largest US companies reached 38% of the market by 2025. Did the giants lag the rest, from 2000 to 2025 and since 1926?"
 layout: single
 classes: wide-sidebar article-document
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "A market where ten companies weigh as much as thousands of others looks fragile, and a well-known argument says the largest companies tend to disappoint. I tested whether the giants at the top of the US market went on to lag the rest."
 key_points:
-  - "The ten largest US companies were worth 38% of the whole US stock market at the end of 2025, against about 16% at the end of 2010 and 19% at the end of 2000."
-  - "Held for a year after each year-end, the ten largest returned 9.7% a year from 2001 to 2025 and the rest of the market 8.7%, a gap that could simply be chance: they lagged by more than 3 points a year until 2012 and led by more than 5 points from 2013."
-  - "The risk that did change is diversification: at the end of 2025 the market was as concentrated as a portfolio of 50 equal-sized companies, against about 190 at the end of 2000, and the ten largest made up about half of the market's return in 2022, 2024 and 2025."
+  - "At the end of 2025 the ten largest US companies were worth 38% of the whole US stock market, more than twice their share at the end of 2010."
+  - "The giants fell behind the rest of the market for about a decade after 2000 and pulled ahead after 2012. Over the 25 years together they earned a little more, a difference that could simply be chance."
+  - "What did change is diversification: in 2022, 2024 and 2025 about half of the market's return came from just ten companies."
 cover:
   image: /assets/images/articles/stock-market-concentration/cover.jpg
   alt: "A dark painting of a naked giant with raised fists striding through clouds above a landscape, seen from behind and turned to the left."
@@ -28,21 +28,21 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-At the end of 2025 the ten largest US companies were worth about 38% of the whole US stock market. Nvidia alone, the largest, was worth about 7%. Fifteen years earlier, at the end of 2010, the ten largest made up about 16%, and even at the end of 2000, after the rise of the technology stocks of the late 1990s, about 19%.
+At the end of 2025 the ten largest US companies were worth about 38% of the whole US stock market. At the end of 2010 they made up about 16%, so their share more than doubled in fifteen years.
 
-Do companies that grow this large go on to lag the rest of the market? Over the 25 years I could test, they did not, at least not in a way the data can tell apart from chance. After the end of 2000 the ten largest fell behind for twelve years, and from 2013 they pulled ahead for thirteen. Whatever they returned, a market this concentrated is less diversified: it rests on fewer companies, so a setback at a few of them moves the whole market. This test covers what the largest companies returned, which is a separate question from that risk. It uses the members of the S&P 500 at every year-end from 2000 to 2025, Kenneth French's data on all US stocks, and his portfolios of the largest US companies from 1926 as a longer check.
+Do companies that grow this large go on to lag the rest of the market? Over the 25 years I could test, the data can't say they did. The ten largest fell behind after the dot-com bubble burst in 2000 and pulled ahead from 2013, and over the whole period the difference could simply be chance. Whatever they returned, a market this concentrated is less diversified: it rests on fewer companies, so a setback at a few of them moves the whole market. I use the members of the S&P 500 at every year-end from 2000 to 2025, Kenneth French's data on all US stocks, and his portfolios of the largest US companies from 1926 as a longer check.
 
 ## Top Dogs Should Fall Behind
 
 A market-weighted index holds each company in proportion to its market value. In William Sharpe's capital asset pricing model that is simply the market, the portfolio all investors hold together, and the size of a company says nothing about its expected return. A company is large because investors expect a lot from it, and the price already reflects that.
 
-Robert Arnott and Lillian Wu argued in 2012 that the largest companies, the "top dogs", tend to disappoint those expectations.[^arnott] They found that the largest company of each sector tended to earn less than both its sector and the market as a whole. Their explanation is that the company at the top has everyone against it: competitors, resentful customers and governments. Hendrik Bessembinder showed a related fact in 2018: most of the wealth the US stock market created since 1926 came from a small number of companies.[^bessembinder] A market that rests on a few giants therefore matters for every index investor.
+Robert Arnott and Lillian Wu argued in 2012 that the largest companies, the "top dogs", tend to disappoint those expectations.[^arnott] They found that the largest company of each sector tended to earn less than both its sector and the market as a whole. Their explanation is that the company at the top has everyone against it: competitors, resentful customers and governments. Hendrik Bessembinder showed a related fact in 2018: most of the wealth the US stock market created since 1926 came from a small number of companies.[^bessembinder] So a market that rests on a few giants matters for every index investor.
 
-The single largest US company is a clear example. From every year-end from 2000 to 2011, the largest company of the moment (General Electric, Microsoft or ExxonMobil) earned less than the US market over the next ten years. ExxonMobil, the largest at the end of 2011, earned less than 1% a year over the next decade, against about 17% for the market. Apple broke the pattern: the largest company from the end of 2012, it beat the market over each of the following ten-year spans in the data. That is only four companies, in ten-year spans that overlap, so I take it as an illustration of the idea rather than a test.
+The single largest US company shows the idea at work. At every year-end from 2000 to 2011 the largest company of the moment, General Electric, Microsoft or ExxonMobil, earned less than the US market over the next ten years. Apple, the largest from the end of 2012, broke the pattern and beat the market over every ten-year span that followed. That is only four companies, so I take it as an illustration of the idea rather than a test.
 
-## The Ten Largest Rose to 38% of the Market
+## The Giants' Share of the Market More Than Doubled
 
-I measure concentration as the market value of the ten largest US companies as a share of the market value of all US common stocks. Each company counts once, so Alphabet's two share classes are one company. The share fell in the 2000s and rose steeply after the mid-2010s:
+I measure concentration as the market value of the ten largest US companies as a share of all US common stocks, counting each company once. That share fell in the 2000s and rose steeply after the mid-2010s:
 
 {% capture code_share %}
 ```python
@@ -80,13 +80,13 @@ concentration = pd.DataFrame({"Ten largest": share, "Effective number of compani
 
 **The ten largest US companies were worth 38% of the US stock market at the end of 2025, more than twice the 16% of the end of 2010.**
 
-Most of the rise came after 2019, through the pandemic and the boom in spending on artificial intelligence that followed it. The ten largest at the end of 2025 were Nvidia, Apple, Alphabet, Microsoft, Amazon, Meta, Broadcom, Tesla, Berkshire Hathaway and Eli Lilly. Of the ten largest at the end of 2000, only Microsoft was still among them. Within the S&P 500 alone, the ten largest came to 41% at the end of 2025.
+Most of the rise came after 2019, through the pandemic and the boom in spending on artificial intelligence that followed it. The ten largest at the end of 2025 were Nvidia, Apple, Alphabet, Microsoft, Amazon, Meta, Broadcom, Tesla, Berkshire Hathaway and Eli Lilly. Of the ten largest at the end of 2000, only Microsoft was still among them.
 
-The third tab puts the same change in terms of diversification. The effective number of companies is the number of equal-sized companies that would be as concentrated as the market. At the end of 2025 the US market was as concentrated as a portfolio of 50 equal-sized companies, against about 190 at the end of 2000 and 200 at the end of 2014, even though it held thousands of companies each time.
+Another way to see the change is to ask how many companies of equal size would make a market just as concentrated. At the end of 2010 the US market was as concentrated as about 200 equal-sized companies, and at the end of 2025 as about 50, even though it held thousands of companies both times.
 
-## The Giants Lagged for Twelve Years, Then Led
+## The Giants First Lagged, Then Led
 
-The test follows the ten largest companies of each year-end through the next calendar year, with dividends, at the weights they had at the start. The rest of the market is every other US stock. If top dogs disappoint, the ten largest should mostly earn less than the rest:
+I followed the ten largest companies of each year-end through the next calendar year, with dividends, and compared them with every other US stock. If top dogs disappoint, the ten largest should mostly have earned less:
 
 {% capture code_after %}
 ```python
@@ -112,15 +112,15 @@ rest_of_market = (market - share_at_start * ten_largest) / (1 - share_at_start)
 {% endcapture %}
 {% include ft-chart.html id="mcn-after" src="/assets/data/article-charts.json" label="Return of the ten largest US companies minus the rest of the market in the year after each year-end, and the value of $1 in both, 2001 to 2025" code=code_after mcp="Using Kenneth French's US market return, what was the 2025 total return with dividends of AAPL, NVDA, MSFT, GOOG, AMZN, META, TSLA, AVGO, BRK-B and WMT, weighted by their market capitalization on 31 December 2024, against the market return for 2025?" %}
 
-**From 2001 to 2025 the ten largest returned 9.7% a year and the rest of the market 8.7%, a difference that could simply be chance.**
+**From 2001 to 2025 the ten largest returned almost 10% a year and the rest of the market almost 9%, a difference that could simply be chance.**
 
-The ten largest were ahead in 14 of the 25 years, about as often as a coin toss would give. The average conceals two different periods. From 2001 to 2012 the ten largest returned about 0.6% a year, against 4.0% for the rest, and they lagged in eight of those twelve years. Those were the years after the dot-com bubble burst in 2000, when the companies that led at its peak, General Electric, Cisco, Pfizer and Citigroup among them, fell far behind. From 2013 to 2025 the ten largest returned about 18.8% a year, against 13.2% for the rest, and led in ten of thirteen years.
+That average hides two very different periods. After the dot-com bubble burst in 2000, the companies that had led at its peak, such as General Electric, Cisco, Pfizer and Citigroup, fell far behind, and a dollar in the ten largest was worth about the same at the end of 2012 as at the start. From 2013 the new giants pulled ahead, with almost 19% a year against about 13% for the rest. Neither period is long enough on its own to rule out chance.
 
-Arnott and Wu's study was published at the point where the pattern turned. Measured to 2012, their argument fitted the US data well. From 2013 the opposite held. A high share also did not warn of a weak year: the years that began with the ten largest at a higher share were, if anything, slightly better years for them, a link too loose to be more than chance.
+Arnott and Wu's study came out in 2012, just where the pattern turned, and measured to then their argument fitted the US data well. A high share also did not warn of a weak year ahead for the giants.
 
-## Ten Companies Made Half of the Market's Move
+## In Recent Years Ten Companies Made Half of the Market's Move
 
-Whatever the giants returned, a larger weight means that more of the market's move comes from a handful of companies. Each year's market return splits into the part that came from the ten largest and the part from all others:
+Whatever the giants returned, a larger weight means that more of the market's move comes from a handful of companies, and in recent years that part became large:
 
 {% capture code_move %}
 ```python
@@ -143,15 +143,15 @@ part_of_the_move = from_ten_largest / market
 
 **In 2022, 2024 and 2025 about half of the US market's return came from ten companies.**
 
-In 2024 the market returned about 25%, and about 14 percentage points of that came from the ten largest. In 2022, when interest rates rose quickly and technology shares fell, they made up about half of a fall of 20%. Before about 2017 their part was usually a fifth of the market's move or less.
+In 2024 the market returned about 25%, and more than half of that came from the ten largest. Before about 2017 their part was usually a fifth of the market's move or less.
 
-This is the part of the worry about concentration that the data does confirm. An index fund still holds every company, but its result depends more and more on a few of them. The [diversification that protects a portfolio](/articles/diversification-in-a-crash) comes from holding many companies whose results differ, and an effective number of 50 gives less of that than one of 200.
+This is the part of the worry about concentration that the data does confirm. An index fund still holds every company, but its result depends more and more on a few of them. The [diversification that protects a portfolio](/articles/diversification-in-a-crash) comes from holding many companies whose results differ, and a market as concentrated as 50 equal-sized companies gives less of that than one of 200.
 
 ## Twenty-Five Years Is One Cycle
 
-The company-level test starts at the end of 2000 because the data before that misses too many large companies that have since disappeared, such as the old AT&T and Lucent. So it holds one full turn: the fall of the giants of 2000 and the rise of a new group after 2012. A verdict from one turn depends on where it is cut. Measured from 2001 to 2022, the ten largest returned about 6.4% a year against 7.6% for the rest, so the three strong years from 2023 to 2025 turn a lag into a lead.
+The company-level test starts at the end of 2000, because the data before that misses too many large companies that have since disappeared, such as the old AT&T. So it holds one full turn: the fall of the giants of 2000 and the rise of a new group after 2012. A verdict from one turn depends on where it is cut. Stopped at the end of 2022, the test would have shown the ten largest behind the rest, and three strong years turned that into a lead.
 
-Next to that, there is a longer record. Kenneth French's portfolios formed on size include every US stock from 1926, also those that later disappeared. Their largest tenth, the companies above the 90th percentile of New York Stock Exchange values, is a broader group than the top ten, about 50 companies in 1927 and 184 at the end of 2025. Over ten-year spans it usually earned less than the other nine tenths:
+Kenneth French's portfolios formed on size go back much further, to 1926, and include every US stock, also those that later disappeared. Their largest tenth is a much broader group than the top ten, and over ten-year spans it usually earned less than the rest:
 
 {% capture code_long %}
 ```python
@@ -178,17 +178,15 @@ gap = (ten_years["Largest tenth"] - ten_years["The other nine tenths"]).dropna()
 {% endcapture %}
 {% include ft-chart.html id="mcn-long" src="/assets/data/article-charts.json" label="Return a year of the largest tenth of US companies minus the other nine tenths over the ten years to each year-end, 1936 to 2025" code=code_long mcp="From Kenneth French's ten portfolios formed on size, what was the compound yearly value-weighted return of the largest decile and of the other nine deciles from 1927 to 2025, and from 2013 to 2025?" %}
 
-**From 1927 to 2025 the largest tenth of US companies returned 9.9% a year, against 11.1% for the rest of the market.**
+**From 1927 to 2025 the largest tenth of US companies returned about 10% a year, against about 11% for the rest of the market.**
 
-They were ahead in 26 of the 90 ten-year spans. This matches the old finding that smaller companies earned more than large ones over the long run, the [size effect](/articles/small-cap-effect), which brings extra risk of its own. It gives the top dog argument some support as a long-run tendency, and it also shows how long the exceptions can last. The ten years to 2025 were the second best for the largest companies in the whole record, just behind the ten years to 1998, which ended in the run-up to the dot-com peak.
-
-How the measure is built matters less. Within the S&P 500, counted on the same basis, the ten largest held 41% rather than 38%, because the S&P 500 leaves out the thousands of smaller companies that the whole market includes. Index providers weigh companies by the shares that are freely traded, which gives founders' companies such as Alphabet, Meta and Tesla a little less weight. Either way the rise since 2015 is the same.
+This matches the old finding that smaller companies earned more than large ones over the long run, the [size effect](/articles/small-cap-effect), which comes with extra risk of its own. It gives the top dog argument some support as a long-run tendency, and it also shows how long the exceptions can last: the ten years to 2025 were the second best for the largest companies in the whole record, just behind the ten years to 1998, the run-up to the dot-com peak.
 
 ## What This Means for a Portfolio Manager
 
-The textbook view holds up. The market-weighted index is the portfolio all investors hold together, and the size of a company did not reliably tell which way its return would go: the ten largest US companies lagged the rest after 2000 and led after 2012, and over the 25 years the difference could be chance. Over a century the largest tenth did earn a little less than the rest, which is the size effect, and it did not hold in every decade.
+The textbook view holds up. The market-weighted index is the portfolio all investors hold together, and the size of a company did not reliably tell which way its return would go: the ten largest US companies lagged the rest after 2000, led after 2012, and over the 25 years the difference could be chance. Over a century the largest tenth did earn a little less than the rest, which is the size effect, though not in every decade.
 
-What did change is the risk. A market with an effective number of 50 companies behaves more like a concentrated portfolio than one of 200, and in three recent years half of the market's return came from ten names. For a portfolio manager that is a reason to measure and report the concentration of a benchmark: the weight of its ten largest holdings, their part of the return, and how far the portfolio would move if they fell together. My reading of the data is that concentration tells you how much a portfolio depends on a few companies, and very little about what those companies go on to return.
+What did change is the risk. A market as concentrated as 50 equal-sized companies behaves more like a concentrated portfolio than one of 200, and in three recent years half of the market's return came from ten names. For a portfolio manager that is a reason to measure and report the concentration of a benchmark: the weight of its ten largest holdings, their part of the return, and how far the portfolio would move if they fell together. My reading of the data is that concentration tells you how much a portfolio depends on a few companies, and very little about what those companies go on to return.
 
 [^arnott]: [Robert Arnott and Lillian Wu, The Winners Curse: Too Big to Succeed? (2012)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2088515){:target="_blank"}
 [^bessembinder]: [Hendrik Bessembinder, Do Stocks Outperform Treasury Bills?, Journal of Financial Economics (2018)](https://doi.org/10.1016/j.jfineco.2018.06.004){:target="_blank"}
