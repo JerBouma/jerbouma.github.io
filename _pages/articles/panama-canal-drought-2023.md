@@ -24,9 +24,9 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-On 8 November 2023 a buyer paid almost $4 million at an auction of the Panama Canal Authority, only for the right to take a gas tanker through the canal a week later. According to the bidding documents it was the Japanese energy company Eneos.[^auction] It was a record at the time, and the reason for it was plain: the canal had far fewer places to offer, because Gatun Lake, the reservoir that feeds its locks, was running low after the driest October in the canal's records.
+On 8 November 2023 a buyer paid almost $4 million at an auction of the Panama Canal Authority, only for the right to take a gas tanker through the canal a week later. According to the bidding documents it was the Japanese energy company Eneos.[^auction] It was a record at the time. The canal simply had far fewer places to offer, because Gatun Lake, the reservoir that feeds its locks, was running low after the driest October in the canal's records.
 
-How much shipping did the canal lose, and who lost it? By January 2024 about 40% fewer ships passed the canal than in an ordinary day of 2022, and the loss was very uneven: container ships kept coming through almost as before, while bulk carriers, the ships that carry grain, coal and ore, nearly disappeared. That matters because a canal with too little water has to ration its capacity, and the rules it rations by decide which trade gets through. The story is told with IMF PortWatch's daily count of the ships passing the canal, from 2019 to 2026.
+How much shipping did the canal lose, and who lost it? By January 2024 about 40% fewer ships passed the canal than on an ordinary day of 2022, and the loss was very uneven. Container ships kept coming through almost as before, while bulk carriers, the ships that carry grain, coal and ore, nearly disappeared. That matters because a canal with too little water has to ration its capacity, and the rules it rations by decide which trade gets through. The story is told with IMF PortWatch's daily count of the ships passing the canal, from 2019 to 2026.
 
 ## A Canal That Runs on Rain
 
@@ -54,7 +54,7 @@ The summer limit hardly showed in the count, at about two ships a day fewer than
 
 ## Container Ships Kept Their Place in the Queue
 
-A cut of that size raises the question of who gets the places that are left. The canal works with a booking system, in which a ship reserves a day to pass weeks in advance, and the rest queue at anchor or bid for a slot in an auction. In December 2023 the canal set out who would come first at the larger locks: full container ships had priority, and only after them came the gas carriers and car carriers, in order of how much each customer used the canal.[^priority] Bulk carriers were not on the list at all. For them it meant the wait at anchor:
+With a cut of that size, the canal had to decide who got the places that were left. It works with a booking system, in which a ship reserves a day to pass weeks in advance, and the rest queue at anchor or bid for a slot in an auction. In December 2023 the canal set out who would come first at the larger locks: full container ships had priority, and only after them came the gas carriers and car carriers, in order of how much each customer used the canal.[^priority] Bulk carriers were not on the list at all. For them it meant the wait at anchor:
 
 {% capture code_types %}
 ```python
