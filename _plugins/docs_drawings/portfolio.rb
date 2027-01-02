@@ -50,6 +50,11 @@ module DocsIllustrations
     d.pillars([["Yesterday: 100","Before: 100"],:v,[[100,:v,nil,"100"]]],[["Today: 110","Today: 110"],:o,[[110,:o,nil,"110"]]],[["Traded today: 21","Traded: 21"],:a,[[21,:a,nil,"21"]]])
   end
 
+  DRAWINGS["portfolio/public-market-equivalent-pme"] = lambda do |d|
+    d.given(d.rows(141, [["In the position: 141", "In the position: 141"], :t, [[130, :v, nil, ["Value now: 130", "Value now: 130"]], [11, :a, nil, "11"]]], [["The same money in the benchmark: 120", "Same money in the benchmark: 120"], :t, [[120, :o, nil, ["100 that grew to 120", "100 grew to 120"]], [21, :n, nil, "21"]]]),
+            [["Dividend: 10, now 11", "Dividend: 10, now 11"], :a], [["Growth of the benchmark: 1.2 in two years, 1.1 in the last", "Benchmark: 1.2 and 1.1"], :g])
+  end
+
 
 
   # the risk and return of every mix of two investments, for three correlations

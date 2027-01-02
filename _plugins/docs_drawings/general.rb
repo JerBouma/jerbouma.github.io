@@ -30,6 +30,10 @@ module DocsIllustrations
     d.rows(12,[["Sold short: 12 million shares","Sold short: 12 million"],:a,[[12,:a,nil,"12"]]],[["Traded on an average day: 3 million shares","Traded a day: 3 million"],:o,[[3,:o,nil,"3",4]]])
   end
 
+  DRAWINGS["discovery/instrument-categories"] = lambda do |d|
+    d.share(["All listings of Dutch companies: 761", "All Dutch listings: 761"], [78, :a, ["Industrial goods", "Industrial"], "78"], [683, :n, ["All other industry groups", "All other groups"], "683"])
+  end
+
   # the profit of a short seller for each price at which the stock is bought back
   DRAWINGS["short-selling"] = lambda do |d|
     d.given(d.plot(["Profit for each price at which the stock is bought back", "Profit for each price"], [0, 200], [-1150, 1150],

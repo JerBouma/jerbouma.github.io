@@ -1,10 +1,10 @@
 # See ratios.yml for how an entry works.
 search-instruments:
-  chart: 'Everything that matches a search for "META":'
+  chart: 'The first matches for "ASML", with the exact symbol on top:'
 stock-screener:
   chart: 'The stocks that pay a dividend between 1 and 2 a share, trade between 100 and 200 and have a beta between 1 and 1.5:'
 company-list:
-  chart: 'The symbols and names on the list, which runs to more than 60,000:'
+  chart: 'The semiconductor companies on Euronext Amsterdam, the largest first:'
 floating-shares:
   chart: 'The part of each company''s shares that trades freely, next to all its shares:'
 sector-performance-history:
@@ -18,15 +18,15 @@ most-active:
 delisted-companies:
   chart: 'The companies that left their exchange most recently, with the date of their listing and of their delisting:'
 cryptocurrency-list:
-  chart: 'The cryptocurrencies on the list, with their supply where it is known:'
+  chart: 'Bitcoin and Ethereum, each priced in US dollars and in euros:'
 forex-list:
-  chart: 'The currency pairs on the list. The first currency is priced in the second:'
+  chart: 'The price of one euro in four other currencies:'
 commodities-list:
-  chart: 'The commodities on the list, with the currency they are priced in:'
+  chart: 'The energy futures, with the currency each price is in:'
 etf-list:
-  chart: 'The funds on the list, with the symbol that the other methods accept:'
+  chart: 'The Vanguard funds that trade on Euronext Amsterdam:'
 index-list:
-  chart: 'The indices on the list, with their exchange and currency:'
+  chart: 'The indices in Amsterdam with "AEX" in their name or description:'
 index-constituents:
   chart: 'Five members of the S&P 500 on 1 September 2008. All but Apple had left the index by the end of that year:'
 index-constituent-changes:
@@ -85,3 +85,23 @@ mergers-and-acquisitions:
   chart: 'The five latest deals when the example ran:'
 survivorship-bias:
   chart: 'Eight listings that have left their exchange. A list of today''s stocks would leave them out:'
+instrument-categories:
+  names:
+    "Instruments": "Number of listings in the group | 78"
+  lead: >-
+    Take the 761 listings of Dutch companies. Of these, 78 belong to companies that make industrial goods, the largest
+    group:
+  draw: true
+  alt: A bar of 761 listings, of which 78 are in industrial goods.
+  formula: 0
+  numbers: "\\frac{[a:78]}{[a:761]} = 10.2\\%"
+  color:
+    Instruments: a
+  title: 'Share of a category: 78 of 761 listings, or 10.2%'
+  chart: 'The listings of Dutch companies per industry group. A company that trades on several exchanges counts for each of them:'
+instrument-profile:
+  chart: 'The profiles of a stock and an ETF next to each other. A field that one of them does not have is empty:'
+exchange-listings:
+  chart: 'Everywhere the ASML share trades, with the currency of each listing:'
+similar-stocks:
+  chart: 'Ten companies in the same industry as ASML and of about the same size:'

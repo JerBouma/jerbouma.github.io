@@ -1213,8 +1213,9 @@ Each bar is the open, high, low, close and volume of its interval, labelled with
 
 **Args:**
 
-- <u>period (str, optional):</u> The intraday interval to fetch. Options are: "1min" (1 minute), "5min"
-(5 minutes), "15min" (15 minutes), "30min" (30 minutes), "1hour" (1 hour). Defaults to "1hour".
+- <u>period (str &#124; None, optional):</u> The intraday interval to fetch. Options are: "1min" (1 minute), "5min"
+(5 minutes), "15min" (15 minutes), "30min" (30 minutes), "1hour" (1 hour). Defaults to None, the
+interval the Toolkit is set to (its `intraday_period`), or "1hour" without one.
 - <u>return_column (str, optional):</u> The column to use for the return calculation. Defaults to "Close".
 - <u>fill_nan (bool, optional):</u> Defines whether to forward fill NaN values. Defaults to True.
 - <u>rounding (int &#124; None, optional):</u> Defines the number of decimal places to round the data to. Defaults to
@@ -1243,6 +1244,7 @@ price), Close (the closing price), Volume, Return (the return for the period) an
 product of ($$1 + \text{Return}$$)).
 - The data is retrieved once per period, return column and NaN filling, so calling again with other values
 retrieves it again.
+- The other modules calculate on the interval retrieved last.
 
 **As an example:**
 
@@ -1494,7 +1496,8 @@ A higher total premium for a country means a higher cost of equity there and a l
 **References:**
 
 - paper | Damodaran, A. (2012). "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset." Wiley, 3rd edition.
-- source | FinancialModelingPrep, [Market Risk Premium](https://site.financialmodelingprep.com/developer/docs/stable/market-risk-premium){:target="_blank"} (market-risk-premium)
+- source | Aswath Damodaran (NYU Stern), [Country Default Spreads and Risk Premiums](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html){:target="_blank"}
+- source | FinancialModelingPrep, [Market Risk Premium (market-risk-premium), when his website cannot be reached](https://site.financialmodelingprep.com/developer/docs/stable/market-risk-premium){:target="_blank"}
 
 **Args:**
 
@@ -2486,6 +2489,10 @@ $$
 \text{Short Interest to Float} = \frac{\text{Short Interest}}{\text{Float Shares}}
 $$
 
+$$
+\text{Float Shares} = \frac{\text{Float Today} \cdot \left(\frac{\text{Shares Outstanding}}{\text{Shares Outstanding Today}}\right)}{\text{Split Ratio}}
+$$
+
 The data is published twice a month for each settlement date and only after a delay, so read a change between settlement dates rather than the latest figure as the current position.
 
 **Also known as:** short interest, days to cover, short interest ratio, short float, short interest as a percentage of float, Rule 4560.
@@ -2521,10 +2528,13 @@ Toolkit's start and end date.
 - The average daily volume is FINRA's: the consolidated volume of the business days
 since the previous settlement date, without trades that are not reported to the
 tape, so the days to cover match FINRA's own figure.
-- The float is today's (the shares float holds no history), so on earlier settlement
-dates the share of the float uses the current number of float shares, which differs
-after share issues, buybacks and splits. Without an API key, or for a company the
-float is unknown for, the Short Interest to Float is NaN.
+- The short interest and the volume are in the shares of each settlement date, so they jump at a stock split:
+after a 4-for-1 split, four times as many shares are sold short.
+- The float has no history, so that of an earlier settlement date is estimated from today's, with the
+weighted average shares of the financial statements and the stock splits since (not the spin-offs). The part of the shares
+that insiders and other long-term owners hold is taken to be the same as today. Without an API key, or for a
+company the float is unknown for (or reported as less than 1% of the shares, an error in the source), the
+Short Interest to Float is NaN.
 - A ticker FINRA has no short interest for is left out with a warning.
 - A ticker with an exchange suffix (such as ASML.AS) has no data.
 
@@ -2547,13 +2557,13 @@ Which returns:
 
 | Date       |   Short Interest |   Average Daily Volume |   Days to Cover |   Short Interest to Float |
 |:-----------|-----------------:|-----------------------:|----------------:|--------------------------:|
-| 2026-08-14 |      5.40366e+07 |            1.01713e+07 |          5.3126 |                    0.1282 |
-| 2026-08-31 |      5.699e+07   |            5.86424e+06 |          9.7182 |                    0.1352 |
-| 2026-09-15 |      3.90691e+07 |            9.10597e+06 |          4.2905 |                    0.0927 |
-| 2026-09-30 |      4.26737e+07 |            1.07279e+07 |          3.9778 |                    0.1013 |
-| 2026-10-15 |      4.80316e+07 |            1.20036e+07 |          4.0014 |                    0.114  |
-| 2026-10-30 |      4.23938e+07 |            8.08133e+06 |          5.2459 |                    0.1006 |
-| 2026-11-13 |      4.10544e+07 |            5.97783e+06 |          6.8678 |                    0.0974 |
+| 2026-08-14 |      5.40366e+07 |            1.01713e+07 |          5.3126 |                    0.1283 |
+| 2026-08-31 |      5.699e+07   |            5.86424e+06 |          9.7182 |                    0.1351 |
+| 2026-09-15 |      3.90691e+07 |            9.10597e+06 |          4.2905 |                    0.0926 |
+| 2026-09-30 |      4.26737e+07 |            1.07279e+07 |          3.9778 |                    0.1011 |
+| 2026-10-15 |      4.80316e+07 |            1.20036e+07 |          4.0014 |                    0.1138 |
+| 2026-10-30 |      4.23938e+07 |            8.08133e+06 |          5.2459 |                    0.1005 |
+| 2026-11-13 |      4.10544e+07 |            5.97783e+06 |          6.8678 |                    0.0973 |
 
 ---
 
@@ -2569,6 +2579,7 @@ The grades are each firm's own labels, so read the direction in the Action colum
 **References:**
 
 - source | FinancialModelingPrep, [Stock Grades](https://site.financialmodelingprep.com/developer/docs/stable/grades){:target="_blank"} (grades)
+- source | Yahoo Finance, through yfinance, without a key or plan: the grades of companies listed in the United States.
 
 **Args:**
 
@@ -2658,6 +2669,7 @@ Upside is the consensus target over today's price, minus one, so a positive valu
 - source | FinancialModelingPrep, [Price Target Summary](https://site.financialmodelingprep.com/developer/docs/stable/price-target-summary){:target="_blank"} (price-target-summary)
 - source | FinancialModelingPrep, [Price Target News](https://site.financialmodelingprep.com/developer/docs/stable/price-target-news){:target="_blank"} (price-target-news)
 - source | FinancialModelingPrep, [Stock Quote](https://site.financialmodelingprep.com/developer/docs/stable/quote){:target="_blank"} (quote)
+- source | Yahoo Finance, through yfinance, without a key or plan: the current targets, and for companies listed in the United States the number and average per window.
 
 **Args:**
 
@@ -2737,6 +2749,7 @@ The price target history lists every target an analyst published, with the share
 **References:**
 
 - source | FinancialModelingPrep, [Price Target News](https://site.financialmodelingprep.com/developer/docs/stable/price-target-news){:target="_blank"} (price-target-news)
+- source | Yahoo Finance, through yfinance, without a key or plan: the targets of companies listed in the United States, adjusted for the stock splits since, with the closing price of the trading day before.
 
 **Args:**
 
@@ -2823,6 +2836,7 @@ A falling Mean Recommendation means the average view has become more positive, a
 - paper | Barber, B., Lehavy, R., McNichols, M., and Trueman, B. (2001). "Can Investors Profit from the Prophets? Security Analyst Recommendations and Stock Returns." Journal of Finance, 56(2), 531-563.
 - paper | Jegadeesh, N., Kim, J., Krische, S. D., and Lee, C. M. C. (2004). "Analyzing the Analysts: When Do Recommendations Add Value?" The Journal of Finance, 59(3), 1083-1124.
 - source | FinancialModelingPrep, [Historical Stock Grades](https://site.financialmodelingprep.com/developer/docs/stable/historical-grades){:target="_blank"} (grades-historical)
+- source | Yahoo Finance, through yfinance, without a key or plan: the latest four months.
 
 **Args:**
 
@@ -2910,6 +2924,7 @@ The consensus label is FMP's summary of the same counts and not a second, indepe
 - paper | Womack, K. L. (1996). "Do Brokerage Analysts' Recommendations Have Investment Value?" The Journal of Finance, 51(1), 137-167.
 - paper | Barber, B., Lehavy, R., McNichols, M., and Trueman, B. (2001). "Can Investors Profit from the Prophets? Security Analyst Recommendations and Stock Returns." Journal of Finance, 56(2), 531-563.
 - source | FinancialModelingPrep, [Stock Grades Summary](https://site.financialmodelingprep.com/developer/docs/stable/grades-summary){:target="_blank"} (grades-consensus)
+- source | Yahoo Finance, through yfinance, without a key or plan.
 
 **Args:**
 
@@ -3790,7 +3805,7 @@ from financetoolkit import Toolkit
 toolkit = Toolkit(["AAPL", "MSFT"], api_key="FINANCIAL_MODELING_PREP_KEY")
 
 # Remove only the price history of a single ticker
-toolkit.clear_cache(source="YahooFinance", ticker="AAPL")
+toolkit.clear_cache(source="YahooFinance", dataset="historical", ticker="AAPL")
 
 # Remove everything retrieved from the OECD
 toolkit.clear_cache(source="OECD")

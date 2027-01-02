@@ -547,8 +547,8 @@ pd.DataFrame: The size-age index, its Size and Age per ticker and period.
 
 **Notes:**
 
-- The age needs the IPO date of the company profile, which requires an API key; without
-it, or for a company whose profile has no IPO date, the Age and the index are NaN (a
+- The age needs the IPO date of the company profile, which requires an API key of
+FinancialModelingPrep; without it, or for a company whose profile has no IPO date, the Age and the index are NaN (a
 warning names the tickers). The IPO date of a company that listed again (after a
 spin-off, merger or bankruptcy) is that of the latest listing, so its age counts
 from then.
@@ -5738,7 +5738,7 @@ pd.DataFrame: DataFrame containing the WACC values.
 - The Cost of Equity follows from the Capital Asset Pricing Model (CAPM): the risk-free rate of
 the period plus Beta times the market risk premium. That premium defaults to the equity risk
 premium of the company's country (Damodaran's Total Equity Risk Premium, about 4.5% for the
-United States), today's premium for every period, as the source keeps no history. Without it (no API key, or a country the
+United States), today's premium for every period, as the source keeps no history. Without it (a fund, or a country the
 table does not cover) it is the benchmark's average return above the risk-free rate over the
 periods of the company's own statements, which a short or strong sample makes large: about 15% a
 year for the S&P 500 over 2022-2026. Set `market_risk_premium` to use one premium for every

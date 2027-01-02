@@ -3719,6 +3719,7 @@ The exposures are only as current as the fund data: funds publish their holdings
 - source | FinancialModelingPrep, [ETF & Fund Country Allocation](https://site.financialmodelingprep.com/developer/docs/stable/country-weighting){:target="_blank"} (etf/country-weightings)
 - source | FinancialModelingPrep, [ETF & Mutual Fund Information](https://site.financialmodelingprep.com/developer/docs/stable/information){:target="_blank"} (etf/info)
 - source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
+- source | Yahoo Finance, through yfinance, without a key or plan: the profiles, the sector weightings and the ten largest holdings of a fund. It has no country weightings.
 
 **Args:**
 

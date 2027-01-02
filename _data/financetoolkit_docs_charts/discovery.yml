@@ -229,3 +229,23 @@ get_exchange_holidays:
 get_esg_benchmark:
   chart: none
   reason: Average ESG scores per industry, read as a table
+
+get_instrument_categories:
+  chart: hbar
+  columns: [Instruments]
+  sort: desc
+  format: count
+  title: Instruments per Industry Group
+  subtitle: Dutch companies, counted per listing
+
+get_instrument_profile:
+  chart: none
+  reason: Descriptive fields of an instrument, read as a table
+
+get_listings:
+  chart: none
+  reason: A list of listings, read as a table
+
+get_similar_stocks:
+  chart: none
+  reason: A list of companies, read as a table

@@ -277,4 +277,57 @@ module DocsIllustrations
                    :ticks => [], :high => d.s(210, 190)),
             ["Each small mark is one basis point, 0.01%", :g, :line])
   end
+
+  DRAWINGS["fixedincome/mortgage-pass-through-cash-flows"] = lambda do |d|
+    r, left, rows = 0.0718 / 12, 1_000_000.0, []
+    (1..360).each do |k|
+      smm = 1 - (1 - 0.002 * [k, 30].min)**(1 / 12.0)
+      planned = left * r / (1 - (1 + r)**-(361 - k)) - left * r
+      early = smm * (left - planned)
+      rows << [k / 12.0, left * 0.0643 / 12, planned, early]
+      left -= planned + early
+    end
+    rows = rows.each_with_index.select { |_, i| (i % 6).zero? || i == 29 || i == 359 }.map(&:first)
+    sums = ->(n) { rows.map { |x, *v| [x, v.first(n).sum] } }
+    between = ->(n) { sums.(n) + sums.(n - 1).reverse }
+    items = [[:fill, between.(1), :n], [:fill, between.(2), :g], [:fill, between.(3), :o], [:line, sums.(3), :m], [:dot, 2.5, 10_378, :m, ["Month 30: 10,378", "Month 30: 10,378"], :right],
+             [:text, 5, 1700, ["Interest", "Interest"], :m, :mid], [:text, 21, 3300, ["Repaid on schedule", "On schedule"], :g, :start], [:text, 9.5, 8000, ["Repaid early", "Repaid early"], :o, :start]]
+    d.given(d.plot(["Paid to the investors each month", "Paid to the investors each month"], [0, 30], [0, 11_600], items, :ticks => [[0, "Start"], [10, "Year 10"], [20, "Year 20"], [30, "Year 30"]]),
+            [["Pool left in month 30: 905,512", "Pool left: 905,512"], :a], [["On schedule: 873", "On schedule: 873"], :g], [["Early: 0.5143% of the rest", "Early: 0.5143%"], :o])
+  end
+
+  DRAWINGS["fixedincome/mortgage-pass-through-measures"] = lambda do |d|
+    fast, slow = [40, 30, 15, 10, 5], [10, 15, 20, 25, 30]
+    items = fast.each_with_index.flat_map { |v, i| [[:bar, i + 0.81, 0, v, :a, 0.17], [:bar, i + 1.19, 0, slow[i], :n, 0.17], [:text, i + 0.81, v + 1.5, v.to_s, :a], [:text, i + 1.19, slow[i] + 1.5, slow[i].to_s, :m]] }
+    items += [[:line, [[2.1, 23], [2.1, 43]], :a, true], [:line, [[3.5, 0], [3.5, 43]], :m, true], [:text, 2.1, 45.5, ["Fast: 2.1 years on average", "Fast: 2.1 years"], :a], [:text, 3.6, 45.5, ["Slow: 3.5 years on average", "Slow: 3.5 years"], :m, :start]]
+    d.plot(["Principal repaid after each year, of 100", "Principal repaid each year, of 100"], [0.5, 5.5], [0, 50], items, :ticks => (1..5).map { |i| [i, ["Year #{i}", i.to_s]] })
+  end
+
+  # what the bonds pay each year, as high as what is due
+  DRAWINGS["fixedincome/dedicated-bond-portfolio"] = lambda do |d|
+    d.given(d.plot(["Received from the bonds", "Received from the bonds"], [0.4, 2.6], [0, 12_500],
+                   [[:bar, 1, 0, 10_000, :n, 0.3], [:bar, 1, 10_000, 10_400, :b, 0.3], [:bar, 2, 0, 10_400, :b, 0.3],
+                    [:text, 1, 11_400, ["Due: 10,400", "Due: 10,400"], :t], [:text, 2, 11_400, ["Due: 10,400", "Due: 10,400"], :t]],
+                   :ticks => [[1, "Year 1"], [2, "Year 2"]], :high => d.s(210, 190)),
+            ["Paid by the bill", :n, :bar], ["Paid by the bond", :a, :bar])
+  end
+
+  DRAWINGS["fixedincome/dedicated-portfolio-cash-flows"] = lambda do |d|
+    d.flow([3000, :a, ["Cash before", "Cash before"]], [8000, :o, ["From the bonds", "From the bonds"]], [60, :v, ["Interest", "Interest on the cash"]], [-10_000, :g, ["Amount due", "Amount due"], false, "-10,000"], [nil, :m, ["Cash left", "Cash left"]])
+  end
+
+  DRAWINGS["fixedincome/immunized-bond-portfolio"] = lambda do |d|
+    d.ruler(["Duration in years", "Duration in years"], 0, 20,
+            [[5, :o, ["Half in this bond: 5 years", "Half here: 5"]], [15, :o, ["Half in this bond: 15 years", "Half here: 15"]], [10, :v, ["Amount due: 10 years", "Amount due: 10"], :down], [0, :m, "0", :down], [20, :m, "20", :down]])
+  end
+
+  # both values for each change in rates: the bonds pay after 2 and 18 years, the amount is due after 10
+  DRAWINGS["fixedincome/immunized-portfolio-surplus"] = lambda do |d|
+    bonds = ->(h) { 50 * Math.exp(-0.02 * h) + 50 * Math.exp(-0.18 * h) }
+    due = ->(h) { 100 * Math.exp(-0.1 * h) }
+    d.given(d.plot(["Value today", "Value today"], [-3.3, 3.3], [70, 145],
+                   [[:line, due, :o], [:line, bonds, :a], [:dot, -3, 138.9, :a, ["Bonds: 138.9", "Bonds: 138.9"], :right], [:dot, -3, 135.0, :o, ["Amount due: 135.0", "Due: 135.0"], :downleft], [:dot, 0, 100, :m, ["Equal at 100", "Equal at 100"], :upright]],
+                   :ticks => [[-3, "-3%"], [-1.5, "-1.5%"], [0, "0%"], [1.5, "+1.5%"], [3, "+3%"]], :xname => ["Change in all rates", "Change in all rates"], :high => d.s(250, 220)),
+            ["Value of the bonds", :a, :line], ["Value of the amount due", :o, :line])
+  end
 end

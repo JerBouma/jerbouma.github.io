@@ -25,7 +25,7 @@ image: assets/images/projects/FinanceToolkit.jpg
 <div class="ft-start">
   <p class="ft-start__lead">The Finance Toolkit is a free, open-source Python package with 1400+ financial metrics, from ratios and valuation models to risk, options and the economy. Every formula is written out in code that you can read, so you know how each number is calculated.</p>
   <button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="pip install financetoolkit -U" title="Copy the install command"><span class="mcp-copy__tag"><i class="fab fa-python" aria-hidden="true"></i> Install</span><code>pip install financetoolkit -U</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-  <div class="hp-actions"><a href="/projects/financetoolkit/docs" class="hp-btn hp-btn--primary"><i class="fas fa-book" aria-hidden="true"></i> Documentation</a><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost"><i class="fas fa-plug" aria-hidden="true"></i> Use It in Claude or ChatGPT</a><a href="https://github.com/JerBouma/FinanceToolkit" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a></div>
+  <div class="hp-actions"><a href="/projects/financetoolkit/docs" class="hp-btn hp-btn--primary"><i class="fas fa-book" aria-hidden="true"></i> Documentation</a><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost"><i class="fas fa-plug" aria-hidden="true"></i> Use It in Claude or ChatGPT</a><a href="/playground" class="hp-btn hp-btn--ghost"><i class="fas fa-comments" aria-hidden="true"></i> See It in Action</a><a href="https://github.com/JerBouma/FinanceToolkit" target="_blank" rel="noopener" class="hp-btn hp-btn--ghost"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a></div>
 </div>
 
 <div class="ft-hero">
@@ -106,7 +106,7 @@ The sections below follow one analysis of the semiconductor sector from start to
 
 ### Discovering the Sector
 
-An analysis starts with a set of companies. The [Discovery](/projects/financetoolkit/docs/discovery) module finds them without needing any tickers yet, through stock screeners, sector performance, news and lists of companies, ETFs, indices, currencies, cryptocurrencies and commodities.
+An analysis starts with a set of companies. The [Discovery](/projects/financetoolkit/docs/discovery) module finds them without needing any tickers yet, through stock screeners, sector performance, news and the [Finance Database](/projects/financedatabase): a search and lists of companies, ETFs, indices, currencies and cryptocurrencies, the listings of a company on every exchange and its peers. These need no API key.
 
 The screener below looks for semiconductor companies on NASDAQ that are worth more than $100 billion:
 
@@ -143,7 +143,7 @@ And below all of them are ranked by market cap.
 
 {% include ft-chart.html id="discovery" label="Market capitalization of US semiconductor companies worth more than $100 billion" %}
 
-More in the [Discovery](/projects/financetoolkit/docs/discovery) documentation, including the methods used here: [`get_stock_screener`](/projects/financetoolkit/docs/discovery#get_stock_screener).
+More in the [Discovery](/projects/financetoolkit/docs/discovery) documentation, including the methods used here: [`get_stock_screener`](/projects/financetoolkit/docs/discovery#get_stock_screener). To start from a name, there is [`search_instruments`](/projects/financetoolkit/docs/discovery#search_instruments), and [`get_similar_stocks`](/projects/financetoolkit/docs/discovery#get_similar_stocks) finds the peers of a company.
 
 ### Following the Market
 
@@ -568,7 +568,7 @@ The Finance Toolkit never clears the cache on its own, not even when its own int
 
 ```python
 # Remove only the price history of a single ticker
-toolkit.clear_cache(source="FinancialModelingPrep", ticker="AAPL")
+toolkit.clear_cache(source="FinancialModelingPrep", dataset="historical", ticker="AAPL")
 
 # Remove everything retrieved from the OECD
 toolkit.clear_cache(source="OECD")

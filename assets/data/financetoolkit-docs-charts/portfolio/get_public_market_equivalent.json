@@ -1,0 +1,1 @@
+{"charts":{"get_public_market_equivalent":{"title":"Public Market Equivalent","type":"bar","x":["AAPL","KO","Portfolio"],"series":[{"name":"Latest Value","data":[13750.4,3794.4,17544.8]},{"name":"Benchmark Value","data":[10195.8,4435.6,14631.4]}],"format":"usd","subtitle":"Value today, against the same money in the S&P 500"}}}

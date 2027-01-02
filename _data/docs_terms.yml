@@ -86,6 +86,7 @@ local:
   - leverage factor
 # pin: names several pages carry, linked to the one that defines them
 pin:
+  gamma variance: /projects/financetoolkit/docs/options/weighted-variance-swap
   expected shortfall: /projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar
   CVaR: /projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar
 concepts: {}
