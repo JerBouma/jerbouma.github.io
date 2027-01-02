@@ -134,7 +134,7 @@
   "dem-corr": {
    "type": "line",
    "title": "Correlation of share returns with the dollar index",
-   "subtitle": "monthly returns in US dollars, over the five years to each month, June 1999 to December 2025",
+   "subtitle": "monthly returns in US dollars, over the five years to each month, May 1999 to December 2025",
    "x": [
     "1999-05",
     "1999-06",
@@ -1128,7 +1128,7 @@
    "source": "Stock market indices in their own currency and ICE US Dollar Index via Yahoo Finance; Bank for International Settlements, exchange rates; Vanguard 500 Index Fund (VFINX); data to 31 December 2025",
    "note": [
     "Each bar is the slope of a regression of the monthly change on the dollar index's monthly change and the S&P 500 fund's return in the same month, August 1997 to December 2025, multiplied by ten. It shows what came with a rise of the dollar beyond what Wall Street did that month.",
-    "Averaged over the seven markets, share prices in their own currency moved by -2.2% (t-value -2.5) and the currencies by -3.7% (t-value -9.1). Averaged over the five developed markets, share prices moved by 2.6% (t-value 4.5).",
+    "Averaged over the seven markets, share prices in their own currency moved by -2.2% (t-value -2.5) and the currencies by -3.7% (t-value -9.1). Averaged over the five developed markets, share prices moved by 2.6% (t-value 4.5). In the tenth of months in which the dollar index rose most, emerging market share prices fell 2.2% in their own currency on average and their currencies 2.0%, so a currency hedge would have removed about half of the loss.",
     "The indices are price indices without dividends, and China is the Shanghai Composite. The currencies of the developed markets are left out: the euro, pound and yen make up most of the dollar index itself."
    ],
    "tabs": [

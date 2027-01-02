@@ -166,7 +166,7 @@ def main():
     print("EM slope change from 2008", round(fit_i.params["dollar_post"], 2), round(fit_i.tvalues["dollar_post"], 1))
     charts["dem-corr"] = {
         "type": "line", "title": "Correlation of share returns with the dollar index",
-        "subtitle": "monthly returns in US dollars, over the five years to each month, June 1999 to December 2025",
+        "subtitle": "monthly returns in US dollars, over the five years to each month, May 1999 to December 2025",
         "x": [d.strftime("%Y-%m") for d in rolling_em.index],
         "series": [{"name": "Emerging markets", "data": [r(v, 3) for v in rolling_em]},
                    {"name": "S&P 500", "data": [r(v, 3) for v in rolling_us]}],
@@ -202,6 +202,10 @@ def main():
     print("without the S&P 500: EM local", round(em_local_raw.params["Dollar"], 2), "currencies",
           round(em_fx_raw.params["Dollar"], 2))
     print({k: round(v, 2) for k, v in share_slope.items()}, {k: round(v, 2) for k, v in fx_slope.items()})
+    strongest = panel["Dollar"] >= panel["Dollar"].quantile(0.9)
+    top_local = local[list(EMERGING.values())][strongest].mean(axis=1).mean()
+    top_fx = currency[strongest].mean(axis=1).mean()
+    print("strongest tenth of dollar months", strongest.sum(), "EM local", round(top_local, 4), "currencies", round(top_fx, 4))
     order = list(EMERGING.values()) + list(DEVELOPED.values())
     panel_source = ("Stock market indices in their own currency and ICE US Dollar Index via Yahoo Finance; Bank for "
                     "International Settlements, exchange rates; Vanguard 500 Index Fund (VFINX); data to 31 December 2025")
@@ -215,7 +219,9 @@ def main():
             f"{em_local.params['Dollar'] * 10:.1f}% (t-value {em_local.tvalues['Dollar']:.1f}) and the currencies by "
             f"{em_fx.params['Dollar'] * 10:.1f}% (t-value {em_fx.tvalues['Dollar']:.1f}). Averaged over the five "
             f"developed markets, share prices moved by {dev_local.params['Dollar'] * 10:.1f}% "
-            f"(t-value {dev_local.tvalues['Dollar']:.1f}).",
+            f"(t-value {dev_local.tvalues['Dollar']:.1f}). In the tenth of months in which the dollar index rose most, emerging market share prices fell "
+            f"{-top_local:.1%} in their own currency on average and their currencies {-top_fx:.1%}, so a currency "
+            f"hedge would have removed about half of the loss.",
             "The indices are price indices without dividends, and China is the Shanghai Composite. The currencies of "
             "the developed markets are left out: the euro, pound and yen make up most of the dollar index itself.",
         ],
