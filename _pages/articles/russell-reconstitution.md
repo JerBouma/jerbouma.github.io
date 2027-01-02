@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "Once a year the funds that track the Russell indexes buy and sell hundreds of companies at the same closing price, on a day everyone knows in advance. I tested whether the index pays for being that predictable."
 key_points:
-  - "From 1995 to 2025 the Russell 2000 fell behind the S&P SmallCap 600 on the first trading day after its yearly rebuild in 26 of 31 years, by about a quarter of a percentage point on average."
-  - "On the same day in other months the lag was at most half as large, so the June drop is too regular to be chance."
-  - "The cost is a few tenths of a point a year. The Russell 2000 fund trailed the S&P 600 fund by almost 1.4 points a year from 2000 to 2025, and most of that gap has other causes."
+  - "On the first trading day after its yearly rebuild, the Russell 2000 fell behind a comparable small-cap index in 26 of the 31 years from 1995 to 2025, by about a quarter of a percentage point on average."
+  - "On the same day in other months the gap was at most half as large, which points to the rebuild as the cause."
+  - "The cost is a few tenths of a point a year. The Russell 2000 fund earned less than its S&P counterpart over 25 years, but mostly because it holds different companies."
 cover:
   image: /assets/images/articles/russell-reconstitution/cover.jpg
   alt: "A painting of a crowded New York street in the 1820s, full of carts, furniture and people carrying their belongings, with men lowering goods from the windows of red brick houses."
@@ -30,15 +30,15 @@ cover:
 
 On Friday 27 June 2025 more than $200 billion of US shares changed hands in the closing auctions of Nasdaq and the New York Stock Exchange.[^lseg] That was the day FTSE Russell rebuilt its US indexes, and the funds that follow them all traded at the same closing price.
 
-Does the index pay for trading on a day the whole market knows in advance? The data says it does, a little. From 1995 to 2025 the Russell 2000 fell behind the S&P SmallCap 600, a small-cap index that isn't rebuilt that day, by about a quarter of a percentage point on the first trading day after the rebuild, and it did so in 26 of the 31 years. That is a small amount next to a year's return, but it comes back every June and it sits inside the index, so a fund that tracks the index perfectly still carries it. I use the daily closes of both indices from 1995 to 2025 and the two largest funds that track them from 2000.
+Does the index pay for trading on a day the whole market knows in advance? It does, a little. I compared the Russell 2000 with the S&P SmallCap 600, an index of similar small companies that isn't rebuilt on that day. On the first trading day after the rebuild the Russell 2000 did worse in 26 of the 31 years from 1995 to 2025, by about a quarter of a percentage point on average. That is small next to a year's return, but it comes back every June and it sits inside the index, so even a fund that tracks the index perfectly carries it. I use the daily closes of both indices from 1995 to 2025 and of the two largest funds that track them from 2000.
 
 ## Everyone Knows When the Index Funds Trade
 
 Once a year FTSE Russell ranks all US companies by market value and redraws its indexes: the largest 1,000 form the Russell 1000, the next 2,000 the Russell 2000. Companies that grew move up, companies that shrank move down, and new listings come in. The funds that track these indexes have to hold the new members from the moment they count, so they buy them at the close of reconstitution day, the last day with the old list.
 
-In 1986 Andrei Shleifer showed that shares rose when they were added to the S&P 500, even though nothing about the company had changed.[^shleifer] Demand from index funds alone moved the price. Ananth Madhavan found the same around the Russell reconstitution in 2003: large returns for the companies that moved, which he put down to temporary price pressure from the index trade.[^madhavan] Antti Petajisto took the idea one step further in 2011. If the index buys its new members at a price that the trade itself pushed up, the index, and every fund that tracks it, pays for that. He put this hidden cost at 0.38 to 0.77 percentage points a year for the Russell 2000 from 1990 to 2005.[^petajisto]
+In 1986 Andrei Shleifer showed that shares rose when they were added to the S&P 500, even though nothing about the company had changed.[^shleifer] Demand from index funds alone moved the price. Ananth Madhavan found the same around the Russell reconstitution in 2003, and put it down to temporary pressure from the index trade.[^madhavan] Antti Petajisto took the idea one step further in 2011. If the index buys its new members at a price that the trade itself pushed up, the index, and every fund that tracks it, pays for that when the price falls back. For the Russell 2000 he put this hidden cost at between about 0.4 and 0.8 percentage points a year.[^petajisto]
 
-That gives a clear prediction. On the days after reconstitution, once the pressure lifts and the new members' prices move back, the Russell 2000 should do worse than a comparable index. The S&P SmallCap 600 holds the same kind of companies, but a committee changes its members a few at a time through the year. The run-up of the companies about to join can't show in the Russell 2000 itself, because they aren't in it until the close of the day.
+That gives a clear prediction: once the pressure lifts, the Russell 2000 should do worse than a comparable index in the days after the rebuild. The S&P SmallCap 600 is that comparison. It holds the same kind of companies, but a committee changes its members a few at a time through the year, so it has no big trading day of its own.
 
 ## The Russell 2000 Falls Behind the Day After
 
@@ -78,9 +78,9 @@ average_path = pd.Series(np.mean(paths, axis=0), index=range(-10, 11))
 
 **On the first trading day after reconstitution, the Russell 2000 fell behind the S&P SmallCap 600 by about a quarter of a percentage point on average from 1995 to 2025.**
 
-On an ordinary day the two indices end up almost level on average, so a quarter of a point stands out. It also kept growing for a few more days, to about 0.4 points by the end of the week, and about a third of that came back in the week after. That is what price pressure should leave behind, a drop once the trade is done and a partial recovery as the new members settle.
+On an ordinary day the two indices end up almost level on average, so a quarter of a point stands out. The gap grew a little over the rest of the week and then part of it came back, which is what price pressure should leave behind: a drop once the trade is done and a partial recovery as the new members settle.
 
-A quarter of a point is small for one day, and in any single year it is within the normal back and forth between two small-cap indices. What makes it a real effect is that it happened year after year.
+In any single year a quarter of a point is within the normal back and forth between two small-cap indices. What makes it a real effect is that it happened year after year.
 
 ## It Happened in Almost Every Year
 
@@ -118,11 +118,11 @@ day_after = pd.Series(day_after)
 
 **The Russell 2000 fell behind on the day after in 26 of the 31 years.**
 
-The drop became smaller over time. From 1995 to 2006 it averaged about a third of a point, and from 2007 to 2025 about a fifth. In 2007 Russell began to leave companies close to the border between its two indexes where they were, instead of moving them back and forth over small changes in size, which cut the number of companies that switch each year.[^chang] Next to that, Madhavan's paper had made the trade widely known by then. Still, the difference between the two periods is small enough that it could be chance, and the drop itself did not go away.
+The drop became a little smaller after 2007. That year Russell began to leave companies close to the border between its two indexes where they were, instead of moving them back and forth over small changes in size, so fewer companies switched each year.[^chang] Next to that, Madhavan's paper had made the trade widely known by then. The change between the two periods is small enough that it could simply be chance, and the drop itself did not go away.
 
 ## The Same Days in July Were Weak Too
 
-If the drop comes from reconstitution, it shouldn't show up on the same day in months without one. As a check I took the fourth Friday of every other month and measured the same gap on the trading day after it:
+If the drop comes from reconstitution, it shouldn't show up on the same day in months without one. So I took the fourth Friday of every other month and measured the same gap on the trading day after it, and most months came out close to level:
 
 {% capture code_months %}
 ```python
@@ -164,11 +164,11 @@ by_month = pd.DataFrame(rows).groupby("month").mean()
 
 **On the day after, the June lag was twice as large as in any other month.**
 
-In most months the two indices ended the day after roughly level. July and December showed lags of about half the June size, and over the whole week July was almost as weak as June. December is when the S&P 600 changes some members and many investors sell losing shares before the year ends, but I can't explain July from this data. It comes a month after reconstitution, in the weeks when many small companies report their results, and it may be a later part of the same unwinding or something else that sets the two indices apart. Either way it is a warning against reading the full week's lag as the cost of reconstitution: the day after is the clearest trace of it, and the week after mixes in something that also happens a month later.
+Two months were weak as well, at about half the June size. December has an easy explanation, because the S&P 600 changes some members then and many investors sell losing shares before the year ends. July I can't explain from this data: it may be a late part of the same unwinding, or something else that sets the two indices apart a month after the rebuild. Over the whole week July was almost as weak as June, so I read the day after as the cost of reconstitution and not the full week, which mixes in whatever happens in July.
 
 ## The Funds' Long Gap Is Mostly Something Else
 
-From 1995 to 2025 the Russell 2000 earned less than the S&P 600, so it is tempting to blame the yearly rebuild. The two largest funds that track them, with dividends reinvested:
+Over the long run the Russell 2000 earned less than the S&P 600, so it is tempting to blame the yearly rebuild. The two largest funds that track them, with dividends reinvested, ended 25 years far apart:
 
 {% capture code_funds %}
 ```python
@@ -189,17 +189,17 @@ yearly_return = (prices.iloc[-1] / prices.iloc[0]) ** (1 / years) - 1
 {% endcapture %}
 {% include ft-chart.html id="rcn-funds" src="/assets/data/article-charts.json" label="Value of $100 invested in the iShares Russell 2000 fund and the iShares Core S&P Small-Cap fund with dividends reinvested, May 2000 to December 2025" code=code_funds mcp="What was the total return with dividends of IWM and IJR from 26 May 2000 to 31 December 2025, and the compound yearly return of each?" %}
 
-**From 2000 to 2025 the Russell 2000 fund returned about 8.2% a year and the S&P 600 fund about 9.6%, a gap of almost 1.4 points a year.**
+**From 2000 to 2025 the Russell 2000 fund earned almost 1.4 points a year less than the S&P 600 fund.**
 
-$100 became about $750 in the Russell fund and about $1,040 in the S&P fund. The days around reconstitution account for a few tenths of a point of that gap each year. Most of the rest comes from holding different companies: the S&P 600 only takes in companies that have made a profit, while the Russell 2000 holds every company of the right size, including many young ones that lose money.
+The days around reconstitution account for only a few tenths of a point of that each year. Most of the rest comes from holding different companies: the S&P 600 only takes in companies that have made a profit, while the Russell 2000 holds every company of the right size, including many young ones that lose money.
 
-The cost does reach the people who hold the fund. From the day before reconstitution to a week after it, the Russell 2000 fund fell behind the S&P 600 fund by about as much as the index fell behind its counterpart, because a fund that tracks an index buys at the same closing prices.
+The part that does come from the rebuild reaches the people who hold the fund. Around reconstitution the Russell 2000 fund fell behind by about as much as its index did, because a fund that tracks an index buys at the same closing prices.
 
 ## What This Means for a Portfolio Manager
 
-An index fund remains a cheap way to hold a whole market, and this test doesn't change that. It shows something narrower. An index that trades on a day everyone knows pays for it, and the Russell 2000 gave up about a quarter of a point on the day after its rebuild in most years from 1995 to 2025. Over the days that followed the cost came to a few tenths of a point a year, at the low end of what Petajisto estimated for the years before 2005.
+An index fund remains a cheap way to hold a whole market, and this test doesn't change that. It shows something narrower. An index that trades on a day everyone knows pays for it. The Russell 2000 gave up about a quarter of a point on the day after its rebuild in most years, a cost of a few tenths of a point a year, at the low end of what Petajisto estimated for the years before 2005.
 
-For a portfolio manager this is a cost that no tracking report shows, because the fund follows the index exactly and the index carries it. It belongs in the choice of a small-cap benchmark, next to the fee and the rules on which companies get in, and it is one reason why a fund that follows its index less strictly around the rebuild can end up slightly ahead of it. FTSE Russell announced in December 2025 that its US indexes would be rebuilt twice a year from December 2026.[^semi] Smaller trades at each rebuild should mean less pressure each time, but whether the yearly cost falls is something only the data after 2025 can answer. The gap between the Russell 2000 and a comparable index on the day after a rebuild is the number to watch.
+No tracking report shows this cost, because the fund follows the index exactly and the index carries it. It belongs in the choice of a small-cap benchmark, next to the fee and the rules on which companies get in, and it is one reason why a fund that follows its index less strictly around the rebuild can end up slightly ahead of it. FTSE Russell announced in December 2025 that its US indexes would be rebuilt twice a year from December 2026.[^semi] Smaller trades each time should mean less pressure, but only the data after 2025 can say whether the yearly cost falls. The gap on the day after a rebuild is the number to watch.
 
 [^lseg]: [FTSE Russell, Russell reconstitution June 2026: larger leaders, stronger small caps](https://www.lseg.com/en/insights/ftse-russell/russell-reconstitution-june-2026-larger-leaders-stronger-small-caps){:target="_blank"}
 [^shleifer]: [Andrei Shleifer, Do Demand Curves for Stocks Slope Down?, Journal of Finance (1986)](https://doi.org/10.1111/j.1540-6261.1986.tb04518.x){:target="_blank"}
