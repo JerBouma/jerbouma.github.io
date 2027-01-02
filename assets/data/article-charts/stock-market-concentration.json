@@ -402,7 +402,8 @@
    "source": "Prices with dividends via Yahoo Finance; Kenneth French Data Library, market return and portfolios formed on size (CRSP); data to 31 December 2025",
    "note": [
     "The ten largest are held at their weights of the year-end before, without trading during the year. The rest is the whole US market (Kenneth French's market return) with the ten taken out at those weights.",
-    "The gap averaged 1.5 percentage points a year from 2001 to 2025, with a t-value of 0.5."
+    "The gap averaged 1.5 percentage points a year from 2001 to 2025, with a t-value of 0.5.",
+    "Compounded from 2001 to 2025, the ten largest returned 9.7% a year and the rest of the market 8.7%."
    ]
   },
   "mcn-move": {
@@ -708,7 +709,8 @@
    "source": "Kenneth French Data Library, portfolios formed on size (CRSP); data to 31 December 2025",
    "note": [
     "The largest tenth is the top decile of Kenneth French's portfolios formed on size: the companies above the 90th percentile of NYSE market values, re-formed every June, about 200 to 300 companies in most years. The rest is the other nine deciles, weighted by their market values.",
-    "Every company that was listed counts, including the ones that later disappeared, so the comparison has no survivors' bias."
+    "Every company that was listed counts, including the ones that later disappeared, so the comparison has no survivors' bias.",
+    "Compounded from 1927 to 2025, the largest tenth returned 9.9% a year and the other nine tenths 11.1%."
    ]
   }
  }
