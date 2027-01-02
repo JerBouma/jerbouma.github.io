@@ -66,13 +66,13 @@ def charts() -> dict:
     prices["Ratio"] = prices["Platinum"] / prices["Gold"]
 
     # 1. Platinum and gold, monthly, 2000 to 2021 and 2000 to 2025
-    events = markers(("2008-01", "Power cuts"), ("2011-09", "Gold record"), ("2015-01", "Below gold"), ("2015-09", "Dieselgate"))
+    events = markers(("2008-01", "Power cuts"), ("2011-09", "Gold record"), ("2015-01", "Below gold"))
     out["ptg-prices"] = {
         "type": "tabs",
         "title": "Platinum and gold prices",
         "subtitle": "US dollars per troy ounce, monthly average, 2000 to 2021 and 2000 to 2025",
         "note": [
-            "Monthly averages of the London prices in US dollars, not adjusted for inflation. The best single days were higher: platinum traded above $2,000 on several days in the spring of 2008.",
+            "Monthly averages of the London prices in US dollars, not adjusted for inflation.",
             "Platinum's monthly average was below gold's from September 2011 to January 2013 and in March 2013, above it again from April 2013 to December 2014, and below it in every month from January 2015 to December 2025.",
         ],
         "source": WORLD_BANK,
@@ -120,7 +120,6 @@ def charts() -> dict:
         "number",
         1,
         markers=markers(("2014-01", "Strike"), ("2015-09", "Dieselgate")),
-        hlines=[{"value": 100, "label": "January 2011"}],
         subtitle="Monthly average, January 2011 = 100, 2011 to 2019",
         source=RAND,
         note=[

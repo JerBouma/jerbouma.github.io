@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Platinum is rarer than gold and was usually the more expensive of the two. Then the car industry, its largest buyer, turned away from diesel, and gold found buyers of its own."
+standfirst: "Platinum is rarer than gold and was usually the more expensive of the two. After 2008 gold found buyers of its own while platinum fell with car sales, and then the car industry turned away from diesel."
 cover:
   image: /assets/images/articles/platinum-below-gold/cover.jpg
   alt: "Aerial view of a platinum mine and processing plant in South Africa, with green sheds, silos and a conveyor in a valley of green bush, and mountains behind it under a cloudy sky."
@@ -24,7 +24,7 @@ cover:
   license: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-In the last week of January 2008 South Africa ran out of electricity. Eskom, the state power company, could not supply the country's mines, and Anglo Platinum, Impala and the other producers stopped their mines for several days until Eskom could share out what power it had.[^power] South Africa mines most of the world's platinum, so the price jumped, and in February it passed $2,000 an ounce for the first time. That spring an ounce of platinum cost more than twice as much as an ounce of gold.
+In the last week of January 2008 South Africa ran out of electricity. Eskom, the state power company, could no longer promise the mines a steady supply, and Anglo Platinum, the largest platinum producer, stopped production together with the big gold and diamond mines, without knowing when it could start again.[^power] South Africa mines most of the world's platinum, so the price jumped, and in February it averaged $2,000 an ounce for the first time. That spring an ounce of platinum cost more than twice as much as an ounce of gold.
 
 Seven years later it cost less. How did the dearer metal fall below gold, and why did it not climb back? Platinum is mostly an industrial metal, used above all in the catalysts that clean the exhaust of cars, diesel cars in particular, while gold is held as a store of value. After the crisis of 2008 gold rose as investors looked for safety, and platinum fell with the car industry. The monthly prices crossed in January 2015, and later that year the Volkswagen scandal made diesel cars far less popular. I follow the two metals with the World Bank's monthly prices from 1960 to 2025, the rand from the Bank for International Settlements and daily futures prices for 2015.
 
@@ -45,16 +45,21 @@ prices.index = prices.index.astype(str)
 to_2021 = prices.loc["2000-01":"2021-12"]
 to_2025 = prices.loc["2000-01":"2025-12"]
 
-# from platinum's peak month to the month it fell below gold for good
+# from platinum's peak month to the month it fell below gold
 platinum_change = prices.loc["2015-01", "Platinum"] / prices.loc["2008-05", "Platinum"] - 1
 gold_change = prices.loc["2015-01", "Gold"] / prices.loc["2008-05", "Gold"] - 1
+
+# platinum in dollars of December 2025, the peak of May 2008 against December 2025
+real = economics.get_commodity_prices(commodity="Platinum", deflate_with="United States")["Platinum"]
+real.index = real.index.astype(str)
+real_change = real.loc["2025-12"] / real.loc["2008-05"] - 1
 ```
 {% endcapture %}
 {% include ft-chart.html id="ptg-prices" src="/assets/data/article-charts.json" label="Platinum and gold prices by month, 2000 to 2021 and 2000 to 2025" code=code_prices mcp="In the World Bank commodity price data, what were the monthly platinum and gold prices from January 2000 to December 2025, and by how much did each change from May 2008 to January 2015?" %}
 
 **From platinum's peak in May 2008 to January 2015 its price fell by about 40%, while gold rose by about 40%.**
 
-So the fall below gold was not only platinum's doing. Gold's rise covered about two fifths of the distance. Platinum dipped below gold in the autumn of 2011, moved back above it in 2013, when gold fell sharply, and then drifted under it again at the start of 2015.
+So the fall below gold was not only platinum's doing. In dollars, gold's rise closed almost a third of the gap that separated the two in 2008. Platinum dipped below gold in the autumn of 2011, moved back above it in 2013, when gold fell sharply, and then drifted under it again at the start of 2015.
 
 ## Platinum Had Usually Been the Dearer Metal
 
@@ -119,7 +124,7 @@ frame = frame / frame.loc["2011-01"] * 100
 
 **By January 2016 platinum had lost about half of its dollar price since 2011, but in rand it cost a little more than in 2011.**
 
-After South African inflation the rand price was about 14% lower, far less than the fall in dollars. A mine that paid its workers and its electricity in rand was hurt, but much less than the dollar price suggests, and most kept digging. My reading is that this is a large part of why the low price did not cure itself by cutting supply. The data shows the prices, not the decisions of each mine.
+After South African inflation the rand price was about 14% lower, far less than the fall in dollars. A mine that paid its workers and its electricity in rand was hurt, but much less than the dollar price suggests, and most kept digging. My reading is that this is a large part of why the low price did not cure itself by cutting supply. The data shows the prices, not the decisions of each mine. The cushion did not last, though. When the rand steadied after 2016, rand prices fell too, and by the end of 2018 platinum cost about two fifths less in real rand than in 2011.
 
 ## Diesel Cars Lost Their Buyers
 
@@ -145,7 +150,7 @@ two_weeks = futures.loc["2015-10-01"]
 
 **In the two weeks after the notice platinum lost about 6%, while gold ended where it started.**
 
-The bigger damage came over the following years. European buyers turned away from diesel, and in the first half of 2017 petrol cars outsold diesel cars in western Europe for the first time since 2009.[^acea] That took away part of the demand that had kept platinum above gold for decades, and by 2019 platinum cost only about three fifths of the gold price. In the same years gold had new reasons to rise, first the rate cuts of 2019 and then the pandemic, so the gap widened from both sides again.
+That first reaction did not last. By the middle of October platinum was back above its price of the day before the notice, level with gold, and when both fell again from November, platinum fell further. The bigger damage came over the following years. European buyers turned away from diesel, and in the first half of 2017 petrol cars outsold diesel cars in western Europe for the first time since 2009.[^acea] That took away part of the demand that had kept platinum above gold for decades, and by 2019 platinum cost only about three fifths of the gold price. In the same years gold had new reasons to rise, first the rate cuts of 2019 and then the pandemic, so the gap widened from both sides again.
 
 ## Then and Now: Platinum Doubled in 2025 and Cost Less Than Half of Gold
 
@@ -186,7 +191,7 @@ That was platinum's fastest yearly rise since 1980, and it left the metal far be
 
 **How the series is built:** the World Bank's prices are monthly averages of the London prices in US dollars per troy ounce. Until 1971 the gold price stayed close to the official $35 an ounce. The futures prices are the daily close of the nearest contract in New York, which differs a little from London prices.
 
-**What I did to it:** the ratio is platinum's monthly price divided by gold's. The rand price is the dollar price times the average rand per dollar of each month, and the real rand price divides that by South Africa's consumer price index. The rand chart is set to 100 in January 2011, the futures to 100 on 17 September 2015, the day before the notice to Volkswagen, and the last chart to 100 in December 2024.
+**What I did to it:** the ratio is platinum's monthly price divided by gold's. The rand price is the dollar price times the average rand per dollar of each month, and the real rand price divides that by South Africa's consumer price index. The rand chart is set to 100 in January 2011, the futures to 100 on 17 September 2015, the day before the notice to Volkswagen, and the last chart to 100 in December 2024. The comparison with the peak of 2008 after inflation uses platinum deflated with US consumer prices to dollars of December 2025.
 
 **Limits:** monthly averages hide the highest and lowest days, so the peak of 2008 shows as $2,052 rather than the higher prices of single days. The ratio compares prices per ounce, and far less platinum than gold is mined each year. The role of the rand in keeping mines open and of diesel in the wider gap is my reading of the timing. The data shows the prices, not the decisions of mines and car buyers.
 

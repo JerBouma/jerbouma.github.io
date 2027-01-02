@@ -5,7 +5,7 @@
    "title": "Platinum and gold prices",
    "subtitle": "US dollars per troy ounce, monthly average, 2000 to 2021 and 2000 to 2025",
    "note": [
-    "Monthly averages of the London prices in US dollars, not adjusted for inflation. The best single days were higher: platinum traded above $2,000 on several days in the spring of 2008.",
+    "Monthly averages of the London prices in US dollars, not adjusted for inflation.",
     "Platinum's monthly average was below gold's from September 2011 to January 2013 and in March 2013, above it again from April 2013 to December 2014, and below it in every month from January 2015 to December 2025."
    ],
    "source": "World Bank, Commodity Price Data (The Pink Sheet)",
@@ -832,10 +832,6 @@
       {
        "x": "2015-01",
        "label": "Below gold"
-      },
-      {
-       "x": "2015-09",
-       "label": "Dieselgate"
       }
      ],
      "label": "2000 to 2021"
@@ -1806,10 +1802,6 @@
       {
        "x": "2015-01",
        "label": "Below gold"
-      },
-      {
-       "x": "2015-09",
-       "label": "Dieselgate"
       }
      ],
      "label": "2000 to 2025"
@@ -3904,12 +3896,6 @@
     {
      "x": "2015-09",
      "label": "Dieselgate"
-    }
-   ],
-   "hlines": [
-    {
-     "value": 100,
-     "label": "January 2011"
     }
    ],
    "subtitle": "Monthly average, January 2011 = 100, 2011 to 2019",
