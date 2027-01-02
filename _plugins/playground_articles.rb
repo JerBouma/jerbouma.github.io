@@ -1,7 +1,9 @@
 # The articles as answers in the Playground (/playground): the question an article answers, its
 # charts, and behind them the Python code and the questions for the MCP server. Built from the
 # articles themselves, so an answer changes with its article. The scheduled ones are in it too;
-# their answer gets a link to the article once that is published.
+# their answer gets a link to the article once that is published. An article whose charts have no
+# question for the MCP server (the guides on setting it up) is answered with its text, and only
+# once the article can be read.
 #
 # Written into the build:
 # - /assets/data/playground-articles.json, the list the questions are matched against:
@@ -61,18 +63,20 @@ module PlaygroundArticles
       next if data["published"] == false
 
       list = charts(content).select { |chart| specs.key?(chart[:id]) }
-      next if list.none? { |chart| chart[:question] }
-
       id = File.basename(path, ".md")
       url = data["permalink"] || "/articles/#{id}"
+      asked = list.any? { |chart| chart[:question] }
+      next unless asked || live.include?(url)
+
+      list = [] unless asked
       source = script(list)
-      drawn[id] = list.to_h { |chart| [chart[:id], specs[chart[:id]]] }
+      drawn[id] = list.to_h { |chart| [chart[:id], specs[chart[:id]]] } if asked
       files[id] = {
         "order" => list.map { |chart| [chart[:id], chart[:label]] },
         "steps" => list.map { |chart| { "t" => chart[:label], "q" => chart[:question] }.compact },
         "code" => source,
         "points" => data["key_points"],
-        "thumb" => PlaygroundThumbs.svg(specs[list.first[:id]]),
+        "thumb" => (PlaygroundThumbs.svg(specs[list.first[:id]]) if asked),
       }.compact
       { "id" => id, "q" => questions[id] || data["title"], "t" => data["title"], "a" => data["excerpt"],
         "s" => data["series"] || "ideas", "u" => (url if live.include?(url)) }.compact

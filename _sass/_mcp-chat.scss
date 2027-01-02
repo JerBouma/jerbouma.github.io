@@ -303,7 +303,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-formula > .docs-ill-terms + .docs-ill-formula { margin-top: 14px; }
   // an article's charts one below the other, at the width they are drawn for, and its main points
   .mcpc-result--article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; .ft-chart { margin: 0; } }
-  .mcpc-points { margin: 0 !important; padding-left: 1.2em !important; li { margin: 0 0 6px !important; font-size: inherit; } }
+  .mcpc-points { margin: 12px 0 0 !important; padding-left: 1.2em !important; li { margin: 0 0 6px !important; font-size: inherit; } }
   .mcpc-result__intro { margin: 0 0 12px; }
   // one measure: in the text, not folded
   .mcpc-formulas--open { border: 0; .mcpc-formulas__body { padding: 0; } }

@@ -185,6 +185,8 @@
     // "what is the Sharpe ratio of gold" asks for the Sharpe Ratio page, and the longer the name the surer
     var named = it.names.reduce(function (most, n) { return n.every(function (t) { return q.indexOf(t) >= 0; }) ? Math.max(most, n.length + (n.own ? 0.7 : 0)) : most; }, 0);
     if (named) s += 0.2 + 0.1 * Math.min(named - 1, 3.7);
+    it.named = named > 0;
+    it.hits = it.main ? q.filter(function (t) { return it.main.some(function (x) { return x === t || near(t, x); }); }).length : hits;
     // the long examples win a tie, but a lookup on the picked server beats a conversation
     // that combines both
     if (it.kind === 'featured' && it.server === server) s *= 1.08;
@@ -194,8 +196,15 @@
   function rank(text, all) {
     var q = tokens(text);
     if (!q.length) return [];
-    return items.filter(function (it) { return all || inPool(it); })
+    var list = items.filter(function (it) { return all || inPool(it); })
       .map(function (it) { return { it: it, score: score(q, it) }; })
+      .sort(function (a, b) { return b.score - a.score; });
+    // a question that names a metric ("inflation in Turkey") gets that metric, unless the question
+    // of an article is about more of its words than one
+    var metric = list.filter(function (m) { return m.it.named; })[0];
+    if (!metric) return list;
+    return list.filter(function (m) { return m.it.kind !== 'article' || m.it.hits > 1; })
+      .concat(list.filter(function (m) { return m.it.kind === 'article' && m.it.hits < 2; }).map(function (m) { return { it: m.it, score: Math.min(m.score, metric.score - 0.01) }; }))
       .sort(function (a, b) { return b.score - a.score; });
   }
   function same(a, b) { return tokens(a).join(' ') === tokens(b).join(' '); }
@@ -335,7 +344,7 @@
     var b = chip(it, 'mcpc-chip mcpc-card mcpc-card--article');
     b.innerHTML = '<svg class="mcpc-thumb" viewBox="0 0 240 72" aria-hidden="true"></svg><span class="mcpc-card__title"></span>';
     b.querySelector('.mcpc-card__title').textContent = it.q;
-    fetchArticle(it.article).then(function (d) { if (d.thumb) b.querySelector('svg').outerHTML = d.thumb; }, function () {});
+    fetchArticle(it.article).then(function (d) { var svg = b.querySelector('svg'); if (d.thumb) svg.outerHTML = d.thumb; else svg.remove(); }, function () {});
     return b;
   }
   // the two ways to use the tools: the Python package, and the assistants (the sidebar's own links)
@@ -430,7 +439,7 @@
     renderRoles();
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
     $('.mcpc-welcome__sub').textContent = topic
-      ? (list[0] && list[0].kind === 'article' ? list.length + ' questions from my articles, each with its charts and the Python code behind them.'
+      ? (list[0] && list[0].kind === 'article' ? list.length + ' questions from my articles, with the charts and the Python code behind them.'
         : list.length + ' example prompts on ' + topic.toLowerCase() + ', each with its answer, the Python code and the formula.')
       : 'Free and open source: ' + (server === 'fd' ? '300,000+ stocks, ETFs and indices' : '1400+ financial metrics') +
         ', for Python and for assistants like Claude and ChatGPT. Every answer shows its steps and code' + (server === 'fd' ? '.' : ', and the formulas behind it.');
@@ -832,7 +841,8 @@
     var p = pool().filter(function (x) { return x.id !== it.id; });
     // the closest question in another topic (the same companies or countries, another measure),
     // else one from the same topic
-    var close = rank(it.q).filter(function (m) { return m.it.id !== it.id && inPool(m.it) && m.score >= 0.2 && m.score < 0.9 && (!it.topic || m.it.topic !== it.topic); });
+    // (after an article, the closest question of its own series)
+    var close = rank(it.q).filter(function (m) { return m.it.id !== it.id && inPool(m.it) && m.score >= 0.2 && m.score < 0.9 && (it.kind === 'article' ? m.it.topic === it.topic && m.it.hits > 1 : !it.topic || m.it.topic !== it.topic); });
     var near = close.length ? [close[Math.floor(Math.random() * Math.min(3, close.length))].it]
       : it.topic ? shuffle(p.filter(function (x) { return x.topic === it.topic; })).slice(0, 1) : [];
     var feat = shuffle(p.filter(function (x) { return x.kind === 'featured' && x.server === it.server && near.indexOf(x) < 0; }));
@@ -958,7 +968,7 @@
   // the article's conclusion, then its charts and main points
   function playArticle(body, a, d) {
     var steps = d.steps.map(function (s) { return { detail: esc(s.q || s.t) }; });
-    return runTools(body, steps, d.code && highlight(d.code), true).then(function () {
+    return (steps.length ? runTools(body, steps, d.code && highlight(d.code), true) : Promise.resolve()).then(function () {
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
       return type(p, esc(a.a));
@@ -972,6 +982,7 @@
         chart.setAttribute('aria-label', c[1] || c[0]);
         box.appendChild(chart);
       });
+      if (!d.order.length) return;
       body.appendChild(box);
       drawCharts(box);
       return wait(300);
