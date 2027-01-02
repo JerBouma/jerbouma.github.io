@@ -262,10 +262,16 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   }
   @container mcpc (min-width: 980px) {
     .mcpc-view { display: none; }
-    .mcpc-pair { width: 930px; margin-left: calc(50% - 465px); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .mcpc-pair { width: 930px; margin-left: calc(50% - 465px); grid-template-columns: repeat(2, minmax(0, 1fr));
+      // two boxes of the same size: the calls share the height of the code in equal rows
+      .mcpc-tools[open]::details-content { height: calc(100% - 36px); }
+      .mcpc-tools ol { box-sizing: border-box; display: grid; grid-template-rows: repeat(var(--calls, 1), minmax(min-content, 1fr)); height: 100%; max-height: 380px; padding: 0 12px !important; overflow-y: auto; }
+      .mcpc-tools li { align-items: center; padding: 8px 6px; border-radius: 0; font-size: 0.86rem; + li { border-top: 1px solid var(--mcpc-line); } }
+      .mcpc-tools li:only-child { align-items: baseline; }
+    }
   }
   @container mcpc (min-width: 1180px) {
-    .mcpc-pair { width: 1130px; margin-left: calc(50% - 565px); .mcpc-code pre.highlight { max-height: 440px; } }
+    .mcpc-pair { width: 1130px; margin-left: calc(50% - 565px); .mcpc-code pre.highlight, .mcpc-tools ol { max-height: 440px; } }
   }
   .mcpc-label {
     margin: 0 0 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;

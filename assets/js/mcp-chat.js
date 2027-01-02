@@ -145,7 +145,11 @@
     tokens(it.text).forEach(function (t) { set[t] = true; });
     it.set = set;
     it.qwords = uniq(tokens(it.q));
-    it.twords = it.kind === 'docs' ? uniq(tokens(it.title)) : [];
+    // the names a metric is asked by: its title, the abbreviation in it and what else it is called,
+    // each without the words that say little ("inflation" asks for the Inflation Rate)
+    it.names = it.kind !== 'docs' ? [] : [it.title.replace(/\([A-Z][a-z]?[A-Z][^) ]*\)/g, ' ')].concat(it.title.match(/\([A-Z][a-z]?[A-Z][^) ]*\)/g) || [], (it.doc.k || '').split(','))
+      .map(function (n, i, list) { var all = uniq(tokens(n)), core = all.filter(function (t) { return !/^(ratio|rate|index|model|indicator|analysis)$/.test(t); }); core = core.length ? core : all; core.own = i <= list.length - (it.doc.k || '').split(',').length - 1; return core; })
+      .filter(function (n) { return n.length; });
     it.words = Object.keys(set);
     it.words.forEach(function (t) { df[t] = (df[t] || 0) + 1; });
   }
@@ -171,12 +175,13 @@
     var qt = 0, qh = 0;
     it.qwords.forEach(function (t) { var w = idf(t); qt += w; if (seen[t]) qh += w; });
     if (qt) s = 0.85 * s + 0.15 * (qh / qt);
-    // "what is the Sharpe ratio" asks for the Sharpe Ratio page
-    if (it.twords.length && it.twords.every(function (t) { return seen[t] || q.indexOf(t) >= 0; })) s += 0.12;
+    // "what is the Sharpe ratio of gold" asks for the Sharpe Ratio page, and the longer the name the surer
+    var named = it.names.reduce(function (most, n) { return n.every(function (t) { return q.indexOf(t) >= 0; }) ? Math.max(most, n.length + (n.own ? 0.7 : 0)) : most; }, 0);
+    if (named) s += 0.2 + 0.1 * Math.min(named - 1, 3.7);
     // the long examples win a tie, but a lookup on the picked server beats a conversation
     // that combines both
     if (it.kind === 'featured' && it.server === server) s *= 1.08;
-    if (q.length >= 3 && hits < 2) s = Math.min(s, ANSWER - 0.01);  // one shared word is a hint, not a match
+    if (q.length >= 2 && hits < 2 && !named) s = Math.min(s, ANSWER - 0.01);  // one shared word is a hint, not a match
     return s;
   }
   function rank(text, all) {
@@ -670,6 +675,7 @@
     tools.open = true;
     tools.innerHTML = '<summary><i class="fas fa-wrench" aria-hidden="true"></i> <span>Calling tools…</span></summary><ol></ol>';
     var ol = tools.querySelector('ol');
+    ol.style.setProperty('--calls', calls.length);
     var parts = code ? Array.prototype.slice.call(code.querySelectorAll('.mcpc-code__step')) : [];
     var partOf = function (n) { return parts.filter(function (x) { return +x.getAttribute('data-step') === n; })[0]; };
     var mark = function (n, on) {
