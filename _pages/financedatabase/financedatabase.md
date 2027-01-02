@@ -121,10 +121,10 @@ These are the functions that use the database:
 | `get_listings` | Lists every exchange an equity or ETF trades on |
 | `get_similar_stocks` | Finds companies in the same industry and of a similar size |
 
-Three things work the same in all of the lists:
+These options make the lists more precise:
 
 - **Lists of values.** Every filter accepts a single value or a list, e.g. `country=["Netherlands", "Belgium"]`, returning the entries that match any of them.
-- **`primary_only` and `include_delisted`.** A company is often listed on many exchanges. For equities and ETFs, `primary_only=True` keeps only the primary listing. Delisted symbols are left out unless you pass `include_delisted=True`.
+- **`primary_only` and `include_delisted`.** A company is often listed on many exchanges. For equities and ETFs, `primary_only=True` keeps only the primary listings. Some have more than one, such as Indian companies that trade on both NSE and BSE. Delisted symbols are left out unless you pass `include_delisted=True`.
 - **`show_columns`.** Keeps only the columns you name, e.g. `show_columns=["Name", "ISIN"]`.
 
 ### Exploring the Options
@@ -265,7 +265,7 @@ The other lists work in the same way: `get_index_list(description="semiconductor
 
 Every symbol in the database can be loaded into the rest of the [Finance Toolkit](/projects/financetoolkit), making it possible to do financial analysis on the instruments you've found.
 
-To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and only features companies listed on US exchanges.
+To be able to get started, you need to obtain an API Key from FinancialModelingPrep. This gives access to 30+ years of financial statements, both annual and quarterly. Note that the Free plan is limited to 250 requests each day, 5 years of data and 87 tickers, such as AAPL, MSFT and NVDA. A ticker your plan does not cover, which can include the Dutch companies below, is retrieved from Yahoo Finance where possible.
 
 <div class="hp-actions" style="justify-content:center"><a href="/fmp" target="_blank" rel="noopener" class="hp-btn hp-btn--primary"><i class="fas fa-key" aria-hidden="true"></i> Obtain an API Key from FinancialModelingPrep</a></div>
 
