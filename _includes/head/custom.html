@@ -20,6 +20,8 @@
 {%- if page.permalink contains "financetoolkit/docs" or page.permalink contains "financescenarios/docs" or page.collection == "article" -%}
   {%- if content contains "\[" or content contains "\(" -%}{%- assign has_math = true -%}{%- endif -%}
 {%- endif -%}
+{%- comment -%} the Playground shows formulas of the docs pages: the same setup, loaded with the first formula {%- endcomment -%}
+{%- assign math_later = false -%}{%- if page.permalink == "/playground" -%}{%- assign has_math = true -%}{%- assign math_later = true -%}{%- endif -%}
 {% if has_math %}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>
@@ -113,7 +115,8 @@
   }
   window.MathJax = {
     startup: {
-      ready: function () {
+      {% if math_later %}typeset: false,
+      {% endif %}ready: function () {
         MathJax.startup.defaultReady();
         var limit = window.matchMedia("(max-width: 600px)").matches ? 34 : 100;
         MathJax.startup.document.inputJax[0].preFilters.add(function (data) {
@@ -132,7 +135,7 @@
     options: { menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } } }
   };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>
+{% unless math_later %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>{% endunless %}
 <style>
   /* Fallback for a formula MathJax can't fit. No font-size here: MathJax
      shrinks a wide formula by setting its font-size, which !important would undo. */

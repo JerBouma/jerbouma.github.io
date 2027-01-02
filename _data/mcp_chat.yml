@@ -1,6 +1,7 @@
 - id: ex-asml
+  thumb: mcp-asml-price
   server: ft
-  asof: 2 October 2026
+  asof: 31 December 2026
   question: 'Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?'
   intro: "Whether ASML deserves a premium comes down to three things: how much it earns on the capital it puts to work, how much the market pays for those earnings, and how rough the ride has been for shareholders. I compared it with its three closest peers on each."
   metrics:
@@ -11,17 +12,17 @@
   - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
   tools:
   - tool: profitability
-    detail: Return on invested capital, 2020 to 2025
+    detail: Return on invested capital, 2021 to the last reported fiscal year
   - tool: profitability
-    detail: Gross margin, 2020 to 2025
+    detail: Gross margin, 2021 to the last reported fiscal year
   - tool: valuation
-    detail: EV/EBITDA, 2020 to 2026
+    detail: EV/EBITDA at the end of each year, 2020 to 2026
   - tool: valuation
-    detail: Price-to-earnings, 2020 to 2026
+    detail: Price-to-earnings at the end of each year, 2020 to 2026
   - tool: performance
-    detail: Annual returns since 2021, against the S&P 500
+    detail: Annual returns, 2021 to 2026, against the S&P 500
   - tool: risk
-    detail: Maximum drawdown since 2021
+    detail: Maximum drawdown, 2021 to 2026
   charts:
   - id: mcp-asml-quality
     label: ROIC and gross margin of ASML and peers
@@ -39,39 +40,34 @@
     label: Growth of a dollar and maximum drawdown
     wide: true
   table: null
-  answer: 'ASML''s premium has turned into a discount. It earned the highest return on invested capital of the four in 2025 (33.0%), yet trades at 27.6 times EBITDA, below KLA (30.7x) and Lam Research (34.8x). The market has rewarded the peers'' cyclical recovery instead: a dollar in ASML at the start of 2021 grew to $3.93, against $8.42 for KLA and $7.70 for Lam. KLA stands out on quality and resilience, with the highest gross margin (60.9%) and the shallowest drawdown (−35%), but it has also re-rated the most since. ASML is the only one of the four whose valuation is lower today than in 2020.'
+  answer: 'These figures don''t justify it. ASML is the most expensive of the four again: at the end of 2026 it traded at 36.9 times EBITDA, against 29.5 for KLA, 25.0 for Lam Research and 19.4 for Applied Materials. Its 40.6% return on invested capital is high, but KLA (41.9%) and Lam Research (46.2%) earned more in their latest fiscal year, and KLA keeps more of its revenue as gross profit. Shareholders were not paid for the difference either. A dollar in ASML at the end of 2020 grew to $2.92, the least of the four, against $5.50 for KLA, and each of them fell more than 55% from its peak along the way. A buyer at this price is paying for growth that is not in these figures yet, so the order book is the next thing to check.'
   nums:
-  - value: 33.0%
-    label: ASML ROIC 2025, the highest
-  - value: 27.6x vs 34.8x
-    label: EV/EBITDA, ASML vs Lam
-  - value: $3.93 vs $8.42
-    label: $1 since 2021, ASML vs KLA
+  - value: 36.9x vs 29.5x
+    label: EV/EBITDA at the end of 2026, ASML vs KLA
+  - value: 40.6% vs 41.9%
+    label: latest ROIC, ASML vs KLA
+  - value: $2.92 vs $5.50
+    label: "$1 since the end of 2020, ASML vs KLA"
   title: ASML investment case
   icon: fa-microchip
   keywords: asml applied materials amat lam research lrcx kla klac semiconductor equipment chip chipmaker investment case thesis premium valuation expensive cheap roic return on invested capital ev ebitda price earnings pe returns drawdown risk compare peers buy
 - id: ex-bank-solvency
+  thumb: mcp-banks-lev
   server: ft
-  asof: 2 October 2026
+  asof: 31 December 2026
   question: Which of Europe's largest banks is the most solid, and does the market pay for it?
-  intro: "For a bank, solid means a thick equity buffer and debt it can easily service. Whether the market pays for that shows in the price to book ratio, set against the return on equity."
+  intro: "For a bank, solid means a thick equity buffer: little in assets for every euro of equity. Whether the market pays for that shows in the price to book ratio, set against the return on equity."
   metrics:
   - /projects/financetoolkit/docs/ratios/equity-multiplier
-  - /projects/financetoolkit/docs/ratios/debt-to-equity-ratio
-  - /projects/financetoolkit/docs/ratios/debt-service-coverage-ratio
   - /projects/financetoolkit/docs/ratios/return-on-equity-roe
   - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
   tools:
   - tool: quality_models
     detail: Equity multiplier (total assets per unit of equity), 2021 to 2025
-  - tool: solvency
-    detail: Debt to equity and debt service coverage
   - tool: profitability
-    detail: Return on equity, 2023 to 2025
+    detail: Return on equity, 2021 to 2025
   - tool: valuation
-    detail: Price to book, 2023 to 2025
-  - tool: market_data
-    detail: Balance sheets, converted to US dollars
+    detail: Price to book at the end of each year, 2021 to 2026
   charts:
   - id: mcp-banks-lev
     label: Equity multiplier of eight European banks
@@ -83,26 +79,27 @@
     label: Return on equity against price to book
     wide: false
   - id: mcp-banks-pb
-    label: Price to book since 2023
+    label: Price to book at the end of each year
     wide: false
   - id: mcp-banks-roe
     label: Return on equity of eight European banks, 2023 against 2025
     wide: true
   table: null
-  answer: 'UniCredit is the most solid bank of the group and the most profitable: the thickest equity buffer (an equity multiplier of 12.6x), the highest debt service coverage and a return on equity of 17.3%. The market does pay for it: UniCredit''s price to book went from 0.61 in 2023 to 1.64, the highest of the group. The cheapest banks are cheap for a reason: BNP Paribas trades at 0.68 times book with a 9.2% return on equity and among the most leverage, Société Générale earns 7.2%.'
+  answer: 'UniCredit, and the market does pay for it. It holds 12.6 euros of assets for every euro of equity, the lowest of the eight, where HSBC is next at 16.5 and the others run up to 20.6 at BNP Paribas. It also earned the highest return on equity in 2025, 16.5%. Its shares went from about half of book value at the end of 2021 to 1.9 times at the end of 2026, the highest price of the group. BNP Paribas, Deutsche Bank, Société Générale and Barclays still trade below book, and they earned the least on their equity, between 7.5% and 9.1%. The equity multiplier counts a safe mortgage and a risky loan the same, so compare the CET1 ratios in the annual reports as well.'
   nums:
   - value: 12.6x
-    label: UniCredit equity multiplier, lowest
-  - value: 17.3%
-    label: UniCredit return on equity
-  - value: 1.64x vs 0.68x
-    label: price to book, UniCredit vs BNP
+    label: "UniCredit equity multiplier 2025, the lowest"
+  - value: 16.5%
+    label: "UniCredit return on equity 2025, the highest"
+  - value: 1.91x vs 0.86x
+    label: "price to book at the end of 2026, UniCredit vs BNP Paribas"
   title: Europe's most solid bank
   icon: fa-landmark
   keywords: bank banks banking europe european solid solvency safe leverage equity multiplier capital debt unicredit bnp paribas societe generale ing santander deutsche bank return on equity roe price to book pb market pays
 - id: ex-us-cycle
+  thumb: mcp-macro-curve
   server: ft
-  asof: 2 October 2026
+  asof: 31 December 2026
   question: Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.
   intro: "Each series answers a different question about the cycle. The yield curve shows what the bond market expects, inflation and the policy rate show how tight money is, and unemployment and growth show how the real economy is doing."
   metrics:
@@ -115,13 +112,13 @@
   - tool: rates
     detail: US Treasury yield curve, daily since 2022
   - tool: macroeconomics
-    detail: Inflation rate
+    detail: Inflation rate, monthly since 2019
   - tool: rates
-    detail: Central bank policy rate
+    detail: Central bank policy rate, monthly since 2019
   - tool: jobs
-    detail: Unemployment rate
+    detail: Unemployment rate, monthly since 2019
   - tool: macroeconomics
-    detail: Real GDP growth
+    detail: Real GDP growth, per quarter against a year earlier
   charts:
   - id: mcp-macro-curve
     label: US 10-year minus 2-year Treasury spread
@@ -136,20 +133,21 @@
     label: US Treasury curve shape and yield levels
     wide: true
   table: null
-  answer: 'Late in the cycle, but not in recession. The yield curve inverted from July 2022 to September 2024, at its deepest −1.08 percentage points in July 2023, the classic recession signal. The recession never came: real GDP grew 2.5% to 2.9% a year in 2022 to 2024, and unemployment rose only gradually, from 3.6% to 4.4%. With inflation back at 1.9% in 2025 and the policy rate at 4.3%, the real policy rate is still clearly positive, which leaves the Fed room to ease. The curve is upward sloping again, at +0.45 percentage points, but at a higher level: the 10-year yield is 5.28%, up from 4.10% a year ago.'
+  answer: 'Late in the cycle, with the Fed raising rates again. Inflation fell to 2.4% in early 2026, rose to 4.3% in May and was still 3.7% in November. The Fed had cut its policy rate to 3.6% by the end of 2025 and has raised it twice since September, to 4.1%, which is less than half a percentage point above inflation. The economy is holding up: unemployment was 4.0% in November and real GDP grew 2.3% in the third quarter from a year earlier. The yield curve was inverted from July 2022 to September 2024, often a sign of a recession, and none followed. It slopes upward now, but only by 0.23 percentage points, against 0.71 a year earlier, with the 10-year yield up from 4.2% to 5.2%. If the Fed keeps raising rates, the curve could invert again.'
   nums:
-  - value: +0.45 pp
-    label: 10y − 2y spread today
-  - value: 1.9%
-    label: inflation 2025
-  - value: 4.3%
-    label: policy rate 2025
-  - value: 4.4%
-    label: unemployment 2025
+  - value: +0.23 pp
+    label: 10y − 2y spread at the end of 2026
+  - value: 3.7%
+    label: inflation in November 2026
+  - value: 4.1%
+    label: policy rate at the end of 2026
+  - value: 4.0%
+    label: unemployment in November 2026
   title: Where is the US cycle?
   icon: fa-earth-americas
   keywords: us usa united states america economy economic cycle recession yield curve inversion inverted treasury 10 year 2 year spread inflation cpi policy rate fed federal reserve interest rates unemployment jobs gdp growth macro
 - id: ex-diversification
+  thumb: mcp-div-corr
   server: ft
   asof: 2 October 2026
   question: My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?
@@ -359,6 +357,7 @@
   icon: fa-building
   keywords: dutch netherlands holland amsterdam euronext technology tech communication telecom media large mega cap companies stocks asml prosus kpn universal music
 - id: ex-dutch-margins
+  thumb: mcp-chat-nl-rank
   server: both
   asof: 29 November 2026
   title: Dutch tech margins
@@ -397,6 +396,7 @@
   - value: 42.4% → 29.3%
     label: BESI, 2021 to 2025
 - id: ex-japan-chips
+  thumb: mcp-chat-jp-rank
   server: both
   asof: 29 November 2026
   title: Japanese chip margins
@@ -434,6 +434,7 @@
   - value: −24.0% → 37.1%
     label: Kioxia, 2023 to 2025
 - id: ex-treasury-etfs
+  thumb: mcp-chat-tsy-returns
   server: both
   asof: 29 November 2026
   title: Vanguard Treasury ETFs
@@ -471,10 +472,11 @@
   - value: '6'
     label: ETFs from the Finance Database
   - value: −39.2%
-    label: EDV in 2022
+    label: return of EDV in 2022, the worst of the four
   - value: +8.9% vs −49.2%
     label: VGSH vs EDV, 2021 to 2025
 - id: ex-mag7
+  thumb: mcp-mag7-value
   server: ft
   asof: 18 December 2026
   question: Which of the Magnificent Seven earns its valuation? Compare Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla on return on invested capital, free cash flow margin and price-to-earnings, and on how far each fell in 2022.
@@ -514,6 +516,7 @@
   icon: fa-scale-balanced
   keywords: magnificent seven mag7 apple aapl microsoft msft alphabet google googl amazon amzn nvidia nvda meta facebook tesla tsla valuation expensive cheap roic return on invested capital free cash flow margin price earnings pe 2022 drawdown fell compare market pays premium
 - id: ex-2022-shelter
+  thumb: mcp-shelter-returns
   server: ft
   asof: 18 December 2026
   question: 'In 2022 shares and bonds fell together. What actually held up: gold, commodities, short-term Treasury bills, energy shares, value shares, the dollar?'
@@ -552,6 +555,7 @@
   icon: fa-shield-halved
   keywords: 2022 shelter hedge diversify diversification bonds stocks fell together gold commodities bills treasury energy value dollar correlation drawdown inflation shock 2023 portfolio
 - id: ex-eu-pharma
+  thumb: mcp-pharma-price
   server: both
   asof: 18 December 2026
   title: European pharma ranking
@@ -602,6 +606,7 @@
   - value: 5.6%
     label: Sanofi ROIC 2025, the lowest
 - id: ex-sector-etfs
+  thumb: mcp-sectors-sharpe
   server: ft
   asof: 18 December 2026
   question: Which US sector earned the best return for its risk over the last ten years, and how much did each fall in 2022? Compare the eleven Select Sector SPDR ETFs with SPY.
@@ -642,6 +647,7 @@
   icon: fa-scale-balanced
   keywords: sector sectors etf etfs select sector spdr xlk xlv xlf xly xlp xle xli xlb xlu xlre xlc spy technology tech health care healthcare utilities energy financials industrials materials real estate communication consumer staples discretionary sharpe ratio return risk volatility drawdown 2022 bear market portfolio
 - id: ex-japan-banks
+  thumb: mcp-jpbanks-roe
   server: both
   asof: 18 December 2026
   title: Japanese bank returns and prices
@@ -688,6 +694,7 @@
   - value: 10x vs 12x
     label: price to book per point of return, Trust vs Mizuho
 - id: ex-yield-curve
+  thumb: mcp-curve-spread
   server: ft
   asof: 18 December 2026
   question: The US yield curve was inverted for longer than ever. What did earlier inversions predict, and where is the curve now?
@@ -732,6 +739,7 @@
   keywords: yield curve inversion inverted inverts 10 year 2 year 3 month spread slope recession recessions downturn warning signal predict forecast predicts stock market drawdown s&p 500 sp500 history us treasury rates term spread
 
 - id: ex-buybacks
+  thumb: mcp-buybacks-shares
   server: ft
   asof: 18 December 2026
   question: Which of Apple, Microsoft, Alphabet, Meta, Oracle, Amgen, Home Depot and Visa cut their share count the most since 2015, and how much of their earnings per share growth came from buybacks rather than higher profit?
@@ -768,6 +776,7 @@
   keywords: buyback buybacks share count shares outstanding dilution repurchase repurchases earnings per share eps per share profit net income apple aapl microsoft msft alphabet google googl meta facebook oracle orcl amgen amgn home depot hd visa v large companies since 2015 split growth fewer shares
 
 - id: ex-dividend-trap
+  thumb: mcp-divtrap-cover
   server: ft
   asof: 18 December 2026
   question: "Which high dividend payers can actually afford the dividend? Verizon, AT&T, Altria, Coca-Cola, Procter & Gamble, Johnson & Johnson, ExxonMobil and Chevron."
@@ -799,11 +808,11 @@
     label: Five-year total return a year, with the S&P 500 (SPY)
     wide: false
   table: null
-  answer: "Seven of the eight covered their 2025 dividends from free cash flow, most with room to spare. Coca-Cola is the exception: its dividend took 166% of its free cash flow in 2025, and 176% in 2024, when that cash fell to 4.7 billion dollars. Verizon and AT&T carry the most debt, at about 3.4 to 3.5 times net debt to EBITDA, and yield 6.7% and 4.5%. Altria yields the most of the eight, 7.2%, and its free cash covers the dividend 1.3 times. Over five years ExxonMobil returned about 25% a year including dividends, against 11% for the S&P 500 and about 5% for Verizon and Procter & Gamble. This covers one year of cash flow and one reading of debt, so treat the 2025 picture as a snapshot."
+  answer: "Seven of the eight covered their 2025 dividends from free cash flow, most with room to spare. Coca-Cola is the exception: its dividend took 166% of its free cash flow in 2025, and 176% in 2024, when that cash fell to 4.7 billion dollars. Verizon and AT&T carry the most debt, at about 3.4 and 3.0 times net debt to EBITDA, and yield 6.7% and 4.5%. Altria yields the most of the eight, 7.2%, and its free cash covers the dividend 1.3 times. Over five years ExxonMobil returned about 25% a year including dividends, against 11% for the S&P 500 and about 5% for Verizon and Procter & Gamble. This covers one year of cash flow and one reading of debt, so treat the 2025 picture as a snapshot."
   nums:
   - value: 166%
     label: Coca-Cola dividend as a share of free cash flow, 2025
-  - value: 3.4x to 3.5x
+  - value: 3.4x and 3.0x
     label: Verizon and AT&T net debt to EBITDA, 2025
   - value: 24.7%
     label: ExxonMobil return a year, 2021 to 2026
@@ -812,6 +821,7 @@
   keywords: dividend dividends payout yield afford affordable covered covers cover free cash flow fcf verizon vz at&t t altria mo coca-cola ko procter gamble pg johnson jnj exxon xom chevron cvx net debt ebitda leverage total return high yield income income investors compare eight
 
 - id: ex-airlines
+  thumb: mcp-airlines-debt
   server: ft
   asof: 18 December 2026
   question: Which of Delta, United, Ryanair, Lufthansa, Air France-KLM and easyJet is financially strongest? Compare their debt, margins and valuation, and how each fared in 2020.
@@ -860,6 +870,7 @@
   keywords: airline airlines airline stocks aviation ryanair delta dal united ual lufthansa air france-klm easyjet strongest financially strong debt leverage net debt ebitda margin operating margin valuation ev ebitda expensive cheap 2020 covid pandemic fall recovery compare
 
 - id: ex-oil-majors
+  thumb: mcp-oil-cash
   server: ft
   asof: 18 December 2026
   question: 'Which of the big oil companies, ExxonMobil, Chevron, Shell, TotalEnergies and BP, turns the oil price into cash best? I want free cash flow margin, returns on capital, debt and valuation for 2019 to 2025.'
@@ -900,6 +911,7 @@
   keywords: oil major majors exxon exxonmobil xom chevron cvx shell shel totalenergies total tte bp british petroleum cash flow free cash margin fcf roic return on invested capital net debt ebitda ev ebitda valuation compare ranking oil price energy 2020 2022 swing
 
 - id: ex-inflation-rates
+  thumb: mcp-infl-rates
   server: ft
   asof: 18 December 2026
   question: "How hard did central banks hit back at the 2022 inflation: compare inflation and policy rates in the US, the euro area, the UK, Japan, Switzerland and Brazil."
@@ -945,6 +957,7 @@
   keywords: inflation policy rate central bank federal reserve fed ecb european central bank bank of england boe bank of japan boj swiss national bank snb brazil selic real rate real interest rate hike hikes tightening 2022 headline core cpi us euro area uk japan switzerland
 
 - id: ex-gov-debt
+  thumb: mcp-debt-level
   server: ft
   asof: 18 December 2026
   question: Which large economies carry the most government debt, and how has it moved since 2007? Compare Japan, Italy, the United States, France, the United Kingdom, Germany and the Netherlands.
@@ -986,6 +999,7 @@
   keywords: government debt public debt sovereign deficit bond yield 10 year borrowing cost interest burden gdp japan italy united states france united kingdom germany netherlands compare history since 2007 macro
 
 - id: ex-small-large
+  thumb: mcp-smallcap-growth
   server: ft
   asof: 18 December 2026
   question: 'Have small companies beaten large ones since 2000? Compare the Russell 2000 (IWM) with the S&P 500 (SPY) since then: return, risk and the biggest falls.'
@@ -1028,6 +1042,7 @@
   keywords: small cap small caps smallcap russell 2000 iwm s&p 500 sp500 spy index large cap size premium return risk volatility drawdown fall beat outperform compare 2000 dot-com growth of a dollar
 
 - id: ex-stocks-bonds-longrun
+  thumb: mcp-longrun-rolling
   server: ft
   asof: 18 December 2026
   question: Over how many years do stocks beat bonds? Use the long history of US stocks and Treasury bonds and show how often shares won over 1, 5, 10 and 20 years.
@@ -1066,6 +1081,7 @@
   keywords: stocks bonds equities treasuries long run holding period time horizon rolling windows history 1872 real return inflation shiller jordà schularick taylor jst macrohistory how often win beat outperform stock market risk
 
 - id: ex-nl-financials
+  thumb: mcp-nlfin-roe
   server: both
   asof: 18 December 2026
   title: Dutch banks and insurers
@@ -1116,6 +1132,7 @@
     label: NN Group return on equity 2025, the lowest
 
 - id: ex-asia-chips
+  thumb: mcp-asiachips-margin
   server: both
   asof: 18 December 2026
   title: Taiwan and Korea chipmakers
@@ -1164,6 +1181,7 @@
     label: SK hynix operating margin 2023, a loss
 
 - id: ex-eu-utilities
+  thumb: mcp-utilities-debt
   server: both
   asof: 18 December 2026
   title: Europe's utilities, debt against dividends
@@ -1218,6 +1236,7 @@
     label: Fortum payout ratio, 2025, dividend above earnings
 
 - id: ex-eu-luxury
+  thumb: mcp-luxury-margin
   server: both
   asof: 18 December 2026
   title: European luxury margins and returns
@@ -1267,6 +1286,7 @@
     label: Kering return on invested capital 2024, down from 15.4% in 2021
 
 - id: ex-regional-banks
+  thumb: mcp-regbanks-path
   server: ft
   asof: 18 December 2026
   question: "How did JPMorgan, Bank of America, Citigroup and Wells Fargo fare in the March 2023 banking crisis compared with regional banks such as Regions, KeyCorp, Zions, Truist, First Horizon and Western Alliance, and who recovered?"
@@ -1313,6 +1333,7 @@
   keywords: bank banks banking crisis svb silicon valley regional regions keycorp zions truist first horizon western alliance jpmorgan jpm bank of america bofa citigroup citi wells fargo kre etf drawdown fall recovery recovered price to book pb return on equity roe valuation survivors march 2023 2023 stress
 
 - id: ex-euro-investor
+  thumb: mcp-euro-growth
   server: ft
   asof: 18 December 2026
   question: What did the S&P 500 return for a euro investor since 2010, once currency is counted, and how much did the dollar move against the euro?
