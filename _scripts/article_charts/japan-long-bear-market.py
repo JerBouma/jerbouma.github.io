@@ -173,6 +173,21 @@ def charts() -> tuple[dict, dict]:
         "yield Dec 1989": float(yields.loc[START]), "yield lowest": [str(yields.idxmin()), float(yields.min())], "yield Dec 2025": float(yields.loc[END]),
         "2012": both.loc["2012-12"].round(1).to_dict(),
     }
+    # the second bond series: the Jordà-Schularick-Taylor yearly returns to 2020, then the rolled ten-year bond
+    jst = economics.get_long_run_asset_returns(asset_class="bonds", countries="Japan", accept_licence=True)["Japan"].astype(float)
+    jst.index = jst.index.astype(str)
+    bond_years = (1 + bonds).groupby(bonds.index.year).prod() - 1
+    bond_years.index = bond_years.index.astype(str)
+    second = pd.concat([jst.loc["1990":"2020"], bond_years.loc["2021":"2025"]])
+    year_ends = both.loc[[p for p in both.index if p.month == 12]]
+    yearly = pd.DataFrame({
+        "Shares with dividends": year_ends["Shares with dividends"].to_numpy(),
+        "Ten-year government bond": year_ends["Ten-year government bond"].to_numpy(),
+        "Macrohistory bonds": np.concatenate([[100.0], (1 + second).cumprod().to_numpy() * 100]),
+    }, index=[str(p.year) for p in year_ends.index])
+    facts["bonds"]["second series end"] = round(float(yearly.iloc[-1, 2]), 1)
+    facts["bonds"]["second series per year"] = round(float((yearly.iloc[-1, 2] / 100) ** (1 / years) - 1), 4)
+    facts["bonds"]["Macrohistory 1990-2020 per year vs rolled bond"] = [round(float((1 + jst.loc["1990":"2020"]).prod() ** (1 / 31) - 1), 4), round(float((1 + bond_years.loc["1990":"2020"]).prod() ** (1 / 31) - 1), 4)]
     chart_bonds = {
         "type": "tabs", "title": "Japanese shares and government bonds after the end of 1989",
         "tabs": [
@@ -183,10 +198,14 @@ def charts() -> tuple[dict, dict]:
             {"label": "Bond yield", "type": "line", "title": "Yield of the ten-year government bond of Japan", "x": months(yields.loc[START:].index),
              "series": [{"name": "Ten-year yield", "data": values(yields.loc[START:], 4)}], "format": "percent",
              "subtitle": "Monthly average, December 1989 to December 2025"},
+            {"label": "Two bond series", "type": "line", "title": "Japanese shares and two series of government bond returns after the end of 1989", "x": list(yearly.index),
+             "series": [{"name": n, "data": values(yearly[n], 1)} for n in yearly.columns], "format": "number",
+             "subtitle": "Value of 100 yen invested at the end of December 1989, dividends and interest reinvested, year ends"},
         ],
-        "source": f"Kenneth French Data Library, Japan market return in yen; OECD, long-term interest rate of Japan, {DATA_END}",
+        "source": f"Kenneth French Data Library, Japan market return in yen; OECD, long-term interest rate of Japan; Jordà-Schularick-Taylor Macrohistory Database (R6), bond returns to 2020, {DATA_END}",
         "note": [
-            "The bond is a ten-year government bond bought at par at the month's yield, held for a month and sold at the next month's yield with 119 months left. It has no costs and no taxes. The yearly bond returns of Japan in the Jordà-Schularick-Taylor Macrohistory Database, which end in 2020, are higher still: 4.6% a year from 1990 to 2020, against 3.4% for this bond.",
+            "The ten-year bond is a government bond bought at par at the month's yield, held for a month and sold at the next month's yield with 119 months left. It has no costs and no taxes.",
+            "The second series in the third tab uses the yearly return of Japanese government bonds in the Jordà-Schularick-Taylor Macrohistory Database from 1990 to 2020, 4.6% a year against 3.4% for the ten-year bond over those years, and the ten-year bond from 2021, when the database ends.",
             "Shares are Kenneth French's value-weighted index of Japanese shares with dividends, in yen.",
         ],
     }
