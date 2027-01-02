@@ -2,7 +2,6 @@
 # names gives the example for every parameter of that name; functions overrides it where one function needs its own.
 # A parameter without an example here (a DataFrame or Series input, for instance) shows its documented default.
 names:
-  accept_licence: true
   actual_dates: false
   add_constant: false
   adjust_duplicates: false

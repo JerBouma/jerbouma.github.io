@@ -148,7 +148,7 @@ def main():
 
     # 4. A century and a half of yearly returns
     long_run = Economics(start_date="1870-01-01", end_date="2020-12-31")
-    equity = long_run.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+    equity = long_run.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
     equity.index = equity.index.astype(str)
     twenty = pd.Series({str(year): average_correlation(equity.loc[str(year - 19) : str(year)], min_periods=15) for year in range(1889, 2021)})
     facts["twenty"] = twenty.iloc[::10].to_dict()

@@ -48,7 +48,7 @@ from financetoolkit import Economics, FixedIncome
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly return on US Treasury bills after inflation, 1871 to 2020
-bills = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, accept_licence=True, rounding=None)
+bills = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, rounding=None)
 bills = bills["United States"].astype(float).dropna()
 bills.index = [int(str(year)[:4]) for year in bills.index]
 
@@ -97,8 +97,8 @@ from financetoolkit import Economics, FixedIncome
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly return on US Treasury bills before and after inflation, 1871 to 2020
-real = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, accept_licence=True, rounding=None)
-nominal = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", accept_licence=True, rounding=None)
+real = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, rounding=None)
+nominal = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", rounding=None)
 real, nominal = real["United States"].astype(float).dropna(), nominal["United States"].astype(float).dropna()
 real.index = [int(str(year)[:4]) for year in real.index]
 nominal.index = [int(str(year)[:4]) for year in nominal.index]
@@ -155,7 +155,7 @@ from financetoolkit import Economics, FixedIncome
 
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
-bills = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, accept_licence=True, rounding=None)
+bills = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, rounding=None)
 bills = bills["United States"].astype(float).dropna()
 bills.index = [int(str(year)[:4]) for year in bills.index]
 
@@ -202,8 +202,8 @@ from financetoolkit import Economics, FixedIncome
 
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
-real = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, accept_licence=True, rounding=None)
-nominal = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", accept_licence=True, rounding=None)
+real = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", real=True, rounding=None)
+nominal = economics.get_long_run_asset_returns(asset_class="bills", countries="United States", rounding=None)
 real, nominal = real["United States"].astype(float).dropna(), nominal["United States"].astype(float).dropna()
 real.index = [int(str(year)[:4]) for year in real.index]
 nominal.index = [int(str(year)[:4]) for year in nominal.index]
@@ -258,7 +258,7 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly return on bills after inflation in sixteen countries, 1871 to 2020
-bills = economics.get_long_run_asset_returns(asset_class="bills", real=True, accept_licence=True, rounding=None).astype(float)
+bills = economics.get_long_run_asset_returns(asset_class="bills", real=True, rounding=None).astype(float)
 
 
 def compounded(returns):

@@ -304,9 +304,9 @@ markets = pd.DataFrame({name: {c: shares.loc[a:z, c].corr(bonds.loc[a:z, c]) for
 
 # yearly returns in 16 countries since 1871, used under the database's non-commercial licence
 history = Economics(start_date="1870-01-01", end_date="2020-12-31")
-equity = history.get_long_run_asset_returns(asset_class="equity", real=False, accept_licence=True).astype(float)
-equity_real = history.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
-government = history.get_long_run_asset_returns(asset_class="bonds", real=False, accept_licence=True).astype(float)
+equity = history.get_long_run_asset_returns(asset_class="equity", real=False).astype(float)
+equity_real = history.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
+government = history.get_long_run_asset_returns(asset_class="bonds", real=False).astype(float)
 inflation = (1 + equity) / (1 + equity_real) - 1
 
 eras = {}

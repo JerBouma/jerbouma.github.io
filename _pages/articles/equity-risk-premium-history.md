@@ -294,7 +294,7 @@ history = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 real = {}
 for asset in ["equity", "bonds", "bills"]:
-    real[asset] = history.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True)
+    real[asset] = history.get_long_run_asset_returns(asset_class=asset, real=True)
 
 countries = {}
 for country in real["equity"].columns:

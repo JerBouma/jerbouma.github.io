@@ -165,7 +165,7 @@ from financetoolkit import Economics
 economics = Economics(start_date="1871-01-01", end_date="2020-12-31")
 
 # yearly stock market returns with dividends, after inflation, in local currency
-returns = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True)
+returns = economics.get_long_run_asset_returns(asset_class="equity", real=True)
 returns.index = [period.year for period in returns.index]
 
 

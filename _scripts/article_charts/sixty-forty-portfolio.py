@@ -170,7 +170,7 @@ def charts() -> tuple[dict, dict]:
     frames = {}
     for real_terms in (True, False):
         for asset in ("equity", "bonds"):
-            frame = economics.get_long_run_asset_returns(asset_class=asset, real=real_terms, accept_licence=True).astype(float)
+            frame = economics.get_long_run_asset_returns(asset_class=asset, real=real_terms).astype(float)
             frame.index = [int(str(year)[:4]) for year in frame.index]
             frames[asset, real_terms] = frame.loc[1871:2020]
     rows = {}

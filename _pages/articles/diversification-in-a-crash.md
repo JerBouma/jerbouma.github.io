@@ -252,7 +252,7 @@ economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 # yearly returns after inflation of four asset classes in sixteen countries (CC BY-NC-SA 4.0, non-commercial use)
 returns = {}
 for asset in ["equity", "bonds", "housing"]:
-    frame = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True).astype(float)
+    frame = economics.get_long_run_asset_returns(asset_class=asset, real=True).astype(float)
     frame.index = frame.index.astype(str)
     returns[asset] = frame
 
@@ -312,7 +312,7 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly total returns on equity after inflation of sixteen countries (CC BY-NC-SA 4.0, non-commercial use)
-equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+equity = economics.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
 equity.index = equity.index.astype(str)
 
 us = equity["United States"]

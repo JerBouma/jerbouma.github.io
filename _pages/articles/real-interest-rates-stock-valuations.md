@@ -179,7 +179,7 @@ countries = [
 economics = Economics(start_date="1900-01-01", end_date="2020-12-31", rounding=8)
 
 # the licence of this database is for non-commercial use
-shares = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)[countries]
+shares = economics.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)[countries]
 bond_yields = economics.get_long_term_interest_rate(countries, period="yearly").astype(float)[countries]
 inflation = economics.get_inflation_rate(countries, period="yearly").astype(float)[countries]
 

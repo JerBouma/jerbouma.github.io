@@ -161,7 +161,7 @@ def charts() -> tuple[dict, dict]:
     }
 
     # 4. sixteen markets in the Macrohistory Database
-    equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+    equity = economics.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
     equity.index = [int(str(year)[:4]) for year in equity.index]
     log_returns = np.log1p(equity)
     markets = pd.DataFrame({

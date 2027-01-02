@@ -154,7 +154,7 @@ def charts():
     }
 
     # 4. sixteen markets, yearly returns with dividends after inflation, 1871 to 2020
-    jst = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+    jst = economics.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
     jst.index = [p.year for p in jst.index]
     rows = {}
     for country in jst:

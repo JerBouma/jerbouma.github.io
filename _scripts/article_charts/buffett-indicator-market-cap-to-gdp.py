@@ -169,7 +169,7 @@ def charts() -> tuple[dict, dict]:
     latest = bank.loc[2025, list(LATEST)].rename(LATEST).sort_values(ascending=False)
     facts["2025 by country"], facts["Hong Kong"], facts["US World Bank"] = latest.round(3).to_dict(), bank.loc[2025, "Hong Kong SAR, China"], bank.loc[2025, "United States"]
     long = Economics(start_date="1900-01-01", end_date="2020-12-31", rounding=8)
-    returns = long.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)[COUNTRIES]
+    returns = long.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)[COUNTRIES]
     returns.index = returns.index.astype(str).astype(int)
     decade = np.expm1(np.log1p(returns).rolling(10).mean().shift(-10))
     start = bank[COUNTRIES].loc[1975:2010]

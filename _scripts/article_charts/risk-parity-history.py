@@ -238,7 +238,7 @@ def charts():
                     "periods": {f"{a}-{z}": {"sixty": per_year(sixty2[a:z]), "parity": per_year(parity2[a:z]), "sixty sharpe": sharpe(sixty2[a:z], b2[a:z]), "parity sharpe": sharpe(parity2[a:z], b2[a:z])}
                                 for a, z in (("1929", "1962"), ("1963", "1981"), ("1982", "2012"), ("2013", "2025"), ("1963", "2025"))}}
     economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
-    jst = {a: economics.get_long_run_asset_returns(asset_class=a, accept_licence=True, rounding=None) for a in ("equity", "bonds", "bills")}
+    jst = {a: economics.get_long_run_asset_returns(asset_class=a, rounding=None) for a in ("equity", "bonds", "bills")}
     countries, country_facts = {}, {}
     for country in jst["equity"].columns:
         yearly_returns = pd.DataFrame({"Stocks": jst["equity"][country], "Bonds": jst["bonds"][country], "Bills": jst["bills"][country]}).astype(float).loc["1900":].dropna()

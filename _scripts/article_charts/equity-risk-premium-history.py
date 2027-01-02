@@ -229,7 +229,7 @@ def charts() -> dict:
     t_split = (after.mean() - before.mean()) / np.sqrt(before.var() / len(before) + after.var() / len(after))
 
     history = Economics(start_date="1870-01-01", end_date="2020-12-31")
-    real = {asset: history.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True) for asset in ("equity", "bonds", "bills")}
+    real = {asset: history.get_long_run_asset_returns(asset_class=asset, real=True) for asset in ("equity", "bonds", "bills")}
     countries = {}
     for country in real["equity"].columns:
         frame = pd.DataFrame({asset: real[asset][country] for asset in real}).dropna()

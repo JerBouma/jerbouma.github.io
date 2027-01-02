@@ -192,7 +192,7 @@ def charts():
     economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
     jst = {}
     for asset in ("equity", "bonds"):
-        frame = economics.get_long_run_asset_returns(asset_class=asset, accept_licence=True, real=True, rounding=None).astype(float)
+        frame = economics.get_long_run_asset_returns(asset_class=asset, real=True, rounding=None).astype(float)
         frame.index = frame.index.year
         jst[asset] = frame.loc[1900:2020]
     per_market = {}

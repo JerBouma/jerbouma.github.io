@@ -62,7 +62,7 @@ def load():
     gdp = economics.get_gross_domestic_product(countries=COUNTRIES, inflation_adjusted=True)
     quarterly = economics.get_gross_domestic_product_growth(countries=US)[US].astype(float)
     shiller = economics.get_shiller_stock_market_data()["Real Total Return Price"].astype(float)
-    equity = economics.get_long_run_asset_returns(asset_class="equity", countries=COUNTRIES, real=True, accept_licence=True)
+    equity = economics.get_long_run_asset_returns(asset_class="equity", countries=COUNTRIES, real=True)
     quarterly.index = pd.PeriodIndex(quarterly.index.astype(str), freq="Q")
     shiller.index = pd.PeriodIndex(shiller.index.astype(str), freq="M")
     return gdp, quarterly, shiller, equity
