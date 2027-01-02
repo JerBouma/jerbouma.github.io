@@ -27,7 +27,7 @@ sidebar:
   cta:
     - label: See It in Action
       note: Example chats
-      url: /playground?server=ft
+      url: /playground
       icon: fas fa-comments
       color: "#0284c7"
     - label: Documentation
@@ -38,7 +38,7 @@ sidebar:
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="/playground?server=ft"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action notebook-viewer-actions"><a href="/playground"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 <div class="ft-hero ft-hero--compact">
   <div class="mcp-video-wrapper ft-hero__video">
@@ -118,7 +118,7 @@ Finding what to analyse is part of the same server. It searches the [Finance Dat
 
 The hosted server needs nothing installed: pick your assistant below, and the first time it uses the Finance Toolkit a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once. To run it on your own machine instead, pick your assistant in the guides below and choose [On your own machine](#local-clients).
 
-The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. The free plan covers 87 tickers (such as AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA and META); any other company needs a paid plan, and a ticker the plan does not cover is retrieved from Yahoo Finance where possible. The same goes for historical and intraday prices, dividends and stock splits that the free plan leaves out. The Starter plan covers the US exchanges, Premium adds the UK and Canada, and Ultimate is global. The free plan also has 250 requests a day, the latest 5 periods per statement and no ETF holdings, ESG data, transcripts, news or calendars beyond a month back; the server tells you which plan includes what it cannot get. After a plan upgrade, sign in with the new key by removing the Finance Toolkit connector and adding it again. To see what it does before setting anything up, the [Playground](/playground?server=ft) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
+The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. The free plan covers 87 tickers (such as AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA and META); any other company needs a paid plan, and a ticker the plan does not cover is retrieved from Yahoo Finance where possible. The same goes for historical and intraday prices, dividends and stock splits that the free plan leaves out. The Starter plan covers the US exchanges, Premium adds the UK and Canada, and Ultimate is global. The free plan also has 250 requests a day, the latest 5 periods per statement and no ETF holdings, ESG data, transcripts, news or calendars beyond a month back; the server tells you which plan includes what it cannot get. After a plan upgrade, sign in with the new key by removing the Finance Toolkit connector and adding it again. To see what it does before setting anything up, the [Playground](/playground) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
 
 Each assistant below connects to the same server URL:
 

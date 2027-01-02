@@ -8,7 +8,7 @@ description: "Open-source MCP server for the Finance Database: find 300,000+ sto
 classes: wide-sidebar
 author_profile: false
 layout: single
-last_modified_at: 2027-01-01
+last_modified_at: 2027-01-02
 redirect_from:
   - /projects/financedatabase/mcp/architecture
   - /projects/financedatabase/mcp-architecture
@@ -25,7 +25,7 @@ sidebar:
   cta:
     - label: See It in Action
       note: Example chats
-      url: /playground?server=fd
+      url: /playground
       icon: fas fa-comments
       color: "#0284c7"
     - label: Database Explorer
@@ -36,7 +36,7 @@ sidebar:
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 ---
 
-<div class="page-header-action"><a href="/playground?server=fd"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financedatabase/explorer"><i class="fas fa-magnifying-glass"></i> Database Explorer</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action"><a href="/playground"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financedatabase/explorer"><i class="fas fa-magnifying-glass"></i> Database Explorer</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 <div class="ft-hero ft-hero--compact">
   <div class="mcp-video-wrapper ft-hero__video">
@@ -133,15 +133,7 @@ Each assistant connects to the same server URL:
   </div>
 </div>
 
-Do you use Gemini, Grok, Microsoft Copilot, Cursor, VS Code or another assistant, or do you want to run the server on your own machine? The [Finance Toolkit MCP page](/projects/financetoolkit/mcp#installation) has the steps for each of them. To see what the answers look like first, the [Playground](/playground?server=fd) replays real ones.
-
-### The Finance Database Server
-
-The Finance Database also has an MCP server of its own. It only searches the database and needs no API key or sign-in. It keeps working, but new features go to the Finance Toolkit server. Connect one of the two, so that your assistant doesn't have to choose between two servers with the same data.
-
-<button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financedatabase.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financedatabase.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-
-In Claude, you connect it from the [connector directory](https://claude.ai/directory/finance-database){:target="_blank"}. In ChatGPT, open [Plugins](https://chatgpt.com/plugins){:target="_blank"}, click **+**, choose **Add custom MCP server**, paste the URL and select **No authentication**. Any other assistant takes the same URL, added in the way the [Finance Toolkit guides](/projects/financetoolkit/mcp#installation) describe, without the step for the API key. The [privacy policy](https://github.com/JerBouma/FinanceDatabase/blob/main/PRIVACY.md){:target="_blank"} describes what the server processes.
+Do you use Gemini, Grok, Microsoft Copilot, Cursor, VS Code or another assistant, or do you want to run the server on your own machine? The [Finance Toolkit MCP page](/projects/financetoolkit/mcp#installation) has the steps for each of them. To see what the answers look like first, the [Playground](/playground) replays real ones.
 
 <script type="application/ld+json">
 {

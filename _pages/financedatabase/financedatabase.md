@@ -73,7 +73,7 @@ The database is part of the [Finance Toolkit](/projects/financetoolkit), which n
 pip install financetoolkit -U
 ```
 
-Searching and filtering the database needs no API key. If you still use the `financedatabase` package, see [Moving from the financedatabase Package](#moving-from-the-financedatabase-package).
+Searching and filtering the database needs no API key.
 
 ## Functionality
 {: .heading-as-h1}
@@ -333,28 +333,6 @@ And below these and other profitability ratios of ASML, each with its latest val
 {% include ft-chart.html id="ratios" src="/assets/data/financedatabase-charts.json" label="Profitability ratios of ASML" %}
 
 This works for the other asset classes too, such as the ETFs or cryptocurrencies you selected. **This is just a small snippet of what is available within the Finance Toolkit. For more information, see [the Finance Toolkit page](/projects/financetoolkit) or [the example Notebook](/projects/financetoolkit/getting-started).**
-
-### Moving from the financedatabase Package
-
-The `financedatabase` package is succeeded by the Finance Toolkit, which reads the same data. The package keeps working for existing code, but new features go to the Finance Toolkit.
-
-| `financedatabase` | Finance Toolkit |
-|:--|:--|
-| `fd.Equities().select(...)` | `discovery.get_stock_list(...)` |
-| `fd.ETFs().select(...)` | `discovery.get_etf_list(...)` |
-| `fd.Indices().select(...)` | `discovery.get_index_list(...)` |
-| `fd.Cryptos().select(...)` | `discovery.get_crypto_list(...)` |
-| `fd.Currencies().select(...)` | `discovery.get_forex_list(...)` |
-| `search(summary="...")` | `description="..."` in the lists |
-| `search(name="...")`, `search(isin="...")` | `discovery.search_instruments("...")` |
-| `show_options(...)` | `discovery.get_instrument_categories(...)` |
-| `only_primary_listing=True` | `primary_only=True` |
-| `exclude_delisted=False` | `include_delisted=True` |
-| `market="Euronext Amsterdam"` | `exchange="Euronext Amsterdam"` |
-| `market_cap="Large Cap"` | `market_cap_size="Large Cap"` |
-| `selection.to_toolkit(api_key=...)` | `Toolkit(selection.index.to_list(), api_key=...)` |
-
-The columns have other names too, such as `Name` instead of `name`. Searching with regular expressions or within one chosen column, Polars output, funds and money markets are not in the Finance Toolkit. For those, use the `financedatabase` package or read the files directly.
 
 ### Reading the Files Directly
 

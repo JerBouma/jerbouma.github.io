@@ -4401,6 +4401,3 @@ financedatabase-mcp:
   - title: "Installation"
     url: /projects/financedatabase/mcp#installation
     strong: true
-    children:
-      - title: The Finance Database Server
-        url: /projects/financedatabase/mcp#the-finance-database-server

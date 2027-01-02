@@ -196,12 +196,12 @@ For the euro area, German inflation stands in and is set against the ECB's rate.
 
 <div class="ca-take"><p>The US real rate turned positive in 2023. The ECB's, measured against German inflation, only did so in 2024, after about −2% in 2023, and was slightly below zero again in 2025.</p></div>
 
-Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/playground?server=ft) has the full conversations for many more questions.
+Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/playground) has the full conversations for many more questions.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These ten examples use a fraction of what the server can do. Connect it in a minute and ask about any company, index, sector or economy, and the server calculates the answer for you.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/playground?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/playground" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
 ## Tips for Better Answers

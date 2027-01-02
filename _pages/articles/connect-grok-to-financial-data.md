@@ -253,12 +253,12 @@ In 2022 the rule called for 12.7% in the United States and 15.3% in the United K
 
 <div class="ca-take"><p>Both central banks were far behind the rule in 2021 and 2022. Some of that gap is deliberate. A rule with fixed weights responds in full to every rise in inflation, including one caused by energy prices, which central banks tend to look past.</p></div>
 
-Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/playground?server=ft) has the server's answers to many more questions.
+Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/playground) has the server's answers to many more questions.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These ten examples use a fraction of what the server can do. Add it to Grok and ask about any company, index, sector or economy, and the server calculates the answer from the data.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-grok" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/playground?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-grok" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/playground" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
 ## Tips for Better Answers

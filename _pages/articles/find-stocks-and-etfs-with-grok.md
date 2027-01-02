@@ -4,8 +4,8 @@ seo_title: "Find and Analyze Stocks and ETFs with Grok"
 date: 2027-04-27 15:00:00 +0200
 last_modified_at: 2027-02-24
 permalink: /articles/find-stocks-and-etfs-with-grok
-excerpt: "UniCredit's shares returned 691% from the end of 2021 while its return on equity went from 3.4% to 16.9%. Connect the free Finance Database MCP server to Grok to find every stock, ETF, index or crypto that fits a question, then the Finance Toolkit MCP server to analyze them, in one conversation."
-description: "Use Grok as a stock and ETF screener: find 300,000+ instruments with the free Finance Database MCP server, then analyze them with the Finance Toolkit."
+excerpt: "UniCredit's shares returned 691% from the end of 2021 while its return on equity went from 3.4% to 16.9%. Connect the free Finance Toolkit MCP server to Grok to find every stock, ETF, index or crypto that fits a question and analyze them in the same conversation."
+description: "Use Grok as a stock and ETF screener: find 300,000+ instruments and analyze them with the free Finance Toolkit MCP server."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -16,9 +16,9 @@ share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 standfirst: "With a database connected, Grok can look up which stocks belong in a peer group, which listing a FIGI points to and which version of an index you are looking at. Six questions show what comes back when it searches first and then calculates."
 key_points:
-  - "The Finance Database MCP server searches 300,000+ stocks, ETFs and indices by name, ISIN, CUSIP or FIGI, with every company in one of 11 sectors, 25 industry groups and 75 industries. It needs no key and no sign-in."
-  - "With the Finance Toolkit server next to it, one question found Europe's large banks and showed that all thirteen more than doubled since the end of 2021, with UniCredit up 691% as its return on equity rose from 3.4% to 16.9%."
-  - "xAI lists connectors for all Grok users, although on Grok Business and Enterprise a team admin has to add them first. The Finance Toolkit server also needs a Financial Modeling Prep key."
+  - "The Finance Toolkit MCP server searches 300,000+ stocks, ETFs and indices by name, ISIN, CUSIP or FIGI, with every company in one of 11 sectors, 25 industry groups and 75 industries."
+  - "The same server does the analysis: one question found Europe's large banks and showed that all thirteen more than doubled since the end of 2021, with UniCredit up 691% as its return on equity rose from 3.4% to 16.9%."
+  - "xAI lists connectors for all Grok users, although on Grok Business and Enterprise a team admin has to add them first. The server needs a Financial Modeling Prep key, for which the free plan is enough to start."
 cover:
   image: /assets/images/articles/find-stocks-and-etfs-with-grok/cover.jpg
   alt: "A crowded trading floor seen from above, with hundreds of men in suits and straw hats around a round railing in the middle of an arched hall."
@@ -29,63 +29,57 @@ cover:
 ---
 From the end of 2021 to December 2026, UniCredit's shares returned 691%. In the same years its return on equity, the profit it makes on its shareholders' money, went from 3.4% to 16.9%. Investors first paid half of its book value (what the accounts say belongs to the shareholders) and later 1.7 times that value. Grok can find plenty of posts about European banks, but to compare UniCredit with the others it needs a full list of Europe's large banks with their home listings, and what each of them earns on its equity. That list has to be built and the numbers have to be calculated.
 
-The [Finance Database MCP server](/projects/financedatabase/mcp) builds the list. An MCP server is a service that gives an AI assistant extra tools, and this one searches the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN, CUSIP or FIGI, which are codes that identify a security. It is free and hosted, and you can use it without an API key or a sign-in. Every company sits in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, so 'Europe's large banks' becomes one filter.
+The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) builds the list. An MCP server is a service that gives an AI assistant extra tools, and this one searches the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN, CUSIP or FIGI, which are codes that identify a security. Every company sits in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, so 'Europe's large banks' becomes one filter.
 
-Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit/mcp), which does the calculations on what the database finds: returns on equity, margins, valuations, drawdowns, volatility and correlations. This article adds both servers to Grok and works through six questions that use them in that order, first the search and then the analysis. It is the Grok edition of [the Claude version of this guide](/articles/find-stocks-and-etfs-with-claude), with six new questions.
+The same server does the calculations on what it finds: returns on equity, margins, valuations, drawdowns, volatility and correlations. It is free and hosted. This article adds it to Grok and works through six questions, each with first the search and then the analysis. It is the Grok edition of [the Claude version of this guide](/articles/find-stocks-and-etfs-with-claude), with six new questions.
 
 <div class="ca-strip">
-  <div><strong>2 connectors</strong><span>one to find, one to analyze, in the same chat</span></div>
+  <div><strong>1 connector</strong><span>to find and to analyze, in the same chat</span></div>
   <div><strong>300,000+</strong><span>stocks, ETFs, indices, currencies and cryptos to search</span></div>
   <div><strong>1400+</strong><span>financial methods to run on what you find</span></div>
-  <div><strong>Free</strong><span>hosted servers, open-source code</span></div>
+  <div><strong>Free</strong><span>hosted server, open-source code</span></div>
 </div>
 
 <div class="article-cta">
   <p class="article-cta__title">Free, hosted and open source</p>
-  <p>One URL gives Grok, Claude, ChatGPT, Gemini and other AI assistants a searchable, categorized database of 300,000+ financial instruments, with no API key needed. Add the Finance Toolkit server next to it to analyze the results.</p>
-  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financedatabase/mcp#installation" class="hp-btn hp-btn--ghost">Install guide</a></p>
+  <p>One URL gives Grok, Claude, ChatGPT, Gemini and other AI assistants a searchable, categorized database of 300,000+ financial instruments and 1400+ financial methods to analyze them with.</p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#remote-grok" class="hp-btn hp-btn--ghost">Install guide</a></p>
 </div>
 
 ## What You Need
 
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Grok account</p><p>Connectors work on every Grok account. On Grok Business and Enterprise, a team admin has to add a connector before members can use it.</p></div>
-  <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
-  <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
+  <div><i class="ca-icon fas fa-plug" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the search and the analysis. It is free, hosted and open source.</p></div>
+  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>For company data, from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan is enough to start, and a search uses none of its requests.</p></div>
 </div>
 
-Connectors are set up on grok.com. A custom connector has to be reachable over the internet, which both hosted servers are, so there is no tunnel or local setup involved.
+Connectors are set up on grok.com. A custom connector has to be reachable over the internet, which the hosted server is, so there is no tunnel or local setup involved.
 
-The Finance Toolkit server also installs locally with one `uvx` command, and it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. Grok's connectors only accept a public URL though, so the local route is for other clients.
+The server also installs locally with one `uvx` command. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page. Grok's connectors only accept a public URL though, so the local route is for other clients.
 
 ## Connecting Grok
 
-Grok adds an MCP server as a custom connector. You add two of them on grok.com, one for each server:
+Grok adds an MCP server as a custom connector, on grok.com:
 
 1. Open [Connectors](https://grok.com/connectors){:target="_blank"}, click **New Connector** and choose **Custom**.
-2. Paste the URL of the Finance Database server, and name it *Finance Database* when the form asks for a name. It needs no key, so there is nothing to sign in to:
-
-    ```
-    https://financedatabase.jeroenbouma.com/mcp
-    ```
-
-3. Click **New Connector** and **Custom** again, and paste the URL of the Finance Toolkit server:
+2. Enter a name, e.g. *Finance Toolkit*, and paste the URL:
 
     ```
     https://financetoolkit.jeroenbouma.com/mcp
     ```
 
-4. Complete the sign-in of the Finance Toolkit. A browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once.
-5. Start a new chat and ask your question. Grok finds the tools of both servers and uses them when your question needs them.
+3. Complete the sign-in. A browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once.
+4. Start a new chat and ask your question. Grok finds the tools of the server and uses them when your question needs them.
 {: .ca-steps}
 
-The Finance Database server follows the database itself, which is updated every week, so the lists stay current without anything to update on your side.
+The database is updated every week and the server follows it, so the lists stay current without anything to update on your side.
 
-On Grok Business and Enterprise there is one step before this. A team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters each URL. Members then connect on grok.com as above, each with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the Grok steps current when its menus change.
+On Grok Business and Enterprise there is one step before this. A team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters the URL. Members then connect on grok.com as above, each with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the Grok steps current when its menus change.
 
 ## Connecting Through the xAI API
 
-If you build on Grok yourself, the xAI API can call both servers from one request, which xAI calls [remote MCP tools](https://docs.grok.com/docs/guides/tools/remote-mcp-tools){:target="_blank"}. The Finance Database needs nothing more than its URL. The Finance Toolkit has no browser for the sign-in here, so the FMP key goes along in a header that the server reads. In a terminal, with your xAI key in `XAI_API_KEY`:
+If you build on Grok yourself, the xAI API can call the server from a request, which xAI calls [remote MCP tools](https://docs.grok.com/docs/guides/tools/remote-mcp-tools){:target="_blank"}. There is no browser for the sign-in here, so the FMP key goes along in a header that the server reads. In a terminal, with your xAI key in `XAI_API_KEY`:
 
 ```bash
 curl https://api.x.ai/v1/responses \
@@ -97,26 +91,20 @@ curl https://api.x.ai/v1/responses \
     "tools": [
       {
         "type": "mcp",
-        "server_url": "https://financedatabase.jeroenbouma.com/mcp",
-        "server_label": "finance-database",
-        "allowed_tools": ["equities", "etfs", "indices", "search_instruments"]
-      },
-      {
-        "type": "mcp",
         "server_url": "https://financetoolkit.jeroenbouma.com/mcp",
         "server_label": "finance-toolkit",
-        "allowed_tools": ["profitability", "valuation", "market_data", "risk", "performance"],
+        "allowed_tools": ["discovery", "profitability", "valuation", "market_data", "risk", "performance"],
         "headers": {"x-fmp-api-key": "FINANCIAL_MODELING_PREP_KEY"}
       }
     ]
   }'
 ```
 
-Without `allowed_tools`, every tool of both servers goes into the model's context, so naming the ones a question needs keeps the request smaller. The FMP key travels with each request through xAI to the server, so treat the script like any other place where you keep a key.
+Without `allowed_tools`, every tool of the server goes into the model's context, so naming the ones a question needs keeps the request smaller. The FMP key travels with each request through xAI to the server, so treat the script like any other place where you keep a key.
 
 ## What You Can Ask
 
-Below are six real questions, and each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into Grok as they are, or swap in your own country, sector or issuer.
+Below are six real questions, and each dashboard is the data the server returns for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into Grok as they are, or swap in your own country, sector or issuer.
 
 <div class="ca-nav">
   <a href="#european-banks"><i class="fas fa-building-columns" aria-hidden="true"></i>Europe's banks</a>
@@ -132,7 +120,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find Europe's large banks with their home listings. How did the shares do since the end of 2021, and how much of it came from higher returns on equity and how much from a higher price to book?</p></div>
 <div class="mcp-show__meta"><span><b>41</b> banks found</span><span><b>13</b> compared</span><span><b>8</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>equities</code><span>Finance Database: industry Banks, Large and Mega Cap, fourteen European countries, primary listings</span></li><li><code>equities</code><span>Finance Database: Deutsche Bank and Commerzbank on Xetra, HSBC and Barclays in London, for their home tickers</span></li><li><code>profitability</code><span>Return on equity, fiscal 2021 and 2025</span></li><li><code>valuation</code><span>Price to book, fiscal 2021 and 2025</span></li><li><code>market_data</code><span>Month-end prices with dividends since the end of 2021</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>discovery</code><span>Finance Database: industry Banks, Large and Mega Cap, fourteen European countries, primary listings</span></li><li><code>discovery</code><span>Finance Database: Deutsche Bank and Commerzbank on Xetra, HSBC and Barclays in London, for their home tickers</span></li><li><code>profitability</code><span>Return on equity, fiscal 2021 and 2025</span></li><li><code>valuation</code><span>Price to book, fiscal 2021 and 2025</span></li><li><code>market_data</code><span>Month-end prices with dividends since the end of 2021</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="grokfd-banks-return" src="/assets/data/article-charts.json" label="Total return of Europe's large banks since the end of 2021" %}</div>
@@ -149,7 +137,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find the large US homebuilders. How did their margins and returns on equity hold up since mortgage rates rose in 2022, what are they valued at, and how did the shares do against the S&amp;P 500 since the end of 2020?</p></div>
 <div class="mcp-show__meta"><span><b>6</b> companies found</span><span><b>4</b> homebuilders</span><span><b>6</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>equities</code><span>Finance Database: industry Household Durables, United States, Large and Mega Cap, primary listings</span></li><li><code>profitability</code><span>Operating margin and return on equity, fiscal 2019 to 2025</span></li><li><code>valuation</code><span>Price to book, fiscal 2019 to 2025</span></li><li><code>market_data</code><span>Month-end prices with dividends since the end of 2020, plus SPY</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>discovery</code><span>Finance Database: industry Household Durables, United States, Large and Mega Cap, primary listings</span></li><li><code>profitability</code><span>Operating margin and return on equity, fiscal 2019 to 2025</span></li><li><code>valuation</code><span>Price to book, fiscal 2019 to 2025</span></li><li><code>market_data</code><span>Month-end prices with dividends since the end of 2020, plus SPY</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="grokfd-homes-growth" src="/assets/data/article-charts.json" label="Value of 100 invested in the large US homebuilders and the S&P 500 since the end of 2020" %}</div>
@@ -165,7 +153,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which iShares MSCI USA factor ETFs trade in the US? Compare momentum, quality, minimum volatility, value and size with SPY since the end of 2019, year by year, and check whether minimum volatility fell less.</p></div>
 <div class="mcp-show__meta"><span><b>15</b> iShares MSCI USA funds</span><span><b>11</b> in the Factors category</span><span><b>5</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>etfs</code><span>Finance Database: "iShares MSCI USA" in the name, US dollars, US exchanges, with their category</span></li><li><code>market_data</code><span>Month-end prices with distributions since the end of 2019</span></li><li><code>market_data</code><span>Calendar-year returns, 2020 to 2026</span></li><li><code>risk</code><span>Maximum drawdown since January 2020</span></li><li><code>volatility_models</code><span>Annualized volatility since January 2020</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>discovery</code><span>Finance Database: "iShares MSCI USA" in the name, US dollars, US exchanges, with their category</span></li><li><code>market_data</code><span>Month-end prices with distributions since the end of 2019</span></li><li><code>market_data</code><span>Calendar-year returns, 2020 to 2026</span></li><li><code>risk</code><span>Maximum drawdown since January 2020</span></li><li><code>volatility_models</code><span>Annualized volatility since January 2020</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="grokfd-factors-growth" src="/assets/data/article-charts.json" label="Value of 100 invested in five iShares factor ETFs and SPY since the end of 2019" %}</div>
@@ -181,7 +169,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find bitcoin, ether, Solana, XRP, BNB, Dogecoin and Cardano quoted in US dollars. How did each do since the end of 2022, year by year and against its worst fall, and how closely do they move with bitcoin?</p></div>
 <div class="mcp-show__meta"><span><b>705</b> crypto pairs in US dollars</span><span><b>7</b> compared</span><span><b>7</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>cryptos</code><span>Finance Database: the seven cryptocurrencies, quoted in US dollars</span></li><li><code>market_data</code><span>Month-end prices since the end of 2022, and calendar-year returns</span></li><li><code>risk</code><span>Maximum drawdown since January 2023</span></li><li><code>performance</code><span>Correlation of weekly returns since January 2023</span></li><li><code>volatility_models</code><span>Annualized volatility since January 2023</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>discovery</code><span>Finance Database: the seven cryptocurrencies, quoted in US dollars</span></li><li><code>market_data</code><span>Month-end prices since the end of 2022, and calendar-year returns</span></li><li><code>risk</code><span>Maximum drawdown since January 2023</span></li><li><code>performance</code><span>Correlation of weekly returns since January 2023</span></li><li><code>volatility_models</code><span>Annualized volatility since January 2023</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="grokfd-crypto-return" src="/assets/data/article-charts.json" label="Total return and maximum drawdown of seven cryptocurrencies since the end of 2022" %}</div>
@@ -197,7 +185,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>A research note lists FIGI BBG00XLWSW84. Which company is it, where else does it trade, and how did it do since it listed in September 2020 compared with Siemens and Vestas? Compare their revenue growth and operating margins.</p></div>
 <div class="mcp-show__meta"><span><b>1</b> listing of the FIGI</span><span><b>11</b> matches by name</span><span><b>8</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>search_instruments</code><span>Finance Database: the FIGI, which points to one listing</span></li><li><code>search_instruments</code><span>Finance Database: the composite FIGI, the German listings together</span></li><li><code>search_instruments</code><span>Finance Database: "Siemens Energy" and "Vestas Wind", every listing with its exchange and currency</span></li><li><code>market_data</code><span>Month-end prices with dividends since the end of September 2020</span></li><li><code>risk</code><span>Maximum drawdown since October 2020</span></li><li><code>market_data</code><span>Revenue from the income statement, fiscal 2020 to 2025</span></li><li><code>profitability</code><span>Operating margin, fiscal 2020 to 2025</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>discovery</code><span>Finance Database: the FIGI, which points to one listing</span></li><li><code>discovery</code><span>Finance Database: the composite FIGI, the German listings together</span></li><li><code>discovery</code><span>Finance Database: "Siemens Energy" and "Vestas Wind", every listing with its exchange and currency</span></li><li><code>market_data</code><span>Month-end prices with dividends since the end of September 2020</span></li><li><code>risk</code><span>Maximum drawdown since October 2020</span></li><li><code>market_data</code><span>Revenue from the income statement, fiscal 2020 to 2025</span></li><li><code>profitability</code><span>Operating margin, fiscal 2020 to 2025</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="grokfd-energy-growth" src="/assets/data/article-charts.json" label="Value of 100 invested in Siemens Energy, Siemens and Vestas since September 2020" %}</div>
@@ -212,7 +200,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find the Nasdaq-100 with its total return, equal weight, technology and ex-technology versions. Compare them since the end of 2015, year by year. How much of the index's return came from its largest companies?</p></div>
 <div class="mcp-show__meta"><span><b>136</b> indices with "Nasdaq-100" in the name</span><span><b>5</b> versions compared</span><span><b>11</b> years</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>indices</code><span>Finance Database: "Nasdaq-100" in the name, from currency versions to sector and target variants</span></li><li><code>market_data</code><span>Month-end levels of ^NDX, ^XNDX, ^NDXE, ^NDXT and ^NDXX since the end of 2015</span></li><li><code>market_data</code><span>Calendar-year returns, 2016 to 2026</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the data</summary><ol><li><code>discovery</code><span>Finance Database: "Nasdaq-100" in the name, from currency versions to sector and target variants</span></li><li><code>market_data</code><span>Month-end levels of ^NDX, ^XNDX, ^NDXE, ^NDXT and ^NDXX since the end of 2015</span></li><li><code>market_data</code><span>Calendar-year returns, 2016 to 2026</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="grokfd-nasdaq-growth" src="/assets/data/article-charts.json" label="Five versions of the Nasdaq-100 since the end of 2015" %}</div>
@@ -222,28 +210,28 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="ca-nums"><span><b>566 vs 355</b>the index vs equal weight since 2015</span><span><b>611 vs 244</b>tech vs the rest, equal weight</span><span><b>24.9% vs 6.3%</b>index vs equal weight in 2024</span></div>
 </div>
 
-Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. The Finance Toolkit server answers many more questions on its own, from telecom debt to the Taylor rule, in [How to Connect Grok to Live Financial Data for Stock Analysis](/articles/connect-grok-to-financial-data). The [Playground](/playground?server=fd) has the answers the Finance Database server gave to many more searches.
+Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. Questions that start from a ticker or a country are answered too, from telecom debt to the Taylor rule, in [How to Connect Grok to Live Financial Data for Stock Analysis](/articles/connect-grok-to-financial-data). The [Playground](/playground) has the answers to many more searches.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
-  <p>These six examples use a fraction of what the two servers can do together. Add them to Grok and ask for any market, sector, issuer or fund, and then for the numbers behind it.</p>
-  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#remote-grok" class="hp-btn hp-btn--ghost">Finance Toolkit server</a></p>
+  <p>These six examples use a fraction of what the server can do. Add it to Grok and ask for any market, sector, issuer or fund, and then for the numbers behind it.</p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-grok" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financedatabase" class="hp-btn hp-btn--ghost">Finance Database</a></p>
 </div>
 
 ## Tips for Better Answers
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-database" aria-hidden="true"></i><p class="ca-card-title">Ask for the database</p><p>Grok can also search the web and X. "Search the Finance Database" or "calculate it" keeps the list and the numbers from the servers.</p></div>
+  <div><i class="ca-icon fas fa-database" aria-hidden="true"></i><p class="ca-card-title">Ask for the database</p><p>Grok can also search the web and X. "Search the Finance Database" or "calculate it" makes sure the list and the numbers come from the server.</p></div>
   <div><i class="ca-icon fas fa-building-columns" aria-hidden="true"></i><p class="ca-card-title">Name the exchange</p><p>Most large companies have many listings. "Home listings only" or "on Xetra" gets you the ticker you will actually use.</p></div>
   <div><i class="ca-icon fas fa-ruler" aria-hidden="true"></i><p class="ca-card-title">Use the size tiers</p><p>Market cap comes in tiers: Mega ($200B+), Large ($10B+), Mid ($2B+), Small ($300M+), Micro and Nano. "Large or Mega Cap" is a quick way to cut a long list.</p></div>
   <div><i class="ca-icon fas fa-list-ul" aria-hidden="true"></i><p class="ca-card-title">Ask what exists first</p><p>"Which industries are there in Financials?" shows the exact categories before you filter on one.</p></div>
   <div><i class="ca-icon fas fa-fingerprint" aria-hidden="true"></i><p class="ca-card-title">Use identifiers</p><p>A FIGI points to one listing and a composite FIGI to all of them in one country. An ISIN or CUSIP from a statement works too.</p></div>
-  <div><i class="ca-icon fas fa-arrow-down-wide-short" aria-hidden="true"></i><p class="ca-card-title">Ask for the count</p><p>Answers come 25 rows at a time. Ask how many there are in total before you trust a list to be complete.</p></div>
+  <div><i class="ca-icon fas fa-arrow-down-wide-short" aria-hidden="true"></i><p class="ca-card-title">Ask for the count</p><p>A list can have hundreds of rows. Ask how many matches there are and for the largest ten first, then narrow it down.</p></div>
 </div>
 
 ## Not a Grok User?
 
-Both servers work with any MCP-compatible client. The links below go to the steps for the Finance Database; the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#installation) page has the same steps for the Finance Toolkit, including where to enter your FMP key:
+The server works with any MCP-compatible client. The links below go to the steps for each of them, including where to enter your FMP key:
 
 <div class="ca-clients">
   <a href="/articles/find-stocks-and-etfs-with-claude"><i class="fas fa-comments" aria-hidden="true"></i>Claude<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
@@ -254,6 +242,6 @@ Both servers work with any MCP-compatible client. The links below go to the step
   <a href="/projects/financetoolkit/mcp#remote-codex"><i class="fas fa-code" aria-hidden="true"></i>Codex CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
-If you would rather skip the assistant, the [Finance Database](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financedatabase`. Corrections for wrong classifications and missing symbols are welcome as an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}.
+If you would rather skip the assistant, the [Finance Toolkit](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financetoolkit`. Corrections for wrong classifications and missing symbols are welcome as an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}.
 
 {% include ft-charts-script.html %}

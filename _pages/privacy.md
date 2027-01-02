@@ -41,7 +41,7 @@ The hosted [Finance Toolkit MCP server](/projects/financetoolkit/mcp) at finance
 
 ## Finance Database MCP Server
 
-The hosted [Finance Database MCP server](/projects/financedatabase/mcp) at financedatabase.jeroenbouma.com/mcp lets AI assistants such as Claude and ChatGPT search the Finance Database. It needs no sign-in, no API key and keeps no accounts.
+The hosted Finance Database MCP server at financedatabase.jeroenbouma.com/mcp lets AI assistants such as Claude and ChatGPT search the Finance Database. It needs no sign-in, no API key and keeps no accounts.
 
 - **What it receives.** The name of the tool and its arguments, for example a country or sector filter or a ticker to search for. It does not receive your conversation or any other content from your assistant. What your assistant does with your conversation is covered by its provider's own privacy policy.
 - **Logs.** The server keeps standard technical logs of requests (time, path and response status) and, when a tool call fails, the error message, which can include the filter value that caused it. They are used only to keep the server running and to fix problems.

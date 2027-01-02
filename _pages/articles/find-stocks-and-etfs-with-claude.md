@@ -2,12 +2,12 @@
 title: How to Find and Analyze Stocks and ETFs with Claude
 seo_title: "Find and Analyze Stocks and ETFs with Claude"
 date: 2026-10-10
-last_modified_at: 2026-12-23
+last_modified_at: 2027-01-02
 permalink: /articles/find-stocks-and-etfs-with-claude
 redirect_from:
   - /articles/find-stocks-etfs-funds-with-claude
-excerpt: "Claude lists companies and ETFs from memory, which goes out of date. Connect the free Finance Database MCP server to find every stock, ETF or index that fits a question, then the Finance Toolkit MCP server to analyze them: margins, returns, drawdowns and currency effects, in one conversation."
-description: "Use Claude as a stock and ETF screener and analyst: find 300,000+ instruments with the Finance Database MCP, then analyze them with the Finance Toolkit."
+excerpt: "Claude lists companies and ETFs from memory, which goes out of date. Connect the free Finance Toolkit MCP server to find every stock, ETF or index that fits a question and analyze them in the same conversation: margins, returns, drawdowns and currency effects."
+description: "Use Claude as a stock and ETF screener and analyst: find 300,000+ instruments and analyze them with the free Finance Toolkit MCP server."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -18,9 +18,9 @@ share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
 standfirst: "Claude can get a peer group wrong from memory, for example by including companies of the wrong size. Here it searches a database before it answers, for six questions on stocks, ETFs and indices."
 key_points:
-  - "The Finance Database MCP server searches 300,000+ stocks, ETFs and indices by name, ISIN, CUSIP or FIGI, with every company in one of 11 sectors, 25 industry groups and 75 industries."
-  - "With the Finance Toolkit server next to it, one question found 12 European drinks makers and showed that Kofola's 31.3% return on equity rests on 5.2 of assets for every unit of equity."
-  - "Claude's free plan allows one custom connector, so connecting both servers takes a paid plan, and the Finance Toolkit server also needs a Financial Modeling Prep key."
+  - "The Finance Toolkit MCP server searches 300,000+ stocks, ETFs and indices by name, ISIN, CUSIP or FIGI, with every company in one of 11 sectors, 25 industry groups and 75 industries."
+  - "The same server does the analysis: one question found 12 European drinks makers and showed that Kofola's 31.3% return on equity rests on 5.2 of assets for every unit of equity."
+  - "You add it from Claude's connector directory. It needs a Financial Modeling Prep key, for which the free plan is enough to start."
 cover:
   image: /assets/images/articles/find-stocks-and-etfs-with-claude/cover.jpg
   alt: "Rows of oak card-catalogue drawers with brass handles."
@@ -31,59 +31,49 @@ cover:
 ---
 Ask an AI assistant for Europe's mid and small-cap drinks makers and you get a list that sounds about right. When you check it, companies that still trade are described as delisted and micro caps are presented as small caps, with some market caps off by a factor of five or more. This is because language models answer from memory, which goes out of date, and for anything else they have to rely on internet searches.
 
-That is why I gave the assistant my own database. The [Finance Database MCP server](/projects/financedatabase/mcp) lets Claude, ChatGPT or Copilot search the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN, CUSIP or FIGI. It is free and hosted and doesn't need an API key, so you only have to add one URL as a connector. Every company is classified in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, which means that "Europe's mid and small-cap drinks makers" is a single filter.
+That is why I gave the assistant my own database. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) lets Claude, ChatGPT or Copilot search the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN, CUSIP or FIGI. It is free and hosted, so you only have to add one connector. Every company is classified in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, which means that "Europe's mid and small-cap drinks makers" is a single filter.
 
-Next to that, I use the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) to analyze the peer group that the Finance Database finds, with ratios and what drives them, valuations, correlations, drawdowns and currency effects. For example, Kofola, a Czech soft drinks maker few investors outside Central Europe follow, earns the highest return on equity (profit per unit of shareholders' money) of the drinks makers, mostly with debt. At the other end, the shares of Rémy Cointreau have lost 69% since 2021. This article begins with connecting both servers, which takes a few minutes, and then goes through six questions that each start with a search and continue with the analysis.
+The same server analyzes the peer group it finds, with ratios and what drives them, valuations, correlations, drawdowns and currency effects. For example, Kofola, a Czech soft drinks maker few investors outside Central Europe follow, earns the highest return on equity (profit per unit of shareholders' money) of the drinks makers, mostly with debt. At the other end, the shares of Rémy Cointreau have lost 69% since 2021. This article begins with connecting the server, which takes a few minutes, and then goes through six questions that each start with a search and continue with the analysis.
 
 <div class="ca-strip">
-  <div><strong>2 connectors</strong><span>one to find, one to analyze, in the same conversation</span></div>
+  <div><strong>1 connector</strong><span>to find and to analyze, in the same conversation</span></div>
   <div><strong>300,000+</strong><span>stocks, ETFs, indices, currencies and cryptos to search</span></div>
   <div><strong>1400+</strong><span>financial methods to run on what you find</span></div>
-  <div><strong>Free</strong><span>hosted servers, open-source code</span></div>
+  <div><strong>Free</strong><span>hosted server, open-source code</span></div>
 </div>
 
 <div class="article-cta">
   <p class="article-cta__title">Free, hosted and open source</p>
-  <p>One URL gives Claude, ChatGPT, Cursor and other AI assistants a searchable, categorized database of 300,000+ financial instruments, with no API key needed. Add the Finance Toolkit server next to it to analyze the results.</p>
-  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financedatabase/mcp#installation" class="hp-btn hp-btn--ghost">Install guide</a></p>
+  <p>One URL gives Claude, ChatGPT, Cursor and other AI assistants a searchable, categorized database of 300,000+ financial instruments and 1400+ financial methods to analyze them with.</p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Explore the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#remote-claude-desktop" class="hp-btn hp-btn--ghost">Install guide</a></p>
 </div>
 
 ## What You Need
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Claude account</p><p>Custom connectors work in claude.ai and Claude Desktop on every plan; the free plan allows one, paid plans allow more.</p></div>
-  <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
-  <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Claude account</p><p>Connectors work in claude.ai and in Claude Desktop.</p></div>
+  <div><i class="ca-icon fas fa-plug" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the search and the analysis. It is free, hosted and open source.</p></div>
+  <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>For company data, from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan is enough to start, and a search uses none of its requests.</p></div>
 </div>
 
-If you would rather run them yourself, the Finance Toolkit server also installs locally with one `uvx` command, and it searches the Finance Database as well. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page.
+If you would rather run it yourself, the server also installs locally with one `uvx` command. The steps are on the [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server page.
 
 ## Connecting Claude Desktop or claude.ai
 
-The steps are identical for the desktop app and the web app. You add two connectors, one for each server:
+The Finance Toolkit is in Claude's connector directory, and the steps are identical for the desktop app and the web app:
 
-1. Click **Customize** in the left sidebar and open the **Connectors** tab.
-2. Click **+** and select **Add custom connector**.
-3. Name it *Finance Database*, paste the URL below and click **Add**. No key or sign-in is needed.
-
-    ```
-    https://financedatabase.jeroenbouma.com/mcp
-    ```
-
-4. Click **+** and **Add custom connector** again, name it *Finance Toolkit*, paste the URL below and click **Add**.
-
-    ```
-    https://financetoolkit.jeroenbouma.com/mcp
-    ```
-
-5. The first time Claude uses the Finance Toolkit, a browser window asks for your [FMP API key](/fmp){:target="_blank"}. Enter it once and the server remembers it. Both servers now appear in your list of connectors.
+1. Open the [Finance Toolkit connector](https://claude.ai/directory/financetoolkit){:target="_blank"} and click **Connect**.
+2. A browser window asks for your [FMP API key](/fmp){:target="_blank"}. Enter it once and the server remembers it.
+3. Start a new conversation and ask your question.
 {: .ca-steps}
 
-The Finance Database server follows the database itself, which is updated every week, so the lists stay current without anything to update on your side.
+You can also [add the server by hand](/projects/financetoolkit/mcp#remote-claude-desktop) with its URL, as a custom connector.
+
+The database is updated every week and the server follows it, so the lists stay current without anything to update on your side.
 
 ## What You Can Ask
 
-Below are six real questions, answered through both servers on October 12, 2026, with prices up to October 9. Each starts with a search in the Finance Database that builds the group, and continues with several Finance Toolkit calculations on it. From memory, a model can name a few drinks makers, but it cannot tell you which one earns its return on equity with debt, or that long-dated Treasuries started moving with stocks in 2022. Paste any question into Claude as it is, or swap in your own country, sector or issuer.
+Below are six real questions, answered through the server on October 12, 2026, with prices up to October 9. Each starts with a search in the Finance Database that builds the group, and continues with several Finance Toolkit calculations on it. From memory, a model can name a few drinks makers, but it cannot tell you which one earns its return on equity with debt, or that long-dated Treasuries started moving with stocks in 2022. Paste any question into Claude as it is, or swap in your own country, sector or issuer.
 
 <div class="ca-nav">
   <a href="#drinks-makers"><i class="fas fa-wine-glass" aria-hidden="true"></i>Drinks makers</a>
@@ -98,8 +88,8 @@ Below are six real questions, answered through both servers on October 12, 2026,
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find Europe's mid and small-cap drinks makers. Which one is the best business? Compare their return on equity and what drives it, their debt, their valuation and how the shares did since 2021.</p></div>
-<div class="mcp-show__meta"><span><b>12</b> companies found</span><span><b>8</b> tool calls</span><span><b>2</b> servers</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>equities</code><span>Finance Database: industry Beverages, Mid and Small Cap, European countries, primary listings</span></li><li><code>profitability</code><span>Return on equity, operating margin and net margin, fiscal 2025</span></li><li><code>efficiency</code><span>Asset turnover, fiscal 2025</span></li><li><code>quality_models</code><span>DuPont analysis: the equity multiplier (assets per unit of equity)</span></li><li><code>solvency</code><span>Net debt to EBITDA, fiscal 2025</span></li><li><code>valuation</code><span>EV/EBITDA, fiscal 2025</span></li><li><code>performance</code><span>Total return since January 2021, dividends included</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
+<div class="mcp-show__meta"><span><b>12</b> companies found</span><span><b>8</b> tool calls</span><span><b>1</b> server</span></div>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>discovery</code><span>Finance Database: industry Beverages, Mid and Small Cap, European countries, primary listings</span></li><li><code>profitability</code><span>Return on equity, operating margin and net margin, fiscal 2025</span></li><li><code>efficiency</code><span>Asset turnover, fiscal 2025</span></li><li><code>quality_models</code><span>DuPont analysis: the equity multiplier (assets per unit of equity)</span></li><li><code>solvency</code><span>Net debt to EBITDA, fiscal 2025</span></li><li><code>valuation</code><span>EV/EBITDA, fiscal 2025</span></li><li><code>performance</code><span>Total return since January 2021, dividends included</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="fdb-drinks-roe" src="/assets/data/article-charts.json" label="Return on equity of Europe's mid and small-cap drinks makers and its three drivers" %}</div>
@@ -116,7 +106,7 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find the large European semiconductor companies. Compare their operating margins over five years, their return on equity against their valuation, how closely the shares move together and how they did since 2021.</p></div>
 <div class="mcp-show__meta"><span><b>7</b> companies found</span><span><b>18</b> European listings</span><span><b>6</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>equities</code><span>Finance Database: industry Semiconductors, Large and Mega Cap, European exchanges</span></li><li><code>profitability</code><span>Operating margin, 2020 to 2025, and return on equity, fiscal 2025</span></li><li><code>valuation</code><span>EV/EBITDA, fiscal 2025</span></li><li><code>performance</code><span>Correlation of weekly returns since March 2022</span></li><li><code>market_data</code><span>Growth of 100 since January 2021, dividends included</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>discovery</code><span>Finance Database: industry Semiconductors, Large and Mega Cap, European exchanges</span></li><li><code>profitability</code><span>Operating margin, 2020 to 2025, and return on equity, fiscal 2025</span></li><li><code>valuation</code><span>EV/EBITDA, fiscal 2025</span></li><li><code>performance</code><span>Correlation of weekly returns since March 2022</span></li><li><code>market_data</code><span>Growth of 100 since January 2021, dividends included</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="fdb-chip-margins" src="/assets/data/article-charts.json" label="Operating margins of Europe's large chipmakers" %}</div>
@@ -133,7 +123,7 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which Treasury ETFs does Vanguard list in the US? Compare how each did since 2020, year by year and against the S&amp;P 500, and check whether they still move against stocks.</p></div>
 <div class="mcp-show__meta"><span><b>5</b> ETFs found</span><span><b>12</b> years of weekly returns</span><span><b>5</b> tool calls</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>etfs</code><span>Finance Database: family Vanguard, category Treasury Bonds, US exchanges</span></li><li><code>market_data</code><span>Weekly prices with distributions since 2014, plus VOO for the S&amp;P 500</span></li><li><code>performance</code><span>Calendar-year returns, 2020 to 2026</span></li><li><code>performance</code><span>Correlation with the S&amp;P 500, 2014 to 2021 and 2022 to 2026</span></li><li><code>risk</code><span>Volatility and maximum drawdown since 2020</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>discovery</code><span>Finance Database: family Vanguard, category Treasury Bonds, US exchanges</span></li><li><code>market_data</code><span>Weekly prices with distributions since 2014, plus VOO for the S&amp;P 500</span></li><li><code>performance</code><span>Calendar-year returns, 2020 to 2026</span></li><li><code>performance</code><span>Correlation with the S&amp;P 500, 2014 to 2021 and 2022 to 2026</span></li><li><code>risk</code><span>Volatility and maximum drawdown since 2020</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="fdb-treasuries" src="/assets/data/article-charts.json" label="Value of 100 invested in Vanguard's US Treasury ETFs since 2020" %}</div>
@@ -150,7 +140,7 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find the uranium ETFs, including the UCITS versions listed in Europe. How did the main ones do since February 2023, year by year and against their worst fall, and did the UCITS version keep up with the US fund?</p></div>
 <div class="mcp-show__meta"><span><b>31</b> listings found</span><span><b>18</b> of them UCITS</span><span><b>6</b> compared in US dollars</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>etfs</code><span>Finance Database: "uranium" in the name, every exchange and currency</span></li><li><code>search_instruments</code><span>Finance Database: Cameco, one of the largest uranium miners, as a reference</span></li><li><code>market_data</code><span>Prices with distributions since February 2023, US dollar listings</span></li><li><code>performance</code><span>Calendar-year returns and the correlation of weekly returns</span></li><li><code>risk</code><span>Maximum drawdown since February 2023</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>discovery</code><span>Finance Database: "uranium" in the name, every exchange and currency</span></li><li><code>discovery</code><span>Finance Database: Cameco, one of the largest uranium miners, as a reference</span></li><li><code>market_data</code><span>Prices with distributions since February 2023, US dollar listings</span></li><li><code>performance</code><span>Calendar-year returns and the correlation of weekly returns</span></li><li><code>risk</code><span>Maximum drawdown since February 2023</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="fdb-uranium-growth" src="/assets/data/article-charts.json" label="Value of 100 invested in uranium ETFs and Cameco since February 2023" %}</div>
@@ -166,7 +156,7 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which ticker belongs to ISIN US0378331005, where else does it trade, and what did it return on each listing since January 2025?</p></div>
 <div class="mcp-show__meta"><span><b>19</b> listings of one ISIN</span><span><b>15</b> exchanges</span><span><b>6</b> currencies</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>search_instruments</code><span>Finance Database: the ISIN, every listing with its exchange and currency</span></li><li><code>market_data</code><span>Prices of seven listings, one per market, since January 2025</span></li><li><code>market_data</code><span>Exchange rates of the dollar against the euro, peso, real and others</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>discovery</code><span>Finance Database: the ISIN, every listing with its exchange and currency</span></li><li><code>market_data</code><span>Prices of seven listings, one per market, since January 2025</span></li><li><code>market_data</code><span>Exchange rates of the dollar against the euro, peso, real and others</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="fdb-apple-listings" src="/assets/data/article-charts.json" label="Apple's return on each of seven listings since January 2025" %}</div>
@@ -182,7 +172,7 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find the S&amp;P 500, its total return version and its equal-weight version, and compare them since 2016, year by year.</p></div>
 <div class="mcp-show__meta"><span><b>895</b> indices with "S&amp;P 500" in the name</span><span><b>4</b> versions compared</span><span><b>11</b> years</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>indices</code><span>Finance Database: "S&amp;P 500" in the name, from sector and factor variants to currency-hedged ones</span></li><li><code>etfs</code><span>Finance Database: the equal-weight S&amp;P 500 ETF, RSP</span></li><li><code>market_data</code><span>^GSPC, ^SP500TR, ^SPXEW and RSP since January 2016</span></li><li><code>performance</code><span>Calendar-year returns, 2016 to 2026</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>discovery</code><span>Finance Database: "S&amp;P 500" in the name, from sector and factor variants to currency-hedged ones</span></li><li><code>discovery</code><span>Finance Database: the equal-weight S&amp;P 500 ETF, RSP</span></li><li><code>market_data</code><span>^GSPC, ^SP500TR, ^SPXEW and RSP since January 2016</span></li><li><code>performance</code><span>Calendar-year returns, 2016 to 2026</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="fdb-sp500-tr" src="/assets/data/article-charts.json" label="The S&P 500 price, total return and equal-weight versions since 2016" %}</div>
@@ -192,12 +182,12 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="ca-nums"><span><b>487 vs 406</b>with and without dividends</span><span><b>355</b>equal weight, with dividends</span><span><b>−12.6 points</b>equal weight vs index, 2023</span></div>
 </div>
 
-Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. I wrote a separate article about the US chipmakers, [how NVIDIA overtook Intel](/articles/semiconductor-sector-analysis-finance-toolkit), which follows six of them from 2010 to 2025. For questions that only need the Finance Toolkit server, such as valuation models and macro data, see [How to Connect Claude to Live Financial Data for Stock Analysis](/articles/connect-claude-to-financial-data).
+Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. I wrote a separate article about the US chipmakers, [how NVIDIA overtook Intel](/articles/semiconductor-sector-analysis-finance-toolkit), which follows six of them from 2010 to 2025. For questions that start from a ticker or a country, such as valuation models and macro data, see [How to Connect Claude to Live Financial Data for Stock Analysis](/articles/connect-claude-to-financial-data).
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
-  <p>The two servers can do far more than these six examples. Connecting them takes a few minutes, after which you can ask for any market, sector, issuer or fund and the numbers behind it.</p>
-  <p class="article-cta__actions"><a href="/projects/financedatabase/mcp" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Finance Toolkit server</a></p>
+  <p>The server can do far more than these six examples. Connecting it takes a few minutes, after which you can ask for any market, sector, issuer or fund and the numbers behind it.</p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-claude-desktop" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financedatabase" class="hp-btn hp-btn--ghost">Finance Database</a></p>
 </div>
 
 ## Tips for Better Answers
@@ -207,13 +197,13 @@ Every list comes from the open [Finance Database](/projects/financedatabase) and
   <div><i class="ca-icon fas fa-ruler" aria-hidden="true"></i><p class="ca-card-title">Use the size tiers</p><p>Market cap comes in tiers: Mega ($200B+), Large ($10B+), Mid ($2B+), Small ($300M+), Micro and Nano. "Large or Mega Cap" is a quick way to cut a long list.</p></div>
   <div><i class="ca-icon fas fa-list-ul" aria-hidden="true"></i><p class="ca-card-title">Ask what exists first</p><p>"Which industries are there in Health Care?" shows the exact categories before you filter on one.</p></div>
   <div><i class="ca-icon fas fa-fingerprint" aria-hidden="true"></i><p class="ca-card-title">Use identifiers</p><p>An ISIN, CUSIP or FIGI from a statement or fund report is the most precise way to find a security.</p></div>
-  <div><i class="ca-icon fas fa-arrow-down-wide-short" aria-hidden="true"></i><p class="ca-card-title">Ask for the count</p><p>Answers come 25 rows at a time. Ask how many there are in total and Claude pages through or narrows the search.</p></div>
-  <div><i class="ca-icon fas fa-link" aria-hidden="true"></i><p class="ca-card-title">Pair it</p><p>The tickers you find with the Finance Database also work in the Finance Toolkit, so you can ask for the analysis straight away.</p></div>
+  <div><i class="ca-icon fas fa-arrow-down-wide-short" aria-hidden="true"></i><p class="ca-card-title">Ask for the count</p><p>A list can have hundreds of rows. Ask how many matches there are and for the largest ten first, then narrow it down.</p></div>
+  <div><i class="ca-icon fas fa-link" aria-hidden="true"></i><p class="ca-card-title">Keep asking</p><p>The tickers of a search are ready for the analysis, so you can ask for margins, returns or drawdowns in the same conversation.</p></div>
 </div>
 
 ## Not a Claude User?
 
-Both servers work with any MCP-compatible client. The links below go to the steps for the Finance Database; the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) page has the same steps for the Finance Toolkit, including where to enter your FMP key:
+The server works with any MCP-compatible client. The links below go to the steps for each of them, including where to enter your FMP key:
 
 <div class="ca-clients">
   <a href="/projects/financetoolkit/mcp#remote-chatgpt"><i class="fas fa-comment-dots" aria-hidden="true"></i>ChatGPT<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
@@ -224,8 +214,8 @@ Both servers work with any MCP-compatible client. The links below go to the step
   <a href="/projects/financetoolkit/mcp#remote-gemini"><i class="fab fa-google" aria-hidden="true"></i>Gemini CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
-If you would rather skip the assistant, the [Finance Database](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financedatabase`. Wrong classifications and missing symbols are welcome as an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}.
+If you would rather skip the assistant, the [Finance Toolkit](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financetoolkit`. Wrong classifications and missing symbols are welcome as an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}.
 
-> **Try this with the Finance Database and Finance Toolkit MCP servers:** *"Find the listed water utilities in Europe, then compare their dividend yield and debt to equity over the last five years."*
+> **Try this with the Finance Toolkit MCP server:** *"Find the listed water utilities in Europe, then compare their dividend yield and debt to equity over the last five years."*
 
 {% include ft-charts-script.html %}

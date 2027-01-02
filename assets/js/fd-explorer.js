@@ -406,7 +406,7 @@
       render();
     }).catch(function () {
       root.classList.remove('is-loading');
-      el.status.textContent = 'The data couldn’t be loaded. Try again later, or use the financedatabase package below.';
+      el.status.textContent = 'The data couldn’t be loaded. Try again later, or use the Finance Toolkit as shown below.';
     });
   }
 
