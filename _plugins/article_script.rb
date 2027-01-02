@@ -20,9 +20,29 @@ module ArticleScript
     end
     return nil if charts.empty?
 
+    imports, bodies = merge(charts.map(&:last))
+    sections = charts.zip(bodies).map { |(label, _), body| "# --- #{label} ---\n#{body}\n" }
+
+    <<~PY
+      # #{title}
+      # https://www.jeroenbouma.com#{url}
+      #
+      # The code behind every chart in the article, in the order of the charts.
+      # Run it from top to bottom. Replace FINANCIAL_MODELING_PREP_KEY with your own key.
+      #
+      # pip install financetoolkit
+      #{imports.join("\n")}
+
+
+      #{sections.join("\n\n")}
+    PY
+  end
+
+  # the code of several charts as one script: its imports, and what is left of each chart's code
+  def self.merge(codes)
     imports = []
     current = {} # the same Toolkit or Economics set up again isn't repeated
-    sections = charts.map do |label, code|
+    bodies = codes.map do |code|
       body = code.lines.reject do |line|
         # only one-line constructor calls (toolkit = Toolkit(...)), which hold no state yet
         name = line[/\A(\w+) = [A-Z]\w*\(.*\)\s*\z/, 1]
@@ -38,22 +58,9 @@ module ArticleScript
           false
         end
       end
-      "# --- #{label} ---\n#{body.join.strip}\n"
+      body.join.strip
     end
-
-    <<~PY
-      # #{title}
-      # https://www.jeroenbouma.com#{url}
-      #
-      # The code behind every chart in the article, in the order of the charts.
-      # Run it from top to bottom. Replace FINANCIAL_MODELING_PREP_KEY with your own key.
-      #
-      # pip install financetoolkit
-      #{imports.uniq.join("\n")}
-
-
-      #{sections.join("\n\n")}
-    PY
+    [imports.uniq, bodies]
   end
 
   def self.path_for(page)

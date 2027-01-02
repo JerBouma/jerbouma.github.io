@@ -76,7 +76,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-list__item.is-active { background: var(--mcpc-hover); color: var(--text-primary); font-weight: 600; i { color: var(--accent-color); } }
   .mcpc-count { flex: none; color: var(--text-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .mcpc-side__label { margin: 14px 10px 4px; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; }
-  .mcpc-list, .mcpc-topics { margin: 0 !important; padding: 0 !important; list-style: none; li { margin: 0 !important; padding: 0 !important; } li::before { display: none; } }
+  .mcpc-list, .mcpc-stories, .mcpc-topics { margin: 0 !important; padding: 0 !important; list-style: none; li { margin: 0 !important; padding: 0 !important; } li::before { display: none; } }
   // right under New chat: the way to ask anything with live data
   .mcpc-side__cta {
     display: flex; gap: 10px; align-items: flex-start; margin: 0 0 4px; padding: 10px 12px; border-radius: 12px;
@@ -301,6 +301,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   }
   .mcpc-formula > .mcpc-formula__def + .docs-ill-terms { margin-top: 4px; }
   .mcpc-formula > .docs-ill-terms + .docs-ill-formula { margin-top: 14px; }
+  // an article's charts one below the other, at the width they are drawn for, and its main points
+  .mcpc-result--article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; .ft-chart { margin: 0; } }
+  .mcpc-points { margin: 0 !important; padding-left: 1.2em !important; li { margin: 0 0 6px !important; font-size: inherit; } }
   .mcpc-result__intro { margin: 0 0 12px; }
   // one measure: in the text, not folded
   .mcpc-formulas--open { border: 0; .mcpc-formulas__body { padding: 0; } }

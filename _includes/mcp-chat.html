@@ -7,7 +7,7 @@
   sets the default.
 {%- endcomment -%}
 {%- assign mcpc_server = include.server | default: "ft" -%}
-<div class="mcpc" id="mcp-chat" data-server="{{ mcpc_server }}" data-ft-charts-later data-index="/assets/data/mcp-chat-index.json?v={{ site.time | date: '%s' }}" data-fd="/assets/data/mcp-chat-fd.json?v={{ site.time | date: '%s' }}">
+<div class="mcpc" id="mcp-chat" data-server="{{ mcpc_server }}" data-ft-charts-later data-index="/assets/data/mcp-chat-index.json?v={{ site.time | date: '%s' }}" data-fd="/assets/data/mcp-chat-fd.json?v={{ site.time | date: '%s' }}" data-articles="/assets/data/playground-articles.json?v={{ site.time | date: '%s' }}">
   <aside class="mcpc-side" id="mcpc-side" aria-label="Example conversations">
     <div class="mcpc-side__top">
       <span class="mcpc-brand"><i class="fas fa-comments" aria-hidden="true"></i> Playground</span>
@@ -30,6 +30,8 @@
     </a>
     <p class="mcpc-side__label">Featured</p>
     <ul class="mcpc-list"></ul>
+    <p class="mcpc-side__label">From my articles</p>
+    <ul class="mcpc-stories"></ul>
     <p class="mcpc-side__label">Browse by topic</p>
     <ul class="mcpc-topics"></ul>
   </aside>
