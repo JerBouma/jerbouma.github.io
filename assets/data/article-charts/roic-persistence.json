@@ -1,0 +1,332 @@
+{
+ "charts": {
+  "rop-fade": {
+   "type": "tabs",
+   "title": "Return on Invested Capital After the Ranking",
+   "tabs": [
+    {
+     "label": "Highest, middle and lowest fifth",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        0.2472,
+        0.2292,
+        0.2158,
+        0.2054,
+        0.1919,
+        0.1869,
+        0.1792,
+        0.1747,
+        0.1655,
+        0.1593,
+        0.1539
+       ]
+      },
+      {
+       "name": "Middle fifth",
+       "data": [
+        0.1199,
+        0.1184,
+        0.1156,
+        0.1143,
+        0.1122,
+        0.1102,
+        0.1073,
+        0.1087,
+        0.1089,
+        0.109,
+        0.1074
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        0.0284,
+        0.0457,
+        0.0584,
+        0.0637,
+        0.0679,
+        0.0701,
+        0.0698,
+        0.0696,
+        0.0756,
+        0.0832,
+        0.0786
+       ]
+      }
+     ]
+    },
+    {
+     "label": "All five fifths",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        0.2472,
+        0.2292,
+        0.2158,
+        0.2054,
+        0.1919,
+        0.1869,
+        0.1792,
+        0.1747,
+        0.1655,
+        0.1593,
+        0.1539
+       ]
+      },
+      {
+       "name": "Second fifth",
+       "data": [
+        0.1604,
+        0.1535,
+        0.1506,
+        0.1453,
+        0.1409,
+        0.1395,
+        0.1343,
+        0.1284,
+        0.1271,
+        0.1214,
+        0.1221
+       ]
+      },
+      {
+       "name": "Middle fifth",
+       "data": [
+        0.1199,
+        0.1184,
+        0.1156,
+        0.1143,
+        0.1122,
+        0.1102,
+        0.1073,
+        0.1087,
+        0.1089,
+        0.109,
+        0.1074
+       ]
+      },
+      {
+       "name": "Fourth fifth",
+       "data": [
+        0.084,
+        0.0859,
+        0.0911,
+        0.0939,
+        0.0941,
+        0.0941,
+        0.0941,
+        0.0941,
+        0.092,
+        0.0931,
+        0.0975
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        0.0284,
+        0.0457,
+        0.0584,
+        0.0637,
+        0.0679,
+        0.0701,
+        0.0698,
+        0.0696,
+        0.0756,
+        0.0832,
+        0.0786
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Median ROIC of each fifth of S&P 500 members outside finance, ranked on one fiscal year from 2000 to 2014, average of the 15 rankings",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "Every year from 2000 to 2014 the members of the index at the end of the year, without banks, insurers, real estate companies and utilities, are ranked into five equal groups on that fiscal year's return on invested capital. Each group keeps the same companies for ten years; a line is the average of the 15 rankings.",
+    "ROIC is the operating profit after tax at the effective tax rate over the average of equity plus debt at the start and the end of the year. Years where equity plus debt is zero or negative are left out. A company whose accounts stop drops out of its group's median from that year."
+   ]
+  },
+  "rop-later": {
+   "type": "tabs",
+   "title": "Where Companies Stood Ten Years Later",
+   "tabs": [
+    {
+     "label": "Highest fifth at the start",
+     "type": "bar",
+     "x": [
+      "Highest fifth",
+      "Second fifth",
+      "Middle fifth",
+      "Fourth fifth",
+      "Lowest fifth",
+      "No ROIC that year"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of the companies",
+       "data": [
+        0.339,
+        0.1988,
+        0.1329,
+        0.111,
+        0.1451,
+        0.0732
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Lowest fifth at the start",
+     "type": "bar",
+     "x": [
+      "Highest fifth",
+      "Second fifth",
+      "Middle fifth",
+      "Fourth fifth",
+      "Lowest fifth",
+      "No ROIC that year"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of the companies",
+       "data": [
+        0.1021,
+        0.1142,
+        0.158,
+        0.1993,
+        0.3584,
+        0.068
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Fifth of the ROIC ranking of S&P 500 members ten fiscal years after the ranking, companies ranked from 2000 to 2014",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "Ten years after each ranking every company is placed against the ROIC of the index members of that later year. With no persistence at all, a fifth of the companies would land in each group.",
+    "No ROIC that year means there was no figure ten years later: in about six cases out of seven the company's accounts had ended, as they do after a takeover, a buyout or a failure, and in the rest the data has a gap that year or equity plus debt was zero or below. Companies that disappeared before they could be ranked are not in the sample at all, so this share understates how many companies vanish."
+   ]
+  },
+  "rop-growth": {
+   "type": "bar",
+   "title": "Profit and Capital Ten Years After the Ranking",
+   "x": [
+    "Operating profit after tax",
+    "Invested capital"
+   ],
+   "format": "multiple",
+   "series": [
+    {
+     "name": "Highest fifth",
+     "data": [
+      1.523,
+      2.207
+     ]
+    },
+    {
+     "name": "Middle fifth",
+     "data": [
+      1.485,
+      1.656
+     ]
+    }
+   ],
+   "subtitle": "Median of each company's level in the tenth year over its level in the year of the ranking, S&P 500 members outside finance ranked from 2000 to 2014",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "Only companies with accounts in both years are counted. Invested capital is the average of equity plus debt over the fiscal year, the base of the return on invested capital.",
+    "Goodwill, the part of acquisition prices above the value of what was bought, was a median 9% of the highest fifth's invested capital in the year of the ranking and 22% ten years later."
+   ]
+  },
+  "rop-start": {
+   "type": "bar",
+   "title": "Lead of the Highest Fifth Left After Ten Years",
+   "x": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014"
+   ],
+   "xname": "Year of the ranking",
+   "format": "percent",
+   "series": [
+    {
+     "name": "Lead left",
+     "data": [
+      0.521,
+      0.4876,
+      0.4152,
+      0.4088,
+      -0.051,
+      -0.0966,
+      0.229,
+      0.221,
+      0.3871,
+      0.4353,
+      0.3234,
+      0.4808,
+      0.4611,
+      0.5766,
+      0.5152
+     ]
+    }
+   ],
+   "subtitle": "Gap in median ROIC between the highest and the middle fifth ten years after the ranking, as a share of the gap in the year of the ranking",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "Each bar follows the same companies for ten fiscal years, so a bar for 2005 ends in 2015. The rankings overlap in time: neighbouring bars share most of their years and are not separate tests.",
+    "A value below zero means the highest fifth of that year ended below the middle fifth of the same year."
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+company,return_on_equity,debt_to_equity,score
+A,0.12,0.4,0.03999999999999998
+C,0.05,0.1,0.03
+B,0.3,1.5,-5.551115123125783e-17

@@ -1,0 +1,533 @@
+{
+ "charts": {
+  "esd-vol": {
+   "type": "tabs",
+   "title": "Implied volatility of five large US shares around their earnings releases",
+   "tabs": [
+    {
+     "label": "Average of the five",
+     "type": "line",
+     "title": "Implied volatility around an earnings release",
+     "x": [
+      "-15",
+      "-14",
+      "-13",
+      "-12",
+      "-11",
+      "-10",
+      "-9",
+      "-8",
+      "-7",
+      "-6",
+      "-5",
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Trading days from the release date (0 = release date)",
+     "series": [
+      {
+       "name": "Average of the five shares",
+       "data": [
+        0.322414,
+        0.32372,
+        0.325722,
+        0.33092,
+        0.331716,
+        0.333435,
+        0.332399,
+        0.334409,
+        0.335081,
+        0.336883,
+        0.337257,
+        0.337535,
+        0.337544,
+        0.33781,
+        0.338924,
+        0.332966,
+        0.267523,
+        0.266593,
+        0.262335,
+        0.261681,
+        0.262743,
+        0.261216,
+        0.261546,
+        0.261114,
+        0.263096,
+        0.263102
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "0",
+       "label": "Release"
+      }
+     ]
+    },
+    {
+     "label": "By company",
+     "type": "line",
+     "title": "Implied volatility around an earnings release, by company",
+     "x": [
+      "-15",
+      "-14",
+      "-13",
+      "-12",
+      "-11",
+      "-10",
+      "-9",
+      "-8",
+      "-7",
+      "-6",
+      "-5",
+      "-4",
+      "-3",
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Trading days from the release date (0 = release date)",
+     "series": [
+      {
+       "name": "Apple",
+       "data": [
+        0.320686,
+        0.322525,
+        0.325105,
+        0.326244,
+        0.329627,
+        0.332692,
+        0.329886,
+        0.329408,
+        0.329566,
+        0.335131,
+        0.331425,
+        0.332024,
+        0.333631,
+        0.334349,
+        0.340734,
+        0.339805,
+        0.274408,
+        0.276527,
+        0.269993,
+        0.268154,
+        0.269768,
+        0.266498,
+        0.268346,
+        0.270424,
+        0.272108,
+        0.272671
+       ]
+      },
+      {
+       "name": "Amazon",
+       "data": [
+        0.38472,
+        0.384854,
+        0.395168,
+        0.406212,
+        0.405534,
+        0.407266,
+        0.404805,
+        0.411492,
+        0.407976,
+        0.407578,
+        0.404905,
+        0.403422,
+        0.408425,
+        0.409986,
+        0.415958,
+        0.422012,
+        0.315498,
+        0.314605,
+        0.307432,
+        0.305325,
+        0.307334,
+        0.301692,
+        0.306954,
+        0.306442,
+        0.307966,
+        0.307103
+       ]
+      },
+      {
+       "name": "Alphabet",
+       "data": [
+        0.314271,
+        0.316929,
+        0.318308,
+        0.320641,
+        0.323739,
+        0.324815,
+        0.323797,
+        0.328314,
+        0.328727,
+        0.330642,
+        0.331595,
+        0.333576,
+        0.334359,
+        0.335495,
+        0.335402,
+        0.333214,
+        0.251544,
+        0.25748,
+        0.252353,
+        0.252878,
+        0.255617,
+        0.251336,
+        0.253356,
+        0.250519,
+        0.252292,
+        0.249263
+       ]
+      },
+      {
+       "name": "IBM",
+       "data": [
+        0.275236,
+        0.277497,
+        0.275251,
+        0.28251,
+        0.281012,
+        0.285729,
+        0.283602,
+        0.286092,
+        0.289176,
+        0.291273,
+        0.297098,
+        0.297425,
+        0.295027,
+        0.293864,
+        0.295103,
+        0.295175,
+        0.227427,
+        0.218215,
+        0.215378,
+        0.213029,
+        0.212351,
+        0.213919,
+        0.210066,
+        0.211624,
+        0.212719,
+        0.21241
+       ]
+      },
+      {
+       "name": "Goldman Sachs",
+       "data": [
+        0.317158,
+        0.316797,
+        0.314778,
+        0.318993,
+        0.318669,
+        0.316671,
+        0.319905,
+        0.316741,
+        0.319958,
+        0.31979,
+        0.321263,
+        0.321225,
+        0.316276,
+        0.315354,
+        0.307424,
+        0.274624,
+        0.268736,
+        0.266137,
+        0.26652,
+        0.26902,
+        0.268644,
+        0.272637,
+        0.269007,
+        0.266559,
+        0.270393,
+        0.274061
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "0",
+       "label": "Release"
+      }
+     ]
+    }
+   ],
+   "subtitle": "Average closing level of each share's Cboe volatility index (30-day implied volatility, a year) from 15 trading days before to 10 after its earnings release dates, 2011 to 2025",
+   "source": "Cboe single-stock volatility indices and Treasury bill rate via Yahoo Finance; earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "295 earnings releases from April 2011 to October 2025, 59 per company. About 35 calendar days before a release, when the next 30 days held no release, the indices averaged 28.8%. The Cboe indices measure the volatility the share's options price over the next 30 calendar days, in the way the VIX does for the S&P 500.",
+    "Apple, Amazon, Alphabet and IBM report after the close, so their volatility drops on day 1; Goldman Sachs reports before the open and drops on day 0."
+   ]
+  },
+  "esd-move": {
+   "type": "bar",
+   "title": "Move priced by options and actual move around earnings releases",
+   "x": [
+    "Amazon",
+    "Alphabet",
+    "IBM",
+    "Apple",
+    "Goldman Sachs"
+   ],
+   "series": [
+    {
+     "name": "Move priced by options",
+     "data": [
+      0.063333,
+      0.047578,
+      0.040911,
+      0.0466,
+      0.032542
+     ]
+    },
+    {
+     "name": "Actual move",
+     "data": [
+      0.059344,
+      0.052445,
+      0.048417,
+      0.039453,
+      0.028317
+     ]
+    }
+   ],
+   "format": "percent",
+   "cards": false,
+   "subtitle": "Average size of the share price change, up or down, from the close before the release date to the close after it, and the size the options priced in beforehand, 2011 to 2025",
+   "source": "Cboe single-stock volatility indices and Treasury bill rate via Yahoo Finance; earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "The priced move is the expected size of a normal two-day move with the variance the options held for the release: the 30-day implied variance on the day before, minus the implied variance about 35 calendar days earlier, when the 30 days ahead held no release, plus two ordinary trading days. It uses no prices from after the release.",
+    "All five together: 4.6% priced against 4.6% actual. The actual move was larger than the priced one in 45% of the releases; with normal moves and a fair price that would be about 42%, so the shares of fewer than half do not by themselves mean options were too dear."
+   ]
+  },
+  "esd-trade": {
+   "type": "tabs",
+   "title": "Return of a straddle held over two days",
+   "tabs": [
+    {
+     "label": "Around earnings releases",
+     "type": "bar",
+     "title": "Return of a straddle held over an earnings release",
+     "x": [
+      "-50%",
+      "-45%",
+      "-40%",
+      "-35%",
+      "-30%",
+      "-25%",
+      "-20%",
+      "-15%",
+      "-10%",
+      "-5%",
+      "-0%",
+      "5%",
+      "10%",
+      "15%",
+      "20%",
+      "25%",
+      "30%",
+      "35%",
+      "40%",
+      "45%",
+      "50%",
+      "55%",
+      "60%",
+      "65%",
+      "70%",
+      "75%",
+      "80%",
+      "85%",
+      "90%",
+      "95%",
+      "100%+"
+     ],
+     "series": [
+      {
+       "name": "Share of the releases",
+       "data": [
+        0.0,
+        0.0,
+        0.016949,
+        0.023729,
+        0.077966,
+        0.115254,
+        0.142373,
+        0.155932,
+        0.101695,
+        0.077966,
+        0.064407,
+        0.020339,
+        0.030508,
+        0.054237,
+        0.023729,
+        0.013559,
+        0.010169,
+        0.00678,
+        0.00339,
+        0.00678,
+        0.013559,
+        0.00678,
+        0.00339,
+        0.0,
+        0.00339,
+        0.010169,
+        0.00678,
+        0.0,
+        0.0,
+        0.0,
+        0.010169
+       ]
+      }
+     ],
+     "format": "percent",
+     "cards": false
+    },
+    {
+     "label": "Ordinary days",
+     "type": "bar",
+     "title": "Return of a straddle held over two ordinary days",
+     "x": [
+      "-50%",
+      "-45%",
+      "-40%",
+      "-35%",
+      "-30%",
+      "-25%",
+      "-20%",
+      "-15%",
+      "-10%",
+      "-5%",
+      "-0%",
+      "5%",
+      "10%",
+      "15%",
+      "20%",
+      "25%",
+      "30%",
+      "35%",
+      "40%",
+      "45%",
+      "50%",
+      "55%",
+      "60%",
+      "65%",
+      "70%",
+      "75%",
+      "80%",
+      "85%",
+      "90%",
+      "95%",
+      "100%+"
+     ],
+     "series": [
+      {
+       "name": "Share of the two-day windows",
+       "data": [
+        0.0,
+        0.000135,
+        0.000135,
+        0.000135,
+        0.001622,
+        0.003514,
+        0.016894,
+        0.064874,
+        0.226517,
+        0.305312,
+        0.191783,
+        0.080416,
+        0.040816,
+        0.023652,
+        0.016489,
+        0.009596,
+        0.006487,
+        0.002433,
+        0.002027,
+        0.001757,
+        0.001352,
+        0.000811,
+        0.000811,
+        0.00027,
+        0.00027,
+        0.000946,
+        0.000135,
+        0.0,
+        0.000135,
+        0.0,
+        0.000405
+       ]
+      }
+     ],
+     "format": "percent",
+     "cards": false
+    }
+   ],
+   "subtitle": "Share of the trades in each band of return (5 percentage points wide, labelled by its lower end), 30-day at-the-money straddle on Apple, Amazon, Alphabet, IBM and Goldman Sachs bought at the close before and sold at the close after, 2011 to 2025",
+   "source": "Cboe single-stock volatility indices and Treasury bill rate via Yahoo Finance; earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "Around releases: 295 trades, an average return of -3.2% and a median of -11.6%; 71% lost money (t-value of the average -1.9). Ordinary days: 7,399 trades, an average of -0.3% and a median of -2.2%; 62% lost money.",
+    "The best trade: Alphabet in July 2015, 272% on a two-day move of 20%.",
+    "Each straddle is priced with Black-Scholes at the share's Cboe volatility index, the 13-week bill rate and no dividends, on both days, not at traded option prices, and without trading costs. The Cboe index sits a little above the at-the-money volatility, but the same index is used to buy and to sell."
+   ]
+  },
+  "esd-checks": {
+   "type": "bar",
+   "title": "Average return of a straddle around earnings releases, other cuts",
+   "x": [
+    "All, 2011 to 2025",
+    "2011 to 2018",
+    "2019 to 2025",
+    "Three days to the reaction",
+    "Reaction day",
+    "Without the 10 best",
+    "Ordinary days"
+   ],
+   "series": [
+    {
+     "name": "Average return on the straddle's price",
+     "data": [
+      -0.032054,
+      -0.022305,
+      -0.042847,
+      -0.043569,
+      -0.025325,
+      -0.06983,
+      -0.002766
+     ]
+    }
+   ],
+   "format": "percent",
+   "cards": false,
+   "subtitle": "Average return of a 30-day at-the-money straddle on Apple, Amazon, Alphabet, IBM and Goldman Sachs, from the close before to the close after the release date unless named otherwise, 2011 to 2025",
+   "source": "Cboe single-stock volatility indices and Treasury bill rate via Yahoo Finance; earnings release dates and daily share prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "t-values of the averages: All, 2011 to 2025 -1.9; 2011 to 2018 -0.8; 2019 to 2025 -2.3; Three days to the reaction -2.5; Reaction day -1.7; Without the 10 best -6.3; Ordinary days -2.2. I call an average too large to be chance from a t-value of about 2.",
+    "The three-day window runs from the close three trading days before the reaction day to the close of the reaction day, the window of Gao, Xing and Zhang. The reaction day is the trading day after the release date for the four companies that report after the close and the release date for Goldman Sachs."
+   ]
+  }
+ }
+}

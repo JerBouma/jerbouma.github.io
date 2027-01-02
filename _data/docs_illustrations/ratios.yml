@@ -156,6 +156,7 @@ net-profit-margin:
     20% to 32% in the same period, with a dip in 2023:
   title: Of every 100 of revenue, 20 is left as net income
 current-ratio:
+  title: "Current assets of 150 cover current liabilities of 100, a ratio of 1.5"
   lead: >-
     Take a company with a balance sheet of 400. It has to pay 100 within a year, and has 150 in cash, receivables
     and inventory to do so. That is 1.5 for every 1 it owes, with 50 to spare:
@@ -169,7 +170,6 @@ current-ratio:
   chart: >-
     Pfizer's current ratio fell below 1 in 2023, while Bristol-Myers Squibb and Merck stayed above 1.2 in every
     year:
-  title: Current assets of 150 cover current debts of 100, a ratio of 1.5
 debt-to-equity-ratio:
   lead: >-
     Take a company that is financed with 60 of debt and 40 of equity. It has borrowed 1.5 for every 1
@@ -232,6 +232,13 @@ dividend-payout-ratio:
     McDonald's paid out between 52% and 67% of its profit in each year from 2021 to 2025. Texas Instruments paid
     out slightly more than it earned in 2024 and 2025:
 enterprise-value:
+  names:
+    "Market Capitalization": "Market Capitalization"
+    "Total Debt": "Total Debt"
+    "Minority Interest": "Minority Interest"
+    "Preferred Equity": "Preferred Equity"
+    "Cash and Cash Equivalents": "Cash and Cash Equivalents | 20"
+    "Short Term Investments": "Short Term Investments | 0"
   lead: >-
     Take a company whose shares are worth 100 together, with 40 of debt and 20 of cash, and no minority
     interest or preferred equity. A buyer takes over the debt but gets the cash as well, so the business
@@ -413,6 +420,7 @@ accounts-payables-turnover-ratio:
     while Procter & Gamble stayed the slowest, between 2.7 and 2.9 times:
   title: Purchases of a year are 5 times what is owed to suppliers
 days-of-accounts-payable-outstanding:
+  yaxis: "Goods bought so far | "
   lead: >-
     Take a company that buys goods for 365 in a year, which comes to 1 a day, and owes its suppliers 60 on average.
     It pays every bill 60 days after the goods came in:
@@ -535,6 +543,14 @@ research-and-development-capital-to-assets:
     22%:
   title: Research capital of 30 is a quarter of total assets of 120
 research-and-development-surprise:
+  names:
+    "\\frac{\\text{RD}}{\\text{Revenue}}": "R&D spending divided by revenue"
+    "RD to Assets": "R&D spending divided by assets"
+    "RD Growth": "Growth of R&D spending"
+    "RD to Assets Growth": "Growth of R&D relative to assets"
+    "RD": "-"
+    "Revenue": "-"
+  title: "All four research measures are above the threshold of 5%"
   lead: >-
     Take a company that spends 12% of its revenue on research, 6% of its assets, and whose research grew 30% in
     the year, while research relative to assets grew 8%. The flag is 1 when the weakest of these four is above the
@@ -553,7 +569,6 @@ research-and-development-surprise:
     RD Growth: v
     RD to Assets Growth: g
   numbers: 1 \quad \text{since } \min\left([a:12\%], [o:6\%], [v:30\%], [g:8\%]\right) > 5\%
-  title: All four research measures sit above the usual 5%
 selling-and-marketing-ratio:
   lead: 'Take a company with 100 of revenue that spends 25 of it on selling and marketing:'
   draw: true
@@ -676,6 +691,11 @@ net-operating-assets:
     were the largest of the four in 2024 at 76%:
   title: Operating assets of 80 less 30 of liabilities leave 50
 abnormal-capital-investment:
+  names:
+    "CE": "Capital expenditure this year | 15%"
+    "\\text{CE}_{t-1}": "Capital expenditure last year | 10%"
+    "\\text{CE}_{t-2}": "Capital expenditure two years ago | 10%"
+    "\\text{CE}_{t-3}": "Capital expenditure three years ago | 10%"
   lead: >-
     Take a company whose capital expenditure has been 10% of its sales in each of the three years before, and which
     spends 15% of its sales this year. Against its usual level it invests 50% more:
@@ -693,6 +713,10 @@ abnormal-capital-investment:
     CE: o
   title: Spending this year is 50% above its usual 10% of sales
 investment-to-assets:
+  names:
+    "PPE": "Change in property, plant and equipment | 16"
+    "Inventory": "Change in inventory | 4"
+    "Beginning Total Assets": "Beginning Total Assets"
   lead: >-
     Take a company with 200 of total assets at the start of the year. It invests 20 in the year, 16 in
     property, plant and equipment and 4 in inventory, which is 10% of its assets:
@@ -707,6 +731,9 @@ investment-to-assets:
     Meta's investment reached 22% of its starting assets in 2025, the highest of the four, while Exxon's
     swung from -3% in 2021 to 21% in 2024:
 inventory-investment:
+  names:
+    "Inventory": "Change in inventory | 10"
+    "Average Total Assets": "Average Total Assets"
   lead: >-
     Take a company with 200 of total assets on average over the year, which adds 10 of inventory in that
     year:
@@ -720,6 +747,8 @@ inventory-investment:
     Exxon's inventory grew by 1.6% of its total assets in 2022, the largest change in the chart, while
     Microsoft's never moved by more than 0.4%:
 capital-allocation:
+  names:
+    "\\text{Use}_{i}": "Spending on one use | 30"
   lead: >-
     Take a company that spends 100 in a year: 20 on capital expenditure, 30 on research and development,
     10 on acquisitions, 10 on working capital, 25 on dividends and 5 on share buybacks. Research and development
@@ -791,6 +820,8 @@ useful-life-of-fixed-assets:
     Exxon Mobil writes off its fixed assets over about 22 years, more than twice as long as Microsoft
     with 9.5 years in 2025:
 remaining-life-of-fixed-assets:
+  yaxis: "Value of the assets | "
+  title: "Assets of 100 that lose 10 a year last another 10 years"
   lead: >-
     Take a company with 100 of net property, plant and equipment at the end of the year, which depreciates
     10 of it each year. The assets have 10 years of depreciation left:
@@ -818,6 +849,8 @@ net-long-term-asset-turnover:
     Apple turned its net long-term assets over the most, between 2.3 and 2.5 times, while Microsoft's
     fell from 2.0 in 2021 to 0.9 in 2025:
 fundamental-signals:
+  yaxis: "Level, a year ago = 100 | "
+  title: "Receivables grow 20 points faster than revenue"
   lead: >-
     Take a company whose revenue grows 10% in a year while its receivables grow 30%. Receivables that
     outgrow sales by 20 points are a warning sign:
@@ -896,6 +929,10 @@ quick-ratio:
     Boeing's quick ratio stayed between 0.19 and 0.30, while RTX's fell from 0.49 in 2021 to 0.32 in 2024
     and Lockheed Martin's dipped to 0.21 in 2023:
 cash-ratio:
+  names:
+    "Cash and Cash Equivalents": "Cash and Cash Equivalents | 50"
+    "Short Term Investments": "Short Term Investments | 0"
+    "Current Liabilities": "Current Liabilities"
   lead: >-
     Take a company with 50 of cash on hand and 100 of current liabilities due within a year. It could
     pay half of them from its cash today:
@@ -923,6 +960,8 @@ working-capital:
     Qualcomm's working capital rose every year, from 8.1 billion dollars in 2021 to 16.6 billion in 2025,
     while Analog Devices fell to 1.2 billion in 2023 before rising to 3.9 billion:
 operating-cash-flow-ratio:
+  yaxis: "Amount since the start of the year | "
+  title: "Cash from operations covers half of the current liabilities"
   lead: >-
     Take a company with 100 of current liabilities that fall due within a year. Its operations bring in
     50 of cash in that year, which covers half of them:
@@ -1044,6 +1083,7 @@ operating-margin:
     Booking's operating margin rose from 23% in 2021 to 33% in 2025, while Airbnb's went from 7% in 2021
     to 23% in 2024 and Expedia's from 2% to 13%:
 interest-burden-ratio:
+  yaxis: "Operating income | "
   lead: >-
     Take a company with 100 of operating income. Interest costs 20 of that, which leaves 80 before taxes. The interest
     is the same in every year, so in a bad year with an income of 40 it takes half:
@@ -1117,6 +1157,8 @@ return-on-invested-capital-roic:
   chart: 'Caterpillar''s return on invested capital peaked at 19% in 2023, while Deere''s ranged from 7.5% to 14%:'
   title: After 25% tax, 30 of profit on 200 of capital is 15%
 income-quality-ratio:
+  yaxis: "Amount a year | "
+  title: "Cash from operations is 1.5 times net income"
   lead: >-
     Take a company with 100 of net income in a year, but 150 of cash from its operations. Its earnings
     are backed by cash 1.5 times over:
@@ -1215,6 +1257,10 @@ tax-rate-divergence:
     and 3 points below in 2024:
   numbers: "[o:25\\%] - [a:20\\%] = 5\\%"
 ebitda-margin:
+  names:
+    "Operating Income": "Operating Income"
+    "Depreciation and Amortization": "Depreciation and Amortization | 10"
+    "Revenue": "Revenue | 100"
   lead: >-
     Take a company with 100 of revenue, 20 of operating income and 10 of depreciation and amortization. Its EBITDA
     is 30, which is 30% of revenue:
@@ -1285,6 +1331,7 @@ operating-profitability:
     Book Equity: e
   title: Operating profit of 30 is 30% of the book equity of 100
 ball-operating-profitability:
+  title: "Operating profit of 35 is 35% of the assets of 100"
   lead: >-
     Take a company with 100 of revenue, 40 of cost of goods sold and 25 of selling, general and administrative expenses.
     Its research and development is seen as an investment and is not taken off, and neither is its interest. What
@@ -1299,8 +1346,18 @@ ball-operating-profitability:
     Cost of Goods Sold: o
     SGA Expenses: v
     Total Assets: e
-  title: The profit left is 35% of the assets it is earned with
 cash-based-operating-profitability:
+  names:
+    "Revenue": "Revenue"
+    "Cost of Goods Sold": "Cost of Goods Sold"
+    "SGA Expenses": "SGA Expenses"
+    "\\Delta\\text{Receivables}": "Change in receivables | 3"
+    "\\Delta\\text{Inventory}": "Change in inventory | 2"
+    "\\Delta\\text{Prepaids}": "Change in prepaid expenses | 1"
+    "\\Delta\\text{Deferred Revenue}": "Change in deferred revenue | 1"
+    "\\Delta\\text{Accounts Payable}": "Change in accounts payable | 2"
+    "\\Delta\\text{Accrued Expenses}": "Change in accrued expenses | 1"
+    "Beginning Total Assets": "Beginning Total Assets"
   lead: >-
     Take a company with 100 in revenue and 75 in costs. Its customers still have to pay more than a year ago, and
     more is in stock, together 6. On the other side it pays its own bills later, which leaves 4 more in cash. What
@@ -1394,6 +1451,10 @@ tax-to-book-income-ratio:
   chart: 'Exxon reported more taxable income than book income in every year, between 1.4 and 2.1 times:'
   title: 'Tax paid of 90 against book income of 100: a ratio of 0.9'
 tax-expense-surprise:
+  names:
+    "Income Tax Expense": "Income Tax Expense"
+    "\\text{Income Tax Expense}_{t-1}": "Income tax expense a year ago | 10"
+    "\\text{Total Assets}_{t-1}": "Total assets a year ago | 200"
   lead: >-
     Take a company that pays 12 in tax this quarter and paid 10 in the same quarter a year ago. More tax sounds
     bad, but it often means that the profit for the tax office went up. That says something about the results to
@@ -1411,6 +1472,14 @@ tax-expense-surprise:
   formula: 0
   title: Tax this quarter is 2 higher than a year ago, 1% of the assets of 200
 dirty-surplus:
+  title: "Of the rise of 30 in equity, 10 was not reported in net income"
+  names:
+    "\\Delta\\text{Total Shareholder Equity}": "Change in total shareholder equity | 30"
+    "Net Income": "Net Income"
+    "Dividends Paid": "Dividends Paid"
+    "Common Stock Issued": "Common Stock Issued"
+    "Common Stock Repurchased": "Common Stock Repurchased"
+    "\\text{Total Shareholder Equity}_{t-1}": "Total shareholder equity a year ago | 200"
   lead: >-
     Take a company whose equity grew by 30. The profit, the dividends and the shares it issued and bought back only
     explain 20. The other 10, such as a currency gain, went straight to the equity and never passed the income statement:
@@ -1428,7 +1497,6 @@ dirty-surplus:
     Common Stock Repurchased: "y"
     "\\text{Total Shareholder Equity}_{t-1}": e
   formula: 0
-  title: 10 of the 30 rise in equity never passed through profit
 return-on-net-operating-assets-rnoa:
   lead: >-
     Take a company with 100 of net operating assets on average over the year, which earns 15 of operating income
@@ -1484,6 +1552,8 @@ continuing-operations-profit-margin:
     General Electric's margin moved from -9% in 2021 to 27% in 2023, while Danaher's fell from 22% in
     2021 to 15% in 2025:
 operating-return-on-assets:
+  yaxis: "Income | "
+  title: "Operating income of 20 on 100 of assets, the same at every level of debt"
   lead: >-
     Take a company with 100 of average total assets that earns 20 of operating income. That is counted before interest,
     so it stays 20 whether the assets are paid for with debt or with equity:
@@ -1498,7 +1568,6 @@ operating-return-on-assets:
   chart: >-
     Home Depot earned 32% on its average assets from operating income in 2021, falling to 25% in 2024, while Target's
     ranged from 7% to 17%:
-  title: Operating income of 20 on 100 of assets, with interest taking more as debt grows
 debt-to-assets-ratio:
   lead: 'Take a company with 100 of total assets, of which 40 is paid for with debt:'
   draw: true
@@ -1526,6 +1595,12 @@ equity-multiplier:
     and Santander's stayed between 16.5 and 17.5:
   title: Assets of 200 are 2 times the equity of 100
 debt-service-coverage-ratio:
+  names:
+    "Operating Income": "Operating Income"
+    "Depreciation and Amortization": "Depreciation and Amortization"
+    "Interest Expense": "Interest Expense"
+    "Short Term Debt": "Short Term Debt"
+    "Window Years": "Length of the window | 1 year"
   lead: >-
     Take a company with 80 of operating income and 20 of depreciation in a year. Over that one year it owes its
     lenders 20 of interest and 30 of short-term debt:
@@ -1625,6 +1700,7 @@ preferred-dividend-coverage-ratio:
     Capital One's coverage fell from 44 times in 2021 to 9 times in 2025, while U.S. Bancorp's stayed
     between 15 and 25 times:
 interest-paid-to-interest-expense-ratio:
+  yaxis: "Interest since the start of the year | "
   lead: >-
     Take a company that reports 100 of interest expense, but pays only 90 of interest in cash. Its cash interest
     is 0.9 of what it reports:
@@ -1723,6 +1799,9 @@ cash-interest-coverage:
     fell from 11 times in 2022 to 8.5 in 2025:
   title: Cash before interest and tax covers the interest 5 times
 funds-from-operations-to-debt:
+  names:
+    "FFO": "Funds from operations"
+    "Total Debt": "Total Debt"
   lead: >-
     Take a company with 100 of total debt and 30 of funds from its operations, which is the cash it earns
     before working capital and investments:
@@ -1736,6 +1815,9 @@ funds-from-operations-to-debt:
     Hershey's funds from operations covered 51% to 55% of its debt in 2023 and 2024 and fell to 31% in
     2025, while AT&T's stayed between 4% and 22%:
 discretionary-cash-flow-to-debt:
+  names:
+    "DCF": "Discretionary cash flow"
+    "Total Debt": "Total Debt"
   lead: >-
     Take a company with 100 of operating cash flow. Capital expenditure takes 40, dividends 20 and buybacks 10,
     which leaves 30 of discretionary cash flow. Against 150 of debt, that is 20%:
@@ -1750,6 +1832,9 @@ discretionary-cash-flow-to-debt:
     negative in 2021, 2022 and 2025:
   title: Cash left after investments and payouts is 20% of the debt
 free-operating-cash-flow-to-debt-ratio:
+  names:
+    "FOCF": "Free operating cash flow"
+    "Total Debt": "Total Debt"
   lead: >-
     Take a company with 100 of operating cash flow, of which 40 goes to capital expenditure. The 60 left is its
     free operating cash flow, which covers 120 of debt 0.5 times:
@@ -1804,6 +1889,8 @@ degree-of-operating-leverage-dol:
     Operating Income Growth: o
     Revenue Growth: a
 degree-of-financial-leverage-dfl:
+  yaxis: "Net income | "
+  title: "Operating income up 10%, net income up 20%"
   lead: >-
     Take a company whose operating income grows 10%, from 100 to 110. Its net income grows 20%, from 50
     to 60, because its interest costs do not grow with it. The financial leverage is 2:
@@ -1870,6 +1957,7 @@ long-term-debt-to-capitalization-ratio:
     Verizon's long-term debt was 63% of its long-term capital in 2021, falling to 57% in 2025, while AT&T's
     was between 45% and 55% and T-Mobile's rose from 50% in 2021 to 58% in 2025:
 debt-to-market-cap-ratio:
+  yaxis: "Amount | "
   lead: 'Take a company with a market capitalization of 100 and 50 of total debt:'
   draw: true
   alt: A market value that moves from 150 down to 100 above a flat band of 50 in debt.
@@ -1908,6 +1996,7 @@ revenue-per-share-rps:
     rose from 553 to 920 and McKesson's from 1,713 to 2,803 in 2024:
   numbers: "\\frac{[a:50]}{[o:10]} = 5"
 price-to-earnings-growth-ratio-peg:
+  yaxis: "Earnings added up, first year = 1 | "
   lead: >-
     Take a share that costs 30 times its earnings, which grow 15% a year. At a standstill those earnings would take
     30 years to add up to the price, and with the growth it takes 12. The PEG sets the two against each other, 30
@@ -2011,6 +2100,9 @@ weighted-dividend-yield:
     Weighted Average Shares: v
     Share Price: a
 dividend-growth:
+  names:
+    "Dividends per Share": "Dividends per Share"
+    "\\text{Dividends per Share}_{t-n}": "Dividends per share n years earlier | 1.00"
   lead: 'Take a share whose dividend rises from 1.00 to 1.20 in a year, which is growth of 20%:'
   draw: true
   alt: A dividend of 1.00 last year and 1.20 this year, with the extra 0.20 marked.
@@ -2022,6 +2114,10 @@ dividend-growth:
     Johnson & Johnson, Coca-Cola and Procter & Gamble each reached 14 consecutive years of higher dividends
     by 2025, counting from 2012:
 dividend-streak:
+  names:
+    "\\text{Dividend Streak}_{t-1}": "Dividend streak a year ago | 4"
+    "Dividends per Share": "Dividends per Share"
+    "\\text{Dividends per Share}_{t-1}": "Dividends per share last year | 1.20"
   lead: >-
     Take a company that cut its dividend in year 2, which set the count back to zero. Since then it paid more each
     year. In year 7 it paid 1.30 after 1.20 the year before, so the streak goes on:
@@ -2115,6 +2211,8 @@ ev-to-operating-cashflow-ratio:
     Elevance's enterprise value was 24 times its operating cash flow in 2025, up from 16 in 2021, while
     UnitedHealth's was 23 in 2021 and 18 in 2025:
 earnings-yield:
+  yaxis: "Earnings yield | %"
+  title: "A P/E of 10 is an earnings yield of 10%"
   lead: >-
     Take a share that costs 100 and earns 10 per share in a year. The earnings yield is 10%, the inverse
     of a P/E of 10:
@@ -2285,6 +2383,9 @@ price-to-tangible-book:
     JPMorgan traded at 3.2 times its tangible book value in 2025, up from 2.4 in 2021, while Citigroup
     stayed below 1.3 and Wells Fargo rose from 1.5 to 2.3:
 net-share-issuance:
+  names:
+    "Shares": "Shares"
+    "\\text{Shares}_{t-1}": "Shares a year earlier | 100"
   lead: >-
     Take a company that buys back its own shares each year, so that every share left stands for a larger
     part of the profit. Last year their number went from 100 to 96 million. A result below zero means
@@ -2300,6 +2401,8 @@ net-share-issuance:
     Shares: a
   formula: 0
 composite-equity-issuance:
+  title: "Market value rose more than the total return: the difference comes from new shares"
+  yaxis: "Value, starting at 100 | "
   lead: >-
     Take a company whose market value grew from 100 to 180 in five years, while a shareholder who put all dividends
     back only got to 150. The rest of the growth, the grey area, came from new shares and not from a higher price:
@@ -2315,7 +2418,6 @@ composite-equity-issuance:
     Total Return Price: v
     Beginning Total Return Price: g
   formula: 0
-  title: 'The company grew more than its shareholders earned: new shares'
 composite-debt-issuance:
   lead: >-
     Take a company whose debt went from 100 to 150 million in five years. One year says little, since
@@ -2411,6 +2513,7 @@ enterprise-book-to-price:
   formula: 1
   title: Book value of 200 is 0.4 of the market value of 500
 leverage-component-of-book-to-price:
+  title: "Net debt added on both sides raises book to price from 0.4 to 0.6"
   lead: >-
     Take a company with an equity of 40, a market value of 100 and a net debt of 50. Its book to price is 0.4. If
     the debt is counted on both sides, it is 90 out of 150, or 0.6. The difference is what the debt does to the
@@ -2426,7 +2529,6 @@ leverage-component-of-book-to-price:
     Market Cap: o
     Enterprise Book to Price: v
   formula: 2
-  title: Counting debt on both sides lifts book to price from 0.4 to 0.6
 net-debt-to-price:
   lead: 'Take a company with a market capitalization of 200 and net debt of 50, which is its debt less its cash:'
   draw: true
@@ -2453,6 +2555,11 @@ assets-to-market:
     Exxon's assets were 1.3 times its market value in 2021, falling to 0.9 in 2025, while Apple's stayed
     between 0.09 and 0.14:
 revenue-growth-rank:
+  title: "Growth rank of five years, with the largest weight for recent years: 0.76"
+  names:
+    "(n - k)": "Weight of the year, 5 for the latest | 5, 4 to 1"
+    "\\text{Rank}_{t-k}": "Growth rank of the year | 0.9, 0.8 to 0.5"
+    "\\sum_{k=1}^{n} k": "Sum of the weights | 15"
   lead: >-
     Take a company that grew faster than 90% of all others this year, and faster than 50% five years ago. The latest
     year gets a weight of 5 and the oldest one of 1. One good year then does not make a growth company, but a recent
@@ -2470,7 +2577,6 @@ revenue-growth-rank:
     "\\text{Rank}_{t-k}": a
     "\\sum_{k=1}^{n} k": v
   formula: 0
-  title: 'Growth rank of five years, where recent years weigh more: 0.76'
 firm-age:
   lead: >-
     Take a company whose shares were first traded on 31 December 2005. At the end of 2025 that is 7,305
@@ -2503,6 +2609,7 @@ recent-ipo-indicator:
     Firm Age: a
   formula: 1
 dividend-events:
+  yaxis: "Dividend paid this month | 0=no, 1=yes"
   lead: >-
     Take a company that has never paid a dividend and now pays its first one. The indicator looks back
     over 24 months. If nothing was paid in all of them, this payment is a start and not just the next
@@ -2518,6 +2625,9 @@ dividend-events:
     Paid: a
   formula: 1
 expected-dividend-month:
+  names:
+    "Months Since": "Months Since"
+    "k": "Months between dividends | 3"
   lead: >-
     Take a company that pays every three months. After the dividend of January the months are counted,
     and when the count reaches three, in April, the next one is expected. In those months the share tends
@@ -2533,6 +2643,7 @@ expected-dividend-month:
     k: o
   formula: 0
 dividend-omission:
+  yaxis: "Dividend due this month | 0=no, 1=yes"
   lead: >-
     Take a company that paid a dividend every three months. In month 10 the next one should come, but
     nothing is paid. In a month in which no dividend was due, the first term is zero and nothing is marked.
@@ -2548,6 +2659,11 @@ dividend-omission:
     Paid: o
   formula: 2
 expected-dividend-yield:
+  names:
+    "Expected Month": "Expected Month"
+    "Last Dividend": "Last Dividend"
+    "\\text{Close}_{t-1}": "Share price a month earlier | 100"
+  yaxis: "Share price | "
   lead: >-
     Take a share of 100 that pays 0.50 every quarter, the orange dots. This month the next payment is due, and the
     last one is the best guess of its size. In the months in between the expected yield is zero:
@@ -2562,6 +2678,12 @@ expected-dividend-yield:
   formula: 2
   title: This month's expected dividend of 0.50 on a price of 100 is a yield of 0.5%
 cyclically-adjusted-p-e-ratio-cape:
+  yaxis: "Real earnings per share | "
+  title: "Price of 30 times the ten-year average of real earnings"
+  names:
+    "Share Price": "Share Price"
+    "\\sum_{k=0}^{n - 1} \\text{Real EPS}_{t-k}": "Sum of the real earnings of the years | 20"
+    "n": "Years averaged | 10 years"
   lead: >-
     Take a share of 60. The profit was 3 last year and only 0.60 in the recession of year 4, so an ordinary price-to-earnings
     ratio jumps from 20 to 100. The average of ten years, corrected for inflation, is 2, and does not depend on
@@ -2577,7 +2699,6 @@ cyclically-adjusted-p-e-ratio-cape:
     "\\sum_{k=0}^{n - 1} \\text{Real EPS}_{t-k}": o
     "n": v
   formula: 1
-  title: The share costs 30 times its ten-year average real earnings
 dividend-adjusted-peg-ratio-pegy:
   lead: >-
     Take a share with a price earnings ratio of 36, whose earnings grow 10% a year and which pays a dividend yield
@@ -2675,6 +2796,11 @@ net-net-working-capital-per-share:
   formula: 1
   title: Net working capital of 120 is 12 a share on 10 shares
 factor-analysis:
+  title: "Six stocks: rank by score against rank by later return"
+  names:
+    "f_{i,t}": "Rank by the score | 1 to 6"
+    "R_{i,t}": "Rank by the return afterwards | 2, 1, 3, 5, 4, 6"
+  yaxis: "Rank by later return | 1=low, 6=high"
   lead: >-
     Take six stocks, ranked by a ratio, such as earnings against the price, and again by what they returned afterwards.
     Every dot is a stock. When the score says something about returns, the dots lie close to the dashed line. Here
@@ -2689,8 +2815,10 @@ factor-analysis:
     f_{i,t}: a
     R_{i,t}: o
   formula: 0
-  title: 'Ranks by score and by later return: close to a line when the score works'
 factor-portfolios:
+  names:
+    "w_{i,t}": "Value weight of each stock"
+    "R_{i,t}": "Return of each stock"
   lead: >-
     Take all stocks, sort them on a ratio and split them into five groups. If each group earns more than the one
     before, the ratio says something about returns. Within a group, large companies get a larger weight. The highest
@@ -2721,3 +2849,22 @@ leverage:
     Change in Operating Income: o
     Change in Revenue: a
   title: Revenue up 10% lifts operating income 20% and net income 30%
+trailing-twelve-months:
+  names:
+    "Q_{1}": "Revenue of quarter 1"
+    "Q_{2}": "Revenue of quarter 2"
+    "Q_{3}": "Revenue of quarter 3"
+    "Q_{4}": "Revenue of quarter 4"
+  yaxis: "Revenue per quarter | "
+  title: "The last four quarters add up to 114"
+  lead: "Take a company that sells the most in the last quarter of each year. The last four quarters together hold each season once:"
+  draw: true
+  alt: "Eight bars for the revenue per quarter, of which the last four are coloured and added up."
+  formula: 0
+  numbers: "[a:26] + [o:24] + [v:25] + [g:39] = 114"
+  chart: "The earnings per share of Apple jump up every winter. The trailing twelve months take out that pattern and show the actual growth:"
+  color:
+    "Q_{1}": a
+    "Q_{2}": o
+    "Q_{3}": v
+    "Q_{4}": g

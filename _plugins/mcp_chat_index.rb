@@ -1,7 +1,7 @@
 require "cgi"
 require "json"
 
-# The questions the MCP chat demo (/projects/mcp-chat) can answer
+# The questions the MCP chat demo (/playground) can answer
 # beyond its prepared conversations: every Finance Toolkit function page with an
 # MCP question (_data/financetoolkit_mcp/<module>.yml). The chat matches a typed
 # question against this index and answers with the function's page: its
@@ -12,7 +12,8 @@ require "json"
 module McpChatIndex
   class Index < Jekyll::PageWithoutAFile; end
 
-  QUESTION = %r{id="mcp-question"><span[^>]*>.*?</span><p>(.*?)</p>}m
+  # the question behind the MCP button of the page's example (_plugins/docs_metric_pages.rb)
+  QUESTION = %r{<p class="ft-chart-panel__question">(.*?)</p>}m
 
   class Generator < Jekyll::Generator
     safe true
@@ -26,11 +27,14 @@ module McpChatIndex
         next unless fn
         question = page.content[QUESTION, 1]
         next unless question
+        question = CGI.unescapeHTML(question.strip)
         key = keys[page.data["docs_module"]]
-        spec = site.data.dig("financetoolkit_mcp", key, fn) || {}
+        specs = site.data.dig("financetoolkit_mcp", key) || {}
+        # a variant's page (Parkinson volatility) has its own question and arguments
+        spec = specs.values.find { |x| x["question"].to_s.strip == question } || specs[fn] || {}
         args = (spec["arguments"] || {}).map { |name, value| "#{name}=#{value}" }.join(", ")
         entry = {
-          "q" => CGI.unescapeHTML(question.strip),
+          "q" => question,
           "u" => page.url.sub(/\.html\z/, ""),
           "t" => page.data["title"],
           "m" => page.data["docs_module"],
@@ -41,6 +45,10 @@ module McpChatIndex
         aka = Array(page.data["docs_aka"]).join(", ")
         entry["k"] = aka unless aka.empty?
         entry
+      end
+      # the markup of the pages changed once without this index noticing, which left it empty
+      if entries.empty? && site.pages.any? { |page| page.data["docs_function"] }
+        raise "mcp-chat-index.json is empty: no metric page matches McpChatIndex::QUESTION"
       end
       entries.sort_by! { |e| e["u"] }
       index = Index.new(site, site.source, "assets/data", "mcp-chat-index.json")

@@ -1,0 +1,516 @@
+{
+ "charts": {
+  "rmr-fade": {
+   "type": "tabs",
+   "title": "Lead Over the Median Left After the Ranking",
+   "tabs": [
+    {
+     "label": "Share of the gap left",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        1.0,
+        0.8919,
+        0.79,
+        0.676,
+        0.5722,
+        0.5424,
+        0.5183,
+        0.5027,
+        0.5023,
+        0.4133,
+        0.4094
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        1.0,
+        0.7123,
+        0.5649,
+        0.4821,
+        0.4228,
+        0.4015,
+        0.4306,
+        0.4052,
+        0.3572,
+        0.3102,
+        0.3101
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return on equity",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        0.3574,
+        0.3365,
+        0.3198,
+        0.3028,
+        0.287,
+        0.2821,
+        0.275,
+        0.2744,
+        0.2756,
+        0.2607,
+        0.2633
+       ]
+      },
+      {
+       "name": "Middle fifth",
+       "data": [
+        0.1702,
+        0.1689,
+        0.1689,
+        0.1722,
+        0.1703,
+        0.1674,
+        0.1656,
+        0.1687,
+        0.1668,
+        0.1691,
+        0.1752
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        0.005,
+        0.0518,
+        0.0786,
+        0.0966,
+        0.11,
+        0.1142,
+        0.1068,
+        0.1133,
+        0.1226,
+        0.1321,
+        0.1355
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Share of each fifth's gap to the median of all members left, S&P 500 members outside finance ranked from 2000 to 2014",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "Return on equity is net income over the average shareholders' equity of the fiscal year. Years in which the equity is zero or below at the start or the end are left out. The gap is the median of a fifth minus the median of all members in the same year.",
+    "A fit of each company's gap in the next year on its gap in this year, over all companies and years from 2000 to 2024, gives the same picture: about 29% of a gap closed in a year, 57% for companies below the median and 17% for those above it (gaps capped at 50 percentage points). Fama and French estimated about 40% a year for their measure of profitability and their sample of US companies."
+   ]
+  },
+  "rmr-backward": {
+   "type": "tabs",
+   "title": "Gap to the Median Return on Equity",
+   "tabs": [
+    {
+     "label": "Ranked at the start",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        0.1712,
+        0.1521,
+        0.1356,
+        0.1142,
+        0.0953,
+        0.0982,
+        0.0923,
+        0.0951,
+        0.0935,
+        0.0777,
+        0.0732
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        -0.1618,
+        -0.1129,
+        -0.0908,
+        -0.078,
+        -0.0661,
+        -0.064,
+        -0.0679,
+        -0.0659,
+        -0.0598,
+        -0.0502,
+        -0.0525
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Ranked at the end",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the start",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        0.0558,
+        0.0537,
+        0.0585,
+        0.0684,
+        0.0778,
+        0.1043,
+        0.1322,
+        0.155,
+        0.1883,
+        0.2168,
+        0.284
+       ]
+      },
+      {
+       "name": "Lowest fifth",
+       "data": [
+        -0.0334,
+        -0.0376,
+        -0.0458,
+        -0.0562,
+        -0.0634,
+        -0.0763,
+        -0.095,
+        -0.1042,
+        -0.1165,
+        -0.1415,
+        -0.2162
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Each fifth's median minus the median of all members, percentage points, the same companies over the same ten years",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "For every year from 2000 to 2014 the members with a return on equity in that year and ten years later are ranked into fifths twice: on the first year (first tab) and on the last (second tab). Both tabs use the same companies and the same years of accounts, averaged over the 15 starting years; only the year of the ranking differs."
+   ]
+  },
+  "rmr-spread": {
+   "type": "tabs",
+   "title": "Spread of Returns Across Companies",
+   "tabs": [
+    {
+     "label": "Return on equity",
+     "type": "line",
+     "area": true,
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Gap between the upper and lower quarter",
+       "data": [
+        0.1765,
+        0.1775,
+        0.1842,
+        0.1434,
+        0.1199,
+        0.1438,
+        0.138,
+        0.1421,
+        0.1798,
+        0.1571,
+        0.1453,
+        0.139,
+        0.1437,
+        0.1476,
+        0.1564,
+        0.1778,
+        0.1881,
+        0.2002,
+        0.2219,
+        0.1922,
+        0.2354,
+        0.2445,
+        0.2557,
+        0.2282,
+        0.2373
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Return on assets",
+     "type": "line",
+     "area": true,
+     "x": [
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Gap between the upper and lower quarter",
+       "data": [
+        0.0797,
+        0.0764,
+        0.077,
+        0.0724,
+        0.0652,
+        0.0724,
+        0.0712,
+        0.0751,
+        0.0862,
+        0.0766,
+        0.0681,
+        0.0735,
+        0.0751,
+        0.0672,
+        0.062,
+        0.0656,
+        0.0742,
+        0.0743,
+        0.0832,
+        0.0774,
+        0.0922,
+        0.0845,
+        0.0919,
+        0.0845,
+        0.0818
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Gap between the upper and lower quarter of S&P 500 members outside finance, fiscal years 2000 to 2024, percentage points",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "The gap is the return of the member a quarter from the top minus that of the member a quarter from the bottom, so the few extremes at either end don't move it.",
+    "The number of members with a return on equity rises from 208 in 2000 to 333 in 2024, as more of the older accounts are missing from the data. Members whose equity is zero or below are left out of the first tab, not of the second."
+   ]
+  },
+  "rmr-leverage": {
+   "type": "tabs",
+   "title": "Leverage and Return on Assets of the Highest Fifth",
+   "tabs": [
+    {
+     "label": "Assets over equity",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "multiple",
+     "series": [
+      {
+       "name": "Highest fifth",
+       "data": [
+        2.9,
+        2.89,
+        2.89,
+        2.92,
+        2.95,
+        2.99,
+        3.12,
+        3.21,
+        3.25,
+        3.28,
+        3.4
+       ]
+      },
+      {
+       "name": "All members",
+       "data": [
+        2.37,
+        2.37,
+        2.37,
+        2.37,
+        2.38,
+        2.4,
+        2.43,
+        2.46,
+        2.47,
+        2.47,
+        2.49
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Share of the lead left",
+     "type": "line",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "xname": "Years after the ranking",
+     "format": "percent",
+     "series": [
+      {
+       "name": "Return on equity",
+       "data": [
+        1.0,
+        0.8919,
+        0.79,
+        0.676,
+        0.5722,
+        0.5424,
+        0.5183,
+        0.5027,
+        0.5023,
+        0.4133,
+        0.4094
+       ]
+      },
+      {
+       "name": "Return on assets",
+       "data": [
+        1.0,
+        0.743,
+        0.5886,
+        0.5253,
+        0.4085,
+        0.3866,
+        0.3306,
+        0.2931,
+        0.2609,
+        0.1957,
+        0.177
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Highest fifth on return on equity, S&P 500 members outside finance ranked from 2000 to 2014, medians",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2024, data to 31 December 2025",
+   "note": [
+    "Ten years after the ranking about 9% of the highest fifth had shareholders' equity of zero or below and so no return on equity, among them AutoZone, McDonald's, Yum! Brands and Boeing. They drop out of the return on equity and of the assets over equity, not of the return on assets.",
+    "Return on assets is net income over the average total assets of the fiscal year. The second tab shows the gap to the median of all members as a share of the gap in the year of the ranking.",
+    "Split into its parts (log ratios of the medians), about 82% of the leaders' lead in return on equity came from return on assets in the year of the ranking and about 27% from assets over equity; ten years later 38% and 92%. The parts don't add up to the whole, because a median of a product isn't the product of the medians."
+   ]
+  }
+ }
+}

@@ -11,6 +11,9 @@ module DocsIllustrations
   DRAWINGS ||= {} # filled by docs_drawings/, one drawing per page
   WIDE = 930
   NARROW = 340
+  @strict = true # an offline check turns it off to list everything that is missing at once
+  singleton_class.send(:attr_accessor, :strict)
+  GRAPHS = {} # page => number of graphs drawn, each of which needs an axis
 
   module_function
 
@@ -24,21 +27,28 @@ module DocsIllustrations
     kind = kind(spec)
     raise "docs_illustrations: #{name} has no figure" if kind.nil? || (kind == "draw" && own.nil?)
     svgs = [[WIDE, "wide"], [NARROW, "narrow"]].map do |width, cls|
-      pen = Pen.new(width)
+      pen = Pen.new(width, name, spec)
       heading, down = pen.heading(spec["title"])
       height = own ? own.call(pen) : send(kind, pen, spec)
       down -= 20 if pen.untitled
       body = down.zero? ? pen.out : %(#{heading}<g transform="translate(0 #{down})">#{pen.out}</g>)
       %(<svg class="docs-ill__#{cls}" viewBox="0 0 #{width} #{(height + down).round}" aria-hidden="true" focusable="false">#{body}</svg>)
     end
+    axes = spec["yaxis"].is_a?(Array) ? spec["yaxis"].size : GRAPHS[name].to_i
+    raise "docs_illustrations: #{name} has a graph without a named vertical axis (yaxis:)" if @strict && (spec["yaxis"].nil? ? GRAPHS[name].to_i.positive? : axes < GRAPHS[name].to_i)
     %(<figure class="docs-ill" role="img" aria-label="#{CGI.escapeHTML(spec['alt'].to_s.strip)}">#{svgs.join}</figure>)
   end
 
   class Pen
     attr_reader :out, :w, :size, :untitled
 
-    def initialize(width)
+    # the page's entry says which colours are terms of its formula and names the axes of its graphs
+    def initialize(width, page = nil, spec = {})
+      @page = page
+      @terms = DocsValueTable.terms(spec).map { |_, tone| self.class::INKS[tone.to_sym] } if DocsValueTable.any?(spec)
+      @axes = spec["yaxis"]
       @w = width
+      @page = page
       @out = +""
       @size = big? ? 15 : 12
     end
@@ -52,7 +62,7 @@ module DocsIllustrations
     def heading(title)
       return ["", 0] unless title
       @headed = true
-      lines = title.strip.split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") > w && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
+      lines = title.strip.split.each_with_object([+""]) { |word, all| width_of("#{all.last} #{word}") * 1.06 > w && !all.last.empty? ? all << +word : all.last << (all.last.empty? ? word : " #{word}") }
       t(0, 14, lines.join("|"))
       text = @out
       @out = +""
@@ -77,8 +87,17 @@ module DocsIllustrations
       out << %(<line x1="#{x1.round(1)}" y1="#{y1.round(1)}" x2="#{x2.round(1)}" y2="#{y2.round(1)}" class="#{cls}"/>)
     end
 
+    # the width of each character in semibold Inter, the font of the site, in thousandths of the size
+    WIDTHS = " !\"\#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_abcdefghijklmnopqrstuvwxyz{}²¹Φ⁻".chars.zip(%w[
+      252 321 523 644 650 1004 663 326 373 373 540 673 319 465 319 379 660 423 623 636 666 612 640 576 640 640 319
+      329 673 673 673 543 999 728 659 737 722 605 588 749 746 277 580 703 565 922 759 769 645 773 652 650 660 736
+      728 1020 720 713 652 373 379 373 481 469 574 624 583 624 591 389 625 612 262 262 569 262 900 612 609 624 624
+      397 549 353 612 587 839 569 588 566 455 455 454 324 821 338
+    ].map(&:to_i)).to_h
+
+    # a little under the semibold width, which is 1.06 times this
     def width_of(value, size = @size)
-      value.to_s.length * size * 0.56
+      value.to_s.each_char.sum { |c| WIDTHS.fetch(c, 640) } * size / 1060.0
     end
 
     # one of two values, for the wide and the narrow drawing

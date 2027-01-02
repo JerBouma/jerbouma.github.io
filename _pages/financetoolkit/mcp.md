@@ -27,7 +27,7 @@ sidebar:
   cta:
     - label: See It in Action
       note: Example chats
-      url: /projects/mcp-chat?server=ft
+      url: /playground?server=ft
       icon: fas fa-comments
       color: "#0284c7"
     - label: Documentation
@@ -38,7 +38,7 @@ sidebar:
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="/projects/mcp-chat?server=ft"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action notebook-viewer-actions"><a href="/playground?server=ft"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 <div class="ft-hero ft-hero--compact">
   <div class="mcp-video-wrapper ft-hero__video">
@@ -66,7 +66,7 @@ There is a growing number of MCP servers for financial data, from the official F
 
 ### The Model Reasons, the Code Calculates
 
-A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. The Finance Toolkit MCP takes the calculating away from the model:
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. My guide on [financial modelling with AI agents](/modelling/getting-started#ai-or-logic) goes into where to draw that line. The Finance Toolkit MCP takes the calculating away from the model:
 
 <div class="mcp-flow">
   <p class="mcp-flow__legend"><span class="mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i> Model</span><span class="mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i> Server</span><span class="mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i> Finance Toolkit</span></p>
@@ -118,7 +118,7 @@ Finding a ticker by company name or ISIN is what the [Finance Database MCP serve
 
 The hosted server needs nothing installed: pick your assistant below, and the first time it uses the Finance Toolkit a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once. To run it on your own machine instead, pick your assistant in the guides below and choose [On your own machine](#local-clients).
 
-The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. The free plan covers 87 tickers (such as AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA and META); any other company needs a paid plan, and a ticker the plan does not cover is retrieved from Yahoo Finance where possible. The same goes for historical and intraday prices, dividends and stock splits that the free plan leaves out. The Starter plan covers the US exchanges, Premium adds the UK and Canada, and Ultimate is global. The free plan also has 250 requests a day, the latest 5 periods per statement and no ETF holdings, ESG data, transcripts, news or calendars beyond a month back; the server tells you which plan includes what it cannot get. After a plan upgrade, sign in with the new key by removing the Finance Toolkit connector and adding it again. To see what it does before setting anything up, the [Playground](/projects/mcp-chat?server=ft) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
+The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. The free plan covers 87 tickers (such as AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA and META); any other company needs a paid plan, and a ticker the plan does not cover is retrieved from Yahoo Finance where possible. The same goes for historical and intraday prices, dividends and stock splits that the free plan leaves out. The Starter plan covers the US exchanges, Premium adds the UK and Canada, and Ultimate is global. The free plan also has 250 requests a day, the latest 5 periods per statement and no ETF holdings, ESG data, transcripts, news or calendars beyond a month back; the server tells you which plan includes what it cannot get. After a plan upgrade, sign in with the new key by removing the Finance Toolkit connector and adding it again. To see what it does before setting anything up, the [Playground](/playground?server=ft) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
 
 Each assistant below connects to the same server URL:
 

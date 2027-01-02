@@ -601,7 +601,10 @@ module DocsIllustrations
       tx, anchor = pen.place(x, pen.pick(e, "label"))
       pen.text(tx, ty, pen.pick(e, "label"), :anchor => anchor, :bold => true)
       pen.text(tx, ty + pen.size + 3, e["day"] || "Day #{e['at']}", :anchor => anchor, :cls => "m")
-      pen.line(x, ty + pen.size + 9, x, floor, "s-m thin")
+      # the line of a day stops at the bar of a period that runs on past that day
+      over = c["spans"].select { |s| s["from"] < e["at"] && e["at"] < s["to"] }.map { |s| s["lane"].to_i }
+      pen.line(x, ty + pen.size + 9, x, line + 14 - 4, "s-m thin")
+      lanes.times { |n| pen.line(x, line + 10 + n * lane, x, line + 10 + (n + 1) * lane, "s-m thin") unless over.include?(n) }
       pen.circle(x, line, 6, "#{e['color'] || 'a'}-t")
     end
     pen.line(0, line, pen.w, line, "s-t")

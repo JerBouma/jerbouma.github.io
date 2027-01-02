@@ -9,11 +9,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/debt-to-equity-ratio"] = lambda do |d|
-    d.pillars([["Equity", "Equity"], :a, [[40, :a]]], [["Debt: 60", "Debt: 60"], :o, [[40, :o], [20, :o]]], :line_at => 40, :note => ["Once, and half again", "1.5x"], :note_at => 50)
+    d.pillars([["Equity", "Equity"], :a, [[40, :a]]], [["Debt: 60", "Debt: 60"], :o, [[40, :o], [20, :o]]], :line_at => 40, :note => ["1.5 times the equity", "1.5 times"], :note_at => 50)
   end
 
   DRAWINGS["ratios/interest-coverage-ratio"] = lambda do |d|
-    d.share(["EBIT: 60", "EBIT: 60"], [10, :o, ["Interest", "Interest"]], [10, :a, ["Five times more than it needs", "Five times more"], nil, 5])
+    d.share(["EBIT: 60", "EBIT: 60"], [10, :o, ["Interest", "Interest"]], [10, :a, ["5 times the interest", "5 times the interest"], nil, 5])
   end
 
   DRAWINGS["ratios/free-cash-flow-yield"] = lambda do |d|
@@ -46,18 +46,10 @@ module DocsIllustrations
 
   # interest runs up every day and is paid in steps
   DRAWINGS["ratios/interest-paid-to-interest-expense-ratio"] = lambda do |d|
-    top, h, w = 22, d.s(210, 180), d.w - d.s(200, 84)
-    x, y = ->(v) { v * w / 12.0 }, ->(v) { top + h - v * h / 100.0 }
-    steps = [[0, 0], [3, 0], [3, 30], [6, 30], [6, 60], [9, 60], [9, 90], [12, 90]].map { |a, b| [x.(a), y.(b)] }
-    d.shape([[x.(0), y.(0)], [x.(12), y.(100)]] + steps.reverse, "f-a")
-    d.path(d.poly([[x.(0), y.(0)], [x.(12), y.(100)]]), "p-a", :width => 3)
-    d.path(d.poly(steps), "p-o", :width => 3)
-    [3, 6, 9].each { |m| d.circle(x.(m), y.(m * 10), 6, "o-t"); d.t(x.(m) + 10, y.(m * 10 - 12), (m == 9 ? "" : "Paid so far: #{m * 10}"), "o-t") }
-    d.t(w + 12, y.(100) + 5, ["Interest expense: 100", "Expense|100"], "a-t")
-    d.t(w + 12, y.(90) + d.s(12, 26), ["Interest paid: 90", "Paid|90"], "o-t")
-    %w[March June September December].each_with_index { |m, i| d.t(x.((i + 1) * 3), top + h + 20, [m, m[0, 3]], "m", i == 3 ? :end : :mid, :bold => false) }
-    d.line(0, top + h, w, top + h, "l")
-    top + h + 26
+    steps = [[0, 0], [3, 0], [3, 30], [6, 30], [6, 60], [9, 60], [9, 90], [12, 90]]
+    d.plot(["Interest so far this year", "Interest so far this year"], [0, 12], [0, 108], [[:fill, [[0, 0], [12, 100]] + steps.reverse, :a], [:line, [[0, 0], [12, 100]], :a], [:line, steps, :o], [:dots, [[3, 30], [6, 60], [9, 90]], :o],
+                                                                                         [:dot, 12, 100, :a, ["Interest expense: 100", "Expense: 100"], :right], [:dot, 12, 90, :o, ["Interest paid: 90", "Paid: 90"], :right]],
+           :ticks => [[3, ["March", "Mar"]], [6, ["June", "Jun"]], [9, ["September", "Sep"]], [12, ["December", "Dec"]]], :right => [190, 102])
   end
 
   DRAWINGS["ratios/funds-from-operations-to-debt"] = lambda do |d|
@@ -93,25 +85,9 @@ module DocsIllustrations
 
   # earnings per share with and without debt
   DRAWINGS["ratios/degree-of-financial-leverage-dfl"] = lambda do |d|
-    top, h, left, w = 30, d.s(214, 184), 0, d.w - d.s(190, 6)
-    x = ->(v) { left + (v - 50) * w / 100.0 }
-    y = ->(v) { top + h - v * h / 100.0 }
-    a, b = [[50, 25], [150, 75]], [[50, 0], [150, 100]]
-    at = ->(l) { l.map { |m, n| [x.(m), y.(n)] } }
-    d.shape(at.([[100, 50], [150, 75], [150, 100]]), "f-o")
-    d.shape(at.([[50, 25], [50, 0], [100, 50]]), "f-m f-more")
-    d.path(d.poly(at.(a)), "p-m", :width => 3)
-    d.path(d.poly(at.(b)), "p-o", :width => 3)
-    [[100, 50], [110, 60]].each { |m, n| d.circle(x.(m), y.(n), 6, "o-t") }
-    d.t(x.(100) - 14, y.(50) - 8, ["Net income: 50", "50"], "o-t", :end)
-    d.t(x.(110) - 10, y.(60) - 14, ["+20%, to 60", "60"], "o-t", :end)
-    d.big? ? d.t(w + 12, y.(100) + 5, "With debt", "o-t") : d.t(x.(134), y.(96), "With debt", "o-t", :end)
-    d.big? ? d.t(w + 12, y.(75) + 5, "Same shares,|half the business", "m") : d.t(d.w, y.(54), "Without", "m", :end)
-    [[50, "50", :start], [100, "100", :mid], [110, "110", :start], [150, "150", :end]].each { |v, l, k| d.t(x.(v) + (v == 110 ? -6 : 0), top + h + 18, l, "m", k, :bold => false) }
-    d.t(d.w, top + h + 36, "Operating income", "m", :end, :bold => false)
-    d.line(0, top + h, w, top + h, "l")
-    d.t(0, 14, "Net income")
-    d.given(top + h + 42, ["Operating income: 100 to 110, +10%", :a], ["Net income: 50 to 60, +20%", :o])
+    d.given(d.plot(["Net income", "Net income"], [50, 150], [0, 108], [[:fill, [[100, 50], [150, 75], [150, 100]], :o], [:fill, [[50, 25], [50, 0], [100, 50]], :m], [:line, [[50, 25], [150, 75]], :m], [:line, [[50, 0], [150, 100]], :o],
+                                                                       [:dot, 100, 50, :o, ["Net income: 50", "50"], :upleft], [:dot, 110, 60, :o, ["60, up 20%", "60"], :upleft], [:text, 136, 93, ["With debt", "With debt"], :o, :end], [:text, 148, 64, ["Without debt", "Without debt"], :m, :end]],
+                   :ticks => [[50, "50"], [100, "100"], [112, "110"], [150, "150"]], :xname => ["Operating income", "Operating income"]), ["Operating income: 100 to 110, +10%", :a], ["Net income: 50 to 60, +20%", :o])
   end
 
   DRAWINGS["ratios/degree-of-total-leverage-dtl"] = lambda do |d|

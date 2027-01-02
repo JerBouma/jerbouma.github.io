@@ -9,6 +9,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["etf/concentration"] = lambda do |d|
-    d.given(d.areas("Weights", [50, 50, :a, ["50% of 50%: 0.25", "0.25"], ["Weight 50%", "Weight 50%"], :m], [25, 25, :a, ["0.0625", "0.06"], "25%", :m], [12.5, 12.5, :a, ["0.016", ""], ["12.5%", "12.5"], :m], [12.5, 12.5, :a, ["0.016", ""], ["12.5%", "12.5"], :m]), [["The four areas add up to 0.34", "Areas together: 0.34"], :a], ["As spread out as 2.9 equal holdings", :m])
+    d.given(d.areas("Weights", [50, 50, :a, ["50% of 50%: 0.25", "0.25"], ["Weight 50%", "Weight 50%"], :m], [25, 25, :a, ["0.0625", "0.06"], "25%", :m], [12.5, 12.5, :a, ["0.016", ""], ["12.5%", "12.5"], :m], [12.5, 12.5, :a, ["0.016", ""], ["12.5%", "12.5"], :m]), [["The four areas add up to 0.34", "Areas together: 0.34"], :a], ["Equal to 2.9 holdings of the same size", :m])
   end
 end

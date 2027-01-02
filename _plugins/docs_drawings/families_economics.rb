@@ -60,7 +60,7 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/expenditure-to-gdp"] = lambda do |d|
-    x1, x2, x3 = d.s(110, 44), d.s(400, 146), d.s(690, 214)
+    x1, x2, x3 = d.s(110, 42), d.s(400, 158), d.s(690, 226)
     u = d.s(1.5, 1.35)
     mid = d.s(118, 112)
     y60, y40 = mid + 62 * u, mid - 34 * u
@@ -91,21 +91,10 @@ module DocsIllustrations
   end
 
   DRAWINGS["economics/misery-index"] = lambda do |d|
-    wd = d.w - d.s(210, 86)
-    x, y = d.axes(0, 14, wd, d.s(196, 174), [0, 8], [0, 14])
-    un = [4, 5.5, 8, 7, 6, 5, 4.5, 4.6, 5]
-    inf = [2, 1, 0.8, 1.5, 2, 3, 6, 4, 3]
-    a = un.each_with_index.map { |v, i| [x.(i), y.(v)] }
-    b = un.each_with_index.map { |v, i| [x.(i), y.(v + inf[i])] }
-    d.shape(a + [[wd, y.(0)], [0, y.(0)]], "u-a")
-    d.shape(b + a.reverse, "u-o")
-    d.path(d.poly(b), "p-t", :width => 3)
-    d.circle(wd, y.(8), 6, "t")
-    d.t(wd + 14, y.(8.6), ["The index: 8", "Index 8"], "t")
-    d.t(wd + 14, y.(6.2) + 5, ["Inflation: 3%", "Prices 3%"], "o-t")
-    d.t(wd + 14, y.(2.5) + 5, ["Unemployment: 5%", "Jobless 5%"], "a-t")
-    d.t(wd, y.(0) + 20, "Now", "m", :end, :bold => false)
-    y.(0) + 28
+    un, inf = [4, 5.5, 8, 7, 6, 5, 4.5, 4.6, 5], [2, 1, 0.8, 1.5, 2, 3, 6, 4, 3]
+    low, high = un.each_with_index.map { |v, i| [i, v] }, un.each_with_index.map { |v, i| [i, v + inf[i]] }
+    d.given(d.plot(["Rate", "Rate"], [0, 8], [0, 12], [[:block, [[0, 0], *low, [8, 0]], :a], [:block, high + low.reverse, :o], [:line, high, :t], [:dot, 8, 8, :m, ["Misery index: 8%", "Index: 8%"], :up]],
+                   :ticks => [[0, ["8 years ago", "8 years ago"]], [8, "Now"]]), [["Unemployment, now 5%", "Unemployment"], :a, :bar], [["Inflation, now 3%", "Inflation"], :o, :bar])
   end
 
   DRAWINGS["economics/national-activity-index"] = lambda do |d|
@@ -169,12 +158,12 @@ module DocsIllustrations
     d.t(0, y - 10, ["Bought abroad: 100", "Bought: 100"], "o-t")
     d.bar(0, y, 100 * u, h, "u-o", "100", :size => d.s(18, 15))
     d.rect(90 * u + 1, 24, 10 * u - 2, h, "g", 3)
-    d.t(0, y + h + 24, ["Grey: the deficit of 10, not sold", "Grey: deficit 10"], "m", :start, :bold => false)
+    d.t(0, y + h + 24, ["Grey: the deficit of 10", "Grey: the deficit of 10"], "m", :start, :bold => false)
     y + h + 36
   end
 
   DRAWINGS["economics/inertial-taylor-rule"] = lambda do |d|
-    d.given(d.flow([2.61, :o, ["Old rate, kept at 52%", "Old rate"]], [1.43, :v, ["The rule, at 48%", "The rule"]], [nil, :m, ["Rate: 4.0%", "Rate"]]), [["Each quarter keeps 85% of the old rate", "Kept: 85% a quarter"], :a], [["Old rate: 5%", "Old rate: 5%"], :o], [["The rule: 3%", "Rule: 3%"], :v])
+    d.given(d.flow([2.61, :o, ["Previous rate, weight 52%", "Previous rate, weight 52%"]], [1.43, :v, ["Rate of the rule, weight 48%", "Rate of the rule, weight 48%"]], [nil, :m, ["Rate: 4.0%", "Rate"]]), [["Weight of the previous rate each quarter: 85%", "Weight each quarter: 85%"], :a], [["Old rate: 5%", "Old rate: 5%"], :o], [["The rule: 3%", "Rule: 3%"], :v])
   end
 
   DRAWINGS["economics/expenditure-by-function-to-gdp"] = lambda do |d|

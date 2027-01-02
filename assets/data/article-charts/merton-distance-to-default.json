@@ -1,0 +1,460 @@
+{
+ "charts": {
+  "mdd-level": {
+   "type": "tabs",
+   "title": "Distance to default of large US companies",
+   "tabs": [
+    {
+     "label": "Distance to default",
+     "type": "line",
+     "title": "Median Merton distance to default",
+     "subtitle": "S&P 500 members outside finance, real estate and utilities, standard deviations, fiscal years 1990 to 2024",
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Median distance to default",
+       "data": [
+        7.46,
+        7.69,
+        9.38,
+        9.47,
+        9.98,
+        11.34,
+        9.82,
+        9.03,
+        6.96,
+        6.62,
+        5.2,
+        6.69,
+        6.22,
+        9.05,
+        12.47,
+        12.46,
+        12.79,
+        9.96,
+        4.71,
+        6.66,
+        10.29,
+        8.26,
+        10.63,
+        13.32,
+        12.96,
+        10.27,
+        9.99,
+        12.95,
+        9.53,
+        10.17,
+        5.68,
+        10.85,
+        7.97,
+        10.56,
+        10.77
+       ]
+      }
+     ],
+     "format": "number",
+     "area": true,
+     "markers": [
+      {
+       "x": "2000",
+       "label": "Dot-com crash"
+      },
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2020",
+       "label": "Pandemic"
+      }
+     ],
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025"
+    },
+    {
+     "label": "Share volatility",
+     "type": "line",
+     "title": "Median volatility of the shares",
+     "subtitle": "Same companies, yearly volatility of daily returns over the past 252 trading days, fiscal years 1990 to 2024",
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+     ],
+     "series": [
+      {
+       "name": "Median share volatility",
+       "data": [
+        0.2855,
+        0.292,
+        0.2608,
+        0.2471,
+        0.2451,
+        0.2304,
+        0.2465,
+        0.2914,
+        0.365,
+        0.3861,
+        0.4765,
+        0.3831,
+        0.3963,
+        0.2917,
+        0.2257,
+        0.2334,
+        0.2442,
+        0.2684,
+        0.5123,
+        0.435,
+        0.2794,
+        0.3191,
+        0.2566,
+        0.2163,
+        0.2169,
+        0.2533,
+        0.2603,
+        0.2062,
+        0.2724,
+        0.2646,
+        0.4665,
+        0.27,
+        0.341,
+        0.27,
+        0.2664
+       ]
+      }
+     ],
+     "format": "percent",
+     "area": true,
+     "markers": [
+      {
+       "x": "2000",
+       "label": "Dot-com crash"
+      },
+      {
+       "x": "2008",
+       "label": "Financial crisis"
+      },
+      {
+       "x": "2020",
+       "label": "Pandemic"
+      }
+     ],
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025"
+    }
+   ],
+   "note": [
+    "The distance to default is the Merton (1974) model solved at the end of each fiscal year: the value and volatility of the assets are found from the market value and volatility of the shares, with the short-term debt plus half of the long-term debt as the default point and a one-year horizon. It counts how many standard deviations the assets lie above that point.",
+    "Companies without debt have no default point and count as the safest. The median is taken over the company-years of the test, including those of 2023 and 2024, whose two-year windows had not yet ended."
+   ]
+  },
+  "mdd-caught": {
+   "type": "tabs",
+   "title": "Collapses flagged by each measure",
+   "tabs": [
+    {
+     "label": "Share of collapses flagged",
+     "type": "hbar",
+     "title": "Share of all collapses that sat in the riskiest fifth",
+     "subtitle": "Companies ranked within each fiscal year, fiscal years 1990 to 2022; a measure that knew nothing would flag a fifth",
+     "x": [
+      "Ohlson O-Score",
+      "Debt alone",
+      "Altman Z-Score",
+      "Share volatility alone",
+      "Naive distance to default",
+      "Merton distance to default"
+     ],
+     "series": [
+      {
+       "name": "Share of collapses",
+       "data": [
+        0.2746,
+        0.4014,
+        0.4648,
+        0.5141,
+        0.5563,
+        0.5986
+       ]
+      }
+     ],
+     "format": "percent",
+     "highlight": 5,
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025"
+    },
+    {
+     "label": "By fifth of distance to default",
+     "type": "bar",
+     "title": "Share of companies whose shares collapsed",
+     "subtitle": "By fifth of the Merton distance to default within each fiscal year, fiscal years 1990 to 2022",
+     "x": [
+      "Safest",
+      "2",
+      "3",
+      "4",
+      "Riskiest"
+     ],
+     "series": [
+      {
+       "name": "Collapsed within two years",
+       "data": [
+        0.0056,
+        0.0051,
+        0.0089,
+        0.0165,
+        0.0536
+       ]
+      }
+     ],
+     "format": "percent",
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025"
+    }
+   ],
+   "note": [
+    "A collapse is a fall of 80% or more in the share price with dividends at any point in the two years from 1 May after the fiscal year. The test has 7,896 company-years of 505 companies with every measure, and 142 collapses.",
+    "The gap between the distance to default and share volatility alone could be chance: in a bootstrap by company it is 1.46 times its standard error. The gaps with the Altman Z-Score (2.5) and with debt alone (3.62) are too large to be chance.",
+    "Debt alone is the default point over the default point plus the market value of the shares. The naive distance to default is that of Bharath and Shumway (2008)."
+   ]
+  },
+  "mdd-debt": {
+   "type": "bar",
+   "title": "Share of companies whose shares collapsed, by share volatility and debt",
+   "subtitle": "Fifths of share volatility within each fiscal year, split into the half with less and the half with more debt, fiscal years 1990 to 2022",
+   "x": [
+    "Calmest",
+    "2",
+    "3",
+    "4",
+    "Most volatile"
+   ],
+   "series": [
+    {
+     "name": "Less debt",
+     "data": [
+      0.0013,
+      0.0039,
+      0.0077,
+      0.009,
+      0.0242
+     ]
+    },
+    {
+     "name": "More debt",
+     "data": [
+      0.0037,
+      0.0139,
+      0.0202,
+      0.0277,
+      0.0673
+     ]
+    }
+   ],
+   "format": "percent",
+   "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025",
+   "note": [
+    "Debt is the default point of the Merton model (short-term debt plus half of the long-term debt) over that point plus the market value of the shares. The halves are taken within each fiscal year and fifth of volatility."
+   ]
+  },
+  "mdd-years": {
+   "type": "tabs",
+   "title": "When the collapses came",
+   "tabs": [
+    {
+     "label": "By fiscal year",
+     "type": "bar",
+     "title": "Share of companies whose shares collapsed within two years",
+     "subtitle": "By fiscal year of the score, the two years counted from 1 May of the next year, fiscal years 1990 to 2022",
+     "x": [
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022"
+     ],
+     "series": [
+      {
+       "name": "Collapsed within two years",
+       "data": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0199,
+        0.0255,
+        0.0485,
+        0.0523,
+        0.0287,
+        0.0,
+        0.0,
+        0.0,
+        0.0046,
+        0.1595,
+        0.0941,
+        0.0,
+        0.0035,
+        0.0105,
+        0.0,
+        0.0,
+        0.0163,
+        0.0155,
+        0.0,
+        0.0,
+        0.0523,
+        0.037,
+        0.0,
+        0.0054,
+        0.0054,
+        0.0054
+       ]
+      }
+     ],
+     "format": "percent",
+     "markers": [
+      {
+       "x": "2006",
+       "label": "Spring 2007"
+      },
+      {
+       "x": "2017",
+       "label": "Spring 2018"
+      }
+     ],
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025"
+    },
+    {
+     "label": "Ranked across all years",
+     "type": "bar",
+     "title": "Share of all collapses that sat in the riskiest fifth",
+     "subtitle": "Companies ranked within each fiscal year or across all fiscal years together, fiscal years 1990 to 2022",
+     "x": [
+      "Merton distance to default",
+      "Share volatility alone",
+      "Altman Z-Score"
+     ],
+     "series": [
+      {
+       "name": "Within each year",
+       "data": [
+        0.5986,
+        0.5141,
+        0.4648
+       ]
+      },
+      {
+       "name": "Across all years",
+       "data": [
+        0.3732,
+        0.3239,
+        0.4225
+       ]
+      }
+     ],
+     "format": "percent",
+     "source": "S&P 500 members, financial statements and daily prices via FinancialModelingPrep; data to 31 December 2025"
+    }
+   ],
+   "note": [
+    "The fiscal year is the year of the accounts; its two-year window runs from 1 May of the next year. The scores of fiscal 2006 were taken in the spring of 2007 and followed through the financial crisis.",
+    "Ranked across all years, a fifth is cut over every company-year at once, so a year in which every company looks safe puts few of its companies in the riskiest fifth.",
+    "The scores of fiscal 2006 and 2007 hold 61 of the 142 collapses. Without those two years the riskiest fifth by distance to default still held about three in five of the collapses, and for fiscal 2008 and later about two in three."
+   ]
+  }
+ }
+}

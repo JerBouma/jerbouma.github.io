@@ -141,3 +141,143 @@ survivorship_bias:
   indicator: get_delisted_stocks
   tool: discovery
   arguments: {show_columns: "Exchange,IPO Date,Delisted Date", limit: 8}
+monte_carlo_simulation:
+  question: What is a 30-day call on Costco worth at the end of 2025 with 10,000 Monte Carlo simulations, for strikes from 810 to 910, and how large is the standard error?
+  indicator: get_monte_carlo_option_price
+  tool: options
+  arguments: {tickers: COST, start_date: "2025-01-01", end_date: "2025-12-31", strike_price_range: 0.05, strike_step_size: 10, days_to_expiration: 30, simulations: 10000, seed: 42, show_standard_error: true}
+markov_chains:
+  question: How likely was a turbulent regime for the S&P 500 in each week of January to March 2020, with a Markov regime switching model on weekly returns from 2015 to 2025?
+  indicator: get_markov_regime_switching
+  tool: econometrics
+  arguments: {tickers: "^GSPC", start_date: "2015-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: weekly, probabilities: true}
+kalman_filter:
+  question: How did the beta of NVIDIA and Coca-Cola change from year to year between 2017 and 2025, estimated with a Kalman filter on monthly returns since 2015?
+  indicator: get_time_varying_beta
+  tool: econometrics
+  arguments: {tickers: "NVDA,KO", start_date: "2015-01-01", end_date: "2025-12-31", period: monthly, show_columns: Beta}
+principal_component_analysis:
+  question: What are the first three principal components of the German yield curve from 2016 to 2025 with monthly data, and how much of its movement does each explain?
+  indicator: get_yield_curve_principal_components
+  tool: rates
+  arguments: {country: Germany, start_date: "2016-01-01", end_date: "2025-12-31", period: monthly}
+log_returns:
+  question: What was the log return of NVIDIA in each year from 2021 to 2025?
+  indicator: get_historical_data
+  tool: market_data
+  arguments: {tickers: NVDA, start_date: "2020-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: yearly, show_columns: Adj Close, transform: log_diff}
+ornstein_uhlenbeck_process:
+  question: How fast does the three-month interest rate of the United States return to its long-run mean in the Vasicek model, with data from 2000 to 2025, and what is the half-life?
+  indicator: get_short_rate_model
+  tool: rates
+  arguments: {start_date: "2000-01-01", end_date: "2025-12-31", short_rate: 3M, show_columns: Vasicek}
+modern_portfolio_theory:
+  question: What does the efficient frontier of SPY, TLT and GLD look like with data from 2016 to 2025, in eight portfolios from the lowest risk to the highest return?
+  indicator: get_efficient_frontier
+  tool: portfolio
+  arguments: {tickers: "SPY,TLT,GLD", start_date: "2016-01-01", end_date: "2025-12-31", benchmark_ticker: None, points: 8}
+hedging:
+  question: How much of the S&P 500 would have hedged the market risk of Apple, JPMorgan, Coca-Cola and NVIDIA in each year from 2021 to 2025, measured by their beta?
+  indicator: get_beta
+  tool: performance
+  arguments: {tickers: "AAPL,JPM,KO,NVDA", start_date: "2021-01-01", end_date: "2025-12-31", period: yearly}
+backtesting:
+  question: How did portfolios of seven US sector funds do out of sample from 2016 to 2025, compared with the Sharpe ratio they had on the data behind their weights?
+  indicator: get_optimization_backtest
+  tool: portfolio
+  arguments: {tickers: "XLK,XLV,XLF,XLE,XLP,XLU,XLI", start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "Sharpe Ratio,In-Sample Sharpe Ratio"}
+volatility_smile:
+  question: What does the implied volatility of Amazon options look like across strike prices for the next six expiration dates?
+  indicator: get_volatility_surface
+  tool: options
+  arguments: {tickers: AMZN, number_of_expirations: 6}
+cointegration:
+  question: Were Mastercard and Visa cointegrated from 2021 to 2025, and were PepsiCo and Coca-Cola, by the Engle-Granger test?
+  indicator: get_engle_granger_cointegration
+  tool: statistical_tests
+  arguments: {tickers: "MA,V,KO,PEP", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None}
+normal_distribution:
+  question: How were the monthly returns of SPY from 2016 to 2025 spread over bins of two percentage points, as a share of all months?
+  indicator: get_return_distribution
+  tool: risk
+  arguments: {tickers: SPY, start_date: "2016-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: monthly, bin_width: 0.02, relative: true}
+p_value:
+  question: Were the average monthly returns of Apple, Microsoft, Coca-Cola and JPMorgan different from each other from 2016 to 2025, and what is the p-value of each pair?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31", period: monthly, show_columns: "Mean A,Mean B,t-Statistic,P-Value"}
+overfitting:
+  question: If I picked the best of Apple, Microsoft, Coca-Cola and JPMorgan on 2016 to 2025 data, how likely is it that the choice was overfitted?
+  indicator: get_probability_of_backtest_overfitting
+  tool: performance
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31"}
+bayesian_inference:
+  question: What do the Black-Litterman expected returns of Apple, Microsoft, Coca-Cola and JPMorgan become with the view that Coca-Cola returns 12%, against the returns the market implies, based on 2016 to 2025?
+  indicator: get_black_litterman_weights
+  tool: portfolio
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31", views: {KO: 0.12}, show_columns: "Implied Return,Black-Litterman Return"}
+maximum_likelihood_estimation:
+  question: Which GARCH(1,1) parameters fit the weekly returns of Apple, Microsoft, Coca-Cola and JPMorgan from 2016 to 2025 best, and how high is the log-likelihood?
+  indicator: get_garch_parameters
+  tool: volatility_models
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: weekly, diagnostics: true}
+bootstrapping:
+  question: Across bootstrapped resamples of the daily returns of Apple, Microsoft, Coca-Cola and JPMorgan from 2016 to 2025, what are the 5th percentile, median and 95th percentile of the annualized return?
+  indicator: get_bootstrap_statistics
+  tool: performance
+  arguments: {tickers: "AAPL,MSFT,KO,JPM", start_date: "2016-01-01", end_date: "2025-12-31"}
+systematic_and_idiosyncratic_risk:
+  question: How much of the risk of Apple, Coca-Cola, JPMorgan and Tesla in 2025 came from the market and how much was their own?
+  indicator: get_risk_decomposition
+  tool: performance
+  arguments: {tickers: "AAPL,KO,JPM,TSLA", start_date: "2016-01-01", end_date: "2025-12-31", period: yearly, limit: -1}
+systemic_risk:
+  question: How large was the SRISK capital shortfall of JPMorgan, Bank of America, Citigroup and Goldman Sachs at the end of each year from 2021 to 2025?
+  indicator: get_srisk
+  tool: systemic_risk
+  arguments: {tickers: "JPM,BAC,C,GS", start_date: "2016-01-01", end_date: "2025-12-31", show_columns: SRISK, limit: -5}
+credit_risk:
+  question: Which share of the companies rated BB, B and CCC by S&P defaulted in each year from 2016 to 2025?
+  indicator: get_default_rates
+  tool: rates
+  arguments: {start_date: "2016-01-01", end_date: "2025-12-31", show_columns: "BB,B,CCC", limit: 0}
+extreme_value_theory:
+  question: How heavy are the loss tails of Apple, Coca-Cola, JPMorgan and Tesla from 2016 to 2025 according to a generalized Pareto fit?
+  indicator: get_generalized_pareto_fit
+  tool: risk
+  arguments: {tickers: "AAPL,KO,JPM,TSLA", start_date: "2016-01-01", end_date: "2025-12-31"}
+stochastic_volatility:
+  question: Which Heston parameters do the current option prices of SPY, Apple and Tesla imply?
+  indicator: get_heston_parameters
+  tool: options
+  arguments: {tickers: "SPY,AAPL,TSLA"}
+risk_aversion:
+  question: What are the mean-variance weights of Apple, Coca-Cola, JPMorgan and Microsoft with a risk aversion of 20, based on 2016 to 2025?
+  indicator: get_mean_variance_weights
+  tool: portfolio
+  arguments: {tickers: "AAPL,KO,JPM,MSFT", start_date: "2016-01-01", end_date: "2025-12-31", risk_aversion: 20, show_columns: Weight}
+futures_contracts:
+  question: What was the price of the crude oil future (CL=F) at the end of each month in 2025?
+  indicator: get_historical_data
+  tool: market_data
+  arguments: {tickers: "CL=F", benchmark_ticker: None, start_date: "2025-01-01", end_date: "2025-12-31", period: monthly, show_columns: Close, limit: 0}
+short_selling:
+  question: How did the short interest of Apple, Tesla and GameStop as a share of the float develop from 2023 to 2025?
+  indicator: get_short_interest
+  tool: market_data
+  arguments: {tickers: "AAPL,TSLA,GME", start_date: "2023-01-01", end_date: "2025-12-31", show_columns: Short Interest to Float, limit: 0}
+carry_trade:
+  question: What were the policy rates of Japan, Switzerland, the United States and Mexico at the end of each year from 2015 to 2025?
+  indicator: get_central_bank_policy_rate
+  tool: rates
+  arguments: {countries: "Japan,Switzerland,United States,Mexico", start_date: "2015-01-01", end_date: "2025-12-31", period: yearly, limit: 0}
+trailing_twelve_months:
+  question: What were the trailing twelve months earnings per share of Apple in each quarter from 2023 to 2025?
+  indicator: get_income_statement
+  tool: market_data
+  arguments: {tickers: AAPL, start_date: "2023-01-01", end_date: "2025-12-31", quarterly: true, trailing: 4, show_columns: EPS, limit: 0}
+terminal_value:
+  question: What is the intrinsic value of Microsoft, Alphabet and Johnson & Johnson with 5% growth for five years, 2.5% after that and a cost of capital of 8%, and how much of it is terminal value?
+  indicator: get_intrinsic_valuation
+  tool: models
+  arguments: {tickers: "MSFT,GOOGL,JNJ", start_date: "2016-01-01", end_date: "2025-12-31", growth_rate: 0.05, perpetual_growth_rate: 0.025, weighted_average_cost_of_capital: 0.08}

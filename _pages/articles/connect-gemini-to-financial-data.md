@@ -250,12 +250,12 @@ UK confidence fell to 92.3 in September 2022, the month in which Germany's also 
 
 <div class="ca-take"><p>American households are the least confident of the three, while the GDP chart above has their economy growing the fastest.</p></div>
 
-Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the server's answers to many more questions.
+Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/playground?server=ft) has the server's answers to many more questions.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These ten examples use a fraction of what the server can do. Add it to Gemini and ask about any company, index, sector or economy, and the server calculates the answer for you.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-gemini-app" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-gemini-app" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/playground?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
 ## Tips for Better Answers

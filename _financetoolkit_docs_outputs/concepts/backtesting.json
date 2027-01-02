@@ -1,0 +1,1 @@
+{"index":"Portfolio","columns":["Sharpe Ratio","In-Sample Sharpe Ratio"],"rows":[["Minimum Variance",0.4451,0.8445],["Maximum Sharpe",0.7175,1.7373],["Risk Parity",0.6406,0.977],["Hierarchical Risk Parity",0.6185,0.9565],["Maximum Diversification",0.6512,1.0202],["Inverse Volatility",0.6246,0.9546],["Equal Weight",0.648,0.9577]],"total":7}

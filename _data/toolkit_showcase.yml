@@ -1,0 +1,1358 @@
+# The Python code and the MCP question behind each chart of the Finance Toolkit's modules
+# (assets/data/home-charts.json), by module and by the name of the chart's tab. Shown one at a time,
+# with the chart that is open, on the homepage and the Finance Toolkit page (_includes/toolkit-panels.html).
+
+discovery:
+  - chart: "Sector returns"
+    python: |
+      from financetoolkit import Discovery
+
+      discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+      # The daily return of each sector on NASDAQ this year, compounded
+      sectors = discovery.get_sectors_performance(start_date="2026-01-01")
+      (1 + sectors).cumprod() - 1
+    mcp: "How much has each sector on NASDAQ returned since 1 January 2026, and which two did best and worst?"
+  - chart: "Market cap"
+    python: |
+      from financetoolkit import Discovery
+
+      discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+      # The semiconductor companies on NASDAQ worth more than $100 billion
+      discovery.get_stock_screener(
+          industry="Semiconductors",
+          country="US",
+          exchange="NASDAQ",
+          market_cap_higher=100_000_000_000,
+          is_etf=False,
+      )
+    mcp: "Which US semiconductor companies on NASDAQ are worth more than 100 billion dollars, and what is the market cap of each?"
+  - chart: "Sector P/E"
+    python: |
+      from financetoolkit import Discovery
+
+      discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+      # The P/E ratio of each sector on NASDAQ
+      discovery.get_sector_pe()
+    mcp: "What is the P/E ratio of each sector on NASDAQ?"
+  - chart: "Index changes"
+    python: |
+      from financetoolkit import Discovery
+
+      discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+      # Every company added to or removed from the S&P 500
+      discovery.get_index_constituent_changes()
+    mcp: "How many companies were added to and removed from the S&P 500 in each year since 2000?"
+  - chart: "Beta and yield"
+    python: |
+      from financetoolkit import Discovery
+
+      discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+      # The US companies worth more than $200 billion, with their
+      # beta and dividend
+      discovery.get_stock_screener(
+          market_cap_higher=200_000_000_000,
+          country="US",
+          is_etf=False,
+          primary_only=True,
+      )
+    mcp: "What are the beta and the dividend yield of the US companies worth more than 200 billion dollars?"
+  - chart: "Companies by sector"
+    python: |
+      from financetoolkit import Discovery
+
+      discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+      # The US companies worth more than $10 billion, with their sector
+      companies = discovery.get_stock_screener(
+          market_cap_higher=10_000_000_000,
+          country="US",
+          is_etf=False,
+          primary_only=True,
+          limit=5000,
+      )
+
+      companies["Sector"].value_counts()
+    mcp: "How many US companies worth more than 10 billion dollars does each sector have?"
+
+historical:
+  - chart: "Cumulative return"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # Weekly prices and returns, with the S&P 500 as the benchmark
+      history = companies.get_historical_data(period="weekly")
+
+      history["Cumulative Return"]
+    mcp: "What were the weekly cumulative returns of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?"
+  - chart: "RSI (14 weeks)"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The 14-week Relative Strength Index
+      companies.technicals.get_relative_strength_index(
+          period="weekly", window=14)
+    mcp: "What was the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?"
+  - chart: "Bollinger bands"
+    python: |
+      from financetoolkit import Toolkit
+
+      nvidia = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2024-10-01",
+          end_date="2025-12-31",
+      )
+
+      # Nvidia's daily prices
+      nvidia.get_historical_data(period="daily")
+
+      # Its 20-day Bollinger bands
+      nvidia.technicals.get_bollinger_bands(window=20, num_std_dev=2)
+
+      # The 14-day RSI below the price
+      nvidia.technicals.get_relative_strength_index(window=14)
+    mcp: "Show Nvidia's daily price in 2025 with its 20-day Bollinger bands and its 14-day RSI."
+  - chart: "Momentum"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The return over the past 252 trading days of each company
+      companies.technicals.get_rate_of_change(window=252)
+    mcp: "What was the 252-day rate of change at the end of 2025 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Rolling volatility"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The volatility of the weekly returns over the past 13 weeks,
+      # annualized
+      companies.risk.get_volatility(period="weekly", rolling=13) * 52 ** 0.5
+    mcp: "What was the annualized volatility of the weekly returns of Nvidia, AMD, Intel and the S&P 500 over each past 13 weeks from 2018 to 2025?"
+  - chart: "Ichimoku"
+    python: |
+      from financetoolkit import Toolkit
+
+      nvidia = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2024-01-01",
+          end_date="2025-12-31",
+      )
+
+      # Nvidia's daily prices
+      nvidia.get_historical_data(period="daily")
+
+      # Its Ichimoku cloud (9, 26 and 52 days)
+      nvidia.technicals.get_ichimoku_cloud()
+    mcp: "Show Nvidia's daily price in 2025 with its Ichimoku cloud."
+
+ratios:
+  - chart: "Profitability"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # Every profitability ratio of Nvidia and AMD
+      companies.ratios.collect_profitability_ratios()
+    mcp: "How did the gross, operating and net profit margins and the return on invested capital of Nvidia and AMD change each fiscal year from 2018 to 2024?"
+  - chart: "Current ratio"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The current assets over the current liabilities of each company
+      companies.ratios.get_current_ratio()
+    mcp: "What was the current ratio in each fiscal year from 2018 to 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Quality and price"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The return on invested capital of each company
+      companies.ratios.get_return_on_invested_capital()
+
+      # The enterprise value over EBITDA
+      companies.ratios.get_ev_to_ebitda_ratio()
+    mcp: "What were the return on invested capital and the EV/EBITDA in fiscal 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "FCF yield"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The free cash flow over the market cap
+      companies.ratios.get_free_cash_flow_yield()
+    mcp: "What was the free cash flow yield in fiscal 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Operating margins"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The operating margin in each fiscal year
+      companies.ratios.get_operating_margin()
+    mcp: "What was the operating margin in each fiscal year from 2018 to 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Free cash flow"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The cash flow statement, with the free cash flow of each year
+      cash_flow = companies.get_cash_flow_statement()
+
+      cash_flow.xs("Free Cash Flow", level=1)
+    mcp: "What was the free cash flow in fiscal 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+
+models:
+  - chart: "Piotroski F-score"
+    python: |
+      from financetoolkit import Toolkit
+
+      chipmakers = Toolkit(
+          ["NVDA", "AMD", "INTC", "AVGO", "QCOM", "TXN", "MU", "ADI"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The Piotroski F-score, nine pass or fail tests of financial strength
+      chipmakers.models.get_piotroski_score()
+    mcp: "What was the Piotroski F-score of Nvidia, AMD, Intel, Broadcom, Qualcomm, Texas Instruments, Micron and Analog Devices in each fiscal year from 2018 to 2024?"
+  - chart: "Altman Z-score"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The Altman Z-score, a measure of the risk of bankruptcy
+      companies.models.get_altman_z_score()
+    mcp: "What was the Altman Z-score in each fiscal year from 2018 to 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "WACC"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The weighted average cost of capital
+      companies.models.get_weighted_average_cost_of_capital()
+    mcp: "What was the weighted average cost of capital of Nvidia, AMD and Intel in each fiscal year from 2018 to 2024?"
+  - chart: "Implied growth"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The cash flow growth that the share price implies (reverse DCF)
+      companies.models.get_reverse_discounted_cash_flow()
+    mcp: "Which growth of the free cash flow does the share price imply, in a reverse DCF, for Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Value creation"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The return on invested capital minus the WACC
+      companies.models.get_economic_value_added()
+    mcp: "How far was the return on invested capital above or below the WACC in fiscal 2022, from the economic value added of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "M-score"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The Beneish M-score, a test for earnings manipulation
+      companies.models.get_beneish_m_score()
+    mcp: "What was the Beneish M-score in fiscal 2024 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+
+risk:
+  - chart: "Drawdowns"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The deepest fall within each year
+      companies.risk.get_maximum_drawdown(
+          period="yearly", within_period=True)
+    mcp: "What was the deepest drawdown within each year from 2018 to 2025 of the S&P 500 and of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Volatility"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The volatility of the daily returns in each year, annualized
+      companies.risk.get_volatility(period="yearly")
+    mcp: "What was the annualized volatility in each year from 2018 to 2025 of the S&P 500 and of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Skew and kurtosis"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The skewness of the daily returns of each company
+      companies.risk.get_skewness()
+
+      # The kurtosis, 3 for a normal distribution
+      companies.risk.get_kurtosis()
+    mcp: "What were the skewness and the kurtosis of the daily returns from 2018 to 2025 of the S&P 500 and of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Volatility vs drawdown"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The volatility of the daily returns in each year, annualized
+      companies.risk.get_volatility(period="yearly")
+
+      # The deepest fall within each year
+      companies.risk.get_maximum_drawdown(
+          period="yearly", within_period=True)
+    mcp: "What were the annualized volatility and the deepest drawdown in 2025 of the S&P 500 and of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "CVaR"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The average loss on the worst 5% of days (CVaR)
+      companies.risk.get_conditional_value_at_risk()
+    mcp: "What was the 95 percent CVaR of the daily returns from 2018 to 2025 of the S&P 500 and of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Drawdown length"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The days from the peak to the bottom of the deepest fall
+      companies.risk.get_maximum_drawdown_duration()
+    mcp: "How many trading days did the deepest drawdown from 2018 to 2025 take from peak to bottom, for the S&P 500 and for Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+
+performance:
+  - chart: "Sharpe ratio"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The annualized Sharpe ratio of each year
+      companies.performance.get_sharpe_ratio(
+          period="yearly", annualize=True)
+    mcp: "What was the annualized Sharpe ratio of Nvidia, AMD and Intel in each year from 2018 to 2025?"
+  - chart: "Monthly returns"
+    python: |
+      from financetoolkit import Toolkit
+
+      nvidia = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The return of each month
+      nvidia.performance.get_calendar_returns()
+    mcp: "What was Nvidia's return in each month from 2018 to 2025?"
+  - chart: "Capture ratios"
+    python: |
+      from financetoolkit import Toolkit
+
+      nvidia = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2004-12-31",
+          end_date="2025-12-31",
+      )
+
+      # How much of the S&P 500's gains and losses Nvidia captured each year
+      nvidia.performance.get_capture_ratios()
+    mcp: "What were Nvidia's upside and downside capture ratios against the S&P 500 in each year from 2005 to 2025?"
+  - chart: "Risk and return"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The return of each company in each year
+      companies.get_historical_data(period="yearly")["Return"]
+
+      # The volatility of the daily returns in each year, annualized
+      companies.risk.get_volatility(period="yearly")
+    mcp: "What were the return and the annualized volatility in 2025 of the S&P 500 and of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Factor exposure"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The exposure to the five Fama-French factors in each year
+      companies.performance.get_fama_and_french_model()
+    mcp: "What were the five-factor Fama-French slopes in 2025 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+  - chart: "Sortino ratio"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The Sortino ratio in each year, annualized
+      companies.performance.get_sortino_ratio(annualize=True)
+    mcp: "What was the annualized Sortino ratio in 2025 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+
+options:
+  - chart: "Greeks"
+    python: |
+      from financetoolkit import Toolkit
+
+      nvidia = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The delta and gamma of calls up to 30 days to expiration,
+      # for strike prices up to 25% from the share price
+      nvidia.options.get_delta(
+          strike_price_range=0.25, strike_step_size=5,
+          expiration_time_range=30)
+
+      nvidia.options.get_gamma(
+          strike_price_range=0.25, strike_step_size=5,
+          expiration_time_range=30)
+    mcp: "What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price?"
+  - chart: "Implied volatility"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC", "AVGO", "MU"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The monthly expirations, on the third Friday
+      dates = companies.options.get_implied_volatility(
+          show_expiration_dates=True)
+      monthly = [date for date in dates["NVDA"]
+                 if 15 <= int(date[-2:]) <= 21]
+
+      # The implied volatility of the calls of the second one
+      companies.options.get_implied_volatility(expiration_date=monthly[1])
+
+      # The volatility of the daily returns over the past year, annualized
+      returns = companies.get_historical_data(period="daily")["Return"]
+      returns.tail(252).std() * 252 ** 0.5
+    mcp: "How does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on the third Friday of next month compare with the volatility of their daily returns over the past year?"
+  - chart: "Volatility surface"
+    python: |
+      from financetoolkit import Toolkit
+
+      nvidia = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The monthly expirations, on the third Friday
+      dates = nvidia.options.get_implied_volatility(
+          show_expiration_dates=True)
+      monthly = [date for date in dates if 15 <= int(date[-2:]) <= 21]
+
+      # An SSVI volatility surface fitted to the calls of six of them
+      nvidia.options.get_volatility_surface(
+          expiration_dates=monthly[::2][:6], method="ssvi")
+    mcp: "What does an SSVI volatility surface fitted to the Nvidia calls of six monthly expirations over the next year look like?"
+  - chart: "Put-call ratio"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AVGO",
+           "AMD", "NFLX", "JPM", "XOM", "LLY", "WMT", "COST"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The open interest in puts over calls by expiration
+      companies.options.get_put_call_ratio()
+    mcp: "What is the put-call ratio, by open interest, of Nvidia, Apple, Microsoft, Amazon, Meta, Alphabet, Tesla, Broadcom, AMD, Netflix, JPMorgan Chase, Exxon Mobil, Eli Lilly, Walmart and Costco?"
+  - chart: "Term structure"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AVGO",
+           "AMD", "NFLX", "JPM", "XOM", "LLY", "WMT", "COST"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The implied volatility of at-the-money options by expiration
+      companies.options.get_implied_volatility_term_structure()
+    mcp: "What is the at-the-money implied volatility by expiration of Nvidia, Apple, Microsoft, Amazon, Meta, Alphabet, Tesla, Broadcom, AMD, Netflix, JPMorgan Chase, Exxon Mobil, Eli Lilly, Walmart and Costco?"
+  - chart: "Volatility premium"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AVGO",
+           "AMD", "NFLX", "JPM", "XOM", "LLY", "WMT", "COST"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The 30-day implied volatility minus the realized volatility
+      companies.options.get_volatility_risk_premium()
+    mcp: "What is the volatility risk premium, the 30-day implied volatility minus the realized volatility, of Nvidia, Apple, Microsoft, Amazon, Meta, Alphabet, Tesla, Broadcom, AMD, Netflix, JPMorgan Chase, Exxon Mobil, Eli Lilly, Walmart and Costco?"
+
+economics:
+  - chart: "Yield curve"
+    python: |
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome(
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2018-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The daily U.S. Treasury par yield curve
+      treasury_rates = fixedincome.get_treasury_rates()
+
+      # The curve on the last trading day of each year
+      treasury_rates.groupby(treasury_rates.index.year).last()
+    mcp: "What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?"
+  - chart: "Policy rates"
+    python: |
+      from financetoolkit import Economics
+
+      economics = Economics(
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2018-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The policy rate of each central bank at the end of each month
+      economics.get_central_bank_policy_rate(period="monthly")
+    mcp: "What were the policy rates of the United States, the Euro Area, the United Kingdom and Japan at the end of each month from 2018 to 2025?"
+  - chart: "10Y minus 2Y"
+    python: |
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome(
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2018-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The daily U.S. Treasury par yield curve
+      treasury_rates = fixedincome.get_treasury_rates()
+
+      # The gap between the 10-year and the 2-year yield
+      treasury_rates["10 Year"] - treasury_rates["2 Year"]
+    mcp: "What was the gap between the 10-year and the 2-year U.S. Treasury yield at the end of each month from 2018 to 2025?"
+  - chart: "10-year yields"
+    python: |
+      from financetoolkit import Economics
+
+      economics = Economics(
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2018-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The 10-year government bond yield of each country, monthly
+      economics.get_long_term_interest_rate(period="monthly")
+    mcp: "What was the 10-year government bond yield of each country in December 2025?"
+  - chart: "Credit spreads"
+    python: |
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome(
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2018-01-01",
+      )
+
+      # The spread of US corporate bonds over Treasuries by rating
+      fixedincome.get_ice_bofa_option_adjusted_spread(
+          maturity=False)
+    mcp: "What was the option-adjusted spread of US corporate bonds by credit rating each week since November 2023?"
+  - chart: "Term premium"
+    python: |
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome(
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2018-01-01",
+      )
+
+      # The term premium of Treasuries by maturity
+      fixedincome.get_term_premium()
+    mcp: "What was the 10-year U.S. Treasury term premium each week since 2018?"
+
+econometrics:
+  - chart: "Real yield"
+    python: |
+      import pandas as pd
+
+      from financetoolkit import Econometrics, Toolkit
+
+      tickers = ["NVDA", "AMD", "INTC", "AVGO", "MU"]
+
+      companies = Toolkit(
+          tickers,
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The US 10-year real yield and inflation expectations each month
+      real_yield = companies.economics.get_real_yield_curve(
+          "United States", period="monthly")
+      inflation_expectations = (
+          companies.economics.get_breakeven_inflation_expectations(
+              "United States", period="monthly"))
+
+      # The monthly returns next to the monthly change in both
+      data = companies.get_historical_data(period="monthly")["Return"]
+      data = data[tickers]
+      data["Real Yield"] = real_yield[("United States", "10Y")].diff()
+      data["Inflation Expectations"] = (
+          inflation_expectations[("United States", "10Y")].diff())
+
+      econometrics = Econometrics(data=data, changes=None)
+
+      # Regress each company's return on both changes
+      pd.concat({
+          ticker: econometrics.get_ols(
+              dependent_ticker=ticker,
+              independent_tickers=["Real Yield", "Inflation Expectations"])
+          for ticker in tickers
+      })
+    mcp: "How sensitive were the monthly returns of Nvidia, AMD, Intel, Broadcom and Micron from 2018 to 2025 to changes in the US 10-year real yield and in inflation expectations?"
+  - chart: "Time-varying beta"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["NVDA", "AMD", "INTC", "AVGO", "MU"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The beta to the S&P 500 of each month, with the Kalman filter
+      companies.econometrics.get_time_varying_beta(period="monthly")
+    mcp: "How did the beta of Nvidia, AMD, Intel, Broadcom and Micron to the S&P 500 change each month from 2020 to 2025, estimated with the Kalman filter?"
+  - chart: "Regimes"
+    python: |
+      from financetoolkit import Toolkit
+
+      sector_funds = Toolkit(
+          ["XLK", "XLF", "XLE", "XLV", "XLY", "XLP",
+           "XLI", "XLU", "XLB", "XLRE", "XLC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2019-01-01",
+          end_date="2025-12-31",
+          benchmark_ticker=None,
+      )
+
+      # A calm and a volatile regime of each sector fund's daily returns
+      sector_funds.econometrics.get_markov_regime_switching()
+
+      # The probability of each day being in either
+      sector_funds.econometrics.get_markov_regime_switching(
+          probabilities=True)
+    mcp: "On which days from 2019 to 2025 were the sector funds XLK, XLF, XLE, XLV, XLY, XLP, XLI, XLU, XLB, XLRE and XLC in a calm or a volatile regime, according to a Markov switching model?"
+  - chart: "Spillovers"
+    python: |
+      from financetoolkit import Toolkit
+
+      sector_funds = Toolkit(
+          ["XLK", "XLF", "XLE", "XLV", "XLY", "XLP",
+           "XLI", "XLU", "XLB", "XLRE", "XLC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2019-01-01",
+          end_date="2025-12-31",
+          benchmark_ticker=None,
+      )
+
+      # How much of each sector's variance comes from the others
+      sector_funds.econometrics.get_connectedness()
+    mcp: "How connected were the daily returns of the sector funds XLK, XLF, XLE, XLV, XLY, XLP, XLI, XLU, XLB, XLRE and XLC from 2019 to 2025, and how much of each sector's variance came from the others?"
+  - chart: "Correlation"
+    python: |
+      from financetoolkit import Toolkit
+
+      chipmakers = Toolkit(
+          ["NVDA", "AMD", "INTC", "AVGO", "MU"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2019-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The correlation of each pair over time (DCC-GARCH), weekly
+      chipmakers.econometrics.get_dcc_garch(period="weekly")
+    mcp: "How did the DCC-GARCH correlation of the weekly returns of Nvidia, AMD, Intel, Broadcom and Micron change from 2019 to 2025?"
+  - chart: "Market and own risk"
+    python: |
+      from financetoolkit import Toolkit
+
+      companies = Toolkit(
+          ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+           "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+           "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+           "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2017-12-31",
+          end_date="2025-12-31",
+      )
+
+      # The beta to the S&P 500 in each year
+      companies.performance.get_beta()
+
+      # The annualized volatility of the daily returns the S&P 500 does not
+      # explain (a CAPM regression within each year)
+      companies.risk.get_idiosyncratic_volatility(
+          period="yearly", model="capm", annualize=True)
+    mcp: "What were the beta to the S&P 500 and the annualized idiosyncratic volatility in 2025 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel?"
+
+etf:
+  - chart: "Sectors"
+    python: |
+      from financetoolkit import Toolkit
+
+      funds = Toolkit(
+          ["SPY", "RSP", "QQQ", "DIA", "VTI", "VUG", "VTV", "MGK"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          benchmark_ticker=None,
+      )
+
+      # The share of each fund in each sector
+      funds.etf.get_sector_weightings()
+    mcp: "How are the funds SPY, RSP, QQQ, DIA, VTI, VUG, VTV and MGK spread over sectors?"
+  - chart: "Country weights"
+    python: |
+      from financetoolkit import Toolkit
+
+      funds = Toolkit(
+          ["SMH", "SOXX", "CHPS", "DRAM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The share of each fund invested in each country
+      funds.etf.get_country_weightings()
+    mcp: "In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest?"
+  - chart: "Overlap"
+    python: |
+      from financetoolkit import Toolkit
+
+      funds = Toolkit(
+          ["SOXX", "XSD", "PSI", "SMH", "SMHC", "KCHP"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # How much every pair of funds holds of the same companies
+      funds.etf.get_overlap()
+    mcp: "How much do the semiconductor funds SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies?"
+  - chart: "Holdings of SMH"
+    python: |
+      from financetoolkit import Toolkit
+
+      smh = Toolkit(
+          ["SMH"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The holdings of SMH, the largest first
+      smh.etf.get_holdings()
+    mcp: "What are the ten largest holdings of SMH?"
+  - chart: "Top 10 weight"
+    python: |
+      from financetoolkit import Toolkit
+
+      funds = Toolkit(
+          ["SPY", "QQQ", "DIA", "XLK", "XLF",
+           "XLE", "XLV", "XLP", "XLU", "SMH"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          benchmark_ticker=None,
+      )
+
+      # The weight of the largest holdings of each fund
+      funds.etf.get_concentration()
+    mcp: "What is the weight of the ten largest holdings of SPY, QQQ, DIA, XLK, XLF, XLE, XLV, XLP, XLU and SMH?"
+  - chart: "Fund P/E"
+    python: |
+      from financetoolkit import Toolkit
+
+      funds = Toolkit(
+          ["SPY", "QQQ", "DIA", "XLK", "XLF",
+           "XLE", "XLV", "XLP", "XLU", "SMH"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          benchmark_ticker=None,
+      )
+
+      # The valuation ratios of each fund, from its holdings
+      funds.etf.get_look_through_valuation()
+    mcp: "What is the price-to-earnings ratio, from their holdings, of SPY, QQQ, DIA, XLK, XLF, XLE, XLV, XLP, XLU and SMH?"
+
+optimization:
+  - chart: "Efficient frontier"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
+           "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The efficient frontier, with at most 20% in one company
+      assets.portfolio.get_efficient_frontier(
+          points=25, maximum_weight=0.2)
+
+      # Eight portfolios, with at most 20% in one company where it applies
+      portfolio = assets.portfolio
+      portfolios = {
+          "Maximum Sharpe ratio":
+              portfolio.get_maximum_sharpe_weights(maximum_weight=0.2),
+          "Minimum variance":
+              portfolio.get_minimum_variance_weights(maximum_weight=0.2),
+          "Risk parity":
+              portfolio.get_risk_parity_weights(),
+          "Hierarchical risk parity":
+              portfolio.get_hierarchical_risk_parity_weights(),
+          "Maximum diversification":
+              portfolio.get_maximum_diversification_weights(maximum_weight=0.2),
+          "Maximum Omega ratio":
+              portfolio.get_maximum_omega_weights(maximum_weight=0.2),
+          "Resampled efficient":
+              portfolio.get_resampled_efficient_weights(maximum_weight=0.2),
+          "Growth optimal":
+              portfolio.get_growth_optimal_weights(maximum_weight=0.2),
+      }
+    mcp: "Build the efficient frontier of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from 2021 to 2025 with at most 20 percent in one company, and give the expected return and volatility of the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios."
+  - chart: "Weights"
+    python: |
+      import pandas as pd
+
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
+           "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # Eight portfolios, with at most 20% in one company where it applies
+      portfolio = assets.portfolio
+      portfolios = {
+          "Maximum Sharpe ratio":
+              portfolio.get_maximum_sharpe_weights(maximum_weight=0.2),
+          "Minimum variance":
+              portfolio.get_minimum_variance_weights(maximum_weight=0.2),
+          "Risk parity":
+              portfolio.get_risk_parity_weights(),
+          "Hierarchical risk parity":
+              portfolio.get_hierarchical_risk_parity_weights(),
+          "Maximum diversification":
+              portfolio.get_maximum_diversification_weights(maximum_weight=0.2),
+          "Maximum Omega ratio":
+              portfolio.get_maximum_omega_weights(maximum_weight=0.2),
+          "Resampled efficient":
+              portfolio.get_resampled_efficient_weights(maximum_weight=0.2),
+          "Growth optimal":
+              portfolio.get_growth_optimal_weights(maximum_weight=0.2),
+      }
+
+      # The weight of each company in each portfolio
+      pd.DataFrame({
+          name: result["Weight"] for name, result in portfolios.items()
+      })
+    mcp: "Build the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from the returns of 2021 to 2025, with at most 20 percent in one company, and compare the weight of each company."
+  - chart: "Backtest"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
+           "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # Each method rebalanced every month on the year before,
+      # against equal weights and the S&P 500: the daily returns
+      returns = assets.portfolio.get_optimization_backtest(
+          maximum_weight=0.2, output="returns")
+
+      # The growth of $1
+      (1 + returns).cumprod()
+    mcp: "Backtest the portfolio optimizations of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from 2021 to 2025, rebalanced every month on the year before with at most 20 percent in one company, against equal weights and the S&P 500."
+  - chart: "Risk shares"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
+           "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # Eight portfolios, with at most 20% in one company where it applies
+      portfolio = assets.portfolio
+      portfolios = {
+          "Maximum Sharpe ratio":
+              portfolio.get_maximum_sharpe_weights(maximum_weight=0.2),
+          "Minimum variance":
+              portfolio.get_minimum_variance_weights(maximum_weight=0.2),
+          "Risk parity":
+              portfolio.get_risk_parity_weights(),
+          "Hierarchical risk parity":
+              portfolio.get_hierarchical_risk_parity_weights(),
+          "Maximum diversification":
+              portfolio.get_maximum_diversification_weights(maximum_weight=0.2),
+          "Maximum Omega ratio":
+              portfolio.get_maximum_omega_weights(maximum_weight=0.2),
+          "Resampled efficient":
+              portfolio.get_resampled_efficient_weights(maximum_weight=0.2),
+          "Growth optimal":
+              portfolio.get_growth_optimal_weights(maximum_weight=0.2),
+      }
+
+      # The weights of each portfolio as a dictionary of asset and weight
+      weights = {
+          name: result["Weight"].drop("Portfolio").to_dict()
+          for name, result in portfolios.items()
+      }
+
+      # The share of each portfolio's volatility from each asset
+      {
+          name: portfolio.get_risk_contributions(weights=held)
+          for name, held in weights.items()
+      }
+    mcp: "Build the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from the returns of 2021 to 2025, with at most 20 percent in one company, and give the share of each portfolio's volatility that comes from each company."
+  - chart: "Stress test"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
+           "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # Eight portfolios, with at most 20% in one company where it applies
+      portfolio = assets.portfolio
+      portfolios = {
+          "Maximum Sharpe ratio":
+              portfolio.get_maximum_sharpe_weights(maximum_weight=0.2),
+          "Minimum variance":
+              portfolio.get_minimum_variance_weights(maximum_weight=0.2),
+          "Risk parity":
+              portfolio.get_risk_parity_weights(),
+          "Hierarchical risk parity":
+              portfolio.get_hierarchical_risk_parity_weights(),
+          "Maximum diversification":
+              portfolio.get_maximum_diversification_weights(maximum_weight=0.2),
+          "Maximum Omega ratio":
+              portfolio.get_maximum_omega_weights(maximum_weight=0.2),
+          "Resampled efficient":
+              portfolio.get_resampled_efficient_weights(maximum_weight=0.2),
+          "Growth optimal":
+              portfolio.get_growth_optimal_weights(maximum_weight=0.2),
+      }
+
+      # The weights of each portfolio as a dictionary of asset and weight
+      weights = {
+          name: result["Weight"].drop("Portfolio").to_dict()
+          for name, result in portfolios.items()
+      }
+
+      # The return of each portfolio in past market falls
+      {
+          name: portfolio.get_stress_test(weights=held)
+          for name, held in weights.items()
+      }
+    mcp: "Build the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from the returns of 2021 to 2025, with at most 20 percent in one company, and give the return of each portfolio in past market crashes."
+  - chart: "Diversification"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
+           "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # Eight portfolios, with at most 20% in one company where it applies
+      portfolio = assets.portfolio
+      portfolios = {
+          "Maximum Sharpe ratio":
+              portfolio.get_maximum_sharpe_weights(maximum_weight=0.2),
+          "Minimum variance":
+              portfolio.get_minimum_variance_weights(maximum_weight=0.2),
+          "Risk parity":
+              portfolio.get_risk_parity_weights(),
+          "Hierarchical risk parity":
+              portfolio.get_hierarchical_risk_parity_weights(),
+          "Maximum diversification":
+              portfolio.get_maximum_diversification_weights(maximum_weight=0.2),
+          "Maximum Omega ratio":
+              portfolio.get_maximum_omega_weights(maximum_weight=0.2),
+          "Resampled efficient":
+              portfolio.get_resampled_efficient_weights(maximum_weight=0.2),
+          "Growth optimal":
+              portfolio.get_growth_optimal_weights(maximum_weight=0.2),
+      }
+
+      # The weights of each portfolio as a dictionary of asset and weight
+      weights = {
+          name: result["Weight"].drop("Portfolio").to_dict()
+          for name, result in portfolios.items()
+      }
+
+      # The effective number of independent bets
+      {
+          name: portfolio.get_diversification_metrics(weights=held)
+          for name, held in weights.items()
+      }
+    mcp: "Build the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from the returns of 2021 to 2025, with at most 20 percent in one company, and give the effective number of independent bets of each portfolio."
+
+portfolio:
+  - chart: "Weights"
+    python: |
+      from financetoolkit import Portfolio, Toolkit
+
+      assets = Toolkit(
+          ["SMH", "XLV", "XLE", "TLT", "GLD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The weights in which every asset carries the same share of the risk
+      risk_parity = assets.portfolio.get_risk_parity_weights()
+
+      portfolio = Portfolio(
+          weights=risk_parity,
+          start_date="2021-01-01",
+          rebalancing="yearly",
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The weight of each position on each day, and more
+      portfolio.get_positions_overview()
+    mcp: "Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and show the weight of each position each week."
+  - chart: "Return"
+    python: |
+      from financetoolkit import Portfolio, Toolkit
+
+      assets = Toolkit(
+          ["SMH", "XLV", "XLE", "TLT", "GLD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The weights in which every asset carries the same share of the risk
+      risk_parity = assets.portfolio.get_risk_parity_weights()
+
+      portfolio = Portfolio(
+          weights=risk_parity,
+          start_date="2021-01-01",
+          rebalancing="yearly",
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # Each position's return against the benchmark, up to today
+      portfolio.get_portfolio_overview()
+    mcp: "Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today."
+  - chart: "Contributions"
+    python: |
+      from financetoolkit import Portfolio, Toolkit
+
+      assets = Toolkit(
+          ["SMH", "XLV", "XLE", "TLT", "GLD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The weights in which every asset carries the same share of the risk
+      risk_parity = assets.portfolio.get_risk_parity_weights()
+
+      portfolio = Portfolio(
+          weights=risk_parity,
+          start_date="2021-01-01",
+          rebalancing="yearly",
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # What each position added to the return in each year
+      portfolio.get_return_contributions(period="yearly")
+    mcp: "Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and show what each position added to the return in each year."
+  - chart: "Brinson"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["SMH", "XLV", "XLE", "TLT", "GLD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The weights in which every asset carries the same share of the risk
+      risk_parity = assets.portfolio.get_risk_parity_weights()
+
+      weights = risk_parity["Weight"].drop("Portfolio").to_dict()
+
+      # The return against the S&P 500 by sector (Brinson)
+      assets.portfolio.get_brinson_attribution(weights=weights)
+    mcp: "Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, and explain the return against the S&P 500 to the end of 2025 by sector with a Brinson attribution."
+  - chart: "Factors"
+    python: |
+      from financetoolkit import Toolkit
+
+      assets = Toolkit(
+          ["SMH", "XLV", "XLE", "TLT", "GLD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The weights in which every asset carries the same share of the risk
+      risk_parity = assets.portfolio.get_risk_parity_weights()
+
+      weights = risk_parity["Weight"].drop("Portfolio").to_dict()
+
+      # The return from the five Fama-French factors and the rest
+      assets.portfolio.get_factor_attribution(weights=weights)
+    mcp: "Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, and show how much of the return to the end of 2025 came from each of the five Fama-French factors."
+  - chart: "Value"
+    python: |
+      from financetoolkit import Portfolio, Toolkit
+
+      assets = Toolkit(
+          ["SMH", "XLV", "XLE", "TLT", "GLD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The weights in which every asset carries the same share of the risk
+      risk_parity = assets.portfolio.get_risk_parity_weights()
+
+      portfolio = Portfolio(
+          weights=risk_parity,
+          start_date="2021-01-01",
+          rebalancing="yearly",
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+      )
+
+      # The value of each position at the end of each year
+      portfolio.get_portfolio_performance()
+    mcp: "Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and show the value of each position at the end of each year on a 10,000 dollar investment."

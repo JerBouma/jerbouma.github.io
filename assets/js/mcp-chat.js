@@ -1,5 +1,5 @@
 /*
- * The playground on /projects/mcp-chat (?server=ft or fd picks the server it starts
+ * The playground on /playground (?server=ft or fd picks the server it starts
  * with; the MCP pages of the two projects link to it with their own).
  *
  * It replays real answers of the Finance Toolkit and Finance Database MCP servers; nothing
@@ -18,6 +18,10 @@
  *   the result table.
  *
  * The conversations that use both servers are woven into either server's list.
+ *
+ * Next to the tool calls of an answer stands the same in Python: a script per featured
+ * conversation (_includes/playground-python), the example of the method's page, or the code
+ * saved with a Finance Database question.
  *
  * A typed question is matched to the nearest prepared question by the words they share,
  * each word weighted by how rare it is among all questions.
@@ -337,6 +341,10 @@
     var both = shuffle(f.filter(function (it) { return it.server !== server; }));
     return mine.slice(0, Math.max(n - 1, n - both.length)).concat(both).concat(mine.slice(Math.max(n - 1, n - both.length))).slice(0, n);
   }
+  // the two ways to get live data: the MCP server or the Python package
+  function live() {
+    return '<a href="' + mcpPage(server) + '">connect the MCP server</a> or <a href="' + (server === 'fd' ? '/projects/financedatabase' : '/projects/financetoolkit') + '">use Python</a>';
+  }
   function renderWelcome() {
     var p = pool();
     var list = topic ? p.filter(function (it) { return it.topic === topic; }) : p;
@@ -344,9 +352,9 @@
     renderRoles();
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
     $('.mcpc-welcome__sub').innerHTML = (topic
-      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
-      : (function () { var n = p.filter(function (it) { return it.kind === 'featured'; }).length; return n + ' full analyses and ' + (p.length - n) + ' quick lookups'; })() + ', with answers saved from the real server. Type your own and I will find the closest one.') +
-      ' <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.';
+      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', in Python and with AI.'
+      : (function () { var n = p.filter(function (it) { return it.kind === 'featured'; }).length; return n + ' full analyses and ' + (p.length - n) + ' quick lookups'; })() + ', in Python and with AI. Type your own question and I will find the closest one.') +
+      ' For live data, ' + live() + '.';
     var box = $('.mcpc-chips');
     box.innerHTML = '';
     var picks;
@@ -492,54 +500,184 @@
   }
 
   function miss(near, elsewhere) {
-    var body = assistant(SERVERS[server].name + ' MCP', SERVERS[server].icon);
+    var body = assistant(SERVERS[server].name, SERVERS[server].icon);
     var p = el('p');
     if (elsewhere) {
-      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' server has a saved answer that comes close:';
+      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' has a saved answer that comes close:';
       body.appendChild(p);
       body.appendChild(chip(elsewhere, 'mcpc-chip mcpc-chip--wide'));
     } else {
-      p.textContent = "There is no saved answer for that one. Connected to your own assistant, the server answers questions like it with live data. These example prompts come closest:";
+      p.textContent = "There is no saved answer for that one. These example prompts come closest:";
       body.appendChild(p);
       var list = el('div', 'mcpc-chips mcpc-chips--inline');
       var picks = near.filter(function (m) { return m.score > 0; }).slice(0, 3).map(function (m) { return m.it; });
       (picks.length ? picks : featured().slice(0, 3)).forEach(function (x) { list.appendChild(chip(x)); });
       body.appendChild(list);
     }
-    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.'));
+    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> For live data, ' + live() + '.'));
     scrollDown();
   }
 
   function who(it) {
     if (it.server === 'both') return { name: 'Finance Toolkit + Finance Database', icon: 'fa-link' };
-    return { name: SERVERS[it.server].name + ' MCP', icon: SERVERS[it.server].icon };
+    return { name: SERVERS[it.server].name, icon: SERVERS[it.server].icon };
   }
 
-  // the tool calls, one after the other, folded away once done
-  function runTools(body, calls) {
+  // The same answer in Python, next to the tool calls. In the code of a full analysis a comment
+  // "# [2] ..." starts the lines that go with the second tool call. Both show the same number,
+  // counted over the calls that have code, so a lookup in between leaves no gap.
+  function python(source) {
+    var code = source && (source.nodeType === 1 && source.matches('code') ? source : source.querySelector('td.rouge-code code, td.code code, td.rouge-code pre, td.code pre, code'));
+    if (!code) return null;
+    var box = el('div', 'mcpc-code', '<div class="mcpc-code__bar"><i class="fab fa-python" aria-hidden="true"></i> <span>In Python</span>' +
+      '<button type="button" class="mcpc-action"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button></div><pre class="highlight" tabindex="0"><code></code></pre>');
+    var into = box.querySelector('code'), part = into;
+    Array.prototype.slice.call(code.childNodes).forEach(function (n) {
+      var m = n.nodeType === 1 && n.textContent.match(/^# \[(\d+)\] /);
+      n = document.importNode(n, true);
+      if (m) {
+        part = el('span', 'mcpc-code__step');
+        part.setAttribute('data-step', m[1]);
+        part.setAttribute('data-no', into.querySelectorAll('.mcpc-code__step').length + 1);
+        into.appendChild(part);
+        n.textContent = n.textContent.replace(m[0], '# ');
+      }
+      part.appendChild(n);
+    });
+    var button = box.querySelector('button');
+    button.addEventListener('click', function () {
+      var label = button.querySelector('span');
+      (navigator.clipboard ? navigator.clipboard.writeText(into.textContent.trim() + '\n') : Promise.reject()).then(function () {
+        label.textContent = 'Copied';
+        setTimeout(function () { label.textContent = 'Copy'; }, 1600);
+      }, function () {});
+    });
+    return box;
+  }
+
+  // on a narrow screen the two stand in the same place, with a switch between them that
+  // remembers the choice; side by side on a wide one (the switch is hidden there)
+  var VIEW = 'mcpc-view';
+  function pairSwitch(pair) {
+    var box = el('div', 'mcpc-view');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Show the MCP calls or the Python code');
+    var saved = null;
+    try { saved = localStorage.getItem(VIEW); } catch (e) {}
+    var pick = function (view) {
+      pair.setAttribute('data-view', view);
+      Array.prototype.forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
+    };
+    [['mcp', 'fas fa-plug', 'MCP'], ['python', 'fab fa-python', 'Python']].forEach(function (v) {
+      var b = el('button', null, '<i class="' + v[1] + '" aria-hidden="true"></i> ' + v[2]);
+      b.type = 'button';
+      b.setAttribute('data-view', v[0]);
+      b.addEventListener('click', function () {
+        pick(v[0]);
+        try { localStorage.setItem(VIEW, v[0]); } catch (e) {}
+      });
+      box.appendChild(b);
+    });
+    pick(saved === 'python' ? 'python' : 'mcp');
+    return box;
+  }
+
+  // a call in a few words ("Gross Margin of AAPL, MSFT and KO, 2016 to 2025"), with every
+  // argument behind "Full call"; args is a list of [name, value]
+  function callLine(line, args) {
+    return esc(line) + (args.length ? '<details class="mcpc-call"><summary>Full call</summary><dl>' + args.map(function (a) {
+      // (a long list of tickers wraps after a comma)
+      return '<dt>' + esc(a[0]) + '</dt><dd>' + esc(a[1]).replace(/,(?=\S)/g, ',<wbr>') + '</dd>';
+    }).join('') + '</dl></details>' : '');
+  }
+  function callArgs(text) {
+    return (text || '').split(/, (?=[a-z_]+=)/).filter(Boolean).map(function (x) { var at = x.indexOf('='); return [x.slice(0, at), x.slice(at + 1)]; });
+  }
+  function names(text) {
+    var all = text.split(/,\s*/), shown = all.length > 4 ? all.slice(0, 3) : all;
+    if (all.length > 4) return shown.join(', ') + ' and ' + (all.length - 3) + ' more';
+    return shown.length > 1 ? shown.slice(0, -1).join(', ') + ' and ' + shown[shown.length - 1] : shown[0];
+  }
+  function docLine(title, args) {
+    var get = function (k) { return (args.filter(function (a) { return a[0] === k; })[0] || [])[1]; };
+    var about = get('tickers') || get('countries') || get('country');
+    var from = (get('start_date') || '').slice(0, 4), to = (get('end_date') || '').slice(0, 4);
+    return title + (about ? ' of ' + names(about) : '') + (from && to ? (from === to ? ', ' + to : ', ' + from + ' to ' + to) : from ? ', since ' + from : to ? ', until ' + to : '');
+  }
+  // what a call returned, above its full arguments
+  function addReturned(step, text) {
+    var span = step.querySelector('span');
+    span.insertBefore(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + text), span.querySelector('.mcpc-call'));
+  }
+
+  // the tool calls, one after the other, with the same steps in Python beside them;
+  // without Python they are folded away once done
+  function runTools(body, calls, source) {
+    var code = python(source);
     var tools = el('details', 'mcpc-tools');
     tools.open = true;
     tools.innerHTML = '<summary><i class="fas fa-wrench" aria-hidden="true"></i> <span>Calling tools…</span></summary><ol></ol>';
     var ol = tools.querySelector('ol');
-    body.appendChild(tools);
+    var parts = code ? Array.prototype.slice.call(code.querySelectorAll('.mcpc-code__step')) : [];
+    var partOf = function (n) { return parts.filter(function (x) { return +x.getAttribute('data-step') === n; })[0]; };
+    var mark = function (n, on) {
+      var part = partOf(n), li = ol.children[n - 1];
+      if (!part || !li) return;
+      part.classList.toggle('is-on', on);
+      li.classList.toggle('is-on', on);
+    };
+    if (code) {
+      var pair = el('div', 'mcpc-pair');
+      pair.appendChild(pairSwitch(pair));
+      pair.appendChild(tools);
+      pair.appendChild(code);
+      body.appendChild(pair);
+      if (parts.length) code.classList.add('is-running');
+      parts.forEach(function (x) {
+        var n = +x.getAttribute('data-step');
+        x.addEventListener('mouseenter', function () { mark(n, true); });
+        x.addEventListener('mouseleave', function () { mark(n, false); });
+      });
+    } else body.appendChild(tools);
+    var pre = code && code.querySelector('pre');
+    var show = function (part) { pre.scrollTo({ top: Math.max(0, part.offsetTop - 12), behavior: calm || instant ? 'auto' : 'smooth' }); };
     var steps = Promise.resolve();
-    calls.forEach(function (t) {
+    calls.forEach(function (t, i) {
       steps = steps.then(function () {
         var li = el('li', 'is-running', '<i class="fas fa-circle-notch" aria-hidden="true"></i><code></code><span></span>');
         li.querySelector('code').textContent = t.tool;
         li.querySelector('span').innerHTML = t.detail;
         ol.appendChild(li);
+        var part = partOf(i + 1);
+        if (part) {
+          part.classList.add('is-done');
+          show(part);
+          li.classList.add('has-code');
+          li.addEventListener('mouseenter', function () { mark(i + 1, true); });
+          li.addEventListener('mouseleave', function () { mark(i + 1, false); });
+          li.addEventListener('click', function () { show(part); });
+        }
         follow();
         return wait(calls.length > 2 ? 480 : 700).then(function () {
-          li.className = 'is-done';
-          li.querySelector('i').className = 'fas fa-check';
+          li.classList.replace('is-running', 'is-done');
+          if (part) li.replaceChild(el('b', 'mcpc-step', part.getAttribute('data-no')), li.querySelector('i'));
+          else if (parts.length) li.replaceChild(el('b', 'mcpc-step mcpc-step--extra', '<i class="fas fa-check" aria-hidden="true"></i>'), li.querySelector('i'));
+          else li.querySelector('i').className = 'fas fa-check';
         });
       });
     });
+    var end = function () {
+      if (!code) return;
+      code.classList.remove('is-running');
+      if (parts.length) pre.scrollTo({ top: 0, behavior: calm || instant ? 'auto' : 'smooth' });
+    };
     return steps.then(function () {
-      tools.querySelector('summary span').textContent = 'Used ' + calls.length + ' tool' + (calls.length === 1 ? '' : 's');
+      var used = calls.length + ' tool' + (calls.length === 1 ? '' : 's');
+      tools.querySelector('summary').innerHTML = code
+        ? '<i class="fas fa-plug" aria-hidden="true"></i> <span>With the MCP server</span> <small>' + used + ' used</small>'
+        : '<i class="fas fa-wrench" aria-hidden="true"></i> <span>Used ' + used + '</span>';
       return wait(250);
-    }).then(function () { tools.open = false; });
+    }).then(function () { if (code) end(); else tools.open = false; }, function (e) { end(); throw e; });
   }
 
   function play(text, it, switched) {
@@ -550,7 +688,7 @@
     try { history.replaceState(null, '', '#' + it.id); } catch (e) {}
     var w = who(it);
     var body = assistant(w.name, w.icon);
-    if (switched) body.appendChild(el('p', 'mcpc-matched', '<i class="fas fa-shuffle" aria-hidden="true"></i> Switched to the ' + esc(SERVERS[it.server].name) + ' server, which has the closer answer.'));
+    if (switched) body.appendChild(el('p', 'mcpc-matched', '<i class="fas fa-shuffle" aria-hidden="true"></i> Switched to the ' + esc(SERVERS[it.server].name) + ', which has the closer answer.'));
     if (!same(text, it.q)) {
       var n = el('p', 'mcpc-matched', '<i class="fas fa-route" aria-hidden="true"></i> Closest example prompt: <q></q>');
       n.querySelector('q').textContent = it.q;
@@ -643,8 +781,8 @@
     if (extra) row.appendChild(extra);
     if (asof) row.appendChild(el('span', 'mcpc-asof', '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> ' + asof));
     var name = srv === 'both' ? 'the Finance Toolkit and Finance Database MCP servers' : 'the ' + SERVERS[srv].name + ' MCP server';
-    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This answer was saved from the real server. Connect ' + name +
-      ' to Claude, ChatGPT or Cursor to ask this, or anything else, with live data.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
+    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This is a saved answer. For live data, run the Python code yourself or connect ' + name +
+      ' to Claude, ChatGPT or Cursor.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
     live.href = mcpPage(srv === 'fd' ? 'fd' : 'ft');
     var wrap = el('div', 'mcpc-end');
     wrap.appendChild(row);
@@ -657,7 +795,8 @@
   // charts, then the conclusion
   function playFeatured(body, c, docs) {
     var measures = (docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; });
-    return runTools(body, c.tools).then(function () {
+    var py = document.getElementById('mcpc-py-' + c.id);
+    return runTools(body, c.tools, py && py.content).then(function () {
       if (!c.intro) return;
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
@@ -955,15 +1094,16 @@
       var shown = content.querySelector('.docs-ill-chart');
       if (shown) result = { chart: shown.querySelector('.ft-chart'), table: shown.querySelector('.docs-ill-table__result') || shown.querySelector('.docs-output') };
       var h1 = page.querySelector('.page__title');
-      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result };
+      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result,
+        code: content.querySelector('[data-panel="python"].ft-chart-panel .highlight') };
     });
   }
 
   function playDoc(body, it, doc) {
     var d = it.doc;
     var asof = 'Saved answer from the documentation';
-    var args = d.a ? ', ' + esc(d.a) : '';
-    return runTools(body, [{ tool: d.tool || 'search_metrics', detail: 'indicator=' + esc(d.i) + args }]).then(function () {
+    var args = callArgs(d.a);
+    return runTools(body, [{ tool: d.tool || 'search_metrics', detail: callLine(docLine(doc.title || d.t, args), [['indicator', d.i]].concat(args)) }], doc.code).then(function () {
       // the documentation's own text, in its order, each formula where the text introduces it
       var flow = doc.flow || [];
       var first = flow[0] && flow[0].html ? flow[0] : null;
@@ -1016,7 +1156,7 @@
       if (doc.result.chart) return chartSpec(doc.result.chart).then(function (spec) {
         var got = spec && returned(spec);
         var step = body.querySelector('.mcpc-tools li');
-        if (got && got.text && step) step.querySelector('span').appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + esc(got.text)));
+        if (got && got.text && step) addReturned(step, esc(got.text));
         if (got && got.to) asof = 'Saved answer, data to ' + got.to;
         var said = spec && takeaway(spec, doc.title || d.i);
         if (!said) return;
@@ -1184,11 +1324,16 @@
   }
 
   // ---- Finance Database answers ----------------------------------------------------------------------
-  function argText(args) {
-    return Object.keys(args).filter(function (k) { return k !== 'show_columns'; }).map(function (k) {
+  function argList(args) {
+    return Object.keys(args).map(function (k) {
       var v = args[k];
-      return k + '=' + (typeof v === 'object' ? JSON.stringify(v) : v);
-    }).join(', ');
+      return [k, typeof v === 'object' ? JSON.stringify(v) : String(v)];
+    });
+  }
+  // the filters of a search in words: "Netherlands, Semiconductors, primary listings only"
+  function fdLine(args) {
+    if (args.selection) return 'The values of ' + args.selection.replace(/_/g, ' ') + (args.asset_class ? ' for ' + args.asset_class : '');
+    return fdFilters(args).map(function (f) { return f.replace(/^\w+ = /, ''); }).join(', ') || 'Every asset class';
   }
   // what the database holds for the asset class searched, before the result
   function fdIntro(a) {
@@ -1232,11 +1377,11 @@
     return out;
   }
   function playFd(body, a) {
-    return runTools(body, [{ tool: a.tool, detail: esc(argText(a.args)) || 'every asset class' }]).then(function () {
+    return runTools(body, [{ tool: a.tool, detail: callLine(fdLine(a.args), argList(a.args)) }], a.py && el('code', null, a.py)).then(function () {
       var step = body.querySelector('.mcpc-tools li span');
       var n = a.total || (a.values && a.values.length);
-      if (step && n) step.appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' +
-        n.toLocaleString('en-US') + (a.total ? (n === 1 ? ' match' : ' matches') : ' values') + (a.rows && a.total > a.rows.length ? ', the first ' + a.rows.length + ' on this page' : '')));
+      if (step && n) addReturned(step.parentNode, n.toLocaleString('en-US') + (a.total ? (n === 1 ? ' match' : ' matches') : ' values') +
+        (a.rows && a.total > a.rows.length ? ', the first ' + a.rows.length + ' on this page' : ''));
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
       return type(p, esc(fdIntro(a)));
@@ -1336,6 +1481,9 @@
       menuBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
     });
   });
+  // a tap next to the open list, or Escape, closes it
+  root.addEventListener('click', function (e) { if (e.target === root) closeSide(); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSide(); });
   $('[data-act="new"]').addEventListener('click', function () {
     clear();
     topic = null;

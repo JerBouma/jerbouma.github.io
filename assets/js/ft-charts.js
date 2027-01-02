@@ -103,7 +103,7 @@
     // the MCP card's Copy button copies the question
     var copy = box.querySelector('.ft-chart-panel__copy');
     if (copy) copy.addEventListener('click', function () {
-      var q = box.querySelector('.ft-chart-panel__question').textContent.trim();
+      var q = box.querySelector('.ft-chart-panel__question:not([hidden])').textContent.trim();
       var label = copy.querySelector('span');
       (navigator.clipboard ? navigator.clipboard.writeText(q) : Promise.reject()).then(function () {
         label.textContent = 'Copied';
@@ -212,7 +212,7 @@
         }
         case 'multiple': return v.toFixed(2) + 'x';
         // whole numbers, such as a number of companies or days
-        case 'count': return Math.round(v).toLocaleString('en-US');
+        case 'count': return (Math.round(v) || 0).toLocaleString('en-US'); // || 0: no "-0"
         case 'price': return (v < 0 ? '-$' : '$') + (Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('en-US') : Math.abs(v).toFixed(2));
         case 'ratio': return v.toFixed(2);
         // small values such as daily variances or option Greeks: three significant digits
@@ -259,20 +259,26 @@
         name: s.name,
         type: isBar ? 'bar' : 'line',
         // highlight: the index of one bar to set apart, e.g. a benchmark among the stocks
+        // valueLabels: each bar carries its value, above a gain and below a loss
         data: isBar && spec.highlight !== undefined && spec.series.length === 1
           ? s.data.map(function (v, j) { return j === spec.highlight ? { value: v, itemStyle: { color: PALETTE[2] } } : v; })
-          : s.data,
+          : isBar && spec.valueLabels
+            ? s.data.map(function (v) { return { value: v, label: { show: true, position: v < 0 ? 'bottom' : 'top', color: text, fontSize: 11, formatter: function () { return fmt(v); } } }; })
+            : s.data,
         // dots: markers only, for a level that jumps (the Parabolic SAR)
         // a dashed line is a level to compare with (e.g. the realized volatility), drawn without points
-        showSymbol: s.dots || (!many && !isBar && !s.dashed),
+        showSymbol: s.dots || (!many && !isBar && !s.dashed && spec.symbols !== false),
         symbolSize: s.dots ? 3 : 6,
         showAllSymbol: s.dots ? true : 'auto',
         smooth: false,
         connectNulls: false,
         // one series gets wide bars, several share the room of their category
         barMaxWidth: spec.series.filter(function (x) { return !x.reference; }).length === 1 ? 72 : 34,
-        itemStyle: { color: isClose ? css('--text-primary', '#f8fafc') : (s.color || PALETTE[i % PALETTE.length]), borderRadius: isBar && !spec.stack ? [4, 4, 0, 0] : 0 },
-        lineStyle: { width: s.dots ? 0 : isClose ? 2.2 : 1.8, type: s.dashed ? 'dashed' : 'solid' },
+        itemStyle: { color: isClose ? css('--text-primary', '#f8fafc') : (s.color || PALETTE[i % PALETTE.length]), borderRadius: isBar && !spec.stack ? (spec.xevery ? [1, 1, 0, 0] : [4, 4, 0, 0]) : 0 },
+        // xevery: many narrow bars, close together
+        barGap: isBar && spec.xevery ? '0%' : undefined,
+        barCategoryGap: isBar && spec.xevery ? '18%' : undefined,
+        lineStyle: { width: s.dots ? 0 : s.width || (isClose ? 2.2 : 1.8), type: s.dashed ? 'dashed' : 'solid' },
         emphasis: { focus: 'series' },
         smooth: !!spec.smooth,
         // area: fill under the line, fading out (drawdowns, cumulative values)
@@ -291,7 +297,7 @@
     if (spec.bands && series.length) {
       series[0].markArea = { silent: true, itemStyle: { color: 'rgba(148, 163, 184, 0.12)' },
         label: { color: muted, fontSize: 11, position: 'insideTop' },
-        data: spec.bands.map(function (b) { return [{ name: b.label || '', xAxis: b.from }, { xAxis: b.to }]; }) };
+        data: spec.bands.map(function (b) { return [{ name: b.label || '', xAxis: b.from, itemStyle: b.color ? { color: b.color } : undefined, label: b.color ? { fontSize: window.innerWidth < 520 ? 11 : 13, lineHeight: 16, color: css('--text-primary', '#f8fafc') } : undefined }, { xAxis: b.to }]; }) };
     }
     // markers: vertical lines at events, labelled
     if (spec.markers && series.length) {
@@ -352,6 +358,13 @@
       series.push({ name: '_low' + k, type: 'line', data: low, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false }, silent: true },
         { name: '_fill' + k, type: 'line', data: band, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: f.color || 'rgba(56, 189, 248, 0.14)', opacity: 1 }, tooltip: { show: false }, silent: true });
     });
+    // texts: a few words inside the plot, such as what a shaded area stands for:
+    // [{"x": "...", "y": -20, "text": "...", "color": "#a78bfa", "wide": true}], wide: not on a phone
+    (spec.texts || []).forEach(function (t, k) {
+      if (t.wide && window.innerWidth < 520) return;
+      series.push({ name: '_text' + k, type: 'scatter', data: [[t.x, t.y]], symbolSize: 0.1, silent: true, tooltip: { show: false }, z: 5, itemStyle: { opacity: 1 },
+        label: { show: true, position: 'inside', formatter: t.text, color: t.color || css('--text-primary', '#f8fafc'), fontSize: window.innerWidth < 520 ? 12 : 16, fontWeight: 600, lineHeight: window.innerWidth < 520 ? 14 : 19 } });
+    });
     var legendNames = spec.series.filter(function (s) { return !s.reference && !s.background; }).map(function (s) { return s.name; });
     // direct labels: a line chart of two to five series names each line at its end,
     // in its colour, instead of a legend to match colours against (FT, Datawrapper).
@@ -368,16 +381,17 @@
         var src = spec.series[i];
         if (!src || src.reference || src.background) return;
         var color = src.color || PALETTE[i % PALETTE.length];
-        se.endLabel = { show: true, formatter: '{a}', color: color, fontSize: 12, fontWeight: 600, distance: 6 };
+        se.endLabel = { show: true, formatter: spec.endValues ? '{a}\n' + fmt(src.data[src.data.length - 1]) : '{a}', color: color, fontSize: spec.endValues ? 14 : 12, lineHeight: spec.endValues ? 18 : undefined, fontWeight: 600, distance: 6 };
         se.labelLayout = { moveOverlap: 'shiftY' };
         se.emphasis = { focus: 'series', endLabel: { show: true } };
       });
-      labelRoom = Math.min(170, 14 + 7 * Math.max.apply(null, lines.map(function (s) { return String(s.name).length; })));
+      labelRoom = Math.min(170, 14 + (spec.siteFont ? 9 : 7) * Math.max.apply(null, lines.map(function (s) { return String(s.name).length; })));
     }
     return {
       animationDuration: 600,
       color: PALETTE,
-      textStyle: { fontFamily: 'inherit', color: text, fontSize: 13 },
+      // a canvas can't read 'inherit' and falls back to 10px; siteFont draws the sizes as set
+      textStyle: { fontFamily: spec.siteFont ? getComputedStyle(document.body).fontFamily : 'inherit', color: text, fontSize: 13 },
       grid: { left: 8, right: direct ? labelRoom : spec.axes && spec.axes.length > 2 ? (window.innerWidth < 520 ? 30 : 64) : 28, top: direct || solo ? 16 : 44, bottom: 12 + (spec.xname ? 26 : 0), containLabel: true },
       legend: { show: !direct && !solo, data: legendNames, top: 0, left: 0, textStyle: { color: text, fontSize: window.innerWidth < 520 ? 12 : 13 }, itemGap: window.innerWidth < 520 ? 8 : 10, icon: 'roundRect', itemWidth: 12, itemHeight: 8, type: 'scroll', pageTextStyle: { color: muted } },
       tooltip: {
@@ -400,7 +414,8 @@
         axisTick: { show: false },
         // many bars (the portfolio tickers): show every label, slanted; a long run of
         // years as bars (more than 60) labels only every few years, like a line
-        axisLabel: isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return Math.max.apply(null, String(v).split('\n').map(function (l) { return l.length; })); })) > 12) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: !(isBar && spec.x.length <= 6), interval: isBar && spec.x.length <= 6 ? 0 : 'auto', fontSize: window.innerWidth < 520 ? 11 : 12.5, lineHeight: 15 }
+        // xevery: a label at every fifth (or other) number, for many narrow bars
+        axisLabel: spec.xevery ? { color: muted, interval: function (i, v) { return Number(v) % spec.xevery === 0; }, fontSize: window.innerWidth < 520 ? 11 : 12.5 } : isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return Math.max.apply(null, String(v).split('\n').map(function (l) { return l.length; })); })) > 12) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: !(isBar && spec.x.length <= 6), interval: isBar && spec.x.length <= 6 ? 0 : 'auto', fontSize: window.innerWidth < 520 ? 11 : 12.5, lineHeight: 15 }
       },
       yAxis: spec.axes ? axesFor(spec, grid, muted) : [{
         // log: a log scale, for growth over a long stretch (cumulative returns)
@@ -1037,9 +1052,14 @@
         var box = left ? [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7] : [p[0] + 9, p[1] - 7, p[0] + 9 + w, p[1] + 7];
         if (box[2] > inst.getWidth()) box = [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7], left = true;
         if (clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = left ? 'left' : 'right'; }
+        else if (data.length <= 8) {
+          // with a few points every name counts: under the point, ending at it
+          box = [p[0] + 8 - w, p[1] + 9, p[0] + 8, p[1] + 23];
+          if (box[0] > 0 && clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = 'under'; }
+        }
       });
       inst.setOption({ series: [{ data: data.map(function (d, i) {
-        return Object.assign({}, d, { label: shown[i] ? { show: true, position: shown[i] } : { show: false } });
+        return Object.assign({}, d, { label: shown[i] === 'under' ? { show: true, position: 'bottom', align: 'right', offset: [8, 0] } : shown[i] ? { show: true, position: shown[i] } : { show: false } });
       }) }] });
     }
     draw();
@@ -1179,6 +1199,17 @@
   }
 
 
+  // a chart whose views each have their own code and question (parts= in _includes/ft-chart.html):
+  // the Python and MCP buttons show those of the open view
+  function showPart(box, label) {
+    var around = box.closest('.ft-chart-box');
+    if (!around) return;
+    Array.prototype.forEach.call(around.querySelectorAll('[data-part]'), function (p) {
+      p.hidden = p.getAttribute('data-part') !== label;
+    });
+    Array.prototype.forEach.call(around.querySelectorAll('.ft-chart-panel'), function (p) { p.scrollTop = 0; });
+  }
+
   // tabs with their own subtitle: one line under the title that follows the active tab
   function tabSubtitle(title, chart, specs) {
     if (chart.subtitle || !specs.some(function (s) { return s.subtitle; })) return function () {};
@@ -1265,6 +1296,7 @@
     var drawn = [];
     function show(i) {
       subtitle(i);
+      showPart(box, chart.panels[i].label);
       subs.forEach(function (sub, j) { sub.hidden = j !== i; });
       Array.prototype.forEach.call(tabs.children, function (x, j) { x.classList.toggle('is-active', j === i); });
       if (!drawn[i]) { drawn[i] = true; render(subs[i], Object.assign({}, chart.panels[i], { title: '', subtitle: '' })); }

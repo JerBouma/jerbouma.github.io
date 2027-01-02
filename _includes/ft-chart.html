@@ -9,28 +9,46 @@
   Optional, for the articles: code= (Markdown with a fenced Python block,
   usually captured into a variable) and mcp= (a question for the Finance Toolkit MCP
   server). Each adds a button to the chart's top right that lays the code or the
-  question over the dimmed chart (toggled in ft-charts.js).
+  question over the dimmed chart (toggled in ft-charts.js). A chart with several views can take
+  parts= instead: a list with the code and the question of each view (chart, python and mcp), of
+  which the buttons show the one that belongs to the open view.
 {%- endcomment -%}
+{%- capture ft_fence %}```python
+{% endcapture -%}
 {%- assign ft_src = include.src | default: "/assets/data/financetoolkit-charts.json" -%}
-{%- if include.code or include.mcp -%}
+{%- if include.code or include.mcp or include.parts -%}
 <div class="ft-chart-box">
 <div class="ft-chart-actions" role="group" aria-label="Behind this chart">
-{%- if include.code %}<button type="button" class="ft-chart-action" data-panel="python" aria-expanded="false" title="The Python code that returns this chart's data"><i class="fas fa-code" aria-hidden="true"></i><span>Python</span></button>{% endif -%}
-{%- if include.mcp %}<button type="button" class="ft-chart-action" data-panel="mcp" aria-expanded="false" title="The question to ask an AI assistant through the MCP server"><i class="fas fa-comment-dots" aria-hidden="true"></i><span>MCP</span></button>{% endif -%}
+{%- if include.code or include.parts %}<button type="button" class="ft-chart-action" data-panel="python" aria-expanded="false" title="The Python code that returns this chart's data"><i class="fas fa-code" aria-hidden="true"></i><span>Python</span></button>{% endif -%}
+{%- if include.mcp or include.parts %}<button type="button" class="ft-chart-action" data-panel="mcp" aria-expanded="false" title="The question to ask an AI assistant through the MCP server"><i class="fas fa-comment-dots" aria-hidden="true"></i><span>MCP</span></button>{% endif -%}
 </div>
 <div class="ft-chart" data-chart="{{ include.id }}" data-src="{{ ft_src }}?v={{ site.time | date: '%s' }}" role="figure" aria-label="{{ include.label | default: include.id }}">
   <div class="ft-chart__loading" aria-hidden="true"></div>
 </div>
-{%- if include.code %}
+{%- if include.code or include.parts %}
 <div class="ft-chart-panel" data-panel="python" hidden>
+{%- if include.parts %}
+{%- for part in include.parts %}
+<div class="ft-chart-part" data-part="{{ part.chart | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+{{ part.python | prepend: ft_fence | append: "```" | markdownify }}
+</div>
+{%- endfor %}
+{%- else %}
 {{ include.code | markdownify }}
+{%- endif %}
 </div>
 {%- endif -%}
-{%- if include.mcp %}
+{%- if include.mcp or include.parts %}
 <div class="ft-chart-panel" data-panel="mcp" hidden>
 <div class="ft-chart-panel__card">
 <p class="ft-chart-panel__label"><i class="fas fa-comment-dots" aria-hidden="true"></i> Ask your AI assistant</p>
+{%- if include.parts %}
+{%- for part in include.parts %}
+<p class="ft-chart-panel__question" data-part="{{ part.chart | escape }}"{% unless forloop.first %} hidden{% endunless %}>{{ part.mcp | strip | escape }}</p>
+{%- endfor %}
+{%- else %}
 <p class="ft-chart-panel__question">{{ include.mcp | strip | escape }}</p>
+{%- endif %}
 <div class="ft-chart-panel__foot">
 <p class="ft-chart-panel__note">Works in Claude, ChatGPT or any other client connected to the <a href="/projects/financetoolkit/mcp">Finance Toolkit MCP server</a>.</p>
 <button type="button" class="ft-chart-panel__copy"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>

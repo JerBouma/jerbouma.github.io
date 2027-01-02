@@ -1,0 +1,1 @@
+{"charts":{"bayesian_inference":{"title":"Expected Return Before and After the View","type":"bar","x":["AAPL","MSFT","KO","JPM"],"series":[{"name":"Implied Return","data":[0.1923,0.167,0.0727,0.117]},{"name":"Black-Litterman Return","data":[0.2051,0.1793,0.0963,0.132]}],"format":"percent","subtitle":"Yearly, with the view that Coca-Cola returns 12%"}}}

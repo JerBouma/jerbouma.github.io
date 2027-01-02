@@ -104,6 +104,14 @@ module DocsMarkdownCopies
     return table(el) if tag == "table"
     # an illustration is told in words, its labels alone say little
     return "\n\n(Illustration: #{el.attr['aria-label']})\n\n" if classes(el).split.include?("docs-ill")
+    # the terms of the formula under a drawing: symbol, name and value on a line
+    if classes(el).split.include?("docs-ill-values")
+      rows = el.children.select { |c| c.type == :html_element }.map do |row|
+        *term, value = row.children.select { |c| c.type == :html_element }.map { |c| plain(c).strip.gsub(/\\[()]/, "$") }.reject(&:empty?)
+        "- #{term.join(' ')}: #{value}"
+      end
+      return "\n\n#{rows.join("\n")}\n\n"
+    end
     if tag == "pre"
       lang = el.attr["class"].to_s[/language-(\w+)/, 1]
       return "\n\n```#{lang}\n#{plain(el).rstrip}\n```\n\n"

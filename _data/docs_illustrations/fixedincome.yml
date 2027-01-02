@@ -1,6 +1,10 @@
 # See ratios.yml for how an entry works.
 
 macaulay-duration:
+  title: "The payments of the bond are received after 4.17 years on average"
+  names:
+    "t \\cdot \\text{PV}_{t}": "Payments times their years, summed"
+  yaxis: "Value today of the payment | "
   lead: >-
     Take a bond that pays 10 a year for five years and then repays 100, at a yield of 10%. Its payments are worth
     100 together today. Counted times the years you wait for each they add up to 417, so the average wait is 4.17
@@ -14,13 +18,15 @@ macaulay-duration:
     The longest US Treasury below matures in almost 30 years, but its interest payments bring the duration down
     to about 15 years:
   alt: "Five yearly payments as bars, the last one by far the largest, balancing on a point at 4.17 years."
-  title: "The payments of the bond balance at 4.17 years"
-
 3-month-interest-rate:
   chart: >-
     The three-month rate in the United States rose from 5.15% in May 2023 to a peak of 5.49% in September
     2023, while Germany's went from 3.37% to 3.97% in October:
 affordable-loan:
+  names:
+    "P": "Monthly payment"
+    "r": "Interest rate per month"
+    "n": "Number of payments | 360 months"
   lead: >-
     Take a monthly budget of 1,500 for a mortgage over 30 years, which is 360 payments, at a rate of 4% a year or
     0.333% a month. Part of every payment is interest, so the budget repays a loan of:
@@ -37,6 +43,9 @@ affordable-loan:
     "n": v
   title: A 1,500 monthly payment over 30 years repays a loan of 314,192
 amortization-schedule:
+  names:
+    "r": "Monthly interest rate | 0.598%"
+  yaxis: "Interest in the month | $"
   lead: >-
     Take a loan of 400,000 at 7.18% a year, repaid in 360 monthly payments of 2,709.74. The first payment
     is mostly interest:
@@ -53,6 +62,9 @@ amortization-schedule:
   title: "The first payments are mostly interest, the last ones hardly"
 
 asset-swap-spread:
+  title: "Asset swap spread of 0.43%: a difference of 2 points over an annuity of 4.6"
+  names:
+    "Curve Price": "Dirty price on the swap curve"
   lead: >-
     Take a bond priced at 101 in the market and worth 103 when its cash flows are discounted on the swap curve.
     The gap, spread over the 4.6 annuity of the swap, is the asset swap spread:
@@ -67,8 +79,11 @@ asset-swap-spread:
     Curve Price: a
     Dirty Price: o
     Annuity: v
-  title: 'Asset swap spread: a gap of 2 points over an annuity of 4.6, or 0.43%'
 bank-of-england-yield-curve:
+  names:
+    "r": "Zero rate for the maturity | 4%"
+    "t": "Years until the payment | 10 years"
+  yaxis: "Value today of 1 pound | "
   lead: >-
     Take a rate of 4% on British government loans of ten years. One pound that is paid back in ten years
     is then worth 67 pence today. The Bank of England gives such a rate for every maturity, and each has
@@ -83,6 +98,8 @@ bank-of-england-yield-curve:
     t: o
   formula: 0
 bond-analytics:
+  names:
+    "\\text{PV}_{t}": "Present value of each payment"
   lead: >-
     Take a five-year bond that pays 1 every half year and repays 100 at the end, at a yield of 4%. Its price is
     the present value of each payment, and the final repayment makes up most of it:
@@ -95,6 +112,7 @@ bond-analytics:
   title: "Worth 91.02 today: 8.16 from nine coupons and 82.86 from the last payment"
   chart: 'Four ten-year bonds that differ in coupon and yield, with everything there is to know about their price:'
 bond-equivalent-yield:
+  yaxis: "Price per 100 of face value | "
   lead: >-
     Take a Treasury bill of 100 that costs 99.2 and matures in 91 days. The discount yield counts the
     gain of 0.8 against the 100 and a year of 360 days. The bond-equivalent yield counts it against the
@@ -112,6 +130,10 @@ bond-equivalent-yield:
     Discount Yield: a
     Days to Maturity: o
 bond-universe:
+  title: "G-spread of 0.8 points: a bond yield of 5.0% less the Treasury yield of 4.2%"
+  names:
+    "y": "Yield to maturity of the bond | 5.0%"
+    "\\text{Treasury Par Yield}(T)": "Treasury par yield at maturity | 4.2%"
   lead: >-
     Take a corporate bond that yields 5.0%, with a Treasury of the same maturity that yields 4.2%. The G-spread
     is the part of the yield above the Treasury:
@@ -125,8 +147,9 @@ bond-universe:
   color:
     "y": a
     "\\text{Treasury Par Yield}(T)": o
-  title: 'G-spread: a 5.0% bond yield less the 4.2% Treasury leaves 0.8 points'
 breakeven-inflation-rate:
+  title: "Breakeven inflation of 2.3%: the difference between the two yields"
+  yaxis: "Yield of US government bonds | %"
   lead: >-
     Take a nominal Treasury that yields 4.6% and an inflation-protected bond that yields 2.3% after inflation,
     both for the same maturity. The gap between the two is the inflation the market expects:
@@ -140,13 +163,16 @@ breakeven-inflation-rate:
     Real Yield: o
   numbers: "[a:4.6\\%] - [o:2.3\\%] = 2.3\\%"
   alt: "Two yield curves, normal Treasuries above inflation-protected ones. At ten years they are 4.6% and 2.3%."
-  title: "The gap between the two yields, 2.3%, is the expected inflation"
-
 broad-general-collateral-rate-bgcr:
   chart: >-
     The broad general collateral rate peaked at 5.35% in late December 2023, reached a low of 3.62% in
     December 2025 and ended the year at 3.82%:
 bucketed-delta:
+  names:
+    "\\text{CF}_{t}": "Cash flow of the bond | 6 and 106"
+    "\\text{Zero Rate}_{t}": "Zero rate for the year | 3%"
+    "t": "Years until the cash flow | 1 and 2 years"
+  yaxis: "Change of the price | "
   lead: >-
     Take a two-year bond with a 6% coupon, priced at a zero rate of 3% for both years. A point more on the two-year
     rate alone takes 1.91 off its price of 105.74, and a point more on the one-year rate only 0.06, as most of the
@@ -165,6 +191,7 @@ bucketed-delta:
   title: "The price depends almost entirely on the two-year rate"
 
 carry-and-roll-down:
+  yaxis: "Yield of the bond | %"
   lead: >-
     Take a five-year bond that earns 4.5% and is financed at 3.0%. Over one year it earns the carry, 1.5 points,
     and as it ages it is priced on the 4.2% rate of a four-year bond, which adds the roll-down:
@@ -181,6 +208,11 @@ carry-and-roll-down:
   alt: "A rising yield curve above a financing rate of 3.0%. The bond yields 4.5% with five years to go and rolls down the curve to 4.2% with four."
 
 convexity:
+  title: "Convexity of 73.6 for a 10-year bond: the price lies above the straight line"
+  names:
+    "\\text{Dirty Price}(\\text{YTM} + 0.0001)": "Dirty price at yield plus 1 basis point"
+    "\\text{Dirty Price}(\\text{YTM} - 0.0001)": "Dirty price at yield minus 1 basis point"
+  yaxis: "Price per 100 of face value | "
   lead: >-
     Take a 10-year bond with a 5% coupon, which costs 100 at a yield of 5%. Its price gains more from a lower yield
     than it loses from a higher one, so the average of the two lies above 100. The formula takes a step of 0.01
@@ -198,12 +230,15 @@ convexity:
     "\\text{Dirty Price}(\\text{YTM} + 0.0001)": o
     "\\text{Dirty Price}(\\text{YTM} - 0.0001)": a
     Dirty Price: v
-  title: 'Convexity of a 10-year bond: 73.6, so the price curve bends up'
 corporate-bond-yields:
   chart: >-
     The spread of all corporate ratings over government bonds stood at 1.00% in March 2026 and 0.85% in
     August, and the BBB five-year spread fell from 1.23% to 0.99%:
 corporate-borrowing-cost-ecb:
+  title: "Width is the share of the new loans, height is the interest rate"
+  names:
+    "w_{k}": "Share of the new loans | 60% and 40%"
+    "r_{k}": "Rate on the new loans | 3.2% and 4.2%"
   lead: >-
     Take a bank loan book for companies split into two groups: 60% of new loans at a rate of 3.2%, and
     40% at 4.2%. The composite cost is the weighted average of the two rates:
@@ -218,6 +253,8 @@ corporate-borrowing-cost-ecb:
     w_{k}: a
     r_{k}: o
 credit-default-swap-cds-spread:
+  names:
+    "\\text{RPV}_{01}": "Risky annuity (RPV01) | 4.0"
   lead: >-
     Take a credit default swap on 100 of debt. The payment it makes if the issuer defaults is worth 3 today, as
     a default is only a small chance. A premium of 1 a year for as long as the issuer survives is worth 4.0, so
@@ -240,6 +277,8 @@ deposit-facility-ecb:
     The deposit facility rate fell from 4.00% in December 2023 to 2.00% by June 2025, and was still 2.00%
     at the end of 2025:
 dollar-duration:
+  title: "One point more yield lowers a price of 100 by 1.88"
+  yaxis: "Price per 100 of face value | "
   lead: >-
     Take a two-year bond with a 5% coupon that costs 100 at a yield of 5%. Its modified duration is 1.88,
     so each 100 of value loses 1.88 for each point the yield rises:
@@ -253,13 +292,13 @@ dollar-duration:
     Modified Duration: a
     Dirty Price: o
   alt: "The price of a bond against its yield. From 5% to 6% the line falls by 1.88, from 100 to 98.12."
-  title: "A point more yield takes 1.88 off a price of 100"
-
 duration-metrics:
-  lead: >-
-    Take a five-year bond with a 4% coupon at a yield of 6%. Its Macaulay duration is 4.558 years. Divided by 1.03,
-    which is 1 and half the yield, it becomes a modified duration of 4.425: a point more yield costs about 4.4%
-    of the price:
+  title: "Modified duration of 4.425: one point more yield lowers the price by about 4.4%"
+  names:
+    "Macaulay Duration": "Macaulay duration | 4.558 years"
+    "YTM": "Yield to maturity | 6%"
+  yaxis: "Price per 100 of face value | "
+  lead: "Take a five-year bond with a 4% coupon at a yield of 6%. Its Macaulay duration is 4.558 years. Divided by 1.03, which is 1 plus half the yield, it becomes a modified duration of 4.425: a point more yield costs about 4.4% of the price:"
   draw: true
   chart: >-
     Modified duration rises from 1.9 years for the bond due in October 2028 to 14.9 years for the one due in August
@@ -269,10 +308,14 @@ duration-metrics:
     Macaulay Duration: a
     YTM: o
   numbers: "\\frac{[a:4.558]}{1 + \\frac{[o:6\\%]}{2}} = 4.425"
-  title: 'Modified duration 4.425: a point more yield costs about 4.4% of the price'
   alt: "The price of a bond falls in a curve as its yield rises. A straight line touches it at 6%, and one point further it is 4.4% lower."
 
 effective-duration:
+  title: "Effective duration of 2.82: the price changes about 2.8% for each point of yield"
+  names:
+    "\\text{Dirty Price}(\\text{YTM} - 0.01)": "Dirty price at yield minus 1 point"
+    "\\text{Dirty Price}(\\text{YTM} + 0.01)": "Dirty price at yield plus 1 point"
+  yaxis: "Price per 100 of face value | "
   lead: >-
     Take a three-year bond with a 3% coupon, priced at a yield of 5%. Reprice it at 4% and at 6%: the gap between
     the two prices, relative to the price, shows how far it moves with the yield:
@@ -286,10 +329,12 @@ effective-duration:
     "\\text{Dirty Price}(\\text{YTM} - 0.01)": a
     "\\text{Dirty Price}(\\text{YTM} + 0.01)": o
     Dirty Price: v
-  title: 'Effective duration of 2.82: the price moves about 2.8% a point'
   alt: "The price of a bond against its yield, with 97.20 at 4%, 94.49 at 5% and 91.87 at 6%."
 
 effective-yield:
+  names:
+    "w_{i}": "Weight of the bond in the index | 60% and 40%"
+    "y_{i}": "Yield of each bond | 4.0% and 5.0%"
   lead: >-
     Take an index of two bonds: 60% of its value in a bond that yields 4.0% and 40% in a bond that yields 5.0%.
     The effective yield of the index is the weighted average, the yield each dollar of the index earns:
@@ -309,6 +354,9 @@ eiopa-risk-free-rate:
     The UK curve falls from 4.45% at one year to 3.76% at one hundred and fifty years, after peaking at
     5.33% at thirty years, while the euro curve stays between 3.27% and 3.58%:
 eiopa-symmetric-adjustment:
+  names:
+    "CI": "Current level of the index | 110"
+    "AI": "Average level of the index over 36 months | 100"
   lead: >-
     Take an equity index at 110 with an average of 100 over the last 36 months. It is 10% above its average,
     2 points more than the 8% in the formula, and half of that is added to the capital charge:
@@ -326,6 +374,9 @@ euro-interbank-offered-rate-euribor:
     Euribor fell from 3.86% for one month in December 2023 to 1.92% in December 2025, while the twelve-month
     rate ended at 2.27%:
 excess-bond-premium:
+  names:
+    "S_{i,t}": "Spread of the bond | 1.0 points"
+    "\\text{Fitted S}_{i,t}": "Spread predicted from default risk | 0.6 points"
   lead: >-
     Take a corporate spread of 1.0 point over Treasuries. The part a bond spread would pay for expected
     default is 0.6 points, judged on the issuer's distance to default. The rest, 0.4 points, is the excess
@@ -341,14 +392,15 @@ excess-bond-premium:
     S_{i,t}: a
     "\\text{Fitted S}_{i,t}": o
 federal-reserve-svensson-parameters:
-  lead: >-
-    Take a fitted curve with a level of 4.2%, a slope of -1 point, a first hump of 1.5 points with its
-    decay at 2.5 years and a second of 1 point with its decay at 10 years. At a maturity of ten years
-    the four add up to:
+  names:
+    "\\beta_{0}": "Level of the curve | 4.2%"
+    "\\beta_{1}": "Slope of the curve | 1 x 0.245"
+    "\\beta_{2}": "First curvature term | 1.5 x 0.227"
+    "\\beta_{3}": "Second curvature term | 1 x 0.264"
+  yaxis: "Yield of the curve | %"
+  lead: "Take a fitted curve with a level of 4.2%, a slope of -1 point, a first curvature term of 1.5 points with its decay at 2.5 years and a second of 1 point with its decay at 10 years. At a maturity of ten years the four add up to:"
+  alt: "Four lines by maturity: a flat level, a slope that fades from below, and two curvature terms, with the fitted yield as their sum."
   draw: true
-  alt: >-
-    Four lines by maturity: a flat level, a slope that fades from below, and two humps, with the fitted
-    yield as their sum.
   chart: 'The slope factor stayed between 3.83% and 4.12% from May to August 2026, and was 4.05% in October:'
   formula: 0
   numbers: "[a:4.2] - [o:1 \\cdot 0.245] + [v:1.5 \\cdot 0.227] + [g:1 \\cdot 0.264] = 4.56"
@@ -375,10 +427,17 @@ financial-stress-index-ciss:
     The US financial stress index reached 0.0493 in July 2026, its peak in the period, while the euro
     area peaked at 0.0205 in August:
 fitted-bond-curve:
-  lead: >-
-    Take a curve fitted to the prices of a group of bonds, with a level of 4.5%, a slope of -1.2 points and humps
-    of 0.8 and 0.6 points. At a maturity of seven years the slope still counts for 0.277, the first hump for 0.247
-    and the second for 0.236:
+  title: "Yield at seven years of 4.51%: a level, a slope and two curvatures"
+  names:
+    "\\beta_{0}": "Level of the curve | 4.5%"
+    "\\beta_{1}": "Slope coefficient | -1.2"
+    "L_{1}": "Share of the slope left at this maturity | 0.277"
+    "\\beta_{2}": "First curvature coefficient | 0.8"
+    "C_{1}": "Share of the first curvature at this maturity | 0.247"
+    "\\beta_{3}": "Second curvature coefficient | 0.6"
+    "C_{2}": "Share of the second curvature at this maturity | 0.236"
+  yaxis: "Rate of the curve | %"
+  lead: "Take a curve fitted to the prices of a group of bonds, with a level of 4.5%, a slope of -1.2 points and curvature terms of 0.8 and 0.6 points. At a maturity of seven years the slope still counts for 0.277, the first curvature term for 0.247 and the second for 0.236:"
   draw: true
   formula: 6
   chart: >-
@@ -393,10 +452,17 @@ fitted-bond-curve:
     C_{1}: v
     "\\beta_{3}": g
     C_{2}: g
-  title: 'Yield at seven years: a level, a slope and two bulges give 4.51%'
   alt: "The yields of eleven bonds as dots, the curve fitted through them and its four parts. At seven years they add up to 4.51."
 
 forward-inflation-index:
+  title: "Index of 300 becomes 309.1 in a year: 2% inflation and a seasonal factor of 1.01"
+  names:
+    "I(0)": "Index of the base month | 300"
+    "K\\left(\\frac{m}{12}\\right)": "Zero inflation swap rate | 2%"
+    "m": "Months after the base month | 12 months"
+    "S_{M}": "Seasonal factor of the month | 1.01"
+    "S_{B}": "Seasonal factor of the base month | 1.00"
+  yaxis: "Price index | "
   lead: >-
     Take a price index at 300, inflation swaps that price 2% a year, and a month twelve months away in which prices
     are usually 1% above their trend. The base month has no seasonal effect:
@@ -415,8 +481,13 @@ forward-inflation-index:
     m: v
     S_{M}: g
     S_{B}: "y"
-  title: 'Index of 300 becomes 309.1 in a year: 2% inflation and a 1% season'
 forward-rate:
+  names:
+    "r_{2}": "Zero rate for two years | 4.5%"
+    "t_{2}": "Years to the far maturity | 2 years"
+    "r_{1}": "Zero rate for one year | 4%"
+    "t_{1}": "Years to the near maturity | 1 year"
+  yaxis: "Growth of 100 | "
   lead: >-
     Take an investor who can lend for two years at 4.5% a year, or for one year at 4% and then again for
     the second year. Both ways must end at the same amount, which fixes the forward rate for the second
@@ -437,6 +508,11 @@ forward-rate:
     r_{1}: o
     t_{1}: v
 forward-rate-agreements-fras:
+  names:
+    "P(\\text{Start})": "Discount factor at the start | 0.98"
+    "P(\\text{End})": "Discount factor at the end | 0.97"
+    "\\tau": "Length of the period in years | 0.25"
+  yaxis: "Worth today of 1 | "
   lead: >-
     Take a forward rate agreement that starts in three months and ends in six. Two discount factors, one
     for each date, give the simple interest rate agreed today for the three months in between:
@@ -452,6 +528,11 @@ forward-rate-agreements-fras:
     P(\text{End}): o
     "\\tau": v
 fx-forward-rates:
+  names:
+    "r_{\\text{country}}": "Zero rate of the country | 3%"
+    "T": "Years until the forward | 1 year"
+    "r_{\\text{base}}": "Zero rate of the base currency | 1%"
+  yaxis: "Growth of 100 | "
   lead: >-
     Take a currency with a spot rate of 1.0000 per unit of the base currency, an interest rate of 3% in
     its own market and 1% in the base currency's, for one year. The forward rate is the spot rate adjusted
@@ -471,6 +552,10 @@ fx-forward-rates:
 government-bond-yield-curve:
   chart: 'The German curve on the last day shown rises from 3.02% at one year to 4.03% at thirty years:'
 hqm-corporate-bond-spread:
+  names:
+    "\\text{HQM Corporate Par Yield}(T)": "Corporate par yield at maturity T | 4.9%"
+    "\\text{Treasury Constant Maturity Yield}(T)": "Treasury yield at maturity T | 4.4%"
+  yaxis: "Yield by maturity | %"
   reword:
     "The formula for the HQM spread is as follows": "Where the maturities T are 2, 5, 10 and 30 years, and both yields are monthly averages."
   lead: >-
@@ -491,6 +576,9 @@ hqm-corporate-bond-yield-curve:
     The hundred-year yield on the high-quality corporate curve rose from 6.53% in March 2026 to 7.02%
     in August, the highest of the six months shown:
 i-spread:
+  names:
+    "\\text{Swap Rate}(T)": "Par swap rate at maturity T | 4.3%"
+  yaxis: "Yield | %"
   lead: >-
     Take a corporate bond that yields 4.8% and a par swap of the same maturity that pays 4.3%. The I-spread
     is the yield above the swap rate:
@@ -511,6 +599,9 @@ implied-default-probability:
     The implied ten-year default probability is 7.69% for AAA, 17.58% for BBB and 88.92% for CCC, against
     0.80% for AAA and 1.91% for BBB over one year:
 inflation-swap-rate:
+  names:
+    "n(T)": "Nominal zero rate at maturity T | 4.5%"
+    "r(T)": "Real zero rate at maturity T | 2.5%"
   lead: >-
     Take a nominal zero-coupon yield of 4.5% and a real yield of 2.5% for the same maturity. The inflation
     swap rate is the inflation at which both grow to the same amount:
@@ -525,6 +616,10 @@ inflation-swap-rate:
     n(T): a
     r(T): o
 instantaneous-forward-curve:
+  names:
+    "P_{d,t}": "Change of the discount factor per year | -0.0303"
+    "P_{t}": "Discount factor at maturity t | 0.607"
+  yaxis: "Worth today of 1 paid later | "
   lead: >-
     Take a curve of discount factors that stands at 0.607 for a payment in ten years, and falls there at a pace
     of 0.0303 a year. Money lent at that moment for an instant earns that fall relative to the factor:
@@ -542,6 +637,13 @@ instantaneous-forward-curve:
     P_{t}: a
   title: 'Discount factor falls 0.0303 a year at ten years: a forward rate of 5.0%'
 issuer-spreads:
+  names:
+    "s(a)": "Spread at the shorter maturity | 0.5 points"
+    "s(b)": "Spread at the longer maturity | 1.0 points"
+    "T": "Maturity of the interpolated spread | 5 years"
+    "a": "Shorter maturity | 2 years"
+    "b": "Longer maturity | 10 years"
+  yaxis: "Spread of the issuer | "
   lead: >-
     Take an issuer whose bonds have spreads of 0.5 point at two years and 1.0 point at ten years. The spread at
     five years is found by interpolating in a straight line between the two bonds:
@@ -560,6 +662,11 @@ issuer-spreads:
     b: "y"
   title: 'Spread at five years: 0.69 points, between 0.5 at two years and 1.0 at ten'
 key-rate-duration:
+  names:
+    "\\text{Dirty Price}(\\text{Key Rate} + \\Delta y)": "Dirty price when the key rate rises | 93.10"
+    "\\text{Dirty Price}(\\text{Key Rate} - \\Delta y)": "Dirty price when the key rate falls | 107.62"
+    "\\Delta y": "Size of the shift | 1%"
+  yaxis: "Price per 100 of face value | "
   lead: >-
     Take a ten-year bond with a 4% coupon that costs 100. Move only the ten-year point of the curve by
     one point each way, with the other maturities following in part, and see how far its price moves:
@@ -589,6 +696,12 @@ kim-wright-term-premium:
     Fitted Yield: a
     Expected Short Rate: o
 loan-payment:
+  title: "A loan of 300,000 is repaid with 360 payments of 1,432"
+  names:
+    "L": "Amount borrowed | 300,000"
+    "r": "Interest rate per month | 0.333%"
+    "n": "Number of payments | 360 months"
+  yaxis: "Loan left, in thousands | "
   lead: >-
     Take a mortgage of 300,000 at 4% a year, or 0.333% a month, over 30 years. That is 360 payments, which
     repay the loan and add 215,610 of interest:
@@ -603,13 +716,16 @@ loan-payment:
     r: o
     "n": v
   alt: "A loan of 300,000 that falls to zero over 30 years, slowly at first and faster at the end."
-  title: "A loan of 300,000 is gone after 360 payments of 1,432"
-
 marginal-lending-facility-ecb:
   chart: >-
     The marginal lending facility rate fell from 4.75% in December 2023 to 2.40% in June 2025, and stood
     at the same level at the end of 2025:
 mcculloch-cubic-spline:
+  title: "Three basis functions at 0, 5 and 10 years add up to 0.91 at 2.5 years"
+  names:
+    "c_{j}": "Coefficient of each basis function | 1, 0.82 and 0.65"
+    "B_{j,t}": "Basis function at maturity t | 0.5 and 0"
+  yaxis: "Discount factor | "
   lead: >-
     Take three basis functions, drawn here as triangles, that peak at 0, 5 and 10 years, with coefficients of 1,
     0.82 and 0.65. Halfway between the first two, at 2.5 years, each of those counts for half:
@@ -625,7 +741,6 @@ mcculloch-cubic-spline:
   color:
     c_{j}: a
     B_{j,t}: o
-  title: Three basis triangles at 0, 5 and 10 years add to 0.91 at 2.5 years
 moody-s-corporate-bond-yields:
   lead: >-
     Take an Aaa bond that yields 5.1% and a Baa bond that yields 6.0%. The gap between them is the extra yield for
@@ -642,9 +757,15 @@ moody-s-corporate-bond-yields:
     Aaa Yield: o
   title: 'Baa bonds yield 0.9 points more than Aaa bonds: 6.0% against 5.1%'
 nelson-siegel-fitted-bond-curve:
-  lead: >-
-    Take a curve fitted to bond prices with a level of 4.3%, a slope of -1 point and a hump of 1 point, with its
-    decay at 2 years. At five years the slope still counts for 0.367 and the hump for 0.285:
+  names:
+    "\\beta_{0}": "Level of the curve | 4.3%"
+    "\\beta_{1}": "Slope coefficient | -1%"
+    "L_{1}": "Share of the slope left at this maturity | 0.367"
+    "\\beta_{2}": "Curvature coefficient | 1%"
+    "C_{1}": "Share of the curvature at this maturity | 0.285"
+  yaxis: "Yield of the curve | %"
+  title: "Yield at five years of 4.22%: a level, a slope and a curvature"
+  lead: "Take a curve fitted to bond prices with a level of 4.3%, a slope of -1 point and a curvature term of 1 point, with its decay at 2 years. At five years the slope still counts for 0.367 and the curvature for 0.285:"
   draw: true
   formula: 2
   chart: >-
@@ -657,10 +778,17 @@ nelson-siegel-fitted-bond-curve:
     L_{1}: o
     "\\beta_{2}": v
     C_{1}: v
-  title: 'Yield at five years of 4.22%: a level, a slope and a bulge'
   alt: "The yields of ten bonds as dots, the curve fitted through them and its three parts. At five years they add up to 4.22."
 
 nelson-siegel-model:
+  title: "Yield at five years of 3.54%: a level, a slope and a curvature"
+  names:
+    "\\beta_{0}": "Level, the yield at very long maturities | 3.5%"
+    "\\beta_{1}": "Slope | 1%"
+    "L_{1}": "Share of the slope left at this maturity | 0.289"
+    "\\beta_{2}": "Curvature | -1%"
+    "C_{1}": "Share of the curvature at this maturity | 0.254"
+  yaxis: "Yield | %"
   lead: >-
     Take a curve with a level of 3.5%, a slope of 1 point and a trough of -1 point, with its decay at 1.5 years.
     At five years the slope still counts for 0.289 and the trough for 0.254:
@@ -675,13 +803,21 @@ nelson-siegel-model:
     L_{1}: o
     "\\beta_{2}": v
     C_{1}: v
-  title: Yield at five years, 3.54%, from a level, a slope and a dip
   alt: "A rate curve and the three parts it is made of: a flat level of 3.5, a slope that fades out and a trough at short maturities. At five years they add up to 3.54."
 
 nelson-siegel-svensson:
-  lead: >-
-    Take a curve with a level of 4%, a slope of -1.5 points, a first hump of 2 points and a second of -1 point.
-    At a maturity of five years the slope counts for 0.367, the first hump for 0.285 and the second for 0.208:
+  names:
+    "\\beta_{0}": "Level of the curve | 4%"
+    "\\beta_{1}": "Slope coefficient | -1.5%"
+    "L_{1}": "Share of the slope left at this maturity | 0.367"
+    "\\beta_{2}": "First curvature coefficient | 2%"
+    "C_{1}": "Share of the first curvature at this maturity | 0.285"
+    "\\beta_{3}": "Second curvature coefficient | -1%"
+    "C_{2}": "Share of the second curvature at this maturity | 0.208"
+  yaxis: "Yield of the curve | %"
+  title: "Yield at five years of 3.81%: a level, a slope and two curvatures"
+  lead: "Take a curve with a level of 4%, a slope of -1.5 points, a first curvature term of 2 points and a second of -1 point. At a maturity of five years the slope counts for 0.367, the first curvature term for 0.285 and the second for 0.208:"
+  alt: "A rate curve and the four parts it is made of: a flat level of 4, a slope that fades out, a first curvature term and a second one further out. At five years they add up to 3.81."
   draw: true
   chart: >-
     Over the five days shown the level factor falls from 4.09% to 3.95%, and the slope factor rises from -1.73%
@@ -696,9 +832,6 @@ nelson-siegel-svensson:
     C_{1}: v
     "\\beta_{3}": g
     C_{2}: g
-  title: 'Yield at five years of 3.81%: a level, a slope and two humps'
-  alt: "A rate curve and the four parts it is made of: a flat level of 4, a slope that fades out, a first hump and a second one further out. At five years they add up to 3.81."
-
 option-adjusted-spread-oas:
   chart: >-
     The spread of the one-to-three-year bucket fell from 0.78% to 0.74% in the first half of January 2024,
@@ -706,6 +839,10 @@ option-adjusted-spread-oas:
 overnight-bank-funding-rate-obfr:
   chart: 'The overnight bank funding rate peaked at 5.33% in March 2024 and ended 2025 at 3.65%:'
 par-yield:
+  names:
+    "\\text{DF}(t_{n})": "Discount factor at maturity | 0.96"
+    "\\text{DF}(t_{i})": "Discount factors of the coupons | 0.98 and 0.96"
+    "a": "Elapsed part of the coupon period | 0"
   lead: >-
     Take a one-year bond that pays a coupon every half year and is priced at par, right after a coupon so nothing
     has accrued. The discount factors of its two payment dates give the coupon that makes the price 100:
@@ -721,6 +858,12 @@ par-yield:
     a: m
   title: 'Par yield 4.12%: the coupon at which a one-year bond is worth exactly 100'
 present-value:
+  names:
+    "C": "Coupon paid each half year | 4"
+    "s(t_{i})": "Zero rate at the payment time | 8%"
+    "F": "Face value | 100"
+    "s(t_{n})": "Zero rate at maturity | 8%"
+  yaxis: "Value today of each payment | "
   lead: >-
     Take a two-year bond that pays 4 every half year and repays 100 at the end, at a market yield of 8%.
     Each payment is worth less the later it comes, and together they are worth:
@@ -741,6 +884,10 @@ present-value:
   title: "Payments of 116 over two years are worth 100 today"
 
 rate-shift-ladder:
+  names:
+    "\\text{PV}(\\text{Shift})": "Price after the shift | 97.34"
+    "\\text{PV}(0)": "Price today | 100"
+  yaxis: "Price per 100 of face value | "
   lead: >-
     Take a three-year bond with a 6% coupon, which costs 100 at a yield of 6%. The ladder prices it again
     for each shift of the whole curve. One point up it makes a loss of:
@@ -757,6 +904,9 @@ rate-shift-ladder:
     "\\text{PV}(\\text{Shift})": a
     "\\text{PV}(0)": o
 rating-transition-matrix:
+  names:
+    "\\text{Count}_{i,j}": "Issuers that end in the category | 96"
+    "\\text{Count}_{i,k}": "Issuers that started in the rating | 100"
   lead: >-
     Take 100 issuers rated BBB at the start of the year. Within a year about 96 of them keep the rating,
     and the other 4 are upgraded or downgraded, or default:
@@ -777,6 +927,13 @@ secured-overnight-financing-rate-sofr:
     SOFR, the secured overnight financing rate, fell from 5.39% at the start of December 2023 to 3.87%
     at the end of December 2025, with a low of 3.66%:
 short-rate-model:
+  title: "Short rate of 2%: mean reversion to 4% adds 1.0 point, a random shock 0.2"
+  names:
+    "a": "Mean reversion speed | 0.5 a year"
+    "b": "Long-run level of the rate | 4%"
+    "r": "Short rate today | 2%"
+    "\\sigma": "Volatility of the short rate | 1%"
+  yaxis: "Short rate | %"
   lead: >-
     Take a short rate of 2% that is pulled back to a long-run level of 4% at a speed of 0.5 a year, with random
     shocks of 1%. In a year whose shock is 0.2 of that, it changes by about:
@@ -792,7 +949,6 @@ short-rate-model:
     b: o
     r: v
     "\\sigma": g
-  title: 'Short rate of 2%: a pull towards 4% adds 1.0 point, a shock 0.2 more'
 short-rate-simulation:
   reword:
     "Where f is the instantaneous": "Here f is the instantaneous forward rate."
@@ -800,6 +956,11 @@ short-rate-simulation:
     The median simulated short rate rises from 4.25% at the start to 5.02% after five years, with the
     fifth and ninety-fifth percentiles at 3.22% and 6.88% at that point:
 smith-wilson-curve:
+  names:
+    "\\omega": "Ultimate forward rate | 4.1%"
+    "t": "Years to the payment | 10 years"
+    "\\zeta_{j} \\cdot W(t, u_{j})": "Effect of the market prices | 0.056"
+  yaxis: "Discount factor | "
   lead: >-
     Take a curve whose forward rate must settle at an ultimate rate of 4.1%, compounded continuously. That rate
     alone gives a discount factor of 0.664 at ten years, and the terms fitted to market prices add 0.056:
@@ -818,6 +979,10 @@ smith-wilson-curve:
     t: v
   title: 'Ten-year discount factor 0.72: 0.664 from the 4.1% rate, 0.056 from prices'
 survival-curve:
+  names:
+    "\\lambda_{j}": "Default rate of each period | 1% and 3%"
+    "\\max\\left(\\min\\left(t, T_{j}\\right) - T_{j-1}, 0\\right)": "Years each default rate applies | 2 and 3"
+  yaxis: "Chance of no default so far | %"
   lead: >-
     Take an issuer whose default rate is 1% a year for the first two years and 3% a year after that. The
     chance that it has not defaulted after five years is:
@@ -834,6 +999,9 @@ survival-curve:
     "\\lambda_{j}": a
     "\\max\\left(\\min\\left(t, T_{j}\\right) - T_{j-1}, 0\\right)": o
 swap-rates:
+  names:
+    "P(t_{0})": "Discount factor at the start | 1"
+    "P(t_{n})": "Discount factor at maturity | 0.842"
   lead: >-
     Take a five-year swap with yearly payments, on a flat curve of 3.5%. The floating leg is worth one minus the
     discount factor of the last payment, and the fixed rate makes the fixed leg, the annuity, equal to it:
@@ -849,6 +1017,9 @@ swap-rates:
     Annuity: v
   title: 'A five-year swap at 3.50%: 1 less 0.842, over an annuity of 4.515'
 swaption-prices:
+  names:
+    "c_{i}": "Payment on each date | 4 and 104"
+    "\\text{ZBP}(T, T_{i}, X_{i})": "Put per unit, each payment | 0.003 to 0.009"
   lead: >-
     Take a payer swaption on a three-year swap at 4%. It is worth as much as a put on a bond that pays 4, 4 and
     104, and that put splits into one put for each payment, worth 0.003, 0.006 and 0.009 per unit:
@@ -864,6 +1035,9 @@ swaption-prices:
     "\\text{ZBP}(T, T_{i}, X_{i})": o
   title: "Swaption at 4%: a put on each of three payments, worth 0.97 together"
 taylor-series-price-change:
+  names:
+    "\\Delta y": "Change in the yield | 3%"
+  yaxis: "Change of the price | %"
   lead: >-
     Take a five-year bond with a 4% coupon at a yield of 6%, with a modified duration of 4.425 and a convexity
     of 22.9. If the yield rises by 3 points, duration alone predicts a loss of 13.3%, and convexity adds
@@ -894,6 +1068,10 @@ term-premium:
     Fitted Yield: a
     Expected Short Rate: o
 total-return:
+  names:
+    "\\text{Index}_{t-1}": "Index value the day before | 100.5"
+    "\\text{Return}_{t}": "Total return of the day | 0.4%"
+  yaxis: "Value of the index | "
   lead: >-
     Take a bond index that starts at 100. Each day its bonds earn interest and change in price, and the index compounds
     those daily returns. It stands at 100.5 after four days and earns 0.4% on the fifth:
@@ -913,6 +1091,11 @@ treasury-auctions:
     Bid-to-cover stayed between 2.35 and 2.6 times across the seven auctions from February 2025 to August
     2026, while the yield peaked at 4.68% in the last one:
 treasury-floating-rate-notes-frns:
+  names:
+    "A_{i}": "Payment at the end of the period | 101.14"
+    "r": "Index rate | 4.0% a year"
+    "m": "Discount margin | 0.5%"
+    "T_{k} - T_{k-1}": "Days in the period | 91"
   lead: >-
     Take a floating rate note with one payment left, 101.14 after 91 days. The index rate is 4.0% a year and the
     discount margin 0.5 points. Discounted at the two together, the payment is worth its face value today:
@@ -930,6 +1113,13 @@ treasury-floating-rate-notes-frns:
     T_{k} - T_{k-1}: m
   title: "A floating note pays 101.14 after 91 days: 100 of price and 1.14 of interest"
 treasury-forward-prices:
+  names:
+    "P": "Clean price today | 100"
+    "\\text{AI}_{0}": "Accrued interest today | 0"
+    "r": "Repo rate | 4%"
+    "d": "Days to the forward date | 180 days"
+    "c_{k}": "Coupon paid before the forward date | 2.5"
+    "\\text{AI}_{T}": "Accrued interest at the forward date | 0"
   lead: >-
     Take a Treasury note that costs 100 today and is delivered in 180 days. The money to buy it is borrowed at 4%,
     which costs 2 of interest, and on the last day the note pays a coupon of 2.5. The coupon brings in more than
@@ -951,6 +1141,15 @@ treasury-forward-prices:
     "\\text{AI}_{T}": e
   title: 'Forward price 99.5: 100 plus 2 of interest, less the 2.5 coupon'
 treasury-futures-basis:
+  title: "Futures delivery earns 1.2 on 100.3 over 90 days: an implied repo rate of 4.8%"
+  names:
+    "F": "Futures price | 110"
+    "CF": "Conversion factor | 0.9"
+    "\\text{AI}_{T}": "Accrued interest at delivery | 0.5"
+    "c_{k}": "Coupon received | 2"
+    "P": "Clean price today | 99.5"
+    "\\text{AI}_{0}": "Accrued interest today | 0.8"
+    "d_{k}": "Days until the coupon | 60 days"
   lead: >-
     Take a note bought today for 99.5 and 0.8 of accrued interest, and delivered into a futures contract after 90
     days. The futures price of 110 times the factor of 0.9 brings in 99, with 0.5 of accrued interest, and a coupon
@@ -975,7 +1174,6 @@ treasury-futures-basis:
   numbers: >-
     \frac{[a:110 \cdot 0.9] + [g:0.5] + [v:2] - ([o:99.5] + [y:0.8])}{\frac{([o:99.5] + [y:0.8]) \cdot [m:90]}{360}
     - \frac{[v:2] \cdot ([m:90] - [m:60])}{360}} = 4.8\%
-  title: 'Futures delivery leaves 1.2 on 100.3 over 90 days: an implied repo of 4.8%'
 treasury-inflation-protected-securities-tips:
   lead: >-
     Take an inflation-protected bond whose principal of 100 has grown with inflation to 125, and a real
@@ -991,6 +1189,11 @@ treasury-inflation-protected-securities-tips:
     Real Yield: o
   numbers: "[a:4.5\\%] - [o:2.0\\%] = 2.5\\%"
 treasury-securities:
+  names:
+    "C": "Coupon paid each half year | 2"
+    "y": "Yield to maturity | 5%"
+    "2 \\cdot t_{i}": "Half years to each payment | 1 and 2"
+    "2 \\cdot t_{n}": "Half years to maturity | 2"
   lead: >-
     Take a note with a year to go that pays 2 now and then every half year, and 100 at the end. A coupon was paid
     today, so no interest has accrued. At a yield of 5% its price is:
@@ -1018,6 +1221,8 @@ u-s-treasury-par-yield-curve:
     In the first half of January 2024 the two-year Treasury yield fell from 4.33% to 4.14%, and the ten-year
     stayed below it at between 3.91% and 4.05%:
 vasicek-fong-exponential-spline:
+  names:
+    "a_{k}": "Weight of each exponential term | 0.55 to 0.02"
   lead: >-
     Take nine exponential terms with weights that add up to 1, so that the discount rate at time 0 is exactly 1.
     Each weight is drawn as a column, positive above zero and negative below:
@@ -1036,6 +1241,7 @@ yield-curve-principal-components:
     The first component, the level, loads between 0.13 at one month and 0.37 at five years, and the second,
     the slope, runs from -0.62 at one month to 0.18 at thirty years:
 yield-curve-spread:
+  yaxis: "Yield by maturity | %"
   lead: >-
     Take a government yield curve with a two-year yield of 4.0% and a ten-year yield of 4.5%. The spread
     is the difference between the two, a measure of how steep the curve is:
@@ -1050,6 +1256,10 @@ yield-curve-spread:
     Long-Term Yield: a
     Short-Term Yield: o
 yield-to-maturity:
+  names:
+    "C": "Coupon paid each half year | 2"
+    "F": "Face value | 100"
+  yaxis: "Value of the payments | "
   reword:
     The formula for the yield to maturity is as follows: Where the yield to maturity is the YTM that solves this
       equation for the price in the market.
@@ -1086,6 +1296,10 @@ yield-to-worst:
     Yield to Maturity: a
     Yield to Call: o
 z-spread:
+  names:
+    "\\text{Cash Flow}_{t}": "Payment of the bond | 3 and 103"
+    "\\text{Spot Rate}_{t}": "Government zero rate at the payment | 3.0% and 3.4%"
+  yaxis: "Rate for each payment | %"
   reword:
     The formula for the Z-spread is as follows: >-
       Where the Z-Spread is the one number that makes the equation match the price; it is found step by step with
@@ -1111,6 +1325,10 @@ z-spread:
   title: "The government curve, shifted up by 1 point, gives the market price"
 
 zero-coupon-curve:
+  names:
+    "c": "Par yield of the bond | 4%"
+    "f": "Coupons per year | 2"
+    "P(t_{i})": "Discount factor of the earlier payments | 0.9804"
   lead: >-
     Take a one-year bond with a coupon of 4%, paid in two halves, that costs 100. The first 2 is worth 1.96 today,
     so the last payment of 102 must be worth 98.04. That gives the discount factor for one year:
@@ -1127,6 +1345,12 @@ zero-coupon-curve:
     P(t_{i}): v
   title: 'Discount factor for one year: 0.9612, from a bond priced at 100'
 term-structure-of-interest-rates:
+  names:
+    "r_{2}": "Zero rate for two years | 4%"
+    "t_{2}": "Years to the far maturity | 2 years"
+    "r_{1}": "Zero rate for one year | 3%"
+    "t_{1}": "Years to the near maturity | 1 year"
+  yaxis: "Rate in each year | %"
   lead: >-
     Take a rate of 3% for one year and 4% a year for two years. Both routes have to end at the same amount
     after two years, so the second year on its own pays 5%:
@@ -1143,6 +1367,11 @@ term-structure-of-interest-rates:
     r_{1}: o
     t_{1}: v
 compounding:
+  names:
+    "r": "Interest rate per year | 8%"
+    "m": "Compounding periods per year | 1"
+    "t": "Years | 20 years"
+  yaxis: "Growth of 100 | "
   lead: >-
     Take 100 that earns 8% a year for 20 years. With interest on the interest it grows to 466, while 8 a year on
     the first 100 alone gives 260:
@@ -1159,6 +1388,10 @@ compounding:
     t: v
   title: 100 at 8% a year grows to 466 with interest on interest, 260 without
 time-value-of-money:
+  names:
+    "r": "Discount rate per year | 5%"
+    "t": "Years until the payment | 5 years"
+  yaxis: "Worth today | "
   lead: >-
     Take a payment of 100 at an interest rate of 5%. Received now it is worth 100, and the longer the
     wait, the less it is worth today. With a wait of five years that is 78.4:
@@ -1188,6 +1421,7 @@ credit-spread:
     Government Bond Yield: o
 
 constant-maturity-swap-cms:
+  yaxis: "Ten-year swap rate | %"
   title: "Paying the ten-year rate for five years is worth 4.29% a year"
   lead: >-
     Take a five-year swap that pays the ten-year swap rate once a year. The curve gives a forward rate for each
@@ -1208,7 +1442,10 @@ constant-maturity-swap-cms:
     Convexity Adjustment: v
 
 traded-swap-rates:
-  title: "The middle of the day's ten-year trades is 4.65%"
+  title: "The median rate of the five ten-year trades of the day is 4.65%"
+  names:
+    "\\text{Rate}_{i}": "Fixed rate of each trade | 4.60% to 4.72%"
+  yaxis: "Fixed rate of the swap | %"
   lead: >-
     Take a day on which five ten-year swaps were traded, at fixed rates between 4.60% and 4.72%. The rate in the
     middle stands for that length, so one unusual trade doesn't move it. The same for the other lengths gives a
@@ -1262,3 +1499,31 @@ mortgage-pass-through-measures:
     "\\text{Principal}_{k}": a
   title: 'Weighted average life: 2.1 years when homeowners prepay fast, 3.5 when slow'
   chart: 'The average life falls from 20.1 years without prepayments to 4.7 years at a speed of 400 PSA:'
+credit-risk:
+  yaxis: "none"
+  title: "Two defaults in a hundred loans cost 1,200"
+  lead: "Take a hundred loans of 1,000 each. Two of the borrowers default, and 60% of what they owe is lost:"
+  draw: true
+  alt: "A grid of a hundred loans, two of which are partly coloured as lost."
+  formula: 0
+  numbers: "[o:2\\%] \\cdot [v:60\\%] \\cdot [g:100{,}000] = 1{,}200"
+  chart: "Companies rated CCC defaulted about a hundred times as often as those rated BB. In 2020, the year of the pandemic, nearly half of them failed:"
+  color:
+    "\\text{PD}": o
+    "\\text{LGD}": v
+    "\\text{EAD}": g
+basis-points:
+  names:
+    "r_{1}": "Rate after the change | 4.25%"
+    "r_{0}": "Rate before the change | 4.00%"
+  yaxis: "Interest rate | -"
+  title: "From 4.00% to 4.25% is 25 basis points"
+  lead: "Take an interest rate that goes from 4.00% to 4.25%. The step is a quarter of a percentage point, or 25 small steps of 0.01%:"
+  draw: true
+  alt: "A rate that steps up from 4.00% to 4.25%, with 25 marks along the step."
+  formula: 0
+  numbers: "([a:0.0425] - [o:0.04]) \\cdot 10{,}000 = 25"
+  chart: "In 2024 and 2025 the short-term rates in the United States fell by up to 179 basis points, while the rate for 30 years rose by 76:"
+  color:
+    "r_{1}": a
+    "r_{0}": o

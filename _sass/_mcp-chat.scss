@@ -189,19 +189,82 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   }
   .mcpc-tools {
     border: 1px solid var(--mcpc-line); border-radius: 12px;
-    summary {
+    > summary {
       cursor: pointer; padding: 8px 12px; list-style: none; color: var(--text-secondary); font-size: 0.84rem;
       &::-webkit-details-marker { display: none; }
       i { margin-right: 4px; color: var(--text-muted); }
       &::after { content: "\f078"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; float: right; font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s ease; }
     }
-    &[open] summary::after { transform: rotate(180deg); }
+    &[open] > summary::after { transform: rotate(180deg); }
     ol { margin: 0 !important; padding: 0 12px 10px !important; list-style: none; }
     li { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 !important; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.45; animation: mcpc-fade 0.3s ease both; }
     li > i { flex: none; width: 14px; font-size: 0.72rem; color: #34d399; }
     li.is-running > i { color: var(--text-muted); animation: mcpc-spin 0.8s linear infinite; }
     code { flex: none; font-size: 0.76rem; }
     span { min-width: 0; overflow-wrap: anywhere; }
+  }
+  // the tool calls and the same steps in Python: side by side when there is room, wider than the text
+  .mcpc-scroll { container: mcpc / inline-size; }
+  .mcpc-pair {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+    .mcpc-tools > summary {
+      color: var(--text-primary); font-weight: 600;
+      i { color: var(--accent-color); }
+      small { margin-left: 4px; color: var(--text-muted); font-size: 0.76rem; font-weight: 400; }
+    }
+    .mcpc-tools li { margin: 0 -6px !important; padding: 5px 6px; border-radius: 8px; }
+    .mcpc-tools li.has-code { cursor: pointer; }
+    .mcpc-tools li.is-on { background: var(--mcpc-hover); }
+  }
+  .mcpc-step, .mcpc-code__step::before {
+    flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent-color); color: var(--mcpc-bg, #0b1220); font-family: inherit; font-size: 0.66rem; font-weight: 700; line-height: 1;
+  }
+  // a call without Python code beside it, such as a lookup
+  .mcpc-step.mcpc-step--extra { background: var(--mcpc-hover); color: var(--text-muted); font-size: 0.56rem; }
+  .mcpc-code {
+    display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--mcpc-line); border-radius: 12px; overflow: hidden;
+    .mcpc-code__bar {
+      display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px;
+      color: var(--text-primary); font-size: 0.84rem; font-weight: 600;
+      > i { color: var(--accent-color); }
+      .mcpc-action { margin-left: auto; }
+    }
+    pre.highlight {
+      // (the code colours are made for a dark ground, in the light theme too)
+      position: relative; flex: 1; width: 100%; max-height: 380px; margin: 0 !important; background: #0b111c !important; color: #d4d4d4; padding: 10px 0 !important; overflow: auto; border: 0 !important; border-radius: 0 !important;
+      code { display: block; background: none !important; width: max-content; min-width: 100%; padding: 0 14px 0 36px !important; font-size: 0.75rem !important; line-height: 1.6; white-space: pre !important; }
+    }
+    .mcpc-code__step {
+      position: relative; display: block; margin: 0 -14px 0 -36px; padding: 0 14px 0 36px; transition: opacity 0.3s ease, background 0.2s ease;
+      &::before { content: attr(data-no); position: absolute; left: 10px; top: 1px; }
+      &.is-on { background: rgba(148, 163, 184, 0.14); }
+      &::before { background: #38bdf8; color: #0b1220; }
+    }
+    &.is-running .mcpc-code__step:not(.is-done) { opacity: 0.3; }
+  }
+  @container mcpc (max-width: 560px) {
+    .mcpc-pair .mcpc-tools li { flex-wrap: wrap; gap: 2px 8px; padding: 3px 6px; > span { flex: 1 0 100%; padding-left: 26px; } }
+  }
+  // too narrow for both next to each other: one at a time, with a switch
+  .mcpc-view {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--mcpc-hover);
+    button {
+      min-height: 36px; margin: 0; padding: 4px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text-secondary); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      i { margin-right: 4px; color: var(--text-muted); }
+      &[aria-pressed="true"] { background: var(--mcpc-bg); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); i { color: var(--accent-color); } }
+    }
+  }
+  @container mcpc (max-width: 979.9px) {
+    .mcpc-pair { gap: 8px; }
+    .mcpc-pair[data-view="mcp"] .mcpc-code, .mcpc-pair[data-view="python"] .mcpc-tools { display: none; }
+  }
+  @container mcpc (min-width: 980px) {
+    .mcpc-view { display: none; }
+    .mcpc-pair { width: 930px; margin-left: calc(50% - 465px); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  }
+  @container mcpc (min-width: 1180px) {
+    .mcpc-pair { width: 1130px; margin-left: calc(50% - 565px); .mcpc-code pre.highlight { max-height: 440px; } }
   }
   .mcpc-label {
     margin: 0 0 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
@@ -252,6 +315,21 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     code { padding: 1px 6px; font-size: 0.78rem; }
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
+  // every argument of a call, behind "Full call"
+  .mcpc-call {
+    margin-top: 2px;
+    > summary {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 0; list-style: none; cursor: pointer; color: var(--text-muted); font-size: 0.76rem;
+      &::-webkit-details-marker { display: none; }
+      &::after { content: "\f078"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; font-size: 0.58rem; transition: transform 0.2s ease; }
+      &:hover { color: var(--text-primary); }
+    }
+    &[open] > summary::after { transform: rotate(180deg); }
+    dl { font-family: inherit; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 4px 0 2px; font-size: 0.76rem; line-height: 1.5; }
+    dl dt, dl dd { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+    dt { color: var(--text-muted); font-weight: 400; }
+    dd { color: var(--text-secondary); overflow-wrap: anywhere; }
+  }
   .mcpc-returned { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.76rem; i { margin-right: 4px; font-size: 0.68rem; } }
   .mcpc-result {
     .mcp-show__grid { margin-top: 4px; }
@@ -388,10 +466,16 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
       transform: translateX(-102%); visibility: hidden; transition: transform 0.25s ease, visibility 0s linear 0.25s;
       box-shadow: 12px 0 40px -20px rgba(0, 0, 0, 0.6);
     }
+    // the page behind the open list is dimmed, and a tap on it closes the list
+    &::after { content: ""; position: absolute; inset: 0; z-index: 5; background: rgba(2, 6, 23, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    &.mcpc--side-open::after { opacity: 1; pointer-events: auto; }
     &.mcpc--side-open .mcpc-side { transform: none; visibility: visible; transition: transform 0.25s ease; }
     .mcpc-side .mcpc-side__close, .mcpc-bar .mcpc-bar__menu { display: grid; }
     .mcpc-switch { margin: 0 auto; button { padding: 6px 8px; } }
-    .mcpc-bar__live { padding: 5px 10px; }
+    .mcpc-bar__live { min-height: 36px; padding: 5px 12px; }
+    .mcpc-icon { width: 40px; height: 40px; }
+    .mcpc-role, .mcpc-shuffle, .mcpc-action { min-height: 36px; }
+    .mcpc-role { padding: 4px 13px; }
     .mcpc-switch__long { display: none; }
     .mcpc-switch__short { display: inline; }
     .mcpc-thread { padding: 6px 14px 18px; }
@@ -417,7 +501,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .page__content .mcpc * { animation: none !important; transition: none !important; }
 }
 
-// /projects/mcp-chat holds only the chat, which fills the window under the site header
+// /playground holds only the chat, which fills the window under the site header
 // (assets/js/mcp-chat.js sets the exact height), like an app: no footer, no page scroll
 body.mcpc-app {
   .page__footer, .back-to-top { display: none !important; }

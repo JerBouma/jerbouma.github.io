@@ -67,6 +67,11 @@
     var mcpCopy = e.target.closest('.mcp-copy[data-copy]');
     if (mcpCopy) {
       var copied = mcpCopy.getAttribute('data-copy') || '';
+      // (the install button on the Finance Toolkit page)
+      if (copyKind(copied) === 'pip') {
+        track('Pip Install Copy', { page: getPage(), package: /financedatabase/i.test(copied) ? 'financedatabase' : 'financetoolkit' });
+        return;
+      }
       track('MCP Copy', {
         page: getPage(),
         server: getServer(),
@@ -106,8 +111,23 @@
       return;
     }
 
+    // The Python, MCP, Parameters... buttons of a chart: which one is opened, on which page
+    var chartButton = e.target.closest('.ft-chart-action[data-panel]');
+    if (chartButton) {
+      if (chartButton.getAttribute('aria-expanded') !== 'false') {
+        track('Chart Button', { button: chartButton.getAttribute('data-panel'), page: getPage() });
+      }
+      return;
+    }
+
     var el = e.target.closest('a[href]');
     if (!el) return;
+
+    // "Get started" in the sidebar of the articles and the documentation: Python or MCP
+    if (el.closest('.article-start')) {
+      track('Get Started Click', { to: el.getAttribute('href'), page: getPage() });
+      return;
+    }
 
     // The next-step cards under a docs method's example: which one, from which page
     if (el.closest('.docs-next')) {

@@ -1,0 +1,234 @@
+{
+ "charts": {
+  "rgp-runs": {
+   "type": "line",
+   "title": "Companies With Revenue Growth Above the Median Every Year",
+   "subtitle": "Share of S&P 500 members outside finance, by number of years in a row, starts 2000 to 2015, log scale",
+   "x": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "xname": "Years in a row",
+   "format": "percent",
+   "log": true,
+   "series": [
+    {
+     "name": "Revenue",
+     "data": [
+      0.4992,
+      0.3103,
+      0.2028,
+      0.1388,
+      0.0956,
+      0.0682,
+      0.0506,
+      0.0398,
+      0.031,
+      0.0244
+     ]
+    },
+    {
+     "name": "Chance",
+     "data": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625,
+      0.0312,
+      0.0156,
+      0.0078,
+      0.0039,
+      0.002,
+      0.001
+     ]
+    }
+   ],
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2025, the last ending in May 2026",
+   "note": [
+    "For every year from 2000 to 2015 the members of that year are followed for ten fiscal years. A run of five years means revenue grew faster than the median of the group in each of the five years after the start. The share is that of the companies with revenue in all those years, averaged over the 16 starts: about 300 companies for a run of five years.",
+    "Chance is what a coin toss gives if growth above the median in one year said nothing about the next: half, a quarter, an eighth and so on.",
+    "Measured against the median of the company's own sector instead of all members, 9.1% had a run of five years. Starts from 2000 to 2007 give 8.2%, starts from 2008 to 2015 10.9%, and without energy companies 10.3%."
+   ]
+  },
+  "rgp-profits": {
+   "type": "line",
+   "title": "Companies With Profit Growth Above the Median Every Year",
+   "subtitle": "Share of S&P 500 members outside finance, by number of years in a row, starts 2000 to 2015, log scale",
+   "x": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "xname": "Years in a row",
+   "format": "percent",
+   "log": true,
+   "series": [
+    {
+     "name": "Operating income",
+     "data": [
+      0.4994,
+      0.281,
+      0.1606,
+      0.097,
+      0.059,
+      0.0369,
+      0.0252,
+      0.0178,
+      0.0121,
+      0.0078
+     ]
+    },
+    {
+     "name": "Net income",
+     "data": [
+      0.4995,
+      0.2792,
+      0.1565,
+      0.0924,
+      0.0575,
+      0.0354,
+      0.0232,
+      0.0159,
+      0.012,
+      0.0082
+     ]
+    },
+    {
+     "name": "Chance",
+     "data": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625,
+      0.0312,
+      0.0156,
+      0.0078,
+      0.0039,
+      0.002,
+      0.001
+     ]
+    }
+   ],
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2025, the last ending in May 2026",
+   "note": [
+    "The same companies and years as for revenue. Growth in operating or net income can't be measured after a year with a loss, so such a year ranks lowest: it counts in the median and as a year below it.",
+    "Chan, Karceski and Lakonishok found for all listed US companies from 1951 to 1998 that 6.3% had sales growth above the median five years in a row, 3.6% operating income before depreciation and 3.0% income before extraordinary items, against 3.1% by chance. They measured growth per share, with dividends reinvested."
+   ]
+  },
+  "rgp-fifths": {
+   "type": "tabs",
+   "title": "Revenue Growth Before and After",
+   "tabs": [
+    {
+     "label": "Next five years",
+     "type": "bar",
+     "x": [
+      "Slowest fifth",
+      "Second",
+      "Middle",
+      "Fourth",
+      "Fastest fifth"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Five years before",
+       "data": [
+        -0.0261,
+        0.0266,
+        0.0579,
+        0.0972,
+        0.1984
+       ]
+      },
+      {
+       "name": "Five years after",
+       "data": [
+        0.0258,
+        0.0285,
+        0.0383,
+        0.0509,
+        0.0769
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Ten years",
+     "type": "bar",
+     "x": [
+      "Above 5%",
+      "Above 10%",
+      "Above 15%",
+      "Above 20%"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Share of companies",
+       "data": [
+        0.4097,
+        0.1467,
+        0.0588,
+        0.0334
+       ]
+      }
+     ]
+    }
+   ],
+   "subtitle": "Revenue growth a year, S&P 500 members outside finance, starts 2005 to 2020 and 2000 to 2015",
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2025, the last ending in May 2026",
+   "note": [
+    "First tab: at every start from 2005 to 2020 the members are ranked into fifths on their growth a year over the five fiscal years before, and the bars are the median growth of each fifth over those five years and the five after, averaged over the 16 starts.",
+    "Second tab: growth a year over the ten fiscal years after each start from 2000 to 2015, for the members with revenue in both years. The median company grew 3.8% a year, before inflation."
+   ]
+  },
+  "rgp-deals": {
+   "type": "bar",
+   "title": "Five Years of Revenue Growth Above the Median, by Acquisitions",
+   "subtitle": "Share of S&P 500 members outside finance with a run of five years, starts 2004 to 2015",
+   "x": [
+    "All companies",
+    "No large acquisition",
+    "A large acquisition"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Run of five years",
+     "data": [
+      0.0948,
+      0.0675,
+      0.1413
+     ]
+    }
+   ],
+   "hlines": [
+    {
+     "value": 0.03125,
+     "label": "Chance"
+    }
+   ],
+   "source": "S&P 500 members and company financial statements via FinancialModelingPrep; fiscal years to 2025, the last ending in May 2026",
+   "note": [
+    "A large acquisition is a year in which goodwill rose by more than 5% of the company's total assets of the year before. Goodwill is what a buyer pays above the book value of what it buys, so a jump in it marks a large deal. Years in which goodwill goes from zero to a positive value are left out, because the data often shows a zero where a company had goodwill.",
+    "About 55% of the companies with a run of five years made at least one large acquisition in those years. With a line at 10% of total assets instead of 5%, the shares are 7.7% without and 15.7% with a large acquisition."
+   ]
+  }
+ }
+}

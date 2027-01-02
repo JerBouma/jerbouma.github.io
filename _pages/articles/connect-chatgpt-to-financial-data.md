@@ -237,12 +237,12 @@ German real house prices peaked at 145.4 at the end of 2021 and stood at 114.1 i
 
 <div class="ca-take"><p>After inflation, a German house has lost a fifth of its value since 2021, while Dutch prices reached a record in early 2026.</p></div>
 
-Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the server's answers to many more questions.
+Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/playground?server=ft) has the server's answers to many more questions.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These ten examples use a fraction of what the server can do. Add it to ChatGPT and ask about any company, index, sector or economy, and the server calculates the answer for you.</p>
-  <p class="article-cta__actions"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" target="_blank" rel="noopener" class="hp-btn hp-btn--primary">Add to ChatGPT <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
+  <p class="article-cta__actions"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b23ddd0d210819196d330324292a37e" target="_blank" rel="noopener" class="hp-btn hp-btn--primary">Add to ChatGPT <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/playground?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
 ## Tips for Better Answers

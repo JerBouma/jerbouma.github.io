@@ -5,15 +5,15 @@ module DocsIllustrations
   DRAWINGS ||= {}
 
   DRAWINGS["ratios/inventory-turnover-ratio"] = lambda do |d|
-    d.rows(120, [["Average stock", "Average stock"], :o, [[20, :o]]], [["Cost of the goods sold in the year: 120", "Goods sold: 120"], :a, [[20, :a, nil, nil, 6]]])
+    d.rows(120, [["Average inventory", "Average inventory"], :o, [[20, :o]]], [["Cost of goods sold in the year: 120", "Goods sold: 120"], :a, [[20, :a, nil, nil, 6]]])
   end
 
   DRAWINGS["ratios/days-of-inventory-outstanding"] = lambda do |d|
-    d.rows(292, [["Goods sold in a year: 292", "Sold in a year: 292"], :a, [[292, :a]]], [["Stock", "Stock"], :o, [[40, :o]]], [["The stock covers 50 of the 365 days", "It covers 50 of the 365 days"], :g, [[40, :g, nil, "50"], [252, :h, nil, "315"]]], :high => d.s(44, 40))
+    d.rows(292, [["Goods sold in a year: 292", "Sold in a year: 292"], :a, [[292, :a]]], [["Average inventory", "Inventory"], :o, [[40, :o]]], [["Inventory covers 50 of the 365 days", "It covers 50 of the 365 days"], :g, [[40, :g, nil, "50"], [252, :h, nil, "315"]]], :high => d.s(44, 40))
   end
 
   DRAWINGS["ratios/days-of-sales-outstanding"] = lambda do |d|
-    d.rows(365, [["Revenue of the year: 365", "Revenue: 365"], :a, [[365, :a]]], [["Receivables", "Receivables"], :o, [[50, :o]], nil, ["50 days of revenue", "50 days"]], [["Days in the year", "Days"], :g, [[50, :g], [315, :h, nil, ["The other 315 days", "315"]]]], :high => d.s(44, 40))
+    d.rows(365, [["Revenue of the year: 365", "Revenue: 365"], :a, [[365, :a]]], [["Accounts receivable", "Receivables"], :o, [[50, :o]], nil, ["50 days of revenue", "50 days"]], [["Days in the year", "Days"], :g, [[50, :g], [315, :h, nil, ["The other 315 days", "315"]]]], :high => d.s(44, 40))
   end
 
   DRAWINGS["ratios/operating-cycle"] = lambda do |d|
@@ -21,11 +21,11 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/receivables-turnover"] = lambda do |d|
-    d.given(d.donut(["Owed|60", "Owed|60"], [60, :o, ["Revenue: 360, collected in six rounds of 60", "Revenue:|6 x 60"], nil, 6]), ["Owed by customers on average: 60", :a])
+    d.given(d.donut(["Receivables|60", "Receivables|60"], [60, :o, ["Revenue: 360, collected in six rounds of 60", "Revenue:|6 x 60"], nil, 6]), ["Receivables on average: 60", :a])
   end
 
   DRAWINGS["ratios/sga-to-revenue-ratio"] = lambda do |d|
-    d.stack(["Revenue: 100", "Revenue: 100"], [50, :b, ["Cost of the goods", "Goods"]], [30, :o, ["Selling, general and administrative costs", "SG&A"]], [20, :a, ["Left as profit", "Profit"]])
+    d.stack(["Revenue: 100", "Revenue: 100"], [50, :b, ["Cost of goods sold", "Goods"]], [30, :o, ["Selling, general and administrative costs", "SG&A"]], [20, :a, ["Left as profit", "Profit"]])
   end
 
   DRAWINGS["ratios/operating-ratio"] = lambda do |d|
@@ -107,30 +107,19 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/fixed-asset-age"] = lambda do |d|
-    d.share(["Fixed assets: 100", "Fixed assets: 100"], [10, :o, ["Written off this year", "This year"]], [10, :a, ["Nine more years at this rate", "Nine more years"], nil, 9])
+    d.share(["Fixed assets: 100", "Fixed assets: 100"], [10, :o, ["Written off this year", "This year"]], [10, :a, ["Nine more years of depreciation", "Nine more years of depreciation"], nil, 9])
   end
 
   DRAWINGS["ratios/useful-life-of-fixed-assets"] = lambda do |d|
-    d.series(["10 is written off each year: twelve years in all", "10 a year: twelve years"], (1..12).map { |i| [130 - 10 * i, i == 12 ? :o : :a, d.big? ? "Year #{i}" : i.to_s] }, :size => d.s(15, 10))
+    d.series(["Depreciation: 10 a year, for twelve years", "Depreciation: 10 a year, for twelve years"], (1..12).map { |i| [130 - 10 * i, i == 12 ? :o : :a, d.big? ? "Year #{i}" : i.to_s] }, :size => d.s(15, 10))
   end
 
   # a slope that reaches the ground
   DRAWINGS["ratios/remaining-life-of-fixed-assets"] = lambda do |d|
-    top, h, left = 34, d.s(200, 176), d.s(250, 80)
-    w = d.w - left - 12
-    x, y = ->(v) { left + v * w / 10.0 }, ->(v) { top + h - v * h / 100.0 }
-    d.shape([[0, y.(136)], [x.(0), y.(100)], [x.(0), y.(0)], [0, y.(0)]].map { |a, b| [a, [b, 4].max] }, "f-m")
-    d.shape([[x.(0), y.(100)], [x.(10), y.(0)], [x.(0), y.(0)]], "f-a f-more")
-    d.path(d.poly([[x.(0), y.(100)], [x.(10), y.(0)]]), "p-a", :width => 3)
-    d.path("M#{x.(3)} #{y.(70)}H#{x.(4)}V#{y.(60)}", "p-o", :width => 2.5)
-    d.t(x.(4) + 8, y.(66), ["10 a year", "10 a year"], "o-t")
-    d.circle(x.(0), y.(100), 7, "a-t")
-    d.t(x.(0) + 14, y.(100) + 2, ["Worth 100 now", "100 now"], "a-t")
-    d.t(x.(5), y.(16), ["10 years left", "10 years left"], "t", d.s(:mid, :end))
-    d.t(d.s(20, 6), y.(24), ["Already|depreciated", "Past"], "m", :start, :bold => false)
-    [0, 5, 10].each { |v| d.t(x.(v), top + h + 20, v.zero? ? "Now" : ["Year #{v}", v.to_s], "m", v == 10 ? :end : :mid, :bold => false) }
-    d.line(0, top + h, d.w, top + h, "l")
-    top + h + 26
+    d.plot(["Value of the assets", "Value of the assets"], [-4, 10], [0, 150], [[:fill, [[-4, 140], [0, 100], [0, 0], [-4, 0]], :m], [:fill, [[0, 100], [10, 0], [0, 0]], :a], [:line, [[-4, 140], [0, 100]], :m], [:line, [[0, 100], [10, 0]], :a],
+                                                                               [:line, [[3, 70], [4, 70], [4, 60]], :o], [:text, 4.2, 69, ["Depreciation: 10 a year", "10 a year"], :o, :start], [:dot, 0, 100, :a, ["Worth 100 now", "Now: 100"], :upright],
+                                                                               [:text, 3.6, 22, ["10 years left", "10 years left"], :t], [:text, -2, 40, ["Past years", "Past"], :m]],
+           :ticks => [[0, "Now"], [5, ["Year 5", "5"]], [10, ["Year 10", "10"]]])
   end
 
   DRAWINGS["ratios/net-long-term-asset-turnover"] = lambda do |d|
@@ -138,26 +127,18 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/fundamental-signals"] = lambda do |d|
-    wd = d.w - d.s(220, 84)
-    x, y = d.axes(0, 16, wd, d.s(184, 164), [0, 4], [94, 133])
-    a, o = [[100, 102, 105, 107, 110], [100, 107, 114, 122, 130]].map { |l| l.each_with_index.map { |v, i| [x.(i), y.(v)] } }
-    d.shape(o + a.reverse, "f-o")
-    d.path(d.poly(a), "p-a", :width => 4)
-    d.path(d.poly(o), "p-o", :width => 4)
-    d.t(wd + 12, y.(130) + 5, ["Receivables: +30%", "Owed|+30%"], "o-t")
-    d.t(wd + 12, y.(120) + 5, ["20 points apart", "20 apart"], "t")
-    d.t(wd + 12, y.(110) + 5, ["Revenue: +10%", "Sales|+10%"], "a-t")
-    d.t(0, y.(94) + 20, "A year ago", "m", :start, :bold => false)
-    d.t(wd, y.(94) + 20, "Now", "m", :end, :bold => false)
-    y.(94) + 28
+    a, o = [[100, 102, 105, 107, 110], [100, 107, 114, 122, 130]].map { |l| l.each_with_index.map { |v, i| [i, v] } }
+    d.plot(["Level, a year ago = 100", "Level, a year ago = 100"], [0, 4], [94, 136], [[:fill, o + a.reverse, :o], [:line, a, :a], [:line, o, :o], [:gap, 4, 110, 130, :t, ["20 points", "20 points"], :right],
+                                                                                     [:dot, 4, 130, :o, ["Receivables: +30%", "Receivables: +30%"], :right], [:dot, 4, 110, :a, ["Revenue: +10%", "Sales: +10%"], :right]],
+           :ticks => [[0, ["A year ago", "A year ago"]], [4, "Now"]], :right => [190, 130])
   end
 
   DRAWINGS["ratios/net-capital-expenditure"] = lambda do |d|
-    d.rows(120, [["Capital expenditure: 120", "Capital expenditure: 120"], :o, [[100, :p, nil, ["Replaces what wears out: 100", "Replaces: 100"]], [20, :o, nil, ["Growth: 20", "20"]]]], [["Depreciation and amortization", "Depreciation"], :a, [[100, :a]]])
+    d.rows(120, [["Capital expenditure: 120", "Capital expenditure: 120"], :o, [[100, :p, nil, ["Replaces depreciated assets: 100", "Replacement: 100"]], [20, :o, nil, ["Growth: 20", "20"]]]], [["Depreciation and amortization", "Depreciation"], :a, [[100, :a]]])
   end
 
   DRAWINGS["ratios/capex-to-operating-cash-flow-ratio"] = lambda do |d|
-    d.share(["Cash from operations: 100", "Cash: 100"], [60, :o, ["Capital expenditure", "Capex"]], [40, :a, ["Left over", "Left over"]])
+    d.share(["Cash from operations: 100", "Cash: 100"], [60, :o, ["Capital expenditure", "Capex"]], [40, :a, ["Free cash flow", "Free cash flow"]])
   end
 
   DRAWINGS["ratios/revenue-per-employee"] = lambda do |d|
@@ -165,6 +146,6 @@ module DocsIllustrations
   end
 
   DRAWINGS["ratios/net-income-per-employee"] = lambda do |d|
-    d.donut(["Income|100", "Income|100"], [20, :o, ["One employee: 20", "One of five:|20"]], [20, :a, ["The other four: 20 each", "The others:|20 each"], nil, 4])
+    d.donut(["Net income|100", "Net income|100"], [20, :o, ["One employee: 20", "One of five:|20"]], [20, :a, ["The other four: 20 each", "The others:|20 each"], nil, 4])
   end
 end
