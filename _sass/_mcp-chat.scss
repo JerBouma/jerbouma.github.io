@@ -287,7 +287,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-formula > .mcpc-formula__def + .docs-ill-terms { margin-top: 4px; }
   .mcpc-formula > .docs-ill-terms + .docs-ill-formula { margin-top: 14px; }
   // the main points of an article
-  .mcpc-points { margin: 12px 0 0 !important; padding-left: 1.2em !important; li { margin: 0 0 6px !important; font-size: inherit; } }
+  .mcpc-points-lead { margin: 14px 0 0 !important; }
+  .mcpc-points { margin: 8px 0 0 !important; padding-left: 1.2em !important; li { margin: 0 0 6px !important; font-size: inherit; } }
   .mcpc-result__intro { margin: 0 0 12px; }
   // one measure: in the text, not folded
   .mcpc-formulas--open { border: 0; .mcpc-formulas__body { padding: 0; } }

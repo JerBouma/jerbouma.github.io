@@ -911,6 +911,7 @@
       drawCharts(box);
       return wait(300);
     }).then(function () {
+      if (first && d.points) body.appendChild(el('p', 'mcpc-points-lead', 'These are the main points of the article:'));
       if (first && d.points) body.appendChild(el('ul', 'mcpc-points', d.points.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('')));
       var link = null;
       if (a.u) {
