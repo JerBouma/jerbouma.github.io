@@ -2069,8 +2069,8 @@ slope:
   alt: A price that goes from 100 to 108 in five days, with a straight line between the two.
   formula: 0
   chart: >-
-    Over 2021 to 2025 Apple's five-day slope swings between -10.08 and 5.90 dollars a day, a wider range
-    than Microsoft's:
+    Over 2021 to 2025 Apple's five-day slope ranged from -10.08 to 5.90 dollars a day, and Microsoft's
+    from -7.36 to 8.88:
   numbers: "\\frac{[a:108] - [o:100]}{[v:5]} = 1.6"
   color:
     "\\text{Close}_{t-\\text{window}}": o

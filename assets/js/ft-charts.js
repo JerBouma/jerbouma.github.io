@@ -1053,13 +1053,18 @@
         if (box[2] > inst.getWidth()) box = [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7], left = true;
         if (clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = left ? 'left' : 'right'; }
         else if (data.length <= 8) {
-          // with a few points every name counts: under the point, ending at it
-          box = [p[0] + 8 - w, p[1] + 9, p[0] + 8, p[1] + 23];
-          if (box[0] > 0 && clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = 'under'; }
+          // with a few points every name counts: under or above the point, ending or starting at it
+          [['bottom', 'right', p[0] + 8 - w, p[1] + 9], ['bottom', 'left', p[0] - 8, p[1] + 9], ['top', 'left', p[0] - 8, p[1] - 23], ['top', 'right', p[0] + 8 - w, p[1] - 23]].some(function (c) {
+            box = [c[2], c[3], c[2] + w, c[3] + 14];
+            if (box[0] < 0 || box[2] > inst.getWidth() || !clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) return false;
+            kept.push(box);
+            shown[i] = { show: true, position: c[0], align: c[1], offset: [c[1] === 'right' ? 8 : -8, 0] };
+            return true;
+          });
         }
       });
       inst.setOption({ series: [{ data: data.map(function (d, i) {
-        return Object.assign({}, d, { label: shown[i] === 'under' ? { show: true, position: 'bottom', align: 'right', offset: [8, 0] } : shown[i] ? { show: true, position: shown[i] } : { show: false } });
+        return Object.assign({}, d, { label: typeof shown[i] === 'object' ? shown[i] : shown[i] ? { show: true, position: shown[i] } : { show: false } });
       }) }] });
     }
     draw();

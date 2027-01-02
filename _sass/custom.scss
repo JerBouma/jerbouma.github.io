@@ -7019,7 +7019,9 @@ body.ft-overview .page__content {
   }
 
   .page__content &__name { margin: 0 !important; color: var(--text-secondary) !important; font-size: 13px !important; font-weight: 600; }
-  .page__content &__value { margin: 4px 0 10px !important; color: var(--text-primary) !important; font-size: 26px !important; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .page__content &__value { margin: 4px 0 10px !important; color: var(--text-primary) !important; font-size: 26px !important; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  // (three cards in a chart of half the width)
+  .page__content .mcp-show__cell:not(.mcp-show__cell--wide) &__value { font-size: 20px !important; }
 
   &__track {
     display: block;

@@ -83,19 +83,45 @@ module DocsValueTable
     term.gsub(/\\(?:left|right|text|operatorname|texttt|mathbb|hat|bar|tilde|lvert|rvert)\b/, "").gsub(/\\[a-zA-Z]+/, "x").gsub(/[{}_^\\ ]/, "").size
   end
 
+  # the widest a column gets, the space between two columns and the width of the table, in ems
+  WIDEST = 27
+  GAP = 2
+  ROOM = 56
+
+  # how wide a text is drawn, in ems
+  def ems(text)
+    text.to_s.each_char.sum { |c| DocsIllustrations::Pen::WIDTHS.fetch(c, 600) } / 1000.0
+  end
+
+  # the columns of the table, each as wide as its longest row: as many as fit, at most this many
+  def columns(rows, most)
+    tries = (1..[rows.size, most].min).to_a.reverse
+    widths = tries.map { |n| (0...n).map { |i| (rows.each_slice(n).filter_map { |r| r[i] }.max + 0.6).clamp(9, WIDEST).ceil } }
+    fits = widths.find { |w| w.sum + GAP * (w.size - 1) <= ROOM } || widths.last
+    fits.map { |w| "minmax(0, #{w}em)" }.join(" ")
+  end
+
   # a page with a term that has no name or value stops the build
   def html(formula, ill, page_key = nil)
     rows = rows(formula, ill)
     missing = rows.select { |_, _, name, value| name.to_s.empty? || value.to_s.empty? }.map { |term, _, name, _| term || name }
     raise "docs_illustrations: #{page_key} has no name or value for #{missing.join(', ')} (names:)" if page_key && missing.any?
-    symbols = rows.any?(&:first)
-    lines = rows.map do |term, tone, name, value|
-      plain = value.to_s.match?(/[\\^_]/) ? "\\(#{CGI.escapeHTML(value)}\\)" : CGI.escapeHTML(value.to_s)
+    cells = rows.map do |term, tone, name, value|
       # a wide symbol stands on a line of its own, and of a whole expression only the name is shown
-      wide = term ? width(term) : 0
-      symbol = symbols && wide <= 30 ? %(<span class="docs-ill-values__term il-#{tone}">#{"\\(#{CGI.escapeHTML(term)}\\)" if term}</span>) : ""
-      %(<div#{' class="docs-ill-values__wide"' if wide.between?(10, 30)}>#{symbol}<dt#{%( class="il-#{tone}") if wide > 30}>#{CGI.escapeHTML(name.to_s)}</dt><dd class="il-#{tone}">#{plain}</dd></div>)
+      symbol = term && width(term) <= 30 ? width(term) * 0.62 + 0.6 : 0
+      text = ems(name) + 1 + ems(value.to_s.gsub(/[\\{}_^]/, ""))
+      own = symbol > 6 && symbol + text > WIDEST
+      [term, tone, name, value, symbol, own, own ? [symbol, text].max : symbol + text]
     end
-    %(<dl class="docs-ill-values">#{lines.join}</dl>)
+    lines = cells.map do |term, tone, name, value, symbol, own, _|
+      plain = value.to_s.match?(/[\\^_]/) ? "\\(#{CGI.escapeHTML(value)}\\)" : CGI.escapeHTML(value.to_s)
+      sign = symbol.zero? ? "" : %(<span class="docs-ill-values__term il-#{tone}">\\(#{CGI.escapeHTML(term)}\\)</span>)
+      # without a symbol the name is the term as it stands in the formula, so it takes the colour
+      %(<div#{' class="docs-ill-values__wide"' if own}>#{sign}<dt#{%( class="il-#{tone}") if symbol.zero? && tone != "m"}>#{CGI.escapeHTML(name.to_s)}</dt><dd class="il-#{tone}#{' docs-ill-values__list' if plain.include?("\\(")}">#{plain}</dd></div>)
+    end
+    # four rows stand two by two; the wrapper is what the stylesheet measures, as the Playground has less room
+    widths = cells.map(&:last)
+    style = "--columns: #{columns(widths, widths.size == 4 ? 2 : 3)}; --two: #{columns(widths, 2)}"
+    %(<div class="docs-ill-terms"><dl class="docs-ill-values" style="#{style}">#{lines.join}</dl></div>)
   end
 end
