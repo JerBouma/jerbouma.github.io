@@ -112,7 +112,7 @@ The Finance Toolkit does every calculation behind the answers: 1400+ metrics, fr
 
 {% include mcp-metric-wall.html %}
 
-Finding a ticker by company name or ISIN is what the [Finance Database MCP server](/projects/financedatabase/mcp) does: it searches 300,000+ stocks, ETFs and indices and works well next to this one.
+Finding what to analyse is part of the same server. It searches the [Finance Database](/projects/financedatabase/mcp), my open-source database of 300,000+ stocks, ETFs and indices, by name, ISIN, country, industry or issuer.
 
 ## Installation
 

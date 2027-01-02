@@ -4,7 +4,7 @@ Every analysis starts with a list of tickers, and often you don't have one yet. 
 
 ### Loading the Module
 
-Discovery is a class of its own and needs only an API key. To initialize it:
+Discovery is a class of its own. The lists, the search, the profiles and the listings work without an API key. The screener, the sector data, the news and the calendars need one. The market movers work either way, and cover US stocks worth at least $2 billion without a key. To initialize it:
 
 ```python
 from financetoolkit import Discovery
@@ -16,17 +16,31 @@ discovery = Discovery(api_key=API_KEY)
 
 ### Lists of Instruments
 
-Each asset class has its own list function: `get_stock_list`, `get_etf_list`, `get_index_list`, `get_crypto_list`, `get_forex_list` and `get_commodity_list`. The stock list alone holds more than 90,000 symbols from exchanges around the world, each with its name.
+Each asset class has its own list function: `get_stock_list`, `get_etf_list`, `get_index_list`, `get_crypto_list`, `get_forex_list` and `get_commodity_list`. The stock list alone holds more than 95,000 listings from exchanges around the world. Each list has filters that fit its asset class, such as the sector, industry, country, exchange and size of a stock, or the category and provider of an ETF.
 
-To retrieve every available stock:
+To list the semiconductor companies on Euronext Amsterdam:
 
 ```python
-discovery.get_stock_list()
+discovery.get_stock_list(
+    industry_group="Semiconductors",
+    exchange="Euronext Amsterdam",
+    show_columns=["Name", "Country", "Market Cap Size"],
+)
 ```
+
+Which returns the largest first:
+
+| Symbol  | Name                             | Country     | Market Cap Size |
+|:--------|:---------------------------------|:------------|:----------------|
+| ASML.AS | ASML Holding N.V.                | Netherlands | Mega Cap        |
+| ASM.AS  | ASM International N.V.           | Netherlands | Large Cap       |
+| BESI.AS | BE Semiconductor Industries N.V. | Netherlands | Large Cap       |
+
+`get_instrument_categories` shows which values a filter takes and how many instruments each one holds. The lists call the technology sector "Information Technology", while the screener and the sector functions below call it "Technology".
 
 ### Searching for Instruments
 
-A list that long is easier to search than to browse. `search_instruments` finds every instrument whose ticker or name matches a query, with the currency and exchange it trades on, which matters for companies listed in several places.
+A list that long is easier to search than to browse. `search_instruments` finds an instrument by its name, its symbol or an identifier such as an ISIN, with the currency and exchange it trades on.
 
 To find every instrument matching "Apple":
 
@@ -34,16 +48,16 @@ To find every instrument matching "Apple":
 discovery.search_instruments("Apple")
 ```
 
-Which returns Apple's listings on several exchanges first, among others:
+Which returns Apple's own listings near the top, among others:
 
-| Symbol  | Name       | Currency | Exchange               |
-|:--------|:-----------|:---------|:-----------------------|
-| AAPL    | Apple Inc. | USD      | NASDAQ Global Select   |
-| AAPL.NE | Apple Inc. | CAD      | CBOE CA                |
-| APC.DE  | Apple Inc. | EUR      | Deutsche Börse         |
-| AAPL.MX | Apple Inc. | MXN      | Mexican Stock Exchange |
+| Symbol  | Name       | Asset Class | Currency | Exchange |
+|:--------|:-----------|:------------|:---------|:---------|
+| AAPL    | Apple Inc. | stocks      | USD      | NMS      |
+| APC.DE  | Apple Inc. | stocks      | EUR      | GER      |
+| AAPL.MX | Apple Inc. | stocks      | MXN      | MEX      |
+| AAPL.NE | Apple Inc. | stocks      | CAD      | NEO      |
 
-The results continue with partial matches such as the Appleseed Fund and Apple Hospitality REIT, so check the name before you use a ticker.
+ETFs built on the Apple share turn up between them, so check the name before you use a ticker. `get_listings` gives only the listings of one share, `get_instrument_profile` its description and identifiers, and `get_similar_stocks` its peers in the same industry.
 
 ### Screening Stocks
 

@@ -2000,7 +2000,7 @@ $$
 \text{Sortino Ratio} = \frac{\operatorname{mean}\left(R - R_{f}\right)}{\text{Downside Deviation}}
 $$
 
-Where R is the return of the asset and $$R_{f}$$ the risk free rate over the same period, for example the daily returns within a year. A higher Sortino Ratio is a better return for the downside risk taken; for symmetric returns it is about the square root of 2 times the Sharpe ratio, so a Sortino Ratio well above that points to returns skewed to the upside. A sample with few returns below zero gives a small, imprecise downside deviation, and a sample without any has no Sortino Ratio at all.
+Where R is the return of the asset and $$R_{f}$$ the risk free rate over the same period, for example the daily returns within a year. A higher Sortino Ratio is a better return for the downside risk taken; for symmetric returns it is about the square root of 2 times the Sharpe ratio, so a Sortino Ratio well above that points to returns skewed to the upside. The size also depends on the period of the returns. The example below uses daily returns, while fund reports usually annualize the ratio by multiplying it by the square root of 252, the trading days in a year. A daily Sortino Ratio of 0.19 is then about 3.0 a year, so only compare ratios that are on the same scale. A sample with few returns below zero gives a small, imprecise downside deviation, and a sample without any has no Sortino Ratio at all.
 
 The Smart Sortino Ratio of quantstats divides the Sortino Ratio by the autocorrelation penalty that also gives the Smart Sharpe Ratio, so that serially correlated returns no longer flatter it. Positively autocorrelated returns, as for the smoothed prices of illiquid assets, make the risk of one return understate that of holding the asset over several periods.
 
@@ -7157,8 +7157,9 @@ pd.DataFrame: The co-skewness of each asset with the benchmark per period.
 nearly constant within a period, drops out with the means.
 - The daily period needs intraday data (initialise the Toolkit with an intraday period).
 - By default one value is reported per `period`, computed from the daily returns within that period on
-the dates both the asset and the benchmark have a return. The expectations are population moments
-(1 / n), so σ_i and σ_m use 1 / n as well and the measure does not depend on the scale of the returns.
+the dates both the asset and the benchmark have a return, each since the previous date both traded, as for
+`get_beta`. The expectations are population moments (1 / n), so σ_i and σ_m use 1 / n as well and the
+measure does not depend on the scale of the returns.
 
 **As an example:**
 
@@ -7256,8 +7257,8 @@ pd.DataFrame: The co-kurtosis of each asset with the benchmark per period.
 nearly constant within a period, drops out with the means.
 - The daily period needs intraday data (initialise the Toolkit with an intraday period).
 - By default one value is reported per `period`, computed from the daily returns within that period on
-the dates both the asset and the benchmark have a return. The expectations are population moments
-(1 / n), so σ_i and σ_m use 1 / n as well.
+the dates both the asset and the benchmark have a return, each since the previous date both traded, as for
+`get_beta`. The expectations are population moments (1 / n), so σ_i and σ_m use 1 / n as well.
 
 **As an example:**
 

@@ -3,3 +3,14 @@ get_presets:
   tool: portfolio_performance
   arguments:
     show_columns: Name,Holdings,Rebalancing
+get_public_market_equivalent:
+  question: I bought 20 Apple shares on 10 January 2023, 10 on 19 April 2024 and 10 on 8 April 2025, and 60 Coca-Cola shares on 15 June 2023, of which I sold 20 on 15 October 2025. What would the same money be worth in SPY?
+  tool: portfolio_performance
+  arguments:
+    transactions:
+    - {date: "2023-01-10", ticker: AAPL, volume: 20}
+    - {date: "2023-06-15", ticker: KO, volume: 60}
+    - {date: "2024-04-19", ticker: AAPL, volume: 10}
+    - {date: "2025-04-08", ticker: AAPL, volume: 10}
+    - {date: "2025-10-15", ticker: KO, volume: -20}
+    benchmark_ticker: "SPY"

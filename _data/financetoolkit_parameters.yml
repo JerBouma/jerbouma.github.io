@@ -190,7 +190,7 @@ names:
   put_option: true
   quantiles: [0.05, 0.5, 0.95]
   quarterly: true
-  query: "META"
+  query: "ASML"
   rate_of_return: 0.08
   rate_type: "short_term"
   rating_type: "sovereign"
@@ -209,7 +209,6 @@ names:
   running_variable_ticker: "MSFT"
   scale: 1000000000.0
   scenarios: true
-  search_method: "symbol"
   sector: "Technology"
   seed: 42
   sensitivity: 0.1
@@ -675,3 +674,99 @@ functions:
   search_stock_news:
     start_date: "2025-01-01"
     symbols: ["AAPL", "MSFT"]
+  get_stock_list:
+    sector: "Information Technology"
+    industry_group: "Semiconductors"
+    industry: "Banks"
+    country: "Netherlands"
+    exchange: "Euronext Amsterdam"
+    market_cap_size: ["Mega Cap", "Large Cap"]
+    currency: "EUR"
+    description: "lithography"
+  get_etf_list:
+    category_group: "Fixed Income"
+    category: "Developed Markets"
+    family: "Vanguard Asset Management"
+    exchange: "Euronext Amsterdam"
+    currency: "EUR"
+    description: "uranium"
+  get_index_list:
+    category_group: "Equities"
+    category: "Large Cap"
+    exchange: "AMS"
+    currency: "EUR"
+    description: "AEX"
+  get_crypto_list:
+    cryptocurrency: ["BTC", "ETH"]
+    currency: ["USD", "EUR"]
+    description: "stablecoin"
+  get_forex_list:
+    base_currency: "EUR"
+    quote_currency: ["USD", "GBP"]
+  get_commodity_list:
+    category: "Energy"
+  get_instrument_categories:
+    asset_class: "stocks"
+    category: "industry_group"
+    sector: "Energy"
+    country: "Netherlands"
+    category_group: "Equities"
+  get_instrument_profile:
+    symbols: ["ASML.AS", "VUSA.AS"]
+  get_listings:
+    symbol: "ASML.AS"
+  get_similar_stocks:
+    symbol: "ASML.AS"
+    same_country: true
+    limit: 5
+  get_weighted_variance_swap:
+    lower_barrier: 0.9
+    upper_barrier: 1.1
+    expiration_dates: ["2027-01-15", "2027-03-19"]
+  get_volatility_swap:
+    expiration_dates: ["2027-01-15", "2027-03-19"]
+  get_pass_through_cash_flows:
+    psa_speed: 150
+    principal: 1000000
+    conditional_prepayment_rate: 0.06
+    fees: 0.0075
+  get_pass_through_measures:
+    psa_speeds: [100, 200, 300]
+    yield_to_maturity: 0.055
+    price: 102
+  get_dedicated_portfolio:
+    liabilities: {"2028-12-31": 30000, "2029-12-31": 30000}
+    reinvestment_rate: 0.02
+    security_type: ["Note", "Bond"]
+    bonds: ["912797WN3", "91282CRU7", "91282CLR0", "91282CRT0"]
+    date: "2026-11-05"
+  get_dedicated_cash_flows:
+    liabilities: {"2028-12-31": 30000, "2029-12-31": 30000}
+    reinvestment_rate: 0.02
+    security_type: ["Note", "Bond"]
+    bonds: ["912797WN3", "91282CRU7", "91282CLR0", "91282CRT0"]
+    date: "2026-11-05"
+  get_immunized_portfolio:
+    liabilities: {"2036-12-31": 100000}
+    security_type: ["Note", "Bond"]
+    bonds: ["91282CRF0", "912810RU4"]
+    date: "2026-11-05"
+  get_immunized_surplus:
+    liabilities: {"2036-12-31": 100000}
+    shifts: [-0.01, 0, 0.01]
+    security_type: ["Note", "Bond"]
+    bonds: ["91282CRF0", "912810RU4"]
+    date: "2026-11-05"
+  get_earnings_volatility:
+    earnings_dates: {"JPM": "2027-01-14", "NVDA": "2027-02-24"}
+  get_implied_dividends:
+    expiration_dates: ["2027-03-19", "2027-06-17"]
+    risk_free_rate: 0.04
+    rate_ticker: "^NDX"
+  get_option_implied_returns:
+    expiration_dates: ["2027-01-29", "2027-03-19", "2027-06-17"]
+    risk_aversion: 2
+    price_change: 0.2
+  search_instruments:
+    asset_class: ["stocks", "etfs"]
+    limit: 10

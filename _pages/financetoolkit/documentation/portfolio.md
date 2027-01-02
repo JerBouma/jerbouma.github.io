@@ -1090,6 +1090,108 @@ Which returns:
 
 ---
 
+## get_public_market_equivalent
+Compare every position and the whole portfolio with the same money in the benchmark: what it would be worth today if every purchase had bought the benchmark instead and every sale and dividend had been taken out of it, on the same dates.
+
+A position can have a high return and still have done worse than an index fund. The public market equivalent answers whether picking it was worth it for the money that was really invested, on the days it was invested. It was developed for private equity funds, where the investor picks the fund but not the dates of the payments, and it compares money with money, so a purchase of 10,000 counts ten times as much as one of 1,000.
+
+The formula for the public market equivalent is as follows:
+
+$$
+\text{Growth}_{k} = \frac{I_{T}}{I_{k}}
+$$
+
+$$
+\text{Benchmark Value} = \sum_{k=1}^{K} \text{Contribution}_{k} \cdot \text{Growth}_{k} - \sum_{k=1}^{K} \text{Distribution}_{k} \cdot \text{Growth}_{k}
+$$
+
+$$
+\text{PME} = \frac{\sum_{k=1}^{K} \text{Distribution}_{k} \cdot \text{Growth}_{k} + \text{Latest Value}}{\sum_{k=1}^{K} \text{Contribution}_{k} \cdot \text{Growth}_{k}}
+$$
+
+$$
+\sum_{k=1}^{K} \frac{\text{CF}_{k} \cdot \text{Growth}_{k}}{(1 + \text{Direct Alpha})^{\frac{\text{Days}_{k}}{365}}} = 0
+$$
+
+Where $$I_{k}$$ is the total return index of the benchmark on date k and $$I_{T}$$ that on the last date, $$\text{Contribution}_{k}$$ the money put in on date k (purchases and costs) and $$\text{Distribution}_{k}$$ the money taken out (sales and dividends), $$\text{CF}_{k}$$ the money taken out minus the money put in, with the latest value as the last one, and $$\text{Days}_{k}$$ the days since the first cash flow. The cash flows are those of the money-weighted return.
+
+Compare the Latest Value with the Benchmark Value: the difference is what the choice of the position earned or cost in money. The Public Market Equivalent gives it as a ratio, above 1 for a position that beat the benchmark and below 1 for one that did not: at 1.20 the money put in became 20% more than it would have in the benchmark. The Direct Alpha turns this into a return per year on top of that of the benchmark, which compares positions held for different lengths of time. The Benchmark Money-Weighted Return is the return the same cash flows would have had in the benchmark, to set against the Money-Weighted Return of the position.
+
+**Also known as:** PME, KS-PME, index comparison method, direct alpha, what if I had bought the index.
+
+**References:**
+
+- paper | Kaplan, S.N. and Schoar, A. (2005). "Private Equity Performance: Returns, Persistence, and Capital Flows." Journal of Finance, 60(4), 1791-1823.
+- paper | Long, A.M. and Nickels, C.J. (1996). "A Private Investment Benchmark." AIMR Conference on Venture Capital Investing.
+- paper | Gredil, O., Griffiths, B. and Stucke, R. (2023). "Benchmarking Private Equity: The Direct Alpha Method." Journal of Corporate Finance, 81.
+
+**Args:**
+
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the Portfolio's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: Per position and for the Portfolio, the money Invested, the money
+Received from sales, the Dividends received, the Latest Value, the Benchmark Value,
+the Public Market Equivalent, the annual Direct Alpha, the Money-Weighted Return and
+the Benchmark Money-Weighted Return.
+
+**Notes:**
+
+- The benchmark is the one of the Portfolio, set with `benchmark_ticker`. The default, the S&P 500 index
+(^GSPC), is a price index without dividends, so positions look better next to it than next to a fund an
+investor can buy. A fund such as SPY includes them.
+- The dividends of the benchmark are reinvested on their ex-dividend date. The dividends of a position are money
+received, so the same amount is taken out of the benchmark on that date. A position in the benchmark itself has
+a Public Market Equivalent of 1 and a Direct Alpha of 0.
+- The Benchmark Return of `get_portfolio_overview` buys and sells the benchmark with the same money too, but it is
+a total return since the first purchase that keeps every dividend as cash. The rates here are per year and the
+dividends earn the return of the benchmark, so the two are close without being equal.
+- The Benchmark Value is negative when more was taken out than the same money in the benchmark had become. The
+Benchmark Money-Weighted Return may not be defined then.
+- A short position receives money first, so its rates are the cost of that money and a low one is good. Its
+Public Market Equivalent reads as that of any other position.
+- A rate is NaN when the cash flows settle at more than one rate or at none, see `get_money_weighted_return`. A
+position still held without a price has an unknown value, and so does the Portfolio then.
+
+**As an example:**
+
+```python
+import pandas as pd
+
+from financetoolkit import Portfolio
+
+transactions = pd.DataFrame(
+    [
+        ("2023-01-10", "AAPL", 20),
+        ("2023-06-15", "KO", 60),
+        ("2024-04-19", "AAPL", 10),
+        ("2025-04-08", "AAPL", 10),
+        ("2025-10-15", "KO", -20),
+    ],
+    columns=["Date", "Ticker", "Volume"],
+)
+
+portfolio = Portfolio(transactions=transactions, benchmark_ticker="SPY")
+
+portfolio.get_public_market_equivalent()
+```
+
+Which returns:
+
+|           |   Invested |   Received |   Dividends |   Latest Value |   Benchmark Value |   Public Market Equivalent |   Direct Alpha |   Money-Weighted Return |   Benchmark Money-Weighted Return |
+|:----------|-----------:|-----------:|------------:|---------------:|------------------:|---------------------------:|---------------:|------------------------:|----------------------------------:|
+| AAPL      |     5988.8 |        0   |       127.8 |        13750.4 |           10195.8 |                     1.3432 |         0.0997 |                  0.315  |                            0.1973 |
+| KO        |     3673.8 |     1341.6 |       368.6 |         3794.4 |            4435.6 |                     0.9002 |        -0.0336 |                  0.1395 |                            0.1785 |
+| Portfolio |     9662.6 |     1341.6 |       496.4 |        17544.8 |           14631.4 |                     1.1736 |         0.0527 |                  0.2516 |                            0.1898 |
+
+---
+
 ## get_turnover
 Calculate the turnover of the portfolio, the value traded as a share of the value held: how much of the portfolio the transactions replace.
 

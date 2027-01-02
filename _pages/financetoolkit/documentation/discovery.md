@@ -22,53 +22,6 @@ The Discovery module helps you find what to analyze before you load it into the 
 
 {% include financetoolkit-getting-started/discovery.md %}
 
-## search_instruments
-Search for companies and other financial instruments by name or symbol, returning every symbol that matches the query.
-
-The instrument search looks up the symbols Financial Modeling Prep covers by name, ticker symbol, CIK, CUSIP or ISIN, and lists every instrument that matches, so the right symbol can be found before loading it into the Toolkit.
-
-An ISIN or CUSIP search returns every listing of the security, most traded first, so the primary listing leads (e.g. AAPL before AAPL.MX). The market capitalization of each listing is in the listing's own currency.
-
-A row is one listing, so a company or security with several exchanges or share classes appears on several rows, and the Exchange Code or the symbol suffix says which listing a row is. Only an ISIN or CUSIP search is ranked, by traded volume with the most traded first, while a name or symbol search lists its matches in the provider's order, which does not say which match is the company you mean.
-
-**Also known as:** ticker search, symbol lookup, instrument search.
-
-**Args:**
-
-- <u>query (str &#124; None, optional):</u> A query to search for, e.g. 'META'. Defaults to None, but a query is required.
-- <u>search_method (str, optional):</u> The field to search against. Options are: "symbol" (the ticker
-symbol), "name" (the name), "cik" (the SEC CIK number), "cusip" (the CUSIP), "isin" (the ISIN).
-Defaults to "name".
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with all the symbols that match the query.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-discovery.search_instruments(query='META')
-```
-
-Which returns:
-
-| Symbol   | Name             | Currency   | Exchange              | Exchange Code   |
-|:---------|:-----------------|:-----------|:----------------------|:----------------|
-| MVCO     | Metavesco, Inc.  | USD        | Other OTC             | OTC             |
-| MTCR     | Metacrine, Inc.  | USD        | NASDAQ Capital Market | NASDAQ          |
-| MEVRUSD  | Metaverse VR USD | USD        | CCC                   | CRYPTO          |
-| MCAPUSD  | Meta Capital USD | USD        | CCC                   | CRYPTO          |
-
----
-
 ## get_stock_screener
 Screen stocks based on a set of criteria.
 
@@ -199,58 +152,6 @@ Which returns:
 | ENS      | EnerSys                             |  4.88214e+09 | 1.248  |  137.19 |     1.075  | USD              |
 | SIG      | Signet Jewelers Limited             |  3.79736e+09 | 1.068  |  102.3  |     1.37   | USD              |
 | ALG      | Alamo Group Inc.                    |  1.84274e+09 | 1.066  |  151.48 |     1.36   | USD              |
-
----
-
-## get_stock_list
-Get the complete list of stock symbols that can be used in the Finance Toolkit, with their name, price and exchange.
-
-The stock list holds every stock symbol Financial Modeling Prep covers, over 60,000 of them, each with the company name, the latest price and the exchange it trades on. Any of these symbols can be loaded into the Finance Toolkit. Stocks outside the United States carry the suffix of their exchange, such as ASML.AS for Euronext Amsterdam, so the list is also the place to find the symbol of a company on a given exchange.
-
-Each row is a listing, identified by its symbol and name, so a price or a market value has to come from a quote or a profile. A company appears once for every exchange it lists on, so the list holds several symbols for one company, and the exchange suffix tells which listing a symbol is.
-
-**References:**
-
-- source | FinancialModelingPrep, [Company Symbols List](https://site.financialmodelingprep.com/developer/docs/stable/company-symbols-list){:target="_blank"} (stock-list)
-
-**Args:**
-
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with all the symbols in the toolkit.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-stock_list = discovery.get_stock_list()
-
-# The total list equals over 60,000 rows
-stock_list.iloc[38000:38010]
-```
-
-Which returns:
-
-| Symbol        | Name                                             |
-|:--------------|:-------------------------------------------------|
-| DRNYX         | BNY Mellon New York Tax Exempt Bond Fund, Inc.   |
-| DRNZ          | REX Drone ETF                                    |
-| DRO.AX        | DroneShield Limited                              |
-| DROCX         | Diamond Hill Research Opportunities Fund Class C |
-| DROME.AT      | Dromeas S.A.                                     |
-| DRON.DE       | Defiance Drone UCITS ETF USD                     |
-| DRON.L        | Defiance Drone UCITS ETF USD                     |
-| DRONACHRYA.BO | Droneacharya Aerial Innovation                   |
-| DRONE.NS      | Drone Destination Ltd.                           |
-| DROOF         | Deliveroo plc                                    |
 
 ---
 
@@ -399,6 +300,8 @@ pd.DataFrame: A dataframe with the biggest gainers for the day.
 
 **Notes:**
 
+- Without an API key, or with the limit of its plan reached, the market-wide list comes from
+Yahoo Finance, which includes US stocks with a market capitalization of at least $2 billion.
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 - With an index, the members are ranked from their own quotes (Stock Batch Quote),
 sorted on the change percentage, the largest rise first.
@@ -462,6 +365,8 @@ pd.DataFrame: A dataframe with the biggest losers for the day.
 
 **Notes:**
 
+- Without an API key, or with the limit of its plan reached, the market-wide list comes from
+Yahoo Finance, which includes US stocks with a market capitalization of at least $2 billion.
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 - With an index, the members are ranked from their own quotes (Stock Batch Quote),
 sorted on the change percentage, the largest fall first.
@@ -525,6 +430,8 @@ pd.DataFrame: A dataframe with the most active stocks for the day.
 
 **Notes:**
 
+- Without an API key, or with the limit of its plan reached, the market-wide list comes from
+Yahoo Finance, which includes US stocks with a market capitalization of at least $2 billion.
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 - With an index, the members are ranked from their own quotes (Stock Batch Quote),
 sorted on the number of shares traded today, the most first.
@@ -614,261 +521,6 @@ Which returns:
 | AELV      | Harbor AlphaEdge Large Cap Value ETF                     | AMEX       | 2026-08-31 | 2026-10-15      |
 | ALARF.PA  | Adeunis Société anonyme                                  | PAR        | 2017-10-16 | 2026-10-15      |
 | ALBG      | Themes ETF Trust - Leverage Shares 2X Long ALB Daily ETF | NASDAQ     | 2026-01-13 | 2026-10-20      |
-
----
-
-## get_crypto_list
-Get the complete list of cryptocurrency symbols that can be used in the Finance Toolkit.
-
-The cryptocurrency list holds every cryptocurrency symbol Financial Modeling Prep covers, over 4,000 of them. Any of these symbols can be loaded into the Finance Toolkit. Each symbol is the coin quoted in a currency, such as BTCUSD for Bitcoin in US dollars.
-
-A token is quoted against a currency in each row, and Exchange holds the provider's code, such as CCC in the example, rather than a market. A blank supply means the provider gives no figure, which is not the same as a zero, and the ICO Date is the date the provider records for the token's sale, not the date it started trading.
-
-**References:**
-
-- source | FinancialModelingPrep, [Cryptocurrency List](https://site.financialmodelingprep.com/developer/docs/stable/cryptocurrency-list){:target="_blank"} (cryptocurrency-list)
-
-**Args:**
-
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with all the symbols in the toolkit.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-crypto_list = discovery.get_crypto_list()
-
-crypto_list.head(10)
-```
-
-Which returns:
-
-| Symbol       | Name                                 | Exchange   | ICO Date   |   Circulating Supply |   Total Supply |
-|:-------------|:-------------------------------------|:-----------|:-----------|---------------------:|---------------:|
-| .ALPHAUSD    | .Alpha USD                           | CCC        | 2022-03-16 |          0           |                |
-| 00USD        | 00 Token USD                         | CCC        | 2022-10-11 |          2.32688e+08 |    1e+09       |
-| 0NEUSD       | Stone USD                            | CCC        | 2022-04-26 |          9.77209e+14 |    9.77213e+14 |
-| 0X0USD       | 0x0.ai USD                           | CCC        | 2023-01-31 |          8.68563e+08 |    8.9125e+08  |
-| 0X1USD       | 0x1.tools: AI Multi-tool Plaform USD | CCC        | 2023-01-04 |          0           |                |
-| 0XAUSD       | 0xApe USD                            | CCC        | 2022-11-26 |          0           |                |
-| 0XBTCUSD     | 0xBitcoin USD                        | CCC        | 2018-06-04 |          9.70675e+06 |    2.09989e+07 |
-| 0XENCRYPTUSD | Encryption AI USD                    | CCC        | 2023-04-27 |          8.68563e+08 |                |
-| 0XGASUSD     | 0xGasless USD                        | CCC        | 2023-06-07 |          9.52864e+06 |                |
-| 0XMRUSD      | 0xMonero USD                         | CCC        | 2022-09-01 |          1.86525e+06 |    1.86525e+06 |
-
----
-
-## get_forex_list
-Get the complete list of currency pair symbols that can be used in the Finance Toolkit.
-
-The forex list holds every currency pair Financial Modeling Prep covers, over 1,000 of them. Any of these symbols can be loaded into the Finance Toolkit. Each symbol is the base currency followed by the quote currency, so EURUSD is the price of one euro in US dollars and a rise means the euro strengthened.
-
-The From Currency is priced in the To Currency in every row, so the direction of a rate comes from those two columns and not from the order of the names. The list shows which pairs the provider covers, not their rate or whether a pair trades at a given moment.
-
-**References:**
-
-- source | FinancialModelingPrep, [Forex List](https://site.financialmodelingprep.com/developer/docs/stable/forex-list){:target="_blank"} (forex-list)
-
-**Args:**
-
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with the forex symbols.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-forex_list = discovery.get_forex_list()
-
-forex_list.head(10)
-```
-
-Which returns:
-
-| Symbol   | From Currency   | To Currency   | From Name                   | To Name                |
-|:---------|:----------------|:--------------|:----------------------------|:-----------------------|
-| AEDAUD   | AED             | AUD           | United Arab Emirates Dirham | Australian Dollar      |
-| AEDBHD   | AED             | BHD           | United Arab Emirates Dirham | Bahraini Dinar         |
-| AEDCAD   | AED             | CAD           | United Arab Emirates Dirham | Canadian Dollar        |
-| AEDCHF   | AED             | CHF           | United Arab Emirates Dirham | Swiss Franc            |
-| AEDDKK   | AED             | DKK           | United Arab Emirates Dirham | Danish Krone           |
-| AEDEUR   | AED             | EUR           | United Arab Emirates Dirham | Euro                   |
-| AEDGBP   | AED             | GBP           | United Arab Emirates Dirham | British Pound Sterling |
-| AEDILS   | AED             | ILS           | United Arab Emirates Dirham | Israeli New Shekel     |
-| AEDINR   | AED             | INR           | United Arab Emirates Dirham | Indian Rupee           |
-| AEDJOD   | AED             | JOD           | United Arab Emirates Dirham | Jordanian Dinar        |
-
----
-
-## get_commodity_list
-Get the complete list of commodity symbols that can be used in the Finance Toolkit.
-
-The commodity list holds every commodity symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit, such as GCUSD for gold in US dollars. Commodities pay no dividends or interest, so their price change is the whole return of holding them, and they are compared with inflation and with stocks and bonds as a diversifier.
-
-A row is one commodity symbol, and its Trade Month is the contract month the provider records for it, so the row is a quoted contract and not the commodity's whole price history. A Currency of USX, as for cotton and feeder cattle in the example, is US cents, so a price in it is a hundredth of the dollar amount.
-
-**References:**
-
-- source | FinancialModelingPrep, [Commodities List](https://site.financialmodelingprep.com/developer/docs/stable/commodities-list){:target="_blank"} (commodities-list)
-
-**Args:**
-
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with all the commodities available.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-commodity_list = discovery.get_commodity_list()
-
-commodity_list.head(10)
-```
-
-Which returns:
-
-| Symbol   | Name                   |   Exchange | Trade Month   | Currency   |
-|:---------|:-----------------------|-----------:|:--------------|:-----------|
-| ALIUSD   | Aluminum Futures       |            | Jan           | USD        |
-| BZUSD    | Brent Crude Oil        |            | Dec           | USD        |
-| CCUSD    | Cocoa                  |            | Dec           | USD        |
-| CLUSD    | Crude Oil              |            | Dec           | USD        |
-| CTUSX    | Cotton                 |            | Dec           | USX        |
-| DCUSD    | Class III Milk Futures |            | Nov           | USD        |
-| DXUSD    | US Dollar              |            | Sep           | USD        |
-| ESUSD    | E-Mini S&P 500         |            | Dec           | USD        |
-| GCUSD    | Gold Futures           |            | Dec           | USD        |
-| GFUSX    | Feeder Cattle Futures  |            | Jan           | USX        |
-
----
-
-## get_etf_list
-Get the complete list of ETF symbols that can be used in the Finance Toolkit.
-
-The ETF list holds every exchange traded fund symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit, and the ETF module gives the holdings, sector and country weights and other details of each fund.
-
-The list gives each ETF its symbol and name only, so the list shows that a fund exists and what it is called, not its holdings, size or category, which the ETF tools give. The suffix on a symbol, such as .TW or .DE, names the listing, and the same fund can appear under several symbols.
-
-**References:**
-
-- source | FinancialModelingPrep, [ETF Symbol Search](https://site.financialmodelingprep.com/developer/docs/stable/etfs-list){:target="_blank"} (etf-list)
-
-**Args:**
-
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with all the etf symbols.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-etf_list = discovery.get_etf_list()
-
-etf_list.head(10)
-```
-
-Which returns:
-
-| Symbol    | Name                                               |
-|:----------|:---------------------------------------------------|
-| 0050.TW   | Yuanta/P-shares Taiwan Top 50 ETF                  |
-| 00981A.TW | UPAMC Taiwan Stock Growth Active ETF Units         |
-| 00XL.DE   | WisdomTree Copper - EUR Daily Hedged               |
-| 00XP.DE   | WisdomTree Natural Gas - EUR Daily Hedged          |
-| 00XR.DE   | WisdomTree Silver - EUR Daily Hedged               |
-| 00XS.DE   | WisdomTree Wheat - EUR Daily Hedged                |
-| 00XT.DE   | WisdomTree Brent Crude Oil - EUR Daily Hedged      |
-| 020Y.L    | iShares € Govt Bond 20yr Target Duration UCITS ETF |
-| 069500.KS | Samsung KODEX 200 ETF                              |
-| 069660.KS | Kiwoom KIWOOM 200 ETF                              |
-
----
-
-## get_index_list
-Get the complete list of index symbols that can be used in the Finance Toolkit.
-
-The index list holds every stock market index symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit, mostly with a caret in front, such as ^GSPC for the S&P 500. An index is a measure rather than something to buy, so it is used as a benchmark; most indices track the prices alone, without the dividends, which a total return index or a fund that tracks the index includes.
-
-An index row shows the Currency it is quoted in, which can differ from the currency of the companies in it, so a USD index is not a list of US companies. The list shows that an index exists and not its members, and members are available only for the S&P 500, NASDAQ 100 and Dow Jones.
-
-**References:**
-
-- source | FinancialModelingPrep, [Stock Market Indexes List](https://site.financialmodelingprep.com/developer/docs/stable/indexes-list){:target="_blank"} (index-list)
-
-**Args:**
-
-- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
-on every column level, or the rows when no column has those names (such as the line
-items of a financial statement). Names that do not exist are logged, and when none
-exist the result is returned in full. Defaults to None, which keeps every column.
-
-**Returns:**
-
-pd.DataFrame: A dataframe with all the index symbols.
-
-**As an example:**
-
-```python
-from financetoolkit import Discovery
-
-discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
-
-index_list = discovery.get_index_list()
-
-index_list.head(10)
-```
-
-Which returns:
-
-| Symbol          | Name                                          | Exchange   | Currency   |
-|:----------------|:----------------------------------------------|:-----------|:-----------|
-| 000001.SS       | SSE Composite Index                           | SHH        | CNY        |
-| 399967.SZ       | CSI National Defense                          | SHZ        | CNY        |
-| 512.HK          | CES China HK Mainland Index                   | HKSE       | HKD        |
-| DE000SLA30S3.SG | Solactive Equal Weight Canada Oil & Gas Index | STU        | EUR        |
-| DX-Y.NYB        | US Dollar Index                               | ICEF       | USD        |
-| FTSEMIB.MI      | FTSE MIB Index                                | MIL        | EUR        |
-| IDX30.JK        | IDX30                                         | JKT        | IDR        |
-| IMOEX.ME        | MOEX Russia Index                             | MCX        | RUB        |
-| ITLMS.MI        | FTSE Italia All-Share Index                   | MIL        | EUR        |
-| KOSPI200.KS     | KOSPI 200 Index                               | KSC        | KRW        |
 
 ---
 
@@ -2566,6 +2218,681 @@ Which returns:
 | 2024 | ADVERTISING AGENCIES | FY       |       63.89 |
 | 2024 | ADVERTISING AGENCIES | Q2       |       65.86 |
 | 2024 | AEROSPACE & DEFENSE  | Q3       |       65.74 |
+
+---
+
+## search_instruments
+Find the symbol of a company or other instrument by its name, symbol or identifier.
+
+The instrument search goes through more than 240,000 stocks, ETFs, indices, currencies, cryptocurrencies and commodity futures at once and puts the best match first: an exact symbol, then an exact name, a name that starts with the query, a symbol that does, and names that contain its words in any order. Capitals, accents and punctuation make no difference, so "loreal" and "L'Oréal" find the same company.
+
+An ISIN, CUSIP, FIGI, LEI or SEC CIK number is recognised by its shape and finds every listing that has it.
+
+A company appears once for every exchange it is listed on, and the suffix of the symbol says which listing a row is: ASML.AS trades in Amsterdam in euros and ASML on NASDAQ in US dollars. Mutual funds are not part of the search, only funds that trade on an exchange.
+
+**Also known as:** ticker search, symbol lookup, instrument search.
+
+**References:**
+
+- source | Finance Database, [all asset classes](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>query (str):</u> The name, symbol or identifier to search for, such as "ASML" or "US0378331005".
+- <u>asset_class (str &#124; list[str] &#124; None):</u> The asset class or classes to search. Options are: "stocks",
+"etfs", "indices", "currencies", "cryptocurrencies", "commodities". Defaults to None, which
+searches all.
+- <u>limit (int):</u> The most instruments to return. Defaults to 25.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every stock and ETF, which can be
+more than one when it trades on several large exchanges. Defaults to False.
+- <u>include_delisted (bool):</u> Whether to include instruments that no longer trade. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Asset Class, Currency and Exchange by symbol, the best match first.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+discovery.search_instruments("ASML", limit=10)
+```
+
+Which returns:
+
+| Symbol   | Name                      | Asset Class   | Currency   | Exchange   |
+|:---------|:--------------------------|:--------------|:-----------|:-----------|
+| ASML     | ASML Holding N.V.         | stocks        | USD        | NMS        |
+| ASMH     | ASML Holding NV ADRhedged | etfs          | USD        | PCX        |
+| ASML.AS  | ASML Holding N.V.         | stocks        | EUR        | AMS        |
+| ASMLF    | ASML Holding N.V.         | stocks        | USD        | PNK        |
+| ASME.F   | ASML Holding N.V.         | stocks        | EUR        | FRA        |
+| ASMF.F   | ASML Holding N.V.         | stocks        | EUR        | FRA        |
+| ASME.BE  | ASML Holding N.V.         | stocks        | EUR        | BER        |
+| ASME.DE  | ASML Holding N.V.         | stocks        | EUR        | GER        |
+| ASME.DU  | ASML Holding N.V.         | stocks        | EUR        | DUS        |
+| ASME.HM  | ASML Holding N.V.         | stocks        | EUR        | HAM        |
+
+---
+
+## get_stock_list
+List the stocks of the world by sector, industry, country, exchange and size, the largest companies first.
+
+The stock list holds over 95,000 listings on more than 80 exchanges, each with the classification of its company. Every filter takes one value or a list of values, and a stock has to match all filters. Without any filter the list is complete. Every symbol can be loaded into the Toolkit.
+
+The size is a class rather than an amount: from "Mega Cap" for the largest companies down to "Nano Cap". For amounts such as a market capitalization, price or volume, and for filters on them, there is the stock screener.
+
+A company appears once for every exchange it is listed on. A country is that of the company and not of the exchange, so the Dutch companies include ASML on NASDAQ.
+
+**References:**
+
+- source | Finance Database, [equities](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>sector (str &#124; list[str] &#124; None):</u> The sector or sectors, such as "Information Technology".
+Defaults to None, which keeps all.
+- <u>industry_group (str &#124; list[str] &#124; None):</u> The industry group or groups, such as "Semiconductors".
+Defaults to None, which keeps all.
+- <u>industry (str &#124; list[str] &#124; None):</u> The industry or industries, such as "Banks".
+Defaults to None, which keeps all.
+- <u>country (str &#124; list[str] &#124; None):</u> The country or countries of the company, such as "Netherlands".
+Defaults to None, which keeps all.
+- <u>exchange (str &#124; list[str] &#124; None):</u> The exchange or exchanges, by Yahoo Finance's code ("AMS"),
+market identifier code ("XAMS") or name ("Euronext Amsterdam", "NASDAQ"). Defaults to None,
+which keeps all.
+- <u>market_cap_size (str &#124; list[str] &#124; None):</u> The size or sizes of the company. Options are: "Mega Cap",
+"Large Cap", "Mid Cap", "Small Cap", "Micro Cap", "Nano Cap". Defaults to None, which keeps all.
+- <u>currency (str &#124; list[str] &#124; None):</u> The currency or currencies of the listing, such as "EUR".
+Defaults to None, which keeps all.
+- <u>description (str &#124; None):</u> Words that all have to be in the description or name, in any order,
+such as "lithography". Defaults to None.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every company, which can be
+more than one when it trades on several large exchanges. Defaults to False.
+- <u>include_delisted (bool):</u> Whether to include instruments that no longer trade, with a Delisted column
+that marks them. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Currency, Sector, Industry Group, Industry, Country, Exchange, Market,
+Market Cap Size and ISIN by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+stock_list = discovery.get_stock_list(
+    industry_group="Semiconductors",
+    exchange="Euronext Amsterdam",
+)
+
+stock_list[["Name", "Industry", "Country", "Market Cap Size"]]
+```
+
+Which returns:
+
+| Symbol   | Name                             | Industry                        | Country     | Market Cap Size   |
+|:---------|:---------------------------------|:--------------------------------|:------------|:------------------|
+| ASML.AS  | ASML Holding N.V.                | Semiconductors & Chip Equipment | Netherlands | Mega Cap          |
+| ASM.AS   | ASM International N.V.           | Semiconductors & Chip Equipment | Netherlands | Large Cap         |
+| BESI.AS  | BE Semiconductor Industries N.V. | Semiconductors & Chip Equipment | Netherlands | Large Cap         |
+
+---
+
+## get_etf_list
+List exchange-traded funds by what they invest in, their provider, exchange and currency.
+
+An exchange-traded fund (ETF) is a fund that trades on an exchange like a stock and usually follows an index. The list holds over 30,000 listings of ETFs and other funds, each with the group it belongs to (such as equities or fixed income), the category within that group and the family, which is the provider that runs the fund.
+
+Every filter takes one value or a list of values, and a fund has to match all filters. A fund appears once for every exchange it is listed on, and the listings of one fund share an ISIN.
+
+**References:**
+
+- source | Finance Database, [ETFs](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>category_group (str &#124; list[str] &#124; None):</u> The group or groups, such as "Fixed Income".
+Defaults to None, which keeps all.
+- <u>category (str &#124; list[str] &#124; None):</u> The category or categories, such as "Developed Markets".
+Defaults to None, which keeps all.
+- <u>family (str &#124; list[str] &#124; None):</u> The provider or providers, such as "Vanguard Asset Management".
+Defaults to None, which keeps all.
+- <u>exchange (str &#124; list[str] &#124; None):</u> The exchange or exchanges, by Yahoo Finance's code ("AMS"),
+market identifier code ("XAMS") or name ("Euronext Amsterdam", "NASDAQ"). Defaults to None,
+which keeps all.
+- <u>currency (str &#124; list[str] &#124; None):</u> The currency or currencies of the listing, such as "EUR".
+Defaults to None, which keeps all.
+- <u>description (str &#124; None):</u> Words that all have to be in the description or name, in any order,
+such as "lithography". Defaults to None.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every fund, which can be
+more than one when it trades on several large exchanges. Defaults to False.
+- <u>include_delisted (bool):</u> Whether to include instruments that no longer trade, with a Delisted column
+that marks them. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Currency, Category Group, Category, Family, Exchange and ISIN by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+etf_list = discovery.get_etf_list(
+    family="Vanguard Asset Management",
+    exchange="Euronext Amsterdam",
+)
+
+etf_list[["Name", "Category"]].head(10)
+```
+
+Which returns:
+
+| Symbol   | Name                                                                   | Category          |
+|:---------|:-----------------------------------------------------------------------|:------------------|
+| VUSA.AS  | Vanguard S&P 500 UCITS ETF                                             | Large Cap         |
+| VWCG.AS  | Vanguard FTSE Developed Europe UCITS ETF EUR Accumulation              | Developed Markets |
+| VWRL.AS  | Vanguard FTSE All-World UCITS ETF                                      | Developed Markets |
+| VECP.AS  | Vanguard EUR Corporate Bond UCITS ETF                                  | Corporate Bonds   |
+| VEUR.AS  | Vanguard FTSE Developed Europe UCITS ETF                               | Developed Markets |
+| VETY.AS  | Vanguard EUR Eurozone Government Bond UCITS ETF                        | Government Bonds  |
+| VWCE.AS  | Vanguard FTSE All-World UCITS ETF USD Accumulation                     | Developed Markets |
+| VHYL.AS  | Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Distributing | Developed Markets |
+| VUTY.AS  | Vanguard USD Treasury Bond UCITS ETF                                   | Treasury Bonds    |
+| VNRT.AS  | Vanguard FTSE North America UCITS ETF                                  | Developed Markets |
+
+---
+
+## get_index_list
+List market indices by what they measure, their exchange and currency.
+
+A market index follows the value of a group of securities, such as the 500 large companies of the S&P 500. The list holds over 80,000 indices of stocks, bonds, commodities and strategies. The well-known ones start with a caret, such as ^GSPC for the S&P 500 and ^AEX for the Dutch AEX.
+
+Every filter takes one value or a list of values, and an index has to match all filters. An index itself cannot be bought: its level is a calculation, and a fund that follows it is found in the list of ETFs.
+
+**References:**
+
+- source | Finance Database, [indices](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>category_group (str &#124; list[str] &#124; None):</u> The group or groups, such as "Equities".
+Defaults to None, which keeps all.
+- <u>category (str &#124; list[str] &#124; None):</u> The category or categories, such as "Large Cap".
+Defaults to None, which keeps all.
+- <u>exchange (str &#124; list[str] &#124; None):</u> The exchange or exchanges, by Yahoo Finance's code ("AMS"),
+market identifier code ("XAMS") or name ("Euronext Amsterdam"). Defaults to None,
+which keeps all.
+- <u>currency (str &#124; list[str] &#124; None):</u> The currency or currencies of the listing, such as "EUR".
+Defaults to None, which keeps all.
+- <u>description (str &#124; None):</u> Words that all have to be in the description or name, in any order,
+such as "lithography". Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Currency, Category Group, Category and Exchange by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+index_list = discovery.get_index_list(
+    category_group="Equities",
+    exchange="AMS",
+    description="AEX",
+)
+
+index_list.head(10)
+```
+
+Which returns:
+
+| Symbol   | Name           | Currency   | Category Group   | Category   | Exchange   |
+|:---------|:---------------|:-----------|:-----------------|:-----------|:-----------|
+| AEXDI.AS | AEX DI         | EUR        | Equities         | Equities   | AMS        |
+| AEXGR.AS | AEX GR         | EUR        | Equities         | Equities   | AMS        |
+| AEXNR.AS | AEX NR         | EUR        | Equities         | Equities   | AMS        |
+| AEEXT.AS | AEX EXT        | EUR        | Equities         | Equities   | AMS        |
+| ^AEX     | AEX-INDEX      | EUR        | Equities         | Large Cap  | AMS        |
+| AEXLV.AS | AEX LEVERAGE   | EUR        | Equities         | Trading    | AMS        |
+| AEXSH.AS | AEX SHORT GR   | EUR        | Equities         | Trading    | AMS        |
+| AEXXB.AS | AEX XBEAR GR   | EUR        | Equities         | Trading    | AMS        |
+| AAX.AS   | AEX ALL-SHARE  | EUR        | Equities         | Equities   | AMS        |
+| AEXEG.AS | AEX EQUAL W GR | EUR        | Equities         | Equities   | AMS        |
+
+---
+
+## get_crypto_list
+List cryptocurrencies with the currency each is priced in.
+
+A cryptocurrency is a digital asset recorded on a blockchain. The symbol is that of the cryptocurrency followed by the currency it is priced in, so BTC-USD is the price of one Bitcoin in US dollars and BTC-EUR the same in euros. The list holds over 6,000 of these pairs, and its order says nothing about their size.
+
+**References:**
+
+- source | Finance Database, [cryptocurrencies](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>cryptocurrency (str &#124; list[str] &#124; None):</u> The cryptocurrency or cryptocurrencies by code, such as "BTC".
+Defaults to None, which keeps all.
+- <u>currency (str &#124; list[str] &#124; None):</u> The currency or currencies the price is in, such as "EUR".
+Defaults to None, which keeps all.
+- <u>description (str &#124; None):</u> Words that all have to be in the description or name, in any order,
+such as "lithography". Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Cryptocurrency and Currency by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+discovery.get_crypto_list(cryptocurrency=["BTC", "ETH"], currency=["USD", "EUR"])
+```
+
+Which returns:
+
+| Symbol   | Name         | Cryptocurrency   | Currency   |
+|:---------|:-------------|:-----------------|:-----------|
+| BTC-EUR  | Bitcoin EUR  | BTC              | EUR        |
+| BTC-USD  | Bitcoin USD  | BTC              | USD        |
+| ETH-EUR  | Ethereum EUR | ETH              | EUR        |
+| ETH-USD  | Ethereum USD | ETH              | USD        |
+
+---
+
+## get_forex_list
+List currency pairs by the currency that is priced and the currency it is priced in.
+
+A currency pair is the price of one unit of the base currency in the quote currency: EURUSD=X is the price of one euro in US dollars, and a rise means the euro became stronger. The list holds over 2,500 pairs.
+
+**References:**
+
+- source | Finance Database, [currencies](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>base_currency (str &#124; list[str] &#124; None):</u> The currency or currencies that are priced, such as "EUR".
+Defaults to None, which keeps all.
+- <u>quote_currency (str &#124; list[str] &#124; None):</u> The currency or currencies the price is in, such as "USD".
+Defaults to None, which keeps all.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Base Currency and Quote Currency by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+discovery.get_forex_list(base_currency="EUR", quote_currency=["USD", "GBP", "JPY", "CHF"])
+```
+
+Which returns:
+
+| Symbol   | Name    | Base Currency   | Quote Currency   |
+|:---------|:--------|:----------------|:-----------------|
+| EURCHF=X | EUR/CHF | EUR             | CHF              |
+| EURGBP=X | EUR/GBP | EUR             | GBP              |
+| EURJPY=X | EUR/JPY | EUR             | JPY              |
+| EURUSD=X | EUR/USD | EUR             | USD              |
+
+---
+
+## get_commodity_list
+List the commodity futures that have a daily price history, by category.
+
+A commodity future is a contract to buy or sell a raw material, such as crude oil, gold or wheat, at a fixed price on a later date. Each symbol follows the contract that expires first and moves to the next one when it does, so a jump in the price on such a day is a change of contract and not a return.
+
+The currency says what a price is in, where USX is US cents: a corn price of 450 is 4.50 US dollars per bushel.
+
+**References:**
+
+- source | Yahoo Finance, [Commodities](https://finance.yahoo.com/markets/commodities/){:target="_blank"}
+
+**Args:**
+
+- <u>category (str &#124; None):</u> The category to keep. Options are: "Energy", "Precious Metals", "Industrial
+Metals", "Grains and Oilseeds", "Softs", "Livestock", "Dairy". Defaults to None, which keeps all.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Category, Currency and Exchange by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+discovery.get_commodity_list(category="Energy")
+```
+
+Which returns:
+
+| Symbol   | Name                    | Category   | Currency   | Exchange   |
+|:---------|:------------------------|:-----------|:-----------|:-----------|
+| CL=F     | Crude Oil (WTI)         | Energy     | USD        | NYMEX      |
+| BZ=F     | Brent Crude Oil         | Energy     | USD        | NYMEX      |
+| NG=F     | Natural Gas (Henry Hub) | Energy     | USD        | NYMEX      |
+| QG=F     | E-mini Natural Gas      | Energy     | USD        | NYMEX      |
+| TTF=F    | Natural Gas (Dutch TTF) | Energy     | EUR        | NYMEX      |
+| RB=F     | Gasoline (RBOB)         | Energy     | USD        | NYMEX      |
+| HO=F     | Heating Oil             | Energy     | USD        | NYMEX      |
+
+---
+
+## get_instrument_categories
+Count the instruments per sector, industry, country, exchange or other category.
+
+The counts show how the instruments of an asset class are divided, such as the number of stocks per sector, and at the same time which values the filters of the lists take. A selection narrows what is counted: the industries within one sector, or the sectors of one country.
+
+Listings are counted rather than companies, so a company on ten exchanges counts ten times. Instruments without a value for the category are left out, also from the total the shares are based on.
+
+The formula is as follows:
+
+$$
+\text{Share} = \frac{\text{Instruments}}{\sum \text{Instruments}}
+$$
+
+**References:**
+
+- source | Finance Database, [all asset classes](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>asset_class (str):</u> The asset class. Options are: "stocks", "etfs", "indices", "currencies",
+"cryptocurrencies". Defaults to "stocks".
+- <u>category (str &#124; None):</u> The category to count by. Options are: for stocks "sector",
+"industry_group", "industry", "country", "market_cap_size", "exchange", "market", "currency"; for
+ETFs "category_group", "category", "family", "exchange", "currency"; for indices
+"category_group", "category", "exchange", "currency"; for currencies "base_currency",
+"quote_currency"; for cryptocurrencies "cryptocurrency", "currency". Defaults to None, which
+is the first one of the asset class.
+- <u>sector (str &#124; list[str] &#124; None):</u> The sector or sectors of the stocks to count, such as "Energy".
+Defaults to None, which keeps all.
+- <u>country (str &#124; list[str] &#124; None):</u> The country or countries of the stocks to count, such as "Japan".
+Defaults to None, which keeps all.
+- <u>category_group (str &#124; list[str] &#124; None):</u> The group or groups of the ETFs or indices to count, such as
+"Equities". Defaults to None, which keeps all.
+- <u>primary_only (bool):</u> Whether to keep only the primary listings of every stock and ETF, which can be
+more than one when it trades on several large exchanges. Defaults to False.
+- <u>include_delisted (bool):</u> Whether to include instruments that no longer trade. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The number of Instruments and their Share by value, the most first.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+discovery.get_instrument_categories("stocks", "industry_group", country="Netherlands")
+```
+
+Which returns:
+
+| Industry Group                     |   Instruments |      Share |
+|:-----------------------------------|--------------:|-----------:|
+| Industrial Goods                   |            78 | 0.102497   |
+| Basic Materials                    |            64 | 0.0840999  |
+| Semiconductors                     |            63 | 0.0827858  |
+| Pharma, Biotech & Life Sciences    |            60 | 0.0788436  |
+| Investing, Lending & Payments      |            52 | 0.0683311  |
+| Business Services                  |            43 | 0.0565046  |
+| Banking                            |            41 | 0.0538765  |
+| Food, Drinks & Tobacco             |            41 | 0.0538765  |
+| Media, Entertainment & Internet    |            32 | 0.0420499  |
+| Energy Production & Services       |            31 | 0.0407359  |
+| Software & IT Services             |            30 | 0.0394218  |
+| Health Care Equipment & Providers  |            28 | 0.0367937  |
+| Insurance                          |            28 | 0.0367937  |
+| Staples Retail                     |            28 | 0.0367937  |
+| Transport & Logistics              |            23 | 0.0302234  |
+| Automotive                         |            20 | 0.0262812  |
+| Leisure & Consumer Services        |            18 | 0.0236531  |
+| REITs                              |            18 | 0.0236531  |
+| Telecommunications                 |            16 | 0.021025   |
+| Real Estate Development & Services |            12 | 0.0157687  |
+| Utilities                          |            12 | 0.0157687  |
+| Retail                             |            10 | 0.0131406  |
+| Hardware & Electronics             |             9 | 0.0118265  |
+| Consumer Goods & Apparel           |             4 | 0.00525624 |
+
+---
+
+## get_instrument_profile
+Show what an instrument is: its description, classification, listing and identifiers.
+
+The profile brings together everything known about a stock, ETF, index, currency or cryptocurrency that does not change by the day. For a company that is its business, sector, industry, country, city, website, size and exchange, and the identifiers other systems use for it: the ISIN, CUSIP, FIGI, LEI and the SEC's CIK number.
+
+Instruments of different asset classes can be compared side by side, where a field that one of them does not have is empty.
+
+**References:**
+
+- source | Finance Database, [all asset classes](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>symbols (str &#124; list[str]):</u> The symbol or symbols, such as "ASML.AS" or ["ASML.AS", "BTC-USD"].
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The fields as rows, with a column per symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+profile = discovery.get_instrument_profile(["ASML.AS", "VUSA.AS"])
+
+profile.drop("Summary")
+```
+
+Which returns:
+
+|                  | ASML.AS                         | VUSA.AS                    |
+|:-----------------|:--------------------------------|:---------------------------|
+| Asset Class      | stocks                          | etfs                       |
+| Name             | ASML Holding N.V.               | Vanguard S&P 500 UCITS ETF |
+| Currency         | EUR                             | EUR                        |
+| Sector           | Information Technology          |                            |
+| Industry Group   | Semiconductors                  |                            |
+| Industry         | Semiconductors & Chip Equipment |                            |
+| Exchange         | AMS                             | AMS                        |
+| MIC              | XAMS                            | XAMS                       |
+| Market           | Euronext Amsterdam              |                            |
+| Country          | Netherlands                     |                            |
+| City             | Veldhoven                       |                            |
+| Zip Code         | 5504 DR                         |                            |
+| Website          | http://www.asml.com             |                            |
+| Market Cap Size  | Mega Cap                        |                            |
+| ISIN             | NL0010273215                    | IE00B3XXRP09               |
+| FIGI             | BBG000C1HT47                    |                            |
+| Composite FIGI   | BBG000C1HSN8                    |                            |
+| Share Class FIGI | BBG001S7Q066                    |                            |
+| CIK              | 0000937966                      |                            |
+| LEI              | 724500Y6DUVHQD6OXN27            |                            |
+| Delisted         | False                           | False                      |
+| Primary Listing  | True                            | True                       |
+| Listings         | 19                              | 10                         |
+| Category Group   |                                 | Equities                   |
+| Category         |                                 | Large Cap                  |
+| Family           |                                 | Vanguard Asset Management  |
+
+---
+
+## get_listings
+List every exchange a stock or ETF trades on, with the symbol and currency of each listing.
+
+One security can trade in several places at once: ASML in Amsterdam in euros, on NASDAQ in US dollars and on a number of German exchanges. All are the same share, so after conversion their prices are close to each other, while the volume and the trading hours differ. This is the place to find the listing in your own currency, or the home listing of a symbol.
+
+Two listings belong together when they share an ISIN, which identifies a security, or a share class FIGI, which identifies a share class across countries. Depositary receipts have an ISIN of their own, so they are usually not among the listings of the share they stand for.
+
+**References:**
+
+- source | Finance Database, [equities and ETFs](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>symbol (str):</u> One of the listings, such as "ASML.AS".
+- <u>include_delisted (bool):</u> Whether to include listings that no longer trade. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Currency, Exchange, Market, ISIN and Share Class FIGI by symbol, the listing
+asked for first.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+discovery.get_listings("ASML.AS", show_columns=["Currency", "Exchange", "Market"])
+```
+
+Which returns:
+
+| Symbol   | Currency   | Exchange   | Market                    |
+|:---------|:-----------|:-----------|:--------------------------|
+| ASML.AS  | EUR        | AMS        | Euronext Amsterdam        |
+| ASML     | USD        | NMS        | NASDAQ Global Select      |
+| ASMLF    | USD        | PNK        | OTC Markets               |
+| ASME.F   | EUR        | FRA        | Frankfurt Stock Exchange  |
+| ASME.BE  | EUR        | BER        | Berlin Stock Exchange     |
+| ASME.DE  | EUR        | GER        | XETRA                     |
+| ASME.DU  | EUR        | DUS        | Dusseldorf Stock Exchange |
+| ASME.HM  | EUR        | HAM        | Hamburg Stock Exchange    |
+| ASME.MU  | EUR        | MUN        | Munich Stock Exchange     |
+| ASME.SG  | EUR        | STU        | Stuttgart Stock Exchange  |
+| ASME.TI  | EUR        | TLO        | EuroTLX                   |
+| ASML.VI  | EUR        | VIE        | Vienna Stock Exchange     |
+| ASML.WA  | PLN        | WSE        | Warsaw Stock Exchange     |
+| 1ASML.MI | EUR        | MIL        | Borsa Italiana            |
+| ASMLN.MX | MXN        | MEX        | Mexico Stock Exchange     |
+
+---
+
+## get_similar_stocks
+Find the peers of a company: those in the same industry and closest to it in size.
+
+Peers are the companies to compare a valuation or a margin with, as they are in the same business. Companies of the same size class come first, then those one class larger or smaller, and so on. Among companies of an equal size those of the same country lead. Every company appears once, whatever the number of its listings and depositary receipts.
+
+The industry comes from a classification with 75 industries, which is broad: the semiconductor industry holds chip designers as well as the makers of the machines, so a selection by hand of the result can be better.
+
+**References:**
+
+- source | Finance Database, [equities](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}
+
+**Args:**
+
+- <u>symbol (str):</u> One of the listings of the company, such as "ASML.AS".
+- <u>same_country (bool):</u> Whether to keep only companies of the same country. Defaults to False.
+- <u>limit (int):</u> The most companies to return. Defaults to 10.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Currency, Sector, Industry Group, Industry, Country, Exchange, Market,
+Market Cap Size and ISIN by symbol.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery()
+
+peers = discovery.get_similar_stocks("ASML.AS")
+
+peers[["Name", "Country", "Market Cap Size"]]
+```
+
+Which returns:
+
+| Symbol    | Name                                               | Country       | Market Cap Size   |
+|:----------|:---------------------------------------------------|:--------------|:------------------|
+| INTC      | Intel Corporation                                  | United States | Mega Cap          |
+| NVDA      | NVIDIA Corporation                                 | United States | Mega Cap          |
+| AMD       | Advanced Micro Devices, Inc.                       | United States | Mega Cap          |
+| LRCX      | Lam Research Corporation                           | United States | Mega Cap          |
+| TXN       | Texas Instruments Incorporated                     | United States | Mega Cap          |
+| AMAT      | Applied Materials, Inc.                            | United States | Mega Cap          |
+| AVGO      | Broadcom Inc.                                      | United States | Mega Cap          |
+| MU        | Micron Technology, Inc.                            | United States | Mega Cap          |
+| 2330.TW   | Taiwan Semiconductor Manufacturing Company Limited | Taiwan        | Mega Cap          |
+| 000660.KS | SK hynix Inc.                                      | South Korea   | Mega Cap          |
 
 ---
 

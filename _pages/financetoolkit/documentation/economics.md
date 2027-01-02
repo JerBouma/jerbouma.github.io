@@ -4500,9 +4500,6 @@ wealth). Defaults to "equity".
 to None, which includes all of them.
 - <u>real (bool, optional):</u> Whether to deflate the returns by consumer price
 inflation. Defaults to False.
-- <u>accept_licence (bool, optional):</u> Confirms that the data is used for
-non-commercial purposes, as its licence (CC BY-NC-SA 4.0) requires. Defaults
-to False, which returns nothing.
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
 moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
@@ -4537,9 +4534,7 @@ housing), safe assets (a mix of bonds and bills) and wealth (all of them weighte
 wealth). The countries are Australia, Belgium, Canada, Denmark, Finland, France, Germany, Ireland, Italy,
 Japan, the Netherlands, Norway, Portugal, Spain, Sweden, Switzerland, the United Kingdom and the United
 States, with gaps in the war years.
-- The Jordà-Schularick-Taylor database is licensed under CC BY-NC-SA 4.0: it may be used for non-commercial
-purposes with attribution, and its authors expressly exclude commercial data providers. Accepting the licence
-confirms that the use is non-commercial.
+- Its authors publish the Jordà-Schularick-Taylor database under the CC BY-NC-SA 4.0 licence.
 
 **As an example:**
 
@@ -4552,7 +4547,6 @@ economics.get_long_run_asset_returns(
     asset_class='equity',
     countries=['United States', 'United Kingdom', 'Germany', 'Japan'],
     real=True,
-    accept_licence=True,
 )
 ```
 
@@ -14368,7 +14362,8 @@ Where the country risk premium is zero for a market without default risk, so its
 - paper | Damodaran, A. (2012). Investment Valuation: Tools and Techniques for Determining the Value of Any Asset. Wiley, 3rd edition.
 - paper | Damodaran, A. (2024). "Equity Risk Premiums (ERP): Determinants, Estimation, and Implications - The 2024 Edition." SSRN Working Paper.
 - paper | [Damodaran, A., Country Default Spreads and Risk Premiums](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html){:target="_blank"}
-- source | FinancialModelingPrep, [Market Risk Premium](https://site.financialmodelingprep.com/developer/docs/stable/market-risk-premium){:target="_blank"} (market-risk-premium)
+- source | Aswath Damodaran (NYU Stern), [Country Default Spreads and Risk Premiums](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html){:target="_blank"}
+- source | FinancialModelingPrep, [Market Risk Premium (market-risk-premium), when his website cannot be reached](https://site.financialmodelingprep.com/developer/docs/stable/market-risk-premium){:target="_blank"}
 
 **Args:**
 
@@ -14384,8 +14379,8 @@ pd.DataFrame: The country and total equity risk premium per country, as decimals
 
 **Notes:**
 
-- The same data is available from the Toolkit's market risk premium; both share one cached copy. This requires a
-FinancialModelingPrep API key, passed when initializing.
+- The same data is available from the Toolkit's market risk premium; both share one cached copy. No API key is
+needed.
 - The market risk premium is a key input of the Capital Asset Pricing Model (CAPM) and with that of the cost of
 equity and the WACC. In the CAPM the cost of equity is the risk-free rate plus beta times the total equity
 risk premium. The premium that applies to a company is that of the country where it earns its revenue rather
@@ -14414,13 +14409,13 @@ market_risk_premium.loc[["United States", "Germany", "Japan", "Brazil", "India"]
 
 Which returns:
 
-| Country       | Continent     |   Country Risk Premium |   Total Equity Risk Premium |
-|:--------------|:--------------|-----------------------:|----------------------------:|
-| United States | North America |                 0.0023 |                      0.0446 |
-| Germany       | Europe        |                 0      |                      0.0423 |
-| Japan         | Asia          |                 0.0091 |                      0.0514 |
-| Brazil        | South America |                 0.0324 |                      0.0747 |
-| India         | Asia          |                 0.0285 |                      0.0708 |
+| Country       | Continent                 |   Country Risk Premium |   Total Equity Risk Premium |
+|:--------------|:--------------------------|-----------------------:|----------------------------:|
+| United States | North America             |                 0.0023 |                      0.0446 |
+| Germany       | Western Europe            |                 0      |                      0.0423 |
+| Japan         | Asia                      |                 0.0091 |                      0.0514 |
+| Brazil        | Central and South America |                 0.0324 |                      0.0747 |
+| India         | Asia                      |                 0.0285 |                      0.0708 |
 
 ---
 

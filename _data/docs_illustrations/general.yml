@@ -223,7 +223,7 @@ short-selling:
   alt: "A falling line of the profit for each price of the stock, above zero on the left and below zero on the right."
   formula: 0
   numbers: "([o:100] - [a:80]) \\cdot [g:10] - [v:20] = 180"
-  chart: "Less than 1% of the shares of Apple were sold short, against about 16% for GameStop at the end of 2025:"
+  chart: "Less than 1% of the shares of Apple were sold short, against about 17% for GameStop at the end of 2025:"
   color:
     "P_{0}": o
     "P_{1}": a

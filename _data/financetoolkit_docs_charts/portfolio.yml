@@ -121,3 +121,10 @@ get_turnover:
   format: percent
   title: Turnover
   subtitle: The value traded as a share of the value held, per year
+
+get_public_market_equivalent:
+  chart: bar
+  columns: [Latest Value, Benchmark Value]
+  format: usd
+  title: Public Market Equivalent
+  subtitle: Value today, against the same money in the S&P 500
