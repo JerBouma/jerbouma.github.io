@@ -85,28 +85,33 @@
 :root { --ill-orange: #fb923c; --ill-page: #131c2e; --ill-green: #34d399; --ill-violet: #a78bfa; --ill-amber: #facc15; --ill-rose: #f472b6; }
 :root[data-theme="light"] { --ill-orange: #c2410c; --ill-page: #ffffff; --ill-green: #047857; --ill-violet: #6d28d9; --ill-amber: #a16207; --ill-rose: #be185d; }
 
-// the terms of the formula: symbol, name and value, two columns where there is room
+// the terms of the formula: symbol, name and value, in the columns that the build found room for:
+// --columns where the full width is there, --two with less, and one on a phone
+.docs-ill-terms { container-type: inline-size; max-width: 820px; margin: 0 auto 1.4em; }
 .page__content dl.docs-ill-values {
-  columns: 2;
-  column-gap: 3.2rem;
-  max-width: 820px;
-  margin: 0 auto 1.6em;
+  display: grid;
+  grid-template-columns: var(--columns);
+  justify-content: center;
+  align-items: end;
+  column-gap: 2em;
+  margin: 0;
   font-size: 0.9rem;
-  line-height: 1.45;
-  @media (max-width: 700px) { columns: 1; }
+  line-height: 1.4;
+  @container (max-width: 780px) { grid-template-columns: var(--two); }
+  @container (max-width: 560px) { grid-template-columns: 1fr; }
 
   > div {
     display: flex;
     align-items: baseline;
-    gap: 0.9rem;
-    padding: 0.42em 0;
-    break-inside: avoid;
+    gap: 0.6em;
+    padding: 0.35em 0;
     border-bottom: 1px solid rgba(148, 163, 184, 0.2);
   }
   dt:not([class]) { color: var(--text-primary); }
   dt { flex: 1; min-width: 0; margin: 0; font-family: inherit; font-size: inherit; font-weight: 400; }
   dd { flex: none; max-width: 50%; margin: 0; font-family: inherit; font-size: inherit; font-weight: 600; text-align: right; }
-  .docs-ill-values__term { flex: none; min-width: 2.4rem; white-space: nowrap; }
+  .docs-ill-values__list { max-width: none; } // values written as a formula don't wrap
+  .docs-ill-values__term { flex: none; min-width: 1.4em; white-space: nowrap; }
   > .docs-ill-values__wide { flex-wrap: wrap; row-gap: 0; }
   .docs-ill-values__wide .docs-ill-values__term { flex: 0 0 100%; }
 }
