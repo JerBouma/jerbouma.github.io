@@ -5,8 +5,8 @@
    "title": "Current account balance of Germany",
    "subtitle": "% of GDP, yearly, 1980 to 2020, and 1980 to 2025",
    "note": [
-    "The current account is the trade balance in goods and services plus the income and transfers from abroad, as a share of GDP. Figures up to 1990 are for West Germany.",
-    "The surplus was 4.6% in 1989. After reunification the balance turned to a deficit, the largest in 2000 at -1.8%, and it was positive again from 2002. Its highest was 8.9% in 2016; other statistics, such as the Bundesbank's, put that year a little lower.",
+    "The current account is the trade balance in goods and services plus the income and transfers from abroad, as a share of GDP.",
+    "The surplus was 4.6% in 1989. After reunification the balance turned to a deficit, the largest in 2000 at -1.8%, and it was positive again from 2002. Its highest was 8.9% in 2016.",
     "In 2025 the surplus was 4.5% of GDP, a first estimate."
    ],
    "source": "Global Macro Database (Müller, Xu, Lehbib and Chen)",
@@ -441,8 +441,8 @@
        "label": "Agenda 2010"
       },
       {
-       "x": "2008Q3",
-       "label": "Lehman"
+       "x": "2005Q1",
+       "label": "Hartz IV"
       }
      ],
      "label": "1999 to 2008"
@@ -908,8 +908,8 @@
        "label": "Agenda 2010"
       },
       {
-       "x": "2008Q3",
-       "label": "Lehman"
+       "x": "2005Q1",
+       "label": "Hartz IV"
       },
       {
        "x": "2022Q1",
@@ -1155,10 +1155,6 @@
    "subtitle": "% of GDP, yearly, 1999 to 2019",
    "markers": [
     {
-     "x": "2008",
-     "label": "Lehman"
-    },
-    {
      "x": "2012",
      "label": "Euro crisis"
     }
@@ -1172,12 +1168,12 @@
   "gts-energy": {
    "type": "tabs",
    "title": "Terms of trade and current account of Germany",
-   "subtitle": "Terms of trade, index, 2015 = 100, monthly, January 2019 to December 2025; current account, % of GDP, yearly, 2015 to 2025",
+   "subtitle": "Terms of trade, index, 2021 = 100, monthly, January 2019 to December 2025; current account, % of GDP, yearly, 2015 to 2025",
    "note": [
-    "The terms of trade are the prices of what Germany exports divided by the prices of what it imports. When gas and oil become dearer, the index falls: each unit sold abroad pays for fewer imports.",
+    "The terms of trade are Eurostat's export price index of Germany divided by its import price index, both for industrial goods and with 2021 = 100. When gas and oil become dearer, the index falls: each unit sold abroad pays for fewer imports.",
     "The index was 104.3 in January 2021 and 91.2 in August 2022, its lowest, and 104.8 in December 2025. The surplus fell from 7.0% of GDP in 2021 to 4.1% in 2022 and was 4.5% in 2025, a first estimate."
    ],
-   "source": "OECD, terms of trade; Global Macro Database (Müller, Xu, Lehbib and Chen)",
+   "source": "Eurostat, export and import price indices; Global Macro Database (Müller, Xu, Lehbib and Chen)",
    "tabs": [
     {
      "type": "line",

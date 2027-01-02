@@ -2,8 +2,8 @@
 
 Writes assets/data/article-charts/germany-trade-surplus.json and nothing else.
 Every series comes from the Finance Toolkit's Economics module: the Global Macro Database's current
-account balances, investment and GDP (yearly), the OECD's unit labour costs (quarterly) and its
-terms of trade (monthly). No key is needed.
+account balances, investment and GDP (yearly), the OECD's unit labour costs (quarterly) and Eurostat's
+export and import prices (monthly). No key is needed.
 
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/germany-trade-surplus.py
 """
@@ -25,7 +25,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 
 GMD = "Global Macro Database (Müller, Xu, Lehbib and Chen)"
 ULC = "OECD, unit labour costs"
-TOT = "OECD, terms of trade"
+TOT = "Eurostat, export and import price indices"
 
 
 def values(series, digits: int = 4) -> list:
@@ -81,8 +81,8 @@ def charts() -> dict:
         "title": "Current account balance of Germany",
         "subtitle": "% of GDP, yearly, 1980 to 2020, and 1980 to 2025",
         "note": [
-            "The current account is the trade balance in goods and services plus the income and transfers from abroad, as a share of GDP. Figures up to 1990 are for West Germany.",
-            f"The surplus was {pct(germany.loc['1989', 'Germany'])} in 1989. After reunification the balance turned to a deficit, the largest in {low} at {pct(germany.loc[low, 'Germany'])}, and it was positive again from 2002. Its highest was {pct(germany.loc[peak, 'Germany'])} in {peak}; other statistics, such as the Bundesbank's, put that year a little lower.",
+            "The current account is the trade balance in goods and services plus the income and transfers from abroad, as a share of GDP.",
+            f"The surplus was {pct(germany.loc['1989', 'Germany'])} in 1989. After reunification the balance turned to a deficit, the largest in {low} at {pct(germany.loc[low, 'Germany'])}, and it was positive again from 2002. Its highest was {pct(germany.loc[peak, 'Germany'])} in {peak}.",
             f"In 2025 the surplus was {pct(germany.loc['2025', 'Germany'])} of GDP, a first estimate.",
         ],
         "source": GMD,
@@ -99,7 +99,7 @@ def charts() -> dict:
     q = lambda frame, year: frame.loc[f"{year}Q1":f"{year}Q4"].mean()  # noqa: E731
     c07, c19, c25 = q(costs, 2007), q(costs, 2019), q(costs, 2025)
     names = {"Germany": "Germany", "Italy": "Italy", "Spain": "Spain"}
-    cost_events = markers(("2003Q1", "Agenda 2010"), ("2008Q3", "Lehman"))
+    cost_events = markers(("2003Q1", "Agenda 2010"), ("2005Q1", "Hartz IV"))
     out["gts-costs"] = {
         "type": "tabs",
         "title": "Unit labour costs of Germany, Italy and Spain",
@@ -145,7 +145,7 @@ def charts() -> dict:
         {"Germany": "Germany", "Italy": "Italy", "Spain": "Spain"},
         "percent",
         subtitle="% of GDP, yearly, 1999 to 2019",
-        markers=markers(("2008", "Lehman"), ("2012", "Euro crisis")),
+        markers=markers(("2012", "Euro crisis")),
         note=[
             f"Spain's deficit was {pct(south.loc['2007', 'Spain'])} of GDP in 2007 and Spain had a surplus from 2012. Italy's balance went from {pct(south.loc['2010', 'Italy'])} in 2010 to a surplus from 2013. Germany's surplus rose from {pct(south.loc['2007', 'Germany'])} in 2007 to {pct(south.loc['2016', 'Germany'])} in 2016.",
             f"In dollars Germany's surplus was about ${dollars.loc['2016', 'Germany']:.0f} billion in 2016, against ${dollars.loc['2016', 'China']:.0f} billion for China and ${dollars.loc['2016', 'Japan']:.0f} billion for Japan, and it was larger than either from 2016 to 2019 (the share of GDP times GDP in current dollars).",
@@ -161,9 +161,9 @@ def charts() -> dict:
     out["gts-energy"] = {
         "type": "tabs",
         "title": "Terms of trade and current account of Germany",
-        "subtitle": "Terms of trade, index, 2015 = 100, monthly, January 2019 to December 2025; current account, % of GDP, yearly, 2015 to 2025",
+        "subtitle": "Terms of trade, index, 2021 = 100, monthly, January 2019 to December 2025; current account, % of GDP, yearly, 2015 to 2025",
         "note": [
-            "The terms of trade are the prices of what Germany exports divided by the prices of what it imports. When gas and oil become dearer, the index falls: each unit sold abroad pays for fewer imports.",
+            "The terms of trade are Eurostat's export price index of Germany divided by its import price index, both for industrial goods and with 2021 = 100. When gas and oil become dearer, the index falls: each unit sold abroad pays for fewer imports.",
             f"The index was {before:.1f} in January 2021 and {terms.loc[low_month, 'Germany']:.1f} in {pd.Period(low_month).strftime('%B %Y')}, its lowest, and {terms.loc['2025-12', 'Germany']:.1f} in December 2025. The surplus fell from {pct(recent.loc['2021', 'Germany'])} of GDP in 2021 to {pct(recent.loc['2022', 'Germany'])} in 2022 and was {pct(recent.loc['2025', 'Germany'])} in 2025, a first estimate.",
         ],
         "source": f"{TOT}; {GMD}",
