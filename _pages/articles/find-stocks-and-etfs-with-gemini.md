@@ -235,6 +235,6 @@ The server works with any MCP-compatible client. The links below go to the steps
   <a href="/projects/financetoolkit/mcp#remote-codex"><i class="fas fa-code" aria-hidden="true"></i>Codex CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
-If you would rather skip the assistant, the [Finance Toolkit](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financetoolkit`. Reports of wrong classifications and missing symbols are welcome as an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}.
+If you would rather skip the assistant, the [Finance Toolkit](/projects/financetoolkit) Python package gives you the same data in pandas with `pip install financetoolkit`, as shown on the [Finance Database](/projects/financedatabase) page. Reports of wrong classifications and missing symbols are welcome as an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"}.
 
 {% include ft-charts-script.html %}

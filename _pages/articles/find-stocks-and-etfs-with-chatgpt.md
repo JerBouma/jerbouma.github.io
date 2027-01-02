@@ -228,6 +228,6 @@ The server works with any MCP-compatible client. The links below go to the steps
   <a href="/projects/financetoolkit/mcp#remote-gemini"><i class="fab fa-google" aria-hidden="true"></i>Gemini CLI<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
 </div>
 
-If you would rather skip the assistant, the [Finance Toolkit](/projects/financedatabase) Python package gives you the same data in pandas with `pip install financetoolkit`. If you spot a wrong classification or a missing symbol, an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"} is welcome.
+If you would rather skip the assistant, the [Finance Toolkit](/projects/financetoolkit) Python package gives you the same data in pandas with `pip install financetoolkit`, as shown on the [Finance Database](/projects/financedatabase) page. If you spot a wrong classification or a missing symbol, an issue or pull request on [GitHub](https://github.com/JerBouma/FinanceDatabase){:target="_blank"} is welcome.
 
 {% include ft-charts-script.html %}
