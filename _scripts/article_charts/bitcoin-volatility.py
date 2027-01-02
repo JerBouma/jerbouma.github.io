@@ -67,8 +67,9 @@ def charts() -> dict:
         close = k.get_historical_data(period="daily")["Adj Close"].squeeze().dropna()
         close.index = close.index.to_timestamp()
         closes[t] = close
-    btc_daily = closes["BTC-USD"].pct_change().loc["2011":"2025"]
+    btc_daily = closes["BTC-USD"].pct_change().loc["2014":"2025"]
     full_2011 = {t: float(c.pct_change().loc["2011":"2025"].std() * np.sqrt(365 if t == "BTC-USD" else 252)) for t, c in closes.items()}
+    full_2014 = {t: float(c.pct_change().loc["2014":"2025"].std() * np.sqrt(365 if t == "BTC-USD" else 252)) for t, c in closes.items()}
 
     ratio = yearly["BTC-USD"] / yearly["^GSPC"]
     out["btv-years"] = {
@@ -78,8 +79,8 @@ def charts() -> dict:
         "subtitle": "Volatility of the daily returns within each year, % a year, 2011 to 2025",
         "markers": [{"x": "2013", "label": "Yermack's study"}],
         "note": [
-            f"Volatility is the standard deviation of the daily returns, scaled to a year: by the square root of 365 for bitcoin, which trades every day, and of 252 for the S&P 500 and gold, which trade on weekdays. Over 2011 to 2025 as a whole it was {full_2011['BTC-USD']:.0%} for bitcoin, {full_2011['^GSPC']:.0%} for the S&P 500 and {full_2011['GC=F']:.0%} for gold.",
-            f"Bitcoin's volatility was {ratio.min():.1f} to {ratio.max():.0f} times the S&P 500's in a year: lowest in 2020 and 2025, when stocks swung more than usual, highest in 2017, the calmest year for stocks in the window.",
+            f"Volatility is the standard deviation of the daily returns, scaled to a year: by the square root of 365 for bitcoin, which trades every day, and of 252 for the S&P 500 and gold, which trade on weekdays. Over 2014 to 2025, the years after Yermack's study, it was {full_2014['BTC-USD']:.0%} for bitcoin, {full_2014['^GSPC']:.1%} for the S&P 500 and {full_2014['GC=F']:.1%} for gold; over 2011 to 2025 {full_2011['BTC-USD']:.0%}, {full_2011['^GSPC']:.0%} and {full_2011['GC=F']:.0%}.",
+            f"Bitcoin's volatility was {ratio.min():.1f} to {ratio.max():.0f} times the S&P 500's in a year: lowest in 2020, when stocks swung more than usual, and in 2025, when stocks swung more and bitcoin less; highest in 2017, the calmest year for stocks in the window.",
             "Yermack measured 133% for bitcoin from the start of 2013 to late November 2013, against 8% to 12% for the euro, yen, pound and Swiss franc and 22% for gold. The Toolkit's figure for the whole of 2013 is 144%.",
         ],
         "source": SOURCE,
@@ -90,16 +91,16 @@ def charts() -> dict:
     fit = sm.OLS(logs, sm.add_constant(np.arange(len(logs)))).fit()
     late = np.log(yearly["BTC-USD"].loc["2014":].values)
     fit_late = sm.OLS(late, sm.add_constant(np.arange(len(late)))).fit()
-    first5, last5 = yearly.loc["2011":"2015"].mean(), yearly.loc["2021":"2025"].mean()
+    first5, after5, last5 = yearly.loc["2011":"2015"].mean(), yearly.loc["2014":"2018"].mean(), yearly.loc["2021":"2025"].mean()
     calmer = [y for y in years if yearly.loc[y, "BTC-USD"] < yearly.loc[y, "TSLA"]]
     out["btv-tesla"] = {
-        "type": "line", "title": "Volatility of bitcoin and Tesla", "x": years,
+        "type": "line", "title": "Volatility of bitcoin, Tesla and the S&P 500", "x": years,
         "series": [{"name": NAMES[t], "data": values(yearly[t])} for t in ["BTC-USD", "^GSPC", "TSLA"]],
         "format": "percent",
         "subtitle": "Volatility of the daily returns within each year, % a year, 2011 to 2025",
         "note": [
-            f"Bitcoin's volatility averaged {first5['BTC-USD']:.0%} a year from 2011 to 2015 and {last5['BTC-USD']:.0%} from 2021 to 2025; the S&P 500's {first5['^GSPC']:.0%} and {last5['^GSPC']:.0%}, Tesla's {first5['TSLA']:.0%} and {last5['TSLA']:.0%}.",
-            f"A straight line through the logarithm of bitcoin's yearly volatility falls by {1 - np.exp(fit.params[1]):.1%} a year (t-value {fit.tvalues[1]:.1f}); from 2014, leaving out the thinly traded early years, by {1 - np.exp(fit_late.params[1]):.1%} a year (t-value {fit_late.tvalues[1]:.1f}). With only 15 years, and volatility that carries over from one year to the next, the t-values overstate how sure the trend is.",
+            f"Bitcoin's volatility averaged {after5['BTC-USD']:.0%} a year from 2014 to 2018, the first five years after Yermack's study, and {last5['BTC-USD']:.0%} from 2021 to 2025; the S&P 500's {after5['^GSPC']:.0%} and {last5['^GSPC']:.0%}, Tesla's {after5['TSLA']:.0%} and {last5['TSLA']:.0%}. From 2011 to 2015 bitcoin's had averaged {first5['BTC-USD']:.0%}.",
+            f"A straight line through the logarithm of bitcoin's yearly volatility falls by {1 - np.exp(fit_late.params[1]):.1%} a year from 2014 (t-value {fit_late.tvalues[1]:.1f}) and by {1 - np.exp(fit.params[1]):.1%} a year from 2011 (t-value {fit.tvalues[1]:.1f}). With 12 or 15 yearly values, and volatility that carries over from one year to the next, the t-values overstate how sure the trend is.",
             f"Tesla stands in as one of the most volatile large US stocks; bitcoin was calmer than Tesla in {', '.join(calmer[:-1])} and {calmer[-1]}.",
         ],
         "source": SOURCE_TSLA,
@@ -113,6 +114,7 @@ def charts() -> dict:
         draw[t] = d.loc["2011":"2025"]
     weekly = pd.DataFrame({t: d.resample("ME").min() for t, d in draw.items()})
     worst = {t: float(d.min()) for t, d in draw.items()}
+    end_fall = float(draw["BTC-USD"].iloc[-1])
     episodes = {label: float(draw["BTC-USD"].loc[a:z].min()) for label, (a, z) in
                 {"2011": ("2011", "2011-12"), "2014": ("2014", "2015-12"), "2018": ("2018", "2019-03"), "2022": ("2022", "2022-12"), "2025": ("2025", "2025")}.items()}
     out["btv-falls"] = {
@@ -123,7 +125,7 @@ def charts() -> dict:
         "subtitle": "Lowest close of each month against the highest close before it, %, 2011 to 2025",
         "markers": [{"x": "2014-02", "label": "Mt. Gox"}, {"x": "2022-11", "label": "FTX"}],
         "note": [
-            f"Bitcoin's deepest falls: {abs(episodes['2011']):.0%} in 2011, {abs(episodes['2014']):.0%} from the peak of December 2013 to January 2015, {abs(episodes['2018']):.0%} to December 2018, {abs(episodes['2022']):.0%} to November 2022 and {abs(episodes['2025']):.0%} from October to November 2025. The S&P 500's worst was {abs(worst['^GSPC']):.0%} in March 2020, gold's {abs(worst['GC=F']):.0%} from 2011 to December 2015.",
+            f"Bitcoin's deepest falls: {abs(episodes['2011']):.0%} in 2011, {abs(episodes['2014']):.0%} from the peak of December 2013 to January 2015, {abs(episodes['2018']):.0%} to December 2018, {abs(episodes['2022']):.0%} to November 2022 and {abs(episodes['2025']):.0%} from the record of October 2025 to the year's low in November; at the end of December 2025 it was {abs(end_fall):.0%} below that record. The S&P 500's worst was {abs(worst['^GSPC']):.0%} in March 2020, gold's {abs(worst['GC=F']):.0%} from 2011 to December 2015.",
             "Peaks are measured from December 2010, so the falls of stocks and gold are the worst of these 15 years only: the S&P 500 fell further in 2008 and gold from 1980 to 1999. Prices without dividends.",
         ],
         "source": SOURCE,
@@ -132,22 +134,28 @@ def charts() -> dict:
     # the same returns at three horizons: log returns of bitcoin on the S&P 500's trading days, summed per week and month
     idx = closes["^GSPC"].loc["2010-12-31":END].index
     aligned = pd.DataFrame({t: np.log(closes[t].reindex(idx, method="ffill")).diff() for t in ["^GSPC", "BTC-USD"]}).loc["2011":"2025"].dropna()
+    aligned_2011 = aligned
+    aligned = aligned.loc["2014":]
+    ratio_2011 = (aligned_2011.resample("ME").sum().std() * np.sqrt(12)) / (aligned_2011.std() * np.sqrt(252))
+    ratio_2014 = (aligned.resample("ME").sum().std() * np.sqrt(12)) / (aligned.std() * np.sqrt(252))
     horizons = {"Daily": (aligned, 252), "Weekly": (aligned.resample("W-FRI").sum(), 52), "Monthly": (aligned.resample("ME").sum(), 12)}
     hv = {h: (r.std() * np.sqrt(n)) for h, (r, n) in horizons.items()}
+    hv11 = {h: float((r.std() * np.sqrt(n))["BTC-USD"] / (r.std() * np.sqrt(n))["^GSPC"]) for h, (r, n) in
+            {"Daily": (aligned_2011, 252), "Monthly": (aligned_2011.resample("ME").sum(), 12)}.items()}
     btc_252 = float(btc_daily.std() * np.sqrt(252))
     btc_365 = float(btc_daily.std() * np.sqrt(365))
     y2025_252, y2025_365 = float(btc_daily.loc["2025"].std() * np.sqrt(252)), float(btc_daily.loc["2025"].std() * np.sqrt(365))
-    lag1 = float(aligned["BTC-USD"].resample("ME").sum().autocorr(1))
     out["btv-horizon"] = {
         "type": "bar", "title": "Volatility of bitcoin and the S&P 500 by horizon", "x": list(hv),
         "series": [{"name": "Bitcoin", "data": values([hv[h]["BTC-USD"] for h in hv])},
                    {"name": "S&P 500", "data": values([hv[h]["^GSPC"] for h in hv])}],
         "format": "percent",
-        "subtitle": "Standard deviation of daily, weekly and monthly log returns, scaled to a year, 2011 to 2025",
+        "subtitle": "Standard deviation of daily, weekly and monthly log returns, scaled to a year, 2014 to 2025",
         "note": [
             f"Bitcoin here is measured from one S&P 500 trading day to the next, so a weekend counts as one day, and every horizon is scaled the same way (252 days, 52 weeks, 12 months). Bitcoin's volatility was {hv['Daily']['BTC-USD'] / hv['Daily']['^GSPC']:.1f} times the S&P 500's on daily returns and {hv['Monthly']['BTC-USD'] / hv['Monthly']['^GSPC']:.1f} times on monthly returns.",
-            f"On all seven days of the week, scaling bitcoin's daily volatility by the square root of 252 instead of 365 gives {btc_252:.0%} instead of {btc_365:.0%} over 2011 to 2025, and {y2025_252:.0%} instead of {y2025_365:.0%} in 2025.",
-            f"A month's bitcoin return and the next one's had a correlation of {lag1:.2f}; moves that run on add up to more than the daily swings suggest, while the S&P 500's monthly volatility was lower than its daily one.",
+            f"On all seven days of the week, scaling bitcoin's daily volatility by the square root of 252 instead of 365 gives {btc_252:.0%} instead of {btc_365:.0%} over 2014 to 2025, and {y2025_252:.0%} instead of {y2025_365:.0%} in 2025.",
+            f"From 2014, bitcoin's monthly volatility was {ratio_2014['BTC-USD']:.2f} times its daily one and the S&P 500's {ratio_2014['^GSPC']:.2f} times: the index's daily moves partly reversed within a month, bitcoin's did not. Over 2011 to 2025 bitcoin's monthly volatility was {ratio_2011['BTC-USD']:.2f} times its daily one, mostly because in its thinly traded early years its moves ran on from day to day.",
+            f"Over 2011 to 2025, bitcoin's volatility was {hv11['Daily']:.1f} times the S&P 500's on daily and {hv11['Monthly']:.1f} times on monthly returns.",
         ],
         "source": SOURCE_SP,
     }
@@ -167,10 +175,10 @@ def charts() -> dict:
         "series": [{"name": "Daily returns", "data": values(daily_share)},
                    {"name": "Monthly returns", "data": values(monthly_share)}],
         "format": "percent",
-        "subtitle": "Share of the portfolio's variance that comes from bitcoin, rest in the S&P 500, 2011 to 2025",
+        "subtitle": "Share of the portfolio's variance that comes from bitcoin, rest in the S&P 500, 2014 to 2025",
         "note": [
-            "Bitcoin's share of the risk is its weight times its covariance with the whole portfolio, divided by the portfolio's variance, with the weights held fixed (rebalanced every day or month).",
-            f"The correlation between bitcoin and the S&P 500 was {corr_d:.2f} on daily and {corr_m:.2f} on monthly returns over the whole period. With 5% in bitcoin the portfolio's volatility was {vol5['daily'][0]:.1%} against {vol5['daily'][1]:.1%} for the S&P 500 alone on daily returns, and {vol5['monthly'][0]:.1%} against {vol5['monthly'][1]:.1%} on monthly returns.",
+            f"Bitcoin's share of the risk is its weight times its covariance with the whole portfolio, divided by the portfolio's variance, with the weights held fixed (rebalanced every day or month). Over 2011 to 2025, with the thinly traded early years, 5% in bitcoin carried {risk_share(aligned_2011, 0.05):.0%} of the risk on daily and {risk_share(aligned_2011.resample('ME').sum(), 0.05):.0%} on monthly returns.",
+            f"The correlation between bitcoin and the S&P 500 was {corr_d:.2f} on daily and {corr_m:.2f} on monthly returns from 2014 to 2025. With 5% in bitcoin the portfolio's volatility was {vol5['daily'][0]:.1%} against {vol5['daily'][1]:.1%} for the S&P 500 alone on daily returns, and {vol5['monthly'][0]:.1%} against {vol5['monthly'][1]:.1%} on monthly returns.",
         ],
         "source": SOURCE_SP,
     }
@@ -179,7 +187,7 @@ def charts() -> dict:
         "full_toolkit": full, "full_2011": full_2011, "first5": first5.round(3).to_dict(), "last5": last5.round(3).to_dict(),
         "trend": (fit.params[1], fit.tvalues[1]), "trend_2014": (fit_late.params[1], fit_late.tvalues[1]), "calmer_than_tesla": calmer,
         "worst": worst, "episodes": episodes, "horizon": {h: v.round(3).to_dict() for h, v in hv.items()},
-        "btc_252_365": (btc_252, btc_365, y2025_252, y2025_365), "lag1": lag1,
+        "btc_252_365": (btc_252, btc_365, y2025_252, y2025_365), "ratio_2014": ratio_2014.round(2).to_dict(), "ratio_2011": ratio_2011.round(2).to_dict(), "hv11": hv11, "after5": after5.round(3).to_dict(), "full_2014": full_2014, "end_fall": end_fall,
         "daily_share": daily_share, "monthly_share": monthly_share, "corr": (corr_d, corr_m), "vol5": vol5,
         "ratio": ratio.round(1).to_dict(), "yearly": yearly.round(3).to_dict(),
     }
