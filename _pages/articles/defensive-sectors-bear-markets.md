@@ -4,8 +4,8 @@ seo_title: "Defensive Sectors in Bear Markets: 27 US Falls Since 1929"
 date: 2039-01-18 15:00:00 +0100
 last_modified_at: 2039-01-18
 permalink: /articles/defensive-sectors-bear-markets
-excerpt: "Consumer staples, health care and utilities lost less than the US market in 24 of the 27 bear markets from 1929 to 2022, but made money in only two. On average they fell 24% against the market's 33%, and their lower beta predicted most of that gap."
-description: "Do defensive stocks protect in a bear market? Staples, health care and utilities lost less than the US market in 24 of 27 bear markets since 1929, but rose in two."
+excerpt: "In almost every US bear market since 1929, consumer staples, health care and utilities lost less than the market, but they nearly always still lost. The market fell by about a third in the average bear market and these defensive shares by about a quarter."
+description: "Do defensive stocks protect in a bear market? In 24 of 27 US bear markets since 1929, staples, health care and utilities lost less than the market, but rose in two."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "When shares fall, money moves to the companies that sell food, medicine and electricity. Almost a century of US bear markets shows how much shelter that bought, and when it bought the most."
 key_points:
-  - "An equal mix of consumer staples, health care and utilities lost less than the US market in 24 of the 27 bear markets from 1929 to 2022, but it rose in only two of them. On average it fell 24%, against 33% for the market."
-  - "The shelter was largest when a recession came with the fall: the mix then lost about 12 percentage points less than the market. Without a recession it lost about 3 points less."
-  - "The mix's beta of about 0.8 predicted an average fall of 26%, so most of the smaller loss is a smaller exposure to the market. A single sector was a weaker shield: utilities lost less than the market in only 17 of the 27 bear markets."
+  - "In 24 of the 27 US bear markets since 1929 an equal mix of consumer staples, health care and utilities lost less than the market, but it made money in only two. The market lost about a third in the average bear market, the mix about a quarter."
+  - "The shelter was largest when the fall came with a recession. In every bear market with a recession the mix lost less than the market, and the ones in which it did no better all came without one."
+  - "Most of the smaller loss comes from their lower beta, a smaller exposure to the market that defensive shares carry at all times. One sector on its own was a weaker shield than the three together."
 cover:
   image: /assets/images/articles/defensive-sectors-bear-markets/cover.jpg
   alt: "A watercolour of the inside of an old pharmacy, with shelves of jars and bottles behind a long wooden counter where customers in old-fashioned dress wait to be served."
@@ -30,7 +30,7 @@ cover:
 
 From its high in March 2000 to its low in September 2001, while the dot-com bubble burst and the economy slid into recession, the US stock market lost about two fifths of its value, dividends included. Over the same days an equal mix of consumer staples, health care and utilities shares gained almost a fifth.
 
-Do defensive sectors protect you in a bear market? Usually they lose less, but they rarely make money. In 24 of the 27 bear markets of the S&P 500 from 1929 to 2022 the defensive mix fell less than the market, yet it rose in only two of them, and its fall averaged 24% against the market's 33%. That matters for anyone who moves into these sectors when markets turn, because what they buy is a smaller share of the market's fall, which still leaves a fall. I use Kenneth French's US industry portfolios with dividends from 1926 and the daily closes of the S&P 500 from 1928, all to December 2025.
+Do defensive sectors protect you in a bear market? Usually they lose less, but they rarely make money. In the 27 bear markets of the S&P 500 from 1929 to 2022, the market lost about a third of its value in the average one and the defensive mix about a quarter. That matters for anyone who moves into these sectors when markets turn, because what they buy is a smaller fall, which is still a fall. I use Kenneth French's US industry portfolios with dividends from 1926 and the daily closes of the S&P 500 from 1928, all to December 2025.
 
 ## Defensive Shares Lost Less, but Still Lost
 
@@ -86,7 +86,7 @@ bears[["US market", "Defensive mix"]]
 
 **In 24 of the 27 bear markets the defensive mix lost less than the market, but it rose in only two of them.**
 
-The average bear market took a third off the market and about a quarter off the mix. That is a real difference and not chance, because it came back in bear market after bear market, but someone who held the mix still lost about a quarter of their money. The two bear markets in which the mix rose, in the early 1980s and from 2000, were falls led by other parts of the market: energy shares after the oil price peaked in 1980, and technology shares after the dot-com bubble.
+Someone who held the mix through the average bear market still lost about a quarter of their money, against a third for the market as a whole. Because that gap came back in bear market after bear market, it is a real difference and not chance. The two bear markets in which the mix rose, in the early 1980s and from 2000, were falls led by other parts of the market: energy shares after the oil price peaked in 1980, and technology shares after the dot-com bubble.
 
 ## The Shelter Was Largest When a Recession Came
 
@@ -145,17 +145,17 @@ gaps.groupby("Recession")["Mix minus market"].mean()
 {% endcapture %}
 {% include ft-chart.html id="dsb-recession" src="/assets/data/article-charts.json" label="Total return of an equal mix of consumer staples, health care and utilities minus that of the US market in each S&P 500 bear market, with and without a recession, 1929 to 2022" code=code_recession mcp="What were the total returns of Kenneth French's consumer non-durables, health care and utilities portfolios from 26 August 1987 to 4 December 1987 and from 10 October 2007 to 20 November 2008, and what was the US market return over the same days, from the growth of one dollar in his daily market excess return and in the risk-free rate?" %}
 
-**In bear markets with a recession the mix lost about 12 percentage points less than the market. In those without one it lost about 3 points less.**
+**In every bear market that came with a recession the mix lost less than the market, on average about 12 percentage points less.**
 
-The mix lost less in all 16 bear markets with a recession, from the collapse after 1929 to the pandemic of 2020. Without a recession it lost only a little less than the market on average. In the fall that began in the spring of 1946, after the Second World War, the mix lost as much as the market, and it lost more in the Kennedy slide of 1962 and from late 1940 to the spring of 1942, the months in which the United States entered the war. The difference between the two groups is large enough that it is unlikely to be chance.
+Without a recession the gap was much smaller, about 3 points on average. The bear markets in which the mix did no better than the market all came without one: from late 1940 to the spring of 1942, the months in which the United States entered the war, the fall that began in the spring of 1946, after the Second World War, and the Kennedy slide of 1962. The difference between the two groups is large enough that it is unlikely to be chance.
 
-That fits the reason the idea gives. When a fall comes from shrinking profits, the companies whose sales hold up are hurt less. When it comes from a panic or from shares that had simply become too expensive, the defensive companies are priced down with the rest. That is my reading; the data shows which falls came with a recession, not why shares fell. The fall of 2022, when rising inflation and interest rates pushed shares down without a recession, was the exception: the mix lost a tenth and the market a quarter.
+That fits the reason the idea gives. When a fall comes from shrinking profits, the companies whose sales hold up are hurt less. When it comes from a panic or from shares that had simply become too expensive, the defensive companies are priced down with the rest. That is my reading, because the data shows which falls came with a recession and not why shares fell. The one clear exception was 2022, when rising inflation and interest rates pushed shares down without a recession, and the mix lost a tenth while the market lost a quarter.
 
 ## Most of the Shelter Is Their Lower Beta
 
-A share's beta measures how much it moves with the market on average: a beta of 0.8 means it tends to move 0.8% for every 1% move of the market. William Sharpe's capital asset pricing model of 1964 makes beta the one measure of risk the market pays for.[^sharpe] If defensive shares only lose less because they have a lower beta, there is nothing special about them in a bear market: they simply carry less of the market's risk at all times.
+A share's beta measures how much it moves with the market on average: a beta of 0.8 means it tends to move 0.8% for every 1% move of the market. William Sharpe's capital asset pricing model of 1964 makes beta the one measure of risk the market pays for.[^sharpe] If defensive shares lose less only because their beta is lower, there is nothing special about them in a bear market. They simply carry less of the market's risk at all times.
 
-Over the five years before each bear market the mix had a beta of about 0.8, so it should have lost about four fifths of what the market lost. On average that came to a fall of 26%, close to what happened:
+Over the five years before each bear market the mix had a beta of about 0.8, so it should have lost about four fifths of what the market lost. On average that is close to what happened:
 
 {% capture code_beta %}
 ```python
@@ -208,13 +208,13 @@ pd.DataFrame(rows).T
 {% endcapture %}
 {% include ft-chart.html id="dsb-beta" src="/assets/data/article-charts.json" label="Return of an equal mix of consumer staples, health care and utilities in each S&P 500 bear market against the return its beta predicted, 1929 to 2022" code=code_beta mcp="Using weekly returns from March 1995 to March 2000, what was the beta of an equal mix of Kenneth French's consumer non-durables, health care and utilities portfolios against his US market return, the market excess return plus the risk-free rate?" %}
 
-**On average the mix did about 2 percentage points better than its beta predicted, a difference that could simply be chance.**
+**Most of what defensive shares saved in a bear market is what their lower beta predicted.**
 
-So most of what defensive shares saved in a bear market, about 7 of the 9 points, was what their lower beta predicted. Single bear markets strayed far from that, and the mix came within 5 points of its prediction in fewer than half of them. The largest exceptions were 1980 to 1982 and 2000 to 2001, when the market's fall was concentrated in energy and then in technology shares, and the mix rose while its beta said it should have lost about a sixth and a quarter. Soon after, beta misled the other way. It had been measured over the bubble years, when defensive shares moved little with a market driven by technology, and in the first half of 2002 the mix lost twice what it predicted. In bear markets with a recession the mix did a little better than its beta, about 5 points on average, but even that could be chance.
+On average the mix did only a little better than its beta predicted, a difference that could simply be chance. Single bear markets strayed far from the prediction, though. In the falls of 1980 to 1982 and 2000 to 2001, led by energy and then by technology shares, the mix rose while its beta said it should have lost money.
 
 ## The Shelter Cost Little Over the Century
 
-The other side of a low beta is that defensive shares rise less when the market recovers. In the year after a bear market's low the mix did better than the market only 7 times out of 27. Next to that, outside bear markets, the four fifths of the time when shares were not falling, it returned about 25% a year against the market's 29%.
+The other side of a low beta is that defensive shares rise less when the market recovers. In the year after a bear market's low the mix usually trailed the market, and it also rose less in the ordinary years when shares were not falling.
 
 The textbook trade-off says that carrying less of the market's risk should earn less over time. In this data it did not:
 
@@ -243,13 +243,11 @@ per_year = (1 + returns).prod() ** (252 / len(returns)) - 1
 
 **From 1928 to 2025 the defensive mix returned about 10% a year, as much as the market, with smaller swings.**
 
-What the mix lost in the recoveries it made up in the falls. The capital asset pricing model predicts a lower return for a lower beta: with a beta of 0.8 the mix should have earned about 2 percentage points a year less than it did, a gap at the edge of what chance can produce in one country over one century. That result is in line with a long line of research. Since the first tests of the capital asset pricing model, shares with a low beta have earned more than the model predicts and shares with a high beta less.[^ff] I tested that directly in [betting against beta](/articles/betting-against-beta) and [the low-volatility anomaly](/articles/low-volatility-anomaly). The defensive sectors are one place where those low-beta shares sit.
+What the mix lost in the recoveries it made up in the falls. One country over one century is too little to overturn the textbook, and the mix's lead over what its beta predicts is close to what chance alone could produce. It is in line with a long line of research, though. Since the first tests of the capital asset pricing model, shares with a low beta have earned more than the model predicts and shares with a high beta less.[^ff] I tested that directly in [betting against beta](/articles/betting-against-beta) and [the low-volatility anomaly](/articles/low-volatility-anomaly), and the defensive sectors are one place where those low-beta shares sit.
 
 ## One Sector Alone Was a Thinner Shield
 
-Three things in this test make defensive shares look safer than they were for someone holding them.
-
-The first is the mix itself. Each of the three sectors had its own bad bear markets. Consumer staples lost less than the market in 24 of the 27, health care in 21 and utilities in only 17:
+Spreading over all three sectors mattered, because each of them had its own bad bear markets:
 
 {% capture code_sectors %}
 ```python
@@ -297,19 +295,19 @@ sector_minus_market = bears[["Consumer staples", "Health care", "Utilities"]].su
 {% endcapture %}
 {% include ft-chart.html id="dsb-sectors" src="/assets/data/article-charts.json" label="Total return of consumer staples, health care and utilities minus that of the US market in each S&P 500 bear market, 1929 to 2022" code=code_sectors mcp="What was the total return of Kenneth French's utilities portfolio from 7 February 1934 to 14 March 1935, and what was the US market return over the same days, from the growth of one dollar in his daily market excess return and in the risk-free rate?" %}
 
-**Utilities, the most defensive sector by reputation, lost less than the market in fewer than two thirds of the bear markets.**
+**Utilities, the most defensive sector by reputation, lost less than the market in only 17 of the 27 bear markets.**
 
-From early 1934 to the spring of 1935, the months before Congress passed a law to break up the large utility holding companies, utilities lost more than half their value and the market about a quarter.[^puhca] Utilities also lost half their value from late 1940 to 1942, and more than the market in 2002 and in the pandemic fall of 2020, and health care lost more in the first half of 2002. Utilities alone did worse than the market in 10 of the 27 bear markets, the mix of the three in only 3.
+From early 1934 to the spring of 1935, the months before Congress passed a law to break up the large utility holding companies, utilities lost more than half their value and the market about a quarter.[^puhca] The mix of the three sectors lost more than the market in only three bear markets, because a bad fall in one sector was usually softened by the other two.
 
-The second is hindsight. Each bear market is measured from the market's high to its low, days that are only known afterwards. Someone who moved into defensive shares once a fall was under way missed the part of the shelter that came before the move, and someone who moved back out had to guess where the low was, in a year in which the mix usually trailed the market.
+The test also flatters defensive shares in two ways. Each bear market is measured from the market's high to its low, days that are only known afterwards. Someone who moved into defensive shares once a fall was under way missed part of the shelter, and someone who moved back out had to guess where the low was.
 
-The third is one bear market. The average gap is pulled up by 2000 to 2001, when the mix gained almost a fifth while the market lost two fifths. Without it the mix lost about 7 percentage points less than the market on average, instead of about 9.
+The average also leans on one bear market, from 2000 to 2001, when the mix gained almost a fifth while the market lost two fifths. Without it the mix still lost less than the market on average, only by somewhat less.
 
 ## What This Means for a Portfolio Manager
 
-Defensive sectors did what the textbook says: they lost less than the market in almost every US bear market. They still lost, 24% in the average bear market against 33% for the market, and most of that difference is what a beta of about 0.8 predicts in any market. A stress test that assumes defensive shares hold their value in a crash is wrong. One that scales the market's fall by the sectors' beta was close on average since 1929, though single bear markets strayed far from it in both directions.
+Defensive sectors did what the textbook says: they lost less than the market in almost every US bear market. They still lost, about a quarter in the average bear market against a third for the market, and most of that difference is what their lower beta predicts in any market. A stress test that assumes defensive shares hold their value in a crash is wrong. One that scales the market's fall by the sectors' beta was close on average, though single bear markets strayed far from it in both directions.
 
-The shelter was largest when the fall came with a recession, because that is when their steady sales count. Without a recession, as in 1946 and 1962, the defensive sectors fell almost as far as the market. That makes the state of the economy the thing to watch in a fall: falling earnings and rising unemployment are when the defensive sectors held up best, and without them their edge was small, with 2022 as the one clear exception. Spread over the three sectors the shelter was steadier than in any one of them. It also came at a price in most recoveries, even if, over the century from 1928, that price was earned back in the falls.
+The shelter was largest when the fall came with a recession, because that is when their steady sales count. That makes the state of the economy the thing to watch in a fall. With falling earnings and rising unemployment the defensive sectors held up best, and without them their edge was small, with 2022 as the one clear exception. The shelter was also steadier in the three sectors together than in any one of them. It usually cost something in the recovery, even if over the century from 1928 that cost was earned back in the falls.
 
 [^stovall]: [Sam Stovall, Standard & Poor's Guide to Sector Investing, McGraw-Hill, 1995](https://openlibrary.org/works/OL9305545W){:target="_blank"}
 [^sharpe]: [William F. Sharpe, Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk, Journal of Finance, 1964](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x){:target="_blank"}
