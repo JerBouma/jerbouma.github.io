@@ -29,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 from scipy import stats
 
 warnings.filterwarnings("ignore")
@@ -158,6 +159,12 @@ def main():
     volatility = monthly.std() * np.sqrt(12)
     beta_full = np.cov(monthly["Mix"], monthly["Market"])[0, 1] / monthly["Market"].var()
 
+    excess = monthly["Mix"] - monthly["Market"]
+    difference_t = stats.ttest_1samp(excess, 0).statistic
+    bills = (1 + factors["RF"].astype(float).loc["1928-01-01":"2025-12-31"]).resample("ME").prod() - 1
+    bills.index = monthly.index
+    capm = sm.OLS(monthly["Mix"] - bills, sm.add_constant(monthly["Market"] - bills)).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+
     summary = {
         "bears": n, "mix lost less": less, "mix rose": rose,
         "median mix": bears["Mix"].median(), "median market": bears["Market"].median(),
@@ -184,6 +191,9 @@ def main():
         "year after median mix": bears["Mix after"].median(), "year after median market": bears["Market after"].median(),
         "year after mix ahead": int((bears["Mix after"] > bears["Market after"]).sum()),
         "share of days in bear": in_bear.mean(),
+        "mean mix": bears["Mix"].mean(), "mean market": bears["Market"].mean(), "mean predicted": bears["Predicted"].mean(),
+        "within 5 points": int((bears["Beyond beta"].abs() < 0.05).sum()),
+        "difference t": difference_t, "alpha": capm.params.iloc[0] * 12, "alpha t": capm.tvalues.iloc[0],
         "full": full, "outside": outside, "inside": inside,
         "volatility": volatility.to_dict(), "beta full": beta_full,
         "sector lost less": {NAMES[c]: int((bears[c] > bears["Market"]).sum()) for c in NAMES},
@@ -192,23 +202,38 @@ def main():
     }
 
     x = list(bears["Label"])
+    early_rows = bears["Peak"] < "1947-01-01"
+    periods = [("1929 to 1946", early_rows), ("1948 to 2022", ~early_rows)]
     charts = {}
 
+    def split(title, subtitle, columns):
+        """One tab per period, so the labels of 27 bear markets stay readable on a phone."""
+        return [
+            {
+                "type": "bar",
+                "label": label,
+                "title": title,
+                "subtitle": subtitle,
+                "x": list(bears.loc[rows, "Label"]),
+                "series": [{"name": name, "data": [r(v) for v in values[rows]]} for name, values in columns],
+                "format": "percent",
+            }
+            for label, rows in periods
+        ]
+
     charts["dsb-bears"] = {
-        "type": "bar",
+        "type": "tabs",
         "title": "US market and defensive mix in each bear market",
-        "subtitle": "total return from the S&P 500's high to its low, by year of the high, 1929 to 2022",
-        "x": x,
-        "series": [
-            {"name": "US market", "data": [r(v) for v in bears["Market"]]},
-            {"name": "Defensive mix", "data": [r(v) for v in bears["Mix"]]},
-        ],
-        "format": "percent",
+        "tabs": split(
+            "US market and defensive mix in each bear market",
+            "total return from the S&P 500's high to its low, by year of the high",
+            [("US market", bears["Market"]), ("Defensive mix", bears["Mix"])],
+        ),
         "source": SOURCE,
         "note": [
             f"A bear market runs from the S&P 500's high to its lowest close of a fall of 20% or more, and is over once the index has risen 20% from that low. By that rule there were {n} from 1928 to 2025; the 1929 to 1932 collapse counts as six of them.",
             "The defensive mix holds Kenneth French's consumer non-durables (food, tobacco, textiles, apparel, leather and toys), health care and utilities portfolios in equal parts, rebalanced daily. The market is his value-weighted portfolio of all US listed shares. Both include dividends.",
-            f"The mix lost less than the market in {less} of the {n} bear markets, by {summary['median gap'] * 100:.1f} percentage points at the median. It rose in only {['none', 'one', 'two', 'three', 'four'][rose]} of them, those of 1980 to 1982 and 2000 to 2001.",
+            f"On average the market lost {abs(bears['Market'].mean()) * 100:.1f}% in a bear market and the mix {abs(bears['Mix'].mean()) * 100:.1f}% (medians {abs(bears['Market'].median()) * 100:.1f}% and {abs(bears['Mix'].median()) * 100:.1f}%). The mix lost less in {less} of the {n} and rose in only {['none', 'one', 'two', 'three', 'four'][rose]}, those of 1980 to 1982 and 2000 to 2001.",
         ],
     }
 
@@ -229,14 +254,13 @@ def main():
         "tabs": [gap_tab(rec, "With a recession"), gap_tab(calm, "Without a recession")],
         "source": SOURCE_REC,
         "note": [
-            f"A bear market counts as one with a recession when any month from its high to its low is an NBER recession month: {len(rec)} of the {n}. In those the mix lost {abs(rec['Gap'].mean()) * 100:.0f} percentage points less than the market on average, against {calm['Gap'].mean() * 100:.0f} points in the other {len(calm)}.",
+            f"A bear market counts as one with a recession when any month from its high to its low is an NBER recession month: {len(rec)} of the {n}. In those the mix lost {abs(rec['Gap'].mean()) * 100:.0f} percentage points less than the market on average ({abs(rec['Mix'].mean()) * 100:.0f}% against {abs(rec['Market'].mean()) * 100:.0f}%), against {calm['Gap'].mean() * 100:.0f} points in the other {len(calm)} ({abs(calm['Mix'].mean()) * 100:.0f}% against {abs(calm['Market'].mean()) * 100:.0f}%).",
             f"The gap between the two groups is unlikely to be chance (Mann-Whitney test, p = {rec_test.pvalue:.2f}). Over all {n} bear markets the gap averaged {summary['mean gap'] * 100:.1f} points (t = {gap_t.statistic:.1f}).",
         ],
     }
 
     lo = float(min(bears["Predicted"].min(), bears["Mix"].min())) - 0.03
-    hi = float(max(bears["Predicted"].max(), bears["Mix"].max())) + 0.03
-    named = {"2000", "Nov 1980", "1980", "2002", "1940", "1973", "2022", "1929"}
+    named = {"2000", "1980", "2002", "1940", "1973", "2022", "1929"}
     charts["dsb-beta"] = {
         "type": "scatter",
         "title": "Defensive mix: loss predicted by its beta and actual return",
@@ -250,11 +274,11 @@ def main():
             for lab, p, a in zip(bears["Label"], bears["Predicted"], bears["Mix"])
         ],
         "highlight": [i for i, lab in enumerate(bears["Label"]) if lab in ("2000", "2002")],
-        "curve": [[r(lo), r(lo)], [r(hi), r(hi)]],
+        "curve": [[r(lo), r(lo)], [0.0, 0.0]],
         "source": SOURCE,
         "note": [
             f"The predicted return is the mix's beta times the market's return over the same bear market. Beta is measured on weekly returns over the five years before each high (from July 1926 for 1929); it averaged {summary['mean beta']:.2f}. The line marks where the actual return equals the prediction: points above it lost less than their beta predicted.",
-            f"On average the mix did {summary['mean beyond beta'] * 100:.1f} percentage points better than its beta predicted, a difference that could simply be chance (t = {beyond_t.statistic:.1f}). In bear markets with a recession it did {rec['Beyond beta'].mean() * 100:.1f} points better (t = {beyond_rec_t.statistic:.1f}), in the others {abs(calm['Beyond beta'].mean()) * 100:.1f} points worse.",
+            f"On average the beta predicted a fall of {abs(bears['Predicted'].mean()) * 100:.0f}% and the mix fell {abs(bears['Mix'].mean()) * 100:.0f}%: it did {summary['mean beyond beta'] * 100:.1f} percentage points better than predicted, a difference that could simply be chance (t = {beyond_t.statistic:.1f}). The mix came within 5 points of its prediction in {summary['within 5 points']} of the {n} bear markets. In those with a recession it did {rec['Beyond beta'].mean() * 100:.1f} points better than predicted (t = {beyond_rec_t.statistic:.1f}), in the others {abs(calm['Beyond beta'].mean()) * 100:.1f} points worse.",
         ],
     }
 
@@ -276,46 +300,34 @@ def main():
                 ],
                 "format": "price",
             },
-            {
-                "type": "bar",
-                "label": "Year after each low",
-                "title": "Defensive mix and US market in the year after each bear market low",
-                "subtitle": "total return over the twelve months after the S&P 500's low, by year of the high",
-                "x": x,
-                "series": [
-                    {"name": "US market", "data": [r(v) for v in bears["Market after"]]},
-                    {"name": "Defensive mix", "data": [r(v) for v in bears["Mix after"]]},
-                ],
-                "format": "percent",
-            },
+        ] + [
+            dict(tab, label="Year after each low, " + tab["label"])
+            for tab in split(
+                "Defensive mix and US market in the year after each bear market low",
+                "total return over the twelve months after the S&P 500's low, by year of the high",
+                [("US market", bears["Market after"]), ("Defensive mix", bears["Mix after"])],
+            )
         ],
         "source": SOURCE,
         "note": [
-            f"From 1928 to 2025 the mix returned {full['Mix'] * 100:.1f}% a year and the market {full['Market'] * 100:.1f}%, with a volatility of {volatility['Mix'] * 100:.0f}% against {volatility['Market'] * 100:.0f}% (monthly returns) and a beta of {beta_full:.2f}.",
+            f"From 1928 to 2025 the mix returned {full['Mix'] * 100:.1f}% a year and the market {full['Market'] * 100:.1f}%, with a volatility of {volatility['Mix'] * 100:.0f}% against {volatility['Market'] * 100:.0f}% (monthly returns) and a beta of {beta_full:.2f}. The difference in monthly returns is no more than chance (t = {summary['difference t']:.1f}). Against the capital asset pricing model, a regression of the mix's monthly return above Treasury bills on the market's, the mix earned {summary['alpha'] * 100:.1f}% a year more than its beta predicts (t = {summary['alpha t']:.1f}, Newey-West with 12 lags).",
             f"Outside bear markets, {(1 - in_bear.mean()) * 100:.0f}% of the trading days, the mix returned {outside['Mix'] * 100:.1f}% a year and the market {outside['Market'] * 100:.1f}%. In the year after a low the mix did better than the market in {summary['year after mix ahead']} of the {n} cases.",
         ],
     }
 
-    sector_tabs = []
-    for column, name in NAMES.items():
-        sector_tabs.append({
-            "type": "bar",
-            "label": name,
-            "title": f"{name} minus US market in each bear market",
-            "subtitle": "difference in total return from the S&P 500's high to its low, percentage points, by year of the high",
-            "x": x,
-            "series": [{"name": f"{name} minus market", "data": [r(v) for v in bears[column] - bears["Market"]]}],
-            "format": "percent",
-        })
     charts["dsb-sectors"] = {
         "type": "tabs",
         "title": "Each defensive sector minus US market in each bear market",
-        "tabs": sector_tabs,
+        "tabs": split(
+            "Each defensive sector minus US market in each bear market",
+            "difference in total return from the S&P 500's high to its low, percentage points, by year of the high",
+            [(name, bears[column] - bears["Market"]) for column, name in NAMES.items()],
+        ),
         "source": SOURCE,
         "note": [
             "Consumer staples are French's consumer non-durables: food, tobacco, textiles, apparel, leather and toys (household products such as soap sit in his chemicals portfolio). Health care holds health services, medical equipment and drugs, utilities the electricity, gas and water companies.",
-            "Out of " + str(n) + " bear markets, consumer staples lost less than the market in " + str(summary["sector lost less"]["Consumer staples"]) + ", health care in " + str(summary["sector lost less"]["Health care"]) + " and utilities in " + str(summary["sector lost less"]["Utilities"]) + ".",
-            f"In the {len(early)} bear markets before 1950 the mix's median loss was {abs(early['Mix'].median()) * 100:.1f}%, against the market's {abs(early['Market'].median()) * 100:.1f}%. In the {len(late)} from 1950 it was {abs(late['Mix'].median()) * 100:.0f}% against {abs(late['Market'].median()) * 100:.0f}%, and the mix lost less in {summary['from 1950 lost less']} of them. Without 2000 to 2001 the mix lost {summary['without 2000 mean gap'] * 100:.1f} percentage points less than the market on average, instead of {summary['mean gap'] * 100:.1f}.",
+            "Out of " + str(n) + " bear markets, consumer staples lost less than the market in " + str(summary["sector lost less"]["Consumer staples"]) + ", health care in " + str(summary["sector lost less"]["Health care"]) + " and utilities in " + str(summary["sector lost less"]["Utilities"]) + f"; the mix of the three lost more than the market in {n - less}.",
+            f"Without 2000 to 2001 the mix lost {summary['without 2000 mean gap'] * 100:.1f} percentage points less than the market on average, instead of {summary['mean gap'] * 100:.1f}.",
         ],
     }
 

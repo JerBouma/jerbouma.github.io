@@ -1,110 +1,138 @@
 {
  "charts": {
   "dsb-bears": {
-   "type": "bar",
+   "type": "tabs",
    "title": "US market and defensive mix in each bear market",
-   "subtitle": "total return from the S&P 500's high to its low, by year of the high, 1929 to 2022",
-   "x": [
-    "1929",
-    "1930",
-    "Feb 1931",
-    "Jun 1931",
-    "Nov 1931",
-    "1932",
-    "1933",
-    "1934",
-    "1937",
-    "1938",
-    "1939",
-    "1940",
-    "1946",
-    "1948",
-    "1956",
-    "1961",
-    "1966",
-    "1968",
-    "1973",
-    "1980",
-    "1987",
-    "2000",
-    "2002",
-    "2007",
-    "2009",
-    "2020",
-    "2022"
-   ],
-   "series": [
+   "tabs": [
     {
-     "name": "US market",
-     "data": [
-      -0.4333,
-      -0.4359,
-      -0.3193,
-      -0.4116,
-      -0.5679,
-      -0.3637,
-      -0.2836,
-      -0.235,
-      -0.5104,
-      -0.1556,
-      -0.257,
-      -0.2587,
-      -0.2824,
-      -0.1662,
-      -0.1758,
-      -0.277,
-      -0.2026,
-      -0.3682,
-      -0.4816,
-      -0.1984,
-      -0.3311,
-      -0.3973,
-      -0.2997,
-      -0.5077,
-      -0.2685,
-      -0.342,
-      -0.2541
-     ]
+     "type": "bar",
+     "label": "1929 to 1946",
+     "title": "US market and defensive mix in each bear market",
+     "subtitle": "total return from the S&P 500's high to its low, by year of the high",
+     "x": [
+      "1929",
+      "1930",
+      "Feb 1931",
+      "Jun 1931",
+      "Nov 1931",
+      "1932",
+      "1933",
+      "1934",
+      "1937",
+      "1938",
+      "1939",
+      "1940",
+      "1946"
+     ],
+     "series": [
+      {
+       "name": "US market",
+       "data": [
+        -0.4333,
+        -0.4359,
+        -0.3193,
+        -0.4116,
+        -0.5679,
+        -0.3637,
+        -0.2836,
+        -0.235,
+        -0.5104,
+        -0.1556,
+        -0.257,
+        -0.2587,
+        -0.2824
+       ]
+      },
+      {
+       "name": "Defensive mix",
+       "data": [
+        -0.4146,
+        -0.3321,
+        -0.2097,
+        -0.3954,
+        -0.5299,
+        -0.3263,
+        -0.2784,
+        -0.2168,
+        -0.3693,
+        -0.0544,
+        -0.1934,
+        -0.3488,
+        -0.2834
+       ]
+      }
+     ],
+     "format": "percent"
     },
     {
-     "name": "Defensive mix",
-     "data": [
-      -0.4146,
-      -0.3321,
-      -0.2097,
-      -0.3954,
-      -0.5299,
-      -0.3263,
-      -0.2784,
-      -0.2168,
-      -0.3693,
-      -0.0544,
-      -0.1934,
-      -0.3488,
-      -0.2834,
-      -0.0334,
-      -0.0356,
-      -0.3143,
-      -0.1913,
-      -0.2566,
-      -0.4755,
-      0.083,
-      -0.2722,
-      0.181,
-      -0.2679,
-      -0.3302,
-      -0.1918,
-      -0.3203,
-      -0.1022
-     ]
+     "type": "bar",
+     "label": "1948 to 2022",
+     "title": "US market and defensive mix in each bear market",
+     "subtitle": "total return from the S&P 500's high to its low, by year of the high",
+     "x": [
+      "1948",
+      "1956",
+      "1961",
+      "1966",
+      "1968",
+      "1973",
+      "1980",
+      "1987",
+      "2000",
+      "2002",
+      "2007",
+      "2009",
+      "2020",
+      "2022"
+     ],
+     "series": [
+      {
+       "name": "US market",
+       "data": [
+        -0.1662,
+        -0.1758,
+        -0.277,
+        -0.2026,
+        -0.3682,
+        -0.4816,
+        -0.1984,
+        -0.3311,
+        -0.3973,
+        -0.2997,
+        -0.5077,
+        -0.2685,
+        -0.342,
+        -0.2541
+       ]
+      },
+      {
+       "name": "Defensive mix",
+       "data": [
+        -0.0334,
+        -0.0356,
+        -0.3143,
+        -0.1913,
+        -0.2566,
+        -0.4755,
+        0.083,
+        -0.2722,
+        0.181,
+        -0.2679,
+        -0.3302,
+        -0.1918,
+        -0.3203,
+        -0.1022
+       ]
+      }
+     ],
+     "format": "percent"
     }
    ],
-   "format": "percent",
    "source": "Kenneth R. French Data Library, 12 industry portfolios and US market return; S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
    "note": [
     "A bear market runs from the S&P 500's high to its lowest close of a fall of 20% or more, and is over once the index has risen 20% from that low. By that rule there were 27 from 1928 to 2025; the 1929 to 1932 collapse counts as six of them.",
     "The defensive mix holds Kenneth French's consumer non-durables (food, tobacco, textiles, apparel, leather and toys), health care and utilities portfolios in equal parts, rebalanced daily. The market is his value-weighted portfolio of all US listed shares. Both include dividends.",
-    "The mix lost less than the market in 24 of the 27 bear markets, by 5.9 percentage points at the median. It rose in only two of them, those of 1980 to 1982 and 2000 to 2001."
+    "On average the market lost 32.5% in a bear market and the mix 24.0% (medians 30.0% and 27.2%). The mix lost less in 24 of the 27 and rose in only two, those of 1980 to 1982 and 2000 to 2001."
    ]
   },
   "dsb-recession": {
@@ -200,7 +228,7 @@
    ],
    "source": "Kenneth R. French Data Library, 12 industry portfolios and US market return; S&P 500 daily closes via Yahoo Finance; NBER business cycle dates; data to 31 December 2025",
    "note": [
-    "A bear market counts as one with a recession when any month from its high to its low is an NBER recession month: 16 of the 27. In those the mix lost 12 percentage points less than the market on average, against 3 points in the other 11.",
+    "A bear market counts as one with a recession when any month from its high to its low is an NBER recession month: 16 of the 27. In those the mix lost 12 percentage points less than the market on average (25% against 37%), against 3 points in the other 11 (23% against 26%).",
     "The gap between the two groups is unlikely to be chance (Mann-Whitney test, p = 0.02). Over all 27 bear markets the gap averaged 8.5 points (t = 3.6)."
    ]
   },
@@ -379,14 +407,14 @@
      -0.5599
     ],
     [
-     0.211,
-     0.211
+     0.0,
+     0.0
     ]
    ],
    "source": "Kenneth R. French Data Library, 12 industry portfolios and US market return; S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
    "note": [
     "The predicted return is the mix's beta times the market's return over the same bear market. Beta is measured on weekly returns over the five years before each high (from July 1926 for 1929); it averaged 0.79. The line marks where the actual return equals the prediction: points above it lost less than their beta predicted.",
-    "On average the mix did 1.9 percentage points better than its beta predicted, a difference that could simply be chance (t = 0.8). In bear markets with a recession it did 5.2 points better (t = 1.6), in the others 2.9 points worse."
+    "On average the beta predicted a fall of 26% and the mix fell 24%: it did 1.9 percentage points better than predicted, a difference that could simply be chance (t = 0.8). The mix came within 5 points of its prediction in 12 of the 27 bear markets. In those with a recession it did 5.2 points better than predicted (t = 1.6), in the others 2.9 points worse."
    ]
   },
   "dsb-growth": {
@@ -3945,7 +3973,7 @@
     },
     {
      "type": "bar",
-     "label": "Year after each low",
+     "label": "Year after each low, 1929 to 1946",
      "title": "Defensive mix and US market in the year after each bear market low",
      "subtitle": "total return over the twelve months after the S&P 500's low, by year of the high",
      "x": [
@@ -3961,7 +3989,54 @@
       "1938",
       "1939",
       "1940",
-      "1946",
+      "1946"
+     ],
+     "series": [
+      {
+       "name": "US market",
+       "data": [
+        -0.0839,
+        -0.4258,
+        -0.5749,
+        -0.0817,
+        1.3008,
+        1.0467,
+        0.1231,
+        0.8042,
+        0.3563,
+        0.2962,
+        0.1615,
+        0.6286,
+        0.2662
+       ]
+      },
+      {
+       "name": "Defensive mix",
+       "data": [
+        0.0905,
+        -0.2822,
+        -0.5289,
+        0.0068,
+        1.0393,
+        0.4624,
+        0.0536,
+        0.6239,
+        0.4035,
+        0.2735,
+        -0.0311,
+        0.6914,
+        0.1395
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "Year after each low, 1948 to 2022",
+     "title": "Defensive mix and US market in the year after each bear market low",
+     "subtitle": "total return over the twelve months after the S&P 500's low, by year of the high",
+     "x": [
       "1948",
       "1956",
       "1961",
@@ -3981,19 +4056,6 @@
       {
        "name": "US market",
        "data": [
-        -0.0839,
-        -0.4258,
-        -0.5749,
-        -0.0817,
-        1.3008,
-        1.0467,
-        0.1231,
-        0.8042,
-        0.3563,
-        0.2962,
-        0.1615,
-        0.6286,
-        0.2662,
         0.477,
         0.3768,
         0.3595,
@@ -4013,19 +4075,6 @@
       {
        "name": "Defensive mix",
        "data": [
-        0.0905,
-        -0.2822,
-        -0.5289,
-        0.0068,
-        1.0393,
-        0.4624,
-        0.0536,
-        0.6239,
-        0.4035,
-        0.2735,
-        -0.0311,
-        0.6914,
-        0.1395,
         0.3712,
         0.5671,
         0.3138,
@@ -4048,7 +4097,7 @@
    ],
    "source": "Kenneth R. French Data Library, 12 industry portfolios and US market return; S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
    "note": [
-    "From 1928 to 2025 the mix returned 10.0% a year and the market 9.6%, with a volatility of 16% against 18% (monthly returns) and a beta of 0.78.",
+    "From 1928 to 2025 the mix returned 10.0% a year and the market 9.6%, with a volatility of 16% against 18% (monthly returns) and a beta of 0.78. The difference in monthly returns is no more than chance (t = 0.0). Against the capital asset pricing model, a regression of the mix's monthly return above Treasury bills on the market's, the mix earned 1.8% a year more than its beta predicts (t = 2.0, Newey-West with 12 lags).",
     "Outside bear markets, 78% of the trading days, the mix returned 25.0% a year and the market 29.3%. In the year after a low the mix did better than the market in 7 of the 27 cases."
    ]
   },
@@ -4058,8 +4107,8 @@
    "tabs": [
     {
      "type": "bar",
-     "label": "Consumer staples",
-     "title": "Consumer staples minus US market in each bear market",
+     "label": "1929 to 1946",
+     "title": "Each defensive sector minus US market in each bear market",
      "subtitle": "difference in total return from the S&P 500's high to its low, percentage points, by year of the high",
      "x": [
       "1929",
@@ -4074,7 +4123,72 @@
       "1938",
       "1939",
       "1940",
-      "1946",
+      "1946"
+     ],
+     "series": [
+      {
+       "name": "Consumer staples",
+       "data": [
+        0.1221,
+        0.1754,
+        0.1074,
+        0.0511,
+        0.1246,
+        0.1102,
+        0.0778,
+        0.2392,
+        0.1567,
+        0.0634,
+        0.0861,
+        0.0034,
+        0.0
+       ]
+      },
+      {
+       "name": "Health care",
+       "data": [
+        0.0643,
+        0.1779,
+        0.1495,
+        0.0133,
+        0.0146,
+        0.0187,
+        0.0553,
+        0.3287,
+        0.2522,
+        0.0852,
+        0.0779,
+        -0.018,
+        -0.0427
+       ]
+      },
+      {
+       "name": "Utilities",
+       "data": [
+        -0.1107,
+        -0.0285,
+        0.0641,
+        -0.017,
+        -0.0225,
+        -0.0216,
+        -0.1106,
+        -0.3382,
+        0.0197,
+        0.1485,
+        0.0252,
+        -0.2337,
+        0.0384
+       ]
+      }
+     ],
+     "format": "percent"
+    },
+    {
+     "type": "bar",
+     "label": "1948 to 2022",
+     "title": "Each defensive sector minus US market in each bear market",
+     "subtitle": "difference in total return from the S&P 500's high to its low, percentage points, by year of the high",
+     "x": [
       "1948",
       "1956",
       "1961",
@@ -4092,21 +4206,8 @@
      ],
      "series": [
       {
-       "name": "Consumer staples minus market",
+       "name": "Consumer staples",
        "data": [
-        0.1221,
-        0.1754,
-        0.1074,
-        0.0511,
-        0.1246,
-        0.1102,
-        0.0778,
-        0.2392,
-        0.1567,
-        0.0634,
-        0.0861,
-        0.0034,
-        0.0,
         0.0775,
         0.1001,
         -0.0583,
@@ -4122,61 +4223,10 @@
         0.0264,
         0.1789
        ]
-      }
-     ],
-     "format": "percent"
-    },
-    {
-     "type": "bar",
-     "label": "Health care",
-     "title": "Health care minus US market in each bear market",
-     "subtitle": "difference in total return from the S&P 500's high to its low, percentage points, by year of the high",
-     "x": [
-      "1929",
-      "1930",
-      "Feb 1931",
-      "Jun 1931",
-      "Nov 1931",
-      "1932",
-      "1933",
-      "1934",
-      "1937",
-      "1938",
-      "1939",
-      "1940",
-      "1946",
-      "1948",
-      "1956",
-      "1961",
-      "1966",
-      "1968",
-      "1973",
-      "1980",
-      "1987",
-      "2000",
-      "2002",
-      "2007",
-      "2009",
-      "2020",
-      "2022"
-     ],
-     "series": [
+      },
       {
-       "name": "Health care minus market",
+       "name": "Health care",
        "data": [
-        0.0643,
-        0.1779,
-        0.1495,
-        0.0133,
-        0.0146,
-        0.0187,
-        0.0553,
-        0.3287,
-        0.2522,
-        0.0852,
-        0.0779,
-        -0.018,
-        -0.0427,
         0.1482,
         0.242,
         -0.0948,
@@ -4192,61 +4242,10 @@
         0.0761,
         0.1016
        ]
-      }
-     ],
-     "format": "percent"
-    },
-    {
-     "type": "bar",
-     "label": "Utilities",
-     "title": "Utilities minus US market in each bear market",
-     "subtitle": "difference in total return from the S&P 500's high to its low, percentage points, by year of the high",
-     "x": [
-      "1929",
-      "1930",
-      "Feb 1931",
-      "Jun 1931",
-      "Nov 1931",
-      "1932",
-      "1933",
-      "1934",
-      "1937",
-      "1938",
-      "1939",
-      "1940",
-      "1946",
-      "1948",
-      "1956",
-      "1961",
-      "1966",
-      "1968",
-      "1973",
-      "1980",
-      "1987",
-      "2000",
-      "2002",
-      "2007",
-      "2009",
-      "2020",
-      "2022"
-     ],
-     "series": [
+      },
       {
-       "name": "Utilities minus market",
+       "name": "Utilities",
        "data": [
-        -0.1107,
-        -0.0285,
-        0.0641,
-        -0.017,
-        -0.0225,
-        -0.0216,
-        -0.1106,
-        -0.3382,
-        0.0197,
-        0.1485,
-        0.0252,
-        -0.2337,
-        0.0384,
         0.1728,
         0.0819,
         0.0469,
@@ -4270,8 +4269,8 @@
    "source": "Kenneth R. French Data Library, 12 industry portfolios and US market return; S&P 500 daily closes via Yahoo Finance; data to 31 December 2025",
    "note": [
     "Consumer staples are French's consumer non-durables: food, tobacco, textiles, apparel, leather and toys (household products such as soap sit in his chemicals portfolio). Health care holds health services, medical equipment and drugs, utilities the electricity, gas and water companies.",
-    "Out of 27 bear markets, consumer staples lost less than the market in 24, health care in 21 and utilities in 17.",
-    "In the 14 bear markets before 1950 the mix's median loss was 30.5%, against the market's 30.1%. In the 13 from 1950 it was 26% against 30%, and the mix lost less in 12 of them. Without 2000 to 2001 the mix lost 6.6 percentage points less than the market on average, instead of 8.5."
+    "Out of 27 bear markets, consumer staples lost less than the market in 24, health care in 21 and utilities in 17; the mix of the three lost more than the market in 3.",
+    "Without 2000 to 2001 the mix lost 6.6 percentage points less than the market on average, instead of 8.5."
    ]
   }
  }
