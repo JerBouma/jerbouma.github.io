@@ -1,14 +1,13 @@
-# pip install financetoolkit financedatabase
-import financedatabase as fd
-from financetoolkit import Toolkit
+# pip install financetoolkit
+from financetoolkit import Discovery, Toolkit
 
-equities = fd.Equities()
+discovery = Discovery()
 
 # [1] Find the companies in the Finance Database
-companies = equities.select(
+companies = discovery.get_stock_list(
     country="Netherlands",
     sector=["Information Technology", "Communication Services"],
-    market_cap=["Large Cap", "Mega Cap"],
+    market_cap_size=["Large Cap", "Mega Cap"],
     exchange="AMS",
 )
 tickers = companies.index.to_list()

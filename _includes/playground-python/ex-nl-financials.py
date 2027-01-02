@@ -1,16 +1,15 @@
-# pip install financetoolkit financedatabase
-import financedatabase as fd
-from financetoolkit import Toolkit
+# pip install financetoolkit
+from financetoolkit import Discovery, Toolkit
 
-equities = fd.Equities()
+discovery = Discovery()
 
 # [1] Find the banks and insurers in the Finance Database
-companies = equities.select(
+companies = discovery.get_stock_list(
     country="Netherlands",
     sector="Financials",
-    market_cap=["Large Cap", "Mega Cap"],
+    market_cap_size=["Large Cap", "Mega Cap"],
     exchange="AMS",
-    only_primary_listing=True,
+    primary_only=True,
 )
 
 # The banks and insurers compared here

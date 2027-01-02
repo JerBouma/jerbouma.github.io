@@ -72,12 +72,16 @@ financedatabase:
         url: /projects/financedatabase#exploring-the-options
       - title: Selecting Equities
         url: /projects/financedatabase#selecting-equities
-      - title: Searching the Database
-        url: /projects/financedatabase#searching-the-database
+      - title: Searching the Descriptions
+        url: /projects/financedatabase#searching-the-descriptions
       - title: Exploring Other Asset Classes
         url: /projects/financedatabase#exploring-other-asset-classes
-      - title: Combining with the Finance Toolkit
-        url: /projects/financedatabase#combining-with-the-finance-toolkit
+      - title: From Selection to Analysis
+        url: /projects/financedatabase#from-selection-to-analysis
+      - title: Moving from the Package
+        url: /projects/financedatabase#moving-from-the-financedatabase-package
+      - title: Reading the Files Directly
+        url: /projects/financedatabase#reading-the-files-directly
   - title: "Questions & Answers"
     url: /projects/financedatabase#questions--answers
   - title: "Contributing"
@@ -4424,19 +4428,8 @@ financedatabase-mcp:
     children:
       - title: The Model Remembers, the Database Lists
         url: /projects/financedatabase/mcp#the-model-remembers-the-database-lists
-      - title: Classifications Here, Numbers in the Toolkit
-        url: /projects/financedatabase/mcp#classifications-here-numbers-in-the-toolkit
+      - title: First the Companies, Then the Numbers
+        url: /projects/financedatabase/mcp#first-the-companies-then-the-numbers
   - title: "Installation"
     url: /projects/financedatabase/mcp#installation
     strong: true
-  - title: "How It Works"
-    url: /projects/financedatabase/mcp#how-it-works
-    children:
-      - title: Finding the Right Search
-        url: /projects/financedatabase/mcp#finding-the-right-search
-      - title: What Comes Back
-        url: /projects/financedatabase/mcp#what-comes-back
-      - title: Fresh Data Every Week
-        url: /projects/financedatabase/mcp#no-api-key-fresh-data-every-week
-      - title: Running It Yourself
-        url: /projects/financedatabase/mcp#running-it-yourself

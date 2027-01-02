@@ -20,7 +20,7 @@ sidebar:
 
 The Finance Toolkit is my free and open-source Python library with 1400+ financial metrics, from [ratios](/projects/financetoolkit/docs/ratios) and [valuation models](/projects/financetoolkit/docs/models) to [risk](/projects/financetoolkit/docs/risk), [performance](/projects/financetoolkit/docs/performance), [technical indicators](/projects/financetoolkit/docs/technicals), [options](/projects/financetoolkit/docs/options) and [macroeconomic data](/projects/financetoolkit/docs/economics). Every metric has its own page here with the definition, the formula, how to read the result and an example in Python. Every formula is written out in the code as well, so you can always check how a number was calculated.
 
-You can use it in two ways: in Python, or by asking questions in ChatGPT, Claude and other AI assistants through the [Finance Toolkit MCP](/projects/financetoolkit/mcp). The [Playground](/playground?server=ft) has saved answers to hundreds of questions, which shows what that looks like. This page covers the data itself: historical prices, financial statements, company profiles, analyst estimates and more, which every module builds on.
+You can use it in two ways: in Python, or by asking questions in ChatGPT, Claude and other AI assistants through the [Finance Toolkit MCP](/projects/financetoolkit/mcp). The [Playground](/playground) has saved answers to hundreds of questions, which shows what that looks like. This page covers the data itself: historical prices, financial statements, company profiles, analyst estimates and more, which every module builds on.
 
 {% include ft-docs-start.html %}
 

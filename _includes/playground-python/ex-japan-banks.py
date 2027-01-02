@@ -1,15 +1,14 @@
-# pip install financetoolkit financedatabase
-import financedatabase as fd
-from financetoolkit import Toolkit
+# pip install financetoolkit
+from financetoolkit import Discovery, Toolkit
 
-equities = fd.Equities()
+discovery = Discovery()
 
 # [1] Find the banks in the Finance Database
-banks = equities.select(
+banks = discovery.get_stock_list(
     country="Japan",
     industry="Banks",
-    market_cap=["Large Cap", "Mega Cap"],
-    only_primary_listing=True,
+    market_cap_size=["Large Cap", "Mega Cap"],
+    primary_only=True,
 )
 tickers = banks.index.to_list()
 

@@ -1,6 +1,5 @@
 - id: ex-asml
   thumb: mcp-asml-price
-  server: ft
   asof: 31 December 2026
   question: 'Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?'
   intro: "Whether ASML deserves a premium comes down to three things: how much it earns on the capital it puts to work, how much the market pays for those earnings, and how rough the ride has been for shareholders. I compared it with its three closest peers on each."
@@ -53,7 +52,6 @@
   keywords: asml applied materials amat lam research lrcx kla klac semiconductor equipment chip chipmaker investment case thesis premium valuation expensive cheap roic return on invested capital ev ebitda price earnings pe returns drawdown risk compare peers buy
 - id: ex-bank-solvency
   thumb: mcp-banks-lev
-  server: ft
   asof: 31 December 2026
   question: Which of Europe's largest banks is the most solid, and does the market pay for it?
   intro: "For a bank, solid means a thick equity buffer: little in assets for every euro of equity. Whether the market pays for that shows in the price to book ratio, set against the return on equity."
@@ -98,7 +96,6 @@
   keywords: bank banks banking europe european solid solvency safe leverage equity multiplier capital debt unicredit bnp paribas societe generale ing santander deutsche bank return on equity roe price to book pb market pays
 - id: ex-us-cycle
   thumb: mcp-macro-curve
-  server: ft
   asof: 31 December 2026
   question: Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.
   intro: "Each series answers a different question about the cycle. The yield curve shows what the bond market expects, inflation and the policy rate show how tight money is, and unemployment and growth show how the real economy is doing."
@@ -148,7 +145,6 @@
   keywords: us usa united states america economy economic cycle recession yield curve inversion inverted treasury 10 year 2 year spread inflation cpi policy rate fed federal reserve interest rates unemployment jobs gdp growth macro
 - id: ex-diversification
   thumb: mcp-div-corr
-  server: ft
   asof: 2 October 2026
   question: My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?
   intro: "A stock diversifies a portfolio when it moves differently from what you already own, above all in the quarters when your holdings fall. The correlation of weekly returns measures the first and the quarterly returns show the second."
@@ -185,19 +181,18 @@
   icon: fa-shuffle
   keywords: portfolio diversify diversification diversifier correlation hedge nvidia nvda microsoft msft jpmorgan jpm exxonmobil exxon xom johnson jnj tech heavy concentrated quarterly returns volatility worst quarter
 - id: ex-semiconductors
-  server: fd
   asof: 27 December 2026
   question: Which large European semiconductor companies are there, and on which European exchanges do they trade?
   intro: "The Finance Database classifies every company by sector, industry group and industry, and records where it is headquartered and on which exchanges it is listed. A large European chipmaker is then a filter on four of those fields:"
   filters:
   - "industry = Semiconductors & Chip Equipment"
-  - "market_cap = Large Cap, Mega Cap"
+  - "market_cap_size = Large Cap, Mega Cap"
   - "country = 14 European countries"
   - "exchange = 14 European exchanges"
   tools:
-  - tool: show_options
+  - tool: discovery
     detail: 'The exchanges where large European chipmakers are listed: 23, from Amsterdam and Xetra to US over-the-counter markets'
-  - tool: equities
+  - tool: discovery
     detail: Semiconductors &amp; Chip Equipment, Large and Mega Cap, headquartered in 14 European countries, listed on 14 European exchanges
   charts: []
   table: '| Company | Headquarters | Market cap | European listings |
@@ -229,14 +224,13 @@
   icon: fa-microchip
   keywords: europe european semiconductor semiconductors chip chips chipmaker chipmakers asml infineon stmicroelectronics nxp asm besi large mega cap exchange exchanges listing listings trade where
 - id: ex-isin
-  server: fd
   asof: 27 December 2026
   question: Which ticker belongs to ISIN US0378331005, and where else does it trade?
   intro: "An ISIN identifies a security wherever it trades. A ticker identifies one listing of it, on one exchange and in one currency. The search looks up the ISIN in every asset class at once:"
   filters:
   - "query = US0378331005"
   tools:
-  - tool: search_instruments
+  - tool: discovery
     detail: 'The ISIN across all asset classes at once: 19 matches, all equities'
   charts: []
   table: '| Market | Listings | Currency |
@@ -266,7 +260,6 @@
   icon: fa-fingerprint
   keywords: isin us0378331005 ticker symbol identifier cusip figi apple aapl listing listings exchange exchanges currency currencies where trade lookup find
 - id: ex-vanguard
-  server: fd
   asof: 27 December 2026
   question: Which bond ETFs does Vanguard list in the US, by category?
   intro: "Every ETF in the database has a family (its issuer), a category group such as Fixed Income and a category within it, such as Treasury Bonds. Listing Vanguard's bond ETFs by category takes three filters:"
@@ -275,9 +268,9 @@
   - "category_group = Fixed Income"
   - "exchange = NYSE Arca, Nasdaq, NYSE, Cboe"
   tools:
-  - tool: show_options
+  - tool: discovery
     detail: 'The categories of Vanguard''s US-listed Fixed Income ETFs: 9, from Corporate Bonds to Treasury Bonds'
-  - tool: etfs
+  - tool: discovery
     detail: Vanguard, Fixed Income, listed on NYSE Arca, Nasdaq, the NYSE and Cboe
   charts: []
   table: '| Category | ETFs | Examples |
@@ -315,19 +308,18 @@
   icon: fa-layer-group
   keywords: vanguard etf etfs fund funds bond bonds fixed income treasury corporate municipal inflation bnd bndx category categories issuer family us list
 - id: ex-dutch-tech
-  server: fd
   asof: 27 December 2026
   question: Which Dutch technology and communication companies on Euronext Amsterdam are Large or Mega Cap?
   intro: "Technology and communication are two of the database's 11 sectors, and every company has a market cap tier: Mega Cap is $200 billion or more, Large Cap $10 billion to $200 billion. The question comes down to four filters:"
   filters:
   - "country = Netherlands"
   - "sector = Information Technology, Communication Services"
-  - "market_cap = Large Cap, Mega Cap"
+  - "market_cap_size = Large Cap, Mega Cap"
   - "exchange = Euronext Amsterdam"
   tools:
-  - tool: show_options
+  - tool: discovery
     detail: 'The industry groups of Dutch technology and communication companies on Euronext Amsterdam: Hardware &amp; Electronics, Media, Entertainment &amp; Internet, Semiconductors, Software &amp; IT Services and Telecommunications'
-  - tool: equities
+  - tool: discovery
     detail: Netherlands, Information Technology and Communication Services, Large and Mega Cap, Euronext Amsterdam
   charts: []
   table: '| Company | Ticker | Industry group | Market cap |
@@ -345,7 +337,7 @@
     | Universal Music Group | UMG.AS | Media, Entertainment & Internet | Large Cap |
 
     | KPN | KPN.AS | Telecommunications | Large Cap |'
-  answer: Six companies. ASML is the only Mega Cap, at $200 billion or more; the other five are Large Cap. Three are chipmakers (ASML, ASM International and BESI), two are in media and internet (Prosus and Universal Music Group) and one is a telecom operator (KPN). Of the five industry groups that occur among these Dutch companies, hardware and software have none of this size. These tickers go straight into the Finance Toolkit MCP server to compare their margins and returns.
+  answer: Six companies. ASML is the only Mega Cap, at $200 billion or more; the other five are Large Cap. Three are chipmakers (ASML, ASM International and BESI), two are in media and internet (Prosus and Universal Music Group) and one is a telecom operator (KPN). Of the five industry groups that occur among these Dutch companies, hardware and software have none of this size. These tickers can go straight into a comparison of their margins and returns.
   nums:
   - value: '6'
     label: Large or Mega Caps
@@ -358,27 +350,24 @@
   keywords: dutch netherlands holland amsterdam euronext technology tech communication telecom media large mega cap companies stocks asml prosus kpn universal music
 - id: ex-dutch-margins
   thumb: mcp-chat-nl-rank
-  server: both
   asof: 29 November 2026
   title: Dutch tech margins
   icon: fa-link
   question: Find the large Dutch technology and communication companies on Euronext Amsterdam, then compare their operating margins over the last five years.
-  intro: "This takes both servers. The Finance Database finds the companies with four filters, and the Finance Toolkit calculates their margins from the income statements:"
+  intro: "Four filters on the Finance Database find the companies, and their margins are then calculated from the income statements:"
   filters:
   - "country = Netherlands"
   - "sector = Information Technology, Communication Services"
-  - "market_cap = Large Cap, Mega Cap"
+  - "market_cap_size = Large Cap, Mega Cap"
   - "exchange = Euronext Amsterdam"
   metrics:
   - /projects/financetoolkit/docs/ratios/operating-margin
-  keywords: dutch netherlands amsterdam euronext technology tech communication telecom media large companies operating margin margins profitability compare five years asml asm besi prosus kpn universal music umg both servers combine together
+  keywords: dutch netherlands amsterdam euronext technology tech communication telecom media large companies operating margin margins profitability compare five years asml asm besi prosus kpn universal music umg
   tools:
-  - tool: equities
-    detail: 'Finance Database: Netherlands, Information Technology and Communication Services, Large and Mega Cap, Euronext Amsterdam: 6 companies'
-    server: fd
+  - tool: discovery
+    detail: 'Netherlands, Information Technology and Communication Services, Large and Mega Cap, Euronext Amsterdam: 6 companies'
   - tool: profitability
-    detail: 'Finance Toolkit: operating margin of the 6 tickers, 2021 to 2025'
-    server: ft
+    detail: 'Operating margin of the 6 tickers, 2021 to 2025'
   charts:
   - id: mcp-chat-nl-margin
     label: Operating margins of six Dutch companies, 2021 to 2025
@@ -387,7 +376,7 @@
     label: Operating margins of six Dutch companies in 2025
     wide: false
   table: null
-  answer: 'Six companies, found in the Finance Database: ASML, the only Mega Cap, and ASM International, BE Semiconductor Industries, Prosus, Universal Music Group and KPN. Their operating margins from the Finance Toolkit put the three chipmakers on top in 2025: ASML at 34.6%, ASM International at 29.9% and BESI at 29.3%. BESI is the one moving the wrong way, down every year from 42.4% in 2021. KPN has held close to 25% since 2022 and Universal Music Group reached 17.1%. Prosus shows 3.1%, which understates it: most of its profit comes from its stake in Tencent, and that is reported below operating income.'
+  answer: 'Six companies, found in the Finance Database: ASML, the only Mega Cap, and ASM International, BE Semiconductor Industries, Prosus, Universal Music Group and KPN. Their operating margins put the three chipmakers on top in 2025: ASML at 34.6%, ASM International at 29.9% and BESI at 29.3%. BESI is the one moving the wrong way, down every year from 42.4% in 2021. KPN has held close to 25% since 2022 and Universal Music Group reached 17.1%. Prosus shows 3.1%, which understates it: most of its profit comes from its stake in Tencent, and that is reported below operating income.'
   nums:
   - value: '6'
     label: companies from the Finance Database
@@ -397,26 +386,23 @@
     label: BESI, 2021 to 2025
 - id: ex-japan-chips
   thumb: mcp-chat-jp-rank
-  server: both
   asof: 29 November 2026
   title: Japanese chip margins
   icon: fa-microchip
   question: Find the large Japanese semiconductor companies, then compare their operating margins over the last five years.
-  intro: "This takes both servers. The Finance Database finds the companies with three filters, and the Finance Toolkit calculates their margins from the income statements:"
+  intro: "Three filters on the Finance Database find the companies, and their margins are then calculated from the income statements:"
   filters:
   - country = Japan
   - industry_group = Semiconductors
-  - market_cap = Large Cap, Mega Cap
+  - market_cap_size = Large Cap, Mega Cap
   metrics:
   - /projects/financetoolkit/docs/ratios/operating-margin
-  keywords: japan japanese tokyo semiconductor semiconductors chip chips chipmakers equipment tokyo electron advantest disco lasertec renesas rohm kioxia screen kokusai large companies operating margin margins profitability compare five years both servers combine together
+  keywords: japan japanese tokyo semiconductor semiconductors chip chips chipmakers equipment tokyo electron advantest disco lasertec renesas rohm kioxia screen kokusai large companies operating margin margins profitability compare five years
   tools:
-  - tool: equities
-    detail: 'Finance Database: Japan, Semiconductors, Large and Mega Cap, primary listings: 9 companies'
-    server: fd
+  - tool: discovery
+    detail: 'Japan, Semiconductors, Large and Mega Cap, primary listings: 9 companies'
   - tool: profitability
-    detail: 'Finance Toolkit: operating margin of the 9 tickers, fiscal 2021 to 2025'
-    server: ft
+    detail: 'Operating margin of the 9 tickers, fiscal 2021 to 2025'
   charts:
   - id: mcp-chat-jp-margin
     label: Operating margins of nine Japanese semiconductor companies, 2021 to 2025
@@ -435,12 +421,11 @@
     label: Kioxia, 2023 to 2025
 - id: ex-treasury-etfs
   thumb: mcp-chat-tsy-returns
-  server: both
   asof: 29 November 2026
   title: Vanguard Treasury ETFs
   icon: fa-layer-group
   question: Find Vanguard's US-listed Treasury bond ETFs, then show what they returned and how much they lost from 2021 to 2025.
-  intro: "This takes both servers. The longer the bonds an ETF holds, the more its price moves when interest rates change, and the annual returns and drawdowns show it. The Finance Database finds the funds with three filters, and the Finance Toolkit measures them from their daily prices:"
+  intro: "The longer the bonds an ETF holds, the more its price moves when interest rates change, and the annual returns and drawdowns show it. Three filters on the Finance Database find the funds, and both are then measured from their daily prices:"
   filters:
   - family = Vanguard
   - category = Treasury Bonds
@@ -448,17 +433,14 @@
   metrics:
   - /projects/financetoolkit/docs/performance/returns
   - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
-  keywords: vanguard treasury treasuries bond bonds etf etfs duration interest rates vgsh vgit vglt edv returns annual drawdown loss losses 2022 short long term both servers combine together
+  keywords: vanguard treasury treasuries bond bonds etf etfs duration interest rates vgsh vgit vglt edv returns annual drawdown loss losses 2022 short long term
   tools:
-  - tool: etfs
-    detail: 'Finance Database: Vanguard, Treasury Bonds, US exchanges: 6 ETFs'
-    server: fd
+  - tool: discovery
+    detail: 'Vanguard, Treasury Bonds, US exchanges: 6 ETFs'
   - tool: performance
-    detail: 'Finance Toolkit: annual returns of VGSH, VGIT, VGLT and EDV, 2021 to 2025'
-    server: ft
+    detail: 'Annual returns of VGSH, VGIT, VGLT and EDV, 2021 to 2025'
   - tool: risk
-    detail: 'Finance Toolkit: maximum drawdown, 2021 to 2025'
-    server: ft
+    detail: 'Maximum drawdown, 2021 to 2025'
   charts:
   - id: mcp-chat-tsy-returns
     label: Annual returns of four Vanguard Treasury ETFs, 2021 to 2025
@@ -477,7 +459,6 @@
     label: VGSH vs EDV, 2021 to 2025
 - id: ex-mag7
   thumb: mcp-mag7-value
-  server: ft
   asof: 18 December 2026
   question: Which of the Magnificent Seven earns its valuation? Compare Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta and Tesla on return on invested capital, free cash flow margin and price-to-earnings, and on how far each fell in 2022.
   intro: "Whether a company earns its valuation comes down to two things: how much it makes on the capital it uses and how much of its revenue turns into free cash, set against the price the market pays for its earnings. I put the seven on those measures and on how far each fell in 2022."
@@ -517,7 +498,6 @@
   keywords: magnificent seven mag7 apple aapl microsoft msft alphabet google googl amazon amzn nvidia nvda meta facebook tesla tsla valuation expensive cheap roic return on invested capital free cash flow margin price earnings pe 2022 drawdown fell compare market pays premium
 - id: ex-2022-shelter
   thumb: mcp-shelter-returns
-  server: ft
   asof: 18 December 2026
   question: 'In 2022 shares and bonds fell together. What actually held up: gold, commodities, short-term Treasury bills, energy shares, value shares, the dollar?'
   intro: "The usual hedge for a stock portfolio is a bond, and in 2022 it did not work. The question is which assets moved differently from the S&P 500 in that year. I compared nine funds on three things: the calendar return, the largest fall inside the year, and how closely each moved with the S&P 500 month by month."
@@ -556,36 +536,31 @@
   keywords: 2022 shelter hedge diversify diversification bonds stocks fell together gold commodities bills treasury energy value dollar correlation drawdown inflation shock 2023 portfolio
 - id: ex-eu-pharma
   thumb: mcp-pharma-price
-  server: both
   asof: 18 December 2026
   title: European pharma ranking
   icon: fa-pills
   question: Find Europe's large pharmaceutical companies and tell me which has the strongest finances and the cheapest valuation.
-  intro: "This takes both servers. The Finance Database finds the companies with the filters below, and the Finance Toolkit compares their debt, returns and valuation over 2023 to 2025. I kept seven companies with a European primary listing:"
+  intro: "The filters below find the companies in the Finance Database, which are then compared on debt, returns and valuation over 2023 to 2025. I kept seven companies with a European primary listing:"
   filters:
   - "country = Germany, France, Switzerland, Denmark, Netherlands, United Kingdom, Italy, Spain, Belgium, Sweden, Ireland, Finland, Norway, Austria"
   - "sector = Health Care"
   - "industry_group = Pharma, Biotech & Life Sciences"
-  - "market_cap = Large Cap, Mega Cap"
+  - "market_cap_size = Large Cap, Mega Cap"
   - "primary listing only, on a European exchange"
   metrics:
   - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
   - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
   - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
-  keywords: pharma pharmaceutical pharmaceuticals drugmaker drug drugs biotech europe european switzerland denmark novo nordisk novartis roche sanofi recordati ucb genmab large companies strongest finances balance sheet debt leverage valuation cheapest cheap ev ebitda price earnings pe roic return on invested capital ranking compare both servers combine together
+  keywords: pharma pharmaceutical pharmaceuticals drugmaker drug drugs biotech europe european switzerland denmark novo nordisk novartis roche sanofi recordati ucb genmab large companies strongest finances balance sheet debt leverage valuation cheapest cheap ev ebitda price earnings pe roic return on invested capital ranking compare
   tools:
-  - tool: equities
-    detail: 'Finance Database: 14 European countries, Health Care, Pharma, Biotech and Life Sciences, Large and Mega Cap, primary listings: 31 companies, of which 7 have a European primary listing and were kept'
-    server: fd
+  - tool: discovery
+    detail: '14 European countries, Health Care, Pharma, Biotech and Life Sciences, Large and Mega Cap, primary listings: 31 companies, of which 7 have a European primary listing and were kept'
   - tool: solvency
-    detail: 'Finance Toolkit: net debt to EBITDA and EBITDA interest cover of the 7 tickers, 2023 to 2025'
-    server: ft
+    detail: 'Net debt to EBITDA and EBITDA interest cover of the 7 tickers, 2023 to 2025'
   - tool: profitability
-    detail: 'Finance Toolkit: return on invested capital of the 7 tickers, 2023 to 2025'
-    server: ft
+    detail: 'Return on invested capital of the 7 tickers, 2023 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: EV/EBITDA and P/E of the 7 tickers, 2023 to 2025'
-    server: ft
+    detail: 'EV/EBITDA and P/E of the 7 tickers, 2023 to 2025'
   charts:
   - id: mcp-pharma-roic
     label: Return on invested capital of seven European pharma companies, 2023 to 2025
@@ -607,7 +582,6 @@
     label: Sanofi ROIC 2025, the lowest
 - id: ex-sector-etfs
   thumb: mcp-sectors-sharpe
-  server: ft
   asof: 18 December 2026
   question: Which US sector earned the best return for its risk over the last ten years, and how much did each fall in 2022? Compare the eleven Select Sector SPDR ETFs with SPY.
   intro: "The question comes down to return per unit of risk, measured by the Sharpe ratio: the return above the 10-year Treasury yield, divided by how much the price moved. The eleven sector ETFs share a history only from 19 June 2018, when the youngest of them, XLC, has data, so the window is eight and a half years, not ten."
@@ -648,32 +622,28 @@
   keywords: sector sectors etf etfs select sector spdr xlk xlv xlf xly xlp xle xli xlb xlu xlre xlc spy technology tech health care healthcare utilities energy financials industrials materials real estate communication consumer staples discretionary sharpe ratio return risk volatility drawdown 2022 bear market portfolio
 - id: ex-japan-banks
   thumb: mcp-jpbanks-roe
-  server: both
   asof: 18 December 2026
   title: Japanese bank returns and prices
   icon: fa-building-columns
   question: Which of Japan's large banks earns the most on its equity and is the cheapest against its book value?
-  intro: "This takes both servers. The Finance Database finds the large banks with five filters, and the Finance Toolkit measures what they earn on their equity and what the market pays for their book value:"
+  intro: "Five filters on the Finance Database find the large banks. What they earn on their equity is then compared with what the market pays for their book value:"
   filters:
   - country = Japan
   - sector = Financials
   - industry = Banks
-  - market_cap = Large Cap, Mega Cap
-  - only_primary_listing = true
+  - market_cap_size = Large Cap, Mega Cap
+  - primary_only = true
   metrics:
   - /projects/financetoolkit/docs/ratios/return-on-equity-roe
   - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
-  keywords: japan japanese tokyo bank banks banking megabank mizuho mufg mitsubishi ufj smfg sumitomo mitsui financial trust resona mebuki concordia chiba shizuoka japan post shinkin return on equity roe price to book pb book value cheap cheapest earns most large companies compare both servers combine together
+  keywords: japan japanese tokyo bank banks banking megabank mizuho mufg mitsubishi ufj smfg sumitomo mitsui financial trust resona mebuki concordia chiba shizuoka japan post shinkin return on equity roe price to book pb book value cheap cheapest earns most large companies compare
   tools:
-  - tool: equities
-    detail: 'Finance Database: Japan, Financials, Banks, Large and Mega Cap, primary listings: 12 companies'
-    server: fd
+  - tool: discovery
+    detail: 'Japan, Financials, Banks, Large and Mega Cap, primary listings: 12 companies'
   - tool: profitability
-    detail: 'Finance Toolkit: return on equity of the 12 tickers, 2020 to 2025'
-    server: ft
+    detail: 'Return on equity of the 12 tickers, 2020 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: price to book of the 12 tickers, 2020 to 2025'
-    server: ft
+    detail: 'Price to book of the 12 tickers, 2020 to 2025'
   charts:
   - id: mcp-jpbanks-roe
     label: Return on equity of twelve Japanese banks, 2025
@@ -695,7 +665,6 @@
     label: price to book per point of return, Trust vs Mizuho
 - id: ex-yield-curve
   thumb: mcp-curve-spread
-  server: ft
   asof: 18 December 2026
   question: The US yield curve was inverted for longer than ever. What did earlier inversions predict, and where is the curve now?
   intro: "Whether an inverted curve still means a recession comes down to two things: how often an inversion came before a downturn, and how long the wait was. The 10-year minus 3-month spread goes back to 1976, so I used it for the history and the 10-year minus 2-year spread for the latest reading."
@@ -740,7 +709,6 @@
 
 - id: ex-buybacks
   thumb: mcp-buybacks-shares
-  server: ft
   asof: 18 December 2026
   question: Which of Apple, Microsoft, Alphabet, Meta, Oracle, Amgen, Home Depot and Visa cut their share count the most since 2015, and how much of their earnings per share growth came from buybacks rather than higher profit?
   intro: "Whether buybacks drive per-share growth comes down to two things: how much the share count fell and how much profit grew. I took eight large US companies with data back to 2015 and split each one's earnings per share growth into the two parts."
@@ -777,7 +745,6 @@
 
 - id: ex-dividend-trap
   thumb: mcp-divtrap-cover
-  server: ft
   asof: 18 December 2026
   question: "Which high dividend payers can actually afford the dividend? Verizon, AT&T, Altria, Coca-Cola, Procter & Gamble, Johnson & Johnson, ExxonMobil and Chevron."
   intro: "Whether a dividend is affordable comes down to whether free cash covers it and how much debt sits beside it. I measured the eight on those two, on the dividend yield and on the five-year total return."
@@ -822,7 +789,6 @@
 
 - id: ex-airlines
   thumb: mcp-airlines-debt
-  server: ft
   asof: 18 December 2026
   question: Which of Delta, United, Ryanair, Lufthansa, Air France-KLM and easyJet is financially strongest? Compare their debt, margins and valuation, and how each fared in 2020.
   intro: "Whether an airline is strong comes down to three things: how much debt it carries against its earnings, how much of its revenue it keeps as operating profit, and what the market pays for those earnings. I put the six on those measures, then on how far each share fell in 2020 and how far it has come back since."
@@ -871,7 +837,6 @@
 
 - id: ex-oil-majors
   thumb: mcp-oil-cash
-  server: ft
   asof: 18 December 2026
   question: 'Which of the big oil companies, ExxonMobil, Chevron, Shell, TotalEnergies and BP, turns the oil price into cash best? I want free cash flow margin, returns on capital, debt and valuation for 2019 to 2025.'
   intro: "Whether an oil company turns the oil price into cash comes down to how much of its revenue ends up as free cash, what it earns on the capital it uses and how much debt it carries. I put the five on those measures and on the multiple the market pays for their EBITDA."
@@ -912,7 +877,6 @@
 
 - id: ex-inflation-rates
   thumb: mcp-infl-rates
-  server: ft
   asof: 18 December 2026
   question: "How hard did central banks hit back at the 2022 inflation: compare inflation and policy rates in the US, the euro area, the UK, Japan, Switzerland and Brazil."
   intro: "Hitting back at inflation comes down to two things: how far and how fast a central bank raised its policy rate, and whether that rate ended up above inflation. I compared the six on both, using the policy rate minus yearly headline inflation as the real rate."
@@ -958,7 +922,6 @@
 
 - id: ex-gov-debt
   thumb: mcp-debt-level
-  server: ft
   asof: 18 December 2026
   question: Which large economies carry the most government debt, and how has it moved since 2007? Compare Japan, Italy, the United States, France, the United Kingdom, Germany and the Netherlands.
   intro: "How heavy government debt is depends on two things: how large it is against the size of the economy, and what the government pays to borrow. I used gross debt as a share of GDP for the first, and the 10-year bond yield and the share of revenue spent on interest for the second."
@@ -1000,7 +963,6 @@
 
 - id: ex-small-large
   thumb: mcp-smallcap-growth
-  server: ft
   asof: 18 December 2026
   question: 'Have small companies beaten large ones since 2000? Compare the Russell 2000 (IWM) with the S&P 500 (SPY) since then: return, risk and the biggest falls.'
   intro: "Whether small companies beat large ones comes down to two things: how much each one returned over the period and how much it swung on the way. I compared the Russell 2000 (IWM) with the S&P 500 (SPY) on both, from 26 May 2000, the first trading day both have prices, so the dot-com bust is included."
@@ -1043,7 +1005,6 @@
 
 - id: ex-stocks-bonds-longrun
   thumb: mcp-longrun-rolling
-  server: ft
   asof: 18 December 2026
   question: Over how many years do stocks beat bonds? Use the long history of US stocks and Treasury bonds and show how often shares won over 1, 5, 10 and 20 years.
   intro: "Whether stocks beat bonds depends on how long you hold them: one year can go either way, while twenty years mostly shows the long run. I used yearly real total returns for US stocks and long-term government bonds from 1872, and counted every window of each length."
@@ -1082,35 +1043,30 @@
 
 - id: ex-nl-financials
   thumb: mcp-nlfin-roe
-  server: both
   asof: 18 December 2026
   title: Dutch banks and insurers
   icon: fa-scale-balanced
   question: Which Dutch banks and insurers are large, and which of them earns the most on its equity and trades the cheapest against book value?
-  intro: "This takes both servers. The Finance Database finds the large Dutch financials with the filters below, and the Finance Toolkit measures what they earn on their equity and what the market pays for their book value:"
+  intro: "The filters below find the large Dutch financials in the Finance Database. What they earn on their equity is then compared with what the market pays for their book value:"
   filters:
   - "country = Netherlands"
   - "sector = Financials"
-  - "market_cap = Large Cap, Mega Cap"
-  - "only_primary_listing = true, exchange = Euronext Amsterdam"
+  - "market_cap_size = Large Cap, Mega Cap"
+  - "primary_only = true, exchange = Euronext Amsterdam"
   - "industry = Banks, Insurance (kept after the search)"
   metrics:
   - /projects/financetoolkit/docs/ratios/return-on-equity-roe
   - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
-  keywords: dutch netherlands amsterdam euronext bank banks banking insurer insurers insurance financials ing abn amro aegon nn group large companies return on equity roe price to book pb book value cheap cheapest earns most compare both servers combine together
+  keywords: dutch netherlands amsterdam euronext bank banks banking insurer insurers insurance financials ing abn amro aegon nn group large companies return on equity roe price to book pb book value cheap cheapest earns most compare
   tools:
-  - tool: equities
-    detail: 'Finance Database: Netherlands, Financials, Large and Mega Cap, primary listings on Euronext Amsterdam: 8 companies, of which the banks and insurers were kept'
-    server: fd
+  - tool: discovery
+    detail: 'Netherlands, Financials, Large and Mega Cap, primary listings on Euronext Amsterdam: 8 companies, of which the banks and insurers were kept'
   - tool: profitability
-    detail: 'Finance Toolkit: return on equity of the 4 tickers, 2020 to 2025'
-    server: ft
+    detail: 'Return on equity of the 4 tickers, 2020 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: price to book of the 4 tickers, 2020 to 2025'
-    server: ft
+    detail: 'Price to book of the 4 tickers, 2020 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: dividend yield of the 4 tickers, 2021 to 2026 (fetched, not used in the text)'
-    server: ft
+    detail: 'Dividend yield of the 4 tickers, 2021 to 2026 (fetched, not used in the text)'
   charts:
   - id: mcp-nlfin-roe
     label: Return on equity of four large Dutch banks and insurers, 2025
@@ -1133,33 +1089,29 @@
 
 - id: ex-asia-chips
   thumb: mcp-asiachips-margin
-  server: both
   asof: 18 December 2026
   title: Taiwan and Korea chipmakers
   icon: fa-microchip
   question: Which Taiwanese and South Korean chipmakers are large, and which earns the best margins and returns for what the market pays?
-  intro: "This takes both servers. The Finance Database finds the large semiconductor companies in Taiwan and South Korea with four filters, and the Finance Toolkit measures their margins, returns and valuation for seven of them over 2020 to 2025. I kept the large Taiwanese chipmakers, the memory makers and Hanmi Semiconductor, and left out SK Square, which holds SK hynix:"
+  intro: "Four filters on the Finance Database find the large semiconductor companies in Taiwan and South Korea. Seven of them are then compared on margins, returns and valuation over 2020 to 2025. I kept the large Taiwanese chipmakers, the memory makers and Hanmi Semiconductor, and left out SK Square, which holds SK hynix:"
   filters:
   - country = Taiwan, South Korea
   - industry_group = Semiconductors
-  - market_cap = Large Cap, Mega Cap
-  - only_primary_listing = true
+  - market_cap_size = Large Cap, Mega Cap
+  - primary_only = true
   metrics:
   - /projects/financetoolkit/docs/ratios/operating-margin
   - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
   - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
   - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
-  keywords: taiwan taiwanese korea korean south korea seoul semiconductor semiconductors chip chips chipmaker chipmakers memory tsmc taiwan semiconductor manufacturing mediatek umc united microelectronics nanya ase sk hynix hanmi large companies operating margin margins return on invested capital roic ev ebitda price earnings pe valuation cheap cheapest best compare both servers combine together
+  keywords: taiwan taiwanese korea korean south korea seoul semiconductor semiconductors chip chips chipmaker chipmakers memory tsmc taiwan semiconductor manufacturing mediatek umc united microelectronics nanya ase sk hynix hanmi large companies operating margin margins return on invested capital roic ev ebitda price earnings pe valuation cheap cheapest best compare
   tools:
-  - tool: equities
-    detail: 'Finance Database: Taiwan and South Korea, Semiconductors, Large and Mega Cap, primary listings: 22 companies (19 Taiwan, 3 South Korea)'
-    server: fd
+  - tool: discovery
+    detail: 'Taiwan and South Korea, Semiconductors, Large and Mega Cap, primary listings: 22 companies (19 Taiwan, 3 South Korea)'
   - tool: profitability
-    detail: 'Finance Toolkit: operating margin and return on invested capital of the 7 tickers, 2020 to 2025'
-    server: ft
+    detail: 'Operating margin and return on invested capital of the 7 tickers, 2020 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: EV/EBITDA and P/E of the 7 tickers, 2020 to 2025'
-    server: ft
+    detail: 'EV/EBITDA and P/E of the 7 tickers, 2020 to 2025'
   charts:
   - id: mcp-asiachips-margin
     label: Operating margins of seven Taiwanese and South Korean chipmakers, 2020 to 2025
@@ -1182,39 +1134,33 @@
 
 - id: ex-eu-utilities
   thumb: mcp-utilities-debt
-  server: both
   asof: 18 December 2026
   title: Europe's utilities, debt against dividends
   icon: fa-plug
   question: Which of Europe's large utilities carries the least debt and still pays a decent dividend?
-  intro: "This takes both servers. The Finance Database finds the large utilities in 17 European countries, and the Finance Toolkit measures their debt, interest cover, dividend yield and payout over 2022 to 2025. I kept eight companies, the multi-utilities and electricity companies of the largest home markets:"
+  intro: "The Finance Database finds the large utilities in 17 European countries, which are then compared on debt, interest cover, dividend yield and payout over 2022 to 2025. I kept eight companies, the multi-utilities and electricity companies of the largest home markets:"
   filters:
   - "country = Germany, France, Switzerland, Denmark, Netherlands, United Kingdom, Italy, Spain, Belgium, Sweden, Ireland, Finland, Norway, Austria, Portugal, Greece, Poland"
   - "sector = Utilities"
-  - "market_cap = Large Cap, Mega Cap"
+  - "market_cap_size = Large Cap, Mega Cap"
   - "primary listing only, on a European exchange"
   metrics:
   - /projects/financetoolkit/docs/ratios/net-debt-to-ebitda-ratio
   - /projects/financetoolkit/docs/ratios/interest-coverage-ratio
   - /projects/financetoolkit/docs/ratios/dividend-yield
   - /projects/financetoolkit/docs/ratios/dividend-payout-ratio
-  keywords: utility utilities electricity power energy grid multi utility europe european fortum engie enel eon e.on rwe iberdrola orsted debt leverage net debt ebitda interest cover coverage dividend yield payout covered least debt decent dividend income compare both servers combine together
+  keywords: utility utilities electricity power energy grid multi utility europe european fortum engie enel eon e.on rwe iberdrola orsted debt leverage net debt ebitda interest cover coverage dividend yield payout covered least debt decent dividend income compare
   tools:
-  - tool: equities
-    detail: 'Finance Database: Utilities, Large and Mega Cap, primary listings, 17 European countries: 24 companies, 22 on a European exchange; eight kept'
-    server: fd
+  - tool: discovery
+    detail: 'Utilities, Large and Mega Cap, primary listings, 17 European countries: 24 companies, 22 on a European exchange; eight kept'
   - tool: solvency
-    detail: 'Finance Toolkit: net debt to EBITDA of the 8 tickers, 2022 to 2025'
-    server: ft
+    detail: 'Net debt to EBITDA of the 8 tickers, 2022 to 2025'
   - tool: profitability
-    detail: 'Finance Toolkit: interest coverage ratio of the 8 tickers, 2022 to 2025'
-    server: ft
+    detail: 'Interest coverage ratio of the 8 tickers, 2022 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: dividend payout ratio of the 8 tickers, 2022 to 2025'
-    server: ft
+    detail: 'Dividend payout ratio of the 8 tickers, 2022 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: dividend yield of the 8 tickers, 2022 to 2025, one call per ticker'
-    server: ft
+    detail: 'Dividend yield of the 8 tickers, 2022 to 2025, one call per ticker'
   charts:
   - id: mcp-utilities-debt
     label: Net debt to EBITDA against dividend yield, 2025
@@ -1237,34 +1183,30 @@
 
 - id: ex-eu-luxury
   thumb: mcp-luxury-margin
-  server: both
   asof: 18 December 2026
   title: European luxury margins and returns
   icon: fa-shirt
   question: Which European luxury companies earn the best margins and returns, and is the premium they trade at justified?
-  intro: "This takes both servers. The Finance Database finds the luxury and apparel companies with a European primary listing, and the Finance Toolkit measures their margins, returns and the multiple the market pays for their earnings. I kept six of the thirteen companies the filters returned:"
+  intro: "The Finance Database finds the luxury and apparel companies with a European primary listing, which are then compared on margins, returns and the multiple the market pays for their earnings. I kept six of the thirteen companies the filters returned:"
   filters:
   - "country = 17 European countries, one search each"
   - "sector = Consumer Discretionary"
   - "industry = Apparel & Luxury Goods"
-  - "market_cap = Large Cap, Mega Cap"
-  - "only_primary_listing = true, kept where the primary exchange is European"
+  - "market_cap_size = Large Cap, Mega Cap"
+  - "primary_only = true, kept where the primary exchange is European"
   metrics:
   - /projects/financetoolkit/docs/ratios/gross-margin
   - /projects/financetoolkit/docs/ratios/operating-margin
   - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
   - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
-  keywords: luxury european europe lvmh louis vuitton hermes hermès kering gucci richemont cartier moncler swatch premium margins margin returns roic return on invested capital ev ebitda multiple expensive cheap premium justified apparel accessories watches china tourism compare both servers combine together
+  keywords: luxury european europe lvmh louis vuitton hermes hermès kering gucci richemont cartier moncler swatch premium margins margin returns roic return on invested capital ev ebitda multiple expensive cheap premium justified apparel accessories watches china tourism compare
   tools:
-  - tool: equities
-    detail: 'Finance Database: 17 European countries, Consumer Discretionary, Apparel & Luxury Goods, Large and Mega Cap, primary listings: 13 companies, of which 6 with a European primary exchange were kept'
-    server: fd
+  - tool: discovery
+    detail: '17 European countries, Consumer Discretionary, Apparel & Luxury Goods, Large and Mega Cap, primary listings: 13 companies, of which 6 with a European primary exchange were kept'
   - tool: profitability
-    detail: 'Finance Toolkit: gross margin, operating margin and return on invested capital of the 6 tickers, 2020 to 2025'
-    server: ft
+    detail: 'Gross margin, operating margin and return on invested capital of the 6 tickers, 2020 to 2025'
   - tool: valuation
-    detail: 'Finance Toolkit: EV/EBITDA and P/E of the 6 tickers, 2020 to 2025'
-    server: ft
+    detail: 'EV/EBITDA and P/E of the 6 tickers, 2020 to 2025'
   charts:
   - id: mcp-luxury-quality
     label: Return on invested capital against EV/EBITDA of six European luxury companies, 2024
@@ -1287,7 +1229,6 @@
 
 - id: ex-regional-banks
   thumb: mcp-regbanks-path
-  server: ft
   asof: 18 December 2026
   question: "How did JPMorgan, Bank of America, Citigroup and Wells Fargo fare in the March 2023 banking crisis compared with regional banks such as Regions, KeyCorp, Zions, Truist, First Horizon and Western Alliance, and who recovered?"
   intro: "Whether a bank recovered comes down to how far its shares fell in the scare and whether its book value and earnings justify the price since. I measured the four largest US banks and six regional banks that still trade, plus the KRE regional bank ETF, on the fall, the recovery and price to book against return on equity."
@@ -1334,7 +1275,6 @@
 
 - id: ex-euro-investor
   thumb: mcp-euro-growth
-  server: ft
   asof: 18 December 2026
   question: What did the S&P 500 return for a euro investor since 2010, once currency is counted, and how much did the dollar move against the euro?
   intro: "For a euro investor the result is the S&P 500 return plus the move of the dollar against the euro. I split each year's return of SPY into the part from the index and the part from the currency, from the start of 2010."

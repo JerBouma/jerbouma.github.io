@@ -95,8 +95,7 @@ jobs:
         # couldn't be loaded and the rest of the site deploys as usual.
         continue-on-error: true
         # Rewritten only when the database's data (the compression folder of
-        # the FinanceDatabase repository), the package release or the script
-        # changed; otherwise the files of the last run are reused.
+        # the FinanceDatabase repository) or the script changed; otherwise the files of the last run are reused.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -110,9 +109,8 @@ jobs:
                   req.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
               return json.load(urllib.request.urlopen(req, timeout=20))
           data = get("https://api.github.com/repos/JerBouma/FinanceDatabase/commits?path=compression&per_page=1", True)[0]["sha"]
-          release = get("https://pypi.org/pypi/financedatabase/json")["info"]["version"]
           script = hashlib.sha1(open("_scripts/build_fd_explorer.py", "rb").read()).hexdigest()
-          print(hashlib.sha1(f"{data} {release} {script}".encode()).hexdigest())
+          print(hashlib.sha1(f"{data} {script}".encode()).hexdigest())
           PY
           )"
           if [ -n "$KEY" ] && [ -f ".deploy-cache/fd/$KEY/index.json" ]; then
@@ -120,9 +118,7 @@ jobs:
             echo "Explorer data unchanged: reused from the cache"
             exit 0
           fi
-          python3 -m venv /tmp/fdenv
-          /tmp/fdenv/bin/pip install --quiet financedatabase
-          /tmp/fdenv/bin/python _scripts/build_fd_explorer.py "$OUT"
+          python3 _scripts/build_fd_explorer.py "$OUT"
           if [ -n "$KEY" ]; then
             find .deploy-cache/fd -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true
             mkdir -p ".deploy-cache/fd/$KEY" && cp -r "$OUT/." ".deploy-cache/fd/$KEY/"

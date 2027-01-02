@@ -3,24 +3,24 @@ permalink: /playground
 title: Playground
 seo_title: "Playground: Financial Analysis in Python and with AI (MCP)"
 seo_title_suffix: false
-excerpt: "Financial analysis in Python and with AI: 1,400+ questions on ratios, risk, the economy, stocks and ETFs, each answered with real data from the Finance Toolkit and Finance Database. See the Python code, the calls an AI assistant makes, the formulas and the charts."
+excerpt: "Financial analysis in Python and with AI: 1,400+ questions on ratios, risk, the economy, stocks and ETFs, each answered with real data from the Finance Toolkit. See the Python code, the calls an AI assistant makes, the formulas and the charts."
 description: "Financial analysis in Python and with AI: 1,400+ questions answered with real data, with the Python code and the MCP calls Claude or ChatGPT makes."
 classes: mcpc-app
 author_profile: false
 layout: default
-last_modified_at: 2027-01-01
+last_modified_at: 2027-01-02
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 
-{%- comment -%} Only the chat, with every answer in Python and through the MCP servers: the MCP pages of the Finance Toolkit and Finance Database link here with their own server (?server=ft or fd). {%- endcomment -%}
+{%- comment -%} Only the chat, with every answer in Python and through the MCP server of the Finance Toolkit. {%- endcomment -%}
 <div class="page__content mcpc-page">
-  <h1 class="visually-hidden">Playground: financial analysis in Python and with AI, using the Finance Toolkit and Finance Database</h1>
+  <h1 class="visually-hidden">Playground: financial analysis in Python and with AI, with the Finance Toolkit</h1>
   {% include mcp-chat.html %}
 </div>
 
 {% include ft-charts-script.html %}
 
-{%- comment -%} What the page is, for search engines: the chat, the two servers it shows and its featured conversations {%- endcomment -%}
+{%- comment -%} What the page is, for search engines: the chat, the server it shows and its featured conversations {%- endcomment -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,8 +38,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
   "dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",
   "author": { "@type": "Person", "name": "Jeroen Bouma", "url": {{ "/" | absolute_url | jsonify }} },
   "about": [
-    { "@type": "SoftwareApplication", "name": "Finance Toolkit MCP Server", "url": {{ "/projects/financetoolkit/mcp" | absolute_url | jsonify }}, "applicationCategory": "FinanceApplication" },
-    { "@type": "SoftwareApplication", "name": "Finance Database MCP Server", "url": {{ "/projects/financedatabase/mcp" | absolute_url | jsonify }}, "applicationCategory": "FinanceApplication" }
+    { "@type": "SoftwareApplication", "name": "Finance Toolkit MCP Server", "url": {{ "/projects/financetoolkit/mcp" | absolute_url | jsonify }}, "applicationCategory": "FinanceApplication" }
   ],
   "hasPart": {
     "@type": "ItemList",

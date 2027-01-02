@@ -8316,6 +8316,7 @@ body.article-document {
     i { color: var(--accent-color); }
   }
   .mcp-flow__lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .mcp-flow__lanes--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mcp-flow__lane { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--card-border); border-top: 3px solid var(--lane); border-radius: 14px; background: var(--card-bg); }
   .mcp-flow__lane--none, .mcp-flow__lane--raw { --lane: var(--risk); }
   .mcp-flow__lane--ft { --lane: var(--safe); }

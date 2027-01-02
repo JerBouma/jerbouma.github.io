@@ -1,11 +1,10 @@
-# pip install financetoolkit financedatabase
-import financedatabase as fd
-from financetoolkit import Toolkit
+# pip install financetoolkit
+from financetoolkit import Discovery, Toolkit
 
-etfs = fd.ETFs()
+discovery = Discovery()
 
 # [1] Find the funds in the Finance Database
-treasury_etfs = etfs.select(
+treasury_etfs = discovery.get_etf_list(
     family="Vanguard Asset Management",
     category="Treasury Bonds",
     exchange=["NMS", "NGM", "NYQ", "PCX", "BTS"],
