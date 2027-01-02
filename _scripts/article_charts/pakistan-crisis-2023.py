@@ -209,7 +209,7 @@ def charts() -> dict:
                     inflation.loc["2021-01":"2023-12"].to_frame("Inflation"),
                     {"Inflation": "Inflation"},
                     "percent",
-                    markers=markers(("2022-06", "Fuel prices raised"), ("2022-08", "Floods"), ("2023-01", "Cap lifted")),
+                    markers=markers(("2022-06", "Fuel prices raised"), ("2023-01", "Cap lifted")),
                 ),
             ),
             tab(
@@ -228,13 +228,13 @@ def charts() -> dict:
     # 4. Then and Now: Bangladesh, inflation monthly 2021 to 2025 and reserves in months of imports 2015 to 2025
     prices = pd.DataFrame({"Pakistan": inflation.loc["2021-01":"2025-12"], "Bangladesh": inflation_bd.loc["2021-01":"2025-12"]})
     buffers = pd.DataFrame({"Pakistan": cover.loc["2015":"2025"], "Bangladesh": cover_bd.loc["2015":"2025"]})
-    since_2023 = prices.loc["2023-03":"2025-12"]
+    since_2022 = prices.loc["2022-08":"2025-12"]
     out["pk23-then"] = {
         "type": "tabs",
         "title": "Pakistan and Bangladesh",
         "subtitle": "Change in consumer prices on a year earlier, monthly, 2021 to 2025, and total reserves including gold in months of imports at the end of each year, 2015 to 2025",
         "note": [
-            f"Bangladesh's inflation was {inflation_bd.loc['2021-12']:.1%} in December 2021, {inflation_bd.loc['2023-05']:.1%} in May 2023 and {inflation_bd.loc['2024-07']:.1%} in July 2024, the highest in the chart. It stayed at or above {since_2023['Bangladesh'].min():.0%} from March 2023 to December 2025 and was {inflation_bd.loc['2025-12']:.1%} in December 2025, against {inflation.loc['2025-12']:.1%} in Pakistan.",
+            f"Bangladesh's inflation was {inflation_bd.loc['2021-12']:.1%} in December 2021, {inflation_bd.loc['2023-05']:.1%} in May 2023 and {inflation_bd.loc['2024-07']:.1%} in July 2024, the highest in the chart. It stayed at or above {since_2022['Bangladesh'].min():.0%} from August 2022 to December 2025 and was {inflation_bd.loc['2025-12']:.1%} in December 2025, against {inflation.loc['2025-12']:.1%} in Pakistan.",
             f"Bangladesh's reserves fell from ${reserves_bd.loc['2021']:.1f} billion at the end of 2021 to ${reserves_bd.loc['2024']:.1f} billion at the end of 2024, or from {cover_bd.loc['2021']:.1f} to {cover_bd.loc['2024']:.1f} months of imports, and were ${reserves_bd.loc['2025']:.1f} billion ({cover_bd.loc['2025']:.1f} months) at the end of 2025.",
         ],
         "source": f"{CPI}; {CPI_BD}; {RESERVES}",
@@ -272,7 +272,7 @@ def charts() -> dict:
     print("lost to end 2025", 1 - end_2021 / rupee.iloc[-1])
     print("inflation", inflation.loc[["2021-12", "2022-05", "2022-06", "2022-08", "2022-12", "2023-05", "2023-12", "2024-12", "2025-04", "2025-12"]].round(4).to_dict())
     print("inflation bd", inflation_bd.loc[["2021-12", "2022-12", "2023-05", "2023-12", "2024-07", "2024-12", "2025-12"]].round(4).to_dict())
-    print("bd min since mar 2023", since_2023["Bangladesh"].min(), "pk below bd from", prices[prices["Pakistan"] < prices["Bangladesh"]].index[:3].tolist())
+    print("bd min since aug 2022", since_2022["Bangladesh"].min(), "pk below bd from", prices[prices["Pakistan"] < prices["Bangladesh"]].index[:3].tolist())
     print("reserves bd", reserves_bd.loc["2019":"2025"].round(2).to_dict(), "cover bd", cover_bd.loc["2019":"2025"].round(2).to_dict())
     return out
 
