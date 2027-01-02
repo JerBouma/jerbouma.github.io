@@ -4,8 +4,8 @@ seo_title: "Bitcoin Correlation With Stocks and the Nasdaq, 2014 to 2025"
 date: 2038-10-12 15:00:00 +0200
 last_modified_at: 2038-10-12
 permalink: /articles/bitcoin-stock-correlation
-excerpt: "Early studies found that bitcoin moved on its own, apart from stocks. From 2014 to 2019 its correlation with the Nasdaq was close to zero, but from 2020 to 2025 it was about 0.4, and on the days the Nasdaq fell by more than 2% bitcoin fell in three out of four."
-description: "Bitcoin's correlation with the Nasdaq and the S&P 500, 2014 to 2025: close to zero until 2019, about 0.4 from 2020, with bitcoin falling on most of the stock market's worst days."
+excerpt: "Early studies found that bitcoin moved on its own, apart from stocks. That held until 2019. From 2020 it moved with the Nasdaq, and on the stock market's worst days bitcoin fell in three out of four."
+description: "Bitcoin's correlation with the Nasdaq and the S&P 500, 2014 to 2025: close to zero until 2019, clearly positive from 2020, with bitcoin falling on most of the stock market's worst days."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The first studies of bitcoin found that its price went its own way, whatever stocks did. That made even a small holding look like a way to spread risk. I tested whether that held once the pandemic hit markets."
 key_points:
-  - "From 2014 to 2019 the correlation between the daily returns of bitcoin and the Nasdaq was close to zero; from 2020 to 2025 it was about 0.4."
-  - "On the days the Nasdaq fell by more than 2%, bitcoin fell about as often as on any day before 2020, and on three in four of those days from 2020."
-  - "The link is loose: in 2025 the correlation was close to 0.5, yet bitcoin ended the year 6% lower while the Nasdaq rose 20%."
+  - "Until 2019 the daily moves of bitcoin and the Nasdaq had almost nothing to do with each other. From 2020 they moved together."
+  - "Before 2020 a bad day for stocks made no difference to bitcoin. From 2020 bitcoin fell on three in four of the Nasdaq's worst days."
+  - "The link is still loose: in 2025 bitcoin ended the year 6% lower while the Nasdaq rose 20%."
 cover:
   image: /assets/images/articles/bitcoin-stock-correlation/cover.jpg
   alt: "Rosa Bonheur's painting of two teams of oxen pulling ploughs side by side across a sloping field in the Nivernais, with the ploughmen walking beside them and a wooded hill behind."
@@ -28,17 +28,17 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-From 2014 to 2019 the daily moves of bitcoin and of the Nasdaq Composite had almost nothing to do with each other: their correlation was 0.01, about as close to no relation as two markets get. From 2020 to 2025 it was 0.40. Over the first six years a 1% move of the Nasdaq came with almost no move of bitcoin on average, and over the last six with a move of about 1%.
+From 2014 to 2019 the daily moves of bitcoin and of the Nasdaq Composite had almost nothing to do with each other: a bad day for American technology shares said nothing about what bitcoin would do. From the pandemic crash of 2020 onwards the two moved together, and most of all on the days stocks fell hardest.
 
-Did bitcoin stay apart from the stock market, as the first studies of it found? Until 2019 it did, but from the spring of 2020 it moved with stocks, and most of all on the days they fell hardest. That matters for anyone who holds it next to shares, because an asset that moves on its own lowers a portfolio's risk, and one that falls with it does not. I use the daily prices of bitcoin in dollars, the Nasdaq Composite and the S&P 500 from 2014 to December 2025.
+That matters for anyone who holds bitcoin next to shares. The textbook says that an asset which moves on its own lowers the risk of a portfolio, even when its own price swings far more than the rest, and the first studies of bitcoin suggested it was such an asset. That held until 2019. From 2020 bitcoin fell along with stocks, so a small holding no longer made a portfolio of shares calmer. I use the daily prices of bitcoin in dollars, the Nasdaq Composite and the S&P 500 from 2014 to December 2025.
 
-## Early Studies Found Bitcoin Moved on Its Own
+## Bitcoin Moved on Its Own Until 2019
 
 Correlation measures how closely two prices move together from one day to the next. At 1 they move in step and at 0 one says nothing about the other. The Nasdaq and the S&P 500, which share many of their companies, sit above 0.9.
 
-In 2018 Dirk Baur, KiHoon Hong and Adrian Lee found that bitcoin was "uncorrelated with traditional asset classes such as stocks, bonds and commodities both in normal times and in periods of financial turmoil".[^baur] In the same year Yukun Liu and Aleh Tsyvinski found that cryptocurrencies "have no exposure to most common stock market and macroeconomic factors".[^liu] If that lasts, the textbook says a small holding lowers the risk of a portfolio of shares, because its ups and downs do not line up with theirs.
+In 2018 Dirk Baur, KiHoon Hong and Adrian Lee found that bitcoin was "uncorrelated with traditional asset classes such as stocks, bonds and commodities both in normal times and in periods of financial turmoil".[^baur] In the same year Yukun Liu and Aleh Tsyvinski found that cryptocurrencies "have no exposure to most common stock market and macroeconomic factors".[^liu]
 
-Twelve years of daily prices show whether that lasted, and they split in two:
+Twelve years of daily prices show how long that lasted:
 
 {% capture code_years %}
 ```python
@@ -75,13 +75,13 @@ after = toolkit.performance.get_correlation_matrix(period="daily")
 {% endcapture %}
 {% include ft-chart.html id="bsc-years" src="/assets/data/article-charts.json" label="Correlation of bitcoin with the Nasdaq and the S&P 500 per year, 2014 to 2025" code=code_years mcp="What was the rolling 252-day correlation of the daily returns of bitcoin BTC-USD against the Nasdaq Composite ^IXIC, and of BTC-USD against the S&P 500 ^GSPC, from 2014 to 2025, sampled at the end of each year, with no benchmark?" %}
 
-**From 2014 to 2019 bitcoin's correlation with the Nasdaq was close to zero in every year, and from 2020 to 2025 it was between about 0.2 and 0.6.**
+**Until 2019 bitcoin's correlation with the Nasdaq was close to zero in every year, and from 2020 it was clearly above zero in every year.**
 
-The International Monetary Fund pointed out the change in January 2022, when three of its economists put the correlation with the S&P 500 at 0.01 for 2017 to 2019 and 0.36 for 2020 and 2021.[^imf] These prices give almost the same two numbers, and the four years that came after their post are the fresh test: from 2022 to 2025 the correlation with the S&P 500 was 0.41, a little higher again. The Nasdaq, with its larger share of technology companies, gives almost the same figures as the S&P 500, so I follow the Nasdaq from here.
+Three economists of the International Monetary Fund pointed out the change in January 2022, with almost the same numbers for the S&P 500 as these prices give.[^imf] The four years after their post were a fresh test, and the link held. The S&P 500 and the Nasdaq give almost the same figures, so I follow the Nasdaq from here.
 
 ## The Link Appeared in the Spring of 2020
 
-Followed over a moving window of one year, the correlation jumped during the pandemic crash and never went back:
+Measured over a moving window of one year, the correlation jumped during the pandemic crash and never went back:
 
 {% capture code_rolling %}
 ```python
@@ -115,15 +115,15 @@ correlation_without_spring = without_spring["BTC-USD"].corr(without_spring["^IXI
 {% endcapture %}
 {% include ft-chart.html id="bsc-rolling" src="/assets/data/article-charts.json" label="Rolling one-year correlation of bitcoin with the Nasdaq, 2014 to 2025" code=code_rolling mcp="What was the rolling 252-day correlation of the daily returns of bitcoin BTC-USD against the Nasdaq Composite ^IXIC from 2014 to 2025, sampled at the end of each week, with no benchmark?" %}
 
-**Without the three months of the pandemic crash, the correlation from 2020 to 2025 was still about 0.36.**
+**Leaving out the three months of the pandemic crash hardly changes the correlation from 2020 to 2025.**
 
-A single day explains the jump. On 12 March 2020, the day after the World Health Organization called the coronavirus a pandemic, bitcoin lost more than a third of its value and the Nasdaq almost a tenth. One day like that moves a whole year's correlation. But leaving that day out, or the whole spring, hardly changes the result for the six years, so the link that started in the crash stayed.
+The jump itself came on a single day. On 12 March 2020, the day after the World Health Organization called the coronavirus a pandemic, bitcoin lost more than a third of its value and the Nasdaq almost a tenth. One day like that moves a whole year's correlation, but the link that started in the crash stayed long after that day had dropped out of the window.
 
-It did not grow further when the first American funds holding bitcoin itself began trading in January 2024. The correlation was a little lower in the two years after than in the two years before, and in April 2024 the one-year figure fell close to zero before rising again. Why the link appeared is harder to say. My reading is that bitcoin came to be held more and more by the same kind of funds and traders that hold technology shares, who bought both with cheap money in 2020 and 2021 and sold both when rates rose in 2022. The data shows when the two began to move together, not why.
+Nor did the link grow when the first American funds holding bitcoin itself began trading in January 2024, as the correlation was a little lower in the two years after than in the two years before. Why the link appeared is harder to say. My reading is that bitcoin came to be held more and more by the same kind of funds and traders that hold technology shares, who bought both with cheap money in 2020 and 2021 and sold both when rates rose in 2022. The data shows when the two began to move together, not why.
 
 ## Bitcoin Fell With Stocks on Their Worst Days
 
-For a portfolio the days that matter are the bad ones. The Nasdaq fell by more than 2% on about 50 trading days from 2014 to 2019 and on about 125 from 2020 to 2025:
+For a portfolio the days that matter are the bad ones, so I picked every day on which the Nasdaq fell by more than 2% and looked at what bitcoin did on it:
 
 {% capture code_falls %}
 ```python
@@ -166,13 +166,13 @@ for label, (start, end) in {"2014 to 2019": ("2013-12-31", "2019-12-31"), "2020 
 
 **From 2020 to 2025 bitcoin fell on three in four of the days the Nasdaq lost more than 2%, by about 3% on average.**
 
-Before 2020 those days made no difference to bitcoin. It fell on about half of them, the same as on any other day, and its average move was close to zero. From 2020 a bad day for stocks was a bad day for bitcoin too. Its beta, the average move of bitcoin for each 1% move of the Nasdaq, rose from close to zero to about 1.
+Before 2020 those days made no difference to bitcoin. It fell on about half of them, as often as on any other day. From 2020 a bad day for stocks was a bad day for bitcoin too, and on an average day bitcoin now moved about 1% for each 1% move of the Nasdaq, where before it had hardly moved with it at all.
 
-That is what took away most of the diversification. The textbook case for an asset that moves on its own is that it holds up when the rest falls, and from 2020 bitcoin didn't on the days when that was needed most. The same happens to stock markets of different countries, whose links are tightest in a crash, as in [diversification in a crash](/articles/diversification-in-a-crash).
+That took away most of the diversification. The textbook case for an asset that moves on its own is that it holds up when the rest falls, and from 2020 bitcoin didn't on the days when that was needed most. Stock markets of different countries do the same and move closest together in a crash, as I found in [diversification in a crash](/articles/diversification-in-a-crash).
 
 ## The Correlation Says Little About the Year's Result
 
-A correlation of 0.4 is still a loose link. Squared, it says how much of bitcoin's daily ups and downs went with the Nasdaq's: about a sixth. The rest was bitcoin's own, so a year's results could still go far apart:
+A correlation of about 0.4 is still a loose link. Only about a sixth of bitcoin's daily ups and downs went with the Nasdaq's and the rest were its own, so the two could still end a year far apart:
 
 {% capture code_misleads %}
 ```python
@@ -211,15 +211,15 @@ year = year / year.iloc[0] * 100
 {% endcapture %}
 {% include ft-chart.html id="bsc-misleads" src="/assets/data/article-charts.json" label="Correlation of bitcoin with the Nasdaq by horizon, and both in 2025" code=code_misleads mcp="What was the correlation matrix of bitcoin BTC-USD and the Nasdaq Composite ^IXIC on weekly and on monthly returns over 2014 to 2019 and over 2020 to 2025, with no benchmark, and how did both prices move in 2025, rebased to 100 at the end of 2024?" %}
 
-**In 2025 the daily correlation was close to 0.5, yet bitcoin ended the year 6% lower while the Nasdaq rose 20%.**
+**In 2025 the two moved together more closely than in most years, yet bitcoin ended the year 6% lower while the Nasdaq rose 20%.**
 
-Correlation counts how closely the two moved the same way from day to day. Where each ended the year also depends on the size of its own moves. In 2025 bitcoin and the Nasdaq moved together often enough, but bitcoin's own swings were far larger: after its record in October it fell by about a third and ended the year below where it began, while stocks held their gain. So a high correlation says that a bad day for one is likely a bad day for the other, and little about whether a year will be good for both.
+Correlation counts how closely the two moved the same way from day to day. Where each ended the year also depends on the size of its own moves, and bitcoin's were far larger: after its record in October it fell by about a third and ended the year below where it began, while stocks held their gain. So a high correlation says that a bad day for one is likely a bad day for the other, and little about whether a year will be good for both.
 
-The level also depends on the horizon it is measured over. On monthly returns the correlation from 2020 to 2025 was above 0.5, on weekly returns closer to 0.3. Every horizon shows the same break in 2020, so the change is real, but a single figure for "the" correlation depends on that choice. The same goes for the window: over 2014 to 2025 as a whole the daily correlation was about 0.2, which is why [bitcoin's volatility](/articles/bitcoin-volatility) over those years could be called only loosely tied to stocks. That average mixes two periods that had little in common.
+The level also depends on how it is measured. On weekly or monthly returns instead of daily ones it comes out different, but each shows the same break in 2020. An average over 2014 to 2025 as a whole mixes two periods that had little in common, which is why [bitcoin's volatility](/articles/bitcoin-volatility) over those years could look only loosely tied to stocks.
 
-## What This Means for a Portfolio
+## From 2020 Bitcoin No Longer Lowered a Portfolio's Risk
 
-The textbook is right that an asset moving on its own lowers a portfolio's risk, even when it swings far more than the rest. Bitcoin showed both sides of that. I added it in small amounts to a portfolio of the Nasdaq, rebalanced every day, and measured how much the portfolio's volatility, how far it moves up and down in a normal year, changed against the Nasdaq alone:
+Volatility measures how far a portfolio moves up and down in a normal year. I added bitcoin in small amounts to a portfolio of the Nasdaq, rebalanced every day, and measured how the portfolio's volatility changed against the Nasdaq alone:
 
 {% capture code_portfolio %}
 ```python
@@ -265,9 +265,9 @@ lines = pd.DataFrame({
 
 **From 2014 to 2019 a 5% holding of bitcoin made a Nasdaq portfolio about 2% calmer, and from 2020 to 2025 it made it a little more volatile.**
 
-The higher correlation did that. With the swings of 2020 to 2025 and the correlation of the years before, the same 5% would have made the portfolio about 4% calmer. Before 2020 the calmest mix held about 4% in bitcoin, and from 2020 it held none.
+The higher correlation did that. With the swings of 2020 to 2025 and the correlation of the years before, the same holding would still have made the portfolio calmer.
 
-For a professional that means treating bitcoin's link with stocks as something that changes with the period. A correlation measured over 2014 to 2019 described a market that no longer existed by the end of 2020, and next to the correlation it pays to check how bitcoin behaved on the stock market's bad days. From 2020 to 2025 bitcoin did not spread the risk of a portfolio of shares. A case for holding it had to rest on its own return. What would change that is a correlation back close to zero for several years in a row, including the stock market's falls.
+For a professional that means treating bitcoin's link with stocks as something that changes over time. A correlation measured over 2014 to 2019 described a market that was gone by the end of 2020, so it pays to check how bitcoin behaved on the stock market's bad days as well. From 2020 to 2025 bitcoin did not spread the risk of a portfolio of shares, and a case for holding it had to rest on its own return. What would change that is a correlation close to zero again for several years in a row, the stock market's falls included.
 
 [^baur]: [Dirk G. Baur, KiHoon Hong and Adrian D. Lee, Bitcoin: Medium of exchange or speculative assets?, Journal of International Financial Markets, Institutions and Money, 2018](https://ideas.repec.org/a/eee/intfin/v54y2018icp177-189.html){:target="_blank"}
 [^liu]: [Yukun Liu and Aleh Tsyvinski, Risks and Returns of Cryptocurrency, NBER working paper 24877, 2018](https://ideas.repec.org/p/nbr/nberwo/24877.html){:target="_blank"}
