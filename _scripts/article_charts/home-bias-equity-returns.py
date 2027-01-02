@@ -194,7 +194,7 @@ def charts():
     }
 
     # 5. a century, and a mix in which large markets weigh more
-    century = Economics(start_date="1900-01-01", end_date="2015-12-31").get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=8)
+    century = Economics(start_date="1900-01-01", end_date="2015-12-31").get_long_run_asset_returns(asset_class="equity", real=True, rounding=8)
     century = century.loc["1900":"2015"].dropna(axis=1)
     compound = lambda r: (1 + r).prod() ** (1 / len(r)) - 1  # noqa: E731
     long = century.apply(compound).sort_values(ascending=False)

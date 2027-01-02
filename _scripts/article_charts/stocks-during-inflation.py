@@ -118,7 +118,7 @@ def charts() -> tuple[dict, dict]:
 
     # yearly returns in 16 countries
     history = Economics(start_date="1870-01-01", end_date="2020-12-31")
-    nominal, real, bonds = (history.get_long_run_asset_returns(asset_class=a, real=k, accept_licence=True).astype(float) for a, k in (("equity", False), ("equity", True), ("bonds", True)))
+    nominal, real, bonds = (history.get_long_run_asset_returns(asset_class=a, real=k).astype(float) for a, k in (("equity", False), ("equity", True), ("bonds", True)))
     for frame in (nominal, real, bonds):
         frame.index = [int(str(y)[:4]) for y in frame.index]
     inflation = (1 + nominal) / (1 + real) - 1

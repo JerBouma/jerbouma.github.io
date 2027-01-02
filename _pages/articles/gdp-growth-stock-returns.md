@@ -109,7 +109,7 @@ link = {
 
 # fifteen countries with a return in every year from 1900 to 2015
 history = Economics(start_date="1899-01-01", end_date="2015-12-31")
-returns = history.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=8)
+returns = history.get_long_run_asset_returns(asset_class="equity", real=True, rounding=8)
 returns = returns.loc["1900":"2015"].dropna(axis=1)
 long_gdp = history.get_gross_domestic_product(list(returns), inflation_adjusted=True)
 long_growth = (long_gdp.iloc[-1] / long_gdp.iloc[0]) ** (1 / 116) - 1
@@ -218,7 +218,7 @@ to_come_emerging = thirds(five_years.shift(-4), returns, 2001, 2021, emerging)
 # sixteen developed countries from 1900 to 2015, with dividends
 history = Economics(start_date="1890-01-01", end_date="2015-12-31")
 long_returns = by_year(
-    history.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=8).loc["1900":]
+    history.get_long_run_asset_returns(asset_class="equity", real=True, rounding=8).loc["1900":]
 ).dropna(axis=1, thresh=100)
 long_gdp = by_year(history.get_gross_domestic_product(list(long_returns), inflation_adjusted=True))
 long_five_years = (long_gdp / long_gdp.shift(5)) ** (1 / 5) - 1
@@ -291,7 +291,7 @@ for name, measure in measures.items():
 
 # fifteen countries from 1900 to 2015
 history = Economics(start_date="1899-01-01", end_date="2015-12-31")
-returns = history.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True, rounding=8)
+returns = history.get_long_run_asset_returns(asset_class="equity", real=True, rounding=8)
 returns = returns.loc["1900":"2015"].dropna(axis=1)
 long_returns = (1 + returns).prod() ** (1 / 116) - 1
 long_gdp = history.get_gross_domestic_product(list(returns), inflation_adjusted=True)

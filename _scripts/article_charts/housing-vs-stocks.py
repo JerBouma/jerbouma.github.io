@@ -52,7 +52,7 @@ def load():
     economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
     data = {}
     for name in ["housing", "equity"]:
-        frame = economics.get_long_run_asset_returns(asset_class=name, real=True, accept_licence=True, rounding=None).astype(float)
+        frame = economics.get_long_run_asset_returns(asset_class=name, real=True, rounding=None).astype(float)
         frame.index = [int(str(year)[:4]) for year in frame.index]
         data[name] = frame
     both = data["housing"].notna() & data["equity"].notna()

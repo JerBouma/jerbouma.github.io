@@ -237,7 +237,7 @@ from financetoolkit import Economics
 
 # sixteen countries: yearly returns on shares after inflation, 1870 to 2020
 history = Economics(start_date="1870-01-01", end_date="2020-12-31")
-equity = history.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+equity = history.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
 
 countries = {}
 for country in equity.columns:

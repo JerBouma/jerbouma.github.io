@@ -205,8 +205,8 @@ def charts():
 
     # the long history: 16 countries, purchases 1870 to 2010, Macrohistory bond returns and GMDB yields
     history = Economics(start_date="1860-01-01", end_date="2025-12-31")
-    bonds = history.get_long_run_asset_returns(asset_class="bonds", accept_licence=True, rounding=8).astype(float)
-    real_bonds = history.get_long_run_asset_returns(asset_class="bonds", real=True, accept_licence=True, rounding=8).astype(float)
+    bonds = history.get_long_run_asset_returns(asset_class="bonds", rounding=8).astype(float)
+    real_bonds = history.get_long_run_asset_returns(asset_class="bonds", real=True, rounding=8).astype(float)
     long_rate = history.get_long_term_interest_rate(period="yearly", gmdb_source=True, rounding=8).astype(float)
     for frame in (bonds, real_bonds, long_rate):
         frame.index = frame.index.astype(str).astype(int)

@@ -53,7 +53,7 @@ def jst() -> dict:
     economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
     out = {}
     for asset in ("equity", "bonds", "housing", "bills"):
-        data = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True, rounding=None)
+        data = economics.get_long_run_asset_returns(asset_class=asset, real=True, rounding=None)
         data.index = [int(str(year)[:4]) for year in data.index]
         out[asset] = data.loc[1870:2020]
     return out

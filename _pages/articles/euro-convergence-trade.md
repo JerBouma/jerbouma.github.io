@@ -41,7 +41,7 @@ from financetoolkit import Economics
 
 economics = Economics(start_date="1993-01-01", end_date="1998-12-31")
 
-returns = economics.get_long_run_asset_returns(asset_class="bonds", countries=["Italy", "Spain", "Germany"], accept_licence=True)
+returns = economics.get_long_run_asset_returns(asset_class="bonds", countries=["Italy", "Spain", "Germany"])
 returns.index = returns.index.astype(str).astype(int)
 
 rates = economics.get_exchange_rates(countries=["Italy", "Spain", "Germany"], period="daily")

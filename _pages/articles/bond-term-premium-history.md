@@ -295,8 +295,8 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly returns of the Jordà-Schularick-Taylor database, for non-commercial use
-bonds = economics.get_long_run_asset_returns(asset_class="bonds", accept_licence=True, rounding=8).astype(float)
-bills = economics.get_long_run_asset_returns(asset_class="bills", accept_licence=True, rounding=8).astype(float)
+bonds = economics.get_long_run_asset_returns(asset_class="bonds", rounding=8).astype(float)
+bills = economics.get_long_run_asset_returns(asset_class="bills", rounding=8).astype(float)
 bonds.index, bills.index = bonds.index.astype(str), bills.index.astype(str)
 
 # only the years in which a country has both

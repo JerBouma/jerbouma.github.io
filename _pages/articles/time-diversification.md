@@ -169,7 +169,7 @@ from financetoolkit import Economics
 economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
 
 # yearly real total returns on equity, used under the database's non-commercial licence
-equity = economics.get_long_run_asset_returns(asset_class="equity", real=True, accept_licence=True).astype(float)
+equity = economics.get_long_run_asset_returns(asset_class="equity", real=True).astype(float)
 equity.index = [int(str(year)[:4]) for year in equity.index]
 log_returns = np.log1p(equity)
 

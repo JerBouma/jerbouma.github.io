@@ -200,7 +200,7 @@ print("inflation 1941-81", (1 + yr_infl.loc[1941:1981]).prod() ** (1 / 41) - 1, 
 # 4. sixteen markets, 1950 to 2020
 rng = np.random.default_rng(16)
 rows = []
-jst = {a: economics.get_long_run_asset_returns(asset_class=a, real=True, accept_licence=True, rounding=None) for a in ["equity", "bonds"]}
+jst = {a: economics.get_long_run_asset_returns(asset_class=a, real=True, rounding=None) for a in ["equity", "bonds"]}
 for country in jst["equity"].columns:
     row = {"Country": country}
     for a in ["equity", "bonds"]:
