@@ -4,7 +4,7 @@ seo_title: "Pakistan's 2023 Economic Crisis: Rupee, Reserves and Inflation"
 date: 2039-06-14 15:00:00 +0200
 last_modified_at: 2039-06-14
 permalink: /articles/pakistan-crisis-2023
-excerpt: "In February 2023 Pakistan's central bank had less than $3 billion left. The rupee lost 43% of its value against the dollar and inflation reached 38%, a record, before an IMF loan pulled the country back."
+excerpt: "In February 2023 Pakistan's central bank had less than $3 billion left. Before the crisis was over, prices had risen 38% in a year, a record, and the rupee had lost 43% of its value against the dollar."
 description: "Pakistan's 2023 economic crisis in data: reserves below $3 billion, a rupee that lost 43% of its value, record inflation of 38% and the IMF loan of July 2023."
 layout: single
 classes: wide-sidebar article-document
@@ -26,13 +26,13 @@ cover:
 
 In January 2023 thousands of shipping containers stood at the port of Karachi, full of food, medicine and raw materials that nobody could collect. Banks had stopped opening letters of credit, the guarantees an importer needs to pay a foreign supplier, because there were hardly any dollars left to pay with.[^port] A few weeks later, in the first week of February, the State Bank of Pakistan held $2.9 billion of foreign currency, enough for only a few weeks of imports.[^sbp]
 
-How did a country of 240 million people get that close to running out of money to pay for what it buys abroad? Pakistan had spent its reserves on a large import bill, on defending its currency and on paying its debts, and in 2022 the worst floods in its history came on top of it. It pulled back only after it let the rupee fall, which pushed inflation to a record. I follow the episode with Pakistan's reserves from 2012 to 2025, the daily price of a dollar in rupees and monthly inflation from 2019 to 2025, and compare it with Bangladesh, which ran into the same shortage of dollars a little later.
+How did a country of 240 million people get that close to running out of money to pay for what it buys abroad? Pakistan had spent its reserves on a large import bill, on defending its currency and on paying its debts, and in 2022 huge floods came on top of it. It pulled back only after it let the rupee fall, which pushed inflation to a record. I follow the episode with Pakistan's reserves from 2012 to 2025, the daily price of a dollar in rupees and monthly inflation from 2019 to 2025, and compare it with Bangladesh, which ran into the same shortage of dollars a little later.
 
 ## Reserves Ran Out Before the Rupee Was Let Go
 
-Pakistan came out of the pandemic with a spending boom. Imports of oil, gas, food and machinery rose quickly in 2021, and after Russia invaded Ukraine in February 2022 the price of the fuel Pakistan imports jumped. Before that, in February 2022, the government of Imran Khan had cut fuel prices and frozen them, which meant the state paid the difference. Khan lost a vote of no confidence in April 2022. The new government raised fuel prices by about a fifth at the end of May to get its IMF loan going again.[^fuel]
+Pakistan came out of the pandemic with a spending boom. Imports of oil, gas, food and machinery rose quickly in 2021, and after Russia invaded Ukraine in February 2022 the price of the fuel Pakistan imports jumped. Days later the government of Imran Khan cut fuel prices at the pump and froze them, which meant the state paid the difference. Khan lost a vote of no confidence in April 2022. The new government raised fuel prices by about a fifth at the end of May to get its IMF loan going again.[^fuel]
 
-Then, from June to October 2022, the monsoon flooded about a third of the country, most of all in Sindh, the province in the cover image. The floods killed more than 1,700 people and did damage and losses of about $30 billion.[^floods] The harvest of rice and cotton was lost in large parts of the country, which meant more food to import and less cotton to export. All that time the central bank was paying out dollars:
+Then, in the summer of 2022, the monsoon flooded large parts of the country, most of all in Sindh, the province in the cover image. The floods killed more than 1,700 people and did damage and losses of about $30 billion.[^floods] The harvest of rice and cotton was lost in large parts of the country, which meant more food to import and less cotton to export. All that time the central bank was paying out dollars:
 
 {% capture code_reserves %}
 ```python
@@ -50,7 +50,7 @@ months_of_imports = economics.get_reserves_import_cover(countries="Pakistan")
 {% endcapture %}
 {% include ft-chart.html id="pk23-reserves" src="/assets/data/article-charts.json" label="Foreign exchange reserves of Pakistan at the end of each year in billions of US dollars and in months of imports, 2012 to 2025" code=code_reserves mcp="What were the total reserves including gold of Pakistan at the end of each year from 2012 to 2025 according to the World Bank, in US dollars and in months of imports?" %}
 
-**In 2022 Pakistan's reserves fell by more than half, to less than six weeks of imports.**
+**In 2022 Pakistan's reserves fell by more than half, to about six weeks of imports.**
 
 Reserves in months of imports are the usual way to measure a country's buffer: how long it could keep paying for what it buys abroad if no new dollars came in. Three months is the rule of thumb that the IMF and most central banks use. Pakistan ended 2022 at less than half of that, lower than in any year since 2012, and the total still included the central bank's gold, which can't easily be spent on a shipment of wheat. What was left in dollars kept falling into the new year.
 
@@ -77,7 +77,7 @@ dollar = toolkit.get_historical_data()["Close"].squeeze()
 
 Letting the rupee go did not end the crisis at once. The IMF wanted a budget it could believe in as well, and the talks ran until the last days of the old programme, which ended in June 2023. On 12 July 2023 the IMF approved a new nine-month loan of about $3 billion and paid out $1.2 billion straight away.[^imf] The rupee still had one more fall to go. It reached its weakest point in early September 2023, when the government and the army began a crackdown on the black market in dollars, which brought much of that trade back to the banks.
 
-After that, the rupee hardly moved. Through 2024 and 2025 a dollar cost between about 276 and 285 rupees, and on 31 December 2025 it cost 279.85. A rupee was worth about 37% less in dollars than at the end of 2021, a little less than it had lost at its worst point.
+In the six weeks after that it won back about a tenth of its value, and then it hardly moved. Through 2024 and 2025 a dollar cost between about 276 and 285 rupees, and on 31 December 2025 it cost 279.85. A rupee was worth about 37% less in dollars than at the end of 2021, a little less than it had lost at its worst point.
 
 ## Prices Rose by Almost Two Fifths in a Year
 
@@ -104,7 +104,7 @@ Then inflation fell almost as fast as it had risen. In April 2025 it was 0.3%, p
 
 ## Then and Now: Bangladesh Let Its Taka Go Slowly
 
-Bangladesh ran into the same shortage of dollars. It also paid more for fuel and food after the invasion of Ukraine, its reserves fell fast, and in January 2023 it agreed an IMF loan of $4.7 billion. It took the other road with its currency, though. Where Pakistan let the rupee fall in a few days, Bangladesh Bank let the taka slide in small steps: it set a fixed rate for long periods, moved to a crawling peg in May 2024, a rate that is allowed to move a little at a time, and only in May 2025 allowed the market a larger role.[^bd] Its prices took a different path:
+Bangladesh ran into the same shortage of dollars. It also paid more for fuel and food after the invasion of Ukraine, its reserves fell fast, and in January 2023 it agreed an IMF loan of $4.7 billion. It took the other road with its currency, though. Where Pakistan held the rupee and then let it fall in a few days, Bangladesh Bank let the taka fall in steps, with the rate held for months in between: it moved to a crawling peg in May 2024, a rate that is allowed to move a little at a time, and only in May 2025 allowed the market a larger role.[^bd] Its prices took a different path:
 
 {% capture code_then %}
 ```python
@@ -122,7 +122,7 @@ months_of_imports = economics.get_reserves_import_cover(countries=["Pakistan", "
 {% endcapture %}
 {% include ft-chart.html id="pk23-then" src="/assets/data/article-charts.json" label="Consumer price inflation in Pakistan and Bangladesh, monthly, 2021 to 2025, and their reserves in months of imports, 2015 to 2025" code=code_then mcp="What was the monthly inflation rate of Pakistan and Bangladesh from January 2021 to December 2025, and what were their total reserves including gold in months of imports at the end of each year from 2015 to 2025?" %}
 
-**From 2021 to 2025 Bangladesh's inflation never went above 12%, but from March 2023 it stayed at 8% or more for almost three years.**
+**From 2021 to 2025 Bangladesh's inflation never went above 12%, but from August 2022 it stayed at 8% or more for more than three years.**
 
 Pakistan's prices rose far faster and then came down far faster, and from the summer of 2024 its inflation was below Bangladesh's. Meanwhile Bangladesh's reserves fell for three years in a row, from more than six months of imports at the end of 2021 to about three at the end of 2024. In August 2024 student protests forced Sheikh Hasina from office, and the interim government that followed kept the slow course until the IMF pressed for more. In December 2025 inflation was 8.5% in Bangladesh and 5.6% in Pakistan. That the slow adjustment kept prices high for longer is my reading; the data shows the timing, not the cause.
 
